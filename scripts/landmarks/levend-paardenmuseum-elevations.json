@@ -7,31 +7,59 @@
       "name": "east courtyard wall (E2, w01-69)",
       "bearing": 68,
       "photo": "artifacts/landmark-lanes/levend-paardenmuseum/e2-2.jpg",
-      "rows": [1, 15],
+      "rows": [
+        1,
+        15
+      ],
       "columns": 15,
-      "symmetric": true,
+      "symmetric": false,
       "gables": 0,
-      "note": "Ground band: one timber stable door in the north bay, no other openings; 15 identical round-arched windows in the window band at 2.95 m centres with 1.7 m margins. Two bands only; the wall head is a parapet."
+      "note": "Ground band: one timber stable door in the north bay, no other openings; 15 identical round-arched windows in the window band at 2.95 m centres with 1.7 m margins. Two bands only; the wall head is a parapet. The model's glazing is `glass` and its timber voids are `ochre`; `dark` in this model is fittings only (plinth, lamp brackets, rainwater pipes), so it is not counted as an opening. Cropped to the E2 wall only: the bearing-68 elevation also contains the hall and wing walls behind it. The window row is regular but not mirror-symmetric: the north bay carries the stable door and a narrower window.",
+      "openings": [
+        "glass",
+        "ochre"
+      ],
+      "depthBand": 2.5,
+      "alongM": [
+        32.5,
+        77.2
+      ]
     },
     {
       "name": "north gable (E3, w04-338)",
       "bearing": 338,
       "photo": "artifacts/landmark-lanes/levend-paardenmuseum/w04-grid.jpg",
-      "rows": [1, 5],
+      "rows": [
+        1,
+        5
+      ],
       "columns": 5,
       "symmetric": true,
       "gables": 1,
-      "note": "Ground band: one central timber door. Upper band: five round oculi at 3.1 m centres. The 3DBAG wall is a 0..15.3 m rectangle; the photo shows a shallow parapet gable, eaves c. 12.6 m at both corners and the apex 15.3 m on the centre line, rebuilt here as a symmetric triangle."
+      "note": "Ground band: one central timber door. Upper band: five round oculi at 3.1 m centres. The 3DBAG wall is a 0..15.3 m rectangle; the photo shows a shallow parapet gable, eaves c. 12.6 m at both corners and the apex 15.3 m on the centre line, rebuilt here as a symmetric triangle. The model's glazing is `glass` and its timber voids are `ochre`; `dark` in this model is fittings only (plinth, lamp brackets, rainwater pipes), so it is not counted as an opening.",
+      "openings": [
+        "glass",
+        "ochre"
+      ],
+      "depthBand": 2.5
     },
     {
       "name": "Vondelstraat portal (E13, w10-157)",
       "bearing": 156,
       "photo": "artifacts/landmark-briefs/levend-paardenmuseum/w10-157.alt.jpg",
-      "rows": [1, 3, 3],
+      "rows": [
+        1,
+        3,
+        3
+      ],
       "columns": 3,
       "symmetric": true,
       "gables": 0,
-      "note": "6.6 m wide, 16.14 m to the wall top. Ground band: the round-arched passage in the stone portal. Two brick storeys above with three tall windows each and swags under the sills. The 2019 crop cuts at 14.3 m, so the top 1.8 m is plain brick under the cornice; no third storey is claimed."
+      "note": "6.6 m wide, 16.14 m to the wall top. Ground band: the round-arched passage in the stone portal. Two brick storeys above with three tall windows each and swags under the sills. The 2019 crop cuts at 14.3 m, so the top 1.8 m is plain brick under the cornice; no third storey is claimed. The model's glazing is `glass` and its timber voids are `ochre`; `dark` in this model is fittings only (plinth, lamp brackets, rainwater pipes), so it is not counted as an opening.",
+      "openings": [
+        "glass",
+        "ochre"
+      ]
     }
   ]
 }

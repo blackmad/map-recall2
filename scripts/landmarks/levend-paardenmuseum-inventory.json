@@ -26,7 +26,7 @@
       "panoId": "TMX7316060226-000022_pano_0006_000594",
       "capturedAt": "2016-08-16",
       "checked": true,
-      "note": "Ring edge E2, the long courtyard wall (44.7 m, 3DBAG top 10.35 m). Re-shot in four 11 m sections from frames 0006_000595/594/592/590 of the same 2016 track (4-7 m off the wall) because the single 45 m crop was too oblique and the 2016 lens roll shears it. Finish: cream lime render over the full height, dark grey plinth, no visible ground-floor openings except one timber stable door in the north bay.",
+      "note": "Ring edge E2, the long courtyard wall (44.7 m, 3DBAG top 10.35 m). Re-shot in four 11 m sections from frames 0006_000595/594/592/590 of the same 2016 track (4-7 m off the wall) because the single 45 m crop was too oblique and the 2016 lens roll shears it. Finish: cream lime render over the full height, dark grey plinth, no visible ground-floor openings except one timber stable door under the first north window.",
       "items": [
         {
           "id": "e2-arch-window-row",
@@ -189,7 +189,7 @@
         {
           "id": "e3-oculi",
           "kind": "window-shape",
-          "where": "brick gable, one row of five round oculi at 9.9 m, centres 3.1 m apart, centred on the gable axis",
+          "where": "brick gable, one row of five round oculi at 10.2 m, centres 3.1 m apart, centred on the gable axis",
           "approxSizeM": [
             0.9,
             0.9
@@ -204,7 +204,7 @@
           "where": "centre of the cream base: a tall timber double door with a shallow segmental head, 8.3-11.4 m along the wall",
           "approxSizeM": [
             3.1,
-            4.25
+            4.8
           ],
           "plan": "modelled",
           "how": "recessed 0.35 m, dark stained leaves with a centre joint and two strap bands, segmental arch head, stone threshold",
@@ -213,7 +213,7 @@
         {
           "id": "e3-lettering",
           "kind": "lettering",
-          "where": "stone frieze band at 6.25-6.9 m: DE HOLLANDSCHE MANEGE in incised capitals",
+          "where": "stone frieze band at 6.6-7.0 m: DE HOLLANDSCHE MANEGE in incised capitals",
           "approxSizeM": [
             10.0,
             0.4
@@ -226,7 +226,7 @@
         {
           "id": "e3-frieze",
           "kind": "other",
-          "where": "continuous entablature between the cream base and the brick: cornice at 6.25 m, frieze 6.25-6.9 m",
+          "where": "continuous entablature between the cream base and the brick: cornice at 7.0 m, frieze 6.6-7.0 m",
           "approxSizeM": [
             19.4,
             0.65
@@ -238,7 +238,7 @@
         {
           "id": "e3-plaque",
           "kind": "sign",
-          "where": "cream base left of the door at c. 2.4 m, 6.6 m along the wall",
+          "where": "cream base left of the door at c. 2.85 m, 6.6 m along the wall",
           "approxSizeM": [
             0.35,
             0.45
@@ -414,7 +414,7 @@
         {
           "id": "e13-window-rows",
           "kind": "window-shape",
-          "where": "brick upper storeys: three tall windows per storey, first floor sill 7.2 head 9.8, second floor sill 11.3 head 13.9",
+          "where": "brick upper storeys: three tall windows per storey, first floor sill 8.4 head 11.0, second floor sill 12.4 head 15.0",
           "approxSizeM": [
             1.35,
             2.6
@@ -453,13 +453,13 @@
         {
           "id": "e13-upper-cornice",
           "kind": "other",
-          "where": "band at 10.4 m and main cornice 15.6-16.0 m",
+          "where": "one projecting band at 11.4 m between the window storeys",
           "approxSizeM": [
             6.6,
             0.4
           ],
           "plan": "modelled",
-          "how": "0.12 m proud bands; the 3DBAG wall top is 16.14 m, the 2019 crop cuts at 14.3 m so the top 2 m is carried as plain brick under the cornice",
+          "how": "0.12 m proud band; no top cornice is claimed because the 2019 crop cuts at 14.3 m and the 3DBAG wall top (16.14 m) carries plain brick above",
           "seenIn": "TMX7316010203-001147_pano_0001_000208"
         }
       ]

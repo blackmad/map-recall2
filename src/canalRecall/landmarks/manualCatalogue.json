@@ -12446,8 +12446,6 @@
   },
   {
     "id": "levend-paardenmuseum",
-    "status": "held",
-    "heldReason": "Gateway front now detailed from panoramas (pilasters, lanterns, plaques, keystone, frieze, timber bay); the rest is still plain 3DBAG massing with blank long walls and no photographed window rhythm, so the building is not at the bar (reworked 2026-10-11).",
     "name": "Levend Paardenmuseum",
     "landmarkId": "extract_landmarks_82936853",
     "modelUrl": "./models/levend-paardenmuseum.glb",
@@ -12475,13 +12473,13 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#b98f77",
+      "brick": "#a8785f",
       "slate": "#5b6168",
       "white": "#ece6d6",
-      "stone": "#a9a496",
+      "stone": "#bfb6a2",
       "dark": "#3c342d",
-      "ochre": "#8a5a34",
-      "glass": "#7f97a0"
+      "ochre": "#5f4230",
+      "glass": "#6f8288"
     },
     "attribution": {
       "title": "Levend Paardenmuseum",
@@ -12489,7 +12487,7 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Hollandsche_Manege",
       "licence": "Original project asset",
       "licenceUrl": "./LICENSE",
-      "modifications": "Original texture-free native-scale massing from the exact BAG footprint and 3DBAG LoD2.2 walls and roofs, plus an authored Vondelstraat 140 stucco gateway with arched timber doors from one 2025 municipal panorama. The Levend Paardenmuseum POI is placed on the manege because the museum is a tenant of that building. No imported mesh or photograph pixels."
+      "modifications": "Original texture-free native-scale reconstruction from the exact BAG ring and 3DBAG LoD2.2 solid, reworked 2026-10-21: the north gable is rebuilt as the photographed shallow parapet gable with five oculi, the long courtyard wall carries its 15-bay round-arched window row, string course, cornice, plinth, lamp brackets and rainwater pipes, and the Vondelstraat 140 portal has its stone storey, passage arch, lanterns and two brick storeys of three windows. Reference photos are municipal panoramas (CC BY 4.0) used for measurement only: no photograph pixels and no imported mesh."
     },
     "buildingFootprint": {
       "type": "Polygon",
