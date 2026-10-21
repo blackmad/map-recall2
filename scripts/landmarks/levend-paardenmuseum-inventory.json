@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "id": "levend-paardenmuseum",
+  "pand": "0363100012074454",
+  "brief": "scripts/landmarks/levend-paardenmuseum-brief.md",
+  "signature": [
+    "e3-gable-parapet",
+    "e13-passage-portal",
+    "e2-arch-window-row",
+    "e3-oculi",
+    "e3-manege-door",
+    "e2-cornice",
+    "e13-lanterns",
+    "e3-lettering"
+  ],
+  "walls": [
+    {
+      "tag": "w01-69",
+      "bearing": 69,
+      "lengthM": 45,
+      "centre": [
+        4.872046,
+        52.3614335
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316060226-000022_pano_0006_000594",
+      "capturedAt": "2016-08-16",
+      "checked": true,
+      "note": "Ring edge E2, the long courtyard wall (44.7 m, 3DBAG top 10.35 m). Re-shot in four 11 m sections from frames 0006_000595/594/592/590 of the same 2016 track (4-7 m off the wall) because the single 45 m crop was too oblique and the 2016 lens roll shears it. Finish: cream lime render over the full height, dark grey plinth, no visible ground-floor openings except one timber stable door in the north bay.",
+      "items": [
+        {
+          "id": "e2-arch-window-row",
+          "kind": "window-shape",
+          "where": "upper storey: one tall round-arched two-light window per bay, 15 bays across the wall, sill 6.2 m, head 8.75 m",
+          "approxSizeM": [
+            1.15,
+            2.55
+          ],
+          "plan": "modelled",
+          "how": "builder archWindow(): white surround, dark glass, two lights, semicircular fanlight with three radial bars, stone sill",
+          "seenIn": "TMX7316060226-000022_pano_0006_000594",
+          "note": "Counted in the four re-shot sections; 2.95 m bay centres, 1.7 m margins both ends. The bay nearest the north corner has a narrower window (0.85 m)."
+        },
+        {
+          "id": "e2-fanlight",
+          "kind": "window-shape",
+          "where": "semicircular fanlight over every arched window, radiating glazing bars",
+          "approxSizeM": [
+            1.15,
+            0.55
+          ],
+          "plan": "simplified",
+          "how": "fanlight as a half-ring of white frame boxes over the glass with three radial bars; the 5-6 observed bars are reduced to 3",
+          "seenIn": "TMX7316060226-000022_pano_0006_000594"
+        },
+        {
+          "id": "e2-lamp-brackets",
+          "kind": "lamp",
+          "where": "one bracket per bay boundary, directly under the cornice at 9.4-9.9 m",
+          "approxSizeM": [
+            0.32,
+            0.5
+          ],
+          "plan": "simplified",
+          "how": "dark bracket box on a short stay, one per bay; the lantern head and its glass are not separated at this size",
+          "seenIn": "TMX7316060226-000022_pano_0006_000594",
+          "note": "Fourteen brackets read as evenly spaced small dark projections between the window heads; they are the only projection on the wall."
+        },
+        {
+          "id": "e2-string-course",
+          "kind": "other",
+          "where": "continuous band at 4.55 m, separating the blank ground storey from the window storey",
+          "approxSizeM": [
+            44.7,
+            0.16
+          ],
+          "plan": "modelled",
+          "how": "8 cm proud band, cream, following the wall",
+          "seenIn": "TMX7316060226-000022_pano_0006_000594"
+        },
+        {
+          "id": "e2-cornice",
+          "kind": "other",
+          "where": "wall head 10.05-10.35 m: a thin projecting cornice under the parapet",
+          "approxSizeM": [
+            44.7,
+            0.3
+          ],
+          "plan": "modelled",
+          "how": "14 cm proud two-step cornice to the 3DBAG wall top",
+          "seenIn": "TMX7316060226-000022_pano_0006_000594"
+        },
+        {
+          "id": "e2-plinth",
+          "kind": "other",
+          "where": "base of the wall, 0-0.55 m",
+          "approxSizeM": [
+            44.7,
+            0.55
+          ],
+          "plan": "modelled",
+          "how": "dark grey plinth band, 5 cm proud",
+          "seenIn": "TMX7316060226-000022_pano_0006_000594"
+        },
+        {
+          "id": "e2-stable-door",
+          "kind": "other",
+          "where": "ground floor, north bay, 1.6-2.9 m from the north corner, under the first window",
+          "approxSizeM": [
+            1.3,
+            2.4
+          ],
+          "plan": "simplified",
+          "how": "recessed dark timber panel with a stone lintel and 5 cm reveal; leaf joints not modelled",
+          "seenIn": "TMX7316060226-000022_pano_0006_000590",
+          "note": "Part seen behind a tree trunk in the north section; the only ground-floor opening on the wall."
+        },
+        {
+          "id": "e2-downpipes",
+          "kind": "other",
+          "where": "cast-iron rainwater pipes at c. 12.3 m and c. 25.2 m from the south corner, with hopper heads",
+          "approxSizeM": [
+            0.14,
+            9.2
+          ],
+          "plan": "simplified",
+          "how": "square-section pipe on two wall ears, hopper head as a small box",
+          "seenIn": "TMX7316060226-000022_pano_0006_000594"
+        }
+      ]
+    },
+    {
+      "tag": "w02-158",
+      "bearing": 158,
+      "lengthM": 22.3,
+      "centre": [
+        4.8719245,
+        52.3611195
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Ring edge E11, the south side of the hall block, stepped 6.3/5.0/11.7/7.9 m. The brief's 2022 crop (TMX7316010203-002789_pano_0000_000856, 33 m out) is the row of Vondelstraat houses in front of the manege (balconies, house numbers, brick), not this wall, so no rhythm is claimed. Kept as 3DBAG massing, brick on the tall middle section and cream render on the low wings (inferred from the E3 base and the courtyard walls).",
+      "items": []
+    },
+    {
+      "tag": "w03-248",
+      "bearing": 248,
+      "lengthM": 21.4,
+      "centre": [
+        4.871628,
+        52.361374
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Ring edge E6, a 6.0 m boundary wall of the west yard on the Overtoom side. No panorama within 35 m; the 2016 track only sees its east face. Plain cream render, no openings claimed.",
+      "items": []
+    },
+    {
+      "tag": "w04-338",
+      "bearing": 338,
+      "lengthM": 19.5,
+      "centre": [
+        4.8717905,
+        52.361588
+      ],
+      "evidence": "photo",
+      "panoId": "recording_2025-07-31_06-59-14_01643",
+      "capturedAt": "2025-07-31",
+      "checked": true,
+      "note": "Ring edge E3, the riding hall's north gable, 19.4 m and 15.3 m to the ridge. Frontal from 20 m (1 deg obliquity) across the Overtoom court, unobstructed except two concrete lamp posts and the trees at the base. Cream rendered base to 6.9 m, brick gable above, shallow parapet gable with a white coping.",
+      "items": [
+        {
+          "id": "e3-gable-parapet",
+          "kind": "other",
+          "where": "whole facade head: a shallow gable wall, eaves c. 12.6 m at both corners, apex 15.3 m on the centre line, with a c. 0.35 m white coping band",
+          "approxSizeM": [
+            19.4,
+            3.0
+          ],
+          "plan": "modelled",
+          "how": "triangular gable prism replacing the rectangular 3DBAG wall cap, white coping following both slopes, symmetric about the wall centre",
+          "seenIn": "recording_2025-07-31_06-59-14_01643",
+          "note": "The photo's gable is much shallower than the 3DBAG roof edge (10.3 m at the corners); the roof plane behind stays below the parapet, so the parapet is what is modelled."
+        },
+        {
+          "id": "e3-oculi",
+          "kind": "window-shape",
+          "where": "brick gable, one row of five round oculi at 9.9 m, centres 3.1 m apart, centred on the gable axis",
+          "approxSizeM": [
+            0.9,
+            0.9
+          ],
+          "plan": "modelled",
+          "how": "ring of white surround boxes around dark glass, four radial key blocks, thin cross bars",
+          "seenIn": "recording_2025-07-31_06-59-14_01643"
+        },
+        {
+          "id": "e3-manege-door",
+          "kind": "other",
+          "where": "centre of the cream base: a tall timber double door with a shallow segmental head, 8.3-11.4 m along the wall",
+          "approxSizeM": [
+            3.1,
+            4.25
+          ],
+          "plan": "modelled",
+          "how": "recessed 0.35 m, dark stained leaves with a centre joint and two strap bands, segmental arch head, stone threshold",
+          "seenIn": "recording_2025-07-31_06-59-14_01643"
+        },
+        {
+          "id": "e3-lettering",
+          "kind": "lettering",
+          "where": "stone frieze band at 6.25-6.9 m: DE HOLLANDSCHE MANEGE in incised capitals",
+          "approxSizeM": [
+            10.0,
+            0.4
+          ],
+          "plan": "simplified",
+          "how": "the frieze band is modelled as a recessed stone course with a darker incised tone; the 0.32 m capitals are not extruded as glyphs",
+          "seenIn": "recording_2025-07-31_06-59-14_01643",
+          "note": "Real, source-supported name frieze, not an added label. Glyph extrusion deferred: 0.32 m capitals on a 19 m wall are below one pixel in the gallery card; reported as a known gap."
+        },
+        {
+          "id": "e3-frieze",
+          "kind": "other",
+          "where": "continuous entablature between the cream base and the brick: cornice at 6.25 m, frieze 6.25-6.9 m",
+          "approxSizeM": [
+            19.4,
+            0.65
+          ],
+          "plan": "modelled",
+          "how": "two proud stone bands with a recessed frieze between them",
+          "seenIn": "recording_2025-07-31_06-59-14_01643"
+        },
+        {
+          "id": "e3-plaque",
+          "kind": "sign",
+          "where": "cream base left of the door at c. 2.4 m, 6.6 m along the wall",
+          "approxSizeM": [
+            0.35,
+            0.45
+          ],
+          "plan": "simplified",
+          "how": "thin brass-tinted plate with a dark border, 6 cm proud",
+          "seenIn": "recording_2025-07-31_06-59-14_01643"
+        },
+        {
+          "id": "e3-door-lamp",
+          "kind": "lamp",
+          "where": "above the door head at 4.6 m, centred",
+          "approxSizeM": [
+            0.25,
+            0.3
+          ],
+          "plan": "simplified",
+          "how": "small white box lantern on a short bracket",
+          "seenIn": "recording_2025-07-31_06-59-14_01643"
+        }
+      ]
+    },
+    {
+      "tag": "w05-338",
+      "bearing": 338,
+      "lengthM": 18.7,
+      "centre": [
+        4.8715605,
+        52.3612525
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Ring edge E7, a 6.0 m boundary wall with two 10 m piers on the west side. No usable panorama; the 2026-07-31 side crops show a neighbouring coach house in front of it. Plain cream render.",
+      "items": []
+    },
+    {
+      "tag": "w06-158",
+      "bearing": 158,
+      "lengthM": 15.7,
+      "centre": [
+        4.8716325,
+        52.361108
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Ring edge E9, a 5.8 m wall on the south-west yard. No panorama within 35 m. Plain cream render, no openings claimed.",
+      "items": []
+    },
+    {
+      "tag": "w07-67",
+      "bearing": 67,
+      "lengthM": 13.2,
+      "centre": [
+        4.872204,
+        52.3611275
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Ring edge E16, the east side of the Vondelstraat wing (8.2 m, 14.0 m near its north end). The brief's 2025 crop (recording_2025-07-31_10-53-44_01149) is a brick Vondelstraat house bay with a balcony and flower boxes, i.e. a neighbour across the block, not this wall. Brick above a cream base is inferred from the E13/E17 evidence; no window rhythm claimed.",
+      "items": []
+    },
+    {
+      "tag": "w08-338",
+      "bearing": 338,
+      "lengthM": 9.5,
+      "centre": [
+        4.8716335,
+        52.361479
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Ring edge E5, a 10.3 m jog between the gable and the west yard. The brief's crop (recording_2025-07-31_06-59-14_01640) shows a small white coach house with an arched carriage door standing in front of this wall, not the wall itself. Left as massing; cream render.",
+      "items": []
+    },
+    {
+      "tag": "w09-248",
+      "bearing": 248,
+      "lengthM": 7.2,
+      "centre": [
+        4.871678,
+        52.361525
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Ring edge E4, a 10.3 m jog. The brief's crop (recording_2025-07-31_06-59-14_01636, 35 m at 45 deg) is dominated by the Overtoom houses behind; no face of this wall is legible.",
+      "items": []
+    },
+    {
+      "tag": "w10-157",
+      "bearing": 157,
+      "lengthM": 6.6,
+      "centre": [
+        4.8722705,
+        52.360962
+      ],
+      "evidence": "photo",
+      "panoId": "TMX7316010203-002789_pano_0000_000852",
+      "capturedAt": "2022-09-02",
+      "checked": true,
+      "note": "Ring edge E13, the Vondelstraat 140 house over the passage, 6.6 m wide and 16.1 m to the wall top; the BAG address point sits on it. Two sources: the 2022 rectified crop (washed out, reads cream) and the 2019 crop TMX7316010203-001147_pano_0001_000208, which resolves the materials: stone portal below, brick above. Three window bays, one per storey band.",
+      "items": [
+        {
+          "id": "e13-passage-portal",
+          "kind": "other",
+          "where": "ground storey of the whole 6.6 m facade: rusticated stone portal with a round-arched passage opening on the centre line",
+          "approxSizeM": [
+            6.6,
+            6.9
+          ],
+          "plan": "modelled",
+          "how": "stone-faced storey 0-6.4 m, arch 2.6 m wide with a 1.3 m radius head, 0.5 m deep reveal, dark passage, stone threshold and one step",
+          "seenIn": "TMX7316010203-001147_pano_0001_000208"
+        },
+        {
+          "id": "e13-keystone",
+          "kind": "sculpture",
+          "where": "arch apex at c. 3.9 m",
+          "approxSizeM": [
+            0.35,
+            0.55
+          ],
+          "plan": "simplified",
+          "how": "stone keystone block with a darker inset panel standing 8 cm proud; the carved head itself is not modelled",
+          "seenIn": "TMX7316010203-001147_pano_0001_000208"
+        },
+        {
+          "id": "e13-pilasters",
+          "kind": "other",
+          "where": "either side of the arch, from 0.8 to 5.7 m, plus rusticated quoins at both facade corners",
+          "approxSizeM": [
+            0.5,
+            4.9
+          ],
+          "plan": "modelled",
+          "how": "stone pilaster strips with a 0.16 m capital band and a plinth block; rustication joints omitted",
+          "seenIn": "TMX7316010203-001147_pano_0001_000208"
+        },
+        {
+          "id": "e13-lanterns",
+          "kind": "lamp",
+          "where": "two ornate wall lanterns flanking the arch, centres at 4.2 m, projecting 0.5 m",
+          "approxSizeM": [
+            0.35,
+            1.0
+          ],
+          "plan": "modelled",
+          "how": "scrolled bracket bar, tapered dark lantern body with glass panels and a cap",
+          "seenIn": "TMX7316010203-001147_pano_0001_000208"
+        },
+        {
+          "id": "e13-manege-lettering",
+          "kind": "lettering",
+          "where": "portal frieze at 6.05-6.4 m, MANEGE in incised capitals",
+          "approxSizeM": [
+            3.2,
+            0.35
+          ],
+          "plan": "simplified",
+          "how": "frieze band modelled as a recessed stone course with a darker incised tone; glyphs not extruded",
+          "seenIn": "TMX7316010203-001147_pano_0001_000208",
+          "note": "Same treatment as the E3 frieze: real, source-supported name frieze; letterforms are the known gap."
+        },
+        {
+          "id": "e13-window-rows",
+          "kind": "window-shape",
+          "where": "brick upper storeys: three tall windows per storey, first floor sill 7.2 head 9.8, second floor sill 11.3 head 13.9",
+          "approxSizeM": [
+            1.35,
+            2.6
+          ],
+          "plan": "modelled",
+          "how": "white surround, dark sash with mullion and transom, stone sill, moulded hood over each head",
+          "seenIn": "TMX7316010203-001147_pano_0001_000208"
+        },
+        {
+          "id": "e13-swag-reliefs",
+          "kind": "relief",
+          "where": "under every first- and second-floor window sill, on the brick",
+          "approxSizeM": [
+            0.9,
+            0.35
+          ],
+          "plan": "simplified",
+          "how": "shallow white relief panel with a chamfered edge and a darker centre, one per window; the garland's loops are not carved",
+          "seenIn": "TMX7316010203-001147_pano_0001_000208"
+        },
+        {
+          "id": "e13-anno-plaque",
+          "kind": "sign",
+          "where": "right of the arch at 2.6 m: small blue enamel plate",
+          "approxSizeM": [
+            0.25,
+            0.35
+          ],
+          "plan": "skipped",
+          "skip": {
+            "reason": "too-small",
+            "note": "25 x 35 cm enamel plate; below one pixel on the gallery card and not a defining architectural feature"
+          },
+          "seenIn": "TMX7316010203-001147_pano_0001_000208"
+        },
+        {
+          "id": "e13-upper-cornice",
+          "kind": "other",
+          "where": "band at 10.4 m and main cornice 15.6-16.0 m",
+          "approxSizeM": [
+            6.6,
+            0.4
+          ],
+          "plan": "modelled",
+          "how": "0.12 m proud bands; the 3DBAG wall top is 16.14 m, the 2019 crop cuts at 14.3 m so the top 2 m is carried as plain brick under the cornice",
+          "seenIn": "TMX7316010203-001147_pano_0001_000208"
+        }
+      ]
+    },
+    {
+      "tag": "w11-69",
+      "bearing": 69,
+      "lengthM": 6.6,
+      "centre": [
+        4.872231,
+        52.3612295
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Ring edge E18, the 12.0 m jog at the wing's north-east corner. No panorama; massing only.",
+      "items": []
+    },
+    {
+      "tag": "w12-249",
+      "bearing": 249,
+      "lengthM": 6.4,
+      "centre": [
+        4.871756,
+        52.361108
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Ring edge E10, a 6.2 m yard wall between E9 and E11. No panorama; massing only.",
+      "items": []
+    },
+    {
+      "tag": "w13-159",
+      "bearing": 159,
+      "lengthM": 6.1,
+      "centre": [
+        4.872207,
+        52.361192
+      ],
+      "evidence": "inferred",
+      "panoId": null,
+      "capturedAt": null,
+      "checked": true,
+      "note": "Ring edge E17, the 6.1 m notch wall where the wing meets the block. The brief's 2024 crop (b_20241129_0829_Track66_Sphere_00016, 32 m) shows a brick Vondelstraat house corner with a timber balcony over a cream base on the far side of the passage, not this wall face; no rhythm claimed.",
+      "items": []
+    }
+  ],
+  "sources": [
+    {
+      "name": "Gemeente Amsterdam panoramas",
+      "url": "https://api.data.amsterdam.nl/panorama/",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "BAG (pand 0363100012074454)",
+      "url": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012074454/",
+      "licence": "CC0"
+    },
+    {
+      "name": "3DBAG LoD2.2",
+      "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012074454",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Rijksmonument 5908",
+      "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/5908",
+      "licence": "RCE register, cited text"
+    },
+    {
+      "name": "Hollandsche Manege (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Hollandsche_Manege",
+      "licence": "CC BY-SA 4.0"
+    }
+  ]
+}

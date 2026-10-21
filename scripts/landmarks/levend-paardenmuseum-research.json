@@ -1,10 +1,24 @@
 {
- "id": "levend-paardenmuseum",
- "bagPand": "0363100012074454",
- "sources": [
-  "https://en.wikipedia.org/wiki/Hollandsche_Manege",
-  "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012074454",
-  "https://api.data.amsterdam.nl/panorama/thumbnail/ (CC BY 4.0, Gemeente Amsterdam)"
- ],
- "notes": "Hollandsche Manege 1882, rijksmonument 1974; museum is a tenant"
+  "id": "levend-paardenmuseum",
+  "bagPand": "0363100012074454",
+  "name": "Hollandsche Manege / Levend Paardenmuseum, Vondelstraat 140",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Hollandsche_Manege",
+    "https://nl.wikipedia.org/wiki/Hollandsche_Manege",
+    "https://monumentenregister.cultureelerfgoed.nl/monumenten/5908",
+    "https://api.data.amsterdam.nl/v1/monumenten/monumenten/56d3a0dd-ce34-4dbf-9ae8-10688f925ddc?_format=json",
+    "https://api.data.amsterdam.nl/v1/bag/panden/0363100012074454/",
+    "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012074454",
+    "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316060226-000022_pano_0006_000594/",
+    "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-31_06-59-14_01643/",
+    "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002789_pano_0000_000852/",
+    "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001147_pano_0001_000208/"
+  ],
+  "notes": [
+    "BAG: pand 0363100012074454, bouwjaar 1882, 4 bouwlagen, status 'Pand in gebruik'; 3DBAG LoD2.2 ridge 16.10 m, maxima 15.94 m, maaiveld -0.86 m NAP.",
+    "Rijksmonument 5908: 'Hollandsche Manege (1880, door A.L.van Gendt), een inpandig gelegen complex bestaande uit een gang onder de huizen van de Vondelstraat door, een piste met ijzeren kap, omgeven door stallen, trappenhuis, foyer, toeschouwers- en orkestbalcons enz., alles in eclectische neo-renaissancestijl' - this is why the Vondelstraat 140 front is a house over a passage (E13) and the long wall (E2) is the stable/balcony wall inside the block.",
+    "Panoramas (Gemeente Amsterdam, CC BY 4.0): 2016 courtyard track 0006_000586-0006_000595 photographs the long E2 wall from 4-7 m; 2025-07-31 06-59-14_01643 photographs the north gable frontally from 20 m; 2019 TMX7316010203-001147_pano_0001_000208 photographs the Vondelstraat portal frontally; 2022 TMX7316010203-002789_pano_0000_000852 is the washed-out rectified portal crop.",
+    "The brief's w02-158, w07-67, w08-338, w09-248 and w13-159 crops photograph neighbouring Vondelstraat houses or the coach house in front of the wall, not the pand; they are recorded as no evidence in the inventory rather than used for rhythm.",
+    "Beeldbank (archief.amsterdam) access state 2026-10-21: the site answers with a 'Website tijdelijk offline' notice (PHP security advisory), so no catalogue record or photo could be inspected; retry in a later session before claiming Beeldbank coverage."
+  ]
 }
