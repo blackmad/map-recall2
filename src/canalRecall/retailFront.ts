@@ -3,6 +3,7 @@
 // street wall nearest the POI. Flat-colour triangles in the sign layer (threeBuildingMesh SignTri), so no texture
 // layer is spent: the atlas has two free layers. Pure (no DOM): runs in the mesh worker and in Node tests.
 import { historicPuiFront, type HistoricPuiHost } from './retailFit/historicPuiFront.js';
+import { drawCommunitySign, type CommunitySignSpec } from './groundParts/communitySign.js';
 import { glyphLayout } from './retailLogos.js';
 import { goodsCell, goodsTiles, type GoodsKind } from './retailGoods.js';
 import { fillerCell } from './retailPaneFillers.js';
@@ -512,6 +513,9 @@ export type RetailFrontInput = {
    *  host's measured kit pui stands in its place, or only its name on the pand's own front (historicPuiFront.ts).
    *  Absent: unchanged. */
   host?: HistoricPuiHost;
+  /** Lane buurthuizen-20261122: the community centre's read sign (data/buurthuizen/sign-reads.json); absent: the default
+   *  plaque. Only the communityCentre template reads it. */
+  communitySign?: CommunitySignSpec;
 };
 
 /** Where the door's head stands: under the fascia, at most FRONT.doorHeadM. */
@@ -536,7 +540,8 @@ export function doorHead(base: number, groundM: number): number {
  */
 export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
   const look = TEMPLATE_LOOKS[input.template];
-  if (look.content === 'redGlow' || s1 - s0 < 1.2) return null;
+  // Lane buurthuizen: a community centre's sign stands on the building's own front; nothing is cut for a door.
+  if (look.content === 'redGlow' || input.template === 'communityCentre' || s1 - s0 < 1.2) return null;
   if (input.door) {
     const a0 = Math.max(s0 + FRONT.postM, input.door.a0), a1 = Math.min(s1 - FRONT.postM, input.door.a1);
     return a1 - a0 > 0.5 ? { a0, a1, depthM: input.door.depthM > 0 ? input.door.depthM : FRONT.recessM } : null;
@@ -686,6 +691,12 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   const b = new Builder(e);
   // Lane retail-fit round 5: a historic pui draws its own front (or only its name) in the template's place.
   if (input.host) { historicPuiFront(b, input.host, input, s0, s1, base, base + Math.min(Math.max(2.8, groundM), 4.6), retailDoor(input, s0, s1)); return b.out; }
+  // Lane buurthuizen: a community centre draws only its name sign on the building's own front (no pui, no door cut).
+  if (input.template === 'communityCentre') {
+    const spec = input.communitySign?.kind === 'wall' && !input.communitySign.board && input.wallHex ? { ...input.communitySign, board: input.wallHex } : input.communitySign;
+    drawCommunitySign(b, input.word ?? '', spec, s0, s1, base, base + Math.min(Math.max(2.8, groundM), 4.6), input.letters);
+    return b.out;
+  }
   const top = base + Math.min(Math.max(2.8, groundM), 4.6) - FRONT.fasciaGapM, bottom = top - FRONT.fasciaM;
   // Lane retail-real (coordinator 2026-11-15): a red-light front is lane R's window-front part (groundParts/
   // redLightFront.ts: glazed doors in a cream frame, kick panels, curtains, a lit red tube on the head), with no pui

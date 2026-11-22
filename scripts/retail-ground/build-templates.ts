@@ -19,11 +19,13 @@ import { hostOnFront, ringEdges, insideRing as insideRingOf } from '../../src/ca
 import { FRONT_HIGHWAYS, SegmentGrid, streetDistance } from '../../src/canalRecall/streetFronts.ts';
 import { CHAIN_TEMPLATES, RETAIL_TEMPLATES, TEMPLATE_LOOKS, signWord, templateForTags as typeForTags, type RetailTemplate } from '../../src/canalRecall/retailTemplates.ts';
 import { RETAIL_CHAINS, chainForTags } from '../../src/canalRecall/retailChains.ts';
+import { communitySignWord } from '../../src/canalRecall/communityCentres.ts';
 import { retailRealOn } from '../../src/canalRecall/retailPages.ts';
 // Lane retail-real: a chain round 6 does not template (retailChains.ts) takes its type's template and the word '@<key>';
 // RETAIL_REAL=0 stages round n's extract.
 const chainOf = (tags: Record<string, string>): string | null => { if (!retailRealOn()) return null; const t = typeForTags(tags); return t && CHAIN_TEMPLATES.includes(t) ? null : chainForTags(tags); };
-const templateForTags = (tags: Record<string, string>): RetailTemplate | null => { const c = chainOf(tags); return c ? RETAIL_CHAINS[c].template : typeForTags(tags); };
+// Lane buurthuizen-20261122: a centre from data/buurthuizen/centres.json is a community centre whatever its name says.
+const templateForTags = (tags: Record<string, string>): RetailTemplate | null => { if (tags['source:buurthuizen']) return 'communityCentre'; const c = chainOf(tags); return c ? RETAIL_CHAINS[c].template : typeForTags(tags); };
 import { insideCentre, RING_KM, DAM } from '../../src/canalRecall/retailArea.ts';
 import { streetPriors, type StreetRead } from '../../src/canalRecall/retailPuiPaint.ts';
 import { bikeShopClass, bikeCode } from '../../src/canalRecall/retailBikes.ts';
@@ -51,7 +53,14 @@ const SOURCE_HOSTS = 'data/retail-ground/source-hosts.json';
 const sourceHosts = (fs.existsSync(SOURCE_HOSTS) ? JSON.parse(fs.readFileSync(SOURCE_HOSTS, 'utf8')) : { hosts: {}, adds: [] }) as { hosts: Record<string, { pand: string; at: [number, number] }>; adds: Array<{ id: string; lon: number; lat: number; tags: Record<string, string> }> };
 const addressHosts = new Map<string, { pand: string; at: [number, number] }>([...Object.entries(sourceHosts.hosts), ...(fs.existsSync(ADDRESS_HOSTS) ? Object.entries((JSON.parse(fs.readFileSync(ADDRESS_HOSTS, 'utf8')) as { hosts: Record<string, { pand: string; at: [number, number] }> }).hosts) : [])]);
 const sourceAdds: Node[] = sourceHosts.adds.map((a, i) => ({ id: -(i + 1), lat: a.lat, lon: a.lon, tags: { ...a.tags, 'source:retail': a.id } }));
-const allNodes = [...await nodes(), ...sourceAdds];
+// Lane buurthuizen-20261122: the community centres (scripts/buurthuizen/build-list.ts), each a node hosted on the pand
+// the list resolved it to (as an address host), with its read sign (data/buurthuizen/sign-reads.json) as the row's sixth field.
+const CENTRES = 'data/buurthuizen/centres.json', SIGN_READS = 'data/buurthuizen/sign-reads.json';
+const centres = (fs.existsSync(CENTRES) ? JSON.parse(fs.readFileSync(CENTRES, 'utf8')).centres : []) as Array<{ key: string; pand: string; name: string; at: [number, number] }>;
+const centreReads = (fs.existsSync(SIGN_READS) ? JSON.parse(fs.readFileSync(SIGN_READS, 'utf8')).reads : {}) as Record<string, { sign?: Record<string, unknown> }>;
+const centreAdds: Node[] = centres.map((c, i) => ({ id: -(100000 + i), lat: c.at[1], lon: c.at[0], tags: { amenity: 'community_centre', name: c.name, 'source:buurthuizen': c.key } }));
+centres.forEach((c, i) => addressHosts.set(String(-(100000 + i)), { pand: c.pand, at: c.at }));
+const allNodes = [...await nodes(), ...sourceAdds, ...centreAdds];
 let addressed = 0;
 const byAddress = (n: Node) => {
   const a = addressHosts.get(String(n.id)); if (!a) return null;
@@ -180,7 +189,19 @@ if (!process.argv.includes('--no-reads') && fs.existsSync(READS)) {
   }
   console.log(`sign reads (${READS}): ${JSON.stringify(readCount)}; ${neutral.length} neutral fronts, ${quiet.length} quiet pands`);
 }
-const out = { version: 1, source: '© OpenStreetMap contributors (ODbL), Overpass ' + new Date(fs.statSync(CACHE).mtime).toISOString().slice(0, 10), templates: [...RETAIL_TEMPLATES], buildings: Object.fromEntries([...placed].sort().map(([id, p]) => [id, [RETAIL_TEMPLATES.indexOf(p.t), p.at[0], p.at[1], ...(p.chain ? [`@${p.chain}`] : TEMPLATE_LOOKS[p.t].word === 'name' && signWord(p.name) ? [signWord(p.name)] : p.front === 'nearest' ? [''] : []), ...(p.front === 'nearest' ? [1] : [])]])) };
+const out = { version: 1, source: '© OpenStreetMap contributors (ODbL), Overpass ' + new Date(fs.statSync(CACHE).mtime).toISOString().slice(0, 10), templates: [...RETAIL_TEMPLATES], buildings: Object.fromEntries([...placed].sort().map(([id, p]) => [id, [RETAIL_TEMPLATES.indexOf(p.t), p.at[0], p.at[1], ...(p.chain ? [`@${p.chain}`] : p.t === 'communityCentre' ? [communitySignWord(p.name)] : TEMPLATE_LOOKS[p.t].word === 'name' && signWord(p.name) ? [signWord(p.name)] : p.front === 'nearest' ? [''] : []), ...(p.front === 'nearest' ? [1] : [])]])) };
+{
+  // Lane buurthuizen: each hosted centre's read sign as its row's sixth field ({cs}), and the count.
+  const rows = out.buildings as Record<string, unknown[]>, cc = RETAIL_TEMPLATES.indexOf('communityCentre');
+  let hosted = 0, read = 0;
+  for (const [id, r] of Object.entries(rows)) {
+    if (r[0] !== cc) continue;
+    hosted++;
+    const sign = centreReads[bagKey(id)]?.sign;
+    if (sign) { rows[id] = [r[0], r[1], r[2], r[3] ?? '', r[4] === 1 ? 1 : 0, { cs: sign }]; read++; }
+  }
+  console.log(`community centres (${CENTRES}): ${centres.length} listed, ${hosted} hosted, ${read} with a read sign`);
+}
 if (neutral.length) Object.assign(out, { neutral: neutral.sort() });
 if (quiet.length) Object.assign(out, { quiet: quiet.sort() });
 // Lane retail-real (coordinator 2026-11-16): lane R's De Wallen audit (data/retail-ground/dewallen-redlight-audit.json,

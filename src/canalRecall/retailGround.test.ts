@@ -2,7 +2,7 @@
 // byte-identity when off. `node --import tsx --test src/canalRecall/retailGround.test.ts`
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { REAL_ONLY_TEMPLATES, RETAIL_TEMPLATES, TEMPLATE_LOOKS, retailGroundEnabled, signText, signWord, templateForTags } from './retailTemplates.js';
+import { REAL_ONLY_TEMPLATES, RETAIL_TEMPLATES, SIGN_ONLY_TEMPLATES, TEMPLATE_LOOKS, retailGroundEnabled, signText, signWord, templateForTags } from './retailTemplates.js';
 import { FRONT, LETTER_STEM, MAX_LETTER_H, MIN_LETTER_H, fitWord, glassTone, retailDoor, retailFrontTris, strokePx } from './retailFront.js';
 import { LOGOS, LOGO_GRID, glyphCellBox, glyphLayout, logoFor, retailLogoLayer } from './retailLogos.js';
 import { PARTY, hostOnFront, ringEdges, segDist, steppedRun } from './retailHosting.js';
@@ -12,6 +12,8 @@ import { decorateShopfront, setShopfronts, setShopTemplates } from './shopfronts
 import { bayTextures, type BayVariant } from './bayTextures.js';
 import { insideCentre } from './retailArea.js';
 import { PRIOR, VEHICLE_GATE, paintOverGuess, clusters, drawnPaint, labHex, oklab, paintOf, streetPriors, vehicleBand, type Lab } from './retailPuiPaint.js';
+// Lane buurthuizen: a sign-only template (a community centre's plaque, groundParts/communitySign.test.ts) draws no pui.
+const SHOP_TEMPLATES = RETAIL_TEMPLATES.filter(t => !SIGN_ONLY_TEMPLATES.includes(t));
 
 const g = globalThis as { __canalRecallRetailGround?: boolean };
 
@@ -111,7 +113,7 @@ test('round 3c lettering: one textured bold-sans quad per letter, never wider th
 
 test('every template builds a front on its wall, within the plot line rules', () => {
   const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
-  for (const t of RETAIL_TEMPLATES) {
+  for (const t of SHOP_TEMPLATES) {
     const tris = retailFrontTris({ template: t, word: 'TEST', seed: 'x' }, e, 0.3, 6.3, 0, 3.6);
     const door = retailDoor({ template: t, seed: 'x' }, 0.3, 6.3);
     assert.ok(tris.length > 10, t);
@@ -303,7 +305,7 @@ test('retail look: every template front has a cornice cap, end posts, a recessed
   const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 }, out = (p: number[]) => -p[1];
   const top = 3.6 - FRONT.fasciaGapM;
   let total = 0;
-  for (const t of RETAIL_TEMPLATES) {
+  for (const t of SHOP_TEMPLATES) {
     const tris = retailFrontTris({ template: t, word: 'WINKEL', seed: 'x' }, e, 0, 9, 0, 3.6);
     total += tris.length;
     assert.ok(tris.some(tri => tri.p.every(p => p[2] >= top - 1e-6) && tri.p.some(p => out(p) >= FRONT.capOutM - 1e-6)), `${t}: cornice cap`);
@@ -333,7 +335,7 @@ test('round 3b hosting: HEMA Ferdinand Bolstraat 93A spans the steps of its stre
 
 test('round 3c cost: panes are one interior quad of the shop cell; every template front within 140 tris on 6 m but the props', () => {
   const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 }, rect = [0.08, 0.155, 0.92, 0.56] as const;
-  for (const t of RETAIL_TEMPLATES) {
+  for (const t of SHOP_TEMPLATES) {
     const tris = retailFrontTris({ template: t, seed: 'x', word: 'VERHAGEN', letters: 99, interior: { layer: 7, rect } }, e, 0.3, 6.3, 0, 3.6);
     const props = ['bike', 'greengrocer', 'florist', 'hairdresser', 'tobacco', 'febo', 'smartshop', 'brownBar', 'redLight'].includes(t);
     // Round t: a rack is a postcard stand (uprights, a bar, 18 cards), default since its blind: racks fronts within 220.

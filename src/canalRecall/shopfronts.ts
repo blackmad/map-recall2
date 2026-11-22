@@ -90,6 +90,7 @@ export function shopKindForTags(tags: Record<string, string>): ShopKind | null {
 }
 
 import { groundFloorFor } from './groundFloor/extract.js';
+import { communityCentresOn } from './communityCentres.js';
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
 let extract: ShopfrontExtract | null = null;
@@ -122,7 +123,9 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
     feature = { ...feature, properties: { ...feature.properties, ...(quietReads.has(id) ? { shopQuiet: true } : { shopKind: 'groundShop', ...(paint && /^#[0-9a-f]{6}$/i.test(paint) ? { puiPaint: paint } : {}) }) } };
   }
   const row = templates.buildings[id], paint = templates.paint?.[id] ?? templates.prior?.[id];
-  const name = row && feature.properties.shopTemplate === undefined ? templates.templates[row[0]] : undefined;
+  const name0 = row && feature.properties.shopTemplate === undefined ? templates.templates[row[0]] : undefined;
+  // Lane buurthuizen: `?buurthuis=0` leaves a community centre unsigned (communityCentres.ts).
+  const name = name0 === 'communityCentre' && !communityCentresOn() ? undefined : name0;
   const stamp = paint && /^#[0-9a-f]{6}$/i.test(paint) && feature.properties.puiPaint === undefined;
   const bike = name ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined, front = name ? templates.fronts?.[id] : undefined;
   // Lane ground-floor (`?groundFloor=1`): the pand's ground-floor record, from the extract only the flag's loader installs.

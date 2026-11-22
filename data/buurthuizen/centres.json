@@ -1,0 +1,2623 @@
+{
+ "note": "scripts/buurthuizen/build-list.ts; hosted by scripts/retail-ground/build-templates.ts as the communityCentre template",
+ "centres": [
+  {
+   "key": "buurtkamer-zeeburgereiland-246291",
+   "pand": "0363100012246291",
+   "name": "Buurtkamer Zeeburgereiland",
+   "kind": "buurtkamer",
+   "at": [
+    4.964744,
+    52.375897
+   ],
+   "rideRank": 4
+  },
+  {
+   "key": "olympisch-kwartier-138843",
+   "pand": "0363100012138843",
+   "name": "Olympisch kwartier",
+   "kind": "buurtkamer",
+   "at": [
+    4.857188,
+    52.346944
+   ],
+   "rideRank": 5
+  },
+  {
+   "key": "look-up-171653",
+   "pand": "0363100012171653",
+   "name": "Look Up",
+   "kind": "osm",
+   "at": [
+    4.899511,
+    52.376588
+   ],
+   "rideRank": 6
+  },
+  {
+   "key": "brahmshof-098993",
+   "pand": "0363100012098993",
+   "name": "Brahmshof",
+   "kind": "buurtkamer",
+   "at": [
+    4.877717,
+    52.3485
+   ],
+   "rideRank": 7
+  },
+  {
+   "key": "logegebouw-235904",
+   "pand": "0363100012235904",
+   "name": "Logegebouw",
+   "kind": "osm",
+   "at": [
+    4.876334,
+    52.361809
+   ],
+   "rideRank": 8
+  },
+  {
+   "key": "villa-bewust-60-143012",
+   "pand": "0363100012143012",
+   "name": "Villa Bewust 60+",
+   "kind": "osm",
+   "at": [
+    4.928723,
+    52.361191
+   ],
+   "rideRank": 10
+  },
+  {
+   "key": "de-buurman-100150",
+   "pand": "0363100012100150",
+   "name": "de Buurman",
+   "kind": "buurtkamer",
+   "at": [
+    4.904984,
+    52.355752
+   ],
+   "rideRank": 11
+  },
+  {
+   "key": "d-oude-raai-150195",
+   "pand": "0363100012150195",
+   "name": "d'Oude Raai",
+   "kind": "buurtkamer",
+   "at": [
+    4.891694,
+    52.349323
+   ],
+   "rideRank": 12
+  },
+  {
+   "key": "de-coenen-085712",
+   "pand": "0363100012085712",
+   "name": "De Coenen",
+   "kind": "buurtkamer",
+   "at": [
+    4.88153,
+    52.352632
+   ],
+   "rideRank": 13
+  },
+  {
+   "key": "welkom-086373",
+   "pand": "0363100012086373",
+   "name": "Welkom",
+   "kind": "buurtkamer",
+   "at": [
+    4.858173,
+    52.34312
+   ],
+   "rideRank": 15
+  },
+  {
+   "key": "bellamy-buurtmuseum-075898",
+   "pand": "0363100012075898",
+   "name": "Bellamy buurtmuseum",
+   "kind": "buurtkamer",
+   "at": [
+    4.862464,
+    52.366265
+   ],
+   "rideRank": 16
+  },
+  {
+   "key": "jungle-amsterdam-112062",
+   "pand": "0363100012112062",
+   "name": "Jungle Amsterdam",
+   "kind": "osm",
+   "at": [
+    4.926516,
+    52.361791
+   ],
+   "rideRank": 17
+  },
+  {
+   "key": "stichting-prachtvrouw-117197",
+   "pand": "0363100012117197",
+   "name": "Stichting Prachtvrouw",
+   "kind": "osm",
+   "at": [
+    4.927645,
+    52.361834
+   ],
+   "rideRank": 18
+  },
+  {
+   "key": "rita-community-center-175172",
+   "pand": "0363100012175172",
+   "name": "Rita Community Center",
+   "kind": "osm",
+   "at": [
+    4.892,
+    52.366152
+   ],
+   "rideRank": 19
+  },
+  {
+   "key": "gebouw-hagendoornweg-571609",
+   "pand": "0363100012571609",
+   "name": "Gebouw Hagendoornweg",
+   "kind": "buurtkamer",
+   "at": [
+    4.912896,
+    52.387619
+   ],
+   "rideRank": 20
+  },
+  {
+   "key": "inloophuis-czaar-51-170701",
+   "pand": "0363100012170701",
+   "name": "Inloophuis Czaar 51",
+   "kind": "buurtkamer",
+   "at": [
+    4.928017,
+    52.369368
+   ],
+   "rideRank": 21
+  },
+  {
+   "key": "de-boeg-095586",
+   "pand": "0363100012095586",
+   "name": "De Boeg",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.846776,
+    52.375917
+   ],
+   "rideRank": 22
+  },
+  {
+   "key": "cybersoek-699016",
+   "pand": "r3699016",
+   "name": "Cybersoek",
+   "kind": "buurtkamer",
+   "at": [
+    4.935696,
+    52.365111
+   ],
+   "rideRank": 23
+  },
+  {
+   "key": "de-eester-092285",
+   "pand": "0363100012092285",
+   "name": "De Eester",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.93812,
+    52.370719
+   ],
+   "rideRank": 24
+  },
+  {
+   "key": "sooj-ouderenontmoetingscentrum-168899",
+   "pand": "0363100012168899",
+   "name": "SOOJ ouderenontmoetingscentrum",
+   "kind": "buurtkamer",
+   "at": [
+    4.88109,
+    52.378308
+   ],
+   "rideRank": 25
+  },
+  {
+   "key": "de-gooyer-089681",
+   "pand": "0363100012089681",
+   "name": "De Gooyer",
+   "kind": "buurtkamer",
+   "at": [
+    4.926924,
+    52.364322
+   ],
+   "rideRank": 26
+  },
+  {
+   "key": "vrankrijk-175760",
+   "pand": "0363100012175760",
+   "name": "Vrankrijk",
+   "kind": "osm",
+   "at": [
+    4.889222,
+    52.371691
+   ],
+   "rideRank": 27
+  },
+  {
+   "key": "inloop-buurtkamer-sociaal-maatsch-werk-090982",
+   "pand": "0363100012090982",
+   "name": "Buurtkamer Sociaal Maatsch. Werk",
+   "kind": "buurtkamer",
+   "at": [
+    4.915266,
+    52.386502
+   ],
+   "rideRank": 28
+  },
+  {
+   "key": "hvdw-de-pijp-124464",
+   "pand": "0363100012124464",
+   "name": "Huis van de Wijk De Pijp",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.89439,
+    52.350269
+   ],
+   "rideRank": 29
+  },
+  {
+   "key": "het-claverhuis-170202",
+   "pand": "0363100012170202",
+   "name": "Het Claverhuis",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.880908,
+    52.369859
+   ],
+   "rideRank": 30
+  },
+  {
+   "key": "dynamo-153841",
+   "pand": "0363100012153841",
+   "name": "Dynamo",
+   "kind": "osm",
+   "at": [
+    4.915533,
+    52.359542
+   ],
+   "rideRank": 31
+  },
+  {
+   "key": "buurtkamer-robert-kochplantsoen-150677",
+   "pand": "0363100012150677",
+   "name": "Buurtkamer Robert Kochplantsoen",
+   "kind": "buurtkamer",
+   "at": [
+    4.937163,
+    52.347851
+   ],
+   "rideRank": 32
+  },
+  {
+   "key": "de-klinker-674868",
+   "pand": "r3674868",
+   "name": "de Klinker",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.86776,
+    52.365317
+   ],
+   "rideRank": 33
+  },
+  {
+   "key": "hvdw-olympus-117106",
+   "pand": "0363100012117106",
+   "name": "Huis van de Wijk Olympus",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.86337,
+    52.349147
+   ],
+   "rideRank": 34
+  },
+  {
+   "key": "zelfbeheer-buurtkamer-het-baken-133517",
+   "pand": "0363100012133517",
+   "name": "Buurtkamer Het Baken",
+   "kind": "buurtkamer",
+   "at": [
+    4.945325,
+    52.390447
+   ],
+   "rideRank": 35
+  },
+  {
+   "key": "bos-en-lommer-gibraltarstraat-buurtkamer-134867",
+   "pand": "0363100012134867",
+   "name": "Buurtkamer Bos en Lommer Gibraltarstraat",
+   "kind": "buurtkamer",
+   "at": [
+    4.848453,
+    52.384716
+   ],
+   "rideRank": 36
+  },
+  {
+   "key": "buurtkamer-mercatorpark-195030",
+   "pand": "0363100012195030",
+   "name": "Buurtkamer Mercatorpark",
+   "kind": "buurtkamer",
+   "at": [
+    4.844,
+    52.37
+   ],
+   "rideRank": 37
+  },
+  {
+   "key": "jeruzalem-242869",
+   "pand": "0363100012242869",
+   "name": "Jeruzalem",
+   "kind": "buurtkamer",
+   "at": [
+    4.935415,
+    52.34755
+   ],
+   "rideRank": 38
+  },
+  {
+   "key": "buuf-en-buur-129922",
+   "pand": "0363100012129922",
+   "name": "Buuf en Buur",
+   "kind": "buurtkamer",
+   "at": [
+    4.944954,
+    52.391159
+   ],
+   "rideRank": 39
+  },
+  {
+   "key": "jongerenpunt-096412",
+   "pand": "0363100012096412",
+   "name": "Jongerenpunt",
+   "kind": "osm",
+   "at": [
+    4.939211,
+    52.365903
+   ],
+   "rideRank": 40
+  },
+  {
+   "key": "hvdw-buitenveldert-115235",
+   "pand": "0363100012115235",
+   "name": "Huis van de Wijk Buitenveldert",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.878225,
+    52.332315
+   ],
+   "rideRank": 41
+  },
+  {
+   "key": "wijkcentrum-de-pijp-236324",
+   "pand": "0363100012236324",
+   "name": "Wijkcentrum De Pijp",
+   "kind": "osm",
+   "at": [
+    4.894892,
+    52.356435
+   ],
+   "rideRank": 42
+  },
+  {
+   "key": "het-parkhuis-137147",
+   "pand": "0363100012137147",
+   "name": "Het Parkhuis",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.94792,
+    52.343514
+   ],
+   "rideRank": 43
+  },
+  {
+   "key": "zorg-opvang-143388",
+   "pand": "0363100012143388",
+   "name": "Zorg & Opvang",
+   "kind": "osm",
+   "at": [
+    4.941033,
+    52.35884
+   ],
+   "rideRank": 44
+  },
+  {
+   "key": "sloterdijk-stationskwartier-huis-van-de--254156",
+   "pand": "0363100012254156",
+   "name": "Huis van de Wijk Sloterdijk Stationskwartier",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.836,
+    52.387
+   ],
+   "rideRank": 45
+  },
+  {
+   "key": "waterlandpleinbuurt-huis-van-de-wijk-wat-779881",
+   "pand": "w280779881",
+   "name": "Huis van de Wijk Waterlandplein",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.954835,
+    52.393111
+   ],
+   "rideRank": 46
+  },
+  {
+   "key": "buurtkamer-de-moddermolen-178154",
+   "pand": "0363100012178154",
+   "name": "Buurtkamer De Moddermolen",
+   "kind": "buurtkamer",
+   "at": [
+    4.899908,
+    52.36984
+   ],
+   "rideRank": 47
+  },
+  {
+   "key": "de-witte-boei-180557",
+   "pand": "0363100012180557",
+   "name": "De Witte Boei",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.921817,
+    52.371422
+   ],
+   "rideRank": 48
+  },
+  {
+   "key": "archipel-161696",
+   "pand": "0363100012161696",
+   "name": "Archipel",
+   "kind": "buurtkamer",
+   "at": [
+    4.941558,
+    52.364683
+   ],
+   "rideRank": 49
+  },
+  {
+   "key": "huis-van-de-wijk-oosterpark-233506",
+   "pand": "0363100012233506",
+   "name": "Huis van de Wijk Oosterpark",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.920228,
+    52.357528
+   ],
+   "rideRank": 50
+  },
+  {
+   "key": "kas-keerweer-113163",
+   "pand": "0363100012113163",
+   "name": "Kas Keerweer",
+   "kind": "osm",
+   "at": [
+    4.863905,
+    52.370227
+   ],
+   "rideRank": 51
+  },
+  {
+   "key": "buurtkamer-dapperbuurt-236937",
+   "pand": "0363100012236937",
+   "name": "Buurtkamer Dapperbuurt",
+   "kind": "buurtkamer",
+   "at": [
+    4.929666,
+    52.363281
+   ],
+   "rideRank": 52
+  },
+  {
+   "key": "soop-ouderenontmoetingscentrum-170363",
+   "pand": "0363100012170363",
+   "name": "SOOP ouderenontmoetingscentrum",
+   "kind": "buurtkamer",
+   "at": [
+    4.907793,
+    52.36448
+   ],
+   "rideRank": 53
+  },
+  {
+   "key": "buurthuis-074281",
+   "pand": "0363100012074281",
+   "name": "Buurthuis",
+   "kind": "osm",
+   "at": [
+    4.965187,
+    52.383764
+   ],
+   "rideRank": 55
+  },
+  {
+   "key": "buurtsalon-jeltje-072625",
+   "pand": "0363100012072625",
+   "name": "Buurtsalon Jeltje",
+   "kind": "buurtkamer",
+   "at": [
+    4.868958,
+    52.362105
+   ],
+   "rideRank": 56
+  },
+  {
+   "key": "activiteitenruimte-wethouder-verheijhal-115361",
+   "pand": "0363100012115361",
+   "name": "Activiteitenruimte Wethouder Verheijhal",
+   "kind": "buurtkamer",
+   "at": [
+    4.931351,
+    52.357886
+   ],
+   "rideRank": 57
+  },
+  {
+   "key": "gast-huis-236805",
+   "pand": "0363100012236805",
+   "name": "Gast-huis",
+   "kind": "osm",
+   "at": [
+    4.8679,
+    52.363867
+   ],
+   "rideRank": 58
+  },
+  {
+   "key": "hvdw-rivierenbuurt-075694",
+   "pand": "0363100012075694",
+   "name": "Huis van de Wijk Rivierenbuurt",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.906274,
+    52.344187
+   ],
+   "rideRank": 59
+  },
+  {
+   "key": "de-kandelaar-149095",
+   "pand": "0363100012149095",
+   "name": "De Kandelaar",
+   "kind": "osm",
+   "at": [
+    4.832908,
+    52.38326
+   ],
+   "rideRank": 60
+  },
+  {
+   "key": "buurtkamer-kostelijk-068872",
+   "pand": "0363100012068872",
+   "name": "Buurtkamer Kostelijk",
+   "kind": "osm",
+   "at": [
+    4.865826,
+    52.370387
+   ],
+   "rideRank": 61
+  },
+  {
+   "key": "casco-134051",
+   "pand": "0363100012134051",
+   "name": "Casco",
+   "kind": "osm",
+   "at": [
+    4.904308,
+    52.391173
+   ],
+   "rideRank": 62
+  },
+  {
+   "key": "nieuw-vredenburgh-133515",
+   "pand": "0363100012133515",
+   "name": "Nieuw Vredenburgh",
+   "kind": "buurtkamer",
+   "at": [
+    4.851246,
+    52.363833
+   ],
+   "rideRank": 63
+  },
+  {
+   "key": "buurtgebouw-henrick-de-keijser-068612",
+   "pand": "0363100012068612",
+   "name": "Buurtgebouw Henrick de Keijser",
+   "kind": "buurtkamer",
+   "at": [
+    4.898059,
+    52.351111
+   ],
+   "rideRank": 64
+  },
+  {
+   "key": "rijn58-096079",
+   "pand": "0363100012096079",
+   "name": "Rijn58",
+   "kind": "buurtkamer",
+   "at": [
+    4.904844,
+    52.346599
+   ],
+   "rideRank": 66
+  },
+  {
+   "key": "dufay-155710",
+   "pand": "0363100012155710",
+   "name": "Dufay",
+   "kind": "buurtkamer",
+   "at": [
+    4.868579,
+    52.353049
+   ],
+   "rideRank": 67
+  },
+  {
+   "key": "buurtkamer-jongeren-borgerbuurt-062449",
+   "pand": "0363100012062449",
+   "name": "Buurtkamer jongeren (Borgerbuurt)",
+   "kind": "buurtkamer",
+   "at": [
+    4.869405,
+    52.365307
+   ],
+   "rideRank": 68
+  },
+  {
+   "key": "nieuwland-236646",
+   "pand": "0363100012236646",
+   "name": "Nieuwland",
+   "kind": "osm",
+   "at": [
+    4.930015,
+    52.362322
+   ],
+   "rideRank": 69
+  },
+  {
+   "key": "tugelahuis-240693",
+   "pand": "0363100012240693",
+   "name": "Tugelahuis",
+   "kind": "osm",
+   "at": [
+    4.920675,
+    52.355793
+   ],
+   "rideRank": 70
+  },
+  {
+   "key": "buurtkamer-costa-co-078225",
+   "pand": "0363100012078225",
+   "name": "Buurtkamer Costa & Co",
+   "kind": "buurtkamer",
+   "at": [
+    4.872838,
+    52.370543
+   ],
+   "rideRank": 71
+  },
+  {
+   "key": "wijkcentrum-d-oude-stadt-177432",
+   "pand": "0363100012177432",
+   "name": "Wijkcentrum d' Oude Stadt",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.887816,
+    52.364046
+   ],
+   "rideRank": 72
+  },
+  {
+   "key": "biko-150483",
+   "pand": "0363100012150483",
+   "name": "BIKO",
+   "kind": "buurtkamer",
+   "at": [
+    4.92314,
+    52.355589
+   ],
+   "rideRank": 73
+  },
+  {
+   "key": "de-steek-167010",
+   "pand": "0363100012167010",
+   "name": "De Steek",
+   "kind": "osm",
+   "at": [
+    4.872726,
+    52.38449
+   ],
+   "rideRank": 74
+  },
+  {
+   "key": "buurthuiskamer-bij-bosshardt-oz-voorburg-178027",
+   "pand": "0363100012178027",
+   "name": "Buurtkamer Bij Bosshardt OZ Voorburgwal",
+   "kind": "buurtkamer",
+   "at": [
+    4.899802,
+    52.375538
+   ],
+   "rideRank": 75
+  },
+  {
+   "key": "filah-152634",
+   "pand": "0363100012152634",
+   "name": "Filah",
+   "kind": "osm",
+   "at": [
+    4.874024,
+    52.384351
+   ],
+   "rideRank": 76
+  },
+  {
+   "key": "buurtcentrum-olympus-109215",
+   "pand": "0363100012109215",
+   "name": "Buurtcentrum Olympus",
+   "kind": "osm",
+   "at": [
+    4.862511,
+    52.346879
+   ],
+   "rideRank": 77
+  },
+  {
+   "key": "the-green-lotus-061705",
+   "pand": "0363100012061705",
+   "name": "The Green Lotus",
+   "kind": "osm",
+   "at": [
+    4.942768,
+    52.340092
+   ],
+   "rideRank": 78
+  },
+  {
+   "key": "treasure-house-171797",
+   "pand": "0363100012171797",
+   "name": "Treasure House",
+   "kind": "osm",
+   "at": [
+    4.896174,
+    52.372943
+   ],
+   "rideRank": 79
+  },
+  {
+   "key": "huisje-235160",
+   "pand": "0363100012235160",
+   "name": "Huisje",
+   "kind": "osm",
+   "at": [
+    4.924045,
+    52.355232
+   ],
+   "rideRank": 80
+  },
+  {
+   "key": "de-boomsspijker-171472",
+   "pand": "0363100012171472",
+   "name": "De Boomsspijker",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.903483,
+    52.371958
+   ],
+   "rideRank": 81
+  },
+  {
+   "key": "de-tweede-uitleg-bestaand-168098",
+   "pand": "0363100012168098",
+   "name": "De Tweede uitleg",
+   "kind": "buurtkamer",
+   "at": [
+    4.892917,
+    52.360787
+   ],
+   "rideRank": 82
+  },
+  {
+   "key": "volewijck-buurtkamer-tolhuis-7a-renovati-066897",
+   "pand": "0363100012066897",
+   "name": "Buurtkamer Tolhuis 7a",
+   "kind": "buurtkamer",
+   "at": [
+    4.904636,
+    52.383272
+   ],
+   "rideRank": 83
+  },
+  {
+   "key": "buurtkamer-de-nieuwe-reiger-153418",
+   "pand": "0363100012153418",
+   "name": "Buurtkamer de nieuwe Reiger",
+   "kind": "buurtkamer",
+   "at": [
+    4.870281,
+    52.373282
+   ],
+   "rideRank": 84
+  },
+  {
+   "key": "buurtkamer-parlarie-236823",
+   "pand": "0363100012236823",
+   "name": "Buurtkamer Parlarie",
+   "kind": "buurtkamer",
+   "at": [
+    4.888972,
+    52.389199
+   ],
+   "rideRank": 86
+  },
+  {
+   "key": "quellijn-159084",
+   "pand": "0363100012159084",
+   "name": "Quellijn",
+   "kind": "buurtkamer",
+   "at": [
+    4.889277,
+    52.356755
+   ],
+   "rideRank": 87
+  },
+  {
+   "key": "de-havelaar-152126",
+   "pand": "0363100012152126",
+   "name": "De Havelaar",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.86541,
+    52.369172
+   ],
+   "rideRank": 88
+  },
+  {
+   "key": "het-leefkringhuis-armen-ineen-085358",
+   "pand": "0363100012085358",
+   "name": "Het leefkringhuis Armen Ineen",
+   "kind": "buurtkamer",
+   "at": [
+    4.913879,
+    52.38576
+   ],
+   "rideRank": 89
+  },
+  {
+   "key": "buurtkamer-havikslaan-090145",
+   "pand": "0363100012090145",
+   "name": "Buurtkamer Havikslaan",
+   "kind": "buurtkamer",
+   "at": [
+    4.915627,
+    52.385009
+   ],
+   "rideRank": 90
+  },
+  {
+   "key": "zelfbeheer-buurtkamer-van-der-pek-068258",
+   "pand": "0363100012068258",
+   "name": "Buurtkamer Van der Pek",
+   "kind": "buurtkamer",
+   "at": [
+    4.908289,
+    52.389207
+   ],
+   "rideRank": 91
+  },
+  {
+   "key": "huis-van-de-wijk-de-meeuw-133001",
+   "pand": "0363100012133001",
+   "name": "Huis van de Wijk De Meeuw",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.91777,
+    52.384436
+   ],
+   "rideRank": 92
+  },
+  {
+   "key": "leefkringhuis-130819",
+   "pand": "0363100012130819",
+   "name": "Leefkringhuis",
+   "kind": "buurtkamer",
+   "at": [
+    4.919816,
+    52.386898
+   ],
+   "rideRank": 93
+  },
+  {
+   "key": "buurtcentrum-horizon-107305",
+   "pand": "0363100012107305",
+   "name": "Buurtcentrum Horizon",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.874768,
+    52.391664
+   ],
+   "rideRank": 94
+  },
+  {
+   "key": "buurtkamer-ons-koekoeksnest-118887",
+   "pand": "0363100012118887",
+   "name": "Buurtkamer ons Koekoeksnest",
+   "kind": "buurtkamer",
+   "at": [
+    4.921816,
+    52.386636
+   ],
+   "rideRank": 95
+  },
+  {
+   "key": "mansveltschool-077528",
+   "pand": "0363100012077528",
+   "name": "Mansveltschool",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.858255,
+    52.379377
+   ],
+   "rideRank": 96
+  },
+  {
+   "key": "stichting-de-oase-buurthuiskamer-oosterp-156518",
+   "pand": "0363100012156518",
+   "name": "Buurtkamer Oosterparkbuurt",
+   "kind": "buurtkamer",
+   "at": [
+    4.916868,
+    52.35596
+   ],
+   "rideRank": 97
+  },
+  {
+   "key": "de-kat-135213",
+   "pand": "0363100012135213",
+   "name": "De Kat",
+   "kind": "buurtkamer",
+   "at": [
+    4.925912,
+    52.362871
+   ],
+   "rideRank": 98
+  },
+  {
+   "key": "buurtkamer-oostenburg-noord-253667",
+   "pand": "0363100012253667",
+   "name": "Buurtkamer Oostenburg Noord",
+   "kind": "buurtkamer",
+   "at": [
+    4.930117,
+    52.372226
+   ],
+   "rideRank": 99
+  },
+  {
+   "key": "tagerijn-091704",
+   "pand": "0363100012091704",
+   "name": "Tagerijn",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.855364,
+    52.369343
+   ],
+   "rideRank": 100
+  },
+  {
+   "key": "buurthuis-plan-c-147655",
+   "pand": "0363100012147655",
+   "name": "Buurthuis Plan C",
+   "kind": "buurtkamer",
+   "at": [
+    4.905919,
+    52.35046
+   ],
+   "rideRank": 101
+  },
+  {
+   "key": "buurthuis-165907",
+   "pand": "0363100012165907",
+   "name": "Buurthuis",
+   "kind": "osm",
+   "at": [
+    4.924664,
+    52.358765
+   ],
+   "rideRank": 102
+  },
+  {
+   "key": "oud-oost-post-oost-buurtkamer-236115",
+   "pand": "0363100012236115",
+   "name": "Buurtkamer Oud-Oost post Oost",
+   "kind": "buurtkamer",
+   "at": [
+    4.926923,
+    52.360241
+   ],
+   "rideRank": 103
+  },
+  {
+   "key": "jacob-maris-070629",
+   "pand": "0363100012070629",
+   "name": "Jacob Maris",
+   "kind": "osm",
+   "at": [
+    4.855341,
+    52.365699
+   ],
+   "rideRank": 104
+  },
+  {
+   "key": "wachterliedpaviljoen-207512",
+   "pand": "0363100012207512",
+   "name": "Wachterliedpaviljoen",
+   "kind": "buurtkamer",
+   "at": [
+    4.853847,
+    52.377639
+   ],
+   "rideRank": 105
+  },
+  {
+   "key": "boost-070259",
+   "pand": "0363100012070259",
+   "name": "BOOST",
+   "kind": "osm",
+   "at": [
+    4.915862,
+    52.352643
+   ],
+   "rideRank": 106
+  },
+  {
+   "key": "buurthuis-cremerplein-215668",
+   "pand": "0363100012215668",
+   "name": "Buurthuis Cremerplein",
+   "kind": "osm",
+   "at": [
+    4.858256,
+    52.359713
+   ],
+   "rideRank": 107
+  },
+  {
+   "key": "de-verbroederij-252686",
+   "pand": "0363100012252686",
+   "name": "De VerbroederIJ",
+   "kind": "osm",
+   "at": [
+    4.929813,
+    52.384771
+   ],
+   "rideRank": 108
+  },
+  {
+   "key": "joe-s-garage-112805",
+   "pand": "0363100012112805",
+   "name": "Joe's Garage",
+   "kind": "osm",
+   "at": [
+    4.924998,
+    52.355566
+   ],
+   "rideRank": 109
+  },
+  {
+   "key": "kraaipan-155546",
+   "pand": "0363100012155546",
+   "name": "Kraaipan",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.917475,
+    52.351315
+   ],
+   "rideRank": 110
+  },
+  {
+   "key": "buurtboederij-ons-genoegen-166252",
+   "pand": "0363100012166252",
+   "name": "Buurtboederij Ons Genoegen",
+   "kind": "buurtkamer",
+   "at": [
+    4.860541,
+    52.390909
+   ],
+   "rideRank": 111
+  },
+  {
+   "key": "buurthuis-de-meevaart-157913",
+   "pand": "0363100012157913",
+   "name": "Buurthuis De Meevaart",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.933794,
+    52.363009
+   ],
+   "rideRank": 112
+  },
+  {
+   "key": "de-meevaart-236589",
+   "pand": "0363100012236589",
+   "name": "De Meevaart",
+   "kind": "osm",
+   "at": [
+    4.934126,
+    52.363006
+   ],
+   "rideRank": 113
+  },
+  {
+   "key": "buurtkamer-bloemenbuurt-heliotroop-076958",
+   "pand": "0363100012076958",
+   "name": "Buurtkamer Bloemenbuurt Heliotroop",
+   "kind": "buurtkamer",
+   "at": [
+    4.91654,
+    52.396592
+   ],
+   "rideRank": 114
+  },
+  {
+   "key": "weggeefwinkel-bloemenbuurt-146094",
+   "pand": "0363100012146094",
+   "name": "Weggeefwinkel Bloemenbuurt",
+   "kind": "buurtkamer",
+   "at": [
+    4.916494,
+    52.396753
+   ],
+   "rideRank": 115
+  },
+  {
+   "key": "zelfbeheer-buurtkamer-antoniushuis-077947",
+   "pand": "0363100012077947",
+   "name": "Buurtkamer Antoniushuis",
+   "kind": "buurtkamer",
+   "at": [
+    4.910562,
+    52.399111
+   ],
+   "rideRank": 116
+  },
+  {
+   "key": "buurtkamer-corantijn-133918",
+   "pand": "0363100012133918",
+   "name": "Buurtkamer Corantijn",
+   "kind": "buurtkamer",
+   "at": [
+    4.851228,
+    52.361666
+   ],
+   "rideRank": 117
+  },
+  {
+   "key": "de-blauwe-huiskamer-099864",
+   "pand": "0363100012099864",
+   "name": "De Blauwe Huiskamer",
+   "kind": "buurtkamer",
+   "at": [
+    4.927061,
+    52.392166
+   ],
+   "rideRank": 118
+  },
+  {
+   "key": "zelfbeheer-buurtkamer-het-anker-073695",
+   "pand": "0363100012073695",
+   "name": "Buurtkamer Het Anker",
+   "kind": "buurtkamer",
+   "at": [
+    4.918713,
+    52.396717
+   ],
+   "rideRank": 120
+  },
+  {
+   "key": "sloterdijk-contactbuurt-buurtkamer-2-130891",
+   "pand": "0363100012130891",
+   "name": "Buurtkamer 2",
+   "kind": "buurtkamer",
+   "at": [
+    4.854,
+    52.39
+   ],
+   "rideRank": 121
+  },
+  {
+   "key": "dus-116185",
+   "pand": "0363100012116185",
+   "name": "DUS",
+   "kind": "osm",
+   "at": [
+    4.93655,
+    52.360366
+   ],
+   "rideRank": 122
+  },
+  {
+   "key": "florahofje-083163",
+   "pand": "0363100012083163",
+   "name": "Florahofje",
+   "kind": "buurtkamer",
+   "at": [
+    4.915792,
+    52.399258
+   ],
+   "rideRank": 124
+  },
+  {
+   "key": "atelier77-103784",
+   "pand": "0363100012103784",
+   "name": "Atelier77",
+   "kind": "buurtkamer",
+   "at": [
+    4.907067,
+    52.344677
+   ],
+   "rideRank": 125
+  },
+  {
+   "key": "zelfbeheer-buurtkamer-de-driehoek-en-weg-066144",
+   "pand": "0363100012066144",
+   "name": "Buurtkamer De Driehoek en weggeefwinkel",
+   "kind": "buurtkamer",
+   "at": [
+    4.928586,
+    52.393889
+   ],
+   "rideRank": 126
+  },
+  {
+   "key": "dynamo-246231",
+   "pand": "0363100012246231",
+   "name": "Dynamo",
+   "kind": "osm",
+   "at": [
+    4.938022,
+    52.359988
+   ],
+   "rideRank": 127
+  },
+  {
+   "key": "activiteitencentrum-vonk-136492",
+   "pand": "0363100012136492",
+   "name": "Activiteitencentrum VONK",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.938085,
+    52.359745
+   ],
+   "rideRank": 128
+  },
+  {
+   "key": "batjanzaal-166105",
+   "pand": "0363100012166105",
+   "name": "Batjanzaal",
+   "kind": "osm",
+   "at": [
+    4.93888,
+    52.359309
+   ],
+   "rideRank": 129
+  },
+  {
+   "key": "batavia-146235",
+   "pand": "0363100012146235",
+   "name": "Batavia",
+   "kind": "buurtkamer",
+   "at": [
+    4.940734,
+    52.360546
+   ],
+   "rideRank": 130
+  },
+  {
+   "key": "bk-buurtkracht-072394",
+   "pand": "0363100012072394",
+   "name": "Buurtkamer Buurtkracht",
+   "kind": "buurtkamer",
+   "at": [
+    4.840228,
+    52.369157
+   ],
+   "rideRank": 131
+  },
+  {
+   "key": "eduard-douwes-dekkerhuis-064800",
+   "pand": "0363100012064800",
+   "name": "Eduard Douwes Dekkerhuis",
+   "kind": "buurtkamer",
+   "at": [
+    4.907696,
+    52.404645
+   ],
+   "rideRank": 132
+  },
+  {
+   "key": "de-baarshaven-057065",
+   "pand": "w1486057065",
+   "name": "De Baarshaven",
+   "kind": "buurtkamer",
+   "at": [
+    4.854704,
+    52.349728
+   ],
+   "rideRank": 133
+  },
+  {
+   "key": "buurtkamer-rivierenhuis-313894",
+   "pand": "w277313894",
+   "name": "Buurtkamer Rivierenhuis",
+   "kind": "buurtkamer",
+   "at": [
+    4.90022,
+    52.340101
+   ],
+   "rideRank": 134
+  },
+  {
+   "key": "wijkkamer-de-klipper-081631",
+   "pand": "0363100012081631",
+   "name": "Wijkkamer De Klipper",
+   "kind": "buurtkamer",
+   "at": [
+    4.911441,
+    52.404885
+   ],
+   "rideRank": 135
+  },
+  {
+   "key": "zelfbeheer-bk-plan-van-gool-het-breedhui-118278",
+   "pand": "0363100012118278",
+   "name": "Buurtkamer Plan van Gool Het Breedhuis",
+   "kind": "buurtkamer",
+   "at": [
+    4.931725,
+    52.397235
+   ],
+   "rideRank": 136
+  },
+  {
+   "key": "bockesprong-238487",
+   "pand": "0363100012238487",
+   "name": "Bockesprong",
+   "kind": "osm",
+   "at": [
+    4.845885,
+    52.355062
+   ],
+   "rideRank": 137
+  },
+  {
+   "key": "hoofdkwartier-099786",
+   "pand": "0363100012099786",
+   "name": "Hoofdkwartier",
+   "kind": "buurtkamer",
+   "at": [
+    4.850757,
+    52.350888
+   ],
+   "rideRank": 138
+  },
+  {
+   "key": "bij-bosshardt-inloop-activiteiten-loener-095317",
+   "pand": "0363100012095317",
+   "name": "Bij Bosshardt inloop activiteiten Loenermark",
+   "kind": "buurtkamer",
+   "at": [
+    4.930358,
+    52.398686
+   ],
+   "rideRank": 139
+  },
+  {
+   "key": "bij-bosshardt-782974",
+   "pand": "w280782974",
+   "name": "Bij Bosshardt",
+   "kind": "osm",
+   "at": [
+    4.93051,
+    52.398666
+   ],
+   "rideRank": 140
+  },
+  {
+   "key": "t-hoeckhuys-118047",
+   "pand": "0363100012118047",
+   "name": "t Hoeckhuys",
+   "kind": "buurtkamer",
+   "at": [
+    4.926765,
+    52.345077
+   ],
+   "rideRank": 141
+  },
+  {
+   "key": "buurtkamer-de-die-727970",
+   "pand": "w1370727970",
+   "name": "Buurtkamer De Die",
+   "kind": "buurtkamer",
+   "at": [
+    4.932031,
+    52.398917
+   ],
+   "rideRank": 142
+  },
+  {
+   "key": "hvdw-de-buurtzaak-105206",
+   "pand": "0363100012105206",
+   "name": "Huis van de Wijk De Buurtzaak",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.838459,
+    52.362588
+   ],
+   "rideRank": 143
+  },
+  {
+   "key": "tante-toorop-246606",
+   "pand": "0363100012246606",
+   "name": "Tante Toorop",
+   "kind": "osm",
+   "at": [
+    4.836806,
+    52.361349
+   ],
+   "rideRank": 144
+  },
+  {
+   "key": "bk-lycka-253541",
+   "pand": "0363100012253541",
+   "name": "Buurtkamer LYCKA",
+   "kind": "buurtkamer",
+   "at": [
+    4.837586,
+    52.386348
+   ],
+   "rideRank": 145
+  },
+  {
+   "key": "modestraat-ontmoeting-112927",
+   "pand": "0363100012112927",
+   "name": "Modestraat ontmoeting",
+   "kind": "buurtkamer",
+   "at": [
+    4.935608,
+    52.39974
+   ],
+   "rideRank": 146
+  },
+  {
+   "key": "jongeren-informatie-punt-amsterdam-noord-239949",
+   "pand": "0363100012239949",
+   "name": "Jongeren Informatie Punt Amsterdam-Noord",
+   "kind": "osm",
+   "at": [
+    4.931766,
+    52.40199
+   ],
+   "rideRank": 147
+  },
+  {
+   "key": "de-banne-657737",
+   "pand": "w280657737",
+   "name": "De Banne",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.916939,
+    52.4077
+   ],
+   "rideRank": 148
+  },
+  {
+   "key": "bk-de-cactus-098462",
+   "pand": "0363100012098462",
+   "name": "Buurtkamer De Cactus",
+   "kind": "buurtkamer",
+   "at": [
+    4.831876,
+    52.374816
+   ],
+   "rideRank": 149
+  },
+  {
+   "key": "huis-van-de-wijk-de-banne-239466",
+   "pand": "0363100012239466",
+   "name": "Huis van de Wijk De Banne",
+   "kind": "osm",
+   "at": [
+    4.917242,
+    52.407939
+   ],
+   "rideRank": 150
+  },
+  {
+   "key": "centrum-robert-koch-165362",
+   "pand": "0363100012165362",
+   "name": "Centrum Robert Koch",
+   "kind": "osm",
+   "at": [
+    4.938593,
+    52.347092
+   ],
+   "rideRank": 151
+  },
+  {
+   "key": "bk-de-dobbekamer-109636",
+   "pand": "0363100012109636",
+   "name": "Buurtkamer De Dobbekamer",
+   "kind": "buurtkamer",
+   "at": [
+    4.830377,
+    52.37955
+   ],
+   "rideRank": 152
+  },
+  {
+   "key": "huis-van-de-buurt-het-schouw-783546",
+   "pand": "w280783546",
+   "name": "Huis van de buurt Het Schouw",
+   "kind": "buurtkamer",
+   "at": [
+    4.942722,
+    52.398059
+   ],
+   "rideRank": 154
+  },
+  {
+   "key": "bk-jacomenius-067338",
+   "pand": "0363100012067338",
+   "name": "Buurtkamer Jacomenius",
+   "kind": "buurtkamer",
+   "at": [
+    4.831001,
+    52.361438
+   ],
+   "rideRank": 156
+  },
+  {
+   "key": "banne-noord-buurtkamer-de-zeeslag-106043",
+   "pand": "0363100012106043",
+   "name": "Buurtkamer De Zeeslag",
+   "kind": "buurtkamer",
+   "at": [
+    4.920915,
+    52.40947
+   ],
+   "rideRank": 157
+  },
+  {
+   "key": "zelfbeheer-buurtkamer-de-bol-en-woonwerk-077381",
+   "pand": "0363100012077381",
+   "name": "Buurtkamer De Bol en woonwerkco?p.",
+   "kind": "buurtkamer",
+   "at": [
+    4.942113,
+    52.400142
+   ],
+   "rideRank": 158
+  },
+  {
+   "key": "zelfbeheer-buurtkamer-de-kleine-wereld-117740",
+   "pand": "0363100012117740",
+   "name": "Buurtkamer de Kleine Wereld",
+   "kind": "buurtkamer",
+   "at": [
+    4.941928,
+    52.40095
+   ],
+   "rideRank": 159
+  },
+  {
+   "key": "bk-fiep-238251",
+   "pand": "0363100012238251",
+   "name": "Buurtkamer Fiep",
+   "kind": "buurtkamer",
+   "at": [
+    4.839047,
+    52.349194
+   ],
+   "rideRank": 160
+  },
+  {
+   "key": "het-zwanenmeer-090214",
+   "pand": "0363100012090214",
+   "name": "Het Zwanenmeer",
+   "kind": "osm",
+   "at": [
+    4.949332,
+    52.395386
+   ],
+   "rideRank": 161
+  },
+  {
+   "key": "buurtkamer-hauwerthof-091427",
+   "pand": "0363100100091427",
+   "name": "Buurtkamer Hauwerthof",
+   "kind": "osm",
+   "at": [
+    4.953607,
+    52.391571
+   ],
+   "rideRank": 162
+  },
+  {
+   "key": "huis-van-de-wijk-de-evenaar-088827",
+   "pand": "0363100012088827",
+   "name": "Huis van de Wijk De Evenaar",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.886455,
+    52.414381
+   ],
+   "rideRank": 163
+  },
+  {
+   "key": "de-ernst-096717",
+   "pand": "0363100012096717",
+   "name": "de Ernst",
+   "kind": "buurtkamer",
+   "at": [
+    4.883702,
+    52.331943
+   ],
+   "rideRank": 165
+  },
+  {
+   "key": "hvdw-het-anker-095956",
+   "pand": "0363100012095956",
+   "name": "Huis van de Wijk Het Anker",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.833085,
+    52.353251
+   ],
+   "rideRank": 166
+  },
+  {
+   "key": "bk-lieven-253644",
+   "pand": "0363100012253644",
+   "name": "Buurtkamer Lieven",
+   "kind": "buurtkamer",
+   "at": [
+    4.838437,
+    52.347831
+   ],
+   "rideRank": 167
+  },
+  {
+   "key": "buurtcentrum-de-rietwijker-084484",
+   "pand": "0363100012084484",
+   "name": "Buurtcentrum De Rietwijker",
+   "kind": "buurtkamer",
+   "at": [
+    4.922603,
+    52.41105
+   ],
+   "rideRank": 168
+  },
+  {
+   "key": "talentenkamer-piramideschool-140326",
+   "pand": "0363100012140326",
+   "name": "Talentenkamer Piramideschool",
+   "kind": "buurtkamer",
+   "at": [
+    4.94584,
+    52.400623
+   ],
+   "rideRank": 169
+  },
+  {
+   "key": "huis-van-de-buurt-de-kimme-042058",
+   "pand": "w1413042058",
+   "name": "Huis van de buurt de Kimme",
+   "kind": "buurtkamer",
+   "at": [
+    4.951186,
+    52.396401
+   ],
+   "rideRank": 170
+  },
+  {
+   "key": "korthagenhuis-046440",
+   "pand": "w1413046440",
+   "name": "Korthagenhuis",
+   "kind": "buurtkamer",
+   "at": [
+    4.939869,
+    52.404874
+   ],
+   "rideRank": 171
+  },
+  {
+   "key": "buurtkamer-de-parel-086060",
+   "pand": "0363100012086060",
+   "name": "Buurtkamer De Parel",
+   "kind": "buurtkamer",
+   "at": [
+    4.957146,
+    52.390931
+   ],
+   "rideRank": 172
+  },
+  {
+   "key": "paviljoen-c-869472",
+   "pand": "w1233869472",
+   "name": "Paviljoen C",
+   "kind": "osm",
+   "at": [
+    4.96373,
+    52.370078
+   ],
+   "rideRank": 173
+  },
+  {
+   "key": "molenwijk-buurtkamer-diereneiland-558565",
+   "pand": "w1328558565",
+   "name": "Buurtkamer Diereneiland",
+   "kind": "buurtkamer",
+   "at": [
+    4.887631,
+    52.416415
+   ],
+   "rideRank": 174
+  },
+  {
+   "key": "twiskehuis-150040",
+   "pand": "0363100012150040",
+   "name": "Twiskehuis",
+   "kind": "buurtkamer",
+   "at": [
+    4.880379,
+    52.416089
+   ],
+   "rideRank": 175
+  },
+  {
+   "key": "buurtkamer-stellingweg-093150",
+   "pand": "0363100012093150",
+   "name": "Buurtkamer Stellingweg",
+   "kind": "buurtkamer",
+   "at": [
+    4.894165,
+    52.417058
+   ],
+   "rideRank": 176
+  },
+  {
+   "key": "glazen-huis-254076",
+   "pand": "0363100012254076",
+   "name": "Glazen Huis",
+   "kind": "osm",
+   "at": [
+    4.821324,
+    52.379361
+   ],
+   "rideRank": 177
+  },
+  {
+   "key": "bk-staalmanpark-238057",
+   "pand": "0363100012238057",
+   "name": "Buurtkamer Staalmanpark",
+   "kind": "buurtkamer",
+   "at": [
+    4.831297,
+    52.349146
+   ],
+   "rideRank": 178
+  },
+  {
+   "key": "bk-de-dichter-139731",
+   "pand": "0363100012139731",
+   "name": "Buurtkamer De Dichter",
+   "kind": "buurtkamer",
+   "at": [
+    4.819849,
+    52.375955
+   ],
+   "rideRank": 179
+  },
+  {
+   "key": "hvdw-honingraat-slotermeer-241007",
+   "pand": "0363100012241007",
+   "name": "Huis van de Wijk Honingraat Slotermeer",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.820165,
+    52.379304
+   ],
+   "rideRank": 180
+  },
+  {
+   "key": "het-brinkhuis-084981",
+   "pand": "0363100012084981",
+   "name": "Het Brinkhuis",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.943217,
+    52.339821
+   ],
+   "rideRank": 181
+  },
+  {
+   "key": "buurtwerkplaats-noorderhof-246311",
+   "pand": "0363100012246311",
+   "name": "Buurtwerkplaats Noorderhof",
+   "kind": "osm",
+   "at": [
+    4.818989,
+    52.371069
+   ],
+   "rideRank": 182
+  },
+  {
+   "key": "5-sterrenschool-spin-240482",
+   "pand": "0363100012240482",
+   "name": "5 Sterrenschool - SPIN",
+   "kind": "buurtkamer",
+   "at": [
+    4.959074,
+    52.394549
+   ],
+   "rideRank": 183
+  },
+  {
+   "key": "bk-nivon-esan-het-honk-650347",
+   "pand": "w274650347",
+   "name": "Buurtkamer NIVON ESAN Het Honk",
+   "kind": "buurtkamer",
+   "at": [
+    4.818269,
+    52.378877
+   ],
+   "rideRank": 184
+  },
+  {
+   "key": "vrouwencentrum-doenja-127884",
+   "pand": "0363100012127884",
+   "name": "Vrouwencentrum Doenja",
+   "kind": "buurtkamer",
+   "at": [
+    4.818281,
+    52.379102
+   ],
+   "rideRank": 185
+  },
+  {
+   "key": "lola-louter-143423",
+   "pand": "0363100012143423",
+   "name": "Lola Louter",
+   "kind": "osm",
+   "at": [
+    4.817639,
+    52.379268
+   ],
+   "rideRank": 186
+  },
+  {
+   "key": "bij-bosshardt-inloop-activiteiten-hilver-461798",
+   "pand": "w1097461798",
+   "name": "Bij Bosshardt inloop activiteiten Hilversumstraat",
+   "kind": "buurtkamer",
+   "at": [
+    4.963739,
+    52.391188
+   ],
+   "rideRank": 187
+  },
+  {
+   "key": "bk-sierplein-136320",
+   "pand": "0363100012136320",
+   "name": "Buurtkamer Sierplein",
+   "kind": "buurtkamer",
+   "at": [
+    4.822368,
+    52.355088
+   ],
+   "rideRank": 188
+  },
+  {
+   "key": "molenwijk-buurtkamer-molenwijkkamer-115756",
+   "pand": "0363100012115756",
+   "name": "Buurtkamer Molenwijkkamer",
+   "kind": "buurtkamer",
+   "at": [
+    4.887389,
+    52.42011
+   ],
+   "rideRank": 189
+  },
+  {
+   "key": "zelfbeheer-buurtkamer-kadoelen-122149",
+   "pand": "0363100012122149",
+   "name": "Buurtkamer Kadoelen",
+   "kind": "buurtkamer",
+   "at": [
+    4.902885,
+    52.419967
+   ],
+   "rideRank": 190
+  },
+  {
+   "key": "twiske-west-buurtkamer-zuideinde-369-ren-074825",
+   "pand": "0363100012074825",
+   "name": "Buurtkamer Zuideinde 369",
+   "kind": "buurtkamer",
+   "at": [
+    4.891322,
+    52.422059
+   ],
+   "rideRank": 191
+  },
+  {
+   "key": "menno-simonshuis-072777",
+   "pand": "0363100012072777",
+   "name": "Menno Simonshuis",
+   "kind": "buurtkamer",
+   "at": [
+    4.866509,
+    52.32679
+   ],
+   "rideRank": 192
+  },
+  {
+   "key": "bk-de-natuurkamer-122205",
+   "pand": "0363100012122205",
+   "name": "Buurtkamer De Natuurkamer",
+   "kind": "buurtkamer",
+   "at": [
+    4.812853,
+    52.370681
+   ],
+   "rideRank": 193
+  },
+  {
+   "key": "bk-social-garden-108568",
+   "pand": "0363100012108568",
+   "name": "Buurtkamer Social Garden",
+   "kind": "buurtkamer",
+   "at": [
+    4.812415,
+    52.377303
+   ],
+   "rideRank": 194
+  },
+  {
+   "key": "meergeneratiegebouw-goudestein-570071",
+   "pand": "0363100012570071",
+   "name": "Meergeneratiegebouw Goudestein",
+   "kind": "buurtkamer",
+   "at": [
+    4.861035,
+    52.325628
+   ],
+   "rideRank": 195
+  },
+  {
+   "key": "bk-geuzennest-570762",
+   "pand": "0363100012570762",
+   "name": "Buurtkamer Geuzennest",
+   "kind": "buurtkamer",
+   "at": [
+    4.805584,
+    52.374632
+   ],
+   "rideRank": 196
+  },
+  {
+   "key": "bk-piet-wiedijk-238944",
+   "pand": "0363100012238944",
+   "name": "Buurtkamer Piet Wiedijk",
+   "kind": "buurtkamer",
+   "at": [
+    4.811894,
+    52.352632
+   ],
+   "rideRank": 197
+  },
+  {
+   "key": "centrum-vrouw-en-vaart-145930",
+   "pand": "0363100012145930",
+   "name": "Centrum Vrouw en Vaart",
+   "kind": "buurtkamer",
+   "at": [
+    4.805327,
+    52.365683
+   ],
+   "rideRank": 198
+  },
+  {
+   "key": "bk-het-eilandje-091018",
+   "pand": "0363100012091018",
+   "name": "Buurtkamer Het Eilandje",
+   "kind": "buurtkamer",
+   "at": [
+    4.803735,
+    52.381835
+   ],
+   "rideRank": 199
+  },
+  {
+   "key": "hvdw-t-pluspunt-121137",
+   "pand": "0363100012121137",
+   "name": "Huis van de Wijk 't Pluspunt",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.802639,
+    52.378028
+   ],
+   "rideRank": 200
+  },
+  {
+   "key": "buurtkamer-de-steigerplek-132176",
+   "pand": "0363100012132176",
+   "name": "Buurtkamer De Steigerplek",
+   "kind": "buurtkamer",
+   "at": [
+    4.98221,
+    52.361666
+   ],
+   "rideRank": 201
+  },
+  {
+   "key": "hvdw-belgie-079079",
+   "pand": "0363100012079079",
+   "name": "Huis van de Wijk Belgie",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.812471,
+    52.345774
+   ],
+   "rideRank": 202
+  },
+  {
+   "key": "bk-perron-32-104151",
+   "pand": "0363100012104151",
+   "name": "Buurtkamer Perron 32",
+   "kind": "buurtkamer",
+   "at": [
+    4.800689,
+    52.363658
+   ],
+   "rideRank": 203
+  },
+  {
+   "key": "matrixx-238715",
+   "pand": "0363100012238715",
+   "name": "Matrixx",
+   "kind": "osm",
+   "at": [
+    4.812125,
+    52.344216
+   ],
+   "rideRank": 204
+  },
+  {
+   "key": "station-wildeman-068345",
+   "pand": "0363100012068345",
+   "name": "Station Wildeman",
+   "kind": "buurtkamer",
+   "at": [
+    4.799114,
+    52.362529
+   ],
+   "rideRank": 205
+  },
+  {
+   "key": "bk-stichting-de-brug-149179",
+   "pand": "0363100012149179",
+   "name": "Buurtkamer Stichting De Brug",
+   "kind": "buurtkamer",
+   "at": [
+    4.798149,
+    52.379947
+   ],
+   "rideRank": 206
+  },
+  {
+   "key": "jeannette-noelhuis-125994",
+   "pand": "0363100012125994",
+   "name": "Jeannette Noëlhuis",
+   "kind": "osm",
+   "at": [
+    4.949402,
+    52.325589
+   ],
+   "rideRank": 207
+  },
+  {
+   "key": "de-groene-gemeenschap-167021",
+   "pand": "0363100012167021",
+   "name": "De Groene Gemeenschap",
+   "kind": "osm",
+   "at": [
+    4.987998,
+    52.363788
+   ],
+   "rideRank": 208
+  },
+  {
+   "key": "buurtkamer-multibron-112849",
+   "pand": "0363100012112849",
+   "name": "Buurtkamer Multibron",
+   "kind": "buurtkamer",
+   "at": [
+    4.942581,
+    52.32267
+   ],
+   "rideRank": 209
+  },
+  {
+   "key": "buurtcentrum-t-spinnewiel-venserpolder-067985",
+   "pand": "0363100012067985",
+   "name": "Buurtcentrum 't Spinnewiel Venserpolder",
+   "kind": "buurtkamer",
+   "at": [
+    4.946149,
+    52.323779
+   ],
+   "rideRank": 210
+  },
+  {
+   "key": "hvdw-t-blommetje-571430",
+   "pand": "0363100012571430",
+   "name": "Huis van de Wijk 't Blommetje",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.798439,
+    52.361564
+   ],
+   "rideRank": 211
+  },
+  {
+   "key": "t-boeit-boeninhuis-144448",
+   "pand": "0363100012144448",
+   "name": "t Boeit boeninhuis",
+   "kind": "buurtkamer",
+   "at": [
+    4.943364,
+    52.320623
+   ],
+   "rideRank": 212
+  },
+  {
+   "key": "bk-het-reimertje-436338",
+   "pand": "w1528436338",
+   "name": "Buurtkamer Het Reimertje",
+   "kind": "buurtkamer",
+   "at": [
+    4.791852,
+    52.359999
+   ],
+   "rideRank": 213
+  },
+  {
+   "key": "set-250786",
+   "pand": "0363100012250786",
+   "name": "Set",
+   "kind": "buurtkamer",
+   "at": [
+    4.994351,
+    52.359331
+   ],
+   "rideRank": 214
+  },
+  {
+   "key": "de-serre-134251",
+   "pand": "0363100012134251",
+   "name": "De Serre",
+   "kind": "osm",
+   "at": [
+    4.794691,
+    52.351196
+   ],
+   "rideRank": 215
+  },
+  {
+   "key": "zelfbeheer-buurtkamer-dorpshuis-de-beke-150241",
+   "pand": "0363100012150241",
+   "name": "Buurtkamer Dorpshuis De Beke",
+   "kind": "buurtkamer",
+   "at": [
+    4.994299,
+    52.392381
+   ],
+   "rideRank": 216
+  },
+  {
+   "key": "centrale-dorpsraad-073246",
+   "pand": "0363100012073246",
+   "name": "Centrale Dorpsraad",
+   "kind": "buurtkamer",
+   "at": [
+    4.994296,
+    52.392732
+   ],
+   "rideRank": 217
+  },
+  {
+   "key": "buurtkamer-ijburg-070481",
+   "pand": "0363100012070481",
+   "name": "Buurtkamer Ijburg",
+   "kind": "buurtkamer",
+   "at": [
+    4.99617,
+    52.356823
+   ],
+   "rideRank": 218
+  },
+  {
+   "key": "youthside-161964",
+   "pand": "0363100012161964",
+   "name": "Youthside",
+   "kind": "osm",
+   "at": [
+    4.997808,
+    52.356765
+   ],
+   "rideRank": 219
+  },
+  {
+   "key": "bk-de-waterlelie-084023",
+   "pand": "0363100012084023",
+   "name": "Buurtkamer De Waterlelie",
+   "kind": "buurtkamer",
+   "at": [
+    4.789535,
+    52.353264
+   ],
+   "rideRank": 220
+  },
+  {
+   "key": "bk-het-dorpshuis-sloten-077531",
+   "pand": "0363100012077531",
+   "name": "Buurtkamer Het Dorpshuis Sloten",
+   "kind": "buurtkamer",
+   "at": [
+    4.796334,
+    52.342027
+   ],
+   "rideRank": 221
+  },
+  {
+   "key": "empowercentrum-893935",
+   "pand": "w1408893935",
+   "name": "Empowercentrum",
+   "kind": "osm",
+   "at": [
+    4.96764,
+    52.323799
+   ],
+   "rideRank": 222
+  },
+  {
+   "key": "buurthuis-kwakoe-081374",
+   "pand": "0363100012081374",
+   "name": "Buurthuis Kwakoe",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.952839,
+    52.316192
+   ],
+   "rideRank": 223
+  },
+  {
+   "key": "empowermentcentrum-g-buurt-665445",
+   "pand": "w1411665445",
+   "name": "Empowermentcentrum G-buurt",
+   "kind": "buurtkamer",
+   "at": [
+    4.968059,
+    52.323354
+   ],
+   "rideRank": 224
+  },
+  {
+   "key": "tcf-145523",
+   "pand": "0363100012145523",
+   "name": "TCF",
+   "kind": "osm",
+   "at": [
+    4.999655,
+    52.353247
+   ],
+   "rideRank": 225
+  },
+  {
+   "key": "tori-oso-254990",
+   "pand": "0363100012254990",
+   "name": "Tori Oso",
+   "kind": "buurtkamer",
+   "at": [
+    4.971096,
+    52.324387
+   ],
+   "rideRank": 226
+  },
+  {
+   "key": "no-limit-150279",
+   "pand": "0363100012150279",
+   "name": "No Limit",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.971895,
+    52.323468
+   ],
+   "rideRank": 227
+  },
+  {
+   "key": "mi-na-mi-080691",
+   "pand": "0363100012080691",
+   "name": "Mi na Mi",
+   "kind": "osm",
+   "at": [
+    4.953289,
+    52.314132
+   ],
+   "rideRank": 228
+  },
+  {
+   "key": "hvdw-de-aker-148749",
+   "pand": "0363100012148749",
+   "name": "Huis van de Wijk De Aker",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.782142,
+    52.35506
+   ],
+   "rideRank": 229
+  },
+  {
+   "key": "bk-de-drie-boertjes-149173",
+   "pand": "0363100012149173",
+   "name": "Buurtkamer De Drie Boertjes",
+   "kind": "buurtkamer",
+   "at": [
+    4.782053,
+    52.35301
+   ],
+   "rideRank": 230
+  },
+  {
+   "key": "buurtsalon-124862",
+   "pand": "w1470124862",
+   "name": "Buurtsalon",
+   "kind": "osm",
+   "at": [
+    4.973369,
+    52.320653
+   ],
+   "rideRank": 231
+  },
+  {
+   "key": "buurtkamer-de-handreiking-091030",
+   "pand": "0363100012091030",
+   "name": "Buurtkamer de Handreiking",
+   "kind": "buurtkamer",
+   "at": [
+    4.95254,
+    52.310798
+   ],
+   "rideRank": 232
+  },
+  {
+   "key": "nova-groep-saturnus-478942",
+   "pand": "w1486478942",
+   "name": "Nova Groep Saturnus",
+   "kind": "osm",
+   "at": [
+    4.976225,
+    52.321544
+   ],
+   "rideRank": 233
+  },
+  {
+   "key": "nova-groep-jupiter-481176",
+   "pand": "w1486481176",
+   "name": "Nova Groep Jupiter",
+   "kind": "osm",
+   "at": [
+    4.976638,
+    52.321517
+   ],
+   "rideRank": 234
+  },
+  {
+   "key": "muticultureel-centrum-ala-kondre-105505",
+   "pand": "0363100012105505",
+   "name": "Muticultureel centrum Ala kondre",
+   "kind": "buurtkamer",
+   "at": [
+    4.969434,
+    52.316889
+   ],
+   "rideRank": 235
+  },
+  {
+   "key": "centrum-simud-094305",
+   "pand": "0363100012094305",
+   "name": "centrum SIMUD",
+   "kind": "buurtkamer",
+   "at": [
+    4.972066,
+    52.316153
+   ],
+   "rideRank": 236
+  },
+  {
+   "key": "buurthuis-bonte-kraai-936593",
+   "pand": "w1464936593",
+   "name": "Buurthuis Bonte Kraai",
+   "kind": "osm",
+   "at": [
+    4.979885,
+    52.317199
+   ],
+   "rideRank": 237
+  },
+  {
+   "key": "bonte-kraai-k-buurt-midden-936590",
+   "pand": "w1464936590",
+   "name": "Bonte Kraai K buurt Midden",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.980063,
+    52.317241
+   ],
+   "rideRank": 238
+  },
+  {
+   "key": "de-basket-120046",
+   "pand": "w1381120046",
+   "name": "De Basket",
+   "kind": "osm",
+   "at": [
+    5.02918,
+    52.354285
+   ],
+   "rideRank": 239
+  },
+  {
+   "key": "buurtcentrum-holendrecht-119796",
+   "pand": "0363100012119796",
+   "name": "Buurtcentrum Holendrecht",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.964354,
+    52.298968
+   ],
+   "rideRank": 240
+  },
+  {
+   "key": "casa-jepie-makandra-143114",
+   "pand": "0363100012143114",
+   "name": "Casa Jepie Makandra",
+   "kind": "buurtkamer",
+   "at": [
+    4.964558,
+    52.297557
+   ],
+   "rideRank": 241
+  },
+  {
+   "key": "dorpshuis-holysloot-164127",
+   "pand": "0363100012164127",
+   "name": "Dorpshuis Holysloot",
+   "kind": "buurtkamer",
+   "at": [
+    5.025846,
+    52.413351
+   ],
+   "rideRank": 242
+  },
+  {
+   "key": "huis-van-de-wijk-gein-121345",
+   "pand": "0363100012121345",
+   "name": "Huis van de Wijk Gein",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    4.987046,
+    52.295946
+   ],
+   "rideRank": 243
+  },
+  {
+   "key": "activiteitencentrum-matchzo-239294",
+   "pand": "0363100012239294",
+   "name": "Activiteitencentrum MatchZO",
+   "kind": "huis-van-de-wijk",
+   "at": [
+    5.014677,
+    52.308814
+   ],
+   "rideRank": 244
+  },
+  {
+   "key": "speeltuin-disneyland-110982",
+   "pand": "0363100012110982",
+   "name": "Speeltuin Disneyland",
+   "kind": "buurtkamer",
+   "at": [
+    5.018938,
+    52.307221
+   ],
+   "rideRank": 245
+  },
+  {
+   "key": "buurtkamer-de-kastanje-054141",
+   "pand": "0457100000054141",
+   "name": "Buurtkamer de Kastanje",
+   "kind": "buurtkamer",
+   "at": [
+    5.035347,
+    52.310536
+   ],
+   "rideRank": 246
+  },
+  {
+   "key": "buurtkamer-weespersluis-066554",
+   "pand": "0457100000066554",
+   "name": "Buurtkamer Weespersluis",
+   "kind": "buurtkamer",
+   "at": [
+    5.044135,
+    52.317173
+   ],
+   "rideRank": 247
+  },
+  {
+   "key": "het-lichthuis-054834",
+   "pand": "0457100000054834",
+   "name": "Het Lichthuis",
+   "kind": "buurtkamer",
+   "at": [
+    5.04248,
+    52.307541
+   ],
+   "rideRank": 248
+  },
+  {
+   "key": "wijkcentrum-wintertuin-059166",
+   "pand": "0457100000059166",
+   "name": "Wijkcentrum Wintertuin",
+   "kind": "buurtkamer",
+   "at": [
+    5.043564,
+    52.305189
+   ],
+   "rideRank": 249
+  },
+  {
+   "key": "ontspanning-achtergracht-zuid-062096",
+   "pand": "0457100000062096",
+   "name": "Ontspanning Achtergracht Zuid",
+   "kind": "buurtkamer",
+   "at": [
+    5.045042,
+    52.303583
+   ],
+   "rideRank": 250
+  },
+  {
+   "key": "buurtkamer-aetsveld-063278",
+   "pand": "0457100000063278",
+   "name": "Buurtkamer Aetsveld",
+   "kind": "buurtkamer",
+   "at": [
+    5.043147,
+    52.29887
+   ],
+   "rideRank": 251
+  }
+ ]
+}

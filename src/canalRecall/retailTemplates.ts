@@ -16,6 +16,7 @@
 import type { GoodsKind } from './retailGoods.js';
 import type { TypeFace } from './retailTypeFaces.js';
 import { retailRealAllOn, retailRealOn } from './retailPages.js';
+import { isCommunityCentreTags } from './communityCentres.js';
 
 export const RETAIL_GROUND_DEFAULT = true;
 export function retailGroundEnabled(search?: string | null, env?: string | null): boolean {
@@ -80,7 +81,12 @@ export const RETAIL_TEMPLATES = [
   'supermarket', 'chemist', 'fastFood', 'pizza', 'restaurant', 'cafe', 'clothes', 'shoes', 'optician', 'telecom', 'cosmetics', 'liquor', 'variety',
   // Lane retail-real (coordinator 2026-11-15, De Wallen): tattoo studios and snack bars, by type; only with retailReal on.
   'tattoo', 'snackbar',
+  // Lane buurthuizen-20261122: a community centre (buurthuis, buurtkamer, Huis van de Wijk): its name sign only
+  // (groundParts/communitySign.ts), never a shopfront; last, so any shop on the same pand keeps its own front.
+  'communityCentre',
 ] as const;
+/** Lane buurthuizen: templates that draw only a sign on the building's own front (no pui, no door cut). */
+export const SIGN_ONLY_TEMPLATES: readonly RetailTemplate[] = ['communityCentre'];
 /** The chain-type templates (lane retail-real): drawn only for a chain, only with retailReal on. */
 export const CHAIN_TYPE_TEMPLATES: readonly RetailTemplate[] = ['supermarket', 'chemist', 'fastFood', 'pizza', 'restaurant', 'cafe', 'clothes', 'shoes', 'optician', 'telecom', 'cosmetics', 'liquor', 'variety'];
 /** Templates that exist only with retailReal on (`?retailReal=0` draws those pands as round n did: no template). */
@@ -111,6 +117,9 @@ const FOOD = new Set(['fast_food', 'restaurant']);
 export function templateForTags(tags: Record<string, string>): RetailTemplate | null {
   const name = (tags.name ?? '').trim().toLowerCase(), label = (tags.brand ?? tags.name ?? '').trim().toLowerCase();
   const { amenity, shop } = tags, cuisine = tags.cuisine;
+  // Lane buurthuizen: a community centre (amenity=community_centre / social_centre, or a node with neither shop nor
+  // amenity named as one); a shop or cafe named 'buurthuis' keeps its own template below.
+  if ((amenity === 'community_centre' || amenity === 'social_centre' || (!amenity && !shop)) && isCommunityCentreTags(tags)) return 'communityCentre';
   // A chain's pick-up point or restaurant (HEMA restaurant, Jumbo Pick Up Point, Chinees restaurant Jumbo) is not its front.
   const notFront = /pick ?up|restaurant|e-store|chinees/.test(name);
   if (!notFront) {
@@ -292,6 +301,8 @@ const LOOKS_N: Record<RetailTemplate, TemplateLook> = {
   variety: { fascia: '#ffffff', letters: '#1d1d1b', content: 'shelves', lit: true },
   tattoo: { fascia: '#1d1d1b', letters: '#e8dcc0', word: 'name', content: 'neon', lit: false },
   snackbar: { fascia: '#1d1d1b', letters: '#f2d16b', word: 'name', content: 'counter', lit: true },
+  // Lane buurthuizen: drawn by groundParts/communitySign.ts (the plaque's own colours); the look is the shared record's.
+  communityCentre: { fascia: '#f2f0e9', letters: '#1d2733', word: 'name', content: 'frosted', lit: false },
 };
 
 /** Lane retail-real (2026-11-15): what each template's window shows and the face its name is lettered in. Blind round 1
@@ -316,6 +327,7 @@ export const TEMPLATE_REAL: Record<RetailTemplate, Partial<Pick<TemplateLook, 'g
   restaurant: { goods: 'cafe' }, cafe: { goods: 'cafe' }, clothes: { goods: 'clothing' }, shoes: { goods: 'shoes' }, optician: { goods: 'optician' },
   telecom: { goods: 'phones' }, cosmetics: { goods: 'cosmetics' }, liquor: { goods: 'liquor' }, variety: { goods: 'aisles' },
   tattoo: { goods: 'tattoo', face: 'serif' }, snackbar: { goods: 'frites', face: 'condensed' },
+  communityCentre: {},
 };
 /**
  * The templates whose retail-real look won its blind photo A/B on held-out fronts (lane retail-real, 2026-11-16: r1 37
