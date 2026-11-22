@@ -442,6 +442,9 @@ export function largeMeshToGroup(mesh: MeshBuilder, recipe: LargeBuildingRecipe)
     if (measuredTint || (slot && measured.has(slot))) m.material.userData = {tintSource: 'measured'};
     // `otherWalls: 'window-grid'`: the exporter writes `windowGrid` and the city look paints windows on this wall
     if (slot === WINDOW_GRID_WALL_SLOT) m.material.userData = {...m.material.userData, windowGrid: true};
+    // `otherWallsGrid`: the measured grid rides along as the packed `windowGridSpec` extra (look/windowGridSpec.ts)
+    const gridFit = slot ? recipe.other.gridFits?.find(f => f.slot === slot) : undefined;
+    if (gridFit) m.material.userData = {...m.material.userData, windowGrid: true, windowGridSpec: gridFit.packed};
     group.add(m);
   };
   for (const [slot, s] of [...mesh.slots].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
@@ -534,7 +537,7 @@ export function compileLargeBuilding(intent: LargeBuildingIntent, inputFacts: Bu
     // row split: the houses of a group's main panel, each with its own system (only when a group has `houses`)
     ...(recipe.groups.some(g => g.houses) ? {segmentsFor: (p: Panel) => { const h = groupOf(p.index)?.houses; return h?.panel === p.index ? h.segs.map(x => ({system: x.system, u0: x.u0, u1: x.u1, top: x.topM, bayOffset: x.bayOffset, bays: h.segs.reduce((a, y) => a + y.bays, 0)})) : null; }} : {}),
     // layered kit: a curtain wall's (and a glazed hall's) 3DBAG wall is its glass skin (the grid and the hall's brick base are drawn on it)
-    wallSlotFor: p => { const g = groupOf(p.index); return !g ? (recipe.other.windowGrid && !isPartyPanel(p) ? WINDOW_GRID_WALL_SLOT : 'wall') : g.system === 'curtain-wall' ? (intent.layeredKit !== false ? g.slots.glass : g.slots.curtain) : g.system === 'glazed-hall' && intent.layeredKit !== false ? g.slots.glass : g.slots.wall; },
+    wallSlotFor: p => { const g = groupOf(p.index); return !g ? (recipe.other.windowGrid && !isPartyPanel(p) ? recipe.other.gridPanelSlot?.[p.index] ?? WINDOW_GRID_WALL_SLOT : 'wall') : g.system === 'curtain-wall' ? (intent.layeredKit !== false ? g.slots.glass : g.slots.curtain) : g.system === 'glazed-hall' && intent.layeredKit !== false ? g.slots.glass : g.slots.wall; },
     skipCell: (p, floor, bay, bays) => {
       const g = groupOf(p.index);
       if (hooks.skipCell?.(p, floor, bay, bays, g)) return true;

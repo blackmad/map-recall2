@@ -12,6 +12,7 @@
 import { SLOT_CELL, type MaterialSlot } from '../look/palette.ts';
 import { WINDOW_GRID_BAY_M, WINDOW_GRID_BOX, WINDOW_GRID_STOREY_M } from '../look/cityLook.ts';
 import { makeTexture, type RasterTexture, type Vec3 } from './raster.ts';
+import { sampleWindowGrid, type PackedWindowGrid } from '../look/windowGridSpec.ts';
 
 /** Tile side (m): 16 bays of 3.0 m and 15 storeys of 3.2 m. */
 export const GRID_TILE_M = 48;
@@ -55,6 +56,30 @@ export function windowGridTexture(wall: Vec3, tint: Vec3): RasterTexture {
       const win = [0.86, 0.85, 0.82][c] + (g - [0.86, 0.85, 0.82][c]) * glass;
       const out = wall[c] * tint[c] * (1 - outer) + win * outer;
       // makeTexture divides by 255; texels may exceed 1 (window / dark tint), which the float pyramid keeps.
+      data[i + c] = (tint[c] > 1e-4 ? out / tint[c] : 0) * 255;
+    }
+    data[i + 3] = 255;
+  }
+  return makeTexture(data as unknown as Uint8Array, size, size, false);
+}
+
+/** The measured grid's tile side (m) for a bay: a whole number of bays at least SPEC_TILE_MIN_M, so it repeats seamlessly along the wall. */
+const SPEC_TILE_MIN_M = 72;
+export const specTileM = (p: PackedWindowGrid): number => p.a[0] * Math.ceil(SPEC_TILE_MIN_M / p.a[0]);
+
+/**
+ * The tile of a measured grid (look/windowGridSpec.ts `sampleWindowGrid`, the CPU twin of the ride's CITY_GRID_SPEC
+ * shader), one tile `specTileM(p)` metres square from the model's ground up: sample it at uv / specTileM(p). Walls taller
+ * than the tile repeat from the ground row (no drawn wall is: the tallest grid wall is under 40 m).
+ */
+export function windowGridSpecTexture(wall: Vec3, tint: Vec3, p: PackedWindowGrid): RasterTexture {
+  const S = specTileM(p), size = Math.round(S * PX_PER_M), data = new Float32Array(size * size * 4), aa = 0.5 / PX_PER_M;
+  for (let row = 0; row < size; row++) for (let col = 0; col < size; col++) {
+    const mx = (col + 0.5) * S / size, my = (row + 0.5) * S / size;
+    const { k, colour } = sampleWindowGrid(p, mx, my, aa);
+    const i = (row * size + col) * 4;
+    for (let c = 0; c < 3; c++) {
+      const out = wall[c] * tint[c] * (1 - k) + colour[c] * k;
       data[i + c] = (tint[c] > 1e-4 ? out / tint[c] : 0) * 255;
     }
     data[i + 3] = 255;

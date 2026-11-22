@@ -14,7 +14,8 @@
  */
 import {ROOF_COLOURS} from './fit.ts';
 import type {BuildingFacts} from './facts.ts';
-import {resolveOtherWalls} from './otherWalls.ts';
+import {isPartyPanel, resolveOtherWalls} from './otherWalls.ts';
+import {fitOtherWallsGrid, type OtherWallsGridFit} from './otherWallsGrid.ts';
 import {swatch, type LargeBuildingIntent, type LargeWallIntent, type RoofMaterial} from './intent.ts';
 import {buildHost, insidePanel, pointInRing, type Panel} from '../blockBuilding/panels.ts';
 import {MeshBuilder} from '../blockBuilding/mesh.ts';
@@ -165,7 +166,9 @@ export interface LargeBuildingRecipe {
   panelGroup: number[];
   /** group index per `set.walls` entry: the compose `mergeKey`, so panels never span two groups (with `shellRepair`, (group + 1) * 100000 + strict coplanar class) */
   wallGroup: number[];
-  groups: LargeGroupFit[]; other: {system: LargeSystemName; specSystem: string; /** `otherWalls: 'window-grid'`: the unlisted walls' slot (WINDOW_GRID_WALL_SLOT) */ windowGrid?: true};
+  groups: LargeGroupFit[]; other: {system: LargeSystemName; specSystem: string; /** `otherWalls: 'window-grid'`: the unlisted walls' slot (WINDOW_GRID_WALL_SLOT) */ windowGrid?: true;
+    /** `otherWallsGrid` (otherWallsGrid.ts): the measured grids, and the grid slot of each unlisted panel they claim (others keep WINDOW_GRID_WALL_SLOT) */
+    gridFits?: OtherWallsGridFit[]; gridPanelSlot?: Record<number, string>};
   roofPlant: PlantBox[]; recessM: number;
   roof: LargeRoofFit;
   wallMaterial: 'brick' | 'stucco';
@@ -712,11 +715,26 @@ export function fitLarge(intent: LargeBuildingIntent, inputFacts: BuildingFacts)
   for (const gi of intent.measured?.groups ?? []) { const g = groups[gi]; if (g) measuredSlots.push(...[g.slots.wall, `arch@g${gi}`, g.slots.glass, ...(g.brickStoreys?.map(b => b.slot) ?? [])].filter(sl => sl !== 'wall' && sl !== 'glass' && palette[sl] !== undefined)); }
   // `measured.otherWalls`: palette.brick was measured too (the rear and courtyard walls of the same brick as the fronts)
   if (intent.measured?.otherWalls) measuredSlots.push('wall', ...(windowGrid ? [WINDOW_GRID_WALL_SLOT] : []));
+  // `otherWallsGrid`: each unlisted grid panel takes its bearing's measured grid in its own slot (wall@grid<k>), in the
+  // measured wall colour and cell when the entry states one. Absent: nothing here runs.
+  let gridFits: OtherWallsGridFit[] | undefined, gridPanelSlot: Record<number, string> | undefined;
+  if (windowGrid && intent.otherWallsGrid?.length) {
+    const gp = panels.filter(p => panelGroup[p.index] < 0 && !isPartyPanel(p));
+    const fitted = fitOtherWallsGrid(intent.otherWallsGrid, gp.map(p => ({bearing: bearingOfNormal(p.n), topM: p.vMax, area: p.area})));
+    gridPanelSlot = {};
+    gp.forEach((p, i) => { const f = fitted.entryOf[i] >= 0 ? fitted.fits[fitted.entryOf[i]] : null; if (f) gridPanelSlot![p.index] = f.slot; });
+    gridFits = fitted.fits.filter((f): f is OtherWallsGridFit => !!f);
+    for (const f of gridFits) {
+      palette[f.slot] = f.wallHex ? swatch(f.wallHex) : palette.wall;
+      if (f.material) slotMaterial[f.slot] = f.material;
+      if (f.wallHex || intent.measured?.otherWalls) measuredSlots.push(f.slot);
+    }
+  }
   const unlistedSurfaces = byShell ? set.walls.filter((_, wi) => groupOfWall[wi] === undefined).map(w => w.surface!) : set.walls.map(w => w.surface!).filter(s => !groupOfSurface.has(s));
   const spec: BlockSpec = {id: intent.id, pandId: intent.pandId, name: intent.address, palette, levels: {groundM: civicM, storeyM: civicM}, systems, default: 'other', roofSlot: 'roof', wallSlot: 'wall'};
   const roofPlant = intent.roofPlant ? placeRoofPlant(set) : [];
   if (intent.roofPlant && !roofPlant.length) warnings.push('roofPlant: no flat roof of 40 m² with room for a lift overrun');
-  const recipe: LargeBuildingRecipe = {id: intent.id, pandId: intent.pandId, anchorRD, set, spec, panelGroup, wallGroup, groups, other: {system: otherName, specSystem: 'other', ...(windowGrid ? {windowGrid: true as const} : {})}, roofPlant, recessM: LARGE_RECESS_M,
+  const recipe: LargeBuildingRecipe = {id: intent.id, pandId: intent.pandId, anchorRD, set, spec, panelGroup, wallGroup, groups, other: {system: otherName, specSystem: 'other', ...(windowGrid ? {windowGrid: true as const} : {}), ...(gridFits?.length ? {gridFits, gridPanelSlot} : {})}, roofPlant, recessM: LARGE_RECESS_M,
     roof: largeRoofFit(intent.roof, facts, anchorRD), wallMaterial: (pal.wallMaterial === 'painted-brick' ? 'brick' : pal.wallMaterial) ?? 'brick', ...(Object.keys(panelSystem).length ? {panelSystem} : {}), ...(Object.keys(slotMaterial).length ? {slotMaterial} : {}), ...(lanterns.length ? {lanterns} : {}), ...(measuredSlots.length ? {measuredSlots: [...new Set(measuredSlots)]} : {})};
   const report: LargeFitReport = {
     groups: groups.map(g => ({index: g.index, system: g.system, panels: g.panels.length, surfaces: g.surfaces.length, widthM: g.widthM, eavesM: g.eavesM, storeys: g.storeys, storeyHeightsM: g.storeyHeightsM, bays: g.bays, pitchM: g.pitchM, entrance: !!g.entrance, garageDoors: g.garage?.bays.length ?? 0})),

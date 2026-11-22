@@ -1714,6 +1714,12 @@ export interface LargeBuildingIntent {
    */
   blankWalls?: {source: string; note?: string};
   /**
+   * The unlisted walls' own window grid, read off a crop of those sides (otherWallsGrid.ts, lane large-ordinary-20261122):
+   * storeys, bay pitch and window size in shares, frame paint and the wall's colour and material, per wall direction.
+   * Only where the unlisted walls take the shader grid. Absent: the stock 3.0 x 3.2 m grid, byte-identical.
+   */
+  otherWallsGrid?: import('./otherWallsGrid.ts').OtherWallsGridIntent[];
+  /**
    * A crown block that overhangs the shell on the named bearings (Salt, Haarlemmerweg 940: the top six storeys
    * cantilever over the canal corner above a recessed glazed base). The crown keeps the dominant front's bay pattern
    * and window shape, gets a coffered soffit under the overhang, new end-wall strips and a hidden roof deck; the base

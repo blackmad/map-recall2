@@ -11,6 +11,7 @@
  */
 import { SLOT_CELL, type MaterialSlot } from './palette.ts';
 import { WINDOW_GRID_GLSL } from './windowGridGlsl.ts';
+import { WINDOW_GRID_SPEC_GLSL, readPackedWindowGrid, type PackedWindowGrid } from './windowGridSpec.ts';
 
 /** The cells the city shader paints the grid on (cityLook.ts, glbRaster/windowGrid.ts GRID_CELLS). */
 const GRID_CELLS: ReadonlySet<string> = new Set(['brick', 'stucco', 'stone']);
@@ -22,7 +23,7 @@ export function wantsWindowGrid(extras: unknown): boolean {
   return e.windowGrid === true && typeof slot === 'string' && GRID_CELLS.has(SLOT_CELL[slot as MaterialSlot]);
 }
 
-type Shader = { vertexShader: string; fragmentShader: string };
+type Shader = { vertexShader: string; fragmentShader: string; uniforms?: Record<string, { value: unknown }> };
 type GridMaterial = {
   userData?: Record<string, unknown>;
   onBeforeCompile?: (shader: Shader, renderer?: unknown) => void;
@@ -40,11 +41,21 @@ const FRAGMENT_APPLY = /* glsl */ `
   diffuseColor.rgb = pow(gridC, vec3(2.2));
 }`;
 
-/** Patch one shader in place (exported for the test). Returns false when a hook it needs is missing. */
-export function patchWindowGridShader(shader: Shader): boolean {
+/** The measured grid (windowGridSpec.ts): its packed vec4s as uniforms, one material per building. */
+const SPEC_DECL = 'uniform vec4 gsA;\nuniform vec4 gsB;\nuniform vec4 gsC;\nuniform vec4 gsD;\n';
+const FRAGMENT_APPLY_SPEC = FRAGMENT_APPLY.replace('cityWindowGrid(vGridM, gridC, gridMk);', 'cityWindowGridSpec(vGridM, gsA, gsB, gsC, gsD, gridC, gridMk);');
+
+/** Patch one shader in place (exported for the test). Returns false when a hook it needs is missing. `spec`: the measured grid. */
+export function patchWindowGridShader(shader: Shader, spec: PackedWindowGrid | null = null): boolean {
   const v = shader.vertexShader, f = shader.fragmentShader;
   if (!v.includes('#include <common>') || !v.includes('#include <begin_vertex>') || !f.includes('#include <common>') || !f.includes('#include <color_fragment>')) return false;
   shader.vertexShader = v.replace('#include <common>', `#include <common>\n${VERTEX_DECL}`).replace('#include <begin_vertex>', '#include <begin_vertex>\nvGridM = uv;');
+  if (spec) {
+    shader.fragmentShader = f.replace('#include <common>', `#include <common>\n${VERTEX_DECL}${SPEC_DECL}${WINDOW_GRID_SPEC_GLSL}\n`).replace('#include <color_fragment>', `#include <color_fragment>${FRAGMENT_APPLY_SPEC}`);
+    shader.uniforms ??= {};
+    Object.assign(shader.uniforms, { gsA: { value: spec.a }, gsB: { value: spec.b }, gsC: { value: spec.c }, gsD: { value: spec.d } });
+    return true;
+  }
   shader.fragmentShader = f.replace('#include <common>', `#include <common>\n${VERTEX_DECL}${WINDOW_GRID_GLSL}\n`).replace('#include <color_fragment>', `#include <color_fragment>${FRAGMENT_APPLY}`);
   return true;
 }
@@ -52,10 +63,10 @@ export function patchWindowGridShader(shader: Shader): boolean {
 /** Give one material the grid when its extras ask for it; true when patched. Idempotent. */
 export function applyWindowGrid(material: GridMaterial): boolean {
   if (!wantsWindowGrid(material.userData) || material.userData?.galleryWindowGrid) return false;
-  const prior = material.onBeforeCompile;
-  material.onBeforeCompile = (shader, renderer) => { prior?.call(material, shader, renderer); patchWindowGridShader(shader); };
+  const prior = material.onBeforeCompile, spec = readPackedWindowGrid(material.userData?.windowGridSpec);
+  material.onBeforeCompile = (shader, renderer) => { prior?.call(material, shader, renderer); patchWindowGridShader(shader, spec); };
   const key = material.customProgramCacheKey?.bind(material);
-  material.customProgramCacheKey = () => `${key ? key() : ''}|windowGrid`;
+  material.customProgramCacheKey = () => `${key ? key() : ''}|windowGrid${spec ? '|spec' : ''}`;
   material.userData!.galleryWindowGrid = true;
   material.needsUpdate = true;
   return true;

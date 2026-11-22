@@ -45,6 +45,7 @@ import { inferMaterialSlot, isMaterialSlot, isWhiteWord, INFERRED_SLOT_SOURCE } 
 import { paintBrick20Canvas, paintBrickCanvas, paintDoorCanvas, paintGlassCanvas, paintGlassTintCanvas, paintStoneCanvas, paintStuccoCanvas, paintWhiteCanvas, paintWhiteStuccoCanvas, roofCanvas } from './slotCells.ts';
 import { HIGHLIGHT_GLSL, highlightDefines } from './highlight.ts';
 import { WINDOW_GRID_GLSL } from './windowGridGlsl.ts';
+import { WINDOW_GRID_SPEC_GLSL, readPackedWindowGrid, type PackedWindowGrid } from './windowGridSpec.ts';
 import { HIGH_ANISOTROPY, pageTextureParams } from './texturePolicy.ts';
 import { FACADE_TIER_GLSL, FACADE_TIER_OFF, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, cellTapsUniform, facadeTierAnisoUniform, roofTierUniform } from '../roofTier.ts';
 import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
@@ -413,9 +414,17 @@ export type CityVariant = {
    * only; absent, every key, define and program is the text it was before.
    */
   reflect?: boolean;
+  /**
+   * A measured shader window grid (look/windowGridSpec.ts, lane large-ordinary-20261122): a slot mesh whose material
+   * carries `windowGridSpec` paints that building's own bays, storeys and windows from four per-vertex vec4s
+   * (`gridA`..`gridD`, CITY_GRID_SPEC). Slot variants only; absent, every key, define and program is the text it was before.
+   */
+  gridSpec?: boolean;
 };
 
-export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}`;
+export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${gridSpecOn(v) ? '|gspec' : ''}`;
+/** The measured-grid variant applies to slot meshes only (the facade chunks have no `windowGrid` walls). */
+export const gridSpecOn = (v: CityVariant): boolean => !!v.gridSpec && v.kind === 'slot';
 /** The reflective-glass variant applies to lit slot meshes only (the unlit path is the legacy layers' baked shade). */
 export const reflectOn = (v: CityVariant): boolean => !!v.reflect && v.lit && v.kind === 'slot';
 /** The record variant applies to lit facade chunks only (the unlit path has no derivative shade yet). */
@@ -434,6 +443,7 @@ export function variantDefines(v: CityVariant): Record<string, string> {
   if (v.taps && v.kind === 'chunk') d.CELL_TAPS = '';
   if (recordsOn(v)) d.CITY_FACADE_RECORD = '';
   if (reflectOn(v)) d.CITY_GLASS_REFLECT = '';
+  if (gridSpecOn(v)) d.CITY_GRID_SPEC = '';
   if (v.lit) {
     // Lit (the shared frame's look): box UVs and the highlight/dim state are per-material uniforms (cityVariantUniforms),
     // so the uv/box and plain/highlight/dim variants of a kind share one program (#129 P4 registry).
@@ -452,7 +462,7 @@ export function cityVariantUniforms(v: CityVariant): { cityForce: { value: numbe
 }
 
 /** The program key of a variant: lit variants differ only in uniforms beyond their kind; side is a material parameter. */
-export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}` : `city-look-v3|${variantKey({ ...v, side: 0 })}`);
+export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${gridSpecOn(v) ? '|gspec' : ''}` : `city-look-v3|${variantKey({ ...v, side: 0 })}`);
 
 const HIGHLIGHT_SRGB = 'vec3(1.0, 0.824, 0.122)';
 const HIGHLIGHT_LINEAR = 'vec3(1.0, 0.637, 0.0137)';
@@ -526,6 +536,23 @@ vCityUnder = citySw >= 0 ? citySwapUnder[citySw / 4][citySw % 4] : cityUnder;
  */
 export const BOX_PANE_UV: readonly [number, number] = [0.5, 0.59];
 
+/** CITY_GRID_SPEC (look/windowGridSpec.ts): the measured grid's packed vec4s, constant per mesh, passed flat. */
+const GRID_SPEC_VERTEX_DECLS = /* glsl */ `
+#ifdef CITY_GRID_SPEC
+attribute vec4 gridA;
+attribute vec4 gridB;
+attribute vec4 gridC;
+attribute vec4 gridD;
+flat varying vec4 vGridA;
+flat varying vec4 vGridB;
+flat varying vec4 vGridC;
+flat varying vec4 vGridD;
+#endif`;
+const GRID_SPEC_VERTEX_BODY = /* glsl */ `
+#ifdef CITY_GRID_SPEC
+vGridA = gridA; vGridB = gridB; vGridC = gridC; vGridD = gridD;
+#endif`;
+
 /** Shared vertex declarations (both variants). */
 const VERTEX_DECLS = /* glsl */ `
 #define BOX_PANE_UV vec2(${BOX_PANE_UV.map(v => v.toFixed(2)).join(', ')})
@@ -548,6 +575,7 @@ uniform float cityForce;
 uniform float cityBoxUv;
 #endif
 ${SWAP_VERTEX_DECLS}
+${GRID_SPEC_VERTEX_DECLS}
 ${HIGHLIGHT_GLSL}`;
 
 /**
@@ -569,6 +597,7 @@ vHighlight = 1.0;
 vHighlight = 2.0;
 #endif
 vGrid = 0.0;
+${GRID_SPEC_VERTEX_BODY}
 #ifdef CITY_SLOT
   // WINDOW_GRID_LAYER_FLAG on the slot ordinal: a blank wall painted with the shader window grid (cityWindowGrid).
   vGrid = step(${WINDOW_GRID_LAYER_FLAG - 0.5}, layer);
@@ -622,6 +651,13 @@ ${FACADE_TIER_GLSL}
 ${CELL_DEBUG_GLSL}
 ${WINDOW_SDF_GLSL}
 ${WINDOW_GRID_GLSL}
+#ifdef CITY_GRID_SPEC
+${WINDOW_GRID_SPEC_GLSL}
+flat varying vec4 vGridA;
+flat varying vec4 vGridB;
+flat varying vec4 vGridC;
+flat varying vec4 vGridD;
+#endif
 varying vec2 vFacUv;
 flat varying float vLayer;
 flat varying vec4 vSlot;
@@ -655,7 +691,11 @@ vec3 cityC; vec2 cityM;
 #ifdef CITY_SLOT
 vec4 cityCC = texture(cells, cityP); vec2 cityMM = texture(masks, cityP).rg;
 cityC = cityCC.rgb; cityM = vec2(cityMM.r, ${accentGlsl('cityMM', 'cityCC')});
+#ifdef CITY_GRID_SPEC
+if (vGrid > 0.5) cityWindowGridSpec(vFacUv / vSlot.x, vGridA, vGridB, vGridC, vGridD, cityC, cityM);
+#else
 if (vGrid > 0.5) cityWindowGrid(vFacUv / vSlot.x, cityC, cityM);
+#endif
 #else
 cellTierSample(cityP, vFacDist, cityC, cityM);
 #ifdef CITY_WINDOW_SDF
@@ -912,7 +952,7 @@ export function slotIneligible(material: any): string | null {
 }
 
 /** Slot + tint a material declares, or (when `infer`) what its name and colour say. Null = leave it. */
-export function slotForMaterial(material: any, infer: boolean, glassReflect: boolean = glassReflectEnabled()): { slot: MaterialSlot; tint: string; inferred: boolean; source?: TintSource; white?: string; windowGrid?: true; glassFinish?: GlassFinish } | null {
+export function slotForMaterial(material: any, infer: boolean, glassReflect: boolean = glassReflectEnabled()): { slot: MaterialSlot; tint: string; inferred: boolean; source?: TintSource; white?: string; windowGrid?: true; windowGridSpec?: PackedWindowGrid; glassFinish?: GlassFinish } | null {
   const ud = material?.userData ?? {};
   // `?glassReflect=1`: a material tagged reflective glass is glass whatever slot it falls back to without the flag
   // (Room Mate Aitana's curtain wall is a pale `paint` panel today because flat glass read as dark cladding).
@@ -924,7 +964,7 @@ export function slotForMaterial(material: any, infer: boolean, glassReflect: boo
     // Inferred extras written into a GLB only take part under the flag (they are, here).
     // The wall rule (wallRule.ts, `?wallRule=1`) reads a record or measured wall tint as measured.
     const measured = ruledSlotSource(ud.materialSlot, ud.tint, ud.tintSource === 'measured' ? 'measured' : undefined) === 'measured';
-    return { slot: ud.materialSlot, tint: ud.tint, inferred: ud.materialSlotSource === INFERRED_SLOT_SOURCE, ...(measured ? { source: 'measured' as const } : {}), ...(measured && typeof ud.tintWhitePoint === 'string' ? { white: ud.tintWhitePoint } : {}), ...(ud.windowGrid === true ? { windowGrid: true as const } : {}) };
+    return { slot: ud.materialSlot, tint: ud.tint, inferred: ud.materialSlotSource === INFERRED_SLOT_SOURCE, ...(measured ? { source: 'measured' as const } : {}), ...(measured && typeof ud.tintWhitePoint === 'string' ? { white: ud.tintWhitePoint } : {}), ...(ud.windowGrid === true ? { windowGrid: true as const } : {}), ...(ud.windowGrid === true && readPackedWindowGrid(ud.windowGridSpec) ? { windowGridSpec: readPackedWindowGrid(ud.windowGridSpec)! } : {}) };
   }
   if (!infer || slotIneligible(material) || !material.color) return null;
   const tint = '#' + material.color.getHexString();
@@ -946,6 +986,16 @@ export function setSlotAttributes(THREE: any, geometry: any, slot: MaterialSlot,
   for (let i = 0; i < n; i++) tints.set(tint, i * 4);
   geometry.setAttribute('tint', new THREE.BufferAttribute(tints, 4, true));
   return true;
+}
+
+/** Write a measured grid's packed vec4s (`gridA`..`gridD`, constant over the mesh) on a geometry. */
+export function setGridSpecAttributes(THREE: any, geometry: any, p: PackedWindowGrid): void {
+  const n = geometry.getAttribute('position')?.count ?? 0;
+  for (const [name, v] of [['gridA', p.a], ['gridB', p.b], ['gridC', p.c], ['gridD', p.d]] as const) {
+    const a = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) a.set(v, i * 4);
+    geometry.setAttribute(name, new THREE.BufferAttribute(a, 4, false));
+  }
 }
 
 /**
@@ -1075,8 +1125,11 @@ export function createCityLook(THREE: any, options: CityLookOptions = {}): CityL
           setSlotAttributes(THREE, geometry, found.slot, found.tint, hints);
         }
         if (found.inferred && found.slot === 'slate' && !found.source) levelFacesAsFlatRoof(THREE, root, o, geometry, found.tint, hints);
+        // A measured grid (windowGridSpec.ts) on a wall the grid paints: its packed vec4s, and the CITY_GRID_SPEC variant.
+        const gridSpec = found.windowGridSpec && hasUv && slotLayerOf(found.slot, hints) >= WINDOW_GRID_LAYER_FLAG ? found.windowGridSpec : null;
+        if (gridSpec) setGridSpecAttributes(THREE, geometry, gridSpec);
         const previous = o.material;
-        o.material = material({ lit, kind: 'slot', uv: hasUv ? 'uv' : 'box', side: previous.side, ...(found.glassFinish === 'reflective' && lit ? { reflect: true } : {}) });
+        o.material = material({ lit, kind: 'slot', uv: hasUv ? 'uv' : 'box', side: previous.side, ...(found.glassFinish === 'reflective' && lit ? { reflect: true } : {}), ...(gridSpec ? { gridSpec: true } : {}) });
         o.userData.citySlot = { slot: found.slot, tint: found.tint, ...(found.source ? { source: found.source } : {}), ...(found.glassFinish ? { glassFinish: found.glassFinish } : {}), inferred: found.inferred, from: previous.name, layer: slotLayerOf(found.slot, hints) };
         if (!previous.userData?.[CITY_LOOK_SHARED]) previous.dispose();
         changed++;
