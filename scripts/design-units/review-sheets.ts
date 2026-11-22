@@ -26,14 +26,15 @@ const PPM = 50, SKY_RGB = [159, 184, 207]; // preview.ts px per metre and SKY
 const GATE = path.join(ROOT, 'artifacts/design-units/gate/desktop/after');
 type LngLat = [number, number];
 type Unit = { id: string; members: string[]; faces?: Array<{ street: string; slices: Array<{ pandId: string; fromM: number; toM: number; line?: [LngLat, LngLat] }> }> };
-type Block = { key: string; street: string; buurt: string; title: string; ids: string[]; line: [number, number, number, number]; order: string[]; spans: Record<string, [number, number]>; photoKey?: string };
+type Block = { key: string; street: string; buurt: string; title: string; ids: string[]; line: [number, number, number, number]; order: string[]; spans: Record<string, [number, number]>; geo: LineGeo; photoKey?: string };
 
 const units = JSON.parse(fs.readFileSync(path.join(ROOT, 'artifacts/design-units/staging/design-units.json'), 'utf8')).units as Unit[];
 const unitOfPand = new Map<string, Unit>();
 for (const u of units) for (const m of u.members) unitOfPand.set(m, u);
 
 /** The block's front line: every member slice line on the street, projected on the first slice's direction. */
-function frontLine(ids: string[], street: string): { line: [number, number, number, number]; order: string[]; spans: Record<string, [number, number]> } | null {
+type LineGeo = { a: { x: number; y: number }; u: { x: number; y: number }; lo: number; slices: Record<string, [LngLat, LngLat][]> };
+function frontLine(ids: string[], street: string): { line: [number, number, number, number]; order: string[]; spans: Record<string, [number, number]>; geo: LineGeo } | null {
   const want = new Set(ids), slices: Array<{ pandId: string; line: [LngLat, LngLat] }> = [];
   const seen = new Set<string>();
   for (const id of ids) {
@@ -52,7 +53,9 @@ function frontLine(ids: string[], street: string): { line: [number, number, numb
   // Each pand's front on the block line, metres from the line's start (the drawing's left edge: preview.ts --wall line:).
   const spans: Record<string, [number, number]> = {};
   for (const s of slices) { const u = t(s.line[0]) - lo.t, v = t(s.line[1]) - lo.t, cur = spans[s.pandId]; spans[s.pandId] = cur ? [Math.min(cur[0], u, v), Math.max(cur[1], u, v)] : [Math.min(u, v), Math.max(u, v)]; }
-  return { line: [lo.p[0], lo.p[1], hi.p[0], hi.p[1]], order, spans };
+  const lines: LineGeo['slices'] = {};
+  for (const s of slices) (lines[s.pandId] ??= []).push(s.line);
+  return { line: [lo.p[0], lo.p[1], hi.p[0], hi.p[1]], order, spans, geo: { a, u: { x: ux, y: uy }, lo: lo.t, slices: lines } };
 }
 
 function blocks(): Block[] {
@@ -121,6 +124,91 @@ if (cmd === 'render') {
     fs.writeFileSync(path.join(dir, 'render.json'), JSON.stringify({ cond, root: path.relative(ROOT, root) || '.', env, anchor: anchor ?? null, generic, installed: Object.fromEntries(covers) }, null, 1));
     console.log(`${b.key} ${cond} ${ok ? 'ok' : 'FAILED'} ${((Date.now() - t0) / 1000).toFixed(1)}s generic ${generic.length}, installed ${[...covers.values()].flat().length}`);
   }
+} else if (cmd === 'slice-crops') {
+  // slice-crops [--only keys] [--force: redo existing slice crops] [--dates pand=YYYY-MM-DD,...] (ring round 3 photo coverage, 2026-11-22): David's
+  // "why so many missing photos?". house:crops crops one BAG wall per pand (pickWall: the longest exposed edge on the
+  // nearest road), so a corner pand's crop showed its other street and a jogged front one of its edges. Every street pand
+  // whose archived crop is under 85% of its slice is re-cropped over the slice itself (span-crop.ts, several panoramas
+  // fused), and every stretch of the block line between members (a pand outside the unit) is cropped too, so the layer
+  // can draw it greyed instead of sky. Writes <round>/slice-crops/<pandId>/front.{jpg,json} and gaps/<key>-<n>/.
+  const { cropSpan } = await import('./span-crop.ts');
+  const { findPands, neighbourhood, pointInRing, http, panoTracker, purgeFiles } = await import('../pand-reference/core.ts');
+  const { wallHeight } = await import('../pand-reference/rectify.ts');
+  http.minGapMs = 500;
+  // Disk rule (as house:crops): the source panoramas this run fetched are purged at the end unless --keep-panoramas.
+  if (!argv.includes('--keep-panoramas')) panoTracker.touched = new Set();
+  const ARCH = path.join(ROOT, 'artifacts/design-units/r2/crops-archive/pand-crops'), SC = path.join(OUT, 'slice-crops');
+  const dates = Object.fromEntries((flag('--dates') ?? '').split(',').filter(Boolean).map(x => x.split('=')));
+  const force = argv.includes('--force');
+  type P = { x: number; y: number };
+  const at = (b: Block, m: number): P => ({ x: b.geo.a.x + b.geo.u.x * (b.geo.lo + m), y: b.geo.a.y + b.geo.u.y * (b.geo.lo + m) });
+  const fps = await findPands(todo.flatMap(b => b.order));
+  const write = async (dir: string, c: NonNullable<Awaited<ReturnType<typeof cropSpan>>>, extra: Record<string, unknown>) => {
+    fs.mkdirSync(dir, { recursive: true });
+    // Stored left to right along the block line (the drawings' x), whatever the street side.
+    const img = sharp(c.jpeg); await (extra.alongLineReversed ? img.flop() : img).jpeg({ quality: 88 }).toFile(path.join(dir, 'front.jpg'));
+    // front.png keeps what no panorama sees transparent, so the layer hatches it instead of drawing grey wall.
+    const png = sharp(c.rgba, { raw: { width: c.width, height: c.height, channels: 4 } }); await (extra.alongLineReversed ? png.flop() : png).png().toFile(path.join(dir, 'front.png'));
+    const p0 = c.panoramas[0];
+    fs.writeFileSync(path.join(dir, 'front.json'), JSON.stringify({ ...extra, method: 'slice', missionDate: c.date,
+      panoramas: c.panoramas.map(p => ({ ...p, missionYear: Number(p.timestamp.slice(0, 4)) })),
+      crop: { width: c.width, height: c.height, pixelsPerMetre: c.ppm, wallWidthM: c.wallWidthM, wallHeightM: c.wallHeightM, groundNapM: c.groundNapM },
+      flags: { missing: c.missing, obliqueColumns: c.obliqueColumns }, usable: c.missing <= 0.15 && c.obliqueColumns <= 0.25,
+      rejectedBecause: [...(c.missing > 0.15 ? [`missing ${c.missing}`] : []), ...(c.obliqueColumns > 0.25 ? [`oblique columns ${c.obliqueColumns}`] : [])],
+      cameraDistM: p0?.cameraDistM, obliquityDeg: p0?.obliquityDeg,
+      attribution: 'Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)', source: 'scripts/design-units/span-crop.ts', createdAt: new Date().toISOString() }, null, 1));
+  };
+  for (const b of todo.filter(x => !x.key.startsWith('regression-'))) {
+    // The block's outward normal: the side of the line the first member's footprint is not on.
+    const fp0 = b.order.map(id => fps.get(`NL.IMBAG.Pand.${id}`)).find(Boolean);
+    const perp = { x: b.geo.u.y, y: -b.geo.u.x }, sp0 = b.spans[b.order[0]], mid0 = at(b, (sp0[0] + sp0[1]) / 2);
+    const inRight = fp0 ? pointInRing({ x: mid0.x + perp.x * 1.2, y: mid0.y + perp.y * 1.2 }, fp0.ring) : false;
+    const n = inRight ? { x: -perp.x, y: -perp.y } : perp;
+    // The crop runs left to right as seen from the street; the block line runs that way when the normal is on its right.
+    const lineReversed = inRight;
+    for (const id of b.order) {
+      const span = b.spans[id], sliceM = span[1] - span[0], meta = path.join(ARCH, id, 'front.json');
+      const wallM = fs.existsSync(meta) ? Number(JSON.parse(fs.readFileSync(meta, 'utf8')).crop?.wallWidthM) || 0 : 0;
+      if (wallM >= 0.85 * sliceM) continue;
+      if (fs.existsSync(path.join(SC, id, 'front.json')) && !force) { console.log(`${b.key} ${id.slice(-6)}: kept`); continue; }
+      // The pand's own slice line(s) on the street, ordered along the block line.
+      const pts = (b.geo.slices[id] ?? []).flat().map(p => lngLatToRd(p)), t = (p: P) => (p.x - b.geo.a.x) * b.geo.u.x + (p.y - b.geo.a.y) * b.geo.u.y;
+      pts.sort((p, q) => t(p) - t(q));
+      const A = pts[0] ?? at(b, span[0]), B = pts[pts.length - 1] ?? at(b, span[1]);
+      const h = wallHeight(fps.get(`NL.IMBAG.Pand.${id}`)?.height ?? 18);
+      const others = (await neighbourhood({ x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 })).filter(f => f.id !== `NL.IMBAG.Pand.${id}`).map(f => ({ ring: f.ring, height: f.height }));
+      const c = await cropSpan(A, B, n, h, { date: dates[id], others });
+      if (!c) {
+        // Recorded, so the layer can say why this slice has no photo.
+        fs.rmSync(path.join(SC, id), { recursive: true, force: true }); fs.mkdirSync(path.join(SC, id), { recursive: true });
+        fs.writeFileSync(path.join(SC, id, 'none.json'), JSON.stringify({ pandId: id, block: b.key, sliceM: +sliceM.toFixed(2), why: 'no panorama sees this slice past the other buildings (not a street front)' }, null, 1));
+        console.log(`${b.key} ${id.slice(-6)}: no panorama sees the slice`); continue;
+      }
+      await write(path.join(SC, id), c, { pandId: id, block: b.key, sliceM: +sliceM.toFixed(2), previousCropM: wallM, alongLineReversed: c.reversed, lineRunsRightToLeftFromStreet: lineReversed,
+        why: `house:crops cropped one ${wallM.toFixed(1)} m BAG wall (pickWall); the unit's slice on ${b.street} is ${sliceM.toFixed(1)} m` });
+      console.log(`${b.key} ${id.slice(-6)}: ${wallM.toFixed(1)} -> ${c.wallWidthM} m, ${c.panoramas.length} panoramas ${c.date}, missing ${c.missing}, oblique ${c.obliqueColumns} [${http.requests} req]`);
+    }
+    // Stretches of the line no member covers (between members): the neighbour pand there, greyed in the layer.
+    const iv = b.order.map(id => b.spans[id]).sort((p, q) => p[0] - q[0]);
+    let cur = 0, g = 0;
+    for (const [x0, x1] of iv) {
+      if (x0 > cur + 1) {
+        const key = `${b.key}-${++g}`, dir = path.join(SC, 'gaps', key);
+        if (!fs.existsSync(path.join(dir, 'front.json')) || force) {
+          const A = at(b, cur), B = at(b, x0), m = { x: (A.x + B.x) / 2 - n.x * 1.5, y: (A.y + B.y) / 2 - n.y * 1.5 };
+          const nb = (await neighbourhood(m)).find(f => pointInRing(m, f.ring));
+          const others = (await neighbourhood(m)).filter(f => f.id !== nb?.id).map(f => ({ ring: f.ring, height: f.height }));
+          const c = await cropSpan(A, B, n, wallHeight(nb?.height ?? 18), { date: dates[key], others });
+          if (c) await write(dir, c, { gap: key, block: b.key, fromM: +cur.toFixed(2), toM: +x0.toFixed(2), neighbourPand: nb ? nb.id.replace('NL.IMBAG.Pand.', '') : null, alongLineReversed: c.reversed, lineRunsRightToLeftFromStreet: lineReversed,
+            why: 'a stretch of the block line between unit members: a pand outside this unit, which no layer draws' });
+          console.log(`${key}: gap ${cur.toFixed(1)}-${x0.toFixed(1)} m, neighbour ${nb?.id ?? 'none'}, ${c ? `${c.panoramas.length} panoramas` : 'no panorama'}`);
+        }
+      }
+      cur = Math.max(cur, x1);
+    }
+  }
+  if (panoTracker.touched) { const r = await purgeFiles(panoTracker.touched); console.log(`purged ${r.files} source panoramas (${(r.bytes / 1e9).toFixed(2)} GB)`); }
+  console.log(`[${http.requests} requests, ${(http.bytes / 1e6).toFixed(0)} MB]`);
 } else if (cmd === 'layers') {
   // Review layers (coordinator, 2026-11-20; read by the local review tool as a compare round): per block
   // layers/<key>/{today,r1,r2}.jpg at one scale and left edge, padded with sky at the top to one height (the ground line
@@ -129,6 +217,9 @@ if (cmd === 'render') {
   // the street has a crop; photos.json with each photo's source and flags.
   // Crops live in r2's archive (one archive for every round).
   const ARCH = path.join(ROOT, 'artifacts/design-units/r2/crops-archive/pand-crops'), LAYERS = path.join(OUT, 'layers');
+  // A slice crop (slice-crops above: the pand's whole front on the unit's street) wins over house:crops' one-wall crop.
+  const SC = path.join(OUT, 'slice-crops'), cropDir = (id: string) => (fs.existsSync(path.join(SC, id, 'front.json')) ? path.join(SC, id) : path.join(ARCH, id));
+  const gapCrops = fs.existsSync(path.join(SC, 'gaps')) ? fs.readdirSync(path.join(SC, 'gaps')).map(g => ({ dir: path.join(SC, 'gaps', g), ...JSON.parse(fs.readFileSync(path.join(SC, 'gaps', g, 'front.json'), 'utf8')) })) : [];
   const poor: Record<string, string[]> = {};
   for (const b of todo.filter(x => !x.key.startsWith('regression-'))) {
     const dir = path.join(LAYERS, b.key);
@@ -151,7 +242,7 @@ if (cmd === 'render') {
     const photos: Array<Record<string, unknown>> = [];
     let n = 0;
     for (const id of ids) {
-      const jpg = path.join(ARCH, id, 'front.jpg'), meta = path.join(ARCH, id, 'front.json');
+      const jpg = path.join(cropDir(id), 'front.jpg'), meta = path.join(cropDir(id), 'front.json');
       if (!fs.existsSync(jpg) || !fs.existsSync(meta)) { photos.push({ pandId: id, file: null, why: 'no rectified crop (house:crops found no usable panorama)' }); (poor[b.key] ??= []).push(`${id.slice(-6)}: no crop`); continue; }
       const j = JSON.parse(fs.readFileSync(jpg.replace(/front\.jpg$/, 'front.json'), 'utf8'));
       const file = `photo-${String(++n).padStart(2, '0')}.jpg`, m = await sharp(jpg).metadata();
@@ -169,30 +260,59 @@ if (cmd === 'render') {
     // width is the drawings' sky.
     let row: Record<string, unknown> | null = null;
     const PPM = 50, s = PPM * k, skyPx = await sharp(path.join(OUT, b.key, 'today', 'front.png')).extract({ left: 0, top: 0, width: 1, height: 1 }).raw().toBuffer();
-    const placed: Array<{ pandId: string; x0: number; x1: number; photo: string | null; coverage: number; scale: 'fit' | 'true' | 'none'; cropWallM?: number }> = [], comp: sharp.OverlayOptions[] = [];
+    const placed: Array<{ pandId: string; x0: number; x1: number; photo: string | null; coverage: number; scale: 'fit' | 'true' | 'none'; cropWallM?: number; why?: string }> = [], comp: sharp.OverlayOptions[] = [];
     // A slice the photo does not cover: hatched, so a gap never reads as a wall (Nicolaas Maesstraat 155454: a 4.7 m crop was
     // stretched 2.7x into its 12.5 m slice).
-    const hatch = async (x0: number, x1: number) => {
+    const hatch = async (x0: number, x1: number, text = 'no photo') => {
       const w = x1 - x0; if (w < 2) return;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${H}"><defs><pattern id="h" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#d9d4cc"/><rect width="8" height="24" fill="#b9b2a6"/></pattern></defs><rect width="${w}" height="${H}" fill="url(#h)"/><text x="${w / 2}" y="${H / 2}" font-family="sans-serif" font-size="28" text-anchor="middle" fill="#6b6459">no photo</text></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${H}"><defs><pattern id="h" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#d9d4cc"/><rect width="8" height="24" fill="#b9b2a6"/></pattern></defs><rect width="${w}" height="${H}" fill="url(#h)"/><text x="${w / 2}" y="${H / 2}" font-family="sans-serif" font-size="28" text-anchor="middle" fill="#6b6459">${text}</text></svg>`;
       comp.push({ input: Buffer.from(svg), left: x0, top: 0 });
     };
     for (const id of b.order) {
-      const span = b.spans[id], jpg = path.join(ARCH, id, 'front.jpg'), meta = path.join(ARCH, id, 'front.json');
+      const span = b.spans[id], jpg = path.join(cropDir(id), 'front.jpg'), meta = path.join(cropDir(id), 'front.json');
       if (!span) continue;
       const x0 = Math.max(0, Math.round(span[0] * s)), x1 = Math.round(span[1] * s), have = fs.existsSync(jpg) && fs.existsSync(meta);
       if (!have || x1 - x0 < 2) { placed.push({ pandId: id, x0, x1, photo: null, coverage: 0, scale: 'none' }); await hatch(x0, x1); continue; }
+      // A slice no panorama sees (slice-crops wrote none.json): the one-wall crop is of another face, so hatch the slice and say why.
+      const none = path.join(SC, id, 'none.json');
+      if (fs.existsSync(none)) { placed.push({ pandId: id, x0, x1, photo: null, coverage: 0, scale: 'none', why: JSON.parse(fs.readFileSync(none, 'utf8')).why } as typeof placed[number]); await hatch(x0, x1, 'no street view of this face'); continue; }
       const j = JSON.parse(fs.readFileSync(meta, 'utf8')), m = await sharp(jpg).metadata(), ppm = Number(j.crop?.pixelsPerMetre) || 50;
       const sliceM = span[1] - span[0], wallM = Number(j.crop?.wallWidthM) || (m.width ?? 0) / ppm;
       // Stretch only a crop within 15% of its slice; otherwise its true scale from the slice start, the rest hatched.
       const fit = Math.abs(wallM / sliceM - 1) <= 0.15, w = fit ? x1 - x0 : Math.min(x1 - x0, Math.max(1, Math.round(wallM * s)));
       const h = Math.max(1, Math.round((m.height ?? 0) / ppm * s));
-      let img = await sharp(jpg).resize({ width: fit ? w : Math.max(1, Math.round(wallM * s)), height: h, fit: 'fill', kernel: 'lanczos3' }).png().toBuffer();
+      const pngFile = path.join(path.dirname(jpg), 'front.png'), hasAlpha = fs.existsSync(pngFile) && Number(j.flags?.missing) > 0.01;
+      if (hasAlpha) await hatch(x0, x1, 'not visible from the street');
+      let img = await sharp(hasAlpha ? pngFile : jpg).resize({ width: fit ? w : Math.max(1, Math.round(wallM * s)), height: h, fit: 'fill', kernel: 'lanczos3' }).png().toBuffer();
       if (!fit && wallM * s > w + 1) img = await sharp(img).extract({ left: 0, top: 0, width: w, height: h }).png().toBuffer();
-      placed.push({ pandId: id, x0, x1, photo: photos.find(p => p.pandId === id)?.file as string ?? null, coverage: +Math.min(1, w / (x1 - x0)).toFixed(3), scale: fit ? 'fit' : 'true', cropWallM: wallM });
+      placed.push({ pandId: id, x0, x1, photo: photos.find(p => p.pandId === id)?.file as string ?? null, coverage: +(Math.min(1, w / (x1 - x0)) * (hasAlpha ? 1 - Number(j.flags.missing) : 1)).toFixed(3), scale: fit ? 'fit' : 'true', cropWallM: wallM });
       if (!fit && w < x1 - x0) await hatch(x0 + w, x1);
       const top = H - h;
       comp.push(top >= 0 ? { input: img, left: x0, top } : { input: await sharp(img).extract({ left: 0, top: -top, width: w, height: H }).png().toBuffer(), left: x0, top: 0 });
+    }
+    // Stretches of the line between members (a pand outside the unit, which no layer draws): its photo greyed and labelled,
+    // or a label alone, so the gap never reads as a missing photo (David, ring-r3: "why so many missing photos?").
+    const gaps: Array<{ x0: number; x1: number; neighbourPand: string | null; photo: boolean }> = [];
+    {
+      const iv = placed.map(q => [q.x0, q.x1]).sort((p, q) => p[0] - q[0]);
+      let cur = 0;
+      for (const [g0, g1] of [...iv, [W, W]]) {
+        if (g0 - cur >= 0.8 * s) {
+          const gc = gapCrops.find(g => g.block === b.key && Math.abs(g.fromM * s - cur) < 0.5 * s && Math.abs(g.toM * s - g0) < 0.5 * s);
+          const w = g0 - cur;
+          if (gc) {
+            const ppm = Number(gc.crop.pixelsPerMetre), h = Math.max(1, Math.round(gc.crop.height / ppm * s));
+            let img = await sharp(path.join(gc.dir, 'front.jpg')).resize({ width: w, height: h, fit: 'fill' }).modulate({ saturation: 0.15, brightness: 1.08 }).png().toBuffer();
+            img = await sharp(img).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#ffffff" fill-opacity="0.35"/></svg>`), left: 0, top: 0 }]).png().toBuffer();
+            const top = H - h;
+            comp.push(top >= 0 ? { input: img, left: cur, top } : { input: await sharp(img).extract({ left: 0, top: -top, width: w, height: H }).png().toBuffer(), left: cur, top: 0 });
+          }
+          const fs2 = Math.min(28, Math.max(12, Math.floor(w / 9)));
+          comp.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${fs2 * 3}"><rect x="2" y="2" width="${w - 4}" height="${fs2 * 3 - 4}" rx="6" fill="#ffffff" fill-opacity="0.85" stroke="#8a8378" stroke-dasharray="6 4"/><text x="${w / 2}" y="${fs2 * 1.25}" font-family="sans-serif" font-size="${fs2}" text-anchor="middle" fill="#4a453d">not in this unit</text><text x="${w / 2}" y="${fs2 * 2.4}" font-family="sans-serif" font-size="${Math.round(fs2 * 0.75)}" text-anchor="middle" fill="#6b6459">${gc?.neighbourPand ? `pand …${String(gc.neighbourPand).slice(-6)}` : 'neighbour'}</text></svg>`), left: cur, top: Math.round(H * 0.45) });
+          gaps.push({ x0: cur, x1: g0, neighbourPand: gc?.neighbourPand ?? null, photo: !!gc });
+        }
+        cur = Math.max(cur, g1);
+      }
     }
     if (comp.length) {
       // A span past the drawn line's end (a corner pand's slice) is cut at the strip's edge.
@@ -201,12 +321,12 @@ if (cmd === 'render') {
       const dates = [...new Set(photos.filter(p => p.file && b.order.includes(String(p.pandId))).map(p => p.date))];
       row = { file: 'photo-row.jpg', registeredTo: `${conds.map(([, n]) => n + '.jpg').join(' / ')} (same width, height, scale, left edge and ground line)`, pxPerMetre: +s.toFixed(3),
         note: `each pand's rectified wall crop resampled to its slice of the block line when within 15% of it, else at its true scale with the uncovered rest hatched${dates.length > 1 ? `; mixed capture dates (${dates.join(', ')})` : ''}` };
-      fs.writeFileSync(path.join(dir, 'photo-row.json'), JSON.stringify({ width: W, height: H, pxPerMetre: +s.toFixed(3), groundY: H, coverage: +(placed.reduce((a, q) => a + q.coverage * (q.x1 - q.x0), 0) / Math.max(1, placed.reduce((a, q) => a + q.x1 - q.x0, 0))).toFixed(3), pands: placed }, null, 1));
+      fs.writeFileSync(path.join(dir, 'photo-row.json'), JSON.stringify({ width: W, height: H, pxPerMetre: +s.toFixed(3), groundY: H, coverage: +(placed.reduce((a, q) => a + q.coverage * (q.x1 - q.x0), 0) / Math.max(1, placed.reduce((a, q) => a + q.x1 - q.x0, 0))).toFixed(3), pands: placed, gaps }, null, 1));
     }
     fs.writeFileSync(path.join(dir, 'photos.json'), JSON.stringify({ block: b.key, street: b.street, buurt: b.buurt, title: b.title,
       layers: { ...Object.fromEntries(conds.map(([, n]) => [n, `${n}.jpg`])), width: W, height: H, pxPerMetre: PPM, note: 'one scale (50 px/m) and left edge; shorter strips padded with sky at the top' },
       photos, row, attribution: 'Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)',
-      source: 'rectified wall crops, scripts/house-crops/crops.ts (rankPanos, yearCandidates: clear straight views, then leaf-off, then newer years)' }, null, 1));
+      source: 'rectified wall crops, scripts/house-crops/crops.ts (rankPanos, yearCandidates: clear straight views, then leaf-off, then newer years); where that one-wall crop covered under 85% of the slice, the whole slice from scripts/design-units/span-crop.ts (method slice, several panoramas of one day)' }, null, 1));
     console.log(`${b.key}: ${W}x${H} strips, ${n}/${ids.length} photos${row ? ', row' : ''}`);
   }
   fs.writeFileSync(path.join(LAYERS, 'poor.json'), JSON.stringify(poor, null, 1));
