@@ -13,6 +13,22 @@
    "image": "source-data://pand-reference-walls/0363100012165687/w03-29.jpg",
    "sha256": "98af4bed0669adfb333f3ed3b02eac268393e0e717aa1e5564fbd8baf5a5c1d8",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2022-12-15-w07-220",
+   "kind": "street-panorama",
+   "capturedAt": "2022-12-15",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002864_pano_0002_000011/",
+   "image": "staging/pand-reference-walls/0363100012165687/w07-220.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2022-12-15-w02-130L",
+   "kind": "street-panorama",
+   "capturedAt": "2022-12-15",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002864_pano_0002_000011/",
+   "image": "staging/pand-reference-walls/0363100012165687/w02-130L.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -172,5 +188,51 @@
    2,
    3
   ]
- }
+ },
+ "otherWallsGrid": [
+  {
+   "source": "pano-2022-12-15-w07-220",
+   "bearings": [
+    225,
+    315
+   ],
+   "storeys": 11,
+   "pitch": 0.6,
+   "window": {
+    "w": 1,
+    "h": 0.4,
+    "sill": 0.35
+   },
+   "groundWindow": "blank",
+   "frame": "#6e6c66",
+   "wall": {
+    "colour": "#d3d0c6",
+    "material": "panel"
+   },
+   "note": "car-park side: off-white concrete with dark grilled ventilation slots about 1.2 m tall per 3.0 m deck, divided every 1.8 m",
+   "by": "eye"
+  },
+  {
+   "source": "pano-2022-12-15-w02-130L",
+   "bearings": [
+    135,
+    120
+   ],
+   "storeys": 11,
+   "rows": 1,
+   "pitch": 1,
+   "window": {
+    "w": 0.3,
+    "h": 0.3,
+    "sill": 0.3
+   },
+   "groundWindow": "blank",
+   "wall": {
+    "colour": "#dedcd5",
+    "material": "panel"
+   },
+   "note": "south-east side: a blank white tiled panel wall above the arcade roof (a few small high windows not drawn)",
+   "by": "eye"
+  }
+ ]
 }

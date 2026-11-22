@@ -31,6 +31,14 @@
    "image": "source-data://pand-reference-walls/0363100012243487/w05-341L.jpg",
    "sha256": "75e08070da05655d4bfe54120dcc2e5d558f96117542b844491dbec23d8a5932",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2021-03-19-w06-72",
+   "kind": "street-panorama",
+   "capturedAt": "2021-03-19",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002050_pano_0000_000672/",
+   "image": "staging/pand-reference-walls/0363100012243487/w06-72.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -298,5 +306,35 @@
    4,
    5
   ]
- }
+ },
+ "otherWallsGrid": [
+  {
+   "source": "pano-2021-03-19-w06-72",
+   "storeys": 7,
+   "groundRatio": 1.25,
+   "rows": 5,
+   "pitch": 0.9,
+   "window": {
+    "w": 0.62,
+    "h": 0.8,
+    "sill": 0.08,
+    "panes": {
+     "cols": 2,
+     "rows": 1
+    }
+   },
+   "groundWindow": {
+    "w": 0.85,
+    "h": 0.85,
+    "sill": 0.03
+   },
+   "frame": "#3b3a36",
+   "wall": {
+    "colour": "#b89a58",
+    "material": "brick"
+   },
+   "note": "golden glazed-brick frame grid on every side: about 2.7 m bays, deep-set 1.95 x 2.25 m dark-framed windows, a 3.4 m glazed ground storey, four window rows over it and a set-back roof storey (no windows drawn in the 3DBAG wall's top)",
+   "by": "eye"
+  }
+ ]
 }

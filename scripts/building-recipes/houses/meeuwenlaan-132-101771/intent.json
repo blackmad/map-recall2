@@ -22,6 +22,14 @@
    "image": "source-data://pand-reference-walls/0363100012101771/w04-286L.jpg",
    "sha256": "cc1b941cbff400bbbee9c3d857d779294dd2b19da201f1a28aa6882484e2e7fa",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2024-10-22-w01-3",
+   "kind": "street-panorama",
+   "capturedAt": "2024-10-22",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-22_10-41-53_00306/",
+   "image": "staging/pand-reference-walls/0363100012101771/w01-3.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -206,5 +214,33 @@
    2,
    3
   ]
- }
+ },
+ "otherWallsGrid": [
+  {
+   "source": "pano-2024-10-22-w01-3",
+   "bearings": [
+    0,
+    345,
+    15
+   ],
+   "storeys": 6,
+   "pitch": 0.95,
+   "window": {
+    "w": 0.58,
+    "h": 0.63,
+    "sill": 0.22,
+    "panes": {
+     "cols": 3,
+     "rows": 3
+    }
+   },
+   "frame": "#ebeae5",
+   "wall": {
+    "colour": "#bfb7a1",
+    "material": "brick"
+   },
+   "note": "north wing: pale yellow-grey brick school, white small-paned 2.25 x 2.6 m windows at 3.9 m on 4.1 m storeys",
+   "by": "eye"
+  }
+ ]
 }

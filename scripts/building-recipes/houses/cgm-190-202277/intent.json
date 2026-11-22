@@ -22,6 +22,14 @@
    "image": "source-data://pand-reference-walls/0363100012202277/w03-78.jpg",
    "sha256": "a6ae98a492fb354abdcc28944d4b7f84f936be992b7c37213fc06d97cce17b43",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2020-02-07-w06-347L",
+   "kind": "street-panorama",
+   "capturedAt": "2020-02-07",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001630_pano_0001_000447/",
+   "image": "staging/pand-reference-walls/0363100012202277/w06-347L.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -177,5 +185,29 @@
    1,
    2
   ]
- }
+ },
+ "otherWallsGrid": [
+  {
+   "source": "pano-2020-02-07-w06-347L",
+   "bearings": [
+    345,
+    330
+   ],
+   "storeys": 3,
+   "rows": 1,
+   "pitch": 1,
+   "window": {
+    "w": 0.3,
+    "h": 0.3,
+    "sill": 0.3
+   },
+   "groundWindow": "blank",
+   "wall": {
+    "colour": "#b2b0a8",
+    "material": "render"
+   },
+   "note": "north side: a blank pale grey rendered hall wall with green loading doors (doors not drawn)",
+   "by": "eye"
+  }
+ ]
 }

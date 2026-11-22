@@ -28,6 +28,14 @@
    "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-18_08-56-14_00220/",
    "image": "staging/pand-reference-walls/0363100012093853/w03-45.jpg",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2019-11-08-w06-225",
+   "kind": "street-panorama",
+   "capturedAt": "2019-11-08",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316060226-000473_pano_0004_000049/",
+   "image": "staging/pand-reference-walls/0363100012093853/w06-225.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -150,5 +158,33 @@
   "Refit 2026-10-25 (issue #59): the block is mid brown brick, not tan: #615249 (the brick between the balconies on w02-135 reads #7a675c in game tints; the first fit took #b49468). walls[0]: recessed loggias with solid grey parapets in alternate bays on storeys 1-3 (the deep balcony runs), in place of slab balconies every fourth bay. walls[1] (w01-315): smaller punched windows (w 0.45, h 0.5, the photo upper glazing 0.09-0.30) and projecting solid-parapet balconies in every second bay. Gate misreads, allowed as inferred: walls[0] photo wall #1a1711 is the dark balcony recesses, not the brick (the crop shows brown brick between them; its glazing 0.70 counts those recesses); walls[1] is backlit with the sun in frame (raw #474541); walls[2] crop from 5.2 m.",
   "roof.flatHex #7a8387: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5383: slot slate, rgb 123/132/132, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
   "roof.pitchedHex #7a8387: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5383: slot slate, rgb 123/132/132, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
+ ],
+ "otherWallsGrid": [
+  {
+   "source": "pano-2019-11-08-w06-225",
+   "storeys": 5,
+   "pitch": 0.8,
+   "window": {
+    "w": 0.55,
+    "h": 0.45,
+    "sill": 0.3,
+    "panes": {
+     "cols": 2,
+     "rows": 1
+    }
+   },
+   "groundWindow": {
+    "w": 0.6,
+    "h": 0.6,
+    "sill": 0.12
+   },
+   "frame": "#2c3e6e",
+   "wall": {
+    "colour": "#bea47c",
+    "material": "brick"
+   },
+   "note": "buff brick with pale concrete floor bands, blue-framed 1.4 m + 0.6 m window pairs on 2.8 m storeys",
+   "by": "eye"
+  }
  ]
 }

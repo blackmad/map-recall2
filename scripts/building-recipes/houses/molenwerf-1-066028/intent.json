@@ -40,6 +40,14 @@
    "image": "source-data://pand-reference-walls/0363100012066028/w04-268.jpg",
    "sha256": "760531a5e978e3281bd36b864ef428533467844983a1a210a4ca8b725119544b",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2019-11-07-w03-358L",
+   "kind": "street-panorama",
+   "capturedAt": "2019-11-07",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316060226-000470_pano_0000_001820/",
+   "image": "staging/pand-reference-walls/0363100012066028/w03-358L.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -172,5 +180,24 @@
   "groups": [
    0
   ]
- }
+ },
+ "otherWallsGrid": [
+  {
+   "source": "pano-2019-11-07-w03-358L",
+   "storeys": 10,
+   "pitch": 0.55,
+   "window": {
+    "w": 1,
+    "h": 0.33,
+    "sill": 0.33
+   },
+   "frame": "#3a3a3c",
+   "wall": {
+    "colour": "#5b4641",
+    "material": "brick"
+   },
+   "note": "purple-brown brick office with a continuous dark-framed window band per 3.2 m storey (about 1.1 m tall, mullions 1.8 m)",
+   "by": "eye"
+  }
+ ]
 }

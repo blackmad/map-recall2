@@ -31,6 +31,14 @@
    "image": "source-data://pand-reference-walls/0363100012240319/w03-340.jpg",
    "sha256": "ac5de50a1dcbcc073f04aa309e098b0d6c970e47ae2127757d38ccbd86ac8174",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2018-05-15-w05-340",
+   "kind": "street-panorama",
+   "capturedAt": "2018-05-15",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-000721_pano_0000_000867/",
+   "image": "staging/pand-reference-walls/0363100012240319/w05-340.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -176,5 +184,33 @@
    2
   ]
  },
- "budgetTriangles": 14000
+ "budgetTriangles": 14000,
+ "otherWallsGrid": [
+  {
+   "source": "pano-2018-05-15-w05-340",
+   "bearings": [
+    345,
+    0
+   ],
+   "storeys": 10,
+   "pitch": 0.4,
+   "window": {
+    "w": 1,
+    "h": 0.3,
+    "sill": 0.45
+   },
+   "groundWindow": {
+    "w": 1,
+    "h": 0.8,
+    "sill": 0.05
+   },
+   "frame": "#2b2d30",
+   "wall": {
+    "colour": "#4c4e51",
+    "material": "panel"
+   },
+   "note": "north side: dark grey metal cladding with a narrow window strip per 3.5 m storey (mullions about 1.4 m) over a glazed ground storey",
+   "by": "eye"
+  }
+ ]
 }

@@ -22,6 +22,14 @@
    "image": "source-data://pand-reference-walls/0363100012129127/w02-340.jpg",
    "sha256": "6481c93feeff591fbaa162c5fff39ea6f8233664feccdd2943fbbc0f1a0fd8f6",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2018-05-15-w01-250",
+   "kind": "street-panorama",
+   "capturedAt": "2018-05-15",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-000720_pano_0002_000966/",
+   "image": "staging/pand-reference-walls/0363100012129127/w01-250.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -163,5 +171,34 @@
    2
   ]
  },
- "budgetTriangles": 13000
+ "budgetTriangles": 13000,
+ "otherWallsGrid": [
+  {
+   "source": "pano-2018-05-15-w01-250",
+   "bearings": [
+    255,
+    270
+   ],
+   "storeys": 9,
+   "groundRatio": 2,
+   "pitch": 1.1,
+   "window": {
+    "w": 0.7,
+    "h": 0.65,
+    "sill": 0.3,
+    "panes": {
+     "cols": 2,
+     "rows": 1
+    }
+   },
+   "groundWindow": "blank",
+   "frame": "#2e3134",
+   "wall": {
+    "colour": "#a9a49a",
+    "material": "panel"
+   },
+   "note": "rear: a two-storey grey panel plinth (about 6 m) under a balcony slab of pale slab edges and dark-framed balcony doors, about 3.3 m bays on 3.0 m storeys",
+   "by": "eye"
+  }
+ ]
 }
