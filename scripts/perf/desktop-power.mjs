@@ -14,7 +14,7 @@
 //
 //   PORT=4646 node scripts/perf/desktop-power.mjs <out.json> [--dpr 2] [--w 1512] [--h 900] [--hz 120] [--warm 15]
 //     [--ride 60] [--qs 'a=1'] [--profile] [--trace 5] [--floor] [--still 0 (seconds stopped after the ride)]
-// BUNDLES_DIR=<dir> serves *.bundle.js from a scratch build. Rides on rails (tier-ride.mjs): the race route Geldersekade <->
+// ORIGIN=https://rideamsterdam.nl GAME_PATH=/ride measures the deployed game. BUNDLES_DIR=<dir> serves *.bundle.js from a scratch build. Rides on rails (tier-ride.mjs): the race route Geldersekade <->
 // Nieuwmarkt at a steady 120 px/s, input ignored, questions never hold the ride.
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
@@ -151,7 +151,7 @@ const START = [52.37665, 4.90115], FINISH = [52.37265, 4.90035];
 const hash = `#race=${START[0]},${START[1]},${START[0]},${START[1]},${FINISH[0]},${FINISH[1]}`;
 const qs = `?travel=car&framePhases=1${log.qs ? `&${log.qs.replace(/^[?&]/, '')}` : ''}`;
 const tLoad = Date.now();
-await page.goto(`${origin}/canal-drive/${qs}${hash}`, { waitUntil: 'commit' });
+await page.goto(`${origin}${process.env.GAME_PATH ?? '/canal-drive/'}${qs}${hash}`, { waitUntil: 'commit' });
 await page.waitForFunction(() => { const g = window.canalRecallGame; return g && g.state === 4 && (!g.camera || !g.camera.introOverview); }, null, { timeout: 240_000, polling: 500 });
 log.rideStartS = (Date.now() - tLoad) / 1000;
 say(`ride started after ${log.rideStartS} s`);
