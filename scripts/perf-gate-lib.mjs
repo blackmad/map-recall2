@@ -11,12 +11,14 @@
 //   aerial    - the aerial/farShell rows; produced by `node scripts/perf-gate.mjs --aerial` (one aerial-pan run),
 //               external in a default run.
 // A budgets.json key with no entry in ROWS also fails, so a new budget cannot be added and then ignored.
+// 2026-11-28 (perf end-game lane 1): the 16 reportOnly rows, desktopMotionP99Ms and draws (851, MapLibre era) left
+// budgets.json (archived in docs/perf/budgets-archive-20261128.json); the reportOnly path stays for a row David adds.
+// Per-frame counts are gated by tests/perf/frame-budget.json (scripts/perf/frame-budget-gate.ts), not here.
 
 const first = (a) => (Array.isArray(a) ? a[0] : undefined);
 const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined);
 
 export const ROWS = {
-  draws: { collector: 'owners', get: c => num(c.owners?.gl?.drawCallsMedian) },
   programs: { collector: 'motion', get: c => num(first(c.motion?.results)?.gl?.programCount) },
   motionBudget: {
     collector: 'motion',
@@ -26,7 +28,6 @@ export const ROWS = {
     },
     over: (m, b) => m[0] > b[0] || m[1] > b[1] || m[2] > b[2],
   },
-  desktopMotionP99Ms: { collector: 'motion', get: c => num(first(c.motion?.results)?.motion?.frames?.p99) },
   // ThreeBuildings stats().textureMB at the end of the DPR 2 own-engine motion ride (crisp-textures.spec.ts reads the same).
   desktopTextureMB: { collector: 'motion', get: c => num(first(c.motion?.results)?.gl?.facadeTextureMB) },
   // Published world-v1 cells on disk (each cell file is already gzip): worldCellsGzipBytes() below, in MB of 1e6 bytes.
@@ -48,20 +49,11 @@ export async function worldCellsGzipBytes(dir = 'public/data/extracts/amsterdam/
 
 const E2E = (spec, env = '') => `${env}npx playwright test ${spec}`;
 export const EXTERNAL = {
-  timeToRideS: 'node scripts/time-to-ride-device.mjs',
-  iphoneHeapMB: 'node scripts/heap-ride.mjs --device iphone (forced GC)',
-  iphoneArrayBuffersMB: 'node scripts/heap-ride.mjs --device iphone',
-  iphoneGlBuffersMB: 'node scripts/heap-ride.mjs --device iphone --gl',
   roadGraphMB: 'node scripts/heap-ride.mjs (claimed owners)',
   worldRideDownloadMB: 'tests/e2e/world-v1-bytes.spec.ts with WORLD_BYTES=1 (gzip fetched)',
   desktopRideHeapGrowthPct: 'node scripts/heap-ride.mjs --ride 10 min',
   iphoneMotionP99Ms: 'node scripts/motion-stutter.mjs --device iphone --throttle 4 --warmup 10 --measure 60',
   popInSwapsNear: E2E('tests/e2e/swap-gate.spec.ts', 'PERF_SWAPS=1 '),
-  iphoneRideStartOver200Ms: 'node scripts/motion-stutter.mjs --device iphone --throttle 4 --starts default,change,next,free',
-  desktopRideStartOver100MsWarm: 'node scripts/motion-stutter.mjs --runs warm --starts change,free,next',
-  desktopColdStartOver200Ms: 'node scripts/motion-stutter.mjs --runs cold --seconds 0 --starts default',
-  iphoneColdStartOver100Ms: 'node scripts/motion-stutter.mjs --device iphone --throttle 4 --runs cold --starts default',
-  popInSwapsMid: E2E('tests/e2e/swap-gate.spec.ts', 'PERF_SWAPS=1 SWAP_GATE_MID=1 '),
 };
 // Rows a spec enforces itself against the same budgets.json value (spec path relative to the repo root).
 export const SPEC_ENFORCED = {
@@ -122,7 +114,9 @@ export function evaluate(budgets, collected, { aerial = false, device = 'desktop
     }
   }
   const na = rows.filter(r => r.status === 'n/a');
-  return { rows, naKeys: na.map(r => r.key), over: rows.filter(r => r.over).map(r => r.key), exitCode: na.length ? 1 : 0 };
+  const over = rows.filter(r => r.over).map(r => r.key);
+  // Over fails like n/a (2026-11-28): a budget row is a limit, never a finding printed beside a green exit.
+  return { rows, naKeys: na.map(r => r.key), over, exitCode: na.length || over.length ? 1 : 0 };
 }
 
 export const format = (r) =>

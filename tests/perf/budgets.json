@@ -1,12 +1,6 @@
 {
   "note": "P0 baselines (engine programme). Do not change a value without a new dated measurement and its source.",
   "entries": {
-    "draws": {
-      "value": 851,
-      "unit": "draw calls (desktop ride)",
-      "source": "TODO.md desktop ride at 60° chase pitch, ride-perf fixed route",
-      "date": "2026-10-24"
-    },
     "programs": {
       "value": {
         "desktop": 45,
@@ -29,38 +23,6 @@
       "unit": "MOTION_BUDGET {longestMs, over100, over50} in tests/e2e/ride-perf.spec.ts",
       "source": "docs/perf-motion-stutter-20261016.md",
       "date": "2026-10-16"
-    },
-    "iphoneHeapMB": {
-      "value": 250,
-      "unit": "MB JS heap at ride start, iPhone profile, scripts/heap-ride.mjs with a forced GC",
-      "source": "integrator decision 2026-11-01 (user: use your judgement): the programme's 160 MB assumed MapLibre's duplicate building source and workers were gone, which happens at the P5 flip; 305 MB measured 2026-11-01, the road lane's data cuts and 6 phone tiles continue; 160 is re-evaluated after the flip",
-      "date": "2026-11-01",
-      "reportOnly": true,
-      "reportOnlySince": "2026-11-09 (#309: measured by heap-ride/time-to-ride/start-frame collectors, never fails the gate)"
-    },
-    "iphoneArrayBuffersMB": {
-      "value": 67,
-      "unit": "MB ArrayBuffers, iPhone profile",
-      "source": "docs/handoffs/lane-perf-phones-20261023.md; artifacts/perf/phone-memory-iphone.json",
-      "date": "2026-10-24",
-      "reportOnly": true,
-      "reportOnlySince": "2026-11-09 (#309: measured by heap-ride/time-to-ride/start-frame collectors, never fails the gate)"
-    },
-    "iphoneGlBuffersMB": {
-      "value": 140,
-      "unit": "MB GL buffers, iPhone profile",
-      "source": "docs/handoffs/lane-perf-phones-20261023.md; artifacts/perf/phone-memory-iphone.json",
-      "date": "2026-10-24",
-      "reportOnly": true,
-      "reportOnlySince": "2026-11-09 (#309: measured by heap-ride/time-to-ride/start-frame collectors, never fails the gate)"
-    },
-    "timeToRideS": {
-      "value": 7.5,
-      "unit": "seconds",
-      "source": "docs/performance/2026-10-06/README.md (desktop city-ready 7.5 s)",
-      "date": "2026-10-06",
-      "reportOnly": true,
-      "reportOnlySince": "2026-11-09 (#309: measured by heap-ride/time-to-ride/start-frame collectors, never fails the gate)"
     },
     "worldCellsCityMB": {
       "value": 10,
@@ -99,17 +61,6 @@
       "source": "lane E2 2026-11-05 (#215): measured +4 % main thread (225 -> 234 MB), +8 % workers (136 -> 147 MB); 8 rides without reload flat; the Nov 2 crash dump shows the renderer process at ~3.2 GB with 12 workers against a ~3.3 GB per-process limit, which one ride (~380 MB) never approaches",
       "date": "2026-11-05"
     },
-    "desktopMotionP99Ms": {
-      "value": 33,
-      "unit": "ms p99 frame time over the perf-gate 60 s own-engine motion ride (motion-stutter, DPR 2, headless 60 Hz: quantised to 16.7/33.3, measure at 1-min load < 8)",
-      "source": "lane E2 2026-11-05: 10.4 ms headed at 120 Hz, 16.8 ms headless; 0 frames > 100 ms in motion; ride start still has 2-3 frames > 100 ms (first draw 35-84 ms, labels 42-49 ms); #299 2026-11-09: three gate runs 16.8 at load 3.6/10.9/17.0 — the 33.3 reading of 11-09 was load noise; a frames-over-20-ms count would be a steadier row",
-      "date": "2026-11-05",
-      "measured": [
-        16.8,
-        16.8,
-        16.8
-      ]
-    },
     "iphoneMotionP99Ms": {
       "value": 50,
       "unit": "ms p99 frame time over a 60 s own-engine ride, iPhone profile at 4x",
@@ -133,49 +84,6 @@
       "unit": "samples (of 41) in which a bump into a house front hides or dims that house under ?engine=own (tests/e2e/rider-cover-bump.spec.ts, Nieuwe Leliestraat and Bloemgracht)",
       "source": "lane E1 2026-11-05 (#214): old point-in-footprint rule 37/41 and 40/41 at Nieuwe Leliestraat; route-aware rule 0/41 at both streets",
       "date": "2026-11-05"
-    },
-    "iphoneRideStartOver200Ms": {
-      "value": 0,
-      "unit": "frames over 200 ms in the first 10 s after RACING, iPhone 13 profile at 4x, own engine, any start type (scripts/motion-stutter.mjs --starts default,change,next,free)",
-      "source": "lane E5 2026-11-05 (#218): before 1-2 per start (longest 367 ms), after 0 across 2 cold starts, 6 route changes, 4 free rides, 4 next starts; label frame 162 -> <20 ms, ground budget on by default",
-      "date": "2026-11-05",
-      "reportOnly": true,
-      "reportOnlySince": "2026-11-09 (#309: measured by heap-ride/time-to-ride/start-frame collectors, never fails the gate)"
-    },
-    "desktopRideStartOver100MsWarm": {
-      "value": 0,
-      "unit": "frames over 100 ms in the first 10 s after RACING on a route change, Free Ride or next-from-finish start, desktop perf viewport, own engine",
-      "source": "lane E5 2026-11-05 (#218): before 1,1,0,0,0,0 on route changes; after 0 on all; the cold first start stays red at 1 (was 6)",
-      "date": "2026-11-05",
-      "reportOnly": true,
-      "reportOnlySince": "2026-11-09 (#309: measured by heap-ride/time-to-ride/start-frame collectors, never fails the gate)"
-    },
-    "desktopColdStartOver200Ms": {
-      "value": 0,
-      "unit": "frames over 200 ms in the first 10 s after RACING on the cold first start, desktop perf viewport, own engine, fresh browser (scripts/motion-stutter.mjs --runs cold --seconds 0 --starts default)",
-      "source": "lane E6 2026-11-05 (#219): before 1,1,1 (longest 217 ms), after 0,0,0 (longest 133-150 ms, one major GC); over 100 ms still 1 per run, held on the board",
-      "date": "2026-11-05",
-      "reportOnly": true,
-      "reportOnlySince": "2026-11-09 (#309: measured by heap-ride/time-to-ride/start-frame collectors, never fails the gate)"
-    },
-    "iphoneColdStartOver100Ms": {
-      "value": 8,
-      "unit": "frames over 100 ms in the first 10 s after RACING on the cold first start, iPhone 13 profile at 4x, own engine, fresh browser",
-      "source": "lane E6 2026-11-05 (#219): before 17,17,17, after 7,7,8; the line holds the gain, the target (<= 5, 0 over 200 ms) stays on the board: one 233-250 ms major GC per start remains",
-      "date": "2026-11-05",
-      "reportOnly": true,
-      "reportOnlySince": "2026-11-09 (#309: measured by heap-ride/time-to-ride/start-frame collectors, never fails the gate)"
-    },
-    "popInSwapsMid": {
-      "value": {
-        "desktop": 88,
-        "iphone": 241
-      },
-      "reportOnly": true,
-      "unit": "swapped objects of >= 400 px^2 at 120-300 m of the rider (ownership-flip area) during the pinned 60 s ride under ?engine=own (tests/e2e/swap-gate.spec.ts, PERF_SWAPS=1); gating only with SWAP_GATE_MID=1, which stays OFF",
-      "note": "REPORT-ONLY, not a passing gate: the target is 0; the values are today's measurement. The probe counts ownership-flip area, so a roofed shell (shellRoofs) raises the count without more swap events; gate the band on visible dE per swap before turning SWAP_GATE_MID on.",
-      "source": "lane R1-A 2026-11-06 (#223) at 6105b6244: before (&swapComplement=0&shellRoofs=0, same bundles) 60 desktop / 135 iPhone, after 88 (shell->detail 82, detail->shell 5, extras 1) / 241 (detail->shell 218); swap event counts identical before and after (iPhone 29 shell->detail, 31 detail->shell)",
-      "date": "2026-11-06"
     },
     "desktopTextureMB": {
       "value": 90,
@@ -235,45 +143,6 @@
       "source": "lane R1-C 2026-11-06 (#225) at 8d9a22a6f, harness scripts/aerial-pan.mjs (npm run perf:aerial): 3-min Free Ride aerial sweep Centrum -> S1 Hoftuin -> S4 Zuidas -> West -> Oost -> Dam at 300 m/s, sampled every 5 s after forced GC; installed Chrome on Metal, headed, desktop 1512x982 DPR 2 and iPhone 13 profile; before: 5197 desktop / 4910 iPhone",
       "date": "2026-11-06"
     },
-    "aerialTexturesGrowthPct": {
-      "value": 10,
-      "reportOnly": true,
-      "measured": {
-        "desktop": 20,
-        "iphone": 2
-      },
-      "unit": "% growth of renderer.info.memory.textures, peak of the last minute vs minute 1 of the aerial pan",
-      "note": "RED TODAY on desktop (+20 %, 45 -> 54 textures); recorded report-only, NOT a passing gate.",
-      "source": "lane R1-C 2026-11-06 (#225) at 8d9a22a6f, harness scripts/aerial-pan.mjs (npm run perf:aerial): 3-min Free Ride aerial sweep Centrum -> S1 Hoftuin -> S4 Zuidas -> West -> Oost -> Dam at 300 m/s, sampled every 5 s after forced GC; installed Chrome on Metal, headed, desktop 1512x982 DPR 2 and iPhone 13 profile; before: +20 % desktop (60 -> 72), +18 % iPhone",
-      "date": "2026-11-06"
-    },
-    "aerialP99Ms": {
-      "value": {
-        "desktop": 33,
-        "iphone": 50
-      },
-      "reportOnly": true,
-      "measured": {
-        "desktop": 75.0,
-        "iphone": 100.1
-      },
-      "unit": "ms frame p99, worst 5 s window of the aerial pan (median window: 100 desktop / 51 iPhone)",
-      "note": "RED on desktop (124.8 worst window, median window 83.3; frames > 100: 38), iPhone 100.1 against the 80 target (median window 50.3, frames > 100: 15); recorded report-only, NOT a passing gate. R3-F (#241) removed the CPU owners: building bases absent while aerial, game frame sum over the worst frames 831 -> 191 ms desktop / 697 -> 154 iPhone, labels worst 88 -> 53 / 15 -> 4 ms. The residual is GPU/compositor-bound: LoAF records 0-4 main-thread frames > 100 ms per run against 31-49 rAF intervals; long windows track draw count (1,035-1,313 vs ~650), landmarks own 1,327 of 1,654 draws at the desktop peak (80 %), own-ground owns the iPhone draws (388-510). Next levers: landmark aerial LOD / batching (proposed R4-B), R4-A coarse tier for the facade share. 2026-11-07 night, quiet machine, baked tier + R4-C on: worst window 118.3 and 175.0 ms in two runs (median windows 74.7 / 66.7), frames > 100: 21 / 52; flags off 183.3 / 149.9, 55 / 81. R4-E 2026-11-08 (#248): the residual was main-thread arrival work (tile-arrival delivery ~60 ms per tile, inventory-trees rebuilds 70-235 ms, baked installs bunching) on fetch-ring jumps, not the GPU; the R3-F LoAF reading was a harness trim bug (arrays emptied after the first window). ?arrivalPace=1 (desktop default since 2026-11-08): harness 300 m/s 20 / 27 frames over 100, worst window 100.0 / 100.2 ms (off 79 / 61, 154.1 / 142.1); continuous 120 m/s player-like pan (--continuous) 8 / 12 frames, 91.7 / 91.6 ms (off 38 / 52, 140.8 / 141.6), both gates met. The measured desktop value is the harness mode, comparable with the rows above. R4-F 2026-11-08 (#249): ?ringFootprint (1.5 km footprint ring from the air) + ?treesIncremental (per-tile compiled tree instances), both desktop defaults: harness 4 / 2 frames over 100, worst window 75.0 / 74.7 (off 39 / 15, 125.2 / 91.2); continuous 0 / 0, 50.0 / 50.0 (off 10 / 9, 85.3 / 83.6). GREEN on desktop in both modes; iPhone unmeasured.",
-      "source": "lane R3-F 2026-11-07 (#241) at 79ed122ed, harness scripts/aerial-pan.mjs (npm run perf:aerial) headed installed Chrome on Metal, 3-min pan --every 5, lane defaults (groundBasesAerial, labelBudget 4 ms, labelClipTries, aerial POI thinning, sticky winners); run-to-run noise: desktop frames > 100 ranged 29-49 across eight runs of the same bundles",
-      "date": "2026-11-08"
-    },
-    "aerialFramesOver250Ms": {
-      "value": 0,
-      "reportOnly": true,
-      "measured": {
-        "desktop": 0,
-        "iphone": 0
-      },
-      "unit": "frames over 250 ms during the 3-min aerial pan",
-      "note": "GREEN after R3-F (#241): 0 / 0 over the 3-min pan with lane defaults (1 iPhone frame of 317 ms with every flag off); recorded report-only.",
-      "source": "lane R3-F 2026-11-07 (#241) at 79ed122ed, harness scripts/aerial-pan.mjs (npm run perf:aerial) headed installed Chrome on Metal, 3-min pan --every 5, lane defaults (groundBasesAerial, labelBudget 4 ms, labelClipTries, aerial POI thinning, sticky winners); run-to-run noise: desktop frames > 100 ranged 29-49 across eight runs of the same bundles",
-      "date": "2026-11-07"
-    },
     "farShellCellsMax": {
       "value": {
         "desktop": 160,
@@ -298,135 +167,10 @@
       },
       "unit": "MB of far-shell geometry on the GPU in the aerial pan (fetched gz: 2.6 MB desktop / 0.81 MB iPhone)",
       "source": "lane R2-B 2026-11-06 (#229) at 6a72b6283, scripts/aerial-pan.mjs 180 s pan, real Chrome, exclusive lock, staged world with far/ (format 6)"
-    },
-    "aerialDrawsMax": {
-      "value": 400,
-      "reportOnly": true,
-      "measured": {
-        "desktop": 529,
-        "iphone": 1524
-      },
-      "unit": "max draw calls in a sampled frame of the aerial pan",
-      "note": "RED TODAY, report-only: the resident tier alone drew 1,166-2,147 before any far shell (far shells add about 150 at most); the lever is merging coarse chunks per cell in the resident tier, not the far tier. 2026-11-07 night after R4-B + R4-C (chunk merge + lod2) on a quiet machine: 529 / 490 desktop against 1,371 / 1,900 with the R4-C flags off; iPhone not re-measured.",
-      "source": "lane R2-B 2026-11-06 (#229) at 6a72b6283, scripts/aerial-pan.mjs 180 s pan, real Chrome, exclusive lock, staged world with far/ (format 6)",
-      "date": "2026-11-07"
-    },
-    "aerialGameFrameWorstSumMs": {
-      "value": {
-        "desktop": 250,
-        "iphone": 250
-      },
-      "reportOnly": true,
-      "measured": {
-        "desktop": 191,
-        "iphone": 154
-      },
-      "unit": "ms, sum of the `game frame` phase over the worst frames of the 3-min aerial pan (framePhases=1); main-thread work the game itself owns, before three render main",
-      "note": "R3-F (#241): 831 -> 191 desktop, 697 -> 154 iPhone once building bases are held off aerial frames and time-sliced on catch-up (?groundBasesAerial=0 restores). Report-only row proposed by the lane; the value is a provisional ceiling, tighten after R3-G/R4-A.",
-      "source": "lane R3-F 2026-11-07 (#241) at 79ed122ed, harness scripts/aerial-pan.mjs (npm run perf:aerial) headed installed Chrome on Metal, 3-min pan --every 5, lane defaults (groundBasesAerial, labelBudget 4 ms, labelClipTries, aerial POI thinning, sticky winners); run-to-run noise: desktop frames > 100 ranged 29-49 across eight runs of the same bundles",
-      "date": "2026-11-07"
-    },
-    "aerialLabelChurnPerSec": {
-      "value": {
-        "desktop": 25,
-        "iphone": 12
-      },
-      "reportOnly": true,
-      "measured": {
-        "desktop": 16.7,
-        "iphone": 7.9
-      },
-      "unit": "label entries + exits per second over the 3-min aerial pan (labelStats.churn per full placement x placements per second)",
-      "note": "R3-F (#241): 102.8 -> 16.7 desktop, 45.4 -> 7.9 iPhone with sticky winners (?labelSticky=0), the 800 ms aerial cadence and aerial POI thinning (?labelAerialPois=1 restores). The user's 'bouncing labels' from the air. Report-only row proposed by the lane.",
-      "source": "lane R3-F 2026-11-07 (#241) at 79ed122ed, harness scripts/aerial-pan.mjs (npm run perf:aerial) headed installed Chrome on Metal, 3-min pan --every 5, lane defaults (groundBasesAerial, labelBudget 4 ms, labelClipTries, aerial POI thinning, sticky winners); run-to-run noise: desktop frames > 100 ranged 29-49 across eight runs of the same bundles",
-      "date": "2026-11-07"
-    },
-    "aerialCoarseFadeIns": {
-      "value": {
-        "desktop": 700,
-        "iphone": 750
-      },
-      "reportOnly": true,
-      "measured": {
-        "desktop": 650,
-        "iphone": 629
-      },
-      "unit": "coarse-tier chunk fade-ins over the 3-min aerial pan (aerial-pan summary coarseFadeIns; coarseFadingMax and coarseFadingSamples beside it)",
-      "note": "R4-A (#243): baked coarse tier desktop on 650 vs off 894 (median new fades per 5 s sample 1 vs 25, samples with >= 20 new 10 vs 24 of 36); iPhone measured with ?bakedCoarse=1 forced (629 vs off 725, 5 vs 18, 13 vs 15), touch default is off. The fades left sit at the pan teleports to a new district. Desktop default off for a few hours on 2026-11-07 evening (a held-sync spec artefact, #243 follow-up), back on the same night; fix bundles measured 648 on.",
-      "source": "lane R4-A 2026-11-07 (#243) at a2f15b692, scripts/aerial-pan.mjs --pan 180 --every 5, headed installed Chrome on Metal, bundles rebuilt from the merged branch",
-      "date": "2026-11-07"
     }
   },
   "_desktopPerfViewport": {
     "value": "1512x982 CSS px at DPR 2",
     "note": "the user's 14-inch MacBook Pro (3024x1964). Perf runs before 2026-11-01 used 1800x1100 at DPR 2 (7.9 Mpx, 33 % more than the screen); motion-stutter.mjs defaults to this size now and lanes pass VIEWPORT/DPR only to test another device."
-  },
-  "p4Counters": {
-    "note": "P4 counters gate (accepted by the integrator 2026-11-01 from the materials lane's draft): `target` is the gate, `measured` the baseline of that run; a lane that moves a measured value re-records it here with its SHA. Red at acceptance: shaderCompilesAfterWarmup (landmark precompiles off the frame, acceptable until the deck precompile moves to the loading screen), uploadsOver1MBAfterWarmup (facade chunk geometry and own-ground cells must be split or uploaded in pieces), drawsAt60Pitch p95 and iPad triangles (facade LOD, merged roof caps and bike parts).",
-    "source": "materials lane 2026-11-01, #129: GL_COUNTERS=1 HEADED=1 DPR=2 node scripts/motion-stutter.mjs --qs '?engine=own' --start lm-extract_landmarks_433737872 --dest lm-extract_landmarks_1632187034 --via lm-extract_landmarks_1632187034 --warmup 10 --measure 40 (desktop 1512x982@2, --device ipad 1180x734@2 touch), M4 Pro headed Metal, tier high",
-    "date": "2026-11-01",
-    "entries": {
-      "inFrameShaderLinksAfterWarmup": {
-        "target": 0,
-        "measured": {
-          "desktop": 0,
-          "ipad": 0
-        },
-        "unit": "program links inside a frame after warm-up (engine/glCounters.ts programs not from SharedFrame.compileAsync)",
-        "before": {
-          "desktop": 0,
-          "ipad": 2
-        },
-        "owners": "fixed: own-ground hedge double-sided shadow depth program (shadowPrimer.ts), pyramidal-roofs cap program (one held anchor)"
-      },
-      "shaderCompilesAfterWarmup": {
-        "target": 0,
-        "measured": {
-          "desktop": 4,
-          "ipad": 8
-        },
-        "unit": "compileShader calls after warm-up, all of them landmark/stand-in precompiles through SharedFrame.compileAsync (KHR_parallel_shader_compile, off the frame)"
-      },
-      "uploadsOver1MBAfterWarmup": {
-        "target": 0,
-        "measured": {
-          "desktop": 49,
-          "ipad": 32
-        },
-        "unit": "texImage/bufferData calls of at least 1 MiB after warm-up",
-        "measuredMB": {
-          "desktop": 93.7,
-          "ipad": 61.3
-        },
-        "owners": "facade chunk geometry (desktop 37 / 72 MB, iPad 24 / 43 MB), own-ground cell layers and land textures (desktop 12 / 22 MB, iPad 6 / 9 MB), one landmark (iPad europarking-marnixstraat 3 / 10 MB)"
-      },
-      "drawsAt60Pitch": {
-        "target": 400,
-        "measured": {
-          "desktop": {
-            "p50": 294,
-            "p95": 399,
-            "max": 508
-          },
-          "ipad": {
-            "p50": 386,
-            "p95": 749
-          }
-        },
-        "unit": "GL draw calls per frame at 60 deg chase pitch, every pass",
-        "owners": "mean per frame, iPad: own-ground 124, landmarks 59 (+18 shadow), overview 40, player bike 36, pyramidal roofs 26 (+3 shadow) for ~150 triangles, facades 15; desktop: own-ground 87, landmarks 75, overview 40, bike 36, roofs 22",
-        "note": "iPad re-recorded 2026-11-01 with 811ff753c (per-tile facade draws on touch are the designed trade: 326 / 589 before the fix drew whole chunks)"
-      },
-      "trianglesIpad": {
-        "target": 700000,
-        "measured": {
-          "p50": 696000,
-          "p95": 1420000
-        },
-        "unit": "triangles per frame, iPad profile, every pass",
-        "owners": "mean per frame: facades 666k (+33k shadow), own-ground 306k, overview 279k, trees 183k (+19k shadow), cycle overlay 108k, landmarks 73k (+29k shadow), player bike 36k",
-        "note": "re-recorded 2026-11-01 with 4d97ed9c5/086f295b6 (flat map lines culled to the view 108k -> 14k, trunk bottom caps dropped: iPad frame p50 0.789 M -> 0.696 M, p95 1.51 -> 1.42 M; desktop 1.391 M -> 1.326 M, p95 2.60 -> 2.52 M) — the 700k p50 target is MET; earlier with 8cfc3ceb4 (tree instance culling: iPad trees 183k -> 48k + 19k shadow, frame p50 0.94 M -> 0.80 M, p95 1.70 -> 1.54 M; desktop trees 529k -> 136k + 51k shadow, frame 1.84 M -> 1.42 M, p95 3.11 -> 2.66 M; draws unchanged); earlier with c9f743361 (own ground steps 1+2: near cell 6x6 and kerbs/bollards within 150 m; iPad own ground 298k -> 222k, frame p50 1.02 M -> 0.94 M, p95 1.71 M after step 1; desktop frame 1.97 M -> 1.84 M; draws iPad p95 746 -> 789); earlier with c415a1e1b (overview span grid 32: overview 279k -> 83k per frame on iPad; iPad p50/p95 1.21 M / 1.98 M -> 1.02 M / 1.78 M, desktop p50 2.18 M -> 1.97 M, draws unchanged 385 / 287, 0 px at five spots against ?overviewCull=0); earlier re-record with 811ff753c (tileWhole parse bug drew whole facade chunks on touch: 1.65 M / 2.47 M before); per-frame means after the fix: own ground 306k, overview 279k, facades 259k (far shells 91k, extras 80k, kits 49k, near walls/roofs 35k), trees 183k, cycle overlay 108k, landmarks 73k, bike 36k, shadows ~80k"
-      }
-    }
   }
 }

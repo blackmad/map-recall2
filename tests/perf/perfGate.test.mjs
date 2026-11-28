@@ -2,24 +2,31 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { evaluate, ROWS, EXTERNAL } from '../../scripts/perf-gate-lib.mjs';
 
-const budgets = { draws: { value: 851 }, programs: { value: 32 }, motionBudget: { value: [200, 1, 4] }, desktopMotionP99Ms: { value: 33 }, timeToRideS: { value: 7.5 }, aerialP99Ms: { value: { desktop: 33 } } };
+const budgets = { programs: { value: 32 }, motionBudget: { value: [200, 1, 4] }, roadGraphMB: { value: 15.5 }, aerialP99Ms: { value: { desktop: 33 } } };
 const good = {
   owners: { gl: { drawCallsMedian: 500 } },
   motion: { results: [{ gl: { programCount: 30 }, motion: { frames: { longestMs: 120, over100: 1, over50: 5, p99: 20 } } }] },
 };
 
-test('every collected row measured: exit 0, external rows do not count as n/a', () => {
-  const v = evaluate(budgets, good);
+test('every collected row measured and under: exit 0, external rows do not count as n/a', () => {
+  const under = structuredClone(good); under.motion.results[0].motion.frames.over50 = 4;
+  const v = evaluate(budgets, under);
   assert.equal(v.exitCode, 0);
   assert.deepEqual(v.naKeys, []);
-  assert.deepEqual(v.over, ['motionBudget']);
-  assert.equal(v.rows.find(r => r.key === 'timeToRideS').status, 'external');
+  assert.deepEqual(v.over, []);
+  assert.equal(v.rows.find(r => r.key === 'roadGraphMB').status, 'external');
   assert.equal(v.rows.find(r => r.key === 'aerialP99Ms').status, 'external');
+});
+test('a row over its budget fails the gate (2026-11-28: no more "findings, exit 0")', () => {
+  const v = evaluate(budgets, good);
+  assert.deepEqual(v.over, ['motionBudget']);
+  assert.deepEqual(v.naKeys, []);
+  assert.equal(v.exitCode, 1);
 });
 test('an empty collection (every collector found nothing) exits 1 with every owned row n/a', () => {
   const v = evaluate(budgets, { owners: null, motion: null, popIn: null });
   assert.equal(v.exitCode, 1);
-  assert.deepEqual(v.naKeys.sort(), ['desktopMotionP99Ms', 'draws', 'motionBudget', 'programs']);
+  assert.deepEqual(v.naKeys.sort(), ['motionBudget', 'programs']);
 });
 test('one missing field is enough to fail', () => {
   const c = structuredClone(good); delete c.motion.results[0].gl;
@@ -27,7 +34,7 @@ test('one missing field is enough to fail', () => {
   assert.equal(evaluate(budgets, c).exitCode, 1);
 });
 test('a budget key nobody registered fails instead of being ignored', () => {
-  const v = evaluate({ ...budgets, brandNewRow: { value: 1 } }, good);
+  const v = evaluate({ programs: budgets.programs, brandNewRow: { value: 1 } }, good);
   assert.deepEqual(v.naKeys, ['brandNewRow']);
   assert.equal(v.exitCode, 1);
 });
@@ -80,7 +87,7 @@ test('the budget helper reads budgets.json and rejects an unknown row', async ()
   assert.match(src, /has no row/);
 });
 test('reportOnly rows: printed with the measurement when there is one, never over, never n/a, never fail', () => {
-  const b = { iphoneHeapMB: { value: 250, reportOnly: true }, timeToRideS: { value: 7.5, reportOnly: true }, draws: { value: 851, reportOnly: true }, programs: { value: 1, reportOnly: true } };
+  const b = { iphoneHeapMB: { value: 250, reportOnly: true }, timeToRideS: { value: 7.5, reportOnly: true }, desktopTextureMB: { value: 1, reportOnly: true }, programs: { value: 1, reportOnly: true } };
   const c = structuredClone(good); c.reported = { iphoneHeapMB: 400 };
   const v = evaluate(b, c);
   assert.equal(v.exitCode, 0); assert.deepEqual(v.over, []); assert.deepEqual(v.naKeys, []);
@@ -88,14 +95,16 @@ test('reportOnly rows: printed with the measurement when there is one, never ove
   assert.equal(v.rows.find(r => r.key === 'iphoneHeapMB').measured, 400);
   assert.equal(v.rows.find(r => r.key === 'timeToRideS').measured, null);
   // A collector-owned row flagged reportOnly still shows its measurement, and an unmeasurable one does not fail.
-  assert.equal(v.rows.find(r => r.key === 'draws').measured, 500);
+  assert.equal(v.rows.find(r => r.key === 'programs').measured, 30);
   assert.equal(evaluate(b, { owners: null, motion: null }).exitCode, 0);
   const out = formatGate(v);
   assert.match(out, /\nreport only \(never fails the gate\): iphoneHeapMB=400\/250/);
   assert.match(out, /timeToRideS=not measured\/7\.5/);
 });
 test('without reportOnly the same rows stay external (budgets.json untouched)', () => {
-  assert.equal(evaluate({ iphoneHeapMB: { value: 250 } }, good).rows[0].status, 'external');
+  assert.equal(evaluate({ roadGraphMB: { value: 15.5 } }, good).rows[0].status, 'external');
+  // A row nobody registers and that is not reportOnly is n/a (iphoneHeapMB left budgets.json on 2026-11-28).
+  assert.equal(evaluate({ iphoneHeapMB: { value: 250 } }, good).rows[0].status, 'n/a');
 });
 const aerialRun = {
   summary: { aerialHeapGrowthPct: 4, aerialLandmarksMax: 261, aerialGlMaxMB: 650, aerialGeometriesMax: 2000, aerialTexturesGrowthPct: 2, aerialP99Ms: 30, aerialFramesOver250Ms: 0, aerialDrawsMax: 380, farShellCellsMax: 100, farShellMBMax: 50, coarseFadeIns: 600 },
@@ -130,6 +139,7 @@ test('every real aerial/farShell row is either an AERIAL_ROWS getter or the one 
   const fs = await import('node:fs');
   const real = JSON.parse(fs.readFileSync(new URL('./budgets.json', import.meta.url), 'utf8')).entries;
   const keys = Object.keys(real).filter(k => /^(aerial|farShell)/.test(k));
-  assert.equal(keys.length, 13);
-  assert.deepEqual(keys.filter(k => !(k in AERIAL_ROWS)), ['aerialLabelChurnPerSec']);
+  // 2026-11-28: the seven reportOnly aerial rows left budgets.json (docs/perf/budgets-archive-20261128.json).
+  assert.equal(keys.length, 6);
+  assert.deepEqual(keys.filter(k => !(k in AERIAL_ROWS)), []);
 });
