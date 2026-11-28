@@ -1,5 +1,5 @@
 {
-  "toolchain": "1508ff28bad33d21ab7dbc8cd0a54f57c58c290aed430fdcef141533eaa57d6b",
+  "toolchain": "be968df7542b8ca6797e67570e2bb8ca4f76743df4c33b6b7227d42b8f8921b0",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -14,6 +14,7 @@
     "allard-pierson": "8bec27f136e9d4fc4f0e278eb45975e5bbf3472ef281d2b0817a18f8bd31c515",
     "american-hotel": "284263ab45e013ec177b3adfb991add6879ff3b5ac2c1a4ab1ae7aa4f919298a",
     "amsta-de-poort": "2724807e914ec2424e9fd4278a83dd857e53432070baf363b0df60849ff375a1",
+    "amstel-179": "bc22e0a76dea3333a316ff551968d8e9276c14e47712a0408e37045b3cec4b1a",
     "amstel-hotel": "947f38fd9f9c00ede8109da25fa543bd4aea277e00d19d6c279771a8868595ca",
     "amstelkerk": "f2a634560ae4401cab3aecaa2006a45235b8f7b481e6ffef48785e3725ea1ffc",
     "amstelstation": "ed63066f0c2c13ee8bd206cb2f33d2823937affcb2f1356a377b1b94df1a8028",

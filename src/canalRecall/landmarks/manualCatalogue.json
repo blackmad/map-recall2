@@ -114471,5 +114471,97 @@
     ]
    ]
   }
+ },
+ {
+  "id": "amstel-179",
+  "name": "Amstel 179 / Sarphatistraat 23 (Bar Lempicka)",
+  "modelUrl": "./models/amstel-179.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012170755"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90484448,
+    52.36069909
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 14,
+   "widthMetres": 24.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.90484448,
+    52.36069909
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012170755 (3DBAG CC BY 4.0, BAG CC0: Amstel 179 / Sarphatistraat 23) in native east/south metres (scripts/landmarks/amstel-179-footprints.json, bag-shell-prepare.ts); the Sarphatistraat side read from the rectified Gemeente Amsterdam panoramas recording_2025-06-19_04-38-42_03048 (2025, frontal) and 20241203_0939_Track10-1_Sphere_00277 (2024), the Amstel front from TMX7316010203-001181_pano_0000_004946 (2019) and TMX7316010203-001984_pano_0000_000366 (2021), CC BY 4.0, heights fitted to the 3DBAG wall tops (14.15 and 9.76 m). Rijksmonument 527698. Per wall in scripts/landmarks/amstel-179-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17,
+  "galleryView": {
+   "theta": 0.55,
+   "phi": 1.2
+  },
+  "bagYear": 1775,
+  "measuredOverrides": true,
+  "materialOverrides": {
+   "brick": "#6d5d5a",
+   "stone": "#dcd4bf",
+   "sandstone": "#dbd1b5",
+   "greyBrick": "#4f565b",
+   "dark": "#26292c",
+   "gold": "#bb9b57",
+   "red": "#c44c32",
+   "bronze": "#262829",
+   "slate": "#565c63",
+   "concrete": "#55575a",
+   "glass": "#2f3a44",
+   "frame": "#e2ddd0"
+  },
+  "attribution": {
+   "title": "Amstel 179 / Sarphatistraat 23, Amsterdam: house of 1872 with the 1927 cafe extension, now Bar Lempicka (rijksmonument 527698)",
+   "author": "Map Recall",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_03048/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012170755 (CC0): the grey cafe storey with its black fascia, awnings, flags and the Bar Lempicka lettering, the stucco-framed centre axes with segmental hoods, the T-windows, the cornice on consoles, the slate mansard with its pedimented dormers and the cream 1927 extension with its window row, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9050595,
+      52.3607013
+     ],
+     [
+      4.9050278,
+      52.3607583
+     ],
+     [
+      4.9048612,
+      52.360724
+     ],
+     [
+      4.9046962,
+      52.3606898
+     ],
+     [
+      4.9046957,
+      52.3606897
+     ],
+     [
+      4.9047265,
+      52.3606315
+     ],
+     [
+      4.9050595,
+      52.3607013
+     ]
+    ]
+   ]
+  }
  }
 ]
