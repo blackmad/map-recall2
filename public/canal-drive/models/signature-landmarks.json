@@ -28718,7 +28718,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -17.11400032043457,
+          -17.37033462524414,
           -4.7683716530855236e-8,
           -16.038999557495117
         ],
@@ -28741,11 +28741,11 @@
       "extent": {
         "widthMetres": 40.78964424133301,
         "heightMetres": 36.450000810623166,
-        "depthMetres": 33.97700119018555,
-        "depthCoverage": 0.8287073461020865
+        "depthMetres": 34.23333549499512,
+        "depthCoverage": 0.8349594023169541
       },
-      "triangles": 5192,
-      "bytes": 80364,
+      "triangles": 5596,
+      "bytes": 85520,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "39d98979ac9edafd",
@@ -141267,6 +141267,173 @@
         "bytes": 17948,
         "triangles": 635
       }
+    },
+    "de-zonne-wijzer": {
+      "id": "de-zonne-wijzer",
+      "name": "De Zonne-Wijzer, Valeriusplein 13",
+      "modelUrl": "./models/de-zonne-wijzer.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012134352"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86497837,
+          52.35164385
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 19.7,
+        "widthMetres": 18.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.86497837,
+          52.35164385
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012134352 (3DBAG CC BY 4.0, BAG CC0: Valeriusplein 13) in native east/south metres (scripts/landmarks/de-zonne-wijzer-footprints.json, bag-shell-prepare.ts); the west front read from the rectified Gemeente Amsterdam panorama recording_2025-07-30_07-40-42_01144 (2025), the north front from b_20241106_1111_Track12_Sphere_00141 (2024), the north-east and south-east upper storeys from TMX7316010203-002463_pano_0003_001141 (2022) and TMX7316060226-000013_pano_0000_000466 (2016), CC BY 4.0; the eave overhang from the PDOK orthophoto (CC BY 4.0). Rijksmonument 504657 (H.A.J. and J. Baanders, 1919). Per wall in scripts/landmarks/de-zonne-wijzer-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 9,
+      "galleryView": {
+        "theta": -0.9,
+        "phi": 1.2
+      },
+      "bagYear": 1920,
+      "materialOverrides": {
+        "brick": "#7c5e52",
+        "white": "#e6e4dc",
+        "concrete": "#b4aca0",
+        "glass": "#3c454b",
+        "stone": "#8a857c",
+        "ochre": "#6a4433",
+        "green": "#4f4c40",
+        "dark": "#2f2c29"
+      },
+      "attribution": {
+        "title": "De Zonne-Wijzer, Valeriusplein 13, Amsterdam: house by H.A.J. and J. Baanders (1919; rijksmonument 504657)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-30_07-40-42_01144/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012134352 (CC0): the white overhanging eave slab, the ribbon of narrow upper windows turning the corner, the projecting brick courses, the many-paned ground windows, the timber door and its steps, the shuttered upper windows, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8650459,
+              52.3517268
+            ],
+            [
+              4.8649813,
+              52.3517097
+            ],
+            [
+              4.8649801,
+              52.3517115
+            ],
+            [
+              4.8649113,
+              52.3516934
+            ],
+            [
+              4.8649124,
+              52.3516917
+            ],
+            [
+              4.8648485,
+              52.3516746
+            ],
+            [
+              4.8648757,
+              52.3516354
+            ],
+            [
+              4.864873,
+              52.3516347
+            ],
+            [
+              4.8649324,
+              52.3515489
+            ],
+            [
+              4.8649712,
+              52.351559
+            ],
+            [
+              4.8649516,
+              52.3515873
+            ],
+            [
+              4.864978,
+              52.3515942
+            ],
+            [
+              4.8649793,
+              52.3515924
+            ],
+            [
+              4.8650519,
+              52.3516116
+            ],
+            [
+              4.8650506,
+              52.3516135
+            ],
+            [
+              4.8651157,
+              52.3516306
+            ],
+            [
+              4.8650774,
+              52.3516873
+            ],
+            [
+              4.8650744,
+              52.3516865
+            ],
+            [
+              4.8650459,
+              52.3517268
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -9.607349395751953,
+          1.19209286886246e-9,
+          -9.984417915344238
+        ],
+        "max": [
+          10.131329536437988,
+          8.972999572753906,
+          10.56227970123291
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86497837,
+          52.35164385
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 20.54669761657715,
+        "heightMetres": 8.972999571561813,
+        "depthMetres": 19.73867893218994,
+        "depthCoverage": 1.0845427984719749
+      },
+      "triangles": 2007,
+      "bytes": 41696,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

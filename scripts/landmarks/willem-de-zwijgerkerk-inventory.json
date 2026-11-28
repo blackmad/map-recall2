@@ -1,0 +1,309 @@
+{
+ "schemaVersion": 1,
+ "id": "willem-de-zwijgerkerk",
+ "pand": "0363100012098714",
+ "brief": "scripts/landmarks/willem-de-zwijgerkerk-brief.md",
+ "signature": [
+  "c-tower",
+  "c-entrance",
+  "c-name-plate",
+  "c-gable-window",
+  "c-north-windows",
+  "c-clerestory"
+ ],
+ "walls": [
+  {
+   "tag": "w01-67",
+   "bearing": 67,
+   "lengthM": 31.1,
+   "centre": [
+    4.8631015,
+    52.349583
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000006_pano_0002_000681",
+   "capturedAt": "2016-07-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "c-aisle-windows",
+     "kind": "window-shape",
+     "where": "seven low paned windows with thick pale reveals in the aisle wall",
+     "approxSizeM": [
+      1.2,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316060226-000006_pano_0002_000681"
+    },
+    {
+     "id": "c-clerestory",
+     "kind": "window-shape",
+     "where": "nine clerestory windows over the aisle roof",
+     "approxSizeM": [
+      1.0,
+      1.35
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316060226-000006_pano_0002_000681"
+    },
+    {
+     "id": "c-plinth",
+     "kind": "other",
+     "where": "dark brick plinth band along the aisle wall",
+     "approxSizeM": [
+      15.8,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316060226-000006_pano_0002_000681"
+    }
+   ],
+   "note": "East side along the Olympiaweg (2016, 8 m away, oblique): aisle wall with seven low paned windows in pale surrounds over a dark plinth, the pent roof, the clerestory ribbon of nine windows, the clock tower beyond."
+  },
+  {
+   "tag": "w02-248",
+   "bearing": 248,
+   "lengthM": 21.7,
+   "centre": [
+    4.862848,
+    52.349449
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000006_pano_0002_000659",
+   "capturedAt": "2016-07-27",
+   "checked": true,
+   "items": [],
+   "note": "The west wall stands behind the housing block; the 2016 panorama 35 m away frames the neighbouring houses' doors and windows (another pand), not the church. The builder mirrors the east evidence on the hidden west side."
+  },
+  {
+   "tag": "w03-157",
+   "bearing": 157,
+   "lengthM": 13.9,
+   "centre": [
+    4.8630475,
+    52.3494215
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241105_1332_Track11_Sphere_00007",
+   "capturedAt": "2024-11-05",
+   "checked": true,
+   "items": [
+    {
+     "id": "c-entrance",
+     "kind": "window-shape",
+     "where": "round brick entrance arch 2.9 m wide, crown 3.9 m (x 258-402, y 662), deep reveal, dark timber double doors with vertical boarding and a dark barred fanlight",
+     "approxSizeM": [
+      2.9,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241105_1332_Track11_Sphere_00007"
+    },
+    {
+     "id": "c-name-plate",
+     "kind": "lettering",
+     "where": "dark plaque with tapered ends, pale green capitals WILLEM DE ZWIJGER over a large KERK, x 268-405, y 537-572 (5.75-6.4 m), on a slender iron rod",
+     "approxSizeM": [
+      2.75,
+      0.62
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241105_1332_Track11_Sphere_00007"
+    },
+    {
+     "id": "c-head",
+     "kind": "relief",
+     "where": "small carved stone head on the arch crown, x 316-345, y 622-665 (3.8-4.7 m)",
+     "approxSizeM": [
+      0.6,
+      0.85
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241105_1332_Track11_Sphere_00007",
+     "how": "a stone block with a projecting face block on the crown"
+    },
+    {
+     "id": "c-gable-window",
+     "kind": "window-shape",
+     "where": "three-light window group with white frames and small panes high in the gable",
+     "approxSizeM": [
+      4.9,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241105_1332_Track11_Sphere_00007"
+    },
+    {
+     "id": "c-side-slits",
+     "kind": "window-shape",
+     "where": "small dark windows either side of the entrance",
+     "approxSizeM": [
+      0.5,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241105_1332_Track11_Sphere_00007"
+    },
+    {
+     "id": "c-noticeboard",
+     "kind": "sign",
+     "where": "glazed parish noticeboard on posts in the front garden",
+     "approxSizeM": [
+      1.0,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241105_1332_Track11_Sphere_00007",
+     "skip": {
+      "reason": "too-small",
+      "note": "a 1 m free-standing board in the garden, not on the building"
+     }
+    }
+   ],
+   "note": "South gable on the Olympiaweg, read on the rectified 2024 crop (w03-157.jpg, 49.9 px/m, h = (856 - y)/49.9, t = x/49.9 from the west end). Second pass 2026-11-29 for feedback 15fb6666 (\"sign looks weird, door looks weird\")."
+  },
+  {
+   "tag": "w04-337",
+   "bearing": 337,
+   "lengthM": 10.4,
+   "centre": [
+    4.86285,
+    52.3497015
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001160_pano_0000_004114",
+   "capturedAt": "2019-05-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "c-north-windows",
+     "kind": "window-shape",
+     "where": "six tall paned windows in pale reveals over a stone sill course",
+     "approxSizeM": [
+      0.72,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001160_pano_0000_004114"
+    },
+    {
+     "id": "c-north-group",
+     "kind": "window-shape",
+     "where": "three-window group over a white ledge",
+     "approxSizeM": [
+      4.6,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001160_pano_0000_004114"
+    },
+    {
+     "id": "c-apex-slits",
+     "kind": "window-shape",
+     "where": "twin slits at the apex",
+     "approxSizeM": [
+      0.5,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001160_pano_0000_004114"
+    },
+    {
+     "id": "c-convex-rakes",
+     "kind": "other",
+     "where": "the gable rakes bow outward slightly toward the apex",
+     "approxSizeM": [
+      10.4,
+      6.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001160_pano_0000_004114",
+     "how": "left on the 3DBAG straight-sided gable; the bow is a few decimetres at mid-rake"
+    }
+   ],
+   "note": "North transverse gable (2019, 8 m away): dark plinth, six tall paned windows on a stone sill course, a three-window group over a white ledge, twin apex slits. The photo shows the gable's rakes slightly convex (a bell-like outline); the shell gable is straight-sided."
+  },
+  {
+   "tag": "w05-336",
+   "bearing": 336,
+   "lengthM": 7.7,
+   "centre": [
+    4.8627455,
+    52.3496405
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241105_1332_Track10_Sphere_00062",
+   "capturedAt": "2024-11-05",
+   "checked": true,
+   "items": [
+    {
+     "id": "c-wing-fascia",
+     "kind": "canopy",
+     "where": "white timber fascia under the tiled roof, y 684-700",
+     "approxSizeM": [
+      7.7,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241105_1332_Track10_Sphere_00062"
+    },
+    {
+     "id": "c-wing-doors",
+     "kind": "other",
+     "where": "brown single door x 150-202 and brown double door x 285-386, 2.9 m high, white pilaster x 262-285",
+     "approxSizeM": [
+      3.0,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241105_1332_Track10_Sphere_00062"
+    },
+    {
+     "id": "c-tower",
+     "kind": "tower",
+     "where": "slender brick clock tower with louvre slots, a stone cornice, green copper drum with four dials and a small dome",
+     "approxSizeM": [
+      1.3,
+      36
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241105_1332_Track10_Sphere_00062"
+    }
+   ],
+   "note": "North-west low wing (rectified 2024 crop w05-336.jpg, 50 px/m): tiled roof with a white fascia at 3.2-3.4 m, a brown door and a brown double door beside a white pilaster; the clock tower behind with its green drum and dial."
+  },
+  {
+   "tag": "w06-337",
+   "bearing": 337,
+   "lengthM": 5.1,
+   "centre": [
+    4.8629745,
+    52.349702
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_12-06-07_02932",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [],
+   "note": "The same low wing's west end and the side of the north gable (2025): the white fascia and a brown door; covered by c-wing-fascia and c-wing-doors."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG (pand 0363100012098714: Olympiaweg 14)",
+   "url": "https://service.pdok.nl/lv/bag/wfs/v2_0",
+   "licence": "CC0"
+  },
+  {
+   "name": "3DBAG LoD2.2",
+   "url": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012098714",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

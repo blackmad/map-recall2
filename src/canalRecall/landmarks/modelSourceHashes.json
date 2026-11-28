@@ -1,5 +1,5 @@
 {
-  "toolchain": "1508ff28bad33d21ab7dbc8cd0a54f57c58c290aed430fdcef141533eaa57d6b",
+  "toolchain": "a675eea898f4744b1776a9f0ee9c1ab3b9ab999b3dc7bfb372ca25a318b3db3c",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -145,6 +145,7 @@
     "de-uitkijk": "988f0a01635d51805e0e9f0f25ce7cecd41a2100e1fa12133c6a14d0ee8e4750",
     "de-valerius": "9c7ad9e04d7f12b7dc378178e3cb0bab7d8d24f9f488cf63c0be287078299bf0",
     "de-wester": "3f2480334e56ac7f7dd4222a8857bf1ddafee09e97f04dda72438fb75a1b1a2d",
+    "de-zonne-wijzer": "c07be02f8e7ea1c2ca555e4939b0a234760d98694f9460ab705e58168e653eb0",
     "delamar": "021838f514be487045219c6b5aca7f35b0d576ea05e547d8cc7216b253be73d4",
     "depot-scheepvaartmuseum": "76f6dfbac2f39e07c71eb5a7b0cb5bcb6c5d6557b195b948d657105d8648a2b5",
     "diamant-museum": "2b1112f0e4cf8d891f8e858bc0fc81043d2ffdab129bd2e6e1cba4e079345423",
@@ -587,7 +588,7 @@
     "wiborgeiland-76": "fecefa3bc27564e92bb80b6b98e8e430db9c5263dc772f1ecbe4711a451f8104",
     "wilhelmina-ruiterstandbeeld": "4d71d2e507c41a2f03f994c2470d826cefbc548f26801c1b6f19b63001bce8e0",
     "wilhelminatoren": "395e41f1d3a21babe3aad4febe308dd49d6a53aeb0b69ac0a3f7ab28b83287c8",
-    "willem-de-zwijgerkerk": "1f8656ab81203e7b314000b035effcd414f427d5e56cfedbd13e1b8c02309971",
+    "willem-de-zwijgerkerk": "fd6922a95349ecdf6df5c3f142a8d95d54cab57c0b6af3185eadf7463c8a0310",
     "willem-de-zwijgerlaan-350": "52211031b09ad868a48cbc5632da8694eceb14dcb78dddc19932c05a378f8f9e",
     "willet-holthuysen": "310c6434ee06c3e8c08f4333ddd1a4851145d09dfd7bbf60c2eba0d6a033e378",
     "wine-guildhall": "de251284cb72530286b4b8074252fea71da3f971463f5378ac9bc681f88e5169",

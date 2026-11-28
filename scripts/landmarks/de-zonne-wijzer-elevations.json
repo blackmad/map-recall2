@@ -1,0 +1,105 @@
+{
+  "id": "de-zonne-wijzer",
+  "countedBy": "lane r21-c-20261128 from the rectified panoramas recording_2025-07-30_07-40-42_01144 (2025, west front, w01-248.jpg, 50 px/m) and b_20241106_1111_Track12_Sphere_00141 (2024, north front, w02-337.jpg, 50 px/m); not yet blind-counted. Glazed openings bottom row first; the timber front door is solid (its 0.2 m square near the top is a dark peep grille on the 2022 crop, not glass) and does not count.",
+  "facades": [
+    {
+      "name": "West front (Valeriusplein)",
+      "bearing": 248,
+      "photo": "artifacts/landmark-briefs/de-zonne-wijzer/w01-248.jpg",
+      "rows": [
+        5,
+        5
+      ],
+      "symmetric": false,
+      "openings": [
+        "glass"
+      ],
+      "note": "Ground row: three narrow slits (x 25-133), two 4 x 4 windows (x 315-385, 487-557). Upper row: the five-window ribbon (x 25-222), each 0.4 m light between brick piers wider than 0.45 m.",
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "w01-248.jpg (recording_2025-07-30_07-40-42_01144, 2025) at 50 px/m: three slits x 25-45, 70-90, 113-133 (0.4 m) and two 4 x 4 windows x 315-385, 487-557 (1.4 m)",
+          "openings": [
+            {
+              "kind": "slit",
+              "w": 0.4
+            },
+            {
+              "kind": "slit",
+              "w": 0.4
+            },
+            {
+              "kind": "slit",
+              "w": 0.4
+            },
+            {
+              "kind": "window",
+              "w": 1.4
+            },
+            {
+              "kind": "window",
+              "w": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "North front (De Lairessestraat)",
+      "bearing": 337,
+      "photo": "artifacts/landmark-briefs/de-zonne-wijzer/w02-337.jpg",
+      "rows": [
+        8,
+        1,
+        5
+      ],
+      "symmetric": false,
+      "openings": [
+        "glass"
+      ],
+      "note": "Ground row: the 4 x 3 window (x 85-185) and seven narrow slits (x 275-292, 463-717). The stair window (x 350-408, y 190-275) between the storeys. The upper ribbon of five (x 527-717). The basement lights are dark recesses, not glass.",
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "w02-337.jpg (b_20241106_1111_Track12_Sphere_00141, 2024) at 50 px/m: the 4 x 3 window x 85-185 (2.0 m) and seven slits x 275-292, 463-482, 527-717 (0.37 m)",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 2.0
+            },
+            {
+              "kind": "slit",
+              "w": 0.37
+            },
+            {
+              "kind": "slit",
+              "w": 0.37
+            },
+            {
+              "kind": "slit",
+              "w": 0.37
+            },
+            {
+              "kind": "slit",
+              "w": 0.37
+            },
+            {
+              "kind": "slit",
+              "w": 0.37
+            },
+            {
+              "kind": "slit",
+              "w": 0.37
+            },
+            {
+              "kind": "slit",
+              "w": 0.37
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
