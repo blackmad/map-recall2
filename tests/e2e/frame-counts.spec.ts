@@ -1,0 +1,119 @@
+import { test, expect, type BrowserContext, type Page } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { settleForShot, useEngine } from './helpers';
+import { FRAME_POSES, type FramePose } from '../../scripts/perf/framePoses';
+import { evaluateFrameBudget, formatFrameGate, type FrameBudget, type PoseResult, type Profile } from '../../scripts/perf/frameBudgetGate';
+
+// Frame counts at the pinned poses (perf end-game lane 1, 2026-11-28; plan docs/handoffs/perf-endgame-plan-20261128.md
+// §3): triangles and draws per frame (every pass, shadow included), GL programs and resident GPU MB, at each pose of
+// scripts/perf/framePoses.ts, against the FIXED ceilings in tests/perf/frame-budget.json. Counts, not timing: they do
+// not depend on machine load, so they hold on the shared Mac and on CI's software GL.
+//   rm -rf artifacts/frame-counts; PW_PORT=<port> BUNDLES_DIR=<scratch> /tmp/canal-pw.sh npx playwright test tests/e2e/frame-counts.spec.ts --workers=1
+//   npx tsx scripts/perf/frame-budget-gate.ts      # the gate over what this wrote (exits 1 when over or not measured)
+// Each pose is a fresh page: `?tier=high&governor=0&glCounters=1` (desktop; the iPhone project keeps its own touch
+// tier), Math.random seeded, the rider parked and deaf to input, the world camera held (`sync` stubbed) at the pose,
+// the world settled (settleForShot: tiers, landmark GLBs, facades within 800 m, building count steady), the ground
+// re-planned at the pose and the camera jumped again (world-v1-ab.spec.ts fixedShot), the wall clock fixed, then
+// FRAME_COUNT_FRAMES (5) frames forced and counted. A pose that does not settle is "not measured" and fails.
+// FRAME_POSES=westerkerk,belt-36s picks poses; FRAME_COUNTS_REPORT_ONLY=1 writes results without failing (pinning).
+const OUT = 'artifacts/frame-counts';
+const BUDGET: FrameBudget = JSON.parse(readFileSync('tests/perf/frame-budget.json', 'utf8'));
+const FRAMES = BUDGET.frames;
+const PICK = (process.env.FRAME_POSES ?? '').split(',').filter(Boolean);
+const POSES = PICK.length ? FRAME_POSES.filter(p => PICK.includes(p.name)) : FRAME_POSES;
+const REPORT_ONLY = !!process.env.FRAME_COUNTS_REPORT_ONLY;
+// The wall clock the page sees (Date only; timers and rAF run): a fixed Thursday noon in Amsterdam, so nothing that
+// reads the date (market days) changes the frame from one day to the next. FRAME_COUNTS_CLOCK=0 leaves the clock alone.
+const FIXED_CLOCK = process.env.FRAME_COUNTS_CLOCK === '0' ? null : new Date('2026-06-18T10:00:00Z');
+let SHA: string | null = null;
+try { SHA = execFileSync('git', ['rev-parse', '--short=10', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { SHA = null; }
+
+let context: BrowserContext | null = null;
+test.afterEach(async () => { await context?.close(); context = null; });
+test.beforeEach(({}, info) => { test.skip(info.project.name !== 'desktop' && info.project.name !== 'iphone', 'desktop and iphone profiles only'); });
+
+async function holdPose(page: Page, pose: FramePose): Promise<{ center: number[]; zoom: number; bearing: number; pitch: number }> {
+  return page.evaluate((pose: any) => {
+    const vm = (window as any).canalRecallGame.vectorMap, cm = vm.cameraMap, g = vm._ownGround;
+    let cam: { center: number[]; zoom: number; bearing: number; pitch: number };
+    if (pose.kind === 'eye') {
+      const [lng, lat, alt] = pose.eye, ground = g?.ready ? g.heightAt([lng, lat]) : 0;
+      const run = alt * Math.tan(pose.pitch * Math.PI / 180), b = pose.bearing * Math.PI / 180;
+      const to = [lng + run * Math.sin(b) / (111320 * Math.cos(lat * Math.PI / 180)), lat + run * Math.cos(b) / 111132];
+      const o = cm.calculateCameraOptionsFromTo([lng, lat], alt + ground, to, ground);
+      cam = { center: o.center, zoom: o.zoom, bearing: o.bearing, pitch: o.pitch };
+    } else cam = { center: pose.center, zoom: pose.zoom, bearing: pose.bearing, pitch: pose.kind === 'chase' ? vm.pitchForViewMode('chase') : pose.pitch };
+    vm.sync = () => {}; vm.aimAtWorld = () => {};
+    vm.jumpToLngLat({ ...cam, elevation: g?.ready ? g.heightAt(cam.center) : 0 });
+    return cam;
+  }, pose as any);
+}
+
+for (const pose of POSES) {
+  test(`frame counts: ${pose.name}`, async ({ browser, baseURL }, info) => {
+    test.setTimeout(420_000);
+    const profile = info.project.name as Profile;
+    // Desktop: David's 14-inch MacBook Pro frame (tests/perf/budgets.json _desktopPerfViewport: 1512 x 982 CSS px at
+    // DPR 2). iPhone: the project's device (iPhone 13, touch).
+    const { viewport, deviceScaleFactor, isMobile, hasTouch, userAgent } = info.project.use as any;
+    context = await browser.newContext(profile === 'desktop'
+      ? { baseURL, viewport: { width: 1512, height: 982 }, deviceScaleFactor: 2 }
+      : { baseURL, viewport, deviceScaleFactor, isMobile, hasTouch, userAgent });
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', e => errors.push(String(e.message).slice(0, 300)));
+    if (FIXED_CLOCK) await page.clock.setFixedTime(FIXED_CLOCK);
+    await page.addInitScript(() => { let seed = 0x5eed1234; Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0x100000000; }; });
+    await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
+    await page.route(/ingest\.(us\.)?sentry\.io|google-analytics|googletagmanager/, route => route.fulfill({ status: 200, body: '{}' }));
+    await useEngine(page);
+    const [lng, lat] = pose.rider, face = pose.face;
+    const query = ['engine=own', 'travel=car', 'governor=0', 'glCounters=1', profile === 'desktop' ? 'tier=high' : ''].filter(Boolean).join('&');
+    await page.goto(`/canal-drive/?${query}#race=${lat},${lng},${lat},${lng},${face[1]},${face[0]}`);
+    await expect.poll(() => page.evaluate(() => Boolean((window as any).canalRecallGame?.player?.x)), { timeout: 150_000 }).toBe(true);
+    await page.evaluate(() => {
+      const g = (window as any).canalRecallGame;
+      g.state = 4; g._quizFreezesRide = () => false; g.player.handleInput = () => {};
+      g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; };
+    });
+    await expect.poll(() => page.evaluate(() => { const vm = (window as any).canalRecallGame.vectorMap; return vm.engine === 'own' && !!vm._threeBuildings?.ready; }), { timeout: 180_000 }).toBe(true);
+    // Hold, settle, re-plan the ground at the pose (its ring LOD depends on the path that led there), settle, jump
+    // again over the landed ground, settle for a shot (world-v1-ab.spec.ts fixedShot's sequence).
+    await holdPose(page, pose);
+    await settleForShot(page, `${pose.name} first jump`, 150_000);
+    await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; if (g?.centre && g.ready) { g.residencyAt = null; g.updateResidency(); } });
+    await settleForShot(page, `${pose.name} ground re-planned`, 120_000);
+    const camera = await holdPose(page, pose);
+    const world = await settleForShot(page, `${pose.name} second jump`, 150_000);
+    // FRAMES forced frames, each counted alone (engine/glCounters.ts totals before and after one host render).
+    const measured = await page.evaluate(async (n: number) => {
+      const vm = (window as any).canalRecallGame.vectorMap, perf = (window as any).__canalPerf, gl = perf?.gl;
+      if (!gl) return null;
+      gl.markWarm();
+      const frames: { triangles: number; draws: number }[] = [];
+      for (let k = 0; k < n; k++) {
+        const a = gl.report().total;
+        await new Promise<void>(r => { vm.host.once('render', () => r()); vm.host.triggerRepaint(); });
+        const b = gl.report().total;
+        frames.push({ triangles: Math.round(b.triangles - a.triangles), draws: b.draws - a.draws });
+      }
+      const rep = gl.report();
+      return { frames, programs: vm.host.renderer.info.programs?.length ?? null, gpuMB: rep.resident.totalMB, tier: perf.tier ?? null, pixelRatio: vm.host.getPixelRatio?.() ?? null, byOwner: rep.byOwner.slice(0, 12), compiles: rep.sinceWarm.compiles };
+    }, FRAMES);
+    const result: PoseResult & Record<string, unknown> = {
+      pose: pose.name, profile, settled: !!(world.settled && measured), unsettled: world.settled ? (measured ? undefined : 'glCounters missing') : world,
+      frames: measured?.frames ?? [], programs: measured?.programs ?? null, gpuMB: measured?.gpuMB ?? null,
+      tier: measured?.tier ?? null, pixelRatio: measured?.pixelRatio ?? null, sha: SHA, at: new Date().toISOString(),
+      camera, byOwner: measured?.byOwner ?? null, compilesDuringFrames: measured?.compiles ?? null, errors: errors.slice(0, 5),
+    };
+    mkdirSync(`${OUT}/${profile}`, { recursive: true });
+    writeFileSync(`${OUT}/${profile}/${pose.name}.json`, JSON.stringify(result, null, 1));
+    console.log(`frame-counts ${profile} ${pose.name}: ${JSON.stringify({ settled: result.settled, frames: result.frames, programs: result.programs, gpuMB: result.gpuMB, tier: result.tier, pr: result.pixelRatio })}`);
+    if (profile === 'desktop') expect(result.tier, 'the high tier is forced').toBe('high');
+    expect(world.settled, `the world settled at ${pose.name} (not measured otherwise): ${JSON.stringify(world).slice(0, 300)}`).toBe(true);
+    if (REPORT_ONLY || !BUDGET.poses[pose.name]) return;
+    const v = evaluateFrameBudget({ ...BUDGET, poses: { [pose.name]: BUDGET.poses[pose.name] } }, [result], [profile]);
+    expect(v.exitCode, formatFrameGate(v.rows)).toBe(0);
+  });
+}

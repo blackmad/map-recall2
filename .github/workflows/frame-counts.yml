@@ -1,0 +1,50 @@
+name: Frame counts
+
+# The frame-count gate (perf end-game lane 1, 2026-11-28; docs/handoffs/perf-endgame-plan-20261128.md §3): triangles,
+# draws, GL programs and resident GPU MB at the pinned poses (scripts/perf/framePoses.ts) against the FIXED ceilings in
+# tests/perf/frame-budget.json. Counts do not depend on speed, so the runner's software GL is fine; it is only slow.
+# Its own workflow, not a Canal CI job: Canal CI's green run gates the Pages deploy, and a red count must block the
+# merge (the integrator runs the same spec before merging), not the deploy of what is already on main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frame-counts-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  counts:
+    name: frame counts (${{ matrix.profile }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, iphone]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Software GL (SwiftShader) in the bundled Chromium; one worker, so poses never share the GPU process.
+      - run: npx playwright test tests/e2e/frame-counts.spec.ts --project=${{ matrix.profile }} --workers=1 --retries=0
+        continue-on-error: true
+      # The gate itself: fails on any pose over a ceiling or not measured (also when the spec failed before writing).
+      - run: npx tsx scripts/perf/frame-budget-gate.ts artifacts/frame-counts --profile ${{ matrix.profile }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frame-counts-${{ matrix.profile }}
+          path: |
+            artifacts/frame-counts/
+            playwright-report/
+          retention-days: 14
