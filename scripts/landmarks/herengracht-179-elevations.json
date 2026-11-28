@@ -1,0 +1,164 @@
+{
+  "id": "herengracht-179",
+  "countedBy": "lane r21-b-20261128 from the rectified 2021 panorama crop w01-299.jpg (37.84 px/m, base at the quay); not yet blind-counted. Glazed openings bottom row first; a light is counted once whatever its transom.",
+  "facades": [
+    {
+      "name": "bank middle bays",
+      "bearing": 299,
+      "photo": "artifacts/landmark-briefs/herengracht-179/w01-299.jpg",
+      "rows": [
+        12,
+        12,
+        16
+      ],
+      "columns": 12,
+      "symmetric": false,
+      "openings": [
+        "glass"
+      ],
+      "alongM": [
+        9.2,
+        26.8
+      ],
+      "heightM": [
+        4.0,
+        17.5
+      ],
+      "note": "The four middle bays of the Cassa bank (crop x 310-1000), cropped to the bel-etage, piano nobile and mezzanine (heightM 4-17.5): the souterrain stands behind parked cars and the dormers above the crop top. alongM is measured from the model silhouette's viewer-left edge (the shell starts west of the gable bay). Bands: bel-etage narrow-wide-narrow triple lights (x 680-700/715-755/770-790 in the third bay), piano nobile the same under segmental arches, mezzanine four lights per bay. Axes: the triple lights and the mezzanine quartets cluster within 0.5 m to 12. The gable bay, the four-light bay, the tower and its single lights are irregular and are not counted here; the bays are evenly spaced but the bank front as a whole is not mirror-symmetric.",
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "w01-299.jpg (2021): every middle bay's bel-etage and piano-nobile window is a narrow-wide-narrow triple light, third bay x 680-700 / 715-755 / 770-790 px at 37.84 px/m (0.53 / 1.06 / 0.53 m, stone mullions 0.4 m)",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 0.53
+            },
+            {
+              "kind": "window",
+              "w": 1.06
+            },
+            {
+              "kind": "window",
+              "w": 0.53
+            },
+            {
+              "kind": "window",
+              "w": 0.53
+            },
+            {
+              "kind": "window",
+              "w": 1.06
+            },
+            {
+              "kind": "window",
+              "w": 0.53
+            },
+            {
+              "kind": "window",
+              "w": 0.53
+            },
+            {
+              "kind": "window",
+              "w": 1.06
+            },
+            {
+              "kind": "window",
+              "w": 0.53
+            },
+            {
+              "kind": "window",
+              "w": 0.53
+            },
+            {
+              "kind": "window",
+              "w": 1.06
+            },
+            {
+              "kind": "window",
+              "w": 0.53
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "w01-299.jpg (2021): every middle bay's bel-etage and piano-nobile window is a narrow-wide-narrow triple light, third bay x 680-700 / 715-755 / 770-790 px at 37.84 px/m (0.53 / 1.06 / 0.53 m, stone mullions 0.4 m)",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 0.5
+            },
+            {
+              "kind": "window",
+              "w": 1.03
+            },
+            {
+              "kind": "window",
+              "w": 0.5
+            },
+            {
+              "kind": "window",
+              "w": 0.5
+            },
+            {
+              "kind": "window",
+              "w": 1.03
+            },
+            {
+              "kind": "window",
+              "w": 0.5
+            },
+            {
+              "kind": "window",
+              "w": 0.5
+            },
+            {
+              "kind": "window",
+              "w": 1.03
+            },
+            {
+              "kind": "window",
+              "w": 0.5
+            },
+            {
+              "kind": "window",
+              "w": 0.5
+            },
+            {
+              "kind": "window",
+              "w": 1.03
+            },
+            {
+              "kind": "window",
+              "w": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "brick block",
+      "bearing": 299,
+      "photo": "artifacts/landmark-briefs/herengracht-179/w01-299.jpg",
+      "rows": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "columns": 5,
+      "symmetric": true,
+      "openings": [
+        "glass"
+      ],
+      "alongM": [
+        39.4,
+        58.4
+      ],
+      "note": "The red-brick office block at the south-west end of the pand (crop x 1449-2190): basement lights under grilles and four storeys of cross-windows on five evenly spaced axes. alongM (silhouette-relative) spans the whole block from the bank's party pier to its far corner."
+    }
+  ]
+}
