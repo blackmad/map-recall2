@@ -19,7 +19,10 @@ export function buildPlantageMuseumLandmark(id:string,_w:number,_d:number,b:Buil
  if(id==='national-holocaust-museum'){
   const ring=polys[0][0],museumFront=region(ring,-100,100,6.7,24),frontHoles=polys[0].slice(1).map(r=>region(r,-100,100,6.7,24)).filter(r=>r.length>2);
   // BAG's legal rear contour includes the open garden: never extrude it into a roofed block.
-  body([museumFront,...frontHoles],9.5,'white');plane([museumFront,...frontHoles],9.52,'slate');
+  // The white school body stops at the 2024 entrance wing (x -4.35..4.4): drawn through it, its front, back and roof
+  // faces lay in the wing's own planes and fought with them (feedback 4a426bcf "texture fighting on the front",
+  // zfight-survey 370 m2 coplanar stone/white).
+  for(const [x0,x1] of [[-100,-4.35],[4.4,100]] as const){const part=region(museumFront,x0,x1,-100,100),holes=frontHoles.map(r=>region(r,x0,x1,-100,100)).filter(r=>r.length>2);if(part.length>2){body([part,...holes],9.5,'white');plane([part,...holes],9.52,'slate');}}
   // Winhov's as-built plan retains approximately sixteen metres of school depth at the street.
   const garden=region(ring,-100,100,-100,6.65);plane([garden],.025,'stone');
   // Low perimeter walls, paths, benches and the long reflective garden element.
@@ -29,14 +32,14 @@ export function buildPlantageMuseumLandmark(id:string,_w:number,_d:number,b:Buil
   for(const z of [-3.5,-15.7]){box(-20.3,.12,z,1.0,.42,3.7,'slate');box(-20.3,.54,z,1.3,.12,3.9,'stone');}
   const front=23.05,oldLeft=-22.25,oldRight=-4.4,oldMid=(oldLeft+oldRight)/2;
   box(oldMid,0,front,oldRight-oldLeft,9.5,.2,'brick');for(const y of [.2,3.55,4.85,9.15])box(oldMid,y,front+.18,oldRight-oldLeft,.24,.2,'stone');
-  for(let x=oldLeft+.8;x<oldRight;x+=2.4)for(const y of [1.0,5.2]){const wide=x>oldRight-4?2.0:1.6;sash(x,y,front+.22,wide,y>4?2.8:2.15);for(let yy=y;yy<y+2.8;yy+=.56)for(const dx of [-wide/2-.23,wide/2+.23])box(x+dx,yy,front+.24,.24,.18,.1,'stone');}
+  for(let x=oldLeft+.8;x<oldRight;x+=2.4)for(const y of [1.0,5.2]){if(y<4&&Math.abs(x+13.7)<1.9)continue;/* the school door stands here */const wide=x>oldRight-4?2.0:1.6;sash(x,y,front+.22,wide,y>4?2.8:2.15);for(let yy=y;yy<y+2.8;yy+=.56)for(const dx of [-wide/2-.23,wide/2+.23])box(x+dx,yy,front+.24,.24,.18,.1,'stone');}
   // The school's two unequal brick gables stand in front of a renewed zinc mansard.
   const roof=new T.BufferGeometry();roof.setAttribute('position',new T.Float32BufferAttribute([oldLeft,9.5,front,oldRight,9.5,front,oldLeft,14.8,6.7,oldRight,9.5,front,oldRight,14.8,6.7,oldLeft,14.8,6.7],3));roof.computeVertexNormals();add(roof,'slate');
   box(oldMid,9.5,6.82,oldRight-oldLeft,5.3,.23,'slate');
   for(const [x,w,rise] of [[-13.7,4.3,3.9],[-6.9,5.0,5.4]]){triangle(x,9.5,front+.32,w,rise,'brick');for(let dy=.6;dy<rise;dy+=.6)box(x,9.5+dy,front+.34,w*(1-dy/rise),.12,.16,'red');}
-  arch(-6.9,5.3,front+.47,3.7,4.1,'dark');sash(-6.9,5.3,front+.48,3.2,2.9);box(-13.7,0,front+.3,2.0,3.4,.14,'dark');arch(-13.7,2.3,front+.47,1.75,1.3,'glass');
+  arch(-6.9,5.3,front+.47,3.7,4.1,'dark');sash(-6.9,5.3,front+.48,3.2,2.9);box(-13.7,0,front+.3,2.0,3.4,.14,'dark');arch(-13.7,2.3,front+.45,1.75,1.3,'glass');
   // Current 2024 entrance wing: pale stepped masonry and a perforated brick screen.
-  const entrance=region(ring,-4.35,4.4,6.7,23.15);body([entrance],16.4,'stone');plane([entrance],16.43,'stone');const upper=region(ring,-4.35,4.4,6.7,11.5);body([upper],18.3,'stone');plane([upper],18.33,'stone');
+  const entrance=region(ring,-4.35,4.4,11.5,23.15);body([entrance],16.4,'stone');plane([entrance],16.43,'stone');const upper=region(ring,-4.35,4.4,6.7,11.5);body([upper],18.3,'stone');plane([upper],18.33,'stone');
   const ex=.95,doorWidth=4.7;box(ex,0,front+.15,doorWidth,3.65,.22,'dark');box(ex,.1,front+.32,doorWidth-.18,3.38,.08,'glass');for(const dx of [-2.22,0,2.22])box(ex+dx,.1,front+.4,.1,3.45,.08,'gold');box(ex,2.55,front+.4,doorWidth,.1,.08,'gold');
   box(ex,5.25,front+.17,4.7,9.6,.08,'dark');
   // Openings are actual gaps in an added lattice, backed by the recessed dark cavity.
