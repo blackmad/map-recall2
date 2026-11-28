@@ -318,6 +318,7 @@ if (has('arms')) {
     const a = await read();
     await page.waitForTimeout((WIN - 1) * 1000);
     const b = await read(), w = (b.t - a.t) / 1000, sh = gpuShare(a.g, b.g, w, mine), fr = Math.max(1, b.x.frames - a.x.frames);
+    if (wins.length) fs.writeFileSync(out.replace(/\.json$/, '.arms-partial.json'), JSON.stringify(wins));
     wins.push({ arm: name, s: +w.toFixed(2), gamePct: sh?.gamePct ?? null, othersPct: sh?.othersPct ?? null, timerMsPerFrame: +((b.x.gpu - a.x.gpu) / Math.max(1, b.x.n - a.x.n)).toFixed(2), drawnPerS: +(fr / w).toFixed(1), gameMsPerFrame: sh ? +(sh.gamePct * 10 * w / fr).toFixed(2) : null, trisPerFrame: Math.round((b.x.tris - a.x.tris) / fr), drawsPerFrame: Math.round((b.x.draws - a.x.draws) / fr) });
   }
   const med = v => { const x = v.filter(n => n != null).sort((p, q) => p - q); return x.length ? +x[Math.floor(x.length / 2)].toFixed(2) : null; };

@@ -122,7 +122,7 @@
       'shadow casters beyond 150 m (shadow pass)': { shadowFarM: 150 },
       'shadow map redraws (last map kept)': { shadowKeep: true },
     };
-    const only = qs.get('gpuArms'); const names = Object.keys(ARMS).filter(n => n !== 'base' && (!only || only.split(',').some(s => n.includes(s))));
+    const only = qs.get('gpuArms'); const names = Object.keys(ARMS).filter(n => n !== 'base' && (!only || only.split(',').some(s => s.startsWith('=') ? n === s.slice(1) : n.includes(s))));
     const post = host.hooks.post;
     const apply = name => {
       const a = ARMS[name];
