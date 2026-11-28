@@ -10,7 +10,7 @@ const close = (a: number, b: number, tol: number, msg?: string) => assert.ok(Mat
 const frameOf = (pose: ReturnType<typeof fpsPose>, w = 1440, h = 900) =>
   cameraFrame({ center: [0, 0], zoom: pose.zoom, bearing: pose.bearing, pitch: pose.pitch, fovDeg: pose.fovDeg }, { width: w, height: h }, LAT);
 
-test('the camera model eye is 1.6 m over the rider for any heading', () => {
+test('the camera model eye is FPS_EYE_HEIGHT_M over the rider for any heading', () => {
   for (const bearing of [0, 37, 90, 211, -150]) {
     const pose = fpsPose({ rider: [4.88, LAT], bearingDeg: bearing, viewportHeightPx: 900 });
     const frame = frameOf(pose);
@@ -31,7 +31,7 @@ test('backM moves the eye back along the heading and keeps its height', () => {
 test('a lower pitch ceiling and a bob lift are honoured', () => {
   const pose = fpsPose({ rider: [4.88, LAT], bearingDeg: 0, viewportHeightPx: 900, maxPitchDeg: 80, bobM: 0.02 });
   assert.equal(pose.pitch, 80);
-  close(pose.eye.heightM, 1.62, 1e-9);
+  close(pose.eye.heightM, FPS_EYE_HEIGHT_M + 0.02, 1e-9);
 });
 
 test('zoom round-trips', () => {

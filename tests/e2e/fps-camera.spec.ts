@@ -5,7 +5,7 @@ import { bridgesFromExtract } from './ownGroundBridges';
 
 // First-person riding camera (issue #171, lane fps-camera-20261109). The switch is `?cam=fps` or the V key.
 //   ENGINE=own BUNDLES_DIR=<dir with a fresh engine.bundle.js> PW_PORT=4745 /tmp/canal-pw.sh npx playwright test fps-camera.spec --project=desktop --workers=1
-// Always: toggle the camera in a ride and assert a frame renders with no errors, the eye 1.6 m over the rider, and the
+// Always: toggle the camera in a ride and assert a frame renders with no errors, the eye FPS_EYE_HEIGHT_M (1.8 m since lane fps-view-20261128) over the rider, and the
 // bike/rider model hidden. FPS_SHOTS=1 also writes chase-vs-fps frames and frame cost at three spots to artifacts/fps-camera/.
 test.skip(process.env.ENGINE !== 'own', 'set ENGINE=own: the first-person camera lives in the engine world view');
 
@@ -69,8 +69,8 @@ test('toggling the first-person camera renders a frame with no errors', async ({
     return { pitch: c.pitch, fov: c.fovDeg, eyeZ: f.eye[2] - c.elevation, last: v._lastFps && { back: v._lastFps.backM, h: v._lastFps.pose.eye.heightM }, zoom: c.zoom, maxPitch: c.maxPitch, maxZoom: c.maxZoom, elevation: c.elevation, vp: v.host.viewport() };
   });
   expect(fps.pitch, 'level-ish view').toBeGreaterThan(chasePitch);
-  expect(fps.fov).toBeCloseTo(72, 3);
-  expect(fps.eyeZ, `eye height over the rider ${JSON.stringify(fps)}`).toBeCloseTo(1.6, 2);
+  expect(fps.fov).toBeCloseTo(65, 3);
+  expect(fps.eyeZ, `eye height over the rider ${JSON.stringify(fps)}`).toBeCloseTo(1.8, 2);
   expect(await page.evaluate(() => (window as any).__canalRecallFpsHidePin), 'destination pin hidden while racing in FPS').toBe(true);
   const url: string = await page.evaluate(() => (window as any).canalRecallGame.vectorMap.captureFrame().then((c: HTMLCanvasElement | null) => c?.toDataURL('image/png') ?? ''));
   expect(url.length, 'a frame was drawn').toBeGreaterThan(5000);
@@ -106,7 +106,7 @@ test('toggling the first-person camera renders a frame with no errors', async ({
 });
 
 /** The eye over a real deck: the Torensluis (BRU0009, measured profile in elevation-v1/bridges.json; the Magere Brug is a fallback footprint with no deck profile). */
-test('on a bridge deck the eye is 1.6 m over the deck', async ({ page }) => {
+test('on a bridge deck the eye is 1.8 m over the deck', async ({ page }) => {
   test.setTimeout(120_000);
   const [bridge] = bridgesFromExtract(['BRU0009']);
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: true, query: '?engine=own&cam=fps' });
@@ -118,7 +118,7 @@ test('on a bridge deck the eye is 1.6 m over the deck', async ({ page }) => {
     if (!g?.ready || !v._lastFps) return null;
     const deck = g.heightAt([lng, lat]);
     return { deck, eyeOverDeck: c.frame().eye[2] + 0 - deck, elevation: c.elevation };
-  }, { lng: bridge.lng, lat: bridge.lat }), { timeout: 60_000, intervals: [1000] }).toMatchObject({ eyeOverDeck: expect.closeTo(1.6, 1) });
+  }, { lng: bridge.lng, lat: bridge.lat }), { timeout: 60_000, intervals: [1000] }).toMatchObject({ eyeOverDeck: expect.closeTo(1.8, 1) });
   const r = await page.evaluate(({ lng, lat }) => { const v = (window as any).canalRecallGame.vectorMap; return { deck: v._ownGround.heightAt([lng, lat]), quay: v._ownGround.heightAt([lng + 0.0006, lat + 0.0006]), stuck: v._lastFps?.stuckId }; }, { lng: bridge.lng, lat: bridge.lat });
   console.log('torensluis', JSON.stringify(r));
   expect(r.deck, 'the deck is above the water level').toBeGreaterThan(0);

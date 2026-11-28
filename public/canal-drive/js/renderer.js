@@ -162,6 +162,8 @@ class Renderer {
     if (window.__canalRecallFpsHidePin) { this.destinationPillRect = { x: -9999, y: -9999, width: 0, height: 0 }; return; }
     const ctx = this.ctx;
     const destination = camera.worldToScreen(track.finishPoint.x, track.finishPoint.y);
+    // Behind the eye (first person) the projection mirrors into the view (game/offView.ts, feedback 6297869b).
+    if (destination.offView && !offViewDrawn()) { this.destinationPillRect = { x: -9999, y: -9999, width: 0, height: 0 }; return; }
     // Pin and pill, in canvas px, so map labels keep clear of them.
     this.destinationPillRect = { x: destination.x - 43, y: destination.y - 20, width: 86, height: 58 };
     ctx.save();
@@ -223,13 +225,9 @@ class Renderer {
     for (const segment of segments) {
       const points = segment.points;
       if (!points || points.length < 2) continue;
-      const first = camera.worldToScreen(points[0].x, points[0].y);
       ctx.beginPath();
-      ctx.moveTo(first.x, first.y);
-      for (let i = 1; i < points.length; i++) {
-        const point = camera.worldToScreen(points[i].x, points[i].y);
-        ctx.lineTo(point.x, point.y);
-      }
+      // A line breaks where it passes behind the eye (first person): a mirrored vertex streaks across the sky.
+      tracePath(ctx, points.map(p => camera.worldToScreen(p.x, p.y)));
       ctx.strokeStyle = `rgba(250,204,21,${0.72 + pulse * 0.25})`;
       ctx.lineWidth = 22 + pulse * 6;
       ctx.stroke();
@@ -678,5 +676,19 @@ class Renderer {
       ctx.arc(s.x, s.y, p.size * z, 0, Math.PI*2);
       ctx.fill();
     }
+  }
+}
+
+// `?offViewPins=0`: points behind the eye are drawn (mirrored) as before (src/canalRecall/game/offView.ts).
+function offViewDrawn() {
+  try { return new URLSearchParams(location.search).get('offViewPins') === '0'; } catch (_) { return false; }
+}
+// moveTo/lineTo through canvas points, lifting the pen over points behind the eye (`offView`) unless offViewDrawn().
+function tracePath(ctx, screens) {
+  const skip = !offViewDrawn();
+  let pen = false;
+  for (const p of screens) {
+    if (skip && p.offView) { pen = false; continue; }
+    if (pen) ctx.lineTo(p.x, p.y); else { ctx.moveTo(p.x, p.y); pen = true; }
   }
 }

@@ -14,10 +14,15 @@ import { DEFAULT_FOV_DEG, EARTH_RADIUS, MAX_PITCH_DEG } from '../ownMap/mapCamer
 /** The first lane's eye (issue #171: a pedestrian's 1.6 m) and lens (72 deg); `?fpsEye=1.6&fpsFov=72` brings them back. */
 export const FPS_EYE_HEIGHT_LEGACY_M = 1.6;
 export const FPS_FOV_LEGACY_DEG = 72;
-/** Eye height over the road, metres: seated on an upright Amsterdam bike (lane fps-view-20261128, blind-judged). */
-export const FPS_EYE_HEIGHT_M = 1.6;
-/** Vertical field of view, degrees (lane fps-view-20261128, blind-judged; 72 made the rider feel small). */
-export const FPS_FOV_DEG = 72;
+/**
+ * Eye height over the road, metres: seated on an upright Amsterdam bike. Lane fps-view-20261128 blind-judged eye
+ * 1.6/1.75/1.8 x fov 72/65/60 at three streets ("which feels like riding a bike here"): the top picks were
+ * 1.8/65 (Valkenburgerstraat), 1.6/72 (Prinsengracht), 1.8/72 (Hartenstraat); runners-up 1.75/60, 1.6/65, 1.8/60.
+ * Eye 1.8 won two of three; fov 65 sits mid-way between the picks and the runners-up.
+ */
+export const FPS_EYE_HEIGHT_M = 1.8;
+/** Vertical field of view, degrees (see FPS_EYE_HEIGHT_M; 72 made the rider feel small, the user 2026-11-28). */
+export const FPS_FOV_DEG = 65;
 /** Zoom inside the first-person view changes the lens within these bounds, degrees, and never leaves the view. */
 export const FPS_ZOOM_FOV_MIN_DEG = 50;
 export const FPS_ZOOM_FOV_MAX_DEG = 80;

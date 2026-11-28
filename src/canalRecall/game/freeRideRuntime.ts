@@ -435,7 +435,7 @@ export class GameFreeRideRuntime {
       if (this.landmarkApproachWithheld?.includes(place.name)) continue;
       const at = this.camera.worldToScreen(place.x, place.y) as ScreenPointMaybeOff;
       // Behind the eye (first person: the place is behind the rider) the projection mirrors into the view; no pin
-      // (feedback 6297869b "in fps mode, it's showing pins for things behind me"). `?offViewPins=1`: as before.
+      // (feedback 6297869b "in fps mode, it's showing pins for things behind me"). `?offViewPins=0`: as before.
       if (hidesOffView(at)) continue;
       const label = markerLabel(place.name, undefined, text => ctx.measureText(text).width);
       const width = Math.ceil(ctx.measureText(label).width) + height + 8;

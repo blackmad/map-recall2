@@ -9,5 +9,5 @@ test('a point behind the eye is hidden; on-screen points and the off-switch draw
   assert.equal(hidesOffView({ x: 100, y: 200 }, ''), false);
   assert.equal(hidesOffView({ x: 100, y: 200, offView: false }, ''), false);
   assert.equal(hidesOffView(null, ''), false);
-  assert.equal(hidesOffView({ x: 100, y: 200, offView: true }, '?offViewPins=1'), false);
+  assert.equal(hidesOffView({ x: 100, y: 200, offView: true }, '?offViewPins=0'), false);
 });

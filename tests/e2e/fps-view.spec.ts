@@ -200,10 +200,8 @@ for (const [tag, q] of [['off', '&fpsLabels=0'], ['on', '']] as const) {
   });
 }
 
-// Named regression (feedback 6297869b, David on Van Baerlestraat: "in fps mode, it's showing pins for things behind
-// me"): Free Ride place pins projected through the eye mirror into the view from behind; none may be placed.
-test('free ride pins behind the rider are not drawn in first person', async ({ page }) => {
-  test.setTimeout(240_000);
+/** A Free Ride by bike, in first person (stored choice), on a fresh page. */
+async function startFreeRideFps(page: Page, query = ''): Promise<void> {
   await page.addInitScript(() => { try { localStorage.setItem('canalRecallCam', 'fps'); } catch { /* */ } });
   await page.addInitScript(() => {
     let seed = 0x5eed1234;
@@ -211,13 +209,20 @@ test('free ride pins behind the rider are not drawn in first person', async ({ p
   });
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
   await useEngine(page);
-  await page.goto('/canal-drive/?engine=own');
+  await page.goto(`/canal-drive/?engine=own${query}`);
   await expect.poll(() => page.evaluate(() => Boolean((window as any).canalRecallGame))).toBe(true);
   await expect(page.locator('#route-card')).toBeVisible();
   await setHiddenSelect(page, 'travel-mode', 'car');
   await page.locator('[data-choice="route:free"]').click();
   await page.locator('#route-card').evaluate((form: HTMLFormElement) => form.requestSubmit());
   await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.state), { timeout: 90_000 }).toBe(4);
+}
+
+// Named regression (feedback 6297869b, David on Van Baerlestraat: "in fps mode, it's showing pins for things behind
+// me"): Free Ride place pins projected through the eye mirror into the view from behind; none may be placed.
+test('free ride pins behind the rider are not drawn in first person', async ({ page }) => {
+  test.setTimeout(240_000);
+  await startFreeRideFps(page);
   // Van Baerlestraat by the Concertgebouw, the Stedelijk and the Van Gogh Museum around (David's shot).
   const behindSeen: string[] = [];
   for (const bearing of [0, 90, 180, 270]) {
@@ -278,6 +283,20 @@ test('frames: eye x fov grid and label / puff before-after', async ({ page }, in
     await page.waitForTimeout(500);
     await page.screenshot({ path: `${OUT}/puffs-${tag}-prinsengracht-${info.project.name}.png` });
     await page.evaluate(() => clearInterval((window as any).__puffTimer));
+  }
+  // Pins before (?offViewPins=0) / after at Van Baerlestraat, facing away from the Museumplein (David's 6297869b).
+  for (const [tag, q] of [['before', '&offViewPins=0'], ['after', '']] as const) {
+    const fresh = await page.context().newPage();
+    await startFreeRideFps(fresh, q);
+    for (const bearing of [90, 270]) {
+      await teleport(fresh, 4.8790, 52.3570, bearing);
+      await fresh.waitForTimeout(2500);
+      await teleport(fresh, 4.8790, 52.3570, bearing);
+      await fresh.waitForTimeout(1500);
+      await settleWorld(fresh, `pins ${tag} ${bearing}`, 20_000);
+      await fresh.screenshot({ path: `${OUT}/pins-${tag}-vanbaerlestraat-b${bearing}-${info.project.name}.png` });
+    }
+    await fresh.close();
   }
   writeFileSync(`${OUT}/meta-${info.project.name}.json`, JSON.stringify(meta, null, 2));
 });

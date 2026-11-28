@@ -4,10 +4,10 @@
   var cached = null;
   function hidesOffView(p, search) {
     if (!p?.offView) return false;
-    if (search !== void 0) return new URLSearchParams(search).get("offViewPins") !== "1";
+    if (search !== void 0) return new URLSearchParams(search).get("offViewPins") !== "0";
     if (cached === null) {
       try {
-        cached = new URLSearchParams(globalThis.location?.search ?? "").get("offViewPins") !== "1";
+        cached = new URLSearchParams(globalThis.location?.search ?? "").get("offViewPins") !== "0";
       } catch {
         cached = true;
       }
