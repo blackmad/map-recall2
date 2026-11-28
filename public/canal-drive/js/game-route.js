@@ -1778,7 +1778,7 @@ class GameRouteRuntime {
       this._loadedWorld = null;
     }
     markLoadStep(world ? 'ride:reuse' : 'ride:loading');
-    this.loadingProgress = 0.05;
+    this.loadingProgress = 0.03; // marks squeezed into 0-0.5: the start hold owns 0.5-0.94 (src/canalRecall/game/loadProgress.ts)
     const Prefs = window.CanalRecallPreferences;
     const profile = Prefs && Prefs.travelProfile
       ? Prefs.travelProfile(this.travelMode)
@@ -1799,7 +1799,7 @@ class GameRouteRuntime {
         segments = world.segments;
       } else {
         // Step 1: Fetch from Overpass API (tries multiple servers)
-        this.loadingProgress = 0.1;
+        this.loadingProgress = 0.05;
         // The briefing's build of this city's world (_prepareCityWorld), joined if still in flight.
         const preparing = this._cityWorldPrepEnabled() && !this._loadedWorld ? this._prepareCityWorld(true) : null;
         if (preparing) {
@@ -1817,11 +1817,11 @@ class GameRouteRuntime {
           Object.assign(this.osmLoader, loaded, projection);
           if (this.vectorMap && this.vectorMap.setCycleTracks) this.vectorMap.setCycleTracks(this.travelMode === 'car' ? prepared.ways : []);
           if (this.vectorMap && this.vectorMap.setStreetFronts) this.vectorMap.setStreetFronts(this.travelMode === 'car' ? prepared.ways : []);
-          this.loadingProgress = 0.3;
+          this.loadingProgress = 0.16;
           await this._loadLandmarks(lat, lng, segments);
           if (stale()) return;
           this.loadingMessage = routeText('ride.load.preparingMap');
-          this.loadingProgress = 0.45;
+          this.loadingProgress = 0.24;
         } else {
         prepared = null;
         const ways = await this.osmLoader.fetchRoads(lat, lng, OSM_FETCH_RADIUS, this.travelMode, this.cityId);
@@ -1837,7 +1837,7 @@ class GameRouteRuntime {
 
         // Step 2: Build road segments
         this.loadingMessage = routeText('ride.load.buildingNetwork', { noun: routeNoun(profile, false) });
-        this.loadingProgress = 0.3;
+        this.loadingProgress = 0.16;
         segments = await this.osmLoader.buildRoadSegmentsAsync(ways, lat, lng, stale);
         if (stale()) return;
         if (this.travelMode === 'car' && this.osmLoader.ferryNetwork) {
@@ -1859,14 +1859,14 @@ class GameRouteRuntime {
 
         // Step 3: the world view (MapLibre, or the engine under ?engine=own) prepares the map; this only reports it.
         this.loadingMessage = routeText('ride.load.preparingMap');
-        this.loadingProgress = 0.45;
+        this.loadingProgress = 0.24;
         }
       }
 
       // Step 4: Find start/finish — use user-picked points or auto-find
       markLoadStep('ride:mapPrepared');
       this.loadingMessage = routeText('ride.load.choosingStart', { noun: routeNoun(profile, false) });
-      this.loadingProgress = 0.6;
+      this.loadingProgress = 0.33;
 
       // A share-link boot names its ends from their own coordinates (see _checkShareLink).
       if ((this.routeFrom && this.routeFrom.unresolved) || (this.routeTo && this.routeTo.unresolved)) {
@@ -1941,7 +1941,7 @@ class GameRouteRuntime {
         : this.travelMode === 'car'
           ? routeText('ride.load.renderingStreets')
           : routeText('ride.load.renderingWaterways');
-      this.loadingProgress = 0.8;
+      this.loadingProgress = 0.43;
 
       if (world) {
         // The routing graph and spatial grid are cached on the track; only
@@ -2143,7 +2143,7 @@ class GameRouteRuntime {
 
       // Step 5: Setup race
       this.loadingMessage = routeText('ride.load.settling');
-      this.loadingProgress = 0.92;
+      this.loadingProgress = 0.5;
       markLoadStep('ride:routed');
       this._setupRace();
       markLoadStep('ride:raceSetUp');
@@ -2160,7 +2160,7 @@ class GameRouteRuntime {
         if (stale()) return;
       }
 
-      this.loadingProgress = 0.96;
+      this.loadingProgress = 0.94;
 
       // Generate leaderboard key from route coordinates
       this._raceKey = (startLL && finishLL)

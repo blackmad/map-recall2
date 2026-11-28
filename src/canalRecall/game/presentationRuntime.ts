@@ -8,6 +8,7 @@
 // Methods are copied onto `Game.prototype` by `game.js`, so `this` is the Game
 // instance. The interface merged into the class below is what types it.
 
+import { holdProgress } from './loadProgress';
 import {
   computeRouteRibbon,
   idealRouteLength,
@@ -227,9 +228,15 @@ export class GamePresentationRuntime {
     // The rotating "building" lines continue across the ride and intro holds (startHoldMessageKey's offset).
     const offset = hold.lineOffset ?? 0;
     let shown = 0;
+    // The bar moves through the hold on an eased clock (loadProgress.ts): the hold is most of a load.
+    // Only this load's hold writes the bar: a restarted load takes a new _loadToken (the progress-bar regression).
+    const token = (this as unknown as { _loadToken?: unknown })._loadToken;
+    const mine = () => (this as unknown as { _loadToken?: unknown })._loadToken === token;
+    if (this.state === GameState.LOADING) this.loadingProgress = Math.max(this.loadingProgress ?? 0, holdProgress(kind, 0));
     const timer = setInterval(() => {
       if (this.state !== GameState.LOADING) return;
       const elapsed = performance.now() - started;
+      if (mine()) this.loadingProgress = Math.max(this.loadingProgress ?? 0, holdProgress(kind, elapsed));
       const key = startHoldMessageKey(elapsed, base, offset);
       if (key !== base) { this.loadingMessage = tr(key as MessageKey); shown = Math.floor((elapsed - START_HOLD_MESSAGE_AFTER_MS) / START_HOLD_LINE_MS) + 1; }
     }, 250);

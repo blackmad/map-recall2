@@ -1,5 +1,17 @@
 "use strict";
 (() => {
+  // src/canalRecall/game/loadProgress.ts
+  var HOLD_FROM = 0.5;
+  var HOLD_TO = 0.94;
+  var INTRO_TO = 0.99;
+  var HOLD_TAU_MS = 2500;
+  function holdProgress(kind, elapsedMs) {
+    const from = kind === "ride" ? HOLD_FROM : HOLD_TO;
+    const to = kind === "ride" ? HOLD_TO : INTRO_TO;
+    const t2 = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0;
+    return from + (to - from) * (1 - Math.exp(-t2 / HOLD_TAU_MS));
+  }
+
   // src/canalRecall/game/routeRibbon.ts
   var RIBBON_AID_COST = { line: 0.5, arrow: 0.25, minimap: 0.25 };
   var ROUTE_RIBBON_TIERS = [
@@ -10936,9 +10948,13 @@
       const started = performance.now();
       const offset = hold.lineOffset ?? 0;
       let shown = 0;
+      const token = this._loadToken;
+      const mine = () => this._loadToken === token;
+      if (this.state === GameState.LOADING) this.loadingProgress = Math.max(this.loadingProgress ?? 0, holdProgress(kind, 0));
       const timer = setInterval(() => {
         if (this.state !== GameState.LOADING) return;
         const elapsed = performance.now() - started;
+        if (mine()) this.loadingProgress = Math.max(this.loadingProgress ?? 0, holdProgress(kind, elapsed));
         const key = startHoldMessageKey(elapsed, base, offset);
         if (key !== base) {
           this.loadingMessage = t(key);
