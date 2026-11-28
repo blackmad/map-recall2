@@ -131,6 +131,31 @@ const bcdp = await browser.newBrowserCDPSession();
 await cdp.send('Performance.enable', { timeDomain: 'timeTicks' });
 const metrics = async () => Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m => [m.name, m.value]));
 const procs = async () => { try { return (await bcdp.send('SystemInfo.getProcessInfo')).processInfo; } catch (e) { return null; } };
+// GPU time per process (lane desktop-gpu, 2026-11-28): the Apple driver keeps `accumulatedGPUTime` (ns) per client in
+// ioreg, keyed by the creating pid. "Device Utilization %" is machine-wide and on 2026-11-28 read 90-99 % with no game
+// running (SiriNCService held 75-96 % of the GPU for a day), so the game's own share is this browser's processes' time.
+// ioreg -l lists each client as a "+-o" node whose properties are sorted, so its AppUsage (accumulatedGPUTime) comes
+// before its IOUserClientCreator: sum a node's times and charge them when the node ends.
+const gpuByPid = () => {
+  try {
+    const s = execFileSync('ioreg', ['-l', '-w', '0'], { encoding: 'utf8', maxBuffer: 1 << 28 }), out = new Map();
+    let who = null, ns = 0;
+    const flush = () => { if (who && ns) { const e = out.get(who[0]) || { name: who[1], ns: 0 }; e.ns += ns; out.set(who[0], e); } who = null; ns = 0; };
+    for (const line of s.split('\n')) {
+      if (line.includes('+-o ')) { flush(); continue; }
+      const m = /"IOUserClientCreator" = "pid (\d+), ([^"]*)"/.exec(line); if (m) who = [Number(m[1]), m[2]];
+      for (const t of line.matchAll(/"accumulatedGPUTime"=(\d+)/g)) ns += Number(t[1]);
+    }
+    flush();
+    return out;
+  } catch { return null; }
+};
+const gpuShare = (a, b, wall, mine) => {
+  if (!a || !b) return null;
+  const rows = [...b].map(([pid, e]) => ({ pid, name: e.name, pct: +((e.ns - (a.get(pid)?.ns ?? 0)) / 1e9 / wall * 100).toFixed(1) })).filter(r => r.pct > 0.2).sort((x, y) => y.pct - x.pct);
+  const own = rows.filter(r => mine.has(r.pid));
+  return { gamePct: +own.reduce((t, r) => t + r.pct, 0).toFixed(1), othersPct: +rows.filter(r => !mine.has(r.pid)).reduce((t, r) => t + r.pct, 0).toFixed(1), top: rows.slice(0, 6) };
+};
 const gpuUtil = () => { try { const s = execFileSync('ioreg', ['-r', '-d', '1', '-w', '0', '-c', 'IOAccelerator'], { encoding: 'utf8' }); const m = /"Device Utilization %"=(\d+)/.exec(s); return m ? Number(m[1]) : null; } catch { return null; } };
 
 if (has('floor')) {
@@ -238,6 +263,7 @@ await page.evaluate(() => {
 });
 const s0 = await state(), m0 = await metrics(), p0 = await procs(), t0 = Date.now();
 log.loadAtMeasure = la();
+const gpuPid0 = gpuByPid();
 const util = [];
 let traceEvents = null;
 // --ab-on '<js>' --ab-off '<js>' [--ab-s 5]: an in-page A/B on one page, switching every ab-s seconds, the first
@@ -270,7 +296,43 @@ if (ab) {
     ab[mode].push({ s: w, cpu: cpuPerS(a.p, b.p, w), mainPct: (b.m.TaskDuration - a.m.TaskDuration) / w * 100, gpuMsPerS: (b.x.gpu - a.x.gpu) / w, drawnPerS: (b.x.frames - a.x.frames) / w, gpuPerFrame: (b.x.gpu - a.x.gpu) / Math.max(1, b.x.gpuN - a.x.gpuN), allocMbPerS, gcMsPerS, weldsPerMin: (b.x.standIn - a.x.standIn) / w * 60 });
   }
 }
-for (let i = ab ? ride : 0; i < ride; i++) {
+// --arms (lane desktop-gpu): layer arms from the gpu-layers probe (`--probe scripts/perf/gpu-layers-probe.js`, qs
+// `gpuProbe=layers&gpuDrive=node`), switched from here so each window also reads this browser's own GPU time from ioreg
+// (robust to other processes on the GPU, which inflate TIME_ELAPSED). Every arm window is followed by a base window;
+// --arm-s seconds a window (first second left out), --arm-reps shuffled rounds.
+let armsOut = null;
+if (has('arms')) {
+  const names = await page.evaluate(() => window.__gpuProbeArmNames());
+  const WIN = Number(opt('arm-s', '4')), REPS = Number(opt('arm-reps', '3'));
+  await page.evaluate(() => { const w = window; w.__armGpu = 0; w.__armGpuN = 0; const T = w.__gpuT; const push = T.frames.push.bind(T.frames); T.frames.push = v => { w.__armGpu += v; w.__armGpuN++; return push(v); }; });
+  let seed = 0x2468ace; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+  const plan = ['base'];
+  for (let r = 0; r < REPS; r++) for (const n of names.slice().sort(() => rnd() - 0.5)) plan.push(n, 'base');
+  say(`arms: ${plan.length} windows of ${WIN} s`);
+  const mine = new Set(((await procs()) ?? []).map(p => p.id));
+  const read = async () => ({ g: gpuByPid(), t: Date.now(), x: await page.evaluate(() => ({ gpu: window.__armGpu, n: window.__armGpuN, frames: canalRecallGame.vectorMap.host.stats.frames, tris: window.__gpuMem.tris, draws: window.__gpuMem.draws })) });
+  const wins = [];
+  for (const name of plan) {
+    await page.evaluate(n => window.__gpuProbeSetArm(n), name);
+    await page.waitForTimeout(1000);
+    const a = await read();
+    await page.waitForTimeout((WIN - 1) * 1000);
+    const b = await read(), w = (b.t - a.t) / 1000, sh = gpuShare(a.g, b.g, w, mine), fr = Math.max(1, b.x.frames - a.x.frames);
+    wins.push({ arm: name, s: +w.toFixed(2), gamePct: sh?.gamePct ?? null, othersPct: sh?.othersPct ?? null, timerMsPerFrame: +((b.x.gpu - a.x.gpu) / Math.max(1, b.x.n - a.x.n)).toFixed(2), drawnPerS: +(fr / w).toFixed(1), gameMsPerFrame: sh ? +(sh.gamePct * 10 * w / fr).toFixed(2) : null, trisPerFrame: Math.round((b.x.tris - a.x.tris) / fr), drawsPerFrame: Math.round((b.x.draws - a.x.draws) / fr) });
+  }
+  const med = v => { const x = v.filter(n => n != null).sort((p, q) => p - q); return x.length ? +x[Math.floor(x.length / 2)].toFixed(2) : null; };
+  const res = {};
+  wins.forEach((w, i) => {
+    if (w.arm === 'base') return;
+    const nb = [wins[i - 1], wins[i + 1]].filter(x => x && x.arm === 'base');
+    const avg = f => nb.reduce((t, x) => t + f(x), 0) / nb.length;
+    (res[w.arm] ||= []).push({ gameMs: avg(x => x.gameMsPerFrame) - w.gameMsPerFrame, gamePct: avg(x => x.gamePct) - w.gamePct, timerMs: avg(x => x.timerMsPerFrame) - w.timerMsPerFrame, tris: avg(x => x.trisPerFrame) - w.trisPerFrame, draws: avg(x => x.drawsPerFrame) - w.drawsPerFrame, baseGameMs: avg(x => x.gameMsPerFrame) });
+  });
+  armsOut = { windows: wins, table: Object.entries(res).map(([arm, v]) => ({ arm, reps: v.length, savedGameMsPerFrame: med(v.map(x => x.gameMs)), savedGamePct: med(v.map(x => x.gamePct)), savedTimerMs: med(v.map(x => x.timerMs)), savedTrisK: med(v.map(x => x.tris / 1000)), savedDraws: med(v.map(x => x.draws)), baseGameMsPerFrame: med(v.map(x => x.baseGameMs)), allGameMs: v.map(x => +x.gameMs.toFixed(2)) })).sort((a, b) => b.savedGameMsPerFrame - a.savedGameMsPerFrame),
+    base: { gameMsPerFrame: med(wins.filter(w => w.arm === 'base').map(w => w.gameMsPerFrame)), gamePct: med(wins.filter(w => w.arm === 'base').map(w => w.gamePct)), othersPct: med(wins.map(w => w.othersPct)), timerMsPerFrame: med(wins.filter(w => w.arm === 'base').map(w => w.timerMsPerFrame)), drawnPerS: med(wins.filter(w => w.arm === 'base').map(w => w.drawnPerS)) } };
+  await page.evaluate(() => window.__gpuProbeSetArm('base'));
+}
+for (let i = ab || armsOut ? ride : 0; i < ride; i++) {
   if (traceS && i === Math.floor(ride / 2)) {
     traceEvents = [];
     cdp.on('Tracing.dataCollected', e => traceEvents.push(...e.value));
@@ -285,6 +347,7 @@ for (let i = ab ? ride : 0; i < ride; i++) {
   if (i % 10 === 9) say(`measured ${i + 1} s, renderer heap ${await page.evaluate(() => Math.round(performance.memory.usedJSHeapSize / 1048576))} MB`);
 }
 const s1 = await state(), m1 = await metrics(), p1 = await procs(), wall = (Date.now() - t0) / 1000;
+const gpuPid1 = gpuByPid(), myPids = new Set((p1 ?? []).map(p => p.id));
 const raw = await page.evaluate(() => { const w = window; w.__frStop = true; w.__gpuT.recording = false; return { rf: w.__rf.slice(1), fr: w.__fr.slice(1), gpu: w.__gpuT.frames.slice(), phases: w.__canalRecallFramePhases?.() ?? null }; });
 log.loadAtEnd = la();
 log.landmarks = await page.evaluate(() => {
@@ -362,7 +425,7 @@ Object.assign(log, {
   mainBusyPct: +((m1.TaskDuration - m0.TaskDuration) / wall * 100).toFixed(1), scriptPct: +((m1.ScriptDuration - m0.ScriptDuration) / wall * 100).toFixed(1),
   layoutPct: +(((m1.LayoutDuration - m0.LayoutDuration) + (m1.RecalcStyleDuration - m0.RecalcStyleDuration)) / wall * 100).toFixed(1),
   cpuPerS: cpuPerS(p0, p1, wall),
-  gpu: { framesTimed: raw.gpu.length, msPerFrameP50: q(raw.gpu, 0.5), msPerFrameP95: q(raw.gpu, 0.95), msPerS: +(raw.gpu.reduce((a, b) => a + b, 0) / Math.max(1, raw.gpu.length) * rendered / wall).toFixed(1), utilMeanPct: mean(util), utilSeries: util },
+  gpu: { framesTimed: raw.gpu.length, msPerFrameP50: q(raw.gpu, 0.5), msPerFrameP95: q(raw.gpu, 0.95), msPerS: +(raw.gpu.reduce((a, b) => a + b, 0) / Math.max(1, raw.gpu.length) * rendered / wall).toFixed(1), utilMeanPct: mean(util), utilSeries: util, byProcess: gpuShare(gpuPid0, gpuPid1, wall, myPids) },
   drawsPerFrame: rendered ? Math.round((s1.draws - s0.draws) / rendered) : null, trisPerFrame: rendered ? Math.round((s1.tris - s0.tris) / rendered) : null,
   gpuMem: s1.gpuMem, threeMemory: s1.threeMemory, programs: s1.programs,
   jsHeapTotalMB: Math.round(m1.JSHeapTotalSize / 1048576), gcMsPerS: gcMs, phasesMsPerS: phaseTotals, phasesFrames: raw.phases ? raw.phases.frames - (phases0?.frames ?? 0) : null,
@@ -372,9 +435,9 @@ Object.assign(log, {
     const med = f => { const x = v.map(f).sort((a, b) => a - b); return +(x[Math.floor(x.length / 2)] ?? 0).toFixed(2); };
     return [k, { windows: v.length, totalCpuPerS: med(r => r.cpu?.total ?? 0), rendererCpuPerS: med(r => r.cpu?.renderer ?? 0), gpuProcCpuPerS: med(r => r.cpu?.GPU ?? 0), mainPct: med(r => r.mainPct), gpuMsPerS: med(r => r.gpuMsPerS), gpuMsPerFrame: med(r => r.gpuPerFrame), drawnPerS: med(r => r.drawnPerS), allocMbPerS: v[0]?.allocMbPerS == null ? null : med(r => r.allocMbPerS), gcMsPerS: med(r => r.gcMsPerS ?? 0), weldsPerMin: +(v.reduce((t, r) => t + r.weldsPerMin * r.s, 0) / Math.max(1e-9, v.reduce((t, r) => t + r.s, 0))).toFixed(1), raw: v }];
   })),
-  probe, hot, alloc, errors: errors.slice(0, 5),
+  arms: armsOut, probe, hot, alloc, errors: errors.slice(0, 5),
 });
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
-console.log(JSON.stringify({ hz: HZ, dpr: DPR, qs: log.qs, tier: log.tier, pr: log.pixelRatio, frames: log.frames, drawn: log.drawnFrames, renderedPerS: log.renderedPerS, mainBusyPct: log.mainBusyPct, cpuPerS: log.cpuPerS, gpu: { p50: log.gpu.msPerFrameP50, msPerS: log.gpu.msPerS, util: log.gpu.utilMeanPct }, draws: log.drawsPerFrame, tris: log.trisPerFrame, heap: [log.heapAtRideStartMB, log.heapAtEndMB], gpuMem: log.gpuMem, landmarks: log.landmarks, workerMsgs: log.workerMsgs, workerRepeatKeys: log.workerRepeatKeys, ab: log.ab && Object.fromEntries(Object.entries(log.ab).map(([k, v]) => [k, { ...v, raw: undefined }])), still: log.still ?? null, load: [log.loadAtMeasure[0], log.loadAtEnd[0]] }));
+console.log(JSON.stringify({ hz: HZ, dpr: DPR, qs: log.qs, tier: log.tier, pr: log.pixelRatio, frames: log.frames, drawn: log.drawnFrames, renderedPerS: log.renderedPerS, mainBusyPct: log.mainBusyPct, cpuPerS: log.cpuPerS, gpu: { p50: log.gpu.msPerFrameP50, msPerS: log.gpu.msPerS, util: log.gpu.utilMeanPct, byProcess: log.gpu.byProcess }, draws: log.drawsPerFrame, tris: log.trisPerFrame, heap: [log.heapAtRideStartMB, log.heapAtEndMB], gpuMem: log.gpuMem, landmarks: log.landmarks, workerMsgs: log.workerMsgs, workerRepeatKeys: log.workerRepeatKeys, ab: log.ab && Object.fromEntries(Object.entries(log.ab).map(([k, v]) => [k, { ...v, raw: undefined }])), still: log.still ?? null, load: [log.loadAtMeasure[0], log.loadAtEnd[0]] }));
 await browser.close();
