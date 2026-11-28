@@ -280,6 +280,13 @@ export interface VectorMap {
   highlightTarget?(): { lngLat: [number, number]; heightM: number } | null;
   /** Chase-view pitch lift and forward lead toward a tall landmark (game/landmarkSightline.ts, ride review J3). */
   setLandmarkView?(view: { pitchDeg: number; leadM: number }): void;
+  /** The first-person view is drawn this frame (engine/ownWorldView.ts). */
+  fpsActive?(): boolean;
+  /** A player zoom inside the first-person view: the lens changes (bounded) and the view stays first-person. */
+  fpsZoomBy?(zoomRatio: number): number;
+  /** A drag inside the first-person view turns the head (bounded); release eases it back. */
+  fpsLookBy?(dxPx: number, dyPx: number): unknown;
+  fpsLookRelease?(): void;
   setPlayerBike(player: unknown, loader: OsmLoader, visible: boolean, zoomScale?: number): void;
   setFerryTerminals?(track: Track, loader: OsmLoader): void;
   setPlayerFerry?(player: unknown, loader: OsmLoader, visible: boolean, zoomScale?: number): void;

@@ -73,6 +73,7 @@ import { drawCollectedToken, drawDiscoveryToken } from './freeRideCollectionDraw
 import { readPassport, savePassport } from './neighborhoodPassport';
 import { buurtAt, PLACE_AT_MAX_M, placeReach, type PlaceAnchor } from './placeBuurt';
 import { bumpSessionCounter } from './sessionCounters';
+import { hidesOffView, type ScreenPointMaybeOff } from './offView';
 
 /** A tap within this many world px of a way's edge names it (~5 m). */
 const WAY_TAP_SLOP_PX = 15;
@@ -432,7 +433,10 @@ export class GameFreeRideRuntime {
       // No choice of a "Which building is this?" question is named while it is open (G3).
       if (this.quizPromptName && (place.name === this.quizPromptName || this.quizWithheldNames?.includes(place.name))) continue;
       if (this.landmarkApproachWithheld?.includes(place.name)) continue;
-      const at = this.camera.worldToScreen(place.x, place.y);
+      const at = this.camera.worldToScreen(place.x, place.y) as ScreenPointMaybeOff;
+      // Behind the eye (first person: the place is behind the rider) the projection mirrors into the view; no pin
+      // (feedback 6297869b "in fps mode, it's showing pins for things behind me"). `?offViewPins=1`: as before.
+      if (hidesOffView(at)) continue;
       const label = markerLabel(place.name, undefined, text => ctx.measureText(text).width);
       const width = Math.ceil(ctx.measureText(label).width) + height + 8;
       requests.push({ key: place.key, kind: place.kind, label, anchorX: at.x, anchorY: at.y, width, height });
@@ -515,7 +519,8 @@ export class GameFreeRideRuntime {
     for (const key of fade.leftovers()) {
       const item = last.get(key);
       if (!item) { fade.drop(key); continue; }
-      const at = this.camera.worldToScreen(item.x, item.y);
+      const at = this.camera.worldToScreen(item.x, item.y) as ScreenPointMaybeOff;
+      if (hidesOffView(at)) { fade.drop(key); continue; }
       fading(key, at.x, at.y, item, true);
     }
     ctx.restore();
@@ -535,9 +540,9 @@ export class GameFreeRideRuntime {
       const t = (performance.now() - collected.at) / COLLECT_FLIP_MS;
       if (t >= 1) collection.collected = null;
       else {
-        const at = this.camera.worldToScreen(collected.x, collected.y);
+        const at = this.camera.worldToScreen(collected.x, collected.y) as ScreenPointMaybeOff;
         const size = TOKEN_NEAR_PX_CSS / Math.max(0.01, this.canvas.getBoundingClientRect().width / CANVAS_W);
-        drawCollectedToken(this.ctx, at.x, at.y, size, t);
+        if (!hidesOffView(at)) drawCollectedToken(this.ctx, at.x, at.y, size, t);
       }
     }
     const vehicle = this.camera.worldToScreen(this.player.x, this.player.y);
@@ -554,9 +559,9 @@ export class GameFreeRideRuntime {
     const cssPerCanvas = shown > 0 ? shown / CANVAS_W : 1;
     const size = tokenSizePx(live) / cssPerCanvas;
     const alpha = distanceAlpha(live);
-    const at = this.camera.worldToScreen(token.x, token.y);
+    const at = this.camera.worldToScreen(token.x, token.y) as ScreenPointMaybeOff;
     const r = size / 2;
-    if (!Number.isFinite(at.x) || at.x < r || at.y < r || at.x > CANVAS_W - r || at.y > CANVAS_H - r) { collection.tokenHidden = 'offscreen'; return; }
+    if (hidesOffView(at) || !Number.isFinite(at.x) || at.x < r || at.y < r || at.x > CANVAS_W - r || at.y > CANVAS_H - r) { collection.tokenHidden = 'offscreen'; return; }
     if (overCorridor(at, r, collection.corridor)) { collection.tokenHidden = 'corridor'; return; }
     if (blocked.some(b => at.x + r > b.x && at.x - r < b.x + b.w && at.y + r > b.y && at.y - r < b.y + b.h)) { collection.tokenHidden = 'hud'; return; }
     collection.tokenHidden = null;

@@ -8,6 +8,8 @@
 // Methods are copied onto `Game.prototype` by `game.js`, so `this` is the Game
 // instance. The interface merged into the class below is what types it.
 
+import { fpsLabelCapsFromQuery, type FpsLabelCaps } from '../engine/fpsCamera';
+import { hidesOffView } from './offView';
 import {
   computeRouteRibbon,
   idealRouteLength,
@@ -110,6 +112,29 @@ const RADAR_OVERVIEW_URL = '../data/extracts/amsterdam/own-map-v1/overview.json.
 const STEERING_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D', ' ', 'Shift']);
 
 export interface GamePresentationRuntime extends PresentationHost {}
+
+/** `?fpsZoom=0`: zoom inside the first-person view moves the game zoom (and a plain wheel pans), as before. */
+function fpsZoomOn(): boolean {
+  try { return new URLSearchParams(globalThis.location?.search ?? '').get('fpsZoom') !== '0'; } catch { return true; }
+}
+/** `?fpsRiderFx=0`: the rider's canvas puffs, skid marks and glyph are drawn in first person too, as before. */
+function fpsRiderFxHidden(): boolean {
+  try { return new URLSearchParams(globalThis.location?.search ?? '').get('fpsRiderFx') !== '0'; } catch { return true; }
+}
+/** `?fpsDrag=0`: a drag in first person pans the camera off the rider (leaving first person), as before. */
+function fpsDragOn(): boolean {
+  try { return new URLSearchParams(globalThis.location?.search ?? '').get('fpsDrag') !== '0'; } catch { return true; }
+}
+let hudLabelCaps: FpsLabelCaps | null | undefined;
+/** The first-person label caps for the canvas street names (read once; `?fpsLabels=0`: none). */
+function fpsHudLabelCaps(): FpsLabelCaps | null {
+  if (hudLabelCaps === undefined) { try { hudLabelCaps = fpsLabelCapsFromQuery(globalThis.location?.search ?? ''); } catch { hudLabelCaps = null; } }
+  return hudLabelCaps;
+}
+/** A wheel event's vertical delta in CSS px (line mode x40, page mode x800). */
+function wheelDeltaPx(event: WheelEvent): number {
+  return event.deltaMode === 1 ? event.deltaY * 40 : event.deltaMode === 2 ? event.deltaY * 800 : event.deltaY;
+}
 
 export class GamePresentationRuntime {
   /** Return focus to the canvas after a card action so keyboard driving resumes. */
@@ -395,6 +420,7 @@ export class GamePresentationRuntime {
   _setupCameraGestures(): void {
     let dragging = false, moved = false, lastX = 0, lastY = 0, downX = 0, downY = 0, pinchDistance = 0;
     let detachedBeforeDrag = false;
+    let looking = false;
     const livePinch = new Map<number, { x: number; y: number }>();
     // `_cameraZoom` / `_liveZoom` were never assigned once settings moved into
     // the React overlay, so this threw on every pinch step before the step
@@ -429,6 +455,14 @@ export class GamePresentationRuntime {
       event.preventDefault();
       const twistDeg = wheelTwistDegrees(event);
       if (twistDeg !== null) { if (twistable()) twist(twistDeg); return; }
+      // First person: the wheel (ctrl+wheel = a trackpad pinch, and a plain mouse wheel or two-finger scroll, which
+      // panned the camera off the rider and dropped the view to an aerial chase) zooms the lens; the view stays first
+      // person (lane fps-view-20261128; `?fpsZoom=0`: as before).
+      if (fpsZoomOn() && this.vectorMap.fpsActive?.() && this.vectorMap.fpsZoomBy) {
+        if (event.ctrlKey) lastCtrlWheel = performance.now();
+        if (event.ctrlKey || Math.abs(event.deltaY) >= Math.abs(event.deltaX)) this.vectorMap.fpsZoomBy(Math.exp(-wheelDeltaPx(event) * .002));
+        return;
+      }
       if (event.ctrlKey) { lastCtrlWheel = performance.now(); this.camera.zoom = Math.min(this.camera.maxZoom, Math.max(this.camera.minZoom, this.camera.zoom * Math.exp(-event.deltaY * .002))); this._zoomTouchedByPlayer = true; this._playerZoomPending = true; }
       else this.camera.pan(event.deltaX, event.deltaY);
       syncZoom();
@@ -472,6 +506,7 @@ export class GamePresentationRuntime {
         // 2026-09-28).
         if (dragging) {
           dragging = false;
+          if (looking) { looking = false; this.vectorMap.fpsLookRelease?.(); }
           if (!detachedBeforeDrag) this.camera.resetPan();
         }
       }
@@ -524,9 +559,17 @@ export class GamePresentationRuntime {
       if (Math.hypot(event.clientX - downX, event.clientY - downY) > 6) moved = true;
       // A tap wobbles a few pixels; only a real drag detaches the camera.
       if (!moved) return;
-      this.camera.pan(lastX - event.clientX, lastY - event.clientY); lastX = event.clientX; lastY = event.clientY;
+      // First person: a drag looks around (bounded) instead of panning the camera off the rider, which dropped the
+      // view to an aerial chase; release eases the head back (lane fps-view-20261128; `?fpsDrag=0`: pans as before).
+      if (fpsDragOn() && this.vectorMap.fpsActive?.() && this.vectorMap.fpsLookBy) {
+        this.vectorMap.fpsLookBy(event.clientX - lastX, event.clientY - lastY);
+        looking = true;
+      } else this.camera.pan(lastX - event.clientX, lastY - event.clientY);
+      lastX = event.clientX; lastY = event.clientY;
     });
+    this.canvas.addEventListener('pointercancel', () => { dragging = false; if (looking) { looking = false; this.vectorMap.fpsLookRelease?.(); } });
     this.canvas.addEventListener('pointerup', event => {
+      if (looking) { looking = false; this.vectorMap.fpsLookRelease?.(); }
       if (dragging && !moved) {
         const { x, y } = this._eventPoint(event);
         const hit = (bounds: { x: number; y: number; w: number; h: number }) => x >= bounds.x && x <= bounds.x + bounds.w && y >= bounds.y && y <= bounds.y + bounds.h;
@@ -798,6 +841,16 @@ export class GamePresentationRuntime {
     // Only the player's own zoom flashes the badge. The intro flight and the
     // camera settling after it changed zoom too, and the badge fired right
     // after every start (clarity review finding 10).
+    // Inside the first-person view a player zoom (keys, pinch, ctrl+wheel) changes the lens and holds the game zoom,
+    // so leaving first person stays the explicit V / camera control (lane fps-view-20261128: "zooming out in FPS mode
+    // bounces you to third-person view"). `?fpsZoom=0`: the game zoom moves as in chase.
+    const shownZoom = this._lastZoomShown;
+    if (this._playerZoomPending && fpsZoomOn() && this.vectorMap.fpsActive?.() && this.vectorMap.fpsZoomBy
+      && shownZoom != null && Number.isFinite(shownZoom) && shownZoom > 0 && this.camera.zoom !== shownZoom) {
+      this.vectorMap.fpsZoomBy(this.camera.zoom / shownZoom);
+      this.camera.zoom = shownZoom;
+      this._playerZoomPending = false;
+    }
     if (zoomBadgeShouldFlash(this._lastZoomShown, this.camera.zoom, this._playerZoomPending)) this._zoomBadgeTimer = ZOOM_BADGE_DURATION;
     this._lastZoomShown = this.camera.zoom;
     this._playerZoomPending = false;
@@ -856,7 +909,12 @@ export class GamePresentationRuntime {
         this.camera, this.track, litName,
         litSegment, litPoint, this.raceTime);
     }
-    this.renderer.drawSkidMarks(this.particles, this.camera);
+    // First person: the canvas projects the rider's puffs and skid marks with the game camera, not the eye, so a
+    // puff emitted behind the rider was drawn above him in the sky; at eye level they are behind the eye anyway
+    // (lane fps-view-20261128; `?fpsRiderFx=0` draws them as before). The canvas vehicle glyph likewise.
+    const fpsHidesRiderFx = fpsRiderFxHidden() && !!this.vectorMap.fpsActive?.();
+    (window as unknown as { __canalRecallFpsRiderFxHidden?: boolean }).__canalRecallFpsRiderFxHidden = fpsHidesRiderFx;
+    if (!fpsHidesRiderFx) this.renderer.drawSkidMarks(this.particles, this.camera);
 
     this._renderBridgeLabels();
     const meshReady = pitched && (
@@ -866,12 +924,12 @@ export class GamePresentationRuntime {
           ? (typeof this.vectorMap.isPlayerTransitReady === 'function' && this.vectorMap.isPlayerTransitReady())
           : this.vectorMap.isPlayerBikeReady()
     );
-    if (!meshReady) {
+    if (!meshReady && !fpsHidesRiderFx) {
       if (byFerry) this.renderer.drawFerry?.(player, this.camera);
       else if (byBoat) this.renderer.drawCar(player, this.camera);
       else this.renderer.drawPlayerCar(player, this.camera);
     }
-    this.renderer.drawParticles(this.particles, this.camera);
+    if (!fpsHidesRiderFx) this.renderer.drawParticles(this.particles, this.camera);
     // The START tag keeps off the vehicle at every zoom: the mesh's own screen box, or the canvas glyph's.
     const kind = byFerry ? 'ferry' : byBoat ? 'boat' : byTransit ? 'transit' : 'bike';
     let vehicleBox: ScreenBox | null = null;
@@ -924,9 +982,13 @@ export class GamePresentationRuntime {
     // Free Ride asks nothing, so every street and canal is named.
     // Names fade and follow their street on screen (labels/labelFade.ts, #122).
     const placement = (this._streetLabelPlacement ||= new StreetLabelPlacement());
-    if (free) this.track.drawLabels(ctx, this.camera, text => !(withheld.length && spoils(text)), '', player, this._freeRideLabelCandidates(), shownText, hiddenBy, placement);
+    // First person: only the names of streets about to be reached (engine/fpsCamera.ts FPS_LABEL_CAPS lineDepthM; the
+    // user on Valkenburgerstraat: "the street names in the distance are super distracting"; `?fpsLabels=0` off).
+    const fpsCaps = this.vectorMap.fpsActive?.() ? fpsHudLabelCaps() : null;
+    const near = (x: number, y: number) => !fpsCaps || Math.hypot(x - player.x, y - player.y) / PIXELS_PER_METER <= fpsCaps.lineDepthM;
+    if (free) this.track.drawLabels(ctx, this.camera, (text, x, y) => !(withheld.length && spoils(text)) && near(x, y), '', player, this._freeRideLabelCandidates(), shownText, hiddenBy, placement);
     else this.track.drawLabels(ctx, this.camera,
-      (text, x, y) => (this._mapLabelNames.has(text) || this._isPlaceKnown(text, x, y)) && !(asked && spoils(text)),
+      (text, x, y) => (this._mapLabelNames.has(text) || this._isPlaceKnown(text, x, y)) && !(asked && spoils(text)) && near(x, y),
       asked, player,
       (labels, cx, cy, reach) => (this._streetLabelCandidates ||= new StreetLabelCandidates())
         .candidates(labels, { mapLabelNames: this._mapLabelNames, knownPlaces: this._knownPlaces }, cx, cy, reach),
@@ -1048,7 +1110,7 @@ export class GamePresentationRuntime {
           // be turned and tilted). No label: the street may be the question.
           const at = this.camera.worldToScreen(marker.x, marker.y);
           const ahead = this.camera.worldToScreen(marker.x + Math.cos(marker.heading) * 30, marker.y + Math.sin(marker.heading) * 30);
-          if (at && ahead) this.hud.drawTurnMarker(ctx, at, Math.atan2(ahead.y - at.y, ahead.x - at.x));
+          if (at && ahead && !hidesOffView(at)) this.hud.drawTurnMarker(ctx, at, Math.atan2(ahead.y - at.y, ahead.x - at.x));
         }
         this.hud.drawStreetPad(ctx, follow && { ...follow, buttons: this.input.streetButtons });
       } else {

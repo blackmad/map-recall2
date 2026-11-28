@@ -11,10 +11,18 @@
 
 import { DEFAULT_FOV_DEG, EARTH_RADIUS, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 
-/** Eye height over the road, metres (the issue's 1.6 m). */
+/** The first lane's eye (issue #171: a pedestrian's 1.6 m) and lens (72 deg); `?fpsEye=1.6&fpsFov=72` brings them back. */
+export const FPS_EYE_HEIGHT_LEGACY_M = 1.6;
+export const FPS_FOV_LEGACY_DEG = 72;
+/** Eye height over the road, metres: seated on an upright Amsterdam bike (lane fps-view-20261128, blind-judged). */
 export const FPS_EYE_HEIGHT_M = 1.6;
-/** Vertical field of view, degrees (brief: 70-75). */
+/** Vertical field of view, degrees (lane fps-view-20261128, blind-judged; 72 made the rider feel small). */
 export const FPS_FOV_DEG = 72;
+/** Zoom inside the first-person view changes the lens within these bounds, degrees, and never leaves the view. */
+export const FPS_ZOOM_FOV_MIN_DEG = 50;
+export const FPS_ZOOM_FOV_MAX_DEG = 80;
+/** Degrees of fov per natural-log unit of the game's zoom factor (a mouse-wheel notch is ~2.4 deg, a 1.25x step ~2.2). */
+export const FPS_ZOOM_FOV_PER_LOG = 10;
 /** The view looks this far below the horizon, degrees ("slight forward pitch"); pitch = 90 - this, capped by the map's ceiling. */
 export const FPS_LOOK_DOWN_DEG = 5;
 /** Near plane = eye-to-centre distance / this (the chase view's is 50: 0.37 m here, which clips a wall at arm's length). */
@@ -115,6 +123,81 @@ export function fpsRequested(search: string, stored: string | null): boolean {
   if (q === 'fps') return true;
   if (q === 'chase') return false;
   return stored === 'fps';
+}
+
+/** A finite number in [lo, hi] from a query value, else null. */
+function boundedParam(v: string | null, lo: number, hi: number): number | null {
+  if (v == null || v.trim() === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) && n >= lo && n <= hi ? n : null;
+}
+
+/** The eye and lens: `?fpsEye=<m>` (1-3) and `?fpsFov=<deg>` (30-100) override the defaults. */
+export function fpsLensFromQuery(search: string): { eyeHeightM: number; fovDeg: number } {
+  const q = new URLSearchParams(search);
+  return { eyeHeightM: boundedParam(q.get('fpsEye'), 1, 3) ?? FPS_EYE_HEIGHT_M, fovDeg: boundedParam(q.get('fpsFov'), 30, 100) ?? FPS_FOV_DEG };
+}
+
+/**
+ * The fov after a zoom inside the first-person view: `zoomRatio` is the game zoom's new/old factor (above 1: zoom in,
+ * a narrower lens; below 1: zoom out, a wider one), clamped to FPS_ZOOM_FOV_MIN_DEG..FPS_ZOOM_FOV_MAX_DEG.
+ */
+export function fpsZoomFov(fovDeg: number, zoomRatio: number): number {
+  if (!(zoomRatio > 0) || !Number.isFinite(zoomRatio)) return fovDeg;
+  const next = fovDeg - Math.log(zoomRatio) * FPS_ZOOM_FOV_PER_LOG;
+  return Math.min(FPS_ZOOM_FOV_MAX_DEG, Math.max(FPS_ZOOM_FOV_MIN_DEG, next));
+}
+
+/**
+ * Look around in first person (lane fps-view-20261128, integrator ruling): a drag turns the head, bounded, and on
+ * release the head eases back to the heading. Yaw is degrees right of the heading, pitch degrees below the default
+ * look-down (positive looks further down; the map's pitch ceiling stops looking up past the horizon much).
+ */
+export interface FpsLook { yawDeg: number; downDeg: number }
+export const FPS_LOOK_MAX_YAW_DEG = 100;
+export const FPS_LOOK_MAX_DOWN_DEG = 35;
+export const FPS_LOOK_MAX_UP_DEG = 0;
+/** Degrees of head turn per CSS px dragged (a 360 px drag turns 90 deg). */
+export const FPS_LOOK_DEG_PER_PX = 0.25;
+/** Ease-back time constant on release, seconds. */
+export const FPS_LOOK_RETURN_TAU_S = 0.3;
+
+/** The look after a drag of (dx, dy) CSS px: dragging right turns the head left (grab-the-world), down looks up. */
+export function dragFpsLook(look: FpsLook, dxPx: number, dyPx: number): FpsLook {
+  const yaw = look.yawDeg - dxPx * FPS_LOOK_DEG_PER_PX;
+  const down = look.downDeg - dyPx * FPS_LOOK_DEG_PER_PX;
+  return {
+    yawDeg: Math.max(-FPS_LOOK_MAX_YAW_DEG, Math.min(FPS_LOOK_MAX_YAW_DEG, yaw)),
+    downDeg: Math.max(-FPS_LOOK_MAX_UP_DEG, Math.min(FPS_LOOK_MAX_DOWN_DEG, down)),
+  };
+}
+
+/** One frame of the head easing back to the heading (released), frame-rate independent; exactly 0 once close. */
+export function releaseFpsLook(look: FpsLook, dtS: number, tau = FPS_LOOK_RETURN_TAU_S): FpsLook {
+  if (!(dtS > 0)) return look;
+  const k = Math.exp(-Math.min(dtS, 0.25) / tau);
+  const snap = (v: number) => (Math.abs(v * k) < 0.5 ? 0 : v * k);
+  return { yawDeg: snap(look.yawDeg), downDeg: snap(look.downDeg) };
+}
+
+/**
+ * Labels at eye level (lane fps-view-20261128, the user on Valkenburgerstraat: "the street names in the distance are
+ * super distracting"). Street and water names only within `lineDepthM` of the eye (the cross street you are about to
+ * reach, not the one at the far end), map POIs only within `poiDepthM` and at most `poiMax` of them, nearest first.
+ * Game points (the answered street, ferry landings) are exempt. `?fpsLabels=0` off (the chase rules: 4x the eye
+ * distance, ~73 m, no count cap).
+ */
+export interface FpsLabelCaps { lineDepthM: number; poiDepthM: number; poiMax: number }
+export const FPS_LABEL_CAPS: FpsLabelCaps = { lineDepthM: 45, poiDepthM: 60, poiMax: 3 };
+/** `?fpsLabels=0`: none (the chase rules); `?fpsLineM=`, `?fpsPoiM=`, `?fpsPoiMax=` set one cap. */
+export function fpsLabelCapsFromQuery(search: string): FpsLabelCaps | null {
+  const q = new URLSearchParams(search);
+  if (q.get('fpsLabels') === '0') return null;
+  return {
+    lineDepthM: boundedParam(q.get('fpsLineM'), 1, 1000) ?? FPS_LABEL_CAPS.lineDepthM,
+    poiDepthM: boundedParam(q.get('fpsPoiM'), 1, 1000) ?? FPS_LABEL_CAPS.poiDepthM,
+    poiMax: Math.round(boundedParam(q.get('fpsPoiMax'), 0, 100) ?? FPS_LABEL_CAPS.poiMax),
+  };
 }
 
 export { DEFAULT_FOV_DEG };

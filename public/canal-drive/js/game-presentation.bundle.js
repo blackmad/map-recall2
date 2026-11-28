@@ -1,5 +1,49 @@
 "use strict";
 (() => {
+  // src/canalRecall/ownMap/frame.ts
+  var ORIGIN = { lng: 4.9, lat: 52.37 };
+  var KX = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180);
+  var KY = 110540;
+  function gameWorldToLngLat(worldX, worldY, loader, pixelsPerMetre = 3) {
+    const mLat = 111320, mLng = 111320 * Math.cos(loader._lastCenterLat * Math.PI / 180);
+    return [
+      loader._lastCenterLng + (worldX - loader._lastOffsetX) / (mLng * pixelsPerMetre),
+      loader._lastCenterLat - (worldY - loader._lastOffsetY) / (mLat * pixelsPerMetre)
+    ];
+  }
+
+  // src/canalRecall/engine/fpsCamera.ts
+  function boundedParam(v, lo, hi) {
+    if (v == null || v.trim() === "") return null;
+    const n = Number(v);
+    return Number.isFinite(n) && n >= lo && n <= hi ? n : null;
+  }
+  var FPS_LABEL_CAPS = { lineDepthM: 45, poiDepthM: 60, poiMax: 3 };
+  function fpsLabelCapsFromQuery(search) {
+    const q = new URLSearchParams(search);
+    if (q.get("fpsLabels") === "0") return null;
+    return {
+      lineDepthM: boundedParam(q.get("fpsLineM"), 1, 1e3) ?? FPS_LABEL_CAPS.lineDepthM,
+      poiDepthM: boundedParam(q.get("fpsPoiM"), 1, 1e3) ?? FPS_LABEL_CAPS.poiDepthM,
+      poiMax: Math.round(boundedParam(q.get("fpsPoiMax"), 0, 100) ?? FPS_LABEL_CAPS.poiMax)
+    };
+  }
+
+  // src/canalRecall/game/offView.ts
+  var cached = null;
+  function hidesOffView(p, search) {
+    if (!p?.offView) return false;
+    if (search !== void 0) return new URLSearchParams(search).get("offViewPins") !== "1";
+    if (cached === null) {
+      try {
+        cached = new URLSearchParams(globalThis.location?.search ?? "").get("offViewPins") !== "1";
+      } catch {
+        cached = true;
+      }
+    }
+    return cached;
+  }
+
   // src/canalRecall/game/routeRibbon.ts
   var RIBBON_AID_COST = { line: 0.5, arrow: 0.25, minimap: 0.25 };
   var ROUTE_RIBBON_TIERS = [
@@ -3952,6 +3996,7 @@
         if (this.quizPromptName && (place.name === this.quizPromptName || this.quizWithheldNames?.includes(place.name))) continue;
         if (this.landmarkApproachWithheld?.includes(place.name)) continue;
         const at = this.camera.worldToScreen(place.x, place.y);
+        if (hidesOffView(at)) continue;
         const label = markerLabel(place.name, void 0, (text) => ctx.measureText(text).width);
         const width = Math.ceil(ctx.measureText(label).width) + height + 8;
         requests.push({ key: place.key, kind: place.kind, label, anchorX: at.x, anchorY: at.y, width, height });
@@ -4032,6 +4077,10 @@
           continue;
         }
         const at = this.camera.worldToScreen(item.x, item.y);
+        if (hidesOffView(at)) {
+          fade.drop(key);
+          continue;
+        }
         fading(key, at.x, at.y, item, true);
       }
       ctx.restore();
@@ -4052,7 +4101,7 @@
         else {
           const at2 = this.camera.worldToScreen(collected.x, collected.y);
           const size2 = TOKEN_NEAR_PX / Math.max(0.01, this.canvas.getBoundingClientRect().width / CANVAS_W);
-          drawCollectedToken(this.ctx, at2.x, at2.y, size2, t2);
+          if (!hidesOffView(at2)) drawCollectedToken(this.ctx, at2.x, at2.y, size2, t2);
         }
       }
       const vehicle = this.camera.worldToScreen(this.player.x, this.player.y);
@@ -4069,7 +4118,7 @@
       const alpha = distanceAlpha(live);
       const at = this.camera.worldToScreen(token.x, token.y);
       const r = size / 2;
-      if (!Number.isFinite(at.x) || at.x < r || at.y < r || at.x > CANVAS_W - r || at.y > CANVAS_H - r) {
+      if (hidesOffView(at) || !Number.isFinite(at.x) || at.x < r || at.y < r || at.x > CANVAS_W - r || at.y > CANVAS_H - r) {
         collection.tokenHidden = "offscreen";
         return;
       }
@@ -10017,18 +10066,6 @@
     return { distanceM: Math.hypot(dx, dy), offAxisDeg: bearing - headingDeg };
   }
 
-  // src/canalRecall/ownMap/frame.ts
-  var ORIGIN = { lng: 4.9, lat: 52.37 };
-  var KX = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180);
-  var KY = 110540;
-  function gameWorldToLngLat(worldX, worldY, loader, pixelsPerMetre = 3) {
-    const mLat = 111320, mLng = 111320 * Math.cos(loader._lastCenterLat * Math.PI / 180);
-    return [
-      loader._lastCenterLng + (worldX - loader._lastOffsetX) / (mLng * pixelsPerMetre),
-      loader._lastCenterLat - (worldY - loader._lastOffsetY) / (mLat * pixelsPerMetre)
-    ];
-  }
-
   // src/canalRecall/ownGround/groundLook.ts
   var GROUND_LOOK_TONES = {
     bright: {
@@ -10827,6 +10864,41 @@
   var FERRY_DOCK_HINT_PX = 150 * 3;
   var RADAR_OVERVIEW_URL = "../data/extracts/amsterdam/own-map-v1/overview.json.gz";
   var STEERING_KEYS = /* @__PURE__ */ new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "w", "a", "s", "d", "W", "A", "S", "D", " ", "Shift"]);
+  function fpsZoomOn() {
+    try {
+      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsZoom") !== "0";
+    } catch {
+      return true;
+    }
+  }
+  function fpsRiderFxHidden() {
+    try {
+      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsRiderFx") !== "0";
+    } catch {
+      return true;
+    }
+  }
+  function fpsDragOn() {
+    try {
+      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsDrag") !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var hudLabelCaps;
+  function fpsHudLabelCaps() {
+    if (hudLabelCaps === void 0) {
+      try {
+        hudLabelCaps = fpsLabelCapsFromQuery(globalThis.location?.search ?? "");
+      } catch {
+        hudLabelCaps = null;
+      }
+    }
+    return hudLabelCaps;
+  }
+  function wheelDeltaPx(event) {
+    return event.deltaMode === 1 ? event.deltaY * 40 : event.deltaMode === 2 ? event.deltaY * 800 : event.deltaY;
+  }
   var GamePresentationRuntime = class {
     /** Return focus to the canvas after a card action so keyboard driving resumes. */
     _reclaimKeyboardFocus() {
@@ -11102,6 +11174,7 @@
     _setupCameraGestures() {
       let dragging = false, moved = false, lastX = 0, lastY = 0, downX = 0, downY = 0, pinchDistance = 0;
       let detachedBeforeDrag = false;
+      let looking = false;
       const livePinch = /* @__PURE__ */ new Map();
       const syncZoom = () => {
         for (const id of ["camera-zoom", "live-zoom"]) {
@@ -11128,6 +11201,11 @@
         const twistDeg = wheelTwistDegrees(event);
         if (twistDeg !== null) {
           if (twistable()) twist(twistDeg);
+          return;
+        }
+        if (fpsZoomOn() && this.vectorMap.fpsActive?.() && this.vectorMap.fpsZoomBy) {
+          if (event.ctrlKey) lastCtrlWheel = performance.now();
+          if (event.ctrlKey || Math.abs(event.deltaY) >= Math.abs(event.deltaX)) this.vectorMap.fpsZoomBy(Math.exp(-wheelDeltaPx(event) * 2e-3));
           return;
         }
         if (event.ctrlKey) {
@@ -11172,6 +11250,10 @@
           pinchDistance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
           if (dragging) {
             dragging = false;
+            if (looking) {
+              looking = false;
+              this.vectorMap.fpsLookRelease?.();
+            }
             if (!detachedBeforeDrag) this.camera.resetPan();
           }
         }
@@ -11234,11 +11316,25 @@
         if (!dragging || livePinch.size >= 2) return;
         if (Math.hypot(event.clientX - downX, event.clientY - downY) > 6) moved = true;
         if (!moved) return;
-        this.camera.pan(lastX - event.clientX, lastY - event.clientY);
+        if (fpsDragOn() && this.vectorMap.fpsActive?.() && this.vectorMap.fpsLookBy) {
+          this.vectorMap.fpsLookBy(event.clientX - lastX, event.clientY - lastY);
+          looking = true;
+        } else this.camera.pan(lastX - event.clientX, lastY - event.clientY);
         lastX = event.clientX;
         lastY = event.clientY;
       });
+      this.canvas.addEventListener("pointercancel", () => {
+        dragging = false;
+        if (looking) {
+          looking = false;
+          this.vectorMap.fpsLookRelease?.();
+        }
+      });
       this.canvas.addEventListener("pointerup", (event) => {
+        if (looking) {
+          looking = false;
+          this.vectorMap.fpsLookRelease?.();
+        }
         if (dragging && !moved) {
           const { x, y } = this._eventPoint(event);
           const hit = (bounds) => x >= bounds.x && x <= bounds.x + bounds.w && y >= bounds.y && y <= bounds.y + bounds.h;
@@ -11456,6 +11552,12 @@
       const player = this.player;
       if (this.state === GameState.RACING) this._shareTrail = extendShareTrail(this._shareTrail, player, player, this._playerDistancePx());
       this.hud.setTime(this.raceTime);
+      const shownZoom = this._lastZoomShown;
+      if (this._playerZoomPending && fpsZoomOn() && this.vectorMap.fpsActive?.() && this.vectorMap.fpsZoomBy && shownZoom != null && Number.isFinite(shownZoom) && shownZoom > 0 && this.camera.zoom !== shownZoom) {
+        this.vectorMap.fpsZoomBy(this.camera.zoom / shownZoom);
+        this.camera.zoom = shownZoom;
+        this._playerZoomPending = false;
+      }
       if (zoomBadgeShouldFlash(this._lastZoomShown, this.camera.zoom, this._playerZoomPending)) this._zoomBadgeTimer = ZOOM_BADGE_DURATION;
       this._lastZoomShown = this.camera.zoom;
       this._playerZoomPending = false;
@@ -11516,15 +11618,17 @@
           this.raceTime
         );
       }
-      this.renderer.drawSkidMarks(this.particles, this.camera);
+      const fpsHidesRiderFx = fpsRiderFxHidden() && !!this.vectorMap.fpsActive?.();
+      window.__canalRecallFpsRiderFxHidden = fpsHidesRiderFx;
+      if (!fpsHidesRiderFx) this.renderer.drawSkidMarks(this.particles, this.camera);
       this._renderBridgeLabels();
       const meshReady = pitched && (byFerry ? this.vectorMap.isPlayerFerryReady?.() : byBoat ? this.vectorMap.isPlayerBoatReady() : byTransit ? typeof this.vectorMap.isPlayerTransitReady === "function" && this.vectorMap.isPlayerTransitReady() : this.vectorMap.isPlayerBikeReady());
-      if (!meshReady) {
+      if (!meshReady && !fpsHidesRiderFx) {
         if (byFerry) this.renderer.drawFerry?.(player, this.camera);
         else if (byBoat) this.renderer.drawCar(player, this.camera);
         else this.renderer.drawPlayerCar(player, this.camera);
       }
-      this.renderer.drawParticles(this.particles, this.camera);
+      if (!fpsHidesRiderFx) this.renderer.drawParticles(this.particles, this.camera);
       const kind = byFerry ? "ferry" : byBoat ? "boat" : byTransit ? "transit" : "bike";
       let vehicleBox = null;
       const meshBox = meshReady ? this.vectorMap.playerScreenBox?.(kind) ?? null : null;
@@ -11557,11 +11661,13 @@
       const tilted = occlusionWanted(pitched, this.vectorMap?.map?.getPitch?.());
       const hiddenBy = (this._streetLabelOcclusion ||= new StreetLabelOcclusion()).frame(this.vectorMap, this.osmLoader, tilted);
       const placement = this._streetLabelPlacement ||= new StreetLabelPlacement();
-      if (free) this.track.drawLabels(ctx, this.camera, (text) => !(withheld.length && spoils(text)), "", player, this._freeRideLabelCandidates(), shownText, hiddenBy, placement);
+      const fpsCaps = this.vectorMap.fpsActive?.() ? fpsHudLabelCaps() : null;
+      const near = (x, y) => !fpsCaps || Math.hypot(x - player.x, y - player.y) / PIXELS_PER_METER <= fpsCaps.lineDepthM;
+      if (free) this.track.drawLabels(ctx, this.camera, (text, x, y) => !(withheld.length && spoils(text)) && near(x, y), "", player, this._freeRideLabelCandidates(), shownText, hiddenBy, placement);
       else this.track.drawLabels(
         ctx,
         this.camera,
-        (text, x, y) => (this._mapLabelNames.has(text) || this._isPlaceKnown(text, x, y)) && !(asked && spoils(text)),
+        (text, x, y) => (this._mapLabelNames.has(text) || this._isPlaceKnown(text, x, y)) && !(asked && spoils(text)) && near(x, y),
         asked,
         player,
         (labels, cx, cy, reach) => (this._streetLabelCandidates ||= new StreetLabelCandidates()).candidates(labels, { mapLabelNames: this._mapLabelNames, knownPlaces: this._knownPlaces }, cx, cy, reach),
@@ -11669,7 +11775,7 @@
           if (marker) {
             const at = this.camera.worldToScreen(marker.x, marker.y);
             const ahead = this.camera.worldToScreen(marker.x + Math.cos(marker.heading) * 30, marker.y + Math.sin(marker.heading) * 30);
-            if (at && ahead) this.hud.drawTurnMarker(ctx, at, Math.atan2(ahead.y - at.y, ahead.x - at.x));
+            if (at && ahead && !hidesOffView(at)) this.hud.drawTurnMarker(ctx, at, Math.atan2(ahead.y - at.y, ahead.x - at.x));
           }
           this.hud.drawStreetPad(ctx, follow && { ...follow, buttons: this.input.streetButtons });
         } else {
@@ -11825,19 +11931,19 @@
       this._radarAt = now;
       this._radarRadiusM = this._radarRadiusM == null ? target : this._radarRadiusM + (target - this._radarRadiusM) * Math.min(1, dt * 1.5);
       const source = this._liveRoutePath || this.routePath;
-      let cached = this._radarRoute;
-      if (source && (!cached || cached.source !== source || cached.offsetX !== loader._lastOffsetX || cached.offsetY !== loader._lastOffsetY)) {
+      let cached2 = this._radarRoute;
+      if (source && (!cached2 || cached2.source !== source || cached2.offsetX !== loader._lastOffsetX || cached2.offsetY !== loader._lastOffsetY)) {
         const flat = new Float32Array(source.length * 2);
         source.forEach((p, i) => {
           const [x, y] = local(p.x, p.y);
           flat[i * 2] = x;
           flat[i * 2 + 1] = y;
         });
-        cached = this._radarRoute = { source, offsetX: loader._lastOffsetX, offsetY: loader._lastOffsetY, local: flat };
+        cached2 = this._radarRoute = { source, offsetX: loader._lastOffsetX, offsetY: loader._lastOffsetY, local: flat };
         this._radarRouteIndex = 0;
       }
       const at = local(player.x, player.y);
-      const route = this.routeOptions?.line !== false && source && cached ? cached.local : null;
+      const route = this.routeOptions?.line !== false && source && cached2 ? cached2.local : null;
       if (route) this._radarRouteIndex = nearestRouteIndex(route, at, this._radarRouteIndex ?? 0);
       const finish = this.track.finishPoint;
       radar.draw(this.ctx, layout.minimap, {
@@ -12594,8 +12700,8 @@
     /** The ARRIVED card's text for this arrival (finishBlurb.ts): chosen once per route, since the card redraws every
      *  frame, and the chosen fact committed then so the next card tells another. */
     _finishBlurbText(landmark) {
-      const cached = this._finishBlurb;
-      if (cached && cached.route === this.routeTo && cached.id === landmark.id) return cached.text;
+      const cached2 = this._finishBlurb;
+      if (cached2 && cached2.route === this.routeTo && cached2.id === landmark.id) return cached2.text;
       const chosen = finishBlurb(landmark, this._facts, this._factRotation, `A place to remember on your ${this._cityDisplayName()} map.`);
       if (chosen.choice) this._factRotation = commitShownFact(typeof localStorage === "undefined" ? null : localStorage, this._factRotation, chosen.choice);
       this._finishBlurb = { route: this.routeTo, id: landmark.id, text: chosen.text };

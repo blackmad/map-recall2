@@ -8,6 +8,7 @@
 // Methods are copied onto `Game.prototype` by `game.js`, so `this` is the Game
 // instance. The interface merged into the class below is what types it.
 
+import { hidesOffView, type ScreenPointMaybeOff } from './offView';
 import { t } from '../../i18n/index.ts';
 import {
   advanceRouteQuiz,
@@ -357,8 +358,8 @@ export class GameRecallRuntime {
       if (!point) continue;
       const range = Math.hypot(point.x - this.player.x, point.y - this.player.y);
       if (range > BRIDGE_LABEL_RANGE) continue;
-      const screen = this.camera.worldToScreen(point.x, point.y);
-      if (screen.x < 0 || screen.x > CANVAS_W || screen.y < 0 || screen.y > CANVAS_H) continue;
+      const screen = this.camera.worldToScreen(point.x, point.y) as ScreenPointMaybeOff;
+      if (hidesOffView(screen) || screen.x < 0 || screen.x > CANVAS_W || screen.y < 0 || screen.y > CANVAS_H) continue;
       // Fade in with distance from the vehicle: invisible where it would
       // overlap the boat or car, settled at a background weight beyond that.
       const clearance = Math.max(0, Math.min(1,
