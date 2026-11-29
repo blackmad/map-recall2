@@ -21,6 +21,7 @@ import { CHAIN_TEMPLATES, RETAIL_TEMPLATES, TEMPLATE_LOOKS, signWord, templateFo
 import { RETAIL_CHAINS, chainForTags } from '../../src/canalRecall/retailChains.ts';
 import { retailRealOn } from '../../src/canalRecall/retailPages.ts';
 import { isIndieTemplate } from '../../src/canalRecall/retailIndependents.ts';
+import { retailFsqOn } from '../../src/canalRecall/retailFsq.ts';
 // Lane retail-real: a chain round 6 does not template (retailChains.ts) takes its type's template and the word '@<key>';
 // RETAIL_REAL=0 stages round n's extract.
 const chainOf = (tags: Record<string, string>): string | null => { if (!retailRealOn()) return null; const t = typeForTags(tags); return t && CHAIN_TEMPLATES.includes(t) ? null : chainForTags(tags); };
@@ -50,13 +51,24 @@ const ADDRESS_HOSTS = 'data/retail-ground/address-hosts.json';
 // Then the second sources' moves (second-sources.ts --apply, source-hosts.json); an address host outranks them. Its
 // adds (businesses OSM lacks) join the OSM nodes.
 const SOURCE_HOSTS = 'data/retail-ground/source-hosts.json';
-const sourceHosts = (fs.existsSync(SOURCE_HOSTS) ? JSON.parse(fs.readFileSync(SOURCE_HOSTS, 'utf8')) : { hosts: {}, adds: [] }) as { hosts: Record<string, { pand: string; at: [number, number] }>; adds: Array<{ id: string; lon: number; lat: number; tags: Record<string, string> }> };
+const sourceHosts = (fs.existsSync(SOURCE_HOSTS) ? JSON.parse(fs.readFileSync(SOURCE_HOSTS, 'utf8')) : { hosts: {}, adds: [] }) as { hosts: Record<string, { pand: string; at: [number, number] }>; adds: Array<{ id: string; lon: number; lat: number; tags: Record<string, string>; source?: string; pand?: string; at?: [number, number] }> };
 const addressHosts = new Map<string, { pand: string; at: [number, number] }>([...Object.entries(sourceHosts.hosts), ...(fs.existsSync(ADDRESS_HOSTS) ? Object.entries((JSON.parse(fs.readFileSync(ADDRESS_HOSTS, 'utf8')) as { hosts: Record<string, { pand: string; at: [number, number] }> }).hosts) : [])]);
-const sourceAdds: Node[] = sourceHosts.adds.map((a, i) => ({ id: -(i + 1), lat: a.lat, lon: a.lon, tags: { ...a.tags, 'source:retail': a.id } }));
-const allNodes = [...await nodes(), ...sourceAdds];
+const addressHostsFsq = new Map<string, { pand: string; at: [number, number] }>();
+const sourceAdds: Node[] = sourceHosts.adds.filter(a => a.source !== 'fsq').map((a, i) => ({ id: -(i + 1), lat: a.lat, lon: a.lon, tags: { ...a.tags, 'source:retail': a.id } }));
+// Lane r25-a-fsq-20261129: Foursquare OS Places adds (second-sources.ts --source=fsq), the lowest precedence: their own
+// id range, placed after every other node, hosted on the pand their address names, never displacing a pand any other
+// node holds, and kept out of the spill test's `occupied`, so every other row is unchanged. Listed in the extract's
+// `fsq` (shopfronts.ts ignores those rows with `?retailFsq=0`); RETAIL_FSQ=0 stages without them.
+const FSQ_ID0 = -1_000_000;
+const isFsq = (n: Node) => n.id <= FSQ_ID0;
+const fsqAdds = retailFsqOn() ? sourceHosts.adds.filter(a => a.source === 'fsq' && a.pand && a.at) : [];
+// The node stands on its address's unit (inside the pand), not at FSQ's point, so the front faces that unit.
+const fsqNodes: Node[] = fsqAdds.map((a, i) => ({ id: FSQ_ID0 - i, lat: a.at![1], lon: a.at![0], tags: { ...a.tags, 'source:retail': a.id } }));
+for (const [i, a] of fsqAdds.entries()) addressHostsFsq.set(String(FSQ_ID0 - i), { pand: a.pand!, at: a.at! });
+const allNodes = [...await nodes(), ...sourceAdds, ...fsqNodes];
 let addressed = 0;
 const byAddress = (n: Node) => {
-  const a = addressHosts.get(String(n.id)); if (!a) return null;
+  const a = addressHosts.get(String(n.id)) ?? addressHostsFsq.get(String(n.id)); if (!a) return null;
   const [x, y] = local(a.at[0], a.at[1]), pand = near(x, y).find(c => bagKey(c.id) === a.pand);
   return pand ? hostOnFront([pand], x, y, id => bagUses[bagKey(id)], facing, open) : null;
 };
@@ -84,7 +96,7 @@ const isClosed = (n: Node): boolean => {
 const occupied = new Set<string>();
 for (const n of allNodes) {
   const tags = n.tags ?? {};
-  if (Number(tags.level) > 0 || !templateForTags(tags) || isClosed(n)) continue;
+  if (Number(tags.level) > 0 || !templateForTags(tags) || isClosed(n) || isFsq(n)) continue;
   const [x, y] = local(n.lon, n.lat), h = byAddress(n) ?? hostOnFront(near(x, y), x, y, id => bagUses[bagKey(id)], facing, open);
   if (h) occupied.add(h.id);
 }
@@ -100,7 +112,8 @@ for (const n of allNodes) {
   const [x, y] = local(n.lon, n.lat);
   const plain = hostOnFront(near(x, y), x, y, id => bagUses[bagKey(id)], facing, open), moved1 = t !== 'redLight' ? hostOnFront(near(x, y), x, y, id => bagUses[bagKey(id)], facing, open, true, R5) : plain;
   const addr = byAddress(n); if (addr) addressed++;
-  const hit = addr ?? (moved1 && plain && moved1.id !== plain.id && occupied.has(moved1.id) ? plain : moved1);
+  // An FSQ add goes only where its address put it (second-sources.ts checked that pand), never by the point.
+  const hit = isFsq(n) ? addr : addr ?? (moved1 && plain && moved1.id !== plain.id && occupied.has(moved1.id) ? plain : moved1);
   records.push({ n, t, hit, plain });
   if (hit && plain && hit.id !== plain.id) { spilled++; if (explain.size) console.log(`spill ${n.id} ${tags.name ?? ''}: ${bagKey(plain.id)} -> ${bagKey(hit.id)}`); }
   if (explain.has(String(n.id))) {
@@ -116,7 +129,7 @@ for (const n of allNodes) {
   if (!hit) { unhosted[t] = (unhosted[t] ?? 0) + 1; continue; }
   // A chain outranks a type on one pand (an AH with a bar upstairs mapped at street level stays the AH).
   const held = placed.get(hit.id);
-  if (held && RETAIL_TEMPLATES.indexOf(held.t) <= RETAIL_TEMPLATES.indexOf(t)) continue;
+  if (held && (isFsq(n) || RETAIL_TEMPLATES.indexOf(held.t) <= RETAIL_TEMPLATES.indexOf(t))) continue;
   const ring = Math.hypot((n.lon - DAM[0]) * KX, (n.lat - DAM[1]) * KY) / 1000 <= RING_KM;
   // Round 8: on a corner pand, the front goes on the wall facing the node's addr:street (retailAddress.ts atOnStreetWall).
   let at: [number, number] = [n.lon, n.lat];
@@ -187,6 +200,9 @@ if (!process.argv.includes('--no-reads') && fs.existsSync(READS)) {
 }
 const out = { version: 1, source: '© OpenStreetMap contributors (ODbL), Overpass ' + new Date(fs.statSync(CACHE).mtime).toISOString().slice(0, 10), templates: [...RETAIL_TEMPLATES], buildings: Object.fromEntries([...placed].sort().map(([id, p]) => [id, [RETAIL_TEMPLATES.indexOf(p.t), p.at[0], p.at[1], ...(p.chain ? [`@${p.chain}`] : TEMPLATE_LOOKS[p.t].word === 'name' && signWord(p.name) ? [signWord(p.name)] : p.front === 'nearest' ? [''] : []), ...(p.front === 'nearest' ? [1] : [])]])) };
 if (neutral.length) Object.assign(out, { neutral: neutral.sort() });
+const fsqRows = [...placed].filter(([, p]) => p.node <= FSQ_ID0).map(([id]) => id).sort();
+if (fsqRows.length) Object.assign(out, { fsq: fsqRows });
+console.log(`fsq (Foursquare OS Places, lowest precedence): ${fsqAdds.length} adds, ${fsqRows.length} pands filled`);
 if (quiet.length) Object.assign(out, { quiet: quiet.sort() });
 // Lane retail-real (coordinator 2026-11-16): lane R's De Wallen audit (data/retail-ground/dewallen-redlight-audit.json,
 // from 394d2f52b, used as data). The 27 window rows carry their measured window front as the row's sixth field
@@ -239,7 +255,9 @@ if (fs.existsSync(PUI)) {
   const reads: StreetRead[] = Object.entries(pui.buildings as Record<string, { paint?: string; cls?: StreetRead['cls'] }>).filter(([, v]) => v.paint && v.cls).map(([id, v]) => ({ street: streetOf(id), cls: v.cls!, paint: v.paint! }));
   const priors = streetPriors(reads);
   // Lane retail-categories: an independents' template pand keeps the prior it had as a plain shop (`?retailIndie=0` byte-identity).
-  const plainShops = Object.keys((JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shopfronts.json', 'utf8')) as { buildings: Record<string, number> }).buildings).filter(id => (!out.buildings[id] || isIndieTemplate(RETAIL_TEMPLATES[out.buildings[id][0] as number])) && !paint[id]);
+  // Lane r25-a-fsq: and so does a pand only FSQ filled (`?retailFsq=0` byte-identity).
+  const fsqSet = new Set(fsqRows);
+  const plainShops = Object.keys((JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shopfronts.json', 'utf8')) as { buildings: Record<string, number> }).buildings).filter(id => (!out.buildings[id] || isIndieTemplate(RETAIL_TEMPLATES[out.buildings[id][0] as number]) || fsqSet.has(id)) && !paint[id]);
   const prior: Record<string, string> = {};
   for (const id of plainShops.sort()) { const p = priors.get(streetOf(id)); if (p) prior[id] = p.paint; }
   Object.assign(out, { prior });

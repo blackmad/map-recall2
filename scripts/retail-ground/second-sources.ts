@@ -1,6 +1,6 @@
 /**
  * Round 7 (lane retail-look-20261114): second sources for shop hosting, OSM staying the base (retailSources.ts).
- *   node --import tsx scripts/retail-ground/second-sources.ts --source=horeca|atp|overture [--apply]
+ *   node --import tsx scripts/retail-ground/second-sources.ts --source=horeca|atp|overture|fsq [--apply]
  * Each source's records are hosted on the pand their point lies in (else hostOnFront from the point); the OSM nodes of
  * the same kind are hosted as build-templates.ts hosts them (with its address hosts). Per source it writes
  * data/retail-ground/sources/<source>.json (counts, every move and add, the OSM nodes the source does not list) and,
@@ -18,6 +18,9 @@ import { rdToLngLat } from '../../src/canalRecall/rdCoordinates.ts';
 import { nodes, local, near, facing, open, bagUses, bagKey, type Node } from './city.ts';
 import { vbosNear } from './bag-vbo.ts';
 import { addressPand, matchAddress, parseHouseNumber } from '../../src/canalRecall/retailAddress.ts';
+import { fsqTags, fsqFresh, FSQ_FRESH_FROM } from '../../src/canalRecall/retailFsq.ts';
+import { templateForTags } from '../../src/canalRecall/retailTemplates.ts';
+import { segDist } from '../../src/canalRecall/retailHosting.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const SOURCE = arg('source') ?? 'horeca', OUT = `data/retail-ground/sources/${SOURCE}.json`, HOSTS = 'data/retail-ground/source-hosts.json';
@@ -105,7 +108,73 @@ async function overture(): Promise<{ src: Rec[]; kind: (n: Node) => boolean; pro
   return { src, kind: n => !!n.tags?.shop && !n.tags.brand, provenance: `Overture Maps places release ${j.release}, Amsterdam bbox only (CDLA-Permissive-2.0), read with DuckDB from the public parquet` };
 }
 
-const loaders: Record<string, () => Promise<{ src: Rec[]; kind: (n: Node) => boolean; provenance: string; nameOf?: (n: Node) => string }>> = { horeca, atp, overture };
+// Lane r25-a-fsq-20261129: Foursquare OS Places (scripts/retail-ground/fsq-places.py, the inner-city box of one release,
+// Apache 2.0), the lowest-precedence source: OSM > horeca licence > FSQ. Only open places FSQ refreshed since
+// FSQ_FRESH_FROM whose category maps to a template (retailFsq.ts fsqTags), inside the broad Overpass cache's box (the
+// census's, so "no OSM business here" can be checked against every OSM shop, amenity, office and craft, not only the
+// template nodes). Moves are never applied; an add goes where its own address is a BAG unit (else, with no address,
+// the pand its point lies in), and only on a pand with BAG shop or horeca space that no OSM business and no other
+// source's add holds (fsqGate below). The template is decided later by build-templates.ts from the tags.
+const BROAD = '.cache/retail-ground/overpass-broad-20261129.json';
+async function fsq(): Promise<{ src: Rec[]; kind: (n: Node) => boolean; provenance: string }> {
+  const file = fs.readdirSync('data/retail-ground').filter(f => /^fsq-places-amsterdam-\d+\.json$/.test(f)).sort().pop()!;
+  const j = JSON.parse(fs.readFileSync(`data/retail-ground/${file}`, 'utf8')) as { release: string; fetched: string; labels: string[]; places: Array<[string, string, number, number, string | null, number[], string | null, string | null]> };
+  const box = broadBox(), src: Rec[] = [];
+  for (const [id, name, lat, lng, address, li, refreshed, closed] of j.places) {
+    if (!fsqFresh(refreshed, closed) || lng < box[0] || lng > box[2] || lat < box[1] || lat > box[3]) continue;
+    const labels = li.map(i => j.labels[i]), tags = fsqTags(name, labels);
+    if (!tags || !templateForTags(tags)) continue;
+    const m = /^(.*?)\s+(\d+.*)$/.exec((address ?? '').trim());
+    const { pand, inside } = pandAt(lng, lat);
+    src.push({ id: `fsq:${id}`, name, at: [lng, lat], pand, inside, tags: { ...tags, ...(m ? { 'addr:street': m[1], 'addr:housenumber': m[2] } : {}) }, meta: { label: labels[0], refreshed, address } });
+  }
+  return { src, kind: n => !!(n.tags?.shop || n.tags?.amenity), provenance: `Foursquare OS Places ${j.release} (Hugging Face foursquare/fsq-os-places, Apache-2.0), fetched ${j.fetched}; open, refreshed since ${FSQ_FRESH_FROM}, inner-city box` };
+}
+function broadBox(): [number, number, number, number] {
+  let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity;
+  for (const el of broadElements()) { w = Math.min(w, el.lon); e = Math.max(e, el.lon); s = Math.min(s, el.lat); n = Math.max(n, el.lat); }
+  return [w, s, e, n];
+}
+let broadCache: Array<{ lon: number; lat: number; x: number; y: number }> | null = null;
+/** Every OSM business in the census's broad cache (high-street-census.ts's filter: ground floor, not a building outline
+ *  tagged with a use, not street furniture). */
+function broadElements() {
+  if (broadCache) return broadCache;
+  const SKIP = /^(bench|waste_basket|bicycle_parking|parking|parking_entrance|vending_machine|post_box|telephone|recycling|drinking_water|toilets|atm|charging_station|clock|fountain|motorcycle_parking|parcel_locker|grit_bin|shelter|loading_dock|bicycle_repair_station|letter_box|taxi|car_sharing|waste_disposal|public_bookcase|compressed_air|water_point|bbq|picnic_table|playground|pitch|garden|park|outdoor_seating|hunting_stand|street_lamp)$/;
+  broadCache = [];
+  for (const e of (JSON.parse(fs.readFileSync(BROAD, 'utf8')) as { elements: Array<{ lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }> }).elements) {
+    const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon, t = e.tags; if (lat == null || lon == null || !t) continue;
+    if (t.building && !t.shop && !t.amenity) continue;
+    if (Number(String(t.level ?? '0').split(';')[0]) > 0) continue;
+    if (SKIP.test(t.amenity ?? t.leisure ?? '')) continue;
+    if (!(t.shop || t.amenity || t.office || t.craft || t.healthcare || t.tourism || t.leisure)) continue;
+    const [x, y] = local(lon, lat); broadCache.push({ lon, lat, x, y });
+  }
+  return broadCache;
+}
+/** The census's host test (high-street-census.ts poisOn, HOST_M 6 m): a point is on a pand when inside it, or within
+ *  6 m and nearer it than any other footprint. */
+const ringDist = (r: [number, number][], x: number, y: number) => { if (insideRing(r, x, y)) return 0; let d = Infinity; for (let i = 1; i < r.length; i++) d = Math.min(d, segDist(r[i - 1][0], r[i - 1][1], r[i][0], r[i][1], x, y)); return d; };
+function onPand(pand: string, x: number, y: number): boolean {
+  const b = near(x, y).find(c => bagKey(c.id) === pand); if (!b) return false;
+  const d = ringDist(b.ring, x, y); if (d > 6) return false;
+  return d === 0 || !near(x, y).some(o => o.id !== b.id && ringDist(o.ring, x, y) < d);
+}
+/** FSQ's pand: its own address's BAG unit when the address parses (null when it names no unit near the point: the
+ *  address outranks the point, which on the census's (b) fronts named another unit 2 times in 3); else the pand its
+ *  point lies in. Measured in docs/reports/retail-fsq-20261129.md. */
+async function fsqPand(r: Rec): Promise<{ pand: string; at: [number, number] } | null> {
+  const street = r.tags['addr:street'], nr = r.tags['addr:housenumber'], [x, y] = local(r.at[0], r.at[1]);
+  if (!street || !nr) return r.inside && r.pand ? { pand: r.pand, at: r.at } : null;
+  const vbos = await vbosNear(r.id, r.at[0], r.at[1]); if (!vbos) return null;
+  const hits = matchAddress(street, nr, vbos); if (!hits.length) return null;
+  const p = addressPand(hits.map(v => ({ ...v, at: local(v.at[0], v.at[1]) })), near(x, y), insideRing);
+  // The unit's own point (inside the pand) is where build-templates.ts hosts it, not FSQ's point.
+  const v = p && hits.find(h => { const [hx, hy] = local(h.at[0], h.at[1]); return insideRing(p.ring, hx, hy); });
+  return p && v ? { pand: bagKey(p.id), at: v.at } : null;
+}
+
+const loaders: Record<string, () => Promise<{ src: Rec[]; kind: (n: Node) => boolean; provenance: string; nameOf?: (n: Node) => string }>> = { horeca, atp, overture, fsq };
 if (!loaders[SOURCE]) throw new Error(`unknown --source=${SOURCE}`);
 const { src, kind, provenance, nameOf } = await loaders[SOURCE]();
 const osmNodes = (await nodes()).filter(n => Number(n.tags?.level ?? 0) <= 0 && kind(n));
@@ -115,6 +184,22 @@ const G = 0.002, cell = (a: [number, number]) => `${Math.floor(a[0] / G)},${Math
 for (const o of osm) { const k = cell(o.at); (idx.get(k) ?? idx.set(k, []).get(k)!).push(o); }
 const nearOsm = (a: [number, number]) => { const out: typeof osm = []; for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) out.push(...(idx.get(`${Math.floor(a[0] / G) + dx},${Math.floor(a[1] / G) + dy}`) ?? [])); return out; };
 const { verdicts, unmatched } = compareSources(src, osm, dist, nearOsm);
+// FSQ: re-host each add (no same-name OSM business within MATCH_M) on its address's pand, fetching BAG units only near
+// the pands an add could fill (BAG shop space, no OSM node of any kind hosted there).
+if (SOURCE === 'fsq') {
+  const held = new Set(osm.map(o => o.pand).filter(Boolean) as string[]);
+  const cand = (x: number, y: number) => near(x, y).filter(c => !held.has(bagKey(c.id)) && shopSpace(bagKey(c.id)) > 0 && ringDist(c.ring, x, y) <= 40);
+  let fetched = 0;
+  for (const v of verdicts) {
+    if (v.kind !== 'add') continue;
+    const r = v.source as Rec, [x, y] = local(r.at[0], r.at[1]);
+    if (!cand(x, y).length) { r.pand = null; continue; }
+    fetched++;
+    const p = await fsqPand(r);
+    r.pand = p?.pand ?? null; r.inside = !!p; if (p) r.meta.hostAt = p.at;
+  }
+  console.log(`fsq: ${fetched} adds near an open shop pand looked up by address`);
+}
 const count = verdicts.reduce((m, v) => (m[v.kind] = (m[v.kind] ?? 0) + 1, m), {} as Record<string, number>);
 // ATP points are often geocoded (no address on Albert Heijn's): a chain store needs a chain-sized unit there.
 const MIN_M2: Record<string, number> = { atp: 100 };
@@ -146,7 +231,23 @@ const gate: Record<string, { move: (v: { source: Rec; osm: OsmRec }) => Promise<
   horeca: { move: async v => addrConflict(v) ? null : exactName(v.source.name, v.osm.name) ? 'exact name' : await addressIn(v.source) ? 'BAG address' : null, add: async () => 'permit at a BAG horeca address' },
   atp: { move: async v => !addrConflict(v) && await addressIn(v.source) ? 'BAG address' : null, add: async r => await addressIn(r) ? 'BAG address' : null },
   overture: { move: async () => null, add: async () => null },
+  fsq: { move: async () => null, add: async r => fsqGate(r) },
 };
+// FSQ precedence: no OSM business of any kind on the pand (the broad cache, the census's test), no other source's add
+// on it, and one FSQ place per pand (the most recently refreshed; then the one hosted by its address).
+const otherAdds = new Set<string>();
+if (SOURCE === 'fsq' && fs.existsSync(HOSTS)) for (const a of (JSON.parse(fs.readFileSync(HOSTS, 'utf8')) as { adds: Array<{ lon: number; lat: number; source: string }> }).adds) if (a.source !== 'fsq') { const p = pandAt(a.lon, a.lat).pand; if (p) otherAdds.add(p); }
+const fsqBest = new Map<string, Rec>();
+async function fsqGate(r: Rec): Promise<string | null> {
+  const pand = r.pand!;
+  if (otherAdds.has(pand)) return null;
+  if (broadElements().some(e => Math.abs(e.x - local(r.at[0], r.at[1])[0]) < 120 && onPand(pand, e.x, e.y))) return null;
+  const prev = fsqBest.get(pand), key = (q: Rec) => `${q.meta.refreshed ?? ''}|${q.tags['addr:street'] ? 1 : 0}`;
+  if (prev && key(prev) >= key(r)) return null;
+  if (prev) why.delete(prev.id);
+  fsqBest.set(pand, r);
+  return r.tags['addr:street'] ? 'BAG address' : 'inside, no address';
+}
 const why = new Map<string, string>();
 for (const v of verdicts) {
   const r = v.source as Rec; if (!usable(r)) continue;
@@ -183,7 +284,8 @@ if (process.argv.includes('--apply')) {
   for (const k of Object.keys(cur.hosts)) if (cur.hosts[k].source === SOURCE) delete cur.hosts[k];
   cur.adds = cur.adds.filter((a: { source: string }) => a.source !== SOURCE);
   for (const v of moves) if (why.has(v.source.id)) cur.hosts[v.osm!.id] = { pand: v.source.pand, at: v.source.at, source: SOURCE, name: v.source.name, was: v.osm!.pand, why: why.get(v.source.id) };
-  for (const v of realAdds) if (why.has(v.source.id)) cur.adds.push({ id: v.source.id, lon: v.source.at[0], lat: v.source.at[1], tags: (v.source as Rec).tags, source: SOURCE });
+  // An FSQ add carries the pand its address names and the unit's point there (build-templates.ts hosts it on that pand).
+  for (const v of realAdds) if (why.has(v.source.id)) cur.adds.push({ id: v.source.id, lon: v.source.at[0], lat: v.source.at[1], tags: (v.source as Rec).tags, source: SOURCE, ...(SOURCE === 'fsq' ? { pand: v.source.pand, at: (v.source as Rec).meta.hostAt, refreshed: (v.source as Rec).meta.refreshed, label: (v.source as Rec).meta.label } : {}) });
   cur.provenance[SOURCE] = provenance;
   fs.writeFileSync(HOSTS, JSON.stringify(cur, null, 1));
   console.log(`applied: ${Object.values(cur.hosts).filter((h: any) => h.source === SOURCE).length} hosts, ${cur.adds.filter((a: any) => a.source === SOURCE).length} adds -> ${HOSTS}`);
