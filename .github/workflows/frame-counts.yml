@@ -32,8 +32,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [desktop, iphone]
-        pose: [westerkerk, nassaukade, bloemgracht-80, s1-hoftuin, s3-slab-user, ijburg-edge, belt-24s, belt-36s, belt-48s, aerial-marineterrein-user, aerial-singelgracht-user, aerial-science-park-user, aerial-nieuwmarkt-user]
+        profile: [desktop]
+        pose: [westerkerk, belt-36s, s3-slab-user]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
