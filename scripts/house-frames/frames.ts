@@ -18,6 +18,7 @@ import zlib from 'node:zlib';
 import sharp from 'sharp';
 import { cachedJson, findPands, lngLatToRd, loadRoads, nearestOnSeg, neighbourhood, normId, pointInRing, type Footprint } from '../pand-reference/core.ts';
 import { exposedWalls, FACADE_WINDOW, listPanos, pickWall, rankPanos, type PanoPick, type Wall } from '../pand-reference/select.ts';
+import { recencyComparator, stalePhotoNote, yearsNewestFirst } from '../panoramas/pick.ts';
 import { isLeaf } from '../../src/canalRecall/buildingRecipe/measureFacade.ts';
 import { aimPose, fpsFor, frameFor, gridConvergenceDeg, hfovDeg, wallOutline, wallPoint, CROWN_EXTRA_M, FRAME_H, FRAME_W, type FramePose, type WallQuad } from './pose.ts';
 import { cutPerspective, loadEquirect, type PanoSize, type Rgb8 } from './photo.ts';
@@ -94,7 +95,9 @@ Flags
 Per pand: <out>/<pand>/{photo.jpg, game.png, pair.jpg, pose.json}; per 6 pairs: <out>/contact-N.jpg; <out>/summary.json.
 
 Pose: the street wall is pand-reference/select.ts pickWall; the panorama rankPanos (5-35 m, obliquity <= 55 deg),
-re-ordered winter first (--season winter); a 2000 px pre-pass rejects sun glare (> 12 % of the frame 0-20 deg below the
+RECENCY FIRST (scripts/panoramas/pick.ts: the newest mission year with a capture within 40 deg wins; winter and low
+foliage only choose between the newest two years); an older capture than the newest usable year is printed as
+STALE ("photo 2019, newest 2025") on the caption, the console and pose.json years; a 2000 px pre-pass rejects sun glare (> 12 % of the frame 0-20 deg below the
 horizon blown out) and a washed-out wall (> 30 % bright and colourless where another year reads 25 % less: scaffold sheeting,
 overexposure; a white front is kept), then lowest foliage on the wall, then rank. The camera
 stands at the panorama's position at its eye height (2.44 m over the ground, lensFor's datum), heads at the wall centre,
@@ -248,12 +251,15 @@ export async function pieceOf(entry: Entry, fp: Footprint | undefined): Promise<
 type Prepared = {
   pandId: string; key: string; street: string; wall: WallQuad; wallLenM: number; pick: Omit<PanoPick, 'record'> & { url: string }; pose: FramePose; hfovDeg: number;
   samples: PickSample[]; foliage: number | null; candidates: number; route: string; why: string[];
+  /** The capture's mission year against the newest year in range and the newest usable one (lane r25-e); stale: "photo 2019, newest 2025" when older. */
+  years?: PhotoYears;
   /** the landmark drawing this piece of a split pand (Entry.part) */
   part?: string;
   /** rule 10 (--likeness): the likeness capture and pose; absent on an old run */
   likeness?: LikenessPrep;
 };
 export type Skipped = { pandId: string; key?: string; skip: string };
+export type PhotoYears = { year: number; newestYear: number | null; newestUsableYear: number | null; stale: string | null };
 
 /** The wall nearest `at` whose outward normal faces within 40 deg of `bearing` (exposed walls first, then any ring edge). */
 function wallAt(fp: Footprint, others: Footprint[], at: [number, number], bearing?: number): { wall: Wall | null; note: string } {
@@ -357,7 +363,11 @@ async function streetName(wall: Wall): Promise<string> {
 }
 
 /** The F4 pick's candidate list for an entry: the street wall, the ranked captures (sight-line filtered) and their order (season, clip, obliquity, rank). */
-export type Candidates = { wall: Wall; quad: WallQuad; note: string; ranked: PanoPick[]; order: Array<{ c: PanoPick; i: number }>; seasonKey: (c: PanoPick) => number; clipKey: (c: PanoPick) => number; oblKey: (c: PanoPick) => number };
+export type Candidates = { wall: Wall; quad: WallQuad; note: string; ranked: PanoPick[]; order: Array<{ c: PanoPick; i: number }>; seasonKey: (c: PanoPick) => number; clipKey: (c: PanoPick) => number; oblKey: (c: PanoPick) => number;
+  /** Usability tier (0 best): clipped crown, over --prefer-obliquity / the --square limit, over the 40 deg recency gate. Recency orders inside a tier. */
+  tierKey: (c: PanoPick) => number;
+  /** Newest mission year in range (after notPanos) and newest with a capture in tier 0 (before a pin narrows the list). */
+  newestYear: number | null; newestUsableYear: number | null };
 export async function rankCandidates(entry: Entry, fp: Footprint | undefined, args: Args): Promise<Candidates | Skipped> {
   const pandId = entry.id, key = entry.key ?? entry.id;
   if (!fp) return { pandId, skip: 'pand not in the building tiles' };
@@ -378,6 +388,10 @@ export async function rankCandidates(entry: Entry, fp: Footprint | undefined, ar
   if (entry.notPanos?.length) ranked = ranked.filter(c => !entry.notPanos!.some(n => n.endsWith('*') ? c.panoId.startsWith(n.slice(0, -1)) : n === c.panoId));
   // A pinned capture (an entry's pano; the eyeball set's eyeball-poses.json) wins when it is in range; the sight-line
   // filter below is skipped for it (it was picked by eye).
+  // Before a pin narrows the list: the newest year in range and the newest within the 40 deg recency gate (stale flag).
+  const gateDeg = FACADE_WINDOW.usableObliquityDeg ?? FACADE_WINDOW.maxObliquityDeg;
+  const newestYear = yearsNewestFirst(ranked.map(c => c.missionYear))[0] ?? null;
+  let newestUsableYear = yearsNewestFirst(ranked.filter(c => c.obliquityDeg <= gateDeg).map(c => c.missionYear))[0] ?? newestYear;
   const pinned = entry.pano ? ranked.find(c => c.panoId === entry.pano) : undefined;
   if (entry.pano) note += pinned ? `; pinned capture ${entry.pano}` : `; pinned capture ${entry.pano} not in range, picked as usual`;
   if (pinned) ranked = [pinned];
@@ -403,6 +417,7 @@ export async function rankCandidates(entry: Entry, fp: Footprint | undefined, ar
     };
     ranked = ranked.filter(c => !blocked(c));
     if (ranked.length < before) note += `; ${before - ranked.length} capture(s) without a line of sight dropped`;
+    newestUsableYear = yearsNewestFirst(ranked.filter(c => c.obliquityDeg <= gateDeg).map(c => c.missionYear))[0] ?? newestUsableYear;
   }
   if (!ranked.length) return { pandId, key, skip: args.year ? `no panorama of ${args.year} in 5-35 m` : 'no panorama in 5-35 m (obliquity <= 55)' };
   // Winter first; glare and washed-out walls rejected (pre-pass over the first 3, extended to 8 while fewer than 2 pass);
@@ -418,18 +433,26 @@ export async function rankCandidates(entry: Entry, fp: Footprint | undefined, ar
     if (!clipMemo.has(c)) { const pub = Number(c.record.geometry.coordinates[2]); clipMemo.set(c, aimPose({ lngLat: [c.record.geometry.coordinates[0], c.record.geometry.coordinates[1]], cameraNap: pub > 0 ? pub - 43.5 : null }, quad).clipped.length ? 1 : 0); }
     return clipMemo.get(c)!;
   };
+  // Recency first (lane r25-e, panoramas/recency.ts): inside a usability tier the newest mission year wins; winter
+  // (--season winter) only chooses between the newest two years; inside a year the old keys decide.
+  // Tiers: --square: over the square limit; --prefer-obliquity: a clipped crown, then over the limit; always: over the 40 deg gate.
+  const gate = (c: PanoPick) => c.obliquityDeg > gateDeg ? 1 : 0;
+  const tierKey = (c: PanoPick) => args.square ? (c.obliquityDeg > (lim ?? SQUARE_MAX_DEG) ? 2 : 0) + gate(c)
+    : lim === undefined ? gate(c) : clipKey(c) * 4 + (c.obliquityDeg > lim ? 2 : 0) + gate(c);
   // --square: the lowest obliquity first, a clipped crown second (lane BA: 165073 took a 41 deg unclipped capture over a 14 deg one).
-  const order = ranked.map((c, i) => ({ c, i })).sort((a, b) => seasonKey(a.c) - seasonKey(b.c) || (args.square ? a.c.obliquityDeg - b.c.obliquityDeg || clipKey(a.c) - clipKey(b.c) : clipKey(a.c) - clipKey(b.c) || oblKey(a.c) - oblKey(b.c)) || a.i - b.i);
-  return { wall, quad, note, ranked, order, seasonKey, clipKey, oblKey };
+  const within = (a: PanoPick, b: PanoPick) => args.square ? a.obliquityDeg - b.obliquityDeg || clipKey(a) - clipKey(b) : clipKey(a) - clipKey(b) || oblKey(a) - oblKey(b);
+  const recency = recencyComparator(ranked, { year: c => c.missionYear, prefer: args.season === 'winter' ? seasonKey : undefined, quality: within });
+  const order = ranked.map((c, i) => ({ c, i })).sort((a, b) => tierKey(a.c) - tierKey(b.c) || recency(a.c, b.c) || a.i - b.i);
+  return { wall, quad, note, ranked, order, seasonKey, clipKey, oblKey, tierKey, newestYear, newestUsableYear };
 }
 
 /** The F4 pick (pose.ts aimPose on the chosen capture): rankCandidates, then the 2000 px glare/washed/foliage pre-pass. */
-export type Picked = { pandId: string; key: string; wall: Wall; quad: WallQuad; pick: PanoPick; foliage: number | null; candidates: number; pose: FramePose; why: string[] };
+export type Picked = { pandId: string; key: string; wall: Wall; quad: WallQuad; pick: PanoPick; foliage: number | null; candidates: number; pose: FramePose; why: string[]; years?: PhotoYears };
 export async function pickPose(entry: Entry, fp: Footprint | undefined, args: Args, ranked0?: Candidates | Skipped): Promise<Picked | Skipped> {
   const pandId = entry.id, key = entry.key ?? entry.id;
   const cand = ranked0 ?? await rankCandidates(entry, fp, args);
   if ('skip' in cand) return cand;
-  const { wall, quad, ranked, order, seasonKey, clipKey, oblKey } = cand, lim = args.preferObliquityDeg;
+  const { wall, quad, ranked, order, seasonKey, clipKey, oblKey, tierKey } = cand, lim = args.preferObliquityDeg;
   const why: string[] = [cand.note];
   const pool: { c: PanoPick; i: number; q: PanoQuality; reject?: string }[] = [];
   const judge = () => {
@@ -444,20 +467,28 @@ export async function pickPose(entry: Entry, fp: Footprint | undefined, args: Ar
   }
   judge();
   const rejected = pool.filter(p => p.reject), live = pool.filter(p => !p.reject).length ? pool.filter(p => !p.reject) : [...pool].sort((a, b) => (a.q.glare ?? 0) - (b.q.glare ?? 0));
-  live.sort((a, b) => (args.square ? seasonKey(a.c) - seasonKey(b.c) || a.c.obliquityDeg - b.c.obliquityDeg : lim === undefined ? 0 : seasonKey(a.c) - seasonKey(b.c) || clipKey(a.c) - clipKey(b.c) || Number(a.c.obliquityDeg > lim) - Number(b.c.obliquityDeg > lim)) || Math.round((a.q.leaf ?? 1) * 10) - Math.round((b.q.leaf ?? 1) * 10) || seasonKey(a.c) - seasonKey(b.c) || oblKey(a.c) - oblKey(b.c) || a.i - b.i);
+  // Recency first over the pre-pass survivors (lane r25-e): the usability tier, then the newest year; lower foliage
+  // (and winter) only choose between the newest two years; inside a year the squarest (--square / --prefer-obliquity), then rank.
+  const leafKey = (p: { q: PanoQuality }) => Math.round((p.q.leaf ?? 1) * 10);
+  const preferKey = (p: typeof live[number]) => args.square || lim !== undefined ? seasonKey(p.c) * 100 + leafKey(p) : leafKey(p) * 10 + seasonKey(p.c);
+  const liveRecency = recencyComparator(live, { year: p => p.c.missionYear, prefer: preferKey, quality: (a, b) => (args.square ? a.c.obliquityDeg - b.c.obliquityDeg : oblKey(a.c) - oblKey(b.c)) || a.i - b.i });
+  live.sort((a, b) => tierKey(a.c) - tierKey(b.c) || liveRecency(a, b));
   const chosen = live[0], pick = chosen.c, foliage: number | null = chosen.q.leaf;
   if (args.square && pick.obliquityDeg > (lim ?? SQUARE_MAX_DEG)) { why.push(`no square exists: the lowest obliquity in range is ${pick.obliquityDeg.toFixed(0)} deg (> ${lim ?? SQUARE_MAX_DEG})`); console.warn(`${key}: no square exists (lowest obliquity ${pick.obliquityDeg.toFixed(0)} deg)`); }
   why.push(`panorama ${pick.panoId}: rank ${chosen.i + 1} of ${ranked.length}${args.season === 'winter' ? `, ${WINTER.has(monthOf(pick.timestamp)) ? 'winter' : 'no winter capture'}` : ''}, foliage ${foliage == null ? '?' : (foliage * 100).toFixed(0) + '%'}, glare ${chosen.q.glare == null ? '?' : (chosen.q.glare * 100).toFixed(0) + '%'} (pre-pass over ${pool.length}${rejected.length ? `; rejected ${rejected.map(p => `${p.c.timestamp.slice(0, 10)} ${p.reject}`).join(', ')}` : ''}${chosen.reject ? '; every candidate rejected, least glare kept' : ''})`);
   const ll: [number, number] = [pick.record.geometry.coordinates[0], pick.record.geometry.coordinates[1]];
   const published = Number(pick.record.geometry.coordinates[2]);
   const pose = aimPose({ lngLat: ll, cameraNap: published > 0 ? published - 43.5 : null }, quad);
-  return { pandId, key, wall, quad, pick, foliage, candidates: ranked.length, pose, why };
+  // Stale photo (lane r25-e): the capture is older than the newest usable year (a pin, glare or foliage rejection, a tier).
+  const years: PhotoYears = { year: pick.missionYear, newestYear: cand.newestYear, newestUsableYear: cand.newestUsableYear, stale: stalePhotoNote(pick.missionYear, cand.newestUsableYear) };
+  if (years.stale) { why.push(`STALE ${years.stale}`); console.warn(`${key}: stale photo: ${years.stale}${entry.pano && pick.panoId === entry.pano ? ' (pinned capture)' : ''}`); }
+  return { pandId, key, wall, quad, pick, foliage, candidates: ranked.length, pose, why, years };
 }
 
 async function prepare(entry: Entry, fp: Footprint | undefined, args: Args): Promise<Prepared | Skipped> {
   const picked = await pickPose(entry, fp, args);
   if ('skip' in picked) return picked;
-  const { pandId, key, wall, quad, pick, foliage, pose, why } = picked;
+  const { pandId, key, wall, quad, pick, foliage, pose, why, years } = picked;
   const ll: [number, number] = [pick.record.geometry.coordinates[0], pick.record.geometry.coordinates[1]];
   const frame = frameFor(pose);
   const dir = path.join(args.out, key);
@@ -476,7 +507,7 @@ async function prepare(entry: Entry, fp: Footprint | undefined, args: Args): Pro
   if (likeness) why.push(`likeness: ${likeness.note}`);
   return {
     pandId, key, street: await streetName(wall), wall: quad, wallLenM: +wall.len.toFixed(2), pick: { ...rest, url: record._links?.equirectangular_medium?.href ?? '' }, pose, hfovDeg: +hfovDeg(pose).toFixed(1),
-    samples: pickSamples(frame, pose, quad), foliage, candidates: picked.candidates, route: routeOf(pandId, ll, args.query, entry.part), why, ...(entry.part ? { part: entry.part } : {}), ...(likeness ? { likeness } : {}),
+    samples: pickSamples(frame, pose, quad), foliage, candidates: picked.candidates, route: routeOf(pandId, ll, args.query, entry.part), why, ...(years ? { years } : {}), ...(entry.part ? { part: entry.part } : {}), ...(likeness ? { likeness } : {}),
   };
 }
 
@@ -600,7 +631,7 @@ function captionLinesBase(r: any): string[] {
   const e = (list: EdgeRead[]) => list.map(x => `${x.side[0].toUpperCase()}${x.found ? (x.offsetPct >= 0 ? '+' : '') + x.offsetPct.toFixed(1) + '%' : '?'}`).join(' ') || '-';
   const flags = Object.entries(r.flags ?? {}).filter(([, v]) => v).map(([k, v]) => v === true ? k : `${k}: ${v}`);
   return [
-    `${r.key !== r.pandId ? r.key + ' ' : ''}${r.pandId}  ${r.street || '?'}  |  pano ${String(r.pick.timestamp).slice(0, 10)}  ${r.pick.distM.toFixed(1)} m  obl ${r.pick.obliquityDeg.toFixed(0)}°  |  vfov ${r.pose.vfovDeg.toFixed(0)}°${r.pose.clipped.length ? ` clipped ${r.pose.clipped.join('+')}` : ''}`,
+    `${r.key !== r.pandId ? r.key + ' ' : ''}${r.pandId}  ${r.street || '?'}  |  pano ${String(r.pick.timestamp).slice(0, 10)}${r.years?.stale ? ` (STALE: ${r.years.stale})` : ''}  ${r.pick.distM.toFixed(1)} m  obl ${r.pick.obliquityDeg.toFixed(0)}°  |  vfov ${r.pose.vfovDeg.toFixed(0)}°${r.pose.clipped.length ? ` clipped ${r.pose.clipped.join('+')}` : ''}`,
     `drew: ${r.route}${r.picks?.drawnBy ? ` (picked ${r.picks.drawnBy})` : ''}  |  engine ${(r.engineWorld ?? engineWorld(r.query ?? '')).engine}, world ${(r.engineWorld ?? engineWorld(r.query ?? '')).world}${r.world?.dir && r.world.dir !== 'published' ? ` (staged ${path.basename(r.world.dir)})` : ''}${r.query ? `  |  ${r.query}` : ''}${r.label && r.label !== 'run' ? `  |  ${r.label}` : ''}`,
     (flags.length ? `FLAGS ${flags.join(', ')}` : 'no flags') + ((r.why ?? []).find((w: string) => w.startsWith('no square exists')) ? `  |  ${(r.why as string[]).find(w => w.startsWith('no square exists'))!.toUpperCase()}` : '') + (r.colour && r.colour.ref === 'no ref' ? '  |  wall colour: no ref (no neighbour strip reads)' : ''),
     `edges photo ${e(r.edges.photo)}  game ${e(r.edges.game)}  |  openings (advisory) photo ${r.measure.photo.openings ?? '?'} game ${r.measure.game.openings ?? '?'}${r.advisory?.openings ? ' ' + r.advisory.openings : ''}  |  rel L photo ${r.colour?.photo?.rel ?? '?'} game ${r.colour?.game?.rel ?? '?'} (${r.colour?.ref ?? '?'})  |  skyline game ${r.skyline?.offset?.game?.medianM ?? (r.skyline?.offset?.game?.clipped ? 'clipped' : '?')} photo ${r.skyline?.offset?.photo?.medianM ?? (r.skyline?.offset?.photo?.clipped ? 'clipped' : '?')} crown ${r.wall.heightM} m`,
@@ -695,7 +726,7 @@ async function post(prep: Prepared, args: Args, job: any): Promise<any> {
       }
     }
   }
-  const r = { pandId: prep.pandId, key: prep.key, street: prep.street, label: args.label, query: job.query, engineWorld: engineWorld(job.query, process.env.WORLD_DIR), route: prep.route, why: prep.why, wall: prep.wall, wallLenM: prep.wallLenM, pick: prep.pick, pose: prep.pose, hfovDeg: prep.hfovDeg, fps: fpsFor(prep.pose), fpsUsed, foliage: prep.foliage, candidates: prep.candidates, edges, skyline: { ...sky, offset: skyOff }, picks, measure, colour, lab, ...(compare ? { compare } : {}), drawn: g.drawn ?? null, ...(g.world ? { world: g.world } : {}), flags, advisory, settle: g.settle, ms: g.ms,
+  const r = { pandId: prep.pandId, key: prep.key, street: prep.street, label: args.label, query: job.query, engineWorld: engineWorld(job.query, process.env.WORLD_DIR), route: prep.route, why: prep.why, wall: prep.wall, wallLenM: prep.wallLenM, pick: prep.pick, ...(prep.years ? { years: prep.years } : {}), pose: prep.pose, hfovDeg: prep.hfovDeg, fps: fpsFor(prep.pose), fpsUsed, foliage: prep.foliage, candidates: prep.candidates, edges, skyline: { ...sky, offset: skyOff }, picks, measure, colour, lab, ...(compare ? { compare } : {}), drawn: g.drawn ?? null, ...(g.world ? { world: g.world } : {}), flags, advisory, settle: g.settle, ms: g.ms,
     ...(args.rule10 ? { rule10: { use: FLAGS_ONLY, likeness: prep.likeness ?? null } } : {}) };
   fs.writeFileSync(path.join(dir, 'pose.json'), JSON.stringify(r, null, 1));
   fs.writeFileSync(path.join(dir, 'pair.jpg'), await pairImage(dir, r, 720, 15));
@@ -748,7 +779,7 @@ async function prepareAll(args: Args): Promise<{ prepared: Prepared[]; skipped: 
       if (piece.part) e.part = piece.part;
       const r = await prepare(e, piece.fp, args);
       if ('skip' in r) { skipped.push(r); console.log(`${e.id}: skipped (${r.skip})`); }
-      else { prepared.push(r); storePrep(e, args, r); console.log(`${e.id}: ${r.street} pano ${r.pick.timestamp.slice(0, 10)} ${r.pick.distM.toFixed(1)} m, heading ${r.pose.headingDeg.toFixed(0)}, look-down ${r.pose.lookDownDeg.toFixed(1)}, vfov ${r.pose.vfovDeg}${r.pose.clipped.length ? ` (clipped ${r.pose.clipped})` : ''}, ${r.route}`); }
+      else { prepared.push(r); storePrep(e, args, r); console.log(`${e.id}: ${r.street} pano ${r.pick.timestamp.slice(0, 10)}${r.years?.stale ? ` (STALE: ${r.years.stale})` : ''} ${r.pick.distM.toFixed(1)} m, heading ${r.pose.headingDeg.toFixed(0)}, look-down ${r.pose.lookDownDeg.toFixed(1)}, vfov ${r.pose.vfovDeg}${r.pose.clipped.length ? ` (clipped ${r.pose.clipped})` : ''}, ${r.route}`); }
     } catch (err) { skipped.push({ pandId: e.id, skip: `error: ${(err as Error).message}` }); console.log(`${e.id}: error ${(err as Error).message}`); }
   }
   const ordered = spatialOrder(prepared);

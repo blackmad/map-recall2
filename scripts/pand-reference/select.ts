@@ -1,16 +1,20 @@
 /**
  * Step 1: for a BAG pand pick its street-facing front wall and the best two panoramas.
  *  - wall: longest exposed edge (not inside a neighbour) whose outward normal faces the nearest road/quay centreline.
- *  - panorama: camera 8-25 m from the wall centre (relaxed to 5-35 m, flagged), smallest angle between the
- *    wall normal and the wall-centre->camera ray; the alternate must come from a different mission_year.
+ *  - panorama: camera 5-35 m from the wall centre within 55 deg of square, recency first (rankPanosWithYears: the newest
+ *    mission year with a capture within 40 deg wins; inside it 8-25 m before the rest, then the squarest); the alternate
+ *    must come from a different mission_year.
  */
 import { JOG_MAX_M } from '../../src/canalRecall/bentFrontFacets.ts';
-import { cachedJson, findPands, loadRoads, neighbourhood, nearestOnSeg, pointInRing, lngLatToRd, rdToLngLat, normId, type Footprint, type Rd } from './core.ts';
+import { findPands, loadRoads, neighbourhood, nearestOnSeg, pointInRing, lngLatToRd, normId, type Footprint, type Rd } from './core.ts';
+import { captureYear, listPanosNear, recencyComparator, yearsNewestFirst } from '../panoramas/pick.ts';
 
 export type Wall = { a: Rd; b: Rd; len: number; nx: number; ny: number; mid: Rd; roadDistM: number; facing: number };
 export type PanoPick = { panoId: string; timestamp: string; missionYear: number; missionType: string; surface: string; distM: number; obliquityDeg: number; relaxed: boolean; record: any };
 export type Selection = {
   pandId: string; footprint: Footprint; wall: Wall | null; wallNote: string; primary: PanoPick | null; alt: PanoPick | null; candidates: number; otherWalls?: Wall[];
+  /** The newest mission year in the window, and the newest with a usable capture (rankPanosWithYears). */
+  newestYear?: number | null; newestUsableYear?: number | null;
 };
 
 export const options: { preferBearingDeg?: number } = {};
@@ -91,34 +95,44 @@ export async function pickWall(fp: Footprint, others: Footprint[]): Promise<{ wa
   return { wall: fallback, note: `fallback: no wall faces a road within 45 m (best facing ${fallback.facing.toFixed(2)})`, others: walls };
 }
 
-const listUrl = (c: Rd, radius: number, tags?: string) => { const [lng, lat] = rdToLngLat(c); return `https://api.data.amsterdam.nl/panorama/panoramas/?near=${lng.toFixed(6)},${lat.toFixed(6)}&radius=${radius}&srid=4326&page_size=500${tags ? `&tags=${tags}` : ''}`; };
-/** Panoramas within `radius` m; `tags` filters the API's tags (`surface-water`: the boat missions, aimed along the canals). */
-export async function listPanos(c: Rd, radius = 35, tags?: string): Promise<any[]> {
-  let url: string | null = listUrl(c, radius, tags); const all: any[] = [];
-  for (let page = 0; url && page < 10; page++) {
-    const json: any = await cachedJson(url);
-    all.push(...(json._embedded?.panoramas ?? []));
-    url = json._links?.next?.href ?? null;
-  }
-  return all;
-}
+/** Panoramas within `radius` m; `tags` filters the API's tags (`surface-water`: the boat missions, aimed along the canals). Cached (scripts/panoramas/pick.ts). */
+export async function listPanos(c: Rd, radius = 35, tags?: string): Promise<any[]> { return listPanosNear(c, radius, { tags }); }
 
-/** Distance window (camera to wall centre) and obliquity cap. Facades: 5-35 m (8-25 strict), 55 deg; a bridge face seen from the water (bridge-reference/select.ts) stands further off. */
-export type RankWindow = { minD: number; maxD: number; strict: [number, number]; maxObliquityDeg: number };
-export const FACADE_WINDOW: RankWindow = { minD: 5, maxD: 35, strict: [8, 25], maxObliquityDeg: 55 };
-/** The third argument may also be a bare `minDistM` (a narrow street's panoramas stand 3.5-5 m off the wall), which keeps the facade window otherwise. */
-export function rankPanos(wall: Wall, panos: any[], winOrMinDist: RankWindow | number = FACADE_WINDOW): PanoPick[] {
+/**
+ * Distance window (camera to wall centre) and obliquity cap. Facades: 5-35 m (8-25 strict), 55 deg; a bridge face seen
+ * from the water (bridge-reference/select.ts) stands further off. `usableObliquityDeg` is the recency gate: a capture
+ * within it counts as usable for its year, so the newest such year wins; captures between it and maxObliquityDeg are
+ * kept after every usable one (recency first among themselves). Absent = maxObliquityDeg.
+ */
+export type RankWindow = { minD: number; maxD: number; strict: [number, number]; maxObliquityDeg: number; usableObliquityDeg?: number };
+export const FACADE_WINDOW: RankWindow = { minD: 5, maxD: 35, strict: [8, 25], maxObliquityDeg: 55, usableObliquityDeg: 40 };
+export type RankedPanos = { ranked: PanoPick[]; newestYear: number | null; newestUsableYear: number | null };
+/**
+ * rankPanos with its years: the window's captures RECENCY FIRST (panoramas/recency.ts, lane r25-e): usable ones
+ * (obliquity <= usableObliquityDeg) before the rest; inside each, the newest mission year first; inside a year
+ * strict-range before relaxed, then the straightest view. newestYear: the newest year in the window at all;
+ * newestUsableYear: the newest with a usable capture (a sheet prints "photo 2019, newest 2025" against it).
+ */
+export function rankPanosWithYears(wall: Wall, panos: any[], winOrMinDist: RankWindow | number = FACADE_WINDOW): RankedPanos {
   const win: RankWindow = typeof winOrMinDist === 'number' ? { ...FACADE_WINDOW, minD: winOrMinDist } : winOrMinDist;
-  return panos.flatMap(p => {
+  const gate = Math.min(win.usableObliquityDeg ?? win.maxObliquityDeg, win.maxObliquityDeg);
+  const all = panos.flatMap(p => {
     const rd = lngLatToRd([p.geometry.coordinates[0], p.geometry.coordinates[1]]);
     const vx = rd.x - wall.mid.x, vy = rd.y - wall.mid.y, d = Math.hypot(vx, vy), standoff = vx * wall.nx + vy * wall.ny;
     if (standoff <= 2 || d > win.maxD || d < win.minD) return [];
     const obl = Math.acos(Math.min(1, standoff / d)) * 180 / Math.PI;
-    const year = Number(p.mission_year ?? String(p.timestamp).slice(0, 4));
-    return [{ panoId: p.pano_id, timestamp: p.timestamp, missionYear: year, missionType: p.mission_type, surface: p.surface_type, distM: d, obliquityDeg: obl, relaxed: d < win.strict[0] || d > win.strict[1], record: p } as PanoPick];
-  }).filter(c => c.obliquityDeg <= win.maxObliquityDeg)
-    // Strict-range candidates first; within a class, the straightest view wins, newer breaks near-ties.
-    .sort((a, b) => Number(a.relaxed) - Number(b.relaxed) || (a.obliquityDeg - b.obliquityDeg) + (b.missionYear - a.missionYear) * 0.3);
+    return [{ panoId: p.pano_id, timestamp: p.timestamp, missionYear: captureYear(p), missionType: p.mission_type, surface: p.surface_type, distM: d, obliquityDeg: obl, relaxed: d < win.strict[0] || d > win.strict[1], record: p } as PanoPick];
+  });
+  const kept = all.filter(c => c.obliquityDeg <= win.maxObliquityDeg);
+  const tier = (c: PanoPick) => c.obliquityDeg <= gate ? 0 : 1;
+  const usable = kept.filter(c => tier(c) === 0);
+  const cmp = recencyComparator(kept, { year: c => c.missionYear, quality: (a, b) => Number(a.relaxed) - Number(b.relaxed) || a.obliquityDeg - b.obliquityDeg });
+  const ranked = [...kept].sort((a, b) => tier(a) - tier(b) || cmp(a, b));
+  return { ranked, newestYear: yearsNewestFirst(all.map(c => c.missionYear))[0] ?? null, newestUsableYear: yearsNewestFirst(usable.map(c => c.missionYear))[0] ?? null };
+}
+/** The third argument may also be a bare `minDistM` (a narrow street's panoramas stand 3.5-5 m off the wall), which keeps the facade window otherwise. */
+export function rankPanos(wall: Wall, panos: any[], winOrMinDist: RankWindow | number = FACADE_WINDOW): PanoPick[] {
+  return rankPanosWithYears(wall, panos, winOrMinDist).ranked;
 }
 
 export async function selectPands(ids: string[]): Promise<Selection[]> {
@@ -130,10 +144,10 @@ export async function selectPands(ids: string[]): Promise<Selection[]> {
     const centre = { x: fp.ring.reduce((s, p) => s + p.x, 0) / fp.ring.length, y: fp.ring.reduce((s, p) => s + p.y, 0) / fp.ring.length };
     const { wall, note, others } = await pickWall(fp, await neighbourhood(centre));
     if (!wall) { out.push({ pandId: id, footprint: fp, wall, wallNote: note, primary: null, alt: null, candidates: 0 }); continue; }
-    const ranked = rankPanos(wall, await listPanos(wall.mid));
+    const { ranked, newestYear, newestUsableYear } = rankPanosWithYears(wall, await listPanos(wall.mid));
     const primary = ranked[0] ?? null;
     const alt = primary ? ranked.find(c => c.missionYear !== primary.missionYear && c.obliquityDeg < 50) ?? null : null;
-    out.push({ pandId: id, footprint: fp, wall, wallNote: note, primary, alt, candidates: ranked.length, otherWalls: (others ?? []).filter(w => w !== wall) });
+    out.push({ pandId: id, footprint: fp, wall, wallNote: note, primary, alt, candidates: ranked.length, otherWalls: (others ?? []).filter(w => w !== wall), newestYear, newestUsableYear });
   }
   return out;
 }
