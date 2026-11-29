@@ -91805,7 +91805,7 @@
         "depthCoverage": 0.6743818959882183
       },
       "triangles": 31448,
-      "bytes": 409164,
+      "bytes": 409176,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "5ad480c0ef68051c",
