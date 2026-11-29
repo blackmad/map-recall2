@@ -3,6 +3,29 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "Shop boards in their own colours",
+      "text": "Independent shops whose board colour two street-level photos agree on now paint it in that colour instead of one colour for every shop of their kind: Gotu Lobi on the Albert Cuypstraat is red with gold letters, as it is in the street. Hanging signs on pubs, pharmacies and tobacconists now sit under a bracket on the shopfront instead of climbing into the upstairs windows.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-gotu-lobi.jpg",
+          "alt": "Shops on the Albert Cuypstraat: before, Gotu Lobi's board is black; after, it is red with gold letters",
+          "caption": "Gotu Lobi, Albert Cuypstraat: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.0,
+              0.2,
+              0.4,
+              0.4
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "The Labouchère bank on the Singel",
       "text": "Spuistraat 172, the 1906 Labouchère bank that runs through to the Singel and is now a hotel, stands where the game showed an empty lot: pale stone fronts with corner towers, bays, a mansard roof with dormers, and its gateway. And the glass annex of the Concertgebouw now meets the brick wing, with no gap between them.",
       "images": [
