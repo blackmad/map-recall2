@@ -33,6 +33,7 @@ import { READ_PUBLISH_FLOOR, correctionFor, type SignRead } from '../../src/cana
 import { addressPand, atOnStreetWall, matchAddress, type Vbo } from '../../src/canalRecall/retailAddress.ts';
 
 import { CACHE, nodes, LAT0, KX, KY, local, grid, streets, walls, facing, open, near, bagUses, bagKey, namedSegs, lngLatOf, type Building, type Node } from './city.ts';
+import { foldBoards } from './fold-boards.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const STAGING = 'data/retail-ground/shop-templates.json', PUBLISHED = 'public/data/extracts/amsterdam/shop-templates.json';
@@ -254,6 +255,11 @@ if (fs.existsSync(PUI)) {
     if (Object.keys(awnings).length) Object.assign(out, { awnings });
     console.log(`awnings: ${Object.keys(awnings).length} of ${Object.keys(a).length} measured pands have a template`);
   }
+}
+// Lane retail-r3-20261129: each independent's own board measured on panoramas (measure-board.ts, fold-boards.ts).
+{
+  const r = foldBoards(out as unknown as Parameters<typeof foldBoards>[0]);
+  console.log(`boards: ${r.boards} of ${r.measured} measured pands keep their template`);
 }
 // Round 6: each bike shop's class (retailBikes.ts BIKE_RULE: used, premium or rental), which decides what stands outside
 // and in the window; the rule, the counts per class and step, and the panorama spot check go to bike-classes.json.

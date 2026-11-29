@@ -1,0 +1,32 @@
+{
+ "street-01": {
+  "key": "acuyp-gotulobi",
+  "A": "today",
+  "B": "with"
+ },
+ "street-02": {
+  "key": "acuyp-167211",
+  "A": "today",
+  "B": "with"
+ },
+ "street-03": {
+  "key": "fbol-kebab",
+  "A": "with",
+  "B": "today"
+ },
+ "street-04": {
+  "key": "fbol-saricitra",
+  "A": "with",
+  "B": "today"
+ },
+ "street-05": {
+  "key": "hdijk-vishandel",
+  "A": "with",
+  "B": "today"
+ },
+ "street-06": {
+  "key": "hdijk-apotheek",
+  "A": "with",
+  "B": "today"
+ }
+}

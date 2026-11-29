@@ -75,7 +75,7 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
   let flags: string[] = [];
   try {
     const q = new URLSearchParams(search);
-    flags = ['buurtProfiles', 'flatRoofTone', 'flatRoofSurface', 'newbuildFamily', 'paletteLevel', 'industrialKit', 'look', 'roofFamily', 'treeCalm', 'brickLift', 'specWalls', 'wallPool', 'wallVariety', 'structurePrior', 'storeyGuard', 'specFields', 'specTemplateFill', 'wallExposure', 'wallFinish', 'modelWallFloor', 'pilasterTone', 'realLook', 'retailGround', 'retailReal', 'retailIndie', 'retailIndie2', 'signBlade', 'chainBoard', 'retailNotes', 'retailBrand', 'groundFloor', 'shopPass', 'shopInteriors', 'shopVariety', 'postwarKit', 'retailFit', 'shopRun'].flatMap(name => { const v = q.get(name); return v ? [`${name}=${encodeURIComponent(v)}`] : []; });
+    flags = ['buurtProfiles', 'flatRoofTone', 'flatRoofSurface', 'newbuildFamily', 'paletteLevel', 'industrialKit', 'look', 'roofFamily', 'treeCalm', 'brickLift', 'specWalls', 'wallPool', 'wallVariety', 'structurePrior', 'storeyGuard', 'specFields', 'specTemplateFill', 'wallExposure', 'wallFinish', 'modelWallFloor', 'pilasterTone', 'realLook', 'retailGround', 'retailReal', 'retailIndie', 'retailIndie2', 'salon3', 'shopBoard', 'tplBlade', 'hbMark', 'signBlade', 'chainBoard', 'retailNotes', 'retailBrand', 'groundFloor', 'shopPass', 'shopInteriors', 'shopVariety', 'postwarKit', 'retailFit', 'shopRun'].flatMap(name => { const v = q.get(name); return v ? [`${name}=${encodeURIComponent(v)}`] : []; });
   } catch { /* no location */ }
   return flags.length ? `${url}${url.includes('?') ? '&' : '?'}${flags.join('&')}` : url;
 }

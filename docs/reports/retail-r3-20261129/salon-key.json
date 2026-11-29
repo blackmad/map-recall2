@@ -1,0 +1,44 @@
+{
+ "front-01": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "&Brows",
+  "street": "Javastraat"
+ },
+ "front-02": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "Veranda Wellness & Spa",
+  "street": "Van Woustraat"
+ },
+ "front-03": {
+  "A": "with",
+  "B": "today",
+  "category": "beautySalon",
+  "name": "De Japanse Headspa",
+  "street": "Albert Cuypstraat"
+ },
+ "front-04": {
+  "A": "with",
+  "B": "today",
+  "category": "beautySalon",
+  "name": "Massage Ying Ying",
+  "street": "Ferdinand Bolstraat"
+ },
+ "front-05": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "Sabrinails",
+  "street": "Overtoom"
+ },
+ "front-06": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "Sara Beauty Spa",
+  "street": "Haarlemmerdijk"
+ }
+}

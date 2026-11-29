@@ -16,8 +16,9 @@
 import type { GoodsKind } from './retailGoods.js';
 import type { TypeFace } from './retailTypeFaces.js';
 import { retailRealOn } from './retailPages.js';
-import { INDIE_LOOKS, INDIE_R2_LOOKS, INDIE_TEMPLATES, indieDrawn, indieTemplateForTags } from './retailIndependents.js';
+import { INDIE_LOOKS, INDIE_R2_LOOKS, INDIE_R3_LOOKS, INDIE_TEMPLATES, indieDrawn, indieTemplateForTags } from './retailIndependents.js';
 import { retailIndie2On } from './retailIndie2.js';
+import { SALON3 } from './retailR3.js';
 
 export const RETAIL_GROUND_DEFAULT = true;
 export function retailGroundEnabled(search?: string | null, env?: string | null): boolean {
@@ -222,6 +223,8 @@ export type TemplateLook = {
   /** Lane retail-r2: the name lettered small on the glass of the widest pane, `at` up the glass, `ink` on a `ground`
    *  strip (the lettering cell's ground: the dark of a dining room's glass, a salon's frosted film). */
   glassWord?: { ink: string; ground: string; at: number };
+  /** Lane retail-r3-20261129: the lettering's height cap (m) on the board (a salon's small sign); absent: the board's. */
+  letterM?: number;
 };
 const LOOKS_N: Record<RetailTemplate, TemplateLook> = {
   // Lane chain-logos-20261116 (David's note and Arnhem photo; round-7 readers on two Amsterdam fronts, retailBrandStyles.gen.ts):
@@ -351,10 +354,15 @@ export const realAccepted = (t: string): boolean => REAL_ACCEPTED.has(t as Retai
 const LOOKS_REAL = Object.fromEntries(Object.entries(LOOKS_N).map(([k, v]) => [k, { ...v, ...TEMPLATE_REAL[k as RetailTemplate] }])) as Record<RetailTemplate, TemplateLook>;
 // Lane retail-r2-20261129: round 1's eatery and beauty-salon looks re-looked (retailIndependents.ts INDIE_R2_LOOKS), only
 // with `retailIndie2` on; the goods and face only with retailReal, as every template's.
-const r2 = (looks: Record<RetailTemplate, TemplateLook>, real: boolean) => ({ ...looks, ...Object.fromEntries(Object.entries(INDIE_R2_LOOKS).map(([k, { goods, face, ...v }]) => [k, { ...looks[k as RetailTemplate], ...v, ...(real ? { goods, face } : {}) }])) }) as Record<RetailTemplate, TemplateLook>;
+const r2 = (looks: Record<RetailTemplate, TemplateLook>, real: boolean, over: typeof INDIE_R2_LOOKS = INDIE_R2_LOOKS) => ({ ...looks, ...Object.fromEntries(Object.entries(over).map(([k, { goods, face, ...v }]) => [k, { ...looks[k as RetailTemplate], ...v, ...(real ? { goods, face } : {}) }])) }) as Record<RetailTemplate, TemplateLook>;
 const LOOKS_N_R2 = r2(LOOKS_N, false), LOOKS_REAL_R2 = r2(LOOKS_REAL, true);
+// Lane retail-r3-20261129: the dark-glass salon (retailIndependents.ts INDIE_R3_LOOKS) over round 2's, with `salon3` on.
+const LOOKS_N_R3 = r2(LOOKS_N_R2, false, INDIE_R3_LOOKS), LOOKS_REAL_R3 = r2(LOOKS_REAL_R2, true, INDIE_R3_LOOKS);
 /** The templates' looks: with retailReal (retailPages.ts) the goods and faces are added; `?retailReal=0` is round n's. */
-export const TEMPLATE_LOOKS: Record<RetailTemplate, TemplateLook> = new Proxy(LOOKS_N, { get: (_, k: string) => (retailRealOn() && realAccepted(k) ? (retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL) : (retailIndie2On() ? LOOKS_N_R2 : LOOKS_N))[k as RetailTemplate] });
+export const TEMPLATE_LOOKS: Record<RetailTemplate, TemplateLook> = new Proxy(LOOKS_N, { get: (_, k: string) => {
+  const r3 = retailIndie2On() && SALON3.on();
+  return (retailRealOn() && realAccepted(k) ? (r3 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL) : (r3 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N))[k as RetailTemplate];
+} });
 
 // Lane retail-r2-20261129: the trades of its new fronts (Vishandel Molenaar, Juwelier Kenneth, Stomerij Supervorm).
 export const TRADE_WORDS = /^(BAKKERIJ|BAKKER|WARME|BANKETBAKKERIJ|KEURSLAGERIJ|SLAGERIJ|SLAGER|GROENTE|FRUIT|GROENTEN|RESTAURANT|SNACKBAR|SIGARENMAGAZIJN|TABAK|KAAS|KAASHANDEL|VISHANDEL|VISWINKEL|STOMERIJ|STOMERIJEN|JUWELIER|JUWELIERS|EDELSMID|GOUDSMID|MEUBELMAKERIJ|MEUBELMAKERS)$/;

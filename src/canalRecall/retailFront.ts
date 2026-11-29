@@ -21,6 +21,7 @@ import { shopPassOn } from './shopProps/flags.js';
 import { intoRoom, roomTris } from './shopProps/interiors.js';
 import { CHAIN_TEMPLATES, signText, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
+import { TPL_BLADE } from './retailR3.js';
 
 export type V3 = [number, number, number];
 export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string };
@@ -199,11 +200,13 @@ export const strokePx = (m: number, distM = 12, vfovDeg = 72, heightPx = 900) =>
  * The lettering a fascia `availM` wide draws: the whole text if it fits at a letter height of at least MIN_LETTER_H,
  * else the longest leading run of whole words that does, else null (a plain board: broken letters read worse than none).
  */
+/** The smallest letter quad a face draws (its caps as tall as the bold sans's at MIN_LETTER_H). */
+export const minLetterH = (face?: TypeFace) => (face ? MIN_LETTER_H * 0.725 / capShare(face) : MIN_LETTER_H);
 export function fitWord(text: string, availM: number, maxH: number, face?: TypeFace): { text: string; heightM: number; widthM: number } | null {
   const words = text.trim().split(/\s+/).filter(Boolean);
   // Lane retail-real: a face's quad is its whole row (ascender to descender), so its minimum keeps the same cap height
   // as the bold sans at MIN_LETTER_H (caps 0.725 of that quad).
-  const minH = face ? MIN_LETTER_H * 0.725 / capShare(face) : MIN_LETTER_H;
+  const minH = minLetterH(face);
   for (let k = words.length; k >= 1; k--) {
     const t = words.slice(0, k).join(' '), { quads, width } = face ? typeLayout(face, t) : glyphLayout(t);
     if (!quads.length || width <= 0) continue;
@@ -470,6 +473,9 @@ export type RetailFrontInput = {
    *  fascia board and cap, the letters in a contrasting dark or white: the photos' independent shops (Keurslagerij Pouw)
    *  paint board and frame one colour. Absent: the template's frame and board. */
   paint?: string;
+  /** Lane retail-r3-20261129 (`?shopBoard=0` off): the pand's own board measured on its panorama (measure-board.ts,
+   *  retailShopBoard.ts) and its letters: over the template's board (and a measured pui paint's) on a front with no logo. */
+  board?: { fascia: string; letters: string };
   /** Lane ground-floor: a held or unaccepted template drawn only for its ground-floor record: a neutral fill (dark frame
    *  and board, glass, the type's goods; no template board colours, awning or blade). */
   neutral?: boolean;
@@ -690,6 +696,16 @@ function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word
   b.word(text, best[0] + 0.15, best[1] - 0.15, zr + (head - zr) * g.at, FRONT.contentOutM + 0.03, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face);
 }
 
+/** Lane retail-r3-20261129: a template blade's board [bottom, top] (m) for a fascia board topping at `top`: its bracket
+ *  (0.05 m) on the cap's top, the board's 0.55 m under it; `?tplBlade=0` (TPL_BLADE=0): the old [top - 0.2, top + 0.35]
+ *  with the bracket to top + 0.4. */
+export const TEMPLATE_BLADE = { boardM: 0.55, bracketM: 0.05 } as const;
+export function templateBladeBand(top: number, on = TPL_BLADE.on()): [number, number] {
+  if (!on) return [top - 0.2, top + 0.35];
+  const z1 = top + FRONT.capM - TEMPLATE_BLADE.bracketM;
+  return [z1 - TEMPLATE_BLADE.boardM, z1];
+}
+
 /**
  * The template's front on the wall `e` over [s0, s1] (metres along it), ground storey [base, base + groundM].
  * Returns flat triangles; nothing for a span under 1.2 m.
@@ -728,8 +744,9 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   // and the board's ends, the cap and bead their front and underside.
   // Lane retail-r2 (`board: 'frame'`): no lettered board; the head band in the pui's frame colour.
   const plainHead = look.board === 'frame';
-  const board = plainHead ? frame : input.paint && !input.logo ? input.paint : look.fascia, cap = plainHead ? shadeHex(frame, 0.85) : input.paint && !input.logo ? shadeHex(input.paint, 0.85) : look.cap ?? shadeHex(look.fascia, 0.72);
-  const ink = input.paint && !input.logo ? (hexLuma(input.paint) > 0.35 ? '#2b2724' : '#f4f1ea') : look.letters;
+  const own = input.board && !input.logo ? input.board : undefined;
+  const board = own ? own.fascia : plainHead ? frame : input.paint && !input.logo ? input.paint : look.fascia, cap = own ? shadeHex(own.fascia, 0.85) : plainHead ? shadeHex(frame, 0.85) : input.paint && !input.logo ? shadeHex(input.paint, 0.85) : look.cap ?? shadeHex(look.fascia, 0.72);
+  const ink = own ? own.letters : input.paint && !input.logo ? (hexLuma(input.paint) > 0.35 ? '#2b2724' : '#f4f1ea') : look.letters;
   const onWall = look.mount === 'wall', wallHex = input.wallHex ?? '#cfc6b4';
   if (onWall) {
     // Round 7: no board; the wall itself (its colour over whatever the ground cell painted there) carries the letters.
@@ -758,7 +775,7 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   } else if (word && !look.glassWord) {
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
     // A face's quad spans its row, so it may fill the board (less a margin); the bold sans keeps MAX_LETTER_H.
-    b.word(face?.face === 'script' && look.word === 'name' ? titleCase(word) : word, s0 + 0.2, s1 - 0.2, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, face ? FRONT.fasciaM - 0.04 : MAX_LETTER_H, ink, board, look.lit, input.letters, face);
+    b.word(face?.face === 'script' && look.word === 'name' ? titleCase(word) : word, s0 + 0.2, s1 - 0.2, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.04 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face);
   }
   const windows = look.content === 'redGlow';
   // End posts: the pui's frame against the neighbours, in the timber or the frame colour.
@@ -824,10 +841,14 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   if (awning) b.slope(s0, s1, 1.1, bottom - 0.05, bottom - 0.55, awning);
   if (look.blade) {
     const at = door && door.a0 < (s0 + s1) / 2 ? s0 + 0.3 : s1 - 0.3;
-    b.box(at - 0.03, at + 0.03, 0.05, 0.9, top + 0.35, top + 0.4, '#2a2a2a', false, true);
-    b.box(at - 0.05, at + 0.05, 0.25, 0.85, top - 0.2, top + 0.35, look.blade, look.lit, true);
+    // Lane retail-r3-20261129 (`?tplBlade=0`: before): the bracket at the fascia cap's top and the board under it, so
+    // the blade never stands over the front's own cornice (it rose 0.4 m over the board, into the first-floor window
+    // frames: round 2's judges); the generic blade was bounded the same way in round 2 (shopSignature.ts bladeBand).
+    const [z0, z1] = templateBladeBand(top);
+    b.box(at - 0.03, at + 0.03, 0.05, 0.9, z1, z1 + 0.05, '#2a2a2a', false, true);
+    b.box(at - 0.05, at + 0.05, 0.25, 0.85, z0, z1, look.blade, look.lit, true);
     // Round 7: the blade's glyph on both faces (FEBO's red F on white).
-    if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.052, side, 0.55, top + 0.075, 0.44, input.letters, look.bladeInk ?? '#d0101b', look.blade, look.lit);
+    if (look.bladeGlyph && input.letters !== undefined) for (const side of [1, -1] as const) b.sideGlyph(look.bladeGlyph, at + side * 0.052, side, 0.55, (z0 + z1) / 2, 0.44, input.letters, look.bladeInk ?? '#d0101b', look.blade, look.lit);
   }
   if (props?.outside) {
     // Lane shop-goods: the template's pavement props (shopProps/layout.ts) either side of the door; a rental fleet's

@@ -62,7 +62,9 @@ test('looks: eatery and salon re-looked only with retailIndie2 on (no board, nam
     withR2(true, () => {
       for (const t of ['eatery', 'beautySalon'] as const) assert.equal(TEMPLATE_LOOKS[t].board, 'frame', t);
       assert.equal(TEMPLATE_LOOKS.eatery.glassWord, undefined, 'eatery: the name on the board (blind)');
-      assert.ok(TEMPLATE_LOOKS.beautySalon.glassWord, 'salon: the name on the glass (held)');
+      // Round 3 (retailR3.ts `salon3`) re-looks the salon again; round 2's glass name stands with it off.
+      (g as { __canalRecallSalon3?: boolean }).__canalRecallSalon3 = false;
+      try { assert.ok(TEMPLATE_LOOKS.beautySalon.glassWord, 'salon: the name on the glass (held)'); } finally { delete (g as { __canalRecallSalon3?: boolean }).__canalRecallSalon3; }
       if (INDIE_R2_ACCEPTED.has('eatery')) assert.equal(TEMPLATE_LOOKS.eatery.goods, 'dining');
     });
   } finally { delete g.__canalRecallRetailReal; }
