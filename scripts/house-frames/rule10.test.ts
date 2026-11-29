@@ -24,19 +24,19 @@ test('parseRule10: absent unless asked; --rule10 is both frames at dpr 2, trees 
   for (const f of ['--rule10', '--likeness', '--as-played', '--dpr', '--likeness-trees', '--no-far-bank']) assert.match(HELP, new RegExp(f));
 });
 
-test('likeness lens: always 72 deg at the window; a front that fits needs no raise', () => {
+test('likeness lens: always the first-person lens (LIKENESS_VFOV_DEG) at the window; a front that fits needs no raise', () => {
   const lp = likenessPose({ lngLat: out(40), eyeHeightM: 2.44 }, W171218);
   assert.equal(lp.shiftPx, 0); assert.deepEqual(lp.clipped, []);
   assert.equal(lp.pose.vfovDeg, LIKENESS_VFOV_DEG); assert.equal(lp.pose.height, FRAME_H); assert.equal(lp.window.height, FRAME_H);
 });
 
-test('likeness window: a front too tall for 72 deg at 20 m is raised (shift lens), the focal held', () => {
+test('likeness window: a front too tall for the lens at 20 m is raised (shift lens), the focal held', () => {
   const lp = likenessPose({ lngLat: out(20), eyeHeightM: 2.44 }, W171218);
   assert.ok(lp.shiftPx > 0, 'raised');
   assert.equal(lp.pose.height, FRAME_H + 2 * lp.shiftPx);
-  // The same focal as the 72 deg window: the tall frame's vfov grows with its height.
+  // The same focal as the LIKENESS_VFOV_DEG window: the tall frame's vfov grows with its height.
   const f = 0.5 * lp.pose.height / Math.tan(lp.pose.vfovDeg * Math.PI / 360);
-  assert.ok(Math.abs(f - 0.5 * FRAME_H / Math.tan(36 * Math.PI / 180)) < 1e-6);
+  assert.ok(Math.abs(f - 0.5 * FRAME_H / Math.tan(LIKENESS_VFOV_DEG * Math.PI / 360)) < 1e-6);
   // The crown allowance and the base both land in the window (the top FRAME_H rows), with the lowest look-down.
   assert.equal(lp.pose.lookDownDeg, 5);
   const fr = frameFor(lp.pose);
