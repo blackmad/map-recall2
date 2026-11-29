@@ -1,7 +1,7 @@
 import { SIGNATURE_MODELS } from '../landmarks/signatureModels';
-import facts from './manual-poi-data.json';
-import nativeKitPois from './native-kit-pois.json';
-import manualWikidata from './manual-poi-wikidata.json';
+import facts from './manual-poi-data.json' with { type: 'json' };
+import nativeKitPois from './native-kit-pois.json' with { type: 'json' };
+import manualWikidata from './manual-poi-wikidata.json' with { type: 'json' };
 import type { LandmarkFeature } from './extracts';
 
 type SupplementalFact = Omit<typeof facts[number], 'destinations'> & {

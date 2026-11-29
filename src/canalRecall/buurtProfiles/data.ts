@@ -2,7 +2,7 @@
  * The published buurt profiles (buurt-profiles.json, written by scripts/buurt-profiles/derive.ts --publish), bundled
  * into the building layer and its chunk worker.
  */
-import SET from './buurt-profiles.json';
+import SET from './buurt-profiles.json' with { type: 'json' };
 import { BuurtProfileIndex, validateProfileSet, type BuurtProfile, type BuurtProfileSet } from './profiles.js';
 
 let index: BuurtProfileIndex | null | undefined;

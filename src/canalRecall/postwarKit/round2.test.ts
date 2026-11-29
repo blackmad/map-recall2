@@ -5,7 +5,7 @@ import { ExtraSink, type ExtraContext } from '../facadeExtraCore.js';
 import { FEATURE_READ_COUNT, SIBLING_COUNT, postwarExtraIds, postwarKitFor, validateFeatures, validateSiblings } from './kit.js';
 import { BAND, ERKER, balconyBand, brickErkers, darkErkers, erkerAxes, stairAxes, stairGlazing, whiteErkers } from './components.js';
 import { CURVE_EXTRAS, curvedChains, curvedRunEdges } from './curve.js';
-import SIBLINGS from './sibling-features.json';
+import SIBLINGS from './sibling-features.json' with { type: 'json' };
 
 const ctx = (len: number, kit: Partial<NonNullable<ExtraContext['postwarKit']>> = {}, storeys = 4): ExtraContext => ({
   id: 'p', style: 'modern', wallKey: 'w', f: { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len }, base: 0, top: 3.2 + storeys * 2.9 + 0.6,

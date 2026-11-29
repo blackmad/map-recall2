@@ -1,4 +1,4 @@
-import ambient from '../../../public/canal-drive/materials/ambientcg/Bricks057/manifest.json';
+import ambient from '../../../public/canal-drive/materials/ambientcg/Bricks057/manifest.json' with { type: 'json' };
 
 export const RECIPE_MATERIALS = {
   'ambientcg-Bricks057': { id: 'ambientcg-Bricks057', url: 'materials/ambientcg/Bricks057/colour.jpg', sha256: ambient.sha256,

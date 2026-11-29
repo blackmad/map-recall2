@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
-import candidate from './fixtures/compoundSurveyEnvelope.json';
+import candidate from './fixtures/compoundSurveyEnvelope.json' with { type: 'json' };
 import {compoundSourceFeature as feature} from './compoundSourceCandidate.fixture.ts';
 import {buildFeatureChunk} from './threeBuildingFeatures.ts';
 import {ThreeBuildings} from './threeBuildingsBrowser.ts';

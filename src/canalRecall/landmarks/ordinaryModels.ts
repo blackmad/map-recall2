@@ -1,6 +1,6 @@
 /** Source-reviewed ordinary shells use the same lazy loading/fallback as landmarks.
  * Their visual models do not create route destinations or trivia identities. */
-import catalogue from '../../../public/canal-drive/ordinary-buildings-data/catalogue.json';
+import catalogue from '../../../public/canal-drive/ordinary-buildings-data/catalogue.json' with { type: 'json' };
 import type { SignatureModelSpec } from './signaturePlacement';
 import { ordinaryEntryCategory } from '../buildingCategory';
 import { isHeldOrdinary } from './ordinaryHolds';

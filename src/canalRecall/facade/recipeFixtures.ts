@@ -1,4 +1,4 @@
-import pilot from './fixtures/recipe-pilot-source.json';
+import pilot from './fixtures/recipe-pilot-source.json' with { type: 'json' };
 import { buildElevations } from './elevations.ts';
 import { lngLatToRd } from './rdNew.ts';
 import { dependencyHash } from './registrationGold.ts';

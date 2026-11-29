@@ -17,9 +17,9 @@
  */
 import { unitDraw } from '../buurtProfiles/profiles.js';
 import { rgbToLab } from '../look/brickTone.js';
-import CORRECTED from './corrected-walls.json';
-import FEATURES from './feature-reads.json';
-import SIBLINGS from './sibling-features.json';
+import CORRECTED from './corrected-walls.json' with { type: 'json' };
+import FEATURES from './feature-reads.json' with { type: 'json' };
+import SIBLINGS from './sibling-features.json' with { type: 'json' };
 import {
   CLUSTER_DISTRIBUTION, clusterFor, distributionOf, measuredFront,
   type BalconyKind, type Cluster, type ErkerKind, type FrameTone, type GroundKind, type WallFamily, type WindowKind,

@@ -2,10 +2,10 @@
 // (compose, review sheets, check-ground-cells) and the tests. Never imported by the game: the runtime reads the compact
 // extract `data/crossings/runtime.json` (crossings.ts `runtimeOf`, written by `scripts/crossings/compose.ts --runtime`).
 import type { CrossingFile, CrossingRecord } from './crossings.js';
-import NAMED from '../../../data/crossings/named.json';
-import RING_RAIL from '../../../data/crossings/ring-rail.json';
+import NAMED from '../../../data/crossings/named.json' with { type: 'json' };
+import RING_RAIL from '../../../data/crossings/ring-rail.json' with { type: 'json' };
 import A10 from '../../../data/crossings/a10.json';
-import TUNNELS from '../../../data/crossings/tunnels.json';
+import TUNNELS from '../../../data/crossings/tunnels.json' with { type: 'json' };
 
 /** The authored files, in runtime order. Add a new area here and to compose's runtime list. */
 // JSON imports widen tuples to number[]; validateFile (crossings.test.ts) checks the shape.

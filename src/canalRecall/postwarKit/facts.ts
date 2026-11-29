@@ -12,7 +12,7 @@
  *   - render-white: white or pale render, concrete or stone; render-colour: ochre, pink or other coloured render;
  *   - cladding: metal, glass or dark panel fronts.
  */
-import DATA from './measured-fronts.json';
+import DATA from './measured-fronts.json' with { type: 'json' };
 
 export const WALL_FAMILIES = ['brick-red', 'brick-brown', 'brick-dark', 'brick-buff', 'brick-grey', 'render-white', 'render-colour', 'cladding'] as const;
 export type WallFamily = (typeof WALL_FAMILIES)[number];

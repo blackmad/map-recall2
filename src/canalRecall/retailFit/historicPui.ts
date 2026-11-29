@@ -6,7 +6,7 @@
 // the template's place, its kit pui (generic pand) or only its name (a pand with its own front: recipe or house spec):
 // retailFit/historicPuiFront.ts. Same modes as the model fits: the default draws published pands, `?retailFit=1` adds
 // staged ones, `?retailFit=0` none.
-import staged from './historic-puis.json';
+import staged from './historic-puis.json' with { type: 'json' };
 import { retailFitMode, type RetailFitMode } from './flag.js';
 import type { HistoricPuiHost, PuiFrontSpec } from './historicPuiFront.js';
 

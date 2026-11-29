@@ -1,5 +1,5 @@
-import envelopeFixture from './fixtures/compoundSurveyEnvelope.json';
-import installedFootprintFixture from './fixtures/compoundInstalledFootprint.json';
+import envelopeFixture from './fixtures/compoundSurveyEnvelope.json' with { type: 'json' };
+import installedFootprintFixture from './fixtures/compoundInstalledFootprint.json' with { type: 'json' };
 const fixtureReviewClock='2026-10-06T23:59:59Z';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';

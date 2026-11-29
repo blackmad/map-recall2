@@ -32,7 +32,7 @@ import type { RailSpan } from './railSpans.js';
 // The runtime reads only the compact extract (`runtimeOf`, written by `scripts/crossings/compose.ts --runtime`): the
 // authored files carry piers, evidence and binds (6.5 MB for the ring railway) the game never reads. The authored
 // files are in crossingFiles.ts, for the scripts and tests.
-import RUNTIME from '../../../data/crossings/runtime.json';
+import RUNTIME from '../../../data/crossings/runtime.json' with { type: 'json' };
 
 export type LngLat = [number, number];
 

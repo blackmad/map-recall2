@@ -5,8 +5,8 @@
  * own wall and material; every other one draws from its buurt's modern mix. Bundled into the building layer and
  * its chunk worker.
  */
-import SET from './modern-pand-walls.json';
-import CORRECTIONS from './modern-pand-wall-corrections.json';
+import SET from './modern-pand-walls.json' with { type: 'json' };
+import CORRECTIONS from './modern-pand-wall-corrections.json' with { type: 'json' };
 
 export type ModernPandWallSet = { schemaVersion: 1; revision: string; licence?: string; walls: Record<string, string> };
 export type OwnWall = { hex: string; painted: boolean };

@@ -38,7 +38,7 @@ export { basemapBuildingFilter, encodeBasemapBuildingId } from '../buildingStyle
 export {rdProjectionBasis,rdProjectedSurvey} from './rdProjectionBasis';
 
 export { ALL_MANUAL_LANDMARKS, MANUAL_LANDMARKS, MANUAL_ORDINARY_BUILDINGS } from './manualModels';
-import modelVersions from './modelAssetVersions.json';
+import modelVersions from './modelAssetVersions.json' with { type: 'json' };
 import { ORDINARY_BUILDINGS, ORDINARY_BUILDING_VERSIONS, ORDINARY_CATEGORY_BUILDINGS, STREET_SURVEY_HOUSES } from './ordinaryModels';
 import { MANUAL_LANDMARKS as manualModels } from './manualModels';
 import { installDraws } from './blankInstalls';
@@ -56,7 +56,7 @@ export { rowFrontFlagNow } from '../houseLine/rowFrontFlag';
 export { createRecipeLook } from '../buildingRecipe/recipeLook';
 export { lod1IsCurrent, chooseLevel, initialLevel, footprintRadiusPixels, lod1Url, lod2IsCurrent, lod2Url, chooseLandmarkLevel, initialLandmarkLevel } from './landmarkLod';
 import type { LandmarkLodEntry } from './landmarkLod';
-import modelLods from './modelLods.json';
+import modelLods from './modelLods.json' with { type: 'json' };
 /**
  * Ids that have a `<id>.lod1.glb`, with the fingerprint it was built from (also its cache-busting version), and
  * `lod2` for those with a `<id>.lod2.glb` (lane R4-B #244; a model under the lod1 threshold has only `lod2`).

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calibrateByNeighbours, classifyDarkWall, litWallTone, lstar, neighbourWall } from './darkWallRule.ts';
 import { modernPandWall } from './modernPandWalls.ts';
-import CORRECTIONS from './modern-pand-wall-corrections.json';
+import CORRECTIONS from './modern-pand-wall-corrections.json' with { type: 'json' };
 
 test('a near-black reading with a much brighter lit re-read is an artefact; a dark box stays dark; a sky box is exposure-limited', () => {
   assert.equal(classifyDarkWall([30, 30, 30], [60, 60, 58], 0.2), 'artefact');

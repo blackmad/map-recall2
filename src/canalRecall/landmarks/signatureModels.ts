@@ -17,7 +17,7 @@
 // question is parked, not answered — see TODO.md before this goes anywhere
 // public.
 
-import surveyedCatalogue from './surveyedLandmarks.json';
+import surveyedCatalogue from './surveyedLandmarks.json' with { type: 'json' };
 import { MANUAL_LANDMARKS } from './manualModels';
 import { countsAsLandmark } from '../buildingCategory';
 import type { LngLat, OrientedFootprint, SignatureModelSpec } from './signaturePlacement';

@@ -1,7 +1,7 @@
 /** Approximate lush planting on pre-screened OSM clear ground.
  * Four-metre source-screening cells are placement bounds, never visible garden tiles.
  */
-import patches from './allotmentGardenPatches.json';
+import patches from './allotmentGardenPatches.json' with { type: 'json' };
 import { hash01, type FlatTri, type V3 } from './facadeExtraCore.js';
 const planting=patches as Record<string,number[][]>;
 const LEAVES=['#628747','#78984f','#4e7c42','#85a55e','#698f50'];

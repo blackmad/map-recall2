@@ -8,7 +8,7 @@
  * Same idea as `status: 'held'` in the manual catalogue, kept in its own file so a re-install, which rewrites the
  * catalogue entry, cannot drop a hold.
  */
-import heldFile from '../../../public/canal-drive/ordinary-buildings-data/held.json';
+import heldFile from '../../../public/canal-drive/ordinary-buildings-data/held.json' with { type: 'json' };
 
 export interface OrdinaryHold {
   /** Why it is held, in words a reviewer can check (gate and metres, or the review that rejected it). */

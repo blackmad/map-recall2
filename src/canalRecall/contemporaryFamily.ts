@@ -21,7 +21,7 @@
  * storey on a block of five storeys and more that its evidence tags (`setback`). Off, nothing changes: the tall preset is not even
  * in the texture array (bayLook.ts), so the layer table and the baked shells stay byte-identical.
  */
-import WALLS from './contemporary-walls.json';
+import WALLS from './contemporary-walls.json' with { type: 'json' };
 import { unitDraw } from './buurtProfiles/profiles.js';
 import { modernPandWall } from './buurtProfiles/modernPandWalls.js';
 

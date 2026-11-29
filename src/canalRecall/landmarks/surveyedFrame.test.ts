@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import catalogue from './manualCatalogue.json';
-import namenmonument from '../../../scripts/landmarks/holocaust-namenmonument-footprints.json';
+import catalogue from './manualCatalogue.json' with { type: 'json' };
+import namenmonument from '../../../scripts/landmarks/holocaust-namenmonument-footprints.json' with { type: 'json' };
 
 type Surveyed = { anchor: [number, number]; northOffsetDegrees: number };
 const surveyedOf = (id: string): Surveyed => {

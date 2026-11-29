@@ -8,7 +8,7 @@ import type { FitLayer, HostOpening, TenantFit } from './types.js';
 import { openingAt } from './openings.js';
 import { layersOfRead, type StagedModel } from './photoRead.js';
 import { retailFitMode, type RetailFitMode } from './flag.js';
-import staged from './retail-fits.json';
+import staged from './retail-fits.json' with { type: 'json' };
 
 export const STAGED_MODELS = (staged as unknown as { models: Record<string, StagedModel> }).models;
 
