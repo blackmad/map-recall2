@@ -66,15 +66,15 @@
     },
     {
       "file": "src/canalRecall/streetFacadeRendering.ts",
-      "sha256": "666006cac74db4642875e75b3c654d440401dcabfa3ab44259671c71deaaee37"
+      "sha256": "8c7da1926cd566cbf2773950aeb8045b7ac20ec9fa1283b80c579fc21979d2e8"
     },
     {
       "file": "src/canalRecall/threeBuildingFeatures.ts",
-      "sha256": "5df1d42d1722bbda76d7c9fdc5b2cb7384e105ef68b09f8e7e0c650141f56b99"
+      "sha256": "5a1ec3bdd8229a259a804710b9c9376ad094df7891edfca672f9f106701bde21"
     },
     {
       "file": "src/canalRecall/threeBuildingMesh.ts",
-      "sha256": "8443cf89be1f9aa422d55e6174e9cec8819d3c39ca38e6a6fa93698ee9a3d08b"
+      "sha256": "a23bdf7bd651b0a349bc06522f735d2bd4016f45512e0a2807c08f6078f9ca33"
     },
     {
       "file": "src/canalRecall/genericFacades.ts",
@@ -86,7 +86,7 @@
     },
     {
       "file": "src/canalRecall/threeBuildingsBrowser.ts",
-      "sha256": "860fd0219f1a6e1afa6e769035998a56473e403715c0054be32d0179be7624c3"
+      "sha256": "bab724b77a0bbca7593f6c7d62755d938e9655f371d38ce7b10d7dda4cd98949"
     },
     {
       "file": "src/canalRecall/streetCrown.ts",
@@ -94,11 +94,11 @@
     },
     {
       "file": "src/canalRecall/bayLook.ts",
-      "sha256": "a74f3bf3e6db1f14ba84787dbe045a037dddf43bd01e62497e73062c8a725453"
+      "sha256": "823b69018fb344ae54de9586719e369690857a05d1c1d3f87149e5391802e97b"
     },
     {
       "file": "src/canalRecall/bayTextures.ts",
-      "sha256": "c253261f1524bcd8117575f0647160e74d609bff0b9f21b2015281da368850dd"
+      "sha256": "ec78b316f690cdadda82db6a3b002694252622dfb95b316857d040e116edd2ae"
     },
     {
       "file": "src/canalRecall/facadeOrnaments.ts",
@@ -110,7 +110,7 @@
     },
     {
       "file": "src/canalRecall/facadeOpenings.ts",
-      "sha256": "94e7af13c6dd7334bd7070af1a1e88883d7142935b642ec8b7b3266da6c9aab2"
+      "sha256": "e7d6b02dc8958eedb14cc0b13d3d7226ab75232cc3edc465a0188e9a2e98c0e2"
     },
     {
       "file": "src/canalRecall/facadeExtraCore.ts",
