@@ -17,6 +17,7 @@ import {trunkGeometry} from '../../../src/canalRecall/rendererShared/trunkGeomet
 import {RebuildCoalescer,extrasRebuildSync} from '../../../src/canalRecall/rendererShared/rebuildCoalescer.ts';
 import {treeRebuildGap} from '../../../src/canalRecall/engine/arrivalPace.ts';
 import {isAerialView} from '../../../src/canalRecall/rendererShared/aerialView.ts';
+import {treeKept} from '../../../src/canalRecall/engine/frameBudget.ts';
 import {TreeInstanceCache,groupOf,treesIncrementalFlag} from '../../../src/canalRecall/rendererShared/treeInstances.ts';
 import {TREE_FADE_MS,treeFadeFlag,fadeClock,diffGroup,leavingArrays,patchTreeFadeMaterial,fadeGeometry,releaseFadeGeometry} from '../../../src/canalRecall/rendererShared/treeFade.ts';
 const {THREE} = window.CanalRecallThree;
@@ -158,7 +159,18 @@ export class InventoryTrees {
     if(this.residency.needsRebuild(b,this.buildKey()))this.rebuilds.request();
     this.pump();
   }
-  buildKey() {const z=this.camera.zoom();return `${z>=18}|${z>=ROSE_MIN_ZOOM}|${this.allotmentCanopyEnabled}`;}
+  buildKey() {const z=this.camera.zoom();return `${z>=18}|${z>=ROSE_MIN_ZOOM}|${this.allotmentCanopyEnabled}${this.thin?`|thin${this.thin.beyondM}/${this.thin.keep}`:''}`;}
+  // Frame budget notch 3 (src/canalRecall/engine/frameBudget.ts treeKept): beyond thin.beyondM of the view centre keep
+  // thin.keep of the trees (a stable hash each); null draws every tree. The change dissolves (treeFade.ts) on the rebuild.
+  setThin(thin) {
+    const next=thin&&thin.keep<1?{beyondM:thin.beyondM,keep:thin.keep}:null;
+    if((next?.beyondM??null)===(this.thin?.beyondM??null)&&(next?.keep??null)===(this.thin?.keep??null))return;
+    this.thin=next;this.residency.invalidate();if(this.enabled&&this.ready)this.rebuilds.request();this.map.triggerRepaint();
+  }
+  thinKeep() {
+    if(!this.thin)return null;let c=null;try{const v=this.camera.center();c=[v.lng,v.lat];}catch(_){return null;}
+    const thin=this.thin;return (lng,lat)=>treeKept(lng,lat,c,thin);
+  }
   pump() {
     while(this.pending.size<2&&this.queue?.length){const key=this.queue.shift();void this.fetchTile(key);}
   }
@@ -197,8 +209,10 @@ export class InventoryTrees {
     const b=this.residency.built(crownBounds(this.camera),this.buildKey()),groups=new Map();let trees=0,authoredTrees=0;
     const archetypes=new Set();
     const append=(key,item)=>{if(!groups.has(key))groups.set(key,[]);groups.get(key).push(item);};
+    const keep=this.thinKeep();
     for(const tile of [...this.tiles.values(),...(this.allotmentCanopyEnabled?[allotmentCanopyTrees]:[])])for(const tree of tile){
       if(!Number.isFinite(tree.lng)||!Number.isFinite(tree.lat)||tree.lng<b.west||tree.lng>b.east||tree.lat<b.south||tree.lat>b.north)continue;
+      if(keep&&!keep(tree.lng,tree.lat))continue;
       const shape=this.shapeOf(tree),{t}=shape;if(!t)continue;
       trees++;if(tree.source==='allotment-prior')authoredTrees++;archetypes.add(t.archetype);
       // A few centimetres into the relief, so a trunk never shows a gap on a slope.
@@ -257,7 +271,7 @@ export class InventoryTrees {
     // The lift is cached per tree per ground revision; a new ground function is a new revision too.
     if(this.groundBase!==this.liftedBy){this.liftedBy=this.groundBase;this.groundRevision++;}
     const z0=this.groundBase?(lng,lat)=>(this.groundBase([lng,lat])??0)-.05:null;
-    const a=this.instanceCache.assemble(sources,this.allotmentCanopyEnabled?'canopy':'native',this.treeEmit,b,z0,this.groundRevision,roseItems.length?[groupOf('rose-bush',roseItems)]:[]);
+    const a=this.instanceCache.assemble(sources,this.allotmentCanopyEnabled?'canopy':'native',this.treeEmit,b,z0,this.groundRevision,roseItems.length?[groupOf('rose-bush',roseItems)]:[],this.thinKeep());
     for(const g of a.groups)this.addMesh(g.key,g.count,m=>{m.instanceMatrix.array.set(g.matrices);m.instanceColor=new THREE.InstancedBufferAttribute(g.colours,3);});
     this.assembleStats=a.stats;this.endFade();
     this.debugRoses=roseItems.length;this.debugRoseTriangles=roseItems.length*20;

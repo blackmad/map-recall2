@@ -173,6 +173,32 @@ export class RenderGovernor {
     return step;
   }
 
+  /**
+   * Take the next ladder step now, whatever the window says (engine/detailGovernor.ts: the detail notches ran out, and
+   * its own missed-frame trigger replaced this class's p75 one). `p75Ms` decides only the last step below 1x.
+   */
+  stepDown(p75Ms: number): GovernorStep | null {
+    const step = this.nextStep(p75Ms);
+    if (!step) return null;
+    const last = this.steps[this.steps.length - 1];
+    if (last && last.kind === 'pixelRatio' && last.to > last.from) this.upLocked = true;
+    if (step.kind === 'pixelRatio') this.pixelRatio = step.to;
+    else this.shadows = false;
+    this.steps.push(step);
+    return step;
+  }
+
+  /** One pixel-ratio step back up towards the tier's cap now (detailGovernor.ts), or null when there is none to take. */
+  stepUp(): Extract<GovernorStep, { kind: 'pixelRatio' }> | null {
+    const cap = this.o.maxPixelRatio;
+    if (!(cap > 0) || this.upLocked || this.o.fixedPixelRatio || this.pixelRatio >= cap) return null;
+    const to = Math.min(cap, Math.round(this.pixelRatio / 0.75 * 100) / 100);
+    const step = { kind: 'pixelRatio' as const, from: this.pixelRatio, to, p75Ms: 0 };
+    this.pixelRatio = to;
+    this.steps.push(step);
+    return step;
+  }
+
   /** Nothing left to give up, and no way back up. */
   get exhausted(): boolean {
     const canRise = this.o.maxPixelRatio > 0 && !this.upLocked && !this.o.fixedPixelRatio;
@@ -268,6 +294,21 @@ export function governMapRender(map: GovernableMap, options: GovernorInstallOpti
   };
   map.on('render', onRender);
   return governor;
+}
+
+/**
+ * Apply a ladder step to the map as governMapRender does (exported for engine/detailGovernor.ts): a pixel-ratio step at
+ * the start of the next frame and drawn at once (issue #64: no cleared canvas on screen), the shadow step at once.
+ */
+export function applyGovernorStep(map: GovernableMap, step: GovernorStep, options: Pick<GovernorInstallOptions, 'defer' | 'setShadows'> = {}): void {
+  const defer = options.defer
+    ?? (typeof requestAnimationFrame === 'function'
+      ? (apply: () => void) => { requestAnimationFrame(() => apply()); }
+      : (apply: () => void) => apply());
+  if (step.kind === 'pixelRatio') {
+    const to = step.to;
+    defer(() => { map.setPixelRatio(to); map.redraw?.(); });
+  } else options.setShadows?.(false);
 }
 
 // ---- Quality tiers (engine programme P4) ----

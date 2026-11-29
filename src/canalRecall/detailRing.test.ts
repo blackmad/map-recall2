@@ -30,3 +30,14 @@ test('touch: eight tiles and the longer lead keep detail swaps further from the 
   assert.ok(before.nearestDrop < 100 && after.nearestDrop > 150, `drops: ${before.nearestDrop.toFixed(0)} → ${after.nearestDrop.toFixed(0)} m`);
   assert.ok(after.nearestArrival > before.nearestArrival + 15, `arrivals: ${before.nearestArrival.toFixed(0)} → ${after.nearestArrival.toFixed(0)} m`);
 });
+
+test('ring distance: the circle inscribed in a tile', async () => {
+  const { ringDistanceToTile } = await import('./detailRing');
+  const z = 16, n = 2 ** z, x = 33_660, y = 21_542;
+  const lng = ((x + 0.5) / n) * 360 - 180, latOf = (t: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * t) / n))) * 180) / Math.PI;
+  const at: [number, number] = [lng, latOf(y + 0.5)];
+  assert.ok(ringDistanceToTile(at, `${x}/${y}`, z) < -150, 'inside its own tile');
+  const side = ringDistanceToTile(at, `${x + 1}/${y}`, z), diag = ringDistanceToTile(at, `${x + 1}/${y + 1}`, z);
+  assert.ok(side > 150 && side < 220, `edge neighbour ${side}`);
+  assert.ok(diag > 300, `diagonal ${diag}`);
+});

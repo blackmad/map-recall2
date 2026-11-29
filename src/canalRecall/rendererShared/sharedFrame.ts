@@ -28,6 +28,7 @@ import { drawLimitFlag, drawLimitFogRange, drawLimitM, publishDrawLimit } from '
 import { isAerialView } from './aerialView.js';
 import { markingFadeFlag, markingFadeRange, markingFadeUniforms, type MarkingFadeUniforms } from '../look/markingFade.js';
 import { LayerRegistry, type FramePass } from './layerRegistry.js';
+import { FAR_LANDMARK_M, isFarLayer, type FrameCensus } from '../engine/frameBudget.js';
 import { plainBounds, type LngLatBounds } from '../engine/worldStreamer.js';
 import { worldCameraOf } from '../engine/worldCameraOf.js';
 import { framePhases } from '../engine/framePhases.js';
@@ -589,6 +590,116 @@ export class SharedFrame {
 
   /** Force the shadow map to be redrawn next frame. */
   invalidateShadows(): void { this.shadowKey = ''; this.map.triggerRepaint?.(); }
+
+  // ---- frame budget (engine/frameBudget.ts, perf end-game lane 2) ----
+  /** Notch 1+: shadow casters whose nearest point is beyond this from the eye skip the shadow pass; null: all cast. */
+  private shadowCasterM: number | null = null;
+  /** The last shadow redraw's own triangles and draws, and the main-pass frame it was in. */
+  private lastShadow = { triangles: 0, calls: 0, frame: -1, hidden: 0 };
+  private shadowBudgetWrapped = false;
+  private readonly casterSpheres = new WeakMap<object, any>();
+  private eyeScratch: { v4: any; eye: any; sph: any; box: any } | null = null;
+
+  /** The notch's shadow-caster distance (frameBudget.ts NotchSettings.shadowCasterM); a change redraws the map. */
+  setShadowCasterM(m: number | null): void {
+    const next = m != null && m > 0 ? m : null;
+    if (next === this.shadowCasterM) return;
+    this.shadowCasterM = next;
+    this.wrapShadowBudget();
+    this.invalidateShadows();
+  }
+
+  /** The eye in the shared frame's world (metres), from the inverse of clipFromWorld (the eye maps to clip (0, 0, z, 0)). */
+  private readEye(): any {
+    const THREE = this.THREE;
+    const e = this.eyeScratch ??= { v4: new THREE.Vector4(), eye: new THREE.Vector3(), sph: new THREE.Sphere(), box: new THREE.Box3() };
+    e.v4.set(0, 0, 1, 0).applyMatrix4(this.camera.projectionMatrixInverse);
+    if (Math.abs(e.v4.w) > 1e-12) e.eye.set(e.v4.x / e.v4.w, e.v4.y / e.v4.w, e.v4.z / e.v4.w);
+    return e.eye;
+  }
+
+  /**
+   * Wrap the shadow map's render once (only when the frame budget asks: notch 0 without a census never wraps): count the
+   * redraw's own triangles and draws, and with a caster distance hide the casters beyond it for that pass only.
+   */
+  private wrapShadowBudget(): void {
+    const renderer = this.renderer, sm = renderer?.shadowMap;
+    if (this.shadowBudgetWrapped || !sm || typeof sm.render !== 'function') return;
+    this.shadowBudgetWrapped = true;
+    const own = sm.render, frame = this;
+    sm.render = function (this: any, ...args: unknown[]) {
+      if (!this.enabled || (!this.autoUpdate && !this.needsUpdate)) return own.apply(this, args);
+      const info = renderer.info.render, t0 = info.triangles, c0 = info.calls;
+      const off: any[] = [];
+      const limit = frame.shadowCasterM;
+      if (limit != null) {
+        const eye = frame.readEye(), sph = frame.eyeScratch!.sph;
+        frame.scene.traverseVisible((o: any) => {
+          if (!o.isMesh || !o.castShadow || o.isInstancedMesh || !o.geometry) return;
+          let s = frame.casterSpheres.get(o.geometry);
+          if (!s) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); s = o.geometry.boundingSphere; if (!s) return; frame.casterSpheres.set(o.geometry, s); }
+          sph.copy(s).applyMatrix4(o.matrixWorld);
+          if (sph.center.distanceTo(eye) - sph.radius > limit) { o.visible = false; off.push(o); }
+        });
+      }
+      try { return own.apply(this, args); }
+      finally {
+        for (const o of off) o.visible = true;
+        frame.lastShadow = { triangles: info.triangles - t0, calls: info.calls - c0, frame: frame.stats.main.frames, hidden: off.length };
+      }
+    };
+  }
+
+  /**
+   * The frame's counts for the frame budget (frameBudget.ts FrameCensus): every triangle and draw of the last main and
+   * overlay passes with the last shadow redraw in place of whatever redraw that frame did, and of those the far layers'
+   * main-pass triangles (frustum-culled as drawStats). Walks the far participants' trees: call it a few times a second.
+   */
+  frameCensus(): (FrameCensus & { shadowTriangles: number; shadowDraws: number; shadowHidden: number }) | null {
+    this.wrapShadowBudget();
+    const main = this.stats.main, overlay = this.stats.overlay;
+    if (!main.frames) return null;
+    const shadowInMain = this.lastShadow.frame === main.frames - 1;
+    const mainTris = main.triangles - (shadowInMain ? this.lastShadow.triangles : 0);
+    const mainCalls = main.calls - (shadowInMain ? this.lastShadow.calls : 0);
+    const THREE = this.THREE;
+    const frustum = new THREE.Frustum().setFromProjectionMatrix(this.camera.projectionMatrix);
+    const eye = this.readEye(), sph = this.eyeScratch!.sph, box = this.eyeScratch!.box;
+    const drawn = new Set(this.lastDrawn.main ?? []);
+    let far = 0;
+    const count = (object: any): number => {
+      if (!object.isMesh || !object.geometry || !object.layers.test(this.camera.layers)) return 0;
+      const g = object.geometry;
+      if (object.frustumCulled && !object.isInstancedMesh) {
+        if (!g.boundingSphere) g.computeBoundingSphere();
+        if (!frustum.intersectsSphere(sph.copy(g.boundingSphere).applyMatrix4(object.matrixWorld))) return 0;
+      }
+      const vertices = Math.min(g.index ? g.index.count : g.attributes.position?.count ?? 0, g.drawRange.count);
+      return Math.floor(vertices / 3) * (object.isInstancedMesh ? object.count : 1);
+    };
+    for (const entry of this.registry.all()) {
+      const id = entry.id;
+      if (!drawn.has(id) || (id !== 'engine-overview' && id !== 'facades' && id !== 'landmarks')) continue;
+      const root = entry.participant.participant.root;
+      if (id === 'engine-overview') { root.traverseVisible((o: any) => { far += count(o); }); continue; }
+      if (id === 'facades') { root.traverseVisible((o: any) => { if (o.isMesh && isFarLayer(id, o.name || '', null)) far += count(o); }); continue; }
+      for (const child of root.children) {
+        if (!child.visible) continue;
+        box.setFromObject(child);
+        if (box.isEmpty()) continue;
+        box.getBoundingSphere(sph);
+        const nearest = Math.max(0, sph.center.distanceTo(eye) - sph.radius);
+        if (!isFarLayer(id, child.name || child.type, nearest) || nearest <= FAR_LANDMARK_M) continue;
+        child.traverseVisible((o: any) => { far += count(o); });
+      }
+    }
+    return {
+      triangles: mainTris + this.lastShadow.triangles + overlay.triangles,
+      farTriangles: Math.min(far, mainTris),
+      draws: mainCalls + this.lastShadow.calls + overlay.calls,
+      shadowTriangles: this.lastShadow.triangles, shadowDraws: this.lastShadow.calls, shadowHidden: this.lastShadow.hidden,
+    };
+  }
 
   /** The sun's shadow-map size, or null for the tier's own. */
   setShadowMapSize(size: number | null): void {

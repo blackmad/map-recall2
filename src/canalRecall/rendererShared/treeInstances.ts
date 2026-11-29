@@ -170,7 +170,7 @@ export class TreeInstanceCache<T extends TreeRecord> {
    * the legacy test), the ground lift `z0(lng, lat)` read at most once per tree per `groundRev`. `extra` groups (the
    * rose bushes, bounds-dependent) follow, as the legacy loop appended them after the trees.
    */
-  assemble(sources: readonly (readonly T[])[], variant: string, emit: TreeEmit<T>, b: Bounds, z0: ((lng: number, lat: number) => number) | null, groundRev: number, extra: readonly AssembledGroup[] = []): Assembled {
+  assemble(sources: readonly (readonly T[])[], variant: string, emit: TreeEmit<T>, b: Bounds, z0: ((lng: number, lat: number) => number) | null, groundRev: number, extra: readonly AssembledGroup[] = [], /** Frame budget notch 3 (engine/frameBudget.ts treeKept): trees it rejects are left out; null keeps every tree. */ keep: ((lng: number, lat: number) => boolean) | null = null): Assembled {
     const stats = { sources: sources.length, compiled: 0, whole: 0, z0Reads: 0 };
     const picked: { src: TreeInstanceSource; inB: Uint8Array | null }[] = [];
     let trees = 0, authoredTrees = 0;
@@ -181,11 +181,11 @@ export class TreeInstanceCache<T extends TreeRecord> {
     for (const list of sources) {
       const { source: src, fresh } = this.source(list, variant, emit);
       if (fresh) stats.compiled++;
-      const bb = src.bbox, whole = bb.west >= b.west && bb.east <= b.east && bb.south >= b.south && bb.north <= b.north;
+      const bb = src.bbox, whole = !keep && bb.west >= b.west && bb.east <= b.east && bb.south >= b.south && bb.north <= b.north;
       let inB: Uint8Array | null = null;
       if (!whole) {
         inB = new Uint8Array(src.trees);
-        for (let i = 0; i < src.trees; i++) { const x = src.lng[i], y = src.lat[i]; inB[i] = x < b.west || x > b.east || y < b.south || y > b.north ? 0 : 1; }
+        for (let i = 0; i < src.trees; i++) { const x = src.lng[i], y = src.lat[i]; inB[i] = x < b.west || x > b.east || y < b.south || y > b.north || (keep && !keep(x, y)) ? 0 : 1; }
       } else stats.whole++;
       let any = false;
       for (let i = 0; i < src.trees; i++) {

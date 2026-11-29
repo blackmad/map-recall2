@@ -46,6 +46,10 @@ import type { JumpOptions, ScreenPoint, WorldCamera, WorldViewOracles } from './
 import { FlatLines, type LngLatLine } from './overlays/flatLines';
 import { FarShells, farCellOrigin, farShellsEnabled } from './farShells';
 import { BakedCoarse, bakedCoarseEnabled, bakedBytesEnabled, bakedReleaseM } from './bakedCoarse';
+import { FAR_LEVEL_PRISM_RADIUS_M, NOTCH_NAMES, TIER_BUDGETS, farLevelsAlwaysFlag, frameBudgetFlag, notchSettings, pinnedNotch, predictedMs, weightedTriangles, type NotchSettings } from './frameBudget';
+import { DetailGovernor, governDetail } from './detailGovernor';
+import { GpuBurn, gpuBurnFromQuery } from './gpuBurn';
+import { RenderGovernor, applyGovernorStep } from '../renderGovernor';
 import { PacedDelivery, arrivalPaceOption } from './arrivalPace';
 import { AERIAL_EYE_MIN_M, eyeHeightM, isAerialView } from '../rendererShared/aerialView';
 import { AerialPower, aerialLeversFromQuery } from './aerialPower';
@@ -498,8 +502,11 @@ export class OwnWorldView implements WorldViewOracles {
     this._sharedFrame.shadowStandIns = settings.standIns;
     (this.cameraMap as any)._canalSharedFrame = this._sharedFrame;
     this._sharedFrame.attach();
+    // Frame budget (engine/frameBudget.ts, perf end-game lane 2): the detail governor (engine/detailGovernor.ts) replaces
+    // the render governor's trigger and steps detail notches before pixels. `?frameBudget=0`: today's governor exactly.
+    const budgetOn = frameBudgetFlag(), governorOn = flag('governor', '__canalRecallGovernor', true);
     const guards = guardFrameHost(this.host, {
-      governor: flag('governor', '__canalRecallGovernor', true),
+      governor: governorOn && !budgetOn,
       fixedPixelRatio: new URLSearchParams(W().location?.search ?? '').has('dpr'),
       // A paced aerial flight (aerialPower.ts) is not a slow machine: its frames are not judged.
       active: () => !!W().canalRecallGame && W().canalRecallGame.state === 4 && !this.aerialFlying(),
@@ -509,6 +516,13 @@ export class OwnWorldView implements WorldViewOracles {
       maxPixelRatio: explicitDpr ? undefined : Math.min(dpr, cap, settings.dprCap),
     });
     this._renderGovernor = guards.governor;
+    if (budgetOn) {
+      const maxPixelRatio = explicitDpr ? undefined : Math.min(dpr, cap, settings.dprCap);
+      this.installFrameBudget(governorOn, {
+        fixedPixelRatio: new URLSearchParams(W().location?.search ?? '').has('dpr'), maxPixelRatio,
+        setShadows: shadows ? (on: boolean) => this._sharedFrame.setShadows(on) : undefined,
+      });
+    }
     // One tier re-probe after the start settle (renderGovernor.ts retier, lane LS 2026-11-13): a boot probe that read
     // slow on a busy machine no longer holds the session at a lower tier. Only a tier the probe lowered is looked at
     // again, and only upwards. `?tierRecheck=0` keeps the boot choice.
@@ -568,6 +582,70 @@ export class OwnWorldView implements WorldViewOracles {
     });
     this.host.start();
     void this.boot();
+  }
+
+  // ---- frame budget (engine/frameBudget.ts, engine/detailGovernor.ts; perf end-game lane 2) ----
+  /** The applied detail notch (0 = today's frame); null with `?frameBudget=0`. */
+  detailNotch: number | null = null;
+  _detailGovernor: DetailGovernor | null = null;
+  private notchTarget: NotchSettings | null = null;
+  private notchAlwaysFar = false;
+
+  private installFrameBudget(governorOn: boolean, ladderOptions: { fixedPixelRatio: boolean; maxPixelRatio?: number; setShadows?: (on: boolean) => void }): void {
+    const pinned = pinnedNotch();
+    this.notchAlwaysFar = farLevelsAlwaysFlag();
+    this.setDetailNotch(pinned ?? 0, 'boot');
+    const perf = () => (W().__canalPerf ??= {});
+    perf().detail = { notch: () => this.detailNotch, set: (n: number, alwaysFar?: boolean) => { if (alwaysFar !== undefined) this.notchAlwaysFar = !!alwaysFar; this.setDetailNotch(n, 'manual'); }, alwaysFar: () => this.notchAlwaysFar, census: () => this.frameCensus(), governor: () => this._detailGovernor, names: NOTCH_NAMES };
+    // `?governor=0` (specs) or a pinned notch: the notch stays where it was put.
+    if (!governorOn || pinned != null) return;
+    const ladder = new RenderGovernor({ initialPixelRatio: this.host.getPixelRatio(), fixedPixelRatio: ladderOptions.fixedPixelRatio, shadows: !!ladderOptions.setShadows, maxPixelRatio: ladderOptions.maxPixelRatio });
+    this._renderGovernor = ladder;
+    const governor = new DetailGovernor({
+      ladder,
+      capFps: () => this.host.maxFps ?? null,
+      budget: () => TIER_BUDGETS[this.qualityTier?.tier ?? 'high'],
+    });
+    this._detailGovernor = governor;
+    governDetail(this.host, governor, {
+      // As the render governor: riding, not a paced aerial flight.
+      active: () => !!W().canalRecallGame && W().canalRecallGame.state === 4 && !this.aerialFlying() && W().document?.visibilityState !== 'hidden',
+      applyNotch: n => this.setDetailNotch(n, 'governor'),
+      applyLadder: step => applyGovernorStep(this.host, step, { setShadows: ladderOptions.setShadows }),
+      census: () => this.frameCensus(),
+      onStep: step => console.info('[canal-recall] detail budget step', step),
+    });
+  }
+
+  /** The frame's census and its weighted count (frameBudget.ts), or null before a frame. */
+  frameCensus(): (ReturnType<SharedFrame['frameCensus']> & { weighted: number; predictedMs: number; notch: number | null }) | null {
+    const c = this._sharedFrame?.frameCensus?.();
+    return c ? { ...c, weighted: weightedTriangles(c), predictedMs: predictedMs(c), notch: this.detailNotch } : null;
+  }
+
+  /** Put the frame at notch `n` (frameBudget.ts notchSettings): the levers follow at once, and again as layers arrive. */
+  setDetailNotch(n: number, why: string): void {
+    const settings = notchSettings(n, this.notchAlwaysFar);
+    const was = this.detailNotch;
+    this.detailNotch = Math.max(0, Math.min(NOTCH_NAMES.length - 1, Math.floor(n) || 0));
+    this.notchTarget = settings;
+    this.applyNotchLevers();
+    if (was !== this.detailNotch && why !== 'boot') {
+      const perf = W().__canalPerf ?? {};
+      W().__canalPerf = { ...perf, notchHistory: [...(perf.notchHistory ?? []).slice(-49), { at: Math.round(performance.now()), from: was, to: this.detailNotch, why }] };
+    }
+    this.host?.triggerRepaint();
+  }
+
+  /** Each lever's setter returns at once when it already holds the value: cheap enough for every frame. */
+  private applyNotchLevers(): void {
+    const t = this.notchTarget;
+    if (!t) return;
+    this._sharedFrame?.setShadowCasterM?.(t.shadowCasterM);
+    this._threeBuildings?.setDetailRing?.(t.detailRingM);
+    this.extras?.trees?.setThin?.(t.treeThin);
+    this.extras?.signature?.setFarLodM?.(t.farLandmarkM);
+    this._bakedCoarse?.setStreetRelease?.(t.farCellM);
   }
 
   /**
@@ -830,7 +908,10 @@ export class OwnWorldView implements WorldViewOracles {
     }
     this._farShells.setEnabled(this._threeBuildings?.visible !== false);
     this.updateBakedCoarse(subject);
-    this._farShells.update(subject[0], subject[1], radiusM);
+    // Frame budget notch 4 (frameBudget.ts farCellM): at street level the far ring is 0, so the far prisms the baked cells
+    // past 600 m hand over to are fetched out to the street draw limit while the notch holds.
+    const streetFar = this.notchTarget?.farCellM != null ? FAR_LEVEL_PRISM_RADIUS_M : 0;
+    this._farShells.update(subject[0], subject[1], Math.max(radiusM, streetFar));
     this._farShells.frame();
   }
 
@@ -997,8 +1078,11 @@ export class OwnWorldView implements WorldViewOracles {
     const t1 = phases ? performance.now() : 0;
     this.drawLabels();
     if (phases) phases.add('labels', performance.now() - t1);
+    // `?gpuBurn=<n>` (engine/gpuBurn.ts): a forced slow GPU for the detail governor's spec; off draws nothing.
+    this._gpuBurn?.draw(this.host.renderer);
     this._glCounters?.endFrame();
   }
+  private readonly _gpuBurn: GpuBurn | null = (o => (o ? new GpuBurn(o) : null))(gpuBurnFromQuery(W().location?.search ?? ''));
 
   /**
    * The spoiler index of `names`, rebuilt only when the names change. The policy key also turns over when a street is
@@ -1407,6 +1491,7 @@ export class OwnWorldView implements WorldViewOracles {
   sync(camera: GameCamera & { projector?: unknown }, loader: LoaderFrame, canvas: HTMLCanvasElement): void {
     if (!this.ready || !camera || !loader || !canvas || loader._lastCenterLat == null) return;
     this.loader = loader;
+    if (this.notchTarget) this.applyNotchLevers();
     const phases = framePhases();
     let pt = phases ? performance.now() : 0;
     const lap = (name: string) => { if (!phases) return; const t = performance.now(); phases.add(`sync: ${name}`, t - pt); pt = t; };

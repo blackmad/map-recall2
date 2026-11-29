@@ -1551,7 +1551,20 @@ export class SignatureLandmarks {
   /** `?landmarkFarLod=<m>`, read once (null: off, the default). */
   _farLodM() {
     if (this._farLodValue === undefined) this._farLodValue = this.sharedFrame ? landmarkFarLodM(window.location?.search ?? '') : null;
-    return this._farLodValue;
+    return this._farLodNotch ?? this._farLodValue;
+  }
+
+  /**
+   * Frame budget notch 4 (src/canalRecall/engine/frameBudget.ts NotchSettings.farLandmarkM): street-level models beyond
+   * `m` metres on their lod1 (the far-lod rule above; lane 3's mid level replaces lod1 here). Null gives the URL's
+   * `?landmarkFarLod=` (off by default) back. The swaps dissolve (levelDissolve.ts).
+   */
+  setFarLodM(m) {
+    const next = this.sharedFrame && m > 0 ? Math.max(50, m) : null;
+    if ((this._farLodNotch ?? null) === next) return;
+    this._farLodNotch = next;
+    this._updateLevels();
+    this.map?.triggerRepaint?.();
   }
 
   /** Metres from the eye to a model's mid-height (the shared frame's world has the eye at its origin); the view centre before a frame. */
