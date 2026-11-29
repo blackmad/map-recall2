@@ -16,7 +16,8 @@
 import type { GoodsKind } from './retailGoods.js';
 import type { TypeFace } from './retailTypeFaces.js';
 import { retailRealOn } from './retailPages.js';
-import { INDIE_LOOKS, INDIE_R2_LOOKS, INDIE_R3_LOOKS, INDIE_TEMPLATES, indieDrawn, indieTemplateForTags } from './retailIndependents.js';
+import { INDIE_LOOKS, INDIE_R2_LOOKS, INDIE_R3_LOOKS, INDIE_R4_LOOKS, INDIE_TEMPLATES, SALON4_ACCEPTED, indieDrawn, indieTemplateForTags } from './retailIndependents.js';
+import { retailIndie3On } from './retailIndie3.js';
 import { retailIndie2On } from './retailIndie2.js';
 import { SALON3 } from './retailR3.js';
 
@@ -358,10 +359,13 @@ const r2 = (looks: Record<RetailTemplate, TemplateLook>, real: boolean, over: ty
 const LOOKS_N_R2 = r2(LOOKS_N, false), LOOKS_REAL_R2 = r2(LOOKS_REAL, true);
 // Lane retail-r3-20261129: the dark-glass salon (retailIndependents.ts INDIE_R3_LOOKS) over round 2's, with `salon3` on.
 const LOOKS_N_R3 = r2(LOOKS_N_R2, false, INDIE_R3_LOOKS), LOOKS_REAL_R3 = r2(LOOKS_REAL_R2, true, INDIE_R3_LOOKS);
+// Lane r25-c-shop-looks-20261129: the salon's fourth look (INDIE_R4_LOOKS) over round 2's, with `retailIndie3` on and the
+// look accepted; it replaces round 3's (held) whatever `salon3` says.
+const LOOKS_N_R4 = r2(LOOKS_N_R2, false, INDIE_R4_LOOKS), LOOKS_REAL_R4 = r2(LOOKS_REAL_R2, true, INDIE_R4_LOOKS);
 /** The templates' looks: with retailReal (retailPages.ts) the goods and faces are added; `?retailReal=0` is round n's. */
 export const TEMPLATE_LOOKS: Record<RetailTemplate, TemplateLook> = new Proxy(LOOKS_N, { get: (_, k: string) => {
-  const r3 = retailIndie2On() && SALON3.on();
-  return (retailRealOn() && realAccepted(k) ? (r3 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL) : (r3 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N))[k as RetailTemplate];
+  const r4 = retailIndie2On() && retailIndie3On() && SALON4_ACCEPTED, r3 = !r4 && retailIndie2On() && SALON3.on();
+  return (retailRealOn() && realAccepted(k) ? (r4 ? LOOKS_REAL_R4 : r3 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL) : (r4 ? LOOKS_N_R4 : r3 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N))[k as RetailTemplate];
 } });
 
 // Lane retail-r2-20261129: the trades of its new fronts (Vishandel Molenaar, Juwelier Kenneth, Stomerij Supervorm).

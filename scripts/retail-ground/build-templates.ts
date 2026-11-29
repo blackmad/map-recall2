@@ -65,7 +65,18 @@ const fsqAdds = retailFsqOn() ? sourceHosts.adds.filter(a => a.source === 'fsq' 
 // The node stands on its address's unit (inside the pand), not at FSQ's point, so the front faces that unit.
 const fsqNodes: Node[] = fsqAdds.map((a, i) => ({ id: FSQ_ID0 - i, lat: a.at![1], lon: a.at![0], tags: { ...a.tags, 'source:retail': a.id } }));
 for (const [i, a] of fsqAdds.entries()) addressHostsFsq.set(String(FSQ_ID0 - i), { pand: a.pand!, at: a.at! });
-const allNodes = [...await nodes(), ...sourceAdds, ...fsqNodes];
+const allNodes0 = [...await nodes(), ...sourceAdds, ...fsqNodes];
+// Lane r25-c-shop-looks-20261129: a node only round 4 classifies (`?retailIndie3=0` gives it no template, or another one)
+// is placed after every other node, never displaces a row and stays out of the spill test's `occupied`, so with the flag
+// off every other row is exactly as before (the round-4 rows are then undrawn: the plain pui they had).
+const r4Only = (tags: Record<string, string>): boolean => {
+  const g = globalThis as { __canalRecallRetailIndie3?: boolean }, was = g.__canalRecallRetailIndie3;
+  if (was === false) return false;
+  g.__canalRecallRetailIndie3 = false; const off = templateForTags(tags);
+  if (was === undefined) delete g.__canalRecallRetailIndie3; else g.__canalRecallRetailIndie3 = was;
+  return off !== templateForTags(tags);
+};
+const allNodes = [...allNodes0.filter(n => !r4Only(n.tags ?? {})), ...allNodes0.filter(n => r4Only(n.tags ?? {}))];
 let addressed = 0;
 const byAddress = (n: Node) => {
   const a = addressHosts.get(String(n.id)) ?? addressHostsFsq.get(String(n.id)); if (!a) return null;
@@ -96,7 +107,7 @@ const isClosed = (n: Node): boolean => {
 const occupied = new Set<string>();
 for (const n of allNodes) {
   const tags = n.tags ?? {};
-  if (Number(tags.level) > 0 || !templateForTags(tags) || isClosed(n) || isFsq(n)) continue;
+  if (Number(tags.level) > 0 || !templateForTags(tags) || isClosed(n) || isFsq(n) || r4Only(tags)) continue;
   const [x, y] = local(n.lon, n.lat), h = byAddress(n) ?? hostOnFront(near(x, y), x, y, id => bagUses[bagKey(id)], facing, open);
   if (h) occupied.add(h.id);
 }
@@ -129,7 +140,7 @@ for (const n of allNodes) {
   if (!hit) { unhosted[t] = (unhosted[t] ?? 0) + 1; continue; }
   // A chain outranks a type on one pand (an AH with a bar upstairs mapped at street level stays the AH).
   const held = placed.get(hit.id);
-  if (held && (isFsq(n) || RETAIL_TEMPLATES.indexOf(held.t) <= RETAIL_TEMPLATES.indexOf(t))) continue;
+  if (held && (isFsq(n) || r4Only(tags) || RETAIL_TEMPLATES.indexOf(held.t) <= RETAIL_TEMPLATES.indexOf(t))) continue;
   const ring = Math.hypot((n.lon - DAM[0]) * KX, (n.lat - DAM[1]) * KY) / 1000 <= RING_KM;
   // Round 8: on a corner pand, the front goes on the wall facing the node's addr:street (retailAddress.ts atOnStreetWall).
   let at: [number, number] = [n.lon, n.lat];

@@ -14,6 +14,7 @@ const files = fs.readdirSync(dir).filter(f => f.endsWith('.jpg'));
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 for (const [cat, list] of Object.entries(samples)) {
   const cells = list.map(([node, pand, name, street]) => ({ file: files.find(f => f.startsWith(`${node}-`)), label: `${name ?? '?'} · ${street} · ${pand.slice(-6)}` })).filter(c => c.file);
+  if (!cells.length) { console.log(cat, 0); continue; }
   const rows = Math.ceil(cells.length / COLS), comp: sharp.OverlayOptions[] = [];
   for (const [i, c] of cells.entries()) {
     const x = (i % COLS) * W, y = Math.floor(i / COLS) * (H + CAP);

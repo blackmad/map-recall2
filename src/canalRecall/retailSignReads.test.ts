@@ -25,7 +25,11 @@ test('sign reads: another business takes its tag\'s template, else the neutral f
   assert.deepEqual(readTags({ tag: 'amenity=pub', name: 'Café Hoppe' }), { amenity: 'pub', name: 'Café Hoppe' });
   const c = correctionFor(read('other', 0.9, 'amenity=pub', 'Café Hoppe'), templateForTags);
   assert.equal(c.action, 'template'); assert.equal(c.action === 'template' && c.template, 'brownBar');
-  assert.deepEqual(correctionFor(read('other', 0.9, 'shop=art', 'Galerie X'), templateForTags), { action: 'neutral' });
+  // Lane r25-c: round 4 (`?retailIndie3`) gives shop=art the gallery front; off, it is the neutral front as before.
+  const g3 = globalThis as { __canalRecallRetailIndie3?: boolean };
+  g3.__canalRecallRetailIndie3 = false;
+  try { assert.deepEqual(correctionFor(read('other', 0.9, 'shop=art', 'Galerie X'), templateForTags), { action: 'neutral' }); } finally { delete g3.__canalRecallRetailIndie3; }
+  assert.equal((correctionFor(read('other', 0.9, 'shop=art', 'Galerie X'), templateForTags) as { template?: string }).template, 'gallery');
   assert.deepEqual(correctionFor(read('other', 0.9, 'a gallery'), templateForTags), { action: 'neutral' });
 });
 

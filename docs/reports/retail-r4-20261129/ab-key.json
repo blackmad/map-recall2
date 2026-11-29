@@ -1,0 +1,226 @@
+{
+ "front-01": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "JDz",
+  "street": "Haarlemmerdijk"
+ },
+ "front-02": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "&Brows",
+  "street": "Javastraat"
+ },
+ "front-03": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "Change laserclinic",
+  "street": "Kinkerstraat"
+ },
+ "front-04": {
+  "A": "today",
+  "B": "with",
+  "category": "drugstore",
+  "name": "Pink Gellac",
+  "street": "Nieuwendijk"
+ },
+ "front-05": {
+  "A": "with",
+  "B": "today",
+  "category": "drugstore",
+  "name": "Parfumerie Omnia",
+  "street": "Nieuwendijk"
+ },
+ "front-06": {
+  "A": "with",
+  "B": "today",
+  "category": "electronics",
+  "name": null,
+  "street": "Kalverstraat"
+ },
+ "front-07": {
+  "A": "with",
+  "B": "today",
+  "category": "electronics",
+  "name": "PC Professional",
+  "street": "Javastraat"
+ },
+ "front-08": {
+  "A": "today",
+  "B": "with",
+  "category": "famFood",
+  "name": "Bourgondisch Lifestyle",
+  "street": "Haarlemmerstraat"
+ },
+ "front-09": {
+  "A": "today",
+  "B": "with",
+  "category": "famFood",
+  "name": "Scarpetta - Pasta Takeaway & Delivery",
+  "street": "Haarlemmerdijk"
+ },
+ "front-10": {
+  "A": "today",
+  "B": "with",
+  "category": "famGoods",
+  "name": "Evert Bruijnesteijn",
+  "street": "Haarlemmerstraat"
+ },
+ "front-11": {
+  "A": "today",
+  "B": "with",
+  "category": "famGoods",
+  "name": "La Botanica",
+  "street": "Haarlemmerstraat"
+ },
+ "front-12": {
+  "A": "with",
+  "B": "today",
+  "category": "famHoreca",
+  "name": "Barney's Uptown Amsterdam",
+  "street": "Haarlemmerstraat"
+ },
+ "front-13": {
+  "A": "today",
+  "B": "with",
+  "category": "famServices",
+  "name": "Libas Kledingreparatie & Stomerij",
+  "street": "Van Woustraat"
+ },
+ "front-14": {
+  "A": "today",
+  "B": "with",
+  "category": "famServices",
+  "name": "John Kappetijn",
+  "street": "Overtoom"
+ },
+ "front-15": {
+  "A": "with",
+  "B": "today",
+  "category": "gallery",
+  "name": "Jollijst",
+  "street": "Haarlemmerstraat"
+ },
+ "front-16": {
+  "A": "today",
+  "B": "with",
+  "category": "homeShop",
+  "name": "Alkan Floors",
+  "street": "Javastraat"
+ },
+ "front-17": {
+  "A": "with",
+  "B": "today",
+  "category": "homeShop",
+  "name": "Victoria Carpet Center",
+  "street": "Javastraat"
+ },
+ "front-18": {
+  "A": "today",
+  "B": "with",
+  "category": "opticien",
+  "name": "Villa Ruimzicht",
+  "street": "Utrechtsestraat"
+ },
+ "front-19": {
+  "A": "with",
+  "B": "today",
+  "category": "opticien",
+  "name": "Sunglass Hut",
+  "street": "Leidsestraat"
+ },
+ "front-20": {
+  "A": "with",
+  "B": "today",
+  "category": "secondHand",
+  "name": "Hoppa!",
+  "street": "Van Woustraat"
+ },
+ "front-21": {
+  "A": "with",
+  "B": "today",
+  "category": "secondHand",
+  "name": "Hair- Wigs & Cosmetics Centre",
+  "street": "Albert Cuypstraat"
+ },
+ "front-22": {
+  "A": "with",
+  "B": "today",
+  "category": "sportsShop",
+  "name": "The Old Man",
+  "street": "Damstraat"
+ },
+ "front-23": {
+  "A": "with",
+  "B": "today",
+  "category": "sportsShop",
+  "name": "Run2Day",
+  "street": "Overtoom"
+ },
+ "front-24": {
+  "A": "today",
+  "B": "with",
+  "category": "wineShop",
+  "name": "Under the Grapevine",
+  "street": "Overtoom"
+ },
+ "front-25": {
+  "A": "today",
+  "B": "with",
+  "category": "wineShop",
+  "name": "Design & Wijn",
+  "street": "Haarlemmerdijk"
+ },
+ "front-26": {
+  "A": "with",
+  "B": "today",
+  "category": "beautySalon",
+  "name": "De ijdeltuit",
+  "street": "Jan Pieter Heijestraat"
+ },
+ "front-27": {
+  "A": "with",
+  "B": "today",
+  "category": "drugstore",
+  "name": "Drogisterij Body & Beauty",
+  "street": "Jan Pieter Heijestraat"
+ },
+ "front-28": {
+  "A": "with",
+  "B": "today",
+  "category": "wineShop",
+  "name": "J&B craft drinks",
+  "street": "Jan Pieter Heijestraat"
+ },
+ "front-29": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "Sunny days Chineese massage",
+  "street": "Jan Pieter Heijestraat"
+ },
+ "front-30": {
+  "A": "with",
+  "B": "today",
+  "category": "beautySalon",
+  "name": "Vief",
+  "street": "Jan Pieter Heijestraat"
+ },
+ "front-31": {
+  "A": "with",
+  "B": "today",
+  "category": "beautySalon",
+  "name": "Juni nails",
+  "street": "Jan Pieter Heijestraat"
+ },
+ "front-32": {
+  "A": "today",
+  "B": "with",
+  "category": "famGoods",
+  "name": "Speijers Platen",
+  "street": "Jan Pieter Heijestraat"
+ }
+}

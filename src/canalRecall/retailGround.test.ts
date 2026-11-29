@@ -1,5 +1,8 @@
 // Lane retail-ground (2026-11-14): the template classifier, the front geometry, the measured pui and the flag's
 // byte-identity when off. `node --import tsx --test src/canalRecall/retailGround.test.ts`
+// Lane r25-c-shop-looks-20261129: the classifier pins here are round 3's (a Relay newsagent has no template); round 4's
+// trade families (`?retailIndie3`) are pinned in retailIndie3.test.ts.
+(globalThis as { __canalRecallRetailIndie3?: boolean }).__canalRecallRetailIndie3 = false;
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { isIndieTemplate } from './retailIndependents.js';
