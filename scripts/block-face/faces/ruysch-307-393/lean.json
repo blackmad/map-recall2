@@ -1,0 +1,578 @@
+{
+ "face": "ruysch-307-393",
+ "startedAt": "2026-11-29T19:19:06.320Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-sonnet-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012155605",
+     "address": "Ruyschstraat 307",
+     "year": 1900,
+     "widthM": 5.53,
+     "eaves": {
+      "bagM": 15.72,
+      "skylineM": 14.95,
+      "useM": 14.95,
+      "why": "strip skyline 14.95 m (3DBAG 15.72)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#604d57",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012162696",
+     "address": "Ruyschstraat 315",
+     "year": 1900,
+     "widthM": 5.53,
+     "eaves": {
+      "bagM": 15.59,
+      "skylineM": 15.22,
+      "useM": 15.22,
+      "why": "strip skyline 15.22 m (3DBAG 15.59)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#544646",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159606",
+     "address": "Ruyschstraat 323",
+     "year": 1900,
+     "widthM": 5.47,
+     "eaves": {
+      "bagM": 15.54,
+      "skylineM": 15.07,
+      "useM": 15.07,
+      "why": "strip skyline 15.07 m (3DBAG 15.54)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#574747",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161684",
+     "address": "Ruyschstraat 331",
+     "year": 1900,
+     "widthM": 5.47,
+     "eaves": {
+      "bagM": 15.5,
+      "skylineM": 15.15,
+      "useM": 15.15,
+      "why": "strip skyline 15.15 m (3DBAG 15.50)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#574948",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012155674",
+     "address": "Ruyschstraat 339",
+     "year": 1900,
+     "widthM": 5.47,
+     "eaves": {
+      "bagM": 15.62,
+      "skylineM": 15.13,
+      "useM": 15.13,
+      "why": "strip skyline 15.13 m (3DBAG 15.62)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#554a48",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012156748",
+     "address": "Ruyschstraat 347",
+     "year": 1900,
+     "widthM": 5.5,
+     "eaves": {
+      "bagM": 15.94,
+      "skylineM": 15.65,
+      "useM": 15.65,
+      "why": "strip skyline 15.65 m (3DBAG 15.94)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#564b4a",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012162898",
+     "address": "Ruyschstraat 355",
+     "year": 1900,
+     "widthM": 5.45,
+     "eaves": {
+      "bagM": 15.98,
+      "skylineM": 14.97,
+      "useM": 14.97,
+      "why": "strip skyline 14.97 m (3DBAG 15.98)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": 3,
+     "wall": "#514543",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157939",
+     "address": "Ruyschstraat 363G",
+     "year": 1900,
+     "widthM": 5.49,
+     "eaves": {
+      "bagM": 15.94,
+      "skylineM": 14.93,
+      "useM": 14.93,
+      "why": "strip skyline 14.93 m (3DBAG 15.94)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#493f3f",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163888",
+     "address": "Ruyschstraat 371",
+     "year": 1905,
+     "widthM": 5.47,
+     "eaves": {
+      "bagM": 15.94,
+      "skylineM": 14.68,
+      "useM": 14.68,
+      "why": "strip skyline 14.68 m (3DBAG 15.94)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#574b4b",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159831",
+     "address": "Ruyschstraat 379",
+     "year": 1900,
+     "widthM": 5.51,
+     "eaves": {
+      "bagM": 16,
+      "skylineM": 14.88,
+      "useM": 14.88,
+      "why": "strip skyline 14.88 m (3DBAG 16.00)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#5b4b47",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012236020",
+     "address": "Ruyschstraat 389",
+     "year": 1900,
+     "widthM": 5.89,
+     "eaves": {
+      "bagM": 15.71,
+      "skylineM": 14.88,
+      "useM": 14.88,
+      "why": "strip skyline 14.88 m (3DBAG 15.71)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#574843",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "partition": {
+   "method": "code",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012155605",
+      "0363100012162696",
+      "0363100012159606",
+      "0363100012161684",
+      "0363100012155674",
+      "0363100012156748",
+      "0363100012162898",
+      "0363100012157939",
+      "0363100012163888",
+      "0363100012159831",
+      "0363100012236020"
+     ],
+     "crowns": [
+      [
+       "0363100012155605",
+       "0363100012162696",
+       "0363100012159606",
+       "0363100012161684",
+       "0363100012155674",
+       "0363100012156748",
+       "0363100012162898",
+       "0363100012157939",
+       "0363100012163888",
+       "0363100012159831",
+       "0363100012236020"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "calls": [
+     {
+      "ok": true,
+      "cached": true,
+      "usage": {
+       "input": 4,
+       "cacheCreation": 20971,
+       "cacheRead": 17818,
+       "output": 3325,
+       "total": 42118
+      },
+      "ms": 1,
+      "repair": false
+     },
+     {
+      "ok": true,
+      "cached": true,
+      "usage": {
+       "input": 2,
+       "cacheCreation": 10770,
+       "cacheRead": 1438,
+       "output": 2190,
+       "total": 14400
+      },
+      "ms": 0,
+      "repair": true
+     }
+    ],
+    "firstErrors": [
+     "Invalid block face ruysch-307-393-d1:",
+     "Invalid intent ruysch-155605:",
+     "front front0.balconies.rail: only a timber-bracketed balcony has a rail choice",
+     "front front0.bandHeights: only with bands \"painted\"",
+     "front front0.bandLines: only with bands \"painted\"",
+     "front front0.bandTransomAt: only with bands \"painted\""
+    ],
+    "errors": []
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/ruysch-307-393/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "156748/roof-behind-crown, 157939/footprint-vs-bag"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (80 % of 11 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 3 (82 %) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.135 (11 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "156748 model 14.97 vs strip 15.65"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "155605 ok; 162696 ok; 159606 ok; 161684 ok; 155674 ok; 156748 ok; 162898 ok; 157939 too light (+0.11); 163888 ok; 159831 ok; 236020 hue -18 deg"
+     }
+    ],
+    "triangles": 24955,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       9
+      ],
+      [
+       8,
+       10
+      ]
+     ],
+     "savedPercent": 36.4
+    }
+   }
+  ],
+  "judge": {
+   "verdict": "hold",
+   "tags": [
+    "balconies",
+    "white-detail",
+    "gable",
+    "roofline",
+    "identical-plots-differ",
+    "ground-floor"
+   ],
+   "holds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "note": "Every plot in the photo has projecting balconies stacked over three storeys, but the model draws them all as flush railings on the wall; the gables on plots 3, 6 and 9 are also wrong, with tall neck and bell gables where the photo has a small dormer gable (3, 9) and a stepped, pointed gable (6); the cornice houses get a cream band the photo doesn't have; plots 4 and 7 get brick blocks on the roof that the matching plots don't have; and plots 6 and 9 are missing their shop fronts.",
+   "identicalPlots": "drawn-different",
+   "plots": [
+    {
+     "n": 1,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "white-detail"
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "white-detail"
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "gable",
+      "roofline"
+     ]
+    },
+    {
+     "n": 4,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "white-detail",
+      "roofline",
+      "identical-plots-differ"
+     ]
+    },
+    {
+     "n": 5,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "white-detail"
+     ]
+    },
+    {
+     "n": 6,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "gable",
+      "ground-floor"
+     ]
+    },
+    {
+     "n": 7,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "white-detail",
+      "roofline",
+      "identical-plots-differ"
+     ]
+    },
+    {
+     "n": 8,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "white-detail"
+     ]
+    },
+    {
+     "n": 9,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "gable",
+      "roofline",
+      "ground-floor"
+     ]
+    },
+    {
+     "n": 10,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "white-detail"
+     ]
+    },
+    {
+     "n": 11,
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "white-detail"
+     ]
+    }
+   ]
+  }
+ },
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "shared",
+   "plots": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "balcony rail",
+   "what": "iron railings on the projecting guard balconies of the centre axis, on all plots (rail choice exists only for timber-bracketed balconies) (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  },
+  {
+   "component": "stone band lines",
+   "what": "light stone bands at sill and transom level with set heights, on all plots (bandLines/bandHeights/bandTransomAt only work with painted bands) (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  },
+  {
+   "component": "dormer ornament",
+   "what": "pointed ornament / finial on top of the flat-roofed white dormers on plots 7, 8, 10 and 11 (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  },
+  {
+   "component": "ground rustication",
+   "what": "white banded-stone ground storey with arched heads on plot 1 (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  },
+  {
+   "component": "ground wide window",
+   "what": "one wide ground-floor window across two axes on plot 6, and a wide glazed pui on plot 9 (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  },
+  {
+   "component": "balcony consoles",
+   "what": "each centre balcony slab sits on carved stone brackets, on all plots (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/ruysch-307-393/intent.json",
+  "manifestEntry": "artifacts/lean-faces/ruysch-307-393/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/ruysch-307-393/review/strip-sheet.png"
+ },
+ "status": "held:judge",
+ "why": "judge holds plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11: balconies, white-detail, gable, roofline, identical-plots-differ, ground-floor; self-check fails too",
+ "tokens": 77376,
+ "seconds": 24
+}

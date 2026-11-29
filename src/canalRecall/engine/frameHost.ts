@@ -22,6 +22,7 @@
 
 import { FrameCap } from './frameCap';
 import { framePhases } from './framePhases';
+import { hitchRecorder, HR_FLAG, PH } from './hitchRecorder';
 
 export type FrameListener = (event?: unknown) => void;
 
@@ -161,6 +162,7 @@ export class FrameHost {
     this.hooks = hooks;
     this.options = options;
     this.pixelRatio = options.pixelRatio ?? 1;
+    hitchRecorder()?.setPixelRatio(this.pixelRatio);
     this.renderOnChange = options.renderOnChange ?? true;
     this.maxFps = options.maxFps ?? null;
     this.clock = new StepClock(options.fixedDt ?? 1 / 120, options.maxSubsteps ?? 8);
@@ -234,8 +236,12 @@ export class FrameHost {
   getPixelRatio(): number { return this.pixelRatio; }
   setPixelRatio(ratio: number): void {
     if (!(ratio > 0) || ratio === this.pixelRatio) return;
+    const rec = hitchRecorder();
+    rec?.begin();
+    const from = this.pixelRatio;
     this.pixelRatio = ratio;
     this.resize(true);
+    if (rec) { rec.end('pixel-ratio-step', 0, `${from}->${ratio}`); rec.setPixelRatio(ratio); }
   }
   /** Draw a frame now (a resized canvas must not reach the screen empty). */
   redraw(): void { this.dirty = true; this._render(); }
@@ -286,8 +292,12 @@ export class FrameHost {
   frame(t: number): void {
     this.handle = null;
     if (!this.running) return;
+    // The flight recorder (hitchRecorder.ts): entry lag, callback ms, flags and phase slots of every callback.
+    const rec = hitchRecorder();
+    if (rec) rec.frameBegin(t);
     if (!this.cap.admit(t, this.maxFps)) {
       this.stats.capSkips++;
+      if (rec) rec.frameEnd(HR_FLAG.capSkip, null);
       this.schedule();
       return;
     }
@@ -296,6 +306,7 @@ export class FrameHost {
     const { steps, alpha } = this.clock.advance(dt);
     const sim = this.sim;
     const phases = framePhases(), f0 = phases ? performance.now() : 0;
+    if (rec) rec.open(PH.sim);
     if (this.hooks.tick || sim?.tick) {
       for (let i = 0; i < steps; i++) {
         try { this.hooks.tick?.(this.clock.dt); sim?.tick?.(this.clock.dt); } catch (error) { console.warn('frame host: tick failed', error); }
@@ -305,6 +316,7 @@ export class FrameHost {
     }
     const f1 = phases ? performance.now() : 0;
     if (phases) phases.add('simulation steps', f1 - f0);
+    if (rec) { rec.close(PH.sim); rec.open(PH.game); }
     this.alpha = alpha;
     if (sim?.frame) {
       try { sim.frame(Math.max(0, Math.min(dt, 0.25)), alpha); } catch (error) { console.warn('frame host: frame failed', error); }
@@ -312,15 +324,17 @@ export class FrameHost {
       if (this.renderOnChange === false) this.dirty = true;
     }
     if (phases) phases.add('game frame', performance.now() - f1);
+    if (rec) rec.close(PH.game);
     // Measured from the end of the last render, so a frame slower than the interval still leaves the interval free.
     const covered = this.hooks.coveredFrameMs?.() ?? null, clock = this.options.now ?? (() => performance.now());
-    let rendered = false;
+    let rendered = false, flags = covered != null ? HR_FLAG.covered : 0;
     const paced = covered == null ? this.minFrameMs : null;
-    if (covered != null && clock() - this.lastRenderAt < covered) { if (this.dirty) this.stats.coveredSkips++; else this.stats.idleFrames++; }
-    else if (paced != null && t - this.lastPacedAt < paced - PACE_SLACK_MS && (this.dirty || this.hooks.wantsFrame?.())) this.stats.pacedSkips++;
-    else if (this.dirty || this.hooks.wantsFrame?.()) { this._render(); this.lastRenderAt = clock(); this.lastPacedAt = t; rendered = true; }
-    else this.stats.idleFrames++;
+    if (covered != null && clock() - this.lastRenderAt < covered) { if (this.dirty) this.stats.coveredSkips++; else { this.stats.idleFrames++; flags |= HR_FLAG.idle; } }
+    else if (paced != null && t - this.lastPacedAt < paced - PACE_SLACK_MS && (this.dirty || this.hooks.wantsFrame?.())) { this.stats.pacedSkips++; flags |= HR_FLAG.pacedSkip; }
+    else if (this.dirty || this.hooks.wantsFrame?.()) { this._render(); this.lastRenderAt = clock(); this.lastPacedAt = t; rendered = true; flags |= HR_FLAG.drawn; }
+    else { this.stats.idleFrames++; flags |= HR_FLAG.idle; }
     if (phases && rendered) phases.end(performance.now() - f0);
+    if (rec) rec.frameEnd(flags, rendered ? this.renderer?.info : null);
     this.schedule();
   }
   private alpha = 0;
@@ -352,10 +366,13 @@ export class FrameHost {
     const phases = framePhases();
     if (phases) phases.add('clear', (this.options.now ?? (() => performance.now()))() - now);
     this.hooks.render(this.alpha, now);
+    const rec = hitchRecorder();
+    if (rec) rec.open(PH.post);
     if (this.hooks.post) this.hooks.post(renderer, this.canvas.width, this.canvas.height);
     this.stats.renderMs = (this.options.now ?? (() => performance.now()))() - now;
     this.stats.frames++;
     this.fire('render');
+    if (rec) rec.close(PH.post);
   }
 
   private onContextLost(): void {

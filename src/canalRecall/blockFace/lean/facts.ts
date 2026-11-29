@@ -1,0 +1,95 @@
+/**
+ * Lean face pipeline, stage 1 (seed, no model): the numbers a face's strip and its records give before anyone looks.
+ * The I/O (strip, measureFace, wall fit, crops) is scripts/block-face/lean/facts.ts; this module holds the record types
+ * and the pure decisions: which eaves to trust, the ground use from BAG + OSM, and the measured draft of one plot.
+ */
+import type {GroundFloorUse} from '../intent.ts';
+import type {PandMeasure} from '../typeDraft.ts';
+
+export interface PlotFacts {
+  pandId: string;
+  slug: string;
+  address: string;
+  builtYear: number | null;
+  widthM: number;
+  /** Strip pixel columns of the plot. */
+  px: [number, number];
+  eaves: {bagM: number; skylineM: number | null; useM: number; why: string};
+  crown: {widthM: number; riseM: number} | null;
+  storeys: {bag: number | null; strip: number};
+  /** Window columns and storey lines read off the strip (measureFace); null when unread. */
+  windowCols: number | null;
+  pitchColumns: number | null;
+  windowWidthM: number | null;
+  storey: PandMeasure['storey'];
+  /** Upper window storeys read off the strip, counted independently of any author (self-check). */
+  upperWindowRows: number | null;
+  glazing: number | null;
+  /** Measured colours: the wall by wallFit (foliage dropped, dominant cluster), the rest by stripPalette medians. */
+  wall: {hex: string; pick: string; brickSplit: boolean; neutralised: boolean; pixels: number} | null;
+  palette: PandMeasure['palette'];
+  bandRunsM: [number, number][];
+  /** Strip structure (balcony stack, bay, open axes). */
+  structure: {balconies: boolean; bayWidthM: number; openAxes: number; why: string} | null;
+  /** Rijksmonument register: gable kind and named elements, when the pand is a monument. */
+  register: {gable?: string; elements?: string[]} | null;
+  roofType: string | null;
+  ground: GroundFloorUse;
+  /** The pand carries a retail-template shopfront in the game today (shopfronts.json). */
+  retailTemplate: boolean;
+  /** Strip quality of the span (blown / dark shares, usable). */
+  quality: {usable: number; bad: string[]} | null;
+}
+
+export interface FaceFacts {
+  face: string;
+  street: string;
+  stripDate: string;
+  pixelsPerMetre: number;
+  strip: {width: number; height: number; heightM: number; image: string};
+  plots: PlotFacts[];
+}
+
+const BAG_USE: Record<string, GroundFloorUse['use']> = {woonfunctie: 'residential', winkelfunctie: 'shop', kantoorfunctie: 'office', bijeenkomstfunctie: 'other', gezondheidszorgfunctie: 'services', onderwijsfunctie: 'other', logiesfunctie: 'other', industriefunctie: 'other', sportfunctie: 'other', overige: 'other'};
+const OSM_USE = (category: string): GroundFloorUse['use'] => /amenity=restaurant|amenity=fast_food/.test(category) ? 'restaurant' : /amenity=cafe/.test(category) ? 'cafe'
+  : /amenity=(bar|pub)/.test(category) ? 'bar' : /^shop=/.test(category) ? 'shop' : /office=/.test(category) ? 'office' : 'services';
+
+/** Ground use from the intake's uses.json entry: an OSM business wins (photo unconfirmed), else the BAG ground units. */
+export function groundUseOf(u: {groundUnits?: {use: string}[]; osm?: {name?: string; category?: string; type?: string; id?: number}[]} | undefined, photoDate: string): GroundFloorUse {
+  const bag = [...new Set((u?.groundUnits ?? []).map(g => g.use))];
+  const osm = u?.osm?.[0];
+  if (osm?.category) return {use: OSM_USE(osm.category), ...(osm.name ? {name: osm.name} : {}), category: osm.category, ...(bag.length ? {bag} : {}), photoDate, agreement: 'osm-only'};
+  const uses = bag.map(b => BAG_USE[b] ?? 'other'), use = uses.find(x => x !== 'residential') ?? uses[0] ?? 'residential';
+  return {use, bag: bag.length ? bag : ['none'], photoDate, agreement: 'bag-only'};
+}
+
+/** The eaves the pipeline uses: the strip skyline under clean sky when it reads (and is within 2.5 m of 3DBAG), else 3DBAG. */
+export function chooseEaves(bagM: number, skylineM: number | null): {useM: number; why: string} {
+  if (skylineM !== null && skylineM > 6 && Math.abs(skylineM - bagM) <= 2.5) return {useM: skylineM, why: `strip skyline ${skylineM} m (3DBAG ${bagM.toFixed(2)})`};
+  return {useM: +bagM.toFixed(2), why: skylineM === null ? '3DBAG (skyline unread)' : `3DBAG (skyline ${skylineM} m disagrees by more than 2.5 m)`};
+}
+
+/**
+ * The measured draft of one plot: what code can say about its front, for the author call to correct (never to invent
+ * from). Storey heights are split between the ground top and the eaves at the strip's floor lines when they read.
+ */
+export function measuredDraft(p: PlotFacts): Record<string, unknown> {
+  const storeys = p.storeys.strip || p.storeys.bag || Math.max(2, Math.round(p.eaves.useM / 3.1));
+  const prof = p.storey;
+  let storeyHeights: number[] | undefined;
+  if (prof && prof.floorM.length >= 2 && prof.floorM.length === storeys) {
+    const lines = [0, ...prof.floorM];
+    storeyHeights = lines.slice(1).map((v, k) => +(v - lines[k]).toFixed(2));
+  }
+  return {
+    storeys, ...(storeyHeights ? {storeyHeights} : {}),
+    ...(p.windowCols ? {bays: p.windowCols} : p.pitchColumns ? {bays: p.pitchColumns} : {}),
+    eavesM: p.eaves.useM, widthM: p.widthM,
+    ...(p.crown ? {crownOverEaves: p.crown} : {}),
+    ...(prof ? {sillM: prof.sillM, headM: prof.headM} : {}),
+    wallMeasured: p.wall?.hex ?? null, stucco: p.palette.stucco, accentMeasured: p.palette.accent, frameMeasured: p.palette.frame,
+    ...(p.structure ? {balconyStackSeen: p.structure.balconies, baySeenM: p.structure.bayWidthM} : {}),
+    ...(p.register?.gable ? {registerGable: p.register.gable} : {}),
+    roof3dbag: p.roofType, builtYear: p.builtYear,
+  };
+}

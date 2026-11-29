@@ -32,10 +32,10 @@ import type {KitRetailInput} from '../../src/canalRecall/kitRetail/kitRetail.ts'
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const MODELS = 'public/canal-drive/models/ordinary-buildings/chunks';
 
-export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailInput; outDir?: string} = {}) {
+export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailInput; outDir?: string; /** An intent other than faces/<face>/intent.json (the lean pipeline's candidate). */ intent?: unknown} = {}) {
   const t0 = performance.now();
   const dir = path.join(FACES, faceId), discovery = JSON.parse(await fs.readFile(path.join(dir, 'discovery.json'), 'utf8'));
-  const face = validateBlockFace(JSON.parse(await fs.readFile(path.join(dir, 'intent.json'), 'utf8')), discovery.members, fileTypeLoader());
+  const face = validateBlockFace(extra.intent !== undefined ? JSON.parse(JSON.stringify(extra.intent)) : JSON.parse(await fs.readFile(path.join(dir, 'intent.json'), 'utf8')), discovery.members, fileTypeLoader());
   const facts = new Map<string, BuildingFacts>();
   for (const h of face.houses) facts.set(h.pandId, JSON.parse(await fs.readFile(path.join(dir, 'pands', h.pandId, 'facts.json'), 'utf8')));
   const name = `face-${faceId}`;

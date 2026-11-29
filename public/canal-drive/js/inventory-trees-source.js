@@ -12,6 +12,7 @@ import {roseBushInstances,roseBushVertexColours} from '../../../src/canalRecall/
 import roseGardens from './rose-garden-data.js';
 // The view comes from the WorldCamera (engine/worldCameraOf.ts, P5 B6), not the CameraMap shim (#129: ~220 calls/s).
 import {worldCameraOf} from '../../../src/canalRecall/engine/worldCameraOf.ts';
+import {hitchBegin,hitchEnd} from '../../../src/canalRecall/engine/hitchRecorder.ts';
 import {InstanceCull} from '../../../src/canalRecall/rendererShared/instanceCull.ts';
 import {trunkGeometry} from '../../../src/canalRecall/rendererShared/trunkGeometry.ts';
 import {RebuildCoalescer,extrasRebuildSync} from '../../../src/canalRecall/rendererShared/rebuildCoalescer.ts';
@@ -63,7 +64,7 @@ export class InventoryTrees {
     // Tile arrivals, the ground hook and relief re-bases share one rebuild, in its own task after a frame (lane E6
     // #219, rendererShared/rebuildCoalescer.ts; `?extrasRebuild=sync` rebuilds at once). rebuild() itself stays synchronous.
     // `?arrivalPace=trees` (lane R4-E #248): from the air at most one rebuild a second (engine/arrivalPace.ts).
-    this.rebuilds=new RebuildCoalescer(()=>{if(this.enabled&&this.ready)this.rebuild();},undefined,extrasRebuildSync(),treeRebuildGap(this.camera));
+    this.rebuilds=new RebuildCoalescer(()=>{if(this.enabled&&this.ready){hitchBegin();try{this.rebuild();}finally{hitchEnd('tree-rebuild');}}},undefined,extrasRebuildSync(),treeRebuildGap(this.camera));
     // Keep GPU geometry and shaders warm while streamed instance buffers change.
     this.geometries=new Map();this.materials=new Map();
     // `?treesIncremental=1` (lane R4-F #249, rendererShared/treeInstances.ts): from the air a rebuild assembles per-tile

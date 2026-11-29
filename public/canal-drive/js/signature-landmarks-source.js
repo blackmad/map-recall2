@@ -45,6 +45,7 @@ import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRange
 import { isDepthFadeOptOut, optOutFog } from '../../../src/canalRecall/look/depthFade.ts';
 // Lane R4-G (#250): a textured model's images resident at a capped size while they stay finer than the screen.
 import { cappedSize, landmarkTexCapFlag, nearestPixelsPerMetre, texelDensity, wantsCap } from '../../../src/canalRecall/landmarks/landmarkTexCap.ts';
+import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecorder.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
 
@@ -898,7 +899,7 @@ export class SignatureLandmarks {
         // Replaced by a street chunk while it was loading.
         if (!this.models.includes(spec)) { this._disposeModel(gltf.scene, spec, url); finish(); return; }
         const place = () => {
-          try { this._add(spec, gltf.scene, this.map, url, level); }
+          try { hitchBegin(); try { this._add(spec, gltf.scene, this.map, url, level); } finally { hitchEnd('landmark-add', 0, spec.id); } }
           catch (error) {
             this._failed.add(spec.id);
             // Placement or the host callback can fail after insertion. Give the
@@ -923,6 +924,9 @@ export class SignatureLandmarks {
           place();
         });
       };
+      // The flight recorder (hitchRecorder.ts): the main-thread work after the GLB arrives (dress, shade, merge, LOD
+      // prep) as one `landmark-parse` mark. GLTFLoader's own parse runs in its promise chain before this and is not in it.
+      const onLoadedTimed = gltf => { hitchBegin(); try { onLoaded(gltf); } finally { hitchEnd('landmark-parse', 0, spec.id); } };
       const onError = error => {
         if (this._removed || generation !== this._generation) return;
         this._failed.add(spec.id);
@@ -931,12 +935,12 @@ export class SignatureLandmarks {
       };
       if (spec.sceneFactory) {
         // Building types: the spec builds its own instanced scene (see _loadBuildingTypes).
-        spec.sceneFactory().then(scene => onLoaded({ scene }), onError);
+        spec.sceneFactory().then(scene => onLoadedTimed({ scene }), onError);
       } else if (spec.sharedModel) {
         // Shared mesh: decode once, then clone per instance (geometry and materials stay shared).
         this._sharedAssets.acquire(url, () => loader.loadAsync(url).then(gltf => this._dress(gltf, spec) ?? gltf).then(gltf => this._mergeSharedMaster(this._shade(gltf))))
-          .then(gltf => onLoaded({ scene: gltf.scene.clone(true) }), onError);
-      } else loader.load(url, gltf => { const dressing = this._dress(gltf, spec); if (dressing) dressing.then(dressed => onLoaded(this._shade(dressed)), onError); else onLoaded(this._shade(gltf)); }, undefined, onError);
+          .then(gltf => onLoadedTimed({ scene: gltf.scene.clone(true) }), onError);
+      } else loader.load(url, gltf => { hitchBegin(); try { const dressing = this._dress(gltf, spec); if (dressing) dressing.then(dressed => onLoadedTimed(this._shade(dressed)), onError); else onLoaded(this._shade(gltf)); } finally { hitchEnd('landmark-parse', 0, spec.id); } }, undefined, onError);
     }
   }
 
@@ -1801,6 +1805,11 @@ export class SignatureLandmarks {
 
   /** Puts `incoming` (already loaded) in place of the drawn level in one step, aligned with it. */
   _swapLevel(entry, incoming, level) {
+    hitchBegin();
+    try { return this._swapLevelNow(entry, incoming, level); } finally { hitchEnd('landmark-level', 0, entry?.spec?.id); }
+  }
+
+  _swapLevelNow(entry, incoming, level) {
     // A dissolve still running on this model ends first (its outgoing level leaves now).
     this._levelFades?.finish(entry);
     const outgoing = entry.imported;

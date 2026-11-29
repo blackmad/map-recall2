@@ -7,6 +7,18 @@
 - **Even** (`?spanEven=0` turns it off): one ground-storey height per span, measured with the game's own layout (`spanGround`); Wiel tot Wiel 3.57 m, AH 3.4 m. A span shares one board (`spanBoards`); Wiel tot Wiel is white with blue letters, read off the 2025 panorama.
 - Typed rules in `src/canalRecall/spanDoors.ts`; byte-identical with both flags off; tests in `test:shopfront-gate`.
 
+## A flight recorder for hitches, and key H (P-A, 2026-11-29)
+
+- **Why.** Nothing in the shipped game could say which frame was long, how long, or why, on David's Mac. About 11 perf verdicts since October were explained by machine load, another GPU job, the harness or a stale deploy.
+- **Design:** Fable checkpoint 1 (`docs/handoffs/fable-cp1-hitch-recorder-answer-20261129.md`).
+- **Now** (`?hitchRecorder=0` off):
+  - `engine/hitchRecorder.ts` keeps typed-array rings: every rAF for ~68 s, 2,048 events, 64 LoAF entries. It allocates under 0.5 B a frame.
+  - `engine/hitchClassify.ts` gives each long frame a hold snapped to display periods and one of twelve classes, ranked by ms. The r25-f harness uses the same classifier.
+  - Arrival marks (measurement only) at baked, far-shell, chunk, ground, base, feature, tree, ribbon, shadow and landmark sites. Label placement counts as frame work.
+  - **Key H** files the last 10 s through the feedback note; signed out, it waits for ride end. On localhost `POST /api/hitch-dump` adds `/api/machine-load` and writes `artifacts/perf/hitch-dumps/`. `npm run perf:decode-hitch-dump` reads a dump, a note or the queue.
+- **Checked:** key H in a real local ride wrote a dump that decoded with classes and arrival kinds.
+- **Held:** the end-of-ride analytics hitch fields, until the analytics function is redeployed (it rejects unknown fields).
+
 ## Ring ledger and a sharded chunk manifest, Phase 0 (2026-11-29)
 
 - **Why.** Nothing said why a ring house is still generic, and one manifest file written by several scripts lost three chunks to a concurrent write.

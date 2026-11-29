@@ -19,6 +19,11 @@
     },
     {
       "date": "2026-11-29",
+      "title": "Press H when the ride stutters",
+      "text": "The game now keeps a short flight record of every frame it draws. If the ride freezes or stutters, press H: the last ten seconds are saved with your feedback (sign in to feedback to send it), with what the game was doing in each slow frame, such as loading a building, a street's ground or a tree row. Each slow frame then has a named cause, so the fixes go where you felt the hitch instead of where a benchmark guessed it."
+    },
+    {
+      "date": "2026-11-29",
       "title": "One shop, one front, even across several houses",
       "text": "A shop that fills several houses now gets one shopfront across all of them, with its name centred on the whole run, instead of one house dressed and the rest left blank. Shops now sit on the house their street address names, and nearly every remaining blank shopfront on the busiest shopping streets now shows the kind of shop the city's register lists there, or a papered-over window with a 'te huur' board when it stands empty. On Jan Pieter Heijestraat all 50 shopfronts now show something real, and on the 15 busiest shopping streets the blank fronts drop from 238 to 54.",
       "images": [

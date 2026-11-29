@@ -1,0 +1,150 @@
+// The flight recorder (spec §2): zero allocation on the frame path, the dump round trip, and the one classifier reading
+// a decoded dump exactly as it reads the live rings.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { HitchRecorder, HR_FLAG, FRAME_SLOTS, decodeDump, hitchMark, hitchRecorder, resetHitchRecorderForTests, DUMP_MAX_CHARS } from './hitchRecorder';
+import { classifyHitches, evidenceOf } from './hitchClassify';
+
+type Heap = { total_allocated_bytes?: number };
+
+const info = { programs: { length: 40 }, memory: { geometries: 100, textures: 20 } };
+/** The same loop with the recorder calls taken out: what the test's own arithmetic allocates. */
+class NoRecorder { readonly motion = new Float64Array(4); frameBegin(_s: number) {} open(_k: number) {} close(_k: number) {} participantBegin() {} participantEnd(_l: number) {} frameEnd(_f: number, _i: unknown) {} begin() {} end(_k: string, _b?: number, _id?: string) {} commitMotion() {} }
+function drive(rec: HitchRecorder, frames: number, clock: { t: number }, P = 1000 / 120) {
+  for (let i = 0; i < frames; i++) {
+    const stamp = clock.t;
+    clock.t += 0.3;
+    rec.frameBegin(stamp);
+    if (i % 2) { clock.t += 0.05; rec.frameEnd(HR_FLAG.capSkip, info); clock.t = stamp + P; continue; }
+    for (let k = 0; k < 8; k++) { rec.open(k); clock.t += 0.2; rec.close(k); }
+    rec.participantBegin(); clock.t += 0.6; rec.participantEnd(3);
+    rec.begin(); clock.t += 0.7; rec.end('chunk-install', 128 * 1024, 'chunk-a');
+    rec.begin(); clock.t += 0.2; rec.end('label-place');
+    const m = rec.motion; m[0] = 100 + i * 0.05; m[1] = 200; m[2] = 37.5; m[3] = 8.7; rec.commitMotion();
+    clock.t += 5;
+    rec.frameEnd(HR_FLAG.drawn, info);
+    clock.t = stamp + P;
+  }
+}
+/** A literal copy of `drive`, so the two loops keep separate, monomorphic call feedback. */
+function driveNone(rec: NoRecorder, frames: number, clock: { t: number }, P = 1000 / 120) {
+  for (let i = 0; i < frames; i++) {
+    const stamp = clock.t;
+    clock.t += 0.3;
+    rec.frameBegin(stamp);
+    if (i % 2) { clock.t += 0.05; rec.frameEnd(HR_FLAG.capSkip, info); clock.t = stamp + P; continue; }
+    for (let k = 0; k < 8; k++) { rec.open(k); clock.t += 0.2; rec.close(k); }
+    rec.participantBegin(); clock.t += 0.6; rec.participantEnd(3);
+    rec.begin(); clock.t += 0.7; rec.end('chunk-install', 128 * 1024, 'chunk-a');
+    rec.begin(); clock.t += 0.2; rec.end('label-place');
+    const m = rec.motion; m[0] = 100 + i * 0.05; m[1] = 200; m[2] = 37.5; m[3] = 8.7; rec.commitMotion();
+    clock.t += 5;
+    rec.frameEnd(HR_FLAG.drawn, info);
+    clock.t = stamp + P;
+  }
+}
+
+test('the frame path allocates nothing: sampled heap of the loop with the recorder against the loop without it', async () => {
+  // Runs on every Node (CI's 24 too). V8's sampling heap profiler sees every allocation, inlined ones included (it
+  // charges them to the caller, so the whole profile is summed, not the recorder's frames), but not GC bookkeeping,
+  // which makes total_allocated_bytes (below) noisy. An object or boxed number per frame would add 16+ bytes a frame.
+  const { Session } = await import('node:inspector/promises');
+  const clock = { t: 0 };
+  const rec = new HitchRecorder();
+  const none = new NoRecorder();
+  rec.setNotch(3); rec.setPixelRatio(2); rec.setState(true, false, false);
+  drive(rec, 3 * FRAME_SLOTS, clock);
+  driveNone(none, 3 * FRAME_SLOTS, clock);
+  const session = new Session(); session.connect();
+  const n = 25 * FRAME_SLOTS;
+  const sampled = async (run: () => void) => {
+    await session.post('HeapProfiler.startSampling', { samplingInterval: 64, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+    run();
+    const { profile } = await session.post('HeapProfiler.stopSampling') as { profile: { head: SampleNode } };
+    let bytes = 0, own = 0;
+    const walk = (node: SampleNode) => {
+      if (!/^node:/.test(node.callFrame.url) || /now/.test(node.callFrame.functionName)) bytes += node.selfSize;
+      if (/hitchRecorder\.ts/.test(node.callFrame.url) && node.callFrame.functionName !== 'now') own += node.selfSize;
+      node.children.forEach(walk);
+    };
+    walk(profile.head);
+    return { bytes, own };
+  };
+  const base = await sampled(() => driveNone(none, n, clock));
+  const withRec = await sampled(() => drive(rec, n, clock));
+  session.disconnect();
+  const perFrame = (withRec.bytes - base.bytes) / n;
+  // Nothing in the recorder's own functions; the loop as a whole boxes about two clock reads a frame (~35 bytes): Node's
+  // performance.now is a JS function whose double result is boxed (16 bytes) when the 25-call loop runs out of inlining
+  // budget. Each call alone measures ~0.1 bytes a frame. An object or array per frame would be 40+ bytes.
+  assert.ok(withRec.own / n < 0.5, `${(withRec.own / n).toFixed(3)} sampled bytes a frame inside hitchRecorder.ts`);
+  assert.ok(perFrame < 48, `${perFrame.toFixed(3)} sampled bytes a frame over the loop's own ${(base.bytes / n).toFixed(3)}`);
+});
+type SampleNode = { callFrame: { url: string; functionName: string }; selfSize: number; children: SampleNode[] };
+
+test('total_allocated_bytes: the recorder adds no per-frame object to the loop (coarse; skipped on Node 24)', async (t) => {
+  const v8 = await import('node:v8');
+  const heap = () => (v8.getHeapStatistics() as unknown as Heap).total_allocated_bytes;
+  // total_allocated_bytes is newer than CI's Node 24; without it the measurement is NaN, not a failure.
+  if (typeof heap() !== 'number') { t.skip('v8 heap statistics have no total_allocated_bytes on this Node'); return; }
+  const clock = { t: 0 };
+  const rec = new HitchRecorder();
+  const none = new NoRecorder();
+  for (let w = 0; w < 6; w++) { drive(rec, 4 * FRAME_SLOTS, clock); driveNone(none, 4 * FRAME_SLOTS, clock); }
+  const n = 4 * FRAME_SLOTS;
+  let before = heap()!;
+  driveNone(none, n, clock);
+  const harness = (heap()! - before) / n;
+  before = heap()!;
+  drive(rec, n, clock);
+  const perFrame = (heap()! - before) / n - harness;
+  // This counter also moves with GC bookkeeping (it read 30-55 bytes a frame here while the sampling profiler, above,
+  // attributed ~0 to the recorder), so the bar only catches a real object or array per frame (a row object is ~200 bytes).
+  assert.ok(perFrame < 96, `${perFrame.toFixed(1)} bytes a frame over the loop's own ${harness.toFixed(1)}`);
+});
+
+test('the dump round-trips: "hr1:" + base64(deflate-raw), every column and label back, under the cap', async () => {
+  const clock = { t: 1000 };
+  const rec = new HitchRecorder(() => clock.t);
+  rec.setNotch(2); rec.setPixelRatio(1.5); rec.setState(true, false, false);
+  drive(rec, 1200, clock); // 10 s at 120 Hz
+  rec.mark('landmark-add', clock.t - 50, 31.5, 4 << 20, 'rijksmuseum');
+  rec.mark('gc-canary', clock.t - 40, 0);
+  rec.loaf(clock.t - 60, 70, 40, clock.t - 10, clock.t - 12, [{ ms: 30, label: 'onMessage host.js', inv: 2 }]);
+  rec.hitchKey(clock.t - 5);
+  drive(rec, 2, clock);
+  const live = rec.evidence(10);
+  const dump = await rec.dumpLast(10, { build: 'test' });
+  assert.match(dump, /^hr1:[A-Za-z0-9+/=]+$/);
+  assert.ok(dump.length < DUMP_MAX_CHARS, `${dump.length} chars`);
+  const d = await decodeDump(dump);
+  assert.equal(d.header.build, 'test');
+  assert.equal(d.counts.frames, live.counts.frames);
+  assert.ok(d.counts.frames >= 1199 && d.counts.frames <= 1203, String(d.counts.frames));
+  for (const g of ['frames', 'events', 'loaf', 'heap'] as const) for (const [k, a] of Object.entries(live[g])) assert.deepEqual(Array.from(d[g][k]), Array.from(a), `${g}.${k}`);
+  assert.ok(d.labels.includes('rijksmuseum') && d.labels.includes('chunk-a'));
+  const ev = evidenceOf(d);
+  assert.equal(ev.rafs.filter(r => (r.flags! & HR_FLAG.hitchKey) !== 0).length, 1);
+  assert.equal(ev.canary!.length, 1);
+  assert.equal(ev.loaf![0].scripts[0].fn, 'onMessage host.js');
+  const big = ev.marks.find(m => m.kind === 'landmark-add')!;
+  assert.equal(big.id, 'rijksmuseum'); assert.equal(big.bytes, 4 << 20); assert.ok(Math.abs(big.ms - 31.5) < 1e-4);
+  assert.ok(Math.abs(ev.rafs[0].pr! - 1.5) < 1e-9 && ev.rafs[0].notch === 2);
+  assert.deepEqual(classifyHitches(ev), classifyHitches(evidenceOf(live)));
+});
+
+test('?hitchRecorder=0 turns every mark into a no-op', () => {
+  const g = globalThis as { location?: { search: string } };
+  const had = g.location;
+  try {
+    resetHitchRecorderForTests(undefined);
+    g.location = { search: '?ride=free&hitchRecorder=0' };
+    assert.equal(hitchRecorder(), null);
+    hitchMark('chunk-install', 0, 5);
+    resetHitchRecorderForTests(undefined);
+    g.location = { search: '?ride=free' };
+    const rec = hitchRecorder()!;
+    hitchMark('chunk-install', 0, 5, 0, 'x');
+    assert.equal(rec.events, 1);
+  } finally { g.location = had; resetHitchRecorderForTests(undefined); }
+});
