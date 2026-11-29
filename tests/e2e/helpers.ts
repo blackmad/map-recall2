@@ -157,9 +157,12 @@ export type ShotWorld = { settled: boolean; pending: string[]; buildings: number
 export async function settleForShot(page: Page, where = 'shot', timeoutMs = 120_000): Promise<ShotWorld> {
   const start = Date.now();
   const tiers = await settleWorld(page, where, timeoutMs);
-  let previous = '', stable = 0;
+  let previous = '', stable = 0, polls = 0;
   let last: ShotWorld = { settled: false, pending: ['not polled'], buildings: null, waitedMs: 0 };
-  while (Date.now() - start < timeoutMs) {
+  // At least the four polls a stable verdict needs, even when settleWorld used the whole allowance: on slow GL (CI's
+  // software renderer) the tiers settled late and the shot check then never polled once (run 33999be021).
+  while (Date.now() - start < timeoutMs || polls < 4) {
+    polls++;
     const now = await page.evaluate(() => {
       const vm = (window as any).canalRecallGame?.vectorMap;
       if (vm?.settleTick) vm.settleTick(); else vm?.host?.triggerRepaint?.();
