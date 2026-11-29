@@ -34,9 +34,9 @@ export function fastBoundsFlag(): boolean {
 }
 
 type SphereGeometry = {
-  attributes: { position?: { array?: ArrayLike<number> | null; itemSize?: number; normalized?: boolean; isInterleavedBufferAttribute?: boolean } };
+  attributes?: { position?: { array?: ArrayLike<number> | null; itemSize?: number; normalized?: boolean; isInterleavedBufferAttribute?: boolean } };
   morphAttributes?: { position?: unknown[] };
-  boundingSphere: { center: { set(x: number, y: number, z: number): unknown }; radius: number } | null;
+  boundingSphere: { center?: { set(x: number, y: number, z: number): unknown }; radius: number } | null;
   computeBoundingSphere(): void;
 };
 
@@ -45,13 +45,16 @@ type SphereGeometry = {
  * array without morph targets (the same box centre and radius as three: boundingSphereOf). Anything else, an empty
  * array, a NaN radius (three logs it) or `fast` false: three's own call.
  */
-export function computeBoundingSphereFast(THREE: { Sphere: new () => any }, geometry: SphereGeometry, fast = true): void {
-  const p = geometry.attributes.position;
+export function computeBoundingSphereFast(THREE: { Sphere?: new () => any }, geometry: SphereGeometry, fast = true): void {
+  const p = geometry.attributes?.position;
+  // Not a full three geometry (test stand-ins: no attributes, no Sphere, a sphere without a centre): three's own call.
+  const reuse = geometry.boundingSphere;
+  if (reuse ? typeof reuse.center?.set !== 'function' : typeof THREE.Sphere !== 'function') { geometry.computeBoundingSphere(); return; }
   const array = p?.array;
   if (!fast || !p || !array || !array.length || p.itemSize !== 3 || p.normalized || p.isInterleavedBufferAttribute || geometry.morphAttributes?.position?.length) { geometry.computeBoundingSphere(); return; }
   const s = boundingSphereOf(array as Float32Array);
   if (Number.isNaN(s.radius)) { geometry.computeBoundingSphere(); return; }
-  const sphere = geometry.boundingSphere ??= new THREE.Sphere();
-  sphere.center.set(s.center[0], s.center[1], s.center[2]);
+  const sphere = geometry.boundingSphere ??= new THREE.Sphere!();
+  sphere.center!.set(s.center[0], s.center[1], s.center[2]);
   sphere.radius = s.radius;
 }
