@@ -46,6 +46,12 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
   - bridge houses: the a965614906 viaduct units and pier material from photos (Diemen concrete).
 - **Engine leftovers:** SwiftShader start-hold cap; swap-gate tree failures; remaining MapLibre-era exports and comments; the overview map still holds vertex arrays at boot.
 
+## Stale reference photos (P1, r25-e merged 2026-11-29)
+
+- 1,967 stored panorama picks have a usable capture 2+ years newer (`docs/reports/pano-recency-census-20261129.json`, an upper bound by geometry). Nothing is re-picked yet. David decides whether to re-pick the 16 stale eyeball pins, and whether to re-measure the block faces and postwar fronts against new photos.
+- Open question for David: should a capture inside the two-year foliage window (Sportstraat: 2024 over 2025) be flagged STALE, or only gaps of 2+ years?
+- Lanes running: r25-f (free-ride frame hitches; David saw major hitches on Ferdinand Bolstraat on the live build), r25-g (kit-house shopfronts filled by live retail, corner shop faces; PCH 29 Hobbemastraat side draws blank).
+
 ## Design units (P0): option A approved on #397 — Ring gate #399 waiting on David
 
 David chose **A** on #397 (2026-11-19): units are the identity everywhere, elevations draw in segments, and Centrum plots stay separate unless something joins them. The Ring layer comes first. The staged belt, Centrum and De Pijp looks stay held, and #392 and #393 stay paused.

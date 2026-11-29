@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## One panorama picker, newest year first, r25-e (2026-11-29)
+
+- **Why.** David found JPH reviewed against a 2019 photo while 2024–2025 captures exist ("recency obviously matters a ton"). About 40 scripts listed and sorted panoramas their own way. The main picker (`pand-reference/select.ts`) weighed a year as 0.3° of obliquity, so a squarer old capture always won.
+- **Now.** `src/canalRecall/panoramas/recency.ts` (pure) and `scripts/panoramas/pick.ts` (cached lister):
+  - The newest mission year with a usable capture wins. "Usable" is the caller's predicate: obliquity ≤ 40° in the facade window, unclipped, glare and leaf checks.
+  - Inside a year, the caller's quality order decides. Winter and foliage preferences act only within the newest two years.
+  - A fallback says why, e.g. "no usable 2025/2024 capture: obliquity 62°".
+- **Callers moved over:** about 30, including rankPanos (house:frames and its 60+ importers), house-crops, building-recipes, buurt generators, pano-facades, street-appearance and landmarks panopick. Their private sorts are deleted.
+- **The guard:** `check:pano-picker`, run in `check:canal:rest`. It fails on any new direct list query or year sort outside the module. 39 legacy or frozen files sit on `scripts/panoramas/allow-list.json`, each with a reason.
+- **Stale flag:** house:frames sheets print "STALE: photo 2019, newest 2025".
+- **JPH 0363100012216988** now picks 2025-06-30 at 8°.
+- **Reach, not re-picked:** `docs/reports/pano-recency-census-20261129.json`. 1,967 of 3,837 evaluated stored picks have a usable capture 2+ years newer:
+  - eyeball pins 16/18
+  - house-line benchmark 468/525
+  - block faces 594
+  - landmark inventories 443
+  - building recipes 129
+  - postwar measured fronts 55/55
+
 ## A frozen ride without WebGL, and the nightly keyboard rides (2026-11-29)
 
 - **Browsers that refuse WebGL got a frozen ride.** Since MapLibre's removal (2026-11-27), such a browser opens on `nullWorldView`. That view answered `setLoop` with its catch-all no-op method, so game.js handed its frame body to nothing and the ride never ticked. This hits the Sentry CANAL-RECALL-C case: Chrome blocking WebGL after context losses. The fix: `setLoop: undefined`, so the game runs its own requestAnimationFrame loop. `webgl-refused.spec.ts` now also asserts that frames advance.
