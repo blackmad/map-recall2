@@ -2,6 +2,7 @@
 // byte-identity when off. `node --import tsx --test src/canalRecall/retailGround.test.ts`
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { isIndieTemplate } from './retailIndependents.js';
 import { REAL_ONLY_TEMPLATES, RETAIL_TEMPLATES, TEMPLATE_LOOKS, retailGroundEnabled, signText, signWord, templateForTags } from './retailTemplates.js';
 import { FRONT, LETTER_STEM, MAX_LETTER_H, MIN_LETTER_H, fitWord, glassTone, retailDoor, retailFrontTris, strokePx } from './retailFront.js';
 import { LOGOS, LOGO_GRID, glyphCellBox, glyphLayout, logoFor, retailLogoLayer } from './retailLogos.js';
@@ -59,7 +60,10 @@ test('templates from OSM tags (2026-11-14 Overpass samples)', () => {
     [{ amenity: 'fast_food', name: 'Pizzeria Ria' }, null],
     [{ shop: 'clothes', name: 'Zara' }, null],
   ];
-  for (const [tags, want] of cases) assert.equal(templateForTags(tags), want, JSON.stringify(tags));
+  // These are the pre-independents expectations (lane retail-categories: retailIndependents.test.ts covers the flag on).
+  const gi = globalThis as { __canalRecallRetailIndie?: boolean };
+  gi.__canalRecallRetailIndie = false;
+  try { for (const [tags, want] of cases) assert.equal(templateForTags(tags), want, JSON.stringify(tags)); } finally { delete gi.__canalRecallRetailIndie; }
 });
 
 test('sign words fold to the block alphabet', () => {
@@ -296,16 +300,22 @@ test('retail look: the pinned shops keep their templates; the Kinkerstraat 98/10
     assert.ok(row, `${what}: in the template extract`);
     assert.equal(extract.templates[row[0]], template, what);
   }
-  for (const pand of ['0363100012158180', '0363100012159635']) assert.equal(extract.buildings[`NL.IMBAG.Pand.${pand}`], undefined, `${pand}: no template`);
+  assert.equal(extract.buildings['NL.IMBAG.Pand.0363100012158180'], undefined, '0363100012158180: no template');
+  // Kinkerstraat 104 (Indianaweg, shop=clothes) had no template in round 3; lane retail-categories-20261128 gives OSM's
+  // independent clothes shops the boutique front (retailIndependents.ts, won its blind A/B).
+  const k104 = extract.buildings['NL.IMBAG.Pand.0363100012159635'];
+  assert.equal(k104 && extract.templates[k104[0]], 'boutique', 'Kinkerstraat 104: the boutique front');
 });
 
 test('retail look: every template front has a cornice cap, end posts, a recessed door and a reflecting glass', () => {
   const e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 }, out = (p: number[]) => -p[1];
   const top = 3.6 - FRONT.fasciaGapM;
   let total = 0;
+  let most = 0, indieMost = 0;
   for (const t of RETAIL_TEMPLATES) {
     const tris = retailFrontTris({ template: t, word: 'WINKEL', seed: 'x' }, e, 0, 9, 0, 3.6);
-    total += tris.length;
+    // Lane retail-categories: the independents' templates are budgeted apart (each no dearer than the dearest before).
+    if (isIndieTemplate(t)) indieMost = Math.max(indieMost, tris.length); else { total += tris.length; most = Math.max(most, tris.length); }
     assert.ok(tris.some(tri => tri.p.every(p => p[2] >= top - 1e-6) && tri.p.some(p => out(p) >= FRONT.capOutM - 1e-6)), `${t}: cornice cap`);
     if (TEMPLATE_LOOKS[t].content === 'redGlow') continue;
     assert.ok(tris.some(tri => tri.p.every(p => p[0] <= FRONT.postM + 1e-6) && tri.p.some(p => out(p) >= FRONT.frameOutM - 1e-6)), `${t}: end post`);
@@ -314,6 +324,7 @@ test('retail look: every template front has a cornice cap, end posts, a recessed
   }
   // Round 2 drew 13,020 triangles for the 35 templates on a 9 m front; round 3 stays within 20 % of it.
   assert.ok(total <= 13_020 * 1.2, `triangles ${total}`);
+  assert.ok(indieMost <= most, `independents' dearest front ${indieMost} > ${most}`);
 });
 
 test('round 3b hosting: HEMA Ferdinand Bolstraat 93A spans the steps of its street wall, not one 4 m piece', () => {

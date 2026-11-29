@@ -1,0 +1,163 @@
+{
+ "front-01": {
+  "A": "today",
+  "B": "with",
+  "category": "eatery",
+  "name": "Zondag",
+  "street": "Javastraat"
+ },
+ "front-02": {
+  "A": "with",
+  "B": "today",
+  "category": "eatery",
+  "name": "Sushi Only",
+  "street": "Van Woustraat"
+ },
+ "front-03": {
+  "A": "today",
+  "B": "with",
+  "category": "eatery",
+  "name": "Il Boccalino",
+  "street": "Utrechtsestraat"
+ },
+ "front-04": {
+  "A": "with",
+  "B": "today",
+  "category": "eatery",
+  "name": "De Japanner",
+  "street": "Albert Cuypstraat"
+ },
+ "front-05": {
+  "A": "with",
+  "B": "today",
+  "category": "boutique",
+  "name": "Sfifa Azharaa",
+  "street": "Javastraat"
+ },
+ "front-06": {
+  "A": "today",
+  "B": "with",
+  "category": "boutique",
+  "name": "Vanilia",
+  "street": "Utrechtsestraat"
+ },
+ "front-07": {
+  "A": "today",
+  "B": "with",
+  "category": "boutique",
+  "name": "Foxy Brown",
+  "street": "Albert Cuypstraat"
+ },
+ "front-08": {
+  "A": "today",
+  "B": "with",
+  "category": "boutique",
+  "name": "The Mercer Brand",
+  "street": "Ferdinand Bolstraat"
+ },
+ "front-09": {
+  "A": "with",
+  "B": "today",
+  "category": "takeaway",
+  "name": "Lechería",
+  "street": "Javastraat"
+ },
+ "front-10": {
+  "A": "today",
+  "B": "with",
+  "category": "takeaway",
+  "name": "Rodja Hummus & More",
+  "street": "Van Woustraat"
+ },
+ "front-11": {
+  "A": "today",
+  "B": "with",
+  "category": "takeaway",
+  "name": "Ranchi Amsterdam",
+  "street": "Albert Cuypstraat"
+ },
+ "front-12": {
+  "A": "with",
+  "B": "today",
+  "category": "takeaway",
+  "name": "Burgermeester",
+  "street": "Utrechtsestraat"
+ },
+ "front-13": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "&Brows",
+  "street": "Javastraat"
+ },
+ "front-14": {
+  "A": "with",
+  "B": "today",
+  "category": "beautySalon",
+  "name": "Veranda Wellness & Spa",
+  "street": "Van Woustraat"
+ },
+ "front-15": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "De Japanse Headspa",
+  "street": "Albert Cuypstraat"
+ },
+ "front-16": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "Massage Ying Ying",
+  "street": "Ferdinand Bolstraat"
+ },
+ "front-17": {
+  "A": "with",
+  "B": "today",
+  "category": "coffeeBar",
+  "name": "Coffee Bru",
+  "street": "Van Woustraat"
+ },
+ "front-18": {
+  "A": "today",
+  "B": "with",
+  "category": "coffeeBar",
+  "name": "De Koffie Salon",
+  "street": "Utrechtsestraat"
+ },
+ "front-19": {
+  "A": "with",
+  "B": "today",
+  "category": "coffeeBar",
+  "name": "Lunchcafé Bozz",
+  "street": "Albert Cuypstraat"
+ },
+ "front-20": {
+  "A": "today",
+  "B": "with",
+  "category": "minimarket",
+  "name": "Bilal Aben Rabah",
+  "street": "Javastraat"
+ },
+ "front-21": {
+  "A": "today",
+  "B": "with",
+  "category": "minimarket",
+  "name": "Deshi Bazar",
+  "street": "Ferdinand Bolstraat"
+ },
+ "front-22": {
+  "A": "today",
+  "B": "with",
+  "category": "minimarket",
+  "name": "Tropische Winkel Amarjeet Singh",
+  "street": "Albert Cuypstraat"
+ },
+ "front-23": {
+  "A": "with",
+  "B": "today",
+  "category": "minimarket",
+  "name": "Abyssinia African grocery",
+  "street": "Jan Pieter Heijestraat"
+ }
+}

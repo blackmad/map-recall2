@@ -16,6 +16,7 @@
 import type { GoodsKind } from './retailGoods.js';
 import type { TypeFace } from './retailTypeFaces.js';
 import { retailRealOn } from './retailPages.js';
+import { INDIE_LOOKS, INDIE_TEMPLATES, indieDrawn, indieTemplateForTags } from './retailIndependents.js';
 
 export const RETAIL_GROUND_DEFAULT = true;
 export function retailGroundEnabled(search?: string | null, env?: string | null): boolean {
@@ -80,11 +81,13 @@ export const RETAIL_TEMPLATES = [
   'supermarket', 'chemist', 'fastFood', 'pizza', 'restaurant', 'cafe', 'clothes', 'shoes', 'optician', 'telecom', 'cosmetics', 'liquor', 'variety',
   // Lane retail-real (coordinator 2026-11-15, De Wallen): tattoo studios and snack bars, by type; only with retailReal on.
   'tattoo', 'snackbar',
+  // Lane retail-categories-20261128 (retailIndependents.ts): independents' type fronts; only with retailReal and retailIndie on.
+  ...INDIE_TEMPLATES,
 ] as const;
 /** The chain-type templates (lane retail-real): drawn only for a chain, only with retailReal on. */
 export const CHAIN_TYPE_TEMPLATES: readonly RetailTemplate[] = ['supermarket', 'chemist', 'fastFood', 'pizza', 'restaurant', 'cafe', 'clothes', 'shoes', 'optician', 'telecom', 'cosmetics', 'liquor', 'variety'];
 /** Templates that exist only with retailReal on (`?retailReal=0` draws those pands as round n did: no template). */
-export const REAL_ONLY_TEMPLATES: readonly RetailTemplate[] = [...CHAIN_TYPE_TEMPLATES, 'tattoo', 'snackbar'];
+export const REAL_ONLY_TEMPLATES: readonly RetailTemplate[] = [...CHAIN_TYPE_TEMPLATES, 'tattoo', 'snackbar', ...INDIE_TEMPLATES];
 export type RetailTemplate = (typeof RETAIL_TEMPLATES)[number];
 export const CHAIN_TEMPLATES: readonly RetailTemplate[] = ['ah', 'jumbo', 'dirk', 'etos', 'hema', 'action', 'febo', 'stach', 'sla', 'bruna', 'bestseller', 'duck', 'moneyTransfer', 'gallgall', 'mcdonalds', 'kruidvat'];
 
@@ -162,7 +165,8 @@ export function templateForTags(tags: Record<string, string>): RetailTemplate | 
   if (shop === 'mobile_phone') return 'phone';
   if (amenity === 'ice_cream' || shop === 'ice_cream') return 'gelato';
   if (amenity === 'bureau_de_change') return 'exchange';
-  return null;
+  // Lane retail-categories: an independent restaurant, takeaway, café, boutique, salon or minimarket (retailIndependents.ts).
+  return indieTemplateForTags(tags);
 }
 
 /** Window content the front builder draws behind (or in front of) the glass. */
@@ -292,6 +296,7 @@ const LOOKS_N: Record<RetailTemplate, TemplateLook> = {
   variety: { fascia: '#ffffff', letters: '#1d1d1b', content: 'shelves', lit: true },
   tattoo: { fascia: '#1d1d1b', letters: '#e8dcc0', word: 'name', content: 'neon', lit: false },
   snackbar: { fascia: '#1d1d1b', letters: '#f2d16b', word: 'name', content: 'counter', lit: true },
+  ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, { goods: _g, face: _f, ...v }]) => [k, v])) as Record<(typeof INDIE_TEMPLATES)[number], TemplateLook>,
 };
 
 /** Lane retail-real (2026-11-15): what each template's window shows and the face its name is lettered in. Blind round 1
@@ -316,6 +321,7 @@ export const TEMPLATE_REAL: Record<RetailTemplate, Partial<Pick<TemplateLook, 'g
   restaurant: { goods: 'cafe' }, cafe: { goods: 'cafe' }, clothes: { goods: 'clothing' }, shoes: { goods: 'shoes' }, optician: { goods: 'optician' },
   telecom: { goods: 'phones' }, cosmetics: { goods: 'cosmetics' }, liquor: { goods: 'liquor' }, variety: { goods: 'aisles' },
   tattoo: { goods: 'tattoo', face: 'serif' }, snackbar: { goods: 'frites', face: 'condensed' },
+  ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, v]) => [k, { goods: v.goods, face: v.face }])) as Record<(typeof INDIE_TEMPLATES)[number], Partial<Pick<TemplateLook, 'goods' | 'face' | 'lit'>>>,
 };
 /**
  * The templates whose retail-real look won its blind photo A/B on held-out fronts (lane retail-real, 2026-11-16: r1 37
@@ -333,7 +339,8 @@ export const REAL_ACCEPTED: ReadonlySet<RetailTemplate> = new Set<RetailTemplate
   // window drew rows of flat yellow chips): Duck Store shows its goods cell, the rubber ducks on shelves. Not blind-judged.
   'duck',
 ]);
-export const realAccepted = (t: string): boolean => REAL_ACCEPTED.has(t as RetailTemplate);
+/** Accepted: in REAL_ACCEPTED, or an independents' template that won and is on (retailIndependents.ts indieDrawn). */
+export const realAccepted = (t: string): boolean => REAL_ACCEPTED.has(t as RetailTemplate) || indieDrawn(t);
 const LOOKS_REAL = Object.fromEntries(Object.entries(LOOKS_N).map(([k, v]) => [k, { ...v, ...TEMPLATE_REAL[k as RetailTemplate] }])) as Record<RetailTemplate, TemplateLook>;
 /** The templates' looks: with retailReal (retailPages.ts) the goods and faces are added; `?retailReal=0` is round n's. */
 export const TEMPLATE_LOOKS: Record<RetailTemplate, TemplateLook> = new Proxy(LOOKS_N, { get: (_, k: string) => (retailRealOn() && realAccepted(k) ? LOOKS_REAL : LOOKS_N)[k as RetailTemplate] });

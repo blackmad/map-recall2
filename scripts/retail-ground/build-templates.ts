@@ -20,6 +20,7 @@ import { FRONT_HIGHWAYS, SegmentGrid, streetDistance } from '../../src/canalReca
 import { CHAIN_TEMPLATES, RETAIL_TEMPLATES, TEMPLATE_LOOKS, signWord, templateForTags as typeForTags, type RetailTemplate } from '../../src/canalRecall/retailTemplates.ts';
 import { RETAIL_CHAINS, chainForTags } from '../../src/canalRecall/retailChains.ts';
 import { retailRealOn } from '../../src/canalRecall/retailPages.ts';
+import { isIndieTemplate } from '../../src/canalRecall/retailIndependents.ts';
 // Lane retail-real: a chain round 6 does not template (retailChains.ts) takes its type's template and the word '@<key>';
 // RETAIL_REAL=0 stages round n's extract.
 const chainOf = (tags: Record<string, string>): string | null => { if (!retailRealOn()) return null; const t = typeForTags(tags); return t && CHAIN_TEMPLATES.includes(t) ? null : chainForTags(tags); };
@@ -169,6 +170,9 @@ if (!process.argv.includes('--no-reads') && fs.existsSync(READS)) {
     if (c.action === 'keep') continue;
     if (c.action === 'template') {
       if (c.template === p.t) { readCount.sameTemplate = (readCount.sameTemplate ?? 0) + 1; continue; }
+      // Lane retail-categories: a read that names an independents' business (retailIndependents.ts) was a neutral front
+      // before those templates; it stays listed neutral, so `?retailIndie=0` draws it as before.
+      if (isIndieTemplate(c.template)) neutral.push(id);
       const chain = chainOf(c.tags);
       placed.set(id, { ...p, chain: chain ?? undefined, t: c.template, name: c.tags.name ?? '', tags: Object.entries(c.tags).map(([k, v]) => `${k}=${v}`).join(' ') + ' source=sign-read', bike: c.template === 'bike' ? bikeShopClass(c.tags) : undefined });
       if (!chain) delete placed.get(id)!.chain;
@@ -233,7 +237,8 @@ if (fs.existsSync(PUI)) {
   };
   const reads: StreetRead[] = Object.entries(pui.buildings as Record<string, { paint?: string; cls?: StreetRead['cls'] }>).filter(([, v]) => v.paint && v.cls).map(([id, v]) => ({ street: streetOf(id), cls: v.cls!, paint: v.paint! }));
   const priors = streetPriors(reads);
-  const plainShops = Object.keys((JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shopfronts.json', 'utf8')) as { buildings: Record<string, number> }).buildings).filter(id => !out.buildings[id] && !paint[id]);
+  // Lane retail-categories: an independents' template pand keeps the prior it had as a plain shop (`?retailIndie=0` byte-identity).
+  const plainShops = Object.keys((JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shopfronts.json', 'utf8')) as { buildings: Record<string, number> }).buildings).filter(id => (!out.buildings[id] || isIndieTemplate(RETAIL_TEMPLATES[out.buildings[id][0] as number])) && !paint[id]);
   const prior: Record<string, string> = {};
   for (const id of plainShops.sort()) { const p = priors.get(streetOf(id)); if (p) prior[id] = p.paint; }
   Object.assign(out, { prior });
