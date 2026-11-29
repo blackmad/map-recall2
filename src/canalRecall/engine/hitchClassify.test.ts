@@ -112,3 +112,13 @@ test('the summary ranks classes by ms and keeps kinds over long frames and over 
   assert.equal(s.byKindLong['tree-rebuild'], 30); assert.equal(s.byKindAll['label-place'], 3);
   assert.equal(s.namedMs, s.longMs);
 });
+
+test('the learned period is the lowest interval cluster, not the median of a loaded stream', async () => {
+  const { learnPeriod } = await import('./hitchClassify');
+  const P120 = 1000 / 120;
+  // 70 % of intervals at 2-3 periods (loaded), 30 % single-period cap skips: the median would read 2P.
+  const rows: RafRow[] = []; let t = 0;
+  for (let i = 0; i < 1000; i++) { t += (i % 10 < 3 ? 1 : i % 2 ? 2 : 3) * P120 + (i % 7 - 3) * 0.05; rows.push({ t }); }
+  assert.ok(Math.abs(learnPeriod(rows) - P120) < 1e-9);
+  assert.ok(Math.abs(learnPeriod(Array.from({ length: 100 }, (_, i) => ({ t: i * 16.7 }))) - 1000 / 60) < 1e-9);
+});

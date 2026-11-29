@@ -186,6 +186,9 @@ export function installHitchRecorder(win?: W): boolean {
   const idle = (fn: () => void) => { const ric = (w as unknown as { requestIdleCallback?: (cb: () => void, o: { timeout: number }) => void }).requestIdleCallback; if (ric) ric(fn, { timeout: 2000 }); else w.setTimeout(fn, 0); };
   // A cheap 1 s state poll; the classification (a few ms over ~2,400 rows) runs every 20 s in idle time.
   w.setInterval(() => {
+    // The governor's learned display period (detailGovernor.ts Cadence), for the dump header and the classifier.
+    const P = (w.canalRecallGame?.vectorMap as { _detailGovernor?: { cadence?: { periodMs?: number | null } } } | undefined)?._detailGovernor?.cadence?.periodMs;
+    if (P && P > 2 && P < 100) rec.period = P;
     const riding = w.canalRecallGame?.state === RIDING;
     if (riding && !wasRiding) { w.__canalHitchTally = emptyTally(); lastT = performance.now(); lastTally = lastT; }
     if (riding && performance.now() - lastTally >= TALLY_EVERY_MS) { lastTally = performance.now(); idle(() => { try { tallyNow(); } catch (e) { console.warn('hitch tally failed', e); } }); }

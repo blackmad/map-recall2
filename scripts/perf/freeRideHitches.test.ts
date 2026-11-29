@@ -43,5 +43,5 @@ test('the harness hooks map onto the recorder kinds; nested calls are charged on
   assert.equal(kindOfCall('landmarks._add'), 'landmark-add');
   const ev = evidenceFromCapture({ t0: 0, frames: steady(10), calls: [{ t: 10, ms: 30, name: 'buildings.setDetailCentre' }, { t: 12, ms: 25, name: 'buildings.setFeatures' }] });
   assert.deepEqual(ev.marks.map(m => m.kind), ['detail-regroup']);
-  assert.equal(ev.period, 8.3);
+  assert.ok(Math.abs(ev.period! - 1000 / 120) < 1e-9, String(ev.period)); // 8.3 ms steps snap to 120 Hz
 });

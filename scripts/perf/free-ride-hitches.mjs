@@ -26,6 +26,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { summariseHitches } from './freeRideHitches.ts';
+import { classifyHitches } from '../../src/canalRecall/engine/hitchClassify.ts';
 
 const argv = process.argv.slice(2);
 const out = argv[0];
@@ -258,6 +259,24 @@ await page.evaluate((callsOn) => {
   R.glPoll = setInterval(() => { const rep = window.__canalPerf?.gl?.report?.(); if (rep) for (const e of [...rep.programs, ...rep.largeUploads]) R.glEvents.push(e); }, 1000);
 }, has('calls'));
 log.loadAtRide = la();
+// The in-page flight recorder (engine/hitchRecorder.ts, P-A): its rings hold ~68 s, so it is read every 15 s and merged.
+const recorder = { rafs: [], marks: [], loaf: [], canary: [], heap: [], lastT: -Infinity, lastM: -Infinity, lastL: -Infinity, period: null, on: true };
+const machineLoad = async () => { try { const r = await fetch(`${origin}/api/machine-load`); return r.ok ? await r.json() : null; } catch { return null; } };
+log.machineAtRide = await machineLoad();
+const pollRecorder = async () => {
+  if (!recorder.on) return;
+  const ev = await page.evaluate(() => window.__canalHitch?.evidence?.(20) ?? null).catch(() => null);
+  if (!ev) { recorder.on = false; return; }
+  for (const r of ev.rafs) if (r.t > recorder.lastT) { recorder.rafs.push(r); recorder.lastT = r.t; }
+  for (const m of ev.marks) if (m.t > recorder.lastM) recorder.marks.push(m);
+  if (ev.marks.length) recorder.lastM = Math.max(recorder.lastM, ...ev.marks.map(m => m.t));
+  for (const l of ev.loaf ?? []) if (l.t > recorder.lastL) recorder.loaf.push(l);
+  if (ev.loaf?.length) recorder.lastL = Math.max(recorder.lastL, ...ev.loaf.map(l => l.t));
+  for (const c of ev.canary ?? []) if (!recorder.canary.includes(c)) recorder.canary.push(c);
+  recorder.period = ev.period ?? recorder.period;
+};
+await pollRecorder();
+const recorderTimer = setInterval(() => { void pollRecorder(); }, 15000);
 if (has('profile')) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 250 }); await cdp.send('Profiler.start'); }
 const tRide = Date.now();
 let lastSay = 0;
@@ -269,6 +288,8 @@ for (;;) {
   if (st.done || s > MAX) break;
 }
 await page.waitForTimeout(1500);
+clearInterval(recorderTimer);
+await pollRecorder();
 const raw = await page.evaluate(() => {
   const R = window.__hz; R.on = false; clearInterval(R.glPoll); clearInterval(R.wrapTimer);
   const rep = window.__canalPerf?.gl?.report?.(); if (rep) for (const e of [...rep.programs, ...rep.largeUploads]) R.glEvents.push(e);
@@ -291,12 +312,23 @@ if (TRACE) {
   log.traceSynced = offset != null;
 }
 Object.assign(log, { tier: raw.tier, pixelRatioEnd: raw.pixelRatio, governor: raw.governor, notches: raw.notches, tiers: raw.tiers, pixelRatioSteps: raw.pr });
-log.summary = summariseHitches(raw, { hitchMs: HITCH });
+log.summary = summariseHitches(raw, { hitchMs: HITCH, period: HZ > 0 ? 1000 / HZ : null });
+// The recorder's reading of the same ride (riding rows only, from the measurement start), by the same classifier.
+if (recorder.rafs.length) {
+  const rafs = recorder.rafs.filter(r => r.t >= raw.t0).sort((a, b) => a.t - b.t);
+  const ev = { t0: raw.t0, period: HZ > 0 ? 1000 / HZ : recorder.period, rafs, marks: recorder.marks.filter(m => m.t >= raw.t0 - 1000).sort((a, b) => a.t - b.t), loaf: recorder.loaf, canary: recorder.canary, trace: raw.trace ?? null };
+  const rs = classifyHitches(ev, { hitchMs: HITCH });
+  log.recorder = { ...rs, hitchList: rs.hitchList.slice(0, 40) };
+  const h = log.summary, r = rs;
+  log.agreement = { harness: { minutes: h.minutes, perMin: h.perMin, counts: h.counts, longestMs: h.longestMs, cadenceBreaks: h.cadenceBreaks }, recorder: { minutes: r.minutes, perMin: r.perMin, counts: r.counts, longestMs: r.longestMs, cadenceBreaks: r.cadenceBreaks, slotOverruns: r.slotOverruns, byClass: r.byClass.slice(0, 6) } };
+  if (has('raw')) raw.recorder = ev;
+}
+log.machineAtEnd = await machineLoad();
 log.hitches = log.summary.hitchList;
 delete log.summary.hitchList;
 log.errors = errors.slice(0, 5);
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
 if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
-console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, load: [log.loadAtRide[0], log.loadAtEnd[0]] }, null, 1));
+console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
 await browser.close();

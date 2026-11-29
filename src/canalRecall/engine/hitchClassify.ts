@@ -9,7 +9,7 @@
 //
 // Pure: no DOM, no clock. Thresholds are Fable's starting values, to calibrate on the harness (see the spec's Unsure).
 
-import { HITCH_KINDS, HR_FLAG, INVOKERS, PHASE_SLOTS, PH, STEP_KINDS, isArrivalKind, type DecodedDump } from './hitchRecorder';
+import { HITCH_KINDS, HR_FLAG, INVOKERS, PHASE_SLOTS, PH, STEP_KINDS, isArrivalKind, type DecodedDump } from './hitchRecorder.ts';
 
 export interface RafRow {
   /** rAF stamp (ms). */
@@ -147,12 +147,23 @@ const isRiding = (r: RafRow) => r.flags == null || (r.flags & HR_FLAG.riding) !=
 const isCovered = (r: RafRow) => r.flags != null && (r.flags & HR_FLAG.covered) !== 0;
 const isIdle = (r: RafRow) => r.flags != null && (r.flags & HR_FLAG.idle) !== 0;
 
-/** Learned display period: the median interval of all rAF rows (cap-skipped ones included). */
+/** Common display periods (240, 165, 144, 120, 100, 90, 75, 60, 50, 30 Hz). */
+const PERIODS = [1000 / 240, 1000 / 165, 1000 / 144, 1000 / 120, 10, 1000 / 90, 1000 / 75, 1000 / 60, 20, 1000 / 30];
+/**
+ * Learned display period from the rAF rows (cap-skipped ones included): the lowest cluster of intervals (their 10th
+ * percentile, then the median within ±25 % of it), snapped to a common refresh rate when within 4 %. A loaded frame
+ * stream is mostly multiples of the period, so the median of all intervals would read 2P or 1.5P.
+ */
 export function learnPeriod(rows: RafRow[]): number {
   const d: number[] = [];
-  for (let i = 1; i < rows.length; i++) { const v = rows[i].dt ?? rows[i].t - rows[i - 1].t; if (v > 0 && v < 100) d.push(v); }
-  if (rows[0]?.dt && rows[0].dt > 0 && rows[0].dt < 100) d.push(rows[0].dt);
-  return median(d) || 1000 / 60;
+  for (let i = 1; i < rows.length; i++) { const v = rows[i].dt ?? rows[i].t - rows[i - 1].t; if (v > 2 && v < 100) d.push(v); }
+  if (!d.length) return 1000 / 60;
+  d.sort((a, b) => a - b);
+  const p10 = d[Math.floor(d.length * 0.1)];
+  const near = d.filter(v => v >= 0.75 * p10 && v <= 1.25 * p10);
+  const m = median(near) || p10;
+  const snap = PERIODS.find(p => Math.abs(p - m) <= 0.04 * p);
+  return snap ?? m;
 }
 
 // Named phases (harness detail): nested names are inside a top-level one.

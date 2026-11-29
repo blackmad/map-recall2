@@ -124,11 +124,11 @@ export class HitchRecorder {
   private row = 0;
   /**
    * Double scratch in a typed array, never boxed: [entry, pending arrival ms, pending upload kB, eye x, eye y, mark t0,
-   * mark ms, participant start]. Doubles passed to a call V8 did not inline are boxed by the caller (a HeapNumber each),
+   * mark ms, participant start, end of the last main-thread work the recorder saw]. Doubles passed to a call V8 did not inline are boxed by the caller (a HeapNumber each),
    * so the frame-path API takes none: phases are `open`/`close(slot)`, marks `begin()`/`end(kind)`, motion is written
    * into `motion` and committed. `mark(kind, t0, ms)` and `setMotion` remain for after-the-fact and off-frame callers.
    */
-  private readonly d = new Float64Array(8);
+  private readonly d = new Float64Array(9);
   /** Phase slot start times, and an inner slot's value at open (openExcept). */
   private readonly ps = new Float64Array(8);
   private readonly psIn = new Uint16Array(8);
@@ -221,7 +221,9 @@ export class HitchRecorder {
   frameEnd(flags: number, info?: RendererInfoLike | null): void {
     if (!this.inFrame) return;
     const i = this.row;
-    this.cpu[i] = q02(this.now() - this.d[0]);
+    const end = this.now();
+    this.cpu[i] = q02(end - this.d[0]);
+    this.d[8] = end;
     let f = flags | this.sFlags;
     if (this.keyPending) { f |= HR_FLAG.hitchKey; this.keyPending = false; }
     this.flags[i] = f;
@@ -292,7 +294,7 @@ export class HitchRecorder {
   private commit(k: number, bytes: number, id: string | null | undefined): void {
     const bit = 1 << k;
     const ms = this.d[6];
-    if (!(NOT_ARRIVAL_MASK & bit)) this.d[1] += ms;
+    if (!(NOT_ARRIVAL_MASK & bit)) { this.d[1] += ms; if (this.d[5] + ms > this.d[8]) this.d[8] = this.d[5] + ms; }
     this.pendMask |= bit;
     if (bytes > 0) this.d[2] += bytes / 1024;
     if (ms < EVENT_MIN_MS && bytes < EVENT_MIN_BYTES && !(NOT_ARRIVAL_MASK & bit)) return;
@@ -306,6 +308,11 @@ export class HitchRecorder {
     this.eid[e] = id ? this.labelOf(id) : 0;
     this.events++;
   }
+  /**
+   * `t0`, or the end of the last frame callback or mark when that came later: a slice whose start is only known as "the
+   * last resume of any slice" (ownGround/frameBudget.ts) cannot have begun before main-thread work that ran after it.
+   */
+  clipStart(t0: number): number { return t0 > this.d[8] ? t0 : this.d[8]; }
   /** The label table index of `s` (by reference first, then by value), adding it when new. Allocation-free when present. */
   labelOf(s: string): number {
     const L = this.labels;

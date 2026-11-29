@@ -3,7 +3,7 @@
 // recorder's mark kinds; `summariseHitches` is `classifyHitches(evidenceFromCapture(c))`, so the harness and the in-game
 // dump classify the same way. Re-runnable over a saved `--raw` capture.
 
-import { classifyHitches, type HitchEvidence, type HitchSummary, type Mark, type RafRow } from '../../src/canalRecall/engine/hitchClassify.ts';
+import { classifyHitches, learnPeriod, type HitchEvidence, type HitchSummary, type Mark, type RafRow } from '../../src/canalRecall/engine/hitchClassify.ts';
 import { HR_FLAG } from '../../src/canalRecall/engine/hitchRecorder.ts';
 
 export type { Hitch, HitchSummary } from '../../src/canalRecall/engine/hitchClassify.ts';
@@ -57,12 +57,13 @@ export function kindOfCall(name: string): string {
 }
 
 /** The harness capture as the classifier's neutral evidence. */
-export function evidenceFromCapture(c: HitchCapture): HitchEvidence {
+export function evidenceFromCapture(c: HitchCapture, period: number | null = null): HitchEvidence {
   const series = c.drawn?.length ? c.drawn : c.frames ?? [];
   const rafs: RafRow[] = series.map(([t, dt]) => ({ t, dt, flags: HR_FLAG.drawn | HR_FLAG.riding }));
   // The period: the harness's own rAF loop runs every display frame, the drawn series only every drawn one.
   const all = (c.frames ?? []).map(f => f[1]).filter(v => v > 0 && v < 100).sort((a, b) => a - b);
-  const period = all.length ? all[Math.floor(all.length / 2)] : null;
+  // The display period: the harness knows it (its --hz pump); else the classifier learns it from these rows.
+  period ??= all.length ? learnPeriod((c.frames ?? []).map(([t, dt]) => ({ t, dt }))) : null;
   const marks: Mark[] = [];
   // Calls: the outermost only (a setDetailCentre's setFeatures is inside it, not beside it).
   const calls = [...(c.calls ?? [])].sort((a, b) => a.t - b.t || b.ms - a.ms);
@@ -88,6 +89,6 @@ export function evidenceFromCapture(c: HitchCapture): HitchEvidence {
 }
 
 /** Every long frame of a harness capture, classified by the one classifier (hitchClassify.ts). */
-export function summariseHitches(c: HitchCapture, { hitchMs = 25 }: { hitchMs?: number } = {}): HitchSummary {
-  return classifyHitches(evidenceFromCapture(c), { hitchMs });
+export function summariseHitches(c: HitchCapture, { hitchMs = 25, period = null }: { hitchMs?: number; period?: number | null } = {}): HitchSummary {
+  return classifyHitches(evidenceFromCapture(c, period), { hitchMs });
 }
