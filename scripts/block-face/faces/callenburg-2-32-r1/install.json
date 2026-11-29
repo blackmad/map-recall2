@@ -1,0 +1,315 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "callenburg-2-32-r1",
+ "chunks": [
+  {
+   "seq": 159,
+   "entry": {
+    "id": "chunk-face-callenburg-2-32-r1",
+    "category": "street-survey",
+    "name": "face-callenburg-2-32-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-callenburg-2-32-r1.glb?asset=b6d5e4c4b50594e7",
+    "sha256": "b6d5e4c4b50594e7a09a9d2ba9bbeb591e7d0f364d601814bdbe6272f10952df",
+    "bytes": 361120,
+    "triangles": 5459,
+    "primitives": 16,
+    "instance": {
+     "anchor": [
+      4.859560118903562,
+      52.37833521708727
+     ],
+     "northOffsetDegrees": 77.2328,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -12.808,
+      0,
+      -9.57
+     ],
+     "max": [
+      12.812,
+      11.622,
+      0.821
+     ]
+    },
+    "height": 11.622,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012063379",
+     "NL.IMBAG.Pand.0363100012107097"
+    ],
+    "replaces": [
+     "ordinary-0363100012063379",
+     "ordinary-0363100012107097"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8596549,
+         52.3784664
+        ],
+        [
+         4.8595185,
+         52.3784475
+        ],
+        [
+         4.8595319,
+         52.3784112
+        ],
+        [
+         4.8595288,
+         52.3784108
+        ],
+        [
+         4.8595435,
+         52.3783711
+        ],
+        [
+         4.8595466,
+         52.3783716
+        ],
+        [
+         4.8595601,
+         52.3783352
+        ],
+        [
+         4.8596966,
+         52.3783542
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8596966,
+         52.3783542
+        ],
+        [
+         4.8595601,
+         52.3783352
+        ],
+        [
+         4.8595736,
+         52.3782989
+        ],
+        [
+         4.8595704,
+         52.3782985
+        ],
+        [
+         4.8595852,
+         52.3782588
+        ],
+        [
+         4.8595883,
+         52.3782593
+        ],
+        [
+         4.8596018,
+         52.3782229
+        ],
+        [
+         4.8597383,
+         52.3782419
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "callenburg-063379",
+      "pandId": "0363100012063379",
+      "buildingId": "NL.IMBAG.Pand.0363100012063379",
+      "address": "Gerard Callenburgstraat 28",
+      "frontage": {
+       "x0": -12.807,
+       "x1": -0.002,
+       "widthM": 12.805
+      },
+      "bounds": {
+       "min": [
+        -12.808,
+        0,
+        -9.569
+       ],
+       "max": [
+        -0.002,
+        11.604,
+        0.821
+       ]
+      },
+      "triangles": 2722,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 358
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 1348
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 246
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 22
+       }
+      ]
+     },
+     {
+      "recipeId": "callenburg-107097",
+      "pandId": "0363100012107097",
+      "buildingId": "NL.IMBAG.Pand.0363100012107097",
+      "address": "Gerard Callenburgstraat 24",
+      "frontage": {
+       "x0": -0.002,
+       "x1": 12.812,
+       "widthM": 12.814
+      },
+      "bounds": {
+       "min": [
+        -0.002,
+        0,
+        -9.57
+       ],
+       "max": [
+        12.812,
+        11.622,
+        0.821
+       ]
+      },
+      "triangles": 2737,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 374
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 28,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 252,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 168,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 1348,
+        "triangleCount": 1348
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 10,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 48,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 246,
+        "triangleCount": 246
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 14,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 22,
+        "triangleCount": 21
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "b6d5e4c4b50594e7",
+     "buildVersion": 4,
+     "bytes": 39356,
+     "triangles": 1452
+    }
+   }
+  }
+ ]
+}

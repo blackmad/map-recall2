@@ -1,0 +1,672 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "nias-1-13-r1",
+ "chunks": [
+  {
+   "seq": 49,
+   "entry": {
+    "id": "chunk-face-nias-1-13-r1",
+    "category": "street-survey",
+    "name": "face-nias-1-13-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nias-1-13-r1.glb?asset=c3dbe8c60ad63588",
+    "sha256": "c3dbe8c60ad6358807a2315830975dc0a6b8f3a24a6185912427f103c9e1f60f",
+    "bytes": 201288,
+    "triangles": 8519,
+    "primitives": 18,
+    "instance": {
+     "anchor": [
+      4.94006129875314,
+      52.36508725464313
+     ],
+     "northOffsetDegrees": 359.5806,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -18.013,
+      0,
+      -13.996
+     ],
+     "max": [
+      19.586,
+      14.795,
+      0.801
+     ]
+    },
+    "height": 14.795,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012102866",
+     "NL.IMBAG.Pand.0363100012110430",
+     "NL.IMBAG.Pand.0363100012122437",
+     "NL.IMBAG.Pand.0363100012131529",
+     "NL.IMBAG.Pand.0363100012079465",
+     "NL.IMBAG.Pand.0363100012125631"
+    ],
+    "replaces": [
+     "ordinary-0363100012102866",
+     "ordinary-0363100012110430",
+     "ordinary-0363100012122437",
+     "ordinary-0363100012131529",
+     "ordinary-0363100012079465",
+     "ordinary-0363100012125631"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9398838,
+         52.3651777
+        ],
+        [
+         4.9398632,
+         52.3651776
+        ],
+        [
+         4.9398487,
+         52.3651685
+        ],
+        [
+         4.9398283,
+         52.3651685
+        ],
+        [
+         4.9398136,
+         52.3651774
+        ],
+        [
+         4.9398135,
+         52.3651781
+        ],
+        [
+         4.9397957,
+         52.3651779
+        ],
+        [
+         4.9397969,
+         52.3650861
+        ],
+        [
+         4.9398849,
+         52.3650865
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9399715,
+         52.3652123
+        ],
+        [
+         4.9398834,
+         52.3652119
+        ],
+        [
+         4.9398849,
+         52.3650865
+        ],
+        [
+         4.939973,
+         52.3650869
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.94006,
+         52.3651785
+        ],
+        [
+         4.9399719,
+         52.3651781
+        ],
+        [
+         4.939973,
+         52.3650869
+        ],
+        [
+         4.9400611,
+         52.3650873
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9401481,
+         52.3651789
+        ],
+        [
+         4.94006,
+         52.3651785
+        ],
+        [
+         4.9400611,
+         52.3650873
+        ],
+        [
+         4.9401492,
+         52.3650876
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9402362,
+         52.3651793
+        ],
+        [
+         4.940216,
+         52.3651791
+        ],
+        [
+         4.9402014,
+         52.3651701
+        ],
+        [
+         4.9401836,
+         52.3651701
+        ],
+        [
+         4.9401688,
+         52.365179
+        ],
+        [
+         4.9401481,
+         52.3651789
+        ],
+        [
+         4.9401492,
+         52.3650876
+        ],
+        [
+         4.9402373,
+         52.365088
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9403466,
+         52.3651803
+        ],
+        [
+         4.9402362,
+         52.3651793
+        ],
+        [
+         4.9402373,
+         52.365088
+        ],
+        [
+         4.9403276,
+         52.3650884
+        ],
+        [
+         4.9403487,
+         52.3651017
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "nias-102866",
+      "pandId": "0363100012102866",
+      "buildingId": "NL.IMBAG.Pand.0363100012102866",
+      "address": "Niasstraat 3",
+      "frontage": {
+       "x0": -18.012,
+       "x1": -12.012,
+       "widthM": 6
+      },
+      "bounds": {
+       "min": [
+        -18.013,
+        0,
+        -10.227
+       ],
+       "max": [
+        -12.012,
+        14.716,
+        0.801
+       ]
+      },
+      "triangles": 1300,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 49
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 1016
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "nias-110430",
+      "pandId": "0363100012110430",
+      "buildingId": "NL.IMBAG.Pand.0363100012110430",
+      "address": "Niasstraat 5",
+      "frontage": {
+       "x0": -12.012,
+       "x1": -6.012,
+       "widthM": 6
+      },
+      "bounds": {
+       "min": [
+        -12.013,
+        0,
+        -13.996
+       ],
+       "max": [
+        -6.012,
+        14.725,
+        0.799
+       ]
+      },
+      "triangles": 1495,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 49
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 24,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 1016,
+        "triangleCount": 936
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 180,
+        "triangleCount": 188
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 9,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "nias-122437",
+      "pandId": "0363100012122437",
+      "buildingId": "NL.IMBAG.Pand.0363100012122437",
+      "address": "Niasstraat 7",
+      "frontage": {
+       "x0": -6.012,
+       "x1": -0.014,
+       "widthM": 5.998
+      },
+      "bounds": {
+       "min": [
+        -6.013,
+        0,
+        -10.19
+       ],
+       "max": [
+        -0.013,
+        14.743,
+        0.8
+       ]
+      },
+      "triangles": 1424,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 1952,
+        "triangleCount": 1136
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 368,
+        "triangleCount": 210
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 21,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "nias-131529",
+      "pandId": "0363100012131529",
+      "buildingId": "NL.IMBAG.Pand.0363100012131529",
+      "address": "Niasstraat 7F",
+      "frontage": {
+       "x0": -0.014,
+       "x1": 5.988,
+       "widthM": 6.002
+      },
+      "bounds": {
+       "min": [
+        -0.014,
+        0,
+        -10.19
+       ],
+       "max": [
+        5.988,
+        14.743,
+        0.8
+       ]
+      },
+      "triangles": 1418,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 19
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 96,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 24,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 3088,
+        "triangleCount": 1136
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 578,
+        "triangleCount": 210
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 4,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 25,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "nias-079465",
+      "pandId": "0363100012079465",
+      "buildingId": "NL.IMBAG.Pand.0363100012079465",
+      "address": "Niasstraat 11",
+      "frontage": {
+       "x0": 5.988,
+       "x1": 11.986,
+       "widthM": 5.998
+      },
+      "bounds": {
+       "min": [
+        5.987,
+        0,
+        -10.151
+       ],
+       "max": [
+        11.987,
+        14.76,
+        0.801
+       ]
+      },
+      "triangles": 1294,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 41
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 120,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 8,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 32,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 4224,
+        "triangleCount": 1016
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 788,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 7,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 29,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "nias-125631",
+      "pandId": "0363100012125631",
+      "buildingId": "NL.IMBAG.Pand.0363100012125631",
+      "address": "Niasstraat 13",
+      "frontage": {
+       "x0": 11.986,
+       "x1": 18.139,
+       "widthM": 6.153
+      },
+      "bounds": {
+       "min": [
+        11.986,
+        0,
+        -10.237
+       ],
+       "max": [
+        19.586,
+        14.795,
+        0.801
+       ]
+      },
+      "triangles": 1588,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 35
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 144,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 10,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 40,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 5240,
+        "triangleCount": 1024
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 968,
+        "triangleCount": 210
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 10,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 37,
+        "triangleCount": 5
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "c3dbe8c60ad63588",
+     "buildVersion": 4,
+     "bytes": 29432,
+     "triangles": 939
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nias-1-13-r1.kr.glb?asset=cd89f75e44d81fb5",
+     "sha256": "cd89f75e44d81fb5832305bbf3bfdf4bc7aae0c62ead2b52dc72f1ac1725644e",
+     "bytes": 205608,
+     "triangles": 8579,
+     "asOf": "2026-11-14"
+    }
+   }
+  }
+ ]
+}

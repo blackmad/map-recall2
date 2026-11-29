@@ -1,0 +1,500 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "hembrug-160-272-r1",
+ "chunks": [
+  {
+   "seq": 52,
+   "entry": {
+    "id": "chunk-face-hembrug-160-272-r1",
+    "category": "street-survey",
+    "name": "face-hembrug-160-272-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hembrug-160-272-r1.glb?asset=f0b24cf95a65b696",
+    "sha256": "f0b24cf95a65b696677921e3f21998139bb0f444a20c6c7f8fffecf0ad345f32",
+    "bytes": 210440,
+    "triangles": 9200,
+    "primitives": 14,
+    "instance": {
+     "anchor": [
+      4.874550964242888,
+      52.39127128169309
+     ],
+     "northOffsetDegrees": 333.8701,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -24.752,
+      0,
+      -9.289
+     ],
+     "max": [
+      24.902,
+      15.055,
+      0.918
+     ]
+    },
+    "height": 15.055,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012102874",
+     "NL.IMBAG.Pand.0363100012115911",
+     "NL.IMBAG.Pand.0363100012125901",
+     "NL.IMBAG.Pand.0363100012067159"
+    ],
+    "replaces": [
+     "ordinary-0363100012102874",
+     "ordinary-0363100012115911",
+     "ordinary-0363100012125901",
+     "ordinary-0363100012067159"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8743276,
+         52.3912965
+        ],
+        [
+         4.8741651,
+         52.3912476
+        ],
+        [
+         4.874225,
+         52.3911736
+        ],
+        [
+         4.8742806,
+         52.3911903
+        ],
+        [
+         4.8743204,
+         52.3912022
+        ],
+        [
+         4.8743864,
+         52.3912219
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8744915,
+         52.3913457
+        ],
+        [
+         4.8743276,
+         52.3912965
+        ],
+        [
+         4.8743864,
+         52.3912219
+        ],
+        [
+         4.8744466,
+         52.3912399
+        ],
+        [
+         4.874486,
+         52.3912519
+        ],
+        [
+         4.874552,
+         52.3912717
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8746538,
+         52.3913945
+        ],
+        [
+         4.8744915,
+         52.3913457
+        ],
+        [
+         4.874552,
+         52.3912717
+        ],
+        [
+         4.8746122,
+         52.3912897
+        ],
+        [
+         4.874651,
+         52.3913012
+        ],
+        [
+         4.8747132,
+         52.3913199
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8748194,
+         52.3914442
+        ],
+        [
+         4.8746538,
+         52.3913945
+        ],
+        [
+         4.8747132,
+         52.3913199
+        ],
+        [
+         4.8747776,
+         52.3913391
+        ],
+        [
+         4.8748166,
+         52.3913508
+        ],
+        [
+         4.8748165,
+         52.3913509
+        ],
+        [
+         4.8748796,
+         52.3913696
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "hembrug-102874",
+      "pandId": "0363100012102874",
+      "buildingId": "NL.IMBAG.Pand.0363100012102874",
+      "address": "Hembrugstraat 216",
+      "frontage": {
+       "x0": -24.71,
+       "x1": -12.473,
+       "widthM": 12.238
+      },
+      "bounds": {
+       "min": [
+        -24.752,
+        0,
+        -9.238
+       ],
+       "max": [
+        -12.425,
+        15.055,
+        0.911
+       ]
+      },
+      "triangles": 2305,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 81
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 1464
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 350
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "hembrug-115911",
+      "pandId": "0363100012115911",
+      "buildingId": "NL.IMBAG.Pand.0363100012115911",
+      "address": "Hembrugstraat 200",
+      "frontage": {
+       "x0": -12.473,
+       "x1": 0.085,
+       "widthM": 12.558
+      },
+      "bounds": {
+       "min": [
+        -12.477,
+        0,
+        -9.254
+       ],
+       "max": [
+        0.094,
+        15.031,
+        0.918
+       ]
+      },
+      "triangles": 2300,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 77
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 264,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 84,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 1464,
+        "triangleCount": 1464
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 350,
+        "triangleCount": 350
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 10,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 6,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "hembrug-125901",
+      "pandId": "0363100012125901",
+      "buildingId": "NL.IMBAG.Pand.0363100012125901",
+      "address": "Hembrugstraat 184",
+      "frontage": {
+       "x0": 0.085,
+       "x1": 12.293,
+       "widthM": 12.208
+      },
+      "bounds": {
+       "min": [
+        0.003,
+        0,
+        -9.271
+       ],
+       "max": [
+        12.314,
+        15.024,
+        0.91
+       ]
+      },
+      "triangles": 2297,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 74
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 528,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 168,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 2928,
+        "triangleCount": 1464
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 700,
+        "triangleCount": 350
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 19,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 12,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "hembrug-067159",
+      "pandId": "0363100012067159",
+      "buildingId": "NL.IMBAG.Pand.0363100012067159",
+      "address": "Hembrugstraat 168",
+      "frontage": {
+       "x0": 12.293,
+       "x1": 24.899,
+       "widthM": 12.606
+      },
+      "bounds": {
+       "min": [
+        12.291,
+        0,
+        -9.289
+       ],
+       "max": [
+        24.902,
+        15.03,
+        0.907
+       ]
+      },
+      "triangles": 2298,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 83
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 792,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 252,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 24,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 4392,
+        "triangleCount": 1464
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 1050,
+        "triangleCount": 350
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 21,
+        "triangleCount": 7
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "f0b24cf95a65b696",
+     "buildVersion": 4,
+     "bytes": 35092,
+     "triangles": 1351
+    }
+   }
+  }
+ ]
+}

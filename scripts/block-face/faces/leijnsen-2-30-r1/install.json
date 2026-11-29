@@ -1,0 +1,713 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "leijnsen-2-30-r1",
+ "chunks": [
+  {
+   "seq": 155,
+   "entry": {
+    "id": "chunk-face-leijnsen-2-30-r1",
+    "category": "street-survey",
+    "name": "face-leijnsen-2-30-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-leijnsen-2-30-r1.glb?asset=006b0d6824d3472d",
+    "sha256": "006b0d6824d3472da5913b11e8fb0c523daacc6ca3c1053f38a96bdff725da1f",
+    "bytes": 565712,
+    "triangles": 8412,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.861670889300054,
+      52.37674462414879
+     ],
+     "northOffsetDegrees": 349.1913,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -18.491,
+      0,
+      -14.571
+     ],
+     "max": [
+      18.633,
+      14.963,
+      0.301
+     ]
+    },
+    "height": 14.963,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012064868",
+     "NL.IMBAG.Pand.0363100012074955",
+     "NL.IMBAG.Pand.0363100012107813",
+     "NL.IMBAG.Pand.0363100012123427",
+     "NL.IMBAG.Pand.0363100012140619",
+     "NL.IMBAG.Pand.0363100012081763"
+    ],
+    "replaces": [
+     "ordinary-0363100012064868",
+     "ordinary-0363100012074955",
+     "ordinary-0363100012107813",
+     "ordinary-0363100012123427",
+     "ordinary-0363100012140619",
+     "ordinary-0363100012081763"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.861465,
+         52.376817
+        ],
+        [
+         4.8613752,
+         52.3768065
+        ],
+        [
+         4.8614042,
+         52.3767135
+        ],
+        [
+         4.8614939,
+         52.376724
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.861554,
+         52.3768273
+        ],
+        [
+         4.861465,
+         52.376817
+        ],
+        [
+         4.8614939,
+         52.376724
+        ],
+        [
+         4.8615829,
+         52.3767344
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8616432,
+         52.3768377
+        ],
+        [
+         4.861634,
+         52.3768733
+        ],
+        [
+         4.861544,
+         52.3768628
+        ],
+        [
+         4.861554,
+         52.3768273
+        ],
+        [
+         4.8615829,
+         52.3767344
+        ],
+        [
+         4.8616721,
+         52.3767448
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8617324,
+         52.3768481
+        ],
+        [
+         4.8616432,
+         52.3768377
+        ],
+        [
+         4.8616721,
+         52.3767448
+        ],
+        [
+         4.8617613,
+         52.3767552
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8618142,
+         52.3768577
+        ],
+        [
+         4.8617324,
+         52.3768481
+        ],
+        [
+         4.8617613,
+         52.3767552
+        ],
+        [
+         4.8618431,
+         52.3767647
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8619108,
+         52.3768689
+        ],
+        [
+         4.8618142,
+         52.3768577
+        ],
+        [
+         4.8618431,
+         52.3767647
+        ],
+        [
+         4.8619397,
+         52.3767759
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "leijnsen-064868",
+      "pandId": "0363100012064868",
+      "buildingId": "NL.IMBAG.Pand.0363100012064868",
+      "address": "Jasper Leijnsenstraat 26",
+      "frontage": {
+       "x0": -18.49,
+       "x1": -12.269,
+       "widthM": 6.221
+      },
+      "bounds": {
+       "min": [
+        -18.491,
+        0,
+        -10.569
+       ],
+       "max": [
+        -12.268,
+        14.924,
+        0.301
+       ]
+      },
+      "triangles": 1398,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 75
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 860
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "leijnsen-074955",
+      "pandId": "0363100012074955",
+      "buildingId": "NL.IMBAG.Pand.0363100012074955",
+      "address": "Jasper Leijnsenstraat 24",
+      "frontage": {
+       "x0": -12.269,
+       "x1": -6.097,
+       "widthM": 6.172
+      },
+      "bounds": {
+       "min": [
+        -12.269,
+        0,
+        -10.569
+       ],
+       "max": [
+        -6.096,
+        14.924,
+        0.301
+       ]
+      },
+      "triangles": 1391,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 30,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 75,
+        "triangleCount": 69
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 144,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 860,
+        "triangleCount": 860
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 180,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 56,
+        "triangleCount": 54
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 5,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "leijnsen-107813",
+      "pandId": "0363100012107813",
+      "buildingId": "NL.IMBAG.Pand.0363100012107813",
+      "address": "Jasper Leijnsenstraat 22",
+      "frontage": {
+       "x0": -6.097,
+       "x1": 0.086,
+       "widthM": 6.183
+      },
+      "bounds": {
+       "min": [
+        -6.097,
+        0,
+        -14.571
+       ],
+       "max": [
+        0.207,
+        14.963,
+        0.3
+       ]
+      },
+      "triangles": 1448,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 60,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 144,
+        "triangleCount": 189
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 288,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1720,
+        "triangleCount": 788
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 360,
+        "triangleCount": 162
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 110,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 11,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 4,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "leijnsen-123427",
+      "pandId": "0363100012123427",
+      "buildingId": "NL.IMBAG.Pand.0363100012123427",
+      "address": "Jasper Leijnsenstraat 20",
+      "frontage": {
+       "x0": 0.086,
+       "x1": 6.268,
+       "widthM": 6.182
+      },
+      "bounds": {
+       "min": [
+        0.085,
+        0,
+        -10.569
+       ],
+       "max": [
+        6.268,
+        14.924,
+        0.3
+       ]
+      },
+      "triangles": 1388,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 90,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 333,
+        "triangleCount": 65
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 432,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 24,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 2508,
+        "triangleCount": 860
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 522,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 182,
+        "triangleCount": 58
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 16,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 16,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "leijnsen-140619",
+      "pandId": "0363100012140619",
+      "buildingId": "NL.IMBAG.Pand.0363100012140619",
+      "address": "Jasper Leijnsenstraat 18",
+      "frontage": {
+       "x0": 6.268,
+       "x1": 11.94,
+       "widthM": 5.672
+      },
+      "bounds": {
+       "min": [
+        6.267,
+        0,
+        -10.569
+       ],
+       "max": [
+        11.94,
+        14.924,
+        0.3
+       ]
+      },
+      "triangles": 1389,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 120,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 96,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 398,
+        "triangleCount": 67
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 576,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 8,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 32,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 3368,
+        "triangleCount": 860
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 702,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 240,
+        "triangleCount": 57
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 19,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 18,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "leijnsen-081763",
+      "pandId": "0363100012081763",
+      "buildingId": "NL.IMBAG.Pand.0363100012081763",
+      "address": "Jasper Leijnsenstraat 16",
+      "frontage": {
+       "x0": 11.94,
+       "x1": 18.632,
+       "widthM": 6.692
+      },
+      "bounds": {
+       "min": [
+        11.94,
+        0,
+        -10.57
+       ],
+       "max": [
+        18.633,
+        14.924,
+        0.3
+       ]
+      },
+      "triangles": 1398,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 150,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 120,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 465,
+        "triangleCount": 76
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 720,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 10,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 40,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 4228,
+        "triangleCount": 860
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 882,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 297,
+        "triangleCount": 57
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 22,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 20,
+        "triangleCount": 2
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "006b0d6824d3472d",
+     "buildVersion": 4,
+     "bytes": 36228,
+     "triangles": 1344
+    }
+   }
+  }
+ ]
+}

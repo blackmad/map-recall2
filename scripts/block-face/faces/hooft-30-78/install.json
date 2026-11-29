@@ -1,0 +1,2487 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "hooft-30-78",
+ "chunks": [
+  {
+   "seq": 202,
+   "entry": {
+    "id": "chunk-face-hooft-30-78",
+    "category": "street-survey",
+    "name": "face-hooft-30-78",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-30-78.glb?asset=ed0b1978db9346e1",
+    "sha256": "ed0b1978db9346e168107debb8429838d4c1d8216d16960b4853c307e408dffd",
+    "bytes": 698620,
+    "triangles": 28977,
+    "primitives": 70,
+    "instance": {
+     "anchor": [
+      4.88165356367202,
+      52.36058978247127
+     ],
+     "northOffsetDegrees": 336.4423,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -81.186,
+      0,
+      -19.652
+     ],
+     "max": [
+      78.598,
+      19.4,
+      0.799
+     ]
+    },
+    "height": 19.4,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012157275",
+     "NL.IMBAG.Pand.0363100012155759",
+     "NL.IMBAG.Pand.0363100012156593",
+     "NL.IMBAG.Pand.0363100012158450",
+     "NL.IMBAG.Pand.0363100012166659",
+     "NL.IMBAG.Pand.0363100012244669",
+     "NL.IMBAG.Pand.0363100012155477",
+     "NL.IMBAG.Pand.0363100012158610",
+     "NL.IMBAG.Pand.0363100012155433",
+     "NL.IMBAG.Pand.0363100012236225",
+     "NL.IMBAG.Pand.0363100012236696",
+     "NL.IMBAG.Pand.0363100012155608",
+     "NL.IMBAG.Pand.0363100012156546",
+     "NL.IMBAG.Pand.0363100012162488",
+     "NL.IMBAG.Pand.0363100012138862",
+     "NL.IMBAG.Pand.0363100012166143",
+     "NL.IMBAG.Pand.0363100012117119",
+     "NL.IMBAG.Pand.0363100012154288",
+     "NL.IMBAG.Pand.0363100012163825",
+     "NL.IMBAG.Pand.0363100012165601",
+     "NL.IMBAG.Pand.0363100012155485",
+     "NL.IMBAG.Pand.0363100012152416",
+     "NL.IMBAG.Pand.0363100012166357"
+    ],
+    "replaces": [
+     "ordinary-0363100012157275",
+     "ordinary-0363100012155759",
+     "ordinary-0363100012156593",
+     "ordinary-0363100012158450",
+     "ordinary-0363100012166659",
+     "ordinary-0363100012244669",
+     "ordinary-0363100012155477",
+     "ordinary-0363100012158610",
+     "ordinary-0363100012155433",
+     "ordinary-0363100012236225",
+     "ordinary-0363100012236696",
+     "ordinary-0363100012155608",
+     "ordinary-0363100012156546",
+     "ordinary-0363100012162488",
+     "ordinary-0363100012138862",
+     "ordinary-0363100012166143",
+     "ordinary-0363100012117119",
+     "ordinary-0363100012154288",
+     "ordinary-0363100012163825",
+     "ordinary-0363100012165601",
+     "ordinary-0363100012155485",
+     "ordinary-0363100012152416",
+     "ordinary-0363100012166357"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.880579,
+         52.3604203
+        ],
+        [
+         4.8805541,
+         52.3604557
+        ],
+        [
+         4.8804664,
+         52.3604326
+        ],
+        [
+         4.8805616,
+         52.3602975
+        ],
+        [
+         4.8806505,
+         52.3603205
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8806658,
+         52.3604435
+        ],
+        [
+         4.8806219,
+         52.3605057
+        ],
+        [
+         4.8805355,
+         52.3604822
+        ],
+        [
+         4.880579,
+         52.3604203
+        ],
+        [
+         4.8806505,
+         52.3603205
+        ],
+        [
+         4.8806564,
+         52.3603221
+        ],
+        [
+         4.8806545,
+         52.3603248
+        ],
+        [
+         4.8807007,
+         52.3603371
+        ],
+        [
+         4.8807026,
+         52.3603344
+        ],
+        [
+         4.8807372,
+         52.3603436
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8807093,
+         52.3605294
+        ],
+        [
+         4.8806219,
+         52.3605057
+        ],
+        [
+         4.8806658,
+         52.3604435
+        ],
+        [
+         4.8807369,
+         52.3603441
+        ],
+        [
+         4.8808248,
+         52.3603669
+        ],
+        [
+         4.8807355,
+         52.3604962
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8808043,
+         52.3605551
+        ],
+        [
+         4.8807093,
+         52.3605294
+        ],
+        [
+         4.8807355,
+         52.3604962
+        ],
+        [
+         4.8808248,
+         52.3603669
+        ],
+        [
+         4.8809189,
+         52.3603916
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8809389,
+         52.3605198
+        ],
+        [
+         4.8808458,
+         52.3604958
+        ],
+        [
+         4.8809188,
+         52.3603916
+        ],
+        [
+         4.8810131,
+         52.3604166
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8810627,
+         52.3606248
+        ],
+        [
+         4.8808975,
+         52.3605799
+        ],
+        [
+         4.8809389,
+         52.3605198
+        ],
+        [
+         4.8810131,
+         52.3604166
+        ],
+        [
+         4.8811815,
+         52.3604624
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8810641,
+         52.3606227
+        ],
+        [
+         4.8811815,
+         52.3604624
+        ],
+        [
+         4.8812618,
+         52.360484
+        ],
+        [
+         4.8811465,
+         52.3606449
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8812271,
+         52.360666
+        ],
+        [
+         4.8811465,
+         52.3606449
+        ],
+        [
+         4.8812618,
+         52.360484
+        ],
+        [
+         4.8813422,
+         52.3605056
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8813113,
+         52.360688
+        ],
+        [
+         4.881227,
+         52.360666
+        ],
+        [
+         4.8813422,
+         52.3605056
+        ],
+        [
+         4.8814243,
+         52.3605277
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8814069,
+         52.3607129
+        ],
+        [
+         4.8813113,
+         52.360688
+        ],
+        [
+         4.8814241,
+         52.3605283
+        ],
+        [
+         4.8815204,
+         52.3605543
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8814971,
+         52.3607361
+        ],
+        [
+         4.8814069,
+         52.3607129
+        ],
+        [
+         4.8815204,
+         52.3605543
+        ],
+        [
+         4.8815266,
+         52.360556
+        ],
+        [
+         4.8815257,
+         52.3605573
+        ],
+        [
+         4.8816108,
+         52.3605801
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8815879,
+         52.36076
+        ],
+        [
+         4.8814971,
+         52.3607361
+        ],
+        [
+         4.8816108,
+         52.3605801
+        ],
+        [
+         4.8816959,
+         52.3606029
+        ],
+        [
+         4.8816966,
+         52.3606019
+        ],
+        [
+         4.8817002,
+         52.3606028
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8816824,
+         52.3607848
+        ],
+        [
+         4.8815879,
+         52.36076
+        ],
+        [
+         4.8817002,
+         52.3606028
+        ],
+        [
+         4.8817981,
+         52.3606294
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8817872,
+         52.360782
+        ],
+        [
+         4.8817763,
+         52.360797
+        ],
+        [
+         4.8816903,
+         52.3607742
+        ],
+        [
+         4.8817981,
+         52.3606294
+        ],
+        [
+         4.8818848,
+         52.3606523
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8818991,
+         52.3607689
+        ],
+        [
+         4.8818613,
+         52.3608202
+        ],
+        [
+         4.8817763,
+         52.360797
+        ],
+        [
+         4.8817872,
+         52.360782
+        ],
+        [
+         4.8818848,
+         52.3606523
+        ],
+        [
+         4.8819701,
+         52.360675
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8819443,
+         52.3608433
+        ],
+        [
+         4.8818613,
+         52.3608202
+        ],
+        [
+         4.8818991,
+         52.3607689
+        ],
+        [
+         4.8819701,
+         52.360675
+        ],
+        [
+         4.8820534,
+         52.3606977
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8820272,
+         52.3608656
+        ],
+        [
+         4.8819443,
+         52.3608433
+        ],
+        [
+         4.8820534,
+         52.3606977
+        ],
+        [
+         4.8821362,
+         52.3607194
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.882154,
+         52.3608367
+        ],
+        [
+         4.8821109,
+         52.3608971
+        ],
+        [
+         4.8820212,
+         52.3608736
+        ],
+        [
+         4.8821363,
+         52.3607193
+        ],
+        [
+         4.8822243,
+         52.3607429
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8823373,
+         52.3608858
+        ],
+        [
+         4.8822955,
+         52.360945
+        ],
+        [
+         4.8821109,
+         52.3608971
+        ],
+        [
+         4.882154,
+         52.3608367
+        ],
+        [
+         4.8822243,
+         52.3607429
+        ],
+        [
+         4.8823112,
+         52.3607666
+        ],
+        [
+         4.8824053,
+         52.3607911
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8823714,
+         52.3609655
+        ],
+        [
+         4.8822955,
+         52.360945
+        ],
+        [
+         4.8823373,
+         52.3608858
+        ],
+        [
+         4.8824053,
+         52.3607911
+        ],
+        [
+         4.882482,
+         52.3608115
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8824876,
+         52.3609263
+        ],
+        [
+         4.8824138,
+         52.3609064
+        ],
+        [
+         4.882482,
+         52.3608115
+        ],
+        [
+         4.8825587,
+         52.3608319
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8825611,
+         52.3609462
+        ],
+        [
+         4.8825181,
+         52.3610051
+        ],
+        [
+         4.8824449,
+         52.3609853
+        ],
+        [
+         4.8824876,
+         52.3609263
+        ],
+        [
+         4.8825587,
+         52.3608319
+        ],
+        [
+         4.8826322,
+         52.3608516
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8826414,
+         52.3609676
+        ],
+        [
+         4.8825611,
+         52.3609462
+        ],
+        [
+         4.882633,
+         52.3608504
+        ],
+        [
+         4.8826406,
+         52.3608524
+        ],
+        [
+         4.8826398,
+         52.3608535
+        ],
+        [
+         4.8826894,
+         52.3608664
+        ],
+        [
+         4.8826901,
+         52.3608652
+        ],
+        [
+         4.8827122,
+         52.3608709
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "hface-157275",
+      "pandId": "0363100012157275",
+      "buildingId": "NL.IMBAG.Pand.0363100012157275",
+      "address": "Pieter Cornelisz. Hooftstraat 78-78B",
+      "frontage": {
+       "x0": -81.186,
+       "x1": -74.612,
+       "widthM": 6.574
+      },
+      "bounds": {
+       "min": [
+        -81.186,
+        0,
+        -16.255
+       ],
+       "max": [
+        -74.598,
+        16.798,
+        0.716
+       ]
+      },
+      "triangles": 1498,
+      "ranges": [
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 135
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 256
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 456
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 0,
+        "triangleCount": 118
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 62,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 0,
+        "triangleCount": 15
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-155759",
+      "pandId": "0363100012155759",
+      "buildingId": "NL.IMBAG.Pand.0363100012155759",
+      "address": "Pieter Cornelisz. Hooftstraat 76",
+      "frontage": {
+       "x0": -74.611,
+       "x1": -68.164,
+       "widthM": 6.447
+      },
+      "bounds": {
+       "min": [
+        -74.647,
+        0,
+        -18.266
+       ],
+       "max": [
+        -68.158,
+        13.56,
+        0.512
+       ]
+      },
+      "triangles": 1845,
+      "ranges": [
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 88,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 256,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 456,
+        "triangleCount": 540
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 120,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 0,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 108,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 60,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 30,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 15,
+        "triangleCount": 19
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-156593",
+      "pandId": "0363100012156593",
+      "buildingId": "NL.IMBAG.Pand.0363100012156593",
+      "address": "Pieter Cornelisz. Hooftstraat 74",
+      "frontage": {
+       "x0": -68.164,
+       "x1": -61.664,
+       "widthM": 6.5
+      },
+      "bounds": {
+       "min": [
+        -68.197,
+        0,
+        -19.529
+       ],
+       "max": [
+        -61.504,
+        13.54,
+        0.373
+       ]
+      },
+      "triangles": 1839,
+      "ranges": [
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 142
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 148,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 268,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 996,
+        "triangleCount": 540
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 840,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 124,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 234,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 60,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 50,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 34,
+        "triangleCount": 27
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-158450",
+      "pandId": "0363100012158450",
+      "buildingId": "NL.IMBAG.Pand.0363100012158450",
+      "address": "Pieter Cornelisz. Hooftstraat 72",
+      "frontage": {
+       "x0": -61.664,
+       "x1": -54.748,
+       "widthM": 6.916
+      },
+      "bounds": {
+       "min": [
+        -61.674,
+        0,
+        -19.572
+       ],
+       "max": [
+        -54.588,
+        17.05,
+        0.758
+       ]
+      },
+      "triangles": 1655,
+      "ranges": [
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 208,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 280,
+        "triangleCount": 256
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 1536,
+        "triangleCount": 508
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 0,
+        "triangleCount": 192
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 360,
+        "triangleCount": 102
+       },
+       {
+        "primitive": 57,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 66,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 70,
+        "triangleCount": 31
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 61,
+        "triangleCount": 38
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-166659",
+      "pandId": "0363100012166659",
+      "buildingId": "NL.IMBAG.Pand.0363100012166659",
+      "address": "Pieter Cornelisz. Hooftstraat 70",
+      "frontage": {
+       "x0": -54.691,
+       "x1": -47.693,
+       "widthM": 6.997
+      },
+      "bounds": {
+       "min": [
+        -54.703,
+        0,
+        -12.392
+       ],
+       "max": [
+        -47.693,
+        16.539,
+        0.799
+       ]
+      },
+      "triangles": 1583,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 105
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 308,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 536,
+        "triangleCount": 256
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 2044,
+        "triangleCount": 504
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 160,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 1560,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 44,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 462,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 54,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 101,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 99,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-244669",
+      "pandId": "0363100012244669",
+      "buildingId": "NL.IMBAG.Pand.0363100012244669",
+      "address": "Pieter Cornelisz. Hooftstraat 66-68",
+      "frontage": {
+       "x0": -47.693,
+       "x1": -35.144,
+       "widthM": 12.55
+      },
+      "bounds": {
+       "min": [
+        -47.749,
+        0,
+        -19.652
+       ],
+       "max": [
+        -35.142,
+        16.35,
+        0.442
+       ]
+      },
+      "triangles": 2088,
+      "ranges": [
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 177
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 260
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 792,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 2548,
+        "triangleCount": 844
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 364,
+        "triangleCount": 260
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 1680,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 582,
+        "triangleCount": 190
+       },
+       {
+        "primitive": 56,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 110,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 112,
+        "triangleCount": 49
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-155477",
+      "pandId": "0363100012155477",
+      "buildingId": "NL.IMBAG.Pand.0363100012155477",
+      "address": "Pieter Cornelisz. Hooftstraat 64",
+      "frontage": {
+       "x0": -35.144,
+       "x1": -29.165,
+       "widthM": 5.979
+      },
+      "bounds": {
+       "min": [
+        -35.357,
+        0,
+        -19.433
+       ],
+       "max": [
+        -29.164,
+        15.5,
+        0.371
+       ]
+      },
+      "triangles": 809,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 65
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 396,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 804,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 3392,
+        "triangleCount": 432
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 772,
+        "triangleCount": 90
+       },
+       {
+        "primitive": 67,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 130,
+        "triangleCount": 19
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 161,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-158610",
+      "pandId": "0363100012158610",
+      "buildingId": "NL.IMBAG.Pand.0363100012158610",
+      "address": "Pieter Cornelisz. Hooftstraat 62",
+      "frontage": {
+       "x0": -29.165,
+       "x1": -23.184,
+       "widthM": 5.981
+      },
+      "bounds": {
+       "min": [
+        -29.228,
+        0,
+        -19.432
+       ],
+       "max": [
+        -23.183,
+        15.3,
+        0.329
+       ]
+      },
+      "triangles": 952,
+      "ranges": [
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 118
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 484,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 816,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 3824,
+        "triangleCount": 432
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 80,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 0,
+        "triangleCount": 34
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 862,
+        "triangleCount": 90
+       },
+       {
+        "primitive": 67,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 149,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 172,
+        "triangleCount": 66
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-155433",
+      "pandId": "0363100012155433",
+      "buildingId": "NL.IMBAG.Pand.0363100012155433",
+      "address": "Pieter Cornelisz. Hooftstraat 60",
+      "frontage": {
+       "x0": -23.184,
+       "x1": -17.214,
+       "widthM": 5.97
+      },
+      "bounds": {
+       "min": [
+        -23.26,
+        0,
+        -19.404
+       ],
+       "max": [
+        -17.026,
+        15.25,
+        0.308
+       ]
+      },
+      "triangles": 1175,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 74
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 572,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 828,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 4256,
+        "triangleCount": 432
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 624,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 1920,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 184,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 952,
+        "triangleCount": 102
+       },
+       {
+        "primitive": 67,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 169,
+        "triangleCount": 16
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 238,
+        "triangleCount": 15
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-236225",
+      "pandId": "0363100012236225",
+      "buildingId": "NL.IMBAG.Pand.0363100012236225",
+      "address": "Pieter Cornelisz. Hooftstraat 58",
+      "frontage": {
+       "x0": -17.066,
+       "x1": -9.891,
+       "widthM": 7.174
+      },
+      "bounds": {
+       "min": [
+        -17.066,
+        0,
+        -19.355
+       ],
+       "max": [
+        -9.889,
+        15.21,
+        0.261
+       ]
+      },
+      "triangles": 752,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 77
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 660,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 840,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 4688,
+        "triangleCount": 372
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 0,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1054,
+        "triangleCount": 90
+       },
+       {
+        "primitive": 65,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 185,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 253,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-236696",
+      "pandId": "0363100012236696",
+      "buildingId": "NL.IMBAG.Pand.0363100012236696",
+      "address": "Pieter Cornelisz. Hooftstraat 56",
+      "frontage": {
+       "x0": -9.891,
+       "x1": -3.101,
+       "widthM": 6.79
+      },
+      "bounds": {
+       "min": [
+        -9.949,
+        0,
+        -19.296
+       ],
+       "max": [
+        -3.096,
+        15.21,
+        0.179
+       ]
+      },
+      "triangles": 762,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 78
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 696,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 852,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 5060,
+        "triangleCount": 372
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 124,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1144,
+        "triangleCount": 90
+       },
+       {
+        "primitive": 65,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 193,
+        "triangleCount": 15
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 262,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-155608",
+      "pandId": "0363100012155608",
+      "buildingId": "NL.IMBAG.Pand.0363100012155608",
+      "address": "Pieter Cornelisz. Hooftstraat 54",
+      "frontage": {
+       "x0": -3.101,
+       "x1": 3.495,
+       "widthM": 6.596
+      },
+      "bounds": {
+       "min": [
+        -3.278,
+        0,
+        -19.218
+       ],
+       "max": [
+        3.495,
+        19.18,
+        0.339
+       ]
+      },
+      "triangles": 1446,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 83
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 732,
+        "triangleCount": 196
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 864,
+        "triangleCount": 256
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 5432,
+        "triangleCount": 600
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1234,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 52,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 208,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 273,
+        "triangleCount": 15
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-156546",
+      "pandId": "0363100012156546",
+      "buildingId": "NL.IMBAG.Pand.0363100012156546",
+      "address": "Pieter Cornelisz. Hooftstraat 52",
+      "frontage": {
+       "x0": 3.495,
+       "x1": 10.787,
+       "widthM": 7.292
+      },
+      "bounds": {
+       "min": [
+        3.452,
+        0,
+        -19.188
+       ],
+       "max": [
+        10.79,
+        19.4,
+        0.338
+       ]
+      },
+      "triangles": 934,
+      "ranges": [
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 260,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1120,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 6032,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 136,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1372,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 59,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 218,
+        "triangleCount": 22
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 288,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-162488",
+      "pandId": "0363100012162488",
+      "buildingId": "NL.IMBAG.Pand.0363100012162488",
+      "address": "Pieter Cornelisz. Hooftstraat 50",
+      "frontage": {
+       "x0": 10.788,
+       "x1": 17.218,
+       "widthM": 6.43
+      },
+      "bounds": {
+       "min": [
+        10.479,
+        0,
+        -17.861
+       ],
+       "max": [
+        17.218,
+        14.87,
+        0.074
+       ]
+      },
+      "triangles": 1310,
+      "ranges": [
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 928,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1304,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 6356,
+        "triangleCount": 480
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 804,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 2040,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 118,
+        "triangleCount": 106
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1498,
+        "triangleCount": 114
+       },
+       {
+        "primitive": 55,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 240,
+        "triangleCount": 31
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 298,
+        "triangleCount": 15
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-138862",
+      "pandId": "0363100012138862",
+      "buildingId": "NL.IMBAG.Pand.0363100012138862",
+      "address": "Pieter Cornelisz. Hooftstraat 48",
+      "frontage": {
+       "x0": 17.218,
+       "x1": 23.557,
+       "widthM": 6.339
+      },
+      "bounds": {
+       "min": [
+        16.862,
+        0,
+        -17.905
+       ],
+       "max": [
+        23.557,
+        14.88,
+        0.083
+       ]
+      },
+      "triangles": 1068,
+      "ranges": [
+       {
+        "primitive": 11,
+        "firstTriangle": 68,
+        "triangleCount": 113
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1064,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1316,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 6836,
+        "triangleCount": 432
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 1008,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 2160,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1612,
+        "triangleCount": 90
+       },
+       {
+        "primitive": 55,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 271,
+        "triangleCount": 38
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 313,
+        "triangleCount": 23
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-166143",
+      "pandId": "0363100012166143",
+      "buildingId": "NL.IMBAG.Pand.0363100012166143",
+      "address": "Pieter Cornelisz. Hooftstraat 46",
+      "frontage": {
+       "x0": 23.557,
+       "x1": 29.77,
+       "widthM": 6.213
+      },
+      "bounds": {
+       "min": [
+        23.205,
+        0,
+        -18.006
+       ],
+       "max": [
+        29.772,
+        14.95,
+        0.082
+       ]
+      },
+      "triangles": 1103,
+      "ranges": [
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1176,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1328,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 7268,
+        "triangleCount": 432
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 1124,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 2280,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 224,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1702,
+        "triangleCount": 102
+       },
+       {
+        "primitive": 60,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 309,
+        "triangleCount": 16
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 336,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-117119",
+      "pandId": "0363100012117119",
+      "buildingId": "NL.IMBAG.Pand.0363100012117119",
+      "address": "Pieter Cornelisz. Hooftstraat 44",
+      "frontage": {
+       "x0": 29.77,
+       "x1": 35.903,
+       "widthM": 6.132
+      },
+      "bounds": {
+       "min": [
+        29.409,
+        0,
+        -18.033
+       ],
+       "max": [
+        35.903,
+        14.9,
+        0.066
+       ]
+      },
+      "triangles": 1246,
+      "ranges": [
+       {
+        "primitive": 9,
+        "firstTriangle": 64,
+        "triangleCount": 98
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1264,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1340,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 7700,
+        "triangleCount": 480
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 1284,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 2400,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1804,
+        "triangleCount": 114
+       },
+       {
+        "primitive": 60,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 325,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 349,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-154288",
+      "pandId": "0363100012154288",
+      "buildingId": "NL.IMBAG.Pand.0363100012154288",
+      "address": "Pieter Cornelisz. Hooftstraat 42",
+      "frontage": {
+       "x0": 35.903,
+       "x1": 42.443,
+       "widthM": 6.541
+      },
+      "bounds": {
+       "min": [
+        35.558,
+        0,
+        -19.008
+       ],
+       "max": [
+        42.444,
+        16.65,
+        0.294
+       ]
+      },
+      "triangles": 955,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 98
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1352,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1352,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 8180,
+        "triangleCount": 320
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1918,
+        "triangleCount": 78
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 336,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 362,
+        "triangleCount": 30
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-163825",
+      "pandId": "0363100012163825",
+      "buildingId": "NL.IMBAG.Pand.0363100012163825",
+      "address": "Pieter Cornelisz. Hooftstraat 38A-40",
+      "frontage": {
+       "x0": 49.802,
+       "x1": 55.892,
+       "widthM": 6.09
+      },
+      "bounds": {
+       "min": [
+        42.206,
+        0,
+        -18.97
+       ],
+       "max": [
+        55.892,
+        17.15,
+        0.28
+       ]
+      },
+      "triangles": 1689,
+      "ranges": [
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 187
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1440,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1536,
+        "triangleCount": 328
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 8500,
+        "triangleCount": 456
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 1432,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 2520,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 1996,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 64,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 345,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 392,
+        "triangleCount": 53
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-165601",
+      "pandId": "0363100012165601",
+      "buildingId": "NL.IMBAG.Pand.0363100012165601",
+      "address": "Pieter Cornelisz. Hooftstraat 36",
+      "frontage": {
+       "x0": 55.892,
+       "x1": 61.589,
+       "widthM": 5.697
+      },
+      "bounds": {
+       "min": [
+        55.848,
+        0,
+        -18.862
+       ],
+       "max": [
+        61.589,
+        15.077,
+        0.282
+       ]
+      },
+      "triangles": 1333,
+      "ranges": [
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1552,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 1864,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 8956,
+        "triangleCount": 424
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 1568,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 2640,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 0,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 2104,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 58,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 354,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 445,
+        "triangleCount": 40
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-155485",
+      "pandId": "0363100012155485",
+      "buildingId": "NL.IMBAG.Pand.0363100012155485",
+      "address": "Pieter Cornelisz. Hooftstraat 34-34A",
+      "frontage": {
+       "x0": 64.551,
+       "x1": 67.266,
+       "widthM": 2.715
+      },
+      "bounds": {
+       "min": [
+        61.538,
+        0,
+        -11.718
+       ],
+       "max": [
+        67.277,
+        15.3,
+        0.057
+       ]
+      },
+      "triangles": 444,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 58
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1640,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 2048,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 9380,
+        "triangleCount": 196
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 1748,
+        "triangleCount": 92
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 2204,
+        "triangleCount": 42
+       },
+       {
+        "primitive": 58,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 363,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 485,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-152416",
+      "pandId": "0363100012152416",
+      "buildingId": "NL.IMBAG.Pand.0363100012152416",
+      "address": "Pieter Cornelisz. Hooftstraat 32-32B",
+      "frontage": {
+       "x0": 67.266,
+       "x1": 72.749,
+       "widthM": 5.483
+      },
+      "bounds": {
+       "min": [
+        66.988,
+        0,
+        -18.929
+       ],
+       "max": [
+        72.749,
+        15.296,
+        0.393
+       ]
+      },
+      "triangles": 1148,
+      "ranges": [
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 129
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1652,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 2060,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 9576,
+        "triangleCount": 424
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 2246,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 381,
+        "triangleCount": 17
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 487,
+        "triangleCount": 22
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-166357",
+      "pandId": "0363100012166357",
+      "buildingId": "NL.IMBAG.Pand.0363100012166357",
+      "address": "Pieter Cornelisz. Hooftstraat 30",
+      "frontage": {
+       "x0": 72.749,
+       "x1": 78.48,
+       "widthM": 5.731
+      },
+      "bounds": {
+       "min": [
+        72.505,
+        0,
+        -11.754
+       ],
+       "max": [
+        78.598,
+        15.354,
+        0.578
+       ]
+      },
+      "triangles": 1343,
+      "ranges": [
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 1764,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 2244,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 10000,
+        "triangleCount": 480
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
+        "triangleCount": 98
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 2346,
+        "triangleCount": 114
+       },
+       {
+        "primitive": 63,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 398,
+        "triangleCount": 33
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 509,
+        "triangleCount": 18
+       }
+      ]
+     }
+    ],
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-30-78.kr.glb?asset=84f594319af7da8f",
+     "sha256": "84f594319af7da8fda91617be7e0347d2dca56fbd0b5c172e1905bf05683a5b5",
+     "bytes": 706940,
+     "triangles": 29407,
+     "asOf": "2026-11-14"
+    }
+   }
+  }
+ ]
+}

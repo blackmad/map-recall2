@@ -1,0 +1,158 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "retief-45-75-r2",
+ "chunks": [
+  {
+   "seq": 113,
+   "entry": {
+    "id": "chunk-face-retief-45-75-r2",
+    "category": "street-survey",
+    "name": "face-retief-45-75-r2",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-retief-45-75-r2.glb?asset=840f47bd92fa1920",
+    "sha256": "840f47bd92fa1920425447a708b979b5fd377d1cd0c699e5196231a9e7d8534c",
+    "bytes": 59680,
+    "triangles": 2052,
+    "primitives": 9,
+    "instance": {
+     "anchor": [
+      4.9223555243169725,
+      52.35552542106083
+     ],
+     "northOffsetDegrees": 152.5568,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -2.977,
+      0,
+      -13.449
+     ],
+     "max": [
+      2.983,
+      16.32,
+      0.645
+     ]
+    },
+    "height": 16.32,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012154435"
+    ],
+    "replaces": [
+     "ordinary-0363100012154435"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9223943,
+         52.3555377
+        ],
+        [
+         4.9223167,
+         52.3555131
+        ],
+        [
+         4.9223821,
+         52.3554358
+        ],
+        [
+         4.922414,
+         52.3554459
+        ],
+        [
+         4.9224386,
+         52.3554167
+        ],
+        [
+         4.9224847,
+         52.3554306
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "retief-154435",
+      "pandId": "0363100012154435",
+      "buildingId": "NL.IMBAG.Pand.0363100012154435",
+      "address": "Retiefstraat 57",
+      "frontage": {
+       "x0": -2.977,
+       "x1": 2.977,
+       "widthM": 5.955
+      },
+      "bounds": {
+       "min": [
+        -2.977,
+        0,
+        -13.449
+       ],
+       "max": [
+        2.983,
+        16.32,
+        0.645
+       ]
+      },
+      "triangles": 2052,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 87
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 904
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 21
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "840f47bd92fa1920",
+     "buildVersion": 4,
+     "bytes": 28472,
+     "triangles": 1500
+    }
+   }
+  }
+ ]
+}

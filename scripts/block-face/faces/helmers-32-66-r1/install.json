@@ -1,0 +1,271 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "helmers-32-66-r1",
+ "chunks": [
+  {
+   "seq": 124,
+   "entry": {
+    "id": "chunk-face-helmers-32-66-r1",
+    "category": "street-survey",
+    "name": "face-helmers-32-66-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helmers-32-66-r1.glb?asset=39c8053ac8a9c8f7",
+    "sha256": "39c8053ac8a9c8f7b3a199517a207c9311b9ddae780dc362e0460a23d4d20eda",
+    "bytes": 129848,
+    "triangles": 5125,
+    "primitives": 14,
+    "instance": {
+     "anchor": [
+      4.8759111188542015,
+      52.364961163045514
+     ],
+     "northOffsetDegrees": 334.4122,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -5.94,
+      0,
+      -14.166
+     ],
+     "max": [
+      5.871,
+      18.629,
+      0.647
+     ]
+    },
+    "height": 18.629,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012165412",
+     "NL.IMBAG.Pand.0363100012163126"
+    ],
+    "replaces": [
+     "ordinary-0363100012165412",
+     "ordinary-0363100012163126"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8758347,
+         52.3650573
+        ],
+        [
+         4.8757602,
+         52.3650357
+        ],
+        [
+         4.8758325,
+         52.3649381
+        ],
+        [
+         4.8759119,
+         52.3649612
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8759885,
+         52.3649837
+        ],
+        [
+         4.8758996,
+         52.3650984
+        ],
+        [
+         4.8758536,
+         52.3650851
+        ],
+        [
+         4.8758677,
+         52.3650669
+        ],
+        [
+         4.8758347,
+         52.3650573
+        ],
+        [
+         4.8759116,
+         52.3649616
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "helmers-165412",
+      "pandId": "0363100012165412",
+      "buildingId": "NL.IMBAG.Pand.0363100012165412",
+      "address": "Derde Helmersstraat 62",
+      "frontage": {
+       "x0": -5.94,
+       "x1": 0.05,
+       "widthM": 5.99
+      },
+      "bounds": {
+       "min": [
+        -5.94,
+        0,
+        -11.956
+       ],
+       "max": [
+        0.05,
+        18.629,
+        0.647
+       ]
+      },
+      "triangles": 2548,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 1368
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 300
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "helmers-163126",
+      "pandId": "0363100012163126",
+      "buildingId": "NL.IMBAG.Pand.0363100012163126",
+      "address": "Derde Helmersstraat 60",
+      "frontage": {
+       "x0": 0.05,
+       "x1": 5.841,
+       "widthM": 5.791
+      },
+      "bounds": {
+       "min": [
+        -0.086,
+        0,
+        -14.166
+       ],
+       "max": [
+        5.871,
+        18.617,
+        0.646
+       ]
+      },
+      "triangles": 2577,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 147
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 292,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 1368,
+        "triangleCount": 1368
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 300,
+        "triangleCount": 300
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 384,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 6,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 4,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 4,
+        "triangleCount": 5
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "39c8053ac8a9c8f7",
+     "buildVersion": 4,
+     "bytes": 38200,
+     "triangles": 1484
+    }
+   }
+  }
+ ]
+}

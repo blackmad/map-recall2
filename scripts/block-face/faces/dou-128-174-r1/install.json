@@ -1,0 +1,346 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "dou-128-174-r1",
+ "chunks": [
+  {
+   "seq": 87,
+   "entry": {
+    "id": "chunk-face-dou-128-174-r1",
+    "category": "street-survey",
+    "name": "face-dou-128-174-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-dou-128-174-r1.glb?asset=3089118a939e5ba6",
+    "sha256": "3089118a939e5ba6b1ec861847f8761fceed4ae4a6e341a52b1bf1fe5fbc2fd0",
+    "bytes": 113584,
+    "triangles": 4264,
+    "primitives": 14,
+    "instance": {
+     "anchor": [
+      4.894775607489916,
+      52.356265784643185
+     ],
+     "northOffsetDegrees": 160.9976,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -9.612,
+      0,
+      -16.006
+     ],
+     "max": [
+      10.47,
+      16.641,
+      0.507
+     ]
+    },
+    "height": 16.641,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012153387",
+     "NL.IMBAG.Pand.0363100012153232",
+     "NL.IMBAG.Pand.0363100012156601"
+    ],
+    "replaces": [
+     "ordinary-0363100012153387",
+     "ordinary-0363100012153232",
+     "ordinary-0363100012156601"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8949073,
+         52.3562935
+        ],
+        [
+         4.8948272,
+         52.3562766
+        ],
+        [
+         4.8948812,
+         52.3561801
+        ],
+        [
+         4.8949632,
+         52.3561973
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8947308,
+         52.3562564
+        ],
+        [
+         4.8948038,
+         52.3561201
+        ],
+        [
+         4.8949031,
+         52.3561409
+        ],
+        [
+         4.8948272,
+         52.3562766
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8946303,
+         52.3562352
+        ],
+        [
+         4.8947075,
+         52.3560998
+        ],
+        [
+         4.8948038,
+         52.3561201
+        ],
+        [
+         4.8947308,
+         52.3562564
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "dou-153387",
+      "pandId": "0363100012153387",
+      "buildingId": "NL.IMBAG.Pand.0363100012153387",
+      "address": "Gerard Doustraat 168",
+      "frontage": {
+       "x0": -9.486,
+       "x1": -3.718,
+       "widthM": 5.768
+      },
+      "bounds": {
+       "min": [
+        -9.612,
+        0,
+        -11.4
+       ],
+       "max": [
+        -3.704,
+        15.717,
+        0.507
+       ]
+      },
+      "triangles": 2010,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 34
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 1220
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 360
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "dou-153232",
+      "pandId": "0363100012153232",
+      "buildingId": "NL.IMBAG.Pand.0363100012153232",
+      "address": "Gerard Doustraat 166",
+      "frontage": {
+       "x0": -3.718,
+       "x1": 3.226,
+       "widthM": 6.944
+      },
+      "bounds": {
+       "min": [
+        -3.718,
+        0,
+        -16.006
+       ],
+       "max": [
+        3.449,
+        16.638,
+        0.507
+       ]
+      },
+      "triangles": 1068,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 220,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 1220,
+        "triangleCount": 620
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 40,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 360,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 9,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 6,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "dou-156601",
+      "pandId": "0363100012156601",
+      "buildingId": "NL.IMBAG.Pand.0363100012156601",
+      "address": "Gerard Doustraat 164",
+      "frontage": {
+       "x0": 3.226,
+       "x1": 10.47,
+       "widthM": 7.244
+      },
+      "bounds": {
+       "min": [
+        3.226,
+        0,
+        -15.999
+       ],
+       "max": [
+        10.47,
+        16.641,
+        0.507
+       ]
+      },
+      "triangles": 1186,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 404,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 1840,
+        "triangleCount": 508
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 80,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 486,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 21,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 1,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 16,
+        "triangleCount": 10
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "3089118a939e5ba6",
+     "buildVersion": 4,
+     "bytes": 38964,
+     "triangles": 1499
+    }
+   }
+  }
+ ]
+}

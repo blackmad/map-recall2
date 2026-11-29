@@ -1,0 +1,537 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "tex-1-59-r1",
+ "chunks": [
+  {
+   "seq": 186,
+   "entry": {
+    "id": "chunk-face-tex-1-59-r1",
+    "category": "street-survey",
+    "name": "face-tex-1-59-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-tex-1-59-r1.glb?asset=2899bf4f8f9d9a71",
+    "sha256": "2899bf4f8f9d9a71a148da68bc51b1d2b9efb88f162dcca03c8b5913b4ed95b8",
+    "bytes": 199848,
+    "triangles": 8643,
+    "primitives": 8,
+    "instance": {
+     "anchor": [
+      4.893872918012515,
+      52.3589613262484
+     ],
+     "northOffsetDegrees": 5.2833,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -15.258,
+      0,
+      -13.187
+     ],
+     "max": [
+      15.269,
+      15.988,
+      0.658
+     ]
+    },
+    "height": 15.988,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012179436",
+     "NL.IMBAG.Pand.0363100012179435",
+     "NL.IMBAG.Pand.0363100012179430",
+     "NL.IMBAG.Pand.0363100012179429",
+     "NL.IMBAG.Pand.0363100012179383"
+    ],
+    "replaces": [
+     "ordinary-0363100012179436",
+     "ordinary-0363100012179435",
+     "ordinary-0363100012179430",
+     "ordinary-0363100012179429",
+     "ordinary-0363100012179383"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8937567,
+         52.3590837
+        ],
+        [
+         4.8937054,
+         52.3590866
+        ],
+        [
+         4.8937059,
+         52.3590894
+        ],
+        [
+         4.8936679,
+         52.3590916
+        ],
+        [
+         4.8936499,
+         52.3589741
+        ],
+        [
+         4.8937391,
+         52.3589691
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8938459,
+         52.3590785
+        ],
+        [
+         4.8937947,
+         52.3590815
+        ],
+        [
+         4.8937951,
+         52.3590843
+        ],
+        [
+         4.8937571,
+         52.3590865
+        ],
+        [
+         4.8937391,
+         52.3589691
+        ],
+        [
+         4.8938283,
+         52.358964
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8939352,
+         52.3590734
+        ],
+        [
+         4.8938838,
+         52.3590764
+        ],
+        [
+         4.8938843,
+         52.3590792
+        ],
+        [
+         4.8938463,
+         52.3590813
+        ],
+        [
+         4.8938283,
+         52.3589631
+        ],
+        [
+         4.8939174,
+         52.358958
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8940243,
+         52.3590683
+        ],
+        [
+         4.8939732,
+         52.3590712
+        ],
+        [
+         4.8939736,
+         52.359074
+        ],
+        [
+         4.8939356,
+         52.3590762
+        ],
+        [
+         4.8939177,
+         52.358959
+        ],
+        [
+         4.8940068,
+         52.358954
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8941134,
+         52.3590632
+        ],
+        [
+         4.8940623,
+         52.3590661
+        ],
+        [
+         4.8940627,
+         52.3590689
+        ],
+        [
+         4.8940247,
+         52.3590711
+        ],
+        [
+         4.8940068,
+         52.358954
+        ],
+        [
+         4.8940959,
+         52.358949
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "tex-179436",
+      "pandId": "0363100012179436",
+      "buildingId": "NL.IMBAG.Pand.0363100012179436",
+      "address": "Den Texstraat 7",
+      "frontage": {
+       "x0": -15.258,
+       "x1": -9.156,
+       "widthM": 6.102
+      },
+      "bounds": {
+       "min": [
+        -15.258,
+        0,
+        -13.187
+       ],
+       "max": [
+        -9.137,
+        15.868,
+        0.603
+       ]
+      },
+      "triangles": 1863,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 47
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 560
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 992
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 202
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "tex-179435",
+      "pandId": "0363100012179435",
+      "buildingId": "NL.IMBAG.Pand.0363100012179435",
+      "address": "Den Texstraat 9",
+      "frontage": {
+       "x0": -9.156,
+       "x1": -3.051,
+       "widthM": 6.105
+      },
+      "bounds": {
+       "min": [
+        -9.157,
+        0,
+        -13.179
+       ],
+       "max": [
+        -3.033,
+        15.888,
+        0.433
+       ]
+      },
+      "triangles": 1580,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 47,
+        "triangleCount": 39
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 560,
+        "triangleCount": 498
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 28,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 992,
+        "triangleCount": 788
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 202,
+        "triangleCount": 198
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 13,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 9,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "tex-179430",
+      "pandId": "0363100012179430",
+      "buildingId": "NL.IMBAG.Pand.0363100012179430",
+      "address": "Den Texstraat 11",
+      "frontage": {
+       "x0": -3.051,
+       "x1": 3.056,
+       "widthM": 6.106
+      },
+      "bounds": {
+       "min": [
+        -3.051,
+        0,
+        -13.169
+       ],
+       "max": [
+        3.079,
+        15.988,
+        0.658
+       ]
+      },
+      "triangles": 1780,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 86,
+        "triangleCount": 41
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 1058,
+        "triangleCount": 488
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 56,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 1780,
+        "triangleCount": 992
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 400,
+        "triangleCount": 202
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 23,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 16,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "tex-179429",
+      "pandId": "0363100012179429",
+      "buildingId": "NL.IMBAG.Pand.0363100012179429",
+      "address": "Den Texstraat 13",
+      "frontage": {
+       "x0": 3.056,
+       "x1": 9.155,
+       "widthM": 6.099
+      },
+      "bounds": {
+       "min": [
+        3.056,
+        0,
+        -13.161
+       ],
+       "max": [
+        9.175,
+        15.867,
+        0.434
+       ]
+      },
+      "triangles": 1642,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 127,
+        "triangleCount": 29
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 1546,
+        "triangleCount": 570
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 84,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 2772,
+        "triangleCount": 788
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 602,
+        "triangleCount": 198
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 36,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 20,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "tex-179383",
+      "pandId": "0363100012179383",
+      "buildingId": "NL.IMBAG.Pand.0363100012179383",
+      "address": "Den Texstraat 15",
+      "frontage": {
+       "x0": 9.155,
+       "x1": 15.25,
+       "widthM": 6.096
+      },
+      "bounds": {
+       "min": [
+        9.155,
+        0,
+        -13.151
+       ],
+       "max": [
+        15.269,
+        15.987,
+        0.602
+       ]
+      },
+      "triangles": 1778,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 156,
+        "triangleCount": 39
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 2116,
+        "triangleCount": 488
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 112,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 3560,
+        "triangleCount": 992
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 800,
+        "triangleCount": 202
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 46,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 27,
+        "triangleCount": 4
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "2899bf4f8f9d9a71",
+     "buildVersion": 4,
+     "bytes": 36108,
+     "triangles": 1494
+    }
+   }
+  }
+ ]
+}

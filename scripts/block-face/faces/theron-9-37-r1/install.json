@@ -1,0 +1,243 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "theron-9-37-r1",
+ "chunks": [
+  {
+   "seq": 109,
+   "entry": {
+    "id": "chunk-face-theron-9-37-r1",
+    "category": "street-survey",
+    "name": "face-theron-9-37-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-theron-9-37-r1.glb?asset=c28904fa776e2902",
+    "sha256": "c28904fa776e2902cf8a30b69be63014e87645b9f0f2e7ec319c23fca806046f",
+    "bytes": 109556,
+    "triangles": 4530,
+    "primitives": 9,
+    "instance": {
+     "anchor": [
+      4.915891679351537,
+      52.35231515426615
+     ],
+     "northOffsetDegrees": 102.2725,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -11.921,
+      0,
+      -9.716
+     ],
+     "max": [
+      11.921,
+      13.93,
+      0.6
+     ]
+    },
+    "height": 13.93,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012138289",
+     "NL.IMBAG.Pand.0363100012148172"
+    ],
+    "replaces": [
+     "ordinary-0363100012138289",
+     "ordinary-0363100012148172"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9160677,
+         52.3524013
+        ],
+        [
+         4.915929,
+         52.3524198
+        ],
+        [
+         4.9158917,
+         52.3523152
+        ],
+        [
+         4.9160304,
+         52.3522966
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9160304,
+         52.3522966
+        ],
+        [
+         4.9158917,
+         52.3523152
+        ],
+        [
+         4.9158544,
+         52.3522105
+        ],
+        [
+         4.9159932,
+         52.3521919
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "theron-138289",
+      "pandId": "0363100012138289",
+      "buildingId": "NL.IMBAG.Pand.0363100012138289",
+      "address": "Danie Theronstraat 13A",
+      "frontage": {
+       "x0": -11.92,
+       "x1": 0,
+       "widthM": 11.919
+      },
+      "bounds": {
+       "min": [
+        -11.921,
+        0,
+        -9.716
+       ],
+       "max": [
+        0.001,
+        13.93,
+        0.6
+       ]
+      },
+      "triangles": 2265,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 27
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 1652
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 328
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "theron-148172",
+      "pandId": "0363100012148172",
+      "buildingId": "NL.IMBAG.Pand.0363100012148172",
+      "address": "Danie Theronstraat 17A",
+      "frontage": {
+       "x0": 0,
+       "x1": 11.92,
+       "widthM": 11.921
+      },
+      "bounds": {
+       "min": [
+        0,
+        0,
+        -9.716
+       ],
+       "max": [
+        11.921,
+        13.93,
+        0.6
+       ]
+      },
+      "triangles": 2265,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 27,
+        "triangleCount": 27
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 204,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 10,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 1652,
+        "triangleCount": 1652
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 328,
+        "triangleCount": 328
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 4,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 4,
+        "triangleCount": 4
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "c28904fa776e2902",
+     "buildVersion": 4,
+     "bytes": 34696,
+     "triangles": 1498
+    }
+   }
+  }
+ ]
+}

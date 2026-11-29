@@ -1,0 +1,418 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "zaanhof-99-104",
+ "chunks": [
+  {
+   "seq": 133,
+   "entry": {
+    "id": "chunk-face-zaanhof-99-104",
+    "category": "street-survey",
+    "name": "face-zaanhof-99-104",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-zaanhof-99-104.glb?asset=a79865c6d944f0d5",
+    "sha256": "a79865c6d944f0d51b2b99178f08570e44feec2e7c6bd74435f0bcd83f82e703",
+    "bytes": 94064,
+    "triangles": 3244,
+    "primitives": 11,
+    "instance": {
+     "anchor": [
+      4.871497534507225,
+      52.39238824138645
+     ],
+     "northOffsetDegrees": 271.0717,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -8.739,
+      0,
+      -9.474
+     ],
+     "max": [
+      8.847,
+      11.545,
+      0.28
+     ]
+    },
+    "height": 11.545,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012066165",
+     "NL.IMBAG.Pand.0363100012116074",
+     "NL.IMBAG.Pand.0363100012131022"
+    ],
+    "replaces": [
+     "ordinary-0363100012066165",
+     "ordinary-0363100012116074",
+     "ordinary-0363100012131022"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8714956,
+         52.3923613
+        ],
+        [
+         4.871358,
+         52.3923633
+        ],
+        [
+         4.8713571,
+         52.3923456
+        ],
+        [
+         4.8713696,
+         52.3923453
+        ],
+        [
+         4.8713677,
+         52.3923112
+        ],
+        [
+         4.8714951,
+         52.3923099
+        ],
+        [
+         4.8714965,
+         52.3923443
+        ],
+        [
+         4.8714949,
+         52.3923444
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8714994,
+         52.3924149
+        ],
+        [
+         4.8713734,
+         52.3924171
+        ],
+        [
+         4.8713717,
+         52.3923846
+        ],
+        [
+         4.8713592,
+         52.392385
+        ],
+        [
+         4.871358,
+         52.3923633
+        ],
+        [
+         4.8714956,
+         52.3923613
+        ],
+        [
+         4.8714963,
+         52.392378
+        ],
+        [
+         4.8714979,
+         52.392378
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8715,
+         52.3924672
+        ],
+        [
+         4.8713762,
+         52.3924689
+        ],
+        [
+         4.8713637,
+         52.3924693
+        ],
+        [
+         4.8713627,
+         52.39245
+        ],
+        [
+         4.8713752,
+         52.3924497
+        ],
+        [
+         4.8713734,
+         52.3924171
+        ],
+        [
+         4.8714994,
+         52.3924149
+        ],
+        [
+         4.871501,
+         52.3924513
+        ],
+        [
+         4.8714993,
+         52.3924513
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "zaanhof-066165",
+      "pandId": "0363100012066165",
+      "buildingId": "NL.IMBAG.Pand.0363100012066165",
+      "address": "Zaanhof 99",
+      "frontage": {
+       "x0": -8.723,
+       "x1": -3.002,
+       "widthM": 5.721
+      },
+      "bounds": {
+       "min": [
+        -8.739,
+        0,
+        -9.47
+       ],
+       "max": [
+        -2.949,
+        11.477,
+        0.202
+       ]
+      },
+      "triangles": 1073,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 247
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 424
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       }
+      ]
+     },
+     {
+      "recipeId": "zaanhof-116074",
+      "pandId": "0363100012116074",
+      "buildingId": "NL.IMBAG.Pand.0363100012116074",
+      "address": "Zaanhof 101",
+      "frontage": {
+       "x0": -3.002,
+       "x1": 2.97,
+       "widthM": 5.972
+      },
+      "bounds": {
+       "min": [
+        -3.004,
+        0,
+        -9.474
+       ],
+       "max": [
+        3.047,
+        11.545,
+        0.279
+       ]
+      },
+      "triangles": 1070,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 96,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 68,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 247,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 20,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 36,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 424,
+        "triangleCount": 440
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 56,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 56,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 18,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 28,
+        "triangleCount": 22
+       }
+      ]
+     },
+     {
+      "recipeId": "zaanhof-131022",
+      "pandId": "0363100012131022",
+      "buildingId": "NL.IMBAG.Pand.0363100012131022",
+      "address": "Zaanhof 103",
+      "frontage": {
+       "x0": 2.97,
+       "x1": 8.785,
+       "widthM": 5.815
+      },
+      "bounds": {
+       "min": [
+        2.97,
+        0,
+        -9.307
+       ],
+       "max": [
+        8.847,
+        11.473,
+        0.28
+       ]
+      },
+      "triangles": 1101,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 192,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 136,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 475,
+        "triangleCount": 269
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 40,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 72,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 864,
+        "triangleCount": 424
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 112,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 116,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 38,
+        "triangleCount": 34
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 50,
+        "triangleCount": 18
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "a79865c6d944f0d5",
+     "buildVersion": 4,
+     "bytes": 38064,
+     "triangles": 1475
+    }
+   }
+  }
+ ]
+}

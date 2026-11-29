@@ -1,0 +1,291 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "pretorius-71-95-r1",
+ "chunks": [
+  {
+   "seq": 99,
+   "entry": {
+    "id": "chunk-face-pretorius-71-95-r1",
+    "category": "street-survey",
+    "name": "face-pretorius-71-95-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-pretorius-71-95-r1.glb?asset=edd877264f8db66d",
+    "sha256": "edd877264f8db66dae81292f90fcc115330ac6bc0feb74f9c59b19dc00a9a5c6",
+    "bytes": 117040,
+    "triangles": 4464,
+    "primitives": 10,
+    "instance": {
+     "anchor": [
+      4.921325184261987,
+      52.35453393870728
+     ],
+     "northOffsetDegrees": 153.2801,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -6.785,
+      0,
+      -16.666
+     ],
+     "max": [
+      6.804,
+      16.989,
+      0.754
+     ]
+    },
+    "height": 16.989,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012065205",
+     "NL.IMBAG.Pand.0363100012076837"
+    ],
+    "replaces": [
+     "ordinary-0363100012065205",
+     "ordinary-0363100012076837"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9214147,
+         52.3545607
+        ],
+        [
+         4.9213664,
+         52.3545458
+        ],
+        [
+         4.9213654,
+         52.3545471
+        ],
+        [
+         4.9213248,
+         52.3545346
+        ],
+        [
+         4.9213959,
+         52.3544478
+        ],
+        [
+         4.9214182,
+         52.3544547
+        ],
+        [
+         4.921457,
+         52.3544073
+        ],
+        [
+         4.9215018,
+         52.354421
+        ],
+        [
+         4.9214629,
+         52.3544684
+        ],
+        [
+         4.9214848,
+         52.3544751
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9213248,
+         52.3545346
+        ],
+        [
+         4.9212841,
+         52.3545221
+        ],
+        [
+         4.9212852,
+         52.3545208
+        ],
+        [
+         4.9212365,
+         52.3545059
+        ],
+        [
+         4.9213066,
+         52.3544204
+        ],
+        [
+         4.9213289,
+         52.3544272
+        ],
+        [
+         4.9213677,
+         52.3543798
+        ],
+        [
+         4.9214124,
+         52.3543936
+        ],
+        [
+         4.9213736,
+         52.354441
+        ],
+        [
+         4.9213959,
+         52.3544478
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "pretorius-065205",
+      "pandId": "0363100012065205",
+      "buildingId": "NL.IMBAG.Pand.0363100012065205",
+      "address": "Pretoriusstraat 79",
+      "frontage": {
+       "x0": -6.783,
+       "x1": -0.009,
+       "widthM": 6.774
+      },
+      "bounds": {
+       "min": [
+        -6.785,
+        0,
+        -16.666
+       ],
+       "max": [
+        -0.006,
+        16.986,
+        0.751
+       ]
+      },
+      "triangles": 2240,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 125
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 492
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 944
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 196
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "pretorius-076837",
+      "pandId": "0363100012076837",
+      "buildingId": "NL.IMBAG.Pand.0363100012076837",
+      "address": "Pretoriusstraat 81",
+      "frontage": {
+       "x0": -0.009,
+       "x1": 6.801,
+       "widthM": 6.809
+      },
+      "bounds": {
+       "min": [
+        -0.009,
+        0,
+        -16.664
+       ],
+       "max": [
+        6.804,
+        16.989,
+        0.754
+       ]
+      },
+      "triangles": 2224,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 492,
+        "triangleCount": 492
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 944,
+        "triangleCount": 944
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 444,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 196,
+        "triangleCount": 196
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 6,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 9,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 12,
+        "triangleCount": 17
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "edd877264f8db66d",
+     "buildVersion": 4,
+     "bytes": 38936,
+     "triangles": 1495
+    }
+   }
+  }
+ ]
+}

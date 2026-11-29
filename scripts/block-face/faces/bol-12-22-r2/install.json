@@ -1,0 +1,282 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "bol-12-22-r2",
+ "chunks": [
+  {
+   "seq": 70,
+   "entry": {
+    "id": "chunk-face-bol-12-22-r2",
+    "category": "street-survey",
+    "name": "face-bol-12-22-r2",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-12-22-r2.glb?asset=17cd9bb600369c12",
+    "sha256": "17cd9bb600369c12c009b15f4142bc4a375fdef536f805e19d12c5a5f6c054ec",
+    "bytes": 75324,
+    "triangles": 2487,
+    "primitives": 13,
+    "instance": {
+     "anchor": [
+      4.890601001033031,
+      52.35717735153661
+     ],
+     "northOffsetDegrees": 275.4064,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -6.595,
+      0,
+      -23.558
+     ],
+     "max": [
+      6.361,
+      14.749,
+      0.508
+     ]
+    },
+    "height": 14.749,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012164618",
+     "NL.IMBAG.Pand.0363100012156333",
+     "w277216400",
+     "w277216459",
+     "w277216482"
+    ],
+    "replaces": [
+     "ordinary-0363100012164618",
+     "ordinary-0363100012156333"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8906012,
+         52.3571784
+        ],
+        [
+         4.8904219,
+         52.3571889
+        ],
+        [
+         4.8904217,
+         52.3571876
+        ],
+        [
+         4.8903632,
+         52.3571909
+        ],
+        [
+         4.8903634,
+         52.3571923
+        ],
+        [
+         4.8902575,
+         52.3571984
+        ],
+        [
+         4.8902482,
+         52.3571383
+        ],
+        [
+         4.8905919,
+         52.3571183
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8906098,
+         52.3572343
+        ],
+        [
+         4.8904305,
+         52.3572447
+        ],
+        [
+         4.8904219,
+         52.3571889
+        ],
+        [
+         4.8906012,
+         52.3571784
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "bol-164618",
+      "pandId": "0363100012164618",
+      "buildingId": "NL.IMBAG.Pand.0363100012164618",
+      "address": "Ferdinand Bolstraat 14",
+      "frontage": {
+       "x0": -6.595,
+       "x1": 0.117,
+       "widthM": 6.712
+      },
+      "bounds": {
+       "min": [
+        -6.595,
+        0,
+        -23.558
+       ],
+       "max": [
+        0.128,
+        14.749,
+        0.508
+       ]
+      },
+      "triangles": 1243,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 95
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 508
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 19
+       }
+      ]
+     },
+     {
+      "recipeId": "bol-156333",
+      "pandId": "0363100012156333",
+      "buildingId": "NL.IMBAG.Pand.0363100012156333",
+      "address": "Ferdinand Bolstraat 12",
+      "frontage": {
+       "x0": 0.117,
+       "x1": 6.36,
+       "widthM": 6.243
+      },
+      "bounds": {
+       "min": [
+        0.117,
+        0,
+        -12.309
+       ],
+       "max": [
+        6.361,
+        14.714,
+        0.507
+       ]
+      },
+      "triangles": 1244,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 55
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 184,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 508,
+        "triangleCount": 556
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 40,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 126,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 13,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 19,
+        "triangleCount": 9
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "17cd9bb600369c12",
+     "buildVersion": 4,
+     "bytes": 35432,
+     "triangles": 1499
+    }
+   }
+  }
+ ]
+}

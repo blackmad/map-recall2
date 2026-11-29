@@ -1,0 +1,1167 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "bellamyplein-18-38-r1",
+ "chunks": [
+  {
+   "seq": 19,
+   "entry": {
+    "id": "chunk-face-bellamyplein-18-38-r1",
+    "category": "street-survey",
+    "name": "face-bellamyplein-18-38-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bellamyplein-18-38-r1.glb?asset=ad632dc296b0b553",
+    "sha256": "ad632dc296b0b5533abaa46d57a41a24b148a181a2f0efd8bd85893957b839b3",
+    "bytes": 537532,
+    "triangles": 24053,
+    "primitives": 39,
+    "instance": {
+     "anchor": [
+      4.867200218507594,
+      52.367949679997615
+     ],
+     "northOffsetDegrees": 247.7222,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -27.547,
+      0,
+      -15.762
+     ],
+     "max": [
+      27.718,
+      16.464,
+      1.134
+     ]
+    },
+    "height": 16.464,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012164224",
+     "NL.IMBAG.Pand.0363100012163466",
+     "NL.IMBAG.Pand.0363100012153217",
+     "NL.IMBAG.Pand.0363100012159793",
+     "NL.IMBAG.Pand.0363100012166965",
+     "NL.IMBAG.Pand.0363100012162005",
+     "NL.IMBAG.Pand.0363100012159962",
+     "NL.IMBAG.Pand.0363100012158557",
+     "NL.IMBAG.Pand.0363100012163720",
+     "NL.IMBAG.Pand.0363100012164492"
+    ],
+    "replaces": [
+     "ordinary-0363100012164224",
+     "ordinary-0363100012163466",
+     "ordinary-0363100012153217",
+     "ordinary-0363100012159793",
+     "ordinary-0363100012166965",
+     "ordinary-0363100012162005",
+     "ordinary-0363100012159962",
+     "ordinary-0363100012158557",
+     "ordinary-0363100012163720",
+     "ordinary-0363100012164492"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8673235,
+         52.3677665
+        ],
+        [
+         4.8671362,
+         52.367721
+        ],
+        [
+         4.8671668,
+         52.3676753
+        ],
+        [
+         4.8673545,
+         52.3677208
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8672924,
+         52.3678123
+        ],
+        [
+         4.8671053,
+         52.3677669
+        ],
+        [
+         4.8671362,
+         52.367721
+        ],
+        [
+         4.8673235,
+         52.3677665
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8672615,
+         52.367858
+        ],
+        [
+         4.8670747,
+         52.3678126
+        ],
+        [
+         4.8671053,
+         52.3677669
+        ],
+        [
+         4.8672924,
+         52.3678123
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8672305,
+         52.367904
+        ],
+        [
+         4.8670438,
+         52.3678586
+        ],
+        [
+         4.8670747,
+         52.3678126
+        ],
+        [
+         4.8672615,
+         52.367858
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8672003,
+         52.3679495
+        ],
+        [
+         4.8669859,
+         52.3678973
+        ],
+        [
+         4.8670163,
+         52.3678518
+        ],
+        [
+         4.8672305,
+         52.367904
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8671691,
+         52.3679956
+        ],
+        [
+         4.8669823,
+         52.3679503
+        ],
+        [
+         4.8670133,
+         52.3679041
+        ],
+        [
+         4.8672003,
+         52.3679495
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8671387,
+         52.3680413
+        ],
+        [
+         4.8669517,
+         52.3679959
+        ],
+        [
+         4.8669823,
+         52.3679503
+        ],
+        [
+         4.8671691,
+         52.3679956
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8671081,
+         52.368087
+        ],
+        [
+         4.866921,
+         52.3680416
+        ],
+        [
+         4.8669517,
+         52.3679959
+        ],
+        [
+         4.8671387,
+         52.3680413
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8670773,
+         52.3681328
+        ],
+        [
+         4.8668903,
+         52.3680874
+        ],
+        [
+         4.866921,
+         52.3680416
+        ],
+        [
+         4.8671081,
+         52.368087
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8670472,
+         52.3681787
+        ],
+        [
+         4.8667792,
+         52.3681137
+        ],
+        [
+         4.8667943,
+         52.3680907
+        ],
+        [
+         4.8668749,
+         52.3681103
+        ],
+        [
+         4.8668903,
+         52.3680874
+        ],
+        [
+         4.8670773,
+         52.3681328
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "bellamyplein-164224",
+      "pandId": "0363100012164224",
+      "buildingId": "NL.IMBAG.Pand.0363100012164224",
+      "address": "Bellamyplein 38",
+      "frontage": {
+       "x0": -27.547,
+       "x1": -22.047,
+       "widthM": 5.5
+      },
+      "bounds": {
+       "min": [
+        -27.547,
+        0,
+        -13.744
+       ],
+       "max": [
+        -21.881,
+        16.046,
+        1.134
+       ]
+      },
+      "triangles": 2425,
+      "ranges": [
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 155
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 1316
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       }
+      ]
+     },
+     {
+      "recipeId": "bellamyplein-163466",
+      "pandId": "0363100012163466",
+      "buildingId": "NL.IMBAG.Pand.0363100012163466",
+      "address": "Bellamyplein 36",
+      "frontage": {
+       "x0": -22.047,
+       "x1": -16.524,
+       "widthM": 5.523
+      },
+      "bounds": {
+       "min": [
+        -22.047,
+        0,
+        -13.743
+       ],
+       "max": [
+        -16.356,
+        16.022,
+        1.11
+       ]
+      },
+      "triangles": 2413,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 143
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 168,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 36,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 1316,
+        "triangleCount": 1316
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 384,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 292,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 1,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 3,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "bellamyplein-153217",
+      "pandId": "0363100012153217",
+      "buildingId": "NL.IMBAG.Pand.0363100012153217",
+      "address": "Bellamyplein 34",
+      "frontage": {
+       "x0": -16.524,
+       "x1": -11.022,
+       "widthM": 5.501
+      },
+      "bounds": {
+       "min": [
+        -16.524,
+        0,
+        -13.744
+       ],
+       "max": [
+        -10.857,
+        16.093,
+        1.092
+       ]
+      },
+      "triangles": 2527,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 336,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 72,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 2632,
+        "triangleCount": 1316
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 768,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 584,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 6,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 5,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 5,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "bellamyplein-159793",
+      "pandId": "0363100012159793",
+      "buildingId": "NL.IMBAG.Pand.0363100012159793",
+      "address": "Bellamyplein 32",
+      "frontage": {
+       "x0": -11.022,
+       "x1": -5.487,
+       "widthM": 5.536
+      },
+      "bounds": {
+       "min": [
+        -11.022,
+        0,
+        -13.744
+       ],
+       "max": [
+        -5.321,
+        16.055,
+        1.081
+       ]
+      },
+      "triangles": 2420,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 504,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 108,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 3948,
+        "triangleCount": 1316
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 1152,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 876,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 20,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 10,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 7,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "bellamyplein-166965",
+      "pandId": "0363100012166965",
+      "buildingId": "NL.IMBAG.Pand.0363100012166965",
+      "address": "Bellamyplein 30",
+      "frontage": {
+       "x0": -5.487,
+       "x1": -0.02,
+       "widthM": 5.466
+      },
+      "bounds": {
+       "min": [
+        -5.487,
+        0,
+        -15.762
+       ],
+       "max": [
+        0.157,
+        15.967,
+        1.087
+       ]
+      },
+      "triangles": 2557,
+      "ranges": [
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 262
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 672,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 144,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 5264,
+        "triangleCount": 1316
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 1536,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 1168,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 24,
+        "triangleCount": 27
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 12,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 9,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "bellamyplein-162005",
+      "pandId": "0363100012162005",
+      "buildingId": "NL.IMBAG.Pand.0363100012162005",
+      "address": "Bellamyplein 28",
+      "frontage": {
+       "x0": -0.02,
+       "x1": 5.537,
+       "widthM": 5.558
+      },
+      "bounds": {
+       "min": [
+        -0.02,
+        0,
+        -13.744
+       ],
+       "max": [
+        5.704,
+        16.271,
+        1.087
+       ]
+      },
+      "triangles": 2029,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 225
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 840,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 180,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 6580,
+        "triangleCount": 1028
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 1920,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 1460,
+        "triangleCount": 192
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 51,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 16,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 11,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "bellamyplein-159962",
+      "pandId": "0363100012159962",
+      "buildingId": "NL.IMBAG.Pand.0363100012159962",
+      "address": "Bellamyplein 26",
+      "frontage": {
+       "x0": 5.537,
+       "x1": 11.018,
+       "widthM": 5.481
+      },
+      "bounds": {
+       "min": [
+        5.537,
+        0,
+        -13.744
+       ],
+       "max": [
+        11.184,
+        16.043,
+        1.09
+       ]
+      },
+      "triangles": 2484,
+      "ranges": [
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 206
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 924,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 216,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 7608,
+        "triangleCount": 1316
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 2304,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 1652,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 59,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 20,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 13,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "bellamyplein-158557",
+      "pandId": "0363100012158557",
+      "buildingId": "NL.IMBAG.Pand.0363100012158557",
+      "address": "Bellamyplein 24",
+      "frontage": {
+       "x0": 11.018,
+       "x1": 16.519,
+       "widthM": 5.501
+      },
+      "bounds": {
+       "min": [
+        11.018,
+        0,
+        -13.744
+       ],
+       "max": [
+        16.685,
+        15.964,
+        1.098
+       ]
+      },
+      "triangles": 2507,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 229
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 1092,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 252,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 84,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 8924,
+        "triangleCount": 1316
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 2688,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 1944,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 70,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 23,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 15,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "bellamyplein-163720",
+      "pandId": "0363100012163720",
+      "buildingId": "NL.IMBAG.Pand.0363100012163720",
+      "address": "Bellamyplein 22",
+      "frontage": {
+       "x0": 16.519,
+       "x1": 22.032,
+       "widthM": 5.513
+      },
+      "bounds": {
+       "min": [
+        16.519,
+        0,
+        -13.745
+       ],
+       "max": [
+        22.199,
+        15.696,
+        0.175
+       ]
+      },
+      "triangles": 2129,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 30,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 229,
+        "triangleCount": 103
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 1260,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 288,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 96,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 10240,
+        "triangleCount": 1068
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 3072,
+        "triangleCount": 372
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 2236,
+        "triangleCount": 292
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 79,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 28,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 17,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "bellamyplein-164492",
+      "pandId": "0363100012164492",
+      "buildingId": "NL.IMBAG.Pand.0363100012164492",
+      "address": "Bellamyplein 20",
+      "frontage": {
+       "x0": 22.032,
+       "x1": 27.533,
+       "widthM": 5.501
+      },
+      "bounds": {
+       "min": [
+        22.031,
+        0,
+        -15.252
+       ],
+       "max": [
+        27.718,
+        16.464,
+        1.123
+       ]
+      },
+      "triangles": 2562,
+      "ranges": [
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 185
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 1428,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 324,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 108,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 11308,
+        "triangleCount": 1172
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 3444,
+        "triangleCount": 372
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 2528,
+        "triangleCount": 284
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 97,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 30,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 21,
+        "triangleCount": 2
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "ad632dc296b0b553",
+     "buildVersion": 4,
+     "bytes": 40012,
+     "triangles": 1294
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bellamyplein-18-38-r1.kr.glb?asset=ceccc1c5b088efda",
+     "sha256": "ceccc1c5b088efda562dce8667be7da749f4fdefdc01bc00f15382ff1c93f731",
+     "bytes": 539912,
+     "triangles": 24093,
+     "asOf": "2026-11-14"
+    }
+   }
+  }
+ ]
+}

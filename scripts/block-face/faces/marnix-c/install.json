@@ -1,0 +1,881 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "marnix-c",
+ "chunks": [
+  {
+   "seq": 4,
+   "entry": {
+    "id": "chunk-face-marnix-c",
+    "category": "street-survey",
+    "name": "face-marnix-c",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-marnix-c.glb?asset=6b3b6929fc20cd23",
+    "sha256": "6b3b6929fc20cd23364d04b7cdffa3431873c5256509d1d4e89ebfc488195b51",
+    "bytes": 375740,
+    "triangles": 17470,
+    "primitives": 8,
+    "instance": {
+     "anchor": [
+      4.878016903989514,
+      52.3769980741904
+     ],
+     "northOffsetDegrees": 291.1908,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -62.641,
+      0,
+      -8.139
+     ],
+     "max": [
+      62.742,
+      17.383,
+      0.373
+     ]
+    },
+    "height": 17.383,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012169033",
+     "NL.IMBAG.Pand.0363100012174107",
+     "NL.IMBAG.Pand.0363100012174112",
+     "NL.IMBAG.Pand.0363100012174116",
+     "NL.IMBAG.Pand.0363100012174121",
+     "NL.IMBAG.Pand.0363100012174192",
+     "NL.IMBAG.Pand.0363100012174292",
+     "NL.IMBAG.Pand.0363100012168167",
+     "NL.IMBAG.Pand.0363100012168218"
+    ],
+    "replaces": [
+     "ordinary-0363100012169033",
+     "ordinary-0363100012174107",
+     "ordinary-0363100012174112",
+     "ordinary-0363100012174116",
+     "ordinary-0363100012174121",
+     "ordinary-0363100012174192",
+     "ordinary-0363100012174292",
+     "ordinary-0363100012168167",
+     "ordinary-0363100012168218"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8777586,
+         52.3765898
+        ],
+        [
+         4.8776485,
+         52.3766159
+        ],
+        [
+         4.8775747,
+         52.3764993
+        ],
+        [
+         4.8776847,
+         52.3764731
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8778324,
+         52.3767064
+        ],
+        [
+         4.8777223,
+         52.3767325
+        ],
+        [
+         4.8776485,
+         52.3766159
+        ],
+        [
+         4.8777586,
+         52.3765898
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8779063,
+         52.3768231
+        ],
+        [
+         4.8777962,
+         52.3768492
+        ],
+        [
+         4.8777223,
+         52.3767325
+        ],
+        [
+         4.8778324,
+         52.3767064
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8779801,
+         52.3769397
+        ],
+        [
+         4.87787,
+         52.3769659
+        ],
+        [
+         4.8777962,
+         52.3768492
+        ],
+        [
+         4.8779063,
+         52.3768231
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.878054,
+         52.3770564
+        ],
+        [
+         4.8779439,
+         52.3770825
+        ],
+        [
+         4.87787,
+         52.3769659
+        ],
+        [
+         4.8779801,
+         52.3769397
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8781278,
+         52.3771731
+        ],
+        [
+         4.8780177,
+         52.3771992
+        ],
+        [
+         4.8779439,
+         52.3770825
+        ],
+        [
+         4.878054,
+         52.3770564
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8782016,
+         52.3772897
+        ],
+        [
+         4.8780916,
+         52.3773158
+        ],
+        [
+         4.8780177,
+         52.3771992
+        ],
+        [
+         4.8781278,
+         52.3771731
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8782755,
+         52.3774064
+        ],
+        [
+         4.8781654,
+         52.3774325
+        ],
+        [
+         4.8780916,
+         52.3773158
+        ],
+        [
+         4.8782016,
+         52.3772897
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8782392,
+         52.3775491
+        ],
+        [
+         4.8781654,
+         52.3774325
+        ],
+        [
+         4.8782755,
+         52.3774064
+        ],
+        [
+         4.8783491,
+         52.3775227
+        ],
+        [
+         4.8783416,
+         52.3775245
+        ],
+        [
+         4.8783422,
+         52.3775254
+        ],
+        [
+         4.8783303,
+         52.3775283
+        ],
+        [
+         4.8783297,
+         52.3775274
+        ],
+        [
+         4.8782593,
+         52.3775443
+        ],
+        [
+         4.8782598,
+         52.3775452
+        ],
+        [
+         4.8782477,
+         52.3775482
+        ],
+        [
+         4.8782471,
+         52.3775472
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "mface-169033",
+      "pandId": "0363100012169033",
+      "buildingId": "NL.IMBAG.Pand.0363100012169033",
+      "address": "Marnixstraat 122",
+      "frontage": {
+       "x0": -62.638,
+       "x1": -48.717,
+       "widthM": 13.921
+      },
+      "bounds": {
+       "min": [
+        -62.641,
+        0,
+        -8.018
+       ],
+       "max": [
+        -48.717,
+        17.375,
+        0.373
+       ]
+      },
+      "triangles": 1970,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 1180
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "mface-174107",
+      "pandId": "0363100012174107",
+      "buildingId": "NL.IMBAG.Pand.0363100012174107",
+      "address": "Marnixstraat 120",
+      "frontage": {
+       "x0": -48.717,
+       "x1": -34.798,
+       "widthM": 13.919
+      },
+      "bounds": {
+       "min": [
+        -48.726,
+        0,
+        -8.032
+       ],
+       "max": [
+        -34.797,
+        17.377,
+        0.237
+       ]
+      },
+      "triangles": 1861,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 216,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 324,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 1180,
+        "triangleCount": 1180
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 204,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 20,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 5,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 9,
+        "triangleCount": 3
+       }
+      ]
+     },
+     {
+      "recipeId": "mface-174112",
+      "pandId": "0363100012174112",
+      "buildingId": "NL.IMBAG.Pand.0363100012174112",
+      "address": "Marnixstraat 118",
+      "frontage": {
+       "x0": -34.798,
+       "x1": -20.878,
+       "widthM": 13.92
+      },
+      "bounds": {
+       "min": [
+        -34.806,
+        0,
+        -8.048
+       ],
+       "max": [
+        -20.878,
+        17.375,
+        0.221
+       ]
+      },
+      "triangles": 1876,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 340,
+        "triangleCount": 134
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 648,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 2360,
+        "triangleCount": 1180
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 408,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 29,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 10,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 12,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "mface-174116",
+      "pandId": "0363100012174116",
+      "buildingId": "NL.IMBAG.Pand.0363100012174116",
+      "address": "Marnixstraat 116",
+      "frontage": {
+       "x0": -20.878,
+       "x1": -6.958,
+       "widthM": 13.919
+      },
+      "bounds": {
+       "min": [
+        -20.886,
+        0,
+        -8.062
+       ],
+       "max": [
+        -6.958,
+        17.382,
+        0.207
+       ]
+      },
+      "triangles": 1914,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 474,
+        "triangleCount": 174
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 972,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 3540,
+        "triangleCount": 1180
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 612,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 42,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 15,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "mface-174121",
+      "pandId": "0363100012174121",
+      "buildingId": "NL.IMBAG.Pand.0363100012174121",
+      "address": "Marnixstraat 114",
+      "frontage": {
+       "x0": -6.958,
+       "x1": 6.963,
+       "widthM": 13.922
+      },
+      "bounds": {
+       "min": [
+        -6.964,
+        0,
+        -8.077
+       ],
+       "max": [
+        6.964,
+        17.374,
+        0.191
+       ]
+      },
+      "triangles": 2263,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 648,
+        "triangleCount": 212
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 1296,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 4720,
+        "triangleCount": 1380
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 816,
+        "triangleCount": 316
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 48,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 21,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 24,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "mface-174192",
+      "pandId": "0363100012174192",
+      "buildingId": "NL.IMBAG.Pand.0363100012174192",
+      "address": "Marnixstraat 112",
+      "frontage": {
+       "x0": 6.963,
+       "x1": 20.882,
+       "widthM": 13.919
+      },
+      "bounds": {
+       "min": [
+        6.956,
+        0,
+        -8.092
+       ],
+       "max": [
+        20.882,
+        17.383,
+        0.175
+       ]
+      },
+      "triangles": 1856,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 860,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 1620,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 6100,
+        "triangleCount": 1180
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 1132,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 59,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 25,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 28,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "mface-174292",
+      "pandId": "0363100012174292",
+      "buildingId": "NL.IMBAG.Pand.0363100012174292",
+      "address": "Marnixstraat 110",
+      "frontage": {
+       "x0": 20.882,
+       "x1": 34.803,
+       "widthM": 13.921
+      },
+      "bounds": {
+       "min": [
+        20.874,
+        0,
+        -8.107
+       ],
+       "max": [
+        34.803,
+        17.381,
+        0.16
+       ]
+      },
+      "triangles": 1862,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 984,
+        "triangleCount": 130
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 1944,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 7280,
+        "triangleCount": 1180
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 1336,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 65,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 27,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 32,
+        "triangleCount": 3
+       }
+      ]
+     },
+     {
+      "recipeId": "mface-168167",
+      "pandId": "0363100012168167",
+      "buildingId": "NL.IMBAG.Pand.0363100012168167",
+      "address": "Marnixstraat 108",
+      "frontage": {
+       "x0": 34.803,
+       "x1": 48.722,
+       "widthM": 13.919
+      },
+      "bounds": {
+       "min": [
+        34.794,
+        0,
+        -8.124
+       ],
+       "max": [
+        48.722,
+        17.375,
+        0.145
+       ]
+      },
+      "triangles": 1949,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 1114,
+        "triangleCount": 200
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 2268,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 8460,
+        "triangleCount": 1180
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 84,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 1540,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 70,
+        "triangleCount": 17
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 31,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 35,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "mface-168218",
+      "pandId": "0363100012168218",
+      "buildingId": "NL.IMBAG.Pand.0363100012168218",
+      "address": "Marnixstraat 106",
+      "frontage": {
+       "x0": 48.722,
+       "x1": 62.599,
+       "widthM": 13.878
+      },
+      "bounds": {
+       "min": [
+        48.714,
+        0,
+        -8.139
+       ],
+       "max": [
+        62.742,
+        17.382,
+        0.128
+       ]
+      },
+      "triangles": 1919,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 1314,
+        "triangleCount": 176
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 2592,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 9640,
+        "triangleCount": 1180
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 96,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 1744,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 87,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 41,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 37,
+        "triangleCount": 2
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "6b3b6929fc20cd23",
+     "buildVersion": 4,
+     "bytes": 32480,
+     "triangles": 1498
+    }
+   }
+  }
+ ]
+}

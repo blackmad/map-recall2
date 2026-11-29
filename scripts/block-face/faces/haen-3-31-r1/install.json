@@ -1,0 +1,181 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "haen-3-31-r1",
+ "chunks": [
+  {
+   "seq": 162,
+   "entry": {
+    "id": "chunk-face-haen-3-31-r1",
+    "category": "street-survey",
+    "name": "face-haen-3-31-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haen-3-31-r1.glb?asset=f3c75da953dcf82a",
+    "sha256": "f3c75da953dcf82ac1f5c37d438ed43298172872d932e1496b3762bdf95627dc",
+    "bytes": 180792,
+    "triangles": 2690,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.861272958453305,
+      52.37792437104791
+     ],
+     "northOffsetDegrees": 257.2141,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -6.4,
+      0,
+      -9.572
+     ],
+     "max": [
+      6.402,
+      12.69,
+      0.821
+     ]
+    },
+    "height": 12.69,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012140098"
+    ],
+    "replaces": [
+     "ordinary-0363100012140098"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8612521,
+         52.3779805
+        ],
+        [
+         4.8611156,
+         52.3779615
+        ],
+        [
+         4.8611573,
+         52.3778493
+        ],
+        [
+         4.8612938,
+         52.3778683
+        ],
+        [
+         4.8612803,
+         52.3779045
+        ],
+        [
+         4.8612835,
+         52.3779049
+        ],
+        [
+         4.8612688,
+         52.3779446
+        ],
+        [
+         4.8612656,
+         52.3779441
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "haen-140098",
+      "pandId": "0363100012140098",
+      "buildingId": "NL.IMBAG.Pand.0363100012140098",
+      "address": "Jan den Haenstraat 3",
+      "frontage": {
+       "x0": -6.4,
+       "x1": 6.4,
+       "widthM": 12.801
+      },
+      "bounds": {
+       "min": [
+        -6.4,
+        0,
+        -9.572
+       ],
+       "max": [
+        6.402,
+        12.69,
+        0.821
+       ]
+      },
+      "triangles": 2690,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 348
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 1348
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 246
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 14
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "f3c75da953dcf82a",
+     "buildVersion": 4,
+     "bytes": 29412,
+     "triangles": 1497
+    }
+   }
+  }
+ ]
+}

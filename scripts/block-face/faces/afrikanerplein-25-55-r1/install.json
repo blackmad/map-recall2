@@ -1,0 +1,971 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "afrikanerplein-25-55-r1",
+ "chunks": [
+  {
+   "seq": 117,
+   "entry": {
+    "id": "chunk-face-afrikanerplein-25-55-r1",
+    "category": "street-survey",
+    "name": "face-afrikanerplein-25-55-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-afrikanerplein-25-55-r1.glb?asset=6a8e776e92db27dd",
+    "sha256": "6a8e776e92db27dddad373597fe21d35bec4f63307bd1a303f331109efe0916b",
+    "bytes": 453032,
+    "triangles": 20592,
+    "primitives": 10,
+    "instance": {
+     "anchor": [
+      4.917143035272269,
+      52.35188491146612
+     ],
+     "northOffsetDegrees": 134.1951,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -30.435,
+      0,
+      -10.749
+     ],
+     "max": [
+      30.419,
+      14.949,
+      0.771
+     ]
+    },
+    "height": 14.949,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012070168",
+     "NL.IMBAG.Pand.0363100012125852",
+     "NL.IMBAG.Pand.0363100012084510",
+     "NL.IMBAG.Pand.0363100012079290",
+     "NL.IMBAG.Pand.0363100012143471",
+     "NL.IMBAG.Pand.0363100012068510",
+     "NL.IMBAG.Pand.0363100012135325",
+     "NL.IMBAG.Pand.0363100012064549",
+     "NL.IMBAG.Pand.0363100012086955"
+    ],
+    "replaces": [
+     "ordinary-0363100012070168",
+     "ordinary-0363100012125852",
+     "ordinary-0363100012084510",
+     "ordinary-0363100012079290",
+     "ordinary-0363100012143471",
+     "ordinary-0363100012068510",
+     "ordinary-0363100012135325",
+     "ordinary-0363100012064549",
+     "ordinary-0363100012086955"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9174544,
+         52.3520806
+        ],
+        [
+         4.917407,
+         52.3520506
+        ],
+        [
+         4.9174047,
+         52.352052
+        ],
+        [
+         4.9173832,
+         52.3520384
+        ],
+        [
+         4.9174961,
+         52.3519714
+        ],
+        [
+         4.917565,
+         52.352015
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9173832,
+         52.3520384
+        ],
+        [
+         4.9173617,
+         52.3520248
+        ],
+        [
+         4.917364,
+         52.3520234
+        ],
+        [
+         4.9173165,
+         52.3519934
+        ],
+        [
+         4.9174272,
+         52.3519278
+        ],
+        [
+         4.9174961,
+         52.3519714
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9173165,
+         52.3519934
+        ],
+        [
+         4.9172691,
+         52.3519634
+        ],
+        [
+         4.9172667,
+         52.3519647
+        ],
+        [
+         4.9172453,
+         52.3519512
+        ],
+        [
+         4.9173583,
+         52.3518842
+        ],
+        [
+         4.9174272,
+         52.3519278
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9172453,
+         52.3519512
+        ],
+        [
+         4.9172239,
+         52.3519376
+        ],
+        [
+         4.9172262,
+         52.3519362
+        ],
+        [
+         4.9171786,
+         52.3519061
+        ],
+        [
+         4.9172894,
+         52.3518405
+        ],
+        [
+         4.9173583,
+         52.3518842
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9171786,
+         52.3519061
+        ],
+        [
+         4.9171311,
+         52.3518761
+        ],
+        [
+         4.9171288,
+         52.3518774
+        ],
+        [
+         4.9171073,
+         52.3518639
+        ],
+        [
+         4.9172204,
+         52.3517969
+        ],
+        [
+         4.9172894,
+         52.3518405
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9171073,
+         52.3518639
+        ],
+        [
+         4.9170859,
+         52.3518503
+        ],
+        [
+         4.9170882,
+         52.3518489
+        ],
+        [
+         4.9170406,
+         52.3518188
+        ],
+        [
+         4.9171514,
+         52.3517532
+        ],
+        [
+         4.9172204,
+         52.3517969
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9170406,
+         52.3518188
+        ],
+        [
+         4.9169931,
+         52.3517887
+        ],
+        [
+         4.9169907,
+         52.3517901
+        ],
+        [
+         4.9169693,
+         52.3517766
+        ],
+        [
+         4.9170824,
+         52.3517096
+        ],
+        [
+         4.9171514,
+         52.3517532
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9169693,
+         52.3517766
+        ],
+        [
+         4.9169479,
+         52.3517631
+        ],
+        [
+         4.9169503,
+         52.3517617
+        ],
+        [
+         4.9169027,
+         52.3517315
+        ],
+        [
+         4.9170134,
+         52.3516659
+        ],
+        [
+         4.9170824,
+         52.3517096
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9169027,
+         52.3517315
+        ],
+        [
+         4.916855,
+         52.3517014
+        ],
+        [
+         4.9168527,
+         52.3517027
+        ],
+        [
+         4.9168314,
+         52.3516892
+        ],
+        [
+         4.9169446,
+         52.3516223
+        ],
+        [
+         4.9170134,
+         52.3516659
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "afrikanerplein-070168",
+      "pandId": "0363100012070168",
+      "buildingId": "NL.IMBAG.Pand.0363100012070168",
+      "address": "Afrikanerplein 33A",
+      "frontage": {
+       "x0": -30.398,
+       "x1": -23.647,
+       "widthM": 6.751
+      },
+      "bounds": {
+       "min": [
+        -30.435,
+        0,
+        -10.546
+       ],
+       "max": [
+        -23.645,
+        14.949,
+        0.771
+       ]
+      },
+      "triangles": 2310,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 1456
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "afrikanerplein-125852",
+      "pandId": "0363100012125852",
+      "buildingId": "NL.IMBAG.Pand.0363100012125852",
+      "address": "Afrikanerplein 35A",
+      "frontage": {
+       "x0": -23.646,
+       "x1": -16.894,
+       "widthM": 6.752
+      },
+      "bounds": {
+       "min": [
+        -23.686,
+        0,
+        -10.572
+       ],
+       "max": [
+        -16.892,
+        14.925,
+        0.77
+       ]
+      },
+      "triangles": 2214,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 56,
+        "triangleCount": 52
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 396,
+        "triangleCount": 348
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 108,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 1456,
+        "triangleCount": 1436
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 258,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 6,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 8,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "afrikanerplein-084510",
+      "pandId": "0363100012084510",
+      "buildingId": "NL.IMBAG.Pand.0363100012084510",
+      "address": "Afrikanerplein 37A",
+      "frontage": {
+       "x0": -16.894,
+       "x1": -10.142,
+       "widthM": 6.752
+      },
+      "bounds": {
+       "min": [
+        -16.932,
+        0,
+        -10.598
+       ],
+       "max": [
+        -10.14,
+        14.921,
+        0.724
+       ]
+      },
+      "triangles": 2295,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 108,
+        "triangleCount": 50
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 744,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 204,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 2892,
+        "triangleCount": 1456
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 516,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 12,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "afrikanerplein-079290",
+      "pandId": "0363100012079290",
+      "buildingId": "NL.IMBAG.Pand.0363100012079290",
+      "address": "Afrikanerplein 39A",
+      "frontage": {
+       "x0": -10.142,
+       "x1": -3.385,
+       "widthM": 6.757
+      },
+      "bounds": {
+       "min": [
+        -10.18,
+        0,
+        -10.625
+       ],
+       "max": [
+        -3.382,
+        14.917,
+        0.725
+       ]
+      },
+      "triangles": 2194,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 158,
+        "triangleCount": 42
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 1140,
+        "triangleCount": 348
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 312,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 24,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 4348,
+        "triangleCount": 1436
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 774,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 17,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "afrikanerplein-143471",
+      "pandId": "0363100012143471",
+      "buildingId": "NL.IMBAG.Pand.0363100012143471",
+      "address": "Afrikanerplein 41A",
+      "frontage": {
+       "x0": -3.385,
+       "x1": 3.377,
+       "widthM": 6.762
+      },
+      "bounds": {
+       "min": [
+        -3.422,
+        0,
+        -10.65
+       ],
+       "max": [
+        3.379,
+        14.929,
+        0.682
+       ]
+      },
+      "triangles": 2300,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 200,
+        "triangleCount": 54
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 1488,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 408,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 8,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 32,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 5784,
+        "triangleCount": 1456
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1032,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 21,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "afrikanerplein-068510",
+      "pandId": "0363100012068510",
+      "buildingId": "NL.IMBAG.Pand.0363100012068510",
+      "address": "Afrikanerplein 43A",
+      "frontage": {
+       "x0": 3.377,
+       "x1": 10.136,
+       "widthM": 6.76
+      },
+      "bounds": {
+       "min": [
+        3.338,
+        0,
+        -10.674
+       ],
+       "max": [
+        10.141,
+        14.915,
+        0.697
+       ]
+      },
+      "triangles": 2344,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 254,
+        "triangleCount": 70
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 1884,
+        "triangleCount": 408
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 516,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 10,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 40,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 7240,
+        "triangleCount": 1456
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1290,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 16,
+        "triangleCount": 15
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 27,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "afrikanerplein-135325",
+      "pandId": "0363100012135325",
+      "buildingId": "NL.IMBAG.Pand.0363100012135325",
+      "address": "Afrikanerplein 45A",
+      "frontage": {
+       "x0": 10.136,
+       "x1": 16.893,
+       "widthM": 6.757
+      },
+      "bounds": {
+       "min": [
+        10.099,
+        0,
+        -10.701
+       ],
+       "max": [
+        16.895,
+        14.9,
+        0.65
+       ]
+      },
+      "triangles": 2332,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 324,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 2292,
+        "triangleCount": 408
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 624,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 12,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 48,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 8696,
+        "triangleCount": 1456
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1548,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 34,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "afrikanerplein-064549",
+      "pandId": "0363100012064549",
+      "buildingId": "NL.IMBAG.Pand.0363100012064549",
+      "address": "Afrikanerplein 47A",
+      "frontage": {
+       "x0": 16.893,
+       "x1": 23.654,
+       "widthM": 6.761
+      },
+      "bounds": {
+       "min": [
+        16.854,
+        0,
+        -10.724
+       ],
+       "max": [
+        23.656,
+        14.9,
+        0.637
+       ]
+      },
+      "triangles": 2305,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 396,
+        "triangleCount": 49
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 2700,
+        "triangleCount": 408
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 732,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 14,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 56,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 10152,
+        "triangleCount": 1456
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1806,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 42,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "afrikanerplein-086955",
+      "pandId": "0363100012086955",
+      "buildingId": "NL.IMBAG.Pand.0363100012086955",
+      "address": "Afrikanerplein 49A",
+      "frontage": {
+       "x0": 23.654,
+       "x1": 30.415,
+       "widthM": 6.762
+      },
+      "bounds": {
+       "min": [
+        23.615,
+        0,
+        -10.749
+       ],
+       "max": [
+        30.419,
+        14.929,
+        0.577
+       ]
+      },
+      "triangles": 2298,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 445,
+        "triangleCount": 52
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 3108,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 840,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 16,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 64,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 11608,
+        "triangleCount": 1456
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 2064,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 46,
+        "triangleCount": 6
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "6a8e776e92db27dd",
+     "buildVersion": 4,
+     "bytes": 35720,
+     "triangles": 1471
+    }
+   }
+  }
+ ]
+}

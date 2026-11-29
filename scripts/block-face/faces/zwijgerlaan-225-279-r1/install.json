@@ -1,0 +1,302 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "zwijgerlaan-225-279-r1",
+ "chunks": [
+  {
+   "seq": 167,
+   "entry": {
+    "id": "chunk-face-zwijgerlaan-225-279-r1",
+    "category": "street-survey",
+    "name": "face-zwijgerlaan-225-279-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-zwijgerlaan-225-279-r1.glb?asset=20c0fe3f03dec509",
+    "sha256": "20c0fe3f03dec5090102590545136ea6f5e9186ed323f5fddace585d3d8afdfc",
+    "bytes": 359228,
+    "triangles": 5401,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.862191782175122,
+      52.37828752796671
+     ],
+     "northOffsetDegrees": 257.2242,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -12.788,
+      0,
+      -13.641
+     ],
+     "max": [
+      12.779,
+      15.36,
+      0.82
+     ]
+    },
+    "height": 15.36,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012109779",
+     "NL.IMBAG.Pand.0363100012133739"
+    ],
+    "replaces": [
+     "ordinary-0363100012109779",
+     "ordinary-0363100012133739"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8621918,
+         52.3782876
+        ],
+        [
+         4.86204,
+         52.3782665
+        ],
+        [
+         4.8620816,
+         52.3781543
+        ],
+        [
+         4.8622334,
+         52.3781755
+        ],
+        [
+         4.8622199,
+         52.3782117
+        ],
+        [
+         4.8622231,
+         52.3782122
+        ],
+        [
+         4.8622157,
+         52.3782319
+        ],
+        [
+         4.8622084,
+         52.3782517
+        ],
+        [
+         4.8622053,
+         52.3782513
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8621502,
+         52.3783995
+        ],
+        [
+         4.8619984,
+         52.3783784
+        ],
+        [
+         4.8620191,
+         52.3783226
+        ],
+        [
+         4.8619762,
+         52.3783166
+        ],
+        [
+         4.861997,
+         52.3782605
+        ],
+        [
+         4.8621918,
+         52.3782876
+        ],
+        [
+         4.8621783,
+         52.3783239
+        ],
+        [
+         4.8621814,
+         52.3783244
+        ],
+        [
+         4.8621669,
+         52.3783634
+        ],
+        [
+         4.8621638,
+         52.3783629
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "zwijgerlaan-109779",
+      "pandId": "0363100012109779",
+      "buildingId": "NL.IMBAG.Pand.0363100012109779",
+      "address": "Willem de Zwijgerlaan 231",
+      "frontage": {
+       "x0": -12.788,
+       "x1": 0.006,
+       "widthM": 12.794
+      },
+      "bounds": {
+       "min": [
+        -12.788,
+        0,
+        -10.641
+       ],
+       "max": [
+        0.008,
+        15.161,
+        0.82
+       ]
+      },
+      "triangles": 2709,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 146
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 276
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 1676
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 328
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 17
+       }
+      ]
+     },
+     {
+      "recipeId": "zwijgerlaan-133739",
+      "pandId": "0363100012133739",
+      "buildingId": "NL.IMBAG.Pand.0363100012133739",
+      "address": "Willem de Zwijgerlaan 235",
+      "frontage": {
+       "x0": 0.006,
+       "x1": 12.776,
+       "widthM": 12.771
+      },
+      "bounds": {
+       "min": [
+        0.006,
+        0,
+        -13.641
+       ],
+       "max": [
+        12.779,
+        15.36,
+        0.82
+       ]
+      },
+      "triangles": 2692,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 149
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 28,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 276,
+        "triangleCount": 276
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 168,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1676,
+        "triangleCount": 1636
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 10,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 48,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 328,
+        "triangleCount": 318
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 17,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 29
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "20c0fe3f03dec509",
+     "buildVersion": 4,
+     "bytes": 37536,
+     "triangles": 1499
+    }
+   }
+  }
+ ]
+}

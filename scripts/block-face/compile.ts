@@ -12,7 +12,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {buildChunkManifest, type ChunkManifest} from '../../src/canalRecall/streetChunks/manifest.ts';
+import {buildChunkManifest} from '../../src/canalRecall/streetChunks/manifest.ts';
+import {installEntry} from './lean/install-entries.ts';
 import {findContacts} from '../../src/canalRecall/streetChunks/party.ts';
 import {ringToFrame} from '../../src/canalRecall/buildingRecipe/instances.ts';
 import {compileBlockFace, decodePands} from '../../src/canalRecall/blockFace/compile.ts';
@@ -29,7 +30,7 @@ import {compressGlb, describeInstalledGlb} from '../../src/canalRecall/glb/compr
 import type {KitRetailInput} from '../../src/canalRecall/kitRetail/kitRetail.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
-const MODELS = 'public/canal-drive/models/ordinary-buildings/chunks', MANIFEST = 'public/canal-drive/ordinary-buildings-data/chunks.json';
+const MODELS = 'public/canal-drive/models/ordinary-buildings/chunks';
 
 export async function compileFace(faceId: string, extra: {kitRetail?: KitRetailInput; outDir?: string} = {}) {
   const t0 = performance.now();
@@ -103,14 +104,11 @@ export async function installFace(faceId: string, entry: any, glbPath: string) {
   const installed = await compressGlb(new Uint8Array(await fs.readFile(glbPath)));
   await fs.writeFile(path.join(MODELS, `chunk-${entry.name}.glb`), installed);
   entry = describeInstalledGlb(entry, installed);
-  const manifest: ChunkManifest = JSON.parse(await fs.readFile(MANIFEST, 'utf8').catch(() => '{"version":1,"chunks":[]}'));
-  const mine = new Set<string>(entry.suppress);
-  const replaced = manifest.chunks.filter(c => c.id === entry.id || c.suppress.some(s => mine.has(s)));
-  manifest.chunks = [...manifest.chunks.filter(c => !replaced.includes(c)), entry];
-  manifest.generatedAt = new Date().toISOString();
-  await fs.writeFile(MANIFEST, JSON.stringify(manifest, null, 1) + '\n');
-  console.log(`installed ${entry.id} (${faceId}); replaced ${replaced.map(c => c.id).join(', ') || 'nothing'}`);
-  return replaced.map(c => c.id);
+  // Sharded manifest (lean/install-entries.ts): the face's own scripts/block-face/faces/<face>/install.json is written,
+  // then chunks.json (MANIFEST) is rebuilt from every shard: same entries, order and bytes as the old in-place upsert.
+  const replaced = installEntry(faceId, entry);
+  console.log(`installed ${entry.id} (${faceId}); replaced ${replaced.join(', ') || 'nothing'}`);
+  return replaced;
 }
 
 if (process.argv[1]?.endsWith('block-face/compile.ts')) {

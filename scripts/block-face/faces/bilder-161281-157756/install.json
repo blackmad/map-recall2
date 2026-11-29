@@ -1,0 +1,252 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "bilder-161281-157756",
+ "chunks": [
+  {
+   "seq": 10,
+   "entry": {
+    "id": "chunk-face-bilder-161281-157756",
+    "category": "street-survey",
+    "name": "face-bilder-161281-157756",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-161281-157756.glb?asset=ff49810ccae0d31c",
+    "sha256": "ff49810ccae0d31cd977af889fdb3e009b8595e5ce4f7998ce8f4424efb3a0cc",
+    "bytes": 75420,
+    "triangles": 2732,
+    "primitives": 9,
+    "instance": {
+     "anchor": [
+      4.871312227025089,
+      52.368815594733704
+     ],
+     "northOffsetDegrees": 67.1588,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -12.768,
+      0,
+      -13.016
+     ],
+     "max": [
+      7.736,
+      16.873,
+      0.401
+     ]
+    },
+    "height": 16.873,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012161281",
+     "NL.IMBAG.Pand.0363100012157756"
+    ],
+    "replaces": [
+     "ordinary-0363100012161281",
+     "ordinary-0363100012157756"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8713026,
+         52.368937
+        ],
+        [
+         4.8712555,
+         52.3689255
+        ],
+        [
+         4.8712458,
+         52.3689118
+        ],
+        [
+         4.8713259,
+         52.3687958
+        ],
+        [
+         4.8713854,
+         52.3688104
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8715319,
+         52.3687969
+        ],
+        [
+         4.8715174,
+         52.368818
+        ],
+        [
+         4.8714789,
+         52.3688086
+        ],
+        [
+         4.8714649,
+         52.3688299
+        ],
+        [
+         4.8713259,
+         52.3687958
+        ],
+        [
+         4.871355,
+         52.3687535
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "bface-161281",
+      "pandId": "0363100012161281",
+      "buildingId": "NL.IMBAG.Pand.0363100012161281",
+      "address": "Bilderdijkstraat 113",
+      "frontage": {
+       "x0": -11.62,
+       "x1": 2.393,
+       "widthM": 14.014
+      },
+      "bounds": {
+       "min": [
+        -12.768,
+        0,
+        -4.663
+       ],
+       "max": [
+        2.475,
+        16.873,
+        0.401
+       ]
+      },
+      "triangles": 1606,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 59
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 1020
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 21
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "bface-157756",
+      "pandId": "0363100012157756",
+      "buildingId": "NL.IMBAG.Pand.0363100012157756",
+      "address": "Bilderdijkstraat 115",
+      "frontage": {
+       "x0": 2.393,
+       "x1": 6.834,
+       "widthM": 4.44
+      },
+      "bounds": {
+       "min": [
+        2.393,
+        0,
+        -13.016
+       ],
+       "max": [
+        7.736,
+        14.741,
+        0.4
+       ]
+      },
+      "triangles": 1126,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 59,
+        "triangleCount": 63
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 108,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 60,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 1020,
+        "triangleCount": 704
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 104
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 216,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 21,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 6,
+        "triangleCount": 10
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "ff49810ccae0d31c",
+     "buildVersion": 4,
+     "bytes": 33696,
+     "triangles": 1497
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bilder-161281-157756.kr.glb?asset=171bba2d8d7a4ac0",
+     "sha256": "171bba2d8d7a4ac0c0f2df44778b296962b67456d1d9b7df09068dd6c7cadd8b",
+     "bytes": 79892,
+     "triangles": 2780,
+     "asOf": "2026-11-14"
+    }
+   }
+  }
+ ]
+}

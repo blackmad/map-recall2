@@ -1,0 +1,630 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "reij-25-39-r1",
+ "chunks": [
+  {
+   "seq": 105,
+   "entry": {
+    "id": "chunk-face-reij-25-39-r1",
+    "category": "street-survey",
+    "name": "face-reij-25-39-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-reij-25-39-r1.glb?asset=7a3fe2c30c3ff0ea",
+    "sha256": "7a3fe2c30c3ff0ea99a24540375347f3edb8a73e9196ab4268dbe4a4c9fa039b",
+    "bytes": 146820,
+    "triangles": 5420,
+    "primitives": 13,
+    "instance": {
+     "anchor": [
+      4.91945693910669,
+      52.35189691456092
+     ],
+     "northOffsetDegrees": 53.5685,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -14.452,
+      0,
+      -9.08
+     ],
+     "max": [
+      16.943,
+      8.694,
+      0.961
+     ]
+    },
+    "height": 8.694,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012140934",
+     "NL.IMBAG.Pand.0363100012140132",
+     "NL.IMBAG.Pand.0363100012098320",
+     "NL.IMBAG.Pand.0363100012134611",
+     "NL.IMBAG.Pand.0363100012123796"
+    ],
+    "replaces": [
+     "ordinary-0363100012140934",
+     "ordinary-0363100012140132",
+     "ordinary-0363100012098320",
+     "ordinary-0363100012134611",
+     "ordinary-0363100012123796"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9193309,
+         52.3520014
+        ],
+        [
+         4.9193361,
+         52.3519971
+        ],
+        [
+         4.9193368,
+         52.3519915
+        ],
+        [
+         4.9193516,
+         52.3519792
+        ],
+        [
+         4.9193595,
+         52.3519776
+        ],
+        [
+         4.9193806,
+         52.3519601
+        ],
+        [
+         4.9194873,
+         52.3520081
+        ],
+        [
+         4.9194377,
+         52.3520495
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9195381,
+         52.351966
+        ],
+        [
+         4.9194873,
+         52.3520081
+        ],
+        [
+         4.9193806,
+         52.3519601
+        ],
+        [
+         4.9194031,
+         52.3519413
+        ],
+        [
+         4.919404,
+         52.3519355
+        ],
+        [
+         4.9194176,
+         52.3519242
+        ],
+        [
+         4.9194267,
+         52.3519217
+        ],
+        [
+         4.9194314,
+         52.3519179
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9195871,
+         52.3519252
+        ],
+        [
+         4.9195381,
+         52.351966
+        ],
+        [
+         4.9194314,
+         52.3519179
+        ],
+        [
+         4.9194356,
+         52.3519143
+        ],
+        [
+         4.9194364,
+         52.3519085
+        ],
+        [
+         4.91945,
+         52.3518972
+        ],
+        [
+         4.9194591,
+         52.3518948
+        ],
+        [
+         4.9194804,
+         52.3518771
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9196363,
+         52.3518843
+        ],
+        [
+         4.9195871,
+         52.3519252
+        ],
+        [
+         4.9194804,
+         52.3518771
+        ],
+        [
+         4.9195029,
+         52.3518584
+        ],
+        [
+         4.9195038,
+         52.3518525
+        ],
+        [
+         4.9195173,
+         52.3518413
+        ],
+        [
+         4.9195264,
+         52.3518389
+        ],
+        [
+         4.9195296,
+         52.3518362
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9196363,
+         52.3518843
+        ],
+        [
+         4.9195296,
+         52.3518362
+        ],
+        [
+         4.9195352,
+         52.3518315
+        ],
+        [
+         4.9195362,
+         52.3518255
+        ],
+        [
+         4.9195499,
+         52.3518142
+        ],
+        [
+         4.9195587,
+         52.351812
+        ],
+        [
+         4.9195835,
+         52.3517914
+        ],
+        [
+         4.9195861,
+         52.3517924
+        ],
+        [
+         4.9195946,
+         52.3517853
+        ],
+        [
+         4.9196119,
+         52.3517926
+        ],
+        [
+         4.9196234,
+         52.3517832
+        ],
+        [
+         4.9196754,
+         52.3518065
+        ],
+        [
+         4.9196799,
+         52.3518302
+        ],
+        [
+         4.9196429,
+         52.351862
+        ],
+        [
+         4.919656,
+         52.3518679
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "reij-140934",
+      "pandId": "0363100012140934",
+      "buildingId": "NL.IMBAG.Pand.0363100012140934",
+      "address": "De la Reijstraat 29A",
+      "frontage": {
+       "x0": -14.45,
+       "x1": -8.741,
+       "widthM": 5.709
+      },
+      "bounds": {
+       "min": [
+        -14.452,
+        0,
+        -9.08
+       ],
+       "max": [
+        -8.718,
+        8.556,
+        0.876
+       ]
+      },
+      "triangles": 1066,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 105
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 792
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "reij-140132",
+      "pandId": "0363100012140132",
+      "buildingId": "NL.IMBAG.Pand.0363100012140132",
+      "address": "De la Reijstraat 31A",
+      "frontage": {
+       "x0": -8.741,
+       "x1": -2.911,
+       "widthM": 5.829
+      },
+      "bounds": {
+       "min": [
+        -8.743,
+        0,
+        -9.065
+       ],
+       "max": [
+        -2.889,
+        8.523,
+        0.902
+       ]
+      },
+      "triangles": 1071,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 102
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 792,
+        "triangleCount": 792
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 108,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 7,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 8,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "reij-098320",
+      "pandId": "0363100012098320",
+      "buildingId": "NL.IMBAG.Pand.0363100012098320",
+      "address": "De la Reijstraat 33A",
+      "frontage": {
+       "x0": -2.911,
+       "x1": 2.719,
+       "widthM": 5.63
+      },
+      "bounds": {
+       "min": [
+        -2.914,
+        0,
+        -9.054
+       ],
+       "max": [
+        2.741,
+        8.462,
+        0.909
+       ]
+      },
+      "triangles": 1062,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 93
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 1584,
+        "triangleCount": 792
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 216,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 17,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 21,
+        "triangleCount": 15
+       }
+      ]
+     },
+     {
+      "recipeId": "reij-134611",
+      "pandId": "0363100012134611",
+      "buildingId": "NL.IMBAG.Pand.0363100012134611",
+      "address": "De la Reijstraat 35A",
+      "frontage": {
+       "x0": 2.719,
+       "x1": 8.378,
+       "widthM": 5.659
+      },
+      "bounds": {
+       "min": [
+        2.716,
+        0,
+        -9.041
+       ],
+       "max": [
+        8.401,
+        8.694,
+        0.942
+       ]
+      },
+      "triangles": 1082,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 24,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 2376,
+        "triangleCount": 792
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 324,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 25,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 36,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "reij-123796",
+      "pandId": "0363100012123796",
+      "buildingId": "NL.IMBAG.Pand.0363100012123796",
+      "address": "De la Reijstraat 37",
+      "frontage": {
+       "x0": 8.378,
+       "x1": 15.561,
+       "widthM": 7.183
+      },
+      "bounds": {
+       "min": [
+        8.375,
+        0,
+        -9.028
+       ],
+       "max": [
+        16.943,
+        8.534,
+        0.961
+       ]
+      },
+      "triangles": 1139,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 166
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 96,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 8,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 32,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 3168,
+        "triangleCount": 792
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 432,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 32,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 49,
+        "triangleCount": 16
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "7a3fe2c30c3ff0ea",
+     "buildVersion": 4,
+     "bytes": 35436,
+     "triangles": 1321
+    }
+   }
+  }
+ ]
+}

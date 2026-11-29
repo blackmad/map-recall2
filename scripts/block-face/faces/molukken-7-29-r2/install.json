@@ -1,0 +1,422 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "molukken-7-29-r2",
+ "chunks": [
+  {
+   "seq": 48,
+   "entry": {
+    "id": "chunk-face-molukken-7-29-r2",
+    "category": "street-survey",
+    "name": "face-molukken-7-29-r2",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-molukken-7-29-r2.glb?asset=d2a47c1b90752dd8",
+    "sha256": "d2a47c1b90752dd8547b409893f2e7e968330bd81f2d1523d1a635bbfd0716dd",
+    "bytes": 154708,
+    "triangles": 5999,
+    "primitives": 15,
+    "instance": {
+     "anchor": [
+      4.939679966226524,
+      52.36528787225712
+     ],
+     "northOffsetDegrees": 89.3466,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -12.494,
+      0,
+      -10.228
+     ],
+     "max": [
+      12.378,
+      14.752,
+      0.341
+     ]
+    },
+    "height": 14.752,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012148852",
+     "NL.IMBAG.Pand.0363100012088701",
+     "NL.IMBAG.Pand.0363100012094377",
+     "NL.IMBAG.Pand.0363100012108941"
+    ],
+    "replaces": [
+     "ordinary-0363100012148852",
+     "ordinary-0363100012088701",
+     "ordinary-0363100012094377",
+     "ordinary-0363100012108941"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9398255,
+         52.3654012
+        ],
+        [
+         4.9396765,
+         52.3653996
+        ],
+        [
+         4.9396781,
+         52.3653437
+        ],
+        [
+         4.9398271,
+         52.3653453
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9398271,
+         52.3653453
+        ],
+        [
+         4.9396781,
+         52.3653437
+        ],
+        [
+         4.9396797,
+         52.3652878
+        ],
+        [
+         4.9398287,
+         52.3652894
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9398287,
+         52.3652894
+        ],
+        [
+         4.9396797,
+         52.3652878
+        ],
+        [
+         4.9396813,
+         52.3652319
+        ],
+        [
+         4.9398303,
+         52.3652335
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9398303,
+         52.3652335
+        ],
+        [
+         4.9396813,
+         52.3652319
+        ],
+        [
+         4.9396829,
+         52.3651766
+        ],
+        [
+         4.9398135,
+         52.3651781
+        ],
+        [
+         4.9398131,
+         52.3651932
+        ],
+        [
+         4.9398311,
+         52.3652046
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "molukken-148852",
+      "pandId": "0363100012148852",
+      "buildingId": "NL.IMBAG.Pand.0363100012148852",
+      "address": "Molukkenstraat 23",
+      "frontage": {
+       "x0": -12.431,
+       "x1": -6.212,
+       "widthM": 6.219
+      },
+      "bounds": {
+       "min": [
+        -12.494,
+        0,
+        -10.129
+       ],
+       "max": [
+        -6.212,
+        14.752,
+        0.341
+       ]
+      },
+      "triangles": 1610,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 1024
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 210
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "molukken-088701",
+      "pandId": "0363100012088701",
+      "buildingId": "NL.IMBAG.Pand.0363100012088701",
+      "address": "Molukkenstraat 25",
+      "frontage": {
+       "x0": -6.212,
+       "x1": 0.01,
+       "widthM": 6.221
+      },
+      "bounds": {
+       "min": [
+        -6.274,
+        0,
+        -10.169
+       ],
+       "max": [
+        0.01,
+        14.75,
+        0.193
+       ]
+      },
+      "triangles": 1579,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 25
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 48,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1024,
+        "triangleCount": 1024
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 210,
+        "triangleCount": 210
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 8,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "molukken-094377",
+      "pandId": "0363100012094377",
+      "buildingId": "NL.IMBAG.Pand.0363100012094377",
+      "address": "Molukkenstraat 27",
+      "frontage": {
+       "x0": 0.01,
+       "x1": 6.229,
+       "widthM": 6.219
+      },
+      "bounds": {
+       "min": [
+        -0.054,
+        0,
+        -10.208
+       ],
+       "max": [
+        6.229,
+        14.737,
+        0.151
+       ]
+      },
+      "triangles": 1418,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 96,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 2048,
+        "triangleCount": 1136
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 420,
+        "triangleCount": 210
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 12,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "molukken-108941",
+      "pandId": "0363100012108941",
+      "buildingId": "NL.IMBAG.Pand.0363100012108941",
+      "address": "Molukkenstraat 29",
+      "frontage": {
+       "x0": 6.229,
+       "x1": 12.377,
+       "widthM": 6.148
+      },
+      "bounds": {
+       "min": [
+        6.164,
+        0,
+        -10.228
+       ],
+       "max": [
+        12.378,
+        14.741,
+        0.111
+       ]
+      },
+      "triangles": 1392,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 39
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 120,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 3184,
+        "triangleCount": 1096
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 630,
+        "triangleCount": 200
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 16,
+        "triangleCount": 9
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "d2a47c1b90752dd8",
+     "buildVersion": 4,
+     "bytes": 38060,
+     "triangles": 1444
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,627 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "wallen-ozv-115-125",
+ "chunks": [
+  {
+   "seq": 33,
+   "entry": {
+    "id": "chunk-face-wallen-ozv-115-125",
+    "category": "street-survey",
+    "name": "face-wallen-ozv-115-125",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-wallen-ozv-115-125.glb?asset=f8f06770b0c5d28f",
+    "sha256": "f8f06770b0c5d28fbaea310c6d5752f0bee3943ed2d92efc54ed5bc80b02a176",
+    "bytes": 222800,
+    "triangles": 8801,
+    "primitives": 19,
+    "instance": {
+     "anchor": [
+      4.8975709552643085,
+      52.37297156134601
+     ],
+     "northOffsetDegrees": 129.6705,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -19.533,
+      0,
+      -24.788
+     ],
+     "max": [
+      13.555,
+      16.895,
+      1.284
+     ]
+    },
+    "height": 16.895,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012171880",
+     "NL.IMBAG.Pand.0363100012171878",
+     "NL.IMBAG.Pand.0363100012178729",
+     "NL.IMBAG.Pand.0363100012178728",
+     "NL.IMBAG.Pand.0363100012179002",
+     "NL.IMBAG.Pand.0363100012171879"
+    ],
+    "replaces": [
+     "ordinary-0363100012171880",
+     "ordinary-0363100012171878",
+     "ordinary-0363100012178729",
+     "ordinary-0363100012178728",
+     "ordinary-0363100012179002",
+     "ordinary-0363100012171879"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8977009,
+         52.3730698
+        ],
+        [
+         4.8976507,
+         52.3730299
+        ],
+        [
+         4.8979287,
+         52.3729486
+        ],
+        [
+         4.8979023,
+         52.3729147
+        ],
+        [
+         4.8979486,
+         52.3729011
+        ],
+        [
+         4.8980082,
+         52.3729774
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8976507,
+         52.3730299
+        ],
+        [
+         4.8976377,
+         52.37302
+        ],
+        [
+         4.8976113,
+         52.3729998
+        ],
+        [
+         4.8978078,
+         52.3729423
+        ],
+        [
+         4.8978254,
+         52.3729649
+        ],
+        [
+         4.8978491,
+         52.3729579
+        ],
+        [
+         4.8978315,
+         52.3729354
+        ],
+        [
+         4.8979023,
+         52.3729147
+        ],
+        [
+         4.8979287,
+         52.3729486
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8977772,
+         52.3729513
+        ],
+        [
+         4.8976113,
+         52.3729998
+        ],
+        [
+         4.8975714,
+         52.372971
+        ],
+        [
+         4.8978589,
+         52.3728856
+        ],
+        [
+         4.8978869,
+         52.3729192
+        ],
+        [
+         4.8978164,
+         52.3729398
+        ],
+        [
+         4.8977998,
+         52.3729186
+        ],
+        [
+         4.8977607,
+         52.3729301
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8975714,
+         52.372971
+        ],
+        [
+         4.8975308,
+         52.3729416
+        ],
+        [
+         4.8978298,
+         52.3728505
+        ],
+        [
+         4.8978589,
+         52.3728856
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8975308,
+         52.3729416
+        ],
+        [
+         4.89749,
+         52.3729128
+        ],
+        [
+         4.8977805,
+         52.3728135
+        ],
+        [
+         4.897815,
+         52.3728551
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.89749,
+         52.3729128
+        ],
+        [
+         4.8974421,
+         52.3728787
+        ],
+        [
+         4.8976216,
+         52.3728233
+        ],
+        [
+         4.8976114,
+         52.3728109
+        ],
+        [
+         4.8977442,
+         52.3727698
+        ],
+        [
+         4.8977805,
+         52.3728135
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "wface-171880",
+      "pandId": "0363100012171880",
+      "buildingId": "NL.IMBAG.Pand.0363100012171880",
+      "address": "Oudezijds Voorburgwal 115",
+      "frontage": {
+       "x0": -14.062,
+       "x1": -8.463,
+       "widthM": 5.599
+      },
+      "bounds": {
+       "min": [
+        -19.533,
+        0,
+        -24.788
+       ],
+       "max": [
+        -8.456,
+        15.45,
+        1.099
+       ]
+      },
+      "triangles": 2076,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 235
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 284
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 1340
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 59
+       }
+      ]
+     },
+     {
+      "recipeId": "wface-171878",
+      "pandId": "0363100012171878",
+      "buildingId": "NL.IMBAG.Pand.0363100012171878",
+      "address": "Oudezijds Voorburgwal 117",
+      "frontage": {
+       "x0": -8.463,
+       "x1": -4.174,
+       "widthM": 4.29
+      },
+      "bounds": {
+       "min": [
+        -13.608,
+        0,
+        -21.395
+       ],
+       "max": [
+        -4.167,
+        14.42,
+        1.284
+       ]
+      },
+      "triangles": 1208,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 92
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 284,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1340,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 780
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 140,
+        "triangleCount": 164
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 16
+       }
+      ]
+     },
+     {
+      "recipeId": "wface-178729",
+      "pandId": "0363100012178729",
+      "buildingId": "NL.IMBAG.Pand.0363100012178729",
+      "address": "Oudezijds Voorburgwal 119",
+      "frontage": {
+       "x0": -4.174,
+       "x1": 0.028,
+       "widthM": 4.201
+      },
+      "bounds": {
+       "min": [
+        -9.275,
+        0,
+        -21.197
+       ],
+       "max": [
+        0.028,
+        16.895,
+        1.129
+       ]
+      },
+      "triangles": 1601,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 215
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 404,
+        "triangleCount": 308
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1352,
+        "triangleCount": 912
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 304,
+        "triangleCount": 118
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 6,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 59,
+        "triangleCount": 18
+       }
+      ]
+     },
+     {
+      "recipeId": "wface-178728",
+      "pandId": "0363100012178728",
+      "buildingId": "NL.IMBAG.Pand.0363100012178728",
+      "address": "Oudezijds Voorburgwal 121",
+      "frontage": {
+       "x0": 0.027,
+       "x1": 4.315,
+       "widthM": 4.288
+      },
+      "bounds": {
+       "min": [
+        -5.179,
+        0,
+        -22.164
+       ],
+       "max": [
+        4.315,
+        14.892,
+        0.247
+       ]
+      },
+      "triangles": 1089,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 54
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 712,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 2264,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 780,
+        "triangleCount": 628
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 422,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "wface-179002",
+      "pandId": "0363100012179002",
+      "buildingId": "NL.IMBAG.Pand.0363100012179002",
+      "address": "Oudezijds Voorburgwal 123",
+      "frontage": {
+       "x0": 4.315,
+       "x1": 8.548,
+       "widthM": 4.233
+      },
+      "bounds": {
+       "min": [
+        -0.658,
+        0,
+        -22.217
+       ],
+       "max": [
+        8.548,
+        15.67,
+        0.459
+       ]
+      },
+      "triangles": 1575,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 724,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 2312,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 1408,
+        "triangleCount": 716
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 184,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 566,
+        "triangleCount": 200
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 12,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 16,
+        "triangleCount": 84
+       }
+      ]
+     },
+     {
+      "recipeId": "wface-171879",
+      "pandId": "0363100012171879",
+      "buildingId": "NL.IMBAG.Pand.0363100012171879",
+      "address": "Oudezijds Voorburgwal 125",
+      "frontage": {
+       "x0": 8.548,
+       "x1": 13.555,
+       "widthM": 5.007
+      },
+      "bounds": {
+       "min": [
+        4.405,
+        0,
+        -23.422
+       ],
+       "max": [
+        13.555,
+        13.17,
+        0.416
+       ]
+      },
+      "triangles": 1252,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 98
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 808,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 2324,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 2124,
+        "triangleCount": 796
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 766,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 23,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 100,
+        "triangleCount": 68
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "f8f06770b0c5d28f",
+     "buildVersion": 4,
+     "bytes": 41736,
+     "triangles": 1484
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "gorontalo-25-47-r2",
+ "chunks": [
+  {
+   "seq": 46,
+   "entry": {
+    "id": "chunk-face-gorontalo-25-47-r2",
+    "category": "street-survey",
+    "name": "face-gorontalo-25-47-r2",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-gorontalo-25-47-r2.glb?asset=4e69b059cab7b533",
+    "sha256": "4e69b059cab7b5338e3a1e3c2be6e62798f399b99e60e4b7262c8430e0b0c8a7",
+    "bytes": 103400,
+    "triangles": 3710,
+    "primitives": 13,
+    "instance": {
+     "anchor": [
+      4.942175619682515,
+      52.36430660519232
+     ],
+     "northOffsetDegrees": 102.3584,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -9.231,
+      0,
+      -9.351
+     ],
+     "max": [
+      9.213,
+      15.318,
+      0.937
+     ]
+    },
+    "height": 15.318,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012099162",
+     "NL.IMBAG.Pand.0363100012124861",
+     "NL.IMBAG.Pand.0363100012089355"
+    ],
+    "replaces": [
+     "ordinary-0363100012099162",
+     "ordinary-0363100012124861",
+     "ordinary-0363100012089355"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9423376,
+         52.3643698
+        ],
+        [
+         4.9422042,
+         52.3643875
+        ],
+        [
+         4.942185,
+         52.3643336
+        ],
+        [
+         4.9423185,
+         52.3643158
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9423185,
+         52.3643158
+        ],
+        [
+         4.942185,
+         52.3643336
+        ],
+        [
+         4.9421659,
+         52.3642797
+        ],
+        [
+         4.9422993,
+         52.3642619
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9422993,
+         52.3642619
+        ],
+        [
+         4.9421659,
+         52.3642797
+        ],
+        [
+         4.9421468,
+         52.3642257
+        ],
+        [
+         4.9422802,
+         52.364208
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "gorontalo-099162",
+      "pandId": "0363100012099162",
+      "buildingId": "NL.IMBAG.Pand.0363100012099162",
+      "address": "Gorontalostraat 41",
+      "frontage": {
+       "x0": -9.209,
+       "x1": -3.071,
+       "widthM": 6.138
+      },
+      "bounds": {
+       "min": [
+        -9.231,
+        0,
+        -9.322
+       ],
+       "max": [
+        -3.069,
+        15.318,
+        0.931
+       ]
+      },
+      "triangles": 1228,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 824
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 17
+       }
+      ]
+     },
+     {
+      "recipeId": "gorontalo-124861",
+      "pandId": "0363100012124861",
+      "buildingId": "NL.IMBAG.Pand.0363100012124861",
+      "address": "Gorontalostraat 43",
+      "frontage": {
+       "x0": -3.071,
+       "x1": 3.07,
+       "widthM": 6.141
+      },
+      "bounds": {
+       "min": [
+        -3.092,
+        0,
+        -9.337
+       ],
+       "max": [
+        3.072,
+        15.274,
+        0.917
+       ]
+      },
+      "triangles": 1220,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 120,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 824,
+        "triangleCount": 824
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 180,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 3,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 17,
+        "triangleCount": 16
+       }
+      ]
+     },
+     {
+      "recipeId": "gorontalo-089355",
+      "pandId": "0363100012089355",
+      "buildingId": "NL.IMBAG.Pand.0363100012089355",
+      "address": "Gorontalostraat 43C",
+      "frontage": {
+       "x0": 3.07,
+       "x1": 9.21,
+       "widthM": 6.14
+      },
+      "bounds": {
+       "min": [
+        3.049,
+        0,
+        -9.351
+       ],
+       "max": [
+        9.213,
+        15.241,
+        0.937
+       ]
+      },
+      "triangles": 1262,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 66
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 240,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1648,
+        "triangleCount": 824
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 360,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 4,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 7,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 33,
+        "triangleCount": 19
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "4e69b059cab7b533",
+     "buildVersion": 4,
+     "bytes": 38712,
+     "triangles": 1476
+    }
+   }
+  }
+ ]
+}

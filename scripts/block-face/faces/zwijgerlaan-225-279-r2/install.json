@@ -1,0 +1,176 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "zwijgerlaan-225-279-r2",
+ "chunks": [
+  {
+   "seq": 168,
+   "entry": {
+    "id": "chunk-face-zwijgerlaan-225-279-r2",
+    "category": "street-survey",
+    "name": "face-zwijgerlaan-225-279-r2",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-zwijgerlaan-225-279-r2.glb?asset=09e85f047c1edcca",
+    "sha256": "09e85f047c1edccafe7ecba4515afd4cf0ad901e8689f8760f50ebf323371b14",
+    "bytes": 191848,
+    "triangles": 2774,
+    "primitives": 11,
+    "instance": {
+     "anchor": [
+      4.86204589922059,
+      52.37868028469523
+     ],
+     "northOffsetDegrees": 257.2282,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -6.403,
+      0,
+      -10.641
+     ],
+     "max": [
+      6.403,
+      14.606,
+      0.821
+     ]
+    },
+    "height": 14.606,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012151482"
+    ],
+    "replaces": [
+     "ordinary-0363100012151482"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8620251,
+         52.3787364
+        ],
+        [
+         4.8618732,
+         52.3787153
+        ],
+        [
+         4.8619149,
+         52.3786031
+        ],
+        [
+         4.8620667,
+         52.3786242
+        ],
+        [
+         4.8620533,
+         52.3786605
+        ],
+        [
+         4.8620564,
+         52.3786609
+        ],
+        [
+         4.8620417,
+         52.3787005
+        ],
+        [
+         4.8620386,
+         52.3787001
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "zwijgerlaan-151482",
+      "pandId": "0363100012151482",
+      "buildingId": "NL.IMBAG.Pand.0363100012151482",
+      "address": "Willem de Zwijgerlaan 247",
+      "frontage": {
+       "x0": -6.403,
+       "x1": 6.403,
+       "widthM": 12.805
+      },
+      "bounds": {
+       "min": [
+        -6.403,
+        0,
+        -10.641
+       ],
+       "max": [
+        6.403,
+        14.606,
+        0.821
+       ]
+      },
+      "triangles": 2774,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 149
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 276
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 1708
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 336
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 15
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "09e85f047c1edcca",
+     "buildVersion": 4,
+     "bytes": 27936,
+     "triangles": 1499
+    }
+   }
+  }
+ ]
+}

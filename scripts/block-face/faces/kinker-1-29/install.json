@@ -1,0 +1,1263 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "kinker-1-29",
+ "chunks": [
+  {
+   "seq": 72,
+   "entry": {
+    "id": "chunk-face-kinker-1-29",
+    "category": "street-survey",
+    "name": "face-kinker-1-29",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-1-29.glb?asset=ea740e095f81de33",
+    "sha256": "ea740e095f81de339456ef7f167564de9ef046cd78aff4f0bfa34601a764d396",
+    "bytes": 546780,
+    "triangles": 25115,
+    "primitives": 40,
+    "instance": {
+     "anchor": [
+      4.87552571653081,
+      52.368070987614345
+     ],
+     "northOffsetDegrees": 156.9185,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -54.153,
+      0,
+      -18.656
+     ],
+     "max": [
+      41.83,
+      18.112,
+      0.559
+     ]
+    },
+    "height": 18.112,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012166843",
+     "NL.IMBAG.Pand.0363100012158478",
+     "NL.IMBAG.Pand.0363100012166689",
+     "NL.IMBAG.Pand.0363100012156139",
+     "NL.IMBAG.Pand.0363100012103619",
+     "NL.IMBAG.Pand.0363100012158983",
+     "NL.IMBAG.Pand.0363100012165338",
+     "NL.IMBAG.Pand.0363100012159971",
+     "NL.IMBAG.Pand.0363100012157023",
+     "NL.IMBAG.Pand.0363100012155746",
+     "NL.IMBAG.Pand.0363100012158003"
+    ],
+    "replaces": [
+     "ordinary-0363100012166843",
+     "ordinary-0363100012158478",
+     "ordinary-0363100012166689",
+     "ordinary-0363100012156139",
+     "ordinary-0363100012103619",
+     "ordinary-0363100012158983",
+     "ordinary-0363100012165338",
+     "ordinary-0363100012159971",
+     "ordinary-0363100012157023",
+     "ordinary-0363100012155746",
+     "ordinary-0363100012158003"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8762904,
+         52.3682139
+        ],
+        [
+         4.8762483,
+         52.3682497
+        ],
+        [
+         4.8762255,
+         52.3682536
+        ],
+        [
+         4.8760773,
+         52.3682143
+        ],
+        [
+         4.8761114,
+         52.3681663
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8760773,
+         52.3682143
+        ],
+        [
+         4.8760085,
+         52.3681976
+        ],
+        [
+         4.8760794,
+         52.3680981
+        ],
+        [
+         4.8761273,
+         52.3681107
+        ],
+        [
+         4.8761075,
+         52.3681402
+        ],
+        [
+         4.8761262,
+         52.3681453
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8760085,
+         52.3681976
+        ],
+        [
+         4.875935,
+         52.368179
+        ],
+        [
+         4.8760145,
+         52.3680684
+        ],
+        [
+         4.8760875,
+         52.368087
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.875935,
+         52.368179
+        ],
+        [
+         4.8758603,
+         52.3681591
+        ],
+        [
+         4.8759345,
+         52.3680479
+        ],
+        [
+         4.8760145,
+         52.3680684
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8759638,
+         52.368004
+        ],
+        [
+         4.8758603,
+         52.3681591
+        ],
+        [
+         4.8754089,
+         52.3680399
+        ],
+        [
+         4.8754784,
+         52.367939
+        ],
+        [
+         4.8755122,
+         52.3679441
+        ],
+        [
+         4.8755302,
+         52.3679399
+        ],
+        [
+         4.8755322,
+         52.3679369
+        ],
+        [
+         4.8755341,
+         52.3679374
+        ],
+        [
+         4.875541,
+         52.3679274
+        ],
+        [
+         4.8755399,
+         52.3679271
+        ],
+        [
+         4.875542,
+         52.3679246
+        ],
+        [
+         4.8755443,
+         52.3679223
+        ],
+        [
+         4.875547,
+         52.36792
+        ],
+        [
+         4.87555,
+         52.367918
+        ],
+        [
+         4.8755532,
+         52.367916
+        ],
+        [
+         4.8755567,
+         52.3679143
+        ],
+        [
+         4.8755605,
+         52.3679128
+        ],
+        [
+         4.8755644,
+         52.3679114
+        ],
+        [
+         4.8755686,
+         52.3679103
+        ],
+        [
+         4.8755729,
+         52.3679094
+        ],
+        [
+         4.8755773,
+         52.3679087
+        ],
+        [
+         4.8755818,
+         52.3679082
+        ],
+        [
+         4.8755863,
+         52.367908
+        ],
+        [
+         4.8755909,
+         52.3679081
+        ],
+        [
+         4.8755954,
+         52.3679083
+        ],
+        [
+         4.8755999,
+         52.3679088
+        ],
+        [
+         4.8756042,
+         52.3679096
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8754089,
+         52.3680399
+        ],
+        [
+         4.8754075,
+         52.3680396
+        ],
+        [
+         4.8754072,
+         52.3680398
+        ],
+        [
+         4.8753278,
+         52.3680192
+        ],
+        [
+         4.8754047,
+         52.3679097
+        ],
+        [
+         4.8754841,
+         52.3679311
+        ],
+        [
+         4.8754784,
+         52.367939
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8753278,
+         52.3680192
+        ],
+        [
+         4.8752567,
+         52.3680006
+        ],
+        [
+         4.8753498,
+         52.3678716
+        ],
+        [
+         4.8753526,
+         52.3678663
+        ],
+        [
+         4.8754229,
+         52.3678843
+        ],
+        [
+         4.8754047,
+         52.3679097
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8752567,
+         52.3680006
+        ],
+        [
+         4.8751785,
+         52.3679803
+        ],
+        [
+         4.8752218,
+         52.3679184
+        ],
+        [
+         4.8752569,
+         52.3678699
+        ],
+        [
+         4.8752694,
+         52.3678518
+        ],
+        [
+         4.8753498,
+         52.3678716
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8751785,
+         52.3679803
+        ],
+        [
+         4.8751047,
+         52.3679611
+        ],
+        [
+         4.8751488,
+         52.3678985
+        ],
+        [
+         4.8751842,
+         52.3679078
+        ],
+        [
+         4.8752218,
+         52.3679184
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8751047,
+         52.3679611
+        ],
+        [
+         4.8750303,
+         52.3679412
+        ],
+        [
+         4.8750738,
+         52.3678789
+        ],
+        [
+         4.8751488,
+         52.3678985
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8749613,
+         52.3679227
+        ],
+        [
+         4.8750046,
+         52.3678607
+        ],
+        [
+         4.8750738,
+         52.3678789
+        ],
+        [
+         4.8750303,
+         52.3679412
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "kinker-166843",
+      "pandId": "0363100012166843",
+      "buildingId": "NL.IMBAG.Pand.0363100012166843",
+      "address": "Kinkerstraat 1",
+      "frontage": {
+       "x0": -51.812,
+       "x1": -40.812,
+       "widthM": 11
+      },
+      "bounds": {
+       "min": [
+        -54.153,
+        0,
+        -5.881
+       ],
+       "max": [
+        -40.809,
+        15.05,
+        0.455
+       ]
+      },
+      "triangles": 1329,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 43
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 812
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 192
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 212
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       }
+      ]
+     },
+     {
+      "recipeId": "kinker-158478",
+      "pandId": "0363100012158478",
+      "buildingId": "NL.IMBAG.Pand.0363100012158478",
+      "address": "Kinkerstraat 1A",
+      "frontage": {
+       "x0": -40.812,
+       "x1": -35.773,
+       "widthM": 5.039
+      },
+      "bounds": {
+       "min": [
+        -40.876,
+        0,
+        -12.012
+       ],
+       "max": [
+        -35.773,
+        16.634,
+        0.501
+       ]
+      },
+      "triangles": 1335,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 149
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 36,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 812,
+        "triangleCount": 716
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 212,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 7,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 3,
+        "triangleCount": 17
+       }
+      ]
+     },
+     {
+      "recipeId": "kinker-166689",
+      "pandId": "0363100012166689",
+      "buildingId": "NL.IMBAG.Pand.0363100012166689",
+      "address": "Kinkerstraat 3",
+      "frontage": {
+       "x0": -35.773,
+       "x1": -30.36,
+       "widthM": 5.413
+      },
+      "bounds": {
+       "min": [
+        -35.908,
+        0,
+        -13.363
+       ],
+       "max": [
+        -30.36,
+        16.532,
+        0.559
+       ]
+      },
+      "triangles": 1163,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 53
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 136,
+        "triangleCount": 76
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 1528,
+        "triangleCount": 716
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 192,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 116
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 372,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 20,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "kinker-156139",
+      "pandId": "0363100012156139",
+      "buildingId": "NL.IMBAG.Pand.0363100012156139",
+      "address": "Kinkerstraat 5",
+      "frontage": {
+       "x0": -30.36,
+       "x1": -24.808,
+       "widthM": 5.552
+      },
+      "bounds": {
+       "min": [
+        -30.524,
+        0,
+        -13.329
+       ],
+       "max": [
+        -24.617,
+        16.452,
+        0.559
+       ]
+      },
+      "triangles": 1194,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 26
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 212,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 2244,
+        "triangleCount": 672
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 148,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 50
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 532,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 24,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 30,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "kinker-103619",
+      "pandId": "0363100012103619",
+      "buildingId": "NL.IMBAG.Pand.0363100012103619",
+      "address": "Kinkerstraat 7-17",
+      "frontage": {
+       "x0": -24.808,
+       "x1": 8.673,
+       "widthM": 33.481
+      },
+      "bounds": {
+       "min": [
+        -24.808,
+        0,
+        -18.656
+       ],
+       "max": [
+        8.711,
+        15.443,
+        0.286
+       ]
+      },
+      "triangles": 7253,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 236
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 4524
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 984
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 700,
+        "triangleCount": 1100
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 0,
+        "triangleCount": 99
+       }
+      ]
+     },
+     {
+      "recipeId": "kinker-158983",
+      "pandId": "0363100012158983",
+      "buildingId": "NL.IMBAG.Pand.0363100012158983",
+      "address": "Kinkerstraat 19",
+      "frontage": {
+       "x0": 8.673,
+       "x1": 14.659,
+       "widthM": 5.987
+      },
+      "bounds": {
+       "min": [
+        8.672,
+        0,
+        -13.318
+       ],
+       "max": [
+        14.659,
+        17.602,
+        0.265
+       ]
+      },
+      "triangles": 2175,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 86
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 1388
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 296,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 1800,
+        "triangleCount": 450
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 34,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 38,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "kinker-165338",
+      "pandId": "0363100012165338",
+      "buildingId": "NL.IMBAG.Pand.0363100012165338",
+      "address": "Kinkerstraat 21",
+      "frontage": {
+       "x0": 14.659,
+       "x1": 19.923,
+       "widthM": 5.264
+      },
+      "bounds": {
+       "min": [
+        14.571,
+        0,
+        -16.418
+       ],
+       "max": [
+        19.923,
+        18.112,
+        0.241
+       ]
+      },
+      "triangles": 2711,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 86,
+        "triangleCount": 107
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 36,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 1388,
+        "triangleCount": 1444
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 60,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 408,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 2250,
+        "triangleCount": 472
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 54,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 4,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 45,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "kinker-159971",
+      "pandId": "0363100012159971",
+      "buildingId": "NL.IMBAG.Pand.0363100012159971",
+      "address": "Kinkerstraat 23",
+      "frontage": {
+       "x0": 19.923,
+       "x1": 25.709,
+       "widthM": 5.786
+      },
+      "bounds": {
+       "min": [
+        19.704,
+        0,
+        -15.758
+       ],
+       "max": [
+        25.709,
+        17.657,
+        0.24
+       ]
+      },
+      "triangles": 2762,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 193,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 444,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 72,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 2832,
+        "triangleCount": 1464
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 108,
+        "triangleCount": 60
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 532,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 2722,
+        "triangleCount": 458
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 78,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 9,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 52,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "kinker-157023",
+      "pandId": "0363100012157023",
+      "buildingId": "NL.IMBAG.Pand.0363100012157023",
+      "address": "Kinkerstraat 25",
+      "frontage": {
+       "x0": 25.709,
+       "x1": 31.172,
+       "widthM": 5.463
+      },
+      "bounds": {
+       "min": [
+        25.693,
+        0,
+        -7.657
+       ],
+       "max": [
+        31.172,
+        16.293,
+        0.215
+       ]
+      },
+      "triangles": 1606,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 300,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 2916,
+        "triangleCount": 1000
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 680,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 3180,
+        "triangleCount": 340
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 96,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 59,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "kinker-155746",
+      "pandId": "0363100012155746",
+      "buildingId": "NL.IMBAG.Pand.0363100012155746",
+      "address": "Kinkerstraat 27",
+      "frontage": {
+       "x0": 31.172,
+       "x1": 36.703,
+       "widthM": 5.532
+      },
+      "bounds": {
+       "min": [
+        31.13,
+        0,
+        -7.67
+       ],
+       "max": [
+        36.704,
+        16.414,
+        0.214
+       ]
+      },
+      "triangles": 1783,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 24,
+        "triangleCount": 46
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 388,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 3916,
+        "triangleCount": 1032
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 204,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 26
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 3520,
+        "triangleCount": 360
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 109,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 64,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "kinker-158003",
+      "pandId": "0363100012158003",
+      "buildingId": "NL.IMBAG.Pand.0363100012158003",
+      "address": "Kinkerstraat 29",
+      "frontage": {
+       "x0": 36.703,
+       "x1": 41.64,
+       "widthM": 4.937
+      },
+      "bounds": {
+       "min": [
+        36.687,
+        0,
+        -7.679
+       ],
+       "max": [
+        41.83,
+        16.352,
+        0.159
+       ]
+      },
+      "triangles": 1804,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 70,
+        "triangleCount": 46
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 476,
+        "triangleCount": 76
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 4948,
+        "triangleCount": 1076
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 128
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 792,
+        "triangleCount": 92
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 3880,
+        "triangleCount": 340
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 118,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 70,
+        "triangleCount": 8
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "ea740e095f81de33",
+     "buildVersion": 4,
+     "bytes": 48104,
+     "triangles": 1495
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-1-29.kr.glb?asset=ab6eda878d9c6120",
+     "sha256": "ab6eda878d9c6120910666581616b45aaca1f1cfc40bae888ea17a16fb9bca1c",
+     "bytes": 561600,
+     "triangles": 25639,
+     "asOf": "2026-11-14"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "cuyp-184-232-r1",
+ "chunks": [
+  {
+   "seq": 81,
+   "entry": {
+    "id": "chunk-face-cuyp-184-232-r1",
+    "category": "street-survey",
+    "name": "face-cuyp-184-232-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-cuyp-184-232-r1.glb?asset=3d3ce8c6a80e0ee7",
+    "sha256": "3d3ce8c6a80e0ee7db5b7d767128ab6a35c5fb6371eba9114000c7ed22f991de",
+    "bytes": 158464,
+    "triangles": 6197,
+    "primitives": 15,
+    "instance": {
+     "anchor": [
+      4.896147572712821,
+      52.3560665680036
+     ],
+     "northOffsetDegrees": 155.9303,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -8.861,
+      0,
+      -20.067
+     ],
+     "max": [
+      8.411,
+      16.093,
+      0.516
+     ]
+    },
+    "height": 16.093,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012161426",
+     "NL.IMBAG.Pand.0363100012158287",
+     "NL.IMBAG.Pand.0363100012155866"
+    ],
+    "replaces": [
+     "ordinary-0363100012161426",
+     "ordinary-0363100012158287",
+     "ordinary-0363100012155866"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8962657,
+         52.356099
+        ],
+        [
+         4.8961859,
+         52.356077
+        ],
+        [
+         4.8962914,
+         52.355933
+        ],
+        [
+         4.8963706,
+         52.3559557
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8961859,
+         52.356077
+        ],
+        [
+         4.8961062,
+         52.3560551
+        ],
+        [
+         4.8962244,
+         52.3558904
+        ],
+        [
+         4.8963056,
+         52.3559137
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8961062,
+         52.3560551
+        ],
+        [
+         4.8960355,
+         52.3560361
+        ],
+        [
+         4.8961048,
+         52.3559396
+        ],
+        [
+         4.8961755,
+         52.3559586
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "cuyp-161426",
+      "pandId": "0363100012161426",
+      "buildingId": "NL.IMBAG.Pand.0363100012161426",
+      "address": "Albert Cuypstraat 210",
+      "frontage": {
+       "x0": -8.819,
+       "x1": -2.862,
+       "widthM": 5.958
+      },
+      "bounds": {
+       "min": [
+        -8.861,
+        0,
+        -17.601
+       ],
+       "max": [
+        -2.861,
+        16.016,
+        0.516
+       ]
+      },
+      "triangles": 2011,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 51
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 580
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 676
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 162
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "cuyp-158287",
+      "pandId": "0363100012158287",
+      "buildingId": "NL.IMBAG.Pand.0363100012158287",
+      "address": "Albert Cuypstraat 208",
+      "frontage": {
+       "x0": -2.862,
+       "x1": 3.095,
+       "widthM": 5.957
+      },
+      "bounds": {
+       "min": [
+        -2.91,
+        0,
+        -20.067
+       ],
+       "max": [
+        3.193,
+        16.006,
+        0.501
+       ]
+      },
+      "triangles": 2000,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 41
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 580,
+        "triangleCount": 580
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 676,
+        "triangleCount": 676
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 28,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 252,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 162,
+        "triangleCount": 162
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 11,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 7,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "cuyp-155866",
+      "pandId": "0363100012155866",
+      "buildingId": "NL.IMBAG.Pand.0363100012155866",
+      "address": "Albert Cuypstraat 206",
+      "frontage": {
+       "x0": 3.095,
+       "x1": 8.353,
+       "widthM": 5.259
+      },
+      "bounds": {
+       "min": [
+        3.093,
+        0,
+        -11.785
+       ],
+       "max": [
+        8.411,
+        16.093,
+        0.507
+       ]
+      },
+      "triangles": 2186,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 1160,
+        "triangleCount": 724
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 1352,
+        "triangleCount": 716
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 56,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 504,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 324,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 23,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 6,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 14,
+        "triangleCount": 5
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "3d3ce8c6a80e0ee7",
+     "buildVersion": 4,
+     "bytes": 40972,
+     "triangles": 1498
+    }
+   }
+  }
+ ]
+}

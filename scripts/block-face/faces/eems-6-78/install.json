@@ -1,0 +1,1620 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "eems-6-78",
+ "chunks": [
+  {
+   "seq": 38,
+   "entry": {
+    "id": "chunk-face-eems-6-78",
+    "category": "street-survey",
+    "name": "face-eems-6-78",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-eems-6-78.glb?asset=a4022429abc1f5ef",
+    "sha256": "a4022429abc1f5ef5f507d312b18b0b9145ee223b7a992df9ff0513c7c3d51e5",
+    "bytes": 459720,
+    "triangles": 20470,
+    "primitives": 23,
+    "instance": {
+     "anchor": [
+      4.908583406865096,
+      52.342449728264135
+     ],
+     "northOffsetDegrees": 257.0954,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -48.866,
+      0,
+      -13.341
+     ],
+     "max": [
+      48.955,
+      12.537,
+      0.751
+     ]
+    },
+    "height": 12.537,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012140994",
+     "NL.IMBAG.Pand.0363100012124657",
+     "NL.IMBAG.Pand.0363100012061247",
+     "NL.IMBAG.Pand.0363100012111889",
+     "NL.IMBAG.Pand.0363100012121394",
+     "NL.IMBAG.Pand.0363100012088569",
+     "NL.IMBAG.Pand.0363100012094658",
+     "NL.IMBAG.Pand.0363100012069912",
+     "NL.IMBAG.Pand.0363100012149922",
+     "NL.IMBAG.Pand.0363100012087051",
+     "NL.IMBAG.Pand.0363100012138436",
+     "NL.IMBAG.Pand.0363100012084686",
+     "NL.IMBAG.Pand.0363100012104341",
+     "NL.IMBAG.Pand.0363100012062063",
+     "NL.IMBAG.Pand.0363100012063274",
+     "NL.IMBAG.Pand.0363100012148727"
+    ],
+    "replaces": [
+     "ordinary-0363100012140994",
+     "ordinary-0363100012124657",
+     "ordinary-0363100012061247",
+     "ordinary-0363100012111889",
+     "ordinary-0363100012121394",
+     "ordinary-0363100012088569",
+     "ordinary-0363100012094658",
+     "ordinary-0363100012069912",
+     "ordinary-0363100012149922",
+     "ordinary-0363100012087051",
+     "ordinary-0363100012138436",
+     "ordinary-0363100012084686",
+     "ordinary-0363100012104341",
+     "ordinary-0363100012062063",
+     "ordinary-0363100012063274",
+     "ordinary-0363100012148727"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9087396,
+         52.3420331
+        ],
+        [
+         4.9087309,
+         52.3420565
+        ],
+        [
+         4.908724,
+         52.3420748
+        ],
+        [
+         4.9085556,
+         52.3420512
+        ],
+        [
+         4.9085756,
+         52.341998
+        ],
+        [
+         4.9087439,
+         52.3420217
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9087041,
+         52.342128
+        ],
+        [
+         4.9085357,
+         52.3421043
+        ],
+        [
+         4.9085556,
+         52.3420512
+        ],
+        [
+         4.908724,
+         52.3420748
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.908684,
+         52.3421814
+        ],
+        [
+         4.9085264,
+         52.3421592
+        ],
+        [
+         4.9085464,
+         52.3421058
+        ],
+        [
+         4.9087041,
+         52.342128
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9084804,
+         52.3422089
+        ],
+        [
+         4.9085004,
+         52.3421555
+        ],
+        [
+         4.908684,
+         52.3421814
+        ],
+        [
+         4.9086721,
+         52.3422133
+        ],
+        [
+         4.908664,
+         52.3422348
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9086508,
+         52.3422701
+        ],
+        [
+         4.908644,
+         52.3422882
+        ],
+        [
+         4.9084538,
+         52.3422614
+        ],
+        [
+         4.9084738,
+         52.342208
+        ],
+        [
+         4.908664,
+         52.3422348
+        ],
+        [
+         4.9086595,
+         52.3422469
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.908624,
+         52.3423416
+        ],
+        [
+         4.9084663,
+         52.3423194
+        ],
+        [
+         4.9084863,
+         52.342266
+        ],
+        [
+         4.908644,
+         52.3422882
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9086039,
+         52.342395
+        ],
+        [
+         4.9084463,
+         52.3423728
+        ],
+        [
+         4.9084663,
+         52.3423194
+        ],
+        [
+         4.908624,
+         52.3423416
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9083937,
+         52.3424216
+        ],
+        [
+         4.9084137,
+         52.3423682
+        ],
+        [
+         4.9086039,
+         52.3423949
+        ],
+        [
+         4.9085839,
+         52.3424484
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9085793,
+         52.3424606
+        ],
+        [
+         4.9085707,
+         52.3424836
+        ],
+        [
+         4.9085636,
+         52.3425026
+        ],
+        [
+         4.9084468,
+         52.3424862
+        ],
+        [
+         4.90845,
+         52.3424775
+        ],
+        [
+         4.9084143,
+         52.3424725
+        ],
+        [
+         4.9084314,
+         52.3424269
+        ],
+        [
+         4.9085839,
+         52.3424484
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9085432,
+         52.3425569
+        ],
+        [
+         4.9083907,
+         52.3425355
+        ],
+        [
+         4.9084042,
+         52.3424995
+        ],
+        [
+         4.9083903,
+         52.3424976
+        ],
+        [
+         4.9084004,
+         52.3424705
+        ],
+        [
+         4.90845,
+         52.3424775
+        ],
+        [
+         4.9084468,
+         52.3424862
+        ],
+        [
+         4.9085636,
+         52.3425026
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9085232,
+         52.3426104
+        ],
+        [
+         4.9084064,
+         52.342594
+        ],
+        [
+         4.9084091,
+         52.3425867
+        ],
+        [
+         4.9083734,
+         52.3425817
+        ],
+        [
+         4.9083907,
+         52.3425355
+        ],
+        [
+         4.9085432,
+         52.3425569
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9085031,
+         52.3426638
+        ],
+        [
+         4.9083367,
+         52.3426404
+        ],
+        [
+         4.9083595,
+         52.3425797
+        ],
+        [
+         4.9084091,
+         52.3425867
+        ],
+        [
+         4.9084064,
+         52.342594
+        ],
+        [
+         4.9085232,
+         52.3426104
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9084993,
+         52.3426741
+        ],
+        [
+         4.9084904,
+         52.3426978
+        ],
+        [
+         4.9084824,
+         52.3427192
+        ],
+        [
+         4.9083646,
+         52.3427026
+        ],
+        [
+         4.9083674,
+         52.3426952
+        ],
+        [
+         4.9083326,
+         52.3426903
+        ],
+        [
+         4.9083506,
+         52.3426423
+        ],
+        [
+         4.9085031,
+         52.3426638
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9084622,
+         52.3427728
+        ],
+        [
+         4.9083097,
+         52.3427513
+        ],
+        [
+         4.9083228,
+         52.3427165
+        ],
+        [
+         4.9083089,
+         52.3427146
+        ],
+        [
+         4.9083187,
+         52.3426884
+        ],
+        [
+         4.9083674,
+         52.3426952
+        ],
+        [
+         4.9083646,
+         52.3427026
+        ],
+        [
+         4.9084824,
+         52.3427192
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9084416,
+         52.3428278
+        ],
+        [
+         4.908284,
+         52.3428056
+        ],
+        [
+         4.9083046,
+         52.3427506
+        ],
+        [
+         4.9084622,
+         52.3427728
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9084316,
+         52.3428545
+        ],
+        [
+         4.9084226,
+         52.3428785
+        ],
+        [
+         4.9083487,
+         52.3428682
+        ],
+        [
+         4.9083517,
+         52.34286
+        ],
+        [
+         4.9083123,
+         52.3428545
+        ],
+        [
+         4.9083148,
+         52.3428478
+        ],
+        [
+         4.9082704,
+         52.3428416
+        ],
+        [
+         4.908284,
+         52.3428056
+        ],
+        [
+         4.9084416,
+         52.3428278
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "eems-140994",
+      "pandId": "0363100012140994",
+      "buildingId": "NL.IMBAG.Pand.0363100012140994",
+      "address": "Eemsstraat 36",
+      "frontage": {
+       "x0": -48.865,
+       "x1": -42.797,
+       "widthM": 6.068
+      },
+      "bounds": {
+       "min": [
+        -48.866,
+        0,
+        -11.812
+       ],
+       "max": [
+        -42.797,
+        12.44,
+        0.751
+       ]
+      },
+      "triangles": 1570,
+      "ranges": [
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-124657",
+      "pandId": "0363100012124657",
+      "buildingId": "NL.IMBAG.Pand.0363100012124657",
+      "address": "Eemsstraat 34",
+      "frontage": {
+       "x0": -42.797,
+       "x1": -36.732,
+       "widthM": 6.065
+      },
+      "bounds": {
+       "min": [
+        -42.797,
+        0,
+        -11.812
+       ],
+       "max": [
+        -36.732,
+        12.462,
+        0.75
+       ]
+      },
+      "triangles": 965,
+      "ranges": [
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 8,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 1008,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 186,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 6,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-061247",
+      "pandId": "0363100012061247",
+      "buildingId": "NL.IMBAG.Pand.0363100012061247",
+      "address": "Eemsstraat 32",
+      "frontage": {
+       "x0": -36.732,
+       "x1": -30.636,
+       "widthM": 6.096
+      },
+      "bounds": {
+       "min": [
+        -36.732,
+        0,
+        -11.064
+       ],
+       "max": [
+        -30.635,
+        12.494,
+        0.75
+       ]
+      },
+      "triangles": 977,
+      "ranges": [
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 33
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 36,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 1728,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 336,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 11,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-111889",
+      "pandId": "0363100012111889",
+      "buildingId": "NL.IMBAG.Pand.0363100012111889",
+      "address": "Eemsstraat 30",
+      "frontage": {
+       "x0": -30.636,
+       "x1": -24.539,
+       "widthM": 6.097
+      },
+      "bounds": {
+       "min": [
+        -30.636,
+        0,
+        -11.607
+       ],
+       "max": [
+        -24.539,
+        12.502,
+        0.751
+       ]
+      },
+      "triangles": 1573,
+      "ranges": [
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 317
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 64,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 2448,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 486,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 19,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-121394",
+      "pandId": "0363100012121394",
+      "buildingId": "NL.IMBAG.Pand.0363100012121394",
+      "address": "Eemsstraat 28",
+      "frontage": {
+       "x0": -24.539,
+       "x1": -18.443,
+       "widthM": 6.096
+      },
+      "bounds": {
+       "min": [
+        -24.541,
+        0,
+        -13.341
+       ],
+       "max": [
+        -18.443,
+        12.525,
+        0.751
+       ]
+      },
+      "triangles": 1529,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 340
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 96,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 8,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 82,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 3456,
+        "triangleCount": 960
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 672,
+        "triangleCount": 174
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 25,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-088569",
+      "pandId": "0363100012088569",
+      "buildingId": "NL.IMBAG.Pand.0363100012088569",
+      "address": "Eemsstraat 26",
+      "frontage": {
+       "x0": -18.443,
+       "x1": -12.348,
+       "widthM": 6.096
+      },
+      "bounds": {
+       "min": [
+        -18.444,
+        0,
+        -11.065
+       ],
+       "max": [
+        -12.348,
+        12.486,
+        0.75
+       ]
+      },
+      "triangles": 963,
+      "ranges": [
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 120,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 10,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 90,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 4416,
+        "triangleCount": 712
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 846,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 34,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-094658",
+      "pandId": "0363100012094658",
+      "buildingId": "NL.IMBAG.Pand.0363100012094658",
+      "address": "Eemsstraat 24",
+      "frontage": {
+       "x0": -12.348,
+       "x1": -6.253,
+       "widthM": 6.095
+      },
+      "bounds": {
+       "min": [
+        -12.349,
+        0,
+        -11.065
+       ],
+       "max": [
+        -6.252,
+        12.499,
+        0.75
+       ]
+      },
+      "triangles": 967,
+      "ranges": [
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 26
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 144,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 12,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 118,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 5128,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 994,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 39,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-069912",
+      "pandId": "0363100012069912",
+      "buildingId": "NL.IMBAG.Pand.0363100012069912",
+      "address": "Eemsstraat 22",
+      "frontage": {
+       "x0": -6.257,
+       "x1": -0.156,
+       "widthM": 6.101
+      },
+      "bounds": {
+       "min": [
+        -6.257,
+        0,
+        -13.303
+       ],
+       "max": [
+        -0.153,
+        12.507,
+        0.75
+       ]
+      },
+      "triangles": 1594,
+      "ranges": [
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 333
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 168,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 14,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 146,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 5848,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 84,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1144,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 44,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-149922",
+      "pandId": "0363100012149922",
+      "buildingId": "NL.IMBAG.Pand.0363100012149922",
+      "address": "Eemsstraat 20",
+      "frontage": {
+       "x0": -0.156,
+       "x1": 6.041,
+       "widthM": 6.197
+      },
+      "bounds": {
+       "min": [
+        -0.156,
+        0,
+        -10.706
+       ],
+       "max": [
+        6.041,
+        12.477,
+        0.751
+       ]
+      },
+      "triangles": 1566,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 320
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 192,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 16,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 164,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 6856,
+        "triangleCount": 1000
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 96,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1330,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 4,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 55,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-087051",
+      "pandId": "0363100012087051",
+      "buildingId": "NL.IMBAG.Pand.0363100012087051",
+      "address": "Eemsstraat 18",
+      "frontage": {
+       "x0": 6.041,
+       "x1": 12.236,
+       "widthM": 6.195
+      },
+      "bounds": {
+       "min": [
+        5.047,
+        0,
+        -11.675
+       ],
+       "max": [
+        12.236,
+        12.474,
+        0.751
+       ]
+      },
+      "triangles": 1047,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 31
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 216,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 18,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 172,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 7856,
+        "triangleCount": 776
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 108,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1514,
+        "triangleCount": 164
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 14,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 61,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-138436",
+      "pandId": "0363100012138436",
+      "buildingId": "NL.IMBAG.Pand.0363100012138436",
+      "address": "Eemsstraat 16",
+      "frontage": {
+       "x0": 12.236,
+       "x1": 18.34,
+       "widthM": 6.104
+      },
+      "bounds": {
+       "min": [
+        12.236,
+        0,
+        -10.705
+       ],
+       "max": [
+        18.341,
+        12.442,
+        0.751
+       ]
+      },
+      "triangles": 956,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 19
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 240,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 20,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 200,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 8632,
+        "triangleCount": 712
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 120,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1678,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 18,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 67,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-084686",
+      "pandId": "0363100012084686",
+      "buildingId": "NL.IMBAG.Pand.0363100012084686",
+      "address": "Eemsstraat 14",
+      "frontage": {
+       "x0": 18.34,
+       "x1": 24.438,
+       "widthM": 6.098
+      },
+      "bounds": {
+       "min": [
+        17.51,
+        0,
+        -11.674
+       ],
+       "max": [
+        24.438,
+        12.531,
+        0.75
+       ]
+      },
+      "triangles": 1605,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 318
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 264,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 22,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 228,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 9344,
+        "triangleCount": 1032
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 132,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1826,
+        "triangleCount": 192
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 74,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-104341",
+      "pandId": "0363100012104341",
+      "buildingId": "NL.IMBAG.Pand.0363100012104341",
+      "address": "Eemsstraat 12",
+      "frontage": {
+       "x0": 24.438,
+       "x1": 30.763,
+       "widthM": 6.324
+      },
+      "bounds": {
+       "min": [
+        24.438,
+        0,
+        -10.705
+       ],
+       "max": [
+        30.763,
+        12.503,
+        0.751
+       ]
+      },
+      "triangles": 1568,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 322
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 288,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 24,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 246,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 10376,
+        "triangleCount": 1000
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 144,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 2018,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 22,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 81,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-062063",
+      "pandId": "0363100012062063",
+      "buildingId": "NL.IMBAG.Pand.0363100012062063",
+      "address": "Eemsstraat 10",
+      "frontage": {
+       "x0": 30.763,
+       "x1": 36.881,
+       "widthM": 6.119
+      },
+      "bounds": {
+       "min": [
+        29.914,
+        0,
+        -11.675
+       ],
+       "max": [
+        36.881,
+        12.501,
+        0.75
+       ]
+      },
+      "triangles": 1008,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 322,
+        "triangleCount": 32
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 312,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 26,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 254,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 11376,
+        "triangleCount": 744
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 156,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 2202,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 29,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 90,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-063274",
+      "pandId": "0363100012063274",
+      "buildingId": "NL.IMBAG.Pand.0363100012063274",
+      "address": "Eemsstraat 8",
+      "frontage": {
+       "x0": 36.881,
+       "x1": 43.161,
+       "widthM": 6.28
+      },
+      "bounds": {
+       "min": [
+        36.88,
+        0,
+        -11.065
+       ],
+       "max": [
+        43.161,
+        12.537,
+        0.751
+       ]
+      },
+      "triangles": 986,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 336,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 28,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 282,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 12120,
+        "triangleCount": 744
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 168,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 2358,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 96,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "eems-148727",
+      "pandId": "0363100012148727",
+      "buildingId": "NL.IMBAG.Pand.0363100012148727",
+      "address": "Eemsstraat 6",
+      "frontage": {
+       "x0": 43.161,
+       "x1": 48.955,
+       "widthM": 5.794
+      },
+      "bounds": {
+       "min": [
+        43.16,
+        0,
+        -11.066
+       ],
+       "max": [
+        48.955,
+        12.5,
+        0.751
+       ]
+      },
+      "triangles": 1596,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 341
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 360,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 30,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 310,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 12864,
+        "triangleCount": 1000
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 180,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 2514,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 33,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 98,
+        "triangleCount": 9
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "a4022429abc1f5ef",
+     "buildVersion": 4,
+     "bytes": 37172,
+     "triangles": 1457
+    }
+   }
+  }
+ ]
+}

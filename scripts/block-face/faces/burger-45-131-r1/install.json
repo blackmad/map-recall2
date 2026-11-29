@@ -1,0 +1,410 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "burger-45-131-r1",
+ "chunks": [
+  {
+   "seq": 126,
+   "entry": {
+    "id": "chunk-face-burger-45-131-r1",
+    "category": "street-survey",
+    "name": "face-burger-45-131-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-burger-45-131-r1.glb?asset=0eac7071158b48c8",
+    "sha256": "0eac7071158b48c8143ab36796bc277f4f4ea68610b4475a2f2d83aa07b120df",
+    "bytes": 160108,
+    "triangles": 6597,
+    "primitives": 13,
+    "instance": {
+     "anchor": [
+      4.920994839084059,
+      52.3530040040229
+     ],
+     "northOffsetDegrees": 53.4874,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -10.125,
+      0,
+      -10.548
+     ],
+     "max": [
+      10.126,
+      15.49,
+      0.606
+     ]
+    },
+    "height": 15.49,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012140152",
+     "NL.IMBAG.Pand.0363100012076994",
+     "NL.IMBAG.Pand.0363100012093454"
+    ],
+    "replaces": [
+     "ordinary-0363100012140152",
+     "ordinary-0363100012076994",
+     "ordinary-0363100012093454"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9210891,
+         52.3530846
+        ],
+        [
+         4.9210499,
+         52.3531171
+        ],
+        [
+         4.921035,
+         52.3531103
+        ],
+        [
+         4.9210152,
+         52.3531266
+        ],
+        [
+         4.9209062,
+         52.3530771
+        ],
+        [
+         4.9209652,
+         52.3530283
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9210891,
+         52.3530846
+        ],
+        [
+         4.9209652,
+         52.3530283
+        ],
+        [
+         4.9210243,
+         52.3529796
+        ],
+        [
+         4.9211333,
+         52.3530292
+        ],
+        [
+         4.9211136,
+         52.3530455
+        ],
+        [
+         4.9211284,
+         52.3530522
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9212072,
+         52.3529872
+        ],
+        [
+         4.921168,
+         52.3530196
+        ],
+        [
+         4.9211531,
+         52.3530129
+        ],
+        [
+         4.9211333,
+         52.3530292
+        ],
+        [
+         4.9210243,
+         52.3529796
+        ],
+        [
+         4.9210833,
+         52.3529309
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "burger-140152",
+      "pandId": "0363100012140152",
+      "buildingId": "NL.IMBAG.Pand.0363100012140152",
+      "address": "Schalk Burgerstraat 59",
+      "frontage": {
+       "x0": -10.125,
+       "x1": -3.376,
+       "widthM": 6.75
+      },
+      "bounds": {
+       "min": [
+        -10.125,
+        0,
+        -10.548
+       ],
+       "max": [
+        -3.375,
+        15.46,
+        0.595
+       ]
+      },
+      "triangles": 2199,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 1688
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 282
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "burger-076994",
+      "pandId": "0363100012076994",
+      "buildingId": "NL.IMBAG.Pand.0363100012076994",
+      "address": "Schalk Burgerstraat 65",
+      "frontage": {
+       "x0": -3.376,
+       "x1": 3.376,
+       "widthM": 6.751
+      },
+      "bounds": {
+       "min": [
+        -3.376,
+        0,
+        -10.546
+       ],
+       "max": [
+        3.376,
+        15.49,
+        0.594
+       ]
+      },
+      "triangles": 2203,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 30,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 64,
+        "triangleCount": 70
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 36,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 36,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 10,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 1688,
+        "triangleCount": 1688
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 282,
+        "triangleCount": 282
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 4,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "burger-093454",
+      "pandId": "0363100012093454",
+      "buildingId": "NL.IMBAG.Pand.0363100012093454",
+      "address": "Schalk Burgerstraat 71",
+      "frontage": {
+       "x0": 3.376,
+       "x1": 10.126,
+       "widthM": 6.75
+      },
+      "bounds": {
+       "min": [
+        3.375,
+        0,
+        -10.547
+       ],
+       "max": [
+        10.126,
+        15.49,
+        0.606
+       ]
+      },
+      "triangles": 2195,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 60,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 134,
+        "triangleCount": 63
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 72,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 72,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 20,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 3376,
+        "triangleCount": 1688
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 564,
+        "triangleCount": 282
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 9,
+        "triangleCount": 4
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "0eac7071158b48c8",
+     "buildVersion": 4,
+     "bytes": 37464,
+     "triangles": 1499
+    }
+   }
+  }
+ ]
+}
