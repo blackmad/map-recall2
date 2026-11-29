@@ -7448,7 +7448,10 @@
     "tattoo",
     "snackbar",
     // Lane retail-categories-20261128 (retailIndependents.ts): independents' type fronts; only with retailReal and retailIndie on.
-    ...INDIE_TEMPLATES
+    ...INDIE_TEMPLATES,
+    // Lane r25-d-shop-hosting-20261129: an honestly vacant unit (OSM shop=vacant or disused:*): papered glass and a
+    // TE HUUR board. Only rows the fill lists (`?shopFill=0` drops them, shopSpan.ts shopFillOn).
+    "vacant"
   ];
   var CHAIN_TYPE_TEMPLATES = ["supermarket", "chemist", "fastFood", "pizza", "restaurant", "cafe", "clothes", "shoes", "optician", "telecom", "cosmetics", "liquor", "variety"];
   var REAL_ONLY_TEMPLATES = [...CHAIN_TYPE_TEMPLATES, "tattoo", "snackbar", ...INDIE_TEMPLATES];
@@ -7532,7 +7535,10 @@
     variety: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
     tattoo: { fascia: "#1d1d1b", letters: "#e8dcc0", word: "name", content: "neon", lit: false },
     snackbar: { fascia: "#1d1d1b", letters: "#f2d16b", word: "name", content: "counter", lit: true },
-    ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, { goods: _g, face: _f, ...v }]) => [k, v]))
+    ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, { goods: _g, face: _f, ...v }]) => [k, v])),
+    // Lane r25-d: a vacant unit as the street shows one: whitewashed or papered glass, an agent's white board with red
+    // TE HUUR, no goods, a plain grey frame.
+    vacant: { fascia: "#f4f2ec", letters: "#c8341f", word: "TE HUUR", content: "papered", lit: false, frame: "#5b5a57" }
   };
   var TEMPLATE_REAL = {
     ah: { goods: "aisles" },
@@ -7591,7 +7597,8 @@
     variety: { goods: "aisles" },
     tattoo: { goods: "tattoo", face: "serif" },
     snackbar: { goods: "frites", face: "condensed" },
-    ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, v]) => [k, { goods: v.goods, face: v.face }]))
+    ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, v]) => [k, { goods: v.goods, face: v.face }])),
+    vacant: {}
   };
   var REAL_ACCEPTED = /* @__PURE__ */ new Set([
     "redLight",
