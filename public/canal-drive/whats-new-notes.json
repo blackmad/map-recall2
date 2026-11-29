@@ -2,6 +2,11 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-11-30",
+      "title": "The picture stays sharp while the city loads",
+      "text": "When a ride stutters because new streets are still arriving, the game no longer answers by blurring the picture and dropping detail for the rest of the ride. It now only lowers detail when the computer itself is too slow to draw the frames. On a fast Mac the city stays at full sharpness. A slow graphics card still gets the lighter settings, about as quickly as before. Trees also rebuild about a third less often while you ride."
+    },
+    {
       "date": "2026-11-29",
       "title": "Front doors between the shop windows",
       "text": "Where one shop runs along several houses, the street doors to the flats above now stand between its windows again, instead of glass painted over them. The city's address register says which houses have flats with a door on that street. The shop's board also runs at one even height along the whole row, in the colours from the street photo: Wiel tot Wiel on Jan Pieter Heijestraat is white with blue letters, and the Albert Heijn a few doors down keeps its seven windows with house doors in between.",
