@@ -41,6 +41,8 @@ self.onmessage = (event: MessageEvent<Job | WorldRequest | ReliefRequest | Stand
   if ((job as { dressFit?: boolean }).dressFit === false) (globalThis as { __canalRecallDressFit?: boolean }).__canalRecallDressFit = false;
   // `?kitMerge=0` (landmarkKits.ts kitMergeOn), likewise.
   if ((job as { kitMerge?: boolean }).kitMerge === false) (globalThis as { __canalRecallKitMerge?: boolean }).__canalRecallKitMerge = false;
+  // `?pavilions=0` (pavilionFronts.ts), likewise.
+  if ((job as { pavilions?: boolean }).pavilions === false) (globalThis as { __canalRecallPavilions?: boolean }).__canalRecallPavilions = false;
   if (job.facadeRecord && !job.special) {
     // The resolved specs first (fetched once per tile and kept); a failed read packs priors, as for an unspec'd pand.
     const t0 = performance.now(), base = job.facadeRecord.specBase;
