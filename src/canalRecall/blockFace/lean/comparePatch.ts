@@ -128,7 +128,7 @@ function detach(fd: FaceDesigns, i: number): string {
 const designRhythm = (d: LeanDesign) => d.type?.rhythm;
 
 /** Crown fields that only stand with a gable over the cornice (a front set to a plain top drops them). */
-const GABLE_ONLY = (CROWN_KEYS as readonly string[]).filter(k => k !== 'gable');
+const GABLE_ONLY = (CROWN_KEYS as readonly string[]).filter(k => /^(crown|attic)/.test(k) || ['gableOrnament', 'renderedGable', 'shouldered'].includes(k));
 
 /**
  * Sets one front field with the kit's coupled fields kept consistent, so a patch that is right on its own is not refused
@@ -147,7 +147,10 @@ function applyToFront(front: Record<string, unknown>, field: string, value: unkn
     Object.assign(front, resizePerStorey(front as never, front.storeys, value.length));
     front.storeys = value.length;
   }
-  if (top === 'gable' && (value === 'cornice' || value === 'flat')) for (const k of GABLE_ONLY) delete front[k];
+  if (top === 'gable' && (value === 'cornice' || value === 'flat')) {
+    for (const k of GABLE_ONLY) delete front[k];
+    if (value === 'cornice' && (front.cornice === undefined || front.cornice === 'none')) front.cornice = 'simple';
+  }
   setPath(front, field, value);
   const bal = front.balconies as Record<string, unknown> | undefined;
   if (bal && (top === 'balconies') && bal.style === 'stone-console') delete bal.projecting;
