@@ -63,7 +63,7 @@
     {
       "id": "rijksmuseum",
       "kind": "zfight",
-      "status": "open",
+      "status": "fixed",
       "orientation": "wall",
       "box": [
         -11,
@@ -74,7 +74,7 @@
         60.5
       ],
       "minArea": 3,
-      "evidence": "Entrance-side corner of the west front tower: the stone corner pilaster face is flush with the brick wall face (5.9 m2, x = -10.2, full tower height)."
+      "evidence": "Entrance-side corner of the west front tower: the stone corner pilaster face is flush with the brick wall face (5.9 m2, x = -10.2, full tower height). Fixed 2026-11-29 by lane r23-b (passage block rebuilt, pilasters stop under the eaves)."
     },
     {
       "id": "hotel-de-l-europe",
