@@ -1,6 +1,6 @@
 {
  "face": "blasius-74-110",
- "startedAt": "2026-11-29T22:38:26.003Z",
+ "startedAt": "2026-11-29T23:25:00.697Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -612,6 +612,25 @@
     "17: Flat roof edge that slopes in the photo, from 14.0 at left to 15.3 at right; mid value given"
    ]
   },
+  "corniceBands": [
+   "#98b4b7",
+   "#9bb4b5",
+   "#6897c2",
+   "#7fa3cb",
+   "#828090",
+   "#686568",
+   "#716970",
+   "#8aa7a9",
+   "#82a1a4",
+   "#636e69",
+   "#7a9290",
+   "#596066",
+   "#5a6a71",
+   "#5c6f6e",
+   "#5b7074",
+   "#606f6d",
+   "#424e56"
+  ],
   "partition": {
    "method": "code+model",
    "designs": [
@@ -750,12 +769,12 @@
     "cached": false,
     "usage": {
      "input": 4,
-     "cacheCreation": 34879,
-     "cacheRead": 21692,
-     "output": 11216,
-     "total": 67791
+     "cacheCreation": 35810,
+     "cacheRead": 22771,
+     "output": 11573,
+     "total": 70158
     },
-    "ms": 98830,
+    "ms": 79258,
     "repair": false
    },
    {
@@ -763,12 +782,12 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 10797,
-     "cacheRead": 1705,
-     "output": 930,
-     "total": 13434
+     "cacheCreation": 12582,
+     "cacheRead": 1779,
+     "output": 1679,
+     "total": 16042
     },
-    "ms": 6731,
+    "ms": 10104,
     "repair": true
    }
   ],
@@ -783,7 +802,11 @@
      5,
      6
     ],
-    "firstErrors": [],
+    "firstErrors": [
+     "Invalid block face blasius-74-110-d1:",
+     "Invalid intent blasius-159767:",
+     "front front0.windowHead: a relieving arch needs archRing {colour}"
+    ],
     "errors": [],
     "settled": []
    },
@@ -873,8 +896,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": false,
-      "detail": "165732/triangle-budget"
+      "pass": true,
+      "detail": "all compile gates and interference pass"
      },
      {
       "id": "opening-rows",
@@ -920,8 +943,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 1 (100 %) vs model 2",
+      "pass": true,
+      "detail": "window columns: strip 1 (100 %) vs model 1",
       "design": "d4"
      },
      {
@@ -932,8 +955,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
       "design": "d5"
      },
      {
@@ -987,7 +1010,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.738 (17 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.729 (17 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -995,12 +1018,22 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "budget-simplified",
+      "pass": true,
+      "detail": "165732: jack-block / eared / dentil window surrounds drawn as keystones"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "159767 too saturated (+0.26); 155712 too saturated (+0.25); 165397 too saturated (+0.25); 155620 hue +58 deg, too dark (-0.27); 163439 too saturated (+0.25); 158619 too saturated (+0.24); 159877 too saturated (+0.20); 251301 too saturated (+0.31), too light (+0.10); 166289 too saturated (+0.30), too light (+0.13); 101460 too saturated (+0.20); 235931 too saturated (+0.19); 165732 too saturated (+0.26); 106512 too saturated (+0.18); 113169 too saturated (+0.20); 065804 too saturated (+0.21); 095110 too saturated (+0.20); 143521 too saturated (+0.17)"
+      "detail": "159767 too saturated (+0.26); 155712 too saturated (+0.25); 165397 too saturated (+0.26); 155620 hue +46 deg, too grey (-0.38), too dark (-0.42); 163439 too saturated (+0.25); 158619 too saturated (+0.25); 159877 too saturated (+0.21); 251301 too saturated (+0.31), too light (+0.10); 166289 too saturated (+0.31), too light (+0.12); 101460 too saturated (+0.19); 235931 too saturated (+0.19); 165732 too saturated (+0.26); 106512 too saturated (+0.19); 113169 too saturated (+0.20); 065804 too saturated (+0.20); 095110 too saturated (+0.21); 143521 too saturated (+0.17)"
      }
     ],
-    "triangles": 34548,
+    "triangles": 30083,
     "instancing": {
      "groups": [
       [
@@ -1014,7 +1047,7 @@
        6
       ]
      ],
-     "savedPercent": 23.6
+     "savedPercent": 21.9
     }
    },
    {
@@ -1022,8 +1055,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": false,
-      "detail": "165732/triangle-budget"
+      "pass": true,
+      "detail": "all compile gates and interference pass"
      },
      {
       "id": "opening-rows",
@@ -1069,8 +1102,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 1 (100 %) vs model 2",
+      "pass": true,
+      "detail": "window columns: strip 1 (100 %) vs model 1",
       "design": "d4"
      },
      {
@@ -1081,8 +1114,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
       "design": "d5"
      },
      {
@@ -1136,7 +1169,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 0.990 (17 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.988 (17 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1144,12 +1177,17 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "159767 too saturated (+0.27); 155712 too saturated (+0.25); 165397 too saturated (+0.25); 155620 hue +59 deg, too dark (-0.33); 163439 too saturated (+0.26); 158619 too saturated (+0.25); 159877 too saturated (+0.21); 251301 too saturated (+0.31), too light (+0.10); 166289 too saturated (+0.30), too light (+0.13); 101460 too saturated (+0.21); 235931 too saturated (+0.20); 165732 too saturated (+0.27); 106512 too saturated (+0.19); 113169 too saturated (+0.20); 065804 too saturated (+0.21); 095110 too saturated (+0.20); 143521 too saturated (+0.17)"
+      "detail": "159767 too saturated (+0.27); 155712 too saturated (+0.25); 165397 too saturated (+0.25); 155620 hue +46 deg, too grey (-0.38), too dark (-0.48); 163439 too saturated (+0.25); 158619 too saturated (+0.25); 159877 too saturated (+0.21); 251301 too saturated (+0.31); 166289 too saturated (+0.31), too light (+0.12); 101460 too saturated (+0.20); 235931 too saturated (+0.20); 165732 too saturated (+0.27); 106512 too saturated (+0.20); 113169 too saturated (+0.21); 065804 too saturated (+0.21); 095110 too saturated (+0.22); 143521 too saturated (+0.18)"
      }
     ],
-    "triangles": 34548,
+    "triangles": 30083,
     "instancing": {
      "groups": [
       [
@@ -1163,7 +1201,7 @@
        6
       ]
      ],
-     "savedPercent": 23.6
+     "savedPercent": 21.9
     }
    },
    {
@@ -1171,8 +1209,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": false,
-      "detail": "165732/triangle-budget"
+      "pass": true,
+      "detail": "all compile gates and interference pass"
      },
      {
       "id": "opening-rows",
@@ -1218,8 +1256,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 1 (100 %) vs model 2",
+      "pass": true,
+      "detail": "window columns: strip 1 (100 %) vs model 1",
       "design": "d4"
      },
      {
@@ -1230,8 +1268,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
       "design": "d5"
      },
      {
@@ -1285,7 +1323,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 0.944 (17 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.934 (17 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1293,12 +1331,17 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "159767 too saturated (+0.29); 155712 too saturated (+0.27); 165397 too saturated (+0.26); 155620 hue +60 deg, too dark (-0.24); 163439 too saturated (+0.27); 158619 too saturated (+0.26); 159877 too saturated (+0.21); 251301 too saturated (+0.29), too light (+0.11); 166289 too saturated (+0.28), too light (+0.14); 101460 too saturated (+0.20); 235931 too saturated (+0.19); 165732 too saturated (+0.28); 106512 too saturated (+0.19); 113169 too saturated (+0.20); 065804 too saturated (+0.21); 095110 too saturated (+0.20); 143521 too saturated (+0.17)"
+      "detail": "159767 too saturated (+0.29); 155712 too saturated (+0.27); 165397 too saturated (+0.26); 155620 hue +45 deg, too grey (-0.39), too dark (-0.39); 163439 too saturated (+0.26); 158619 too saturated (+0.26); 159877 too saturated (+0.22); 251301 too saturated (+0.29), too light (+0.11); 166289 too saturated (+0.29), too light (+0.13); 101460 too saturated (+0.19); 235931 too saturated (+0.19); 165732 too saturated (+0.28); 106512 too saturated (+0.19); 113169 too saturated (+0.20); 065804 too saturated (+0.20); 095110 too saturated (+0.21); 143521 too saturated (+0.17)"
      }
     ],
-    "triangles": 34548,
+    "triangles": 30083,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1309,8 +1352,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": false,
-      "detail": "165732/triangle-budget"
+      "pass": true,
+      "detail": "all compile gates and interference pass"
      },
      {
       "id": "opening-rows",
@@ -1368,8 +1411,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
       "design": "d5"
      },
      {
@@ -1423,7 +1466,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 0.944 (17 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.914 (17 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1431,12 +1474,17 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "159767 too saturated (+0.29); 155712 too saturated (+0.27); 165397 too saturated (+0.26); 155620 hue +60 deg, too dark (-0.24); 163439 too saturated (+0.27); 158619 too saturated (+0.26); 159877 too saturated (+0.22); 251301 too saturated (+0.29), too light (+0.11); 166289 too saturated (+0.28), too light (+0.14); 101460 too saturated (+0.20); 235931 too saturated (+0.19); 165732 too saturated (+0.28); 106512 too saturated (+0.19); 113169 too saturated (+0.20); 065804 too saturated (+0.20); 095110 too saturated (+0.20); 143521 too saturated (+0.17)"
+      "detail": "159767 too saturated (+0.29); 155712 too saturated (+0.27); 165397 too saturated (+0.26); 155620 hue +45 deg, too grey (-0.39), too dark (-0.39); 163439 too saturated (+0.26); 158619 too saturated (+0.26); 159877 too saturated (+0.21); 251301 too saturated (+0.29), too light (+0.11); 166289 too saturated (+0.29), too light (+0.13); 101460 too saturated (+0.20); 235931 too saturated (+0.19); 165732 ok; 106512 too saturated (+0.19); 113169 too saturated (+0.20); 065804 too saturated (+0.20); 095110 too saturated (+0.21); 143521 too saturated (+0.17)"
      }
     ],
-    "triangles": 34272,
+    "triangles": 30870,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1447,8 +1495,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": false,
-      "detail": "165732/triangle-budget"
+      "pass": true,
+      "detail": "all compile gates and interference pass"
      },
      {
       "id": "opening-rows",
@@ -1458,8 +1506,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip 2 (60 %) vs model 2",
+      "pass": false,
+      "detail": "window columns: strip 2 (60 %) vs model 3",
       "design": "d1"
      },
      {
@@ -1506,8 +1554,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
       "design": "d5"
      },
      {
@@ -1561,7 +1609,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 0.940 (17 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.914 (17 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -1569,12 +1617,17 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "159767 too saturated (+0.28); 155712 too saturated (+0.27); 165397 too saturated (+0.26); 155620 hue +60 deg, too dark (-0.24); 163439 too saturated (+0.26); 158619 too saturated (+0.26); 159877 too saturated (+0.22); 251301 too saturated (+0.29), too light (+0.11); 166289 too saturated (+0.28), too light (+0.14); 101460 too saturated (+0.19); 235931 too saturated (+0.19); 165732 too saturated (+0.28); 106512 too saturated (+0.19); 113169 too saturated (+0.20); 065804 too saturated (+0.20); 095110 too saturated (+0.20); 143521 too saturated (+0.17)"
+      "detail": "159767 too saturated (+0.29); 155712 too saturated (+0.27); 165397 too saturated (+0.26); 155620 hue +45 deg, too grey (-0.39), too dark (-0.39); 163439 too saturated (+0.26); 158619 too saturated (+0.26); 159877 too saturated (+0.21); 251301 too saturated (+0.29), too light (+0.11); 166289 too saturated (+0.29), too light (+0.13); 101460 too saturated (+0.20); 235931 too saturated (+0.19); 165732 ok; 106512 too saturated (+0.19); 113169 too saturated (+0.20); 065804 too saturated (+0.21); 095110 too saturated (+0.21); 143521 too saturated (+0.17)"
      }
     ],
-    "triangles": 33277,
+    "triangles": 30870,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -1585,7 +1638,8 @@
    "verdict": "hold",
    "tags": [
     "window-count",
-    "house-count"
+    "house-count",
+    "roofline"
    ],
    "holds": [
     1,
@@ -1593,7 +1647,7 @@
     5,
     11
    ],
-   "note": "The worst miss is plot 11, where the photo shows two house fronts (a narrow plain one with one wide window per storey, and a white-trimmed one with a dormer) but the model draws a single front. Plots 1, 3 and 5 also hold because they have two windows per storey in the photo but three in the model. (before the compare loop; the cap left no tokens to judge again)",
+   "note": "Plot 11 shows two house fronts in the photo, a plain one with a flat cornice and a white-detailed one with a dormer, but the model draws them as one front under a single mansard roof; separately, plots 1, 3 and 5 have two windows per storey in the photo but three in the model.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
@@ -1656,7 +1710,8 @@
      "n": 11,
      "verdict": "hold",
      "tags": [
-      "house-count"
+      "house-count",
+      "roofline"
      ]
     },
     {
@@ -1694,35 +1749,14 @@
   "compare": [
    {
     "round": 1,
-    "tokens": 54933,
-    "note": "Split plot 11 into a plain one-window front and a white-trimmed front, cut plots 1, 3 and 5 to two windows per storey, mirrored plot 15's window widths, widened plot 13's windows, and removed plot 7's green bands.",
+    "tokens": 57589,
+    "note": "Split plot 11 into two fronts, set two windows per storey on plots 1, 3 and 5, made plot 7's gable taller, widened plot 10's windows and gave plot 12 full white window surrounds.",
     "applied": [
      {
-      "op": "set",
+      "op": "split",
       "plot": 11,
-      "front": 0,
-      "scope": "front",
-      "field": "windows",
-      "valueJson": "\"casement-toplight-double\"",
-      "why": "The left front's single windows are wide double casements with toplights."
-     },
-     {
-      "op": "set",
-      "plot": 11,
-      "front": 0,
-      "scope": "front",
-      "field": "windowSurround",
-      "valueJson": "\"none\"",
-      "why": "The left front has no white jack blocks around its windows."
-     },
-     {
-      "op": "set",
-      "plot": 11,
-      "front": 0,
-      "scope": "front",
-      "field": "bands",
-      "valueJson": "\"none\"",
-      "why": "The left front's brick is plain, with no white bands."
+      "houses": 2,
+      "why": "Photo shows two fronts: a plain flat-topped brick house on the left with wide windows, and a white-detailed house with a dormer on the right; the model draws one house under one mansard roof."
      },
      {
       "op": "set",
@@ -1731,97 +1765,104 @@
       "scope": "front",
       "field": "gable",
       "valueJson": "\"flat\"",
-      "why": "The left front ends in a flat top with a simple cornice and no roof or dormer."
+      "why": "Left front in the photo ends in a flat top with no roof or dormer visible."
      },
      {
       "op": "set",
       "plot": 11,
       "front": 0,
       "scope": "front",
-      "field": "cornice",
-      "valueJson": "\"simple\"",
-      "why": "The left front has only a thin simple cornice."
+      "field": "bays",
+      "valueJson": "1",
+      "why": "Left front has one wide window per storey."
      },
      {
       "op": "set",
       "plot": 11,
       "front": 0,
-      "scope": "front",
-      "field": "doorBay",
-      "valueJson": "0",
-      "why": "The left front has only one bay."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "scope": "front",
-      "field": "doorBay",
-      "valueJson": "1",
-      "why": "On plot 1 the door is on the right, beside one ground window, in a two-bay front."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "scope": "front",
-      "field": "doorBay",
-      "valueJson": "1",
-      "why": "On plot 3 the door is on the right in a two-bay front."
-     },
-     {
-      "op": "set",
-      "plot": 5,
-      "scope": "front",
-      "field": "doorBay",
-      "valueJson": "1",
-      "why": "On plot 5 the door is on the right in a two-bay front."
-     },
-     {
-      "op": "set",
-      "plot": 15,
-      "scope": "front",
-      "field": "bayWidths",
-      "valueJson": "[0.4,0.6]",
-      "why": "On plot 15 the narrow window is on the left and the wide window on the right, the mirror of the model."
-     },
-     {
-      "op": "set",
-      "plot": 13,
       "scope": "front",
       "field": "windows",
-      "valueJson": "\"casement-toplight-double\"",
-      "why": "Plot 13's upper windows are wide multi-light casements with toplights, much wider than the narrow ones drawn."
+      "valueJson": "\"casement-triple\"",
+      "why": "Left front's windows are wide multi-light casements spanning most of the front."
+     },
+     {
+      "op": "set",
+      "plot": 11,
+      "front": 0,
+      "scope": "front",
+      "field": "windowSurround",
+      "valueJson": "\"none\"",
+      "why": "Left front's windows have no white jack blocks."
+     },
+     {
+      "op": "set",
+      "plot": 11,
+      "front": 0,
+      "scope": "front",
+      "field": "bands",
+      "valueJson": "\"none\"",
+      "why": "Left front has no white string courses."
+     },
+     {
+      "op": "set",
+      "plot": 11,
+      "front": 1,
+      "scope": "front",
+      "field": "bays",
+      "valueJson": "2",
+      "why": "Right front, the white-detailed house, has two windows per storey."
+     },
+     {
+      "op": "set",
+      "plot": 11,
+      "front": 1,
+      "scope": "front",
+      "field": "bayWidths",
+      "valueJson": "null",
+      "why": "Right front's two windows are evenly spaced."
      },
      {
       "op": "set",
       "plot": 7,
+      "design": "d2",
+      "front": 0,
+      "scope": "front",
+      "field": "crownRise",
+      "valueJson": "1.0",
+      "why": "Plot 7's pointed gable rises about a full storey over the eaves and holds a window; the model's gable is too shallow and has no room for the window."
+     },
+     {
+      "op": "set",
+      "plot": 7,
+      "design": "d2",
+      "front": 0,
       "scope": "front",
       "field": "bands",
       "valueJson": "\"none\"",
-      "why": "Plot 7's brick has no visible light-green coursing bands; the drawn green stripes are not in the photo."
+      "why": "The photo shows no light bands across plot 7, but the model draws green courses."
+     },
+     {
+      "op": "set",
+      "plot": 10,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "bays",
+      "valueJson": "2",
+      "why": "On plot 10, wide windows span almost the whole front on each storey, in two units; the model draws one small window."
+     },
+     {
+      "op": "set",
+      "plot": 12,
+      "design": "d6",
+      "front": 0,
+      "scope": "front",
+      "field": "windowSurround",
+      "valueJson": "\"full-frame\"",
+      "why": "On plot 12, heavy white stone surrounds frame every window; the model draws only keystones."
      }
     ],
     "refused": [
-     {
-      "patch": {
-       "op": "split",
-       "plot": 11,
-       "houses": 2,
-       "why": "Photo plot 11 shows two fronts: a narrow plain dark-brick one on the left with one wide window per storey, and a white-trimmed one on the right with a dormer."
-      },
-      "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-235931: |  - front h0.doorBay: expected integer 0..0"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 11,
-       "front": 0,
-       "scope": "front",
-       "field": "bays",
-       "valueJson": "1",
-       "why": "The left front of plot 11 has one wide window per storey."
-      },
-      "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-235931: |  - front front0.doorBay: expected integer 0..0"
-     },
      {
       "patch": {
        "op": "set",
@@ -1830,9 +1871,9 @@
        "scope": "front",
        "field": "dormers",
        "valueJson": "0",
-       "why": "There is no dormer over the left front; the only dormer sits on the right front."
+       "why": "Left front has no dormer."
       },
-      "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-235931: |  - front front0.dormerStyle: needs dormers >= 1"
+      "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-235931: |  - front h0.dormerStyle: needs dormers >= 1"
      },
      {
       "patch": {
@@ -1841,7 +1882,7 @@
        "scope": "front",
        "field": "bays",
        "valueJson": "2",
-       "why": "Plot 1 has two windows per storey in the photo, but the model draws three."
+       "why": "Photo shows two windows per storey on plot 1; the model draws three."
       },
       "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-159767: |  - front front0.doorBay: expected integer 0..1"
      },
@@ -1852,7 +1893,7 @@
        "scope": "front",
        "field": "bays",
        "valueJson": "2",
-       "why": "Plot 3 has two windows per storey in the photo, but the model draws three."
+       "why": "Photo shows two windows per storey on plot 3; the model draws three."
       },
       "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-165397: |  - front front0.doorBay: expected integer 0..1"
      },
@@ -1863,7 +1904,7 @@
        "scope": "front",
        "field": "bays",
        "valueJson": "2",
-       "why": "Plot 5 has two windows per storey in the photo, but the model draws three."
+       "why": "Photo shows two windows per storey on plot 5; the model draws three."
       },
       "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-163439: |  - front front0.doorBay: expected integer 0..1"
      }
@@ -1871,93 +1912,70 @@
    },
    {
     "round": 2,
-    "tokens": 56729,
-    "note": "Splits plot 11 into its two fronts, gives plots 1, 3 and 5 two bays instead of three, and widens the windows on plots 13 and 10.",
+    "tokens": 57608,
+    "note": "I found five places where the drawing doesn't match the photo. Plots 1, 3 and 5 should have two window columns instead of three. Plot 15's narrow and wide windows are on the wrong sides. The left house of plot 11 shouldn't have a dormer.",
     "applied": [
      {
-      "op": "split",
-      "plot": 11,
-      "houses": 2,
-      "why": "Photo of plot 11 shows two fronts: a plain brick front on the left with one wide window per storey and a flat top, and an ornate front on the right with white blocks around its windows and a pediment dormer."
-     },
-     {
       "op": "set",
-      "plot": 11,
-      "front": 0,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "1",
-      "why": "The left front has a single wide window per storey."
-     },
-     {
-      "op": "set",
-      "plot": 11,
-      "front": 1,
-      "scope": "front",
-      "field": "windowSurround",
-      "valueJson": "\"jack-blocks\"",
-      "why": "The right front's windows are framed by white stone blocks."
-     },
-     {
-      "op": "set",
-      "plot": 11,
-      "front": 1,
-      "scope": "front",
-      "field": "bands",
-      "valueJson": "\"both\"",
-      "why": "The right front has white bands at sill and head level on every storey."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "The photo shows two wide windows per storey on plot 1, not three."
-     },
-     {
-      "op": "set",
-      "plot": 3,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "The photo shows two windows per storey on plot 3, not three."
-     },
-     {
-      "op": "set",
-      "plot": 5,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "The photo shows two windows per storey on plot 5, not three."
-     },
-     {
-      "op": "set",
-      "plot": 13,
-      "scope": "front",
-      "field": "windows",
-      "valueJson": "\"casement-triple\"",
-      "why": "The photo shows wide three-part windows on plot 13. The render draws narrow ones."
-     },
-     {
-      "op": "set",
-      "plot": 10,
+      "plot": 15,
+      "design": "d8",
+      "front": null,
       "scope": "front",
       "field": "bayWidths",
-      "valueJson": "[0.45,0.55]",
-      "why": "The left window on plot 10 is a wide multi-light window, almost as wide as the right one. The render draws it as a narrow strip."
+      "valueJson": "[0.4,0.6]",
+      "why": "Photo of plot 15 has the narrow window axis on the left and the wide one on the right, mirrored from its neighbours."
      }
     ],
     "refused": [
      {
       "patch": {
        "op": "set",
+       "plot": 1,
+       "design": "d1",
+       "front": null,
+       "scope": "front",
+       "field": "bays",
+       "valueJson": "2",
+       "why": "Photo of plot 1 shows two window axes on each upper storey, render draws three."
+      },
+      "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-159767: |  - front front0.doorBay: expected integer 0..1"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 3,
+       "design": "d1",
+       "front": null,
+       "scope": "front",
+       "field": "bays",
+       "valueJson": "2",
+       "why": "Photo of plot 3 shows two windows per upper storey, render draws three."
+      },
+      "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-165397: |  - front front0.doorBay: expected integer 0..1"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 5,
+       "design": "d1",
+       "front": null,
+       "scope": "front",
+       "field": "bays",
+       "valueJson": "2",
+       "why": "Photo of plot 5 shows two windows per upper storey, render draws three."
+      },
+      "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-163439: |  - front front0.doorBay: expected integer 0..1"
+     },
+     {
+      "patch": {
+       "op": "set",
        "plot": 11,
+       "design": "d5",
        "front": 0,
        "scope": "front",
        "field": "dormers",
        "valueJson": "0",
-       "why": "The left front has a flat top with no dormer."
+       "why": "Photo shows the left house of plot 11 with a flat top and no dormer; only the right house has the pediment dormer."
       },
       "why": "Invalid block face blasius-74-110: |  - Invalid intent blasius-235931: |  - front h0.dormerStyle: needs dormers >= 1"
      }
@@ -1968,7 +1986,8 @@
    "verdict": "hold",
    "tags": [
     "window-count",
-    "house-count"
+    "house-count",
+    "roofline"
    ],
    "holds": [
     1,
@@ -1976,7 +1995,7 @@
     5,
     11
    ],
-   "note": "The worst miss is plot 11, where the photo shows two house fronts (a narrow plain one with one wide window per storey, and a white-trimmed one with a dormer) but the model draws a single front. Plots 1, 3 and 5 also hold because they have two windows per storey in the photo but three in the model.",
+   "note": "Plot 11 holds as the worst miss: the photo shows two house fronts, a plain flat-topped brick house next to a white-detailed one with a dormer, but the model draws one house with a single mansard roof; plots 1, 3 and 5 also hold because they get three windows per storey where the photo has two, plot 7's gable has no top window and a shallower pitch, and plot 12's white surrounds are only partly drawn.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
@@ -2039,7 +2058,8 @@
      "n": 11,
      "verdict": "hold",
      "tags": [
-      "house-count"
+      "house-count",
+      "roofline"
      ]
     },
     {
@@ -2080,8 +2100,11 @@
    "id": "d1",
    "kind": "shared",
    "plots": [
+    1,
     2,
+    3,
     4,
+    5,
     6
    ]
   },
@@ -2143,69 +2166,36 @@
    "plots": [
     17
    ]
-  },
-  {
-   "id": "own-159767",
-   "kind": "own",
-   "plots": [
-    1
-   ]
-  },
-  {
-   "id": "own-165397",
-   "kind": "own",
-   "plots": [
-    3
-   ]
-  },
-  {
-   "id": "own-163439",
-   "kind": "own",
-   "plots": [
-    5
-   ]
   }
  ],
  "schemaLimits": [
   {
-   "component": "bays",
-   "what": "plots 1 and 5 have only 2 window axes, the others 3 (plots 1, 2, 3, 4, 5, 6)"
-  },
-  {
-   "component": "cornice",
-   "what": "a decorative brick frieze band under the white cornice (plots 1, 2, 3, 4, 5, 6)"
+   "component": "frieze",
+   "what": "decorative brick dentil/zigzag frieze band under the cornice, plots 1-6 (plots 1, 2, 3, 4, 5, 6)"
   },
   {
    "component": "gable",
-   "what": "a deep projecting white timber bargeboard and soffit on the pointed gable, plot 7 (plots 7)"
+   "what": "deep overhanging white timber bargeboard roof over the pointed gable, plot 7 (plots 7)"
   },
   {
-   "component": "dormerBody",
-   "what": "white stone banding on the brick dormer, plots 8-9 (plots 8, 9)"
-  },
-  {
-   "component": "roof",
-   "what": "a set-back top storey behind a full-width concrete roof terrace with an iron rail, plot 10 (plots 10)"
+   "component": "balconyRun",
+   "what": "full-width concrete roof-terrace slab with iron railing in front of a recessed top storey, plot 10 (plots 10)"
   },
   {
    "component": "fronts",
-   "what": "plot 11 holds two fronts: on the left, a plain lower brick front with wide 3-light windows under a simple white cornice, no blocks (plots 11)"
+   "what": "plot 11 holds two fronts: left (88) a plain rebuilt brick front with wide windows and a flat parapet, no block surrounds (plots 11)"
   },
   {
-   "component": "groundFront",
-   "what": "red side doors with transoms at both ends next to the garage doors, plot 13 (plots 13)"
-  },
-  {
-   "component": "bayWidths",
-   "what": "plot 15 is mirrored, with the narrow axis on the left (plots 14, 15, 16)"
+   "component": "windowHead",
+   "what": "first-floor windows have segmental arched heads while higher storeys are square under relieving arches, plots 14-16 (plots 14, 15, 16)"
   },
   {
    "component": "roof",
-   "what": "a steel frame sculpture on the roof, plot 17 (plots 17)"
+   "what": "steel rooftop art frame with crossed light tubes, plot 17 (plots 17)"
   },
   {
-   "component": "storeys",
-   "what": "the left part sits at a lower level than the right part, offsetting the windows, plot 17 (plots 17)"
+   "component": "storeyAxes",
+   "what": "left wing windows offset in height from right wing rows, plot 17 (plots 17)"
   }
  ],
  "staged": {
@@ -2214,16 +2204,15 @@
   "sheet": "artifacts/lean-faces/blasius-74-110/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 20153,
-  "partition": 12139,
-  "author": 67791,
-  "author-repair": 13434,
-  "judge": 27155,
-  "compare-r1": 54933,
-  "compare-r2": 56729
+  "author": 70158,
+  "author-repair": 16042,
+  "judge": 24628,
+  "compare-r1": 57589,
+  "compare-r2": 57608,
+  "judge-after-compare": 24545
  },
  "status": "held:judge",
- "why": "judge holds plots 1, 3, 5, 11: window-count, house-count; self-check fails too",
- "tokens": 252334,
- "seconds": 402
+ "why": "judge holds plots 1, 3, 5, 11: window-count, house-count, roofline; self-check fails too",
+ "tokens": 250570,
+ "seconds": 252
 }
