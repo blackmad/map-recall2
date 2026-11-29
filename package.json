@@ -47,6 +47,7 @@
     "audit:landmark-filler": "node --max-old-space-size=8192 --import tsx scripts/audit-landmark-filler.ts --check",
     "test:geometry-audit": "node --import tsx --test src/canalRecall/landmarks/geometryAudit.test.ts",
     "test:prism-pick": "node --import tsx --test src/canalRecall/prismPick.test.ts src/canalRecall/game/buildingFactsRequest.test.ts",
+    "test:machine-load": "node --import tsx --test scripts/perf/machineLoad.test.ts",
     "test:lean-faces": "node --import tsx --test scripts/lib/modelCall.test.ts src/canalRecall/blockFace/lean/*.test.ts && node --import tsx scripts/block-face/lean/kit-digest.ts --check",
     "test:block-face": "node --import tsx --test src/canalRecall/blockFace/*.test.ts",
     "block-face:intake": "node --import tsx scripts/block-face/intake.ts",

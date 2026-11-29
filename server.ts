@@ -2,6 +2,7 @@ import compression from 'compression';
 import {districtNotesRouter,facadePreviewNotesRouter} from './scripts/review/district-notes.js';
 import { reconstructionWorkbenchRouter } from './scripts/review/reconstruction-workbench-router.js';
 import { panoAnchorRouter } from './scripts/review/pano-anchor-router.js';
+import { isLoopback, sampleMachineLoad } from './scripts/perf/machineLoad.ts';
 import express from 'express';
 import { promises as fs } from 'node:fs';
 import { randomUUID } from 'node:crypto';
@@ -96,6 +97,12 @@ async function startServer() {
   app.use('/api/facade-repair/notes',facadePreviewNotesRouter());
   app.use('/api/reconstruction',reconstructionWorkbenchRouter());
   app.use('/api/pano-anchor',panoAnchorRouter());
+
+  // Machine load for the hitch recorder's dumps and the ride gate (loopback callers only; names local processes).
+  app.get('/api/machine-load', async (req, res) => {
+    if (!isLoopback(req.socket.remoteAddress)) { res.status(404).end(); return; }
+    res.set('cache-control', 'no-store').json(await sampleMachineLoad());
+  });
 
   // API routes
   app.get('/api/health', (_req, res) => {
