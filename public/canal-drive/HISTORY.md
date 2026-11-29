@@ -14,6 +14,22 @@
 - **Decided.** Every ordinary ring house becomes a block-face chunk authored face by face by a scripted, capped pipeline (subscription `claude -p`, local models, Jev, measurement code; no API-billed calls). Smoothness is recorded and attributed first (flight recorder, hitch key, headed ride gate at dpr 2), then fixed by ranked cause.
 - **Retired.** The design-units Ring route and its block-by-block gate #399. The last board state of that route, kept for the seeds: Ring tier C on main behind `?designUnits=1` (3,235 segments, AHN eaves, one design per segment); Gordel with `GORDEL_RULE` disagreed with 27 % of units holding liked rows; Centrum joins gave 425 segments and joined 18 of 60 photo-read separate runs; the T8 ledger with the flag on read A 3 %, B 2 %, C 85 %, D 10 %. Data staged in `artifacts/design-units/staging/` of worktree `integrator-design-units-20261119`; report `docs/reports/design-units-phase0-20261119.md`; hand-off `docs/handoffs/design-units-inflight-20261119.md`.
 
+## Shops by BAG address, across buildings, and every front filled, r25-d (2026-11-29)
+
+- **Why.** The shopfront coverage plan, steps 1, 4, 5 and 6 (`docs/handoffs/shopfront-coverage-plan-20261129.md`). David: "when a business is multi-building/multi-bay, we continue the look".
+- **Hosting by BAG unit** (`src/canalRecall/bagUnits.ts`, extract `data/retail-ground/bag-units.json`): every in-use winkel and bijeenkomst unit with its panden. It replaced round 7's address hosts, which had three faults: withdrawn units, bare numbers matching every letter, and ranges matching only their first number.
+  - JPH: Abyssinia moved to 190-H. Body & Beauty is now drawn on 150, and Electro-Walst on 152, as in the photo.
+- **Spans** (`src/canalRecall/shopSpan.ts`, `?shopSpan=0`): an address range, a multi-pand unit, the same name from two sources, or a point in one pand with its address in the next. Members must touch, front the same street line and hold no other business; at most 8.
+  - 92 businesses over 198 panden. One run with no end posts at the joins, and the board centred on the whole span.
+  - JPH: Wiel tot Wiel over 4 houses, Night Kitchen over 2, AH 142-H over the 7 panden of its unit.
+- **Fill** (`?shopFill=0`): a front with no business from any source draws by BAG function, famGoods for winkel and famHoreca for bijeenkomst. OSM-vacant units get a new `vacant` template: papered glass and a TE HUUR board. Quiet BAG shop panden on the 15 census streets get a front at the unit's position. 871 fronts in all.
+- **Census:** JPH generic 10 → 0 of 50 (dressed 54 incl. span members). 15 streets: generic 238 → 54, quiet BAG shops 80 → 11.
+- **Left:**
+  - My Broodje shares a pand with MyCorner; one front per pand cannot hold both.
+  - Wiel tot Wiel's board is navy in the game but white with blue letters in the photo.
+  - 9 dressed fronts changed template and 3 moved by address without a photo check.
+  - The AH span over 7 panden: about 3 are visibly AH (question for David).
+
 ## Free-ride hitches cut by a quarter to a third, r25-f (2026-11-29)
 
 - **Why.** David, riding the live build on Ferdinand Bolstraat: "even at this lower rez, I'm getting major frame hitches". The rails bench showed none, because its route is warm.

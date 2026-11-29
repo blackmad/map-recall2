@@ -3,6 +3,22 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "One shop, one front, even across several houses",
+      "text": "A shop that fills several houses now gets one shopfront across all of them, with its name centred on the whole run, instead of one house dressed and the rest left blank. Shops now sit on the house their street address names, and nearly every remaining blank shopfront on the busiest shopping streets now shows the kind of shop the city's register lists there, or a papered-over window with a 'te huur' board when it stands empty. On Jan Pieter Heijestraat all 50 shopfronts now show something real, and on the 15 busiest shopping streets the blank fronts drop from 238 to 54.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-shop-spans.jpg",
+          "alt": "Jan Pieter Heijestraat, Wiel tot Wiel: the 2025 street photo beside the game, where one dark fascia lettered WIEL TOT WIEL now runs across all its houses",
+          "caption": "Wiel tot Wiel, Jan Pieter Heijestraat: the 2025 photo, the game now",
+          "guard": {
+              "kind": "single",
+              "reason": "photo beside the game at the same pose, not a before/after"
+            }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Shops on the side street, and today's names on kit houses",
       "text": "About 100 corner buildings with a shop now show that shop on their side street too, instead of a blank wall: on PC Hooftstraat, Kinkerstraat, Jan Evertsenstraat, Van Baerlestraat and more. The modelled houses on shopping streets also keep their shopfront's shape and colours from the photo, but now letter today's shop name when it is newer than the photo, and fill in a name where the photo's sign wasn't readable: about 90 fronts, such as WoodHouse and Menspire on Bilderdijkstraat.",
       "images": [

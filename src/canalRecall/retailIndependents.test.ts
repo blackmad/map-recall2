@@ -54,7 +54,9 @@ test('the independents: OSM categories the census found without a template (high
 
 test('templates: appended after every earlier one (indices unchanged), real-only, each with a look and an existing goods cell', () => {
   const at = RETAIL_TEMPLATES.indexOf('snackbar');
-  assert.deepEqual(RETAIL_TEMPLATES.slice(at + 1), [...INDIE_TEMPLATES]);
+  // Lane r25-d appended 'vacant' (the OSM-vacant front, shopSpan.ts fill) after them.
+  assert.deepEqual(RETAIL_TEMPLATES.slice(at + 1, at + 1 + INDIE_TEMPLATES.length), [...INDIE_TEMPLATES]);
+  assert.deepEqual(RETAIL_TEMPLATES.slice(at + 1 + INDIE_TEMPLATES.length), ['vacant']);
   for (const t of INDIE_TEMPLATES) {
     assert.ok(REAL_ONLY_TEMPLATES.includes(t), t);
     // Lane r25-c: the services and health families show the pand's own shop glass (no goods cell), as the panoramas do.

@@ -6309,11 +6309,30 @@
    "source": "fsq",
    "pand": "0363100012083212",
    "at": [
-    4.8551041,
-    52.3628973
+    4.855105,
+    52.362899
    ],
    "refreshed": "2026-07-31",
    "label": "Dining and Drinking > Restaurant"
+  },
+  {
+   "id": "fsq:3f6b90f14f804389a736f4a4",
+   "lon": 4.869795,
+   "lat": 52.353423,
+   "tags": {
+    "shop": "bicycle",
+    "name": "Tweewielers Emma",
+    "addr:street": "Emmastraat",
+    "addr:housenumber": "31 O"
+   },
+   "source": "fsq",
+   "pand": "0363100012074980",
+   "at": [
+    4.8698523,
+    52.3533728
+   ],
+   "refreshed": "2024-03-06",
+   "label": "Retail > Sporting Goods Retail > Bicycle Store"
   },
   {
    "id": "fsq:4513b25f73df42c95a4597ba",
@@ -6345,8 +6364,8 @@
    "source": "fsq",
    "pand": "0363100012571636",
    "at": [
-    4.9063118,
-    52.3683472
+    4.906342,
+    52.368351
    ],
    "refreshed": "2026-04-11",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
@@ -6364,7 +6383,7 @@
    "source": "fsq",
    "pand": "0363100012159970",
    "at": [
-    4.8836091,
+    4.883609,
     52.3530726
    ],
    "refreshed": "2025-06-11",
@@ -6383,8 +6402,8 @@
    "source": "fsq",
    "pand": "0363100012123446",
    "at": [
-    4.9187364,
-    52.3527854
+    4.918743,
+    52.352794
    ],
    "refreshed": "2024-07-11",
    "label": "Retail > Fashion Retail > Children's Clothing Store"
@@ -6402,8 +6421,8 @@
    "source": "fsq",
    "pand": "0363100012175313",
    "at": [
-    4.8918597,
-    52.3713345
+    4.89188,
+    52.371329
    ],
    "refreshed": "2024-05-30",
    "label": "Retail > Miscellaneous Store"
@@ -6440,8 +6459,8 @@
    "source": "fsq",
    "pand": "0363100012180339",
    "at": [
-    4.8959042,
-    52.3667856
+    4.895903,
+    52.36678
    ],
    "refreshed": "2025-03-13",
    "label": "Dining and Drinking > Restaurant > Middle Eastern Restaurant"
@@ -6460,7 +6479,7 @@
    "source": "fsq",
    "pand": "0363100012162344",
    "at": [
-    4.8725783,
+    4.8725782,
     52.3739845
    ],
    "refreshed": "2024-09-13",
@@ -6486,25 +6505,6 @@
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
   },
   {
-   "id": "fsq:4a2705c9f964a520d5881fe3",
-   "lon": 4.866858,
-   "lat": 52.367167,
-   "tags": {
-    "amenity": "restaurant",
-    "name": "Warung Swietie",
-    "addr:street": "Ten Katestraat",
-    "addr:housenumber": "18HS"
-   },
-   "source": "fsq",
-   "pand": "0363100012153270",
-   "at": [
-    4.8666544,
-    52.3669752
-   ],
-   "refreshed": "2026-02-27",
-   "label": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant"
-  },
-  {
    "id": "fsq:4a270608f964a520bb891fe3",
    "lon": 4.883641,
    "lat": 52.370506,
@@ -6517,8 +6517,8 @@
    "source": "fsq",
    "pand": "0363100012174684",
    "at": [
-    4.8836613,
-    52.3704641
+    4.883641,
+    52.370506
    ],
    "refreshed": "2026-07-13",
    "label": "Retail > Bookstore"
@@ -6536,11 +6536,30 @@
    "source": "fsq",
    "pand": "0363100012151822",
    "at": [
-    4.868642,
-    52.3464109
+    4.868664,
+    52.34642
    ],
    "refreshed": "2026-11-06",
    "label": "Dining and Drinking > Restaurant > Italian Restaurant"
+  },
+  {
+   "id": "fsq:4a27087af964a520e2901fe3",
+   "lon": 4.896352,
+   "lat": 52.357144,
+   "tags": {
+    "amenity": "ice_cream",
+    "name": "Dolce di Donna",
+    "addr:street": "Tweede Jacob van Campenstraat",
+    "addr:housenumber": "140"
+   },
+   "source": "fsq",
+   "pand": "0363100012236747",
+   "at": [
+    4.896352,
+    52.357144
+   ],
+   "refreshed": "2026-08-12",
+   "label": "Dining and Drinking > Dessert Shop > Ice Cream Parlor"
   },
   {
    "id": "fsq:4a270893f964a52026911fe3",
@@ -6572,10 +6591,10 @@
     "addr:housenumber": "54-55"
    },
    "source": "fsq",
-   "pand": "0363100012153084",
+   "pand": "0363100012155621",
    "at": [
-    4.9062292,
-    52.3542991
+    4.906259,
+    52.3542543
    ],
    "refreshed": "2025-12-21",
    "label": "Dining and Drinking > Restaurant"
@@ -6593,8 +6612,8 @@
    "source": "fsq",
    "pand": "0363100012175804",
    "at": [
-    4.8910776,
-    52.3664329
+    4.891072,
+    52.366421
    ],
    "refreshed": "2025-08-07",
    "label": "Dining and Drinking > Restaurant > Mexican Restaurant"
@@ -6619,25 +6638,6 @@
    "label": "Dining and Drinking > Restaurant > Middle Eastern Restaurant"
   },
   {
-   "id": "fsq:4a27db50f964a5201d931fe3",
-   "lon": 4.888589,
-   "lat": 52.370281,
-   "tags": {
-    "amenity": "restaurant",
-    "name": "Huiskamerrestaurant Kookerij De Singel",
-    "addr:street": "Singel",
-    "addr:housenumber": "317"
-   },
-   "source": "fsq",
-   "pand": "0363100012172051",
-   "at": [
-    4.8885239,
-    52.37026
-   ],
-   "refreshed": "2024-11-23",
-   "label": "Dining and Drinking > Restaurant > Mediterranean Restaurant"
-  },
-  {
    "id": "fsq:4a27db7af964a5200e941fe3",
    "lon": 4.886408,
    "lat": 52.369934,
@@ -6650,8 +6650,8 @@
    "source": "fsq",
    "pand": "0363100012176666",
    "at": [
-    4.8864426,
-    52.3699186
+    4.886408,
+    52.369934
    ],
    "refreshed": "2025-08-01",
    "label": "Dining and Drinking > Restaurant > French Restaurant > Brasserie"
@@ -6669,11 +6669,31 @@
    "source": "fsq",
    "pand": "0363100012162257",
    "at": [
-    4.8594164,
-    52.3607596
+    4.859454,
+    52.360758
    ],
    "refreshed": "2024-10-05",
    "label": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant"
+  },
+  {
+   "id": "fsq:4a7e74d9f964a520f5f11fe3",
+   "lon": 4.885482,
+   "lat": 52.349564,
+   "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Shell",
+    "addr:street": "Hobbemakade",
+    "addr:housenumber": "120A"
+   },
+   "source": "fsq",
+   "pand": "0363100012080823",
+   "at": [
+    4.885482,
+    52.349564
+   ],
+   "refreshed": "2026-07-04",
+   "label": "Travel and Transportation > Fuel Station"
   },
   {
    "id": "fsq:4a86b45af964a5201c0120e3",
@@ -6688,8 +6708,8 @@
    "source": "fsq",
    "pand": "0363100012161961",
    "at": [
-    4.8950568,
-    52.3531657
+    4.895056,
+    52.353169
    ],
    "refreshed": "2026-07-05",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
@@ -6764,8 +6784,8 @@
    "source": "fsq",
    "pand": "0363100012099455",
    "at": [
-    4.9016864,
-    52.3469016
+    4.901672,
+    52.346921
    ],
    "refreshed": "2026-05-18",
    "label": "Retail > Food and Beverage Retail > Chocolate Store"
@@ -6809,6 +6829,25 @@
    "label": "Retail > Fashion Retail > Shoe Store"
   },
   {
+   "id": "fsq:4b3601a9f964a520aa2f25e3",
+   "lon": 4.888283,
+   "lat": 52.36784,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Swingle",
+    "addr:street": "Singel",
+    "addr:housenumber": "446"
+   },
+   "source": "fsq",
+   "pand": "0363100012185920",
+   "at": [
+    4.8883152,
+    52.3679223
+   ],
+   "refreshed": "2025-06-08",
+   "label": "Dining and Drinking > Restaurant > Italian Restaurant"
+  },
+  {
    "id": "fsq:4b3b87e4f964a520467525e3",
    "lon": 4.903336,
    "lat": 52.352047,
@@ -6821,8 +6860,8 @@
    "source": "fsq",
    "pand": "0363100012116459",
    "at": [
-    4.9033327,
-    52.3520494
+    4.903336,
+    52.352047
    ],
    "refreshed": "2026-05-30",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
@@ -6840,8 +6879,8 @@
    "source": "fsq",
    "pand": "0363100012174339",
    "at": [
-    4.8794667,
-    52.3700327
+    4.879493,
+    52.36999
    ],
    "refreshed": "2026-07-21",
    "label": "Business and Professional Services > Event Space"
@@ -6859,8 +6898,8 @@
    "source": "fsq",
    "pand": "0363100012061546",
    "at": [
-    4.9028371,
-    52.3530809
+    4.902828,
+    52.353077
    ],
    "refreshed": "2026-08-22",
    "label": "Dining and Drinking > Restaurant > Asian Restaurant"
@@ -6878,8 +6917,8 @@
    "source": "fsq",
    "pand": "0363100012169866",
    "at": [
-    4.8806039,
-    52.3655977
+    4.880574,
+    52.36564
    ],
    "refreshed": "2026-08-27",
    "label": "Community and Government > Education > College and University > Fraternity House"
@@ -6897,11 +6936,30 @@
    "source": "fsq",
    "pand": "0363100012175255",
    "at": [
-    4.8922085,
-    52.3677139
+    4.892167,
+    52.367722
    ],
    "refreshed": "2026-03-04",
    "label": "Dining and Drinking > Bakery"
+  },
+  {
+   "id": "fsq:4b5aee4ff964a520d6da28e3",
+   "lon": 4.895348,
+   "lat": 52.34406,
+   "tags": {
+    "shop": "bicycle",
+    "name": "Het Zwarte Fietsenplan",
+    "addr:street": "Maasstraat",
+    "addr:housenumber": "106-108"
+   },
+   "source": "fsq",
+   "pand": "0363100012077006",
+   "at": [
+    4.8953484,
+    52.3440713
+   ],
+   "refreshed": "2025-08-29",
+   "label": "Retail > Sporting Goods Retail > Bicycle Store"
   },
   {
    "id": "fsq:4b6d9fa4f964a5202c812ce3",
@@ -6952,8 +7010,8 @@
    "source": "fsq",
    "pand": "0363100012111395",
    "at": [
-    4.855779,
-    52.3641586
+    4.855725,
+    52.364097
    ],
    "refreshed": "2026-09-05",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
@@ -6988,8 +7046,8 @@
    "source": "fsq",
    "pand": "0363100012090143",
    "at": [
-    4.8909629,
-    52.3478009
+    4.890939,
+    52.347808
    ],
    "refreshed": "2025-09-15",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
@@ -7062,8 +7120,8 @@
    "source": "fsq",
    "pand": "0363100012128170",
    "at": [
-    4.9267901,
-    52.3560715
+    4.92688,
+    52.3561
    ],
    "refreshed": "2026-10-26",
    "label": "Retail > Food and Beverage Retail > Supermarket"
@@ -7081,8 +7139,8 @@
    "source": "fsq",
    "pand": "0363100012130154",
    "at": [
-    4.8506067,
-    52.3523793
+    4.850598,
+    52.352401
    ],
    "refreshed": "2026-06-02",
    "label": "Business and Professional Services > Laundry Service"
@@ -7119,8 +7177,8 @@
    "source": "fsq",
    "pand": "0363100012121980",
    "at": [
-    4.8585286,
-    52.3773649
+    4.858533,
+    52.377374
    ],
    "refreshed": "2026-10-31",
    "label": "Dining and Drinking > Snack Place"
@@ -7138,11 +7196,30 @@
    "source": "fsq",
    "pand": "0363100012152290",
    "at": [
-    4.8538673,
-    52.3570857
+    4.853797,
+    52.357087
    ],
    "refreshed": "2026-06-29",
    "label": "Retail > Fashion Retail > Women's Store"
+  },
+  {
+   "id": "fsq:4bb2f3c435f0c9b66fe5bb83",
+   "lon": 4.935071,
+   "lat": 52.363612,
+   "tags": {
+    "shop": "shoes",
+    "name": "Meester Schoenmaker Sleutels & Slotenservice",
+    "addr:street": "Javastraat",
+    "addr:housenumber": "55"
+   },
+   "source": "fsq",
+   "pand": "0363100012163982",
+   "at": [
+    4.9337534,
+    52.3638376
+   ],
+   "refreshed": "2024-12-18",
+   "label": "Retail > Hardware Store"
   },
   {
    "id": "fsq:4bc08b88f8219c74a0afb110",
@@ -7286,8 +7363,8 @@
    "source": "fsq",
    "pand": "0363100012236252",
    "at": [
-    4.8769638,
-    52.3578436
+    4.876951,
+    52.357848
    ],
    "refreshed": "2024-07-20",
    "label": "Retail > Furniture and Home Store"
@@ -7329,6 +7406,25 @@
    ],
    "refreshed": "2026-10-04",
    "label": "Dining and Drinking > Snack Place"
+  },
+  {
+   "id": "fsq:4bf5408d706e20a1ba34aa98",
+   "lon": 4.925127,
+   "lat": 52.355862,
+   "tags": {
+    "shop": "convenience",
+    "name": "Helal Et Gida",
+    "addr:street": "Pretoriustraat",
+    "addr:housenumber": "34"
+   },
+   "source": "fsq",
+   "pand": "0363100012063736",
+   "at": [
+    4.925127,
+    52.355862
+   ],
+   "refreshed": "2024-10-30",
+   "label": "Retail > Food and Beverage Retail > Grocery Store"
   },
   {
    "id": "fsq:4bf5681ae5eba5939bba2090",
@@ -7381,11 +7477,30 @@
    "source": "fsq",
    "pand": "0363100012237086",
    "at": [
-    4.9327178,
-    52.3634634
+    4.932752,
+    52.363447
    ],
    "refreshed": "2026-09-30",
    "label": "Retail > Furniture and Home Store"
+  },
+  {
+   "id": "fsq:4c0a5c11009a0f47fc31e9bf",
+   "lon": 4.851832,
+   "lat": 52.370462,
+   "tags": {
+    "shop": "clothes",
+    "name": "MS Mode",
+    "addr:street": "Jan Everstenstraat",
+    "addr:housenumber": "132"
+   },
+   "source": "fsq",
+   "pand": "0363100012095376",
+   "at": [
+    4.851832,
+    52.370462
+   ],
+   "refreshed": "2025-02-01",
+   "label": "Retail > Fashion Retail > Women's Store"
   },
   {
    "id": "fsq:4c0e27d37189c928f1f8d7b6",
@@ -7419,8 +7534,8 @@
    "source": "fsq",
    "pand": "0363100012233617",
    "at": [
-    4.8831829,
-    52.3595779
+    4.883126,
+    52.359546
    ],
    "refreshed": "2026-11-10",
    "label": "Retail > Fashion Retail > Jewelry Store"
@@ -7438,30 +7553,11 @@
    "source": "fsq",
    "pand": "0363100012173551",
    "at": [
-    4.8839281,
-    52.3689463
+    4.883941,
+    52.368936
    ],
    "refreshed": "2025-08-29",
    "label": "Retail > Fashion Retail > Women's Store"
-  },
-  {
-   "id": "fsq:4c1c8d508b3aa5936f14995f",
-   "lon": 4.927074,
-   "lat": 52.356377,
-   "tags": {
-    "shop": "bakery",
-    "name": "Patisserie Kwekkeboom",
-    "addr:street": "Linnaeusstraat",
-    "addr:housenumber": "80-86"
-   },
-   "source": "fsq",
-   "pand": "0363100012147495",
-   "at": [
-    4.9272102,
-    52.3565845
-   ],
-   "refreshed": "2026-09-04",
-   "label": "Dining and Drinking > Bakery"
   },
   {
    "id": "fsq:4c220f607e85c928835bbb21",
@@ -7483,6 +7579,25 @@
    "label": "Dining and Drinking > Bakery"
   },
   {
+   "id": "fsq:4c2c991572169521b8607f8f",
+   "lon": 4.898424,
+   "lat": 52.362975,
+   "tags": {
+    "shop": "clothes",
+    "name": "Bellerose",
+    "addr:street": "Utrechtsestraat",
+    "addr:housenumber": "70"
+   },
+   "source": "fsq",
+   "pand": "0363100012178704",
+   "at": [
+    4.898424,
+    52.362975
+   ],
+   "refreshed": "2026-11-13",
+   "label": "Retail > Fashion Retail > Clothing Store"
+  },
+  {
    "id": "fsq:4c3dda497d00d13a79c93a50",
    "lon": 4.914494,
    "lat": 52.384952,
@@ -7495,11 +7610,31 @@
    "source": "fsq",
    "pand": "0363100012149431",
    "at": [
-    4.9145038,
-    52.3849895
+    4.914494,
+    52.384952
    ],
    "refreshed": "2025-01-27",
    "label": "Retail > Smoke Shop"
+  },
+  {
+   "id": "fsq:4c488290889fc9b60f312834",
+   "lon": 4.889215,
+   "lat": 52.369417,
+   "tags": {
+    "shop": "beauty",
+    "beauty": "nails",
+    "name": "Nails Obsession",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "addr:housenumber": "332 P"
+   },
+   "source": "fsq",
+   "pand": "0363100012175599",
+   "at": [
+    4.8892082,
+    52.3694629
+   ],
+   "refreshed": "2025-08-01",
+   "label": "Business and Professional Services > Health and Beauty Service > Nail Salon"
   },
   {
    "id": "fsq:4c5298fe250dd13adc801a7f",
@@ -7514,7 +7649,7 @@
    "source": "fsq",
    "pand": "0363100012165887",
    "at": [
-    4.8848486,
+    4.8848485,
     52.3524936
    ],
    "refreshed": "2026-09-17",
@@ -7533,8 +7668,8 @@
    "source": "fsq",
    "pand": "0363100012168121",
    "at": [
-    4.892599,
-    52.3748338
+    4.892671,
+    52.374835
    ],
    "refreshed": "2026-08-13",
    "label": "Retail > Gift Store"
@@ -7593,23 +7728,23 @@
    "label": "Retail > Fashion Retail > Women's Store"
   },
   {
-   "id": "fsq:4c88a1aeed0aa143bdd6aaf3",
-   "lon": 4.890139,
-   "lat": 52.37449,
+   "id": "fsq:4c8bae9b106d76b01716f80b",
+   "lon": 4.880646,
+   "lat": 52.360352,
    "tags": {
-    "amenity": "cafe",
-    "name": "Barista",
-    "addr:street": "Spuistraat",
-    "addr:housenumber": "122"
+    "shop": "clothes",
+    "name": "Ermenegildo Zegna",
+    "addr:street": "P.C. Hooftstraat",
+    "addr:housenumber": "76"
    },
    "source": "fsq",
-   "pand": "0363100012168030",
+   "pand": "0363100012155759",
    "at": [
-    4.8902379,
-    52.3745453
+    4.880646,
+    52.360352
    ],
-   "refreshed": "2025-03-19",
-   "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
+   "refreshed": "2026-10-15",
+   "label": "Retail > Fashion Retail > Clothing Store"
   },
   {
    "id": "fsq:4c8c8ad48c4576b0497c02ae",
@@ -7624,8 +7759,8 @@
    "source": "fsq",
    "pand": "0363100012096126",
    "at": [
-    4.9040999,
-    52.3485863
+    4.904142,
+    52.348557
    ],
    "refreshed": "2026-11-06",
    "label": "Retail > Furniture and Home Store > Mattress Store"
@@ -7662,8 +7797,8 @@
    "source": "fsq",
    "pand": "0363100012236330",
    "at": [
-    4.9288887,
-    52.3546676
+    4.92887,
+    52.354671
    ],
    "refreshed": "2025-02-01",
    "label": "Retail > Fashion Retail > Clothing Store"
@@ -7720,6 +7855,25 @@
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
   },
   {
+   "id": "fsq:4c9e1bf8ca44236a59392799",
+   "lon": 4.872215,
+   "lat": 52.374544,
+   "tags": {
+    "shop": "massage",
+    "name": "Thailand Dreams",
+    "addr:street": "Hugo de Grootplein",
+    "addr:housenumber": "20"
+   },
+   "source": "fsq",
+   "pand": "0363100012163198",
+   "at": [
+    4.8723466,
+    52.3749632
+   ],
+   "refreshed": "2026-07-18",
+   "label": "Business and Professional Services > Health and Beauty Service > Massage Clinic"
+  },
+  {
    "id": "fsq:4ca5dbe676d3a093b57bfb6a",
    "lon": 4.882299,
    "lat": 52.369473,
@@ -7751,7 +7905,7 @@
    "source": "fsq",
    "pand": "0363100012101277",
    "at": [
-    4.9047708,
+    4.9047707,
     52.3466806
    ],
    "refreshed": "2025-09-15",
@@ -7804,8 +7958,8 @@
    "source": "fsq",
    "pand": "0363100012062695",
    "at": [
-    4.8615012,
-    52.3483567
+    4.861474,
+    52.348338
    ],
    "refreshed": "2026-08-15",
    "label": "Retail > Fashion Retail > Shoe Store"
@@ -7823,7 +7977,7 @@
    "source": "fsq",
    "pand": "0363100012170205",
    "at": [
-    4.8801073,
+    4.8801072,
     52.3705118
    ],
    "refreshed": "2025-08-12",
@@ -7876,8 +8030,8 @@
    "source": "fsq",
    "pand": "0363100012162858",
    "at": [
-    4.8731323,
-    52.3819321
+    4.873112,
+    52.381962
    ],
    "refreshed": "2026-11-07",
    "label": "Business and Professional Services > Laundry Service"
@@ -7912,11 +8066,30 @@
    "source": "fsq",
    "pand": "0363100012147836",
    "at": [
-    4.8949721,
-    52.3475749
+    4.89499,
+    52.347561
    ],
    "refreshed": "2026-01-24",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
+   "id": "fsq:4d04d71b54d0236a0f4ff1d5",
+   "lon": 4.874628,
+   "lat": 52.367827,
+   "tags": {
+    "shop": "bakery",
+    "name": "La Chesa Bagels",
+    "addr:street": "Kinkerstraat",
+    "addr:housenumber": "2-30"
+   },
+   "source": "fsq",
+   "pand": "0363100012163325",
+   "at": [
+    4.8758296,
+    52.3683723
+   ],
+   "refreshed": "2026-01-10",
+   "label": "Dining and Drinking > Bagel Shop"
   },
   {
    "id": "fsq:4d0cb1643905b1f7efac954b",
@@ -7950,30 +8123,30 @@
    "source": "fsq",
    "pand": "0363100012079870",
    "at": [
-    4.9051475,
-    52.3457743
+    4.905219,
+    52.345704
    ],
    "refreshed": "2026-09-30",
    "label": "Retail > Furniture and Home Store"
   },
   {
-   "id": "fsq:4d0fb8c871e8a1cd48607cbd",
-   "lon": 4.891266,
-   "lat": 52.366698,
+   "id": "fsq:4d13b7286467f04d049d6122",
+   "lon": 4.852475,
+   "lat": 52.37025,
    "tags": {
-    "shop": "gift",
-    "name": "Cream & Candy",
-    "addr:street": "Singel",
-    "addr:housenumber": "520"
+    "amenity": "fast_food",
+    "name": "Döner Plaza",
+    "addr:street": "Jan Evertsenstraat",
+    "addr:housenumber": "113"
    },
    "source": "fsq",
-   "pand": "0363100012168343",
+   "pand": "0363100012142949",
    "at": [
-    4.8912654,
-    52.3667033
+    4.852475,
+    52.37025
    ],
-   "refreshed": "2025-04-03",
-   "label": "Retail > Gift Store"
+   "refreshed": "2026-09-06",
+   "label": "Dining and Drinking > Restaurant > Falafel Restaurant"
   },
   {
    "id": "fsq:4d18b1c785fc6dcbb430b74e",
@@ -8062,8 +8235,8 @@
    "source": "fsq",
    "pand": "0363100012071889",
    "at": [
-    4.936258,
-    52.3560441
+    4.936251,
+    52.356024
    ],
    "refreshed": "2026-11-13",
    "label": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant"
@@ -8098,8 +8271,8 @@
    "source": "fsq",
    "pand": "0363100012090760",
    "at": [
-    4.8607851,
-    52.3505735
+    4.860728,
+    52.350536
    ],
    "refreshed": "2025-09-15",
    "label": "Retail > Food and Beverage Retail > Wine Store"
@@ -8117,11 +8290,30 @@
    "source": "fsq",
    "pand": "0363100012173912",
    "at": [
-    4.8824611,
-    52.3714117
+    4.882411,
+    52.371388
    ],
    "refreshed": "2026-09-09",
    "label": "Retail > Antique Store"
+  },
+  {
+   "id": "fsq:4d810f9370d18cfae7b8a994",
+   "lon": 4.8859,
+   "lat": 52.362318,
+   "tags": {
+    "shop": "beauty",
+    "name": "amsterdamcityspa sarphatistraat 32",
+    "addr:street": "sarphatistraat",
+    "addr:housenumber": "32"
+   },
+   "source": "fsq",
+   "pand": "0363100012182842",
+   "at": [
+    4.9065122,
+    52.3606905
+   ],
+   "refreshed": "2026-08-12",
+   "label": "Business and Professional Services > Health and Beauty Service > Spa"
   },
   {
    "id": "fsq:4d84d95e9324236a801fc20e",
@@ -8136,8 +8328,8 @@
    "source": "fsq",
    "pand": "0363100012072136",
    "at": [
-    4.8780409,
-    52.3637621
+    4.878241,
+    52.363822
    ],
    "refreshed": "2026-07-09",
    "label": "Retail > Bookstore"
@@ -8179,25 +8371,6 @@
    "label": "Dining and Drinking > Restaurant"
   },
   {
-   "id": "fsq:4d90a94aca75b60ce1002da9",
-   "lon": 4.883114,
-   "lat": 52.35409,
-   "tags": {
-    "amenity": "restaurant",
-    "name": "Restaurant \"Le Garage\"",
-    "addr:street": "Ruysdaelstraat",
-    "addr:housenumber": "54-56"
-   },
-   "source": "fsq",
-   "pand": "0363100012236860",
-   "at": [
-    4.8830256,
-    52.3540408
-   ],
-   "refreshed": "2026-01-02",
-   "label": "Dining and Drinking > Restaurant > French Restaurant"
-  },
-  {
    "id": "fsq:4d91b9795f33b1f7e02b737e",
    "lon": 4.852303,
    "lat": 52.369127,
@@ -8210,8 +8383,8 @@
    "source": "fsq",
    "pand": "0363100012065402",
    "at": [
-    4.8522879,
-    52.3691301
+    4.852303,
+    52.369127
    ],
    "refreshed": "2024-08-06",
    "label": "Retail > Food and Beverage Retail > Grocery Store"
@@ -8256,6 +8429,25 @@
    "label": "Dining and Drinking > Restaurant > Asian Restaurant > Indonesian Restaurant"
   },
   {
+   "id": "fsq:4da9a3fc0437dccbd7efc252",
+   "lon": 4.881359,
+   "lat": 52.358382,
+   "tags": {
+    "amenity": "cafe",
+    "name": "Museumcafé Le Tambourin",
+    "addr:street": "Museumplein",
+    "addr:housenumber": "6"
+   },
+   "source": "fsq",
+   "pand": "0363100012098679",
+   "at": [
+    4.8813227,
+    52.3579247
+   ],
+   "refreshed": "2026-11-16",
+   "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
+  },
+  {
    "id": "fsq:4daad86f0cb6a89c62764311",
    "lon": 4.884102,
    "lat": 52.364771,
@@ -8268,8 +8460,8 @@
    "source": "fsq",
    "pand": "0363100012174486",
    "at": [
-    4.8841077,
-    52.3647588
+    4.884102,
+    52.364771
    ],
    "refreshed": "2024-05-12",
    "label": "Retail > Fashion Retail > Lingerie Store"
@@ -8292,21 +8484,23 @@
    "label": "Retail > Flower Store"
   },
   {
-   "id": "fsq:4dc014dbcda12687c8424644",
-   "lon": 4.9007,
-   "lat": 52.355187,
+   "id": "fsq:4db6ef0ccda1c57c828d9999",
+   "lon": 4.892065,
+   "lat": 52.375602,
    "tags": {
-    "shop": "convenience",
-    "name": "EkoPlaza"
+    "amenity": "cafe",
+    "name": "Lou Lou's",
+    "addr:street": "Damrak",
+    "addr:housenumber": "35-36"
    },
    "source": "fsq",
-   "pand": "0363100012161714",
+   "pand": "0363100012178318",
    "at": [
-    4.9007,
-    52.355187
+    4.8963512,
+    52.3759224
    ],
-   "refreshed": "2024-11-07",
-   "label": "Retail > Food and Beverage Retail > Grocery Store"
+   "refreshed": "2025-06-14",
+   "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
   },
   {
    "id": "fsq:4dd230f11f6ef5f6cccebc05",
@@ -8345,6 +8539,25 @@
    "label": "Dining and Drinking > Bakery"
   },
   {
+   "id": "fsq:4dee2d3aae6052cbed171bed",
+   "lon": 4.888589,
+   "lat": 52.370281,
+   "tags": {
+    "shop": "books",
+    "name": "Au Bout du Monde",
+    "addr:street": "Singel",
+    "addr:housenumber": "313"
+   },
+   "source": "fsq",
+   "pand": "0363100012172051",
+   "at": [
+    4.888589,
+    52.370281
+   ],
+   "refreshed": "2025-09-15",
+   "label": "Retail > Bookstore"
+  },
+  {
    "id": "fsq:4df1cffe1f6e818dadf9ac76",
    "lon": 4.877687,
    "lat": 52.359648,
@@ -8374,30 +8587,11 @@
    "source": "fsq",
    "pand": "0363100012182329",
    "at": [
-    4.8994563,
-    52.3708807
+    4.899479,
+    52.370865
    ],
    "refreshed": "2025-08-01",
    "label": "Retail > Fashion Retail > Shoe Store"
-  },
-  {
-   "id": "fsq:4e10381f18a84f0f03084466",
-   "lon": 4.870081,
-   "lat": 52.371005,
-   "tags": {
-    "shop": "books",
-    "name": "Bestseller",
-    "addr:street": "De Clercqstraat",
-    "addr:housenumber": "46-48"
-   },
-   "source": "fsq",
-   "pand": "0363100012159268",
-   "at": [
-    4.8701747,
-    52.3710531
-   ],
-   "refreshed": "2026-10-25",
-   "label": "Retail > Bookstore"
   },
   {
    "id": "fsq:4e221c84483b041af1f4900e",
@@ -8429,8 +8623,8 @@
    "source": "fsq",
    "pand": "0363100012173938",
    "at": [
-    4.8825509,
-    52.3725535
+    4.882487,
+    52.372497
    ],
    "refreshed": "2025-07-12",
    "label": "Retail > Antique Store"
@@ -8466,8 +8660,8 @@
    "source": "fsq",
    "pand": "0363100012168274",
    "at": [
-    4.889898,
-    52.3812847
+    4.889909,
+    52.381304
    ],
    "refreshed": "2024-10-26",
    "label": "Retail > Cosmetics Store"
@@ -8507,6 +8701,25 @@
    "label": "Dining and Drinking > Bar"
   },
   {
+   "id": "fsq:4e65bca3b993678bb8090f06",
+   "lon": 4.88072,
+   "lat": 52.369858,
+   "tags": {
+    "shop": "laundry",
+    "name": "Wasserette Stomerij De Eland",
+    "addr:street": "Hazenstraat",
+    "addr:housenumber": "65"
+   },
+   "source": "fsq",
+   "pand": "0363100100093068",
+   "at": [
+    4.8805349,
+    52.3698435
+   ],
+   "refreshed": "2026-07-15",
+   "label": "Business and Professional Services > Laundromat"
+  },
+  {
    "id": "fsq:4e6dd9a3a8093d29fefe966f",
    "lon": 4.898992,
    "lat": 52.370799,
@@ -8538,8 +8751,8 @@
    "source": "fsq",
    "pand": "0363100012163630",
    "at": [
-    4.8717321,
-    52.3747718
+    4.871766,
+    52.374783
    ],
    "refreshed": "2026-06-30",
    "label": "Retail > Bookstore"
@@ -8564,6 +8777,63 @@
    "label": "Retail > Bookstore"
   },
   {
+   "id": "fsq:4e906eddb8039b4557e71f98",
+   "lon": 4.886319,
+   "lat": 52.366423,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Canal Side Dining",
+    "addr:street": "Singel",
+    "addr:housenumber": "24"
+   },
+   "source": "fsq",
+   "pand": "0363100012176407",
+   "at": [
+    4.886319,
+    52.366423
+   ],
+   "refreshed": "2026-07-13",
+   "label": "Dining and Drinking > Restaurant"
+  },
+  {
+   "id": "fsq:4e940b957ee6471a2a7224b2",
+   "lon": 4.864856,
+   "lat": 52.365444,
+   "tags": {
+    "shop": "furniture",
+    "name": "Blokker",
+    "addr:street": "Kinkerstraat",
+    "addr:housenumber": "262"
+   },
+   "source": "fsq",
+   "pand": "0363100012153531",
+   "at": [
+    4.8648226,
+    52.3654302
+   ],
+   "refreshed": "2025-01-23",
+   "label": "Retail > Furniture and Home Store"
+  },
+  {
+   "id": "fsq:4ea6af0e30f8a6425f2b139a",
+   "lon": 4.892365,
+   "lat": 52.363249,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Al Bacaro",
+    "addr:street": "Vijzelstraat",
+    "addr:housenumber": "97"
+   },
+   "source": "fsq",
+   "pand": "0363100012175153",
+   "at": [
+    4.892365,
+    52.363249
+   ],
+   "refreshed": "2025-11-18",
+   "label": "Dining and Drinking > Restaurant > Italian Restaurant"
+  },
+  {
    "id": "fsq:4ea94f5430f8719c9035970b",
    "lon": 4.8928,
    "lat": 52.369255,
@@ -8576,8 +8846,8 @@
    "source": "fsq",
    "pand": "0363100012175261",
    "at": [
-    4.8928229,
-    52.3692354
+    4.8928,
+    52.369255
    ],
    "refreshed": "2024-07-09",
    "label": "Retail > Fashion Retail > Jewelry Store"
@@ -8595,8 +8865,8 @@
    "source": "fsq",
    "pand": "0363100012236631",
    "at": [
-    4.864149,
-    52.3652744
+    4.864136,
+    52.365296
    ],
    "refreshed": "2024-02-24",
    "label": "Retail > Fashion Retail > Jewelry Store"
@@ -8633,11 +8903,30 @@
    "source": "fsq",
    "pand": "0363100012147483",
    "at": [
-    4.8560468,
-    52.3712152
+    4.855978,
+    52.371228
    ],
    "refreshed": "2026-10-28",
    "label": "Business and Professional Services > Health and Beauty Service > Spa"
+  },
+  {
+   "id": "fsq:4f0d8160e4b07eb2361796a7",
+   "lon": 4.905177,
+   "lat": 52.347149,
+   "tags": {
+    "shop": "florist",
+    "name": "Fokkens Bloemist",
+    "addr:street": "Rijnstraat",
+    "addr:housenumber": "44"
+   },
+   "source": "fsq",
+   "pand": "0363100012080747",
+   "at": [
+    4.9046047,
+    52.3471023
+   ],
+   "refreshed": "2025-10-08",
+   "label": "Retail > Flower Store"
   },
   {
    "id": "fsq:4f19786fe4b025b061069ebc",
@@ -8669,11 +8958,68 @@
    "source": "fsq",
    "pand": "0363100012157761",
    "at": [
-    4.8580809,
-    52.3754935
+    4.858109,
+    52.375517
    ],
    "refreshed": "2024-04-26",
    "label": "Dining and Drinking > Restaurant > Falafel Restaurant"
+  },
+  {
+   "id": "fsq:4f1ed83ee4b072d9c533ec5f",
+   "lon": 4.887875,
+   "lat": 52.35059,
+   "tags": {
+    "shop": "florist",
+    "name": "Positive Grow",
+    "addr:street": "Cornelis Trooststraat",
+    "addr:housenumber": "33, 1072 Amsterdam"
+   },
+   "source": "fsq",
+   "pand": "0363100012110999",
+   "at": [
+    4.887875,
+    52.35059
+   ],
+   "refreshed": "2026-03-08",
+   "label": "Retail > Flower Store"
+  },
+  {
+   "id": "fsq:4f34d55fe4b0b80ede8fd5df",
+   "lon": 4.904217,
+   "lat": 52.349667,
+   "tags": {
+    "shop": "chemist",
+    "name": "Natuurdrogist Van Gelder",
+    "addr:street": "Van Woustraat",
+    "addr:housenumber": "237-239"
+   },
+   "source": "fsq",
+   "pand": "0363100012107856",
+   "at": [
+    4.904217,
+    52.349667
+   ],
+   "refreshed": "2024-06-04",
+   "label": "Retail > Pharmacy"
+  },
+  {
+   "id": "fsq:4f5157e2e4b0639bb813c912",
+   "lon": 4.899001,
+   "lat": 52.366302,
+   "tags": {
+    "amenity": "bar",
+    "name": "Café \"Club 13\"",
+    "addr:street": "Amstelstraat",
+    "addr:housenumber": "25"
+   },
+   "source": "fsq",
+   "pand": "0363100012171563",
+   "at": [
+    4.899001,
+    52.366302
+   ],
+   "refreshed": "2026-04-08",
+   "label": "Arts and Entertainment > Strip Club"
   },
   {
    "id": "fsq:4f709961e4b0e20e1787d071",
@@ -8724,11 +9070,30 @@
    "source": "fsq",
    "pand": "0363100012168349",
    "at": [
-    4.8918668,
-    52.3693842
+    4.891825,
+    52.369373
    ],
    "refreshed": "2026-08-22",
    "label": "Retail > Fashion Retail > Clothing Store"
+  },
+  {
+   "id": "fsq:4fa533d2e4b017a5dfc11364",
+   "lon": 4.892245,
+   "lat": 52.355935,
+   "tags": {
+    "shop": "laundry",
+    "name": "Kerasus Kledingreparatie & Stomerij-service",
+    "addr:street": "Gerard Doustraat",
+    "addr:housenumber": "91"
+   },
+   "source": "fsq",
+   "pand": "0363100012155337",
+   "at": [
+    4.892245,
+    52.355935
+   ],
+   "refreshed": "2026-06-13",
+   "label": "Business and Professional Services > Tailor"
   },
   {
    "id": "fsq:4fbfb5d2e4b0b559e900146d",
@@ -8781,8 +9146,8 @@
    "source": "fsq",
    "pand": "0363100012086007",
    "at": [
-    4.8539884,
-    52.3641056
+    4.853973,
+    52.364108
    ],
    "refreshed": "2025-09-22",
    "label": "Retail > Food and Beverage Retail > Cheese Store"
@@ -8807,6 +9172,25 @@
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
   },
   {
+   "id": "fsq:50007592e4b0a4b26c6a9104",
+   "lon": 4.878077,
+   "lat": 52.359451,
+   "tags": {
+    "shop": "clothes",
+    "name": "FOUR",
+    "addr:street": "Van Baerlestraat",
+    "addr:housenumber": "9-11"
+   },
+   "source": "fsq",
+   "pand": "0363100012152941",
+   "at": [
+    4.8776169,
+    52.3597698
+   ],
+   "refreshed": "2026-10-22",
+   "label": "Retail > Fashion Retail > Men's Store"
+  },
+  {
    "id": "fsq:502f80f9e4b0adcbeca8d7ef",
    "lon": 4.85552,
    "lat": 52.354023,
@@ -8819,8 +9203,8 @@
    "source": "fsq",
    "pand": "0363100012161038",
    "at": [
-    4.8554896,
-    52.3540012
+    4.85552,
+    52.354023
    ],
    "refreshed": "2026-05-12",
    "label": "Retail > Sporting Goods Retail > Bicycle Store"
@@ -8838,8 +9222,8 @@
    "source": "fsq",
    "pand": "0363100012179713",
    "at": [
-    4.895048,
-    52.3751406
+    4.8950563,
+    52.3751653
    ],
    "refreshed": "2025-06-05",
    "label": "Dining and Drinking > Restaurant > Asian Restaurant > Chinese Restaurant"
@@ -8893,11 +9277,50 @@
    "source": "fsq",
    "pand": "0363100012178044",
    "at": [
-    4.8992093,
-    52.3759847
+    4.899293,
+    52.375987
    ],
    "refreshed": "2025-10-06",
    "label": "Dining and Drinking > Restaurant > Steakhouse"
+  },
+  {
+   "id": "fsq:50b3c2e7e4b04db03fab10f1",
+   "lon": 4.889432,
+   "lat": 52.351052,
+   "tags": {
+    "amenity": "bar",
+    "name": "Ocean Coffeeshop",
+    "addr:street": "Dusartstraat",
+    "addr:housenumber": "57"
+   },
+   "source": "fsq",
+   "pand": "0363100012161380",
+   "at": [
+    4.889432,
+    52.351052
+   ],
+   "refreshed": "2025-05-20",
+   "label": "Dining and Drinking > Bar"
+  },
+  {
+   "id": "fsq:512dfa35e4b08a0855e90a4e",
+   "lon": 4.880732,
+   "lat": 52.373257,
+   "tags": {
+    "shop": "beauty",
+    "beauty": "nails",
+    "name": "Hand and Foot Treatment",
+    "addr:street": "Rozengracht",
+    "addr:housenumber": "77a"
+   },
+   "source": "fsq",
+   "pand": "0363100012170154",
+   "at": [
+    4.880732,
+    52.373257
+   ],
+   "refreshed": "2025-08-28",
+   "label": "Business and Professional Services > Health and Beauty Service > Nail Salon"
   },
   {
    "id": "fsq:513486dee4b0680a92b64e4a",
@@ -8931,30 +9354,30 @@
    "source": "fsq",
    "pand": "0363100012068258",
    "at": [
-    4.908289,
-    52.3892067
+    4.908425,
+    52.389222
    ],
    "refreshed": "2025-08-12",
    "label": "Dining and Drinking > Restaurant > Middle Eastern Restaurant"
   },
   {
-   "id": "fsq:5167f1e1e4b030958f874900",
-   "lon": 4.905079,
-   "lat": 52.347385,
+   "id": "fsq:5184fdbe498e9fd1650f5bfa",
+   "lon": 4.881782,
+   "lat": 52.374,
    "tags": {
-    "shop": "furniture",
-    "name": "Peters Wonen en Slapen",
-    "addr:street": "Rijnstraat",
-    "addr:housenumber": "39 43"
+    "shop": "hairdresser",
+    "name": "Kapper robert van der Horst",
+    "addr:street": "1ste bloemdwarsstraat",
+    "addr:housenumber": "19"
    },
    "source": "fsq",
-   "pand": "0363100012076496",
+   "pand": "0363100012172772",
    "at": [
-    4.9050859,
-    52.3473919
+    4.881782,
+    52.374
    ],
-   "refreshed": "2026-06-15",
-   "label": "Retail > Furniture and Home Store"
+   "refreshed": "2025-10-16",
+   "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
   },
   {
    "id": "fsq:518f8b16498e5714ad2191a0",
@@ -8986,8 +9409,8 @@
    "source": "fsq",
    "pand": "0363100012152315",
    "at": [
-    4.8744797,
-    52.3568532
+    4.874499,
+    52.356864
    ],
    "refreshed": "2025-05-30",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
@@ -9012,6 +9435,45 @@
    "label": "Dining and Drinking > Restaurant > Deli"
   },
   {
+   "id": "fsq:51c5d9bb498e0d1d93ca67a5",
+   "lon": 4.873489,
+   "lat": 52.37147,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Ter Been & van der Heide",
+    "addr:street": "De Clercqstraat",
+    "addr:housenumber": "23 1"
+   },
+   "source": "fsq",
+   "pand": "0363100012164219",
+   "at": [
+    4.873489,
+    52.37147
+   ],
+   "refreshed": "2025-08-15",
+   "label": "Dining and Drinking > Restaurant > French Restaurant"
+  },
+  {
+   "id": "fsq:51d5b0df498eae446b449d6e",
+   "lon": 4.887751,
+   "lat": 52.353423,
+   "tags": {
+    "shop": "beauty",
+    "beauty": "nails",
+    "name": "Cécilia & Beauty",
+    "addr:street": "Van Baerlestraat",
+    "addr:housenumber": "160"
+   },
+   "source": "fsq",
+   "pand": "0363100012155335",
+   "at": [
+    4.8813255,
+    52.3538178
+   ],
+   "refreshed": "2024-04-05",
+   "label": "Business and Professional Services > Health and Beauty Service > Nail Salon"
+  },
+  {
    "id": "fsq:51eab4ae498eba9ca02d04f4",
    "lon": 4.860985,
    "lat": 52.348541,
@@ -9024,8 +9486,8 @@
    "source": "fsq",
    "pand": "0363100012093857",
    "at": [
-    4.8608188,
-    52.3486128
+    4.860985,
+    52.348541
    ],
    "refreshed": "2026-11-11",
    "label": "Dining and Drinking > Restaurant"
@@ -9043,8 +9505,8 @@
    "source": "fsq",
    "pand": "0363100012237213",
    "at": [
-    4.8809277,
-    52.3552362
+    4.88093,
+    52.355242
    ],
    "refreshed": "2024-05-17",
    "label": "Business and Professional Services > Health and Beauty Service > Spa"
@@ -9069,6 +9531,25 @@
    "label": "Dining and Drinking > Restaurant > Middle Eastern Restaurant"
   },
   {
+   "id": "fsq:5224add911d2bd75848790ee",
+   "lon": 4.895231,
+   "lat": 52.344144,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Michiu",
+    "addr:street": "Maasstraat",
+    "addr:housenumber": "102"
+   },
+   "source": "fsq",
+   "pand": "0363100012086962",
+   "at": [
+    4.895274,
+    52.3441698
+   ],
+   "refreshed": "2026-11-13",
+   "label": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant"
+  },
+  {
    "id": "fsq:522ee1c911d2fc70f888a5c1",
    "lon": 4.897153,
    "lat": 52.374446,
@@ -9081,8 +9562,8 @@
    "source": "fsq",
    "pand": "0363100012253729",
    "at": [
-    4.897141,
-    52.3744393
+    4.897153,
+    52.374446
    ],
    "refreshed": "2026-01-30",
    "label": "Retail > Smoke Shop"
@@ -9126,6 +9607,25 @@
    "label": "Retail > Fashion Retail > Shoe Store"
   },
   {
+   "id": "fsq:5250037a11d2f2de31b4e1fe",
+   "lon": 4.89251,
+   "lat": 52.376862,
+   "tags": {
+    "shop": "hairdresser",
+    "name": "HairArt",
+    "addr:street": "Korte Korstjespoort",
+    "addr:housenumber": "8"
+   },
+   "source": "fsq",
+   "pand": "0363100012175248",
+   "at": [
+    4.89251,
+    52.376862
+   ],
+   "refreshed": "2026-08-29",
+   "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
    "id": "fsq:5251a2e8498e5a8225e9c036",
    "lon": 4.898274,
    "lat": 52.350858,
@@ -9141,6 +9641,44 @@
    ],
    "refreshed": "2025-08-12",
    "label": "Dining and Drinking > Restaurant > Italian Restaurant"
+  },
+  {
+   "id": "fsq:526998bb498e4514d8b2fb4d",
+   "lon": 4.891501,
+   "lat": 52.375175,
+   "tags": {
+    "shop": "bakery",
+    "name": "La Patissière",
+    "addr:street": "Spuistraat",
+    "addr:housenumber": "85"
+   },
+   "source": "fsq",
+   "pand": "0363100012168401",
+   "at": [
+    4.891501,
+    52.375175
+   ],
+   "refreshed": "2024-12-24",
+   "label": "Dining and Drinking > Bakery"
+  },
+  {
+   "id": "fsq:526a8b6811d20042f95488a9",
+   "lon": 4.868835,
+   "lat": 52.370735,
+   "tags": {
+    "shop": "bicycle",
+    "name": "Hans Struijk Fietsen",
+    "addr:street": "De Clercqstraat",
+    "addr:housenumber": "74 - 76"
+   },
+   "source": "fsq",
+   "pand": "0363100012077995",
+   "at": [
+    4.8688614,
+    52.3707453
+   ],
+   "refreshed": "2026-07-12",
+   "label": "Retail > Sporting Goods Retail > Bicycle Store"
   },
   {
    "id": "fsq:5273823111d273c8f67c619d",
@@ -9208,8 +9746,8 @@
    "source": "fsq",
    "pand": "0363100012182752",
    "at": [
-    4.9071437,
-    52.3728804
+    4.907132,
+    52.372857
    ],
    "refreshed": "2026-03-02",
    "label": "Business and Professional Services > Health and Beauty Service > Tattoo Parlor"
@@ -9232,25 +9770,6 @@
    "label": "Dining and Drinking > Restaurant > Gastropub"
   },
   {
-   "id": "fsq:5318611b498e9ef15d4d37a2",
-   "lon": 4.886314,
-   "lat": 52.368671,
-   "tags": {
-    "shop": "fashion_accessories",
-    "name": "Texas Gypset Rock",
-    "addr:street": "Huidenstraat",
-    "addr:housenumber": "1"
-   },
-   "source": "fsq",
-   "pand": "0363100012176540",
-   "at": [
-    4.8861771,
-    52.3687311
-   ],
-   "refreshed": "2025-08-01",
-   "label": "Retail > Fashion Retail > Fashion Accessories Store"
-  },
-  {
    "id": "fsq:5319f14f498eca227b88bb46",
    "lon": 4.853837,
    "lat": 52.370936,
@@ -9263,8 +9782,8 @@
    "source": "fsq",
    "pand": "0363100012088403",
    "at": [
-    4.8537448,
-    52.3709352
+    4.853837,
+    52.370936
    ],
    "refreshed": "2026-08-17",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
@@ -9282,7 +9801,7 @@
    "source": "fsq",
    "pand": "0363100012165908",
    "at": [
-    4.9181137,
+    4.9181136,
     52.3575464
    ],
    "refreshed": "2026-09-09",
@@ -9301,8 +9820,8 @@
    "source": "fsq",
    "pand": "0363100012240319",
    "at": [
-    4.9100204,
-    52.3586335
+    4.91016,
+    52.358625
    ],
    "refreshed": "2026-10-03",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
@@ -9320,8 +9839,8 @@
    "source": "fsq",
    "pand": "0363100012143018",
    "at": [
-    4.8787589,
-    52.3574738
+    4.8787835,
+    52.3574547
    ],
    "refreshed": "2024-06-01",
    "label": "Retail > Furniture and Home Store"
@@ -9358,8 +9877,8 @@
    "source": "fsq",
    "pand": "0363100012174571",
    "at": [
-    4.8838841,
-    52.3650634
+    4.883848,
+    52.365037
    ],
    "refreshed": "2026-07-19",
    "label": "Retail > Furniture and Home Store"
@@ -9377,8 +9896,8 @@
    "source": "fsq",
    "pand": "0363100012123180",
    "at": [
-    4.8500439,
-    52.3770509
+    4.85004,
+    52.377063
    ],
    "refreshed": "2026-07-14",
    "label": "Dining and Drinking > Restaurant > Italian Restaurant"
@@ -9415,8 +9934,8 @@
    "source": "fsq",
    "pand": "0363100012118931",
    "at": [
-    4.9053452,
-    52.345137
+    4.905434,
+    52.345134
    ],
    "refreshed": "2026-02-18",
    "label": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant"
@@ -9453,11 +9972,30 @@
    "source": "fsq",
    "pand": "0363100012155048",
    "at": [
-    4.8529445,
-    52.3703294
+    4.8529554,
+    52.370349
    ],
    "refreshed": "2026-09-08",
    "label": "Retail > Food and Beverage Retail > Farmers Market"
+  },
+  {
+   "id": "fsq:5426d010498ef72d77429642",
+   "lon": 4.867724,
+   "lat": 52.370195,
+   "tags": {
+    "amenity": "fast_food",
+    "name": "Rotisserie",
+    "addr:street": "De Clerqstraat",
+    "addr:housenumber": "81"
+   },
+   "source": "fsq",
+   "pand": "0363100012148915",
+   "at": [
+    4.867724,
+    52.370195
+   ],
+   "refreshed": "2026-09-09",
+   "label": "Dining and Drinking > Restaurant > Fried Chicken Joint"
   },
   {
    "id": "fsq:54390e75498e0492a1bfdc53",
@@ -9510,11 +10048,30 @@
    "source": "fsq",
    "pand": "0363100012237295",
    "at": [
-    4.8777225,
-    52.3659178
+    4.877808,
+    52.365962
    ],
    "refreshed": "2026-10-10",
    "label": "Business and Professional Services > Health and Beauty Service > Dry Cleaner"
+  },
+  {
+   "id": "fsq:546f9e0b498e96a890056685",
+   "lon": 4.873333,
+   "lat": 52.371749,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Burrito",
+    "addr:street": "De Clercqstraat",
+    "addr:housenumber": "14I"
+   },
+   "source": "fsq",
+   "pand": "0363100012158603",
+   "at": [
+    4.8732796,
+    52.3717586
+   ],
+   "refreshed": "2025-08-02",
+   "label": "Dining and Drinking > Restaurant > Mexican Restaurant"
   },
   {
    "id": "fsq:54be9099498e082885bc04bd",
@@ -9548,8 +10105,8 @@
    "source": "fsq",
    "pand": "0363100012102496",
    "at": [
-    4.8516551,
-    52.3700989
+    4.851658,
+    52.370088
    ],
    "refreshed": "2025-08-01",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
@@ -9567,8 +10124,8 @@
    "source": "fsq",
    "pand": "0363100012168181",
    "at": [
-    4.8931576,
-    52.3655518
+    4.893198,
+    52.365561
    ],
    "refreshed": "2025-10-04",
    "label": "Business and Professional Services > Health and Beauty Service > Dry Cleaner"
@@ -9605,11 +10162,49 @@
    "source": "fsq",
    "pand": "0363100012173874",
    "at": [
-    4.8815953,
+    4.8815952,
     52.3700778
    ],
    "refreshed": "2026-10-25",
    "label": "Retail > Fashion Retail > Clothing Store"
+  },
+  {
+   "id": "fsq:54f31437498e19d7bc2c2117",
+   "lon": 4.888765,
+   "lat": 52.370405,
+   "tags": {
+    "shop": "clothes",
+    "name": "Love Stories Boutique",
+    "addr:street": "Herengracht",
+    "addr:housenumber": "296"
+   },
+   "source": "fsq",
+   "pand": "0363100012176724",
+   "at": [
+    4.8865254,
+    52.3703863
+   ],
+   "refreshed": "2026-10-02",
+   "label": "Retail > Fashion Retail > Lingerie Store"
+  },
+  {
+   "id": "fsq:54f7591b498e15fb46286014",
+   "lon": 4.884573,
+   "lat": 52.363436,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Restaurant Da Pepino",
+    "addr:street": "Leidskruisstraat",
+    "addr:housenumber": "32"
+   },
+   "source": "fsq",
+   "pand": "0363100012172373",
+   "at": [
+    4.884573,
+    52.363436
+   ],
+   "refreshed": "2024-04-22",
+   "label": "Dining and Drinking > Restaurant > Italian Restaurant"
   },
   {
    "id": "fsq:5509c27b498e59039cc25776",
@@ -9643,8 +10238,8 @@
    "source": "fsq",
    "pand": "0363100012164155",
    "at": [
-    4.9342406,
-    52.3638557
+    4.934271,
+    52.363853
    ],
    "refreshed": "2026-01-29",
    "label": "Dining and Drinking > Restaurant > Italian Restaurant"
@@ -9688,6 +10283,25 @@
    "label": "Dining and Drinking > Juice Bar"
   },
   {
+   "id": "fsq:55676f71498e061c110e8ab1",
+   "lon": 4.865723,
+   "lat": 52.346868,
+   "tags": {
+    "shop": "hairdresser",
+    "name": "De Knappe Knip",
+    "addr:street": "Olympiaplein",
+    "addr:housenumber": "116 H"
+   },
+   "source": "fsq",
+   "pand": "0363100012087463",
+   "at": [
+    4.865723,
+    52.346868
+   ],
+   "refreshed": "2025-06-11",
+   "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
    "id": "fsq:55e83f05498e68a40e9d18c7",
    "lon": 4.886936,
    "lat": 52.377701,
@@ -9700,8 +10314,8 @@
    "source": "fsq",
    "pand": "0363100012176615",
    "at": [
-    4.8869417,
-    52.377749
+    4.886936,
+    52.377701
    ],
    "refreshed": "2026-05-03",
    "label": "Retail > Fashion Retail > Clothing Store"
@@ -9740,6 +10354,44 @@
    ],
    "refreshed": "2026-09-05",
    "label": "Business and Professional Services > Health and Beauty Service > Dry Cleaner"
+  },
+  {
+   "id": "fsq:5630c623498eacdb67080ec9",
+   "lon": 4.87653,
+   "lat": 52.362889,
+   "tags": {
+    "shop": "massage",
+    "name": "ton pho thai massage",
+    "addr:street": "Overtoom",
+    "addr:housenumber": "66"
+   },
+   "source": "fsq",
+   "pand": "0363100012157517",
+   "at": [
+    4.8761099,
+    52.3631606
+   ],
+   "refreshed": "2026-09-23",
+   "label": "Business and Professional Services > Health and Beauty Service > Massage Clinic"
+  },
+  {
+   "id": "fsq:56447d83498ee432f2f161b4",
+   "lon": 4.89758,
+   "lat": 52.375054,
+   "tags": {
+    "amenity": "fast_food",
+    "name": "Burger Bar Express",
+    "addr:street": "Warmoesstraat",
+    "addr:housenumber": "72"
+   },
+   "source": "fsq",
+   "pand": "0363100012172023",
+   "at": [
+    4.89758,
+    52.375054
+   ],
+   "refreshed": "2026-08-10",
+   "label": "Dining and Drinking > Restaurant > Burger Joint"
   },
   {
    "id": "fsq:569ca017498e2a9e1028d10f",
@@ -9810,8 +10462,8 @@
    "source": "fsq",
    "pand": "0363100012182904",
    "at": [
-    4.9016037,
-    52.3692178
+    4.901567,
+    52.3692
    ],
    "refreshed": "2024-04-17",
    "label": "Retail > Smoke Shop"
@@ -9829,8 +10481,8 @@
    "source": "fsq",
    "pand": "0363100012175101",
    "at": [
-    4.8888875,
-    52.3614176
+    4.888882,
+    52.361425
    ],
    "refreshed": "2026-06-15",
    "label": "Business and Professional Services > Health and Beauty Service"
@@ -9849,7 +10501,7 @@
    "source": "fsq",
    "pand": "0363100012164694",
    "at": [
-    4.9074604,
+    4.9074603,
     52.355823
    ],
    "refreshed": "2026-10-29",
@@ -9906,7 +10558,7 @@
    "source": "fsq",
    "pand": "0363100012176605",
    "at": [
-    4.8859994,
+    4.8859993,
     52.3688652
    ],
    "refreshed": "2026-07-07",
@@ -9925,30 +10577,31 @@
    "source": "fsq",
    "pand": "0363100012233657",
    "at": [
-    4.8709133,
-    52.3643694
+    4.870936,
+    52.364325
    ],
    "refreshed": "2026-09-09",
    "label": "Business and Professional Services > Health and Beauty Service > Massage Clinic"
   },
   {
-   "id": "fsq:57ee9dce498e629325b130ae",
-   "lon": 4.918462,
-   "lat": 52.357155,
+   "id": "fsq:580a314438fab626fbd7eb03",
+   "lon": 4.874628,
+   "lat": 52.367827,
    "tags": {
     "amenity": "restaurant",
-    "name": "Mama Dough",
-    "addr:street": "Beukenplein",
-    "addr:housenumber": "21"
+    "cuisine": "pizza",
+    "name": "Italian District",
+    "addr:street": "Kinkerstraat",
+    "addr:housenumber": "33 H"
    },
    "source": "fsq",
-   "pand": "0363100012092373",
+   "pand": "0363100012160646",
    "at": [
-    4.9185003,
-    52.3570908
+    4.874628,
+    52.367827
    ],
-   "refreshed": "2025-04-23",
-   "label": "Dining and Drinking > Restaurant > Italian Restaurant"
+   "refreshed": "2026-02-18",
+   "label": "Dining and Drinking > Restaurant > Pizzeria"
   },
   {
    "id": "fsq:583f2c8f94c690045f4242bd",
@@ -9987,6 +10640,25 @@
    ],
    "refreshed": "2026-10-05",
    "label": "Retail > Gift Store"
+  },
+  {
+   "id": "fsq:585c17573e88355679cfc2e0",
+   "lon": 4.891407,
+   "lat": 52.347472,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "SushiPoint Amsterdam",
+    "addr:street": "Scheldestraat",
+    "addr:housenumber": "21 H"
+   },
+   "source": "fsq",
+   "pand": "0363100012129439",
+   "at": [
+    4.891407,
+    52.347472
+   ],
+   "refreshed": "2026-07-14",
+   "label": "Dining and Drinking > Restaurant"
   },
   {
    "id": "fsq:58726818727ba307bfb0f2eb",
@@ -10037,8 +10709,8 @@
    "source": "fsq",
    "pand": "0363100012139773",
    "at": [
-    4.8973615,
-    52.3464973
+    4.897505,
+    52.346504
    ],
    "refreshed": "2026-06-15",
    "label": "Business and Professional Services > Health and Beauty Service"
@@ -10092,8 +10764,8 @@
    "source": "fsq",
    "pand": "0363100012085495",
    "at": [
-    4.8664549,
-    52.3702099
+    4.866441,
+    52.370208
    ],
    "refreshed": "2025-07-12",
    "label": "Business and Professional Services > Health and Beauty Service > Dry Cleaner"
@@ -10154,6 +10826,26 @@
    "label": "Retail > Flower Store"
   },
   {
+   "id": "fsq:5903acd51acf112d716e09e5",
+   "lon": 4.877733,
+   "lat": 52.372499,
+   "tags": {
+    "shop": "beauty",
+    "beauty": "nails",
+    "name": "Dioniry Nails & Beauty",
+    "addr:street": "Rozengracht",
+    "addr:housenumber": "189"
+   },
+   "source": "fsq",
+   "pand": "0363100012174285",
+   "at": [
+    4.877733,
+    52.372499
+   ],
+   "refreshed": "2025-09-14",
+   "label": "Business and Professional Services > Health and Beauty Service > Nail Salon"
+  },
+  {
    "id": "fsq:59352519fdb9a77bd8fbf201",
    "lon": 4.877152,
    "lat": 52.347228,
@@ -10166,8 +10858,8 @@
    "source": "fsq",
    "pand": "0363100012071849",
    "at": [
-    4.8772034,
-    52.3472121
+    4.877152,
+    52.347228
    ],
    "refreshed": "2026-10-21",
    "label": "Dining and Drinking > Juice Bar"
@@ -10205,8 +10897,8 @@
    "source": "fsq",
    "pand": "0363100012169781",
    "at": [
-    4.876031,
-    52.3736662
+    4.875954,
+    52.373531
    ],
    "refreshed": "2025-11-25",
    "label": "Retail > Furniture and Home Store"
@@ -10224,8 +10916,8 @@
    "source": "fsq",
    "pand": "0363100012073520",
    "at": [
-    4.896219,
-    52.3436435
+    4.896284,
+    52.343637
    ],
    "refreshed": "2024-12-12",
    "label": "Retail > Fashion Retail > Clothing Store"
@@ -10243,7 +10935,7 @@
    "source": "fsq",
    "pand": "0363100012155370",
    "at": [
-    4.935621,
+    4.9356209,
     52.3508468
    ],
    "refreshed": "2026-10-24",
@@ -10281,8 +10973,8 @@
    "source": "fsq",
    "pand": "0363100012179286",
    "at": [
-    4.8933601,
-    52.3763739
+    4.89331,
+    52.376371
    ],
    "refreshed": "2026-10-29",
    "label": "Retail > Souvenir Store"
@@ -10317,8 +11009,8 @@
    "source": "fsq",
    "pand": "0363100012134678",
    "at": [
-    4.9135159,
-    52.3894614
+    4.91355,
+    52.38937
    ],
    "refreshed": "2024-08-03",
    "label": "Business and Professional Services > Tailor"
@@ -10336,8 +11028,8 @@
    "source": "fsq",
    "pand": "0363100012175207",
    "at": [
-    4.8923772,
-    52.3802345
+    4.892425,
+    52.380248
    ],
    "refreshed": "2026-10-15",
    "label": "Retail > Fashion Retail > Clothing Store"
@@ -10374,8 +11066,8 @@
    "source": "fsq",
    "pand": "0363100012178172",
    "at": [
-    4.8930554,
-    52.3799947
+    4.8930414,
+    52.3799838
    ],
    "refreshed": "2026-05-20",
    "label": "Retail > Gift Store"
@@ -10410,7 +11102,7 @@
    "source": "fsq",
    "pand": "0363100012137699",
    "at": [
-    4.8552759,
+    4.8552758,
     52.3510163
    ],
    "refreshed": "2026-09-09",
@@ -10429,11 +11121,49 @@
    "source": "fsq",
    "pand": "0363100012164901",
    "at": [
-    4.8750246,
-    52.3568072
+    4.875006,
+    52.356833
    ],
    "refreshed": "2026-07-16",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
+   "id": "fsq:5aad3f3189e49066eb834fc2",
+   "lon": 4.877202,
+   "lat": 52.358582,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Benteng",
+    "addr:street": "Alexander Boersstraat",
+    "addr:housenumber": "31 hs"
+   },
+   "source": "fsq",
+   "pand": "0363100012237084",
+   "at": [
+    4.877202,
+    52.358582
+   ],
+   "refreshed": "2026-09-18",
+   "label": "Dining and Drinking > Restaurant > Asian Restaurant"
+  },
+  {
+   "id": "fsq:5ab6874adb1d812e09dd8381",
+   "lon": 4.936863,
+   "lat": 52.363905,
+   "tags": {
+    "shop": "florist",
+    "name": "De Balkonie",
+    "addr:street": "Javastraat",
+    "addr:housenumber": "115 H"
+   },
+   "source": "fsq",
+   "pand": "0363100012103232",
+   "at": [
+    4.9367802,
+    52.3638923
+   ],
+   "refreshed": "2025-07-30",
+   "label": "Retail > Flower Store"
   },
   {
    "id": "fsq:5abfd0349ef8ef11769e931c",
@@ -10482,10 +11212,10 @@
     "addr:housenumber": "40 A H"
    },
    "source": "fsq",
-   "pand": "0363100012169577",
+   "pand": "0363100012176352",
    "at": [
-    4.8861787,
-    52.3737822
+    4.885951,
+    52.373919
    ],
    "refreshed": "2026-11-15",
    "label": "Retail > Fashion Retail > Clothing Store"
@@ -10506,6 +11236,44 @@
    ],
    "refreshed": "2024-05-27",
    "label": "Business and Professional Services > Health and Beauty Service > Massage Clinic"
+  },
+  {
+   "id": "fsq:5b40c1313ba767002c9aa035",
+   "lon": 4.879106,
+   "lat": 52.359912,
+   "tags": {
+    "shop": "clothes",
+    "name": "Isabel Marant",
+    "addr:street": "P.C. Hooftstraat",
+    "addr:housenumber": "114"
+   },
+   "source": "fsq",
+   "pand": "0363100012236042",
+   "at": [
+    4.879106,
+    52.359912
+   ],
+   "refreshed": "2026-11-05",
+   "label": "Retail > Fashion Retail > Clothing Store"
+  },
+  {
+   "id": "fsq:5b435b35f0b490002cd159b2",
+   "lon": 4.871171,
+   "lat": 52.35601,
+   "tags": {
+    "amenity": "fast_food",
+    "name": "The Avocado Show",
+    "addr:street": "Willemsparkweg",
+    "addr:housenumber": "152"
+   },
+   "source": "fsq",
+   "pand": "0363100012163913",
+   "at": [
+    4.871171,
+    52.35601
+   ],
+   "refreshed": "2026-09-30",
+   "label": "Dining and Drinking > Restaurant > Fast Food Restaurant"
   },
   {
    "id": "fsq:5bc31071e17910002c3806ab",
@@ -10545,6 +11313,25 @@
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
   },
   {
+   "id": "fsq:5c00fc5a6adbf5002cb55e3b",
+   "lon": 4.889443,
+   "lat": 52.354703,
+   "tags": {
+    "amenity": "cafe",
+    "name": "The Tosti Club",
+    "addr:street": "Hobbemakade",
+    "addr:housenumber": "57"
+   },
+   "source": "fsq",
+   "pand": "0363100012092835",
+   "at": [
+    4.8862652,
+    52.354423
+   ],
+   "refreshed": "2026-06-27",
+   "label": "Dining and Drinking > Breakfast Spot"
+  },
+  {
    "id": "fsq:5c4b051e00b068002d1a2e76",
    "lon": 4.888864,
    "lat": 52.361022,
@@ -10574,8 +11361,8 @@
    "source": "fsq",
    "pand": "0363100012075470",
    "at": [
-    4.8582714,
-    52.3582918
+    4.858254,
+    52.358295
    ],
    "refreshed": "2025-05-05",
    "label": "Business and Professional Services > Business Service"
@@ -10629,8 +11416,8 @@
    "source": "fsq",
    "pand": "0363100012083746",
    "at": [
-    4.9050572,
-    52.3459807
+    4.905062,
+    52.345983
    ],
    "refreshed": "2026-02-18",
    "label": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant > Sushi Restaurant"
@@ -10776,8 +11563,8 @@
    "source": "fsq",
    "pand": "0363100012169784",
    "at": [
-    4.8762447,
-    52.3731286
+    4.87631,
+    52.373104
    ],
    "refreshed": "2024-05-07",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
@@ -10819,6 +11606,25 @@
    "label": "Retail > Souvenir Store"
   },
   {
+   "id": "fsq:5da5e0385d65db00071e669d",
+   "lon": 4.896368,
+   "lat": 52.377088,
+   "tags": {
+    "shop": "hairdresser",
+    "name": "Calvetti Bulldog Barbershop Amsterdam",
+    "addr:street": "Nieuwezijds Armsteeg",
+    "addr:housenumber": "6"
+   },
+   "source": "fsq",
+   "pand": "0363100012178420",
+   "at": [
+    4.896368,
+    52.377088
+   ],
+   "refreshed": "2025-01-18",
+   "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
    "id": "fsq:5db5fc54f4e2210008d6d005",
    "lon": 4.891899,
    "lat": 52.380127,
@@ -10831,8 +11637,8 @@
    "source": "fsq",
    "pand": "0363100012167535",
    "at": [
-    4.8920109,
-    52.3801521
+    4.891899,
+    52.380127
    ],
    "refreshed": "2026-11-15",
    "label": "Dining and Drinking > Restaurant > Dutch Restaurant"
@@ -10874,6 +11680,25 @@
    "label": "Business and Professional Services > Health and Beauty Service > Massage Clinic"
   },
   {
+   "id": "fsq:5de133bc42b56400084eb86b",
+   "lon": 4.901211,
+   "lat": 52.350996,
+   "tags": {
+    "shop": "hairdresser",
+    "name": "Silhou",
+    "addr:street": "Talmastraat",
+    "addr:housenumber": "23h"
+   },
+   "source": "fsq",
+   "pand": "0363100012117215",
+   "at": [
+    4.901211,
+    52.350996
+   ],
+   "refreshed": "2026-09-17",
+   "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
    "id": "fsq:5dec029bf93ca90007e34b5b",
    "lon": 4.866135,
    "lat": 52.360621,
@@ -10886,8 +11711,8 @@
    "source": "fsq",
    "pand": "0363100012153329",
    "at": [
-    4.8661712,
-    52.3606097
+    4.866135,
+    52.360621
    ],
    "refreshed": "2025-02-28",
    "label": "Dining and Drinking > Restaurant > American Restaurant"
@@ -10922,8 +11747,8 @@
    "source": "fsq",
    "pand": "0363100012120942",
    "at": [
-    4.8705011,
-    52.3468145
+    4.870533,
+    52.346825
    ],
    "refreshed": "2025-09-15",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
@@ -10960,11 +11785,49 @@
    "source": "fsq",
    "pand": "0363100012253748",
    "at": [
-    4.8918319,
-    52.3711996
+    4.891763,
+    52.371163
    ],
    "refreshed": "2026-09-07",
    "label": "Retail > Computers and Electronics Retail > Mobile Phone Store"
+  },
+  {
+   "id": "fsq:5ede0a0727ed9d75f76bde39",
+   "lon": 4.893396,
+   "lat": 52.355192,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Mems Brunch - Breakfast, Lunch & Cocktails",
+    "addr:street": "Gerard Doustraat",
+    "addr:housenumber": "35"
+   },
+   "source": "fsq",
+   "pand": "0363100012155438",
+   "at": [
+    4.889704,
+    52.3553722
+   ],
+   "refreshed": "2026-06-27",
+   "label": "Dining and Drinking > Restaurant > Sandwich Spot"
+  },
+  {
+   "id": "fsq:5ee3a21ffab2431f69bb611b",
+   "lon": 4.889808,
+   "lat": 52.374395,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Ellis Gourmet Burger",
+    "addr:street": "Singel",
+    "addr:housenumber": "161A"
+   },
+   "source": "fsq",
+   "pand": "0363100012175922",
+   "at": [
+    4.889808,
+    52.374395
+   ],
+   "refreshed": "2026-04-02",
+   "label": "Dining and Drinking > Restaurant"
   },
   {
    "id": "fsq:5f2131917f88c415c2532ae5",
@@ -10980,8 +11843,8 @@
    "source": "fsq",
    "pand": "0363100012164298",
    "at": [
-    4.8589919,
-    52.3520216
+    4.85903,
+    52.352003
    ],
    "refreshed": "2024-04-06",
    "label": "Business and Professional Services > Health and Beauty Service > Nail Salon"
@@ -10999,11 +11862,50 @@
    "source": "fsq",
    "pand": "0363100012098006",
    "at": [
-    4.8731845,
-    52.3761622
+    4.873185,
+    52.376176
    ],
    "refreshed": "2025-02-15",
    "label": "Business and Professional Services > Health and Beauty Service > Massage Clinic"
+  },
+  {
+   "id": "fsq:5f5bafbfddd8f979a01636b3",
+   "lon": 4.898541,
+   "lat": 52.372286,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Bellezza",
+    "addr:street": "Oudezijds Achterburgwal",
+    "addr:housenumber": "99"
+   },
+   "source": "fsq",
+   "pand": "0363100012178999",
+   "at": [
+    4.89856,
+    52.3722701
+   ],
+   "refreshed": "2026-11-08",
+   "label": "Dining and Drinking > Restaurant > Italian Restaurant"
+  },
+  {
+   "id": "fsq:5f7857fb2214a218b5183a75",
+   "lon": 4.909419,
+   "lat": 52.389008,
+   "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Chateau Karlito",
+    "addr:street": "Van der Pekstraat",
+    "addr:housenumber": "72"
+   },
+   "source": "fsq",
+   "pand": "0363100012070487",
+   "at": [
+    4.9101122,
+    52.3890523
+   ],
+   "refreshed": "2026-10-12",
+   "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
   },
   {
    "id": "fsq:5fc281dd2ace9b0759791899",
@@ -11035,8 +11937,8 @@
    "source": "fsq",
    "pand": "0363100012164620",
    "at": [
-    4.883359,
-    52.3608729
+    4.883391,
+    52.360876
    ],
    "refreshed": "2026-07-19",
    "label": "Retail > Fashion Retail > Clothing Store"
@@ -11054,8 +11956,8 @@
    "source": "fsq",
    "pand": "0363100012165119",
    "at": [
-    4.8894528,
-    52.3730848
+    4.889382,
+    52.373038
    ],
    "refreshed": "2026-10-21",
    "label": "Retail > Fashion Retail > Clothing Store"
@@ -11110,8 +12012,8 @@
    "source": "fsq",
    "pand": "0363100012145102",
    "at": [
-    4.8624975,
-    52.3584275
+    4.862518,
+    52.358478
    ],
    "refreshed": "2026-06-15",
    "label": "Business and Professional Services > Health and Beauty Service > Nail Salon"
@@ -11129,8 +12031,8 @@
    "source": "fsq",
    "pand": "0363100012123630",
    "at": [
-    4.8596574,
-    52.3651826
+    4.859657,
+    52.365184
    ],
    "refreshed": "2026-06-15",
    "label": "Business and Professional Services > Health and Beauty Service > Tattoo Parlor"
@@ -11167,8 +12069,8 @@
    "source": "fsq",
    "pand": "0363100012182579",
    "at": [
-    4.8995461,
-    52.3707283
+    4.899557,
+    52.370726
    ],
    "refreshed": "2025-06-27",
    "label": "Retail > Fashion Retail > Jewelry Store"
@@ -11317,23 +12219,6 @@
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
   },
   {
-   "id": "fsq:60cde4e195673c1266a8d1fd",
-   "lon": 4.878236,
-   "lat": 52.357924,
-   "tags": {
-    "shop": "furniture",
-    "name": "Allestedlund"
-   },
-   "source": "fsq",
-   "pand": "0363100012156329",
-   "at": [
-    4.878236,
-    52.357924
-   ],
-   "refreshed": "2025-01-26",
-   "label": "Retail > Furniture and Home Store"
-  },
-  {
    "id": "fsq:60dda0aca0bad77d79ec84ee",
    "lon": 4.894111,
    "lat": 52.375381,
@@ -11362,10 +12247,10 @@
     "addr:housenumber": "12-AH"
    },
    "source": "fsq",
-   "pand": "0363100012163174",
+   "pand": "0363100012236383",
    "at": [
-    4.8754344,
-    52.3682627
+    4.875581,
+    52.368307
    ],
    "refreshed": "2025-12-19",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Bubble Tea Shop"
@@ -11388,23 +12273,6 @@
    "label": "Retail > Souvenir Store"
   },
   {
-   "id": "fsq:60ec253f4dad4b15b823b16e",
-   "lon": 4.867115,
-   "lat": 52.365653,
-   "tags": {
-    "shop": "clothes",
-    "name": "ONLY"
-   },
-   "source": "fsq",
-   "pand": "0363100012085030",
-   "at": [
-    4.867115,
-    52.365653
-   ],
-   "refreshed": "2024-09-03",
-   "label": "Retail > Fashion Retail > Women's Store"
-  },
-  {
    "id": "fsq:60f04a62a79c8f5d1a7174d9",
    "lon": 4.891822,
    "lat": 52.371121,
@@ -11417,8 +12285,8 @@
    "source": "fsq",
    "pand": "0363100012167568",
    "at": [
-    4.8918034,
-    52.3711186
+    4.891822,
+    52.371121
    ],
    "refreshed": "2026-07-14",
    "label": "Retail > Fashion Retail > Lingerie Store"
@@ -11492,21 +12360,23 @@
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
   },
   {
-   "id": "fsq:623b4d210f1e51278d5047b2",
-   "lon": 4.868874,
-   "lat": 52.370756,
+   "id": "fsq:62376169f285494762bc7921",
+   "lon": 4.87772,
+   "lat": 52.370098,
    "tags": {
-    "shop": "beauty",
-    "name": "Salon D’homme"
+    "amenity": "restaurant",
+    "name": "restaurant Mesiba",
+    "addr:street": "Lijnbaangracht",
+    "addr:housenumber": "161"
    },
    "source": "fsq",
-   "pand": "0363100012077995",
+   "pand": "0363100012169712",
    "at": [
-    4.868874,
-    52.370756
+    4.87772,
+    52.370098
    ],
-   "refreshed": "2026-06-30",
-   "label": "Retail > Cosmetics Store"
+   "refreshed": "2025-05-09",
+   "label": "Dining and Drinking > Restaurant > Middle Eastern Restaurant > Israeli Restaurant"
   },
   {
    "id": "fsq:623b4f6dd068fc78ba47aa16",
@@ -11614,11 +12484,49 @@
    "source": "fsq",
    "pand": "0363100012237139",
    "at": [
-    4.877874,
-    52.3632749
+    4.877756,
+    52.363256
    ],
    "refreshed": "2026-05-02",
    "label": "Retail > Food and Beverage Retail > Grocery Store"
+  },
+  {
+   "id": "fsq:62c97f260d62154258649d68",
+   "lon": 4.877285,
+   "lat": 52.372737,
+   "tags": {
+    "shop": "furniture",
+    "name": "Studio Henk",
+    "addr:street": "Rozengracht",
+    "addr:housenumber": "204"
+   },
+   "source": "fsq",
+   "pand": "0363100012168433",
+   "at": [
+    4.8772189,
+    52.3726834
+   ],
+   "refreshed": "2025-07-02",
+   "label": "Retail > Furniture and Home Store"
+  },
+  {
+   "id": "fsq:62d02d0291952352ab214a1f",
+   "lon": 4.882403,
+   "lat": 52.364894,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Sushi Hanabi",
+    "addr:street": "Leidseplein",
+    "addr:housenumber": "10"
+   },
+   "source": "fsq",
+   "pand": "0363100100093805",
+   "at": [
+    4.8827723,
+    52.3647081
+   ],
+   "refreshed": "2026-04-29",
+   "label": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant > Sushi Restaurant"
   },
   {
    "id": "fsq:62d69fd69e32ab028330d24e",
@@ -11651,8 +12559,8 @@
    "source": "fsq",
    "pand": "0363100012174521",
    "at": [
-    4.8796033,
-    52.3709231
+    4.879632,
+    52.370926
    ],
    "refreshed": "2026-11-07",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
@@ -11670,8 +12578,8 @@
    "source": "fsq",
    "pand": "0363100012165018",
    "at": [
-    4.8835581,
-    52.3756675
+    4.883492,
+    52.375683
    ],
    "refreshed": "2026-03-06",
    "label": "Retail > Fashion Retail > Jewelry Store"
@@ -11692,6 +12600,44 @@
    ],
    "refreshed": "2026-09-23",
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
+   "id": "fsq:631a20019b20dd2dd9c5c3a0",
+   "lon": 4.877051,
+   "lat": 52.372656,
+   "tags": {
+    "shop": "clothes",
+    "name": "Bisque Golf",
+    "addr:street": "Rozengracht",
+    "addr:housenumber": "17"
+   },
+   "source": "fsq",
+   "pand": "0363100012173991",
+   "at": [
+    4.8821132,
+    52.3735942
+   ],
+   "refreshed": "2026-09-04",
+   "label": "Retail > Fashion Retail > Clothing Store"
+  },
+  {
+   "id": "fsq:6322f84c44770d7b8747514c",
+   "lon": 4.902323,
+   "lat": 52.34296,
+   "tags": {
+    "shop": "massage",
+    "name": "Sedoc’s massage",
+    "addr:street": "Uiterwaardenstraat",
+    "addr:housenumber": "218"
+   },
+   "source": "fsq",
+   "pand": "0363100012131259",
+   "at": [
+    4.9022726,
+    52.3429494
+   ],
+   "refreshed": "2026-09-11",
+   "label": "Business and Professional Services > Health and Beauty Service > Massage Clinic"
   },
   {
    "id": "fsq:63347ea3738d032eeaa44530",
@@ -11727,6 +12673,25 @@
    ],
    "refreshed": "2026-02-08",
    "label": "Retail > Fashion Retail > Clothing Store"
+  },
+  {
+   "id": "fsq:63767a91f0541366c5781c4a",
+   "lon": 4.882021,
+   "lat": 52.379979,
+   "tags": {
+    "shop": "hairdresser",
+    "name": "hair studio picnic 2",
+    "addr:street": "Lindengracht",
+    "addr:housenumber": "207H"
+   },
+   "source": "fsq",
+   "pand": "0363100012172701",
+   "at": [
+    4.8820879,
+    52.3796788
+   ],
+   "refreshed": "2026-07-05",
+   "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
   },
   {
    "id": "fsq:638e003302d3a0172a3854b1",
@@ -11797,26 +12762,6 @@
    "label": "Retail > Smoke Shop"
   },
   {
-   "id": "fsq:639b48fdad17e7109101d565",
-   "lon": 4.911498,
-   "lat": 52.362156,
-   "tags": {
-    "shop": "beauty",
-    "beauty": "nails",
-    "name": "JDz nails",
-    "addr:street": "Roetersstraat",
-    "addr:housenumber": "41"
-   },
-   "source": "fsq",
-   "pand": "0363100012170472",
-   "at": [
-    4.9114144,
-    52.3621663
-   ],
-   "refreshed": "2026-06-25",
-   "label": "Business and Professional Services > Health and Beauty Service > Nail Salon"
-  },
-  {
    "id": "fsq:63e515445de9bd419f06eca3",
    "lon": 4.898956,
    "lat": 52.350951,
@@ -11830,8 +12775,8 @@
    "source": "fsq",
    "pand": "0363100012062120",
    "at": [
-    4.8988534,
-    52.3509524
+    4.898956,
+    52.350951
    ],
    "refreshed": "2026-01-16",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
@@ -11870,8 +12815,8 @@
    "source": "fsq",
    "pand": "0363100012168366",
    "at": [
-    4.8767395,
-    52.372241
+    4.87674,
+    52.372213
    ],
    "refreshed": "2026-07-11",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
@@ -11984,6 +12929,25 @@
    "label": "Dining and Drinking > Restaurant > Pizzeria"
   },
   {
+   "id": "fsq:649555b15e419c04c60e7456",
+   "lon": 4.911477,
+   "lat": 52.362103,
+   "tags": {
+    "shop": "hairdresser",
+    "name": "Gallery Salon Studios",
+    "addr:street": "Roeterstraat",
+    "addr:housenumber": "41"
+   },
+   "source": "fsq",
+   "pand": "0363100012170472",
+   "at": [
+    4.911477,
+    52.362103
+   ],
+   "refreshed": "2026-10-23",
+   "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
    "id": "fsq:649d79505eda266ec3b0cf57",
    "lon": 4.889779,
    "lat": 52.381297,
@@ -12065,8 +13029,8 @@
    "source": "fsq",
    "pand": "0363100012155710",
    "at": [
-    4.868433,
-    52.3529891
+    4.868519,
+    52.352916
    ],
    "refreshed": "2025-07-24",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
@@ -12084,8 +13048,8 @@
    "source": "fsq",
    "pand": "0363100012157561",
    "at": [
-    4.8998215,
-    52.3563581
+    4.899747,
+    52.356344
    ],
    "refreshed": "2026-09-27",
    "label": "Dining and Drinking > Dessert Shop > Pastry Shop"
@@ -12120,8 +13084,8 @@
    "source": "fsq",
    "pand": "0363100012124819",
    "at": [
-    4.8557394,
-    52.3711419
+    4.855717,
+    52.371145
    ],
    "refreshed": "2026-05-16",
    "label": "Business and Professional Services > Health and Beauty Service"
@@ -12158,8 +13122,8 @@
    "source": "fsq",
    "pand": "0363100012117400",
    "at": [
-    4.8560163,
-    52.3713139
+    4.855981,
+    52.371288
    ],
    "refreshed": "2026-10-15",
    "label": "Business and Professional Services > Health and Beauty Service"
@@ -12178,8 +13142,8 @@
    "source": "fsq",
    "pand": "0363100012091252",
    "at": [
-    4.8601556,
-    52.346733
+    4.860188,
+    52.3467
    ],
    "refreshed": "2024-04-12",
    "label": "Business and Professional Services > Health and Beauty Service > Nail Salon"
@@ -12231,8 +13195,8 @@
    "source": "fsq",
    "pand": "0363100012095663",
    "at": [
-    4.8631097,
-    52.372469
+    4.863125,
+    52.372413
    ],
    "refreshed": "2024-08-18",
    "label": "Business and Professional Services > Health and Beauty Service > Massage Clinic"
@@ -12294,6 +13258,44 @@
    "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
   },
   {
+   "id": "fsq:66740cb9cb00fc160ffe96e6",
+   "lon": 4.870835,
+   "lat": 52.355686,
+   "tags": {
+    "shop": "clothes",
+    "name": "Wahts",
+    "addr:street": "Cornelis Schuytstraat",
+    "addr:housenumber": "9 H"
+   },
+   "source": "fsq",
+   "pand": "0363100012158436",
+   "at": [
+    4.8710827,
+    52.3557118
+   ],
+   "refreshed": "2024-06-20",
+   "label": "Retail > Fashion Retail > Clothing Store"
+  },
+  {
+   "id": "fsq:6680f738f6e0010fd99e1924",
+   "lon": 4.870328,
+   "lat": 52.371384,
+   "tags": {
+    "shop": "bakery",
+    "name": "Bakkerij Louf",
+    "addr:street": "Bilderdijkstraat",
+    "addr:housenumber": "38"
+   },
+   "source": "fsq",
+   "pand": "0363100012081246",
+   "at": [
+    4.870328,
+    52.371384
+   ],
+   "refreshed": "2026-11-14",
+   "label": "Dining and Drinking > Bakery"
+  },
+  {
    "id": "fsq:6681069846b36a088ec0baae",
    "lon": 4.889222,
    "lat": 52.363378,
@@ -12307,7 +13309,7 @@
    "source": "fsq",
    "pand": "0363100012241058",
    "at": [
-    4.8891148,
+    4.8891147,
     52.3634048
    ],
    "refreshed": "2026-10-16",
@@ -12349,25 +13351,6 @@
    ],
    "refreshed": "2026-11-09",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
-  },
-  {
-   "id": "fsq:66dd2e44a944d968cd9d5c2a",
-   "lon": 4.866066,
-   "lat": 52.365731,
-   "tags": {
-    "amenity": "fast_food",
-    "name": "Fat Phill’s",
-    "addr:street": "Kinkerstraat",
-    "addr:housenumber": "224"
-   },
-   "source": "fsq",
-   "pand": "0363100012166034",
-   "at": [
-    4.8660963,
-    52.3657414
-   ],
-   "refreshed": "2026-02-18",
-   "label": "Dining and Drinking > Restaurant > Burger Joint"
   },
   {
    "id": "fsq:6706c9f1827a1157120a5106",
@@ -12422,6 +13405,25 @@
    "label": "Business and Professional Services > Health and Beauty Service"
   },
   {
+   "id": "fsq:67190e3fbd584e4ec993381c",
+   "lon": 4.850231,
+   "lat": 52.383667,
+   "tags": {
+    "shop": "hairdresser",
+    "name": "edipo rodrigues cs",
+    "addr:street": "Wiltzanghlaan",
+    "addr:housenumber": "7, 1055 KD Amsterdam, Nederland"
+   },
+   "source": "fsq",
+   "pand": "0363100012103556",
+   "at": [
+    4.8511431,
+    52.3820862
+   ],
+   "refreshed": "2026-04-18",
+   "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
    "id": "fsq:6734d3aecbcc6d3d3982339e",
    "lon": 4.883356,
    "lat": 52.368954,
@@ -12434,8 +13436,8 @@
    "source": "fsq",
    "pand": "0363100012174860",
    "at": [
-    4.8833554,
-    52.3689528
+    4.883356,
+    52.368954
    ],
    "refreshed": "2026-05-28",
    "label": "Retail > Fashion Retail > Jewelry Store"
@@ -12522,8 +13524,8 @@
    "source": "fsq",
    "pand": "0363100012097689",
    "at": [
-    4.9073069,
-    52.3415049
+    4.907265,
+    52.341522
    ],
    "refreshed": "2025-06-07",
    "label": "Business and Professional Services > Health and Beauty Service > Body Piercing Shop"
@@ -12561,6 +13563,25 @@
    ],
    "refreshed": "2025-03-20",
    "label": "Business and Professional Services > Health and Beauty Service > Spa"
+  },
+  {
+   "id": "fsq:67e1ccc12891e049d2399234",
+   "lon": 4.891229,
+   "lat": 52.366625,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Bar Hana Ichiba",
+    "addr:street": "Geelvincksteeg",
+    "addr:housenumber": "4H"
+   },
+   "source": "fsq",
+   "pand": "0363100012168343",
+   "at": [
+    4.891229,
+    52.366625
+   ],
+   "refreshed": "2026-06-05",
+   "label": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant"
   },
   {
    "id": "fsq:67ea64803042aa1b1fdcc4b7",
@@ -12788,25 +13809,6 @@
    "label": "Retail > Fashion Retail > Jewelry Store"
   },
   {
-   "id": "fsq:68e95145cf0b9b1fdf738941",
-   "lon": 4.872953,
-   "lat": 52.36728,
-   "tags": {
-    "amenity": "restaurant",
-    "name": "Nooch",
-    "addr:street": "Kinkerstraat",
-    "addr:housenumber": "53"
-   },
-   "source": "fsq",
-   "pand": "0363100012161889",
-   "at": [
-    4.8728612,
-    52.3673169
-   ],
-   "refreshed": "2026-10-23",
-   "label": "Dining and Drinking > Restaurant > Asian Restaurant"
-  },
-  {
    "id": "fsq:68fd053b03fb2f6f2626bee9",
    "lon": 4.874095,
    "lat": 52.365119,
@@ -12826,6 +13828,25 @@
    "label": "Dining and Drinking > Restaurant > Italian Restaurant"
   },
   {
+   "id": "fsq:69135ec6317b3e33eeeecbde",
+   "lon": 4.92251,
+   "lat": 52.355127,
+   "tags": {
+    "amenity": "cafe",
+    "name": "Canbind Pick-Up Café",
+    "addr:street": "Pretoriusstraat",
+    "addr:housenumber": "58"
+   },
+   "source": "fsq",
+   "pand": "0363100012149666",
+   "at": [
+    4.9225134,
+    52.3551281
+   ],
+   "refreshed": "2026-10-01",
+   "label": "Community and Government > Government Building > Post Office"
+  },
+  {
    "id": "fsq:6921749af5c6ab43b233a3c1",
    "lon": 4.897732,
    "lat": 52.347083,
@@ -12838,8 +13859,8 @@
    "source": "fsq",
    "pand": "0363100012083947",
    "at": [
-    4.8977067,
-    52.3471369
+    4.897732,
+    52.347083
    ],
    "refreshed": "2026-02-14",
    "label": "Business and Professional Services > Tailor"
@@ -12857,7 +13878,7 @@
    "source": "fsq",
    "pand": "0363100012182245",
    "at": [
-    4.8998556,
+    4.8998555,
     52.3706307
    ],
    "refreshed": "2026-11-04",
@@ -12932,6 +13953,25 @@
    "label": "Business and Professional Services > Health and Beauty Service > Massage Clinic"
   },
   {
+   "id": "fsq:69787fb11c958b38f08bf7bb",
+   "lon": 4.8571,
+   "lat": 52.347906,
+   "tags": {
+    "shop": "hairdresser",
+    "name": "Nutral Beauty",
+    "addr:street": "Amstelveenseweg",
+    "addr:housenumber": "296 H"
+   },
+   "source": "fsq",
+   "pand": "0363100012150119",
+   "at": [
+    4.8571,
+    52.347906
+   ],
+   "refreshed": "2026-03-06",
+   "label": "Business and Professional Services > Health and Beauty Service > Hair Salon"
+  },
+  {
    "id": "fsq:6979f86eabf89e0a510b91cb",
    "lon": 4.887225,
    "lat": 52.36883,
@@ -12945,8 +13985,8 @@
    "source": "fsq",
    "pand": "0363100012171811",
    "at": [
-    4.8872186,
-    52.3688164
+    4.887225,
+    52.36883
    ],
    "refreshed": "2026-10-31",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop"
@@ -12998,8 +14038,8 @@
    "source": "fsq",
    "pand": "0363100012237249",
    "at": [
-    4.8668209,
-    52.3703014
+    4.866821,
+    52.3703
    ],
    "refreshed": "2026-04-11",
    "label": "Business and Professional Services > Health and Beauty Service"
@@ -13024,6 +14064,25 @@
    "label": "Dining and Drinking > Restaurant"
   },
   {
+   "id": "fsq:6a02398e74edbe3879398a61",
+   "lon": 4.90471,
+   "lat": 52.34839,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Hayai Sushi - Amsterdam Zuid",
+    "addr:street": "Rijnstraat",
+    "addr:housenumber": "13H"
+   },
+   "source": "fsq",
+   "pand": "0363100012146798",
+   "at": [
+    4.90471,
+    52.34839
+   ],
+   "refreshed": "2026-10-28",
+   "label": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant"
+  },
+  {
    "id": "fsq:6a023a1b74edbe38793a55a8",
    "lon": 4.883651,
    "lat": 52.37033,
@@ -13036,8 +14095,8 @@
    "source": "fsq",
    "pand": "0363100012168583",
    "at": [
-    4.8836628,
-    52.3703293
+    4.883651,
+    52.37033
    ],
    "refreshed": "2026-09-09",
    "label": "Retail > Fashion Retail > Clothing Store"
@@ -13074,11 +14133,49 @@
    "source": "fsq",
    "pand": "0363100012096961",
    "at": [
-    4.8551532,
-    52.3710404
+    4.85515,
+    52.37104
    ],
    "refreshed": "2026-05-11",
    "label": "Dining and Drinking > Restaurant > Halal Restaurant"
+  },
+  {
+   "id": "fsq:6a02453674edbe38794c084d",
+   "lon": 4.85111,
+   "lat": 52.36893,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Mr. CHIKIN - Amsterdam West",
+    "addr:street": "Mercatorplein",
+    "addr:housenumber": "7h"
+   },
+   "source": "fsq",
+   "pand": "0363100012145262",
+   "at": [
+    4.85111,
+    52.36893
+   ],
+   "refreshed": "2026-05-11",
+   "label": "Dining and Drinking > Restaurant > Asian Restaurant > Korean Restaurant"
+  },
+  {
+   "id": "fsq:6a02491b74edbe387952c476",
+   "lon": 4.853043,
+   "lat": 52.370637,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Mario’s Pasta",
+    "addr:street": "Jan Evertsenstraat",
+    "addr:housenumber": "101, H"
+   },
+   "source": "fsq",
+   "pand": "0363100012147193",
+   "at": [
+    4.8531057,
+    52.3703571
+   ],
+   "refreshed": "2026-05-11",
+   "label": "Dining and Drinking > Restaurant"
   },
   {
    "id": "fsq:6a024e1274edbe38795b6819",
@@ -13112,8 +14209,8 @@
    "source": "fsq",
    "pand": "0363100012175572",
    "at": [
-    4.8906532,
-    52.3741786
+    4.890667,
+    52.374176
    ],
    "refreshed": "2026-08-05",
    "label": "Dining and Drinking > Snack Place"
@@ -13131,8 +14228,8 @@
    "source": "fsq",
    "pand": "0363100012161489",
    "at": [
-    4.8715113,
-    52.3748158
+    4.87151,
+    52.37482
    ],
    "refreshed": "2026-09-26",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Tea Room"
@@ -13184,8 +14281,8 @@
    "source": "fsq",
    "pand": "0363100012236225",
    "at": [
-    4.8814565,
-    52.3605676
+    4.88148,
+    52.36061
    ],
    "refreshed": "2026-07-31",
    "label": "Retail > Fashion Retail > Jewelry Store"
@@ -13220,8 +14317,8 @@
    "source": "fsq",
    "pand": "0363100012165739",
    "at": [
-    4.878044,
-    52.3596548
+    4.878016,
+    52.359623
    ],
    "refreshed": "2026-08-15",
    "label": "Retail > Fashion Retail > Jewelry Store"
@@ -13273,8 +14370,8 @@
    "source": "fsq",
    "pand": "0363100012242951",
    "at": [
-    4.8785599,
-    52.3665404
+    4.878567,
+    52.36653
    ],
    "refreshed": "2026-08-27",
    "label": "Business and Professional Services > Health and Beauty Service > Skin Care Clinic"
@@ -13312,8 +14409,8 @@
    "source": "fsq",
    "pand": "0363100012170142",
    "at": [
-    4.8804001,
-    52.3731555
+    4.880385,
+    52.373155
    ],
    "refreshed": "2026-11-01",
    "label": "Dining and Drinking > Cafe, Coffee, and Tea House > Café"
@@ -13331,11 +14428,68 @@
    "source": "fsq",
    "pand": "0363100012255037",
    "at": [
-    4.8583784,
-    52.3714863
+    4.8584137,
+    52.3714905
    ],
    "refreshed": "2026-10-07",
    "label": "Business and Professional Services > Health and Beauty Service > Skin Care Clinic"
+  },
+  {
+   "id": "fsq:6ada28260a7b0163428ee723",
+   "lon": 4.869538,
+   "lat": 52.370872,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Sushi Top",
+    "addr:street": "De Clercqstraat",
+    "addr:housenumber": "60"
+   },
+   "source": "fsq",
+   "pand": "0363100012086480",
+   "at": [
+    4.8695304,
+    52.3709064
+   ],
+   "refreshed": "2026-10-24",
+   "label": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant > Sushi Restaurant"
+  },
+  {
+   "id": "fsq:6ae1a0bdc97d915a2a7eedae",
+   "lon": 4.882867,
+   "lat": 52.374902,
+   "tags": {
+    "shop": "bakery",
+    "name": "Kaf",
+    "addr:street": "Prinsengracht",
+    "addr:housenumber": "164G"
+   },
+   "source": "fsq",
+   "pand": "0363100012168767",
+   "at": [
+    4.882867,
+    52.374902
+   ],
+   "refreshed": "2026-11-07",
+   "label": "Dining and Drinking > Bakery"
+  },
+  {
+   "id": "fsq:6ae48edd2327dc484612dfdb",
+   "lon": 4.905289,
+   "lat": 52.388609,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Marocchino Delicatessen",
+    "addr:street": "Docklandsweg",
+    "addr:housenumber": "830"
+   },
+   "source": "fsq",
+   "pand": "0363100012570791",
+   "at": [
+    4.9052892,
+    52.3886085
+   ],
+   "refreshed": "2026-10-30",
+   "label": "Dining and Drinking > Restaurant > Comfort Food Restaurant"
   },
   {
    "id": "fsq:6af5f28bff1bcb6ffd646f56",
@@ -13350,11 +14504,49 @@
    "source": "fsq",
    "pand": "0363100012171488",
    "at": [
-    4.9018142,
-    52.3739211
+    4.901805,
+    52.373914
    ],
    "refreshed": "2026-11-12",
    "label": "Retail > Computers and Electronics Retail > Mobile Phone Store"
+  },
+  {
+   "id": "fsq:6f554513d9134b95c7fc5015",
+   "lon": 4.871096,
+   "lat": 52.35515,
+   "tags": {
+    "shop": "clothes",
+    "name": "10 Days Concept Store Amsterdam",
+    "addr:street": "Cornelis Schuytstraat",
+    "addr:housenumber": "18 H"
+   },
+   "source": "fsq",
+   "pand": "0363100012236596",
+   "at": [
+    4.8710042,
+    52.3552922
+   ],
+   "refreshed": "2025-10-25",
+   "label": "Retail > Fashion Retail > Clothing Store"
+  },
+  {
+   "id": "fsq:fed4126fcbbf44d956049af5",
+   "lon": 4.850699,
+   "lat": 52.351165,
+   "tags": {
+    "shop": "books",
+    "name": "Bruna",
+    "addr:street": "Hoofddorpweg",
+    "addr:housenumber": "23"
+   },
+   "source": "fsq",
+   "pand": "0363100012092930",
+   "at": [
+    4.8508595,
+    52.3508885
+   ],
+   "refreshed": "2025-02-06",
+   "label": "Retail > Bookstore"
   }
  ],
  "provenance": {

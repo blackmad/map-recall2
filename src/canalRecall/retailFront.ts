@@ -311,6 +311,15 @@ function content(b: Builder, look: TemplateLook, a0: number, a1: number, z0: num
       }
       break;
     }
+    case 'papered': {
+      // Lane r25-d: a vacant unit: the glass whitewashed or papered over (uneven pale sheets, a darker band where the
+      // paper stops short of the head), a TE HUUR bill taped inside.
+      b.panel(a0, a1, o, z0, z1, '#d9d5cb');
+      const sheets = Math.max(1, Math.round(w / 0.7)), sw = w / sheets;
+      for (let k = 0; k < sheets; k++) b.panel(a0 + k * sw + 0.02, a0 + (k + 1) * sw - 0.02, o + 0.006, z0 + 0.04, z1 - h * (0.06 + 0.1 * r(`p${k}`)), r(`ps${k}`) < 0.5 ? '#ebe8e0' : '#e2ded3');
+      if (w >= 1) { const c = a0 + w * (0.3 + 0.4 * r('bill')); b.panel(c - 0.22, c + 0.22, o + 0.012, z0 + h * 0.45, z0 + h * 0.75, '#ffffff'); b.panel(c - 0.18, c + 0.18, o + 0.014, z0 + h * 0.62, z0 + h * 0.7, '#c8341f'); }
+      break;
+    }
     case 'frosted': {
       // A coffeeshop: frosted or painted glass, dark inside, the green-and-white licence sticker by the door.
       b.panel(a0, a1, o, z0, z1, '#9fae9a');
@@ -462,6 +471,9 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
 
 export type RetailFrontInput = {
   template: RetailTemplate; word?: string; seed: string;
+  /** Lane r25-d (shopSpan.ts spanOnRun): one member of a business over several buildings. `word` the stretch of this
+   *  front the board's lettering (or logo) is centred on, null when another member letters it; a join end has no post. */
+  span?: { word: [number, number] | null; joinStart?: boolean; joinEnd?: boolean };
   /** Lane r24-d (farFronts.ts): the coarse tier's far form, without letters, props, mullions and glazing bars. */
   far?: boolean;
   /** A traced door (row-front ground box) over [a0, a1] metres along the wall: drawn set back `depthM` into a hole the
@@ -763,11 +775,13 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
     b.slab(s0 - 0.04, s1 + 0.04, 0.01, FRONT.capOutM, top, top + FRONT.capM, cap, 'bottom');
   }
   b.slab(s0, s1, 0.01, FRONT.fasciaOutM - 0.02, puiTop, bottom, frame, 'bottom');
-  const word = input.chain ? input.chain.word : look.word === 'name' ? (input.word ? signText(input.word) : input.word) : look.word;
+  // Lane r25-d: a span member letters the board only where shopSpan.ts puts the whole run's middle.
+  const word = input.span?.word === null ? undefined : input.chain ? input.chain.word : look.word === 'name' ? (input.word ? signText(input.word) : input.word) : look.word;
+  const [w0, w1] = input.span?.word ?? [s0, s1];
   if (onWall && word) {
     // Channel letters on the wall, standing a letter's depth proud of it, as tall as the band would have been.
-    b.word(word, s0 + 0.2, s1 - 0.2, (top + bottom) / 2, 0.006 + FRONT.letterOutM, FRONT.fasciaM - 0.04, look.letters, wallHex, look.lit, input.letters);
-  } else if (input.logo) {
+    b.word(word, w0 + 0.2, w1 - 0.2, (top + bottom) / 2, 0.006 + FRONT.letterOutM, FRONT.fasciaM - 0.04, look.letters, wallHex, look.lit, input.letters);
+  } else if (input.logo && input.span?.word !== null) {
     // Lane retail-real: a square-ish mark (Lidl, Aldi, Vodafone, Burger King) is a lightbox larger than the board, as on
     // the street (centred on it, up to 0.95 m); a wordmark keeps to the board. Lane shopfront-feedback-20261123: an
     // own-front chain (retailChains.ts CHAINS_OWN_FRONT, drawn with no goods) too, or Burger King's and Vodafone's
@@ -776,17 +790,18 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
     // not a 0.95 m box over the cap (Vodafone stuck out above the board); a chain's wide logo fills 90 % of the board.
     const box = (input.goods !== undefined || input.chain !== undefined) && input.logo.aspect < 1.6, chainBox = box && input.chain !== undefined;
     const hM = chainBox ? FRONT.fasciaM - 0.04 : box ? 0.95 : input.chain ? FRONT.fasciaM - 0.06 : FRONT.fasciaM - 0.1;
-    const wM = Math.min(s1 - s0 - 0.4, hM * input.logo.aspect), mid = (s0 + s1) / 2;
+    const wM = Math.min(w1 - w0 - 0.4, hM * input.logo.aspect), mid = (w0 + w1) / 2;
     const z0 = chainBox ? bottom + 0.02 : box ? (top + bottom) / 2 - wM / input.logo.aspect / 2 : input.chain ? bottom + 0.03 + (hM - wM / input.logo.aspect) / 2 : bottom + 0.05;
     b.textured(mid - wM / 2, mid + wM / 2, FRONT.fasciaOutM + FRONT.letterOutM + (box ? 0.03 : 0), z0, z0 + (wM / input.logo.aspect), input.logo.layer, input.logo.rect);
   } else if (word && !look.glassWord) {
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
     // A face's quad spans its row, so it may fill the board (less a margin); the bold sans keeps MAX_LETTER_H.
-    b.word(face?.face === 'script' && look.word === 'name' ? titleCase(word) : word, s0 + 0.2, s1 - 0.2, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.04 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face);
+    b.word(face?.face === 'script' && look.word === 'name' ? titleCase(word) : word, w0 + 0.2, w1 - 0.2, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, Math.min(face ? FRONT.fasciaM - 0.04 : MAX_LETTER_H, look.letterM === undefined ? Infinity : Math.max(look.letterM, minLetterH(face?.face))), ink, board, look.lit, input.letters, face);
   }
   const windows = look.content === 'redGlow';
   // End posts: the pui's frame against the neighbours, in the timber or the frame colour.
-  if (!windows) { b.fin(s0, s0 + FRONT.postM, 0, FRONT.frameOutM, base, puiTop, timber); b.fin(s1 - FRONT.postM, s1, 0, FRONT.frameOutM, base, puiTop, timber); }
+  // Lane r25-d: no post where a span member's front runs on into the next building's.
+  if (!windows) { if (!input.span?.joinStart) b.fin(s0, s0 + FRONT.postM, 0, FRONT.frameOutM, base, puiTop, timber); if (!input.span?.joinEnd) b.fin(s1 - FRONT.postM, s1, 0, FRONT.frameOutM, base, puiTop, timber); }
   const door = retailDoor(input, s0, s1);
   if (door) {
     const d = door.depthM, { a0: d0, a1: d1 } = door;
