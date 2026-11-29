@@ -2,6 +2,7 @@
 // the street, z up, origin on the ground at the prop's centre). Each states its triangle cost (PROP_COST, tested), its
 // footprint along the wall and its depth, so a layout can fit it and a budget can be read off the table.
 import { hash01, K, Mesh, shade, type PropTri, type V3 } from './kit.js';
+import { barberMirrorBarsOn } from './flags.js';
 import { BIKE_RACK, BIKE_RACK_PERP, BIKE_RACK_PERP_TRIS, BIKE_RACK_TRIS, OMAFIETS_LOW, OMAFIETS_LOW_TRIS, OMAFIETS_PERP, OMAFIETS_PERP_TRIS, OMAFIETS_WINDOW, OMAFIETS_WINDOW_TRIS } from './bikeMeshes.generated.js';
 
 /** Lane shop-bikes: frame colours of Dutch city bikes, a palette with weights (black dominates; matte navy, dark green,
@@ -155,12 +156,20 @@ export function plant(leafHex: string, potHex = '#a0522d', tall = false): PropTr
 }
 
 /** A barber's station seen from the street: a mirror on the back with its counter, and the chair before it, its back
- *  to the street (headrest, backrest, seat, arms, a chrome pedestal and footrest). 12 + 38 = 50 tris. */
+ *  to the street (headrest, backrest, seat, arms, a chrome pedestal and footrest). 18 + 38 = 56 tris (50 with
+ *  `?barberMirror=0`). */
 export function barberStation(chairHex: string): PropTri[] {
   const m = new Mesh(), CHROME = '#a9b0b4';
   // Mirror and counter at the back (y -0.8).
-  m.quad([-0.32, -0.8, 1.0], [0.32, -0.8, 1.0], [0.32, -0.8, 1.85], [-0.32, -0.8, 1.85], '#2b2724', [0, 1, 0]);
-  m.quad([-0.27, -0.79, 1.05], [0.27, -0.79, 1.05], [0.27, -0.79, 1.8], [-0.27, -0.79, 1.8], '#cfd9dd', [0, 1, 0]);
+  // The frame as four bars round the glass, in its plane (flags.ts barberMirrorBarsOn, feedback 91f17bb1/586ae05c): a
+  // frame panel 1 cm behind the glass is 0.12 mm in the window relief and z-fought from the air.
+  if (barberMirrorBarsOn()) {
+    for (const [x0, x1, z0, z1] of [[-0.32, 0.32, 1.0, 1.05], [-0.32, 0.32, 1.8, 1.85], [-0.32, -0.27, 1.05, 1.8], [0.27, 0.32, 1.05, 1.8]]) m.quad([x0, -0.8, z0], [x1, -0.8, z0], [x1, -0.8, z1], [x0, -0.8, z1], '#2b2724', [0, 1, 0]);
+    m.quad([-0.27, -0.8, 1.05], [0.27, -0.8, 1.05], [0.27, -0.8, 1.8], [-0.27, -0.8, 1.8], '#cfd9dd', [0, 1, 0]);
+  } else {
+    m.quad([-0.32, -0.8, 1.0], [0.32, -0.8, 1.0], [0.32, -0.8, 1.85], [-0.32, -0.8, 1.85], '#2b2724', [0, 1, 0]);
+    m.quad([-0.27, -0.79, 1.05], [0.27, -0.79, 1.05], [0.27, -0.79, 1.8], [-0.27, -0.79, 1.8], '#cfd9dd', [0, 1, 0]);
+  }
   m.box(-0.38, 0.38, -0.8, -0.55, 0.82, 0.88, '#e8e4dc', { ends: false });
   m.bump(0.1, 0.2, -0.75, -0.65, 0.88, 0.12, '#3a6ea5', '#d9302f');
   // The chair, back to the street.
@@ -310,6 +319,6 @@ const spinFaces = (turn: number) => [0, 1, 2, 3, 4, 5, 6, 7].filter(k => Math.co
 export const POSTCARD_SPINNER_TRIS = 24 + 5 * 32;
 
 /** Cost of each fixed-size prop (tested against its builder). */
-export const PROP_COST = { omafietsPerp: OMAFIETS_PERP_TRIS, bikeRackPerp: BIKE_RACK_PERP_TRIS, omafiets: OMAFIETS_LOW_TRIS, omafietsWindow: OMAFIETS_WINDOW_TRIS, bikeRack: BIKE_RACK_TRIS, bike: 54, bakfiets: 58, rail: 6, crate: 34, crateNoCard: 32, plant: 6, plantTall: 8, barberStation: 50, washBasin: 24, counter: 14, postcardSpinner: POSTCARD_SPINNER_TRIS, stylingStation: 78, plantFull: 30, plantFullTall: 32 } as const;
+export const PROP_COST = { omafietsPerp: OMAFIETS_PERP_TRIS, bikeRackPerp: BIKE_RACK_PERP_TRIS, omafiets: OMAFIETS_LOW_TRIS, omafietsWindow: OMAFIETS_WINDOW_TRIS, bikeRack: BIKE_RACK_TRIS, bike: 54, bakfiets: 58, rail: 6, crate: 34, crateNoCard: 32, plant: 6, plantTall: 8, barberStation: 56, washBasin: 24, counter: 14, postcardSpinner: POSTCARD_SPINNER_TRIS, stylingStation: 78, plantFull: 30, plantFullTall: 32 } as const;
 /** A bucket tier's cost for `w`. */
 export const bucketTierCost = (w: number) => 3 * (4 + Math.max(1, Math.floor(w / 0.27)) * 8);

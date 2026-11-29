@@ -45,6 +45,8 @@ test('pool: worker URL next to any bundle, with the building A/B flags', () => {
   assert.equal(withWorkerFlags('w.js', '?world=live&pilasterTone=0'), 'w.js?pilasterTone=0');
   // The shop-board crown rule (shopCornice.ts, feedback 78e22104) runs in the mesh worker: `?shopCornice=0` must reach it.
   assert.equal(withWorkerFlags('w.js', '?world=live&shopCornice=0'), 'w.js?shopCornice=0');
+  // The barber mirror's frame bars (shopProps/flags.ts, feedback 91f17bb1/586ae05c) are built in the worker too.
+  assert.equal(withWorkerFlags('w.js', '?barberMirror=0'), 'w.js?barberMirror=0');
 });
 
 test('pool: the page shares one; none without Worker', () => {
