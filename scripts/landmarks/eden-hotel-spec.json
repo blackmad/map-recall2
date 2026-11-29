@@ -1,0 +1,38 @@
+{
+ "id": "eden-hotel",
+ "name": "Eden Hotel (Amstel 144)",
+ "heightMetres": 24,
+ "bagYear": 1899,
+ "galleryView": {
+  "theta": 3.1,
+  "phi": 1.25
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012186290 (3DBAG CC BY 4.0, BAG CC0: Amstel 142-144 with the Eden Hotel, the striped corner building, the canal houses round the block and the Amstelstraat wing) in native east/south metres (scripts/landmarks/eden-hotel-footprints.json, bag-shell-prepare.ts); the Amstel front read from the rectified Gemeente Amsterdam panoramas TMX7316010203-000711_pano_0000_003817 (2018), TMX7316010203-002310_pano_0001_000655 (2021) and TMX7316010203-002865_pano_0002_000208 (2022), the Amstelstraat wing from TMX7316010203-002865_pano_0002_000154 (2022), CC BY 4.0. Per wall in scripts/landmarks/eden-hotel-inventory.json.",
+ "materialOverrides": {
+  "brick": "#a17d67",
+  "red": "#957973",
+  "greyBrick": "#79584a",
+  "pink": "#57443d",
+  "stone": "#e3d7bd",
+  "ochre": "#d2bd8f",
+  "sandstone": "#a7a59e",
+  "concrete": "#ece8de",
+  "blue": "#5e5a55",
+  "frame": "#efece4",
+  "bronze": "#64291f",
+  "glass": "#343e47",
+  "green": "#4b4e50",
+  "gold": "#c9a24a",
+  "slate": "#66676a",
+  "copper": "#7d8b77",
+  "dark": "#3a332e"
+ },
+ "attribution": {
+  "title": "Amstel 142-144, Amsterdam: the Eden Hotel and the buildings of its block (BAG 1899)",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002310_pano_0001_000655/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012186290 (CC0): the hotel's banded brick Amstel front with its buff tile panels, grey stone first storey and the lettered entrance canopy, the house beside it with its white attic on scroll consoles, the striped corner building with its speklagen, oriel, gable and tower, the Amstelstraat wing with the back entrance, and the canal houses round the block, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+ }
+}

@@ -25,6 +25,25 @@ export const MATERIAL_SLOT_TAG = 'builder';
 
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
 
+  'eden-hotel': {
+    brick: {slot: 'brick', measured: '#a17d67', why: 'the tan-orange brick of the hotel front: median brick pixel of the 2019-11-11 panorama cut at the hotel (house:frames likeness photo); 2018 rectified w05-6 #775e54 has the same hue'},
+    red: {slot: 'brick', measured: '#957973', why: 'the dull purplish red-brown brick of the striped corner building: the 2021 north chord, where it reads #6c5853 beside the hotel at #755e5e, scaled by the same capture ratio to the hotel tone'},
+    greyBrick: {slot: 'brick', measured: '#79584a', why: 'palette name only: the brown brick of the 1899 house beside the entrance (2021 #6a5a51) and of the canal houses round the block'},
+    pink: {slot: 'brick', measured: '#57443d', why: 'palette name only: the dark brown brick of the Amstelstraat wing, the slot and the relieving arches (2022 w01-185)'},
+    stone: {slot: 'stone', measured: '#e3d7bd', why: 'the cream stone courses, sills, window surrounds, copings and pinnacles (2021 #a08f79 overcast)'},
+    ochre: {slot: 'stone', measured: '#d2bd8f', why: 'palette name only: the buff tile bands and panels (2021 #9b8e7c overcast)'},
+    sandstone: {slot: 'stone', measured: '#a7a59e', why: 'the grey stone first storey and piers of the hotel and the canopy soffit (2021 #797670)'},
+    concrete: {slot: 'stucco', measured: '#ece8de', why: 'palette name only: the white attic, consoles, keystones, courses, cornices and plaster ground storeys, and the canopy letters'},
+    blue: {slot: 'stone', measured: '#5e5a55', why: 'palette name only: the dark stone plinths, sills and copings and the striped building ground storey (2021 #373230 in shade)'},
+    frame: {slot: 'frame', measured: '#efece4', why: 'the white window frames'},
+    bronze: {slot: 'door', measured: '#64291f', why: 'palette name only: the red-brown sashes, doors, shop bays, tile diamonds and lunette tiles, and the red spandrel panels of the slot (2021 #48423d, #6e585b)'},
+    glass: {slot: 'glass', measured: '#343e47', why: 'window glass and the dark open entrance passage'},
+    green: {slot: 'paint', measured: '#4b4e50', why: 'palette name only: the dark grey canopy and fascia, metal bay, posts and iron rails (2021 north chord #333431)'},
+    gold: {slot: 'accent', measured: '#c9a24a', why: 'the gold logo squares and the Amstelstraat lettering'},
+    slate: {slot: 'slate', measured: '#66676a', why: 'the flat and pitched roofs, the oriel cap and the gable roofs'},
+    copper: {slot: 'slate', measured: '#7d8b77', why: 'the green copper cap of the tower'},
+    dark: {slot: 'frame', measured: '#3a332e', why: 'the near-black window frames and bars of the striped building and the Amstelstraat front (2021 chord mullions #36332e-#423c36)'},
+  },
   'kweekschool-zeevaart': {
     brick: {slot: 'brick', measured: '#7d5345', why: 'the red-brown brick of the Prins Hendrikkade front, pavilions and corner (overcast crop w02 #4a3a2c), authored lighter for the game light; #8a5a48 read orange beside the photo in the blind judge'},
     stone: {slot: 'stone', measured: '#bab29e', why: 'the greyish stone bands, sills, surrounds, gables, balcony, dormers and the centre relief; #cbc3ad read near-white beside the photo in the blind judge'},
