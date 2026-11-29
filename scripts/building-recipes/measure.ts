@@ -31,6 +31,7 @@
  *     Those groups carry a hand colour with a note saying why.
  */
 import fs from 'node:fs/promises';
+import {panoramaRecordUrl} from '../../src/canalRecall/panoramas/recency.ts';
 import path from 'node:path';
 import {compileLargeHouse} from './large.ts';
 import {likenessRows, likenessSummary, type GroupLikeness} from './likeness-house.ts';
@@ -195,7 +196,7 @@ export function proposeGroup(w: LargeWallIntent, g: GroupLikeness, opts: Propose
 
 /** Every crop of the group's mosaic as an intent source (the main crop carries the panorama id). */
 function cropSources(g: GroupLikeness): IntentSource[] {
-  const c = g.crop!, main: IntentSource = {id: `pano-${c.capturedAt}-${c.tag}`, kind: 'street-panorama', capturedAt: c.capturedAt!, url: `https://api.data.amsterdam.nl/panorama/panoramas/${c.panoId}/`, image: c.ref, sha256: c.sha256, license: 'Gemeente Amsterdam panorama, CC BY 4.0'};
+  const c = g.crop!, main: IntentSource = {id: `pano-${c.capturedAt}-${c.tag}`, kind: 'street-panorama', capturedAt: c.capturedAt!, url: panoramaRecordUrl(c.panoId!), image: c.ref, sha256: c.sha256, license: 'Gemeente Amsterdam panorama, CC BY 4.0'};
   const rest = (g.pieces ?? []).filter(q => q.tag !== c.tag).map(q => ({id: `pano-${q.capturedAt}-${q.tag}`, kind: 'street-panorama' as const, capturedAt: q.capturedAt!, image: q.ref, sha256: q.sha256, license: 'Gemeente Amsterdam panorama, CC BY 4.0'}));
   return [main, ...rest];
 }

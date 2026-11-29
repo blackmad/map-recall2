@@ -8,6 +8,7 @@ import jpeg from 'jpeg-js';
 import sharp from 'sharp';
 import { http, neighbourhood, CACHE_DIR, panoTracker, purgeFiles, type Footprint } from '../pand-reference/core.ts';
 import { listPanos, pickWall, rankPanos, options as selectOptions, type PanoPick, type Wall } from '../pand-reference/select.ts';
+import { captureYear, isLeafOffMonth, orderRecencyFirst } from '../panoramas/pick.ts';
 import { loadPano, rectifyWall, wallHeight } from '../pand-reference/rectify.ts';
 import { lensFor } from '../da-costa-block/neighbourhood-core.ts';
 import { AMSTERDAM_WORLD_ALIGNED, rectifyFacade } from '../../src/canalRecall/facade/rectify.ts';
@@ -33,7 +34,7 @@ export const HELP = `house:crops - rectified, quality-flagged facade crops for o
   --rate-ms <ms>    minimum gap between the STARTS of two network requests (default 500; cache hits are free).
   --archive <dir>   root of the map-recall2-source-data checkout (or its worktree); crops go to <dir>/pand-crops/<pandId>/.
                     Default: env HOUSE_CROPS_ARCHIVE. Required unless --dry-run.
-  --years <n>       best of up to n mission years per pand (default 6): the years are tried in order (clear straight view, leaf-off, newer) and
+  --years <n>       best of up to n mission years per pand (default 6): the years are tried in order (clear straight view, newer, leaf-off in the newest two) and
                     the first crop that passes every check wins; otherwise the best-scoring one is kept. --years 1 is the single-year baseline.
   --all-years       judge-picker mode: try every year, archive each crop as <pand>/years/<year>.jpg (pick.ts then judges and chooses).
   --keep-panoramas  keep the source panoramas in the cache; by default a finished run purges the panoramas it touched (the crops and their panorama ids are archived).
@@ -47,7 +48,8 @@ export const HELP = `house:crops - rectified, quality-flagged facade crops for o
 Per pand: the street-facing BAG wall (pand-reference/select.ts pickWall) is rectified from the best panorama
 (rankPanos, rectifyWall, 50 px/m); a wall under ${THRESHOLDS.narrowWallM} m, or a best view over 35 deg oblique, uses the block-face
 planStrip route instead (one capture day, up to 3 panoramas median-fused, 40 px/m) and cuts the pand's span out of the strip.
-The panorama is chosen per mission year (up to --years, 2016-2025): clear straight views first, then leaf-off months, then newer years;
+The panorama is chosen per mission year (up to --years, 2016-2025): clear straight views first, then the newest year (recency first,
+scripts/panoramas/pick.ts; a leaf-off month only wins between the newest two years);
 front.json records the chosen year and every candidate tried.
 Flags: foliage, washedOut, missing, voidShare, occluderShare (a dark-blob PROXY for vans/scaffold), obliquity, cameraDistance.
 usable = voidShare <= ${THRESHOLDS.voidShare}, foliage <= ${THRESHOLDS.foliage}, washedOut <= ${THRESHOLDS.washedOut}, occluderShare <= ${THRESHOLDS.occluderShare},
@@ -64,7 +66,6 @@ const has = (n: string) => process.argv.includes(`--${n}`);
 const round = (v: number, d = 3) => +v.toFixed(d);
 const idOf = (fpId: string) => fpId.replace('NL.IMBAG.Pand.', '');
 const day = (t: string) => t.slice(0, 10);
-const leafOff = (t: string) => { const m = Number(t.slice(5, 7)); return m <= 4 || m >= 11; };
 const USER_AGENT = 'MapRecall-HouseCrops/1.0 (+https://github.com/blackmad/map-recall2; Gemeente Amsterdam panoramas CC BY 4.0)';
 const ATTRIBUTION = 'Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)';
 
@@ -142,15 +143,20 @@ async function stripCrop(fp: Footprint, wall: Wall, face: WallRef[], panos: any[
 export const needsStrip = (wall: Wall, pick: PanoPick) => wall.len < THRESHOLDS.narrowWallM || pick.obliquityDeg > THRESHOLDS.straightDeg;
 
 /**
- * One representative panorama per mission year, in the order they are tried: clear straight views first, then leaf-off
- * months (Nov-Apr), then newer years; at most `maxYears`. Inside a year the best tier (clear ray, <= 35 deg), then leaf-off,
+ * One representative panorama per mission year, in the order they are tried: clear straight views first, then newer years
+ * (a leaf-off month, Nov-Apr, wins only between the newest two years); at most `maxYears`. Inside a year the best tier (clear ray, <= 35 deg), then leaf-off,
  * then rankPanos order decides.
  */
 export function yearCandidates(ranked: PanoPick[], tier: (c: PanoPick) => number, maxYears: number): PanoPick[] {
   const byYear = new Map<number, PanoPick>();
-  const order = ranked.map((c, i) => ({ c, i, t: tier(c) })).sort((x, y) => x.t - y.t || Number(leafOff(y.c.timestamp)) - Number(leafOff(x.c.timestamp)) || x.i - y.i);
+  // Inside a year: the best tier, then leaf-off, then rankPanos order.
+  const order = ranked.map((c, i) => ({ c, i, t: tier(c), off: isLeafOffMonth(c.timestamp) ? 0 : 1 })).sort((x, y) => x.t - y.t || x.off - y.off || x.i - y.i);
   for (const { c } of order) if (!byYear.has(c.missionYear)) byYear.set(c.missionYear, c);
-  return [...byYear.values()].sort((a, b) => tier(a) - tier(b) || Number(leafOff(b.timestamp)) - Number(leafOff(a.timestamp)) || b.missionYear - a.missionYear).slice(0, maxYears);
+  // Across years, recency first (panoramas/recency.ts, lane r25-e): inside a tier the newest year; a leaf-off
+  // representative only beats a newer leafy one within the newest two years.
+  const reps = [...byYear.values()];
+  const tiers = [...new Set(reps.map(tier))].sort((a, b) => a - b);
+  return tiers.flatMap(t => orderRecencyFirst(reps.filter(c => tier(c) === t), { year: c => c.missionYear, prefer: c => isLeafOffMonth(c.timestamp) })).slice(0, maxYears);
 }
 
 /** allYears (H4c --all-years): keep going after a usable crop and archive every year's crop as years/<year>.jpg for the judge picker; offline: a year whose panorama is not in the cache is skipped, not fetched. */
@@ -173,7 +179,7 @@ async function processPand(fp: Footprint, wall: Wall, face: WallRef[], archiveRo
   // Try the years in preference order and stop at the first crop that passes every check: extra panoramas are fetched only for fronts that need them.
   for (const pick of years) {
     const strip = needsStrip(wall, pick);
-    const yearPanos = panos.filter(p => Number(p.mission_year ?? String(p.timestamp).slice(0, 4)) === pick.missionYear);
+    const yearPanos = panos.filter(p => captureYear(p) === pick.missionYear);
     let made: Made | 'no-pano' | null;
     try {
       made = strip ? await stripCrop(fp, wall, face, yearPanos, isBlocked) : await wallCrop(fp, wall, pick, isBlocked(pick.record));

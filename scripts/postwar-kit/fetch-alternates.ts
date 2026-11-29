@@ -49,7 +49,8 @@ for (const id of ids) {
     const camRd = (rec: any) => core.lngLatToRd([rec.geometry.coordinates[0], rec.geometry.coordinates[1]]);
     const days = new Set([s.panoDate]);
     const alts: any[] = [];
-    for (const pick of select.rankPanos(wall, await select.listPanos(wall.mid)).sort((p, q) => (q.timestamp ?? '').localeCompare(p.timestamp ?? ''))) {
+    // rankPanos is recency first (scripts/panoramas/pick.ts): the newest year's captures come first, squarest inside it.
+    for (const pick of select.rankPanos(wall, await select.listPanos(wall.mid))) {
       const day = pick.timestamp?.slice(0, 10);
       if (alts.length >= MAX_ALTERNATES || days.has(day) || pick.obliquityDeg > 35 || rayBlocked(camRd(pick.record), wall.mid, [wall.nx, wall.ny], rings)) continue;
       const thumb = await aimedThumbnail(pick, wall, s.heightM, 40);

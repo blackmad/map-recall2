@@ -12,7 +12,7 @@
  * differ between captures. Output: a JPEG elevation plus a JSON record of where the wall
  * is (lng/lat), its size, and which panoramas were used.
  *
- * Panoramas: https://api.data.amsterdam.nl/panorama/panoramas/ (Gemeente Amsterdam, open
+ * Panoramas: the Gemeente Amsterdam panorama API via scripts/panoramas/pick.ts (open
  * data, faces and number plates blurred by the publisher). Verify the licence at
  * https://data.amsterdam.nl/uitleg-gebruik before shipping; the record carries the attribution.
  */
@@ -24,6 +24,7 @@ import { AMSTERDAM_WORLD_ALIGNED, rectifyFacade, type FacadePlane } from '../../
 import { lngLatToRd, rdToLngLat } from '../../src/canalRecall/facade/rdNew.ts';
 import { lensFor } from '../da-costa-block/neighbourhood-core.ts';
 import { photoSilhouette } from '../../src/canalRecall/facade/photoSilhouette.ts';
+import { captureYear, listPanoramas, orderRecencyFirst } from '../panoramas/pick.ts';
 
 const arg = (name: string, fallback = '') => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
 const name = arg('name'), ids = new Set(arg('ids').split(',').filter(Boolean));
@@ -93,20 +94,8 @@ function wallsOf(parts: Map<string, { ring: number[][]; height: number }>): Wall
   return merged.filter(w => w.len >= 4);
 }
 
-async function listPanos(centre: Rd) {
-  const [lng, lat] = rdToLngLat(centre);
-  let url: string | null = `https://api.data.amsterdam.nl/panorama/panoramas/?near=${lng},${lat}&radius=${radius}&srid=4326&page_size=500&timestamp_after=${after}`;
-  const all: any[] = [];
-  // The API caps a page at 500 and returns them unordered, so follow every page.
-  for (let page = 0; url && page < 20; page++) {
-    const response = await fetch(url, { headers: { 'User-Agent': 'MapRecall-PanoFacades/1.0' } });
-    if (!response.ok) throw new Error(`panorama list ${response.status}`);
-    const json: any = await response.json();
-    all.push(...(json._embedded?.panoramas ?? []));
-    url = json._links?.next?.href ?? null;
-  }
-  return all;
-}
+// The API caps a page at 500 and returns them unordered, so follow every page (scripts/panoramas/pick.ts, cached).
+const listPanos = (centre: Rd) => listPanoramas({ near: rdToLngLat(centre) as [number, number], radius, pageSize: 500, timestampAfter: after }, 20);
 
 const wallCandidates = (wall: Wall, panos: any[]) => panos.flatMap(pano => {
   const rd = lngLatToRd([pano.geometry.coordinates[0], pano.geometry.coordinates[1]]);
@@ -149,9 +138,10 @@ for (const r of ranked.slice(0, 5)) console.log(`  wall ${r.index}: ${r.wall.len
 const chosen = forcedWall ? ranked.find(r => r.index === Number(forcedWall))! : ranked[0];
 if (!chosen || !chosen.c.length) throw new Error('no wall has a panorama looking at it');
 
-// Spread the picks: different positions, so occluders differ between captures.
+// Spread the picks: different positions, so occluders differ between captures. Recency first (lane r25-e): the newest
+// mission year's captures before older ones, the best score (square and near) inside a year.
 const picks: typeof chosen.c = [];
-for (const c of chosen.c) if (picks.length < maxPanos && lensFor(c.pano, undefined) && picks.every(p => Math.hypot(p.rd.x - c.rd.x, p.rd.y - c.rd.y) > 2.5)) picks.push(c);
+for (const c of orderRecencyFirst(chosen.c, { year: c => captureYear(c.pano), quality: (a, b) => b.score - a.score })) if (picks.length < maxPanos && lensFor(c.pano, undefined) && picks.every(p => Math.hypot(p.rd.x - c.rd.x, p.rd.y - c.rd.y) > 2.5)) picks.push(c);
 const wall = chosen.wall;
 const poses = picks.map(p => lensFor(p.pano, undefined)!).filter(Boolean);
 const baseZ = poses.reduce((s, l) => s + (l.pose.z - 2.44), 0) / poses.length;

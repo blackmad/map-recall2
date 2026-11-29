@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { findPands, lngLatToRd, neighbourhood, rdToLngLat, normId } from '../pand-reference/core.ts';
 import { listPanos, options, pickWall, rankPanos } from '../pand-reference/select.ts';
+import { orderRecencyFirst } from '../panoramas/pick.ts';
 
 /** A six-digit suffix stands for an Amsterdam pand (0363100012…), as the strip slugs write them. */
 const pandId = (s: string) => normId(/^\d{6}$/.test(s.trim()) ? `0363100012${s.trim()}` : s.trim());
@@ -32,7 +33,9 @@ for (const t of targets) {
   const minD = t.minD ?? 12, maxD = t.maxD ?? 40;
   const land = (await listPanos(wall.mid, maxD + 5)).filter(p => !String(p.surface_type ?? '').toLowerCase().includes('w') && !(p.tags ?? []).some((g: string) => /water/.test(g)));
   const cost = (c: { distM: number; obliquityDeg: number }) => c.obliquityDeg + 1.5 * (Math.max(0, 15 - c.distM) + Math.max(0, c.distM - 25));
-  const ranked = rankPanos(wall, land, { minD, maxD, strict: [minD, maxD], maxObliquityDeg: 65 }).sort((a, b) => cost(a) - cost(b) || b.missionYear - a.missionYear);
+  // Recency first (scripts/panoramas/pick.ts): rankPanos already orders the newest mission year first; inside a year the lowest cost.
+  const inWindow = rankPanos(wall, land, { minD, maxD, strict: [minD, maxD], maxObliquityDeg: 65 });
+  const ranked = orderRecencyFirst(inWindow, { year: c => c.missionYear, quality: (a, b) => cost(a) - cost(b) });
   const p = ranked[0];
   if (!p) { console.log(t.slug, `no land panorama ${minD}-${maxD} m in front of the wall (${note})`); continue; }
   const [mlng, mlat] = rdToLngLat(wall.mid);

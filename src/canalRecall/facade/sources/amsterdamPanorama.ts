@@ -21,8 +21,10 @@
  *     question answerable before any image is downloaded.
  */
 import type { BboxLngLat, ImagerySource, LngLat, PanoramaView } from '../sources.ts';
+import { PANORAMA_API } from '../../panoramas/recency.ts';
 
-const API = 'https://api.data.amsterdam.nl/panorama/panoramas/';
+/** The list endpoint (the shared picker's constant; this source lists views, the caller chooses among them). */
+const API = PANORAMA_API;
 const PAGE_SIZE = 500;
 
 /**

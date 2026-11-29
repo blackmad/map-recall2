@@ -9,6 +9,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { perspectiveCrop } from '../street-appearance/perspective.ts';
+import { captureYear, orderRecencyFirst, panoramaListUrl } from '../../src/canalRecall/panoramas/recency.ts';
 
 const CACHE = 'artifacts/street-furniture/panos';
 const KX = (lat: number) => 111320 * Math.cos(lat * Math.PI / 180), KY = 110540;
@@ -25,7 +26,7 @@ async function json(url: string): Promise<any> {
 }
 
 export async function pickPanos(lng: number, lat: number, minM = 3, maxM = 14): Promise<PanoPick[]> {
-  const url = `https://api.data.amsterdam.nl/panorama/panoramas/?near=${lng.toFixed(6)},${lat.toFixed(6)}&radius=${Math.ceil(maxM)}&srid=4326&page_size=200`;
+  const url = panoramaListUrl({ near: [lng, lat], radius: Math.ceil(maxM), pageSize: 200 });
   const j = await json(url);
   const out: PanoPick[] = [];
   for (const p of j._embedded?.panoramas ?? []) {
@@ -35,8 +36,8 @@ export async function pickPanos(lng: number, lat: number, minM = 3, maxM = 14): 
     if (d < minM || d > maxM) continue;
     out.push({ panoId: p.pano_id, url: p._links.equirectangular_medium.href, timestamp: p.timestamp, distanceM: +d.toFixed(2), bearingDeg: +(((Math.atan2(dx, dy) * 180 / Math.PI) + 360) % 360).toFixed(1), lng: plng, lat: plat, heightM: h });
   }
-  // Newest mission first, then nearest to 7 m (close enough to measure, far enough to see the whole post).
-  return out.sort((a, b) => b.timestamp.slice(0, 4).localeCompare(a.timestamp.slice(0, 4)) || Math.abs(a.distanceM - 7) - Math.abs(b.distanceM - 7));
+  // Recency first (scripts/panoramas/pick.ts): newest mission first, then nearest to 7 m (close enough to measure, far enough to see the whole post).
+  return orderRecencyFirst(out, { year: a => captureYear(a), quality: (a, b) => Math.abs(a.distanceM - 7) - Math.abs(b.distanceM - 7) });
 }
 
 export async function panoBytes(pick: PanoPick): Promise<Buffer> {

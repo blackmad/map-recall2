@@ -17,6 +17,7 @@
  * the page script (render-page.ts) is bundled with esbuild and loaded into a blank Chromium page (SwiftShader).
  */
 import fs from 'node:fs';
+import {captureYear, isLeafOffMonth, orderRecencyFirst, panoramaListUrl} from '../../src/canalRecall/panoramas/recency.ts';
 import path from 'node:path';
 import {build} from 'esbuild';
 import sharp from 'sharp';
@@ -67,13 +68,15 @@ async function pickView(pandId: string, side: Side = 'front'): Promise<View | nu
   const target = arg('dist') ? Number(arg('dist')) : Math.min(32, Math.max(14, len * 0.9)), want: Pt = [mid[0] + n[0] * target, mid[1] + n[1] * target];
   const [lng, lat] = localToLngLat(anchor, want);
   const file = `${SCRATCH}/pano-list/${sideKey(pandId, side)}.json`;
-  const listing = JSON.parse((await bytes(`https://api.data.amsterdam.nl/panorama/panoramas/?near=${lng},${lat}&radius=${arg('radius', '32')}&page_size=250&timestamp_after=2019-01-01`, file)).toString());
-  const cands = (listing._embedded?.panoramas ?? []).map((p: any) => {
+  const listing = JSON.parse((await bytes(panoramaListUrl({near: [lng, lat], radius: Number(arg('radius', '32')), pageSize: 250, timestampAfter: '2019-01-01', srid: null}), file)).toString());
+  const near = (listing._embedded?.panoramas ?? []).map((p: any) => {
     const c = lngLatToLocal(anchor, p.geometry.coordinates[0], p.geometry.coordinates[1]), dx = c[0] - mid[0], dz = c[1] - mid[1];
     const depth = dx * n[0] + dz * n[1], lateral = Math.abs(dx * tangent[0] + dz * tangent[1]);
-    const month = Number(String(p.timestamp).slice(5, 7)), leafOff = month <= 4 || month >= 11;
-    return {p, c, depth, lateral, score: lateral + 0.35 * Math.abs(depth - target) - (leafOff ? 6 : 0) - (p.timestamp > '2023' ? 1 : 0)};
-  }).filter((x: any) => x.depth > 5 && x.depth < Math.max(45, target * 1.5) && (!MONTHS || MONTHS.has(Number(String(x.p.timestamp).slice(5, 7))))).sort((a: any, b: any) => a.score - b.score);
+    return {p, c, depth, lateral, score: lateral + 0.35 * Math.abs(depth - target)};
+  }).filter((x: any) => x.depth > 5 && x.depth < Math.max(45, target * 1.5) && (!MONTHS || MONTHS.has(Number(String(x.p.timestamp).slice(5, 7)))));
+  // Recency first (scripts/panoramas/pick.ts, lane r25-e): the newest mission year; a leaf-off month only wins between the
+  // newest two years; inside a year a square view at moderate distance.
+  const cands = orderRecencyFirst(near, {year: (x: any) => captureYear(x.p), prefer: (x: any) => isLeafOffMonth(String(x.p.timestamp)), quality: (a: any, b: any) => a.score - b.score});
   const best = cands[0];
   if (!best) return null;
   const dist = Math.hypot(best.c[0] - mid[0], best.c[1] - mid[1]);

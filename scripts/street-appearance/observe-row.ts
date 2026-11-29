@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { perspectiveCrop } from './perspective.ts';
+import { captureYear, panoramaListUrl, pickRecencyFirst } from '../../src/canalRecall/panoramas/recency.ts';
 const arg=(name:string,fallback='')=>process.argv.find(a=>a.startsWith(`--${name}=`))?.slice(name.length+3)??fallback;
 const planFile=arg('row-plan');if(!planFile)throw Error('--row-plan is required');
 let output=arg('output','artifacts/street-appearance/register-transition/next-canal-source');
@@ -40,7 +41,7 @@ async function raw(url:string,filename:string,kind:string){
 // One bounded discovery covers only this plan's fixed extent.
 const padX=14/kx,padY=14/ky;
 const bbox=[Math.min(a[0],b[0])-padX,Math.min(a[1],b[1])-padY,Math.max(a[0],b[0])+padX,Math.max(a[1],b[1])+padY].join(',');
-let next:string|null=`https://api.data.amsterdam.nl/panorama/panoramas/?bbox=${bbox}&page_size=100`;
+let next:string|null=panoramaListUrl({bbox,pageSize:100});
 const cameras:any[]=[];let page=0;
 try{while(next){if(page>=20)throw Error('Discovery page bound exceeded');const json=JSON.parse((await raw(next,`discovery-${++page}.json`,'original-panorama-discovery-response')).toString());cameras.push(...json._embedded.panoramas);next=json._links?.next?.href??null;}}
 catch(error){if(!evaluation)throw error;failures.push({role:'evaluation-heldout',stage:'discovery',reason:String(error),at:new Date().toISOString()});}
@@ -49,7 +50,8 @@ for(const sample of samples){try{
  const nearby=cameras.map(c=>({camera:c,distance:Math.hypot((c.geometry.coordinates[0]-target[0])*kx,(c.geometry.coordinates[1]-target[1])*ky)})).filter(c=>c.distance<=12);
  if(!nearby.length)throw Error('No camera within fixed 12m radius');
  const nearest=Math.min(...nearby.map(c=>c.distance));
- const choice=nearby.filter(c=>c.distance<=nearest+4).sort((x,y)=>String(y.camera.timestamp).localeCompare(String(x.camera.timestamp))||x.distance-y.distance)[0];
+ // Recency first (scripts/panoramas/pick.ts): within nearest+4 m, the newest mission year; inside it the newest date, then the nearest.
+ const choice=pickRecencyFirst(nearby.filter(c=>c.distance<=nearest+4),{year:c=>captureYear(c.camera),quality:(x,y)=>String(y.camera.timestamp).localeCompare(String(x.camera.timestamp))||x.distance-y.distance}).pick!;
  const c=choice.camera,url=c._links.equirectangular_medium.href;
  const bytes=await raw(url,c.pano_id+'.jpg','original-downloaded-panorama');if(bytes[0]!==255||bytes[1]!==216)throw Error('Panorama is not JPEG');
  const perspective={headingDeg,width:1200,height:900,fovDeg:110,pitchDeg:35};

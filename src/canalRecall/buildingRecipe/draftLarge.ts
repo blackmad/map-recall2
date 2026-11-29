@@ -8,6 +8,7 @@
  * rest. The factory never calls this when a hand-authored intent exists.
  */
 import {buildHost, pt, type Panel} from '../blockBuilding/panels.ts';
+import {panoramaRecordUrl} from '../panoramas/recency.ts';
 import {MeshBuilder} from '../blockBuilding/mesh.ts';
 import {bearingOfNormal, largeSurfaceSet, shellOfWalls} from './fitLarge.ts';
 import type {BuildingFacts} from './facts.ts';
@@ -187,7 +188,7 @@ export function draftLargeIntent(facts: BuildingFacts, opts: DraftOptions): Draf
     const id = `pano-${c.capturedAt}-${c.tag}`;
     if (seen.has(id)) return [];
     seen.add(id);
-    return [{id, kind: 'street-panorama' as const, capturedAt: c.capturedAt, url: `https://api.data.amsterdam.nl/panorama/panoramas/${c.panoId}/`, license: 'Gemeente Amsterdam panorama, CC BY 4.0'}];
+    return [{id, kind: 'street-panorama' as const, capturedAt: c.capturedAt, url: panoramaRecordUrl(c.panoId!), license: 'Gemeente Amsterdam panorama, CC BY 4.0'}];
   });
   const notes = [DRAFT_NOTE];
   if (!sources.length) {

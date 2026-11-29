@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { readGeoTiff, type Raster } from '../../src/canalRecall/ownGround/geotiff.ts';
 import { lngLatToRd } from '../../src/canalRecall/facade/rdNew.ts';
+import { captureYear, orderRecencyFirst, panoramaListUrl } from '../../src/canalRecall/panoramas/recency.ts';
 
 export type LngLat = [number, number];
 export const RAW = process.env.CROSSINGS_RAW ?? 'artifacts/crossings/raw';
@@ -104,7 +105,7 @@ export async function overpassWays(bbox: readonly number[], highways = false): P
 export interface PanoRef { id: string; at: LngLat; heading: number; taken: string; thumbnail: string }
 /** The nearest panoramas to `p` within `radius` (metres), newest first per distance band. */
 export async function panoramas(p: LngLat, radius = 40, n = 4): Promise<PanoRef[]> {
-  const url = `https://api.data.amsterdam.nl/panorama/panoramas/?` + new URLSearchParams({ near: `${p[0]},${p[1]}`, radius: String(radius), page_size: '40', srid: '4326' });
+  const url = panoramaListUrl({ near: p, radius, pageSize: 40 });
   const d = JSON.parse((await cached('pano', url)).toString()) as { _embedded?: { panoramas: { pano_id: string; timestamp: string; geometry: { coordinates: number[] }; _links: { thumbnail: { href: string } } }[] } };
   const KX = 111320 * Math.cos((p[1] * Math.PI) / 180), KY = 110540;
   const all = (d._embedded?.panoramas ?? []).map(q => {
@@ -112,9 +113,8 @@ export async function panoramas(p: LngLat, radius = 40, n = 4): Promise<PanoRef[
     const heading = (((Math.atan2((p[0] - at[0]) * KX, (p[1] - at[1]) * KY) * 180) / Math.PI) + 360) % 360;
     return { id: q.pano_id, at, heading: Math.round(heading), taken: q.timestamp.slice(0, 10), thumbnail: `${q._links.thumbnail.href}?heading=${Math.round(heading)}&width=900&aspect=1.5&horizon=0.45`, d: Math.hypot((at[0] - p[0]) * KX, (at[1] - p[1]) * KY) };
   });
-  // Newest year first, then nearest: the street as it is now.
-  all.sort((a, b) => b.taken.slice(0, 4).localeCompare(a.taken.slice(0, 4)) || a.d - b.d);
-  return all.slice(0, n).map(({ d: _d, ...r }) => r);
+  // Recency first (scripts/panoramas/pick.ts): newest mission year first, then nearest: the street as it is now.
+  return orderRecencyFirst(all, { year: a => captureYear({ timestamp: a.taken }), quality: (a, b) => a.d - b.d }).slice(0, n).map(({ d: _d, ...r }) => r);
 }
 /** A panorama thumbnail's JPEG bytes (cached). */
 export async function panoramaImage(ref: PanoRef): Promise<Buffer> { return cached('pano-img', ref.thumbnail, undefined, true); }
