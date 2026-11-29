@@ -109,7 +109,7 @@ export function readForDraft(r: import('./frontRead.ts').FrontReadFields): Recor
   const o: Record<string, unknown> = {};
   if (r.gable !== 'unsure') o.gable = r.gable;
   if (r.gable === 'step' && r.stepCap !== 'none') o.stepCap = r.stepCap;
-  if (r.windowHead !== 'unsure' && r.windowHead !== 'mixed') o.windowHead = r.windowHead;
+  if (r.windowHead !== 'unsure') o.windowHead = r.windowHead;
   if (r.ground !== 'unsure') o.ground = r.ground;
   if (r.erker !== 'unsure' && r.erker !== 'none') o.erker = r.erker;
   if (r.colsSure) o.windowOpenings = r.wideCols ? `${r.cols} (${r.wideCols} wide)` : r.cols;

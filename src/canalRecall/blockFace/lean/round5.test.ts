@@ -85,7 +85,8 @@ test('no front read (an answer cached before round 5): no mismatches, the answer
   assert.deepEqual(readMismatches('d1', a, plots), []);
   assert.deepEqual(reconcileInCode('d1', a, plots, kitProblems).answer, a);
   assert.equal(readFields({n: 1, family: 'brown', corniceM: 12, gableOverFullWidth: false, note: ''}), undefined);
-  assert.deepEqual(readForDraft(read({gable: 'unsure', windowHead: 'mixed', ground: 'unsure', erker: 'unsure'})), {});
+  assert.equal(readFields({n: 1, family: 'brown', corniceM: 12, gableOverFullWidth: false, note: '', gable: 'none', windowHead: 'mixed' as never, ground: 'house'})!.windowHead, 'unsure');
+  assert.deepEqual(readForDraft(read({gable: 'unsure', windowHead: 'unsure', ground: 'unsure', erker: 'unsure'})), {});
 });
 
 test('one-plot design: the fix goes into front0 (variants are ignored for one plot); erker white -> finish painted', () => {

@@ -58,7 +58,7 @@ export function readMismatches(design: string, a: AuthorAnswer, plots: ReadPlot[
       if (want !== have) out.push({design, n: p.n, field: 'gable', read: r.gable, drawn: String(d.crown.gable ?? 'none'), fix: `plot ${p.n} reads gable ${r.gable}${r.gable === 'step' && r.stepCap === 'point' ? ' ending in a point' : ''}; give its crown (${at}) gable ${r.gable === 'none' ? 'cornice (no gable; dormers stay)' : r.gable}${plots.length > 1 ? ' (a crown variant of its own when its neighbours differ)' : ''}`});
       else if (r.gable === 'step' && r.stepCap === 'point' && d.crown.crownStepCap !== 'point') out.push({design, n: p.n, field: 'stepCap', read: 'point', drawn: String(d.crown.crownStepCap ?? 'flat'), fix: `plot ${p.n}'s stepped gable ends in a pointed apex: set crownStepCap "point" on ${at}`});
     }
-    if (r.windowHead !== 'unsure' && r.windowHead !== 'mixed') {
+    if (r.windowHead !== 'unsure') {
       const want = headClass(r.windowHead), have = headClass(d.windowHead?.kind);
       if (want !== have) out.push({design, n: p.n, field: 'windowHead', read: r.windowHead, drawn: String(d.windowHead?.kind ?? 'flat'), fix: `plot ${p.n}'s upper windows read ${r.windowHead} heads: windowHead.kind ${r.windowHead}${plots.length > 1 ? ' (a crown variant\'s own windowHead when its neighbours differ)' : ''}`});
     }
@@ -96,12 +96,12 @@ export function regable(c: Obj, read: FrontReadFields, fullWidth: boolean | unde
   if (!CURVED.has(read.gable)) for (const k of CURVE_ONLY) delete o[k];
   if (read.gable !== 'shouldered') delete o.shouldered;
   if (read.gable === 'step' && read.stepCap === 'point') o.crownStepCap = 'point';
-  if (read.gable === 'shouldered' && !o.shouldered) o.shouldered = {shoulder: 0.3, rise: 1.6, flatTop: 1.2};
+  if (read.gable === 'shouldered') { if (!o.shouldered) o.shouldered = {shoulder: 0.3, rise: 1.6, flatTop: 1.2}; delete o.crownRise; }
   if (wasNone) {
     // A gable where the author drew none: over the whole front when the read says so (the cornice gives way), else a
     // dormer gable over the middle third standing on the cornice; its rise is then measured off the strip (measuredCrown).
     if (fullWidth) { delete o.crownAt; o.cornice = 'none'; } else o.crownAt = {from: 0.33, to: 0.67};
-    if (o.crownRise === undefined) o.crownRise = 0.6;
+    if (o.crownRise === undefined && read.gable !== 'shouldered') o.crownRise = 0.6;
     delete o.dormers; delete o.dormerStyle; delete o.dormerSize; delete o.dormerBody;
     if (o.atticWindows === undefined) o.atticWindows = 1;
   }
@@ -185,6 +185,14 @@ export function reconcileInCode(design: string, a0: AuthorAnswer, plots: ReadPlo
     if (errs.length) { receipts.push({design, n: m.n, field: m.field, read: m.read, drawn: m.drawn, how: 'not-drawn', why: `kit refused: ${errs[0]}`}); continue; }
     a = fx.answer;
     receipts.push({design, n: m.n, field: m.field, read: m.read, drawn: m.drawn, how: 'code'});
+  }
+  // A variant this pass made and a later fix moved its plot off (centreBell-gable-shouldered, then -windowHead-flat) goes.
+  if (a !== a0) {
+    a = JSON.parse(JSON.stringify(a));
+    for (const kind of ['crowns', 'grounds'] as const) {
+      const made = Object.keys(a[kind] ?? {}).filter(k => !(k in (a0[kind] ?? {})));
+      for (const k of made) if (!a.plots.some(p => (kind === 'crowns' ? p.crown : p.ground) === k)) delete a[kind]![k];
+    }
   }
   return {answer: a, receipts};
 }

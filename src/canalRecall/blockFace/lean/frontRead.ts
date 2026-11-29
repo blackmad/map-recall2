@@ -80,7 +80,7 @@ export function keepInFamily(hex: string, family: WallFamily | undefined): strin
  */
 export const READ_GABLES = ['none', 'step', 'neck', 'bell', 'point', 'spout', 'shouldered', 'unsure'] as const;
 export const READ_STEP_CAPS = ['point', 'flat', 'none'] as const;
-export const READ_HEADS = ['flat', 'relieving', 'segmental', 'round', 'mixed', 'unsure'] as const;
+export const READ_HEADS = ['flat', 'relieving', 'segmental', 'round', 'unsure'] as const;
 export const READ_GROUNDS = ['house', 'shop-window', 'unsure'] as const;
 export const READ_ERKERS = ['none', 'white', 'brick', 'unsure'] as const;
 export interface FrontReadFields {
@@ -90,7 +90,8 @@ export interface FrontReadFields {
 /** The round-5 fields of one plot's read, or undefined when the answer predates them. */
 export function readFields(r: FrontReadPlot): FrontReadFields | undefined {
   if (r.gable === undefined || r.windowHead === undefined || r.ground === undefined) return undefined;
-  return {gable: r.gable, stepCap: r.stepCap ?? 'none', windowHead: r.windowHead, ground: r.ground, erker: r.erker ?? 'unsure', cols: r.cols ?? 0, wideCols: r.wideCols ?? 0, colsSure: !!r.colsSure && (r.cols ?? 0) > 0};
+  // 'mixed' was an option of the first round-5 read (every ruysch plot answered it); it is no head kind.
+  return {gable: r.gable, stepCap: r.stepCap ?? 'none', windowHead: (r.windowHead as string) === 'mixed' ? 'unsure' : r.windowHead, ground: r.ground, erker: r.erker ?? 'unsure', cols: r.cols ?? 0, wideCols: r.wideCols ?? 0, colsSure: !!r.colsSure && (r.cols ?? 0) > 0};
 }
 export interface FrontReadPlot extends Partial<FrontReadFields> { n: number; family: WallFamily; corniceM: number; gableOverFullWidth: boolean; note: string }
 export interface FrontReadAnswer { plots: FrontReadPlot[] }
@@ -109,7 +110,7 @@ export const FRONT_READ_SYSTEM = `You read a few facts per house front off a rec
 3. From the whole-face image (plots numbered on the labels), per plot:
    gable: the gable standing over the cornice, over part or all of the front: none (a plain cornice, with or without dormers), step (stepped flanks), neck (plumb neck on curved or straight shoulders), bell (curved flanks into a narrow top), point (a plain triangle), spout, shouldered (a broad front whose flanks slope in to a flat top); unsure when trees or the crop hide it.
    stepCap: for a step gable, how its top ends: point (the steps climb to a pointed apex) or flat; none for any other gable.
-   windowHead: the heads of the upper-storey windows: flat (square head, a lintel or keystone, no arch), relieving (square window under a brick segmental arch), segmental or round (the window itself is arched), mixed (storeys differ), unsure.
+   windowHead: the arches over the upper-storey windows. flat only when NO upper storey has an arch over its windows (square heads: a lintel, a dark brick band or keystones); otherwise the kind on the storeys that have arches, even when the top storey has none: relieving (a square window under a brick segmental arch), segmental or round (the window itself is arched); unsure. Neighbours in a row often differ here: look at each plot.
    ground: house (a front door and ordinary windows) or shop-window (large display glazing, a shop pui, whatever is behind it now); unsure.
    erker: a projecting bay window on the upper storeys: none, white (painted or stucco), brick; unsure.
    cols: the separate window openings on a typical upper storey (a wide window of two lights side by side counts once); wideCols: how many of those are wide; colsSure: false when trees, balconies or the crop make the count doubtful.
