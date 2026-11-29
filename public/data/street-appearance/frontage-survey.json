@@ -70,11 +70,11 @@
     },
     {
       "file": "src/canalRecall/threeBuildingFeatures.ts",
-      "sha256": "c48b8e70602c843ca8ce69a4d49cd885095ae94a0611100b4226fba0a9e20aba"
+      "sha256": "eab460f7627723c39eee3010929604b1fcf4bb3f8e1ad740cee8362bf5294840"
     },
     {
       "file": "src/canalRecall/threeBuildingMesh.ts",
-      "sha256": "f09b2f0b9bb0011403dc45de4105cede0b2b81f2a985d8de2f887f13ac2560b2"
+      "sha256": "1400575c6dd66607fe87c3d88b41c7e5f0a61295c9cd0bc4eb25c972836b659f"
     },
     {
       "file": "src/canalRecall/genericFacades.ts",

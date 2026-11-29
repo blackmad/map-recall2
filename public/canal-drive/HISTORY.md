@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## House doors inside shop spans; one fascia and one board per span (2026-11-29)
+
+- **Why.** A shop spread over several houses (AH 142-H on Jan Pieter Heijestraat, over 7 panden) painted glass across the street doors to the flats above, and its fascia stepped from house to house (Wiel tot Wiel). David: "we need to keep residential entrances interspersed"; "should probably try to make this even".
+- **Doors** (`?spanDoors=0` turns it off): a span member gets a recessed house door if BAG has woonfunctie units addressed on the span's street (`scripts/retail-ground/span-doors.ts`, PDOK BAG OGC API). The position is read from a panorama where one exists (`data/retail-ground/span-door-reads.json`, 17), else it is the member's end away from the span's middle (142). Fascia, glass and awning stop for a 1.15 m bay; the shop door moves to the longer glass piece.
+- **Even** (`?spanEven=0` turns it off): one ground-storey height per span, measured with the game's own layout (`spanGround`); Wiel tot Wiel 3.57 m, AH 3.4 m. A span shares one board (`spanBoards`); Wiel tot Wiel is white with blue letters, read off the 2025 panorama.
+- Typed rules in `src/canalRecall/spanDoors.ts`; byte-identical with both flags off; tests in `test:shopfront-gate`.
+
 ## Ring ledger and a sharded chunk manifest, Phase 0 (2026-11-29)
 
 - **Why.** Nothing said why a ring house is still generic, and one manifest file written by several scripts lost three chunks to a concurrent write.
