@@ -231,6 +231,8 @@ await page.evaluate((callsOn) => {
   // Method timing on the streaming participants (every method of their prototype chain, own instance wrappers): calls
   // over 1.5 ms, by participant.method, so a phase like `sync: far shells` says which of its slices took the frame.
   R.calls = []; R.depth = 0;
+  // Phase totals at the ride start (framePhases.ts, ?framePhases=1): the ride's per-frame means are the end minus these.
+  R.phases0 = window.__canalRecallFramePhases?.() ?? null;
   const wrapAll = (name, o) => {
     if (!o || typeof o !== 'object' || o.__hzWrapped) return;
     o.__hzWrapped = true;
@@ -297,7 +299,11 @@ const raw = await page.evaluate(() => {
   const perf = window.__canalPerf ?? {};
   return { t0: R.t0, sync: R.sync, frames: R.frames.slice(1), drawn: R.drawn, phases: R.phases, loaf: R.loaf, worker: R.worker, pr: R.pr, calls: R.calls, landmarks: R.landmarks, res: R.res, gl,
     notches: (perf.notchHistory ?? []).filter(n => n.at >= R.t0), tiers: perf.tierHistory ?? [], tier: perf.tier ?? null, pixelRatio: canalRecallGame.vectorMap.host.getPixelRatio(),
-    governor: (() => { const g = perf.detail?.governor?.(); return g ? { notch: g.notch, locked: g.locked, steps: g.steps, stats: g.stats } : null; })() };
+    governor: (() => { const g = perf.detail?.governor?.(); return g ? { notch: g.notch, locked: g.locked, steps: g.steps, stats: g.stats } : null; })(),
+    // Per-frame mean ms of each `beforeRender <participant>` phase over the ride (end totals minus start totals).
+    beforeRender: (() => { const a = R.phases0, z = window.__canalRecallFramePhases?.(); if (!a || !z) return null; const n = z.frames - a.frames, o = { frames: n }; for (const [k, v] of Object.entries(z.totals)) if (k.startsWith('beforeRender ')) o[k.slice(13)] = +((v - (a.totals[k] ?? 0)) / Math.max(1, n)).toFixed(3); return o; })(),
+    // The inventory trees at the end: rebuilds by reason (rebuildCoalescer.ts), trees and instances built, the street grid reach.
+    trees: (() => { const t = canalRecallGame.vectorMap.extras?.trees; if (!t) return null; return { byReason: { ...(t.rebuilds?.byReason ?? {}) }, stats: { ...(t.rebuilds?.stats ?? {}) }, trees: t.debugTrees, tiles: t.debugTiles, instances: (t.meshes ?? []).reduce((n, m) => n + (m.userData?.leaving ? 0 : (t.culls?.find(c => c.mesh === m)?.stats?.instances ?? m.count)), 0), kept: (t.culls ?? []).reduce((n, c) => n + (c.stats?.kept ?? 0), 0), gridReachM: t.debugGridReach ?? null, grid: !!t.gridOn, liftSkips: t.debugLiftSkips ?? null, tileSkips: t.debugTileSkips ?? null, incremental: t.incremental }; })() };
 });
 log.wallS = (Date.now() - tRide) / 1000;
 if (has('profile')) { const { profile } = await cdp.send('Profiler.stop'); fs.writeFileSync(out.replace(/\.json$/, '.cpuprofile'), JSON.stringify(profile)); }
@@ -311,7 +317,7 @@ if (TRACE) {
   raw.trace = offset == null ? null : traceSlices.filter(s => s.sync == null && (s.k === mainKey || gpuKeys.has(s.k))).map(s => ({ t: s.ts - offset, ms: s.ms, name: s.name, data: s.data, where: s.k === mainKey ? 'main' : threads.get(s.k) }));
   log.traceSynced = offset != null;
 }
-Object.assign(log, { tier: raw.tier, pixelRatioEnd: raw.pixelRatio, governor: raw.governor, notches: raw.notches, tiers: raw.tiers, pixelRatioSteps: raw.pr });
+Object.assign(log, { trees: raw.trees, beforeRender: raw.beforeRender, tier: raw.tier, pixelRatioEnd: raw.pixelRatio, governor: raw.governor, notches: raw.notches, tiers: raw.tiers, pixelRatioSteps: raw.pr });
 log.summary = summariseHitches(raw, { hitchMs: HITCH, period: HZ > 0 ? 1000 / HZ : null });
 // The recorder's reading of the same ride (riding rows only, from the measurement start), by the same classifier.
 if (recorder.rafs.length) {

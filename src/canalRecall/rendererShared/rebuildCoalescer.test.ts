@@ -99,3 +99,16 @@ test('a gap function is read at each schedule (?arrivalPace=trees: 1 s from the 
   c.request(); f.frame(); f.advance(REBUILD_MIN_GAP_MS);
   assert.equal(runs, 3);
 });
+
+test('a run carries the reasons requested since the last one', () => {
+  const f = fakeDeps();
+  const seen: string[] = [];
+  const c = new RebuildCoalescer(r => { seen.push(r); }, f.deps);
+  c.request('view'); c.request('view'); f.frame();
+  c.request('tile'); c.request('ground'); f.advance(REBUILD_MIN_GAP_MS); f.frame(); f.advance(REBUILD_MIN_GAP_MS);
+  c.request(); f.advance(REBUILD_MIN_GAP_MS); f.frame(); f.advance(REBUILD_MIN_GAP_MS);
+  assert.deepEqual(seen, ['view', 'ground+tile', 'other']);
+  assert.deepEqual({ ...c.byReason }, { view: 1, 'ground+tile': 1, other: 1 });
+  c.request('thin'); c.cancel(); c.request('view'); f.advance(REBUILD_MIN_GAP_MS); f.frame(); f.advance(REBUILD_MIN_GAP_MS);
+  assert.equal(seen.at(-1), 'view', 'a cancelled request leaves no reason behind');
+});
