@@ -628,6 +628,7 @@ export const KITS: Kit[] = [...HAND_KITS, ...[...GENERIC_WORSHIP_KITS, ...GENERI
 /** Every part a kit draws, and which of them hide their own plain prism (tiers, and hosts under a stack). */
 export const KIT_PART_IDS: ReadonlySet<string> = new Set(KITS.flatMap(k => [...k.tiers.map(t => t.id), ...k.stacks.map(s => s.onId), ...k.roofs.map(r => r.id), ...(k.halls ?? []).map(h => h.id), ...(k.hides ?? []), ...(k.forms ?? []).map(f => f.on)]));
 export const KIT_HIDE_IDS: readonly string[] = [...new Set(KITS.flatMap(k => [...k.tiers.map(t => t.id), ...k.stacks.map(s => s.onId), ...(k.hides ?? [])]))];
+const KIT_HIDE_SET: ReadonlySet<string> = new Set(KIT_HIDE_IDS);
 /** Every landmark part a kit draws or walls itself (parts, hall hosts, bodies): the generic landmark fallback leaves these alone. */
 export const KIT_MODELLED_IDS: ReadonlySet<string> = new Set([...KIT_PART_IDS, ...KITS.flatMap(k => k.body ?? [])]);
 const KIT_ROOF = new Map(KITS.flatMap(k => k.roofs.map(r => [r.id, { roof: r, wall: k.wall }] as const)));
@@ -1022,10 +1023,25 @@ function kitWindows(sink: TriSink, ring: readonly Vec2[], spec: KitHalls, win: K
 }
 
 /**
+ * `?kitMerge=0` restores the kit chunk as it was before lane nemo-lines-20261129 (player note ffe14c15, NEMO's "extra
+ * lines"): body trim on parts another kit replaces, and one vertex range per kit (not per part id), so the second kit's
+ * range of an id shadowed the first's and hiding the answer (or a shown landmark model) left the first drawn. Read at
+ * call time; the chunk worker gets it on its job (threeBuildingsWorker.ts), like roofEdge.ts.
+ */
+export function kitMergeOn(): boolean {
+  const g = globalThis as { __canalRecallKitMerge?: boolean; location?: { search?: string } };
+  if (typeof g.__canalRecallKitMerge === 'boolean') return g.__canalRecallKitMerge;
+  try { return new URLSearchParams(g.location?.search ?? '').get('kitMerge') !== '0'; } catch { return true; }
+}
+
+/**
  * Triangles for every part of a kit that is present. `parts` are the OSM
  * footprints in metres; missing parts (a tile that has not loaded) are skipped.
+ * A body part's trim caps its host's walls, so it is left off a part whose prism some kit replaces (KIT_HIDE_IDS: a
+ * tier, a stack host, a `hides` part): there are no host walls to cap, and the band stood at the OSM part height over
+ * the kit's own shape (NEMO's coping 21-31 m over the sloping deck forms, ffe14c15). `kitMergeOn()` false: as before.
  */
-export function kitGeometry(kit: Kit, parts: ReadonlyMap<string, PartInput>): KitPartGeometry[] {
+export function kitGeometry(kit: Kit, parts: ReadonlyMap<string, PartInput>, merge = kitMergeOn()): KitPartGeometry[] {
   const out = new Map<string, TriSink>();
   const sinkFor = (id: string) => { let s = out.get(id); if (!s) out.set(id, s = new TriSink()); return s; };
   const rectOf = (part: PartInput): Rect | null => fitRect(part.ring, 200);
@@ -1104,7 +1120,7 @@ export function kitGeometry(kit: Kit, parts: ReadonlyMap<string, PartInput>): Ki
     if (spec.windows) kitWindows(sink, part.ring, spec, spec.windows, towerAng);
   }
   for (const form of kit.forms ?? []) { const part = parts.get(form.on); if (part) sinkFor(form.on).out.push(...formTriangles(form, part.ring, toLocal)); }
-  if (kit.trim) for (const id of kit.body ?? []) { const part = parts.get(id); if (part) bodyTrim(sinkFor(id), part, kit.trim); }
+  if (kit.trim) for (const id of kit.body ?? []) { const part = parts.get(id); if (part && !(merge && KIT_HIDE_SET.has(id))) bodyTrim(sinkFor(id), part, kit.trim); }
   return [...out].map(([id, sink]) => ({ id, tris: sink.out }));
 }
 
