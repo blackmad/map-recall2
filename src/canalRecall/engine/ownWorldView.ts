@@ -49,6 +49,7 @@ import { FarShells, farCellOrigin, farShellsEnabled } from './farShells';
 import { BakedCoarse, bakedCoarseEnabled, bakedBytesEnabled, bakedReleaseM } from './bakedCoarse';
 import { FAR_LEVEL_PRISM_RADIUS_M, NOTCH_NAMES, TIER_BUDGETS, farLevelsAlwaysFlag, frameBudgetFlag, notchSettings, pinnedNotch, predictedMs, weightedTriangles, type NotchSettings } from './frameBudget';
 import { DetailGovernor, governDetail } from './detailGovernor';
+import { GovernorExcuse } from './governorExcuse';
 import { GpuBurn, gpuBurnFromQuery } from './gpuBurn';
 import { RenderGovernor, applyGovernorStep } from '../renderGovernor';
 import { PacedDelivery, arrivalPaceOption } from './arrivalPace';
@@ -589,6 +590,7 @@ export class OwnWorldView implements WorldViewOracles {
   /** The applied detail notch (0 = today's frame); null with `?frameBudget=0`. */
   detailNotch: number | null = null;
   _detailGovernor: DetailGovernor | null = null;
+  _governorExcuse: GovernorExcuse | null = null;
   private notchTarget: NotchSettings | null = null;
   private notchAlwaysFar = false;
 
@@ -608,7 +610,15 @@ export class OwnWorldView implements WorldViewOracles {
       budget: () => TIER_BUDGETS[this.qualityTier?.tier ?? 'high'],
     });
     this._detailGovernor = governor;
+    // The excuse rule (governorExcuse.ts, cp1 §4): arrivals, unnamed entry lag and phase excess are not judged;
+    // `?governorExcuse=0` (or no flight recorder) judges every frame as before.
+    let excuseOn = true;
+    try { excuseOn = new URLSearchParams(W().location?.search ?? '').get('governorExcuse') !== '0'; } catch (_) { /* no window */ }
+    const excuse = excuseOn ? new GovernorExcuse(() => hitchRecorder()) : null;
+    this._governorExcuse = excuse;
     governDetail(this.host, governor, {
+      excusedMs: excuse ? (interval, now) => excuse.measure(interval, now) : undefined,
+      uploadBytes: excuse ? () => excuse.uploadBytes : undefined,
       // As the render governor: riding, not a paced aerial flight.
       active: () => !!W().canalRecallGame && W().canalRecallGame.state === 4 && !this.aerialFlying() && W().document?.visibilityState !== 'hidden',
       applyNotch: n => this.setDetailNotch(n, 'governor'),
