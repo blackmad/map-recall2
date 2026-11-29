@@ -1,0 +1,629 @@
+{
+  "id": "weesperplein-4",
+  "countedBy": "lane r21-a-20261128 from the rectified panoramas b_20250109_1300_Track12_Sphere_00200 (2024, Weesperplein front, w02-72.alt.jpg, 43.5 px/m) with recording_2025-06-19_03-28-47_03163 (2025, w02-72.jpg) and TMX7316010203-000354_pano_0002_000262 (2017, Nieuwe Achtergracht front, w01-343.alt.jpg, 33.06 px/m); not yet blind-counted. Rows R2-R5 only (heightM 6-20 m): the plinth and bel-etage are hidden behind the sculpture, trees, cars and the 2016 hoarding; the tower and parapet above 20 m.",
+  "facades": [
+    {
+      "name": "Weesperplein front",
+      "bearing": 72,
+      "photo": "artifacts/landmark-briefs/weesperplein-4/w02-72.alt.jpg",
+      "rows": [
+        13,
+        15,
+        15,
+        14
+      ],
+      "heightM": [
+        6.0,
+        20.0
+      ],
+      "openings": [
+        "glass"
+      ],
+      "note": "Bottom first from R2 (6.8-8.9 m): tower bay 2, middle bay 3 (a wide round-headed light between two, 2025 x 390-470), right block 8 (pairs at x 655/730 and 1155/1230, fours at 850-1040); R3 and R4: the oriel's three lights, the middle bay's 4 and the right block's 8; R5 (segmental heads): 3 + 3 + 8.",
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "b_20250109_1300_Track12_Sphere_00200 (2024, w02-72.alt.jpg) and recording_2025-06-19_03-28-47_03163 (2025)",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 0.95
+            },
+            {
+              "kind": "window",
+              "w": 0.95
+            },
+            {
+              "kind": "window",
+              "w": 1.0
+            },
+            {
+              "kind": "round-headed",
+              "w": 1.85
+            },
+            {
+              "kind": "window",
+              "w": 1.0
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "b_20250109_1300_Track12_Sphere_00200 (2024, w02-72.alt.jpg) and recording_2025-06-19_03-28-47_03163 (2025)",
+          "openings": [
+            {
+              "kind": "oriel light",
+              "w": 0.58
+            },
+            {
+              "kind": "oriel light",
+              "w": 0.82
+            },
+            {
+              "kind": "oriel light",
+              "w": 0.58
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "rowSizes": "mixed",
+          "evidence": "b_20250109_1300_Track12_Sphere_00200 (2024, w02-72.alt.jpg) and recording_2025-06-19_03-28-47_03163 (2025)",
+          "openings": [
+            {
+              "kind": "oriel light",
+              "w": 0.58
+            },
+            {
+              "kind": "oriel light",
+              "w": 0.82
+            },
+            {
+              "kind": "oriel light",
+              "w": 0.58
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "rowSizes": "mixed",
+          "evidence": "b_20250109_1300_Track12_Sphere_00200 (2024, w02-72.alt.jpg) and recording_2025-06-19_03-28-47_03163 (2025)",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 0.9
+            },
+            {
+              "kind": "window",
+              "w": 0.9
+            },
+            {
+              "kind": "window",
+              "w": 0.9
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.05
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            },
+            {
+              "kind": "window",
+              "w": 1.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nieuwe Achtergracht front",
+      "bearing": 343,
+      "photo": "artifacts/landmark-briefs/weesperplein-4/w01-343.alt.jpg",
+      "rows": [
+        26,
+        24,
+        24,
+        28
+      ],
+      "heightM": [
+        6.0,
+        20.0
+      ],
+      "openings": [
+        "glass"
+      ],
+      "note": "Eleven paired bays (alt x 93, 221, 350, 479, 732, 859, 1113, 1240, 1367, 1493, 1655) and two oriels (x 603, 988): R2 22 + 2 x 2 under the oriels; R3 and R4 22 + each oriel's three lights, which stand between posts narrower than 0.3 m (alt R crop x 95-190) and count as one opening by the ribbon convention; R5 22 + the balcony door and two side lights over each oriel, separated by brick piers. Seen square-on, an oriel's front light is what reads as its opening (0.75 m); the canted side lights are foreshortened.",
+      "mixedRows": [
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-000354_pano_0002_000262 (2017, w01-343.alt.jpg)",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "oriel",
+              "w": 0.75
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "oriel",
+              "w": 0.75
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-000354_pano_0002_000262 (2017, w01-343.alt.jpg)",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "oriel",
+              "w": 0.75
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "oriel",
+              "w": 0.75
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            }
+          ]
+        },
+        {
+          "row": 3,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-000354_pano_0002_000262 (2017, w01-343.alt.jpg)",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "side light",
+              "w": 0.45
+            },
+            {
+              "kind": "balcony door",
+              "w": 1.0
+            },
+            {
+              "kind": "side light",
+              "w": 0.45
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "side light",
+              "w": 0.45
+            },
+            {
+              "kind": "balcony door",
+              "w": 1.0
+            },
+            {
+              "kind": "side light",
+              "w": 0.45
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            },
+            {
+              "kind": "window",
+              "w": 1.2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+{
+ "schemaVersion": 1,
+ "id": "weesperplein-4",
+ "pand": "0363100012170849",
+ "brief": "scripts/landmarks/weesperplein-4-brief.md",
+ "signature": [
+  "wp-tower",
+  "wp-dome",
+  "wp-clocks",
+  "wp-lettering",
+  "wp-oriel",
+  "wp-tile-courses",
+  "wn-oriels",
+  "wp-balustrades"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 52.9,
+   "centre": [
+    4.90652,
+    52.36208
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315120208-000070_pano_0019_000915",
+   "capturedAt": "2016-06-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "wn-oriels",
+     "kind": "window-shape",
+     "where": "two canted oriels over the second and third floors on stepped consoles, with a balcony and low parapet on top and a balcony door with side lights (alt x 565-650 and 950-1030)",
+     "approxSizeM": [
+      2.9,
+      7.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000354_pano_0002_000262",
+     "how": "eight-sided half-prism, three glazed facets per storey, stepped console, brick parapet with stone coping on top"
+    },
+    {
+     "id": "wn-roof-storey",
+     "kind": "canopy",
+     "where": "the 1990 roof storey: set-back glazing and two flat canopies on thin columns (alt y 110-250)",
+     "approxSizeM": [
+      24.0,
+      4.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000354_pano_0002_000262",
+     "how": "one dark zinc box set back 3 m (21.3-26.8 m) with a glazed band and fins, a shallow pitched atrium roof to 28.2 m and the two white floating canopies; the 3DBAG roof heap above 21.3 m is capped"
+    },
+    {
+     "id": "wn-tile-courses",
+     "kind": "other",
+     "where": "the turquoise tile courses continue along this front",
+     "approxSizeM": [
+      52.9,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7315120208-000070_pano_0019_000915"
+    },
+    {
+     "id": "wn-seg-heads",
+     "kind": "window-shape",
+     "where": "segmental brick heads on the top storey",
+     "approxSizeM": [
+      1.2,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000354_pano_0002_000262",
+     "how": "segmental stone bands"
+    },
+    {
+     "id": "wn-hoarding",
+     "kind": "other",
+     "where": "construction hoarding over the plinth (2016)",
+     "approxSizeM": [
+      52.0,
+      2.5
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7315120208-000070_pano_0019_000915",
+     "skip": {
+      "reason": "temporary",
+      "note": "2016 renovation hoarding"
+     }
+    }
+   ],
+   "note": "The Nieuwe Achtergracht front (edge 15, 52.87 m, t from the east end), read across the canal on the 2017 crop (w01-343.alt.jpg, 33.06 px/m; its ground datum is off so the storey levels are the Weesperplein front's, which line up row for row) and the close 2016 crop (hoarding over the plinth). Eleven bays of paired windows and two oriels; the 1990 roof storey with its two floating canopies stands behind the parapet."
+  },
+  {
+   "tag": "w02-72",
+   "bearing": 72,
+   "lengthM": 30.5,
+   "centre": [
+    4.9069615,
+    52.362022
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03163",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "wp-tower",
+     "kind": "tower",
+     "where": "over the south (entrance) bay: an octagonal brick drum rising from the roof behind the bay's balustrade, triple narrow lights on its front facet (x 75-345, y 120-420 in the 2024 crop)",
+     "approxSizeM": [
+      5.8,
+      8.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track12_Sphere_00200",
+     "how": "clockDome.ts stack: 8-sided drum, apothem 2.8 m, 20.9-28.9 m, set 0.3 m behind the front, stone bands and cornice; triple lights on the front facet, single lights on the side facets"
+    },
+    {
+     "id": "wp-dome",
+     "kind": "dome",
+     "where": "the tower's crown: a round copper dome, green patina (2024 #8ac1bd-#7da9a8)",
+     "approxSizeM": [
+      5.7,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track12_Sphere_00200",
+     "how": "stilted copper hemisphere 29.25-32.25 m with a ball-and-spike finial to 32.95 m; 3DBAG tower top 32.3 m"
+    },
+    {
+     "id": "wp-clocks",
+     "kind": "clock",
+     "where": "four round dials in gablets breaking the foot of the dome, one facing the square (x 100-185, y 165-245)",
+     "approxSizeM": [
+      1.9,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track12_Sphere_00200",
+     "how": "dial gablets on facets 0/2/4/6 (clockDome.ts dialFacets) with a stone ring, dark dial, gilt ring and hands at 30.15 m"
+    },
+    {
+     "id": "wp-lettering",
+     "kind": "lettering",
+     "where": "raised parapet panel over the right block's centre: BEURS VOOR DEN (small, top) / DIAMANTHANDEL (x 825-1060, y 375-440)",
+     "approxSizeM": [
+      5.4,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track12_Sphere_00200",
+     "how": "5x7 block letters on a stone panel, 0.7 m and 0.56 m tall"
+    },
+    {
+     "id": "wp-diamond-friezes",
+     "kind": "other",
+     "where": "two diamond-pattern brick friezes in the parapet either side of the lettered panel (x 615-800 and 1115-1275, y 385-410)",
+     "approxSizeM": [
+      4.2,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250109_1300_Track12_Sphere_00200",
+     "how": "pattern panels of stone diamonds on brick"
+    },
+    {
+     "id": "wp-balustrades",
+     "kind": "colonnade",
+     "where": "stone balustrades over the tower bay and the middle bay (y 418-470), piers with caps at the bay ends",
+     "approxSizeM": [
+      13.2,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track12_Sphere_00200"
+    },
+    {
+     "id": "wp-oriel",
+     "kind": "window-shape",
+     "where": "round oriel over the second and third floors of the tower bay on a stylised console, a railing on top (x 60-215, y 640-950)",
+     "approxSizeM": [
+      3.4,
+      7.0
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250109_1300_Track12_Sphere_00200",
+     "how": "ten-sided half-cylinder on a tapering console, a window per facet per storey, iron railing on top"
+    },
+    {
+     "id": "wp-balcony",
+     "kind": "balcony-ironwork",
+     "where": "balcony on five stone consoles over the middle bay's bel-etage pui, iron railing (x 290-560, y 1095-1135; a banner hangs on it in 2025)",
+     "approxSizeM": [
+      6.2,
+      1.1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_03163",
+     "how": "stone slab on five consoles and a barred iron railing"
+    },
+    {
+     "id": "wp-tile-courses",
+     "kind": "other",
+     "where": "two turquoise glazed-tile courses through the brick at the bel-etage window middle, where the red lower brick meets the orange upper brick (y 1150-1165)",
+     "approxSizeM": [
+      30.5,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03163",
+     "note": "2025 #3c4b47 in shade, 2016 canal side #5b6c63"
+    },
+    {
+     "id": "wp-tile-tableaux",
+     "kind": "relief",
+     "where": "two tile tableaux over the side lights of the entrance (register: a winged Mercury staff with a double snake; a grinding mill with two arms and two diamonds); behind the sculpture and trees in every crop",
+     "approxSizeM": [
+      0.8,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250109_1300_Track12_Sphere_00200",
+     "how": "two framed pixel tile panels (staff with wings, mill wheel) in the measured tile teal on cream",
+     "note": "register 518478 text; colours not measurable in the crops"
+    },
+    {
+     "id": "wp-entrance",
+     "kind": "window-shape",
+     "where": "the entrance in the tower bay's plinth with a segmental stone head (x 45-105)",
+     "approxSizeM": [
+      1.8,
+      5.0
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250109_1300_Track12_Sphere_00200",
+     "how": "stone surround, dark door, fanlight, segmental stone head"
+    },
+    {
+     "id": "wp-incasso",
+     "kind": "sign",
+     "where": "INCASSO-BANK lettered on the plinth over the corner door at the north end (x 1130-1260, y 1250-1265)",
+     "approxSizeM": [
+      3.0,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03163"
+    },
+    {
+     "id": "wp-seg-heads",
+     "kind": "window-shape",
+     "where": "the top-storey windows have segmental heads of ornamental brickwork (register), the rows below are square-headed",
+     "approxSizeM": [
+      1.3,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250109_1300_Track12_Sphere_00200",
+     "how": "segmental stone bands over the top-storey windows"
+    },
+    {
+     "id": "wp-plinth",
+     "kind": "other",
+     "where": "natural stone plinth with basement windows, 2.35 m",
+     "approxSizeM": [
+      30.5,
+      2.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03163"
+    },
+    {
+     "id": "wp-banner",
+     "kind": "sign",
+     "where": "YOU HAVE THE REASON letting banner on the balcony (2025)",
+     "approxSizeM": [
+      6.0,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_03-28-47_03163",
+     "skip": {
+      "reason": "temporary",
+      "note": "letting banner"
+     }
+    }
+   ],
+   "note": "The Weesperplein front (facade ring edge 14, 30.55 m, t from the south end), read on the 2024 frontal crop (w02-72.alt.jpg, 43.5 px/m, leaf-off; the tower and parapet show) and the 2025 crop (w02-72.jpg, leaves, sunlit ground storey). The wooden ring sculpture and decking on the square stand in front of the building and are not part of it. Three parts: the tower bay at the south end (t 0-6.3), the middle bay (6.3-13.2) and the long right block (13.2-30.55) under the lettered parapet."
+  },
+  {
+   "tag": "w03-251",
+   "bearing": 251,
+   "lengthM": 20.2,
+   "centre": [
+    4.9061985,
+    52.361922
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002544_pano_0000_002309",
+   "capturedAt": "2022-04-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "ww-stepped-gable",
+     "kind": "other",
+     "where": "crow-stepped gable crowning the wing at the canal end of the side street (t 0-7.5)",
+     "approxSizeM": [
+      7.3,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002544_pano_0000_002309",
+     "how": "steppedGable.ts: three treads a side, 1.1 m rises, 0.8 m runs, stone copings, on the 21.3 m shell wall"
+    },
+    {
+     "id": "ww-bay-console",
+     "kind": "balcony-ironwork",
+     "where": "stepped stone console carrying a small iron balcony under the first-floor window pair",
+     "approxSizeM": [
+      2.4,
+      1.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002544_pano_0000_002309",
+     "how": "three stepped stone slabs and a barred railing"
+    },
+    {
+     "id": "ww-gateway",
+     "kind": "window-shape",
+     "where": "large round-arched gateway with a stone surround at the south end, an Amsterdam arms (XXX) tile panel beside it",
+     "approxSizeM": [
+      3.6,
+      5.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_00317",
+     "how": "arched stone surround, dark doors and glazed fanlight; the arms panel as red field, black pale and three white squares",
+     "note": "positions read on the 43 deg oblique crops, about +-0.7 m"
+    },
+    {
+     "id": "ww-arched-windows",
+     "kind": "window-shape",
+     "where": "round-arched door and wide arched window at the wing's ground floor; small arched lights in the low link",
+     "approxSizeM": [
+      2.0,
+      3.2
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_00317",
+     "how": "stone surround, glass, transom and mullion; the door as a dark leaf under a glazed fanlight"
+    },
+    {
+     "id": "ww-windows",
+     "kind": "window-shape",
+     "where": "three storeys of stone-framed sashes with segmental heads on the wing, four storeys on the gateway block, paired sashes on the low link",
+     "approxSizeM": [
+      1.3,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002544_pano_0000_002309",
+     "how": "win() with segmental stone heads"
+    }
+   ],
+   "note": "West side on the side street (edge 0, 20.2 m), read only obliquely (43 deg, 2022; 2025 alt); the crops disagree on positions by metres, so bays are laid out in the 3DBAG sections as the camera-matched overlay lines them up: stepped-gable wing t 0-7.5 (21.3 m), low link to 10.5 (10.2 m), middle block to 15.1 (21.3 m), gateway block to the south end (28.1 m)."
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 11.4,
+   "centre": [
+    4.9063855,
+    52.3618915
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315120208-000070_pano_0019_000715",
+   "capturedAt": "2016-06-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "ws-arched-windows",
+     "kind": "window-shape",
+     "where": "courtyard walls above the neighbouring hall: two-storey round-headed windows and smaller round-headed lights above",
+     "approxSizeM": [
+      2.6,
+      5.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_00590",
+     "how": "archWin rows at 9.0-14.3 m (3.8 m pitch) and 16.3-18.9 m (2.55 m pitch) on edges 3, 7 and the inner courtyard wall"
+    },
+    {
+     "id": "ws-roof-storey",
+     "kind": "canopy",
+     "where": "1990 glazed roof storey on a white overhang over the courtyard walls",
+     "approxSizeM": [
+      11.4,
+      7.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_00590",
+     "how": "white overhang slab at 20.4 m on the courtyard walls; the glazed storey itself is the roof-storey box (wn-roof-storey), 0.8 m behind it"
+    }
+   ],
+   "note": "The one-storey hall under red pantiles with a dormer in front of this wall is the neighbouring pand BAG 0363100012165756 (bouwjaar 1803), not this pand, and is not drawn; checked on the PDOK BAG WFS outlines over the 2025 orthophoto. Behind it the pand's own courtyard wall rises to the 1990 roof storey (3DBAG 28 m)."
+  },
+  {
+   "tag": "w05-160",
+   "bearing": 160,
+   "lengthM": 7.7,
+   "centre": [
+    4.906629,
+    52.361866
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_00590",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [],
+   "note": "Through the gate: the pand's white rendered low entrance block in the courtyard notch (3DBAG 7.2 m, drawn white) and behind it the brick courtyard wall with round-headed windows and the glazed roof storey (items under w04-163). The glass office on the right is BAG 0363100012182921 (1971), not this pand; edge 13 is the party wall with it and stays blank."
+  },
+  {
+   "tag": "w06-250",
+   "bearing": 250,
+   "lengthM": 6.2,
+   "centre": [
+    4.906698,
+    52.361852
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315120208-000070_pano_0019_000715",
+   "capturedAt": "2016-06-07",
+   "checked": true,
+   "items": [],
+   "note": "The two-storey house with the bargeboard gable on the left and the glass office on the right are neighbours (BAG 0363100012165756 and 0363100012182921), not this pand; the pand's edge 12 here is the 4.1 m side of its low white entrance block."
+  },
+  {
+   "tag": "w07-161",
+   "bearing": 161,
+   "lengthM": 4.5,
+   "centre": [
+    4.906523,
+    52.3619185
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7315120208-000070_pano_0019_000713",
+   "capturedAt": "2016-06-07",
+   "checked": true,
+   "items": [],
+   "note": "The two-storey house with the curved eaves cornice belongs to the neighbouring pand BAG 0363100012165756 (bouwjaar 1803) standing in front of the courtyard notch; not drawn."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonument 518478 (RCE register)",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/518478",
+   "licence": "CC0"
+  }
+ ]
+}

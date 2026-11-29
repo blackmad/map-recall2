@@ -142131,6 +142131,210 @@
       "triangles": 2528,
       "bytes": 43392,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "weesperplein-4": {
+      "id": "weesperplein-4",
+      "name": "Diamantbeurs (Weesperplein 4)",
+      "modelUrl": "./models/weesperplein-4.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170849"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.9065511,
+          52.36188909
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 36.3,
+        "widthMetres": 60
+      },
+      "surveyed": {
+        "anchor": [
+          4.9065511,
+          52.36188909
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012170849 (3DBAG CC BY 4.0, BAG CC0: Weesperplein 4) in native east/south metres (scripts/landmarks/weesperplein-4-footprints.json, bag-shell-prepare.ts); the Weesperplein front read from the rectified Gemeente Amsterdam panoramas b_20250109_1300_Track12_Sphere_00200 (2024) and recording_2025-06-19_03-28-47_03163 (2025), the Nieuwe Achtergracht front from TMX7316010203-000354_pano_0002_000262 (2017) and TMX7315120208-000070_pano_0019_000915 (2016), CC BY 4.0; the tower height checked against the 3DBAG tower top (32.3 m). Rijksmonument 518478. Per wall in scripts/landmarks/weesperplein-4-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 33,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1910,
+      "materialOverrides": {
+        "brick": "#b0866c",
+        "red": "#9a5c48",
+        "stone": "#d3cbb9",
+        "greyBrick": "#8d9087",
+        "green": "#4f8f80",
+        "copper": "#86bdb4",
+        "glass": "#343e47",
+        "frame": "#e8e6dc",
+        "bronze": "#36443f",
+        "gold": "#c9a55a",
+        "slate": "#5c5b58",
+        "pink": "#9a4a33",
+        "concrete": "#d8dad5",
+        "sandstone": "#3b2f27",
+        "blue": "#6b675e",
+        "ochre": "#4a5054",
+        "canopyGlass": "#3c4640"
+      },
+      "attribution": {
+        "title": "Weesperplein 4, Amsterdam: the former Diamantbeurs, diamond exchange of the Vereeniging Beurs voor den Diamanthandel (G. van Arkel, 1910-11; rijksmonument 518478)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_03-28-47_03163/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012170849 (CC0): the octagonal tower with its copper dome and four clock dials, the round oriels, the lettered parapet BEURS VOOR DEN DIAMANTHANDEL with its diamond friezes, the balustrades, the turquoise tile courses and the tile tableaux by the entrance, the natural-stone plinth with the INCASSO-BANK lettering, the window rows with segmental heads on the top storey, and the 1990 glazed roof storey with its canopies, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9061477,
+              52.3620056
+            ],
+            [
+              4.9061909,
+              52.3619285
+            ],
+            [
+              4.9062289,
+              52.3618605
+            ],
+            [
+              4.906244,
+              52.3618335
+            ],
+            [
+              4.906277,
+              52.3618399
+            ],
+            [
+              4.9063174,
+              52.3618478
+            ],
+            [
+              4.9063036,
+              52.3618741
+            ],
+            [
+              4.9064627,
+              52.3619051
+            ],
+            [
+              4.9064689,
+              52.3618931
+            ],
+            [
+              4.9064953,
+              52.3618983
+            ],
+            [
+              4.9064891,
+              52.3619103
+            ],
+            [
+              4.9065509,
+              52.3619224
+            ],
+            [
+              4.9065646,
+              52.3618961
+            ],
+            [
+              4.9065488,
+              52.361893
+            ],
+            [
+              4.9065701,
+              52.3618523
+            ],
+            [
+              4.9065732,
+              52.3618529
+            ],
+            [
+              4.9065737,
+              52.361852
+            ],
+            [
+              4.9066796,
+              52.3618758
+            ],
+            [
+              4.9067112,
+              52.3618235
+            ],
+            [
+              4.9067358,
+              52.3618288
+            ],
+            [
+              4.9068602,
+              52.3618556
+            ],
+            [
+              4.9068614,
+              52.3618535
+            ],
+            [
+              4.9070055,
+              52.3618846
+            ],
+            [
+              4.9070299,
+              52.3618898
+            ],
+            [
+              4.9068871,
+              52.3621501
+            ],
+            [
+              4.9061477,
+              52.3620056
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -27.906095504760742,
+          -4.7683716530855236e-8,
+          -29.248802185058594
+        ],
+        "max": [
+          33.50931167602539,
+          32.95000076293945,
+          7.36899995803833
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.9065511,
+          52.36188909
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 61.41540718078613,
+        "heightMetres": 32.950000810623166,
+        "depthMetres": 36.617802143096924,
+        "depthCoverage": 0.6102967023849487
+      },
+      "triangles": 36693,
+      "bytes": 490684,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
