@@ -78,8 +78,7 @@ function windowRow(acc: Acc, f: Face, ops: Op[], cols: number, rows: number, fra
     if (frame) bar(acc, 'white', f, o.t0, o.t0 + w, o.y0, o.y1, d, front, true);
     if (frame) bar(acc, 'white', f, o.t1 - w, o.t1, o.y0, o.y1, d, front, true);
     if (frame) bar(acc, 'white', f, o.t0 + w, o.t1 - w, o.y1 - w, o.y1, d, front, true);
-    // a brick sill (a projecting header course, w04/w06), not stone: grey sills read as stray lines (note 57d63baa)
-    bar(acc, 'brick', f, o.t0 - 0.08, o.t1 + 0.08, o.y0 - 0.16, o.y0, 0, 0.1);
+    bar(acc, 'greyBrick', f, o.t0 - 0.08, o.t1 + 0.08, o.y0 - 0.16, o.y0, 0, 0.1);
   }
 }
 const win = (t0: number, t1: number, y0: number, y1: number, depth = 0.22): Op => ({t0, t1, y0, y1, depth, back: 'glass', rev: 'white'});
@@ -112,7 +111,7 @@ function middleFront(acc: Acc, b: BuildingTools, f: Face, plaques: string[]) {
   for (const x of ARCHES) {
     const ring = archRing(f, x.a, x.hw), outer = archRing(f, x.a, x.hw + 0.45).map(([t, y]) => [t, y >= ARCH_SPRING ? ARCH_SPRING + (y - ARCH_SPRING) * (ARCH_TOP + 0.45 - ARCH_SPRING) / (ARCH_TOP - ARCH_SPRING) : y] as [number, number]);
     const band: [number, number][] = [...outer.slice(1, -1).reverse(), ...ring.slice(1, -1)];
-    outline(acc, 'brick', f, band.reverse(), 0.06);   // brick like the wall (w02)
+    outline(acc, 'greyBrick', f, band.reverse(), 0.06);
   }
   // the four relief panels and the legend (light Amsterdam School capitals)
   // Feedback 57d63baa (build eb7e2b0): the words read in the face's reading order (the sign's own direction, as seen
@@ -134,12 +133,10 @@ function middleFront(acc: Acc, b: BuildingTools, f: Face, plaques: string[]) {
   windowRow(acc, f, ops, 4, 3);
   for (let i = 0; i <= WIN_A.length; i++) {
     const a = i === 0 ? WIN_A[0] - 1.55 : i === WIN_A.length ? WIN_A[5] + 1.55 : (WIN_A[i - 1] + WIN_A[i]) / 2, t = tOf(f, a);
-    // the pilasters and their blocky brick bases at the window feet (w02: brick throughout, the bases as deep as the
-    // lower lights, 7.0-8.4 m; note 57d63baa saw the grey bases and sill band as lines on some windows only)
-    bar(acc, 'brick', f, t - 0.55, t + 0.55, Z, 15.5, 0, 0.18);
-    bar(acc, 'brick', f, t - 0.65, t + 0.65, Z - 0.2, ROWS[0][0] + 1.1, 0, 0.32);
+    bar(acc, 'brick', f, t - 0.55, t + 0.55, Z, 15.5, 0, 0.18);   // the pilasters
+    bar(acc, 'greyBrick', f, t - 0.65, t + 0.65, Z, Z + 0.45, 0, 0.3);   // their bases on the sill band
   }
-  bar(acc, 'brick', f, 0, f.L, Z - 0.2, Z, 0, 0.12);   // the sill band
+  bar(acc, 'greyBrick', f, 0, f.L, Z - 0.2, Z, 0, 0.12);   // the sill band
   cornice(acc, f, MID.h);
 }
 /** The passages' vaults and side walls (the register's cross vaults drawn as barrels). */
@@ -235,8 +232,7 @@ function wingFace(acc: Acc, f: Face, top: number, n: number) {
   wall(acc, f, 0, top, 'brick', ops);
   windowRow(acc, f, ops, 4, 3);
   for (let i = 0; i <= n; i++) { const t = Math.min(f.L - 0.4, Math.max(0.4, i * bw)); bar(acc, 'brick', f, t - 0.4, t + 0.4, 2.9, top - 2.1, 0, 0.16); }
-  // the band between the storeys: a brick course right under the upper windows, running on over the piers (w04)
-  bar(acc, 'brick', f, 0, f.L, 7.95, 8.2, 0, 0.22);
+  bar(acc, 'greyBrick', f, 0, f.L, 6.75, 7.0, 0, 0.1);   // the band between the storeys
   cornice(acc, f, top);
 }
 function wingsAndEnds(acc: Acc, b: BuildingTools) {
