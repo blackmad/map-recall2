@@ -29,7 +29,8 @@ test('a restarted route load owns the progress bar alone', async ({ page }, test
     // A second start while the first is settling the map (Escape, then a
     // new route, or a double start).
     const restart = () => {
-      if (game.loadingProgress < 0.5) { // 0.5: the start hold begins (loadProgress.ts HOLD_FROM) requestAnimationFrame(restart); return; }
+      // 0.5: the start hold begins (loadProgress.ts HOLD_FROM).
+      if (game.loadingProgress < 0.5) { requestAnimationFrame(restart); return; }
       samples.push(-1);
       game._onLocationSelected((from.lat + to.lat) / 2, (from.lng + to.lng) / 2, from, to);
     };
