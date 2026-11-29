@@ -61,6 +61,7 @@ Rules:
 - Change only fields in the KIT VOCABULARY, with allowed values. Use a field the vocabulary offers even if the current description does not use it yet (balconies.style stone-console for stone slabs on consoles, shouldered gables, groundFront kinds, shopfront).
 - Never write a wall colour: palette brick, wallTint and whitePoint are measured and refused. Door, frame, band and stone colours you may set as hex when the photo clearly differs.
 - A plot whose photo shows several house fronts drawn as one house: a split patch (houses = the number of fronts), then set patches on that plot's fronts by index.
+- A shared design's named crown or ground variant: plot null, design set, field "crowns.<variant>.<field>" or "grounds.<variant>.<field>" (e.g. crowns.big-gable.crownShoulder). A bare crown field (crownRise) changes every crown variant of the design.
 - A plot the description draws without the shop the photo shows: if its ground is listed as residential, first a set patch with field "groundUse" and valueJson "\"shop\"" (scope front, that plot), then set shopfront (or groundFront) on that plot.
 - Patch a whole design (plot null, design id) when every plot of it shows the miss; patch one plot when only it does.
 - Every patch says in why what in the photo shows it. If nothing structural is wrong, return an empty patch list.
@@ -153,7 +154,7 @@ function applyToFront(front: Record<string, unknown>, field: string, value: unkn
   }
   setPath(front, field, value);
   const bal = front.balconies as Record<string, unknown> | undefined;
-  if (bal && (top === 'balconies') && bal.style === 'stone-console') delete bal.projecting;
+  if (bal && (top === 'balconies') && (bal.style === 'stone-console' || bal.style === 'timber-bracketed')) delete bal.projecting;
   if (bal && (top === 'balconies') && bal.rail !== undefined && bal.style !== 'timber-bracketed' && bal.style !== 'stone-console') delete bal.rail;
 }
 
@@ -202,6 +203,7 @@ export function applyPatch(fd: FaceDesigns, raw: Patch): void {
   // A whole shared design: the type's body, every crown or ground variant, its roof or palettes.
   const shared = patch.plot === null ? fd.designs.find(x => x.id === patch.design)?.type : undefined;
   if (shared) { patchType(shared, patch, value); return; }
+  if (/^(crowns|grounds|body)$/.test(top)) throw Error(`${patch.field}: a named variant is patched on the whole design (plot null); on one plot give the bare field`);
   for (const i of targets) {
     const d = fd.designs.find(x => x.id === fd.plots[i].design)!;
     if (d.type && patch.scope === 'front' && PLACEMENT_FIELDS.has(patch.field)) {
@@ -229,7 +231,19 @@ export function applyPatch(fd: FaceDesigns, raw: Patch): void {
 }
 
 function patchType(t: HouseTypeIntent, patch: FieldPatch, value: unknown) {
-  const top = patch.field.split('.')[0];
+  const parts = patch.field.split('.'), top = parts[0];
+  // A named variant: crowns.<name>.<field> / grounds.<name>.<field> (Ruyschstraat round 3 wrote these; they used to land
+  // as a junk `crowns` key in the body and change nothing).
+  if ((top === 'crowns' || top === 'grounds') && parts.length >= 3) {
+    const set = (top === 'crowns' ? t.crowns : t.grounds) as Record<string, Record<string, unknown>> | undefined;
+    const v = set?.[parts[1]];
+    if (!v) throw Error(`no ${top} variant ${parts[1]} (has ${Object.keys(set ?? {}).join(', ') || 'none'})`);
+    const sub = parts.slice(2).join('.');
+    if (top === 'crowns') { if (!isCrown(parts[2])) throw Error(`${parts[2]} is not a crown key`); setPath(v, sub, value); }
+    else { if (!isGround(parts[2])) throw Error(`${parts[2]} is not a ground key`); applyToFront(v, sub, value); }
+    return;
+  }
+  if (top === 'crowns' || top === 'grounds' || top === 'body') throw Error(`${patch.field}: name the variant (${top}.<name>.<field>) or give the bare field`);
   if (patch.scope === 'roof') { setPath(t.roof as unknown as Record<string, unknown>, patch.field, value); return; }
   if (patch.scope === 'palette') { for (const pal of Object.values(t.palettes)) setPath(pal as unknown as Record<string, unknown>, patch.field, value); return; }
   if (isCrown(top)) { for (const c of Object.values(t.crowns)) setPath(c as unknown as Record<string, unknown>, patch.field, value); return; }

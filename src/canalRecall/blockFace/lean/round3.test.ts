@@ -127,3 +127,23 @@ test('patches the model writes without front/plot keys, coupled fields kept cons
   assert.equal(intent.houses[3].design!.fronts[0].bays, Math.max(1, Math.round(before / 2)));
   assert.equal(intent.houses[4].design!.fronts[0].storeys, 5);
 });
+
+test('a named crown variant is patched in the type, never as a junk body key', () => {
+  // nassau-162289 is authored as one shared type with named crown variants.
+  const fd = designsFromIntent(JSON.parse(fs.readFileSync(new URL('../../../../scripts/block-face/faces/nassau-162289/intent.json', import.meta.url), 'utf8')));
+  const t = fd.designs.find(d => d.type && Object.keys(d.type.crowns).length)?.type;
+  assert.ok(t, 'nassau-162289 has a shared type with crowns');
+  const id = fd.designs.find(d => d.type === t)!.id, name = Object.keys(t.crowns)[0];
+  const {fd: out, outcomes} = applyPatches(fd, [{op: 'set', plot: null, design: id, front: null, scope: 'front', field: `crowns.${name}.crownRise`, valueJson: '1.2', why: 'taller'} as Patch]);
+  assert.equal(outcomes[0].applied, true, outcomes[0].why);
+  const t2 = out.designs.find(d => d.id === id)!.type!;
+  assert.equal((t2.crowns[name] as Record<string, unknown>).crownRise, 1.2);
+  assert.equal('crowns' in (t2.body as object), false);
+});
+
+test('crowns.<variant> paths are refused on one plot and for unknown variants', () => {
+  const fd = designsFromIntent(schuyt());
+  const r = applyPatches(fd, [{op: 'set', plot: 1, design: null, front: null, scope: 'front', field: 'crowns.big-gable.gable', valueJson: '"point"', why: 'x'} as Patch]);
+  assert.equal(r.outcomes[0].applied, false);
+  assert.match(r.outcomes[0].why!, /named variant|variant/);
+});
