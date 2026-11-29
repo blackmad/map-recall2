@@ -54,7 +54,7 @@ import { PacedDelivery, arrivalPaceOption } from './arrivalPace';
 import { AERIAL_EYE_MIN_M, eyeHeightM, isAerialView } from '../rendererShared/aerialView';
 import { AerialPower, aerialLeversFromQuery } from './aerialPower';
 import { fpsCap, fpsCapFromQuery } from './frameCap';
-import { BASE_REFRESH_BUDGET_MS } from '../rendererShared/baseRefreshBudget';
+import { BASE_REFRESH_BUDGET_MS, baseBudgetHzFlag, baseRefreshBudgetMs } from '../rendererShared/baseRefreshBudget';
 import { CorridorPost, corridorFocusFlag } from './corridorFocus';
 import { SmaaPost, smaaFlag } from './postAA';
 import { COVER_POLL_MS, isCoveredState } from '../labels/coveredState';
@@ -974,9 +974,13 @@ export class OwnWorldView implements WorldViewOracles {
     const revision = this._ownGround?.surfaceRevision;
     const restart = revision !== undefined && revision !== this.bakedGroundRevision;
     this.bakedGroundRevision = revision;
-    baked.refreshShellBases({ ms: BASE_REFRESH_BUDGET_MS, restart });
+    baked.refreshShellBases({ ms: this.baseSliceMs(), restart });
     baked.frame();
   }
+
+  /** The re-base slice this frame (baseRefreshBudget.ts baseRefreshBudgetMs): BASE_REFRESH_BUDGET_MS at 60 Hz, less on a faster display. */
+  private readonly baseBudgetHz = baseBudgetHzFlag();
+  private baseSliceMs(): number { return baseRefreshBudgetMs(this._detailGovernor?.cadence.periodMs ?? null, this.baseBudgetHz); }
 
   private riderSurface(): any { return this._ownGround && this._ownGround.ready ? this._ownGround : null; }
   /** Reveal prime (revealSurface.ts, #267): `?revealLight=0` or `window.__canalRecallRevealLight = false` turns it off. */
@@ -1056,7 +1060,7 @@ export class OwnWorldView implements WorldViewOracles {
     if (this.groundBasesHeld) this.groundBaseStats.catchUps++;
     this.groundBasesHeld = false;
     lap?.('ground update: consumers');
-    const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: BASE_REFRESH_BUDGET_MS, centre, restart };
+    const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart };
     tb?.refreshGroundBases?.(budget);
     this.groundBaseStats.slices++;
     lap?.('ground update: building bases (sliced)');

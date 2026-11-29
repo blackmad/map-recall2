@@ -16,6 +16,7 @@ import { CELL_GRID, cellBounds, parseCellKey } from '../world/cellGrid.js';
 export { farPartHidden, nearTileCells, tileBounds } from './farHandover.js';
 import { shellOrigin } from '../world/shellMesh.js';
 import { LeavingFades, farHandFadeFlag, popFadeFlag } from './popFade.js';
+import { computeBoundingSphereFast, fastBoundsFlag } from '../geometryBounds.js';
 
 /** A cell's SW corner in chunk metres (the far meshes' position). */
 export function farCellOrigin(key: string): [number, number] { const [i, j] = parseCellKey(key); return shellOrigin(i, j); }
@@ -129,6 +130,8 @@ export class FarShells {
   }
 
   private queue: string[] = [];
+  /** `?fastBounds` (geometryBounds.ts): the install's bounding sphere from the plain array. */
+  private readonly fastBounds = fastBoundsFlag();
   private pump(want?: string[]): void {
     if (want) this.queue = want.filter(k => !this.residents.has(k) && !this.failed.has(k));
     while (this.inflight.size < FAR_SHELL_INFLIGHT && this.queue.length) {
@@ -178,7 +181,7 @@ export class FarShells {
     const hidden = new Uint8Array(n);
     g.setAttribute('hidden', new THREE.BufferAttribute(hidden, 1, false));
     g.setIndex(new THREE.BufferAttribute(data.indices, 1));
-    g.computeBoundingSphere();
+    computeBoundingSphereFast(THREE, g, this.fastBounds);
     const clone = this.host.fadeMaterial(0);
     const mesh = new THREE.Mesh(g, clone ?? material);
     mesh.name = `far-shells/${data.key}`;

@@ -76,7 +76,7 @@ import { SLOT_LAYER_COUNT, cityLookEnabled, createCityLookMaterial, createCityUn
 import { FacadeRecordTexture } from './look/facadeRecordTexture.js';
 import { shaderFacadesEnabled } from './look/facadeShader.js';
 import type { FacadeRecordSet } from './world/facadeStreams.js';
-import { boundingSphereOf } from './geometryBounds.js';
+import { boundingSphereOf, computeBoundingSphereFast, fastBoundsFlag } from './geometryBounds.js';
 import { cutMesh, disposeTiles, growTileSpheres } from './rendererShared/tiledGeometry.js';
 import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
@@ -1051,6 +1051,8 @@ export class ThreeBuildings {
    */
   /** `?coarseSplit` (coarseSplit.ts): one runtime coarse shell per z14 tile and world cell, not per tile. */
   readonly coarseSplit = coarseSplitEnabled();
+  /** `?fastBounds` (geometryBounds.ts): a ground lift re-measures its chunk's sphere from the plain array. */
+  private readonly fastBounds = fastBoundsFlag();
   /** The coarse keys of each z14 tile in the current grouping (one per tile unless split). */
   private readonly coarseIndex = new CoarseTileIndex();
   /** Whether any coarse shell of z14 tile `tile` is installed (`settled`: and done dissolving in). */
@@ -1873,7 +1875,7 @@ export class ThreeBuildings {
   /** A chunk's positions changed: upload, re-measure, grow its tiles; free the CPU copy once nothing is pending. */
   private settleGroundLift(entry: { mesh: any }, attribute: any, lift: GroundLift): void {
     attribute.needsUpdate = true;
-    entry.mesh.geometry.computeBoundingSphere();
+    computeBoundingSphereFast(this.THREE, entry.mesh.geometry, this.fastBounds);
     // Tiles were measured at install: grow them by the largest lift since (a few metres; conservative, never short).
     const range = this.liftRange(lift.applied);
     // Lane F4: a draped wall foot reaches up to FRONT_MAX_RAISE_M below its base.
