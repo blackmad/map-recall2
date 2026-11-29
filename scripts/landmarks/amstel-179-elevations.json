@@ -1,0 +1,54 @@
+{
+  "id": "amstel-179",
+  "countedBy": "lane r21-b-20261128 from the rectified panoramas recording_2025-06-19_04-38-42_03048 (2025, Sarphatistraat side, w01-162.alt.jpg, 50.1 px/m) with 20241203_0939_Track10-1_Sphere_00277 (2024, w01-162.jpg) and TMX7316010203-001181_pano_0000_004946 (2019, Amstel front, w02-252.jpg, 50 px/m); not yet blind-counted. Glazed openings bottom row first.",
+  "facades": [
+    {
+      "name": "Sarphatistraat side",
+      "bearing": 162,
+      "photo": "artifacts/landmark-briefs/amstel-179/w01-162.jpg",
+      "rows": [
+        8,
+        1,
+        1
+      ],
+      "columns": 8,
+      "symmetric": false,
+      "openings": [
+        "glass"
+      ],
+      "note": "Cropped above the cafe storey (heightM from 5.6 m): its terrace glazing stands behind the awnings, tables and the parked van in both crops and cannot be counted. alongM: the silhouette's viewer-left edge is the Amstel front's cornice and awning 0.55 m beyond the west corner. Bands: the first floor, one window on the house axis, one in the cream strip and six on the 1927 extension (2024 x 518-1148); the house axis's second-floor window; on the mansard the pedimented dormer; the roof light east of it (2025 x 480-530) shows only its white frame from the street, its glass faces the sky, so it is not a glazed opening in elevation. Axes: the house axis 4.7 m and the seven strip and extension windows 10.9-22.4 m from the west corner.",
+      "alongM": [
+        0.55,
+        24.5
+      ],
+      "heightM": [
+        5.6,
+        18
+      ]
+    },
+    {
+      "name": "Amstel front",
+      "bearing": 252,
+      "photo": "artifacts/landmark-briefs/amstel-179/w02-252.jpg",
+      "rows": [
+        3,
+        3,
+        1
+      ],
+      "columns": 3,
+      "symmetric": false,
+      "openings": [
+        "glass"
+      ],
+      "note": "Cropped above the cafe storey (heightM from 5.6 m; the 2019 truck hides it, the 2021 crop shows it only past moored boats) and to the 6.8 m front (alongM; the side front's awning and flag stand past its south corner). Bands: three T-windows on the first floor, the centre one to the balconette; three on the second floor; the dormer over the centre. Axes 1.06, 3.2 and 5.35 m from the north party wall. Not mirror-symmetric about the wall centre: in both crops (2019 x 53/160/267 of 340 px, 2021 x 40/148/252) the three axes centre 0.2 m north of the middle of the 6.8 m front and the south corner pier is the wider one.",
+      "alongM": [
+        0,
+        6.8
+      ],
+      "heightM": [
+        5.6,
+        18
+      ]
+    }
+  ]
+}

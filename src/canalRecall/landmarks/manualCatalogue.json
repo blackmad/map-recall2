@@ -114471,5 +114471,352 @@
     ]
    ]
   }
+ },
+ {
+  "id": "amstel-179",
+  "name": "Amstel 179 / Sarphatistraat 23 (Bar Lempicka)",
+  "modelUrl": "./models/amstel-179.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012170755"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90484448,
+    52.36069909
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 14,
+   "widthMetres": 24.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.90484448,
+    52.36069909
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012170755 (3DBAG CC BY 4.0, BAG CC0: Amstel 179 / Sarphatistraat 23) in native east/south metres (scripts/landmarks/amstel-179-footprints.json, bag-shell-prepare.ts); the Sarphatistraat side read from the rectified Gemeente Amsterdam panoramas recording_2025-06-19_04-38-42_03048 (2025, frontal) and 20241203_0939_Track10-1_Sphere_00277 (2024), the Amstel front from TMX7316010203-001181_pano_0000_004946 (2019) and TMX7316010203-001984_pano_0000_000366 (2021), CC BY 4.0, heights fitted to the 3DBAG wall tops (14.15 and 9.76 m). Rijksmonument 527698. Per wall in scripts/landmarks/amstel-179-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17,
+  "galleryView": {
+   "theta": 0.55,
+   "phi": 1.2
+  },
+  "bagYear": 1775,
+  "measuredOverrides": true,
+  "materialOverrides": {
+   "brick": "#6d5d5a",
+   "stone": "#dcd4bf",
+   "sandstone": "#dbd1b5",
+   "greyBrick": "#4f565b",
+   "dark": "#26292c",
+   "gold": "#bb9b57",
+   "red": "#c44c32",
+   "bronze": "#262829",
+   "slate": "#565c63",
+   "concrete": "#55575a",
+   "glass": "#2f3a44",
+   "frame": "#e2ddd0"
+  },
+  "attribution": {
+   "title": "Amstel 179 / Sarphatistraat 23, Amsterdam: house of 1872 with the 1927 cafe extension, now Bar Lempicka (rijksmonument 527698)",
+   "author": "Map Recall",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_04-38-42_03048/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012170755 (CC0): the grey cafe storey with its black fascia, awnings, flags and the Bar Lempicka lettering, the stucco-framed centre axes with segmental hoods, the T-windows, the cornice on consoles, the slate mansard with its pedimented dormers and the cream 1927 extension with its window row, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9050595,
+      52.3607013
+     ],
+     [
+      4.9050278,
+      52.3607583
+     ],
+     [
+      4.9048612,
+      52.360724
+     ],
+     [
+      4.9046962,
+      52.3606898
+     ],
+     [
+      4.9046957,
+      52.3606897
+     ],
+     [
+      4.9047265,
+      52.3606315
+     ],
+     [
+      4.9050595,
+      52.3607013
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "herengracht-179",
+  "name": "Herengracht 179-189 (Associatie Cassa bank)",
+  "modelUrl": "./models/herengracht-179.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012176936"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88810084,
+    52.37424135
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 60.8,
+   "widthMetres": 61.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88810084,
+    52.37424135
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012176936 (3DBAG CC BY 4.0, BAG CC0: Herengracht 179-189) in native east/south metres (scripts/landmarks/herengracht-179-footprints.json, bag-shell-prepare.ts); the Herengracht front read from the rectified Gemeente Amsterdam panorama TMX7316010203-001975_pano_0000_000431 (2021, frontal, 37.84 px/m) with TMX7316010203-000355_pano_0000_000975 (2017) and the aimed view for the gable tops, CC BY 4.0, heights from the street and fitted to the 3DBAG wall tops (17.24 m eaves, 23.9 m point gable, 21.3 m top gable, 22.9 m tower, 19.8 m brick block). Rijksmonument 518339. Per wall in scripts/landmarks/herengracht-179-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 25,
+  "galleryView": {
+   "theta": -0.5,
+   "phi": 1.2
+  },
+  "bagYear": 1900,
+  "measuredOverrides": true,
+  "materialOverrides": {
+   "stone": "#b1a996",
+   "sandstone": "#9e9684",
+   "greyBrick": "#7e8183",
+   "brick": "#6c4a47",
+   "concrete": "#bdb4a6",
+   "slate": "#555b62",
+   "glass": "#2f3a44",
+   "frame": "#3f4743",
+   "white": "#e2dfd6",
+   "dark": "#2a2d30",
+   "bronze": "#262829"
+  },
+  "attribution": {
+   "title": "Herengracht 179-189, Amsterdam: bank of the Associatie Cassa (C.B. Posthumus Meyjes, 1900-1902; rijksmonument 518339) and the brick office block beside it",
+   "author": "Map Recall",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001975_pano_0000_000431/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012176936 (CC0): the stone point gable with its entrance arch, the top gable with its tympanum and balustrades, the corner tower with its slate hip roof and finial, the triple windows under segmental arches, the mezzanine lights, the corbelled cornice, the dormers and chimneys, the rusticated souterrain with barred windows, the door under its five-sided pediment, the stone posts and iron fence, and the red-brick office block's cross-windows, piers and bands, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8885243,
+      52.3744011
+     ],
+     [
+      4.8885521,
+      52.3744417
+     ],
+     [
+      4.8884857,
+      52.3744587
+     ],
+     [
+      4.8883207,
+      52.374501
+     ],
+     [
+      4.8882972,
+      52.3744667
+     ],
+     [
+      4.8882707,
+      52.3744726
+     ],
+     [
+      4.8882571,
+      52.3744565
+     ],
+     [
+      4.8881889,
+      52.3744797
+     ],
+     [
+      4.8881969,
+      52.3744891
+     ],
+     [
+      4.8880685,
+      52.3745179
+     ],
+     [
+      4.8880674,
+      52.3745183
+     ],
+     [
+      4.8878108,
+      52.3742367
+     ],
+     [
+      4.8877971,
+      52.3742217
+     ],
+     [
+      4.8877944,
+      52.3742187
+     ],
+     [
+      4.8877947,
+      52.3742178
+     ],
+     [
+      4.887792,
+      52.3742147
+     ],
+     [
+      4.8876542,
+      52.3740626
+     ],
+     [
+      4.8876515,
+      52.3740619
+     ],
+     [
+      4.8876553,
+      52.3740571
+     ],
+     [
+      4.8876575,
+      52.3740543
+     ],
+     [
+      4.8876609,
+      52.3740553
+     ],
+     [
+      4.887674,
+      52.3740384
+     ],
+     [
+      4.8876706,
+      52.3740374
+     ],
+     [
+      4.8876727,
+      52.3740346
+     ],
+     [
+      4.8876764,
+      52.3740298
+     ],
+     [
+      4.8876791,
+      52.3740306
+     ],
+     [
+      4.8878618,
+      52.374009
+     ],
+     [
+      4.8878624,
+      52.374011
+     ],
+     [
+      4.8880445,
+      52.3739894
+     ],
+     [
+      4.8881101,
+      52.3739816
+     ],
+     [
+      4.8881095,
+      52.3739798
+     ],
+     [
+      4.8881756,
+      52.3739721
+     ],
+     [
+      4.8882202,
+      52.3741292
+     ],
+     [
+      4.8882323,
+      52.3741717
+     ],
+     [
+      4.8883041,
+      52.3741641
+     ],
+     [
+      4.8883096,
+      52.3741832
+     ],
+     [
+      4.8882524,
+      52.3741893
+     ],
+     [
+      4.8883979,
+      52.3743488
+     ],
+     [
+      4.8884361,
+      52.3743358
+     ],
+     [
+      4.8884554,
+      52.374357
+     ],
+     [
+      4.8884172,
+      52.3743701
+     ],
+     [
+      4.888425,
+      52.3743787
+     ],
+     [
+      4.888378,
+      52.3743947
+     ],
+     [
+      4.8883983,
+      52.3744169
+     ],
+     [
+      4.8884794,
+      52.3743961
+     ],
+     [
+      4.8884818,
+      52.3743995
+     ],
+     [
+      4.888517,
+      52.3743905
+     ],
+     [
+      4.8885243,
+      52.3744011
+     ]
+    ]
+   ]
+  }
  }
 ]

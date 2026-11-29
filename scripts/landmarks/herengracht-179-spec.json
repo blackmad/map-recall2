@@ -1,0 +1,33 @@
+{
+ "id": "herengracht-179",
+ "name": "Herengracht 179-189 (Associatie Cassa bank)",
+ "heightMetres": 25,
+ "bagYear": 1900,
+ "galleryView": {
+  "theta": -0.5,
+  "phi": 1.2
+ },
+ "measuredOverrides": true,
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012176936 (3DBAG CC BY 4.0, BAG CC0: Herengracht 179-189) in native east/south metres (scripts/landmarks/herengracht-179-footprints.json, bag-shell-prepare.ts); the Herengracht front read from the rectified Gemeente Amsterdam panorama TMX7316010203-001975_pano_0000_000431 (2021, frontal, 37.84 px/m) with TMX7316010203-000355_pano_0000_000975 (2017) and the aimed view for the gable tops, CC BY 4.0, heights from the street and fitted to the 3DBAG wall tops (17.24 m eaves, 23.9 m point gable, 21.3 m top gable, 22.9 m tower, 19.8 m brick block). Rijksmonument 518339. Per wall in scripts/landmarks/herengracht-179-inventory.json.",
+ "materialOverrides": {
+  "stone": "#b1a996",
+  "sandstone": "#9e9684",
+  "greyBrick": "#7e8183",
+  "brick": "#6c4a47",
+  "concrete": "#bdb4a6",
+  "slate": "#555b62",
+  "glass": "#2f3a44",
+  "frame": "#3f4743",
+  "white": "#e2dfd6",
+  "dark": "#2a2d30",
+  "bronze": "#262829"
+ },
+ "attribution": {
+  "title": "Herengracht 179-189, Amsterdam: bank of the Associatie Cassa (C.B. Posthumus Meyjes, 1900-1902; rijksmonument 518339) and the brick office block beside it",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001975_pano_0000_000431/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012176936 (CC0): the stone point gable with its entrance arch, the top gable with its tympanum and balustrades, the corner tower with its slate hip roof and finial, the triple windows under segmental arches, the mezzanine lights, the corbelled cornice, the dormers and chimneys, the rusticated souterrain with barred windows, the door under its five-sided pediment, the stone posts and iron fence, and the red-brick office block's cross-windows, piers and bands, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+ }
+}

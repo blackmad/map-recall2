@@ -1,0 +1,299 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-179",
+ "pand": "0363100012176936",
+ "brief": "scripts/landmarks/herengracht-179-brief.md",
+ "signature": [
+  "h-gable",
+  "h-topgevel",
+  "h-tower",
+  "h-arched-windows",
+  "h-cornice",
+  "h-dormers",
+  "h-rustica",
+  "h-brick-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-299",
+   "bearing": 299,
+   "lengthM": 57.9,
+   "centre": [
+    4.8878635,
+    52.3742925
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_000431",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "h-gable",
+     "kind": "other",
+     "where": "left (north-east) bay t 0.7-7.0: steep point gable over the cornice to 23.9 m with crocketed pinnacles at its feet and a finial, two window storeys inside it (aimed view; crop cut at 20 m)",
+     "approxSizeM": [
+      6.3,
+      5.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "pointGable(): stone gable skin, raking copings, foot pinnacles, peak finial, a triple and a pair of lights"
+    },
+    {
+     "id": "h-entrance",
+     "kind": "window-shape",
+     "where": "the entrance in the gable bay: a wide low arch on short piers over a recessed porch (x 55-185, y 545-650, t 1.5-4.9, h 3.0-5.8), a pedimented triple window over it (pediment y 400-440)",
+     "approxSizeM": [
+      3.4,
+      5.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "segmental arch band and dark porch recess; a triangular pediment over the triple window"
+    },
+    {
+     "id": "h-arched-windows",
+     "kind": "window-shape",
+     "where": "the four middle bays: first-floor (piano nobile) triple windows with transoms under segmental arched heads and moulded archivolts (y 210-390, h 9.9-14.7; axes t 10.2, 14.7, 19.3, 23.9)",
+     "approxSizeM": [
+      3.2,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "tripleWindow() with segBand head and archivolt"
+    },
+    {
+     "id": "h-bel-etage",
+     "kind": "window-shape",
+     "where": "the bel-etage triple windows of the middle bays with transoms and stone lintels (y 440-615, h 4.0-8.6), and the four-light ranges of the top-gable bay under an entablature with pilaster capitals",
+     "approxSizeM": [
+      3.2,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "tripleWindow() flat-headed; quadWindow() with the entablature"
+    },
+    {
+     "id": "h-mezzanine",
+     "kind": "window-shape",
+     "where": "mezzanine under the cornice: four small square lights per middle bay between stone piers (y 128-182, h 15.4-16.8)",
+     "approxSizeM": [
+      3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "four lights per bay with sill and lintel bands"
+    },
+    {
+     "id": "h-cornice",
+     "kind": "other",
+     "where": "corbel table and projecting cornice with small dies along the crown, 17.3-18.6 m, over the middle bays (y 60-110)",
+     "approxSizeM": [
+      21.7,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "corbel blocks every 0.8 m under a bed mould and corona, dies on the crown"
+    },
+    {
+     "id": "h-topgevel",
+     "kind": "other",
+     "where": "right wide bay t 28.7-33.4: a top gable to 21.3 m with stepped shoulders, pinnacle piers and a round-arched tympanum (x 1105-1210, y 0-80), two paired lights in it, balustraded parapets either side (x 1035-1100, 1240-1300)",
+     "approxSizeM": [
+      4.7,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "topGable(): stepped stone outline, pier pinnacles, half-round tympanum relief, two lights, balustrades"
+    },
+    {
+     "id": "h-tower",
+     "kind": "tower",
+     "where": "the narrow corner bay t 34.3-37.8 rising as a tower block to 21.5 m under a slate hipped roof with a crocket finial (piron) to 22.9 m (register; aimed view x 690-740, y 270-330)",
+     "approxSizeM": [
+      3.5,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "stone tower block, slate pyramid hip roof, stone finial; single windows down the bay"
+    },
+    {
+     "id": "h-rustica",
+     "kind": "other",
+     "where": "souterrain zone of rusticated hard stone to the water table at 2.6 m, pairs of barred souterrain windows under each bay (y 650-765)",
+     "approxSizeM": [
+      38,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "blue-grey stone courses with joints, barred dark windows"
+    },
+    {
+     "id": "h-door",
+     "kind": "window-shape",
+     "where": "double panelled door under a five-sided pediment at the corner bay (x 1350-1412, y 640-740)",
+     "approxSizeM": [
+      1.6,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "dark door slab with panels and a five-sided stone pediment"
+    },
+    {
+     "id": "h-fence",
+     "kind": "balcony-ironwork",
+     "where": "natural-stone posts with a wrought-iron fence along the front before the souterrain (register; x 480-1440, y 680-745)",
+     "approxSizeM": [
+      30,
+      1.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "stone posts at the bay piers joined by a black two-rail fence with bars"
+    },
+    {
+     "id": "h-dormers",
+     "kind": "window-shape",
+     "where": "four small dormers with paired windows under shed roofs on the slate roof over the middle bays (x 385-945, y 0-50; set back, so they read 10-30 px toward the camera)",
+     "approxSizeM": [
+      1.7,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "dormer box with two lights, white trim and a lean-to slate roof on each middle axis"
+    },
+    {
+     "id": "h-chimneys",
+     "kind": "other",
+     "where": "four rendered chimneys with projecting cap slabs on the ridge (register; aimed view)",
+     "approxSizeM": [
+      0.9,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000355_pano_0000_000975",
+     "how": "stone stacks with a wider cap on the 3DBAG roof at four positions along the ridge"
+    },
+    {
+     "id": "h-brick-front",
+     "kind": "window-shape",
+     "where": "the red-brick block south-west of the bank (t 38.2-57.9): five axes of white cross-windows on four storeys between brick piers, a stone band course with stepped panels at 15.1-16.4 m, a stone cornice, a hard-stone plinth with basement windows",
+     "approxSizeM": [
+      19.7,
+      19.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000431",
+     "how": "crossWindow() grid, pier strips, stone bands and cornice"
+    }
+   ],
+   "note": "The Herengracht front (ring edge 8, 58.2 m, t from the north-east end), read on the 2021 frontal crop (w01-299.jpg, 37.84 px/m, h = (765 - y) / 37.84 from the street where the parked cars stand; the crop base is the canal quay) with the 2017 crop and the aimed view for the gable tops the crop cuts at 20 m. The pand holds two buildings on this front: the Associatie Cassa bank (C.B. Posthumus Meyjes 1900-1902, rijksmonument 518339: hard- and tuff-stone, seven bays over 38 m, x 0-1440) and, south-west of it, a five-storey red-brick office block of five axes (x 1440-2191). The bank widths match the 3DBAG wall steps: the point gable 0.7-7.0 m (23.9 m), the top gable 28.7-33.4 m (21.3 m), the corner tower 34.3-37.8 m (22.9 m)."
+  },
+  {
+   "tag": "w02-191",
+   "bearing": 191,
+   "lengthM": 34.4,
+   "centre": [
+    4.88793,
+    52.3740035
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002360_pano_0005_000047",
+   "capturedAt": "2021-12-29",
+   "checked": true,
+   "items": [],
+   "note": "The aimed 2021 view (35 m, 41 deg) frames a neighbouring red-brick house with stone corner pier and the number 203B, not this pand's south wall; nothing of this building to list. The model keeps the 3DBAG wall in brick."
+  },
+  {
+   "tag": "w03-120",
+   "bearing": 120,
+   "lengthM": 20.4,
+   "centre": [
+    4.888328,
+    52.374271
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "No panorama reaches this wall (block interior); left as the 3DBAG wall."
+  },
+  {
+   "tag": "w04-23",
+   "bearing": 23,
+   "lengthM": 17.1,
+   "centre": [
+    4.888439,
+    52.3744735
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001672_pano_0000_001045",
+   "capturedAt": "2020-04-24",
+   "checked": true,
+   "items": [],
+   "note": "Rectified 2020 crop shows dark brick with white-framed windows and a white shopfront with arched transom lights; the 17 m wall is framed at about a quarter of its width (the camera stands in the narrow side street), so it is only a texture read: an ordinary painted-brick side wall, no ornament. Plain shell wall."
+  },
+  {
+   "tag": "w05-200",
+   "bearing": 200,
+   "lengthM": 8.6,
+   "centre": [
+    4.8884605,
+    52.374406
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "No panorama reaches this wall (block interior); left as the 3DBAG wall."
+  },
+  {
+   "tag": "w06-29",
+   "bearing": 29,
+   "lengthM": 5.3,
+   "centre": [
+    4.888226,
+    52.3744705
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002984_pano_0011_000123",
+   "capturedAt": "2023-02-27",
+   "checked": true,
+   "items": [],
+   "note": "The 2023 aimed view (42 deg) shows ordinary brick canal-house fronts with stoops; no ornament attributable to this pand. Plain shell wall."
+  },
+  {
+   "tag": "w07-191",
+   "bearing": 191,
+   "lengthM": 5,
+   "centre": [
+    4.888271,
+    52.37417
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002936_pano_0004_000018",
+   "capturedAt": "2023-01-16",
+   "checked": true,
+   "items": [],
+   "note": "Dark crop (2023): dark brick with two white-framed windows; no ornament. Plain shell wall."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

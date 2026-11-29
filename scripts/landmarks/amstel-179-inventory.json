@@ -1,0 +1,199 @@
+{
+ "schemaVersion": 1,
+ "id": "amstel-179",
+ "pand": "0363100012170755",
+ "brief": "scripts/landmarks/amstel-179-brief.md",
+ "signature": [
+  "a-cafe-front",
+  "a-lempicka",
+  "a-centre-axis",
+  "a-dormers",
+  "a-extension",
+  "a-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 23.9,
+   "centre": [
+    4.9048955,
+    52.3606685
+   ],
+   "evidence": "photo",
+   "panoId": "20241203_0939_Track10-1_Sphere_00277",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "a-cafe-front",
+     "kind": "canopy",
+     "where": "whole ground storey 0-5.9 m: grey painted pilasters and fascia, black panels between, a row of black canvas awnings at 2.7-3.4 m over the terrace glazing (2025 y 600-895)",
+     "approxSizeM": [
+      23.9,
+      5.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03048",
+     "how": "cafeFront(): grey fascia and pilasters, black infill panels, quarter-round black awnings per bay, dark glazing behind"
+    },
+    {
+     "id": "a-lempicka",
+     "kind": "lettering",
+     "where": "\"BAR LEMPICKA\" gold capitals on the black panel at t 9.3-12.4, h 3.9-4.7 (2025 x 465-620, y 655-695), small BAR above",
+     "approxSizeM": [
+      3.1,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03048",
+     "how": "letters() 5x7 capitals in the gold palette colour"
+    },
+    {
+     "id": "a-flags",
+     "kind": "sign",
+     "where": "four red-orange cafe flags on poles from the pilasters at h 3.9-5.3 (2024 red, 2025 orange; x 255, 375 and on the extension 810, 1005)",
+     "approxSizeM": [
+      0.35,
+      1.4
+     ],
+     "plan": "simplified",
+     "seenIn": "20241203_0939_Track10-1_Sphere_00277",
+     "how": "a thin flag panel on a short pole per pilaster"
+    },
+    {
+     "id": "a-centre-axis",
+     "kind": "window-shape",
+     "where": "the house side axis at t 4.7: first-floor T-window in a stucco surround with flared ears and a sill block, a segmental cornice hood over it; second-floor window in a lugged surround with a keystone (2025 x 165-305, y 230-600)",
+     "approxSizeM": [
+      2.8,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03048",
+     "how": "stuccoAxis(): surround frame slabs, flared feet, sill block, segmental hood (segBand), keystone"
+    },
+    {
+     "id": "a-cornice",
+     "kind": "other",
+     "where": "stucco cornice at 14.2-14.6 m on paired scrolled consoles over the brick house (2025 y 160-225, consoles at x 170-295 and 470-485)",
+     "approxSizeM": [
+      12.7,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03048",
+     "how": "cornice band and corona with console blocks"
+    },
+    {
+     "id": "a-dormers",
+     "kind": "window-shape",
+     "where": "dormer on the slate mansard over the axis: stucco cheeks with scrolls, pilasters and a triangular pediment (2025 x 180-295, y 40-165, h 14.6-17.1); a skylight to the east",
+     "approxSizeM": [
+      2.3,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03048",
+     "how": "pedimentDormer(): box, glass, pilasters, triangular pediment, scroll cheeks"
+    },
+    {
+     "id": "a-extension",
+     "kind": "window-shape",
+     "where": "the cream 1927 extension and strip (t 9.9-23.9): seven tall first-floor windows with dark frames at h 6.5-9.4, flat pilasters, a frieze and a cornice at 10.6-11.0 m (2024 x 518-1148)",
+     "approxSizeM": [
+      14,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "20241203_0939_Track10-1_Sphere_00277",
+     "how": "cream stucco skin, window row, pilaster strips and cornice"
+    },
+    {
+     "id": "a-mansard",
+     "kind": "other",
+     "where": "slate mansard roof behind the cornice (2025 y 110-165)",
+     "approxSizeM": [
+      9.9,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_03048",
+     "how": "slate skin leaning from the cornice crown to the 3DBAG roof"
+    }
+   ],
+   "note": "The Sarphatistraat side (ring edge 3, 24.0 m, t from the west corner): the 1872 brick house side (t 0-9.9) with one accented axis, the cream stucco strip that rises to the house cornice (t 9.9-12.7) and the 1927 two-storey cream cafe extension (t 12.7-23.9), all over the full-length Bar Lempicka cafe ground storey. Read on the 2025 frontal crop (w01-162.alt.jpg, 50.1 px/m, h = (895 - y) / 50.1) and the 2024 crop (w01-162.jpg) for the extension windows the 2025 tree hides. The 3DBAG keeps the 14.15 m wall to t 13.9 where the photo shows the tall strip ending at 12.7."
+  },
+  {
+   "tag": "w02-252",
+   "bearing": 252,
+   "lengthM": 6.8,
+   "centre": [
+    4.9047135,
+    52.360663
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001181_pano_0000_004946",
+   "capturedAt": "2019-05-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "a-amstel-axes",
+     "kind": "window-shape",
+     "where": "three axes at t 1.06, 3.2, 5.35: T-windows (transom with upper lights) at h 6.6-9.0 and 10.3-12.3 under brick relieving arches; the centre in the stucco surround with hood and keystone as on the side",
+     "approxSizeM": [
+      6.8,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001181_pano_0000_004946",
+     "how": "tWindow() per axis plus stuccoAxis() on the centre"
+    },
+    {
+     "id": "a-balcony",
+     "kind": "balcony-ironwork",
+     "where": "small black iron balconette at the centre first-floor window (2021 x 115-190, y 355-395)",
+     "approxSizeM": [
+      1.4,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001984_pano_0000_000366",
+     "how": "a black rail and three uprights on a stone slab"
+    },
+    {
+     "id": "a-amstel-dormer",
+     "kind": "window-shape",
+     "where": "pedimented dormer over the centre axis (2019 x 95-210, y 30-140)",
+     "approxSizeM": [
+      2.3,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001181_pano_0000_004946",
+     "how": "pedimentDormer()"
+    },
+    {
+     "id": "a-amstel-cafe",
+     "kind": "canopy",
+     "where": "grey painted cafe ground storey with a large window and the house door (2021 x 10-330, y 400-590)",
+     "approxSizeM": [
+      6.8,
+      5.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001984_pano_0000_000366",
+     "how": "grey fascia and pilasters, one large dark window and a door, no awning"
+    }
+   ],
+   "note": "The Amstel front (ring edge 2, 6.8 m, t from the north party wall): three axes of T-windows, the centre accented as on the side and with a balcony; read on the 2019 crop (w02-252.jpg, 50 px/m, h = (885 - y) / 50, the cornice aligned with the side front) and the 2021 crop (w02-252.alt.jpg) for the ground storey; the 2019 truck hides the ground storey."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
