@@ -1,213 +1,91 @@
 /**
- * The pre-integration gate (`npm run check:canal`).
+ * The pre-integration gate (`npm run check:canal`), and each of its CI parts (`check:canal:core|rail|rest|joins`).
  *
- * This replaced a single 104-step `&&` chain in package.json. That stopped at
- * the first failure without saying what else was broken, ran everything one
- * at a time, and could not be read or edited. Now:
+ * This replaced a 104-step `&&` chain in package.json (core, 2026-10) and then the four parts run one after another
+ * (rail, rest and joins were still `&&` chains; ~30 min on the Mac, 2026-11-29). Now one runner takes every step of
+ * the parts asked for (scripts/check-canal/steps.ts):
  *
- *   1. lint, then the builds, in order and fail-fast: checks read the bundles
- *      the builds write, so a failed build makes every later result a lie;
- *   2. every check, in parallel (`--jobs`, default half the cores), continuing
- *      past failures;
- *   3. the production Storybook build;
+ *   1. lint, then the builds, in order and fail-fast (part core): checks read the bundles the builds write, so a
+ *      failed build makes every later result a lie. Steps that read only typed sources and the extracts (the
+ *      GroundStore checks, `early`) start beside them;
+ *   2. every other step, `--jobs` slots at a time, longest first (durations of the last run, in
+ *      .cache/check-canal-times.json), continuing past failures. The long poles are shards: check:bridge-gaps
+ *      `--shard=i/n` steps, check:rail-joins `--jobs=n` (one step taking n slots). Playwright specs run one at a
+ *      time on a private PW_PORT/PORT, through the machine's browser queue (/tmp/canal-pw.sh) when it is installed;
+ *   3. a summary with each failure's output (full logs in a temp directory). Exit code is non-zero if anything
+ *      failed or was skipped by a failed build.
  *
- * and a summary at the end with each failure's output. Exit code is non-zero
- * if anything failed.
- *
- * Usage: npm run check:canal [-- --jobs=4] [-- --only=road] [-- --skip=check:facade-rebuild]
- *                            [-- --no-storybook]
+ * Usage: npm run check:canal [-- --part=rail,joins] [-- --jobs=8] [-- --only=road] [-- --skip=a,b] [-- --no-storybook]
+ *        [-- --list]   (print the steps in run order, run nothing)
+ * Env:   CHECK_CANAL_JOBS (slots; default 60 % of the cores, at least 2), PW_PORT (else a free port is picked).
  */
 import { spawn } from 'node:child_process';
-import { availableParallelism } from 'node:os';
-
-/** Generated bundles and published CSS. Order is kept from the old chain. */
-const BUILDS = [
-  'build:facade-registration-browser',
-  'publish:enamel-css',
-  'build:canal-orientation-pois',
-  'build:canal-road-graph',
-  'build:canal-ferry',
-  'build:canal-road-projection',
-  'build:canal-road-surface',
-  'build:canal-ui',
-  'build:canal-building-tiles',
-  'build:canal-cards',
-  'build:canal-answer-path',
-  'build:canal-route-selection',
-  'build:canal-boat-corridor',
-  'build:canal-city-overview',
-  'build:canal-preferences',
-  'build:canal-transit',
-  'build:canal-overlay',
-  'build:canal-game-landmarks',
-  'build:canal-game-recall',
-  'build:canal-game-presentation',
-  'build:canal-buildings',
-  // Game bundles the old chain never rebuilt, so a stale one could pass the
-  // gate (the signature-landmark bundle did, 2026-09-30).
-  'build:canal-car',
-  'build:canal-three',
-  'build:canal-3d',
-  'build:canal-neighborhoods',
-  'build:canal-bridges',
-  'build:canal-recall-store',
-];
-
-/** Typed checks and named geographic regressions. Independent of each other. */
-const CHECKS = [
-  'check:facade-rebuild',
-  'check:enamel-css',
-  'test:orientation-pois',
-  'test:cycle-tracks',
-  'test:own-pois',
-  'test:building-facts',
-  'test:street-articles',
-  'test:street-art',
-  'test:building-recipes', 'test:canal-elevation', 'test:large-tier', 'test:glb-quality', 'test:facade-compare', 'test:block-kit-installed', 'test:own-ground', 'test:block-face', 'test:own-map', 'test:building-taxonomy', 'test:landmark-cards', 'test:finish-blurb', 'check:bag-gaps', 'check:signature-bundle', 'test:bridge-street-name', 'test:landmark-shading', 'test:rose-gardens', 'test:prism-pick', 'audit:landmark-filler', 'test:geometry-audit',
-  'test:canalhouse-recipes',
-  'test:bridge-register',
-  'test:canal-preferences',
-  'test:transit-extract',
-  'test:transit-routing',
-  'test:canal-cities',
-  'test:canal-overlay',
-  'test:landmark-data',
-  'check:landmark-lods',
-  'test:landmark-lod',
-  'test:landmark-notice',
-  'test:drive-by-trigger',
-  'test:postcard-pacing',
-  'test:landmark-buildings',
-  'test:three-buildings',
-  'test:coplanar-surfaces',
-  'test:landmark-fronts',
-  'test:houseboats',
-  'test:facade-extras',
-  'test:shopfronts',
-  'test:new-build-gaps',
-  'test:poi-renames',
-  'test:roof-shapes',
-  'test:teaching-surface',
-  'test:recall-rules',
-  'test:boat-navigability',
-  'test:city-overview',
-  'test:route-selection',
-  'test:start-heading',
-  'test:route-ribbon',
-  'test:play-delight',
-  'test:canal-game-structure',
-  'test:canal-car',
-  'test:street-follow',
-  'test:canal-buildings',
-  'test:canal-streets',
-  'test:neighborhoods',
-  'test:map-recall-trivia',
-  'test:postcard-images',
-  'test:locate-hints',
-  'test:generic-facades',
-  'test:bridge-crossings',
-  'test:bridge-distractors',
-  'test:bridge-railways',
-  'test:building-tile-source',
-  'test:slippy-tiles',
-  'test:building-ladder',
-  'test:building-composition',
-  'test:pyramidal-roof',
-  'test:building-paint-inherit',
-  'test:rd-coordinates',
-  'test:srs',
-  'test:road-graph',
-  'test:ferry',
-  'test:route-mastery',
-  'test:road-projection',
-  'test:bike-access',
-  'test:cycle-track',
-  'test:road-surface',
-  'test:road-name-heading',
-  'test:bottom-hud',
-  'test:mobile-hud',
-  'test:notice-cards',
-  'test:large-letter-postcard',
-  'test:large-letter-craft',
-  'test:translation',
-  'test:street-name-origins',
-  'test:municipality',
-  'test:canal-answer-path',
-  'test:reachability',
-  'test:facade-coordinates',
-  'test:facade-boundary',
-  'test:facade-record',
-  'test:facade-calibration',
-  'test:facade-openings',
-  'test:facade-rooflines',
-  'test:facade-appearance',
-  'test:facade-build-record',
-  'test:facade-heritage-text',
-  'test:compass',
-  'test:intro-flight',
-  'test:trackpad-twist',
-  'test:recall-clear',
-  'test:recall-practice',
-  'test:recall-forget',
-  'test:canal-clear-all',
-  'test:facts',
-  'test:map-recall-facts',
-  'check:extract-english',
-  'check:encyclopedia-disambiguation',
-  'test:street-wikipedia',
-  'test:osm-buildings',
-  'test:building-colors',
-  'test:facade-grammar',
-  'test:facade-target',
-  'test:facade-point-cloud',
-  'test:point-cloud-geometry',
-  'test:facade-mesh-compiler',
-  'test:rgb-city-demo',
-  'test:wall-colour-publication',
-  'test:lod1-semantic-tags',
-];
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { availableParallelism, loadavg, tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { BUILDS, PARTS, steps, type Part, type Step } from './check-canal/steps.ts';
 
 const argument = (name: string) => process.argv.find(value => value.startsWith(`--${name}=`))?.slice(name.length + 3);
-const jobs = Math.max(1, Number(argument('jobs') || Math.ceil(availableParallelism() / 2)));
+const parts = (argument('part')?.split(',') ?? PARTS) as Part[];
+for (const part of parts) if (!PARTS.includes(part)) throw new Error(`--part=${part}: one of ${PARTS.join(', ')}`);
+const jobs = Math.max(1, Number(argument('jobs') || process.env.CHECK_CANAL_JOBS || Math.max(2, Math.round(availableParallelism() * 0.6))));
 const only = argument('only');
 const skip = new Set((argument('skip') || '').split(',').filter(Boolean));
 const selected = (name: string) => !skip.has(name) && (!only || name.includes(only));
+const withBuilds = parts.includes('core');
 
-interface Result { name: string; ok: boolean; seconds: number; output: string }
+const all = steps(parts, { jobs: withBuilds ? Math.max(1, jobs - 1) : jobs, storybook: !process.argv.includes('--no-storybook') })
+  .filter(step => !skip.has(step.name) && !skip.has(step.script) && (!only || step.name.includes(only)));
 
-function runScript(name: string): Promise<Result> {
+// Longest first, by the last measured run. Untimed: the early (GroundStore) steps first, they are the long poles.
+const TIMES = '.cache/check-canal-times.json';
+const readTimes = (): Record<string, number> => { try { return JSON.parse(readFileSync(TIMES, 'utf8')) as Record<string, number>; } catch { return {}; } };
+const times = readTimes();
+const estimate = (step: Step) => times[step.name] ?? (step.early ? 300 : 0);
+const queue = all.map((step, index) => ({ step, index })).sort((a, b) => estimate(b.step) - estimate(a.step) || a.index - b.index).map(entry => entry.step);
+
+if (process.argv.includes('--list')) {
+  if (withBuilds) process.stdout.write(['lint', ...BUILDS].filter(selected).map(name => `build  ${name}\n`).join(''));
+  for (const step of queue) process.stdout.write(`${step.part.padEnd(6)} ${step.name}${step.args ? ` (-- ${step.args.join(' ')})` : ''}${step.browser ? ' [browser]' : ''}${step.early ? ' [early]' : ''}${step.slots ? ` [${step.slots} slots]` : ''}\n`);
+  process.exit(0);
+}
+
+interface Result { name: string; ok: boolean; skipped?: boolean; seconds: number; output: string }
+
+const freePort = () => new Promise<number>((resolve, reject) => {
+  const server = createServer();
+  server.on('error', reject);
+  server.listen(0, '127.0.0.1', () => { const address = server.address(); server.close(() => resolve(typeof address === 'object' && address ? address.port : 0)); });
+});
+const port = process.env.PW_PORT || String(await freePort());
+const browserQueue = !process.env.CI && existsSync('/tmp/canal-pw.sh') ? '/tmp/canal-pw.sh' : undefined;
+const logDir = mkdtempSync(join(tmpdir(), 'check-canal-'));
+
+function runScript(step: Pick<Step, 'name' | 'script' | 'args' | 'browser'>): Promise<Result> {
   const started = performance.now();
+  const npm = ['npm', 'run', '--silent', step.script, ...(step.args ? ['--', ...step.args] : [])];
+  const [command, ...args] = step.browser && browserQueue ? ['bash', browserQueue, ...npm] : npm;
+  const env = { ...process.env, FORCE_COLOR: '0', ...(step.browser ? { PW_PORT: port, PORT: port } : {}) };
   return new Promise(resolve => {
-    const child = spawn('npm', ['run', '--silent', name], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, FORCE_COLOR: '0' } });
+    const child = spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'], env });
     const chunks: Buffer[] = [];
     child.stdout.on('data', (chunk: Buffer) => chunks.push(chunk));
     child.stderr.on('data', (chunk: Buffer) => chunks.push(chunk));
-    child.on('close', code => resolve({
-      name, ok: code === 0, seconds: (performance.now() - started) / 1000, output: Buffer.concat(chunks).toString('utf8'),
-    }));
+    child.on('close', code => {
+      const output = Buffer.concat(chunks).toString('utf8');
+      writeFileSync(join(logDir, `${step.name.replace(/[^\w.-]+/g, '_')}.log`), output);
+      resolve({ name: step.name, ok: code === 0, seconds: (performance.now() - started) / 1000, output });
+    });
   });
 }
 
 const results: Result[] = [];
+const running = new Map<string, number>();
 const report = (result: Result) => {
   results.push(result);
-  process.stdout.write(`${result.ok ? '  ✓' : '  ✗'} ${result.name} ${result.seconds.toFixed(1)}s\n`);
+  process.stdout.write(`${result.skipped ? '  -' : result.ok ? '  ✓' : '  ✗'} ${result.name} ${result.skipped ? 'skipped' : `${result.seconds.toFixed(1)}s`}\n`);
 };
-
-async function phase(title: string, names: string[], parallel: number, failFast: boolean): Promise<boolean> {
-  const queue = names.filter(selected);
-  if (!queue.length) return true;
-  process.stdout.write(`${title} (${queue.length}${parallel > 1 ? `, ${parallel} at a time` : ''})\n`);
-  let failed = false, next = 0;
-  await Promise.all(Array.from({ length: Math.min(parallel, queue.length) }, async () => {
-    while (next < queue.length && !(failFast && failed)) {
-      const result = await runScript(queue[next++]);
-      report(result);
-      if (!result.ok) failed = true;
-    }
-  }));
-  return !failed;
-}
 
 /** Committed bundles a fresh build changed: a source edited without its
  *  bundle, or the reverse. A warning, not a failure, since work in progress
@@ -222,25 +100,99 @@ function changedBundles(): Promise<string[]> {
 }
 
 const started = performance.now();
-const bundlesBefore = new Set(await changedBundles());
-const built = await phase('Builds', ['lint', ...BUILDS], 1, true);
-const rebuilt = (await changedBundles()).filter(file => !bundlesBefore.has(file));
-if (rebuilt.length) {
-  process.stdout.write(`\n⚠ The builds changed committed bundles; commit them with their sources:\n${rebuilt.map(file => `    ${file}`).join('\n')}\n\n`);
-}
-if (built) {
-  await phase('Checks', CHECKS, jobs, false);
-  if (!process.argv.includes('--no-storybook')) await phase('Storybook', ['build-storybook'], 1, true);
-} else {
-  process.stdout.write('A build failed; checks skipped, since they would read stale bundles.\n');
+process.stdout.write(`check:canal ${parts.join(', ')}: ${queue.length} steps${withBuilds ? ` after lint and ${BUILDS.length} builds` : ''}, ${jobs} slots, `
+  + `load ${loadavg().map(value => value.toFixed(1)).join(' ')}; browser specs one at a time on port ${port}${browserQueue ? ' via the browser queue' : ''}; logs in ${logDir}\n`);
+
+// The builds take one slot and run in order, fail-fast; `buildState` holds back every step that is not early.
+let buildState: 'running' | 'ok' | 'failed' = withBuilds ? 'running' : 'ok';
+let free = jobs;
+let browserBusy = false;
+const pending = [...queue];
+let wake: () => void = () => {};
+const changed = () => wake();
+
+async function builds() {
+  free -= 1;
+  const bundlesBefore = new Set(await changedBundles());
+  for (const name of ['lint', ...BUILDS].filter(selected)) {
+    const result = await runScript({ name, script: name });
+    report(result);
+    if (!result.ok) { buildState = 'failed'; break; }
+  }
+  const rebuilt = (await changedBundles()).filter(file => !bundlesBefore.has(file));
+  if (rebuilt.length) {
+    process.stdout.write(`\n⚠ The builds changed committed bundles; commit them with their sources:\n${rebuilt.map(file => `    ${file}`).join('\n')}\n\n`);
+  }
+  if (buildState === 'running') buildState = 'ok';
+  else process.stdout.write('A build failed; the steps that read bundles are skipped, since they would read stale ones.\n');
+  free += 1;
+  changed();
 }
 
+const width = (step: Step) => Math.min(step.slots ?? 1, jobs);
+
+function start(step: Step) {
+  free -= width(step);
+  if (step.browser) browserBusy = true;
+  running.set(step.name, performance.now());
+  void runScript(step).then(result => {
+    free += width(step);
+    if (step.browser) browserBusy = false;
+    running.delete(step.name);
+    report(result);
+    changed();
+  });
+}
+
+/** Start whatever fits, in queue order; a step too wide for the free slots waits without holding back narrower ones. */
+function pump() {
+  for (let i = 0; i < pending.length && free > 0;) {
+    const step = pending[i];
+    if (buildState === 'failed' && !step.early) {
+      pending.splice(i, 1);
+      report({ name: step.name, ok: false, skipped: true, seconds: 0, output: 'skipped: a build failed' });
+      continue;
+    }
+    if ((!step.early && buildState !== 'ok') || (step.browser && browserBusy) || width(step) > free) { i++; continue; }
+    pending.splice(i, 1);
+    start(step);
+  }
+}
+
+const heartbeat = setInterval(() => {
+  if (!running.size) return;
+  const now = performance.now();
+  const list = [...running].map(([name, since]) => `${name} ${((now - since) / 1000).toFixed(0)}s`).join(', ');
+  process.stdout.write(`  … ${((now - started) / 60000).toFixed(1)} min, running: ${list}${pending.length ? `; ${pending.length} waiting` : ''}\n`);
+}, 60_000);
+
+const buildsDone = withBuilds ? builds() : Promise.resolve();
+for (;;) {
+  const next = new Promise<void>(resolve => { wake = resolve; });
+  pump();
+  if (!pending.length && !running.size && buildState !== 'running') break;
+  await next;
+}
+await buildsDone;
+clearInterval(heartbeat);
+
+// Durations for the next run's order (.cache is shared by the worktrees: write whole, then rename).
+try {
+  const merged = { ...readTimes() };
+  for (const result of results) if (!result.skipped) merged[result.name] = Math.round(result.seconds);
+  mkdirSync('.cache', { recursive: true });
+  writeFileSync(`${TIMES}.${process.pid}`, `${JSON.stringify(merged, null, 1)}\n`);
+  renameSync(`${TIMES}.${process.pid}`, TIMES);
+} catch { /* ordering only */ }
+
 const failures = results.filter(result => !result.ok);
-for (const failure of failures) {
+for (const failure of failures.filter(result => !result.skipped)) {
   const tail = failure.output.trim().split('\n').slice(-40).join('\n');
   process.stdout.write(`\n──── ${failure.name} ────\n${tail}\n`);
 }
+const slowest = results.filter(result => !result.skipped).sort((a, b) => b.seconds - a.seconds).slice(0, 8);
+process.stdout.write(`\nslowest: ${slowest.map(result => `${result.name} ${result.seconds.toFixed(0)}s`).join(', ')}\n`);
 const minutes = ((performance.now() - started) / 60000).toFixed(1);
-process.stdout.write(`\n${results.length - failures.length} passed, ${failures.length} failed in ${minutes} min`
-  + `${failures.length ? `: ${failures.map(failure => failure.name).join(', ')}` : ''}\n`);
+process.stdout.write(`${results.length - failures.length} passed, ${failures.length} failed in ${minutes} min`
+  + `${failures.length ? `: ${failures.map(failure => failure.name).join(', ')}` : ''} (logs in ${logDir})\n`);
 process.exit(failures.length ? 1 : 0);
