@@ -16045,8 +16045,8 @@
     function update(attribute, bufferType) {
       if (attribute.isInterleavedBufferAttribute) attribute = attribute.data;
       if (attribute.isGLBufferAttribute) {
-        const cached5 = buffers.get(attribute);
-        if (!cached5 || cached5.version < attribute.version) {
+        const cached6 = buffers.get(attribute);
+        if (!cached6 || cached6.version < attribute.version) {
           buffers.set(attribute, {
             buffer: attribute.buffer,
             type: attribute.type,
@@ -27427,11 +27427,11 @@ void main() {
 
   // src/canalRecall/shopProps/flags.ts
   function flag(global, query, env) {
-    let cached5;
+    let cached6;
     return () => {
       const g = globalThis;
       if (typeof g[global] === "boolean") return g[global];
-      return cached5 ??= query.test(g.location?.search ?? "") || g.process?.env?.[env] === "1";
+      return cached6 ??= query.test(g.location?.search ?? "") || g.process?.env?.[env] === "1";
     };
   }
   var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
@@ -27451,7 +27451,7 @@ void main() {
   // src/canalRecall/retailR3.ts
   function flag2(param, envName, global) {
     const re = new RegExp(`[?&]${param}=([01])\\b`);
-    let cached5;
+    let cached6;
     const enabled = (search, env) => {
       const q2 = search ? re.exec(search)?.[1] : void 0;
       const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
@@ -27462,7 +27462,7 @@ void main() {
       on() {
         const g = globalThis;
         if (typeof g[global] === "boolean") return g[global];
-        return cached5 ??= enabled(g.location?.search ?? null, g.process?.env?.[envName] ?? null);
+        return cached6 ??= enabled(g.location?.search ?? null, g.process?.env?.[envName] ?? null);
       }
     };
   }
@@ -27471,6 +27471,20 @@ void main() {
   var TPL_BLADE = flag2("tplBlade", "TPL_BLADE", "__canalRecallTplBlade");
   var HB_MARK = flag2("hbMark", "HB_MARK", "__canalRecallHbMark");
 
+  // src/canalRecall/retailIndie3.ts
+  var RETAIL_INDIE3_DEFAULT = true;
+  function retailIndie3Enabled(search, env) {
+    const q2 = search ? /[?&]retailIndie3=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_INDIE3_DEFAULT : v === "1";
+  }
+  var cached;
+  function retailIndie3On() {
+    const g = globalThis;
+    if (typeof g.__canalRecallRetailIndie3 === "boolean") return g.__canalRecallRetailIndie3;
+    return cached ??= retailIndie3Enabled(g.location?.search ?? null, g.process?.env?.RETAIL_INDIE3 ?? null);
+  }
+
   // src/canalRecall/retailIndie2.ts
   var RETAIL_INDIE2_DEFAULT = true;
   function retailIndie2Enabled(search, env) {
@@ -27478,32 +27492,60 @@ void main() {
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_INDIE2_DEFAULT : v === "1";
   }
-  var cached;
+  var cached2;
   function retailIndie2On() {
     const g = globalThis;
     if (typeof g.__canalRecallRetailIndie2 === "boolean") return g.__canalRecallRetailIndie2;
-    return cached ??= retailIndie2Enabled(g.location?.search ?? null, g.process?.env?.RETAIL_INDIE2 ?? null);
+    return cached2 ??= retailIndie2Enabled(g.location?.search ?? null, g.process?.env?.RETAIL_INDIE2 ?? null);
   }
 
   // src/canalRecall/retailIndependents.ts
-  var INDIE_TEMPLATES = ["eatery", "takeaway", "boutique", "beautySalon", "minimarket", "coffeeBar", "jeweller", "furnishing", "laundry", "fishmonger"];
+  var INDIE_TEMPLATES = [
+    "eatery",
+    "takeaway",
+    "boutique",
+    "beautySalon",
+    "minimarket",
+    "coffeeBar",
+    "jeweller",
+    "furnishing",
+    "laundry",
+    "fishmonger",
+    // Lane r25-c-shop-looks-20261129 (INDIE_R4, `?retailIndie3=0` off): the census's next trades, then five trade families.
+    "sportsShop",
+    "drugstore",
+    "opticien",
+    "electronics",
+    "wineShop",
+    "gallery",
+    "famFood",
+    "famGoods",
+    "famServices",
+    "famHealth",
+    "famHoreca",
+    "homeShop",
+    "secondHand"
+  ];
   var RETAIL_INDIE_DEFAULT = true;
   function retailIndieEnabled(search, env) {
     const q2 = search ? /[?&]retailIndie=([01])\b/.exec(search)?.[1] : void 0;
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_INDIE_DEFAULT : v === "1";
   }
-  var cached2;
+  var cached3;
   function retailIndieOn() {
     const g = globalThis;
     if (typeof g.__canalRecallRetailIndie === "boolean") return g.__canalRecallRetailIndie;
-    return cached2 ??= retailIndieEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_INDIE ?? null);
+    return cached3 ??= retailIndieEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_INDIE ?? null);
   }
   var INDIE_ACCEPTED = /* @__PURE__ */ new Set(["takeaway", "boutique", "minimarket", "coffeeBar"]);
   var INDIE_R2 = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
   var INDIE_R2_ACCEPTED = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
   var isIndieTemplate = (t) => INDIE_TEMPLATES.includes(t);
-  var indieDrawn = (t) => isIndieTemplate(t) && retailIndieOn() && (t === "beautySalon" && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
+  var indieDrawn = (t) => isIndieTemplate(t) && retailIndieOn() && (INDIE_R4.has(t) ? retailIndie2On() && retailIndie3On() && INDIE_R4_ACCEPTED.has(t) : t === "beautySalon" && retailIndie2On() && retailIndie3On() && SALON4_ACCEPTED ? true : t === "beautySalon" && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
+  var INDIE_R4 = /* @__PURE__ */ new Set(["sportsShop", "drugstore", "opticien", "electronics", "wineShop", "gallery", "famFood", "famGoods", "famServices", "famHealth", "famHoreca", "homeShop", "secondHand"]);
+  var INDIE_R4_ACCEPTED = /* @__PURE__ */ new Set(["sportsShop", "opticien", "electronics", "famFood", "famGoods", "famServices", "famHoreca", "homeShop", "secondHand"]);
+  var SALON4_ACCEPTED = true;
   var SALON3_ACCEPTED = false;
   var INDIE_LOOKS = {
     eatery: { fascia: "#2b2724", letters: "#efe6d2", word: "name", content: "counter", lit: false, goods: "cafe", face: "serif" },
@@ -27520,7 +27562,31 @@ void main() {
     jeweller: { fascia: "#262022", letters: "#d9b56a", word: "name", content: "shelves", lit: true, goods: "jewels", face: "serif" },
     furnishing: { fascia: "#2a2724", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif" },
     laundry: { fascia: "#2756a0", letters: "#ffffff", word: "name", content: "shelves", lit: true, goods: "laundry", face: "condensed" },
-    fishmonger: { fascia: "#f2f0ea", letters: "#1f3f73", word: "name", content: "counter", lit: true, goods: "fish", face: "condensed" }
+    fishmonger: { fascia: "#f2f0ea", letters: "#1f3f73", word: "name", content: "counter", lit: true, goods: "fish", face: "condensed" },
+    // Lane r25-c-shop-looks-20261129, read off 9-14 panorama cuts per trade (artifacts/retail-r4/contact, CC BY 4.0):
+    //   sportsShop   a black board with white condensed letters (Run2Day, Smit-Cruyff, Peter Jan), a lit room of kit.
+    //   drugstore    a dark green board, cream serif letters (Grimme, Hermanusje's DROGIST), lit shelves of bottles.
+    //   opticien     a white board, dark letters, a lit wall of frames.
+    //   electronics  a white board, blue condensed letters (Electronics City, PC Rider, Radio Holi), lit phones and posters.
+    //   wineShop     a near-black board, cream serif letters, dim shelves of bottles (as Gall & Gall's measured board).
+    //   gallery      a pale board, dark small serif letters, a white room with framed work.
+    //   famFood      a cream board, brown serif letters, a deli counter; famGoods a charcoal board, cream letters, a lit
+    //   room of mixed goods; famServices a navy board, white letters, no goods: the pand's own shop glass (De Beste, Tours &
+    //   Tickets, King's Tailor: posters and blinds, not a display); famHealth a pale board, blue-grey letters, its own glass;
+    //   famHoreca a dark board, cream serif letters, a dim room.
+    sportsShop: { fascia: "#1e1f22", letters: "#ffffff", word: "name", content: "shelves", lit: true, goods: "sports", face: "condensed" },
+    drugstore: { fascia: "#2c4a3c", letters: "#f2ede0", word: "name", content: "shelves", lit: true, goods: "drugstore", face: "serif" },
+    opticien: { fascia: "#f3f2ee", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "optician", face: "serif" },
+    electronics: { fascia: "#f2f2ef", letters: "#1f4fa0", word: "name", content: "shelves", lit: true, goods: "phones", face: "condensed" },
+    wineShop: { fascia: "#282221", letters: "#e6dcc4", word: "name", content: "shelves", lit: false, goods: "liquor", face: "serif" },
+    gallery: { fascia: "#ebe8e2", letters: "#2a2a2a", word: "name", content: "shelves", lit: true, goods: "gallery", face: "serif" },
+    famFood: { fascia: "#efe7d6", letters: "#5a2e1e", word: "name", content: "counter", lit: true, goods: "deli", face: "serif" },
+    famGoods: { fascia: "#2c2b2d", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "goodsMixed", face: "serif" },
+    famServices: { fascia: "#2c3a4e", letters: "#ffffff", word: "name", content: "shelves", lit: false, face: "condensed" },
+    famHealth: { fascia: "#eef1f1", letters: "#3a5a6e", word: "name", content: "shelves", lit: false, face: "condensed" },
+    famHoreca: { fascia: "#2b2724", letters: "#e9d9b0", word: "name", content: "counter", lit: false, goods: "dining", face: "serif" },
+    homeShop: { fascia: "#2a2724", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif" },
+    secondHand: { fascia: "#e9e6e0", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "clothing", face: "serif" }
   };
   var INDIE_R2_LOOKS = {
     // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
@@ -27531,6 +27597,10 @@ void main() {
   var SALON3_LETTER_M = 0.48;
   var INDIE_R3_LOOKS = {
     beautySalon: { fascia: "#262325", letters: "#ece4da", goods: "beautyDim", face: "serif", lit: false, frame: "#262325", board: "frame", glassWord: void 0, letterM: SALON3_LETTER_M }
+  };
+  var SALON4_LETTER_M = 0.48;
+  var INDIE_R4_LOOKS = {
+    beautySalon: { fascia: "#3a3234", letters: "#f1e6dc", goods: "beautyDim", face: "serif", lit: false, frame: void 0, board: void 0, glassWord: void 0, letterM: SALON4_LETTER_M }
   };
 
   // src/canalRecall/retailGoods.ts
@@ -27769,11 +27839,11 @@ void main() {
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_REAL_DEFAULT : v === "1";
   }
-  var cached3;
+  var cached4;
   function retailRealOn() {
     const g = globalThis;
     if (typeof g.__canalRecallRetailReal === "boolean") return g.__canalRecallRetailReal;
-    return cached3 ??= retailRealEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_REAL ?? null);
+    return cached4 ??= retailRealEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_REAL ?? null);
   }
   var GOODS_BASE = 2;
   var TYPE_BASE = GOODS_BASE + GOODS_LAYERS;
@@ -27788,11 +27858,11 @@ void main() {
     return v === void 0 ? RETAIL_GROUND_DEFAULT : v === "1";
   }
   var RETAIL_HELD_KINDS = ["shopBar"];
-  var cached4;
+  var cached5;
   function retailGroundOn() {
     const g = globalThis;
     if (typeof g.__canalRecallRetailGround === "boolean") return g.__canalRecallRetailGround;
-    return cached4 ??= retailGroundEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_GROUND ?? null);
+    return cached5 ??= retailGroundEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_GROUND ?? null);
   }
   var PUI = {
     /** Glass share of the cell's width (Haarlemmerdijk median 0.63 of the whole front, door and posts included; a cell is
@@ -28053,9 +28123,11 @@ void main() {
   var LOOKS_REAL_R2 = r2(LOOKS_REAL, true);
   var LOOKS_N_R3 = r2(LOOKS_N_R2, false, INDIE_R3_LOOKS);
   var LOOKS_REAL_R3 = r2(LOOKS_REAL_R2, true, INDIE_R3_LOOKS);
+  var LOOKS_N_R4 = r2(LOOKS_N_R2, false, INDIE_R4_LOOKS);
+  var LOOKS_REAL_R4 = r2(LOOKS_REAL_R2, true, INDIE_R4_LOOKS);
   var TEMPLATE_LOOKS = new Proxy(LOOKS_N, { get: (_, k) => {
-    const r3 = retailIndie2On() && SALON3.on();
-    return (retailRealOn() && realAccepted(k) ? r3 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL : r3 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N)[k];
+    const r4 = retailIndie2On() && retailIndie3On() && SALON4_ACCEPTED, r3 = !r4 && retailIndie2On() && SALON3.on();
+    return (retailRealOn() && realAccepted(k) ? r4 ? LOOKS_REAL_R4 : r3 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL : r4 ? LOOKS_N_R4 : r3 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N)[k];
   } });
 
   // src/canalRecall/look/palette.ts

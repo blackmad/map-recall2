@@ -6949,11 +6949,11 @@
 
   // src/canalRecall/shopProps/flags.ts
   function flag(global, query, env) {
-    let cached7;
+    let cached8;
     return () => {
       const g3 = globalThis;
       if (typeof g3[global] === "boolean") return g3[global];
-      return cached7 ??= query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "1";
+      return cached8 ??= query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "1";
     };
   }
   var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
@@ -6983,7 +6983,7 @@
   // src/canalRecall/retailR3.ts
   function flag2(param2, envName, global) {
     const re = new RegExp(`[?&]${param2}=([01])\\b`);
-    let cached7;
+    let cached8;
     const enabled = (search, env) => {
       const q2 = search ? re.exec(search)?.[1] : void 0;
       const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
@@ -6994,7 +6994,7 @@
       on() {
         const g3 = globalThis;
         if (typeof g3[global] === "boolean") return g3[global];
-        return cached7 ??= enabled(g3.location?.search ?? null, g3.process?.env?.[envName] ?? null);
+        return cached8 ??= enabled(g3.location?.search ?? null, g3.process?.env?.[envName] ?? null);
       }
     };
   }
@@ -7003,6 +7003,20 @@
   var TPL_BLADE = flag2("tplBlade", "TPL_BLADE", "__canalRecallTplBlade");
   var HB_MARK = flag2("hbMark", "HB_MARK", "__canalRecallHbMark");
 
+  // src/canalRecall/retailIndie3.ts
+  var RETAIL_INDIE3_DEFAULT = true;
+  function retailIndie3Enabled(search, env) {
+    const q2 = search ? /[?&]retailIndie3=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_INDIE3_DEFAULT : v === "1";
+  }
+  var cached2;
+  function retailIndie3On() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallRetailIndie3 === "boolean") return g3.__canalRecallRetailIndie3;
+    return cached2 ??= retailIndie3Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE3 ?? null);
+  }
+
   // src/canalRecall/retailIndie2.ts
   var RETAIL_INDIE2_DEFAULT = true;
   function retailIndie2Enabled(search, env) {
@@ -7010,32 +7024,60 @@
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_INDIE2_DEFAULT : v === "1";
   }
-  var cached2;
+  var cached3;
   function retailIndie2On() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailIndie2 === "boolean") return g3.__canalRecallRetailIndie2;
-    return cached2 ??= retailIndie2Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE2 ?? null);
+    return cached3 ??= retailIndie2Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE2 ?? null);
   }
 
   // src/canalRecall/retailIndependents.ts
-  var INDIE_TEMPLATES = ["eatery", "takeaway", "boutique", "beautySalon", "minimarket", "coffeeBar", "jeweller", "furnishing", "laundry", "fishmonger"];
+  var INDIE_TEMPLATES = [
+    "eatery",
+    "takeaway",
+    "boutique",
+    "beautySalon",
+    "minimarket",
+    "coffeeBar",
+    "jeweller",
+    "furnishing",
+    "laundry",
+    "fishmonger",
+    // Lane r25-c-shop-looks-20261129 (INDIE_R4, `?retailIndie3=0` off): the census's next trades, then five trade families.
+    "sportsShop",
+    "drugstore",
+    "opticien",
+    "electronics",
+    "wineShop",
+    "gallery",
+    "famFood",
+    "famGoods",
+    "famServices",
+    "famHealth",
+    "famHoreca",
+    "homeShop",
+    "secondHand"
+  ];
   var RETAIL_INDIE_DEFAULT = true;
   function retailIndieEnabled(search, env) {
     const q2 = search ? /[?&]retailIndie=([01])\b/.exec(search)?.[1] : void 0;
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_INDIE_DEFAULT : v === "1";
   }
-  var cached3;
+  var cached4;
   function retailIndieOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailIndie === "boolean") return g3.__canalRecallRetailIndie;
-    return cached3 ??= retailIndieEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE ?? null);
+    return cached4 ??= retailIndieEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE ?? null);
   }
   var INDIE_ACCEPTED = /* @__PURE__ */ new Set(["takeaway", "boutique", "minimarket", "coffeeBar"]);
   var INDIE_R2 = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
   var INDIE_R2_ACCEPTED = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
   var isIndieTemplate = (t) => INDIE_TEMPLATES.includes(t);
-  var indieDrawn = (t) => isIndieTemplate(t) && retailIndieOn() && (t === "beautySalon" && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
+  var indieDrawn = (t) => isIndieTemplate(t) && retailIndieOn() && (INDIE_R4.has(t) ? retailIndie2On() && retailIndie3On() && INDIE_R4_ACCEPTED.has(t) : t === "beautySalon" && retailIndie2On() && retailIndie3On() && SALON4_ACCEPTED ? true : t === "beautySalon" && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
+  var INDIE_R4 = /* @__PURE__ */ new Set(["sportsShop", "drugstore", "opticien", "electronics", "wineShop", "gallery", "famFood", "famGoods", "famServices", "famHealth", "famHoreca", "homeShop", "secondHand"]);
+  var INDIE_R4_ACCEPTED = /* @__PURE__ */ new Set(["sportsShop", "opticien", "electronics", "famFood", "famGoods", "famServices", "famHoreca", "homeShop", "secondHand"]);
+  var SALON4_ACCEPTED = true;
   var SALON3_ACCEPTED = false;
   var INDIE_LOOKS = {
     eatery: { fascia: "#2b2724", letters: "#efe6d2", word: "name", content: "counter", lit: false, goods: "cafe", face: "serif" },
@@ -7052,7 +7094,31 @@
     jeweller: { fascia: "#262022", letters: "#d9b56a", word: "name", content: "shelves", lit: true, goods: "jewels", face: "serif" },
     furnishing: { fascia: "#2a2724", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif" },
     laundry: { fascia: "#2756a0", letters: "#ffffff", word: "name", content: "shelves", lit: true, goods: "laundry", face: "condensed" },
-    fishmonger: { fascia: "#f2f0ea", letters: "#1f3f73", word: "name", content: "counter", lit: true, goods: "fish", face: "condensed" }
+    fishmonger: { fascia: "#f2f0ea", letters: "#1f3f73", word: "name", content: "counter", lit: true, goods: "fish", face: "condensed" },
+    // Lane r25-c-shop-looks-20261129, read off 9-14 panorama cuts per trade (artifacts/retail-r4/contact, CC BY 4.0):
+    //   sportsShop   a black board with white condensed letters (Run2Day, Smit-Cruyff, Peter Jan), a lit room of kit.
+    //   drugstore    a dark green board, cream serif letters (Grimme, Hermanusje's DROGIST), lit shelves of bottles.
+    //   opticien     a white board, dark letters, a lit wall of frames.
+    //   electronics  a white board, blue condensed letters (Electronics City, PC Rider, Radio Holi), lit phones and posters.
+    //   wineShop     a near-black board, cream serif letters, dim shelves of bottles (as Gall & Gall's measured board).
+    //   gallery      a pale board, dark small serif letters, a white room with framed work.
+    //   famFood      a cream board, brown serif letters, a deli counter; famGoods a charcoal board, cream letters, a lit
+    //   room of mixed goods; famServices a navy board, white letters, no goods: the pand's own shop glass (De Beste, Tours &
+    //   Tickets, King's Tailor: posters and blinds, not a display); famHealth a pale board, blue-grey letters, its own glass;
+    //   famHoreca a dark board, cream serif letters, a dim room.
+    sportsShop: { fascia: "#1e1f22", letters: "#ffffff", word: "name", content: "shelves", lit: true, goods: "sports", face: "condensed" },
+    drugstore: { fascia: "#2c4a3c", letters: "#f2ede0", word: "name", content: "shelves", lit: true, goods: "drugstore", face: "serif" },
+    opticien: { fascia: "#f3f2ee", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "optician", face: "serif" },
+    electronics: { fascia: "#f2f2ef", letters: "#1f4fa0", word: "name", content: "shelves", lit: true, goods: "phones", face: "condensed" },
+    wineShop: { fascia: "#282221", letters: "#e6dcc4", word: "name", content: "shelves", lit: false, goods: "liquor", face: "serif" },
+    gallery: { fascia: "#ebe8e2", letters: "#2a2a2a", word: "name", content: "shelves", lit: true, goods: "gallery", face: "serif" },
+    famFood: { fascia: "#efe7d6", letters: "#5a2e1e", word: "name", content: "counter", lit: true, goods: "deli", face: "serif" },
+    famGoods: { fascia: "#2c2b2d", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "goodsMixed", face: "serif" },
+    famServices: { fascia: "#2c3a4e", letters: "#ffffff", word: "name", content: "shelves", lit: false, face: "condensed" },
+    famHealth: { fascia: "#eef1f1", letters: "#3a5a6e", word: "name", content: "shelves", lit: false, face: "condensed" },
+    famHoreca: { fascia: "#2b2724", letters: "#e9d9b0", word: "name", content: "counter", lit: false, goods: "dining", face: "serif" },
+    homeShop: { fascia: "#2a2724", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif" },
+    secondHand: { fascia: "#e9e6e0", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "clothing", face: "serif" }
   };
   var INDIE_R2_LOOKS = {
     // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
@@ -7063,6 +7129,10 @@
   var SALON3_LETTER_M = 0.48;
   var INDIE_R3_LOOKS = {
     beautySalon: { fascia: "#262325", letters: "#ece4da", goods: "beautyDim", face: "serif", lit: false, frame: "#262325", board: "frame", glassWord: void 0, letterM: SALON3_LETTER_M }
+  };
+  var SALON4_LETTER_M = 0.48;
+  var INDIE_R4_LOOKS = {
+    beautySalon: { fascia: "#3a3234", letters: "#f1e6dc", goods: "beautyDim", face: "serif", lit: false, frame: void 0, board: void 0, glassWord: void 0, letterM: SALON4_LETTER_M }
   };
 
   // src/canalRecall/retailGoods.ts
@@ -7301,11 +7371,11 @@
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_REAL_DEFAULT : v === "1";
   }
-  var cached4;
+  var cached5;
   function retailRealOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailReal === "boolean") return g3.__canalRecallRetailReal;
-    return cached4 ??= retailRealEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_REAL ?? null);
+    return cached5 ??= retailRealEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_REAL ?? null);
   }
   var GOODS_BASE = 2;
   var TYPE_BASE = GOODS_BASE + GOODS_LAYERS;
@@ -7557,9 +7627,11 @@
   var LOOKS_REAL_R2 = r2(LOOKS_REAL, true);
   var LOOKS_N_R3 = r2(LOOKS_N_R2, false, INDIE_R3_LOOKS);
   var LOOKS_REAL_R3 = r2(LOOKS_REAL_R2, true, INDIE_R3_LOOKS);
+  var LOOKS_N_R4 = r2(LOOKS_N_R2, false, INDIE_R4_LOOKS);
+  var LOOKS_REAL_R4 = r2(LOOKS_REAL_R2, true, INDIE_R4_LOOKS);
   var TEMPLATE_LOOKS = new Proxy(LOOKS_N, { get: (_, k) => {
-    const r32 = retailIndie2On() && SALON3.on();
-    return (retailRealOn() && realAccepted(k) ? r32 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL : r32 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N)[k];
+    const r4 = retailIndie2On() && retailIndie3On() && SALON4_ACCEPTED, r32 = !r4 && retailIndie2On() && SALON3.on();
+    return (retailRealOn() && realAccepted(k) ? r4 ? LOOKS_REAL_R4 : r32 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL : r4 ? LOOKS_N_R4 : r32 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N)[k];
   } });
 
   // src/canalRecall/bayTextures.ts
@@ -11310,8 +11382,8 @@
     const sash = recipe.sash ?? (recipe.family === "punched" ? "plain" : "transom"), trim = recipe.trimDensity ?? "restrained";
     const material = recipe.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick");
     const key = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
-    const cached7 = recipeStyles.get(key);
-    if (cached7) return cached7[(h >>> 4) % cached7.length];
+    const cached8 = recipeStyles.get(key);
+    if (cached8) return cached8[(h >>> 4) % cached8.length];
     const scored = styles.map((v, i) => ({ i, score: (v.shape === "segmental" === (recipe.windowHead === "segmental") ? 8e3 : 0) + ((v.openingGroup ?? "none") === (recipe.openingGroup ?? "none") ? 4e3 : 0) + ((v.groundAssembly ?? "none") === (recipe.groundAssembly ?? "none") ? 2e3 : 0) + ((v.entranceAssembly ?? "none") === (recipe.entranceAssembly ?? "none") ? 1e3 : 0) + ((v.facadeAssembly ?? "none") === (recipe.facadeAssembly ?? "none") ? 1e3 : 0) + ((v.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")) === material ? 25 : 0) + ((v.sash ?? "six-over-six") === sash ? 50 : 0) + (v.trimDensity === trim ? 40 : 0) + ((v.family ?? "masonry") === recipe.family ? 100 : 0) + ((v.proportions ?? "tall") === proportion ? 8 : 0) + (!!v.paleAccents === pale ? 12 : 0) + (v.frameTone === "dark" === dark ? 10 : 0) + ((v.lintel ?? "flat") === lintel ? 6 : 0) }));
     const max = Math.max(...scored.map((v) => v.score)), ties = scored.filter((v) => v.score === max);
     const indices = ties.map((v) => v.i);
@@ -11427,11 +11499,11 @@
     const q2 = search ? /[?&]pilasterTone=(\w+)/.exec(search)?.[1] : void 0, v = q2 ?? env;
     return v === "0" || v === "off" || v === "false" ? false : v === "1" || v === "on" || v === "true" ? true : PILASTER_TONE_DEFAULT_ON;
   }
-  var cached5;
+  var cached6;
   function pilasterToneOn() {
-    if (cached5 !== void 0) return cached5;
+    if (cached6 !== void 0) return cached6;
     const g3 = globalThis;
-    return cached5 = pilasterToneEnabled(g3.location?.search ?? null, g3.process?.env?.PILASTER_TONE ?? null);
+    return cached6 = pilasterToneEnabled(g3.location?.search ?? null, g3.process?.env?.PILASTER_TONE ?? null);
   }
   var PILASTER_ID = "corner-pilasters";
   function pilasterStated(c) {
@@ -15109,11 +15181,11 @@ ${HIGHLIGHT_GLSL}`
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? DRESS_FIT_DEFAULT : v === "1";
   }
-  var cached6;
+  var cached7;
   function dressFitOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallDressFit === "boolean") return g3.__canalRecallDressFit;
-    return cached6 ??= dressFitEnabled(g3.location?.search ?? null, g3.process?.env?.DRESS_FIT ?? null);
+    return cached7 ??= dressFitEnabled(g3.location?.search ?? null, g3.process?.env?.DRESS_FIT ?? null);
   }
   function anchorXs(c) {
     return [c.runStart !== false ? 0.5 : null, c.runEnd !== false ? c.f.len - 0.5 : null].filter((x) => x !== null);
