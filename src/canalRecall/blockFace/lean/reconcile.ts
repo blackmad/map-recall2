@@ -1,0 +1,196 @@
+/**
+ * Lean faces round 5: author compliance. The Sonnet author ignored fields the front read stated and the kit can say
+ * (ruysch-307-393: plot 6 read a stepped gable with a pointed top, drawn a neck with a flat cap; plots 3 and 9 read square
+ * heads, drawn under brick arches like their neighbours; a display window on a BAG-residential ground drawn as a house
+ * door). After the author (and its validator repair), code compares every plot's front read with what the design draws:
+ *   1. mismatches go to ONE targeted repair call naming the fields (scripts/block-face/lean/author.ts);
+ *   2. what still disagrees is applied by code from the front read, one field at a time, each kept only when the kit's
+ *      validator accepts it, with a receipt per field (`code`), or `not-drawn` with the reason.
+ * Pure: the comparison, the code fixes and the repair prompt; the call is in the script.
+ *
+ * Comparison classes (the read is by eye and confuses near neighbours, the repair must not chase noise): no gable =
+ * cornice / flat / absent; neck, bell and raised-neck are one curved class; relieving and segmental heads are one arched
+ * class. Columns: the drawn upper-storey bays must lie in [cols, cols + wideCols] (a wide two-light window may be drawn
+ * as one or two bays).
+ */
+import type {AuthorAnswer} from './author.ts';
+import type {FrontReadFields} from './frontRead.ts';
+
+export type ReadField = 'gable' | 'stepCap' | 'windowHead' | 'ground' | 'erker' | 'bays';
+export interface ReadMismatch { design: string; n: number; field: ReadField; read: string; drawn: string; fix: string }
+export interface ReadReceipt { design: string; n: number; field: ReadField; read: string; drawn: string; how: 'repair' | 'code' | 'not-drawn'; why?: string }
+export interface ReadPlot { n: number; read?: FrontReadFields; use: string; gableOverFullWidth?: boolean }
+
+type Obj = Record<string, any>;
+const NO_GABLE = new Set(['cornice', 'flat', undefined, null, 'none']);
+const CURVED = new Set(['neck', 'bell', 'raised-neck']);
+export const gableClass = (g: unknown) => NO_GABLE.has(g as string) ? 'none' : CURVED.has(g as string) ? 'curved' : String(g);
+const ARCHED = new Set(['relieving', 'segmental']);
+export const headClass = (k: unknown) => k === undefined || k === null || k === 'flat' ? 'flat' : ARCHED.has(k as string) ? 'arched' : String(k);
+
+/** The front, crown and ground a plot draws under an author answer (one-plot designs draw front0 only). */
+export function drawnOf(a: AuthorAnswer, n: number, plotCount: number): {crown: Obj; crownName: string; ground: Obj; groundName: string; front: Obj; windowHead: Obj | undefined} {
+  const front = a.design.fronts[0] as unknown as Obj, x = a.plots.find(p => p.n === n);
+  const crownName = plotCount > 1 && x?.crown && x.crown !== 'main' && a.crowns?.[x.crown] ? x.crown : 'main';
+  const groundName = plotCount > 1 && x?.ground && x.ground !== 'main' && a.grounds?.[x.ground] ? x.ground : 'main';
+  const crown = crownName === 'main' ? front : {gable: front.gable, ...a.crowns![crownName]};
+  const ground = groundName === 'main' ? front : a.grounds![groundName] as Obj;
+  const windowHead = (crownName !== 'main' && a.crowns![crownName].windowHead) || front.windowHead;
+  return {crown, crownName, ground, groundName, front, windowHead};
+}
+
+const upperBays = (f: Obj): number | null => {
+  const b = f.bays;
+  if (typeof b === 'number') return b;
+  if (Array.isArray(b) && b.length) { const up = b.slice(1).filter((v: unknown) => typeof v === 'number'); const s = (up.length ? up : b).slice().sort((p: number, q: number) => p - q); return s[s.length >> 1]; }
+  return null;
+};
+
+/** Every disagreement between a design's front read and what it draws, per plot. */
+export function readMismatches(design: string, a: AuthorAnswer, plots: ReadPlot[]): ReadMismatch[] {
+  const out: ReadMismatch[] = [];
+  for (const p of plots) {
+    const r = p.read;
+    if (!r) continue;
+    const d = drawnOf(a, p.n, plots.length), at = d.crownName === 'main' ? (plots.length > 1 ? 'the design front (main crown)' : 'front0') : `crowns.${d.crownName}`;
+    if (r.gable !== 'unsure') {
+      const want = gableClass(r.gable), have = gableClass(d.crown.gable);
+      if (want !== have) out.push({design, n: p.n, field: 'gable', read: r.gable, drawn: String(d.crown.gable ?? 'none'), fix: `plot ${p.n} reads gable ${r.gable}${r.gable === 'step' && r.stepCap === 'point' ? ' ending in a point' : ''}; give its crown (${at}) gable ${r.gable === 'none' ? 'cornice (no gable; dormers stay)' : r.gable}${plots.length > 1 ? ' (a crown variant of its own when its neighbours differ)' : ''}`});
+      else if (r.gable === 'step' && r.stepCap === 'point' && d.crown.crownStepCap !== 'point') out.push({design, n: p.n, field: 'stepCap', read: 'point', drawn: String(d.crown.crownStepCap ?? 'flat'), fix: `plot ${p.n}'s stepped gable ends in a pointed apex: set crownStepCap "point" on ${at}`});
+    }
+    if (r.windowHead !== 'unsure' && r.windowHead !== 'mixed') {
+      const want = headClass(r.windowHead), have = headClass(d.windowHead?.kind);
+      if (want !== have) out.push({design, n: p.n, field: 'windowHead', read: r.windowHead, drawn: String(d.windowHead?.kind ?? 'flat'), fix: `plot ${p.n}'s upper windows read ${r.windowHead} heads: windowHead.kind ${r.windowHead}${plots.length > 1 ? ' (a crown variant\'s own windowHead when its neighbours differ)' : ''}`});
+    }
+    if (r.ground === 'shop-window' && !d.ground.shopfront && !d.ground.groundFront) out.push({design, n: p.n, field: 'ground', read: 'shop-window', drawn: 'house door', fix: `plot ${p.n}'s ground shows display glazing (BAG ${p.use}): ${p.use === 'residential' ? 'groundFront kind pui (a residential ground never takes a shopfront)' : 'a shopfront, or groundFront pui'} in a ground variant`});
+    if (r.ground === 'house' && (d.ground.shopfront || d.ground.groundFront?.kind === 'pui') && p.use === 'residential') out.push({design, n: p.n, field: 'ground', read: 'house', drawn: d.ground.shopfront ? 'shopfront' : 'pui', fix: `plot ${p.n}'s ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)`});
+    if (r.erker === 'white' || r.erker === 'brick') {
+      const bw = d.front.bayWindows as Obj | undefined;
+      if (!bw) out.push({design, n: p.n, field: 'erker', read: r.erker, drawn: 'none', fix: `plot ${p.n} has a ${r.erker} erker (projecting bay window) on its upper storeys: bayWindows {bays, storeys${r.erker === 'white' ? ', finish "painted"' : ''}}`});
+      else if (r.erker === 'white' && bw.finish !== 'painted' && bw.bays) out.push({design, n: p.n, field: 'erker', read: 'white', drawn: 'brick erker', fix: `plot ${p.n}'s erker is white: bayWindows.finish "painted"`});
+    }
+    if (r.colsSure && r.cols > 0) {
+      const drawn = upperBays(d.front);
+      if (drawn !== null && (drawn < r.cols || drawn > r.cols + r.wideCols)) out.push({design, n: p.n, field: 'bays', read: r.wideCols ? `${r.cols} (${r.wideCols} wide)` : String(r.cols), drawn: String(drawn), fix: `plot ${p.n} shows ${r.cols} window openings per upper storey${r.wideCols ? ` (${r.wideCols} of them wide: ${r.cols}-${r.cols + r.wideCols} bays)` : ''}; the design draws ${drawn}`});
+    }
+  }
+  // A bays mismatch on a shared design is one design-level problem only when every read plot agrees.
+  const bays = out.filter(m => m.field === 'bays');
+  if (plots.length > 1 && bays.length && bays.length < plots.filter(p => p.read?.colsSure).length) return out.filter(m => m.field !== 'bays');
+  return out;
+}
+
+const STEP_ONLY = ['crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownStepNeck'];
+const CURVE_ONLY = ['crownCap', 'crownCapSpan', 'crownCapRise', 'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCapCornice', 'crownCapRatio', 'crownCapWidth'];
+const GABLE_ONLY = ['crownAt', 'crownRise', 'crownFinial', 'gableOrnament', 'crownBays', 'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'atticWindowWidth', 'shouldered', 'crownEdge', 'crownHalf', ...STEP_ONLY, ...CURVE_ONLY];
+const CROWN_COPY = ['gable', 'cornice', 'crownCap', 'crownCapSpan', 'crownCapRise', 'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCapCornice', 'crownCapRatio', 'crownCapWidth', 'crownEdge', 'crownAt', 'crownBays', 'crownRise', 'crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownStepNeck', 'crownFinial',
+  'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'dormers', 'dormerStyle', 'dormerAt', 'dormerParty', 'dormerCap', 'gableOrnament', 'roofFront', 'hoist', 'parapet', 'dormerSize', 'dormerWindow', 'dormerLights', 'dormerBody', 'dormerHoist', 'shouldered', 'atticWindowWidth', 'windowHead', 'windowSurround'];
+
+/** The gable fields of a crown moved to another kind: fields of the old kind dropped, the new kind's defaults where needed. */
+export function regable(c: Obj, read: FrontReadFields, fullWidth: boolean | undefined): Obj {
+  const o: Obj = {...c};
+  if (read.gable === 'none') { for (const k of GABLE_ONLY) delete o[k]; o.gable = 'cornice'; if (!o.cornice || o.cornice === 'none') o.cornice = 'simple'; return o; }
+  const wasNone = gableClass(c.gable) === 'none';
+  o.gable = read.gable;
+  if (read.gable !== 'step') for (const k of STEP_ONLY) delete o[k];
+  if (!CURVED.has(read.gable)) for (const k of CURVE_ONLY) delete o[k];
+  if (read.gable !== 'shouldered') delete o.shouldered;
+  if (read.gable === 'step' && read.stepCap === 'point') o.crownStepCap = 'point';
+  if (read.gable === 'shouldered' && !o.shouldered) o.shouldered = {shoulder: 0.3, rise: 1.6, flatTop: 1.2};
+  if (wasNone) {
+    // A gable where the author drew none: over the whole front when the read says so (the cornice gives way), else a
+    // dormer gable over the middle third standing on the cornice; its rise is then measured off the strip (measuredCrown).
+    if (fullWidth) { delete o.crownAt; o.cornice = 'none'; } else o.crownAt = {from: 0.33, to: 0.67};
+    if (o.crownRise === undefined) o.crownRise = 0.6;
+    delete o.dormers; delete o.dormerStyle; delete o.dormerSize; delete o.dormerBody;
+    if (o.atticWindows === undefined) o.atticWindows = 1;
+  }
+  return o;
+}
+
+const suffix = (m: ReadMismatch) => `${m.field}-${m.read.replace(/[^a-z0-9]+/gi, '')}`;
+
+/**
+ * One code fix for a mismatch on a copy of the answer, or a reason it cannot be applied. A one-plot design writes front0;
+ * a shared design gives the plot a crown/ground variant of its own (cloned from what it drew, `<name>-<field><read>`,
+ * shared by every plot needing the same change), except a bays change, which is design-wide by construction.
+ */
+export function applyReadFix(a0: AuthorAnswer, m: ReadMismatch, plots: ReadPlot[]): {answer: AuthorAnswer} | {why: string} {
+  const a: AuthorAnswer = JSON.parse(JSON.stringify(a0)), p = plots.find(x => x.n === m.n), r = p?.read;
+  if (!r) return {why: 'no read'};
+  const one = plots.length === 1, front = a.design.fronts[0] as unknown as Obj, d = drawnOf(a, m.n, plots.length);
+  const plot = () => { let x = a.plots.find(q => q.n === m.n); if (!x) { x = {n: m.n}; a.plots.push(x); } return x; };
+  const crownVariant = (change: (c: Obj) => Obj) => {
+    if (one) { const next = change({...front}); for (const k of Object.keys(front)) if (!(k in next) || next[k] === undefined) delete front[k]; for (const [k, v] of Object.entries(next)) if (v !== undefined) front[k] = v; return; }
+    const base: Obj = d.crownName === 'main' ? Object.fromEntries(CROWN_COPY.filter(k => front[k] !== undefined && k !== 'windowHead' && k !== 'windowSurround').map(k => [k, front[k]])) : {...a.crowns![d.crownName]};
+    if (d.crownName === 'main' && base.cornice === undefined) base.cornice = front.cornice ?? 'none';
+    const name = `${d.crownName}-${suffix(m)}`;
+    const next = change(base);
+    for (const k of Object.keys(next)) if (next[k] === undefined) delete next[k];
+    a.crowns = {...(a.crowns ?? {}), [name]: next};
+    plot().crown = name;
+  };
+  switch (m.field) {
+    case 'gable': crownVariant(c => regable(c, r, p!.gableOverFullWidth)); break;
+    case 'stepCap': crownVariant(c => ({...c, crownStepCap: 'point'})); break;
+    case 'windowHead': {
+      if (r.windowHead === 'round' || r.windowHead === 'segmental') crownVariant(c => ({...c, windowHead: {kind: r.windowHead}}));
+      else if (r.windowHead === 'relieving') crownVariant(c => ({...c, windowHead: {kind: 'relieving', tympanum: 'band', archRing: {colour: 'wall', style: 'solid'}}}));
+      else crownVariant(c => ({...c, windowHead: {kind: 'flat'}}));
+      break;
+    }
+    case 'ground': {
+      const axes = Array.isArray(front.bays) ? front.bays[0] : front.bays ?? 3, door = plot().doorBay ?? (d.ground.doorBay as number | undefined) ?? (front.doorBay as number | undefined) ?? 0;
+      const g: Obj = r.ground === 'shop-window'
+        ? {groundFront: {kind: 'pui', bays: Array.from({length: Math.max(1, axes)}, (_, i) => i === door ? 'door' : 'window'), evidence: `lean front read: display glazing on a ${p!.use} ground (round 5 reconciliation)`}, basement: 'none', doorBay: null}
+        : {doorBay: door, basement: 'none'};
+      if (one) { for (const k of ['shopfront', 'groundFront', 'doorBay', 'basement']) delete front[k]; Object.assign(front, g); if (front.doorBay === null) delete front.doorBay; break; }
+      const name = `read-${r.ground}`;
+      a.grounds = {...(a.grounds ?? {}), [name]: g};
+      plot().ground = name;
+      break;
+    }
+    case 'erker': {
+      const bw = front.bayWindows as Obj | undefined;
+      if (!bw) return {why: 'an erker where the design has none: its axes and storeys are not read, the repair must place it'};
+      if (!bw.bays) return {why: 'finish "painted" needs a multi-bay erker (bayWindows.bays)'};
+      if (!one) return {why: 'bayWindows is a body field; a shared design cannot give one plot its own finish'};
+      bw.finish = 'painted';
+      break;
+    }
+    case 'bays': {
+      if (front.storeyAxes || Array.isArray(front.bays)) return {why: 'the design gives axes per storey; code does not re-place them'};
+      const drawn = upperBays(front)!, want = drawn < r.cols ? r.cols : r.cols + r.wideCols;
+      front.bays = want;
+      break;
+    }
+  }
+  return {answer: a};
+}
+
+/**
+ * Code reconciliation after the repair: each remaining mismatch is applied alone and kept when `problems` (the kit's
+ * validator on the assembled design) stays empty; otherwise it is `not-drawn` with the validator's first line.
+ */
+export function reconcileInCode(design: string, a0: AuthorAnswer, plots: ReadPlot[], problems: (a: AuthorAnswer) => string[]): {answer: AuthorAnswer; receipts: ReadReceipt[]} {
+  let a = a0;
+  const receipts: ReadReceipt[] = [];
+  // Re-read the mismatches after each fix: a gable change can settle its step cap, a shared variant several plots.
+  for (let guard = 0; guard < 40; guard++) {
+    const m = readMismatches(design, a, plots).find(x => !receipts.some(r => r.n === x.n && r.field === x.field));
+    if (!m) break;
+    const fx = applyReadFix(a, m, plots);
+    if ('why' in fx) { receipts.push({design, n: m.n, field: m.field, read: m.read, drawn: m.drawn, how: 'not-drawn', why: fx.why}); continue; }
+    const errs = problems(fx.answer);
+    if (errs.length) { receipts.push({design, n: m.n, field: m.field, read: m.read, drawn: m.drawn, how: 'not-drawn', why: `kit refused: ${errs[0]}`}); continue; }
+    a = fx.answer;
+    receipts.push({design, n: m.n, field: m.field, read: m.read, drawn: m.drawn, how: 'code'});
+  }
+  return {answer: a, receipts};
+}
+
+/** The targeted repair: no images; per design its previous answer and the fields the front read disagrees on. */
+export function reconcileRepairPrompt(items: {id: string; answer: unknown; mismatches: ReadMismatch[]}[], digest: string): string {
+  return `KIT VOCABULARY (path: type [values]):\n${digest}\n\nA separate read of the photo, by eye, states these fields for the plots below, and your design draws something else. Change exactly these fields so each plot draws what was read (use crown or ground variants for plots that differ from their design's other plots; a one-plot design changes its front). Keep everything else as it was. Answer with {"designs": [...]} holding the full corrected JSON of each listed design (same shape, same id). If the kit cannot say a field, leave it and add a schemaLimits entry.\n\n` +
+    items.map(i => `DESIGN ${i.id}\nFIELDS THE READ STATES:\n${i.mismatches.map(m => `- ${m.fix} (drawn now: ${m.drawn})`).join('\n')}\nPREVIOUS ANSWER:\n${JSON.stringify(i.answer)}`).join('\n\n');
+}

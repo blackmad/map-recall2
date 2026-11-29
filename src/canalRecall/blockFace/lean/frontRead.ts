@@ -71,24 +71,54 @@ export function keepInFamily(hex: string, family: WallFamily | undefined): strin
   return inFamily(lab, family) ? hex : familyHex(lab, family);
 }
 
-export interface FrontReadPlot { n: number; family: WallFamily; corniceM: number; gableOverFullWidth: boolean; note: string }
+/**
+ * Round 5: the front read also names, per plot, the fields the kit can say and the author kept ignoring (ruysch-307-393
+ * plot 6 read "stepped gable" and was drawn a neck with a flat cap; plots 3 and 9 have square heads under arched
+ * neighbours): the gable kind over the cornice, a stepped gable's cap, the upper window heads, the ground front, an erker,
+ * and the window openings on a typical upper storey (wide two-light windows counted once and also in `wideCols`).
+ * `reconcile.ts` makes the design carry them. Optional in the type: an answer cached before round 5 has none.
+ */
+export const READ_GABLES = ['none', 'step', 'neck', 'bell', 'point', 'spout', 'shouldered', 'unsure'] as const;
+export const READ_STEP_CAPS = ['point', 'flat', 'none'] as const;
+export const READ_HEADS = ['flat', 'relieving', 'segmental', 'round', 'mixed', 'unsure'] as const;
+export const READ_GROUNDS = ['house', 'shop-window', 'unsure'] as const;
+export const READ_ERKERS = ['none', 'white', 'brick', 'unsure'] as const;
+export interface FrontReadFields {
+  gable: typeof READ_GABLES[number]; stepCap: typeof READ_STEP_CAPS[number]; windowHead: typeof READ_HEADS[number];
+  ground: typeof READ_GROUNDS[number]; erker: typeof READ_ERKERS[number]; cols: number; wideCols: number; colsSure: boolean;
+}
+/** The round-5 fields of one plot's read, or undefined when the answer predates them. */
+export function readFields(r: FrontReadPlot): FrontReadFields | undefined {
+  if (r.gable === undefined || r.windowHead === undefined || r.ground === undefined) return undefined;
+  return {gable: r.gable, stepCap: r.stepCap ?? 'none', windowHead: r.windowHead, ground: r.ground, erker: r.erker ?? 'unsure', cols: r.cols ?? 0, wideCols: r.wideCols ?? 0, colsSure: !!r.colsSure && (r.cols ?? 0) > 0};
+}
+export interface FrontReadPlot extends Partial<FrontReadFields> { n: number; family: WallFamily; corniceM: number; gableOverFullWidth: boolean; note: string }
 export interface FrontReadAnswer { plots: FrontReadPlot[] }
 
 export const FRONT_READ_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['plots'],
-  properties: {plots: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['n', 'family', 'corniceM', 'gableOverFullWidth', 'note'],
-    properties: {n: {type: 'integer'}, family: {type: 'string', enum: [...WALL_FAMILIES]}, corniceM: {type: 'number'}, gableOverFullWidth: {type: 'boolean'}, note: {type: 'string'}}}}},
+  properties: {plots: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['n', 'family', 'corniceM', 'gableOverFullWidth', 'note', 'gable', 'stepCap', 'windowHead', 'ground', 'erker', 'cols', 'wideCols', 'colsSure'],
+    properties: {n: {type: 'integer'}, family: {type: 'string', enum: [...WALL_FAMILIES]}, corniceM: {type: 'number'}, gableOverFullWidth: {type: 'boolean'}, note: {type: 'string'},
+      gable: {type: 'string', enum: [...READ_GABLES]}, stepCap: {type: 'string', enum: [...READ_STEP_CAPS]}, windowHead: {type: 'string', enum: [...READ_HEADS]},
+      ground: {type: 'string', enum: [...READ_GROUNDS]}, erker: {type: 'string', enum: [...READ_ERKERS]}, cols: {type: 'integer'}, wideCols: {type: 'integer'}, colsSure: {type: 'boolean'}}}}},
 } as const;
 
-export const FRONT_READ_SYSTEM = `You read two facts per house front off a rectified Amsterdam street photo with a height ruler drawn on it. You never guess colours as numbers and never describe anything else.
+export const FRONT_READ_SYSTEM = `You read a few facts per house front off a rectified Amsterdam street photo with a height ruler drawn on it. You never guess colours as numbers and never describe anything else.
 1. family: the colour family of the front's main wall as a person would name it on a neutral day, discounting the photo's colour cast, shade and dusk: red-orange (bright orange-red brick), red-brown (darker red or purple-brown brick), brown (brown or khaki brick without red), yellow (yellow or buff brick), dark (black, anthracite or very dark grey painted brick), painted (any other painted or plastered wall: white, cream, grey, coloured). Judge the brick between the windows, not white bands, frames, shopfronts, shade or trees.
 2. corniceM: the height, read on the ruler (metres, to 0.1), of the TOP of the front wall's crowning cornice or gutter: where the vertical front ends and the roof, attic or sky begins. Ignore everything above it: roof slopes, dormers, small gables over part of the front, chimneys, trees and bare branches, overhead wires. When a gable or crown rises over the whole width of the front, give the height of its shoulders (where the gable's sides begin) and set gableOverFullWidth true.
+3. From the whole-face image (plots numbered on the labels), per plot:
+   gable: the gable standing over the cornice, over part or all of the front: none (a plain cornice, with or without dormers), step (stepped flanks), neck (plumb neck on curved or straight shoulders), bell (curved flanks into a narrow top), point (a plain triangle), spout, shouldered (a broad front whose flanks slope in to a flat top); unsure when trees or the crop hide it.
+   stepCap: for a step gable, how its top ends: point (the steps climb to a pointed apex) or flat; none for any other gable.
+   windowHead: the heads of the upper-storey windows: flat (square head, a lintel or keystone, no arch), relieving (square window under a brick segmental arch), segmental or round (the window itself is arched), mixed (storeys differ), unsure.
+   ground: house (a front door and ordinary windows) or shop-window (large display glazing, a shop pui, whatever is behind it now); unsure.
+   erker: a projecting bay window on the upper storeys: none, white (painted or stucco), brick; unsure.
+   cols: the separate window openings on a typical upper storey (a wide window of two lights side by side counts once); wideCols: how many of those are wide; colsSure: false when trees, balconies or the crop make the count doubtful.
 Answer only with JSON matching the schema.`;
 
 export function frontReadPrompt(a: {street: string; plots: number; images: string[]}): string {
   return `${a.street}: ${a.plots} plots, numbered left to right on the labels over the photo.
 Images: ${a.images.map((w, i) => `image ${i + 1} = ${w}`).join('; ')}.
-The cyan ruler lines are every 0.5 m, labelled in metres above the street at both edges of each image. For every plot give family, corniceM, gableOverFullWidth and a short note (what the cornice is: a stucco cornice, a gutter, a parapet; or why the read is uncertain).`;
+The cyan ruler lines are every 0.5 m, labelled in metres above the street at both edges of each image. For every plot give family, corniceM, gableOverFullWidth, gable, stepCap, windowHead, ground, erker, cols, wideCols, colsSure and a short note (what the cornice is: a stucco cornice, a gutter, a parapet; or why the read is uncertain).`;
 }
 
 /** How far a cornice read may sit from the skyline / 3DBAG before it is refused (a misread line, not a front). */

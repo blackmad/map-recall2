@@ -34,6 +34,7 @@ import {authorFace} from './author.ts';
 import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
 import {leanContinuity} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
+import {compareRoundFits, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
 
 export {leanContinuity};
 
@@ -97,6 +98,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
   if (tokens() >= faceCapTokens()) return stop('stopped:cap', 'cap reached before authoring');
   const fa = await authorFace(ff, partition.designs, {model: o.authorModel, backend: o.authorBackend, ledgerFace});
   state.stages.authorCalls = fa.calls;
+  if (fa.reconcile) state.stages.reconcile = fa.reconcile;
   for (const d of partition.designs) {
     const r = fa.byDesign.get(d.id);
     authorLog.push({design: d.id, plots: d.plots.map(number), firstErrors: r?.firstErrors, errors: r?.errors, settled: r?.settled ?? []});
@@ -192,7 +194,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
     const compare: any[] = [];
     let judgeNote = `plots ${judged.holds.join(', ')} held for ${judged.tags.join(', ')}${judged.answer?.note ? `: ${judged.answer.note}` : ''}`;
     for (let k = 1; k <= (o.compareRounds ?? 2); k++) {
-      if (tokens() >= faceCapTokens()) { compare.push({round: k, stopped: 'cap'}); break; }
+      // Round 5 (tokenReserve.ts): a round starts only when it leaves the final judge its reserve.
+      const fits = compareRoundFits({spent: tokens(), cap: faceCapTokens(), lastRound: compare.filter(c => c.tokens).at(-1)?.tokens});
+      if (!fits.ok) { compare.push({round: k, stopped: 'reserve', why: fits.why}); console.log(`${face} compare r${k}: ${fits.why}`); break; }
       const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: final.modelOrtho, overlay: final.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(final.dir, 'compare'), round: k, judge: judgeNote},
         {model: o.compareModel, ledgerFace});
       const applied = cr.outcomes.filter(x => x.applied).map(x => x.patch), refused = cr.outcomes.filter(x => !x.applied);
@@ -230,7 +234,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     if (final !== last) {
       state.stages.selfCheck = rounds.map(r => ({dir: path.relative(process.cwd(), r.dir), checks: r.checks.map(c => ({id: c.id, pass: c.pass, detail: c.detail, ...(c.design ? {design: c.design} : {})})), triangles: r.report.triangles?.chunk, instancing: {groups: r.instancing.groups.map((g: any) => g.members.map((m: string) => number(m))), savedPercent: r.instancing.savedPercent}}));
       state.stages.judgeBeforeCompare = state.stages.judge;
-      if (tokens() < faceCapTokens()) {
+      if (judgeMayRun(tokens(), faceCapTokens())) {
         judged = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: final.modelOrtho, spans: ff.plots.map(p => p.px), outDir: final.dir}, {model: o.judgeModel, ledgerFace, stage: 'judge-after-compare'});
         state.stages.judge = {verdict: judged.verdict, tags: judged.tags, holds: judged.holds, note: judged.answer?.note, identicalPlots: judged.answer?.identicalPlots, plots: judged.answer?.plots, error: judged.error};
       } else state.stages.judge = {...state.stages.judge, note: `${state.stages.judge.note ?? ''} (before the compare loop; the cap left no tokens to judge again)`};

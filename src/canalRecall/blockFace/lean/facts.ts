@@ -30,6 +30,10 @@ export interface PlotFacts {
   /** Round 3 front read (frontRead.ts): the wall family by eye, and whether a gable rises over the whole width. */
   family?: import('./frontRead.ts').WallFamily;
   gableOverFullWidth?: boolean;
+  /** Round 5 front read: gable, step cap, window heads, ground, erker and columns by eye (reconcile.ts holds the design to them). */
+  read?: import('./frontRead.ts').FrontReadFields;
+  /** Widths (m) of the strip's window-column runs, left to right (a wide two-light window reads as one wide run). */
+  windowColWidthsM?: number[];
   /** Round 4 (white.ts): the strip's cornice band under the cornice line the pipeline uses, median sRGB; absent = unread. */
   corniceBand?: string;
   palette: PandMeasure['palette'];
@@ -96,5 +100,18 @@ export function measuredDraft(p: PlotFacts): Record<string, unknown> {
     ...(p.structure ? {balconyStackSeen: p.structure.balconies, baySeenM: p.structure.bayWidthM} : {}),
     ...(p.register?.gable ? {registerGable: p.register.gable} : {}),
     roof3dbag: p.roofType, builtYear: p.builtYear,
+    ...(p.read ? {frontRead: readForDraft(p.read)} : {}),
   };
+}
+
+/** The front read as the author sees it in the draft: the stated fields only ("unsure" and unsure counts left out). */
+export function readForDraft(r: import('./frontRead.ts').FrontReadFields): Record<string, unknown> {
+  const o: Record<string, unknown> = {};
+  if (r.gable !== 'unsure') o.gable = r.gable;
+  if (r.gable === 'step' && r.stepCap !== 'none') o.stepCap = r.stepCap;
+  if (r.windowHead !== 'unsure' && r.windowHead !== 'mixed') o.windowHead = r.windowHead;
+  if (r.ground !== 'unsure') o.ground = r.ground;
+  if (r.erker !== 'unsure' && r.erker !== 'none') o.erker = r.erker;
+  if (r.colsSure) o.windowOpenings = r.wideCols ? `${r.cols} (${r.wideCols} wide)` : r.cols;
+  return o;
 }

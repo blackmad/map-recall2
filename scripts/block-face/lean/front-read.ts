@@ -8,12 +8,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import {eavesWithRead, FRONT_READ_SCHEMA, FRONT_READ_SYSTEM, frontReadPrompt, type FrontReadAnswer, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
+import {eavesWithRead, readFields, FRONT_READ_SCHEMA, FRONT_READ_SYSTEM, frontReadPrompt, type FrontReadAnswer, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import {measureStripWallFit} from '../../../src/canalRecall/blockFace/stripPalette.ts';
 import {measureWhiteBalance} from '../../../src/canalRecall/blockFace/stripWhiteBalance.ts';
 import {modelCall, type Backend, type Usage} from '../../lib/modelCall.ts';
-import {LEAN_OUT} from './facts.ts';
+import {LEAN_OUT, STAGING} from './facts.ts';
 
 const BG = {r: 31, g: 35, b: 40};
 
@@ -56,6 +56,9 @@ export interface FrontReadResult { answer?: FrontReadAnswer; error?: string; usa
 
 export async function frontRead(ff: FaceFacts, o: {backend?: Backend; model?: string; ledgerFace?: string; faceCapTokens?: number} = {}): Promise<FrontReadResult> {
   const images = await frontReadImages(ff, path.resolve(LEAN_OUT, ff.face, 'front-read'));
+  // Round 5: the whole face with the plot labels, for the gable, heads, ground, erker and column reads.
+  const labelled = path.resolve(STAGING, ff.face, 'strip-labelled.png');
+  if (fs.existsSync(labelled)) images.push({path: labelled, what: 'the whole face, plots numbered on the labels under the photo (gable, window heads, ground, erker, columns)'});
   const r = await modelCall<FrontReadAnswer>({backend: o.backend ?? 'claude', model: o.model ?? 'claude-sonnet-5-5', system: FRONT_READ_SYSTEM, schema: FRONT_READ_SCHEMA as object,
     prompt: frontReadPrompt({street: ff.street, plots: ff.plots.length, images: images.map(i => i.what)}), images: images.map(i => i.path), stage: 'front-read', face: o.ledgerFace ?? ff.face, faceCapTokens: o.faceCapTokens, timeoutMs: 600_000});
   if (!r.ok || !Array.isArray(r.value?.plots)) return {error: r.error ?? 'no answer', usage: r.usage, cached: r.cached, images: images.map(i => i.path)};
@@ -78,6 +81,8 @@ export async function applyFrontRead(ff: FaceFacts, answer: FrontReadAnswer): Pr
     p.eaves = {...p.eaves, ...eavesWithRead(p.eaves, read.corniceM)};
     p.family = read.family;
     p.gableOverFullWidth = read.gableOverFullWidth;
+    const fields = readFields(read);
+    if (fields) p.read = fields;
     const wf = measureStripWallFit({rgb, width: W, height: H, x0: p.px[0], x1: p.px[1], pixelsPerMetre: ff.pixelsPerMetre, eavesM: p.eaves.useM},
       {family: read.family, ...(faceWb.applied ? {gains: faceWb.gains} : {})});
     if (wf) p.wall = {hex: wf.hex, pick: wf.pick, brickSplit: wf.brickSplit, neutralised: wf.neutralised, pixels: wf.pixels, family: wf.family};

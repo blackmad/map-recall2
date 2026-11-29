@@ -85,6 +85,7 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
     const sp = measureStripPalette({rgb, width: info.width, height: info.height, x0: p.px[0], x1: p.px[1], pixelsPerMetre: ff.pixelsPerMetre, eavesM: p.eaves.useM});
     const pal = intents[i].palette, brick = (pal.wallMaterial ?? 'brick') !== 'stucco';
     return {pandId: p.pandId, design: designOf.get(p.pandId) ?? '?', stripRows: p.upperWindowRows, stripCols: p.windowCols, modelUpper: fc[i].measured.bands.upper,
+      ...(p.windowColWidthsM ? {stripColWidthsM: p.windowColWidthsM} : {}), ...(p.read?.colsSure ? {readCols: {cols: p.read.cols, wideCols: p.read.wideCols}} : {}),
       stripEavesM: rowEaves.has(p.pandId) ? rowLine : p.eaves.useM, modelEavesM: pp.eavesM,
       // Round 2: the wall as the render actually draws it (facade-compare samples photo and render on the same wall
       // pixels) when it was read; the palette estimate drove nassau-145-152's patch x1.33 to olive walls the render
