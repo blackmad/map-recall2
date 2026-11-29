@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Free-ride hitches cut by a quarter to a third, r25-f (2026-11-29)
+
+- **Why.** David, riding the live build on Ferdinand Bolstraat: "even at this lower rez, I'm getting major frame hitches". The rails bench showed none, because its route is warm.
+- **Harness:** `perf:free-ride-hitches` rides Free Ride cold at dpr 2 and 120 Hz through De Pijp and Kinkerstraat. Every frame over 25 ms is attributed (frame phases, long-animation frames, compiles, uploads, notches).
+  - Baseline: live 80 hitches/min, local main 98, a loaded Mac 192 (there pixel ratio fell 2 → 1.13).
+- **Cause:** main-thread streaming spikes stacked on a flat 4 ms ground re-base slice:
+  - tree rebuilds 12 ms;
+  - baked-coarse installs 12 ms;
+  - `setFeatures` 7 ms;
+  - landmark adds.
+  - Not GPU, GC, shader compiles or today's shop content.
+  - The governor read the spikes as fill-rate misses and dropped detail and pixel ratio, which cannot help.
+- **Fixes**, default on, each `=0` restores the old code:
+  - `?fastBounds` computes bounding spheres from the plain array (identical result);
+  - `?treeDiffFast` matches tree dissolve diffs on numeric keys;
+  - `?baseBudgetHz` scales the re-base slice to the display period (2.1 ms at 120 Hz).
+- **Result:** 25–37 % fewer hitches. Default governor: 103 → 65/min, >50 ms 1 → 0, longest 60 → 44 ms. The governor stepped one notch instead of three.
+- **Left:** incremental `setFeatures` grouping, the rest of the tree rebuild, landmark `_add`, `drainStaged` height lookups, and a governor that ignores misses explained by main-thread streaming (question to David).
+
 ## Kit houses take live shop names and get their side shopfronts, r25-g (2026-11-29)
 
 - **Why.** David asked whether kit houses (PC Hooftstraat 29–63, 16 houses) carry retail. They did, but baked from the photo strip, so a shop that changed hands kept its old sign. Corner pands also drew their side-street face as blank wall: PCH 29's Tesla showroom on Hobbemastraat drew no shop.
