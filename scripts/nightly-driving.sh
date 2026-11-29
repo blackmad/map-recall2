@@ -36,6 +36,10 @@ run_step() {
   [ "$code" -ne 0 ] && status=1
   results+=("{\"step\":\"${name}\",\"exit\":${code},\"seconds\":$((ended - started))}")
   echo "== ${name}: exit ${code} in $((ended - started)) s" >&2
+  # A failed step's failures go to the job log too: the full log only reaches the (multi-GB) artifact.
+  if [ "$code" -ne 0 ]; then
+    grep -E '✘|Error:|Expected|Received|arrived=false' "${out}/${name}.log" | head -60 >&2 || true
+  fi
 }
 
 for step in $steps; do
