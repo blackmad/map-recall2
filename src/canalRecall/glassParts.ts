@@ -35,7 +35,9 @@ const GLASS_PRIOR_HEX = '#5a81a0';
  * material prior) tints the spandrels, so a coloured glass part keeps its hue. Procedural looks and `untextured` have
  * no curtain cell; the part draws as before there.
  */
-export function applyGlazing(building: MeshBuilding, material: GlazedMaterial, look: BuildingLook, taggedColour?: unknown): boolean {
+export function applyGlazing(building: MeshBuilding, material: GlazedMaterial, look: BuildingLook, taggedColour?: unknown,
+  /** A read frame and spandrel (pavilionFronts.ts); absent, the material's own. */
+  tints?: { frameHex: string; spandrelHex: string }): boolean {
   const cells = cellSetOf(look);
   if (cells === 'procedural' || look === 'untextured' || CURTAIN_STYLE < 0) return false;
   const bayLook = cells as Look;
@@ -47,10 +49,12 @@ export function applyGlazing(building: MeshBuilding, material: GlazedMaterial, l
   building.period = undefined;
   building.layers = { upper: curtain, ground: curtain, door: curtain };
   building.openings = bayVariantOpenings({ archetype: 'modern', kind: 'upper', ...BAY_STYLES.modern[CURTAIN_STYLE] }, bayLook);
-  building.wallHex = lookHex(GLAZING_FRAME_HEX[material], bayLook);
-  building.accentHex = lookHex(tagged ?? GLAZING_SPANDREL_HEX[material], bayLook);
+  building.wallHex = lookHex(tints?.frameHex ?? GLAZING_FRAME_HEX[material], bayLook);
+  building.accentHex = lookHex(tagged ?? tints?.spandrelHex ?? GLAZING_SPANDREL_HEX[material], bayLook);
   building.groundHex = undefined;
   building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined;
+  // A shop run's quiet walls would take the quiet ground cell (sash windows) back off the curtain (threeBuildingMesh quietShopRun).
+  delete building.shopRun;
   building.parapetM = undefined; building.storeyScale = undefined; building.setbackCrown = false;
   building.layoutScale = { bay: 1, storey: 1, ground: 1, doorEvery: 1000 };
   building.extras = false; building.registerForce = undefined; building.stoop = undefined;

@@ -65,9 +65,14 @@ export function windowSpans(c: ExtraContext, s: number): Span[] {
 const ROW_FRAME_M = 0.07;
 /** The front door of this wall, if it has one. */
 export function doorSpan(c: ExtraContext): Span | null {
-  if (!c.layout.doorBays.length || !c.groundLevel) return null;
+  return doorSpans(c)[0] ?? null;
+}
+/** Every door of this wall: one per door bay (long walls repeat the door every `doorEvery` bays; traced fronts keep each
+ *  traced door). Dressings that must keep clear of doors test all of them, not only the first (feedback 4b4080d5). */
+export function doorSpans(c: ExtraContext): Span[] {
+  if (!c.layout.doorBays.length || !c.groundLevel) return [];
   const d = openingsOf(c).door, bw = c.layout.bayWidthM, g = c.layout.groundM;
-  return { x: (c.layout.doorBays[0] + d.axis) * bw, hw: (d.width * bw) / 2, z0: c.base + d.bottom * g, z1: c.base + d.top * g };
+  return c.layout.doorBays.map(b => ({ x: (b + d.axis) * bw, hw: (d.width * bw) / 2, z0: c.base + d.bottom * g, z1: c.base + d.top * g }));
 }
 /** Piers: the wall between window columns (and near each end), where consoles and fins stand. */
 export function pierXs(c: ExtraContext): number[] {

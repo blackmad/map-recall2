@@ -61,3 +61,32 @@ test('wall anchors stand at the wall run\'s ends, not at a mid-run facet\'s', ()
     assert.ok(draw(mid, 'wall-anchors').filter(t => t.hex === IRON).length > 0, 'off: crosses at both ends of every facet');
   } finally { delete g.__canalRecallDressFit; }
 });
+
+// Feedback 4b4080d5 "why is there a shutter in the door?" (Nieuwe Herengracht by the Plantage, build eb7e2b0; the door of
+// pand 0363100012181526, the house the note's anchor picks). Shutters kept clear of the first door bay only; a front with a
+// repeated or traced second door had a leaf of the neighbouring window's shutter drawn inside that door.
+test('4b4080d5: no shutter leaf in any door, for walls with one, two or three doors', () => {
+  const crossing = (c: ExtraContext) => {
+    const tris = draw(c, 'shutters-3d'), doors = c.layout.doorBays.map(b => doorSpan({...c, layout: {...c.layout, doorBays: [b]}})!);
+    return tris.filter(t => { const a = Math.min(...xs(t)), b = Math.max(...xs(t)); return doors.some(d => b > d.x - d.hw + 1e-6 && a < d.x + d.hw - 1e-6 && Math.min(...zs(t)) < d.z1); }).length;
+  };
+  try {
+    g.__canalRecallDressFit = true;
+    // Before the fix this wall drew a leaf inside its second door (86 of the sweep's walls did).
+    const two = wall({f: {x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 16.8}, layout: {bays: 6, bayWidthM: 2.8, groundM: 3.4, storeys: 3, storeyM: 3.0, doorBays: [0, 2]}});
+    assert.ok(draw(two, 'shutters-3d').length > 0, 'shutters still drew beside the free windows');
+    assert.equal(crossing(two), 0);
+    // A sweep of fronts: bay counts, widths, door sets and mirrored doors.
+    let drawn = 0;
+    for (const bays of [2, 3, 4, 5, 6]) for (const bw of [2.0, 2.4, 2.8, 3.4]) for (const mirror of [false, true]) {
+      const sets = [[0], [bays - 1], [0, bays - 1], ...(bays >= 3 ? [[1], [0, 2]] : []), ...(bays >= 5 ? [[1, 3], [0, 2, 4]] : [])];
+      for (const doorBays of sets) {
+        const c = wall({wallKey: `sweep-${bays}-${bw}-${doorBays.join('')}-${mirror}`, f: {x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: bays * bw},
+          layout: {bays, bayWidthM: bw, groundM: 3.4, storeys: 2, storeyM: 3.0, doorBays, ...(mirror ? {doorMirror: true as const} : {})}});
+        assert.equal(crossing(c), 0, `${c.wallKey}: a shutter crosses a door`);
+        drawn += draw(c, 'shutters-3d').length;
+      }
+    }
+    assert.ok(drawn > 0, 'the sweep drew shutters');
+  } finally { delete g.__canalRecallDressFit; }
+});

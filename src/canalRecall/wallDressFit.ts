@@ -14,7 +14,7 @@
  * Off switch: `?dressFit=0` (or DRESS_FIT=0 in Node) draws both as before.
  */
 import type { ExtraContext, ExtraSink } from './facadeExtraCore.js';
-import { doorSpan, windowSpans } from './facadeOrnaments.js';
+import { doorSpans, windowSpans } from './facadeOrnaments.js';
 
 export const DRESS_FIT_DEFAULT = true;
 
@@ -48,8 +48,11 @@ export const SHUTTER = {
 /** Shutters beside the ground storey's windows (`hex`), each a window's height and half its width. True when any drew. */
 export function groundShutters(c: ExtraContext, s: ExtraSink, hex: string): boolean {
   if (!c.groundLevel || c.shopfront) return false;
-  const d = doorSpan(c), spans = windowSpans(c, -1).filter(w => !d || Math.abs(w.x - d.x) > 1e-6 || Math.abs(w.hw - d.hw) > 1e-6);
-  const blockers = [...spans, ...(d ? [d] : [])];
+  // Every door is a blocker, not only the first door bay's: a long or traced front repeats its door, and a shutter beside
+  // the window next to a second door stood in that door (feedback 4b4080d5 "why is there a shutter in the door?").
+  const doors = doorSpans(c);
+  const spans = windowSpans(c, -1).filter(w => !doors.some(d => Math.abs(w.x - d.x) <= 1e-6 && Math.abs(w.hw - d.hw) <= 1e-6));
+  const blockers = [...spans, ...doors];
   const free = (a: number, b: number, own: { x: number }) => a >= 0 && b <= c.f.len && blockers.every(o => o === own || b <= o.x - o.hw || a >= o.x + o.hw);
   let drawn = 0;
   for (const w of spans) {

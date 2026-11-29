@@ -30,6 +30,12 @@ for (const spec of process.argv.flatMap((a, i) => (a === '--model' ? [process.ar
   const [name, file] = spec.split('=');
   await context.route(new RegExp(`/models/(?:.*/)?${name.replace(/[.]/g, '\\.')}(\\?|$)`), r => r.fulfill({ path: file, contentType: 'model/gltf-binary' }));
 }
+// BUNDLES_DIR=<dir>: serve that directory's *.bundle.js in place of the committed ones (an after frame of a source change
+// before the integrator rebuilds the bundles), as street-haze-shots.mjs does.
+if (process.env.BUNDLES_DIR) await context.route(/\/canal-drive\/.*\.bundle\.js/, route => {
+  const file = path.join(process.env.BUNDLES_DIR, /\/([\w-]+\.bundle\.js)/.exec(route.request().url())[1]);
+  return fs.existsSync(file) ? route.fulfill({ path: file, contentType: 'text/javascript' }) : route.continue();
+});
 await context.addInitScript(extra => { try { const k = 'canalRecall.preferences.v1', p = JSON.parse(localStorage.getItem(k) || '{}'); localStorage.setItem(k, JSON.stringify({ ...p, travelMode: 'car', ...extra })); } catch { /* storage off */ } }, JSON.parse(opt('prefs', '{}')));
 await context.addInitScript(() => { let s = 0x5eed1234; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }; });
 const page = await context.newPage();

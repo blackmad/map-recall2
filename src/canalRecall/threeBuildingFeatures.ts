@@ -55,6 +55,7 @@ import { periodWallList } from './look/brickLift.js';
 import { hashSeed } from './wallBays.js';
 import { industrialKitEnabled, industrialMeshSpec, industrialWallHex } from './industrial/industrialKit.js';
 import { applyGlazing, glazingOf } from './glassParts.js';
+import { pavilionFrontOf } from './pavilionFronts.js';
 import { REAL_ONLY_TEMPLATES, RETAIL_HELD, RETAIL_TEMPLATES, TEMPLATE_LOOKS, realAccepted, retailGroundOn, type RetailTemplate } from './retailTemplates.js';
 import { frontBoardHex, retailNotesOn } from './retailNotes.js';
 import { SHOP_RUN_EXEMPT, shopRunOn } from './shopRun.js';
@@ -549,7 +550,12 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (look === 'photo' && !p.kitWall && !p.kitWallHex && !p.largeTier && !building.bare) building.wallHex = levelWallHex(building.wallHex);
   // An OSM glass or mirror part (skybridge, oriel, atrium; glassParts.ts) is a curtain wall, not a blue slab. Absent tag = as before.
   const glazing = glazingOf(p);
+  // A Museumplein pavilion the panoramas read as glazed on every side (pavilionFronts.ts, `?pavilions=0` off).
+  const pavilion = glazing ? undefined : pavilionFrontOf(id);
   if (glazing && !p.kitWall && !p.gardenShed && !p.frontCarrier && !(industrial && industrial !== 'office')) applyGlazing(building, glazing, look, p.colour);
+  else if (pavilion && !p.kitWall && !p.gardenShed && !p.frontCarrier && !industrial && applyGlazing(building, pavilion.material, look, undefined, pavilion)) {
+    if (pavilion.retail && building.retailFront) building.retailFront = { ...building.retailFront, board: { fascia: lookHex(pavilion.retail.board.fascia, look as Look), letters: lookHex(pavilion.retail.board.letters, look as Look) } };
+  }
   return building;
 }
 
