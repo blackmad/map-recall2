@@ -68,3 +68,25 @@ export function lngLatDistanceM(a: readonly [number, number], b: readonly [numbe
 
 /** Per-frame budget of the catch-up re-base, ms. */
 export const BASE_REFRESH_BUDGET_MS = 4;
+
+/** The frame period BASE_REFRESH_BUDGET_MS was set for (a 60 Hz display). */
+export const BASE_REFRESH_PERIOD_MS = 1000 / 60;
+
+/**
+ * `?baseBudgetHz` (lane r25-f, 2026-11-29; default on, `=0` or `window.__canalRecallBaseBudgetHz = false` off): the
+ * per-frame slice scales with the display's learned frame period, so the slicer does the same work per SECOND on a
+ * 120 Hz ProMotion display as on a 60 Hz one (2.1 ms a frame instead of 4). The fixed 4 ms was half of a 120 Hz frame
+ * on every riding frame of a free ride into a cold area (baked shell bases: 572 slices of 4.2 ms in 55 s), the floor every
+ * other streaming spike stacked on. Never more than BASE_REFRESH_BUDGET_MS; an unknown period (null) keeps it.
+ */
+export function baseRefreshBudgetMs(periodMs: number | null | undefined, on = true, base = BASE_REFRESH_BUDGET_MS): number {
+  if (!on || periodMs == null || !(periodMs > 0)) return base;
+  return Math.min(base, base * periodMs / BASE_REFRESH_PERIOD_MS);
+}
+
+export function baseBudgetHzFlag(): boolean {
+  const g = globalThis as { __canalRecallBaseBudgetHz?: boolean | string; location?: { search?: string } };
+  const m = /[?&]baseBudgetHz=([^&]*)/.exec(g.location?.search ?? '');
+  const asked = g.__canalRecallBaseBudgetHz ?? (m ? m[1] : null);
+  return !(asked === false || asked === '0' || asked === 'false' || asked === 'off');
+}

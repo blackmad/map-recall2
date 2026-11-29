@@ -54,6 +54,66 @@ export type FadeDiff = {
  * else is drawn; an unmatched one enters at `now`. Old instances still fading out are not carried as leaving again.
  */
 export function diffGroup(prev: GroupSnapshot | null, next: Float32Array, count: number, now: number, ms = TREE_FADE_MS): FadeDiff {
+  return treeDiffFastFlag() ? diffGroupNumeric(prev, next, count, now, ms) : diffGroupStrings(prev, next, count, now, ms);
+}
+
+/**
+ * `?treeDiffFast` (lane r25-f, 2026-11-29; default on, `=0` or `window.__canalRecallTreeDiffFast = false` off): diffGroup
+ * matches instances on a numeric key instead of an `x,y` string per instance. The string keys were the largest part of a
+ * street-level tree rebuild in a free ride (174 of 703 ms over 63 rebuilds, p50 rebuild 12 ms, each one frame). The
+ * result is the same arrays, value for value (freeRideHitches lane test: diffGroupNumeric against diffGroupStrings).
+ */
+export function treeDiffFastFlag(): boolean {
+  const g = globalThis as { __canalRecallTreeDiffFast?: boolean | string; location?: { search?: string } };
+  const m = /[?&]treeDiffFast=([^&]*)/.exec(g.location?.search ?? '');
+  const asked = g.__canalRecallTreeDiffFast ?? (m ? m[1] : null);
+  return !(asked === false || asked === '0' || asked === 'false' || asked === 'off');
+}
+
+const KEY_HALF = 2 ** 24;
+/** instanceKey as a number (two decimetre integers packed), or null when it does not fit (then the string is used). */
+function numericKey(matrices: ArrayLike<number>, i: number): number | null {
+  const x = Math.round(matrices[16 * i + 12] * 10), y = Math.round(matrices[16 * i + 13] * 10);
+  if (!(x > -KEY_HALF && x < KEY_HALF && y > -KEY_HALF && y < KEY_HALF)) return null;
+  // -0 and 0 pack alike, as their strings are alike.
+  return (x + KEY_HALF) * 2 ** 25 + (y + KEY_HALF);
+}
+
+/** diffGroup on numeric keys: a key holds one index, or (a repeated position) a list popped from the end, as before. */
+export function diffGroupNumeric(prev: GroupSnapshot | null, next: Float32Array, count: number, now: number, ms = TREE_FADE_MS): FadeDiff {
+  const fades = new Float32Array(count);
+  const single = new Map<number | string, number>(), lists: number[][] = [];
+  const n = prev ? prev.count : 0, pooled = new Uint8Array(n), used = new Uint8Array(n);
+  const keyOf = (m: ArrayLike<number>, i: number): number | string => numericKey(m, i) ?? instanceKey(m, i);
+  if (prev) for (let i = 0; i < n; i++) {
+    const v = prev.fades ? prev.fades[i] : 0;
+    if (v < 0) continue; // already leaving
+    pooled[i] = 1;
+    const k = keyOf(prev.matrices, i), at = single.get(k);
+    if (at === undefined) single.set(k, i);
+    else if (at >= 0) { lists.push([at, i]); single.set(k, -lists.length); }
+    else lists[-at - 1].push(i);
+  }
+  let entered = 0, kept = 0;
+  for (let i = 0; i < count; i++) {
+    const k = keyOf(next, i), at = single.get(k);
+    let j: number | undefined;
+    if (at === undefined) j = undefined;
+    else if (at >= 0) { j = at; single.delete(k); }
+    else j = lists[-at - 1].pop();
+    if (j === undefined) { fades[i] = now; entered++; continue; }
+    used[j] = 1;
+    const v = prev!.fades ? prev!.fades[j] : 0;
+    fades[i] = v > 0 && fadeRunning(v, now, ms) ? v : 0;
+    kept++;
+  }
+  const leaving: number[] = [];
+  for (let j = 0; j < n; j++) if (pooled[j] && !used[j]) leaving.push(j);
+  return { fades, leaving, entered, kept };
+}
+
+/** The string-keyed diffGroup (before lane r25-f): the reference, and what `?treeDiffFast=0` runs. */
+export function diffGroupStrings(prev: GroupSnapshot | null, next: Float32Array, count: number, now: number, ms = TREE_FADE_MS): FadeDiff {
   const fades = new Float32Array(count);
   const pool = new Map<string, number[]>();
   if (prev) for (let i = 0; i < prev.count; i++) {

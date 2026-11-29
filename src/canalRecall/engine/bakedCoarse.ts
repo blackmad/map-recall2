@@ -26,6 +26,7 @@
 import { drapeRange } from '../ownGround/placement.js';
 import type { HeightFn } from '../ownGround/surface.js';
 import { LeavingFades, popFadeFlag } from './popFade.js';
+import { computeBoundingSphereFast, fastBoundsFlag } from '../geometryBounds.js';
 import { CELL_GRID, cellBounds, cellOf, parseCellKey } from '../world/cellGrid.js';
 import { shellOrigin } from '../world/shellMesh.js';
 import type { BakedRange } from '../world/bakedCellArrays.js';
@@ -271,6 +272,8 @@ type Resident = BakedEntry & { /** F1: the cell's own record material (drawn onc
 
 export class BakedCoarse {
   private readonly residents = new Map<string, Resident>();
+  /** `?fastBounds` (geometryBounds.ts): the install's bounding sphere from the plain array. */
+  private readonly fastBounds = fastBoundsFlag();
   private readonly inflight = new Map<string, AbortController>();
   private readonly failed = new Set<string>();
   private readonly knownTriangles = new Map<string, number>();
@@ -542,7 +545,7 @@ export class BakedCoarse {
     const runs = this.cellSkip && data.runs?.length ? new HiddenRunSkip(data.indices, data.runs, data.ranges.length) : null;
     const index = new THREE.BufferAttribute(data.indices, 1);
     g.setIndex(runs ? index : release(index));
-    g.computeBoundingSphere();
+    computeBoundingSphereFast(THREE, g, this.fastBounds);
     if (keepPositions && g.boundingSphere) g.boundingSphere.radius += 5 / unit; // lifts are a few metres either way
     const old = this.residents.get(data.key);
     const clone = relift && old ? null : this.host.fadeMaterial(0, own ?? undefined);

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import { InstanceCull } from './instanceCull';
-import { diffGroup, fadeGeometry, instanceKey, injectTreeFade, leavingArrays, patchTreeFadeMaterial, releaseFadeGeometry, treeFadeFlag, type GroupSnapshot } from './treeFade';
+import { diffGroup, diffGroupNumeric, diffGroupStrings, treeDiffFastFlag, fadeGeometry, instanceKey, injectTreeFade, leavingArrays, patchTreeFadeMaterial, releaseFadeGeometry, treeFadeFlag, type GroupSnapshot } from './treeFade';
 
 function mats(points: [number, number][]): Float32Array {
   const out = new Float32Array(16 * points.length), m = new THREE.Matrix4();
@@ -90,4 +90,26 @@ test('treeFade flag: default on, =0 off, off under popFade=0', () => {
     g.location = { search: '?treeFade=0' }; assert.equal(treeFadeFlag(), false);
     g.location = { search: '?popFade=0' }; assert.equal(treeFadeFlag(), false);
   } finally { g.location = loc; }
+});
+
+test('lane r25-f: diffGroupNumeric returns what the string-keyed diff returns (repeats, leaving, far keys, -0)', () => {
+  let seed = 3;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+  const build = (pts: number[][]) => { const m = new Float32Array(pts.length * 16); pts.forEach(([x, y], i) => { m[16 * i + 12] = x; m[16 * i + 13] = y; m[16 * i + 15] = 1; }); return m; };
+  for (let round = 0; round < 60; round++) {
+    const pool = Array.from({ length: 40 }, () => [Math.round((rnd() - 0.5) * 400) / 10, Math.round((rnd() - 0.5) * 400) / 10]);
+    pool.push([-0.04, 0.03], [0, 0], [3e7, 1], [NaN, 2]);
+    const pick = (n: number) => Array.from({ length: n }, () => pool[Math.floor(rnd() * pool.length)]);
+    const prevPts = pick(Math.floor(rnd() * 60)), nextPts = pick(Math.floor(rnd() * 60));
+    const fades = round % 3 === 0 ? null : new Float32Array(prevPts.length).map(() => [0, 0, -4, 49.8, 10][Math.floor(rnd() * 5)]);
+    const prev = round % 7 === 0 ? null : { matrices: build(prevPts), colours: null, fades, count: prevPts.length };
+    const next = build(nextPts);
+    const a = diffGroupStrings(prev, next, nextPts.length, 50), b = diffGroupNumeric(prev, next, nextPts.length, 50);
+    assert.deepEqual([...b.fades], [...a.fades]);
+    assert.deepEqual(b.leaving, a.leaving);
+    assert.equal(b.entered, a.entered);
+    assert.equal(b.kept, a.kept);
+  }
+  const g = globalThis as any, saved = g.location;
+  try { g.location = { search: '?treeDiffFast=0' }; assert.equal(treeDiffFastFlag(), false); g.location = { search: '' }; assert.equal(treeDiffFastFlag(), true); } finally { g.location = saved; }
 });

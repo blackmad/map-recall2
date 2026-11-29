@@ -1,0 +1,302 @@
+// Free-ride hitches (lane r25-f, 2026-11-29). David, live build 78cb35a, desktop Chrome on his Mac, chase camera, Free
+// Ride north on Ferdinand Bolstraat near Ceintuurbaan: "even at this lower rez, right now, I'm getting major frame
+// hitches". desktop-power.mjs's warm rails route (Geldersekade <-> Nieuwmarkt) read 0 frames over 33 ms. This rides a
+// route that enters COLD areas, at David's settings, and says what happened in every slow frame.
+//
+// Headless Chrome on the Mac GPU (ANGLE Metal), dpr 2, 1512 x 900, rAF paced to 120 Hz in the page (desktop-power's
+// pump), `?ride=free`, the chase camera, the rider teleported to the route's start, the world settled there, then on
+// rails at a steady speed (default the bike's own top speed) through the waypoints (road-network routes between them).
+// For every animation-frame interval over --hitch ms (25) it records what overlapped it:
+//   - the own engine's frame phases (`?framePhases=1`, every frame's phases, not only the worst 12);
+//   - long-animation-frame entries (scripts by source and function);
+//   - main-thread worker `message` handlers over 2 ms (cell / chunk / ground installs land there), by message kind;
+//   - pixel-ratio changes (FrameHost.setPixelRatio), detail-notch steps (__canalPerf.notchHistory), landmark arrivals;
+//   - with ?glCounters=1 (default on; --no-gl leaves it off): shader compiles / program links and large uploads, by owner;
+//   - with --calls: the streaming participants' method calls over 1.5 ms (baked.refreshShellBases, buildings.setFeatures ...);
+//   - with --trace: the CDP trace's main-thread GC, long tasks and GPU-process tasks over 2 ms (clock-synced).
+// Each hitch gets one cause (the first that fits): pixel-ratio step, notch step, shader compile, GC, worker install
+// <kind>, phase <name>, script <fn>, gpu <task>, else unattributed; the summary counts hitches per minute and ms by cause.
+//
+//   PORT=4831 node scripts/perf/free-ride-hitches.mjs <out.json> [--route pijp|kinker|pijp-kinker] [--speed max|<px/s>]
+//     [--dpr 2] [--w 1512] [--h 900] [--hz 120] [--hitch 25] [--settle 60] [--max 240] [--qs 'a=1'] [--no-gl] [--trace] [--calls] [--raw] [--profile (CPU profile of the ride, <out>.cpuprofile)]
+// ORIGIN=https://rideamsterdam.nl GAME_PATH=/ride measures the deployed game. BUNDLES_DIR=<dir> serves *.bundle.js from a
+// scratch build. Timing numbers: run it in the exclusive slot (CANAL_PW_TIMING=1 /tmp/canal-pw.sh node ...).
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { summariseHitches } from './freeRideHitches.ts';
+
+const argv = process.argv.slice(2);
+const out = argv[0];
+if (!out || out.startsWith('--')) { console.error('usage: free-ride-hitches.mjs <out.json> [options]'); process.exit(2); }
+const opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; };
+const has = k => argv.includes(`--${k}`);
+const DPR = Number(opt('dpr', '2')), W = Number(opt('w', '1512')), H = Number(opt('h', '900')), HZ = Number(opt('hz', '120'));
+const HITCH = Number(opt('hitch', '25')), SETTLE = Number(opt('settle', '60')), MAX = Number(opt('max', '240'));
+const GL = !has('no-gl'), TRACE = has('trace'), CALLS = has('calls');
+const origin = process.env.ORIGIN || `http://127.0.0.1:${process.env.PORT || 4831}`;
+const T0 = Date.now(), say = m => console.error(`[${((Date.now() - T0) / 1000).toFixed(0)}s] ${m}`);
+setTimeout(() => { console.error('watchdog: giving up'); process.exit(3); }, Number(opt('watchdog', '900')) * 1000).unref();
+const la = () => os.loadavg().map(v => +v.toFixed(1));
+
+// Waypoints [lat, lng] (streets-routing.json junctions). pijp: Ferdinand Bolstraat from Stadhouderskade south past Albert
+// Cuypstraat and Ceintuurbaan to its end, back north to Ceintuurbaan (David's direction), Ceintuurbaan east, Van
+// Woustraat north to Stadhouderskade. kinker: Kinkerstraat east to west. pijp-kinker: both, joined by the road network.
+const ROUTES = {
+  pijp: [[52.357978, 4.890836], [52.354966, 4.890347], [52.35279, 4.891131], [52.348265, 4.891382], [52.35279, 4.891131], [52.354893, 4.901126], [52.357865, 4.899282]],
+  kinker: [[52.368422, 4.876731], [52.366, 4.869], [52.364575, 4.860126]],
+};
+ROUTES['pijp-kinker'] = [...ROUTES.pijp, ...ROUTES.kinker];
+const routeName = opt('route', 'pijp-kinker'), WAYPOINTS = ROUTES[routeName];
+if (!WAYPOINTS) { console.error(`unknown route ${routeName}`); process.exit(2); }
+const qsExtra = opt('qs', '');
+const log = { at: new Date().toISOString(), origin, gamePath: process.env.GAME_PATH ?? '/canal-drive/', route: routeName, dpr: DPR, viewport: [W, H], hz: HZ, hitchMs: HITCH, gl: GL, trace: TRACE, calls: CALLS, qs: qsExtra, bundles: process.env.BUNDLES_DIR ?? null, loadAtStart: la() };
+
+const args = ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu', '--enable-precise-memory-info'];
+if (HZ > 0) args.push('--disable-gpu-vsync', '--disable-frame-rate-limit');
+const browser = await chromium.launch({ headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args });
+const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR });
+await context.route(/ingest\.(us\.)?sentry\.io|google-analytics|googletagmanager/, r => r.fulfill({ status: 200, body: '{}' }));
+if (process.env.BUNDLES_DIR) await context.route(/\/canal-drive\/js\/([\w-]+\.bundle\.js)(\?.*)?$/, route => {
+  const file = path.join(process.env.BUNDLES_DIR, /\/([\w-]+\.bundle\.js)/.exec(route.request().url())[1]);
+  return fs.existsSync(file) ? route.fulfill({ body: fs.readFileSync(file), contentType: 'application/javascript' }) : route.continue();
+});
+await context.addInitScript(({ hz }) => {
+  let s = 0x5eed1234; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; };
+  try { const k = 'canalRecall.preferences.v1', p = JSON.parse(localStorage.getItem(k) || '{}'); localStorage.setItem(k, JSON.stringify({ ...p, travelMode: 'car' })); } catch { /* storage off */ }
+  if (hz > 0) {
+    // desktop-power.mjs's vsync clock on timers (a ProMotion display at `hz`); a late frame skips the vsyncs it missed.
+    const period = 1000 / hz;
+    let queue = new Map(), next = 1, armed = false, tick = 0;
+    const fire = () => {
+      armed = false;
+      const now = performance.now();
+      tick = Math.max(tick + period, now);
+      const q = queue; queue = new Map();
+      for (const cb of q.values()) { try { cb(tick); } catch (e) { setTimeout(() => { throw e; }); } }
+      if (queue.size) arm();
+    };
+    const arm = () => {
+      if (armed) return; armed = true;
+      const now = performance.now();
+      let at = tick + period; while (at < now) at += period;
+      setTimeout(fire, Math.max(0, at - now - 0.3));
+    };
+    window.requestAnimationFrame = cb => { const id = next++; queue.set(id, cb); arm(); return id; };
+    window.cancelAnimationFrame = id => { queue.delete(id); };
+  }
+  const R = window.__hz = { on: false, phases: [], loaf: [], worker: [], pr: [], landmarks: [], res: [] };
+  // Main-thread worker message handlers: the installs that follow a worker's build.
+  const kindOf = d => { try { return String(d?.type ?? d?.kind ?? d?.mode ?? (d && typeof d === 'object' ? Object.keys(d).slice(0, 2).join(',') : typeof d)); } catch { return '?'; } };
+  const timed = fn => function (ev) {
+    if (!R.on) return fn.call(this, ev);
+    const t = performance.now();
+    try { return fn.call(this, ev); } finally { const ms = performance.now() - t; if (ms > 2) R.worker.push({ t, ms, kind: kindOf(ev?.data), url: (this.__url || '').split('/').pop() }); }
+  };
+  const OrigWorker = window.Worker;
+  window.Worker = function (url, o) { const w = new OrigWorker(url, o); w.__url = String(url); return w; };
+  window.Worker.prototype = OrigWorker.prototype;
+  const ael = OrigWorker.prototype.addEventListener;
+  const wrapped = new WeakMap();
+  OrigWorker.prototype.addEventListener = function (type, fn, ...rest) {
+    if (type === 'message' && typeof fn === 'function') { let w = wrapped.get(fn); if (!w) { w = timed(fn); wrapped.set(fn, w); } return ael.call(this, type, w, ...rest); }
+    return ael.call(this, type, fn, ...rest);
+  };
+  const rel = OrigWorker.prototype.removeEventListener;
+  OrigWorker.prototype.removeEventListener = function (type, fn, ...rest) { return rel.call(this, type, (type === 'message' && wrapped.get(fn)) || fn, ...rest); };
+  const desc = Object.getOwnPropertyDescriptor(OrigWorker.prototype, 'onmessage');
+  if (desc?.set) Object.defineProperty(OrigWorker.prototype, 'onmessage', { configurable: true, get() { return desc.get.call(this); }, set(fn) { desc.set.call(this, typeof fn === 'function' ? timed(fn) : fn); } });
+  try {
+    new PerformanceObserver(l => { if (R.on) for (const e of l.getEntries()) R.loaf.push({ t: e.startTime, ms: e.duration, blocking: e.blockingDuration, render: e.renderStart ? e.startTime + e.duration - e.renderStart : 0, scripts: (e.scripts || []).filter(x => x.duration > 2).map(x => ({ ms: Math.round(x.duration), inv: x.invokerType, fn: `${x.sourceFunctionName || '(anon)'} ${String(x.sourceURL || '').split('/').pop().replace(/\?.*/, '')}`, invoker: String(x.invoker || '').slice(0, 80) })) }); }).observe({ type: 'long-animation-frame', buffered: false });
+  } catch { /* no LoAF */ }
+  try { new PerformanceObserver(l => { if (R.on) for (const e of l.getEntries()) R.res.push({ t: e.responseEnd, start: e.startTime, name: e.name.replace(/^https?:\/\/[^/]+/, '').slice(0, 140), kb: Math.round((e.transferSize || e.encodedBodySize || 0) / 1024) }); }).observe({ type: 'resource', buffered: false }); } catch { /* none */ }
+  // Every frame's phases (framePhases.ts keeps only the worst 12): wrap the recorder's end().
+  const hook = setInterval(() => {
+    const rec = globalThis.__canalRecallFramePhaseRecorder;
+    if (!rec) return;
+    clearInterval(hook);
+    const end = rec.end.bind(rec);
+    rec.end = ms => { if (R.on && ms > 6) R.phases.push({ t: performance.now(), ms, phases: { ...rec.current } }); return end(ms); };
+  }, 20);
+}, { hz: HZ });
+
+const page = await context.newPage();
+const errors = [];
+page.on('pageerror', e => errors.push(String(e).slice(0, 300)));
+page.on('console', m => { const t = m.text(); if (/detail budget step|quality tier re-probe|governor/i.test(t)) log.consoleSteps = [...(log.consoleSteps ?? []), { at: (Date.now() - T0) / 1000, t: t.slice(0, 200) }]; });
+const cdp = await context.newCDPSession(page);
+
+const qs = `?ride=free&travel=car&framePhases=1${GL ? '&glCounters=1' : ''}${qsExtra ? `&${qsExtra.replace(/^[?&]/, '')}` : ''}`;
+const tLoad = Date.now();
+await page.goto(`${origin}${process.env.GAME_PATH ?? '/canal-drive/'}${qs}`, { waitUntil: 'commit' });
+await page.waitForFunction(() => { const g = window.canalRecallGame; return g?.state === 4 && g.freeRide && (!g.camera || !g.camera.introOverview); }, null, { timeout: 240_000, polling: 500 });
+log.rideStartS = (Date.now() - tLoad) / 1000;
+say(`free ride started after ${log.rideStartS} s`);
+
+// Teleport to the first waypoint, parked; the loader may rebuild its roads around the rider, so place again until it stops.
+const place = () => page.evaluate(([a, b]) => {
+  const g = window.canalRecallGame, l = g.osmLoader;
+  const p = l.latLngToWorld(a[0], a[1]), q = l.latLngToWorld(b[0], b[1]);
+  g._quizFreezesRide = () => false; g.player.handleInput = () => {};
+  g.player.x = p.x; g.player.y = p.y; g.player.angle = Math.atan2(q.y - p.y, q.x - p.x);
+  g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; };
+  g.camera.viewMode = 'chase';
+  g.camera.resetForRide?.(g.player);
+  return `${l._lastCenterLat},${l._lastCenterLng},${l._lastOffsetX},${l._lastOffsetY}`;
+}, [WAYPOINTS[0], WAYPOINTS[1]]);
+let at = await place();
+for (let r = 0; r < 5; r++) {
+  await page.waitForTimeout(3000);
+  const now = await page.evaluate(() => { const l = window.canalRecallGame.osmLoader; return `${l._lastCenterLat},${l._lastCenterLng},${l._lastOffsetX},${l._lastOffsetY}`; });
+  if (now === at) break;
+  at = await place();
+}
+const tSettle = Date.now();
+await page.waitForFunction(() => { const s = window.canalRecallGame.vectorMap.worldSettled?.(); return !s || s.settled; }, null, { timeout: SETTLE * 1000, polling: 250 }).catch(() => say('start pose did not settle in time; riding anyway'));
+log.startSettleS = (Date.now() - tSettle) / 1000;
+await page.waitForTimeout(3000);
+say(`start settled after ${log.startSettleS} s`);
+
+// Rails through the waypoints: the road network's route between consecutive ones, a straight line where it has none.
+log.rails = await page.evaluate(({ wps, speedOpt }) => {
+  const g = window.canalRecallGame, l = g.osmLoader, p = g.player;
+  const pts = [];
+  const legs = [];
+  for (let i = 0; i + 1 < wps.length; i++) {
+    const a = l.latLngToWorld(wps[i][0], wps[i][1]), b = l.latLngToWorld(wps[i + 1][0], wps[i + 1][1]);
+    let r = null;
+    try { r = g.track.findRoute(a, b); } catch (_) { r = null; }
+    const ok = r && r.length >= 2;
+    legs.push(ok ? r.length : 0);
+    for (const q of ok ? r : [a, b]) { const last = pts[pts.length - 1]; if (!last || Math.hypot(q.x - last.x, q.y - last.y) > 0.5) pts.push({ x: q.x, y: q.y }); }
+  }
+  const cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k].x - pts[k - 1].x, pts[k].y - pts[k - 1].y));
+  const total = cum[cum.length - 1];
+  const v = speedOpt === 'max' ? (p.maxSpeed || 260) : Number(speedOpt);
+  let along = 0, seg = 1;
+  const R = window.__hz;
+  R.ridden = 0; R.done = false;
+  p.x = pts[0].x; p.y = pts[0].y;
+  p.update = function (dt) {
+    if (R.done) { this.speed = 0; this.vx = 0; this.vy = 0; return; }
+    along += v * dt; R.ridden = along;
+    if (along >= total) { along = total; R.done = true; }
+    while (seg < pts.length - 1 && cum[seg] < along) seg++;
+    const s = pts[seg - 1], e = pts[seg], f = (along - cum[seg - 1]) / Math.max(1e-6, cum[seg] - cum[seg - 1]);
+    let d = Math.atan2(e.y - s.y, e.x - s.x) - this.angle; d = Math.atan2(Math.sin(d), Math.cos(d));
+    this.x = s.x + (e.x - s.x) * f; this.y = s.y + (e.y - s.y) * f; this.angle += d * Math.min(1, dt * 6);
+    this.speed = v; this.vx = Math.cos(this.angle) * v; this.vy = Math.sin(this.angle) * v;
+  };
+  const ppm = (0, eval)('PIXELS_PER_METER');
+  return { points: pts.length, legs, lengthM: Math.round(total / ppm), speedPxS: v, speedMS: +(v / ppm).toFixed(1), seconds: +(total / v).toFixed(1) };
+}, { wps: WAYPOINTS, speedOpt: opt('speed', 'max') });
+say(`rails: ${JSON.stringify(log.rails)}`);
+
+// Trace (optional): main-thread and GPU-process slices over 2 ms and every GC slice, kept as they stream in.
+const traceSlices = [];
+let traceDone = null, threads = new Map();
+if (TRACE) {
+  cdp.on('Tracing.dataCollected', e => {
+    for (const ev of e.value) {
+      if (ev.ph === 'M' && ev.name === 'thread_name') { threads.set(`${ev.pid}:${ev.tid}`, ev.args?.name); continue; }
+      if (ev.name === 'TimeStamp' && ev.args?.data?.message === 'hitch-sync') { traceSlices.push({ sync: ev.ts / 1000 }); continue; }
+      if (ev.ph !== 'X' || ev.dur == null) continue;
+      const gc = /GC|Scavenge|MarkCompact|Sweep/i.test(ev.name);
+      if (!gc && ev.dur < 2000) continue;
+      traceSlices.push({ k: `${ev.pid}:${ev.tid}`, name: ev.name, ts: ev.ts / 1000, ms: ev.dur / 1000, data: ev.args?.data?.url ? String(ev.args.data.url).split('/').pop().slice(0, 60) : (ev.args?.data?.functionName ?? undefined) });
+    }
+  });
+  traceDone = new Promise(r => cdp.once('Tracing.tracingComplete', r));
+  await cdp.send('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { includedCategories: ['toplevel', 'devtools.timeline', 'disabled-by-default-v8.gc', 'v8', 'gpu'] } });
+}
+
+// Ride.
+await page.evaluate((callsOn) => {
+  const R = window.__hz;
+  R.callsOn = callsOn;
+  R.frames = []; R.on = true; R.t0 = performance.now();
+  console.timeStamp('hitch-sync'); R.sync = performance.now();
+  if (window.__canalPerf?.gl?.markWarm) window.__canalPerf.gl.markWarm();
+  const vm = canalRecallGame.vectorMap, h = vm.host;
+  const spr = h.setPixelRatio.bind(h);
+  h.setPixelRatio = r => { const from = h.getPixelRatio(); const t = performance.now(); try { return spr(r); } finally { R.pr.push({ t, from, to: r, ms: +(performance.now() - t).toFixed(1) }); } };
+  const sl = vm._signatureLandmarks;
+  if (sl?._add) { const add = sl._add; sl._add = function (spec, ...rest) { const t = performance.now(); try { return add.call(this, spec, ...rest); } finally { R.landmarks.push({ t, id: spec?.id, ms: +(performance.now() - t).toFixed(1) }); } }; }
+  R.drawn = []; let lastR = 0; h.on('render', () => { const n = performance.now(); if (R.on && lastR) R.drawn.push([n, n - lastR]); lastR = n; });
+  let last = performance.now();
+  const tick = n => { const now = performance.now(); R.frames.push([now, now - last]); last = now; if (R.on) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  // Method timing on the streaming participants (every method of their prototype chain, own instance wrappers): calls
+  // over 1.5 ms, by participant.method, so a phase like `sync: far shells` says which of its slices took the frame.
+  R.calls = []; R.depth = 0;
+  const wrapAll = (name, o) => {
+    if (!o || typeof o !== 'object' || o.__hzWrapped) return;
+    o.__hzWrapped = true;
+    const names = new Set();
+    for (let p = Object.getPrototypeOf(o); p && p !== Object.prototype; p = Object.getPrototypeOf(p)) for (const k of Object.getOwnPropertyNames(p)) names.add(k);
+    for (const k of names) {
+      if (k === 'constructor') continue;
+      const d = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(o), k) ?? (() => { for (let p = Object.getPrototypeOf(o); p; p = Object.getPrototypeOf(p)) { const x = Object.getOwnPropertyDescriptor(p, k); if (x) return x; } return null; })();
+      if (!d || typeof d.value !== 'function') continue;
+      const f = d.value;
+      // Timed at the outer two levels only: a hot helper (groupOf, ~36,000 calls a setFeatures) passes straight through.
+      o[k] = function (...a) {
+        if (R.depth >= 2) { R.depth++; try { return f.apply(this, a); } finally { R.depth--; } }
+        R.depth++; const t = performance.now();
+        try { return f.apply(this, a); } finally { R.depth--; const ms = performance.now() - t; if (R.on && ms > 1.5) R.calls.push({ t, ms, name: `${name}.${k}` }); }
+      };
+    }
+  };
+  R.wrapStreaming = () => {
+    const v = canalRecallGame.vectorMap;
+    wrapAll('baked', v._bakedCoarse); wrapAll('farShells', v._farShells); wrapAll('buildings', v._threeBuildings); wrapAll('ground', v._ownGround);
+    wrapAll('landmarks', v._signatureLandmarks); wrapAll('city', v._completeCity); wrapAll('trees', v.extras?.trees); wrapAll('extras', v.extras); wrapAll('labels', v._labels ?? v.labels);
+  };
+  if (R.callsOn) { R.wrapStreaming(); R.wrapTimer = setInterval(R.wrapStreaming, 2000); }
+  R.glEvents = [];
+  R.glPoll = setInterval(() => { const rep = window.__canalPerf?.gl?.report?.(); if (rep) for (const e of [...rep.programs, ...rep.largeUploads]) R.glEvents.push(e); }, 1000);
+}, has('calls'));
+log.loadAtRide = la();
+if (has('profile')) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 250 }); await cdp.send('Profiler.start'); }
+const tRide = Date.now();
+let lastSay = 0;
+for (;;) {
+  await page.waitForTimeout(1000);
+  const st = await page.evaluate(() => ({ done: window.__hz.done, ridden: window.__hz.ridden }));
+  const s = (Date.now() - tRide) / 1000;
+  if (s - lastSay >= 15) { lastSay = s; say(`riding ${s.toFixed(0)} s, ${Math.round(st.ridden / 3)} m`); }
+  if (st.done || s > MAX) break;
+}
+await page.waitForTimeout(1500);
+const raw = await page.evaluate(() => {
+  const R = window.__hz; R.on = false; clearInterval(R.glPoll); clearInterval(R.wrapTimer);
+  const rep = window.__canalPerf?.gl?.report?.(); if (rep) for (const e of [...rep.programs, ...rep.largeUploads]) R.glEvents.push(e);
+  const seen = new Set(), gl = R.glEvents.filter(e => { const k = `${e.kind}|${e.at}|${e.fn}|${e.bytes}`; if (seen.has(k)) return false; seen.add(k); return true; });
+  const perf = window.__canalPerf ?? {};
+  return { t0: R.t0, sync: R.sync, frames: R.frames.slice(1), drawn: R.drawn, phases: R.phases, loaf: R.loaf, worker: R.worker, pr: R.pr, calls: R.calls, landmarks: R.landmarks, res: R.res, gl,
+    notches: (perf.notchHistory ?? []).filter(n => n.at >= R.t0), tiers: perf.tierHistory ?? [], tier: perf.tier ?? null, pixelRatio: canalRecallGame.vectorMap.host.getPixelRatio(),
+    governor: (() => { const g = perf.detail?.governor?.(); return g ? { notch: g.notch, locked: g.locked, steps: g.steps, stats: g.stats } : null; })() };
+});
+log.wallS = (Date.now() - tRide) / 1000;
+if (has('profile')) { const { profile } = await cdp.send('Profiler.stop'); fs.writeFileSync(out.replace(/\.json$/, '.cpuprofile'), JSON.stringify(profile)); }
+log.loadAtEnd = la();
+if (TRACE) {
+  await cdp.send('Tracing.end'); await traceDone;
+  const sync = traceSlices.find(s => s.sync != null)?.sync;
+  const offset = sync != null ? sync - raw.sync : null;
+  const mainKey = [...threads].find(([, n]) => n === 'CrRendererMain')?.[0];
+  const gpuKeys = new Set([...threads].filter(([, n]) => n === 'CrGpuMain' || n === 'VizCompositorThread').map(([k]) => k));
+  raw.trace = offset == null ? null : traceSlices.filter(s => s.sync == null && (s.k === mainKey || gpuKeys.has(s.k))).map(s => ({ t: s.ts - offset, ms: s.ms, name: s.name, data: s.data, where: s.k === mainKey ? 'main' : threads.get(s.k) }));
+  log.traceSynced = offset != null;
+}
+Object.assign(log, { tier: raw.tier, pixelRatioEnd: raw.pixelRatio, governor: raw.governor, notches: raw.notches, tiers: raw.tiers, pixelRatioSteps: raw.pr });
+log.summary = summariseHitches(raw, { hitchMs: HITCH });
+log.hitches = log.summary.hitchList;
+delete log.summary.hitchList;
+log.errors = errors.slice(0, 5);
+fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+fs.writeFileSync(out, JSON.stringify(log, null, 1));
+if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
+console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, load: [log.loadAtRide[0], log.loadAtEnd[0]] }, null, 1));
+await browser.close();

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { BaseRefreshSlicer, lngLatDistanceM, orderByDistance } from './baseRefreshBudget';
+import { BASE_REFRESH_BUDGET_MS, BaseRefreshSlicer, baseBudgetHzFlag, baseRefreshBudgetMs, lngLatDistanceM, orderByDistance } from './baseRefreshBudget';
 
 /** A fake clock that each unit of work advances by `cost[key]` ms (a key may be cut and resumed). */
 function harness(costs: Record<string, number>) {
@@ -69,4 +69,15 @@ test('a run always makes progress, even with the budget already spent', () => {
 test('lngLatDistanceM: a degree of latitude is ~111 km, longitude shrinks with cos(lat)', () => {
   assert.equal(Math.round(lngLatDistanceM([4.9, 52], [4.9, 53])), 111320);
   assert.ok(Math.abs(lngLatDistanceM([4.9, 52.37], [4.91, 52.37]) - 679.8) < 1);
+});
+
+test('lane r25-f: the re-base slice keeps its work per second on a faster display, never more than the 60 Hz slice', () => {
+  assert.equal(baseRefreshBudgetMs(1000 / 60), BASE_REFRESH_BUDGET_MS);
+  assert.ok(Math.abs(baseRefreshBudgetMs(1000 / 120) - BASE_REFRESH_BUDGET_MS / 2) < 1e-9);
+  assert.ok(Math.abs(baseRefreshBudgetMs(1000 / 120) * 120 - BASE_REFRESH_BUDGET_MS * 60) < 1e-9, 'ms per second as at 60 Hz');
+  assert.equal(baseRefreshBudgetMs(1000 / 30), BASE_REFRESH_BUDGET_MS, 'a 30 Hz display does not get a longer slice');
+  assert.equal(baseRefreshBudgetMs(null), BASE_REFRESH_BUDGET_MS, 'cadence not learned yet');
+  assert.equal(baseRefreshBudgetMs(1000 / 120, false), BASE_REFRESH_BUDGET_MS, '?baseBudgetHz=0');
+  const g = globalThis as any, saved = g.location;
+  try { g.location = { search: '?baseBudgetHz=0' }; assert.equal(baseBudgetHzFlag(), false); g.location = { search: '' }; assert.equal(baseBudgetHzFlag(), true); } finally { g.location = saved; }
 });
