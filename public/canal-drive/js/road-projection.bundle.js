@@ -486,7 +486,8 @@ var CanalRecallRoadProjection = (() => {
         name: way.tags.name || "",
         separatedCycleTrack: hasSeparatedCycleTrack(way.tags),
         bicycleRestricted: way.tags.bicycleRestricted === "yes" || isBicycleRestricted(way.tags),
-        bicycle: isBicycleRestricted(way.tags) || way.tags.bicycleRestricted === "yes" ? way.tags.bicycle || "no" : void 0
+        bicycle: isBicycleRestricted(way.tags) || way.tags.bicycleRestricted === "yes" ? way.tags.bicycle || "no" : void 0,
+        ...way.tags.walkBike === "yes" ? { walkBike: true } : {}
       });
     }
     const offset = centringOffset(segments);

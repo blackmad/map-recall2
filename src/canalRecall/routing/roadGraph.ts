@@ -5,6 +5,13 @@ export type RoadGraphSegment<TMetadata = unknown> = Readonly<{
   points: readonly RoadGraphPoint[];
   width?: number;
   metadata?: TMetadata;
+  /**
+   * Route cost per metre of this segment's centreline links (default 1). A
+   * walk-the-bike footbridge (walkBridges.ts) is 3: every planner pays the
+   * time a walk costs. It is stored in the link's distance, so route lengths
+   * over such a link are time-equivalent metres.
+   */
+  costScale?: number;
 }>;
 
 /**
@@ -404,7 +411,8 @@ function* roadGraphStages<TMetadata>(
       }
       return;
     }
-    builderAddLink(builder, a, b, Math.hypot(xs[a] - xs[b], ys[a] - ys[b]), kind, segmentIndex);
+    const scale = kind === KIND_CENTRELINE ? segments[segmentIndex]?.costScale ?? 1 : 1;
+    builderAddLink(builder, a, b, Math.hypot(xs[a] - xs[b], ys[a] - ys[b]) * (scale > 0 ? scale : 1), kind, segmentIndex);
   };
   const addSpanToGrid = (a: RoadGraphPoint, b: RoadGraphPoint, segmentIndex: number, width: number): void => {
     const pad = width + gridPadding;

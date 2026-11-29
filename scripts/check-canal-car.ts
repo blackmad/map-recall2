@@ -8,6 +8,9 @@ import { coveringBuilding, initialCoverState, updateCoverState } from '../src/ca
 import { buildRoadSpatialIndex, classifySurface, contactsAt, pickGuardContact, roadsNear, type RoadPoint } from '../src/canalRecall/routing/roadSurface';
 import { buildPlazaIndex, plazaAt, plazaGuardContact, plazaSurface, type PlazaFeature, type PlazaIndex } from '../src/canalRecall/routing/pedestrianAreas';
 import { BGT_PLAZAS_EXTRACT, type BgtPlazaExtract } from '../src/canalRecall/routing/bgtPlazas';
+import {
+  capToWalkingPace, initialWalkState, updateWalkState, walkLinkUnderfoot, walkLinkWays, walkSpeedCap, WALK_BRIDGES_EXTRACT, type WalkBridgeExtract,
+} from '../src/canalRecall/routing/walkBridges';
 import { buildRoadSegments, projectToWorld, PIXELS_PER_METER, type OsmWay } from '../src/canalRecall/osm/roadProjection';
 import { bridgeWayNetwork, carriedStreetName, isBridgeWayName, routeQuestionRoadName } from '../src/canalRecall/game/bridgeStreetName';
 import { afterFerryMove, beginFerryFrame, leadingEdge, nearestWater, type FerryGame } from '../src/canalRecall/ferry/travel';
@@ -343,7 +346,9 @@ const PLAZA_ROAD_WIDTHS: Record<string, number> = {
 const squares = JSON.parse(await readFile('public/data/extracts/amsterdam/squares.json', 'utf8')) as PlazaFeature[];
 // BGT paved plazas (bgtPlazas.ts, `?bgtPlazas=1`): the published extract, ridden on top of the squares.
 const bgtPlazas = (JSON.parse(await readFile(`public/data/extracts/amsterdam/${BGT_PLAZAS_EXTRACT}`, 'utf8')) as BgtPlazaExtract).features;
-const plazaWorld = (centre: [number, number], radiusMetres = 700, skipStreet?: (streetIndex: number) => boolean) => {
+// Walk-the-bike footbridges (walkBridges.ts, #405 q3): the published links, appended after the streets as osm-loader.js does.
+const walkBridges = JSON.parse(await readFile(`public/data/extracts/amsterdam/${WALK_BRIDGES_EXTRACT}`, 'utf8')) as WalkBridgeExtract;
+const plazaWorld = (centre: [number, number], radiusMetres = 700, skipStreet?: (streetIndex: number) => boolean, walk = false) => {
   const ways: OsmWay[] = [];
   routing.forEach((street, streetIndex) => (street.paths ?? (street.path ? [street.path] : [])).forEach((p, pathIndex) => {
     if (p.length < 2 || skipStreet?.(streetIndex)) return;
@@ -352,6 +357,9 @@ const plazaWorld = (centre: [number, number], radiusMetres = 700, skipStreet?: (
     const highway = street.highway || 'residential';
     ways.push({ id: `${streetIndex}:${pathIndex}`, nodes: p.map(([lat, lon]) => ({ lat, lon })), tags: { name: street.name, highway }, highway } as unknown as OsmWay);
   }));
+  if (walk) {
+    for (const way of walkLinkWays(walkBridges)) if (way.nodes.some(n => metersBetween([n.lat, n.lon], centre) < radiusMetres)) ways.push(way as unknown as OsmWay);
+  }
   const centreLL = { lat: centre[0], lon: centre[1] };
   const built = buildRoadSegments(ways, centreLL, { simplificationToleranceDegrees: 0.00003, roadWidths: PLAZA_ROAD_WIDTHS, defaultRoadWidth: 32 });
   const toWorld = (lat: number, lon: number) => {
@@ -415,7 +423,9 @@ const plazaWorld = (centre: [number, number], radiusMetres = 700, skipStreet?: (
     }
     return null;
   };
-  return { plazas, bgt, toWorld, blocked, ride, reachable, surface, guard };
+  /** On a walk link this frame (player.js: walkLinkUnderfoot over the 5x5 ring of corridors). */
+  const walkUnderfoot = (x: number, y: number) => walkLinkUnderfoot(contactsAt(roadsNear(index, x, y, 2), x, y), built.segments);
+  return { plazas, bgt, toWorld, blocked, ride, reachable, surface, guard, walkUnderfoot, segments: built.segments };
 };
 let plazaSummary = '';
 let bgtSummary = '';
@@ -840,23 +850,29 @@ let deadEndSummary = '';
   // Named regression (feedback bdbf1bf2, 2026-11-28, build eb7e2b0, "got stuck, couldn't drive past here"): by the
   // Olympic Stadium, at the west end of the Jan Wilsbrug approach (unnamed cycleway OSM 98662845) where it meets the
   // Piet Kranenbergpad (cycleway 27256698), facing west. Ahead is the Kleine Jan Wilsbrug (OSM 27302446,
-  // highway=footway bridge=yes, no bicycle tag), which leads only to the footways of the island between the Schinkel
-  // arms (27302449, 144080278, 933032698/9; none reaches a street). Foot-only by OSM and Dutch law, so this stays a
-  // stop BY DESIGN (D2 rule, bikeAccess.ts isRideablePathAdmission): the junction is not a dead end, the three
-  // cycleway directions ride, and held west into the footbridge the bike stops at the corridor edge and the
-  // dead-end turn-round (trackDeadEnd) turns it round. Flip this pin only with a product decision on foot-only
-  // bridges (walk-the-bike link, or a "footpath" notice), see the lane hand-back.
+  // highway=footway bridge=yes, no bicycle tag) onto the island between the Schinkel arms; the island's other exit,
+  // the Stammenbrug (27273766), has steps at both ends (144080276, 933032701). David's ruling (#405 q3, 2026-11-29):
+  // allow foot-only bridges, walking the bike. The Kleine Jan Wilsbrug is the island walk link walk_27302446
+  // (walkBridges.ts): held west, the bike crosses at walking pace, the island loop leads back over the same bridge,
+  // and the Stammenbrug stays closed. `?walkBridges=0` restores the old stop (pinned below too).
   const report: [number, number] = [52.344424, 4.851012];
-  const world = plazaWorld(report, 400);
-  const at = world.toWorld(...report);
-  const ride = (headingDeg: number, frames = 240, recovery = false) => {
+  const westEnd: [number, number] = [52.3443595, 4.8505187];
+  const BIKE_MAX = 260 * 1.35; // CAR_MAX_SPEED x PLAYER_CAR_SPEED_MULT
+  const run = (world: ReturnType<typeof plazaWorld>, headingDeg: number, frames = 240, recovery = false) => {
+    const at = world.toWorld(...report);
+    const goal = world.toWorld(...westEnd);
     const bike: CarKinematics = { x: at.x, y: at.y, angle: headingDeg * Math.PI / 180, vx: 0, vy: 0, speed: 0 };
     const stall = { frames: 0, anchorX: 0, anchorY: 0 };
     const dead = { frames: 0, anchorX: 0, anchorY: 0, anchorAngle: 0 };
-    let blockedFrames = 0, edgeFrames = 0, turned = 0;
+    const walkState = initialWalkState();
+    let blockedFrames = 0, edgeFrames = 0, turned = 0, walkFrames = 0, deckTop = 0, closest = Infinity, reachedAt = -1;
     const excessAt = (x: number, y: number) => { const c = world.guard(x, y, world.bgt, bike.angle); return c ? c.dist - c.width : Infinity; };
     for (let i = 0; i < frames; i++) {
-      bike.speed = Math.min(260, bike.speed + 120 / 60);
+      // player.js: on a walk link the top speed is walking pace for the frame.
+      const walking = updateWalkState(walkState, world.walkUnderfoot(bike.x, bike.y));
+      const top = walking ? walkSpeedCap(BIKE_MAX) : BIKE_MAX;
+      if (walking) { walkFrames++; capToWalkingPace(bike, top); }
+      bike.speed = Math.min(top, bike.speed + 120 / 60);
       bike.vx = Math.cos(bike.angle) * bike.speed; bike.vy = Math.sin(bike.angle) * bike.speed;
       const previous = { x: bike.x, y: bike.y };
       bike.x += bike.vx / 60; bike.y += bike.vy / 60;
@@ -865,20 +881,75 @@ let deadEndSummary = '';
       blockedFrames = guard === 'rolled-back' ? blockedFrames + 1 : 0;
       edgeFrames = trackEdgeStall(stall, guard, 0, bike.x, bike.y);
       if (trackDeadEnd(dead, { wantsForward: true, guard, x: bike.x, y: bike.y, angle: bike.angle, turning: false })) turned++;
+      const toGoal = Math.hypot(bike.x - goal.x, bike.y - goal.y) / PIXELS_PER_METER;
+      if (toGoal < closest) closest = toGoal;
+      if (toGoal < 10 && walking) deckTop = Math.max(deckTop, Math.abs(bike.speed));
+      if (toGoal < 2 && reachedAt < 0) reachedAt = i;
       if (recovery && turned) break;
     }
-    return { metres: Math.hypot(bike.x - at.x, bike.y - at.y) / PIXELS_PER_METER, turned };
+    return { metres: Math.hypot(bike.x - at.x, bike.y - at.y) / PIXELS_PER_METER, turned, walkFrames, deckTop, closest, reachedAt };
   };
-  assert.equal(world.blocked(at.x, at.y, world.bgt), false, 'Jan Wilsbrug (bdbf1bf2): the report position is on a corridor');
+  const closed = plazaWorld(report, 400);
+  const open = plazaWorld(report, 400, undefined, true);
+  const at = open.toWorld(...report);
+  assert.equal(open.blocked(at.x, at.y, open.bgt), false, 'Jan Wilsbrug (bdbf1bf2): the report position is on a corridor');
+  assert.ok(open.segments.some(segment => segment.walkBike), 'Jan Wilsbrug (bdbf1bf2): the walk link walk_27302446 is loaded');
+  assert.ok(open.segments.filter(segment => segment.walkBike).every(segment => segment.name === ''), 'walk links carry no name (never a quiz street)');
   // World headings: 0 east, 90 south (y grows south). The note's heading was 165 (west, a little south).
-  const west = ride(165);
-  assert.ok(west.metres < 15, `Jan Wilsbrug (bdbf1bf2): west into the Kleine Jan Wilsbrug footbridge the bike stops at the corridor edge (${west.metres.toFixed(1)} m)`);
-  assert.ok(west.turned >= 1, 'Jan Wilsbrug (bdbf1bf2): held there, the dead-end turn-round fires');
+  const stuck = run(closed, 165);
+  assert.ok(stuck.metres < 15, `Jan Wilsbrug, ?walkBridges=0: west into the footbridge the bike stops at the corridor edge (${stuck.metres.toFixed(1)} m)`);
+  assert.ok(stuck.turned >= 1, 'Jan Wilsbrug, ?walkBridges=0: held there, the dead-end turn-round fires');
+  const cap = walkSpeedCap(BIKE_MAX);
+  const west = run(open, 165, 900);
+  assert.ok(west.reachedAt >= 0, `Jan Wilsbrug (bdbf1bf2): held west, the bike walks over the Kleine Jan Wilsbrug to its west landing (closest ${west.closest.toFixed(1)} m)`);
+  assert.ok(west.walkFrames > 60, `Jan Wilsbrug (bdbf1bf2): it walks (${west.walkFrames} frames at walking pace)`);
+  assert.ok(west.deckTop <= cap + 1e-9, `Jan Wilsbrug (bdbf1bf2): never faster than walking pace on the deck (${west.deckTop.toFixed(1)} <= ${cap.toFixed(1)} px/s)`);
+  const crossSeconds = west.reachedAt / 60;
+  assert.ok(crossSeconds > 2.5, `Jan Wilsbrug (bdbf1bf2): the 25 m to the far landing takes walking time (${crossSeconds.toFixed(1)} s), not a ride`);
   for (const [label, heading] of [['east over the Jan Wilsbrug', 0], ['south on the Piet Kranenbergpad', 90], ['north on the Piet Kranenbergpad', 270]] as const) {
-    const r = ride(heading);
-    assert.ok(r.metres > 50, `Jan Wilsbrug (bdbf1bf2): ${label} rides (${r.metres.toFixed(1)} m in 4 s)`);
+    const r = run(open, heading);
+    assert.ok(r.metres > 50, `Jan Wilsbrug (bdbf1bf2): ${label} still rides at full speed (${r.metres.toFixed(1)} m in 4 s)`);
+    assert.equal(r.walkFrames, 0, `Jan Wilsbrug (bdbf1bf2): ${label} is not a walk`);
   }
-  deadEndSummary += `; Jan Wilsbrug junction: west to the footbridge ${west.metres.toFixed(1)} m (by design), three cycleways ride`;
+  // The Stammenbrug (steps at both ends) is not linked: its deck stays off every corridor.
+  const stammen = open.toWorld(52.343511, 4.8509681);
+  assert.ok(open.blocked(stammen.x, stammen.y, open.bgt), 'the Stammenbrug (steps, no ramp) stays closed');
+  deadEndSummary += `; Kleine Jan Wilsbrug (bdbf1bf2): walked over in ${crossSeconds.toFixed(1)} s at <= ${cap.toFixed(0)} px/s (?walkBridges=0: stops at ${stuck.metres.toFixed(1)} m), Stammenbrug closed`;
+}
+
+{
+  // Named walk links (walkBridges.ts, #405 q3): foot-only bridges that join two parts of the cycling graph. With the
+  // links the deck rides and the far landing is reached; without them the deck is off every corridor.
+  //  - Zebrabrug (OSM 27687894), Plantage/Artis side of the Nieuwe Vaart: saves ~416 m.
+  //  - Pier de Boerbrug (OSM 39403370), Oostelijk Havengebied: saves ~392 m.
+  //  - Korte Brug (OSM 7045076), KNSM/Java-eiland: saves ~308 m.
+  const pins: Array<[string, string]> = [['Zebrabrug', 'walk_27687894'], ['Pier de Boerbrug', 'walk_39403370'], ['Korte Brug', 'walk_7045076']];
+  const found: string[] = [];
+  for (const [name, id] of pins) {
+    const link = walkBridges.links.find(l => l.id === id);
+    assert.ok(link, `${name}: walk link ${id} is published`);
+    assert.equal(link!.kind, 'join', `${name}: a joining link`);
+    assert.ok(link!.detourMetres !== null && link!.detourMetres >= 250, `${name}: it saves a long detour (${link!.detourMetres} m)`);
+    const path = link!.paths[0];
+    const from = path[0], to = path[path.length - 1];
+    let deck: [number, number] = path[Math.floor(path.length / 2)];
+    // The deck point: the vertex halfway along the link.
+    {
+      const lengths = path.slice(1).map((p, i) => metersBetween(path[i], p));
+      let walked = 0; const half = lengths.reduce((a, b) => a + b, 0) / 2;
+      for (let i = 0; i < lengths.length; i++) { if (walked + lengths[i] >= half) { const t = (half - walked) / lengths[i]; deck = [path[i][0] + (path[i + 1][0] - path[i][0]) * t, path[i][1] + (path[i + 1][1] - path[i][1]) * t]; break; } walked += lengths[i]; }
+    }
+    const without = plazaWorld(deck, 600);
+    const withLinks = plazaWorld(deck, 600, undefined, true);
+    const d = withLinks.toWorld(...deck);
+    assert.ok(without.blocked(d.x, d.y, null), `${name}: without walk links its deck is off every corridor`);
+    assert.equal(withLinks.blocked(d.x, d.y, null), false, `${name}: with the walk link its deck rides`);
+    assert.ok(withLinks.walkUnderfoot(d.x, d.y), `${name}: on the deck the bike walks`);
+    const steps = withLinks.reachable(from, to, null, 120);
+    assert.ok(steps !== null, `${name}: one landing reaches the other over the deck`);
+    found.push(`${name} ${link!.lengthMetres} m (saves ${link!.detourMetres} m)`);
+  }
+  deadEndSummary += `; walk links ${walkBridges.links.length}: ${found.join(', ')}`;
 }
 
 let ferrySummary = '';

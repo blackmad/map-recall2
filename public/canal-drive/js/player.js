@@ -165,6 +165,19 @@ class PlayerCar extends Car {
       if (this._uTurnHeading == null) this._applyStreetFollow(dt, track);
       else { this._headingTarget = null; this._cruiseFraction = null; this._streetCommand = null; }
     }
+    // A walk-the-bike footbridge (walkBridges.ts, #405 q3): walking pace while on it, the top speed lowered
+    // for this frame so the cruise and the steer model both hold it there. `walkingBike` feeds the HUD notice.
+    const SURFACE = window.CanalRecallRoadSurface;
+    const baseMaxSpeed = this.maxSpeed;
+    this.walkingBike = false;
+    if (!this.isBoat && SURFACE && SURFACE.walkLinkUnderfoot && track && track.isOpenTrack && track.getRoadContacts && track.segments) {
+      const underfoot = SURFACE.walkLinkUnderfoot(track.getRoadContacts(this.x, this.y), track.segments);
+      this.walkingBike = SURFACE.updateWalkState(this._walkState || (this._walkState = SURFACE.initialWalkState()), underfoot);
+      if (this.walkingBike) {
+        this.maxSpeed = SURFACE.walkSpeedCap(baseMaxSpeed);
+        SURFACE.capToWalkingPace(this, this.maxSpeed);
+      }
+    }
     let cruise = this._cruiseFraction;
     // Hard sideways while nearly stopped (stuck at a kerb, or waiting at a
     // junction): swing on the spot rather than rolling forward into the kerb.
@@ -192,6 +205,7 @@ class PlayerCar extends Car {
       this.throttle = ui.cruiseThrottle(this.speed, this.maxSpeed * cruise, this.maxSpeed);
     }
     super.update(dt, track);
+    this.maxSpeed = baseMaxSpeed;
     // Stick braking stops; it does not reverse a bicycle down the street.
     // Street following never reverses at all: parked or waiting at a
     // junction, rolling resistance at zero speed crept it backwards.
