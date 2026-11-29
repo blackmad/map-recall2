@@ -1573,6 +1573,15 @@
   var capWidthOf = (f4, neck) => f4.crownCapWidth === void 0 ? neck : neck * f4.crownCapWidth;
   function shoulderedProfile(width, eaves, s) {
     const sy = eaves + s.shoulder, top = sy + s.rise, tw = Math.min(s.flatTop ?? 0, width * 0.8), mid = width / 2;
+    if (s.curve === "convex") {
+      const x1 = tw > 0.01 ? mid - tw / 2 : mid, N = 8;
+      const left = Array.from({ length: N }, (_, k) => {
+        const t = (k + 1) / N * Math.PI / 2;
+        return [x1 * (1 - Math.cos(t)), sy + s.rise * Math.sin(t)];
+      });
+      const right = left.map(([x, y]) => [width - x, y]).reverse();
+      return [[0, eaves], [0, sy], ...left, ...tw > 0.01 ? right : right.slice(1), [width, sy], [width, eaves]];
+    }
     return [[0, eaves], [0, sy], ...tw > 0.01 ? [[mid - tw / 2, top], [mid + tw / 2, top]] : [[mid, top]], [width, sy], [width, eaves]];
   }
   function halfCrown(full, half) {
@@ -15618,7 +15627,9 @@ ${HIGHLIGHT_GLSL}`
     } },
     // Ivy as a thin climber hugging the wall to the first floor, in a few ragged fingers: a 2.2 m
     // dark slab up to 10 m read as a black-green box (user 2026-10-03: "awful imposing extrusions on our canal house grammar").
-    { id: "climbing-ivy", styles: ["school", "postwar", "modern"], p: 0.05, build: (c, s) => {
+    // Never dice (p 0, feedback cdf3ec11 2026-11-29 on Sumatrakade, Java-eiland: "lots of random lines in buildings - green,
+    // yellow"): the 4 cm stalks on a random 1-in-20 modern wall read as a stray green line, not a plant. Register-stated only.
+    { id: "climbing-ivy", styles: ["school", "postwar", "modern"], p: 0, build: (c, s) => {
       const x0 = hash012(c.wallKey) * Math.max(0, c.f.len - 2), top = Math.min(c.top - c.base, c.layout.groundM + 1.5);
       for (let k = 0; k < 4; k++) {
         const x = x0 + 0.15 + k * 0.4, h = top * (0.55 + 0.45 * hash012(`${c.wallKey}:iv${k}`));
@@ -15748,7 +15759,10 @@ ${HIGHLIGHT_GLSL}`
       const colours = r < 0.4 ? ["#ae1c28", "#ffffff", "#21468b"] : r < 0.7 ? ["#ec0000", "#000000", "#ec0000"] : ["#e40303", "#ff8c00", "#008026"];
       colours.forEach((hex, i) => s.box(c.f, 0.52, 0.55, 0.6, 1.55, z - 0.15 - i * 0.2, z - i * 0.2, hex));
     } },
-    { id: "scaffolding", styles: ALL, p: 0.025, build: (c, s) => {
+    // Never dice (p 0, feedback cdf3ec11 2026-11-29, Sumatrakade: the tan 5 cm planks every 2 m on a random 1-in-40 wall
+    // of any style read as "random yellow lines" across the ground storeys; nothing says the building is under repair).
+    // Register-stated only.
+    { id: "scaffolding", styles: ALL, p: 0, build: (c, s) => {
       const h = c.top - c.base, L = Math.min(c.f.len, 10);
       for (let x = 0; x <= L; x += 2.5) s.box(c.f, x - 0.03, x + 0.03, 0.9, 0.96, c.base, c.base + h, "#9aa0a6");
       for (let z = 2; z < h; z += 2) s.box(c.f, 0, L, 0.3, 1, c.base + z, c.base + z + 0.05, "#c9a76a", true);

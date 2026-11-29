@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## One label per marked place; no dice scaffolding or ivy (r25-j, 2026-11-29)
+
+- **Why.** David's notes 3d41abb5 and a06617a3 ("sexmuseum label twice", 'double "the movies" label') and cdf3ec11 ("random lines in buildings - green, yellow", Sumatrakade).
+- **Labels:** under the own engine, the Free Ride marker pill and the engine label layer both named the same landmark; the MapLibre overlay screened markers, the own `LabelLayer` did not. `labels/labelDedupe.ts` `markerDuplicatePoiIds` (same landmark id, a similar name within 60 m, a spelling variant within 600 m); `LabelLayer.setMarked()` fed each frame by `ownWorldView`. Named regressions: Damrak (Sexmuseum, Venustempel, Chet Baker, Park Plaza), Haarlemmerdijk (The Movies).
+- **Lines:** two dice components in `facadeExtras.ts` with no evidence behind them: `scaffolding` (tan planks every 2 m, p 0.025 on any wall) and `climbing-ivy` (green stalks, p 0.05 on modern walls). Both are now p 0 like `vertical-fins`; a register can still force them. `facadeNoDiceLines.test.ts` pins the Sumatrakade pands. `house-flag`, `satellite-dishes`, `geveltuin` and flower colours are still dice.
+
 ## Every storefront spec checked against its newest photo (r25-i, 2026-11-29)
 
 - **Why.** Pasta e Pizza on Van Woustraat had been drawn as a 5 m mint box (David: "wtf is this hideousness"), so all 302 hand specs in `storefrontSpecs.ts` were read against their newest panorama.
