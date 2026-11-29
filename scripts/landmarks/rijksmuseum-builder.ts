@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import footprint from './rijksmuseum-footprints.json';
+import {passageFront,residualWithoutPassageFront,RIJKS_PASSAGE_FRONT_CUT,splitUpFaces} from './rijksmuseum-passage-front';
 type Colour=Parameters<BuildingTools['add']>[1];
 /** Original Cuypers reconstruction. Source parts define walls/roofs; the main
  * parent is never filled, so atria and the mapped ground passage remain hollow. */
@@ -41,7 +42,8 @@ export function buildRijksmuseum(_w:number,_d:number,b:BuildingTools){
      // A restrained pale lintel keeps the repeated window bays readable.
      if(!tower)box(x,y+4.3,z,Math.min(step*.7,3),.25,.37,'stone',angle);
     }
-    if(!passage){const px=a[0]+dx*(k/count),pz=a[1]+dz*(k/count);box(px,1,pz,.4,height-1,.4,'stone');}
+    // Pilasters stop 8 cm under the eaves: flush, their tops tied with the residual's slate top at 19 m.
+    if(!passage){const px=a[0]+dx*(k/count),pz=a[1]+dz*(k/count);box(px,1,pz,.4,height-1.08,.4,'stone');}
    }
   }
  }
@@ -106,8 +108,18 @@ export function buildRijksmuseum(_w:number,_d:number,b:BuildingTools){
  }
  // Exact uncovered pieces of the mapped parent, mainly the Philips-wing tail.
  // Height is an explicit authored fallback, never a fabricated source height.
- body(footprint.residualLowerPolygons,0,opening);body(footprint.residualParentPolygons,opening,19-opening);
- for(const rings of footprint.residualParentPolygons){const s=shape(rings),g=new T.ShapeGeometry(s);g.rotateX(Math.PI/2);add(g,'slate',0,19.1,0);}
+ // The upper residual takes its slate top from its own upward cap faces: a second slate sheet 0.1 m over the 19 m brick top
+ // showed edge-on as a dark jagged line wherever a taller part stands behind a residual sliver (feedback f8cfe13f "texture
+ // fighting", Stadhouderskade). In front of the passage block the parent outline is a 0.3-1.7 m sliver ring (the OSM
+ // pilaster bumps) that drew a bare 19 m brick screen over the 24 m front; that band is cut out here and the front is drawn
+ // by passageFront() on the part's own wall (feedback 2b3e9933 "is this really a bare wall?").
+ body(footprint.residualLowerPolygons,0,opening);
+ const upper=RIJKS_PASSAGE_FRONT_CUT?residualWithoutPassageFront(footprint.residualParentPolygons as number[][][][]):footprint.residualParentPolygons as number[][][][];
+ for(const rings of upper){
+  const g=new T.ExtrudeGeometry(shape(rings),{depth:19-opening,bevelEnabled:false,steps:1});g.rotateX(Math.PI/2);g.translate(0,19,0);
+  const [walls,tops]=splitUpFaces(g);add(walls,'brick');if(tops)add(tops,'slate');
+ }
+ if(RIJKS_PASSAGE_FRONT_CUT)passageFront(b);
  // Outer facade decoration only; internal source partition edges remain undecorated. Each run of the exterior takes the
  // eaves of the part behind it (a probe 0.6 m inside the wall): drawn at one 19 m height, the bays, pilasters and string
  // courses stood above the 7-17 m wings' eaves and broke their roof lines (feedback 67465532 "extra windows, windows
@@ -115,7 +127,8 @@ export function buildRijksmuseum(_w:number,_d:number,b:BuildingTools){
  for(const [run,eaves,winding] of exteriorRuns(footprint.decorativeExterior))facade(run,eaves,false,winding);
  // Pale stone arched portal frames on both ends of the genuinely open passage.
  const [left,z0,right,z1]=footprint.passage.localBounds,px=(left+right)/2,r=(right-left)/2;
- for(const z of [z0+.65,z1-.8]){
+ // The Stadhouderskade end has its own arcade (passageFront); only the Museumplein end keeps the single portal frame.
+ for(const z of RIJKS_PASSAGE_FRONT_CUT?[z0+.65]:[z0+.65,z1-.8]){
   const v:number[]=[];for(let i=0;i<18;i++){const a=i*Math.PI/18,c=(i+1)*Math.PI/18,p=(t:number,o:number)=>[px+(r+o)*Math.cos(t),5.7+(2.8+o)*Math.sin(t),z];v.push(...p(a,0),...p(c,0),...p(c,.55),...p(a,0),...p(c,.55),...p(a,.55));}mesh(v,'stone');
   for(const x of [left-.23,right+.23])box(x,0,z,.55,5.8,.5,'stone');
  }
