@@ -120,6 +120,8 @@ export function fsqTags(name: string | null | undefined, labels: readonly string
     if (r === null) return null;
     // A Dutch coffeeshop filed as a coffee house: the name says which (templateForTags reads amenity=bar + the name).
     if (r.cuisine === 'coffee_shop' && /coffee ?shop/i.test(name ?? '') && !/coffee ?shop ?(&|and|en) ?/i.test(name ?? '')) return { amenity: 'bar', name: name ?? '' };
+    // A drogist FSQ files as a pharmacy is not an apotheek (blind A/B 2026-11-29: Natuurdrogist Van Gelder lost as one).
+    if (r.amenity === 'pharmacy' && /drogist|drugstore|drogisterij/i.test(name ?? '')) return { shop: 'chemist', ...(name ? { name } : {}) };
     return { ...r, ...(name ? { name } : {}) };
   }
   return null;

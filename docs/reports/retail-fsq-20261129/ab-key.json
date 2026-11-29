@@ -1,0 +1,44 @@
+{
+ "front-01": {
+  "A": "today",
+  "B": "with",
+  "category": "jeweller",
+  "name": "Juwelier Nusselein",
+  "street": "Kinkerstraat"
+ },
+ "front-02": {
+  "A": "today",
+  "B": "with",
+  "category": "boutique",
+  "name": "Taffi Fashion",
+  "street": "Albert Cuypstraat"
+ },
+ "front-03": {
+  "A": "today",
+  "B": "with",
+  "category": "laundry",
+  "name": "Elan Wash-o-Matic",
+  "street": "Van Woustraat"
+ },
+ "front-04": {
+  "A": "today",
+  "B": "with",
+  "category": "takeaway",
+  "name": "Fresh Burger 7",
+  "street": "Van Woustraat"
+ },
+ "front-05": {
+  "A": "with",
+  "B": "today",
+  "category": "apotheek",
+  "name": "Natuurdrogist Van Gelder",
+  "street": "Van Woustraat"
+ },
+ "front-06": {
+  "A": "with",
+  "B": "today",
+  "category": "boutique",
+  "name": "Number Nine",
+  "street": "Haarlemmerstraat"
+ }
+}

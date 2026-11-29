@@ -214,9 +214,10 @@ houseware or interior_decoration, 7) are real but small.
 
   No licence was contradicted. The licences are newer than most panoramas, so they are fresher than both OSM and the
   photos for horeca.
-- **Foursquare OS Places**: blocked. The open dataset now sits on Hugging Face behind a gated "agree to terms" form, and
-  the public S3 bucket no longer lists releases. Using the local HF token to read it was denied by the permission system,
-  and accepting the terms is David's call. So there is no fill rate yet.
+- **Foursquare OS Places**: wired on 2026-11-29, after David accepted the Hugging Face terms. See
+  [retail-fsq-20261129.md](retail-fsq-20261129.md). On today's 205 (b) fronts, 55 % have a valid FSQ join that maps to
+  a template and 32 % have one refreshed since 2024. After OSM and horeca precedence, FSQ fills 40 (35 drawn), behind
+  `?retailFsq=0`.
 - **KvK Handelsregister open dataset**: dropped. It carries only the first two postcode digits (and only BV/NV), so it
   cannot be joined to a front. The establishment-level KvK APIs and Locatus would add the business type for every unit
   (Locatus is the definitive retail register), but both are paid.

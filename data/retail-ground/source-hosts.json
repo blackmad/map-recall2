@@ -8676,25 +8676,6 @@
    "label": "Dining and Drinking > Restaurant > Falafel Restaurant"
   },
   {
-   "id": "fsq:4f34d55fe4b0b80ede8fd5df",
-   "lon": 4.904217,
-   "lat": 52.349667,
-   "tags": {
-    "amenity": "pharmacy",
-    "name": "Natuurdrogist Van Gelder",
-    "addr:street": "Van Woustraat",
-    "addr:housenumber": "237-239"
-   },
-   "source": "fsq",
-   "pand": "0363100012107856",
-   "at": [
-    4.9042393,
-    52.3496623
-   ],
-   "refreshed": "2024-06-04",
-   "label": "Retail > Pharmacy"
-  },
-  {
    "id": "fsq:4f709961e4b0e20e1787d071",
    "lon": 4.873082,
    "lat": 52.339674,

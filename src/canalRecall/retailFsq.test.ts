@@ -35,6 +35,7 @@ test('the template an FSQ place takes is the one an OSM node of its kind takes (
     ['Undo Tattoo Removal', ['Business and Professional Services > Health and Beauty Service'], 'beautySalon'],
     ['Il Salotto Hair Salon', ['Business and Professional Services > Health and Beauty Service > Hair Salon'], 'hairdresser'],
     ['Staring Apotheek', ['Retail > Pharmacy'], 'apotheek'],
+    ['Natuurdrogist Van Gelder', ['Retail > Pharmacy'], null], // a drogist, not an apotheek (blind A/B loss)
     ['Bakker Bart', ['Dining and Drinking > Bakery'], 'bakery'],
     ['Gallizia', ['Dining and Drinking > Restaurant > Italian Restaurant'], 'eatery'],
     ['Five Ways', ['Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop'], 'coffeeBar'],

@@ -48,6 +48,8 @@ li = {l: i for i, l in enumerate(labels)}
 places = [[r[0], r[1], round(r[2], 6), round(r[3], 6), r[4], [li[l] for l in r[5]], r[6], r[7]] for r in kept]
 json.dump({
     'dataset': 'foursquare/fsq-os-places (Hugging Face)', 'release': f'dt={release}', 'licence': 'Apache-2.0 (FSQ OS Places, Foursquare Labs, Inc.)',
+    # The dataset's NOTICE.txt, which Apache-2.0 section 4(d) asks a redistribution to carry.
+    'notice': 'Copyright 2024 Foursquare Labs, Inc. All rights reserved. Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0). Distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.',
     'fetched': datetime.date.today().isoformat(), 'bbox': [W, S, E, N], 'filter': 'date_closed IS NULL; categories in KEEP minus DROP (scripts/retail-ground/fsq-places.py)',
     'counts': {'inBox': len(rows), 'closed': closed, 'kept': len(places)},
     'columns': ['fsq_place_id', 'name', 'lat', 'lng', 'address', 'fsq_category_labels (indices into labels)', 'date_refreshed', 'date_closed'], 'labels': labels, 'places': places,
