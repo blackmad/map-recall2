@@ -1,7 +1,7 @@
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { settleForShot, useEngine } from './helpers';
+import { settleForShot, settleWorld, useEngine, type ShotWorld } from './helpers';
 import { FRAME_POSES, type FramePose } from '../../scripts/perf/framePoses';
 import { evaluateFrameBudget, formatFrameGate, type FrameBudget, type PoseResult, type Profile } from '../../scripts/perf/frameBudgetGate';
 
@@ -79,6 +79,43 @@ async function probeWorld(page: Page): Promise<unknown> {
       pendingWork: vm?.pendingWork?.() ?? null, detailCalls: w.__frameCountsDetailCalls ?? null,
     };
   });
+}
+
+// Landmarks without frames (lane r25-b). On CI's software GL a frame at s3-slab-user takes ~4 s even at DPR 0.25 (5 M
+// triangles of vertex work), and every step of a landmark's load (fetch, decode, precompile, place) waits behind the
+// queued frames: ~10 s a landmark, two in flight, so s3-slab-user had 214 of its landmarks after 30 min and the test
+// timed out. While the only pending work is landmarks, this stops the frame host, lets the loads run, and starts it
+// again the moment anything else is pending, the loads are done, or they stop moving for 15 s (a step that needs a
+// frame then gets 3 s of frames). A real hang still fails: settleForShot afterwards, with frames, must see no pending
+// work. FRAME_COUNTS_DRAIN=0 turns it off.
+const DRAIN = process.env.FRAME_COUNTS_DRAIN !== '0';
+async function drainLandmarks(page: Page, timeoutMs: number): Promise<{ pausedMs: number; polls: number }> {
+  const start = Date.now();
+  let paused = false, pausedAt = 0, pausedMs = 0, polls = 0, lastKey = '', lastMove = Date.now();
+  const host = (run: boolean) => page.evaluate((on: boolean) => { const h = (window as any).canalRecallGame.vectorMap.host; if (on) { h.start(); h.triggerRepaint(); } else h.stop(); }, run);
+  try {
+    while (Date.now() - start < timeoutMs) {
+      polls++;
+      const now = await page.evaluate(() => {
+        const vm = (window as any).canalRecallGame.vectorMap, s = vm._signatureLandmarks;
+        return { pending: (vm.pendingWork?.() ?? []) as string[], key: `${s?.shown?.size ?? 0}|${[...(s?._pending?.keys?.() ?? [])].join(',')}` };
+      });
+      if (now.key !== lastKey) { lastKey = now.key; lastMove = Date.now(); }
+      const onlyLandmarks = now.pending.length === 1 && now.pending[0] === 'landmarks';
+      if (!onlyLandmarks) break;
+      if (!paused && Date.now() - lastMove < 15_000) { await host(false); paused = true; pausedAt = Date.now(); }
+      else if (paused && Date.now() - lastMove >= 15_000) {
+        await host(true); paused = false; pausedMs += Date.now() - pausedAt;
+        await page.waitForTimeout(3_000);
+        lastMove = Date.now();
+        continue;
+      }
+      await page.waitForTimeout(500);
+    }
+  } finally {
+    if (paused) { pausedMs += Date.now() - pausedAt; await host(true); }
+  }
+  return { pausedMs, polls };
 }
 
 async function holdPose(page: Page, pose: FramePose): Promise<{ center: number[]; zoom: number; bearing: number; pitch: number }> {
@@ -208,25 +245,27 @@ for (const pose of POSES) {
       writeFileSync(`${DIAG}/${pose.name}.${profile}.diag.json`, JSON.stringify(diag, null, 1));
     };
     await writeDiag('ready');
+    // One settle step: the streaming tiers with frames, the landmark loads without them (drainLandmarks), then the shot
+    // check with frames, all inside the step's allowance.
+    const drained: unknown[] = [];
+    const settleStep = async (where: string, budgetMs: number): Promise<ShotWorld> => {
+      const t0 = Date.now();
+      if (DRAIN) {
+        await settleWorld(page, where, budgetMs);
+        drained.push({ where, ...(await drainLandmarks(page, Math.max(0, budgetMs - (Date.now() - t0)))) });
+      }
+      return settleForShot(page, where, Math.max(ms(30_000), budgetMs - (Date.now() - t0)));
+    };
     const deviceRatio: number | null = SETTLE_DPR ? await page.evaluate((r: number) => { const w = window as any, h = w.canalRecallGame.vectorMap.host, d = w.__frameCountsDeviceRatio ?? h.getPixelRatio(); h.setPixelRatio(r); return d; }, SETTLE_DPR) : null;
     await holdPose(page, pose);
-    await settleForShot(page, `${pose.name} first jump`, ms(150_000));
+    await settleStep(`${pose.name} first jump`, ms(150_000));
     await writeDiag('first jump');
-    if (process.env.FRAME_COUNTS_DPR_PROBE) diag.push({ step: 'render ms by pixel ratio', ...(await page.evaluate(async () => {
-      const host = (window as any).canalRecallGame.vectorMap.host, keep = host.getPixelRatio(), out: Record<string, number> = {};
-      for (const r of [0.25, 0.5, 1, 2]) {
-        host.setPixelRatio(r);
-        for (let k = 0; k < 3; k++) { const t0 = performance.now(); await new Promise<void>(res => { host.once('render', () => res()); host.triggerRepaint(); }); out[`${r}#${k}`] = Math.round(performance.now() - t0); }
-      }
-      host.setPixelRatio(keep);
-      return out;
-    })) });
     await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; if (g?.centre && g.ready) { g.residencyAt = null; g.updateResidency(); } });
-    await settleForShot(page, `${pose.name} ground re-planned`, ms(120_000));
+    await settleStep(`${pose.name} ground re-planned`, ms(120_000));
     await writeDiag('ground re-planned');
     if (deviceRatio !== null) await page.evaluate((d: number) => (window as any).canalRecallGame.vectorMap.host.setPixelRatio(d), deviceRatio);
     const camera = await holdPose(page, pose);
-    const world = await settleForShot(page, `${pose.name} second jump`, ms(150_000));
+    const world = await settleStep(`${pose.name} second jump`, ms(150_000));
     await writeDiag('second jump');
     // FRAMES forced frames, each counted alone (engine/glCounters.ts totals before and after one host render).
     const measured = await page.evaluate(async (n: number) => {
@@ -257,7 +296,7 @@ for (const pose of POSES) {
       pose: pose.name, profile, settled: !!(world.settled && measured), unsettled: world.settled ? (measured ? undefined : 'glCounters missing') : world,
       frames: measured?.frames ?? [], programs: measured?.programs ?? null, gpuMB: measured?.gpuMB ?? null,
       tier: measured?.tier ?? null, pixelRatio: measured?.pixelRatio ?? null, sha: SHA, at: new Date().toISOString(),
-      camera, detail: measured?.detail ?? null, shadows: measured?.shadows ?? null, byOwner: measured?.byOwner ?? null, compilesDuringFrames: measured?.compiles ?? null, errors: errors.slice(0, 5),
+      camera, drained, detail: measured?.detail ?? null, shadows: measured?.shadows ?? null, byOwner: measured?.byOwner ?? null, compilesDuringFrames: measured?.compiles ?? null, errors: errors.slice(0, 5),
     };
     mkdirSync(`${OUT}/${profile}`, { recursive: true });
     writeFileSync(`${OUT}/${profile}/${pose.name}.json`, JSON.stringify(result, null, 1));
