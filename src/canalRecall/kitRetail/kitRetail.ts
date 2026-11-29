@@ -103,6 +103,9 @@ export function signTextOf(word: string): string | null {
   return t && SIGN_TEXT.test(t) ? t : null;
 }
 
+/** A strip evidence line describing a logo-only sign: no name to letter. */
+export const LOGO_ONLY = /\b(monogram|emblem|crest|logo only|logo-only|only a logo)\b/i;
+
 export type SlotWhy = 'no-shopfront' | 'no-live' | 'no-live-name' | 'agree' | 'multi-shop' | 'baked-unnamed' | 'live-fresher' | 'baked-fresher' | 'live-undated' | 'unletterable';
 export interface SlotDecision { use: 'baked' | 'live'; why: SlotWhy; word?: string; bakedName?: string; liveName?: string; photoDate?: string | null; liveAsOf?: string | null }
 
@@ -122,9 +125,10 @@ export function decideShopSlot(sf: ShopfrontIntent | undefined, live: LiveShop |
   if (!sf) return {use: 'baked', why: 'no-shopfront', ...base};
   if (!live) return {use: 'baked', why: 'no-live', ...base};
   if (!live.word || nameKey(live.word).length < 3) return {use: 'baked', why: 'no-live-name', ...base};
-  // The strip read no name (a monogram, a blank board): the measured front keeps it; the slot replaces names, not boards.
-  if (!bakedName) return {use: 'baked', why: 'baked-unnamed', ...base};
-  if (namesAgree(bakedName, live.word)) return {use: 'baked', why: 'agree', ...base};
+  // The strip read no name. David 2026-11-29: a fresher live name letters the blank board, unless the strip saw a logo-only
+  // sign (a monogram, an emblem), which stays as photographed.
+  if (!bakedName && LOGO_ONLY.test(sf.evidence ?? '')) return {use: 'baked', why: 'baked-unnamed', ...base};
+  if (bakedName && namesAgree(bakedName, live.word)) return {use: 'baked', why: 'agree', ...base};
   if (!live.asOf) return {use: 'baked', why: 'live-undated', ...base};
   // The strip is the evidence until a newer source says otherwise; an undated strip loses to any dated live row.
   if (photoDate && live.asOf <= photoDate) return {use: 'baked', why: 'baked-fresher', ...base};

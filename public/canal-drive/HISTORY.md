@@ -27,7 +27,8 @@
   - The kit keeps the photo-measured shopfront: frame, stall riser, entrance, glazing and colours.
   - A live name replaces the baked sign only when its source is newer than the strip date.
   - Side faces with shop use get a ground-storey shopfront. Evidence: an OSM shop on that side, a BAG unit addressed on the side street, or a BAG shop in a corner pand whose front is a shop. A side-street unit with no known name gets a blank fascia.
-- **Installed** as `.kr.glb` variants on 40 chunks: about 100 side shopfronts and 25 name swaps, +5.3k triangles and +45 primitives city-wide.
+- **Nameless strip fronts** (David, 2026-11-29): a front whose photo read no legible name now takes a fresher live name, e.g. WoodHouse and Menspire, whose names are lettered on the glass on Bilderdijkstraat. A logo-only sign stays as photographed; the evidence line has to say monogram or emblem. Block faces now letter 93 live names. 49 recipe houses qualify too, but they have no variant install path yet.
+- **Installed** as `.kr.glb` variants on 40 chunks, 48 after the nameless-front rule: about 100 side shopfronts and 25 name swaps, +5.3k triangles and +45 primitives city-wide.
 - **The kit still cannot say:**
   - logos, goods, awnings and interiors on kit fronts (they are atlas cells; this needs a runtime overlay);
   - the upper storeys of side faces (building modelling, Fable);

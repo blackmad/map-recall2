@@ -42,7 +42,11 @@ test('slot decision: baked stays without live data, without a live name, when ag
   assert.equal(decideShopSlot(sf(), live(undefined), '2024-12-11').why, 'no-live-name');
   assert.equal(decideShopSlot(sf(), live('1'), '2024-12-11').why, 'no-live-name');
   assert.equal(decideShopSlot(sf(), live('CANADA GOOSE'), '2024-12-11').why, 'agree');
-  assert.equal(decideShopSlot(sf({name: undefined, sign: undefined}), live('THE GIFTSHOP'), '2024-12-11').why, 'baked-unnamed');
+  // David 2026-11-29: a nameless strip front takes a fresher live name, except a logo-only sign; an older live row does not.
+  const unnamed = decideShopSlot(sf({name: undefined, sign: undefined}), live('THE GIFTSHOP'), '2024-12-11');
+  assert.deepEqual([unnamed.use, unnamed.why, unnamed.word], ['live', 'live-fresher', 'THE GIFTSHOP']);
+  assert.equal(decideShopSlot(sf({name: undefined, sign: undefined, evidence: 'strip 2024-12-11: black pui, a small gold monogram on the fascia'}), live('THE GIFTSHOP'), '2024-12-11').why, 'baked-unnamed');
+  assert.equal(decideShopSlot(sf({name: undefined, sign: undefined}), live('THE GIFTSHOP', '2024-06-01'), '2024-12-11').why, 'baked-fresher');
   assert.equal(decideShopSlot(sf(), live('TESLA', '2024-06-01'), '2024-12-11').why, 'baked-fresher');
   assert.equal(decideShopSlot(sf(), live('TESLA', null), '2024-12-11').why, 'live-undated');
   const d = decideShopSlot(sf(), live('Tesla'), '2024-12-11');
