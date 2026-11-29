@@ -2,6 +2,94 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-11-29",
+      "title": "Two more famous fronts",
+      "text": "On the corner of the Amstel and the Sarphatistraat, the 1872 house with its 1927 cafe, Bar Lempicka: a dark-brick corner tower with a dormer and white trim beside a cream wing over the cafe's long run of windows and awnings. And on the Herengracht, numbers 179 to 189: the cream stone Cassa bank with its arched windows, gables and slate roof, next to its red-brick office block.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-amstel-179.jpg",
+          "alt": "The corner of the Amstel and the Sarphatistraat: before, a plain red-brick block with a blue awning; after, a dark-brick corner tower with white trim and a dormer, and a cream wing over the cafe's dark shopfronts",
+          "caption": "Amstel 179, Bar Lempicka: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.25,
+              0.05,
+              0.5,
+              0.9
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-11-29-herengracht-179.jpg",
+          "alt": "Herengracht 179 to 189 from the canal: before, one long plain brown-brick block; after, a cream stone bank with arched windows, gables and slate roof beside a red-brick office block",
+          "caption": "Herengracht 179-189: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.05,
+              0.08,
+              0.92,
+              0.85
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "First person feels like riding",
+      "text": "The first-person eye sits a little higher with a calmer lens. Zooming now widens or narrows your view instead of throwing you back to third person, and dragging lets you look around before the view eases back. Street names far down the road and pins behind you no longer float on the screen, and the puff trail no longer hangs in the sky above you.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-fps-labels.jpg",
+          "alt": "First person on Valkenburgerstraat: before, a far street name floats over the road; after, the road ahead without it",
+          "caption": "Far street names: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.46,
+              0.39,
+              0.14,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-11-29-fps-puffs.jpg",
+          "alt": "First person at the Westertoren: before, puff specks in the sky above; after, a clear sky",
+          "caption": "Puff trail: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.44,
+              0.0,
+              0.12,
+              0.1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "A loading bar that tells the truth",
+      "text": "The loading bar no longer races to 'Settling the map' and sits there. It now keeps moving while the city is built around you, and only fills when the ride is ready."
+    },
+    {
+      "date": "2026-11-29",
+      "title": "One look for everyone",
+      "text": "The cartoon building look is gone, so everyone rides the same city. If you had it chosen, you are back on the photo look."
+    },
+    {
       "date": "2026-11-27",
       "title": "Four more famous fronts",
       "text": "Dikker & Thijs on the corner of the Leidsestraat and the Prinsengracht, in red brick with cream trim, bay windows and its name over the shop; the red-brick corner of Raadhuisstraat 52 at the Herengracht, with its bays and balconies; Passage Central opposite Centraal Station, in cream and red stripes under curved gables; and the old Kweekschool voor de Zeevaart further east on the Prins Hendrikkade, a long brick front with stepped gables.",
