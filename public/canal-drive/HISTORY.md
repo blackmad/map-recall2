@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Frame budget and detail governor, r24-e (2026-11-29)
+
+- **Perf end-game lane 2 (lane/r24-e-20261129, cc0cc71926).** `engine/frameBudget.ts` keeps a weighted frame census (near ×1, far ×0.2, per the #404 ruling) and four detail notches. `engine/detailGovernor.ts` steps them only when frames are missed. `engine/gpuBurn.ts` adds a synthetic GPU load for the e2e. All of it is on by default; `?frameBudget=0` restores the old behaviour.
+  - Rulings applied: the desktop high-tier feed-forward stays report-only. A 2 s window with at least half its frames missed goes straight to the pixel-ratio ladder; milder windows need two in a row and walk the notches.
+  - Westerkerk with a 15 s GPU burn: pixel ratio 2 → 1.0 within 6 s, on time 7 s after the burn starts, notches untouched, full ratio back 14 s after it ends. Before the rule it walked four notches and took 14 s to come back on time.
+  - The e2e (`detail-governor.spec.ts`) holds every second at ≥ 85 % on time and the window at ≥ 95 % from burn + 6 s. The bar was set from quiet-machine runs.
+  - The "always" far-levels step (notch 0 with far levels) failed the blind test because the Westerkerk nave showed see-through, so it stays off.
+
 ## Foursquare shopfronts, r25-a (2026-11-29)
 
 - **FSQ OS Places as the third shop source (lane/r25-a-fsq-20261129, 9b888bae2f).** David accepted the Hugging Face terms on 2026-11-29. DuckDB streamed release dt=2026-11-17: the footer scan of 100 files took 112 s and only 5 row groups touch Amsterdam, so no file was downloaded whole. The staged extract is `data/retail-ground/fsq-places-amsterdam-20261117.json` (32,601 open places, provenance and NOTICE inside).
