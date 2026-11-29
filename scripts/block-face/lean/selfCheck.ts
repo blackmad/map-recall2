@@ -3,6 +3,7 @@
  * --install) into artifacts/lean-faces/<face>/<round>/, draw the strip sheet (review.ts) there, and run the numeric gates
  * (src/canalRecall/blockFace/lean/selfCheck.ts).
  */
+import {rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -16,11 +17,14 @@ import {colourCheck, eavesChecks, openingChecks, type CheckResult, type PlotRead
 import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import {LEAN_OUT} from './facts.ts';
 
+const lumaRgb = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 const luma = (h: string) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 
 export interface SelfCheckRun { dir: string; sheet: string; overlay: string; modelOrtho: string; checks: CheckResult[]; colour: ReturnType<typeof colourCheck>; passed: boolean; report: any; readings: PlotReading[]; instancing: any }
 
-export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf: Map<string, string>, round: string): Promise<SelfCheckRun> {
+export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf: Map<string, string>, round: string, rowEaves: Set<string> = new Set()): Promise<SelfCheckRun> {
+  // A plot the author marked `eaves: row` is held to the face's row line (continuity.ts), not its skyline shoulders.
+  const rowLine = rowLineOf(ff.plots);
   const dir = path.resolve(LEAN_OUT, ff.face, round);
   fs.mkdirSync(dir, {recursive: true});
   fs.writeFileSync(path.join(dir, 'intent.json'), JSON.stringify(intent, null, 1) + '\n');
@@ -47,9 +51,14 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
     const sp = measureStripPalette({rgb, width: info.width, height: info.height, x0: p.px[0], x1: p.px[1], pixelsPerMetre: ff.pixelsPerMetre, eavesM: p.eaves.useM});
     const pal = intents[i].palette, brick = (pal.wallMaterial ?? 'brick') !== 'stucco';
     return {pandId: p.pandId, design: designOf.get(p.pandId) ?? '?', stripRows: p.upperWindowRows, stripCols: p.windowCols, modelUpper: fc[i].measured.bands.upper,
-      stripEavesM: p.eaves.useM, modelEavesM: pp.eavesM,
-      stripWallLuma: sp.wall && !sp.stucco && brick && sp.shares.wall >= 0.3 ? luma(sp.wall) : null,
-      drawnWallLuma: brick ? drawnWallLuma({...pal, brick: swatch(pal.brick)}) : null};
+      stripEavesM: rowEaves.has(p.pandId) ? rowLine : p.eaves.useM, modelEavesM: pp.eavesM,
+      // Round 2: the wall as the render actually draws it (facade-compare samples photo and render on the same wall
+      // pixels) when it was read; the palette estimate drove nassau-145-152's patch x1.33 to olive walls the render
+      // measured as too light. Falls back to the strip palette against the palette estimate.
+      ...(fc[i].wallColour?.photo && fc[i].wallColour?.model && brick
+        ? {stripWallLuma: lumaRgb(fc[i].wallColour.photo), drawnWallLuma: lumaRgb(fc[i].wallColour.model)}
+        : {stripWallLuma: sp.wall && !sp.stucco && brick && sp.shares.wall >= 0.3 ? luma(sp.wall) : null,
+          drawnWallLuma: brick ? drawnWallLuma({...pal, brick: swatch(pal.brick)}) : null})};
   });
   const colour = colourCheck(readings);
   const gates = (report.gates ?? []).filter((g: any) => !g.pass), inter = (report.interference ?? []).filter((x: any) => !x.pass);
