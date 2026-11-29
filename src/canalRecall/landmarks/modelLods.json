@@ -565,12 +565,12 @@
   }
  },
  "concertgebouw": {
-  "sourceHash": "6bbde10baab9fa29",
+  "sourceHash": "a925d2edca6f5080",
   "buildVersion": 2,
-  "bytes": 119868,
+  "bytes": 119852,
   "triangles": 7231,
   "lod2": {
-   "sourceHash": "6bbde10baab9fa29",
+   "sourceHash": "a925d2edca6f5080",
    "buildVersion": 6,
    "bytes": 88124,
    "triangles": 5428
@@ -7556,6 +7556,18 @@
    "buildVersion": 6,
    "bytes": 21612,
    "triangles": 718
+  }
+ },
+ "spuistraat-172": {
+  "sourceHash": "2b4568f951ef113f",
+  "buildVersion": 2,
+  "bytes": 76536,
+  "triangles": 3486,
+  "lod2": {
+   "sourceHash": "2b4568f951ef113f",
+   "buildVersion": 6,
+   "bytes": 13500,
+   "triangles": 405
   }
  }
 }

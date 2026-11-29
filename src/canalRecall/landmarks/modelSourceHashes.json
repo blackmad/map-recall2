@@ -1,5 +1,5 @@
 {
-  "toolchain": "c53274e43be672fe829780eaffcf7f2dc6a9dfb7934f1f23764549bc3aaefc4a",
+  "toolchain": "d826c3b16f046fa2b3ce9f93387436e9fd338973287fc15a039b3ae088d0fc1d",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -23,7 +23,7 @@
     "amsterdam-museum": "2aa0cde0d77b7782747873017df4b5f34fecba606cfc39ade8302efccaf6c04a",
     "amsterdam-pipe-museum": "0c6d89b2f18dc23e6c627efb234c14d288ebe362912a4034bb06ebff468854e8",
     "amsterdam-tulip-museum": "5f6f9c8f8630068c6a91d58ce62ae9a47f124693e26d1ebf0dce0f0a64aa0522",
-    "amsterdams-lyceum": "7154f1387134ee37e4fa715a7c84db184e8aaa076519cc078243b8035e6b9ec0",
+    "amsterdams-lyceum": "f24bf71179ef6e2934a63db433ade43f2ca9b84b61f4aa924f4feeda700d6c6a",
     "andaz-prinsengracht": "3c5c0bf92e1da38d1ac59681ab575c6452b64f876034f23288b007ee583958fd",
     "andreas-ensemble": "e0068442f3227ae7e0040bd77b5a939b56c790a58969a91f9d3b9acab3658b17",
     "anne-frank-house": "fe8a892c97e8507485d380dd50231b57f58d5dca4caec4972ef983afe7cd8c84",
@@ -101,7 +101,7 @@
     "collectie-six": "de7c5b78e8d79e8f11a706f1c07335f53eb9cd4c8dc7cd75af976fb4e01ef89c",
     "commandementsgebouw": "a66af0e3a2d4ae50859cc03cc6e1619cb376dbc97e427e9527ba32f538d59448",
     "compagnietheater": "874513b4cfa780b57b770a87197ab0287a367f09e0555b9650a26bebb4365f3c",
-    "concertgebouw": "61720b87be1adfea879ab215c78f0b18cb7e4f90be5a12da6e6a501453bf443c",
+    "concertgebouw": "bc357d8a87771724c1669b549c2421329d630ed6bdc58fc197f7c795d6f2d42b",
     "condomerie": "283ac7a51222612e62add7c878862b169a8649746d0e971d047e686c7c123896",
     "conservatorium": "2b2022a85c4d6285c9dee8f2911666d31dd390f12713ae7d9bb19a368db08fe2",
     "conservatorium-van-amsterdam": "eba3c835d98b2bea3db76c1f258d2586c8d8991d7065c4e6e4ed6128561325b1",
@@ -506,7 +506,7 @@
     "splendor": "9a63faaf9eebb610f3371bebf863f2972d3a3f0c6cfe784d186a5fe592bc5445",
     "sportfondsenbad-oost": "a32e23f1425f2469e85268a2f67e816321bb7c6c81213afbdf05361754266f9c",
     "sportplaza-mercator": "da6922973322447be3f54a825e52eb62488e6a59fdc4743fd02691c65a0c4ae2",
-    "spuistraat-172": "6b635c177511d48573905244580498798bec067630e842cef5310762985ac4fe",
+    "spuistraat-172": "3ec94470fe60242c161a8d3d16c891700a39da386ce2bf6822b9f4aaee736016",
     "stadhuis": "65b6a67ceb60d6748a5525086eeb697ba36edf8039311b08b2fefd0aed17f29a",
     "stadsschouwburg": "c2e11641b4d1c977e355f8467ccf00c492d01f7ce3ea354d9c19fc4a8d4b56be",
     "stationsplein-paviljoens": "df93ad57da070485c29fae22d207fb805ba2265e543b4bd890316d0f6eb5c9e4",
