@@ -29,7 +29,14 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 - **Render-note leftovers (r23-a):** the till screen (5 mm off its box) and other parallel faces under 2 mm on shopfronts (wall window cells vs boards, the Etos glass layer, boards vs letters). The bigger lever is the aerial near plane (`distance / 50`), engine-wide and unmeasured.
 - **Building-note leftovers (r23-b):** one-storey shopfronts of 3+ bays keep a house door bay city-wide (try `layout.storeys === 0` → no door, with a sweep and a blind). Overhanging roof plates for pavilions and shops are missing. Glass draws opaque. The retail templates need a `word: 'name'` option (Museumshop). The Rijksmuseum's fourth passage arch and its remaining audit holes are open.
 - **Landmark leftovers (r22):** Eden Hotel kit gaps (segmental or pointed arches, flush quoins, a curved copper oriel cap, multi-pane glazing). Reguliersdwarsstraat 108–114 (pand 185850) was not started; its brief is parked in the r22-c worktree under `artifacts/r22c/held-reguliersdwarsstraat-108/`. Still missing: a taller Ooievaar spire, a deliberate mass for the lodge's hall roof (kit gap: a large rear hall roof behind a front gable), compare:facades elevations for the four new fronts, and the source archive for r22-c. The rider's heading snaps to the road, so What's New shots cannot face a front across a street.
-- **Questions for David (round 20261129b):** Storybook/Painted/Untextured and the B key (keep or Photo only); accept the FSQ OS Places terms on Hugging Face; foot-only bridges as walk-the-bike links; houses on bridges lifted onto the deck or on a pier.
+- **Questions for David (round 20261129b):** answered 2026-11-29; see HISTORY. FSQ OS Places: David said yes. The Hugging Face access form needs an Organization and a Title, and submitting it shares his HF email and username with Foursquare. Waiting on what to enter; the page is open in his Chrome.
+- **r24 leftovers:**
+  - a walk-link start guard (a route could start on a link);
+  - other i18n-embedding bundles refresh on a full build;
+  - `build-candidates.mjs` still carries `lookHex`;
+  - `check-building-look-transition` and `check-signature-houseboat-suppression` crashed on main before r24-a; one is simplified, the other is still broken;
+  - 11 src unit tests fail on main outside the gate (compoundNativeFrontage, regularCanalNative, surveyedEnvelopeNative, contemporaryFamily ×2, gardenRooms, beltHaarlemmer ×2, analytics allow-lists, designUnits);
+  - bridge houses: the a965614906 viaduct units and pier material from photos (Diemen concrete).
 - **Engine leftovers:** SwiftShader start-hold cap; swap-gate tree failures; remaining MapLibre-era exports and comments; the overview map still holds vertex arrays at boot.
 
 ## Design units (P0): option A approved on #397 — Ring gate #399 waiting on David

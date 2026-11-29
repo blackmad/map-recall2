@@ -3,6 +3,45 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "One look for everyone, footbridges, and bridge houses on their piers",
+      "text": "Every rider now sees the same photo look: the Painted, Storybook and Untextured choices and the B key are gone, and a saved choice loads as the photo look. Footbridges that join two parts of the city, 62 in all, now let you get off and walk your bike across, slowly; the Kleine Jan Wilsbrug onto Parkeiland is open. Bridgekeepers' houses beside a bridge now stand on a brick pier out of the water at deck height, as the Kinkerbrug house does, instead of floating over the canal.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-kinkerbrug-house.jpg",
+          "alt": "Kinkerbrug: before, the bridgekeeper house stands on the quay edge; after, it stands on a brick pier out of the water",
+          "caption": "Kinkerbrug bridgekeeper house: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.3,
+              0.34,
+              0.2,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-11-29-photo-look-only.jpg",
+          "alt": "Ride settings: before, a Building look row with Photo, Painted, Storybook and Untextured; after, the row is gone",
+          "caption": "Ride settings: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.33,
+              0.45,
+              0.34,
+              0.19
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Readable shop boards, and pins only for what you can see",
       "text": "A white cornice strip on low kiosks no longer covers the top half of their board: the souvenir kiosk on the Paulus Potterstraat reads SOUVENIRS again. In first person, Free Ride pins are now drawn only for places you can actually see, so the Concertgebouw no longer appears on a shopfront on the Van Baerlestraat. Barber-shop mirrors no longer flicker, at street level or from the air.",
       "images": [
