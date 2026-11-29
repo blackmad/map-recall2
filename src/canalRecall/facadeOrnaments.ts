@@ -13,6 +13,7 @@
 // Everything lines up with the painted openings (facadeOpenings.ts) and the wall's bay grid,
 // is drawn as flat-coloured boxes and strips, and is atomic (all of a cornice or none of it).
 
+import { DOOR_STEP, stoopDoorOn } from './stoopDoorStep.js';
 import { hash01, type ExtraContext, type ExtraSink, type WallComponent } from './facadeExtraCore.js';
 import { presetOpenings, type OpeningRow, type Openings } from './facadeOpenings.js';
 import type { FacadeStyle } from './genericFacades.js';
@@ -1259,6 +1260,9 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     s.box(c.f, rr, rr + 0.22, 0, 0.14, c.base, top, STONE);
     s.box(c.f, l - 0.26, rr + 0.26, 0, 0.18, top - 0.3, top + 0.12, STONE, true);
     s.box(c.f, d.x - 0.12, d.x + 0.12, 0, 0.22, top - 0.32, top + 0.16, WHITE, true);
+    // The steps meet the painted door's sill (stoopDoorStep.ts, `?stoopDoor=0` off): four 0.2 m steps to 0.8 m hid the
+    // lower third of the door (feedback 94a6ec37, 6b3aa469).
+    if (stoopDoorOn()) { const h = d.z0 - c.base, n = h >= DOOR_STEP.minM ? Math.max(1, Math.round(h / DOOR_STEP.riseM)) : 0; for (let k = 0; k < n; k++) s.box(c.f, l + 0.02, rr - 0.02, 0, DOOR_STEP.topM + (n - 1 - k) * DOOR_STEP.treadM, c.base + k * h / n, c.base + (k + 1) * h / n, STONE); return; }
     for (let k = 0; k < 4; k++) s.box(c.f, l + 0.02, rr - 0.02, 0, 0.75 - k * 0.18, c.base + k * 0.2, c.base + (k + 1) * 0.2, STONE);
   } },
   { id: 'brick-door-arch', styles: ['school'], p: 0.4, street: true, group: 'door-frame', build: (c, s) => {

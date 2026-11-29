@@ -13,7 +13,8 @@ import type { FacadeStyle } from './genericFacades.js';
 import type { WallLayout } from './facadeLayout.js';
 import { ExtraSink, chanceFor, hash01, type ExtraContext, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
 import { continuousShopCanopy } from './shopCanopies.js';
-import { specStoopExtra } from './stoopExtra.js';
+import { genericStoopPlan, specStoopExtra } from './stoopExtra.js';
+import { doorStep, raisedDoor, stoopDoorOn } from './stoopDoorStep.js';
 import { fitProjectionFor } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
@@ -132,14 +133,18 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   { id: 'stoop', group: 'stoop', styles: ['canal'], p: 0.5, build: (c, s) => {
     // A spec-stated stoop (K-stoep #360) draws typed: flight, landing, iron balustrades (stoopExtra.ts). Where the
     // pavement has no room for it (or the budget), the three slabs below stand in, as before.
-    if (c.stoop && specStoopExtra(c, s)) return;
+    // Stoops meet their door (stoopDoorStep.ts, `?stoopDoor=0` off): a stated stoop raises the door onto its landing;
+    // the dice stoop is the painted door's own doorstep, no longer a block across its lower third.
+    if (c.stoop && specStoopExtra(c, s)) { if (stoopDoorOn()) { const g = genericStoopPlan(c); if (g) raisedDoor(c, s, c.base + g.plan.landing.top); } return; }
     const x = doorX(c); if (x == null || !c.groundLevel) return;
+    if (stoopDoorOn()) { doorStep(c, s); return; }
     for (let k = 0; k < 3; k++) s.box(c.f, x - 0.75, x + 0.75, 0, 1.2 - k * 0.35, c.base + k * 0.18, c.base + (k + 1) * 0.18, STONE);
     // Railings belong to the stoop: as their own component they stood on the pavement with no steps
     // under them and read as stray pickets (user 2026-10-03: "bunch of weird artifacts here too").
     if (hash01(`${c.id}:rail`) < 0.6) for (const dx of [-0.75, 0.72]) { s.box(c.f, x + dx, x + dx + 0.03, 0.1, 1.2, c.base + 0.75, c.base + 0.79, IRON); s.box(c.f, x + dx, x + dx + 0.03, 1.12, 1.16, c.base, c.base + 0.79, IRON); } } },
   { id: 'double-stoop', group: 'stoop', styles: ['canal'], p: 0.08, build: (c, s) => {
     const x = doorX(c); if (x == null || !c.groundLevel) return;
+    if (stoopDoorOn()) { doorStep(c, s); return; }
     s.box(c.f, x - 0.7, x + 0.7, 0, 1.0, c.base, c.base + 0.75, STONE);
     for (const side of [-1, 1]) for (let k = 0; k < 3; k++) s.box(c.f, x + side * (0.7 + k * 0.3) - (side > 0 ? 0 : 0.3), x + side * (0.7 + k * 0.3) + (side > 0 ? 0.3 : 0), 0.1, 0.95, c.base, c.base + 0.75 - k * 0.25, STONE); } },
   { id: 'basement-well', styles: ['canal', 'c19'], p: 0.25, build: (c, s) => {
