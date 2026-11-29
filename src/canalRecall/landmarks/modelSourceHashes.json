@@ -1,5 +1,5 @@
 {
-  "toolchain": "a7fed39759e306795d027ee0d8c8f537c6e8475dc62252caeef825c4999f14b5",
+  "toolchain": "2a81e1edb86b579e4776ab397b34932c5bd9a1b454fc82034eb15910ed0eee6c",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -23,7 +23,7 @@
     "amsterdam-museum": "2aa0cde0d77b7782747873017df4b5f34fecba606cfc39ade8302efccaf6c04a",
     "amsterdam-pipe-museum": "0c6d89b2f18dc23e6c627efb234c14d288ebe362912a4034bb06ebff468854e8",
     "amsterdam-tulip-museum": "5f6f9c8f8630068c6a91d58ce62ae9a47f124693e26d1ebf0dce0f0a64aa0522",
-    "amsterdams-lyceum": "a69c8f49f20174793c378a1a5bffd86dce15ec41b530a0e8f71ccaa94f9f055f",
+    "amsterdams-lyceum": "c0abb0210cfeebf845d4ca7482f8d419f1af7dffe790dab5316e11e12cad06a6",
     "andaz-prinsengracht": "3c5c0bf92e1da38d1ac59681ab575c6452b64f876034f23288b007ee583958fd",
     "andreas-ensemble": "e0068442f3227ae7e0040bd77b5a939b56c790a58969a91f9d3b9acab3658b17",
     "anne-frank-house": "fe8a892c97e8507485d380dd50231b57f58d5dca4caec4972ef983afe7cd8c84",
@@ -365,7 +365,7 @@
     "muziekschool-jacob-van-campen": "f62c09187a305874ce5fd1697883ce2e654af3c1c834057def917dcab06de4c6",
     "naco-house": "ce936da643d8c2adf2eee1283ca101e1055cfafeafeabdf86bce5570b22a72fd",
     "nassaukerk": "20d5f615019aff72671e5de2630d4c0ab80e4aa4d640cbdba29904d38780eccb",
-    "national-holocaust-museum": "5af93c954df002d18216222f16d965fc6151eb496ea98e0e2196dd2e0bf232c2",
+    "national-holocaust-museum": "5b2f3e1a32d00727ab117844ca15990fdbce3bfa944a31ae0e36e1459a54f22b",
     "national-monument-on-the-dam": "0322f581778b0c49409c7677895eff1cf7c8687a05ac16c8dd6674b3ce2345a5",
     "ndsm-container-arch": "1b5a41e643bbcd10d4385b5586372c899a06479586b6a6c5ab3da7b57ada9c03",
     "ndsm-warehouse-complex": "0458459a450c1a08339f3d9d948e5f0a8de1046d3580994083b186b77820d955",
@@ -457,7 +457,7 @@
     "rialto": "75e9e45d088011220d01de04030facf84f54a378bc8c798de0b770ceda1fba80",
     "rietveld-academie-2006": "1a4a3477d963e86bb0b37d31c40284533b1ae6d242878c4c746694527226a3da",
     "rijksakademie": "9d6bc0ace847d1963f91a0ee833669b60711c3241e2224863afe8e004702ff9a",
-    "rijksmuseum": "2e85a47e4148580ee55c86e3696019b7550c50af7362c4730da5d5a2593022c4",
+    "rijksmuseum": "85a1ed55875d045bfff966773081e54b65690a16e178aba5415fadac0b85d5ac",
     "rinus-michelslaan-1": "46d72c1aafdd35d5b9739d6e2ca99d3ca4de1481fd4452c3fed57495c890e741",
     "rioolgemaal-zeeburgerdijk": "93d118416a2725e19977c984690ccb00b2e30b613947aaaaa7e540b178b6b200",
     "rode-hoed": "4485886ca530451f33d93a31a12b7fa24773e088a19c139715716225883b9d3f",

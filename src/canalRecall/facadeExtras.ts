@@ -13,7 +13,9 @@ import type { FacadeStyle } from './genericFacades.js';
 import type { WallLayout } from './facadeLayout.js';
 import { ExtraSink, chanceFor, hash01, type ExtraContext, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
 import { continuousShopCanopy } from './shopCanopies.js';
-import { specStoopExtra } from './stoopExtra.js';
+import { genericStoopPlan, specStoopExtra } from './stoopExtra.js';
+import { doorStep, raisedDoor, stoopDoorOn } from './stoopDoorStep.js';
+import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
 import { fitProjectionFor } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
@@ -132,14 +134,18 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   { id: 'stoop', group: 'stoop', styles: ['canal'], p: 0.5, build: (c, s) => {
     // A spec-stated stoop (K-stoep #360) draws typed: flight, landing, iron balustrades (stoopExtra.ts). Where the
     // pavement has no room for it (or the budget), the three slabs below stand in, as before.
-    if (c.stoop && specStoopExtra(c, s)) return;
+    // Stoops meet their door (stoopDoorStep.ts, `?stoopDoor=0` off): a stated stoop raises the door onto its landing;
+    // the dice stoop is the painted door's own doorstep, no longer a block across its lower third.
+    if (c.stoop && specStoopExtra(c, s)) { if (stoopDoorOn()) { const g = genericStoopPlan(c); if (g) raisedDoor(c, s, c.base + g.plan.landing.top); } return; }
     const x = doorX(c); if (x == null || !c.groundLevel) return;
+    if (stoopDoorOn()) { doorStep(c, s); return; }
     for (let k = 0; k < 3; k++) s.box(c.f, x - 0.75, x + 0.75, 0, 1.2 - k * 0.35, c.base + k * 0.18, c.base + (k + 1) * 0.18, STONE);
     // Railings belong to the stoop: as their own component they stood on the pavement with no steps
     // under them and read as stray pickets (user 2026-10-03: "bunch of weird artifacts here too").
     if (hash01(`${c.id}:rail`) < 0.6) for (const dx of [-0.75, 0.72]) { s.box(c.f, x + dx, x + dx + 0.03, 0.1, 1.2, c.base + 0.75, c.base + 0.79, IRON); s.box(c.f, x + dx, x + dx + 0.03, 1.12, 1.16, c.base, c.base + 0.79, IRON); } } },
   { id: 'double-stoop', group: 'stoop', styles: ['canal'], p: 0.08, build: (c, s) => {
     const x = doorX(c); if (x == null || !c.groundLevel) return;
+    if (stoopDoorOn()) { doorStep(c, s); return; }
     s.box(c.f, x - 0.7, x + 0.7, 0, 1.0, c.base, c.base + 0.75, STONE);
     for (const side of [-1, 1]) for (let k = 0; k < 3; k++) s.box(c.f, x + side * (0.7 + k * 0.3) - (side > 0 ? 0 : 0.3), x + side * (0.7 + k * 0.3) + (side > 0 ? 0.3 : 0), 0.1, 0.95, c.base, c.base + 0.75 - k * 0.25, STONE); } },
   { id: 'basement-well', styles: ['canal', 'c19'], p: 0.25, build: (c, s) => {
@@ -148,7 +154,8 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     s.strip(c.f, x - 0.6, x + 0.6, 0.62, c.base + 0.72, c.base + 0.76, IRON, 0.03);
     for (const dx of [-0.6, -0.3, 0, 0.3, 0.6]) s.strip(c.f, x + dx - 0.015, x + dx + 0.015, 0.62, c.base, c.base + 0.74, IRON, 0.03); } },
   { id: 'wall-anchors', styles: ['canal'], p: 0.5, build: (c, s) => {
-    for (let k = 0; k < Math.min(3, c.layout.storeys); k++) for (const x of [0.5, c.f.len - 0.5]) {
+    // dressFit (wallDressFit.ts): only at the wall run's ends, not at every facet's.
+    for (let k = 0; k < Math.min(3, c.layout.storeys); k++) for (const x of dressFitOn() ? anchorXs(c) : [0.5, c.f.len - 0.5]) {
       const z = storeyZ(c, k) - 0.1; s.box(c.f, x - 0.25, x + 0.25, 0, 0.05, z - 0.03, z + 0.03, IRON); s.box(c.f, x - 0.03, x + 0.03, 0, 0.05, z - 0.25, z + 0.25, IRON); } } },
   { id: 'gable-stone', styles: ['canal'], p: 0.15, build: (c, s) => {
     const x = doorX(c); if (x == null) return; const z = c.base + c.layout.groundM + 0.25;
@@ -157,7 +164,10 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     const x = doorX(c); if (x == null) return; const z = c.base + Math.min(2.7, c.layout.groundM - 0.2);
     s.box(c.f, x - 0.65, x + 0.65, 0, 0.18, z, z + 0.14, STONE, true); s.slope(c.f, x - 0.6, x + 0.6, 0, 0.16, z + 0.45, z + 0.14, STONE); } },
   { id: 'shutters-3d', styles: ['canal'], p: 0.3, build: (c, s, r) => {
-    const hex = pickOf(SHUTTERS, r), z0 = c.base + 0.9, z1 = z0 + 1.5;
+    const hex = pickOf(SHUTTERS, r);
+    // dressFit (wallDressFit.ts): beside the ground windows, their height, never over their glass.
+    if (dressFitOn()) { groundShutters(c, s, hex); return; }
+    const z0 = c.base + 0.9, z1 = z0 + 1.5;
     for (const x of windowXs(c).slice(0, 3)) for (const side of [-1, 1]) s.box(c.f, x + side * 0.62 - 0.22, x + side * 0.62 + 0.22, 0, 0.06, z0, z1, hex); } },
   // --- Flowers and green --------------------------------------------------------
   { id: 'flower-boxes', styles: ALL, p: 0.25, build: (c, s, r) => {

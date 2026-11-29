@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ahnHeights, appendSupplement, DECK_CLEARANCE_M, fillDecision, findBagGaps, forBuildingTiles, osmHeightGuessed, overRoadPartFeatures, quantile, supplementFeature, type RegisterPand, type SupplementFeature } from './bagGaps';
+import { ahnHeights, appendSupplement, DECK_CLEARANCE_M, fillDecision, isSliver, stripShape, findBagGaps, forBuildingTiles, osmHeightGuessed, overRoadPartFeatures, quantile, supplementFeature, type RegisterPand, type SupplementFeature } from './bagGaps';
 import { isPandId } from './bagTiles';
 import type { Ring, TileBuilding } from './landmarks/osmUnderModels';
 
@@ -110,4 +110,17 @@ test('forBuildingTiles keeps a new pand\'s height source and drops survey-only k
   assert.equal(p.heightSource, 'neighbour-median');
   assert.equal(p.newPand, undefined);
   assert.equal(p.year, undefined);
+});
+
+test('sliver: a 156 m x 3.4 m strip is never filled (Olympiaplein 1, NL.IMBAG.Pand.0363100012570748, feedback 1584a2dc)', () => {
+  // The pand's BAG outline (2026-10 supplement), lng/lat.
+  const olympiaplein: Ring = [[4.866425,52.350779],[4.866448,52.350815],[4.866432,52.350836],[4.866427,52.350848],[4.86643,52.350851],[4.866418,52.350875],[4.866388,52.350876],[4.866368,52.350862],[4.866388,52.350841],[4.866413,52.350805],[4.865605,52.350589],[4.865524,52.35061],[4.865242,52.350535],[4.86521,52.350485],[4.864398,52.350272],[4.864373,52.350308],[4.864362,52.350332],[4.864331,52.350332],[4.86431,52.350318],[4.864336,52.350296],[4.86436,52.350259],[4.864409,52.350245],[4.866425,52.350779]];
+  const s = stripShape([olympiaplein]);
+  assert.ok(s.lengthM > 150 && s.meanWidthM < 4, `${s.lengthM} x ${s.meanWidthM}`);
+  assert.ok(isSliver([olympiaplein]));
+  // A narrow canal house (4 x 15 m) and a 45 m x 5 m shed are not slivers.
+  const rect = (w: number, d: number): Ring => { const kx = 111320 * Math.cos(52.37 * Math.PI / 180), ky = 110540; return [[4.9, 52.37], [4.9 + w / kx, 52.37], [4.9 + w / kx, 52.37 + d / ky], [4.9, 52.37 + d / ky], [4.9, 52.37]]; };
+  assert.ok(!isSliver([rect(4, 15)]) && !isSliver([rect(45, 5)]));
+  const gap = { id: 'x', status: 'Pand in gebruik', year: 1932, areaM2: 590, tileCover: 0, centre: [4.8655, 52.3506] as [number, number], sliver: true };
+  assert.equal(fillDecision(gap, { groundNap: 0, height: 4.64, eaves: 2, ridge: 8, samples: 99 }), 'sliver');
 });

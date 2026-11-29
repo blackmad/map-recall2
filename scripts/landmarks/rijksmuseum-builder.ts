@@ -17,8 +17,8 @@ export function buildRijksmuseum(_w:number,_d:number,b:BuildingTools){
   box(x,y,z,width+.32,height+.35,.16,'stone',angle);box(x,y+.12,z,width,height,.25,'dark',angle);
   box(x,y+.12,z,.13,height,.31,'stone',angle);box(x,y+height*.52,z,width,.13,.32,'stone',angle);
  }
- function facade(ring:number[][],height:number,tower:boolean){
-  const winding=Math.sign(ring.slice(0,-1).reduce((area,a,i)=>{const c=ring[i+1];return area+a[0]*c[1]-c[0]*a[1];},0))||1;
+ function facade(ring:number[][],height:number,tower:boolean,windingOf?:number){
+  const winding=windingOf??(Math.sign(ring.slice(0,-1).reduce((area,a,i)=>{const c=ring[i+1];return area+a[0]*c[1]-c[0]*a[1];},0))||1);
   for(let i=0;i<ring.length-1;i++){
    const a=ring[i],c=ring[i+1],dx=c[0]-a[0],dz=c[1]-a[1],len=Math.hypot(dx,dz);if(len<(tower?2:3.5))continue;
    const angle=-Math.atan2(dz,dx),nx=winding*dz/len,nz=-winding*dx/len;
@@ -30,15 +30,36 @@ export function buildRijksmuseum(_w:number,_d:number,b:BuildingTools){
     // Lower decoration never closes the surveyed passage corridor.
     const passage=x>=footprint.passage.localBounds[0]&&x<=footprint.passage.localBounds[2]
       &&z>=footprint.passage.localBounds[1]&&z<=footprint.passage.localBounds[3];
-    for(const y of tower?[10.8,20.0,height-7]:[2.3,10.7]){
-     if(y+4>height||passage&&y<opening)continue;
-     windowAt(x,y,z,Math.min(step*.62,tower?1.45:2.7),tower&&y>17?5.8:4.1,angle);
+    // Tower rows: 10.8 and 20 m, and a third under the eaves only where it clears the 20 m row (a 26 m tower drew its
+    // 19 m row over the 20 m one: two windows in one bay). A bay a neighbouring part stands in front of is not drawn: it
+    // pierced that part's roof (feedback 67465532 "extra windows, windows breaking the roof line").
+    const cover=solidTopAt([x+nx*.5,z+nz*.5]);
+    for(const y of tower?[10.8,20.0,...(height-7>=26.3?[height-7]:[])]:[2.3,10.7]){
+     const hh=tower&&y>17?5.8:4.1;
+     if(y+hh+.2>height||passage&&y<opening||cover>y)continue;
+     windowAt(x,y,z,Math.min(step*.62,tower?1.45:2.7),hh,angle);
      // A restrained pale lintel keeps the repeated window bays readable.
      if(!tower)box(x,y+4.3,z,Math.min(step*.7,3),.25,.37,'stone',angle);
     }
     if(!passage){const px=a[0]+dx*(k/count),pz=a[1]+dz*(k/count);box(px,1,pz,.4,height-1,.4,'stone');}
    }
   }
+ }
+ const inside=(p:number[],ring:number[][])=>{let yes=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++)if((ring[i][1]>p[1])!==(ring[j][1]>p[1])&&p[0]<(ring[j][0]-ring[i][0])*(p[1]-ring[i][1])/(ring[j][1]-ring[i][1])+ring[i][0])yes=!yes;return yes;};
+ /** Top (m) of any solid part or the residual parent standing on plan point p (0 in the open). */
+ const solidTopAt=(p:number[])=>{let top=0;const sit=(rings:number[][][])=>inside(p,rings[0])&&!rings.slice(1).some(h=>inside(p,h));for(const part of footprint.parts){const t=part.tags as Record<string,string>;if(t['roof:material']==='glass')continue;for(const rings of part.localPolygons)if(sit(rings))top=Math.max(top,Number(t.height));}for(const rings of footprint.residualParentPolygons)if(sit(rings))top=Math.max(top,19);return top;};
+ /** Eaves (m) of the solid part under plan point p: the highest non-glass part containing it, else the residual parent's 19 m. */
+ const eavesAt=(p:number[])=>{let best=-1;for(const part of footprint.parts){const t=part.tags as Record<string,string>;if(t['roof:material']==='glass'||t['roof:shape']==='pyramidal')continue;for(const rings of part.localPolygons)if(inside(p,rings[0])&&!rings.slice(1).some(h=>inside(p,h)))best=Math.max(best,Number(t.height)-Number(t['roof:height']||0));}return best>0?best:19;};
+ /** The exterior ring split into runs of one eaves height (sampled every 0.5 m, a probe 0.6 m inside the wall). */
+ function exteriorRuns(ring:number[][]):Array<[number[][],number,number]>{
+  const winding=Math.sign(ring.slice(0,-1).reduce((area,a,i)=>{const c=ring[i+1];return area+a[0]*c[1]-c[0]*a[1];},0))||1,out:Array<[number[][],number,number]>=[];
+  for(let i=0;i<ring.length-1;i++){
+   const a=ring[i],c=ring[i+1],dx=c[0]-a[0],dz=c[1]-a[1],len=Math.hypot(dx,dz);if(len<1e-6)continue;
+   const nx=winding*dz/len,nz=-winding*dx/len,n=Math.max(1,Math.ceil(len/.5)),at=(t:number)=>[a[0]+dx*t,a[1]+dz*t];
+   let t0=0,h0=eavesAt([at(.5/n)[0]-nx*.6,at(.5/n)[1]-nz*.6]);
+   for(let k=1;k<=n;k++){const t=(k+.5)/n,h=k<n?eavesAt([at(t)[0]-nx*.6,at(t)[1]-nz*.6]):NaN;if(k===n||Math.abs(h-h0)>.01){out.push([[at(t0),at(k/n)],h0,winding]);t0=k/n;h0=h;}}
+  }
+  return out;
  }
  for(const part of footprint.parts){
   const [minx,minz,maxx,maxz]=part.bounds,cx=(minx+maxx)/2,cz=(minz+maxz)/2;
@@ -87,8 +108,11 @@ export function buildRijksmuseum(_w:number,_d:number,b:BuildingTools){
  // Height is an explicit authored fallback, never a fabricated source height.
  body(footprint.residualLowerPolygons,0,opening);body(footprint.residualParentPolygons,opening,19-opening);
  for(const rings of footprint.residualParentPolygons){const s=shape(rings),g=new T.ShapeGeometry(s);g.rotateX(Math.PI/2);add(g,'slate',0,19.1,0);}
- // Outer facade decoration only; internal source partition edges remain undecorated.
- facade(footprint.decorativeExterior,19,false);
+ // Outer facade decoration only; internal source partition edges remain undecorated. Each run of the exterior takes the
+ // eaves of the part behind it (a probe 0.6 m inside the wall): drawn at one 19 m height, the bays, pilasters and string
+ // courses stood above the 7-17 m wings' eaves and broke their roof lines (feedback 67465532 "extra windows, windows
+ // breaking the roof line, weird lines"); the residual parent keeps its authored 19 m.
+ for(const [run,eaves,winding] of exteriorRuns(footprint.decorativeExterior))facade(run,eaves,false,winding);
  // Pale stone arched portal frames on both ends of the genuinely open passage.
  const [left,z0,right,z1]=footprint.passage.localBounds,px=(left+right)/2,r=(right-left)/2;
  for(const z of [z0+.65,z1-.8]){

@@ -38,6 +38,7 @@ const HELD: { id: string; place: string; why: string }[] = [
   { id: 'NL.IMBAG.Pand.0363100012241657', place: 'Eerste Constantijn Huygensstraat over the Vondeltunnel (1947)', why: 'over-road' },
   { id: 'NL.IMBAG.Pand.0363100012142986', place: 'Johan van Hasseltweg viaduct (1968)', why: 'over-road' },
   { id: 'NL.IMBAG.Pand.0363100012251792', place: 'Johan van Hasseltweg deck (1990)', why: 'over-road' },
+  { id: 'NL.IMBAG.Pand.0363100012570748', place: 'Olympiaplein 1, a 156 m x 3.4 m strip along the Noorder Amstelkanaal (a 4.6 m wall across the Lyceumbrug junction, feedback 1584a2dc 2026-11-28)', why: 'sliver' },
 ];
 const report = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/bag-gaps/bag-gaps.json'), 'utf8')) as { holes: number; filled: number; holeList: { id: string }[] };
 const fills = (JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/bag-gaps/bag-gaps-supplement.geojson'), 'utf8')) as { features: SupplementFeature[] }).features;

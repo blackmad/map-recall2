@@ -114,11 +114,17 @@ function middleFront(acc: Acc, b: BuildingTools, f: Face, plaques: string[]) {
     outline(acc, 'greyBrick', f, band.reverse(), 0.06);
   }
   // the four relief panels and the legend (light Amsterdam School capitals)
-  const PL = [-4.9, -1.68, 1.52, 4.72];
-  PL.forEach((a, i) => {
+  // Feedback 57d63baa (build eb7e2b0): the words read in the face's reading order (the sign's own direction, as seen
+  // from outside; the Valeriusplein read DESPERARE QUAM DEFICERE POTIUS), and in one letter size: each fitted its own
+  // 1.7 m panel, so DESPERARE stood in smaller capitals than QUAM. The size is the longest word's fit (every glyph
+  // counted 5 columns wide plus its space, so no word is shrunk further by the sign's own fit).
+  const PL = [-4.9, -1.68, 1.52, 4.72], ang = signAngle(f), PANEL = 1.7;
+  const px = Math.min(0.05, ...plaques.map(w => PANEL / (6 * w.length)));
+  const along = (a: number) => { const p = f.P(tOf(f, a), 0, 0); return p[0] * Math.cos(ang) - p[2] * Math.sin(ang); };
+  [...PL].sort((x, y) => along(x) - along(y)).forEach((a, i) => {
     const t = tOf(f, a);
     bar(acc, 'greyBrick', f, t - 0.95, t + 0.95, 6.3, 6.9, 0, 0.08);
-    const p = f.P(t, 6.42, 0.1); b.sign(plaques[i], p[0], p[1], p[2], 0.05, 'stone', 1.7, signAngle(f));
+    const p = f.P(t, 6.42, 0.1); b.sign(plaques[i], p[0], p[1], p[2], px, 'stone', PANEL, ang);
   });
   { const p = f.P(tOf(f, 0), 5.5, 0.04); b.sign('HET AMSTERDAMS LYCEUM', p[0], p[1], p[2], 0.06, 'stone', 7.6, signAngle(f)); }
   // the pilaster front: two storeys of six window axes, brick panels between, the ribbed cornice

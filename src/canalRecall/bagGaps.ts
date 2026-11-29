@@ -62,7 +62,32 @@ export const MAX_FILL_ROAD_M = 20;
  */
 export const MIXED_RIDGE_M = 10;
 
-export type FillDecision = 'fill' | 'too-small' | 'half-drawn' | 'under-model' | 'newer-than-ahn' | 'too-large' | 'over-road' | 'no-ahn' | 'ahn-flat' | 'mixed-under-guess';
+/**
+ * A long thin strip is not a building one AHN p70 box can stand in for: over a 3-4 m wide strip p70 reads the trees and
+ * quay walls beside it, and 3DBAG did not reconstruct one there. Olympiaplein 1 (NL.IMBAG.Pand.0363100012570748, 1932,
+ * 156 m x 3.4 m along the Noorder Amstelkanaal, through the Lyceumbrug junction) was filled as a 4.6 m kit wall with
+ * arched windows across the roads (feedback 1584a2dc "why is this being drawn like this? what is this building?").
+ * Sliver: longest extent >= SLIVER_MIN_LENGTH_M and mean width (2 x area / perimeter) < SLIVER_MAX_WIDTH_M. In the
+ * 2026-10 supplement of 1,795 fills it matches that one pand (the next-longest thin fills are 41-45 m).
+ */
+export const SLIVER_MIN_LENGTH_M = 60;
+export const SLIVER_MAX_WIDTH_M = 6;
+/** Longest extent and mean width (2 x area / perimeter, m) of a footprint, measured in local metres. */
+export function stripShape(rings: readonly Ring[]): { lengthM: number; meanWidthM: number } {
+  const r0 = rings[0];
+  if (!r0?.length) return { lengthM: 0, meanWidthM: 0 };
+  const lat0 = r0[0][1], kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110540;
+  let area = 0, perim = 0, length = 0;
+  for (const r of rings) {
+    const p = r.map(([x, y]) => [(x - r0[0][0]) * kx, (y - lat0) * ky]);
+    for (let i = 0; i + 1 < p.length; i++) { area += p[i][0] * p[i + 1][1] - p[i + 1][0] * p[i][1]; perim += Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]); }
+    for (const a of p) for (const b of p) length = Math.max(length, Math.hypot(a[0] - b[0], a[1] - b[1]));
+  }
+  return { lengthM: length, meanWidthM: perim ? Math.abs(area) / perim : 0 };
+}
+export const isSliver = (rings: readonly Ring[]): boolean => { const s = stripShape(rings); return s.lengthM >= SLIVER_MIN_LENGTH_M && s.meanWidthM < SLIVER_MAX_WIDTH_M; };
+
+export type FillDecision = 'fill' | 'sliver' | 'too-small' | 'half-drawn' | 'under-model' | 'newer-than-ahn' | 'too-large' | 'over-road' | 'no-ahn' | 'ahn-flat' | 'mixed-under-guess';
 
 /** Whether a gap is filled from BAG + AHN, or why not (bounded and explainable: each reason is a count in the report). */
 export function fillDecision(gap: BagGap, heights: AhnHeights | null): FillDecision {
@@ -72,6 +97,7 @@ export function fillDecision(gap: BagGap, heights: AhnHeights | null): FillDecis
   if (gap.year !== null && gap.year > MAX_FILL_YEAR) return 'newer-than-ahn';
   if (gap.areaM2 > MAX_FILL_AREA_M2 && !(heights && heights.height >= MIN_LARGE_FILL_HEIGHT_M)) return 'too-large';
   if ((gap.roadInsideM ?? 0) >= MAX_FILL_ROAD_M) return 'over-road';
+  if (gap.sliver) return 'sliver';
   if (!heights) return 'no-ahn';
   if (heights.height < MIN_FILL_HEIGHT_M) return 'ahn-flat';
   if (gap.guessIds?.length && heights.ridge - heights.height >= MIXED_RIDGE_M) return 'mixed-under-guess';
@@ -105,6 +131,8 @@ export interface BagGap {
   roadInsideM?: number;
   /** Guessed-height outlines inside the pand (osmHeightGuessed): left out of tileCover, replaced by the fill. */
   guessIds?: string[];
+  /** A long thin strip (isSliver): never filled. */
+  sliver?: boolean;
 }
 
 export const pandAreaM2 = (rings: readonly Ring[]): number => rings.reduce((a, r) => a + ringAreaM2(r), 0);
@@ -145,6 +173,7 @@ export function findBagGaps(
     out.push({
       id, status: p.status, year: p.year, areaM2: Math.round(pandAreaM2(p.rings) * 10) / 10, tileCover: Math.round(tileCover * 1000) / 1000, centre: centreOf(p.rings),
       ...(guesses.length ? { guessIds: guesses.map(b => b.id).sort() } : {}),
+      ...(isSliver(p.rings) ? { sliver: true } : {}),
     });
   }
   return out.sort((a, b) => b.areaM2 - a.areaM2);
