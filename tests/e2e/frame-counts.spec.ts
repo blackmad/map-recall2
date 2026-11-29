@@ -18,6 +18,7 @@ import { evaluateFrameBudget, formatFrameGate, type FrameBudget, type PoseResult
 // FRAME_COUNT_FRAMES (5) frames forced and counted. A pose that does not settle is "not measured" and fails.
 // FRAME_POSES=westerkerk,belt-36s picks poses; FRAME_COUNTS_REPORT_ONLY=1 writes results without failing (pinning).
 const OUT = 'artifacts/frame-counts';
+const DIAG = 'artifacts/frame-counts-diag';
 const BUDGET: FrameBudget = JSON.parse(readFileSync('tests/perf/frame-budget.json', 'utf8'));
 const FRAMES = BUDGET.frames;
 const PICK = (process.env.FRAME_POSES ?? '').split(',').filter(Boolean);
@@ -42,6 +43,26 @@ try { SHA = execFileSync('git', ['rev-parse', '--short=10', 'HEAD'], { encoding:
 let context: BrowserContext | null = null;
 test.afterEach(async () => { await context?.close(); context = null; });
 test.beforeEach(({}, info) => { test.skip(info.project.name !== 'desktop' && info.project.name !== 'iphone', 'desktop and iphone profiles only'); });
+
+// Diagnostics (lane r25-b): what the page's world is made of at each settle step, written to
+// artifacts/frame-counts-diag/<profile>/<pose>.json (outside the gate's results dir) so a CI pose that differs from
+// the Mac or never settles says why: GL renderer, the facade detail block and its chunks, landmark loads in flight.
+async function probeWorld(page: Page): Promise<unknown> {
+  return page.evaluate(() => {
+    const w = window as any, vm = w.canalRecallGame?.vectorMap, tb = vm?._threeBuildings, s = vm?._signatureLandmarks;
+    let gpu: string | null = null, parallel: boolean | null = null;
+    try { const gl = vm.host.renderer.getContext(), d = gl.getExtension('WEBGL_debug_renderer_info'); gpu = String(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); parallel = !!gl.getExtension('KHR_parallel_shader_compile'); } catch { /* diagnostics only */ }
+    const chunks: unknown[] = [];
+    if (tb?.chunks) for (const [key, c] of tb.chunks) if (/^(near|extras):/.test(key)) chunks.push({ key, n: c?.source?.length ?? null, idx: c?.mesh?.geometry?.index?.count ?? c?.mesh?.geometry?.attributes?.position?.count ?? null });
+    const specOf = (id: string) => s?.models?.find((m: any) => m.id === id);
+    return {
+      t: Math.round(performance.now()), gpu, parallel, pixelRatio: vm?.host?.getPixelRatio?.() ?? null,
+      detail: tb ? { tiles: [...(tb.detailTiles ?? [])], block: tb.detailBlockState ?? null, speed: tb.motion?.speed ?? null, rider: tb.rider ?? null, features: tb.lastFeatures?.length ?? null, chunks } : null,
+      landmarks: s ? { pending: [...(s._pending?.keys?.() ?? [])].map((id: string) => { const m = specOf(id); return { id, name: m?.name ?? null, factory: !!m?.sceneFactory, shared: !!m?.sharedModel }; }), shown: s.shown?.size ?? null, failed: [...(s._failed ?? [])].slice(0, 20), suspended: !!s._suspended, requests: (w.__canalRecallLandmarkRequests ?? []).slice(-12), compiles: w.__frameCountsCompiles ?? null, loads: w.__frameCountsLoads ?? null } : null,
+      pendingWork: vm?.pendingWork?.() ?? null,
+    };
+  });
+}
 
 async function holdPose(page: Page, pose: FramePose): Promise<{ center: number[]; zoom: number; bearing: number; pitch: number }> {
   return page.evaluate((pose: any) => {
@@ -77,6 +98,7 @@ for (const pose of POSES) {
     await page.addInitScript(() => { let seed = 0x5eed1234; Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0x100000000; }; });
     await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
     await page.route(/ingest\.(us\.)?sentry\.io|google-analytics|googletagmanager/, route => route.fulfill({ status: 200, body: '{}' }));
+    await page.addInitScript(() => { (window as any).__canalRecallLandmarkRequests = []; });
     await useEngine(page);
     const [lng, lat] = pose.rider, face = pose.face;
     const query = ['engine=own', 'travel=car', 'governor=0', 'glCounters=1', profile === 'desktop' ? 'tier=high' : ''].filter(Boolean).join('&');
@@ -90,14 +112,32 @@ for (const pose of POSES) {
     await expect.poll(() => page.evaluate(() => { const vm = (window as any).canalRecallGame.vectorMap; return vm.engine === 'own' && !!vm._threeBuildings?.ready; }), { timeout: ms(180_000) }).toBe(true);
     // Hold, settle, re-plan the ground at the pose (its ring LOD depends on the path that led there), settle, jump
     // again over the landed ground, settle for a shot (world-v1-ab.spec.ts fixedShot's sequence).
+    await page.evaluate(() => {
+      const w = window as any, vm = w.canalRecallGame.vectorMap, sf = vm._sharedFrame, s = vm._signatureLandmarks;
+      const c = w.__frameCountsCompiles = { started: 0, resolved: 0, open: [] as unknown[] };
+      if (sf?.compileAsync) { const orig = sf.compileAsync.bind(sf); sf.compileAsync = (o: any, ...rest: any[]) => { c.started++; const rec = { name: o?.name ?? o?.type ?? '?', at: Math.round(performance.now()) }; c.open.push(rec); return orig(o, ...rest).finally(() => { c.resolved++; c.open.splice(c.open.indexOf(rec), 1); }); }; }
+      const l = w.__frameCountsLoads = { started: 0, done: 0, failed: 0, open: [] as string[] };
+      const loader = s?._loader;
+      if (loader?.load) { const orig = loader.load.bind(loader); loader.load = (url: string, ok: any, progress: any, fail: any) => { l.started++; l.open.push(url); const end = () => l.open.splice(l.open.indexOf(url), 1); return orig(url, (g: any) => { l.done++; end(); ok?.(g); }, progress, (e: any) => { l.failed++; end(); fail?.(e); }); }; }
+    });
+    const diag: unknown[] = [];
+    const writeDiag = async (step: string) => {
+      try { diag.push({ step, ...(await probeWorld(page) as object) }); } catch (e) { diag.push({ step, error: String(e).slice(0, 200) }); }
+      mkdirSync(`${DIAG}/${profile}`, { recursive: true });
+      writeFileSync(`${DIAG}/${profile}/${pose.name}.json`, JSON.stringify(diag, null, 1));
+    };
+    await writeDiag('ready');
     const deviceRatio: number | null = SETTLE_DPR ? await page.evaluate((r: number) => { const h = (window as any).canalRecallGame.vectorMap.host, d = h.getPixelRatio(); h.setPixelRatio(r); return d; }, SETTLE_DPR) : null;
     await holdPose(page, pose);
     await settleForShot(page, `${pose.name} first jump`, ms(150_000));
+    await writeDiag('first jump');
     await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; if (g?.centre && g.ready) { g.residencyAt = null; g.updateResidency(); } });
     await settleForShot(page, `${pose.name} ground re-planned`, ms(120_000));
+    await writeDiag('ground re-planned');
     if (deviceRatio !== null) await page.evaluate((d: number) => (window as any).canalRecallGame.vectorMap.host.setPixelRatio(d), deviceRatio);
     const camera = await holdPose(page, pose);
     const world = await settleForShot(page, `${pose.name} second jump`, ms(150_000));
+    await writeDiag('second jump');
     // FRAMES forced frames, each counted alone (engine/glCounters.ts totals before and after one host render).
     const measured = await page.evaluate(async (n: number) => {
       const vm = (window as any).canalRecallGame.vectorMap, perf = (window as any).__canalPerf, gl = perf?.gl;
@@ -111,13 +151,15 @@ for (const pose of POSES) {
         frames.push({ triangles: Math.round(b.triangles - a.triangles), draws: b.draws - a.draws });
       }
       const rep = gl.report();
-      return { frames, programs: vm.host.renderer.info.programs?.length ?? null, gpuMB: rep.resident.totalMB, tier: perf.tier ?? null, pixelRatio: vm.host.getPixelRatio?.() ?? null, byOwner: rep.byOwner.slice(0, 12), compiles: rep.sinceWarm.compiles };
+      const tb = vm._threeBuildings;
+      const detail = tb ? { tiles: [...(tb.detailTiles ?? [])], block: tb.detailBlockState ?? null, speed: tb.motion?.speed ?? null, rider: tb.rider ?? null, installs: tb.detailInstalls ?? null } : null;
+      return { detail, frames, programs: vm.host.renderer.info.programs?.length ?? null, gpuMB: rep.resident.totalMB, tier: perf.tier ?? null, pixelRatio: vm.host.getPixelRatio?.() ?? null, byOwner: rep.byOwner.slice(0, 12), compiles: rep.sinceWarm.compiles };
     }, FRAMES);
     const result: PoseResult & Record<string, unknown> = {
       pose: pose.name, profile, settled: !!(world.settled && measured), unsettled: world.settled ? (measured ? undefined : 'glCounters missing') : world,
       frames: measured?.frames ?? [], programs: measured?.programs ?? null, gpuMB: measured?.gpuMB ?? null,
       tier: measured?.tier ?? null, pixelRatio: measured?.pixelRatio ?? null, sha: SHA, at: new Date().toISOString(),
-      camera, byOwner: measured?.byOwner ?? null, compilesDuringFrames: measured?.compiles ?? null, errors: errors.slice(0, 5),
+      camera, detail: measured?.detail ?? null, byOwner: measured?.byOwner ?? null, compilesDuringFrames: measured?.compiles ?? null, errors: errors.slice(0, 5),
     };
     mkdirSync(`${OUT}/${profile}`, { recursive: true });
     writeFileSync(`${OUT}/${profile}/${pose.name}.json`, JSON.stringify(result, null, 1));

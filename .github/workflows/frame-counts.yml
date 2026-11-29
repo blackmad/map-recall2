@@ -57,6 +57,7 @@ jobs:
           name: frame-counts-${{ matrix.profile }}-${{ matrix.pose }}
           path: |
             artifacts/frame-counts/
+            artifacts/frame-counts-diag/
             playwright-report/
           retention-days: 14
 
