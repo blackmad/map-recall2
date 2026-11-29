@@ -140,6 +140,8 @@ var CanalRecallRoadSurface = (() => {
     }
   ];
   var ERF_EXCEPTION_IDS = new Set(ERF_EXCEPTIONS.map((e) => e.id));
+  var BGT_PAVED_FYSIEK = ["open verharding", "gesloten verharding"];
+  var BGT_SQUARE_FYSIEK = [...BGT_PAVED_FYSIEK, "half verhard"];
   var BGT_PLAZA_MIN_AREA_M2 = 40;
   var BGT_PLAZAS_FLAG = "bgtPlazas";
   var BGT_PLAZAS_DEFAULT = false;
