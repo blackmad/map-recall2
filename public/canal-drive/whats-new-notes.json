@@ -3,6 +3,29 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "Restaurants, jewellers and more get real fronts",
+      "text": "Restaurants now show a dark front with their name on the board and a dim dining room behind the glass. Jewellers, furniture shops, launderettes and fishmongers get fronts of their own too, and chain boards like Primera and Holland & Barrett take their real colours. Hanging signs now sit just above the awning instead of across the upstairs windows. Across fifteen high streets, about 220 more fronts are dressed.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-ferdinand-bol-fronts.jpg",
+          "alt": "Shops on the Ferdinand Bolstraat: before, a black Primera board and a plain empty front; after, Primera's blue board and a dark jeweller's front with its name",
+          "caption": "Ferdinand Bolstraat: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.3,
+              0.3,
+              0.4,
+              0.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Weesperplein 4 and three more",
       "text": "The red-brick office block on the Weesperplein, now with its clock dome on the corner tower, a stepped-gable wing down the side street, and a calm glazed roof storey set back on top. Also new: the Willem de Zwijgerkerk with its name plate and entrance, De Zonne-Wijzer school with its white overhanging eave, and the Monument Indië-Nederland with its brick column, arcade, pond and quay pavilions.",
       "images": [
