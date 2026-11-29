@@ -269,7 +269,13 @@ if (!process.argv.includes('--no-reads') && fs.existsSync(READS)) {
     readCount[c.action] = (readCount[c.action] ?? 0) + 1;
     if (c.action === 'keep') continue;
     if (c.action === 'template') {
-      if (c.template === p.t) { readCount.sameTemplate = (readCount.sameTemplate ?? 0) + 1; continue; }
+      // Same template: keep the row, but a read that names a different business renames it (r25-i 2026-11-29: Al
+      // Basha -> Jammou, Seafood Bistro -> Noodlebar; the old OSM name otherwise stayed lettered on the front).
+      if (c.template === p.t) {
+        readCount.sameTemplate = (readCount.sameTemplate ?? 0) + 1;
+        if (c.tags.name && !p.chain && !sameName(c.tags.name, p.name)) { placed.set(id, { ...p, name: c.tags.name, tags: `${p.tags} name=${c.tags.name} source=sign-read` }); readCount.renamed = (readCount.renamed ?? 0) + 1; }
+        continue;
+      }
       // Lane retail-categories: a read that names an independents' business (retailIndependents.ts) was a neutral front
       // before those templates; it stays listed neutral, so `?retailIndie=0` draws it as before.
       if (isIndieTemplate(c.template)) neutral.push(id);
