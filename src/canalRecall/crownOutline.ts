@@ -110,6 +110,20 @@ export function canalhouseCrownProfile(type: GableType, widthM: number, eavesM: 
   return [[0,eavesM],[left,shoulderM],[left,topM],[right,topM],[right,shoulderM],[widthM,eavesM]];
 }
 
+/**
+ * A stepped gable with a pointed neck (FrontIntent `crownStepCap: "point"`, Ruyschstraat 355): `steps` treads per side
+ * climb from the eaves to the neck's shoulders (`left` from each side), then the neck's flanks rake to an apex at `top`.
+ * The neck point takes `pointShare` of the rise; the treads share the rest. Symmetric.
+ */
+export function steppedPointProfile(width: number, eaves: number, top: number, left: number, steps: number, pointShare: number): CanalhousePoint[] {
+  positive(width, steps); finite(eaves, top, left, pointShare);
+  if (!Number.isInteger(steps) || steps < 1 || left <= 0 || left >= width / 2 || top <= eaves || pointShare <= 0 || pointShare >= 1) throw new Error('Invalid stepped point crown');
+  const shoulder = eaves + (top - eaves) * (1 - pointShare), out: CanalhousePoint[] = [[0, eaves]];
+  for (let i = 1; i <= steps; i++) { const x = round(left * i / steps, 4), y = round(eaves + (shoulder - eaves) * i / steps, 4); out.push([x, out.at(-1)![1]], [x, y]); }
+  const lefts = out.slice(1);
+  return [...out, [round(width / 2, 4), round(top, 4)], ...lefts.reverse().map(([x, y]) => [round(width - x, 4), y] as CanalhousePoint), [width, eaves]];
+}
+
 /** Neck share of a neck/bell crown's width: measured (`crownNeckWidth`) or the stock 0.5 neck / 0.46 bell. */
 export const neckShare = (f: FrontIntent) => f.crownNeckWidth ?? (f.gable === 'bell' ? 0.46 : 0.5);
 /** Cap rise of a neck/bell crown `width` wide: measured (`crownCapRatio` of the neck, within 0.4 of the rise) or the stock share of the rise. */
@@ -169,7 +183,13 @@ export function crownProfile(f: FrontIntent, width: number, eaves: number, top: 
     case 'shouldered': return f.shouldered ? shoulderedProfile(width, eaves, f.shouldered) : null;
     case 'point': return canalhouseCrownProfile('punt', width, eaves, top, 0, eaves, 0);
     case 'spout': return canalhouseCrownProfile('tuit', width, eaves, top, width * 0.34, top - Math.min(0.7, rise * 0.15), 0);
-    case 'step': return canalhouseCrownProfile('trap', width, eaves, top, width * 0.3, eaves, f.crownSteps ?? clamp(Math.round(rise / 1.4), 2, 5));
+    case 'step': {
+      const steps = f.crownSteps ?? clamp(Math.round(rise / 1.4), 2, 5);
+      // `crownStepCap: point` / `crownStepNeck`: absent = the stock trap (byte-identical).
+      if (f.crownStepCap !== 'point' && f.crownStepNeck === undefined) return canalhouseCrownProfile('trap', width, eaves, top, width * 0.3, eaves, steps);
+      const left = f.crownStepNeck === undefined ? width * 0.3 : width * (1 - f.crownStepNeck) / 2;
+      return f.crownStepCap === 'point' ? steppedPointProfile(width, eaves, top, left, steps, f.crownStepPointRise ?? 0.35) : canalhouseCrownProfile('trap', width, eaves, top, left, eaves, steps);
+    }
     // Flanks: `crownShoulder` (measured off the strip, gableFromStrip `flankCurvature`), default concave. The kit drew
     // every neck (power 0.6) and bell (quarter sine) flank convex, the inverse of the claw pieces and bell flares on the
     // photos (user, 2026-10-16); every flank measured on the six bell/neck faces reads concave.

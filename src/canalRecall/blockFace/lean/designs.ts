@@ -120,10 +120,11 @@ export function typeFromDesign(a: {id: string; description: string; design: Hous
   crowns?: Record<string, Record<string, unknown>>; grounds?: Record<string, Record<string, unknown>>; paletteName?: string; notes?: string[]}): HouseTypeIntent {
   const f = a.design.fronts[0] as unknown as Record<string, unknown>;
   if (!f) throw Error(`design ${a.id}: no front`);
-  const crownKeys = [...CROWN_KEYS, ...CROWN_BODY_KEYS] as readonly string[];
+  // The design's own window dressing stays in the body; only a named variant may override it (CROWN_BODY_KEYS, round 4).
+  const crownKeys = [...CROWN_KEYS, 'cornice'] as readonly string[], variantKeys = [...CROWN_KEYS, ...CROWN_BODY_KEYS] as readonly string[];
   const own = {gable: f.gable, ...pick(f, crownKeys)} as HouseTypeIntent['crowns'][string];
   const crowns: HouseTypeIntent['crowns'] = {main: own};
-  for (const [name, c] of Object.entries(a.crowns ?? {})) if (name !== 'main') crowns[name] = {gable: (c.gable ?? own.gable) as HouseTypeIntent['crowns'][string]['gable'], ...pick(c, crownKeys)};
+  for (const [name, c] of Object.entries(a.crowns ?? {})) if (name !== 'main') crowns[name] = {gable: (c.gable ?? own.gable) as HouseTypeIntent['crowns'][string]['gable'], ...pick(c, variantKeys)};
   const ground = pick(f, GROUND_KEYS as readonly string[]);
   const grounds: NonNullable<HouseTypeIntent['grounds']> = {main: ground};
   for (const [name, g] of Object.entries(a.grounds ?? {})) if (name !== 'main') grounds[name] = pick(g, GROUND_KEYS as readonly string[]);

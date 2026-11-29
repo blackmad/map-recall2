@@ -1,6 +1,6 @@
 {
  "face": "ruysch-307-393",
- "startedAt": "2026-11-29T22:19:55.718Z",
+ "startedAt": "2026-11-29T23:24:26.271Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -402,6 +402,19 @@
     "11: eaves cornice/gutter; dormer ignored; orange neighbour at right edge excluded"
    ]
   },
+  "corniceBands": [
+   "#7f7472",
+   "#726869",
+   "#66585e",
+   "#7a7273",
+   "#837c7c",
+   "#685c62",
+   "#7e7977",
+   "#8a8282",
+   "#74676c",
+   "#7c7373",
+   "#7a7071"
+  ],
   "partition": {
    "method": "code",
    "designs": [
@@ -445,28 +458,28 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": true,
+    "cached": false,
     "usage": {
      "input": 4,
-     "cacheCreation": 8137,
-     "cacheRead": 33928,
-     "output": 4559,
-     "total": 46628
+     "cacheCreation": 23946,
+     "cacheRead": 20127,
+     "output": 3986,
+     "total": 48063
     },
-    "ms": 0,
+    "ms": 29656,
     "repair": false
    },
    {
     "ok": true,
-    "cached": true,
+    "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 11834,
-     "cacheRead": 1705,
-     "output": 1865,
-     "total": 15406
+     "cacheCreation": 13314,
+     "cacheRead": 1108,
+     "output": 1847,
+     "total": 16271
     },
-    "ms": 1,
+    "ms": 11065,
     "repair": true
    }
   ],
@@ -489,12 +502,15 @@
     "firstErrors": [
      "Invalid block face ruysch-307-393-d1:",
      "Invalid intent ruysch-155605:",
-     "front front0.bandHeights: only with bands \"painted\"",
-     "front front0.bandLines: only with bands \"painted\"",
-     "front front0.windowHead: a relieving arch needs archRing {colour}"
+     "front front0.balconies: stone-console already projects; drop projecting"
     ],
     "errors": [],
-    "settled": []
+    "settled": [
+     {
+      "component": "crownNeckWidth",
+      "what": "read but refused by the kit after repair, not drawn: a neck/bell neck share in [0.2, 0.8] (gable neck, 0.85)"
+     }
+    ]
    }
   ],
   "selfCheck": [
@@ -504,7 +520,7 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "159606/storey-height, 156748/storey-height, 157939/footprint-vs-bag, 163888/storey-height"
+      "detail": "157939/footprint-vs-bag"
      },
      {
       "id": "opening-rows",
@@ -520,8 +536,8 @@
      },
      {
       "id": "colour",
-      "pass": false,
-      "detail": "strip over drawn (linear) median 0.783 (11 plots), bar 0.8-1.25"
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.818 (11 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -529,12 +545,17 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "155605 too saturated (+0.17); 162696 hue +15 deg, too saturated (+0.16); 159606 too saturated (+0.15); 161684 too saturated (+0.16); 155674 too saturated (+0.17); 156748 too saturated (+0.18); 162898 too saturated (+0.16); 157939 too saturated (+0.18), too light (+0.12); 163888 too saturated (+0.17); 159831 too saturated (+0.15); 236020 too saturated (+0.14)"
+      "detail": "155605 too saturated (+0.18); 162696 too saturated (+0.17); 159606 too saturated (+0.16); 161684 too saturated (+0.16); 155674 too saturated (+0.17); 156748 too saturated (+0.18); 162898 too saturated (+0.15); 157939 too saturated (+0.19), too light (+0.11); 163888 too saturated (+0.17); 159831 too saturated (+0.16); 236020 too saturated (+0.13)"
      }
     ],
-    "triangles": 24338,
+    "triangles": 26501,
     "instancing": {
      "groups": [
       [
@@ -549,7 +570,7 @@
        10
       ]
      ],
-     "savedPercent": 42.6
+     "savedPercent": 44.2
     }
    },
    {
@@ -558,7 +579,7 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "159606/storey-height, 156748/storey-height, 157939/footprint-vs-bag, 163888/storey-height"
+      "detail": "157939/footprint-vs-bag"
      },
      {
       "id": "opening-rows",
@@ -575,7 +596,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.008 (11 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.027 (11 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -583,27 +604,25 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "155605 too saturated (+0.18); 162696 hue +13 deg, too saturated (+0.16); 159606 too saturated (+0.15); 161684 too saturated (+0.17); 155674 too saturated (+0.17); 156748 too saturated (+0.18); 162898 too saturated (+0.16); 157939 too saturated (+0.18); 163888 too saturated (+0.18); 159831 too saturated (+0.16); 236020 hue -13 deg, too saturated (+0.14)"
+      "detail": "155605 too saturated (+0.18); 162696 too saturated (+0.18); 159606 too saturated (+0.17); 161684 too saturated (+0.17); 155674 too saturated (+0.18); 156748 too saturated (+0.20); 162898 too saturated (+0.17); 157939 too saturated (+0.20); 163888 too saturated (+0.19); 159831 too saturated (+0.18); 236020 too saturated (+0.16)"
      }
     ],
-    "triangles": 24338,
+    "triangles": 26501,
     "instancing": {
      "groups": [
       [
-       1,
-       5,
-       7
-      ],
-      [
        2,
-       4,
-       8,
-       10
+       8
       ]
      ],
-     "savedPercent": 42.6
+     "savedPercent": 8.7
     }
    },
    {
@@ -612,7 +631,7 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "159606/storey-height, 156748/storey-height, 157939/footprint-vs-bag, 163888/storey-height"
+      "detail": "157939/footprint-vs-bag"
      },
      {
       "id": "opening-rows",
@@ -629,7 +648,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.037 (11 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.039 (11 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -637,25 +656,25 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "155605 too saturated (+0.20); 162696 hue +13 deg, too saturated (+0.18); 159606 too saturated (+0.17); 161684 too saturated (+0.18); 155674 too saturated (+0.18); 156748 too saturated (+0.23); 162898 too saturated (+0.18); 157939 too saturated (+0.20); 163888 too saturated (+0.19); 159831 too saturated (+0.18); 236020 too saturated (+0.18)"
+      "detail": "155605 too saturated (+0.18); 162696 too saturated (+0.18); 159606 too saturated (+0.17); 161684 too saturated (+0.18); 155674 too saturated (+0.21); 156748 too saturated (+0.23); 162898 too saturated (+0.20); 157939 too saturated (+0.20); 163888 too saturated (+0.19); 159831 too saturated (+0.19); 236020 too saturated (+0.16)"
      }
     ],
-    "triangles": 24338,
+    "triangles": 26501,
     "instancing": {
      "groups": [
       [
        2,
-       4,
        8
-      ],
-      [
-       5,
-       7
       ]
      ],
-     "savedPercent": 25.6
+     "savedPercent": 8.7
     }
    },
    {
@@ -664,7 +683,7 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "159606/storey-height, 156748/storey-height, 157939/footprint-vs-bag, 163888/storey-height"
+      "detail": "157939/footprint-vs-bag"
      },
      {
       "id": "opening-rows",
@@ -681,7 +700,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.037 (11 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.039 (11 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -689,25 +708,20 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "155605 too saturated (+0.20); 162696 hue +13 deg, too saturated (+0.18); 159606 too saturated (+0.17); 161684 too saturated (+0.18); 155674 too saturated (+0.18); 156748 too saturated (+0.23); 162898 too saturated (+0.18); 157939 too saturated (+0.20); 163888 too saturated (+0.19); 159831 too saturated (+0.18); 236020 too saturated (+0.18)"
+      "detail": "155605 too saturated (+0.18); 162696 too saturated (+0.18); 159606 too saturated (+0.17); 161684 too saturated (+0.18); 155674 too saturated (+0.21); 156748 too saturated (+0.23); 162898 too saturated (+0.20); 157939 too saturated (+0.20); 163888 too saturated (+0.19); 159831 too saturated (+0.19); 236020 too saturated (+0.16)"
      }
     ],
-    "triangles": 24097,
+    "triangles": 26404,
     "instancing": {
-     "groups": [
-      [
-       2,
-       4,
-       8
-      ],
-      [
-       5,
-       7
-      ]
-     ],
-     "savedPercent": 25.5
+     "groups": [],
+     "savedPercent": 0
     }
    },
    {
@@ -716,7 +730,7 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "159606/storey-height, 156748/storey-height, 157939/footprint-vs-bag, 163888/storey-height"
+      "detail": "157939/footprint-vs-bag"
      },
      {
       "id": "opening-rows",
@@ -733,7 +747,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.035 (11 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.039 (11 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -741,28 +755,33 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "155605 hue +30 deg, too saturated (+0.20); 162696 hue +17 deg, too saturated (+0.17); 159606 too saturated (+0.17); 161684 too saturated (+0.18); 155674 too saturated (+0.18); 156748 too saturated (+0.23); 162898 too saturated (+0.17); 157939 too saturated (+0.20); 163888 too saturated (+0.19); 159831 too saturated (+0.18); 236020 too saturated (+0.17)"
+      "detail": "155605 too saturated (+0.18); 162696 too saturated (+0.18); 159606 too saturated (+0.17); 161684 too saturated (+0.18); 155674 too saturated (+0.21); 156748 too saturated (+0.23); 162898 too saturated (+0.20); 157939 too saturated (+0.20); 163888 too saturated (+0.19); 159831 too saturated (+0.19); 236020 too saturated (+0.16)"
      }
     ],
-    "triangles": 24509,
+    "triangles": 25165,
     "instancing": {
-     "groups": [
-      [
-       2,
-       4
-      ]
-     ],
-     "savedPercent": 8.6
+     "groups": [],
+     "savedPercent": 0
     }
    }
   ],
   "judge": {
-   "verdict": "pass",
-   "tags": [],
-   "holds": [],
-   "note": "The worst miss is the stacked balconies: in the photo they are wide, on brackets and stand out from the wall, but the model draws narrow railings only as wide as the window, each on a small ledge — maybe flush, though a front view can't show depth; plot 6's pointed gable is simplified to a flat-topped bell gable, and the dormer rows, three-window storeys and shop fronts on plots 6 and 9 match.",
+   "verdict": "hold",
+   "tags": [
+    "ground-floor",
+    "gable"
+   ],
+   "holds": [
+    6
+   ],
+   "note": "In plot 6, the photo has a white-framed shop window on the ground floor, but the model draws ordinary house windows and a door; the photo's pointed gable with stepped shoulders is also drawn as a rounded bell gable with a flat top.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
@@ -792,8 +811,11 @@
     },
     {
      "n": 6,
-     "verdict": "pass",
-     "tags": []
+     "verdict": "hold",
+     "tags": [
+      "ground-floor",
+      "gable"
+     ]
     },
     {
      "n": 7,
@@ -825,8 +847,8 @@
   "compare": [
    {
     "round": 1,
-    "tokens": 44982,
-    "note": "The balconies now stand out from the wall on stone consoles on every plot. The tall gable on plot 6 and the small gables on plots 3 and 9 are taller, and the main crown's dormers are stone with pediment tops.",
+    "tokens": 48199,
+    "note": "The balconies now stand out from the wall, plot 6 gets a pointed full-width gable and plot 9 a taller pointed centre gable, plots 6 and 9 get their shopfronts, and the red doors are back.",
     "applied": [
      {
       "op": "set",
@@ -835,177 +857,242 @@
       "scope": "front",
       "field": "balconies.projecting",
       "valueJson": "true",
-      "why": "Every plot's photo shows balconies standing out from the wall on brackets/consoles on three storeys; the render draws flat rails on the wall."
+      "why": "On every plot the photo shows the middle-axis iron balconies on storeys 1-3 standing out from the wall on brackets with a slab below. The render draws them as flat railings."
      },
      {
       "op": "set",
       "plot": null,
       "design": "d1",
       "scope": "front",
-      "field": "balconies.style",
-      "valueJson": "\"stone-console\"",
-      "why": "Photo balconies are slabs on consoles with curved iron rails, stacked in the middle bay."
+      "field": "crowns.fullGable.crownRise",
+      "valueJson": "0.95",
+      "why": "Plot 6's gable apex stands about one top-storey height above the cornice line in the photo."
      },
      {
       "op": "set",
       "plot": null,
       "design": "d1",
       "scope": "front",
-      "field": "crowns.big-gable.crownRise",
-      "valueJson": "1.0",
-      "why": "Plot 6's gable rises about a full storey above the cornice in the photo; the render's bell is much lower."
+      "field": "crowns.fullGable.crownFinial",
+      "valueJson": "true",
+      "why": "Plot 6's gable apex carries a finial in the photo."
      },
      {
       "op": "set",
       "plot": null,
       "design": "d1",
       "scope": "front",
-      "field": "crowns.big-gable.crownShoulder",
-      "valueJson": "\"straight\"",
-      "why": "Plot 6's gable flanks run up in straight stepped slopes to a pointed top, not soft concave bell curves."
+      "field": "crowns.centreBell.crownRise",
+      "valueJson": "0.75",
+      "why": "Plot 9's centre gable dormer rises about three quarters of a storey above the cornice and holds a window. The render shows only a low windowless hump."
      },
      {
       "op": "set",
       "plot": null,
       "design": "d1",
       "scope": "front",
-      "field": "crowns.big-gable.crownNeckWidth",
-      "valueJson": "0.4",
-      "why": "Plot 6's gable narrows to a slim top under the finial in the photo."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
-      "scope": "front",
-      "field": "crowns.small-gable.crownRise",
-      "valueJson": "0.7",
-      "why": "On plots 3 and 9 the small gable over the middle axis stands well above the cornice with an attic window, taller than the render's small bump."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
-      "scope": "front",
-      "field": "crowns.main.dormerStyle",
+      "field": "crowns.centreBell.crownCap",
       "valueJson": "\"pediment\"",
-      "why": "The photo dormers have a stone moulded top with a pediment/finial, not a flat box."
+      "why": "Plot 9's centre gable ends in a pointed top in the photo, not a rounded one."
      },
      {
       "op": "set",
-      "plot": null,
-      "design": "d1",
-      "scope": "front",
-      "field": "crowns.main.dormerBody",
-      "valueJson": "\"stone\"",
-      "why": "The photo dormers are light stone-faced with moulded cheeks."
+      "plot": 1,
+      "design": null,
+      "scope": "palette",
+      "field": "palette.door",
+      "valueJson": "\"#8a1f22\"",
+      "why": "Plot 1's front door is red in the photo."
+     },
+     {
+      "op": "set",
+      "plot": 2,
+      "design": null,
+      "scope": "palette",
+      "field": "palette.door",
+      "valueJson": "\"#8a1f22\"",
+      "why": "Plot 2's front door is red in the photo."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": null,
+      "scope": "palette",
+      "field": "palette.door",
+      "valueJson": "\"#8a1f22\"",
+      "why": "Plot 3's front door is red in the photo."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "design": null,
+      "scope": "palette",
+      "field": "palette.door",
+      "valueJson": "\"#8a1f22\"",
+      "why": "Plot 6's front door is red in the photo."
+     },
+     {
+      "op": "set",
+      "plot": 7,
+      "design": null,
+      "scope": "palette",
+      "field": "palette.door",
+      "valueJson": "\"#8a1f22\"",
+      "why": "Plot 7's front door is red in the photo."
      }
     ],
-    "refused": []
+    "refused": [
+     {
+      "patch": {
+       "op": "set",
+       "plot": 9,
+       "design": null,
+       "scope": "front",
+       "field": "groundUse",
+       "valueJson": "\"shop\"",
+       "why": "Plot 9's ground floor in the photo is a white-framed glazed shopfront, not house windows."
+      },
+      "why": "Invalid block face ruysch-307-393: |  - Invalid intent ruysch-163888: |  - front front0.shopfront.awning.colour: unknown colour undefined"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 9,
+       "design": null,
+       "scope": "front",
+       "field": "shopfront",
+       "valueJson": "{\"colour\":\"#e6e2d8\",\"fascia\":false,\"glazing\":\"transom\",\"displayWindows\":2,\"entrance\":\"left\",\"stallriser\":\"low\",\"awning\":{\"style\":\"none\"},\"evidence\":\"white-framed wide shop windows with transoms across the ground floor, door at left\"}",
+       "why": "The photo shows a white-framed shopfront with large display glass across plot 9's ground floor."
+      },
+      "why": "Invalid block face ruysch-307-393: |  - Invalid intent ruysch-163888: |  - front front0.shopfront.awning.colour: unknown colour undefined"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 6,
+       "design": null,
+       "scope": "front",
+       "field": "groundUse",
+       "valueJson": "\"shop\"",
+       "why": "Plot 6's ground floor in the photo is a wide cream-framed display window with a red door at the right."
+      },
+      "why": "Invalid block face ruysch-307-393: |  - Invalid intent ruysch-156748: |  - front front0.shopfront.awning.colour: unknown colour undefined"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 6,
+       "design": null,
+       "scope": "front",
+       "field": "shopfront",
+       "valueJson": "{\"colour\":\"#e6e2d8\",\"fascia\":false,\"glazing\":\"transom\",\"displayWindows\":1,\"entrance\":\"right\",\"stallriser\":\"low\",\"awning\":{\"style\":\"none\"},\"evidence\":\"wide curtained display window in a light frame on the left two bays, red door right\"}",
+       "why": "Plot 6's photo shows one wide display window instead of separate house windows."
+      },
+      "why": "Invalid block face ruysch-307-393: |  - Invalid intent ruysch-156748: |  - front front0.shopfront.awning.colour: unknown colour undefined"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d1",
+       "scope": "front",
+       "field": "crowns.fullGable.gable",
+       "valueJson": "\"point\"",
+       "why": "Plot 6's photo shows a full-width gable whose flanks rise in shoulders to a pointed apex with a finial. The render draws a flat-topped bell or neck."
+      },
+      "why": "Invalid block face ruysch-307-393: |  - Invalid intent ruysch-156748: |  - front front0.crownShoulderRise: a neck/bell flank height share in [0.2, 0.95] (gable point, 0.6)"
+     }
+    ]
    },
    {
     "round": 2,
-    "tokens": 46900,
-    "note": "These patches lower and reshape the big gable on plot 6 and the small gables on plots 3 and 9, replace the pale frieze band with a cornice on brackets, and make the doors black on plots 5, 8, 10 and 11.",
+    "tokens": 52504,
+    "note": "Plot 6's gable gets a pointed top and a lower rise, the top-floor windows get flat heads instead of arches, and plot 9 gets its cream shopfront.",
     "applied": [
      {
       "op": "set",
-      "plot": null,
-      "design": "d1",
+      "plot": 9,
       "scope": "front",
-      "field": "crowns.big-gable.crownRise",
-      "valueJson": "0.75",
-      "why": "Plot 6 photo: the gable top sits about 0.75 of a top storey above the cornice. The render's gable rises well above the photo outline."
+      "field": "groundUse",
+      "valueJson": "\"shop\"",
+      "why": "Plot 9's ground floor is a cream-painted shopfront with large glazing, not a house door with windows."
      },
      {
       "op": "set",
-      "plot": null,
-      "design": "d1",
+      "plot": 9,
       "scope": "front",
-      "field": "crowns.big-gable.crownShoulder",
-      "valueJson": "\"concave\"",
-      "why": "Plot 6 photo: the flanks curve inwards (concave) to a narrow pointed top, with no plumb rectangular neck as in the render."
+      "field": "shopfront",
+      "valueJson": "{\"colour\":\"#d9d4c4\",\"displayWindows\":2,\"entrance\":\"left\",\"fascia\":false,\"glazing\":\"transom\",\"stallriser\":\"low\",\"evidence\":\"cream-painted timber shopfront with large display windows and a door on the left\"}",
+      "why": "The photo shows a cream timber shopfront with two large display windows and a door on the left."
      },
      {
       "op": "set",
-      "plot": null,
-      "design": "d1",
+      "plot": 6,
+      "design": "own-156748",
+      "front": 0,
       "scope": "front",
-      "field": "crowns.big-gable.crownNeckWidth",
-      "valueJson": "0.38",
-      "why": "Plot 6 photo: the top of the gable is narrower than the render's wide neck."
+      "field": "crownCap",
+      "valueJson": "\"pediment\"",
+      "why": "Plot 6's gable rises to a pointed apex with a finial. The model draws a flat-topped neck."
      },
      {
       "op": "set",
-      "plot": null,
-      "design": "d1",
+      "plot": 6,
+      "design": "own-156748",
+      "front": 0,
       "scope": "front",
-      "field": "crowns.small-gable.crownRise",
-      "valueJson": "0.5",
-      "why": "Plots 3 and 9 photo: the small central gable stands only about half a storey above the cornice. The render's narrow pill shape is much taller."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d1",
-      "scope": "front",
-      "field": "crowns.small-gable.crownNeckWidth",
-      "valueJson": "0.7",
-      "why": "Plots 3 and 9 photo: the small gable is broad, with short rounded shoulders, not a thin neck."
+      "field": "crownRise",
+      "valueJson": "0.8",
+      "why": "In the photo, plot 6's gable top stands about 0.8 of a storey above the cornice. The render's gable is clearly taller."
      },
      {
       "op": "set",
       "plot": null,
       "design": "d1",
       "scope": "front",
-      "field": "crowns.small-gable.crownShoulder",
-      "valueJson": "\"convex\"",
-      "why": "Plots 3 and 9 photo: the shoulders of the small gable bulge out in short convex curves into the rounded top."
+      "field": "windowHead.storeys",
+      "valueJson": "[1,2]",
+      "why": "In the photo, only the 1st and 2nd floors have brick relieving arches. The top-floor windows have flat heads."
      },
      {
       "op": "set",
-      "plot": null,
-      "design": "d1",
+      "plot": 1,
+      "design": "own-155605",
+      "front": 0,
       "scope": "front",
-      "field": "cornice",
-      "valueJson": "\"bracketed\"",
-      "why": "Every plot's photo shows a projecting cornice on small brackets over a brick frieze. The render draws a tall, plain, pale frieze band instead."
+      "field": "windowHead.storeys",
+      "valueJson": "[1,2]",
+      "why": "Plot 1's top-floor windows have flat heads. Only the two floors below them have arches."
      },
      {
       "op": "set",
-      "plot": 5,
-      "design": null,
-      "scope": "palette",
-      "field": "door",
-      "valueJson": "\"#1f2324\"",
-      "why": "Plot 5 photo: the house door at the left is black, not red."
+      "plot": 2,
+      "design": "own-162696",
+      "front": 0,
+      "scope": "front",
+      "field": "windowHead.storeys",
+      "valueJson": "[1,2]",
+      "why": "Plot 2's top-floor windows have flat heads. Only the two floors below them have arches."
      },
      {
       "op": "set",
-      "plot": 8,
-      "design": null,
-      "scope": "palette",
-      "field": "door",
-      "valueJson": "\"#1f2324\"",
-      "why": "Plot 8 photo: the house door is black."
+      "plot": 3,
+      "design": "own-159606",
+      "front": 0,
+      "scope": "front",
+      "field": "windowHead.storeys",
+      "valueJson": "[1,2]",
+      "why": "Plot 3's top-floor windows have flat heads. Only the two floors below them have arches."
      },
      {
       "op": "set",
-      "plot": 10,
-      "design": null,
-      "scope": "palette",
-      "field": "door",
-      "valueJson": "\"#1f2324\"",
-      "why": "Plot 10 photo: the house door is black."
-     },
-     {
-      "op": "set",
-      "plot": 11,
-      "design": null,
-      "scope": "palette",
-      "field": "door",
-      "valueJson": "\"#1f2324\"",
-      "why": "Plot 11 photo: the house door at the left is black."
+      "plot": 7,
+      "design": "own-162898",
+      "front": 0,
+      "scope": "front",
+      "field": "windowHead.storeys",
+      "valueJson": "[1,2]",
+      "why": "Plot 7's top-floor windows have flat heads. Only the two floors below them have arches."
      }
     ],
     "refused": []
@@ -1014,7 +1101,9 @@
   "judgeBeforeCompare": {
    "verdict": "hold",
    "tags": [
-    "balconies"
+    "balconies",
+    "gable",
+    "roofline"
    ],
    "holds": [
     1,
@@ -1029,7 +1118,7 @@
     10,
     11
    ],
-   "note": "Every plot in the photo has projecting balconies on brackets, stacked over three storeys, but the model draws them as flat railings on the wall; plot 6's tall gable is also drawn as a lower, plain bell shape.",
+   "note": "The worst miss, on every plot: the photo's three stacked storeys of projecting iron balconies on brackets are drawn flat against the wall as railings; on top of that, plot 6's pointed, shouldered gable is drawn as a bell gable, and plot 9's pointed gable dormer is a low windowless hump (the shop-like ground floors of plots 6 and 9 are only one storey, so they are noted but do not hold).",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
@@ -1071,7 +1160,8 @@
      "n": 6,
      "verdict": "hold",
      "tags": [
-      "balconies"
+      "balconies",
+      "gable"
      ]
     },
     {
@@ -1092,7 +1182,8 @@
      "n": 9,
      "verdict": "hold",
      "tags": [
-      "balconies"
+      "balconies",
+      "roofline"
      ]
     },
     {
@@ -1117,64 +1208,72 @@
    "id": "d1",
    "kind": "shared",
    "plots": [
-    1,
-    2,
-    3,
     4,
-    6,
-    7,
-    9
-   ]
-  },
-  {
-   "id": "own-155674",
-   "kind": "own",
-   "plots": [
-    5
-   ]
-  },
-  {
-   "id": "own-157939",
-   "kind": "own",
-   "plots": [
-    8
-   ]
-  },
-  {
-   "id": "own-159831",
-   "kind": "own",
-   "plots": [
-    10
-   ]
-  },
-  {
-   "id": "own-236020",
-   "kind": "own",
-   "plots": [
+    5,
+    8,
+    10,
     11
+   ]
+  },
+  {
+   "id": "own-155605",
+   "kind": "own",
+   "plots": [
+    1
+   ]
+  },
+  {
+   "id": "own-162696",
+   "kind": "own",
+   "plots": [
+    2
+   ]
+  },
+  {
+   "id": "own-159606",
+   "kind": "own",
+   "plots": [
+    3
+   ]
+  },
+  {
+   "id": "own-156748",
+   "kind": "own",
+   "plots": [
+    6
+   ]
+  },
+  {
+   "id": "own-162898",
+   "kind": "own",
+   "plots": [
+    7
+   ]
+  },
+  {
+   "id": "own-163888",
+   "kind": "own",
+   "plots": [
+    9
    ]
   }
  ],
  "schemaLimits": [
   {
    "component": "palette.door per plot",
-   "what": "doors are red on plots 1,2,3,4,6,7 but black/dark on plots 5,8,9,10,11 (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+   "what": "red doors on plots 1, 2, 3, 4, 6, 7; black on the others (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
   },
   {
-   "component": "dormer ornament",
-   "what": "pointed zinc crest/finial on top of the white dormers of plots 7,8,10,11 (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+   "component": "ground variant",
+   "what": "plot 1 ground has white stone block voussoirs around its arched openings; plots 6 and 9 have a wide glazed ground window beside the door (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
   },
   {
-   "component": "gable ornament",
-   "what": "plot 6 gable has a round relieving arch band around its window and a stepped pointed top (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+   "component": "windowHead tympanum",
+   "what": "relieving arches have decorated brick/stone tympana in a lighter colour (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
   },
   {
-   "component": "ground rustication",
-   "what": "plot 1 ground and first storey have white stone block banding and arched heads with block voussoirs (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
-  },
-  {
-   "component": "bandLines with storey bands",
-   "what": "stone sill bands (about 0.12 m) under the windows of every storey on all plots; bandLines/bandHeights only apply to painted bands (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+   "component": "crownNeckWidth",
+   "what": "read but refused by the kit after repair, not drawn: a neck/bell neck share in [0.2, 0.8] (gable neck, 0.85) (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
   }
  ],
  "staged": {
@@ -1183,12 +1282,15 @@
   "sheet": "artifacts/lean-faces/ruysch-307-393/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "compare-r1": 44982,
-  "compare-r2": 46900,
-  "judge-after-compare": 21181
+  "author": 48063,
+  "author-repair": 16271,
+  "judge": 21097,
+  "compare-r1": 48199,
+  "compare-r2": 52504,
+  "judge-after-compare": 21676
  },
- "status": "held:self-check",
- "why": "compile-gates: 159606/storey-height, 156748/storey-height, 157939/footprint-vs-bag, 163888/storey-height",
- "tokens": 113063,
- "seconds": 394
+ "status": "held:judge",
+ "why": "judge holds plots 6: ground-floor, gable; self-check fails too",
+ "tokens": 207810,
+ "seconds": 168
 }

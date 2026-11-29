@@ -53,13 +53,15 @@ export const PATCH_SCHEMA = {
 } as const;
 
 /** Wall colour slots: measured, never patched. */
-export const WALL_COLOUR_FIELDS = new Set(['brick', 'wallTint', 'whitePoint']);
+/** Wall colour slots and (round 4, white.ts) the cornice paint: measured, never patched. */
+export const WALL_COLOUR_FIELDS = new Set(['brick', 'wallTint', 'whitePoint', 'cornice']);
 
 export const PATCH_SYSTEM = `You compare a 3D model of one side of an Amsterdam street with the rectified street photo it was made from, and you fix the model's description so the drawing matches the photo. You see, per plot, three crops at the same scale: photo | model render | overlay (render over photo).
 Fix what a passer-by would notice, in this order: house count per plot, roofline and gable shape, cornice line, storeys and window rows, windows per storey, balconies (projecting or flush, their style), white detail (bands, surrounds), the ground floor (shopfront or house door, door colour).
 Rules:
 - Change only fields in the KIT VOCABULARY, with allowed values. Use a field the vocabulary offers even if the current description does not use it yet (balconies.style stone-console for stone slabs on consoles, shouldered gables, groundFront kinds, shopfront).
-- Never write a wall colour: palette brick, wallTint and whitePoint are measured and refused. Door, frame, band and stone colours you may set as hex when the photo clearly differs.
+- Never write a wall colour: palette brick, wallTint, whitePoint and the cornice paint (palette.cornice, measured against the white frames) are measured and refused. Door, frame, band and stone colours you may set as hex when the photo clearly differs.
+- White detail: say each white element with its own field (palette.frame for frames and transom bars, bands + palette.band for string courses, windowSurround + palette.stone for sills, lintels and keystones); remove a white element the photo does not have. An arch is drawn only where the photo shows one: windowHead kind flat for rectangular heads; on a typed design's gabled variant, crowns.<variant>.windowHead / crowns.<variant>.windowSurround. A stepped gable ending in a point: gable step with crownStepCap "point". A brick frieze under the cornice is wall: cornice frieze only for a painted frieze.
 - A plot whose photo shows several house fronts drawn as one house: a split patch (houses = the number of fronts), then set patches on that plot's fronts by index.
 - A shared design's named crown or ground variant: plot null, design set, field "crowns.<variant>.<field>" or "grounds.<variant>.<field>" (e.g. crowns.big-gable.crownShoulder). A bare crown field (crownRise) changes every crown variant of the design.
 - A plot the description draws without the shop the photo shows: if its ground is listed as residential, first a set patch with field "groundUse" and valueJson "\"shop\"" (scope front, that plot), then set shopfront (or groundFront) on that plot.
@@ -93,7 +95,9 @@ export function describeForPatch(fd: FaceDesigns): string {
 }
 
 const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o));
-const isCrown = (k: string) => (CROWN_KEYS as readonly string[]).includes(k) || (CROWN_BODY_KEYS as readonly string[]).includes(k);
+// A bare windowHead/windowSurround patch stays a body field (one plot: a placement override); a named variant may set them.
+const isCrown = (k: string) => (CROWN_KEYS as readonly string[]).includes(k) || k === 'cornice';
+const isVariantCrown = (k: string) => isCrown(k) || (CROWN_BODY_KEYS as readonly string[]).includes(k);
 const isGround = (k: string) => (GROUND_KEYS as readonly string[]).includes(k);
 
 /** Sets (value !== null) or removes a dot path in an object (creating objects on the way). */
@@ -239,7 +243,7 @@ function patchType(t: HouseTypeIntent, patch: FieldPatch, value: unknown) {
     const v = set?.[parts[1]];
     if (!v) throw Error(`no ${top} variant ${parts[1]} (has ${Object.keys(set ?? {}).join(', ') || 'none'})`);
     const sub = parts.slice(2).join('.');
-    if (top === 'crowns') { if (!isCrown(parts[2])) throw Error(`${parts[2]} is not a crown key`); setPath(v, sub, value); }
+    if (top === 'crowns') { if (!isVariantCrown(parts[2])) throw Error(`${parts[2]} is not a crown key`); setPath(v, sub, value); }
     else { if (!isGround(parts[2])) throw Error(`${parts[2]} is not a ground key`); applyToFront(v, sub, value); }
     return;
   }

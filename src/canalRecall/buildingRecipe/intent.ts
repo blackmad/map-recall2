@@ -428,6 +428,15 @@ export interface FrontIntent {
   crownRise?: number;
   /** Number of steps per side of a `step` gable (default from its height, 2..5). */
   crownSteps?: number;
+  /**
+   * `point` (Ruyschstraat 355, 1900): a stepped gable whose neck ends in a pointed top instead of a flat tread: the steps
+   * climb to the neck's shoulders and the neck rises to an apex (rise `crownStepPointRise` of the gable's rise, default
+   * 0.35). `crownStepNeck`: the neck's width as a share of the crown width (0.15..0.6, default the step gable's 0.4
+   * crest). Only on `gable: "step"`; absent = the flat-topped stepped crown, byte-identical.
+   */
+  crownStepCap?: 'point';
+  crownStepPointRise?: number;
+  crownStepNeck?: number;
   /** A small finial block on the flat top of a step/neck/bell crown. */
   crownFinial?: boolean;
   /** `round`: the attic window is a round oculus instead of a rectangular light. */
@@ -2119,6 +2128,9 @@ export function validateIntent(input: unknown): CanalHouseIntent {
     }
     if (f.crownRise !== undefined && !(f.crownRise >= 0.3 && f.crownRise <= 3)) problems.push(`${at}.crownRise: 0.3..3 upper-storey heights`);
     if (f.crownSteps !== undefined) { count(f.crownSteps, `${at}.crownSteps`, 1, 6); if (f.gable !== 'step') problems.push(`${at}.crownSteps: only a step gable has steps`); }
+    if (f.crownStepCap !== undefined) { oneOf(f.crownStepCap, ['point'], `${at}.crownStepCap`); if (f.gable !== 'step') problems.push(`${at}.crownStepCap: only a step gable`); }
+    if (f.crownStepPointRise !== undefined && (f.crownStepCap !== 'point' || !(f.crownStepPointRise >= 0.1 && f.crownStepPointRise <= 0.7))) problems.push(`${at}.crownStepPointRise: 0.1..0.7 of the rise, only with crownStepCap point`);
+    if (f.crownStepNeck !== undefined && (f.gable !== 'step' || !(f.crownStepNeck >= 0.15 && f.crownStepNeck <= 0.6))) problems.push(`${at}.crownStepNeck: 0.15..0.6 of the crown width, only on a step gable`);
     if (f.crownEdge !== undefined && (f.crownEdge !== 'none' || !f.gable || f.gable === 'flat' || f.gable === 'cornice')) problems.push(`${at}.crownEdge: "none" on a gabled crown only (gable ${f.gable}, ${f.crownEdge})`);
     if (f.crownFinial !== undefined && typeof f.crownFinial !== 'boolean') problems.push(`${at}.crownFinial must be boolean`);
     if (f.crownFinial && !['step', 'neck', 'raised-neck', 'bell'].includes(f.gable)) problems.push(`${at}.crownFinial: needs a step, neck or bell gable (a flat top to stand on)`);

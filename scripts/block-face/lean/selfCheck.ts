@@ -16,6 +16,7 @@ import {swatch} from '../../../src/canalRecall/buildingRecipe/intent.ts';
 import {colourCheck, eavesChecks, openingChecks, type CheckResult, type PlotReading} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
 import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import {LEAN_OUT} from './facts.ts';
+import {BUDGET_LADDER, nextRung, overBudget, plotsDrawnCheck, spanCover} from '../../../src/canalRecall/blockFace/lean/budget.ts';
 
 const lumaRgb = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 const luma = (h: string) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
@@ -31,22 +32,49 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
   // A measured line under the pand's 3DBAG shell is refused by the kit ("Shell top exceeds observed frontage body");
   // that pand falls back to 3DBAG eaves (logged in the intent's continuity evidence), and the face recompiles.
   let report: any;
-  for (let tries = 0; ; tries++) {
-    try { ({report} = await compileFace(ff.face, {intent, outDir: dir})); break; }
-    catch (e) {
-      const dm = /^(\d{16}): Dormer escapes surveyed footprint/.exec((e as Error).message);
-      if (dm && tries <= 8 && dropDormers(intent, dm[1])) {
-        console.log(`  ${dm[1].slice(-6)}: dormer escapes the surveyed footprint; drawn without dormers`);
+  const compileOnce = async () => {
+    for (let tries = 0; ; tries++) {
+      try { ({report} = await compileFace(ff.face, {intent, outDir: dir})); break; }
+      catch (e) {
+        const dm = /^(\d{16}): Dormer escapes surveyed footprint/.exec((e as Error).message);
+        if (dm && tries <= 8 && dropDormers(intent, dm[1])) {
+          console.log(`  ${dm[1].slice(-6)}: dormer escapes the surveyed footprint; drawn without dormers`);
+          fs.writeFileSync(path.join(dir, 'intent.json'), JSON.stringify(intent, null, 1) + '\n');
+          continue;
+        }
+        const m = /^(\d{16}): Shell top exceeds observed frontage body/.exec((e as Error).message), me = intent.continuity.measuredEaves;
+        if (!m || tries > 8 || !me?.some(x => x.pand === m[1])) throw e;
+        intent.continuity.measuredEaves = me.filter(x => x.pand !== m[1]);
+        if (!intent.continuity.measuredEaves.length) delete intent.continuity.measuredEaves;
+        console.log(`  ${m[1].slice(-6)}: measured eaves under the 3DBAG shell; 3DBAG eaves kept`);
         fs.writeFileSync(path.join(dir, 'intent.json'), JSON.stringify(intent, null, 1) + '\n');
-        continue;
       }
-      const m = /^(\d{16}): Shell top exceeds observed frontage body/.exec((e as Error).message), me = intent.continuity.measuredEaves;
-      if (!m || tries > 8 || !me?.some(x => x.pand === m[1])) throw e;
-      intent.continuity.measuredEaves = me.filter(x => x.pand !== m[1]);
-      if (!intent.continuity.measuredEaves.length) delete intent.continuity.measuredEaves;
-      console.log(`  ${m[1].slice(-6)}: measured eaves under the 3DBAG shell; 3DBAG eaves kept`);
-      fs.writeFileSync(path.join(dir, 'intent.json'), JSON.stringify(intent, null, 1) + '\n');
     }
+  };
+  await compileOnce();
+  // Round 4 (budget.ts): a pand over the triangle budget is simplified rung by rung (its own house only), never dropped.
+  const simplified: {pand: string; rung: string; what: string}[] = [], taken = new Map<string, string[]>();
+  for (let t = 0; t < BUDGET_LADDER.length; t++) {
+    const over = overBudget(report.gates ?? []);
+    if (!over.length) break;
+    let changed = false;
+    const resolved = houseIntents(intent);
+    for (const p6 of over) {
+      const i = (intent.houses as any[]).findIndex(h => h.pandId.endsWith(p6));
+      if (i < 0) continue;
+      const h = (intent.houses as any[])[i], nr = nextRung(resolved[i].fronts[0] as unknown as Record<string, unknown>, taken.get(p6) ?? []);
+      if (!nr) continue;
+      taken.set(p6, [...(taken.get(p6) ?? []), nr.rung.id]);
+      if (h.design) { const f = h.design.fronts[0]; for (const [k, v] of Object.entries(nr.changes)) { if (v === null) delete f[k]; else f[k] = v; } }
+      else if (h.type) h.type = {...h.type, overrides: {...(h.type.overrides ?? {}), ...nr.changes}};
+      else continue;
+      simplified.push({pand: p6, rung: nr.rung.id, what: nr.rung.what});
+      changed = true;
+    }
+    if (!changed) break;
+    console.log(`  triangle budget: ${simplified.filter(x => over.includes(x.pand)).slice(-over.length).map(x => `${x.pand} ${x.rung}`).join(', ')}`);
+    fs.writeFileSync(path.join(dir, 'intent.json'), JSON.stringify(intent, null, 1) + '\n');
+    await compileOnce();
   }
   const {sheet, fc} = await reviewFace(ff.face, path.join(dir, 'chunk.glb'), `lean ${round}`, {intent, stageDir: dir, stripImage: ff.strip.image});
   const {data, info} = await sharp(ff.strip.image).removeAlpha().raw().toBuffer({resolveWithObject: true});
@@ -67,15 +95,25 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
           drawnWallLuma: brick ? drawnWallLuma({...pal, brick: swatch(pal.brick)}) : null})};
   });
   const colour = colourCheck(readings);
+  // Plots drawn (budget.ts): each span on the model render, under the strip's cornice line, against its background (top-left pixel).
+  const covers: (number | null)[] = await (async () => {
+    const orthoPath = path.join(dir, 'review', 'model-ortho.png');
+    if (!fs.existsSync(orthoPath)) return ff.plots.map(() => null);
+    const o = await sharp(orthoPath).removeAlpha().raw().toBuffer({resolveWithObject: true}), orgb = new Uint8Array(o.data.buffer, o.data.byteOffset, o.data.length);
+    const sx = o.info.width / ff.strip.width, sy = o.info.height / ff.strip.height, bg: [number, number, number] = [orgb[0], orgb[1], orgb[2]];
+    return ff.plots.map(p => spanCover({rgb: orgb, width: o.info.width, channels: 3, x0: Math.round(p.px[0] * sx), x1: Math.round(p.px[1] * sx), y0: Math.round((ff.strip.height - p.eaves.useM * ff.pixelsPerMetre) * sy), y1: o.info.height, background: bg}));
+  })();
   const gates = (report.gates ?? []).filter((g: any) => !g.pass), inter = (report.interference ?? []).filter((x: any) => !x.pass);
   const checks: CheckResult[] = [
     {id: 'compile-gates', pass: !gates.length && !inter.length, detail: gates.length || inter.length ? `${gates.map((g: any) => `${g.pand}/${g.id}`).join(', ')}${inter.length ? ` | interference ${inter.map((x: any) => `${x.left.slice(-6)}|${x.right.slice(-6)}`).join(', ')}` : ''}` : 'all compile gates and interference pass'},
     ...openingChecks(readings), colour, ...eavesChecks(readings),
+    plotsDrawnCheck(ff.plots.map((p, i) => ({n: i + 1, pand: p.pandId, triangles: report.perPand.find((x: any) => x.pand === p.pandId)?.triangles ?? null, cover: covers[i]}))),
+    ...(simplified.length ? [{id: 'budget-simplified', pass: true, detail: simplified.map(x => `${x.pand}: ${x.what}`).join('; ')}] : []),
     {id: 'wall-colour-photo', pass: true, detail: fc.map((f: any) => f.wallColour ? `${f.pand.slice(-6)} ${f.wallColour.pass ? 'ok' : f.wallColour.note}` : `${f.pand.slice(-6)} unread`).join('; ')},
   ];
   const walls = ff.plots.map((_, i) => { const w = fc[i]?.wallColour; return w?.photo && w?.model ? {photo: w.photo as number[], model: w.model as number[], pass: !!w.pass} : null; });
   const run: SelfCheckRun = {walls, dir, sheet, overlay: path.join(dir, 'review', 'overlay.png'), modelOrtho: path.join(dir, 'review', 'model-ortho.png'), checks, colour, passed: checks.every(c => c.pass), report: {passed: report.passed, triangles: report.triangles, gates: gates.length}, readings, instancing: report.instancing};
-  fs.writeFileSync(path.join(dir, 'self-check.json'), JSON.stringify({checks, readings, instancing: report.instancing}, null, 1) + '\n');
+  fs.writeFileSync(path.join(dir, 'self-check.json'), JSON.stringify({checks, readings, instancing: report.instancing, ...(simplified.length ? {budgetSimplified: simplified} : {}), covers}, null, 1) + '\n');
   return run;
 }
 

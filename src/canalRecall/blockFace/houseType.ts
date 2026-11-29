@@ -20,10 +20,14 @@ import {mirrorStripeZone} from '../buildingRecipe/brickStripes.ts';
 import type {HouseDesign, RhythmSpec} from './intent.ts';
 
 /** Everything above the cornice line: a crown variant sets exactly these (and nothing else). */
-export const CROWN_KEYS = ['gable', 'crownCap', 'crownCapSpan', 'crownCapRise', 'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCapCornice', 'crownCapRatio', 'crownCapWidth', 'crownEdge', 'crownAt', 'crownBays', 'crownRise', 'crownSteps', 'crownFinial',
+export const CROWN_KEYS = ['gable', 'crownCap', 'crownCapSpan', 'crownCapRise', 'crownShoulder', 'crownNeckWidth', 'crownShoulderRise', 'crownCapCornice', 'crownCapRatio', 'crownCapWidth', 'crownEdge', 'crownAt', 'crownBays', 'crownRise', 'crownSteps', 'crownStepCap', 'crownStepPointRise', 'crownStepNeck', 'crownFinial',
   'atticWindows', 'atticShape', 'atticLight', 'atticSize', 'dormers', 'dormerStyle', 'dormerAt', 'dormerParty', 'dormerCap', 'gableOrnament', 'roofFront', 'crownGroups', 'tower', 'towers', 'hoist', 'parapet', 'eavesOverhang', 'dormerSize', 'dormerWindow', 'dormerLights', 'renderedGable', 'dormerBody', 'dormerHoist', 'shouldered', 'crownHalf', 'atticWindowWidth'] as const;
-/** Body fields a crown variant may also set (a gabled variant drops the cornice its cornice variant has). */
-export const CROWN_BODY_KEYS = ['cornice'] as const;
+/**
+ * Body fields a crown variant may also set (a gabled variant drops the cornice its cornice variant has). `windowHead` and
+ * `windowSurround` (round 4, Ruyschstraat 323/355/371): the gabled houses of a row carry square heads with keystones
+ * where their cornice neighbours have relieving arches; a variant that does not set them keeps the body's (byte-identical).
+ */
+export const CROWN_BODY_KEYS = ['cornice', 'windowHead', 'windowSurround'] as const;
 /** The ground storey (with souterrain/stoop): a ground variant or a per-house shop sets these. */
 export const GROUND_KEYS = ['doorBay', 'doorArch', 'basement', 'souterrain', 'tallGround', 'shopfront', 'groundFront', 'shutters', 'groundCanopy', 'doorReveal', 'extraDoorBays', 'doorPairs', 'doorRow', 'stoop', 'basementDoor', 'doorSurround', 'stoopRails', 'pairTransom', 'wideGround'] as const;
 /** Keys a type never sets: identity and frontage split come from the face/placement. */

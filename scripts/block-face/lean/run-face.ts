@@ -15,6 +15,8 @@
  * correction 4), except ceintuurbaan-157-191, which the pilot shows both ways (`--retail=allow`).
  */
 import fs from 'node:fs';
+import sharp from 'sharp';
+import {measureCorniceBand} from '../../../src/canalRecall/blockFace/lean/white.ts';
 import path from 'node:path';
 import {expandToIntent, type FaceDesigns, type LeanDesign, type LeanPlot} from '../../../src/canalRecall/blockFace/lean/designs.ts';
 import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
@@ -74,6 +76,13 @@ export async function runFace(face: string, o: RunOptions = {}) {
       state.stages.frontRead = {plots: changes, notes: fr.answer.plots.map(p => `${p.n}: ${p.note}`)};
       console.log(`${face}: front read ${changes.map(c => `${c.n} ${c.family} eaves ${c.eaves[0]}->${c.eaves[1]} wall ${c.wall[0]}->${c.wall[1]}`).join('; ')}`);
     } else state.stages.frontRead = {error: fr.error};
+  }
+  // 1c. Round 4 (white.ts): the cornice band on each plot under the cornice line now in use (after the front read).
+  {
+    const {data, info} = await sharp(ff.strip.image).removeAlpha().raw().toBuffer({resolveWithObject: true});
+    const rgb = new Uint8Array(data.buffer, data.byteOffset, data.length);
+    for (const p of ff.plots) { const b = measureCorniceBand({rgb, width: info.width, height: info.height, x0: p.px[0], x1: p.px[1], pixelsPerMetre: ff.pixelsPerMetre, eavesM: p.eaves.useM}); if (b) p.corniceBand = b.hex; }
+    state.stages.corniceBands = ff.plots.map(p => p.corniceBand ?? null);
   }
   if (retail.length && !laneAuthored(face) && o.retail !== 'allow' && !(o.retail === undefined && RETAIL_BOTH_WAYS.has(face))) return stop('held:retail-conflict', `${retail.length} plot(s) carry a retail-template shopfront the chunk would replace: ${retail.map(p => p.slice(-6)).join(', ')}`);
 

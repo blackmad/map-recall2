@@ -18,6 +18,7 @@ import type {PlotFacts} from './facts.ts';
 import {measuredDraft} from './facts.ts';
 import type {PartitionDesign} from './partition.ts';
 import {typeFromDesign, type LeanDesign, type LeanPlot} from './designs.ts';
+import {corniceTone} from './white.ts';
 
 export const PLOT_WALL_DE = 18;
 
@@ -50,7 +51,7 @@ Rules:
 - Never write a wall colour: palette.brick, wallTint and whitePoint are measured by code and overwritten. You may name wallMaterial (brick, stucco, painted-brick) and give frame/door/stone/band/cornice hex colours as seen.
 - When the photo shows something the kit cannot express, do NOT pick the nearest option: leave it out and list it in schemaLimits as {component, what} (component = the kit part that is missing, what = what the photo shows, on which plots).
 - One design covers every plot of the group: the shared architecture. Differences between plots go in named crown variants (everything above the cornice: dormer, gable, flat), named ground variants (shop or door ground) and a per-plot doorBay (door position counted from the left, 0-based, as seen).
-- Use every field the photo calls for, including those few lane designs use yet: balconies.style stone-console (a stone slab on two consoles with an iron rail) for balconies that project on consoles, shouldered or curved gable shapes, groundFront kinds, door colour (palette.door) as seen.
+- Use every field the photo calls for, including those few lane designs use yet: balconies.style stone-console (a stone slab on two consoles with an iron rail) for balconies that project on consoles, shouldered or curved gable shapes, a stepped gable that ends in a point (gable step + crownStepCap point; never bell for a gable with steps), a crown variant's own windowHead/windowSurround when the gabled houses have square heads where their neighbours have arches, groundFront kinds, door colour (palette.door) as seen.
 - eavesM in the measured draft is the cornice line read by eye on a height ruler: the front body ends there. A gable or dormer stands above it; a plain wall band under the cornice is part of the top storey, never a window row.
 - Storeys count the ground storey. Read storeys, window axes, window kinds, heads, bands, balconies, cornice and roofline off the photo; the measured numbers are from code and may be wrong where the photo is clear.
 - Answer only with JSON matching the schema.`;
@@ -155,7 +156,11 @@ export function measuredPalette(design: HouseDesign, plots: PlotFacts[]): HouseD
   const brick = walls.length ? medianHex(walls) : (plots.map(p => p.palette.wall).find(Boolean) ?? '#7a4a3a');
   const frames = plots.map(p => p.palette.frame).filter((h): h is string => !!h && luma(h) > 140);
   const stucco = pal.wallMaterial === 'stucco';
-  return {...pal, brick, ...(!stucco ? {wallTint: 'measured' as const} : {}), ...(!stucco && frames.length ? {whitePoint: medianHex(frames)} : {})} as HouseDesign['palette'];
+  const whitePoint = !stucco && frames.length ? medianHex(frames) : undefined;
+  // Round 4 (white.ts): the cornice paint from the strip's cornice band against the white frames, not the author's hex.
+  const tone = corniceTone(plots.map(p => p.corniceBand).filter((h): h is string => !!h), whitePoint, typeof pal.frame === 'string' ? swatch(pal.frame) : undefined);
+  if (tone) pal.cornice = tone.cornice;
+  return {...pal, brick, ...(!stucco ? {wallTint: 'measured' as const} : {}), ...(whitePoint ? {whitePoint} : {})} as HouseDesign['palette'];
 }
 
 /**
