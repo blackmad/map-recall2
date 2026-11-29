@@ -1,0 +1,123 @@
+/**
+ * The kit vocabulary the lean face pipeline shows a model instead of the 2,652-line recipe schema (faces-and-smoothness
+ * plan, Phase 1). Built from two things, so it cannot drift from the code:
+ *   - the validator's own enum checks in `buildingRecipe/intent.ts` (`oneOf(f.x, ENUM, \`${at}.x\`)` and the literal-list
+ *     variants), which give the allowed values of a field path;
+ *   - the house designs the lanes actually wrote (lane-authored `faces/<face>/intent.json`), which give the field paths in
+ *     use, how often, and the observed range or values for the fields the validator checks some other way.
+ * Pure: the caller passes the validator source text and the designs. `kitDigestText` renders it as compact lines.
+ */
+
+export interface EnumSpec { /** Path suffix the validator names, e.g. `.balconies.style` or `palette.wallMaterial`. */ suffix: string; values: string[]; source: string }
+
+export interface DigestField {
+  /** Normalised path, array indices as `[]`: `fronts[].balconies.style`. */
+  path: string;
+  /** Designs (houses) that set it. */
+  used: number;
+  kind: 'enum' | 'number' | 'integer' | 'boolean' | 'colour' | 'text' | 'string' | 'list' | 'object' | 'mixed';
+  values?: string[];
+  min?: number;
+  max?: number;
+  enumSource?: string;
+}
+
+export interface KitDigest { designs: number; fields: DigestField[]; enums: EnumSpec[] }
+
+/** Enum constants (`export const NAME = [...] as const`) in the validator source. */
+export function enumConstants(src: string): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const m of src.matchAll(/export const ([A-Z][A-Z0-9_]*)\s*=\s*\[([^\]]*)\]\s*as const/g)) {
+    const vals = [...m[2].matchAll(/'([^']*)'/g)].map(v => v[1]);
+    if (vals.length) out.set(m[1], vals);
+  }
+  return out;
+}
+
+/** The validator's enum checks: `oneOf(expr, NAME | ['a','b'], \`${at}.path\` | 'path')`. */
+export function validatorEnums(src: string): EnumSpec[] {
+  const consts = enumConstants(src), out: EnumSpec[] = [], seen = new Set<string>();
+  for (const m of src.matchAll(/oneOf\(\s*[^,]+,\s*([A-Z][A-Z0-9_]*|\[[^\]]*\]),\s*(`[^`]*`|'[^']*')\s*\)/g)) {
+    const list = m[1].startsWith('[') ? [...m[1].matchAll(/'([^']*)'/g)].map(v => v[1]) : consts.get(m[1]);
+    if (!list?.length) continue;
+    const suffix = m[2].slice(1, -1).replace(/^\$\{[^}]+\}/, '');
+    const key = `${suffix}=${list.join('|')}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({suffix, values: [...list], source: m[1].startsWith('[') ? 'literal' : m[1]});
+  }
+  return out;
+}
+
+const HEX = /^#[0-9a-f]{6}$/i;
+/** Free-text fields that say where in the photo a value came from; the model writes them, the renderer ignores them. */
+const TEXT_KEYS = new Set(['evidence', 'note', 'why', 'source', 'reason']);
+
+function walk(v: unknown, path: string, visit: (path: string, v: unknown) => void) {
+  if (Array.isArray(v)) {
+    visit(path, v);
+    if (v.some(x => x && typeof x === 'object')) for (const x of v) walk(x, `${path}[]`, visit);
+    return;
+  }
+  if (v && typeof v === 'object') {
+    if (path) visit(path, v);
+    for (const [k, x] of Object.entries(v)) { const key = /^\d+$/.test(k) ? '<n>' : k; walk(x, path ? `${path}.${key}` : key, visit); }
+    return;
+  }
+  visit(path, v);
+}
+
+function enumFor(path: string, enums: EnumSpec[]): EnumSpec | undefined {
+  const p = path.replace(/\[\]/g, '');
+  return enums.filter(e => (e.suffix.startsWith('.') ? p.endsWith(e.suffix) || `.${p}`.endsWith(e.suffix) : p === e.suffix || p.endsWith(`.${e.suffix}`)))
+    .sort((a, b) => b.suffix.length - a.suffix.length)[0];
+}
+
+export function buildKitDigest(designs: object[], validatorSrc: string): KitDigest {
+  const enums = validatorEnums(validatorSrc);
+  const acc = new Map<string, {used: Set<number>; vals: unknown[]}>();
+  designs.forEach((d, i) => walk(d, '', (path, v) => {
+    if (!path) return;
+    const a = acc.get(path) ?? {used: new Set(), vals: []};
+    a.used.add(i); a.vals.push(v); acc.set(path, a);
+  }));
+  const fields: DigestField[] = [];
+  for (const [path, {used, vals}] of [...acc].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const f: DigestField = {path, used: used.size, kind: 'mixed'};
+    const last = path.split('.').pop()!.replace(/\[\]$/, '');
+    const e = enumFor(path, enums);
+    const prim = vals.filter(v => v === null || typeof v !== 'object');
+    if (e && vals.every(v => typeof v === 'string' || v === null)) { f.kind = 'enum'; f.values = e.values; f.enumSource = e.source; }
+    else if (vals.every(v => Array.isArray(v))) f.kind = 'list';
+    else if (vals.every(v => v && typeof v === 'object')) f.kind = 'object';
+    else if (TEXT_KEYS.has(last) && vals.every(v => typeof v === 'string')) f.kind = 'text';
+    else if (vals.every(v => typeof v === 'boolean')) f.kind = 'boolean';
+    else if (vals.every(v => typeof v === 'string' && HEX.test(v))) f.kind = 'colour';
+    else if (vals.every(v => typeof v === 'number')) {
+      const n = vals as number[];
+      f.kind = n.every(Number.isInteger) ? 'integer' : 'number';
+      f.min = Math.min(...n); f.max = Math.max(...n);
+    } else if (prim.length === vals.length) {
+      if (prim.every(v => typeof v === 'string')) f.kind = 'string';
+      f.values = [...new Set(prim.map(v => JSON.stringify(v)))].sort().slice(0, 12);
+    }
+    fields.push(f);
+  }
+  return {designs: designs.length, fields, enums};
+}
+
+/** Compact text for a prompt: one line per field path, leaves only (objects are implied by their children). */
+export function kitDigestText(d: KitDigest, minUsed = 1): string {
+  const lines = [`Kit vocabulary: the fields lane-authored designs use (${d.designs} houses). path: type [allowed values] (houses using it)`];
+  for (const f of d.fields) {
+    if (f.used < minUsed || f.kind === 'object') continue;
+    let t: string = f.kind;
+    if (f.kind === 'enum') t = `one of ${f.values!.join('|')}`;
+    else if (f.kind === 'integer' || f.kind === 'number') t = `${f.kind} ${f.min}..${f.max}`;
+    else if (f.kind === 'colour') t = 'hex colour (measured by code where the pipeline gives one; never invent a wall hex)';
+    else if (f.kind === 'text') t = 'free text: what in the photo shows it';
+    else if (f.values) t = `${f.kind}: seen ${f.values.join(', ')}`;
+    lines.push(`${f.path}: ${t} (${f.used})`);
+  }
+  return lines.join('\n');
+}
