@@ -330,6 +330,8 @@ import {buildLeidsestraat1} from './leidsestraat-1-builder';
 import {buildLeidsestraat40} from './leidsestraat-40-builder';
 import {buildDikkerThijsLeidsestraat} from './dikker-thijs-leidsestraat-builder';
 import {buildRaadhuisstraat52} from './raadhuisstraat-52-builder';
+import {buildDeZonneWijzer} from './de-zonne-wijzer-builder';
+import {buildMonumentIndieNederland} from './monument-indie-nederland-builder';
 import {buildSluyswacht} from './sluyswacht-builder';
 import {buildDamrak37} from './damrak-37-builder';
 import {buildPassageCentral} from './passage-central-builder';
@@ -1379,6 +1381,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='batavia-prins-hendrikkade')buildBataviaPrinsHendrikkade(w,d,helpers);
     else if(id==='dikker-thijs-leidsestraat')buildDikkerThijsLeidsestraat(w,d,helpers);
     else if(id==='raadhuisstraat-52')buildRaadhuisstraat52(w,d,helpers);
+    else if(id==='de-zonne-wijzer')buildDeZonneWijzer(w,d,helpers);
+    else if(id==='monument-indie-nederland')buildMonumentIndieNederland(w,d,helpers);
     else buildCulturalLandmark(id,w,d,helpers);
   }
   }catch(e){

@@ -2091,6 +2091,11 @@
       "version": "28b86cce085aff5e",
       "dateSource": "asset-update"
     },
+    "de-zonne-wijzer": {
+      "updatedAt": "2026-11-28T23:46:55.989Z",
+      "version": "1068ad5ba2b178dd",
+      "dateSource": "asset-update"
+    },
     "delamar": {
       "updatedAt": "2026-11-14T14:28:04.785Z",
       "version": "511654e565d77498",
@@ -2134,6 +2139,16 @@
     "dikker-thijs-leidsestraat": {
       "updatedAt": "2026-11-27T21:57:19.268Z",
       "version": "6a931e6059c785c3",
+      "dateSource": "asset-update"
+    },
+    "dikker-thijs-leidsestraat.lod1": {
+      "updatedAt": "2026-11-28T23:26:11.494Z",
+      "version": "e0b519993f915de9",
+      "dateSource": "asset-update"
+    },
+    "dikker-thijs-leidsestraat.lod2": {
+      "updatedAt": "2026-11-28T23:26:11.494Z",
+      "version": "9f7beecdfcb50a8f",
       "dateSource": "asset-update"
     },
     "doelen-hotel": {
@@ -4491,6 +4506,16 @@
       "version": "655bd192000d516e",
       "dateSource": "asset-update"
     },
+    "kweekschool-zeevaart.lod1": {
+      "updatedAt": "2026-11-28T23:26:11.608Z",
+      "version": "7590eee1ea65d09c",
+      "dateSource": "asset-update"
+    },
+    "kweekschool-zeevaart.lod2": {
+      "updatedAt": "2026-11-28T23:26:11.608Z",
+      "version": "f6c31f107b34b98a",
+      "dateSource": "asset-update"
+    },
     "lab111": {
       "updatedAt": "2026-11-19T17:41:01.381Z",
       "version": "83902baf7de6eb99",
@@ -4836,6 +4861,16 @@
       "version": "0a28c8c3db29a13f",
       "dateSource": "asset-update"
     },
+    "mauritskade-61.lod1": {
+      "updatedAt": "2026-11-28T23:26:11.648Z",
+      "version": "0539d2bcf2b62c0e",
+      "dateSource": "asset-update"
+    },
+    "mauritskade-61.lod2": {
+      "updatedAt": "2026-11-28T23:26:11.648Z",
+      "version": "bdcc93c0b7c1253d",
+      "dateSource": "asset-update"
+    },
     "max-euwe-centrum": {
       "updatedAt": "2026-10-13T19:25:19.703Z",
       "version": "9ad6641533f310c2",
@@ -5039,6 +5074,11 @@
     "montelbaanstoren-amsterdam.lod2": {
       "updatedAt": "2026-11-07T14:08:58.171Z",
       "version": "1a3a48e54b2b3465",
+      "dateSource": "asset-update"
+    },
+    "monument-indie-nederland": {
+      "updatedAt": "2026-11-29T00:21:27.907Z",
+      "version": "a1c477a3d9cf44f3",
       "dateSource": "asset-update"
     },
     "morgan-mees": {
@@ -6051,6 +6091,16 @@
       "version": "38683e5799de02d6",
       "dateSource": "asset-update"
     },
+    "passage-central.lod1": {
+      "updatedAt": "2026-11-28T23:26:12.051Z",
+      "version": "58d32f0b978ddfb6",
+      "dateSource": "asset-update"
+    },
+    "passage-central.lod2": {
+      "updatedAt": "2026-11-28T23:26:12.052Z",
+      "version": "4f46ac660573902d",
+      "dateSource": "asset-update"
+    },
     "pathe-city": {
       "updatedAt": "2026-10-20T10:12:04.614Z",
       "version": "7722dbfe0633ea77",
@@ -6311,6 +6361,16 @@
       "version": "c1a5018c241c1cc9",
       "dateSource": "asset-update"
     },
+    "port-van-cleve.lod1": {
+      "updatedAt": "2026-11-28T23:26:12.070Z",
+      "version": "71de266f90440c81",
+      "dateSource": "asset-update"
+    },
+    "port-van-cleve.lod2": {
+      "updatedAt": "2026-11-28T23:26:12.070Z",
+      "version": "82685f485a86c1a8",
+      "dateSource": "asset-update"
+    },
     "portuguese-synagogue": {
       "updatedAt": "2026-10-20T10:12:36.434Z",
       "version": "77a79d26675ebeba",
@@ -6374,6 +6434,16 @@
     "raadhuisstraat-52": {
       "updatedAt": "2026-11-27T21:55:56.335Z",
       "version": "45764ba95a520fdf",
+      "dateSource": "asset-update"
+    },
+    "raadhuisstraat-52.lod1": {
+      "updatedAt": "2026-11-28T23:26:12.073Z",
+      "version": "5948278b75976a8e",
+      "dateSource": "asset-update"
+    },
+    "raadhuisstraat-52.lod2": {
+      "updatedAt": "2026-11-28T23:26:12.073Z",
+      "version": "92b43976f378ed99",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-galerij": {
@@ -8527,8 +8597,8 @@
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerkerk": {
-      "updatedAt": "2026-10-19T19:27:00.540Z",
-      "version": "39d98979ac9edafd",
+      "updatedAt": "2026-11-28T23:51:35.970Z",
+      "version": "66d6b4778da5288d",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerkerk.lod1": {

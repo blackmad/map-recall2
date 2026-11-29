@@ -28718,7 +28718,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -17.11400032043457,
+          -17.37033462524414,
           -4.7683716530855236e-8,
           -16.038999557495117
         ],
@@ -28741,11 +28741,11 @@
       "extent": {
         "widthMetres": 40.78964424133301,
         "heightMetres": 36.450000810623166,
-        "depthMetres": 33.97700119018555,
-        "depthCoverage": 0.8287073461020865
+        "depthMetres": 34.23333549499512,
+        "depthCoverage": 0.8349594023169541
       },
-      "triangles": 5192,
-      "bytes": 80364,
+      "triangles": 5596,
+      "bytes": 85520,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "39d98979ac9edafd",
@@ -141702,6 +141702,435 @@
         "bytes": 11448,
         "triangles": 334
       }
+    },
+    "de-zonne-wijzer": {
+      "id": "de-zonne-wijzer",
+      "name": "De Zonne-Wijzer, Valeriusplein 13",
+      "modelUrl": "./models/de-zonne-wijzer.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012134352"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86497837,
+          52.35164385
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 19.7,
+        "widthMetres": 18.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.86497837,
+          52.35164385
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012134352 (3DBAG CC BY 4.0, BAG CC0: Valeriusplein 13) in native east/south metres (scripts/landmarks/de-zonne-wijzer-footprints.json, bag-shell-prepare.ts); the west front read from the rectified Gemeente Amsterdam panorama recording_2025-07-30_07-40-42_01144 (2025), the north front from b_20241106_1111_Track12_Sphere_00141 (2024), the north-east and south-east upper storeys from TMX7316010203-002463_pano_0003_001141 (2022) and TMX7316060226-000013_pano_0000_000466 (2016), CC BY 4.0; the eave overhang from the PDOK orthophoto (CC BY 4.0). Rijksmonument 504657 (H.A.J. and J. Baanders, 1919). Per wall in scripts/landmarks/de-zonne-wijzer-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 9,
+      "galleryView": {
+        "theta": -0.9,
+        "phi": 1.2
+      },
+      "bagYear": 1920,
+      "materialOverrides": {
+        "brick": "#7c5e52",
+        "white": "#e6e4dc",
+        "concrete": "#b4aca0",
+        "glass": "#3c454b",
+        "stone": "#8a857c",
+        "ochre": "#6a4433",
+        "green": "#4f4c40",
+        "dark": "#2f2c29"
+      },
+      "attribution": {
+        "title": "De Zonne-Wijzer, Valeriusplein 13, Amsterdam: house by H.A.J. and J. Baanders (1919; rijksmonument 504657)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-30_07-40-42_01144/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012134352 (CC0): the white overhanging eave slab, the ribbon of narrow upper windows turning the corner, the projecting brick courses, the many-paned ground windows, the timber door and its steps, the shuttered upper windows, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8650459,
+              52.3517268
+            ],
+            [
+              4.8649813,
+              52.3517097
+            ],
+            [
+              4.8649801,
+              52.3517115
+            ],
+            [
+              4.8649113,
+              52.3516934
+            ],
+            [
+              4.8649124,
+              52.3516917
+            ],
+            [
+              4.8648485,
+              52.3516746
+            ],
+            [
+              4.8648757,
+              52.3516354
+            ],
+            [
+              4.864873,
+              52.3516347
+            ],
+            [
+              4.8649324,
+              52.3515489
+            ],
+            [
+              4.8649712,
+              52.351559
+            ],
+            [
+              4.8649516,
+              52.3515873
+            ],
+            [
+              4.864978,
+              52.3515942
+            ],
+            [
+              4.8649793,
+              52.3515924
+            ],
+            [
+              4.8650519,
+              52.3516116
+            ],
+            [
+              4.8650506,
+              52.3516135
+            ],
+            [
+              4.8651157,
+              52.3516306
+            ],
+            [
+              4.8650774,
+              52.3516873
+            ],
+            [
+              4.8650744,
+              52.3516865
+            ],
+            [
+              4.8650459,
+              52.3517268
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -9.607349395751953,
+          1.19209286886246e-9,
+          -9.984417915344238
+        ],
+        "max": [
+          10.131329536437988,
+          8.972999572753906,
+          10.56227970123291
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86497837,
+          52.35164385
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 20.54669761657715,
+        "heightMetres": 8.972999571561813,
+        "depthMetres": 19.73867893218994,
+        "depthCoverage": 1.0845427984719749
+      },
+      "triangles": 2007,
+      "bytes": 41696,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "monument-indie-nederland": {
+      "id": "monument-indie-nederland",
+      "name": "Monument Indië-Nederland",
+      "assetKind": "memorial",
+      "landmarkId": "extract_landmarks_800803152",
+      "modelUrl": "./models/monument-indie-nederland.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012186954",
+        "NL.IMBAG.Pand.0363100012570748"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86568636,
+          52.35014006
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 84.7,
+        "widthMetres": 146
+      },
+      "surveyed": {
+        "anchor": [
+          4.86568636,
+          52.35014006
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden 0363100012186954 (the column, 1930) and 0363100012570748 (the quay with its two pavilions, 1932) from PDOK BAG WFS (CC0) in native east/south metres (scripts/landmarks/monument-indie-nederland-footprints.json, bag-shell-prepare.ts); the column heights from the 3DBAG item of 186954 (CC BY 4.0); the wall line, arches, curled ends and pond read from the PDOK orthophoto (CC BY 4.0, 12 px/m); the column, crown, pedestal, statue and wall from the rectified Gemeente Amsterdam panoramas TMX7316010203-002796_pano_0006_000248 (2022), recording_2025-07-29_12-06-07_02803 (2025) and the frontal 2025 view from the Apollolaan, the quay pavilions from the 2021 canal panoramas, CC BY 4.0. Rijksmonument 527837 (G. Friedhoff and F. van Hall, 1935). Per wall in scripts/landmarks/monument-indie-nederland-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 24,
+      "galleryView": {
+        "theta": 2.75,
+        "phi": 1.25
+      },
+      "bagYear": 1930,
+      "materialOverrides": {
+        "brick": "#6a5248",
+        "ochre": "#5a4a3e",
+        "stone": "#a79b8e",
+        "concrete": "#c4c5c0",
+        "dark": "#3e3935",
+        "blue": "#4a6470",
+        "green": "#3f4a33",
+        "slate": "#5d5348",
+        "greyBrick": "#b9b1a4",
+        "white": "#e4e4de"
+      },
+      "attribution": {
+        "title": "Monument Indië-Nederland, Olympiaplein, Amsterdam: G. Friedhoff and F. van Hall (1935; rijksmonument 527837)",
+        "author": "Map Recall",
+        "sourceUrl": "https://nl.wikipedia.org/wiki/Monument_Indi%C3%AB-Nederland",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprints (CC0) of panden 0363100012186954 and 0363100012570748: the twin brick column with its ring-and-rays crown, the stone pedestal with the woman and the two lions, the arcaded wall with its curled ends, the pond, the quay wall and its two fin-roofed pavilions, read from Gemeente Amsterdam panoramas and the PDOK orthophoto (CC BY 4.0) and described from nl.wikipedia (CC BY-SA 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8656638,
+                52.3501291
+              ],
+              [
+                4.8656674,
+                52.3501241
+              ],
+              [
+                4.8656718,
+                52.3501185
+              ],
+              [
+                4.8656814,
+                52.3501209
+              ],
+              [
+                4.8656879,
+                52.3501121
+              ],
+              [
+                4.8657184,
+                52.3501202
+              ],
+              [
+                4.8657122,
+                52.3501291
+              ],
+              [
+                4.8657223,
+                52.3501318
+              ],
+              [
+                4.8657182,
+                52.3501377
+              ],
+              [
+                4.8657148,
+                52.3501428
+              ],
+              [
+                4.8657033,
+                52.3501588
+              ],
+              [
+                4.8656933,
+                52.3501562
+              ],
+              [
+                4.8656716,
+                52.3501872
+              ],
+              [
+                4.8656405,
+                52.3501792
+              ],
+              [
+                4.8656625,
+                52.350148
+              ],
+              [
+                4.8656523,
+                52.3501453
+              ],
+              [
+                4.8656638,
+                52.3501291
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8664246,
+                52.3507782
+              ],
+              [
+                4.8664476,
+                52.3508143
+              ],
+              [
+                4.8664327,
+                52.3508367
+              ],
+              [
+                4.8664282,
+                52.3508484
+              ],
+              [
+                4.8664311,
+                52.3508502
+              ],
+              [
+                4.866419,
+                52.3508753
+              ],
+              [
+                4.8663882,
+                52.350876
+              ],
+              [
+                4.8663678,
+                52.3508616
+              ],
+              [
+                4.8663886,
+                52.350841
+              ],
+              [
+                4.866414,
+                52.3508052
+              ],
+              [
+                4.8656064,
+                52.3505886
+              ],
+              [
+                4.8655254,
+                52.3506098
+              ],
+              [
+                4.865243,
+                52.3505349
+              ],
+              [
+                4.8652098,
+                52.3504844
+              ],
+              [
+                4.8643992,
+                52.3502723
+              ],
+              [
+                4.8643738,
+                52.3503081
+              ],
+              [
+                4.8643618,
+                52.3503314
+              ],
+              [
+                4.864331,
+                52.3503322
+              ],
+              [
+                4.8643106,
+                52.3503177
+              ],
+              [
+                4.8643358,
+                52.3502954
+              ],
+              [
+                4.8643597,
+                52.3502595
+              ],
+              [
+                4.8644098,
+                52.3502445
+              ],
+              [
+                4.8664246,
+                52.3507782
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -92.92511749267578,
+          -1.8000000715255737,
+          -80.43861389160156
+        ],
+        "max": [
+          51.287445068359375,
+          23.4521484375,
+          16.2085018157959
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86568636,
+          52.35014006
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 144.21256256103516,
+        "heightMetres": 25.252148509025574,
+        "depthMetres": 96.64711570739746,
+        "depthCoverage": 0.6619665459410785
+      },
+      "triangles": 2528,
+      "bytes": 43392,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
