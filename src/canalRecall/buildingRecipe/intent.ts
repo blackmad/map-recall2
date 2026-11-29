@@ -147,7 +147,7 @@ export const WINDOW_SILLS = ['consoles'] as const;
  * (`timber-bracketed`), or `slab-hood` (Jan Evertsenstraat 59-87): a stacked balconette per storey (a thin concrete slab
  * with an iron rail, the library's projecting balcony at the measured depth) and a hood slab over the top storey's door.
  */
-export const BALCONY_STYLES = ['guard', 'timber-bracketed', 'slab-hood'] as const;
+export const BALCONY_STYLES = ['guard', 'timber-bracketed', 'slab-hood', 'stone-console'] as const;
 /** Guard of a timber balcony: white turned balusters under a handrail, or a wrought-iron grille. */
 export const BALCONY_RAILS = ['turned', 'iron'] as const;
 /** Guard of a front-wide balcony (`balconyRun`): iron bars or a solid brick front. */
@@ -306,7 +306,7 @@ export interface FrontIntent {
    * 42-44: 1.2 / 2.9 m over 7.75 m. The crown top is eaves + shoulder + rise (`crownRise` is not used). Only with
    * `gable: "shouldered"`; absent elsewhere = byte-identical.
    */
-  shouldered?: {shoulder: number; rise: number; flatTop?: number};
+  shouldered?: {shoulder: number; rise: number; flatTop?: number; /** `convex`: curved rakes, steep at the shoulder and flattening into the top (Nassaukade 147A); absent = straight. */ curve?: 'convex'};
   /**
    * One crown over two pands (a pair module, blockFace/houseType.ts `pair`): this front carries the `left` or `right`
    * half of a symmetric crown whose centre line is the party wall at the crown span's end (`crownAt.to = 1` for the left
@@ -602,6 +602,9 @@ export interface FrontIntent {
      * brackets (one per 1.1 m of width, at least two), with a 1.0 m guard on the front and both returns: white turned
      * balusters at ~0.13 m under a handrail (`rail: turned`, default) or a wrought-iron grille (`rail: iron`). Platform and
      * brackets take the trim colour (painted white), an iron rail the door colour.
+     * `stone-console` (Ruysch-/Nassaukade 1900 rows, lane p1-lean-faces round 2): a stone slab per storey 0.6 m deep and
+     * 0.18 m thick on two stocky stone consoles near its ends, a wrought-iron rail (`rail: iron`, default; `turned` for
+     * stone balusters), slab and consoles in the stone colour. Absent = byte-identical.
      */
     style?: typeof BALCONY_STYLES[number]; rail?: typeof BALCONY_RAILS[number];
     /** Storeys (of `storeys`) built in `style`; the others keep the library guard (a balconette over a timber balcony, Nassaukade 148). Default every storey. */
@@ -2000,9 +2003,10 @@ export function validateIntent(input: unknown): CanalHouseIntent {
     if (f.balconies) {
       f.balconies.storeys.forEach(v => count(v, `${at}.balconies.storeys`, 1, f.storeys - 1)); f.balconies.bays.forEach(v => count(v, `${at}.balconies.bays`, 0, 15));
       if (f.balconies.style !== undefined) oneOf(f.balconies.style, BALCONY_STYLES, `${at}.balconies.style`);
-      if (f.balconies.rail !== undefined) { oneOf(f.balconies.rail, BALCONY_RAILS, `${at}.balconies.rail`); if (f.balconies.style !== 'timber-bracketed') problems.push(`${at}.balconies.rail: only a timber-bracketed balcony has a rail choice`); }
-      if (f.balconies.style === 'timber-bracketed' && f.balconies.projecting) problems.push(`${at}.balconies: timber-bracketed already projects; drop projecting`);
-      if (f.balconies.style === 'timber-bracketed' && f.repeat) problems.push(`${at}.balconies.style: timber-bracketed not on a repeated front`);
+      const platformStyle = f.balconies.style === 'timber-bracketed' || f.balconies.style === 'stone-console';
+      if (f.balconies.rail !== undefined) { oneOf(f.balconies.rail, BALCONY_RAILS, `${at}.balconies.rail`); if (!platformStyle) problems.push(`${at}.balconies.rail: only a timber-bracketed balcony has a rail choice (or a stone-console one)`); }
+      if (platformStyle && f.balconies.projecting) problems.push(`${at}.balconies: ${f.balconies.style} already projects; drop projecting`);
+      if (platformStyle && f.repeat) problems.push(`${at}.balconies.style: ${f.balconies.style} not on a repeated front`);
       const bs = f.balconies.styleStoreys;
       if (bs !== undefined && (!f.balconies.style || !Array.isArray(bs) || !bs.length || bs.some(v => !f.balconies!.storeys.includes(v)))) problems.push(`${at}.balconies.styleStoreys: a style, and storeys from balconies.storeys`);
       for (const [k, v] of Object.entries(f.balconies.storeyBays ?? {})) {
@@ -2149,7 +2153,8 @@ export function validateIntent(input: unknown): CanalHouseIntent {
         if (!(sh.shoulder >= 0.1 && sh.shoulder <= 3)) problems.push(`${at}.shouldered.shoulder: 0.1..3 m`);
         if (!(sh.rise >= 0.3 && sh.rise <= 5)) problems.push(`${at}.shouldered.rise: 0.3..5 m`);
         if (sh.flatTop !== undefined && !(sh.flatTop >= 0 && sh.flatTop <= 4)) problems.push(`${at}.shouldered.flatTop: 0..4 m`);
-        if (Object.keys(sh).some(k => !['shoulder', 'rise', 'flatTop'].includes(k))) problems.push(`${at}.shouldered: unknown field (shoulder, rise, flatTop)`);
+        if (sh.curve !== undefined && sh.curve !== 'convex') problems.push(`${at}.shouldered.curve: convex (absent = straight rakes)`);
+        if (Object.keys(sh).some(k => !['shoulder', 'rise', 'flatTop', 'curve'].includes(k))) problems.push(`${at}.shouldered: unknown field (shoulder, rise, flatTop, curve)`);
       }
       if (f.crownRise !== undefined) problems.push(`${at}.crownRise: a shouldered gable's top is shoulder + rise`);
     }

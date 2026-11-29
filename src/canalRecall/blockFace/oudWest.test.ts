@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import * as T from 'three';
 import type {BuildingFacts} from '../buildingRecipe/facts.ts';
 import {compileBuilding, type CompiledBuilding} from '../buildingRecipe/compile.ts';
-import {PAINTED, TIMBER_BALCONY} from '../buildingRecipe/fit.ts';
+import {PAINTED, STONE_BALCONY, TIMBER_BALCONY} from '../buildingRecipe/fit.ts';
 import {timberBalconyGeometry} from '../buildingRecipe/oudWest.ts';
 import {validateIntent, DARK_TYMPANUM_K, type CanalHouseIntent} from '../buildingRecipe/intent.ts';
 import {groupToBuckets, recipeSlotFor} from '../streetChunks/soup.ts';
@@ -195,4 +195,33 @@ test('timber balcony geometry stays cheap: a 2 m turned balcony is under 330 tri
   const zs = [...g.platform, ...g.guard].filter((_, i) => i % 3 === 2), ys = [...g.platform, ...g.guard].filter((_, i) => i % 3 === 1);
   assert.ok(Math.min(...zs) >= -0.006 && Math.max(...zs) <= TIMBER_BALCONY.projectM + 1e-6);
   assert.ok(Math.max(...ys) <= 5 + TIMBER_BALCONY.guardM + 1e-6);
+});
+
+test('stone-console balconies (lane p1-lean-faces round 2): a stone slab on two consoles, iron rail, stone colour', () => {
+  const g = timberBalconyGeometry({id: 's', leftM: 1, widthM: 1.6, floorM: 5, projectM: STONE_BALCONY.projectM, slabM: STONE_BALCONY.slabM, guardM: STONE_BALCONY.guardM, rail: 'iron', kind: 'stone-console'});
+  assert.ok((g.platform.length + g.guard.length) / 9 < 330);
+  const ys = g.platform.filter((_, i) => i % 3 === 1);
+  assert.ok(Math.min(...ys) < 5 - STONE_BALCONY.slabM - 0.3, 'consoles hang under the slab');
+  const base = JSON.parse(JSON.stringify(house('161422').intent)) as CanalHouseIntent;
+  base.fronts[0].balconies = {...base.fronts[0].balconies!, style: 'stone-console'};
+  delete (base.fronts[0].balconies as any).rail;
+  validateIntent(base);
+  const i = intents.findIndex(x => x.pandId.endsWith('161422')), b = compileBuilding(base, plan.facts[i]), tb = b.fit.fronts[0].timberBalconies!;
+  assert.ok(tb.length && tb.every(x => x.kind === 'stone-console' && x.rail === 'iron' && x.slabM === STONE_BALCONY.slabM));
+  const stone = (b.recipe.palette.value.stone ?? b.recipe.palette.value.trim).toLowerCase();
+  for (const m of meshes(b.group, /^timber-balcony\/.*\/platform$/)) assert.equal('#' + (m.material as T.MeshStandardMaterial).color.getHexString(), stone);
+  // Absent: the timber balconies of the installed face carry no kind (byte-identical fit report).
+  assert.ok(house('161422').b.fit.fronts[0].timberBalconies!.every(x => !('kind' in x)));
+  const x = JSON.parse(JSON.stringify(base)); x.fronts[0].balconies.projecting = true;
+  assert.throws(() => validateIntent(x), /stone-console already projects/);
+});
+
+test('measured eaves under the 3DBAG shell lower the shell (nassau 164843: strip 17.0 m, round 2), not only under a mansard', () => {
+  const i = intents.findIndex(x => x.pandId.endsWith('164843')), it = intents[i], f = plan.facts[i];
+  const shell = compileBuilding(it, f).recipe.shellTopM!.value;
+  const low = Math.round((shell - 0.9) * 100) / 100;
+  const b = compileBuilding(it, {...f, measuredEavesM: {...(f.measuredEavesM ?? {}), [it.fronts[0].id]: low}});
+  assert.equal(b.recipe.shellTopM!.value, low);
+  assert.ok(b.fit.warnings.some(w => w.startsWith(`shell top lowered from`) && !w.includes('mansard')), b.fit.warnings.join(' | '));
+  assert.equal(b.fit.fronts[0].eavesM, low);
 });

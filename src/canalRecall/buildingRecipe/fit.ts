@@ -112,6 +112,8 @@ export const ladderBars = (heightM: number): number[] => { const n = clamp(Math.
 export const ERKER = {depthM: 0.55, returnM: 0.25, insetM: 0.08, stallriserM: 0.85, headM: 0.2, closureM: 0.08};
 /** Timber balcony on brackets (`balconies.style: timber-bracketed`): platform, guard and bracket proportions. */
 export const TIMBER_BALCONY = {projectM: 0.75, slabM: 0.14, sideM: 0.25, guardM: 1.0, bracketPitchM: 1.1, balusterPitchM: 0.16, endInsetM: 0.05};
+/** Stone balcony on two consoles (`balconies.style: stone-console`): slab, overhang past the window run, guard. */
+export const STONE_BALCONY = {projectM: 0.6, slabM: 0.18, sideM: 0.15, guardM: 0.95, endInsetM: 0.05};
 /** Springer blocks of `archRing.style: springers` (defaults: Nassaukade 147's small blocks at the feet of the round arches; the least gap between two springers over a pier: Kinkerstraat 8-10's 0.09 m). */
 export const SPRINGER = {lengthM: 0.14, heightM: 0.18, gapM: 0.09};
 /** Painted stucco dressings of the 1900 Oud-West set (`bands: painted`, `windowSurround: eared-keystone`, `windowSills: consoles`). */
@@ -166,7 +168,7 @@ export interface FitReport {
     /** `balconyRun`: the front-wide balcony, facade x 0..width, its floor (slab top) at `floorM`. */
     balconyRun?: {widthM: number; floorM: number; projectM: number; slabM: number; guard: 'iron' | 'brick'; guardM: number; slabColour?: string};
     /** Timber balconies on brackets (facade x): one per storey run of neighbouring balcony bays; `floorM` = platform top. */
-    timberBalconies?: {id: string; leftM: number; widthM: number; floorM: number; projectM: number; slabM: number; guardM: number; rail: 'turned' | 'iron'}[];
+    timberBalconies?: {id: string; leftM: number; widthM: number; floorM: number; projectM: number; slabM: number; guardM: number; rail: 'turned' | 'iron'; /** stone slab on consoles (absent: timber on brackets) */ kind?: 'stone-console'}[];
     /** `stoop` (stoop.ts): one plan per module in its viewer frame, placed on the facade at x -> scale * x + offset. */
     stoops?: {plan: StoopPlan; scale: 1 | -1; offset: number}[];
     /** Eaves from a photo measurement (block-face strip) instead of the 3DBAG profile. */ measuredEaves?: boolean}[];
@@ -764,12 +766,16 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
   }
   // The first front seeds the shared footprint/roof conversion.
   const survey = surveyRecipe({attributes: facts.attributes, roofsRD: facts.roofsRD}, facts.surveyFootprintPolygonsRD, pieces[0].endpoints);
-  // A photo-measured cornice under a mansard can sit below 3DBAG's lowest roof point (LoD2.2 draws the steep mansard as
-  // wall, De Clercqstraat 2-6): the shell then stops at the cornice and the roof skirt closes the walls behind the mansard.
-  const mansardEaves = intent.fronts.filter(f => f.roofFront === 'mansard').map(f => facts.measuredEavesM?.[f.id]).filter((v): v is number => v !== undefined);
-  if (mansardEaves.length && round(Math.min(...mansardEaves)) < survey.shellTopM) {
-    warnings.push(`shell top lowered from ${round(survey.shellTopM)} m (3DBAG) to the measured cornice ${round(Math.min(...mansardEaves))} m under the mansard`);
-    (survey as {shellTopM: number}).shellTopM = round(Math.min(...mansardEaves));
+  // A photo-measured cornice can sit below 3DBAG's lowest roof point: LoD2.2 draws a steep mansard as wall (De
+  // Clercqstraat 2-6), or reads a gable's shoulders / a raised parapet as the shell (nassau-145-152 164843, strip 17.0 m
+  // under a 17.9 m shell). The shell then stops at the measured cornice and the roof skirt closes the walls behind it.
+  // Before lane p1-lean-faces round 2 only mansard fronts were lowered; any other front measured under its shell threw
+  // ("Shell top exceeds observed frontage body"), so no compiling face changes.
+  const measuredLow = intent.fronts.map(f => ({f, m: facts.measuredEavesM?.[f.id]})).filter((x): x is {f: typeof x.f; m: number} => x.m !== undefined);
+  if (measuredLow.length && round(Math.min(...measuredLow.map(x => x.m))) < survey.shellTopM) {
+    const low = round(Math.min(...measuredLow.map(x => x.m))), mansard = measuredLow.some(x => x.f.roofFront === 'mansard' && round(x.m) === low);
+    warnings.push(`shell top lowered from ${round(survey.shellTopM)} m (3DBAG) to the measured cornice ${low} m${mansard ? ' under the mansard' : ''}`);
+    (survey as {shellTopM: number}).shellTopM = low;
   }
   const anchor = survey.anchorRD, toLocal = (p: number[]): CanalhousePoint => [p[0] - anchor[0], anchor[1] - p[1]];
   const polygons = survey.polygons;
@@ -912,7 +918,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
     if (layout.glazedBays.length) elevation.glazedBays = seen(Array.from({length: count}, (_, k) => layout.glazedBays.map(g => ({...g, id: idFor(k, g.id), leftM: round(flipX(place(k, g.leftM!, g.widthM), g.widthM))}))).flat());
     // Timber balconies on brackets are built after the library (oudWest.ts); the library keeps only the French windows.
     // `styleStoreys` keeps the library guard on the other balcony storeys.
-    const timberAt = (s: number) => front.balconies?.style === 'timber-bracketed' && (front.balconies.styleStoreys ?? front.balconies.storeys).includes(s);
+    const timberAt = (s: number) => (front.balconies?.style === 'timber-bracketed' || front.balconies?.style === 'stone-console') && (front.balconies.styleStoreys ?? front.balconies.storeys).includes(s);
     const timberBalconies = layout.balconies.some(b => timberAt(b.storey)) ? timberBalconyRuns(front, {...layout, balconies: layout.balconies.filter(b => timberAt(b.storey))}, elevation.openings.value, pieces.length > 1 ? `${front.id}-` : '', width, warnings) : undefined;
     const guarded = timberBalconies ? layout.balconies.filter(b => !timberAt(b.storey)) : layout.balconies;
     // Stacked balconettes (`style: slab-hood`, De Baarsjes): the library's projecting balcony at the measured slab and depth,
@@ -1479,7 +1485,7 @@ function paintedPanelBlocks(front: FrontIntent, layout: Layout, width: number, e
  * Facade x (the openings are already in the facade frame).
  */
 function timberBalconyRuns(front: FrontIntent, layout: Layout, openings: CanalhouseOpening[], prefix: string, width: number, warnings: string[]): NonNullable<FitReport['fronts'][number]['timberBalconies']> {
-  const t = TIMBER_BALCONY, out: NonNullable<FitReport['fronts'][number]['timberBalconies']> = [];
+  const stone = front.balconies?.style === 'stone-console', t = stone ? STONE_BALCONY : TIMBER_BALCONY, out: NonNullable<FitReport['fronts'][number]['timberBalconies']> = [];
   for (const s of [...new Set(layout.balconies.map(b => b.storey))].sort((a, b) => a - b)) {
     const bays = layout.balconies.filter(b => b.storey === s).map(b => b.bay).sort((a, b) => a - b), runs: number[][] = [];
     for (const b of bays) { const last = runs.at(-1); if (last && b === last.at(-1)! + 1) last.push(b); else runs.push([b]); }
@@ -1487,8 +1493,8 @@ function timberBalconyRuns(front: FrontIntent, layout: Layout, openings: Canalho
       const os = run.map(b => openings.find(o => o.id === `${prefix}s${s}-b${b}`)).filter((o): o is CanalhouseOpening => !!o);
       if (!os.length) return;
       const left = Math.max(t.endInsetM, Math.min(...os.map(o => o.leftM)) - t.sideM), right = Math.min(width - t.endInsetM, Math.max(...os.map(o => o.leftM + o.widthM)) + t.sideM);
-      if (right - left < 0.8) { warnings.push(`${front.id}: timber balcony s${s} is ${round(right - left, 2)} m wide; skipped`); return; }
-      out.push({id: `${prefix}timber-s${s}${runs.length > 1 ? `-${k}` : ''}`, leftM: round(left), widthM: round(right - left), floorM: round(Math.min(...os.map(o => o.bottomM)) - 0.04), projectM: t.projectM, slabM: t.slabM, guardM: t.guardM, rail: front.balconies?.rail ?? 'turned'});
+      if (right - left < 0.8) { warnings.push(`${front.id}: ${stone ? 'stone' : 'timber'} balcony s${s} is ${round(right - left, 2)} m wide; skipped`); return; }
+      out.push({id: `${prefix}timber-s${s}${runs.length > 1 ? `-${k}` : ''}`, leftM: round(left), widthM: round(right - left), floorM: round(Math.min(...os.map(o => o.bottomM)) - 0.04), projectM: t.projectM, slabM: t.slabM, guardM: t.guardM, rail: front.balconies?.rail ?? (stone ? 'iron' : 'turned'), ...(stone ? {kind: 'stone-console' as const} : {})});
     });
   }
   return out;

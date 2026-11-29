@@ -1,0 +1,547 @@
+{
+ "face": "schuyt-18-34",
+ "startedAt": "2026-11-29T20:30:43.756Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-sonnet-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012237370",
+     "address": "Cornelis Schuytstraat 30",
+     "year": 1899,
+     "widthM": 16.83,
+     "eaves": {
+      "bagM": 11.29,
+      "skylineM": 13.18,
+      "useM": 13.18,
+      "why": "strip skyline 13.18 m (3DBAG 11.29)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#715f4a",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012157345",
+     "address": "Cornelis Schuytstraat 28",
+     "year": 1899,
+     "widthM": 5.44,
+     "eaves": {
+      "bagM": 11.93,
+      "skylineM": 12.07,
+      "useM": 12.07,
+      "why": "strip skyline 12.07 m (3DBAG 11.93)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#806e58",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160258",
+     "address": "Cornelis Schuytstraat 26",
+     "year": 1899,
+     "widthM": 5.84,
+     "eaves": {
+      "bagM": 11.28,
+      "skylineM": 11.82,
+      "useM": 11.82,
+      "why": "strip skyline 11.82 m (3DBAG 11.28)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#886c54",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012235947",
+     "address": "Cornelis Schuytstraat 24",
+     "year": 1899,
+     "widthM": 5.34,
+     "eaves": {
+      "bagM": 14.34,
+      "skylineM": 11.82,
+      "useM": 14.34,
+      "why": "3DBAG (skyline 11.82 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#7b6c5a",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012166878",
+     "address": "Cornelis Schuytstraat 22",
+     "year": 1899,
+     "widthM": 5.56,
+     "eaves": {
+      "bagM": 13.4,
+      "skylineM": 12,
+      "useM": 12,
+      "why": "strip skyline 12 m (3DBAG 13.40)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#c49b76",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012158893",
+     "address": "Cornelis Schuytstraat 20",
+     "year": 1899,
+     "widthM": 5.77,
+     "eaves": {
+      "bagM": 13.41,
+      "skylineM": 17.3,
+      "useM": 13.41,
+      "why": "3DBAG (skyline 17.3 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#7d684f",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012236596",
+     "address": "Cornelis Schuytstraat 18",
+     "year": 1899,
+     "widthM": 4.5,
+     "eaves": {
+      "bagM": 13.46,
+      "skylineM": 11.97,
+      "useM": 11.97,
+      "why": "strip skyline 11.97 m (3DBAG 13.46)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#8e7b63",
+     "ground": "shop",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012237370"
+     ],
+     "crowns": [
+      [
+       "0363100012237370"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012157345",
+      "0363100012160258",
+      "0363100012235947",
+      "0363100012166878",
+      "0363100012158893",
+      "0363100012236596"
+     ],
+     "crowns": [
+      [
+       "0363100012157345",
+       "0363100012160258",
+       "0363100012235947",
+       "0363100012166878",
+       "0363100012158893",
+       "0363100012236596"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 22609,
+     "cacheRead": 17570,
+     "output": 6156,
+     "total": 46339
+    },
+    "ms": 1,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 13175,
+     "cacheRead": 1537,
+     "output": 3094,
+     "total": 17808
+    },
+    "ms": 17012,
+    "repair": true
+   }
+  ],
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1
+    ],
+    "firstErrors": [
+     "Invalid block face schuyt-18-34-d1:",
+     "Invalid intent schuyt-237370:",
+     "front front0.windowHeights: \"diminishing\" or one share 0.15..0.9 per storey (3)",
+     "front front0.crownAt: {from, to} fractions with 0 <= from < to <= 1 covering at least 0.2"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "firstErrors": [
+     "Invalid block face schuyt-18-34-d2:",
+     "Invalid intent schuyt-157345:",
+     "front front0.bandHeights: only with bands \"painted\"",
+     "front front0.bandTransomAt: only with bands \"painted\"",
+     "front front0.windowHeights: \"diminishing\" or one share 0.15..0.9 per storey (3)"
+    ],
+    "errors": [],
+    "settled": [
+     {
+      "component": "shopfront",
+      "what": "plot 2: residential ground (BAG and photo) given its design's shop ground; plain house ground (door at axis 0)"
+     }
+    ]
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/schuyt-18-34/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "237370/triangle-budget"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 4 (100 %) vs model 6",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 6 plots) vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([3,null,1,3,2,2]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.125 (7 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "235947 model 11.97 vs strip 14.34; 158893 model 11.97 vs strip 13.41"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "237370 ok; 157345 ok; 160258 ok; 235947 ok; 166878 too saturated (+0.26), too light (+0.15); 158893 ok; 236596 too grey (-0.15)"
+     }
+    ],
+    "triangles": 15993,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/schuyt-18-34/r1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "237370/triangle-budget"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 4 (100 %) vs model 6",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 6 plots) vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([3,null,1,3,2,2]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.998 (7 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "235947 model 11.97 vs strip 14.34; 158893 model 11.97 vs strip 13.41"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "237370 ok; 157345 ok; 160258 ok; 235947 ok; 166878 too saturated (+0.11); 158893 ok; 236596 ok"
+     }
+    ],
+    "triangles": 15993,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/schuyt-18-34/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "237370/triangle-budget"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 4 (100 %) vs model 6",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 6 plots) vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([3,null,1,3,2,2]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.998 (7 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "235947 model 11.97 vs strip 14.34; 158893 model 11.97 vs strip 13.41"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "237370 ok; 157345 ok; 160258 ok; 235947 ok; 166878 ok; 158893 ok; 236596 ok"
+     }
+    ],
+    "triangles": 15993,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   }
+  ],
+  "judge": {
+   "verdict": "hold",
+   "tags": [
+    "house-count",
+    "roofline",
+    "ground-floor"
+   ],
+   "holds": [
+    1,
+    2
+   ],
+   "note": "Plot 1 is the worst miss: the photo shows several separate house fronts, each with its own cornice and dormer top, but the model draws one continuous front with a plain block tower and a neck gable. Plot 2 also holds because its ground-floor shop is drawn as plain house windows.",
+   "identicalPlots": "drawn-identical",
+   "plots": [
+    {
+     "n": 1,
+     "verdict": "hold",
+     "tags": [
+      "house-count",
+      "roofline"
+     ]
+    },
+    {
+     "n": 2,
+     "verdict": "hold",
+     "tags": [
+      "ground-floor"
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 4,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 5,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 6,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 7,
+     "verdict": "pass",
+     "tags": []
+    }
+   ]
+  }
+ },
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "own",
+   "plots": [
+    1
+   ]
+  },
+  {
+   "id": "d2",
+   "kind": "shared",
+   "plots": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "groundFront+shopfront",
+   "what": "plot 1 ground is mixed: brick-piered dark office pui with an arched door on the left four axes, an awning shop on the right two; the kit takes only one ground kind (plots 1)"
+  },
+  {
+   "component": "crown",
+   "what": "plot 1 dormer gable has curved flanks rising to a pointed finial; drawn as bell (plots 1)"
+  },
+  {
+   "component": "balconies",
+   "what": "centre balcony type varies per plot: dark iron (2, 4), white balustrade (3), stone balustrade on consoles (6), small iron balconettes (5), none (7); the kit sets one style per design (plots 2, 3, 4, 5, 6, 7)"
+  },
+  {
+   "component": "dormer",
+   "what": "dormers on plots 3, 4, 6, 7 are richly carved white timber with crest and finial ornament, beyond a pediment dormer (plots 2, 3, 4, 5, 6, 7)"
+  },
+  {
+   "component": "bandHeights/bandTransomAt",
+   "what": "white stone impost band at the window transom height across all plots; the kit only allows transom band height and position with painted bands, so it is drawn as plain lintel bands (plots 2, 3, 4, 5, 6, 7)"
+  },
+  {
+   "component": "shopfront",
+   "what": "plot 2: residential ground (BAG and photo) given its design's shop ground; plain house ground (door at axis 0) (plots 2, 3, 4, 5, 6, 7)"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/schuyt-18-34/intent.json",
+  "manifestEntry": "artifacts/lean-faces/schuyt-18-34/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/schuyt-18-34/review/strip-sheet.png"
+ },
+ "status": "held:judge",
+ "why": "judge holds plots 1, 2: house-count, roofline, ground-floor; self-check fails too",
+ "tokens": 133359,
+ "seconds": 50
+}

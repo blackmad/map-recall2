@@ -8,7 +8,19 @@ import type {FaceFacts} from './facts.ts';
 import type {Partition} from './partition.ts';
 
 /** Continuity of a lean face: one street level, party clip, the strip's cornice line per run of one design. */
-export function leanContinuity(ff: FaceFacts, partition: Partition): BlockFaceIntent['continuity'] {
+/**
+ * A cornice line from several plots' eaves: the lower middle value. A strip skyline over-reads a cornice (a dormer
+ * gable, a balustrade or a spire standing on it) far more often than it under-reads it, so of two plots the lower wins
+ * (bilder-236022-167243 plots 4-5: 16.15 and 17.85 m, the second the top of a dormer gable).
+ */
+export const lineOf = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return s.length ? s[(s.length - 1) >> 1] : NaN; };
+/** The face's row line (`eaves: row` plots): lineOf every plot's eaves. */
+export const rowLineOf = (plots: {eaves: {useM: number}}[]) => lineOf(plots.map(p => p.eaves.useM));
+
+export function leanContinuity(ff: FaceFacts, partition: Partition, rowEaves: Set<string> = new Set()): BlockFaceIntent['continuity'] {
+  // Plots the author marked `eaves: row` (a broad gable whose shoulders the skyline and 3DBAG read as eaves,
+  // nassau-145-152 plot 4): measured at the face's row line, the median eaves of every plot.
+  const rowLine = rowLineOf(ff.plots);
   const designOf = new Map(partition.designs.flatMap(d => d.plots.map(p => [p, d.id] as const)));
   const runs: string[][] = [];
   for (const p of ff.plots) {
@@ -22,9 +34,12 @@ export function leanContinuity(ff: FaceFacts, partition: Partition): BlockFaceIn
     const ps = run.map(id => ff.plots.find(p => p.pandId === id)!), sky = ps.filter(p => p.eaves.skylineM !== null && p.eaves.useM === p.eaves.skylineM);
     // Plots of the run whose 3DBAG eaves sit more than 0.3 m off the run's skyline cornice line are measured at that
     // line; the rest of the run is one cornice group. Never both: the validator refuses a pand in both lists.
-    const line = sky.length >= Math.ceil(run.length / 2) ? [...sky.map(p => p.eaves.useM)].sort((a, b) => a - b)[sky.length >> 1] : null;
-    const off = new Set(line === null ? [] : ps.filter(p => Math.abs(line - p.eaves.bagM) > 0.3).map(p => p.pandId));
-    for (const p of ps) if (off.has(p.pandId)) measuredEaves.push({pand: p.pandId, stripRow: Math.round(H - line! * ppm), evidence: `lean pipeline: strip skyline cornice line ${line} m (median of ${sky.length} plots of this run; 3DBAG ${p.eaves.bagM} m)`});
+    const line = sky.length >= Math.ceil(run.length / 2) ? lineOf(sky.map(p => p.eaves.useM)) : null;
+    const atRow = ps.filter(p => rowEaves.has(p.pandId));
+    for (const p of atRow) measuredEaves.push({pand: p.pandId, stripRow: Math.round(H - rowLine * ppm), evidence: `lean pipeline: the author reads this front's body ending at the row's cornice line ${rowLine} m (median of the face; skyline ${p.eaves.skylineM} m and 3DBAG ${p.eaves.bagM} m read the gable's shoulders)`});
+    const off = new Set(line === null ? [] : ps.filter(p => !rowEaves.has(p.pandId) && Math.abs(line - p.eaves.bagM) > 0.3).map(p => p.pandId));
+    for (const p of atRow) off.add(p.pandId);
+    for (const p of ps) if (off.has(p.pandId) && !rowEaves.has(p.pandId)) measuredEaves.push({pand: p.pandId, stripRow: Math.round(H - line! * ppm), evidence: `lean pipeline: strip skyline cornice line ${line} m (median of ${sky.length} plots of this run; 3DBAG ${p.eaves.bagM} m)`});
     const rest = run.filter(id => !off.has(id));
     if (rest.length > 1) corniceGroups.push({pands: rest, evidence: `lean pipeline: one design, one cornice line on strip.jpg ${ff.stripDate}`});
   }

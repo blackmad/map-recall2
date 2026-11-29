@@ -69,7 +69,10 @@ function walk(v: unknown, path: string, visit: (path: string, v: unknown) => voi
 
 function enumFor(path: string, enums: EnumSpec[]): EnumSpec | undefined {
   const p = path.replace(/\[\]/g, '');
-  return enums.filter(e => (e.suffix.startsWith('.') ? p.endsWith(e.suffix) || `.${p}`.endsWith(e.suffix) : p === e.suffix || p.endsWith(`.${e.suffix}`)))
+  // A palette slot is a colour unless the enum names the palette itself (`palette.wallMaterial`): the bare `.cornice`
+  // enum (none|simple|...) used to label `palette.cornice`, and models wrote "simple" into a colour.
+  const inPalette = /(^|\.)palette\.[^.]+$/.test(p);
+  return enums.filter(e => !(inPalette && !e.suffix.includes('palette'))).filter(e => (e.suffix.startsWith('.') ? p.endsWith(e.suffix) || `.${p}`.endsWith(e.suffix) : p === e.suffix || p.endsWith(`.${e.suffix}`)))
     .sort((a, b) => b.suffix.length - a.suffix.length)[0];
 }
 
@@ -119,5 +122,24 @@ export function kitDigestText(d: KitDigest, minUsed = 1): string {
     else if (f.values) t = `${f.kind}: seen ${f.values.join(', ')}`;
     lines.push(`${f.path}: ${t} (${f.used})`);
   }
-  return lines.join('\n');
+  return [...lines, '', ...KIT_GLOSSARY].join('\n');
 }
+
+/**
+ * What the geometry numbers mean (round 2): the field list gives ranges only, and authors read `crownRise` as metres
+ * (4.5 m necks on ruysch-307-393) and never saw `shouldered`, which no lane design used yet. Hand-kept, short; each line
+ * names the intent.ts field it explains.
+ */
+export const KIT_GLOSSARY = [
+  'WHAT THE CROWN AND BALCONY NUMBERS MEAN:',
+  'crownRise: crown top over the eaves in UPPER-STOREY heights (0.5 = half a storey, about 1.6 m; 1.0 = one storey). Read it off the photo: the gable top over the cornice line divided by the top storey height.',
+  'crownAt {from, to}: the share of the front width the gable covers, from the viewer\'s left; beside it the front ends at the eaves and its cornice runs there.',
+  'gable kinds: step | neck (narrow plumb neck on shoulders) | raised-neck | bell (curved flanks into a narrow top) | spout | point (triangle) | shouldered (plumb sides `shouldered.shoulder` m over the eaves, then rakes up `shouldered.rise` m to a flat top `shouldered.flatTop` m wide, straight or `shouldered.curve: "convex"`: a broad broken-pitch gable front; crownRise unused) | cornice | flat.',
+  'neck and bell shape: crownNeckWidth = neck width as a share of the crown width (default 0.5 neck, 0.46 bell); crownShoulderRise = where the flank meets the neck as a share of the rise (default 0.45 neck, 0.55 bell); crownShoulder = flank curve concave|ogee|straight|convex; crownCap = top shape.',
+  'a small curved gable over one axis, standing on the cornice (a dormer gable): gable bell or neck with crownAt over that axis and crownRise about 0.4-0.7, cornice kept.',
+  'a broad roof front over the whole width whose flanks slope or curve in from the cornice to a short flat top, with a dormer or window in it (late-19th c.): gable shouldered (shoulder 0.2-0.5, rise to the top, flatTop the top width, curve "convex" when the flanks bulge) with its lights as attic windows, and that plot eaves: "row"; a plain mansard (roofFront mansard) only when its outline is a rectangle.',
+  'dormers: dormerStyle plain|pediment|pointed|box|flat|arched; dormerSize {sill, rise, setback} in metres.',
+  'balconies.style: guard (a rail at the window; projecting: true adds a thin slab) | timber-bracketed (white timber platform on carved brackets) | stone-console (stone slab on two stone consoles; iron rail) | slab-hood. rail (iron|turned) only with timber-bracketed or stone-console.',
+  'groundFront {kind: wall|pui|arcade, bays: [door|glazed-door|window|shutter|panel|blank, ...]}: a ground storey of separate openings (offices, a closed shop); not with shopfront; basement none.',
+  'roof.source: code sets front (the roof the street front implies); leave it out.',
+];

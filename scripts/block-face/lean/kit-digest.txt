@@ -14,7 +14,7 @@ fronts[].balconies.projecting: boolean (30)
 fronts[].balconies.rail: one of turned|iron (5)
 fronts[].balconies.storeyBays.<n>: list (1)
 fronts[].balconies.storeys: list (220)
-fronts[].balconies.style: one of guard|timber-bracketed|slab-hood (111)
+fronts[].balconies.style: one of guard|timber-bracketed|slab-hood|stone-console (111)
 fronts[].balconies.styleStoreys: list (2)
 fronts[].balconyRun.evidence: free text: what in the photo shows it (12)
 fronts[].balconyRun.guard: string: seen "brick", "iron" (12)
@@ -122,7 +122,7 @@ fronts[].paintedStoreys.colour: hex colour (measured by code where the pipeline 
 fronts[].paintedStoreys.storeys: list (10)
 fronts[].palette.band: hex colour (measured by code where the pipeline gives one; never invent a wall hex) (7)
 fronts[].palette.brick: hex colour (measured by code where the pipeline gives one; never invent a wall hex) (25)
-fronts[].palette.cornice: one of none|simple|bracketed|heavy|frieze (2)
+fronts[].palette.cornice: string: seen "cream", "white-painted" (2)
 fronts[].palette.frame: string: seen "cream-painted", "white" (3)
 fronts[].palette.stone: string: seen "cream" (1)
 fronts[].parapet.band.courses: integer 5..5 (4)
@@ -224,7 +224,7 @@ fronts[].windowSurround: one of none|stone-lintel|full-frame|keystone|sill|eared
 notes: list (640)
 palette.band: hex colour (measured by code where the pipeline gives one; never invent a wall hex) (171)
 palette.brick: string: seen "#1a201c", "#1a2216", "#1f2420", "#22271f", "#262826", "#282b24", "#293227", "#2a2620", "#2a2a28", "#2a2b24", "#2a2c2a", "#2a302d" (640)
-palette.cornice: one of none|simple|bracketed|heavy|frieze (535)
+palette.cornice: string: seen "#262828", "#2a2c26", "#3a3432", "#4a3c2c", "#4b4131", "#4e4436", "#4f3020", "#553825", "#554b38", "#56432f", "#575242", "#595846" (535)
 palette.door: string: seen "#1a1a19", "#1f2324", "#1f2a3a", "#2a2a28", "#2a2a2a", "#2f3433", "#3a2a22", "#5a3a24", "#5b2a20", "#6b1d1e", "#7a1f20", "#7a2a2c" (640)
 palette.frame: string: seen "#2a2a2a", "#2e2a26", "#4a3426", "#7a1f20", "#a0a099", "#a1aba0", "#a4a39d", "#a5aea1", "#a6aa9a", "#a7a896", "#a7a89d", "#a8ada0" (640)
 palette.glassBlock: hex colour (measured by code where the pipeline gives one; never invent a wall hex) (77)
@@ -241,3 +241,15 @@ roof.material: one of slate|black-tile|red-tile|bitumen|zinc|copper (640)
 roof.pitchDeg: integer 25..45 (135)
 roof.rise: number 0.25..1.24 (131)
 roof.source: one of front|3dbag (144)
+
+WHAT THE CROWN AND BALCONY NUMBERS MEAN:
+crownRise: crown top over the eaves in UPPER-STOREY heights (0.5 = half a storey, about 1.6 m; 1.0 = one storey). Read it off the photo: the gable top over the cornice line divided by the top storey height.
+crownAt {from, to}: the share of the front width the gable covers, from the viewer's left; beside it the front ends at the eaves and its cornice runs there.
+gable kinds: step | neck (narrow plumb neck on shoulders) | raised-neck | bell (curved flanks into a narrow top) | spout | point (triangle) | shouldered (plumb sides `shouldered.shoulder` m over the eaves, then rakes up `shouldered.rise` m to a flat top `shouldered.flatTop` m wide, straight or `shouldered.curve: "convex"`: a broad broken-pitch gable front; crownRise unused) | cornice | flat.
+neck and bell shape: crownNeckWidth = neck width as a share of the crown width (default 0.5 neck, 0.46 bell); crownShoulderRise = where the flank meets the neck as a share of the rise (default 0.45 neck, 0.55 bell); crownShoulder = flank curve concave|ogee|straight|convex; crownCap = top shape.
+a small curved gable over one axis, standing on the cornice (a dormer gable): gable bell or neck with crownAt over that axis and crownRise about 0.4-0.7, cornice kept.
+a broad roof front over the whole width whose flanks slope or curve in from the cornice to a short flat top, with a dormer or window in it (late-19th c.): gable shouldered (shoulder 0.2-0.5, rise to the top, flatTop the top width, curve "convex" when the flanks bulge) with its lights as attic windows, and that plot eaves: "row"; a plain mansard (roofFront mansard) only when its outline is a rectangle.
+dormers: dormerStyle plain|pediment|pointed|box|flat|arched; dormerSize {sill, rise, setback} in metres.
+balconies.style: guard (a rail at the window; projecting: true adds a thin slab) | timber-bracketed (white timber platform on carved brackets) | stone-console (stone slab on two stone consoles; iron rail) | slab-hood. rail (iron|turned) only with timber-bracketed or stone-console.
+groundFront {kind: wall|pui|arcade, bays: [door|glazed-door|window|shutter|panel|blank, ...]}: a ground storey of separate openings (offices, a closed shop); not with shopfront; basement none.
+roof.source: code sets front (the roof the street front implies); leave it out.
