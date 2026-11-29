@@ -1,0 +1,26 @@
+{
+ "rule": "src/canalRecall/spanDoors.ts; scripts/retail-ground/span-doors.ts. at: the house door's centre as a fraction of the member's front from its start on the span line (spans[pand] [lng0, lat0]); hex: the leaf colour; read by eye on the newest panorama (scripts/panoramas/pick.ts order, house:frames --prep-only cut) with the members' fronts projected on it (lane r25-h-span-doors-20261129).",
+ "boardRule": "boards: the span's one board, keyed by the span host, '#board/#letters/#frame', read on the newest panorama. measured: the raw pixel medians (board zone light pixels, letter pixels, a frame post), which carry the morning shade's blue cast; board: the paint they are.",
+ "boards": {
+  "0363100012159905": { "board": "#f1f1ec/#1f4e9c/#ece9e2", "pano": "recording_2025-06-30_05-16-46_00252", "measured": "board #83bae2 (white in shade), letters #265484, frame #6b90a5 (white in shade)", "note": "Wiel tot Wiel, JPH 154-160: white boards 'WIEL TOT WIEL B.V.' and 'WIEL TOT WIEL Tweewielers' in royal blue, white pui framing; the navy band under them is the awning valance" }
+ },
+ "reads": {
+  "0363100012163879": { "at": 0.85, "hex": "#ece8de", "pano": "recording_2025-06-30_05-16-46_00262", "note": "JPH 144 corner: AH window, white door at the north end" },
+  "0363100012236184": { "at": 0.15, "hex": "#ece8de", "pano": "recording_2025-06-30_05-16-46_00266", "note": "JPH 142: white door at the south end, then the AH entrance" },
+  "0363100012237154": { "at": 0.86, "hex": "#d8d0bc", "pano": "recording_2025-06-30_05-16-46_00266", "note": "JPH 140: AH window, cream door in a brick recess at the north end" },
+  "0363100012236965": { "at": 0.17, "hex": "#ece8de", "pano": "recording_2025-06-30_05-16-46_00266", "note": "JPH 138: white door with transom at the south end, then AH window" },
+  "0363100012236322": { "at": 0.85, "hex": "#d8d0bc", "pano": "recording_2025-06-30_05-16-46_00266", "note": "JPH 136: AH window, recessed door at the north end" },
+  "0363100012237087": { "at": 0.12, "hex": "#ece8de", "pano": "recording_2025-06-30_05-16-46_00266", "note": "JPH 134: white door with transom at the south end; AH side door in the middle" },
+  "0363100012236166": { "at": 0.86, "hex": "#ece8de", "pano": "recording_2025-06-30_05-16-46_00266", "note": "JPH 132: AH double service doors, white door with transom at the north end" },
+  "0363100012114626": { "at": 0.86, "hex": "#ece8de", "pano": "recording_2025-06-30_05-16-46_00252", "note": "Wiel tot Wiel, JPH 154: white door at the north end" },
+  "0363100012159905": { "at": 0.85, "hex": "#ece8de", "pano": "recording_2025-06-30_05-16-46_00252", "note": "Wiel tot Wiel, JPH 156: white door at the north end" },
+  "0363100012159965": { "at": 0.12, "hex": "#ece8de", "pano": "recording_2025-06-30_05-16-46_00252", "note": "Wiel tot Wiel, JPH 158: white door at the south end (the second door, 0.75, taken as the shop's)" },
+  "0363100012236639": { "at": 0.68, "hex": "#ece8de", "pano": "recording_2025-06-30_05-16-46_00252", "note": "Wiel tot Wiel, JPH 160: white door after the window" },
+  "0363100012153531": { "at": 0.2, "hex": "#d9d6cf", "pano": "recording_2025-06-30_05-16-46_00358", "note": "Zeeman Kinkerstraat: pale door at the west end of the light pui" },
+  "0363100012156893": { "at": 0.67, "hex": "#4a3226", "pano": "recording_2025-06-30_05-16-46_00358", "note": "Zeeman Kinkerstraat: brown door beside the pilaster, paired with the next house's" },
+  "0363100012236219": { "at": 0.15, "hex": "#4a3226", "pano": "recording_2025-06-30_05-16-46_00358", "note": "Zeeman Kinkerstraat: brown door at the west end" },
+  "0363100012237017": { "at": 0.75, "hex": "#4a3226", "pano": "recording_2025-06-30_05-16-46_00358", "note": "Zeeman Kinkerstraat: entrance at the west, brown house door after the window" },
+  "0363100012087915": { "at": 0.15, "hex": "#2b2a27", "pano": "recording_2025-06-30_05-16-46_00178", "note": "Chabrol, Overtoom: dark door at the west end" },
+  "0363100012088813": { "at": 0.82, "hex": "#2b2a27", "pano": "recording_2025-06-30_05-16-46_00178", "note": "Chabrol, Overtoom: the stoop's arch at the east end" }
+ }
+}
