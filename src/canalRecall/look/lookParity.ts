@@ -162,7 +162,7 @@ export async function runLookParity(options: ParityOptions = {}): Promise<Parity
         const material = pipeline === 'generic'
           ? createLitFacadeMaterial(THREE, { cells: { value: cells.colour }, masks: { value: cells.mask }, wallGain: { value: litFacadeWallGain(LOOK_VARIANTS.photo.litWallGain) } })
           : new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: FACADE_VERTEX, fragmentShader: FACADE_FRAGMENT, side: THREE.FrontSide,
-            uniforms: { cells: { value: cells.colour }, masks: { value: cells.mask }, bands: { value: 0 }, flatColour: { value: 0 }, cityFade: { value: 1 } } });
+            uniforms: { cells: { value: cells.colour }, masks: { value: cells.mask }, flatColour: { value: 0 }, cityFade: { value: 1 } } });
         mesh = new THREE.Mesh(g, material);
       } else if (pipeline === 'recipe' || pipeline === 'recipe-unlit') {
         // Recipe GLB: UVs in metres, a `materialSlot: brick` material carrying the authored tint.

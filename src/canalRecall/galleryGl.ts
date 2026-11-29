@@ -9,8 +9,8 @@ import { cellSetOf, type BuildingLook } from './threeBuildingFeatures.js';
 import type { Chunk } from './threeBuildingMesh.js';
 import { orbitPosition, type Orbit } from './galleryOrbit.js';
 
-export const LOOKS: readonly BuildingLook[] = ['photo', 'storybook', 'cartoon', 'procedural', 'untextured'];
-export const LOOK_LABEL: Record<BuildingLook, string> = { photo: 'Photo', storybook: 'Storybook', cartoon: 'Cartoon', procedural: 'Painted', untextured: 'Untextured' };
+export const LOOKS: readonly BuildingLook[] = ['photo', 'storybook', 'procedural', 'untextured'];
+export const LOOK_LABEL: Record<BuildingLook, string> = { photo: 'Photo', storybook: 'Storybook', procedural: 'Painted', untextured: 'Untextured' };
 
 export const getThree = (): any => (window as any).CanalRecallThree.THREE;
 
@@ -42,7 +42,7 @@ export class GalleryGL {
     this.renderer.setClearColor(new THREE.Color(background), 1);
   }
 
-  private texturesFor(set: 'procedural' | 'photo' | 'storybook' | 'cartoon') {
+  private texturesFor(set: 'procedural' | 'photo' | 'storybook') {
     let hit = this.sets.get(set);
     if (!hit) this.sets.set(set, hit = buildLookTextures(this.THREE, set, this.renderer.capabilities.getMaxAnisotropy()));
     return hit;
@@ -58,7 +58,7 @@ export class GalleryGL {
       if (!hit) {
         hit = new THREE.RawShaderMaterial({
           glslVersion: THREE.GLSL3, vertexShader: VERTEX, fragmentShader: FRAGMENT, side: THREE.FrontSide,
-          uniforms: { cells: { value: set.colour }, masks: { value: set.mask }, bands: { value: !flat && look === 'cartoon' ? 3 : 0 }, flatColour: { value: flat || look === 'untextured' ? 1 : 0 } },
+          uniforms: { cells: { value: set.colour }, masks: { value: set.mask }, flatColour: { value: flat || look === 'untextured' ? 1 : 0 } },
         });
         this.materials.set(key, hit);
       }

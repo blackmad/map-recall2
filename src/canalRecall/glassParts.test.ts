@@ -56,7 +56,7 @@ test('IJdok tile 8414/5383: the stamp names exactly its six glazed OSM parts, th
 
 test('a glazed part draws as a curtain wall in the textured looks', () => {
   const curtain = bayLayer('modern', CURTAIN_STYLE, 'upper');
-  for (const look of ['photo', 'storybook', 'cartoon'] as const) {
+  for (const look of ['photo', 'storybook'] as const) {
     const b = meshBuildingFor(bridge({ material: 'glass' }), look)!;
     assert.equal(b.bare, false, look);
     assert.deepEqual(b.layers, { upper: curtain, ground: curtain, door: curtain }, look);
@@ -70,7 +70,7 @@ test('a glazed part draws as a curtain wall in the textured looks', () => {
 });
 
 test('byte-identical without the tag: no material, a non-glazing material, and the procedural looks draw as before', () => {
-  for (const look of ['photo', 'storybook', 'cartoon', 'procedural', 'untextured'] as const) {
+  for (const look of ['photo', 'storybook', 'procedural', 'untextured'] as const) {
     const before = meshBuildingFor(bridge(), look);
     assert.equal(before!.bare, true, look);
     assert.deepEqual(meshBuildingFor(bridge({ material: 'brick' }), look), before, look);

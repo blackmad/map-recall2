@@ -10,14 +10,11 @@ test('one era scheme: 1860 / 1915 / 1945, a boundary belongs to the period it op
   assert.equal(new Set(PERIODS.map(p => PERIOD_PRIORS[p].wall)).size, PERIODS.length, 'each period paints its own colour');
 });
 
-test('lookHex is the identity for the natural looks and keeps darks dark in cartoon', () => {
+test('lookHex is the identity for the natural looks and warms storybook', () => {
   for (const look of ['photo', 'procedural', 'untextured'] as const) assert.equal(lookHex('#A4523B', look), '#A4523B');
   // Values pinned from the pre-merge landmarkFronts.ts implementation.
   assert.equal(lookHex('#a4523b', 'storybook'), '#b84a37');
-  assert.equal(lookHex('#a4523b', 'cartoon'), '#e23d0e');
   assert.equal(lookHex('#808080', 'storybook'), '#888888');
-  // Iron and glass: lightness kept (below 0.35), only saturation pushed.
-  assert.equal(lookHex('#1f2121', 'cartoon'), '#1c2424');
 });
 
 test('roof tones: one table, photo is the city table, tone picks within range', () => {
@@ -25,13 +22,13 @@ test('roof tones: one table, photo is the city table, tone picks within range', 
   assert.equal(CITY_ROOF.flat, FLAT_ROOF_GREYS);
   assert.equal(roofTone('photo', 'tile', 0), ROOF_TONES.photo.tile[0]);
   assert.equal(roofTone('photo', 'tile', 1), ROOF_TONES.photo.tile.at(-1));
-  assert.equal(roofTone('cartoon', 'slate', 0.5), ROOF_TONES.cartoon.slate[1]);
+  assert.equal(roofTone('storybook', 'slate', 0.5), ROOF_TONES.storybook.slate[1]);
 });
 
 test('every look is a complete parameter set', () => {
   for (const look of BUILDING_LOOKS) {
     const v = LOOK_VARIANTS[look];
-    assert.ok(v.cells && Number.isFinite(v.shadeBands) && Number.isFinite(v.litWallGain), look);
+    assert.ok(v.cells && Number.isFinite(v.litWallGain), look);
     assert.equal(cellSetOf(look), look === 'untextured' ? 'procedural' : look);
   }
   assert.ok(Math.abs(LOOK_VARIANTS.photo.litWallGain * PHOTO_WALL_CELL_MEAN - 255) < 1e-9, 'lit photo walls show their tint');

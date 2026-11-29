@@ -123,7 +123,7 @@ export function paintStoneCanvas(doc: Document): HTMLCanvasElement {
   return canvas;
 }
 export function roofCanvas(doc: Document, kind: 'tile' | 'slate' | 'flat'): HTMLCanvasElement {
-  const data = paintRoofCell(kind, false), size = Math.round(Math.sqrt(data.length / 4)), canvas = doc.createElement('canvas');
+  const data = paintRoofCell(kind), size = Math.round(Math.sqrt(data.length / 4)), canvas = doc.createElement('canvas');
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext('2d')!, image = ctx.createImageData(size, size);
   for (let i = 0; i < data.length; i += 4) { image.data[i] = data[i]; image.data[i + 1] = data[i + 1]; image.data[i + 2] = data[i + 2]; image.data[i + 3] = 255; }

@@ -1,5 +1,8 @@
 "use strict";
 (() => {
+  // src/canalRecall/blockBuilding/compose.ts
+  var SHEET_PITCH = 0.045;
+
   // src/canalRecall/blockBuilding/cladding.ts
   var CLADDING = {
     ribs: { pitch: 0.5, min: 0.25, max: 2, w: 0.09, out: 0.04 },
@@ -13,16 +16,23 @@
 
   // src/canalRecall/facade/materials.ts
   function wallFamily(rgb) {
-    const [r, g, b] = rgb;
-    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const [r, g3, b] = rgb;
+    const max = Math.max(r, g3, b), min = Math.min(r, g3, b);
     const chroma = max - min;
-    const light = (r + g + b) / 3;
-    if (light < 52) return "paint";
-    if (chroma < 16 && light > 155) return "paint";
-    if (chroma < 24 && light > 180) return "stone";
+    const light2 = (r + g3 + b) / 3;
+    if (light2 < 52) return "paint";
+    if (chroma < 16 && light2 > 155) return "paint";
+    if (chroma < 24 && light2 > 180) return "stone";
     if (r > b + 6) return "brick";
     return chroma < 14 ? "paint" : "brick";
   }
+
+  // src/canalRecall/buildingRecipe/measureFacade.ts
+  var MEASURE_PROFILES = {
+    installGate: { groups: true, core: false, solidBody: true, clusterWall: false },
+    houseLine: { groups: true, core: true, solidBody: true, clusterWall: true }
+  };
+  var OPENING_SPLIT_DEFAULT = { ...MEASURE_PROFILES.installGate };
 
   // src/canalRecall/look/brickTone.ts
   var lin = (v) => {
@@ -31,17 +41,17 @@
   };
   var unlin = (c) => 255 * (c <= 31308e-7 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
   function rgbToLab(c) {
-    const [r, g, b] = c.map(lin);
-    const x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047, y = 0.2126 * r + 0.7152 * g + 0.0722 * b, z = (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883;
-    const f2 = (t) => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116;
-    return [116 * f2(y) - 16, 500 * (f2(x) - f2(y)), 200 * (f2(y) - f2(z))];
+    const [r, g3, b] = c.map(lin);
+    const x = (0.4124 * r + 0.3576 * g3 + 0.1805 * b) / 0.95047, y = 0.2126 * r + 0.7152 * g3 + 0.0722 * b, z = (0.0193 * r + 0.1192 * g3 + 0.9505 * b) / 1.08883;
+    const f4 = (t) => t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116;
+    return [116 * f4(y) - 16, 500 * (f4(x) - f4(y)), 200 * (f4(y) - f4(z))];
   }
   function labToRgb([L, a, b]) {
     const fy = (L + 16) / 116, fx = fy + a / 500, fz = fy - b / 200;
     const inv = (t) => t ** 3 > 216 / 24389 ? t ** 3 : (116 * t - 16) / (24389 / 27);
     const x = inv(fx) * 0.95047, y = inv(fy), z = inv(fz) * 1.08883;
-    const r = 3.2406 * x - 1.5372 * y - 0.4986 * z, g = -0.9689 * x + 1.8758 * y + 0.0415 * z, bb = 0.0557 * x - 0.204 * y + 1.057 * z;
-    return [r, g, bb].map((v) => Math.round(Math.max(0, Math.min(255, unlin(Math.max(0, v))))));
+    const r = 3.2406 * x - 1.5372 * y - 0.4986 * z, g3 = -0.9689 * x + 1.8758 * y + 0.0415 * z, bb = 0.0557 * x - 0.204 * y + 1.057 * z;
+    return [r, g3, bb].map((v) => Math.round(Math.max(0, Math.min(255, unlin(Math.max(0, v))))));
   }
 
   // src/canalRecall/look/palette.ts
@@ -49,30 +59,17 @@
   var PHOTO_CALM = { wallPull: 0.7, glassLift: 0.5, liftBrick: true };
   var DRAWN_CALM = { wallPull: 0.35, glassLift: 0.25, liftBrick: false };
   var LOOK_VARIANTS = {
-    photo: { cells: "photo", shadeBands: 0, flatColour: false, ...PHOTO_CALM, cartoonRoofCells: false, outline: false, litWallGain: 255 / PHOTO_WALL_CELL_MEAN },
-    procedural: { cells: "procedural", shadeBands: 0, flatColour: false, ...PHOTO_CALM, cartoonRoofCells: false, outline: false, litWallGain: 1 },
-    untextured: { cells: "procedural", shadeBands: 0, flatColour: true, ...PHOTO_CALM, cartoonRoofCells: false, outline: false, litWallGain: 1 },
+    photo: { cells: "photo", flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 255 / PHOTO_WALL_CELL_MEAN },
+    procedural: { cells: "procedural", flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 1 },
+    untextured: { cells: "procedural", flatColour: true, ...PHOTO_CALM, outline: false, litWallGain: 1 },
     // Storybook warms and lifts the natural palette a little, as an illustrator would.
     storybook: {
       cells: "storybook",
-      shadeBands: 0,
       flatColour: false,
       ...DRAWN_CALM,
-      cartoonRoofCells: false,
       outline: true,
       litWallGain: 1,
       tone: { hueShift: -4, satMul: 1.15, satAdd: 0, keepDarkBelow: 0, lightMul: 1, lightAdd: 0.03, lightMax: 0.9 }
-    },
-    // Cartoon: punchy but not neon; darks (glass, iron) stay dark so windows still read.
-    cartoon: {
-      cells: "cartoon",
-      shadeBands: 3,
-      flatColour: false,
-      ...DRAWN_CALM,
-      cartoonRoofCells: true,
-      outline: true,
-      litWallGain: 1,
-      tone: { hueShift: 0, satMul: 1.7, satAdd: 0.08, keepDarkBelow: 0.35, lightMul: 1.08, lightAdd: 0, lightMax: 0.85 }
     }
   };
   var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -83,8 +80,8 @@
     return [v >> 16 & 255, v >> 8 & 255, v & 255];
   }
   var rgbToHex = (c) => "#" + c.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, "0")).join("");
-  function rgbToHsl([r, g, b]) {
-    const R = r / 255, G2 = g / 255, B = b / 255, max = Math.max(R, G2, B), min = Math.min(R, G2, B), l = (max + min) / 2;
+  function rgbToHsl([r, g3, b]) {
+    const R = r / 255, G2 = g3 / 255, B = b / 255, max = Math.max(R, G2, B), min = Math.min(R, G2, B), l = (max + min) / 2;
     if (max === min) return [0, 0, l];
     const d = max - min, s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
     const h = max === R ? (G2 - B) / d + (G2 < B ? 6 : 0) : max === G2 ? (B - R) / d + 2 : (R - G2) / d + 4;
@@ -92,8 +89,8 @@
   }
   function hslToRgb([h, s, l]) {
     const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(h / 60 % 2 - 1)), m = l - c / 2;
-    const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
-    return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
+    const [r, g3, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+    return [(r + m) * 255, (g3 + m) * 255, (b + m) * 255];
   }
   var PERIOD_FROM = { canal: -Infinity, c19: 1860, school: 1915, modern: 1945 };
   function periodForYear(year) {
@@ -104,8 +101,7 @@
     procedural: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
     untextured: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
     photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
-    storybook: { tile: ["#b9553a", "#a94a33", "#c46a45"], slate: ["#556070", "#4a5666", "#657282"] },
-    cartoon: { tile: ["#e85a3c", "#f08a2b", "#d94a3a"], slate: ["#3f5f8f", "#2f4a78", "#4f7bb0"] }
+    storybook: { tile: ["#b9553a", "#a94a33", "#c46a45"], slate: ["#556070", "#4a5666", "#657282"] }
   };
   var ROOF_SLOT_TONES = {
     "gravel": { hex: "#9e9281", luma: [112, 156], cell: "flat" },
@@ -136,12 +132,6 @@
       c19: ["#c8664a", "#d98b5f", "#e0b36a", "#ead9b0", "#d9b995", "#c9a08c", "#c8664a"],
       school: ["#a8553f", "#9a5a48", "#b87a5c", "#c8664a", "#8a4e40"],
       modern: null
-    },
-    cartoon: {
-      canal: ["#d9453d", "#a8433a", "#3b3b4a", "#2a9d8f", "#4672b0", "#fffaf0", "#e8573d"],
-      c19: ["#e8573d", "#ee7f2c", "#f2b92e", "#f3e6c8", "#d96a4d", "#f2b92e"],
-      school: ["#d96a4d", "#e8573d", "#b9583f", "#ee7f2c"],
-      modern: null
     }
   };
   var PERIOD_PRIORS = {
@@ -150,6 +140,7 @@
     school: { label: "Amsterdamse School (1915-1944)", wall: PERIOD_WALLS.photo.school[0], roof: ROOF_TONES.photo.slate[0] },
     modern: { label: "post-war and contemporary (1945+)", wall: PERIOD_WALLS.photo.modern[0], roof: FLAT_ROOF_GREYS[0] }
   };
+  var SLOT_TILE_M = { brick: 3.36, stucco: 2.4, accent: 3.36, stone: 1.28, frame: 1, door: 1, glass: 1, roofTile: 1.2, slate: 1.2, bitumen: 1.2, paint: 1 };
   var CITY_BRICK_LIGHTNESS = [0.3, 0.6];
   var CITY_STONE = "#cfc8b8";
   function cityWallTint(hex2) {
@@ -219,7 +210,13 @@
     sand: [212, 194, 150],
     parkGravel: [198, 184, 152],
     parkPath: [110, 110, 112],
-    pond: "#46707c"
+    pond: "#46707c",
+    // Bare unpaved ground (open-ground-v1, lane open-ground-look 2026-11-10): BGT onverhard / half verhard earth. The PDOK
+    // 8 cm orthophoto's dehazed sunlit medians (scripts/own-ground/measure-open-ground-tones.ts) are 136,124,115 (luma 126)
+    // at the lane's spots and 192,185,170 (luma 185, the early-spring flight's dry raised lots in -11_5 / 10_-6) where most
+    // of it lies: as light as the paving-grey land. Drawn at the warm hue between them and luma ~147, with grit dabs at the
+    // land's tone, so it reads as earth, not as rideable paving, beside the courtyard-green meadow (luma 124).
+    bare: { base: [160, 144, 122], grit: [186, 174, 156] }
   };
 
   // src/canalRecall/look/measuredPeriodWalls.ts
@@ -381,6 +378,14 @@
   var DEFAULT_PALETTE = { street: { ...STREET_GROUND, brick: STREET_GROUND.klinker }, tones: GROUND_TONES };
 
   // src/canalRecall/look/sunny.ts
+  var SCENE_LOOKS = ["sunny", "legacy"];
+  var SCENE_LOOK_DEFAULT = "sunny";
+  function sceneLookFrom(search) {
+    const g3 = globalThis;
+    const m = /[?&]look=([\w-]+)/.exec(search ?? g3.location?.search ?? "");
+    const v = m?.[1] ?? g3.__canalRecallLook;
+    return SCENE_LOOKS.includes(v ?? "") ? v : SCENE_LOOK_DEFAULT;
+  }
   var srgbToLinear = (v) => {
     const s = v / 255;
     return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
@@ -432,8 +437,8 @@
     skyIntensity: +(SUNNY_BASE.skyIntensity * SUNNY_EXPOSURE).toFixed(4)
   };
   function scaleLinear(hex2, k) {
-    const lin2 = hexRgb(hex2).map((v) => srgbToLinear(v) * k), over = Math.max(1, ...lin2);
-    return rgbHex(lin2.map((c) => linearToSrgb(c / over)));
+    const lin3 = hexRgb(hex2).map((v) => srgbToLinear(v) * k), over = Math.max(1, ...lin3);
+    return rgbHex(lin3.map((c) => linearToSrgb(c / over)));
   }
   var MEDIAN_MEASURED_WALL = (() => {
     const walls2 = Object.keys(WALL_WHITE_POINTS).map(hexRgb), med = (a) => a.slice().sort((p, q2) => p - q2)[a.length >> 1];
@@ -452,6 +457,14 @@
   var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex2) => sunlitPeriodWall(hex2)) : null]));
   var SUNLIT_PERIOD_WALL_LISTS = sunlitLists(MEASURED_PERIOD_WALL_LISTS);
 
+  // src/canalRecall/buildingFacts.ts
+  var NOTHING_KNOWN = {
+    anonymous: "This building has no name or date in the map data.",
+    named: "The map data has no date for this building.",
+    place: "A mapped place; the map data has no date for its building."
+  };
+  var NOTHING_KNOWN_SET = new Set(Object.values(NOTHING_KNOWN));
+
   // src/canalRecall/genericFacades.ts
   var FACADE_STYLES = ["canal", "c19", "school", "postwar", "modern", "tower"];
   var FACADE_PIXELS_PER_M = 8;
@@ -462,8 +475,8 @@
   var cross2 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   var dot2 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   var RoofSink = class {
-    constructor(rect, h0, dims) {
-      this.rect = rect;
+    constructor(rect4, h0, dims) {
+      this.rect = rect4;
       this.h0 = h0;
       this.dims = dims;
     }
@@ -528,17 +541,792 @@
     /** An axis-aligned box in local coordinates, all six faces unless `open` names some (e.g. 'bottom'). */
     box(u0, u1, v0, v1, z0, z1, part, hex2, open = []) {
       const P2 = (u, v, z) => [u, v, z];
-      const f2 = (name2, a, b, c, d, hint) => {
+      const f4 = (name2, a, b, c, d, hint) => {
         if (!open.includes(name2)) this.quad(a, b, c, d, [0, 0], [1, 0], [1, 1], [0, 1], part, hint, hex2);
       };
-      f2("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
-      f2("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
-      f2("u0", P2(u0, v0, z0), P2(u0, v1, z0), P2(u0, v1, z1), P2(u0, v0, z1), [-1, 0, 0]);
-      f2("u1", P2(u1, v0, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u1, v0, z1), [1, 0, 0]);
-      f2("v0", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v0, z1), P2(u0, v0, z1), [0, -1, 0]);
-      f2("v1", P2(u0, v1, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u0, v1, z1), [0, 1, 0]);
+      f4("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
+      f4("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
+      f4("u0", P2(u0, v0, z0), P2(u0, v1, z0), P2(u0, v1, z1), P2(u0, v0, z1), [-1, 0, 0]);
+      f4("u1", P2(u1, v0, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u1, v0, z1), [1, 0, 0]);
+      f4("v0", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v0, z1), P2(u0, v0, z1), [0, -1, 0]);
+      f4("v1", P2(u0, v1, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u0, v1, z1), [0, 1, 0]);
     }
   };
+
+  // src/canalRecall/groundParts/redLightFront.ts
+  var RED_LIGHT_LOOK = {
+    doorM: 1.15,
+    headM: 2.7,
+    transomShare: 0.8,
+    kickM: 0.55,
+    postM: 0.13,
+    barM: 0.08,
+    frameOutM: 0.06,
+    tubeM: 0.07,
+    tubeGapM: 0.1,
+    tubeOutM: 0.08,
+    tubeInsetM: 0.06,
+    frameHex: "#d9d1b8",
+    kickHex: "#1d1a17",
+    curtainHex: "#7a1e22",
+    foldHex: "#5a1218",
+    roomHex: "#1a0e10",
+    transomHex: "#3a1a1c",
+    tubeHex: "#ff2a3a",
+    /** A gathered curtain covers this share of its door. */
+    gatheredShare: 0.3
+  };
+  function redLightDoors(a0, a1, f4 = {}) {
+    const L = RED_LIGHT_LOOK, w = a1 - a0;
+    if (!(w > L.postM * 2 + 0.4)) return [];
+    const n = f4.doors ?? Math.max(1, Math.round((w - L.postM) / L.doorM)), cell = (w - L.postM) / n;
+    return Array.from({ length: n }, (_, k) => [+(a0 + L.postM + k * cell).toFixed(4), +(a0 + (k + 1) * cell).toFixed(4)]);
+  }
+  function drawRedLightFront(b, a0, a1, z0, o, f4 = {}) {
+    const L = RED_LIGHT_LOOK, doors = redLightDoors(a0, a1, f4);
+    if (!doors.length) return;
+    const head = z0 + (f4.headM ?? L.headM), bar = z0 + (head - z0) * L.transomShare, kick = z0 + L.kickM;
+    const frame = f4.frameHex ?? L.frameHex, curtain = f4.curtainHex ?? L.curtainHex, gathered = f4.curtains === "gathered";
+    const of = o + L.frameOutM;
+    doors.forEach(([d0, d1], k) => {
+      b.panel(d0, d1, o, z0, kick, L.kickHex);
+      if (gathered) {
+        b.panel(d0, d1, o, kick, bar, L.roomHex);
+        const cw = (d1 - d0) * L.gatheredShare, left = k % 2 === 0;
+        curtainPanel(b, left ? d0 : d1 - cw, left ? d0 + cw : d1, o + 6e-3, kick, bar, curtain);
+      } else curtainPanel(b, d0, d1, o + 6e-3, kick, bar, curtain);
+      b.panel(d0, d1, o, bar, head, L.transomHex);
+    });
+    b.box(a0, a0 + L.postM, o, of, z0, head + L.barM, frame);
+    for (const [, d1] of doors) b.box(d1, d1 + L.postM, o, of, z0, head + L.barM, frame);
+    const end = doors[doors.length - 1][1] + L.postM;
+    b.box(a0, end, o, of, bar - L.barM / 2, bar + L.barM / 2, frame);
+    b.box(a0, end, o, of, head, head + L.barM, frame);
+    b.box(a0, end, o, of + 0.02, z0, z0 + 0.06, frame);
+    const tz0 = head + L.barM + L.tubeGapM, tz1 = tz0 + L.tubeM, to = o + L.tubeOutM;
+    if (f4.tube === "none") return;
+    if (f4.tube === "doors") for (const [d0, d1] of doors) b.box(d0 + L.tubeInsetM, d1 - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
+    else b.box(a0 + L.tubeInsetM, end - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
+  }
+  function curtainPanel(b, c0, c1, o, z0, z1, hex2) {
+    b.panel(c0, c1, o, z0, z1, hex2);
+    for (let a = c0 + 0.1; a < c1 - 0.06; a += 0.16) b.panel(a, a + 0.04, o + 3e-3, z0, z1, RED_LIGHT_LOOK.foldHex);
+  }
+
+  // src/canalRecall/buurtGenerator/kit/frontKit.ts
+  var erkerRowsOf = (k, rows) => Number.isInteger(k.storeys) && k.storeys >= 1 ? Math.min(rows, k.storeys) : rows;
+  var KIT_MULLION_SHARE = 0.3;
+  var KIT_FLAT_RISE_M = 0.55;
+
+  // src/canalRecall/buurtGenerator/kit/roofKit.ts
+  var PIER_LOOK = { halfM: 0.72, outM: 0.12, stackM: 1.2, stackBackM: 0.7, ribbonInsetM: 1.6 };
+  var RHYTHM_LOOK = { singleM: 2.2, singleGapM: 0.6, pairLightM: 1.3, pairPanelM: 0.45, footM: 0.85, maxHeightM: 1.8, transom: 0.27 };
+  var EAVES_LOOK = { overhangM: 0.9, thickM: 0.4, backM: 0.2, friezeM: 0.85, sillM: 0.08, bayM: 0.55, openM: 0.38, strutM: 0.06, dark: "#2c2a29" };
+  var ENTRY_LOOK = {
+    doorW: 1.1,
+    doorH: 2.3,
+    frameM: 0.12,
+    plateW: 2,
+    red: "#7a2420",
+    canopyZ: 2.8,
+    canopyW: 2.6,
+    bayCanopyW: 3.6,
+    canopyD: 0.8,
+    canopyT: 0.18,
+    groundShare: 0.71,
+    groundO: 0.12,
+    groundFootM: 0.9,
+    groundHeadM: 0.45,
+    bayW: 3.2,
+    bayGapM: 0.25,
+    minLightM: 0.9,
+    bayO: 0.15,
+    stairW: 0.55,
+    stairH: 1.3,
+    stairFootM: 0.9,
+    gableW: 2.2,
+    gableH: 1.5,
+    gableD: 0.5,
+    diamondM: 0.55,
+    dark: "#2f2b29"
+  };
+  var LOGGIA_LOOK = { parapetM: 1, headM: 0.25, sideM: 0.35, minM: 1.5, dark: "#2f2b29", backInsetM: 0.3 };
+  var friezeOf = (kit) => kit.eaves && kit.chequer ? kit.chequer.heightM : kit.eaves && kit.eaves.frieze !== false ? EAVES_LOOK.friezeM : 0;
+  var CHEQUER_LOOK = { frameM: 0.06, sillM: 0.08, sillOutM: 0.05, capM: 0.12, cellO: 5e-3, clearM: 0.08 };
+  var ATTIC_LOOK = { heightM: 1.3, sillM: 0.12, lightW: 0.32, lightH: 0.6, mullionM: 0.1, pitchM: 1.6, frameM: 0.05, endM: 0.4, glass: "#3e4a52" };
+  function eavesSlabOf(kit) {
+    const fz = friezeOf(kit), fa = kit.eaves?.fasciaM ?? EAVES_LOOK.thickM;
+    const z0 = kit.eaves?.lid ? Math.max(fz, KIT_FLAT_RISE_M + 0.03 - fa) : fz;
+    return { z0, z1: z0 + fa };
+  }
+  var PLATE_O = 0.09;
+  var GLASS_O = 0.1;
+  var FRAME_O = 0.115;
+  var RIBBON_LOOK = { footM: 1, heightM: 1.1, lightM: 1.2, frameM: 0.09, endM: 0.45 };
+  var ERKER_LOOK = {
+    /** White frames and slabs (the rows' frame white, rowFront.ts ROW_SHOP_FRAME family). */
+    white: "#ece9e1",
+    /** The lights' glass: the painter's casement glass (bayTextures.ts window glass, mid blue-grey). */
+    glass: "#4f5f69",
+    frameM: 0.07,
+    sillM: 0.16,
+    capM: 0.32,
+    capOutM: 0.08,
+    /** A light's foot above its floor and head under the next floor (m): the series' casement heights. */
+    lightFootM: 0.8,
+    lightHeadM: 0.35,
+    sideMarginM: 0.1
+  };
+  var TIMBER_LOOK = {
+    footM: 0.85,
+    headM: 0.3,
+    postM: 0.07,
+    railM: 0.1,
+    transom: 0.68,
+    transomM: 0.08,
+    toplightM: 0.32,
+    barM: 0.035,
+    casementM: 0.8,
+    mullionM: 0.08,
+    glass: "#9eabb1",
+    apronPanelM: 0.06,
+    partialCapGapM: 0.25
+  };
+  function pitchBandM(riseM, depthM, pitchDeg) {
+    return Math.max(0.3, Math.min(riseM / Math.tan(pitchDeg * Math.PI / 180), depthM / 2 - 0.4));
+  }
+  function drawErkers(s, kit, L, W2, e) {
+    const Lk = ERKER_LOOK, T = TIMBER_LOOK, z0 = kit.z0, ev = kit.eaves;
+    const zLine = kit.chequer ? 0 : !ev ? kit.capM : ev.lid ? eavesSlabOf(kit).z0 : friezeOf(kit);
+    const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
+    const H2 = (dc, doo, dz) => [e * doo, e * dc, dz];
+    for (const k of kit.erkers) {
+      const rows = erkerRowsOf(k, kit.attic && kit.rows > 1 && !k.storeys ? kit.rows - 1 : kit.rows), partial = rows < kit.rows, timber = k.front === "timber";
+      const z1 = partial ? z0 + rows * kit.storeyM - T.partialCapGapM : zLine;
+      const c0 = (k.a0 - 0.5) * W2, c1 = (k.a1 - 0.5) * W2, cm = (c0 + c1) / 2, d = Math.min(k.depthM, 1.2);
+      if (k.plates) {
+        const q2 = frontQuad(s, L, e);
+        for (const [p0, p1] of k.plates) if (p1 - p0 > 2e-3) q2((p0 - 0.5) * W2, (p1 - 0.5) * W2, z0, partial ? z1 : 0, PLATE_O, "plate");
+      }
+      const fw = Math.max(0.6, Math.min(c1 - c0, k.faceM || c1 - c0));
+      const canted = fw < c1 - c0 - 0.15;
+      const openL = k.a0 <= 5e-3 && !k.corner, openR = k.a1 >= 0.995 && !k.corner;
+      const fl = openL ? c0 : canted ? openR ? c1 - fw : cm - fw / 2 : c0, frr = openR ? c1 : canted ? openL ? c0 + fw : cm + fw / 2 : c1;
+      const plan = [[c0, 0], [fl, d], [frr, d], [c1, 0]];
+      for (let i = 0; i < 3; i++) {
+        if (i === 0 && openL || i === 2 && openR) continue;
+        const [pc, po] = plan[i], [qc, qo] = plan[i + 1], sl = Math.hypot(qc - pc, qo - po);
+        if (sl < 0.05) continue;
+        const nc = -(qo - po), no = qc - pc, nl = Math.hypot(nc, no), hint = H2(nc / nl, no / nl, 0);
+        const at = (f4, out2, z) => P2(pc + (qc - pc) * f4 + nc / nl * out2, po + (qo - po) * f4 + no / nl * out2, z);
+        s.quad(at(0, 0, z0), at(1, 0, z0), at(1, 0, z1), at(0, 0, z1), s.wallUv(0, z0), s.wallUv(sl, z0), s.wallUv(sl, z1), s.wallUv(0, z1), "plate", hint);
+        if (timber) {
+          timberFace(s, at, hint, sl, kit.storeyM, z0, z1, rows, !!k.apron, i === 0 || i === 1 && openL, i === 2 || i === 1 && openR);
+          continue;
+        }
+        const m = kit.erkerBands ? 0 : Math.min(Lk.sideMarginM, sl * 0.12) / sl;
+        for (let r = 0; r < kit.rows; r++) {
+          const zf = z0 + r * kit.storeyM, za = zf + Lk.lightFootM, zb = Math.min(zf + kit.storeyM - Lk.lightHeadM, z1 - 0.15);
+          if (zb - za < 0.6) continue;
+          s.quad(at(m, 0.02, za), at(1 - m, 0.02, za), at(1 - m, 0.02, zb), at(m, 0.02, zb), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, Lk.glass);
+          const fr = Lk.frameM / sl, strip = (f0, f12, zz0, zz1) => s.quad(at(f0, 0.04, zz0), at(f12, 0.04, zz0), at(f12, 0.04, zz1), at(f0, 0.04, zz1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, Lk.white);
+          strip(m, m + fr, za, zb);
+          strip(1 - m - fr, 1 - m, za, zb);
+          strip(m, 1 - m, zb - Lk.frameM, zb);
+          strip(m, 1 - m, za, za + Lk.frameM);
+          const zt = za + (zb - za) * 0.72;
+          strip(m, 1 - m, zt - Lk.frameM / 2, zt + Lk.frameM / 2);
+          const nl2 = Math.max(1, Math.round(sl * (1 - 2 * m) / 0.9));
+          if (nl2 > 1) for (let i2 = 1; i2 < nl2; i2++) {
+            const f4 = m + (1 - 2 * m) * i2 / nl2;
+            strip(f4 - fr / 2, f4 + fr / 2, za, zb);
+          }
+          else if (sl > 1.1) strip(0.5 - fr / 2, 0.5 + fr / 2, za, zt);
+        }
+      }
+      const out = Lk.capOutM, centre = P2(cm, -1, 0);
+      const ring = (z) => plan.map(([c, o], i) => P2(i === 0 ? c - out : i === 3 ? c + out : c + Math.sign(c - cm) * out, i === 1 || i === 2 ? o + out : o, z));
+      const slab2 = (za, zb) => {
+        const lo = ring(za), hi = ring(zb);
+        for (let i = 0; i < 3; i++) {
+          const mid = [(lo[i][0] + lo[i + 1][0]) / 2 - centre[0], (lo[i][1] + lo[i + 1][1]) / 2 - centre[1], 0];
+          s.quad(lo[i], lo[i + 1], hi[i + 1], hi[i], [0, 0], [0, 0], [0, 0], [0, 0], "trim", mid, Lk.white);
+        }
+        for (let i = 1; i < 3; i++) {
+          s.tri(lo[0], lo[i], lo[i + 1], [0, 0], [0, 0], [0, 0], "trim", [0, 0, -1], Lk.white);
+          s.tri(hi[0], hi[i], hi[i + 1], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], Lk.white);
+        }
+      };
+      slab2(z0 - Lk.sillM, z0);
+      slab2(z1, z1 + (ev && !partial && !kit.chequer ? ev.fasciaM ?? EAVES_LOOK.thickM : Lk.capM));
+    }
+  }
+  function timberFace(s, at, hint, sl, storeyM, z0, z1, rows, apron, postL, postR) {
+    const T = TIMBER_LOOK, wh = ERKER_LOOK.white;
+    const strip = (f0, f12, zz0, zz1, out = 0.04) => s.quad(at(f0, out, zz0), at(f12, out, zz0), at(f12, out, zz1), at(f0, out, zz1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, wh);
+    const pw = T.postM / sl, mw = T.mullionM / sl, bw = T.barM / sl;
+    for (let r = 0; r < rows; r++) {
+      const zf = z0 + r * storeyM, za = zf + T.footM, zb = Math.min(zf + storeyM - T.headM, z1 - 0.1);
+      if (zb - za < 0.6) continue;
+      if (apron && r === 0) {
+        strip(0, 1, zf, za, 0.03);
+        const zm = (zf + za) / 2;
+        strip(0, 1, zm - T.apronPanelM / 2, zm + T.apronPanelM / 2, 0.045);
+      }
+      s.quad(at(0, 0.02, za), at(1, 0.02, za), at(1, 0.02, zb), at(0, 0.02, zb), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, T.glass);
+      strip(0, postL ? pw * 1.4 : pw, za, zb);
+      strip(1 - (postR ? pw * 1.4 : pw), 1, za, zb);
+      strip(0, 1, zb - T.railM, zb);
+      strip(0, 1, za, za + T.railM);
+      strip(0, 1, za - 0.05, za + 0.02, 0.07);
+      const zt = za + (zb - za) * T.transom;
+      strip(0, 1, zt - T.transomM / 2, zt + T.transomM / 2);
+      const nc = Math.max(1, Math.round(sl / T.casementM));
+      for (let i = 1; i < nc; i++) {
+        const f4 = i / nc;
+        strip(f4 - mw / 2, f4 + mw / 2, za, zb);
+      }
+      const np = Math.max(2, Math.round(sl / T.toplightM));
+      for (let i = 1; i < np; i++) {
+        const f4 = i / np;
+        if (nc > 1 && Array.from({ length: nc - 1 }, (_, j) => (j + 1) / nc).some((g3) => Math.abs(g3 - f4) < mw)) continue;
+        strip(f4 - bw / 2, f4 + bw / 2, zt, zb - T.railM);
+      }
+    }
+  }
+  var kitDrawsFront = (k) => !!(k.erkers.length || k.ribbon || k.attic || k.raised?.length || k.rhythm || k.stairAxis || k.counted || k.eaves || k.sides || k.loggias || k.entries?.length || k.balconies?.length || k.panes || k.cants?.length || k.windowFronts?.length || k.chequer);
+  function drawKitFront(s, kit, L, W2, e) {
+    if (kit.rhythm) drawRhythm(s, kit, L, W2, e);
+    else if (kit.stairAxis) drawStairAxis(s, kit, L, W2, e);
+    else if (kit.counted) drawCounted(s, kit, L, W2, e);
+    else if (kit.panes && !kit.loggias) drawPanes(s, kit, L, W2, e);
+    if (kit.attic) drawAttic(s, kit, L, W2, e);
+    else if (kit.ribbon) drawRibbon(s, kit, L, W2, e);
+    if (kit.sides) drawPiers(s, kit, L, W2, e);
+    if (kit.loggias) drawLoggias(s, kit, L, W2, e);
+    if (kit.chequer) drawChequer(s, kit, L, W2, e);
+    if (kit.eaves) drawEaves(s, kit, L, W2, e);
+    drawErkers(s, kit, L, W2, e);
+    if (kit.balconies?.length) drawBalconies(s, kit, L, W2, e);
+    if (kit.entries?.length) drawEntries(s, kit, L, W2, e);
+    if (kit.raised?.length) drawRaised(s, kit, L, W2, e);
+    if (kit.cants?.length) drawCants(s, kit, L, W2, e);
+    if (kit.windowFronts?.length) drawWindowFronts(s, kit, L, W2, e);
+  }
+  var WINDOW_FRONT_O = 0.06;
+  function drawWindowFronts(s, kit, L, W2, e) {
+    const q2 = frontQuad(s, L, e), z0 = kit.footZ ?? kit.z0 - 3, o = PLATE_O + WINDOW_FRONT_O;
+    const sink = {
+      panel: (a0, a1, oo, z1, z2, hex2) => q2(a0, a1, z1, z2, oo, "trim", hex2),
+      box: (a0, a1, o0, o1, z1, z2, hex2) => frontBox(s, L, e, a0, a1, o0, o1, z1, z2, "trim", hex2)
+    };
+    for (const w of kit.windowFronts ?? []) {
+      const c0 = (w.a0 - 0.5) * W2, c1 = (w.a1 - 0.5) * W2;
+      drawRedLightFront(sink, c0, c1, z0, o, w);
+      const head = z0 + (w.headM ?? RED_LIGHT_LOOK.headM) + RED_LIGHT_LOOK.barM;
+      if (kit.z0 - head > 0.02) q2(c0, c1, head, kit.z0, o - 2e-3, "plate");
+    }
+  }
+  function drawCants(s, kit, L, W2, e) {
+    const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z], z0 = kit.footZ ?? kit.z0 - 3, z1 = -0.02;
+    for (const k of kit.cants ?? []) {
+      const c0 = (k.a0 - 0.5) * W2, cp = (k.ap - 0.5) * W2, c1 = (k.a1 - 0.5) * W2, o = k.outM, b = PLATE_O - 0.02;
+      const face = (ca, oa, cb, ob) => {
+        const l = Math.hypot(cb - ca, ob - oa);
+        if (l < 0.02) return;
+        const nc = -(ob - oa) / l, no = (cb - ca) / l;
+        s.quad(P2(ca, oa, z0), P2(cb, ob, z0), P2(cb, ob, z1), P2(ca, oa, z1), s.wallUv(0, z0), s.wallUv(l, z0), s.wallUv(l, z1), s.wallUv(0, z1), "plate", [e * no, e * nc, 0]);
+      };
+      face(c0, b, cp, o);
+      face(cp, o, c1, b);
+      if (k.plates) {
+        const q2 = frontQuad(s, L, e);
+        for (const [p0, p1] of k.plates) if (p1 - p0 > 2e-3) q2((p0 - 0.5) * W2, (p1 - 0.5) * W2, z0, z1, PLATE_O, "plate");
+      }
+      const atL = k.ap <= 1e-4, atR = k.ap >= 0.9999;
+      if (atL && !kit.joins?.left || atR && !kit.joins?.right) face(atR ? cp : cp, atR ? o : b, atR ? cp : cp, atR ? b : o);
+      s.tri(P2(c0, b, z1), P2(cp, o, z1), P2(c1, b, z1), [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], kit.roofHex ?? "#6b6560");
+    }
+  }
+  var RAISED_LOOK = { backM: 0.35, copingM: 0.08, copingOutM: 0.04 };
+  function drawRaised(s, kit, L, W2, e) {
+    const R = RAISED_LOOK;
+    for (const r of kit.raised ?? []) {
+      const c0 = (r.a0 - 0.5) * W2, c1 = (r.a1 - 0.5) * W2, out = r.outM ?? r.faceM ?? 0.01, foot = r.outM ? kit.footZ ?? kit.z0 : -0.05;
+      const back = r.depthM ?? R.backM;
+      if (r.round) {
+        drawRoundRaised(s, kit, L, e, r, c0, c1, out, foot);
+        continue;
+      }
+      frontBox(s, L, e, c0, c1, -back, out, foot, r.riseM, "plate");
+      if (r.cap) {
+        const C = RAISED_CAP_LOOK;
+        frontBox(s, L, e, c0 - C.outM, c1 + C.outM, -back - C.outM, out + C.outM, r.riseM, r.riseM + C.heightM, "trim", ERKER_LOOK.white);
+      } else frontBox(s, L, e, c0 - R.copingOutM, c1 + R.copingOutM, -back - R.copingOutM, out + R.copingOutM, r.riseM, r.riseM + R.copingM, "plate");
+      if (r.lights) raisedLights(s, kit, L, e, r, c0, c1, out);
+    }
+  }
+  var RAISED_CAP_LOOK = { heightM: 0.18, outM: 0.15 };
+  var ROUND_RAISED_LOOK = { segments: 16 };
+  function drawRoundRaised(s, kit, L, e, r, c0, c1, out, foot) {
+    const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
+    const cc = (c0 + c1) / 2, rad = (c1 - c0) / 2, n = ROUND_RAISED_LOOK.segments, R = RAISED_LOOK, C = RAISED_CAP_LOOK;
+    const ring = (rr, z0, z1, part, hex2) => {
+      for (let i = 0; i < n; i++) {
+        const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n, m = (a + b) / 2;
+        const ca = cc + rr * Math.cos(a), oa = out + rr * Math.sin(a), cb = cc + rr * Math.cos(b), ob = out + rr * Math.sin(b);
+        const ua = rr * a, ub = rr * b, uv = (u, z) => part === "plate" ? s.wallUv(u, z) : [0, 0];
+        s.quad(P2(cb, ob, z0), P2(ca, oa, z0), P2(ca, oa, z1), P2(cb, ob, z1), uv(ub, z0), uv(ua, z0), uv(ua, z1), uv(ub, z1), part, [e * Math.sin(m), e * Math.cos(m), 0], hex2);
+      }
+    };
+    const disc3 = (rr, z, part, up, hex2) => {
+      for (let i = 0; i < n; i++) {
+        const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n;
+        const A = P2(cc + rr * Math.cos(a), out + rr * Math.sin(a), z), B = P2(cc + rr * Math.cos(b), out + rr * Math.sin(b), z), O = P2(cc, out, z);
+        if (up) s.tri(O, A, B, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex2);
+        else s.tri(O, B, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex2);
+      }
+    };
+    ring(rad, foot, r.riseM, "plate");
+    const lid = r.cap ? { rr: rad + C.outM, h: C.heightM, part: "trim", hex: ERKER_LOOK.white } : { rr: rad + R.copingOutM, h: R.copingM, part: "plate", hex: void 0 };
+    ring(lid.rr, r.riseM, r.riseM + lid.h, lid.part, lid.hex);
+    disc3(lid.rr, r.riseM, lid.part, false, lid.hex);
+    disc3(lid.rr, r.riseM + lid.h, lid.part, true, lid.hex);
+    if (r.lights) raisedLights(s, kit, L, e, { ...r, lights: 1 }, cc - rad * 0.5, cc + rad * 0.5, out + rad);
+  }
+  var RAISED_LIGHT_LOOK = { footM: 0.7, maxHeightM: 1.4, headM: 0.5, maxWidthM: 1.3, gapM: 0.45, minRiseM: 1.9 };
+  function raisedLights(s, kit, L, e, r, c0, c1, out) {
+    const P2 = RAISED_LIGHT_LOOK, n = r.lights, rows = r.riseM < P2.minRiseM ? 0 : Math.max(1, Math.floor((r.riseM - P2.headM) / kit.storeyM + 0.25));
+    const q2 = frontQuadAt(s, L, e, out), cw = (c1 - c0) / n, w = Math.min(P2.maxWidthM, cw - P2.gapM);
+    if (w < 0.4) return;
+    for (let k = 0; k < rows; k++) {
+      const za = k * kit.storeyM + P2.footM, zb = Math.min(za + P2.maxHeightM, Math.min((k + 1) * kit.storeyM, r.riseM) - P2.headM);
+      if (zb - za < 0.5) continue;
+      for (let i = 0; i < n; i++) {
+        const m = c0 + cw * (i + 0.5);
+        light(q2, m - w / 2, m + w / 2, za, zb, w > 1.1);
+      }
+    }
+  }
+  function frontBox(s, L, e, c0, c1, o0, o1, z0, z1, part, hex2) {
+    const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
+    const uv = (a, z) => part === "plate" ? s.wallUv(a, z) : [0, 0];
+    s.quad(P2(c0, o1, z0), P2(c1, o1, z0), P2(c1, o1, z1), P2(c0, o1, z1), uv(c0, z0), uv(c1, z0), uv(c1, z1), uv(c0, z1), part, [e, 0, 0], hex2);
+    s.quad(P2(c0, o0, z1), P2(c0, o1, z1), P2(c1, o1, z1), P2(c1, o0, z1), uv(c0, o0), uv(c0, o1), uv(c1, o1), uv(c1, o0), part, [0, 0, 1], hex2);
+    s.quad(P2(c0, o0, z0), P2(c1, o0, z0), P2(c1, o1, z0), P2(c0, o1, z0), uv(c0, o0), uv(c1, o0), uv(c1, o1), uv(c0, o1), part, [0, 0, -1], hex2);
+    for (const [c, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(c, o0, z0), P2(c, o1, z0), P2(c, o1, z1), P2(c, o0, z1), uv(o0, z0), uv(o1, z0), uv(o1, z1), uv(o0, z1), part, [0, e * sg, 0], hex2);
+  }
+  function drawEntries(s, kit, L, W2, e) {
+    const E = ENTRY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e), gz = kit.groundZ ?? kit.z0 - 3;
+    const cells = kit.entries?.find((x) => x.cells)?.cells;
+    if (cells) {
+      const taken = (kit.entries ?? []).map((en) => {
+        const h = Math.min(entryHalfM(en), W2 / 2 - 0.1), c = Math.max(-W2 / 2 + h, Math.min(W2 / 2 - h, (en.a - 0.5) * W2));
+        return [c - h, c + h];
+      });
+      q2(-W2 / 2, W2 / 2, gz + 0.05, kit.z0 - 0.05, PLATE_O - 4e-3 + E.groundO, "plate");
+      const cw = W2 / cells, ww = cw * E.groundShare;
+      for (let i = 0; i < cells; i++) {
+        const c0 = -W2 / 2 + i * cw + (cw - ww) / 2, c1 = c0 + ww;
+        if (taken.some(([a, b]) => c1 > a + 0.05 && c0 < b - 0.05)) continue;
+        light(frontQuadAt(s, L, e, E.groundO), c0, c1, gz + E.groundFootM, kit.z0 - E.groundHeadM, ww > 1.1);
+      }
+    }
+    for (const en of kit.entries ?? []) {
+      if (en.kind === "porch" || en.kind === "portiek" || en.kind === "arched") {
+        drawEntryKind(s, kit, L, W2, e, en, gz);
+        continue;
+      }
+      const bay = en.kind === "gable-bay", half = Math.min(bay ? E.bayW / 2 : E.plateW / 2, W2 / 2 - 0.1), c = Math.max(-W2 / 2 + half, Math.min(W2 / 2 - half, (en.a - 0.5) * W2));
+      const o = bay ? E.bayO : E.groundO;
+      if (bay) {
+        frontBox(s, L, e, c - half, c + half, 0, E.bayO, gz, 0, "plate");
+        if (en.cells) {
+          const cw = W2 / en.cells, ww = cw * E.groundShare, b0 = c - half, b1 = c + half;
+          for (let i = 0; i < en.cells; i++) {
+            const w0 = -W2 / 2 + i * cw + (cw - ww) / 2, w1 = w0 + ww;
+            if (!(w1 > b0 && w0 < b1)) continue;
+            q2(w0 - 0.06, w1 + 0.06, kit.z0 + 0.05, -0.05, PLATE_O, "plate");
+            for (const [f0, f12] of [[w0, b0 - E.bayGapM], [b1 + E.bayGapM, w1]]) if (f12 - f0 >= E.minLightM)
+              for (let r = 0; r < kit.rows; r++) {
+                const za = kit.z0 + r * kit.storeyM + RHYTHM_LOOK.footM;
+                light(q2, f0, f12, za, Math.min(za + RHYTHM_LOOK.maxHeightM, kit.z0 + (r + 1) * kit.storeyM - 0.5), f12 - f0 > 1.1);
+              }
+          }
+        }
+        const sw = E.stairW / 2;
+        for (let r = 0; r < kit.rows; r++) {
+          const za = kit.z0 + r * kit.storeyM + E.stairFootM, zb = Math.min(za + E.stairH, kit.z0 + (r + 1) * kit.storeyM - 0.3);
+          if (zb - za > 0.5) light(frontQuadAt(s, L, e, o), c - sw, c + sw, za, zb, false);
+        }
+        const gw = E.gableW / 2;
+        frontBox(s, L, e, c - gw, c + gw, o - E.gableD, o + 0.02, -0.05, E.gableH, "trim", wh);
+        frontBox(s, L, e, c - gw - 0.1, c + gw + 0.1, o - E.gableD, o + 0.1, E.gableH, E.gableH + 0.15, "trim", wh);
+        const P2 = (cc, z) => [e * (L / 2 + o + 0.04), e * cc, z], d = E.diamondM / 2, zm = E.gableH * 0.55;
+        s.quad(P2(c, zm - d), P2(c + d, zm), P2(c, zm + d), P2(c - d, zm), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], E.dark);
+      } else q2(c - half, c + half, gz, gz + E.doorH + 0.35, PLATE_O + o, "plate");
+      const qd = frontQuadAt(s, L, e, o), dw = E.doorW / 2, f4 = E.frameM;
+      qd(c - dw - f4, c + dw + f4, gz, gz + E.doorH + f4, PLATE_O + 5e-3, "trim", wh);
+      qd(c - dw, c + dw, gz, gz + E.doorH, GLASS_O + 5e-3, "trim", E.red);
+      if (en.kind !== "door") {
+        const cw = Math.min((bay ? E.bayCanopyW : E.canopyW) / 2, W2 / 2);
+        frontBox(s, L, e, c - cw, c + cw, o, o + E.canopyD, gz + E.canopyZ, gz + E.canopyZ + E.canopyT, "trim", wh);
+      }
+    }
+  }
+  var ENTRY_KIND_LOOK = {
+    timber: "#7a4a2a",
+    timberDark: "#4a2e1d",
+    glass: "#33302d",
+    stone: "#aaa59b",
+    recess: "#24211e",
+    step: "#8f8a82",
+    porch: { widthM: 4, heightM: 2.9, pierM: 0.5, pierO: 0.3, canopyT: 0.3, canopyO: 0.45, canopyOverM: 0.1, leafM: 1, toplightM: 0.45, paneM: 0.3, stileM: 0.09 },
+    portiek: { widthM: 1.6, heightM: 2.6, revealM: 0.3, revealO: 0.25, doorW: 1, doorShare: 0.6, headM: 0.4, doorH: 2.2, stepM: 0.17, steps: 3 },
+    arched: { widthM: 1.8, springM: 2, ringM: 0.28, ringO: 0.06, doorW: 1, doorH: 2.2, segs: 12 }
+  };
+  function entryHalfM(en) {
+    const K2 = ENTRY_KIND_LOOK;
+    if (en.kind === "porch") return (en.widthM ?? K2.porch.widthM) / 2 + K2.porch.pierM;
+    if (en.kind === "portiek") return (en.widthM ?? K2.portiek.widthM) / 2 + K2.portiek.revealM;
+    if (en.kind === "arched") return (en.widthM ?? K2.arched.widthM) / 2 + K2.arched.ringM;
+    return en.kind === "gable-bay" ? ENTRY_LOOK.bayW / 2 : ENTRY_LOOK.plateW / 2;
+  }
+  function drawEntryKind(s, kit, L, W2, e, en, gz) {
+    const K2 = ENTRY_KIND_LOOK, o = ENTRY_LOOK.groundO, half = Math.min(entryHalfM(en), W2 / 2 - 0.1), c = Math.max(-W2 / 2 + half, Math.min(W2 / 2 - half, (en.a - 0.5) * W2));
+    const q2 = frontQuadAt(s, L, e, o), base = PLATE_O + o, door = en.doorHex ?? K2.timber;
+    const top = Math.min(kit.z0 - 0.1, gz + (en.kind === "porch" ? K2.porch.heightM + K2.porch.canopyT : en.kind === "portiek" ? K2.portiek.heightM + K2.portiek.revealM : K2.arched.springM + (en.widthM ?? K2.arched.widthM) / 2 + K2.arched.ringM) + 0.15);
+    q2(c - half, c + half, gz, top, PLATE_O, "plate");
+    if (en.kind === "porch") {
+      const P2 = K2.porch, w = Math.min(en.widthM ?? P2.widthM, 2 * (half - P2.pierM)), h = Math.min(P2.heightM, top - gz - P2.canopyT), a = c - w / 2, b = c + w / 2;
+      q2(a, b, gz, gz + h, PLATE_O + 4e-3, "trim", K2.timber);
+      const n = Math.max(1, Math.round(w / P2.leafM)), lw = w / n, zt = gz + h - P2.toplightM;
+      for (let i = 0; i < n; i++) {
+        const l0 = a + i * lw, l1 = l0 + lw;
+        q2(l0 + 0.14, l1 - 0.14, gz + 0.9, zt - 0.14, PLATE_O + 8e-3, "trim", K2.glass);
+        if (i) q2(l0 - P2.stileM / 2, l0 + P2.stileM / 2, gz, zt, PLATE_O + 0.012, "trim", K2.timberDark);
+      }
+      q2(a, b, zt + 0.07, gz + h - 0.07, PLATE_O + 8e-3, "trim", K2.glass);
+      q2(a, b, zt - 0.04, zt + 0.07, PLATE_O + 0.012, "trim", K2.timber);
+      const m = Math.max(2, Math.round(w / P2.paneM));
+      for (let i = 1; i < m; i++) {
+        const x = a + w * i / m;
+        q2(x - 0.025, x + 0.025, zt + 0.07, gz + h - 0.07, PLATE_O + 0.012, "trim", K2.timber);
+      }
+      for (const [p0, p1] of [[a - P2.pierM, a], [b, b + P2.pierM]]) frontBox(s, L, e, p0, p1, base - 0.02, base + P2.pierO, gz, gz + h, "trim", K2.stone);
+      frontBox(s, L, e, a - P2.pierM - P2.canopyOverM, b + P2.pierM + P2.canopyOverM, base - 0.02, base + P2.canopyO, gz + h, gz + h + P2.canopyT, "trim", K2.stone);
+    } else if (en.kind === "portiek") {
+      const P2 = K2.portiek, w = Math.min(en.widthM ?? P2.widthM, 2 * (half - P2.revealM)), h = Math.min(P2.heightM, top - gz - P2.revealM), a = c - w / 2, b = c + w / 2;
+      q2(a, b, gz, gz + h, PLATE_O + 4e-3, "trim", K2.recess);
+      const dw = Math.min(P2.doorW, w * P2.doorShare) / 2, sh = P2.steps * P2.stepM;
+      q2(c - dw, c + dw, gz + sh, gz + Math.min(h - P2.headM, sh + P2.doorH), PLATE_O + 8e-3, "trim", door);
+      for (let i = 0; i < P2.steps; i++) q2(a, b, gz + i * P2.stepM, gz + i * P2.stepM + 0.05, PLATE_O + 0.012 + (P2.steps - i) * 0.01, "trim", K2.step);
+      frontBox(s, L, e, a - P2.revealM, a, base - 0.02, base + P2.revealO, gz, gz + h + P2.revealM, "plate");
+      frontBox(s, L, e, b, b + P2.revealM, base - 0.02, base + P2.revealO, gz, gz + h + P2.revealM, "plate");
+      frontBox(s, L, e, a, b, base - 0.02, base + P2.revealO, gz + h, gz + h + P2.revealM, "plate");
+    } else {
+      const A = K2.arched, r = Math.min((en.widthM ?? A.widthM) / 2, half - A.ringM), zs = gz + Math.min(A.springM, top - gz - r - A.ringM);
+      q2(c - r, c + r, gz, zs, PLATE_O + 4e-3, "trim", K2.recess);
+      const strips = A.segs;
+      for (let i = 0; i < strips; i++) {
+        const x0 = -r + 2 * r * i / strips, x1 = x0 + 2 * r / strips, xm = Math.min(Math.abs(x0), Math.abs(x1));
+        q2(c + x0, c + x1, zs - 0.01, zs + Math.sqrt(Math.max(0, r * r - xm * xm)), PLATE_O + 4e-3, "trim", K2.recess);
+      }
+      const P2 = (x, z) => [e * (L / 2 + base + A.ringO), e * x, z], R = r + A.ringM;
+      for (let i = 0; i < A.segs; i++) {
+        const t0 = Math.PI * (1 - i / A.segs), t1 = Math.PI * (1 - (i + 1) / A.segs);
+        const p = [[r, t0], [R, t0], [R, t1], [r, t1]].map(([rr, t]) => P2(c + rr * Math.cos(t), zs + rr * Math.sin(t)));
+        s.quad(p[0], p[3], p[2], p[1], s.wallUv(c + r * Math.cos(t0), zs), s.wallUv(c + r * Math.cos(t1), zs), s.wallUv(c + R * Math.cos(t1), zs + 0.2), s.wallUv(c + R * Math.cos(t0), zs + 0.2), "plate", [e, 0, 0]);
+      }
+      for (const [j0, j1] of [[c - R, c - r], [c + r, c + R]]) q2(j0, j1, gz, zs, PLATE_O + A.ringO, "plate");
+      const dw = Math.min(r > 1.05 ? 2 * A.doorW : A.doorW, 2 * r - 0.3) / 2, dz = gz + Math.min(A.doorH, zs - gz);
+      q2(c - dw, c + dw, gz, dz, PLATE_O + 8e-3, "trim", door);
+      if (r > 1.05) q2(c - 0.04, c + 0.04, gz, dz, PLATE_O + 0.012, "trim", K2.timberDark);
+    }
+  }
+  var BALCONY_LOOK = { depthM: 1, slabM: 0.2, railM: 1, barM: 0.025, barGapM: 0.11, railBarM: 0.05, slab: "#c9c4b8", dark: "#262828" };
+  function drawBalconies(s, kit, L, W2, e) {
+    const B = BALCONY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e), top = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
+    const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
+    for (const b of kit.balconies ?? []) {
+      const c0 = (b.a0 - 0.5) * W2, c1 = (b.a1 - 0.5) * W2, d = PLATE_O + (b.depthM ?? B.depthM), hex2 = b.rail === "white" || b.rail === "solid" ? wh : B.dark;
+      const r0 = (b.from ?? 1) - 1, r1 = Math.min(kit.rows, b.storeys ? r0 + b.storeys : top);
+      for (let r = r0; r < r1; r++) {
+        const zf = kit.z0 + r * kit.storeyM, zr = zf + B.railM;
+        frontBox(s, L, e, c0, c1, PLATE_O - 0.02, d, zf - B.slabM, zf, "trim", B.slab);
+        if (b.rail === "solid") {
+          frontBox(s, L, e, c0, c1, d - 0.12, d, zf, zr, "trim", wh);
+          continue;
+        }
+        frontBox(s, L, e, c0, c1, d - B.railBarM, d, zr - B.railBarM, zr, "trim", hex2);
+        q2(c0, c1, zf + 0.08, zf + 0.08 + B.railBarM, d - B.railBarM / 2, "trim", hex2);
+        const n = Math.max(2, Math.round((c1 - c0) / B.barGapM));
+        for (let i = 0; i <= n; i++) {
+          const x = c0 + (c1 - c0) * i / n, h = B.barM / 2;
+          q2(Math.max(c0, x - h), Math.min(c1, x + h), zf, zr, d - B.railBarM / 2, "trim", hex2);
+        }
+        const m = Math.max(2, Math.round((d - PLATE_O) / B.barGapM));
+        for (const [c, sg] of [[c0, -1], [c1, 1]]) {
+          const hint = [0, e * sg, 0];
+          s.quad(P2(c, PLATE_O, zr - B.railBarM), P2(c, d, zr - B.railBarM), P2(c, d, zr), P2(c, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex2);
+          for (let i = 0; i < m; i++) {
+            const o = PLATE_O + (d - PLATE_O) * i / m, h = B.barM / 2;
+            s.quad(P2(c, o - h, zf), P2(c, o + h, zf), P2(c, o + h, zr), P2(c, o - h, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex2);
+          }
+        }
+      }
+    }
+  }
+  var PANES_LOOK = { footM: 0.9, headM: 0.3, rows: 2, paneM: 0.3, share: 0.42, widthShare: 0.62, barM: 0.035, mullionM: 0.08, overO: 0.045 };
+  function drawPanes(s, kit, L, W2, e) {
+    const Pn = PANES_LOOK, p = kit.panes, wh = ERKER_LOOK.white, f4 = ERKER_LOOK.frameM, q2 = frontQuadAt(s, L, e, Pn.overO), rows = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
+    if (rows < 1) return;
+    q2(-W2 / 2, W2 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    const cw = W2 / p.cells, ww = cw * (p.widthShare ?? Pn.widthShare), share = p.share ?? Pn.share, pr = p.rows ?? Pn.rows, pane = p.paneM ?? Pn.paneM;
+    const spans = kit.erkers.map((k) => ({ c0: (Math.min(k.a0, ...(k.plates ?? []).map((x) => x[0])) - 0.5) * W2, c1: (Math.max(k.a1, ...(k.plates ?? []).map((x) => x[1])) - 0.5) * W2, rows: erkerRowsOf(k, kit.rows) }));
+    for (let r = 0; r < rows; r++) {
+      const za = kit.z0 + r * kit.storeyM + Pn.footM, zb = kit.z0 + (r + 1) * kit.storeyM - Pn.headM, zt = zb - (zb - za) * share;
+      if (zb - za < 0.8) continue;
+      for (let i = 0; i < p.cells; i++) {
+        const c0 = -W2 / 2 + i * cw + (cw - ww) / 2, c1 = c0 + ww;
+        if (spans.some((k) => r < k.rows && c1 > k.c0 - 0.05 && c0 < k.c1 + 0.05)) continue;
+        q2(c0, c1, za, zb, GLASS_O, "trim", ERKER_LOOK.glass);
+        q2(c0, c0 + f4, za, zb, FRAME_O, "trim", wh);
+        q2(c1 - f4, c1, za, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, zb - f4, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, za, za + f4, FRAME_O, "trim", wh);
+        q2(c0, c1, zt - f4 / 2, zt + f4 / 2, FRAME_O, "trim", wh);
+        q2((c0 + c1) / 2 - Pn.mullionM / 2, (c0 + c1) / 2 + Pn.mullionM / 2, za, zt, FRAME_O, "trim", wh);
+        const n = Math.max(2, Math.round((c1 - c0) / pane));
+        for (let j = 1; j < n; j++) {
+          const x = c0 + (c1 - c0) * j / n;
+          q2(x - Pn.barM / 2, x + Pn.barM / 2, zt, zb, FRAME_O, "trim", wh);
+        }
+        if (pr === 2) {
+          const zm = (zt + zb) / 2;
+          q2(c0, c1, zm - Pn.barM / 2, zm + Pn.barM / 2, FRAME_O, "trim", wh);
+        }
+      }
+    }
+  }
+  function frontQuadAt(s, L, e, o) {
+    const q2 = frontQuad(s, L, e);
+    return (c0, c1, z0, z1, oo, part, hex2) => q2(c0, c1, z0, z1, oo + o, part, hex2);
+  }
+  function frontQuad(s, L, e) {
+    const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
+    return (c0, c1, z0, z1, o, part, hex2, hint = [e, 0, 0]) => s.quad(P2(c0, o, z0), P2(c1, o, z0), P2(c1, o, z1), P2(c0, o, z1), part === "plate" ? s.wallUv(c0, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z1) : [0, 0], part === "plate" ? s.wallUv(c0, z1) : [0, 0], part, hint, hex2);
+  }
+  function light(q2, c0, c1, za, zb, bar) {
+    const f4 = ERKER_LOOK.frameM, wh = ERKER_LOOK.white, zt = zb - (zb - za) * RHYTHM_LOOK.transom;
+    q2(c0, c1, za, zb, GLASS_O, "trim", ERKER_LOOK.glass);
+    q2(c0, c0 + f4, za, zb, FRAME_O, "trim", wh);
+    q2(c1 - f4, c1, za, zb, FRAME_O, "trim", wh);
+    q2(c0, c1, zb - f4, zb, FRAME_O, "trim", wh);
+    q2(c0, c1, za, za + f4, FRAME_O, "trim", wh);
+    q2(c0, c1, zt - f4 / 2, zt + f4 / 2, FRAME_O, "trim", wh);
+    if (bar) q2((c0 + c1) / 2 - f4 / 2, (c0 + c1) / 2 + f4 / 2, za, zt, FRAME_O, "trim", wh);
+  }
+  function drawRhythm(s, kit, L, W2, e) {
+    const R = RHYTHM_LOOK, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
+    if (rows < 1) return;
+    q2(-W2 / 2, W2 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    const pairL = kit.sides?.left === "pair", pairR = kit.sides?.right === "pair", reach = R.pairPanelM + R.pairLightM;
+    const a = -W2 / 2 + (pairL ? reach : 0), b = W2 / 2 - (pairR ? reach : 0);
+    const n = b - a > 1.2 ? Math.max(1, Math.round((b - a) / (R.singleM + R.singleGapM * 2))) : 0, sw = n ? Math.min(R.singleM, (b - a) / n - R.singleGapM) : 0;
+    for (let r = 0; r < rows; r++) {
+      const za = kit.z0 + r * kit.storeyM + R.footM, zb = za + Math.min(R.maxHeightM, kit.storeyM - 1.2);
+      for (let i = 0; i < n; i++) {
+        const c = a + (b - a) * (i + 0.5) / n;
+        light(q2, c - sw / 2, c + sw / 2, za, zb, true);
+      }
+      for (const [on, sg] of [[pairL, -1], [pairR, 1]]) if (on) {
+        const wall = sg * W2 / 2, inner = wall - sg * R.pairPanelM, far = wall - sg * reach;
+        light(q2, Math.min(inner, far), Math.max(inner, far), za, zb, R.pairLightM > 1.1);
+        q2(Math.min(wall, inner), Math.max(wall, inner), za, zb, GLASS_O + 5e-3, "trim", ERKER_LOOK.white);
+      }
+    }
+  }
+  var COUNTED_LOOK = { minGapM: 0.35 };
+  function drawCounted(s, kit, L, W2, e) {
+    const R = RHYTHM_LOOK, k = kit.counted, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
+    if (rows < 1) return;
+    const cw = W2 / k.n, sw = Math.min(k.widthM, cw - COUNTED_LOOK.minGapM);
+    if (sw < 0.4) return;
+    q2(-W2 / 2, W2 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    for (let r = 0; r < rows; r++) {
+      const za = kit.z0 + r * kit.storeyM + R.footM, zb = za + Math.min(R.maxHeightM, kit.storeyM - 1.2);
+      for (let i = 0; i < k.n; i++) {
+        const m = -W2 / 2 + cw * (i + 0.5);
+        light(q2, m - sw / 2, m + sw / 2, za, zb, sw > 1.1);
+      }
+    }
+  }
+  var STAIR_LOOK = { lightM: 0.6, heightM: 0.9, footM: 1.2, gapM: 0.5 };
+  function drawStairAxis(s, kit, L, W2, e) {
+    const R = RHYTHM_LOOK, S = STAIR_LOOK, st = kit.stairAxis, q2 = frontQuad(s, L, e), rows = kit.rows - (kit.ribbon || kit.attic ? 1 : 0);
+    if (rows < 1) return;
+    q2(-W2 / 2, W2 / 2, kit.z0 + 0.05, kit.z0 + rows * kit.storeyM - 0.05, PLATE_O, "plate");
+    const c = Math.max(-W2 / 2 + S.lightM / 2 + 0.1, Math.min(W2 / 2 - S.lightM / 2 - 0.1, -W2 / 2 + st.a * W2));
+    const segs = [[-W2 / 2, c - S.lightM / 2 - S.gapM], [c + S.lightM / 2 + S.gapM, W2 / 2]].filter(([a, b]) => b - a > 1);
+    const total = segs.reduce((n, [a, b]) => n + b - a, 0);
+    const counts = segs.map(([a, b]) => Math.round(st.wide * (b - a) / (total || 1)));
+    if (counts.length === 2 && counts[0] + counts[1] !== st.wide) counts[(segs[0][1] - segs[0][0]) / Math.max(1, counts[0]) > (segs[1][1] - segs[1][0]) / Math.max(1, counts[1]) ? 0 : 1] += st.wide - counts[0] - counts[1];
+    if (counts.length === 1) counts[0] = st.wide;
+    for (let r = 0; r < rows; r++) {
+      const za = kit.z0 + r * kit.storeyM + R.footM, zb = za + Math.min(R.maxHeightM, kit.storeyM - 1.2);
+      segs.forEach(([a, b], k) => {
+        const n = Math.max(0, counts[k]), sw = n ? Math.min(R.singleM, (b - a) / n - R.singleGapM) : 0;
+        for (let i = 0; i < n; i++) {
+          const m = a + (b - a) * (i + 0.5) / n;
+          light(q2, m - sw / 2, m + sw / 2, za, zb, sw > 1.1);
+        }
+      });
+      const sa = kit.z0 + r * kit.storeyM + S.footM, sb = Math.min(sa + S.heightM, kit.z0 + (r + 1) * kit.storeyM - 0.3);
+      if (sb - sa > 0.4) light(q2, c - S.lightM / 2, c + S.lightM / 2, sa, sb, false);
+    }
+  }
+  function drawPiers(s, kit, L, W2, e) {
+    const Pl = PIER_LOOK, q2 = frontQuad(s, L, e), o1 = PLATE_O + Pl.outM;
+    for (const sg of [-1, 1]) {
+      if ((sg < 0 ? kit.sides?.left : kit.sides?.right) !== "pier") continue;
+      const wall = sg * W2 / 2, inner = wall - sg * Pl.halfM, c0 = Math.min(wall, inner), c1 = Math.max(wall, inner);
+      q2(c0, c1, kit.z0, Pl.stackM, o1, "plate");
+      const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z], hint = [0, -e * sg, 0];
+      s.quad(P2(inner, -Pl.stackBackM, 0), P2(inner, o1, 0), P2(inner, o1, Pl.stackM), P2(inner, -Pl.stackBackM, Pl.stackM), s.wallUv(0, 0), s.wallUv(o1 + Pl.stackBackM, 0), s.wallUv(o1 + Pl.stackBackM, Pl.stackM), s.wallUv(0, Pl.stackM), "plate", hint);
+      s.quad(P2(inner, 0, kit.z0), P2(inner, o1, kit.z0), P2(inner, o1, 0), P2(inner, 0, 0), s.wallUv(0, kit.z0), s.wallUv(o1, kit.z0), s.wallUv(o1, 0), s.wallUv(0, 0), "plate", hint);
+      q2(c0, c1, 0, Pl.stackM, -Pl.stackBackM, "plate", void 0, [-e, 0, 0]);
+      s.quad(P2(c0, -Pl.stackBackM, Pl.stackM), P2(c1, -Pl.stackBackM, Pl.stackM), P2(c1, o1, Pl.stackM), P2(c0, o1, Pl.stackM), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], "#6b6560");
+    }
+  }
+  function drawLoggias(s, kit, L, W2, e) {
+    const G2 = LOGGIA_LOOK, q2 = frontQuad(s, L, e);
+    const taken = kit.erkers.map((k) => [(Math.min(k.a0, ...(k.plates ?? []).map((p) => p[0])) - 0.5) * W2, (Math.max(k.a1, ...(k.plates ?? []).map((p) => p[1])) - 0.5) * W2]).sort((a, b) => a[0] - b[0]);
+    const runs = [];
+    let x = -W2 / 2;
+    for (const [a, b] of taken) {
+      if (a > x) runs.push([x, a]);
+      x = Math.max(x, b);
+    }
+    if (x < W2 / 2) runs.push([x, W2 / 2]);
+    for (const [a0, b0] of runs) {
+      const a = a0 + G2.sideM, b = b0 - G2.sideM;
+      if (b - a < G2.minM) continue;
+      q2(a0, b0, kit.z0, 0, PLATE_O, "plate");
+      for (let r = 0; r < kit.rows; r++) {
+        const zf = kit.z0 + r * kit.storeyM, za = zf + G2.parapetM, zb = zf + kit.storeyM - G2.headM;
+        q2(a, b, za, zb, PLATE_O + 5e-3, "trim", G2.dark);
+        const n = Math.max(1, Math.round((b - a - 2 * G2.backInsetM) / 1.2)), w = (b - a - 2 * G2.backInsetM) / n;
+        for (let i = 0; i < n; i++) light(q2, a + G2.backInsetM + i * w + 0.08, a + G2.backInsetM + (i + 1) * w - 0.08, za + 0.05, zb - 0.15, false);
+        q2(a, b, za - 0.06, za, FRAME_O, "trim", ERKER_LOOK.white);
+      }
+    }
+  }
+  function drawEaves(s, kit, L, W2, e) {
+    const E = EAVES_LOOK, ov = kit.eaves.overhangM, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e);
+    const fz = friezeOf(kit), lattice = fz > 0 && !kit.chequer;
+    if (lattice) {
+      q2(-W2 / 2, W2 / 2, 0, E.friezeM, PLATE_O, "trim", wh);
+      q2(-W2 / 2, W2 / 2, -E.sillM / 2, E.sillM, FRAME_O + 0.02, "trim", wh);
+    }
+    const n = lattice ? Math.max(1, Math.round(W2 / E.bayM)) : 0, bay = W2 / Math.max(1, n), za = E.sillM + 0.06, zb = E.friezeM - 0.06;
+    for (let i = 0; i < n; i++) {
+      const c = -W2 / 2 + (i + 0.5) * bay, h = Math.min(E.openM, bay - 0.12) / 2;
+      q2(c - h, c + h, za, zb, GLASS_O, "trim", E.dark);
+      const P3 = (cc, z) => [e * (L / 2 + FRAME_O), e * cc, z], t = E.strutM / 2;
+      for (const sg of [-1, 1]) s.quad(P3(c - t, za), P3(c + t, za), P3(c + sg * h + t, zb), P3(c + sg * h - t, zb), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], wh);
+    }
+    const cL = -W2 / 2 - (kit.joins?.left ? 0 : ov), cR = W2 / 2 + (kit.joins?.right ? 0 : ov), { z0: zb0, z1: zt } = eavesSlabOf(kit);
+    const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
+    if (kit.eaves.lid && zb0 > fz) q2(-W2 / 2, W2 / 2, fz - 0.02, zb0, PLATE_O, "plate");
+    s.quad(P2(cL, -E.backM, zb0), P2(cR, -E.backM, zb0), P2(cR, ov, zb0), P2(cL, ov, zb0), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, -1], wh);
+    s.quad(P2(cL, ov, zb0), P2(cR, ov, zb0), P2(cR, ov, zt), P2(cL, ov, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], wh);
+    s.quad(P2(cL, ov, zt), P2(cR, ov, zt), P2(cR, -E.backM, zt), P2(cL, -E.backM, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], wh);
+    for (const [c, sg, open] of [[cL, -1, kit.joins?.left], [cR, 1, kit.joins?.right]]) if (!open)
+      s.quad(P2(c, -E.backM, zb0), P2(c, ov, zb0), P2(c, ov, zt), P2(c, -E.backM, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, e * sg, 0], wh);
+  }
+  function drawChequer(s, kit, L, W2, e) {
+    const C = kit.chequer, K2 = CHEQUER_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e), h = C.heightM;
+    q2(-W2 / 2, W2 / 2, 0, h, PLATE_O, "plate");
+    const spans = [];
+    const lt = C.lights;
+    if (lt) {
+      const fit = Math.max(0, Math.floor((W2 - 2 * ATTIC_LOOK.endM - lt.widthM) / lt.pitchM) + 1), n = lt.group ? Math.min(lt.group, fit) : fit;
+      const za = lt.footM ?? (h - lt.heightM) / 2, zb = za + lt.heightM, f4 = K2.frameM;
+      for (let i = 0; i < n; i++) {
+        const c = (i - (n - 1) / 2) * lt.pitchM, c0 = c - lt.widthM / 2, c1 = c + lt.widthM / 2;
+        spans.push([c0 - K2.clearM, c1 + K2.clearM]);
+        q2(c0, c1, za, zb, GLASS_O + 0.01, "trim", ATTIC_LOOK.glass);
+        q2(c0, c0 + f4, za, zb, FRAME_O, "trim", wh);
+        q2(c1 - f4, c1, za, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, zb - f4, zb, FRAME_O, "trim", wh);
+        q2(c0, c1, za, za + f4, FRAME_O, "trim", wh);
+        frontBox(s, L, e, c0 - 0.04, c1 + 0.04, PLATE_O, PLATE_O + K2.sillOutM, za - K2.sillM, za, "trim", wh);
+      }
+    }
+    const free = (a, b) => {
+      let runs = [[a, b]];
+      for (const [x0, x1] of spans) runs = runs.flatMap(([r0, r1]) => x1 <= r0 || x0 >= r1 ? [[r0, r1]] : [...x0 > r0 ? [[r0, x0]] : [], ...x1 < r1 ? [[x1, r1]] : []]);
+      return runs.filter(([r0, r1]) => r1 - r0 > 0.01);
+    };
+    const o = PLATE_O + K2.cellO, cm = C.cellM;
+    if (C.pattern === "stripes") {
+      for (let r = 0, z1 = h; z1 - cm > -1e-6; r++, z1 -= cm) {
+        if (r % 2 === 0) continue;
+        for (const [r0, r1] of free(-W2 / 2, W2 / 2)) q2(r0, r1, z1 - cm, z1, o, "trim", C.lightHex);
+      }
+    } else if (C.pattern === "chequer") {
+      const rows = Math.min(C.rows ?? Infinity, Math.floor(h / cm + 1e-6)), cols = Math.floor(W2 / cm + 1e-6);
+      for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) {
+        const hex2 = (i + r) % 2 === 0 ? C.lightHex : C.darkHex;
+        if (!hex2) continue;
+        const c0 = -W2 / 2 + i * cm, c1 = c0 + cm;
+        if (spans.some(([x0, x1]) => c1 > x0 + 1e-6 && c0 < x1 - 1e-6)) continue;
+        q2(c0, c1, h - (r + 1) * cm, h - r * cm, o, "trim", hex2);
+      }
+    }
+    if (!kit.eaves) frontBox(s, L, e, -W2 / 2, W2 / 2, 0, PLATE_O + 0.04, h, h + K2.capM, "trim", wh);
+  }
+  function drawAttic(s, kit, L, W2, e) {
+    const A = ATTIC_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e), pitch = kit.attic?.pitchM ?? A.pitchM;
+    const h = Math.min(kit.attic?.heightM ?? A.heightM, kit.storeyM - 0.2), zb = -h;
+    q2(-W2 / 2, W2 / 2, -kit.storeyM + 0.05, -0.02, PLATE_O, "plate");
+    q2(-W2 / 2, W2 / 2, zb, 0, PLATE_O + 5e-3, "trim", wh);
+    q2(-W2 / 2, W2 / 2, zb - A.sillM, zb, FRAME_O + 0.02, "trim", wh);
+    const lh = Math.min(A.lightH, h - 0.3), za = zb + (h - lh) / 2, pw = 2 * A.lightW + A.mullionM;
+    const n = Math.max(1, Math.floor((W2 - 2 * A.endM + pitch - pw) / pitch));
+    if (lh < 0.25) return;
+    for (let i = 0; i < n; i++) {
+      const c = (i - (n - 1) / 2) * pitch, c0 = c - pw / 2, c1 = c + pw / 2;
+      q2(c0, c1, za, za + lh, GLASS_O + 0.01, "trim", A.glass);
+      const f4 = A.frameM;
+      q2(c0, c0 + f4, za, za + lh, FRAME_O, "trim", wh);
+      q2(c1 - f4, c1, za, za + lh, FRAME_O, "trim", wh);
+      q2(c0, c1, za, za + f4, FRAME_O, "trim", wh);
+      q2(c0, c1, za + lh - f4, za + lh, FRAME_O, "trim", wh);
+      q2(c - A.mullionM / 2, c + A.mullionM / 2, za, za + lh, FRAME_O, "trim", wh);
+    }
+  }
+  function drawRibbon(s, kit, L, W2, e) {
+    const Rl = RIBBON_LOOK, wh = ERKER_LOOK.white, z0 = -kit.storeyM, za = z0 + Rl.footM, zb = za + Rl.heightM;
+    const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
+    const hint = [e, 0, 0];
+    const endOf = (side) => kit.sides?.[side] === "pier" ? PIER_LOOK.ribbonInsetM : kit.joins?.[side] ? 0 : Rl.endM;
+    const cL = -W2 / 2 + endOf("left"), cR = W2 / 2 - endOf("right"), openL = endOf("left") === 0, openR = endOf("right") === 0;
+    const q2 = (c0, c1, z0q, z1q, o, part, hex2) => s.quad(P2(c0, o, z0q), P2(c1, o, z0q), P2(c1, o, z1q), P2(c0, o, z1q), part === "plate" ? s.wallUv(c0, z0q) : [0, 0], part === "plate" ? s.wallUv(c1, z0q) : [0, 0], part === "plate" ? s.wallUv(c1, z1q) : [0, 0], part === "plate" ? s.wallUv(c0, z1q) : [0, 0], part, hint, hex2);
+    q2(-W2 / 2, W2 / 2, z0 + 0.05, -0.02, 0.09, "plate");
+    if (cR - cL < 0.8) return;
+    q2(cL, cR, za, zb, 0.1, "trim", ERKER_LOOK.glass);
+    const f4 = Rl.frameM, n = Math.max(1, Math.round((cR - cL) / Rl.lightM));
+    q2(cL, cR, za - f4, za, 0.115, "trim", wh);
+    q2(cL, cR, zb, zb + f4, 0.115, "trim", wh);
+    q2(cL, cR, za + (zb - za) * 0.62 - f4 / 2, za + (zb - za) * 0.62 + f4 / 2, 0.115, "trim", wh);
+    for (let i = 0; i <= n; i++) {
+      const c = cL + (cR - cL) * i / n;
+      if (i === 0 && openL || i === n && openR) continue;
+      q2(Math.max(cL, c - f4 / 2), Math.min(cR, c + f4 / 2), za, zb, 0.115, "trim", wh);
+    }
+  }
 
   // src/canalRecall/roofFootprint.ts
   function openRing(points) {
@@ -597,12 +1385,12 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function rectDecal(s, f2, e, v0, v1, z0, z1, hex2, proud = PROUD) {
-    const u = f2 + e * proud;
+  function rectDecal(s, f4, e, v0, v1, z0, z1, hex2, proud = PROUD) {
+    const u = f4 + e * proud;
     s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
   }
-  function outlineBand(s, prof, f2, e, bw, hex2, from = 0, to = Infinity) {
-    const u = f2 + e * PROUD;
+  function outlineBand(s, prof, f4, e, bw, hex2, from = 0, to = Infinity) {
+    const u = f4 + e * PROUD;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (Math.max(y0, y1) < from || Math.min(y0, y1) > to) continue;
@@ -614,19 +1402,19 @@
       s.quad(a, b, c, d, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
     }
   }
-  function fanDecal(s, f2, e, centre, rim, hex2, proud = PROUD_HI) {
-    const u = f2 + e * proud;
+  function fanDecal(s, f4, e, centre, rim, hex2, proud = PROUD_HI) {
+    const u = f4 + e * proud;
     for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
   }
-  function gableAccents(s, g) {
-    const { shape, prof, f: f2, e, W, trimHex } = g, half = W / 2;
+  function gableAccents(s, g3) {
+    const { shape, prof, f: f4, e, W: W2, trimHex } = g3, half = W2 / 2;
     const top = Math.max(...prof.map((p) => p[1]));
     if (shape === "plain") {
-      outlineBand(s, prof, f2, e, 0.2, trimHex);
+      outlineBand(s, prof, f4, e, 0.2, trimHex);
       return;
     }
     if (shape === "cornice") {
-      corniceFront(s, g, top);
+      corniceFront(s, g3, top);
       return;
     }
     if (shape === "step") {
@@ -636,62 +1424,792 @@
         const hi = Math.max(y0, y1), lo = Math.min(y0, y1), inward = x0 < 0 ? 1 : -1;
         for (let k = 0, z = hi - 0.02; z - 0.24 > lo + 0.02 && k < 2; k++, z -= 0.27) {
           const w = k % 2 === 0 ? 0.36 : 0.22;
-          rectDecal(s, f2, e, inward > 0 ? x0 : x0 - w, inward > 0 ? x0 + w : x0, z - 0.24, z, trimHex);
+          rectDecal(s, f4, e, inward > 0 ? x0 : x0 - w, inward > 0 ? x0 + w : x0, z - 0.24, z, trimHex);
         }
       }
-      speklagen(s, prof, f2, e, top, trimHex, [0.3, 0.62]);
+      speklagen(s, prof, f4, e, top, trimHex, [0.3, 0.62]);
       return;
     }
-    if (shape === "raisedNeck" || shape === "clock" || shape === "neck" || shape === "bell") outlineBand(s, prof, f2, e, shape === "clock" ? 0.22 : 0.16, trimHex);
-    if (shape === "neck") speklagen(s, prof, f2, e, top, trimHex, [0.45]);
+    if (shape === "raisedNeck" || shape === "clock" || shape === "neck" || shape === "bell") outlineBand(s, prof, f4, e, shape === "clock" ? 0.22 : 0.16, trimHex);
+    if (shape === "neck") speklagen(s, prof, f4, e, top, trimHex, [0.45]);
     if (shape === "raisedNeck") {
       for (const side of [-1, 1]) {
-        const arc = g.claws?.[side < 0 ? 0 : 1];
+        const arc = g3.claws?.[side < 0 ? 0 : 1];
         if (!arc || arc.length < 2) continue;
         const cx2 = side * Math.min(...arc.map((p) => Math.abs(p[0]))), cy = Math.min(...arc.map((p) => p[1]));
-        fanDecal(s, f2, e, [cx2, cy], arc, trimHex);
+        fanDecal(s, f4, e, [cx2, cy], arc, trimHex);
       }
-      crown(s, prof, f2, e, top, trimHex, g.crownBase ?? top - 0.6);
-      speklagen(s, prof, f2, e, top, trimHex, [0.62]);
+      crown(s, prof, f4, e, top, trimHex, g3.crownBase ?? top - 0.6);
+      speklagen(s, prof, f4, e, top, trimHex, [0.62]);
     }
-    if (shape === "clock") crown(s, prof, f2, e, top, trimHex, g.crownBase ?? top - 0.6);
+    if (shape === "clock") crown(s, prof, f4, e, top, trimHex, g3.crownBase ?? top - 0.6);
     if (shape === "bell") {
       const span2 = profileSpan(prof, top - 0.5);
-      if (span2) rectDecal(s, f2, e, span2[0] + 0.05, span2[1] - 0.05, top - 0.5, top - 0.34, trimHex);
+      if (span2) rectDecal(s, f4, e, span2[0] + 0.05, span2[1] - 0.05, top - 0.5, top - 0.34, trimHex);
     }
-    if (shape === "spout" && g.shutters) spoutShutters(s, prof, f2, e, half, top, trimHex, g.shutterHex);
+    if (shape === "spout" && g3.shutters) spoutShutters(s, prof, f4, e, half, top, trimHex, g3.shutterHex);
   }
-  function crown(s, prof, f2, e, top, hex2, base) {
+  function crown(s, prof, f4, e, top, hex2, base) {
     const rim = prof.filter((p) => p[1] >= base - 1e-6);
     if (rim.length < 3 || top - base < 0.15) return;
-    fanDecal(s, f2, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex2);
+    fanDecal(s, f4, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex2);
   }
-  function speklagen(s, prof, f2, e, top, hex2, at) {
+  function speklagen(s, prof, f4, e, top, hex2, at) {
     for (const t of at) {
       const y = top * t, a = profileSpan(prof, y), b = profileSpan(prof, y + 0.15);
       if (!a || !b) continue;
       const v0 = Math.max(a[0], b[0]) + 0.02, v1 = Math.min(a[1], b[1]) - 0.02;
-      if (v1 - v0 > 0.5) rectDecal(s, f2, e, v0, v1, y, y + 0.15, hex2);
+      if (v1 - v0 > 0.5) rectDecal(s, f4, e, v0, v1, y, y + 0.15, hex2);
     }
   }
-  function spoutShutters(s, prof, f2, e, half, top, trimHex, shutterHex) {
+  function spoutShutters(s, prof, f4, e, half, top, trimHex, shutterHex) {
     const y0 = 0.3, h = Math.min(1.5, top * 0.45), span2 = profileSpan(prof, y0 + h + 0.1);
     if (!span2) return;
     const w = Math.min(1, half * 0.4, span2[1] - span2[0] - 0.35);
     if (w < 0.5 || h < 0.8) return;
-    rectDecal(s, f2, e, -w / 2 - 0.08, w / 2 + 0.08, y0 - 0.08, y0 + h + 0.08, trimHex);
-    rectDecal(s, f2, e, -w / 2, -0.025, y0, y0 + h, shutterHex, PROUD_HI);
-    rectDecal(s, f2, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
+    rectDecal(s, f4, e, -w / 2 - 0.08, w / 2 + 0.08, y0 - 0.08, y0 + h + 0.08, trimHex);
+    rectDecal(s, f4, e, -w / 2, -0.025, y0, y0 + h, shutterHex, PROUD_HI);
+    rectDecal(s, f4, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
   }
-  function corniceFront(s, g, top) {
-    const { f: f2, e, W, trimHex } = g, depth = 0.42, h = 0.48, over = 0.08;
-    const u0 = Math.min(f2, f2 + e * depth), u1 = Math.max(f2, f2 + e * depth);
-    s.box(u0, u1, -W / 2 - over, W / 2 + over, top - h, top + 0.05, "trim", trimHex);
-    rectDecal(s, f2, e, -W / 2, W / 2, top - h - 0.34, top - h - 0.06, trimHex);
-    for (const side of [-1, 1]) rectDecal(s, f2, e, side < 0 ? -W / 2 : W / 2 - 0.3, side < 0 ? -W / 2 + 0.3 : W / 2, -1.6, top - h - 0.06, trimHex);
+  function corniceFront(s, g3, top) {
+    const { f: f4, e, W: W2, trimHex } = g3, depth = 0.42, h = 0.48, over = 0.08;
+    const u0 = Math.min(f4, f4 + e * depth), u1 = Math.max(f4, f4 + e * depth);
+    s.box(u0, u1, -W2 / 2 - over, W2 / 2 + over, top - h, top + 0.05, "trim", trimHex);
+    rectDecal(s, f4, e, -W2 / 2, W2 / 2, top - h - 0.34, top - h - 0.06, trimHex);
+    for (const side of [-1, 1]) rectDecal(s, f4, e, side < 0 ? -W2 / 2 : W2 / 2 - 0.3, side < 0 ? -W2 / 2 + 0.3 : W2 / 2, -1.6, top - h - 0.06, trimHex);
   }
-  function vergeBoards(s, f2, e, edges, hex2, bw = 0.22) {
-    for (const [a, b] of edges) outlineBand(s, [a, b], f2, e, bw, hex2);
+  function vergeBoards(s, f4, e, edges, hex2, bw = 0.22) {
+    for (const [a, b] of edges) outlineBand(s, [a, b], f4, e, bw, hex2);
+  }
+
+  // src/canalRecall/terraceRows.ts
+  var KX = 111320 * Math.cos(52.37 * Math.PI / 180);
+
+  // src/canalRecall/crownOutline.ts
+  var EPS = 1e-5;
+  var finite = (...v) => {
+    if (!v.every(Number.isFinite)) throw new Error("Non-finite assembly dimension");
+  };
+  var positive = (...v) => {
+    finite(...v);
+    if (v.some((n) => n <= 0)) throw new Error("Assembly dimension must be positive");
+  };
+  var round = (v, d = 3) => Math.round(v * 10 ** d) / 10 ** d;
+  var clamp2 = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function crownShoulderCurve(shoulder, segments = 8) {
+    return Array.from({ length: segments + 1 }, (_, i) => {
+      const u = i / segments;
+      if (shoulder === "concave") {
+        const a = u * Math.PI / 2;
+        return [Math.sin(a), 1 - Math.cos(a)];
+      }
+      if (shoulder === "ogee") return [u, u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2];
+      if (shoulder === "straight") return [u, u];
+      return [u, Math.sin(u * Math.PI / 2)];
+    });
+  }
+  function canalhouseCrownProfile(type, widthM, eavesM, topM, neckWidthM, shoulderM, steps, options = {}) {
+    positive(widthM, eavesM);
+    finite(topM, neckWidthM, shoulderM, steps);
+    if (topM < eavesM || neckWidthM < 0 || neckWidthM > widthM || shoulderM < eavesM || shoulderM > topM) throw new Error("Invalid crown profile dimensions");
+    const crest = options.crestWidthM ?? neckWidthM, cap = options.cap ?? "flat", rise = options.capRiseM ?? 0;
+    finite(crest, rise, options.shoulderCurve ?? 1);
+    if (crest < 0 || crest > neckWidthM || rise < 0 || rise > topM - shoulderM + EPS || !["flat", "rounded", "pediment", "segmental"].includes(cap) || cap === "flat" && rise !== 0 || cap !== "flat" && (crest === 0 || rise === 0) || options.shoulderCurve !== void 0 && (options.shoulderCurve < 0.25 || options.shoulderCurve > 8) || options.shoulder !== void 0 && !["concave", "ogee", "straight", "convex"].includes(options.shoulder)) throw new Error("Invalid crown cap or shoulder dimensions");
+    if (Object.keys(options).length && !["klok", "hals", "lijst"].includes(type)) throw new Error("Cap controls require a clock, neck or list crown");
+    const mid = widthM / 2, left = (widthM - neckWidthM) / 2, right = widthM - left;
+    if (type === "lijst" && !Object.keys(options).length) return [[0, eavesM], [widthM, eavesM]];
+    if (type === "punt") return [[0, eavesM], [mid, topM], [widthM, eavesM]];
+    if (type === "trap") {
+      if (!Number.isInteger(steps) || steps < 1 || steps > 20) throw new Error("Invalid observed step count");
+      const out = [[0, eavesM]];
+      for (let i = 1; i <= steps; i++) {
+        const x = left * i / steps, y = eavesM + (topM - eavesM) * i / steps;
+        out.push([x, out.at(-1)[1]], [x, y]);
+      }
+      out.push([right, topM]);
+      for (let i = steps; i >= 1; i--) {
+        const x = widthM - left * i / steps, yHigh = eavesM + (topM - eavesM) * i / steps, yLow = eavesM + (topM - eavesM) * (i - 1) / steps;
+        if (i < steps) out.push([x, yHigh]);
+        out.push([x, yLow]);
+      }
+      out.push([widthM, eavesM]);
+      return out;
+    }
+    const capBase = topM - rise, capLeft = mid - crest / 2, capRight = mid + crest / 2;
+    const capPoints = [[left, capBase], [capLeft, capBase]];
+    if (cap === "rounded") for (let i = 1; i <= 12; i++) {
+      const angle = Math.PI * (1 - i / 12);
+      capPoints.push([mid + crest / 2 * Math.cos(angle), capBase + rise * Math.sin(angle)]);
+    }
+    else if (cap === "pediment") capPoints.push([mid, topM], [capRight, capBase]);
+    else if (cap === "segmental") {
+      const half = crest / 2, radius = (half * half + rise * rise) / (2 * rise), centreY = topM - radius, sweep = Math.asin(Math.min(1, half / radius));
+      for (let i = 1; i < 12; i++) {
+        const a = -sweep + 2 * sweep * i / 12;
+        capPoints.push([mid + radius * Math.sin(a), centreY + radius * Math.cos(a)]);
+      }
+      capPoints.push([capRight, capBase]);
+    } else capPoints.push([capRight, topM]);
+    capPoints.push([right, capBase]);
+    const compact = (points) => points.filter((p, i) => i === 0 || Math.hypot(p[0] - points[i - 1][0], p[1] - points[i - 1][1]) > EPS);
+    if (type === "lijst") return compact([[0, eavesM], [left, eavesM], ...capPoints, [right, eavesM], [widthM, eavesM]]);
+    if ((type === "klok" || type === "hals") && options.shoulder) {
+      const curve = crownShoulderCurve(options.shoulder), out = [];
+      for (const [f4, h] of curve) out.push([left * f4, eavesM + (shoulderM - eavesM) * h]);
+      out.push(...capPoints);
+      for (const [f4, h] of [...curve].reverse()) out.push([widthM - left * f4, eavesM + (shoulderM - eavesM) * h]);
+      return compact(out);
+    }
+    if (type === "klok") {
+      const out = [];
+      const shoulder = (f4) => options.shoulderCurve === void 0 ? Math.sin(f4 * Math.PI / 2) : f4 ** options.shoulderCurve;
+      for (let i = 0; i <= 8; i++) {
+        const f4 = i / 8;
+        out.push([left * f4, eavesM + (shoulderM - eavesM) * shoulder(f4)]);
+      }
+      out.push(...Object.keys(options).length ? capPoints : [[left, topM], [right, topM]]);
+      for (let i = 8; i >= 0; i--) {
+        const f4 = i / 8;
+        out.push([widthM - left * f4, eavesM + (shoulderM - eavesM) * shoulder(f4)]);
+      }
+      return Object.keys(options).length ? compact(out) : out;
+    }
+    if (type === "hals" && options.shoulderCurve !== void 0) {
+      const out = [];
+      for (let i = 0; i <= 8; i++) {
+        const f4 = i / 8;
+        out.push([left * f4, eavesM + (shoulderM - eavesM) * f4 ** options.shoulderCurve]);
+      }
+      out.push(...capPoints);
+      for (let i = 8; i >= 0; i--) {
+        const f4 = i / 8;
+        out.push([widthM - left * f4, eavesM + (shoulderM - eavesM) * f4 ** options.shoulderCurve]);
+      }
+      return compact(out);
+    }
+    if (Object.keys(options).length) return compact([[0, eavesM], [left, shoulderM], ...capPoints, [right, shoulderM], [widthM, eavesM]]);
+    return [[0, eavesM], [left, shoulderM], [left, topM], [right, topM], [right, shoulderM], [widthM, eavesM]];
+  }
+  var neckShare = (f4) => f4.crownNeckWidth ?? (f4.gable === "bell" ? 0.46 : 0.5);
+  var capRiseOf = (f4, rise, width) => f4.crownCap === "flat" ? 0 : f4.crownCapRatio !== void 0 ? Math.min(f4.crownCapRatio * width * neckShare(f4), rise * 0.4) : f4.gable === "bell" ? Math.min(0.6, rise * 0.15) : Math.min(0.45, rise * 0.1);
+  var capWidthOf = (f4, neck) => f4.crownCapWidth === void 0 ? neck : neck * f4.crownCapWidth;
+  function shoulderedProfile(width, eaves, s) {
+    const sy = eaves + s.shoulder, top = sy + s.rise, tw = Math.min(s.flatTop ?? 0, width * 0.8), mid = width / 2;
+    return [[0, eaves], [0, sy], ...tw > 0.01 ? [[mid - tw / 2, top], [mid + tw / 2, top]] : [[mid, top]], [width, sy], [width, eaves]];
+  }
+  function halfCrown(full, half) {
+    const c = (full[0][0] + full.at(-1)[0]) / 2, out = [];
+    const keep = (x) => half === "left" ? x <= c + 1e-9 : x >= c - 1e-9;
+    for (let i = 0; i < full.length; i++) {
+      const p = full[i];
+      if (i > 0) {
+        const q2 = full[i - 1];
+        if ((q2[0] - c) * (p[0] - c) < -1e-12) out.push([c, q2[1] + (p[1] - q2[1]) * (c - q2[0]) / (p[0] - q2[0])]);
+      }
+      if (keep(p[0])) out.push(p);
+    }
+    const dedup = out.filter((p, i) => i === 0 || Math.abs(p[0] - out[i - 1][0]) > 1e-9 || Math.abs(p[1] - out[i - 1][1]) > 1e-9);
+    return half === "left" ? dedup : dedup.map(([x, y]) => [round(x - c, 4), y]);
+  }
+  function crownProfile(f4, width, eaves, top, fill = false) {
+    if (f4.crownHalf) {
+      const full = crownProfile({ ...f4, crownHalf: void 0 }, width * 2, eaves, top, fill);
+      return full && halfCrown(full, f4.crownHalf);
+    }
+    const rise = top - eaves;
+    if (f4.gable === "flat" || rise < 0.3) return null;
+    switch (f4.gable) {
+      case "shouldered":
+        return f4.shouldered ? shoulderedProfile(width, eaves, f4.shouldered) : null;
+      case "point":
+        return canalhouseCrownProfile("punt", width, eaves, top, 0, eaves, 0);
+      case "spout":
+        return canalhouseCrownProfile("tuit", width, eaves, top, width * 0.34, top - Math.min(0.7, rise * 0.15), 0);
+      case "step":
+        return canalhouseCrownProfile("trap", width, eaves, top, width * 0.3, eaves, f4.crownSteps ?? clamp2(Math.round(rise / 1.4), 2, 5));
+      // Flanks: `crownShoulder` (measured off the strip, gableFromStrip `flankCurvature`), default concave. The kit drew
+      // every neck (power 0.6) and bell (quarter sine) flank convex, the inverse of the claw pieces and bell flares on the
+      // photos (user, 2026-10-16); every flank measured on the six bell/neck faces reads concave.
+      // `crownNeckWidth` / `crownCapRiseM`: measured on the photo; absent, the stock shares (byte-identical).
+      case "neck":
+      case "raised-neck": {
+        const n = width * neckShare(f4);
+        return canalhouseCrownProfile("hals", width, eaves, top, n, eaves + rise * (f4.crownShoulderRise ?? (f4.gable === "neck" ? 0.45 : 0.25)), 0, { cap: f4.crownCap ?? "pediment", capRiseM: capRiseOf(f4, rise, width), crestWidthM: capWidthOf(f4, n), shoulder: f4.crownShoulder ?? "concave" });
+      }
+      case "bell": {
+        const n = width * neckShare(f4);
+        return canalhouseCrownProfile("klok", width, eaves, top, n, eaves + rise * (f4.crownShoulderRise ?? 0.55), 0, { cap: f4.crownCap ?? "rounded", capRiseM: capRiseOf(f4, rise, width), crestWidthM: capWidthOf(f4, n), shoulder: f4.crownShoulder ?? "concave" });
+      }
+      case "cornice": {
+        if (f4.crownCap && f4.crownCap !== "flat") {
+          const spanK = { narrow: [0.3, 0.3], medium: [0.62, 0.56], wide: [0.94, 0.86] }[f4.crownCapSpan ?? (fill ? "wide" : "narrow")];
+          const capRise = f4.crownCapRise === "low" ? 0.38 : f4.crownCapSpan === "wide" ? 0.8 : 0.7;
+          return canalhouseCrownProfile("lijst", width, eaves, top, width * spanK[0], eaves, 0, { cap: f4.crownCap, capRiseM: Math.min(capRise, rise), crestWidthM: width * spanK[1] });
+        }
+        return null;
+      }
+    }
+    return null;
+  }
+
+  // src/canalRecall/houseLine/crownProfile.ts
+  var ROW_CROWN_SHAPES = ["neck", "bell", "point", "step", "raised"];
+  var ROW_GABLE_SHAPES = [...ROW_CROWN_SHAPES, "spout"];
+  var CHIMNEY_HEX = "#6a4034";
+  var CHIMNEY_CAP_HEX = "#d9d3c7";
+  function chimneyStack(s, ch, f4, e, T, cap) {
+    const hw = Math.max(0.2, ch.widthM / 2), uf = f4 - e * 0.12, ub = f4 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap - 0.4), z1 = ch.topM;
+    const box = (zb, zt, grow, hex2) => {
+      const a = uf + e * grow, b = ub - e * grow, w = hw + grow;
+      s.quad([a, -w, zb], [a, w, zb], [a, w, zt], [a, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex2);
+      s.quad([b, w, zb], [b, -w, zb], [b, -w, zt], [b, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [-e, 0, 0], hex2);
+      s.quad([b, -w, zb], [a, -w, zb], [a, -w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, -1, 0], hex2);
+      s.quad([a, w, zb], [b, w, zb], [b, w, zt], [a, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 1, 0], hex2);
+      s.quad([a, -w, zt], [a, w, zt], [b, w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex2);
+    };
+    box(z0, z1 - 0.12, 0, CHIMNEY_HEX);
+    box(z1 - 0.12, z1, 0.06, CHIMNEY_CAP_HEX);
+  }
+  function tracedLights(s, lights, prof, f4, e, trimHex) {
+    const fr = 0.07;
+    for (const [x0, x1, z0, top] of lights) {
+      let z1 = top, sp = spanAt(prof, z1 + fr);
+      while (z1 - z0 >= 0.25 && (!sp || sp[1] - sp[0] < 0.6)) {
+        z1 -= 0.05;
+        sp = spanAt(prof, z1 + fr);
+      }
+      if (!sp || z1 - z0 < 0.25 || x1 - x0 < 0.2) continue;
+      const [v0, v1] = e > 0 ? [x0, x1] : [-x1, -x0];
+      const a = Math.max(v0, sp[0] + 0.12), b = Math.min(v1, sp[1] - 0.12);
+      if (b - a < 0.2) continue;
+      rect(s, f4, e, a - fr, b + fr, z0 - fr, z1 + fr, trimHex);
+      rect(s, f4, e, a, b, z0, z1, GLASS, PROUD_HI2);
+      rect(s, f4, e, a - fr - 0.05, b + fr + 0.05, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+      rect(s, f4, e, a, b, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
+    }
+  }
+  var BELT_GABLE = { tread: 0.6, steps: [3, 7], neckShoulder: 0.22, neckCap: [0.16, 0.7], bellCrest: 0.72, bellCap: [0.2, 0.9], spoutTop: [0.2, 0.5, 0.9] };
+  var clamp3 = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function crownDims(c, W2) {
+    const half = W2 / 2, T = c.riseM;
+    const foot = clamp3(c.footW ?? W2, Math.min(W2, 1.6), W2) / 2;
+    const defaultNeck = c.shape === "raised" ? clamp3(W2 * 0.32, 1.1, 2.4) : c.shape === "bell" ? foot * 0.46 : c.shape === "step" ? foot * 0.3 : c.shape === "spout" ? foot * 0.32 : foot * 0.5;
+    const belt = c.dress === "belt" && (c.shape === "neck" || c.shape === "bell");
+    const neck = clamp3((c.neckW ?? (belt ? 2 * foot * (c.shape === "bell" ? 0.46 : 0.5) : defaultNeck)) / 2, 0.45, foot * 0.8);
+    const kitCap = c.shape === "neck" || c.shape === "bell" ? capRiseOf({ gable: c.shape, ...c.cap ? { crownCap: c.cap } : {} }, T, 2 * foot) : 0;
+    const B = BELT_GABLE;
+    const cap = belt ? c.shape === "bell" ? clamp3(T * B.bellCap[0], 0.3, B.bellCap[1]) : clamp3(T * B.neckCap[0], 0.3, B.neckCap[1]) : c.shape === "neck" || c.shape === "bell" ? kitCap : c.shape === "raised" ? clamp3(c.cap === "flat" ? 0.25 : neck * 0.55, 0.2, Math.min(0.6, (T - (c.bandM ?? 0.5)) * 0.35)) : 0;
+    const steps = c.shape === "step" ? c.steps && c.steps >= 1 ? clamp3(Math.round(c.steps), 1, 8) : c.dress === "belt" ? clamp3(Math.round(T / B.tread), B.steps[0], B.steps[1]) : clamp3(Math.round(T / 0.85), 2, 5) : 0;
+    return { half, T, foot, neck, cap, steps };
+  }
+  var KIT_Z = 10;
+  function rowCrownProfile(c, W2, R) {
+    const d = crownDims(c, W2), { half, T, foot, neck } = d;
+    const slope = (x) => R * (1 - Math.abs(x) / half);
+    const y0 = foot < half - 0.01 ? slope(-foot) + 0.04 : 0;
+    let kit, x0;
+    if (c.shape === "raised") {
+      const b = c.bandM ?? 0.5, flat = c.cap === "flat";
+      const end = c.onWall ? KIT_Z : -KIT_Z;
+      kit = [[0, end], ...canalhouseCrownProfile("lijst", 2 * half, b + KIT_Z, T + KIT_Z, 2 * neck, b + KIT_Z, 0, { cap: flat ? "flat" : c.cap === "pediment" ? "pediment" : "segmental", capRiseM: flat ? 0 : d.cap, crestWidthM: 2 * neck }), [2 * half, end]];
+      x0 = -half;
+    } else {
+      const necked = c.shape === "neck" || c.shape === "bell";
+      if (necked && c.dress === "belt") {
+        const b = y0 + KIT_Z, t = T + KIT_Z, bell = c.shape === "bell", sr = c.shoulderRise ?? (bell ? 0.55 : BELT_GABLE.neckShoulder);
+        kit = canalhouseCrownProfile(
+          bell ? "klok" : "hals",
+          2 * foot,
+          b,
+          t,
+          2 * neck,
+          b + (T - y0) * sr,
+          0,
+          { cap: c.cap ?? (bell ? "rounded" : "segmental"), capRiseM: Math.min(d.cap, (T - y0) * (1 - sr)), crestWidthM: bell ? 2 * neck * BELT_GABLE.bellCrest : 2 * neck, shoulder: "concave" }
+        );
+      } else
+        kit = crownProfile({
+          gable: c.shape,
+          ...c.neckW ? { crownNeckWidth: neck / foot } : {},
+          crownSteps: d.steps || void 0,
+          ...necked && c.cap ? { crownCap: c.cap } : {},
+          ...necked && c.shoulderRise ? { crownShoulderRise: c.shoulderRise } : {}
+        }, 2 * foot, y0 + KIT_Z, T + KIT_Z);
+      x0 = -foot;
+      if (c.shape === "spout") {
+        const b = y0 + KIT_Z, t = T + KIT_Z, sy = t - spoutTop(c), ledge = clamp3(foot * 0.08, 0.12, 0.25);
+        kit = [[0, b], [foot - neck - ledge, sy], [foot - neck, sy], [foot - neck, t], [foot + neck, t], [foot + neck, sy], [foot + neck + ledge, sy], [2 * foot, b]];
+      }
+      if (kit && c.shape === "step" && c.shoulder === "sloped") {
+        const base = y0 + KIT_Z, w = 2 * foot;
+        kit = kit.filter(([x, y]) => !(Math.abs(y - base) < 1e-6 && x > 1e-6 && x < w - 1e-6));
+      }
+    }
+    if (!kit) return [[-half, 0], [half, 0]];
+    const out = [];
+    const push = (x, y) => {
+      const p = [x, Math.abs(x) < half - 1e-6 ? Math.max(y, slope(x) + 0.04) : y];
+      const q2 = out[out.length - 1];
+      if (!q2 || Math.abs(q2[0] - p[0]) > 1e-9 || Math.abs(q2[1] - p[1]) > 1e-9) out.push(p);
+    };
+    if (c.shape !== "raised") {
+      push(-half, 0);
+      if (foot < half - 0.01) push(-foot, y0);
+    }
+    for (const [x, y] of kit) push(Math.max(out.length ? out[out.length - 1][0] : -Infinity, x + x0), y - KIT_Z);
+    if (c.shape !== "raised") {
+      if (foot < half - 0.01) push(foot, y0);
+      push(half, 0);
+    }
+    return out;
+  }
+  var spoutTop = (c) => c.dress === "belt" ? clamp3(c.riseM * BELT_GABLE.spoutTop[0], BELT_GABLE.spoutTop[1], BELT_GABLE.spoutTop[2]) : clamp3(c.riseM * 0.3, 0.8, 1.4);
+  var PROUD2 = 0.014;
+  var PROUD_HI2 = 0.026;
+  var GLASS = "#272c33";
+  function rect(s, f4, e, v0, v1, z0, z1, hex2, proud = PROUD2) {
+    const u = f4 + e * proud;
+    s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+  }
+  function fan(s, f4, e, centre, rim, hex2) {
+    const u = f4 + e * PROUD_HI2;
+    for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+  }
+  function edgeBand(s, prof, f4, e, bw, foot, hex2) {
+    const u = f4 + e * PROUD2;
+    for (let i = 0; i < prof.length - 1; i++) {
+      const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
+      if (y0 < 0.02 && y1 < 0.02 || Math.max(Math.abs(x0), Math.abs(x1)) > foot + 0.01 && Math.min(Math.abs(x0), Math.abs(x1)) >= foot - 0.01) continue;
+      const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy);
+      if (l < 1e-4) continue;
+      const nx = dy / l, ny = -dx / l;
+      const a = [u, x0, y0], b = [u, x1, y1], c = [u, x1 + nx * bw, Math.max(0, y1 + ny * bw)], dd = [u, x0 + nx * bw, Math.max(0, y0 + ny * bw)];
+      s.quad(a, b, c, dd, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+    }
+  }
+  function spanAt(prof, y) {
+    let lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < prof.length - 1; i++) {
+      const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
+      if (y0 <= y && y1 >= y || y1 <= y && y0 >= y) {
+        if (Math.abs(y1 - y0) < 1e-9) {
+          lo = Math.min(lo, x0, x1);
+          hi = Math.max(hi, x0, x1);
+          continue;
+        }
+        const x = x0 + (y - y0) / (y1 - y0) * (x1 - x0);
+        lo = Math.min(lo, x);
+        hi = Math.max(hi, x);
+      }
+    }
+    return hi > lo ? [lo, hi] : null;
+  }
+  function arch(s, f4, e, hw, rise, z, hex2, proud) {
+    const u = f4 + e * proud, n = 12;
+    for (let i = 0; i < n; i++) {
+      const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
+      s.tri([u, 0, z], [u, hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+    }
+  }
+  var ROW_FINIAL = { w: 0.16, h: 0.38, capW: 0.26, capH: 0.16 };
+  function finials(s, c, prof, f4, e, foot, neck, trimHex) {
+    const F = ROW_FINIAL, at = [];
+    if (c.shape === "step") {
+      for (let i = 1; i < prof.length - 1; i++) {
+        const [x, y] = prof[i], p = prof[i - 1], q2 = prof[i + 1];
+        if (y < 0.05 || Math.abs(x) > foot + 1e-6) continue;
+        const outer = x < 0 ? p : q2;
+        if (Math.abs(outer[0] - x) < 1e-6 && outer[1] < y - 0.05) at.push([x < 0 ? x + F.w / 2 : x - F.w / 2, y]);
+      }
+    } else for (const sg of [-1, 1]) {
+      const side = prof.filter(([x]) => sg * x >= neck + F.capW && sg * x <= foot + 1e-6);
+      if (!side.length) continue;
+      const top = side.reduce((a, b) => b[1] > a[1] ? b : a);
+      at.push([top[0] + sg * F.w / 2, top[1]]);
+    }
+    for (const [x, y] of at) {
+      rect(s, f4, e, x - F.w / 2, x + F.w / 2, y, y + F.h, trimHex, PROUD_HI2);
+      rect(s, f4, e, x - F.capW / 2, x + F.capW / 2, y + F.h, y + F.h + F.capH, trimHex, PROUD_HI2);
+    }
+  }
+  var ROW_STONE = {
+    plate: 0.45,
+    back: 0.2,
+    coping: 0.06,
+    overhang: 0.03,
+    copingW: 0.08,
+    claw: 0.16,
+    bellClaw: 0.12,
+    clawProud: 0.04,
+    piece: 0.06,
+    volute: 0.08,
+    voluteK: 0.75,
+    cap: 0.08,
+    capBand: 0.14,
+    capOver: 0.1,
+    ledge: 0.1,
+    ledgeH: 0.12,
+    band: 0.1,
+    /** Shoulder ovals: half-height (m), width to height, how proud. */
+    oval: { ry: 0.3, k: 0.78, out: 0.05, under: 0.22 },
+    /** A neck festoon: leaf radius, the garland's sag, the side drops' length, the centre pendant's height (m). */
+    festoon: { r: 0.1, sag: 0.3, drop: 0.95, pend: 0.24, out: 0.07 }
+  };
+  function rowCrownStone(c) {
+    if (c.shape === "raised") return void 0;
+    if (c.stone) return c.stone;
+    if (c.dress !== "belt") return void 0;
+    return c.shape === "bell" || c.shape === "step" ? { crest: "crest" } : {};
+  }
+  var ROW_STONE_WEATHER = { hex: "#f7efdd", mix: 0.35, values: [1.02, 0.99, 1.04, 1, 0.97, 1.03, 1] };
+  function mixHex(a, b, t) {
+    const p = (h) => {
+      const n = parseInt(h.replace("#", "").slice(0, 6), 16);
+      return [n >> 16 & 255, n >> 8 & 255, n & 255];
+    };
+    const [x, y] = [p(a), p(b)];
+    if (x.some((v) => !Number.isFinite(v)) || y.some((v) => !Number.isFinite(v))) return a;
+    return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  }
+  function shade(hex2, k) {
+    const n = parseInt(hex2.replace("#", "").slice(0, 6), 16);
+    if (!Number.isFinite(n)) return hex2;
+    const ch = (sh) => Math.min(255, Math.round((n >> sh & 255) * k)).toString(16).padStart(2, "0");
+    return `#${ch(16)}${ch(8)}${ch(0)}`;
+  }
+  function prism(s, pts, f4, e, proud, back, hex2) {
+    if (pts.length < 3) return;
+    const uF = f4 + e * proud, uB = f4 - e * back;
+    let cx2 = 0, cy = 0;
+    for (const [x, y] of pts) {
+      cx2 += x;
+      cy += y;
+    }
+    cx2 /= pts.length;
+    cy /= pts.length;
+    s.flatPoly(pts.map(([x, y]) => [uF, x, y]), "trim", [e, 0, 0], hex2);
+    for (let i = 0; i < pts.length; i++) {
+      const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
+      const l = Math.hypot(x1 - x0, y1 - y0);
+      if (l < 1e-4) continue;
+      let nx = (y1 - y0) / l, ny = -(x1 - x0) / l;
+      if (nx * ((x0 + x1) / 2 - cx2) + ny * ((y0 + y1) / 2 - cy) < 0) {
+        nx = -nx;
+        ny = -ny;
+      }
+      s.quad([uF, x0, y0], [uF, x1, y1], [uB, x1, y1], [uB, x0, y0], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, nx, ny], hex2);
+    }
+  }
+  var ROW_STONE_HOOD = "#3f4a44";
+  var STONE_SEG = 16;
+  var disc = (cx2, cy, r, n = STONE_SEG) => Array.from({ length: n }, (_, i) => [cx2 + r * Math.cos(i / n * 2 * Math.PI), cy + r * Math.sin(i / n * 2 * Math.PI)]);
+  function volute(s, f4, e, cx2, cy, r, hex2, proud = ROW_STONE.volute) {
+    prism(s, disc(cx2, cy, r), f4, e, proud, 0.02, hex2);
+    prism(s, disc(cx2 + r * 0.12, cy + r * 0.08, r * 0.58), f4, e, proud + 0.012, 0, shade(hex2, 0.8));
+    prism(s, disc(cx2 + r * 0.2, cy + r * 0.12, r * 0.24, 10), f4, e, proud + 0.024, 0, hex2);
+  }
+  function copingRuns(prof, foot) {
+    const runs = [];
+    let cur = [];
+    for (let i = 0; i < prof.length - 1; i++) {
+      const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
+      const skip = y0 < 0.02 && y1 < 0.02 || Math.max(Math.abs(x0), Math.abs(x1)) > foot + 0.01 && Math.min(Math.abs(x0), Math.abs(x1)) >= foot - 0.01 || Math.hypot(x1 - x0, y1 - y0) < 1e-4;
+      if (skip) {
+        if (cur.length >= 2) runs.push(cur);
+        cur = [];
+        continue;
+      }
+      if (!cur.length) cur.push(prof[i]);
+      cur.push(prof[i + 1]);
+    }
+    if (cur.length >= 2) runs.push(cur);
+    return runs;
+  }
+  function offsetRun(run, dist) {
+    const nrm = (a, b) => {
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l];
+    };
+    return run.map((p, i) => {
+      const n0 = i > 0 ? nrm(run[i - 1], p) : null, n1 = i < run.length - 1 ? nrm(p, run[i + 1]) : null;
+      let m = n0 && n1 ? [n0[0] + n1[0], n0[1] + n1[1]] : n0 ?? n1;
+      const ml = Math.hypot(m[0], m[1]);
+      if (ml < 1e-6) m = n1 ?? n0;
+      else m = [m[0] / ml, m[1] / ml];
+      const cos = n1 ? m[0] * n1[0] + m[1] * n1[1] : 1, k = dist / Math.max(1 / 3, cos);
+      return [p[0] + m[0] * k, Math.max(0, p[1] + m[1] * k)];
+    });
+  }
+  function stoneBand(s, run, f4, e, out, bw, proud, back, hex2) {
+    const a = offsetRun(run, -out), b = offsetRun(run, bw);
+    for (let i = 0; i < run.length - 1; i++) prism(s, [a[i], a[i + 1], b[i + 1], b[i]], f4, e, proud, back, hex2);
+  }
+  function edgeAt(prof, x) {
+    let best = -Infinity;
+    for (let i = 0; i < prof.length - 1; i++) {
+      const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
+      if ((x0 - x) * (x1 - x) > 0 || Math.abs(x1 - x0) < 1e-9) continue;
+      best = Math.max(best, y0 + (x - x0) / (x1 - x0) * (y1 - y0));
+    }
+    return best;
+  }
+  function stoneCrown(s, c, st, prof, f4, e, d, y0, trimHex, clear) {
+    const S = ROW_STONE, { T, foot, neck } = d, bw = clamp3(st.copingM ?? S.copingW, 0.1, 0.4);
+    const base = mixHex(trimHex, ROW_STONE_WEATHER.hex, ROW_STONE_WEATHER.mix);
+    let k = 0;
+    const tone2 = () => shade(base, ROW_STONE_WEATHER.values[k++ % ROW_STONE_WEATHER.values.length]);
+    for (const run of copingRuns(prof, foot)) stoneBand(s, run, f4, e, S.overhang, bw, S.coping, S.back, tone2());
+    const necked = c.shape === "neck" || c.shape === "bell";
+    const upright = prof.filter(([x, y]) => Math.abs(Math.abs(x) - neck) < 0.02 && y > y0 + 0.05).map(([, y]) => y);
+    const neckFoot = upright.length ? Math.min(...upright) : NaN;
+    const tN = upright.length > 1 ? Math.max(...upright) : T - d.cap;
+    if (necked && st.claws !== false && Number.isFinite(neckFoot) && neckFoot < tN - 0.4) {
+      for (const sg of [-1, 1]) {
+        const claw = prof.filter(([x, y]) => sg * x >= neck - 1e-3 && sg * x <= foot + 1e-6 && y <= neckFoot + 1e-3 && y > -1e-3);
+        if (claw.length >= 2) stoneBand(s, claw, f4, e, 0, c.shape === "bell" ? S.bellClaw : S.claw, S.clawProud, S.back * 0.5, tone2());
+        const carved = st.claws === "carved", w = carved ? clamp3((foot - neck) * 0.5, 0.45, 1.05) : clamp3((foot - neck) * 0.35, 0.3, 0.75), ht = clamp3((tN - neckFoot) * 0.3, 0.4, 0.9);
+        const xs = sg * (neck + w), ys = edgeAt(prof, xs);
+        if (c.shape === "neck" && Number.isFinite(ys)) {
+          const under = prof.filter(([x, y]) => sg * x > neck + 1e-3 && sg * x < neck + w - 1e-3 && y > 0.01).sort((p, q2) => sg * (p[0] - q2[0]));
+          const base2 = Math.max(ys, neckFoot - 0.05), arc = [];
+          if (st.claws === "carved") {
+            const hc = clamp3((tN - neckFoot) * 0.68, 0.8, 1.9);
+            for (let i = 0; i <= 12; i++) {
+              const t = i / 12;
+              arc.push([sg * (neck + w * Math.cos(t * Math.PI / 2) * (1 - 0.3 * Math.sin(t * Math.PI))), base2 + hc * Math.sin(t * Math.PI / 2)]);
+            }
+            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f4, e, S.piece, S.back * 0.5, tone2());
+            const rt = clamp3(w * 0.24, 0.12, 0.26);
+            volute(s, f4, e, sg * (neck + rt + 0.02), base2 + hc - rt * 0.4, rt, tone2(), S.piece + 0.03);
+            prism(s, [[sg * (neck + w * 0.35), base2 + hc * 0.25], [sg * (neck + w * 0.6), base2 + hc * 0.3], [sg * (neck + w * 0.45), base2 + hc * 0.62], [sg * (neck + w * 0.3), base2 + hc * 0.5]], f4, e, S.piece + 0.02, 0, shade(tone2(), 0.8));
+            const rv = clamp3(w * 0.28, 0.12, 0.22) * S.voluteK;
+            volute(s, f4, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
+          } else {
+            prism(s, [[sg * neck, neckFoot], ...under, [xs, ys], ...base2 > ys + 1e-3 ? arc : arc.slice(1)], f4, e, S.piece, S.back * 0.5, tone2());
+            const rv = clamp3(w * 0.28, 0.12, 0.22) * S.voluteK;
+            volute(s, f4, e, xs - sg * rv * 0.4, base2 + rv * 0.9, rv, tone2(), S.piece + 0.02);
+          }
+        }
+        const r = (c.shape === "bell" ? clamp3((foot - neck) * 0.16, 0.16, 0.3) : clamp3((foot - neck) * 0.2, 0.2, 0.42)) * S.voluteK;
+        volute(s, f4, e, sg * (foot - r - 0.02), y0 + r + 0.03, r, tone2());
+      }
+      const o = clear;
+      if (!o || neckFoot + S.band < o[0] - 0.1 || neckFoot > o[1] + 0.1) prism(s, [[-neck, neckFoot], [neck, neckFoot], [neck, neckFoot + S.band], [-neck, neckFoot + S.band]], f4, e, S.clawProud, 0.02, tone2());
+    }
+    if (necked && d.cap > 0) {
+      const capRim = prof.filter(([x, y]) => y >= tN - 1e-3 && Math.abs(x) <= neck + 1e-6);
+      const lw = neck + S.capOver;
+      if (st.hood) {
+        const hex2 = st.hood === "dark" ? ROW_STONE_HOOD : st.hood;
+        const rim = offsetRun(capRim, -(S.overhang + 0.02));
+        if (rim.length >= 2) prism(s, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f4, e, S.ledge + 0.02, S.back, hex2);
+        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f4, e, S.ledge + 0.04, S.back, tone2());
+        prism(s, [[-lw + 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH], [-lw + 0.05, tN - S.ledgeH]], f4, e, S.ledge - 0.03, 0.02, tone2());
+      } else {
+        if (capRim.length >= 2) stoneBand(s, capRim, f4, e, S.overhang + 0.02, S.capBand, S.ledge, S.back, tone2());
+        if (st.cap && capRim.length >= 3) {
+          const inner = offsetRun(capRim, S.capBand * 0.9).map(([x, y]) => [clamp3(x, -neck + 0.04, neck - 0.04), Math.max(y, tN)]);
+          const rise = Math.max(...inner.map(([, y]) => y)) - tN;
+          if (rise >= 0.25) {
+            if (st.cap === "shell") {
+              const hinge = [0, tN + 0.02], n = 9;
+              const at = (u) => {
+                const i = Math.min(inner.length - 2, Math.floor(u * (inner.length - 1))), k2 = u * (inner.length - 1) - i;
+                return [inner[i][0] + (inner[i + 1][0] - inner[i][0]) * k2, inner[i][1] + (inner[i + 1][1] - inner[i][1]) * k2];
+              };
+              const base2 = tone2();
+              for (let i = 0; i < n; i++) prism(s, [hinge, at(i / n), at((i + 1) / n)], f4, e, S.ledge * 0.7, 0.02, shade(base2, i % 2 ? 0.7 : 0.98));
+              for (let i = 1; i < n; i++) {
+                const p = at(i / n), dx = p[0] - hinge[0], dy = p[1] - hinge[1], l = Math.hypot(dx, dy) || 1, w = 0.015;
+                prism(s, [[hinge[0] - dy / l * w, hinge[1] + dx / l * w], [p[0] - dy / l * w, p[1] + dx / l * w], [p[0] + dy / l * w, p[1] - dx / l * w], [hinge[0] + dy / l * w, hinge[1] - dx / l * w]], f4, e, S.ledge * 0.7 + 0.015, 0, shade(base2, 1.04));
+              }
+              prism(s, disc(0, tN + 0.02, Math.min(0.2, rise * 0.3)).filter(([, y]) => y >= tN), f4, e, S.ledge * 0.8, 0, shade(base2, 0.85));
+            } else {
+              prism(s, [[inner[0][0], tN], ...inner, [inner[inner.length - 1][0], tN]], f4, e, S.ledge * 0.6, 0.02, tone2());
+              const cy = tN + rise * 0.45, ry = Math.min(rise * 0.42, 0.5), rx2 = Math.min(ry * 1.9, (neck - S.capBand) * 0.5);
+              const oval3 = (a, b) => Array.from({ length: 18 }, (_, i) => [a * Math.cos(2 * Math.PI * i / 18), cy + b * Math.sin(2 * Math.PI * i / 18)]);
+              prism(s, oval3(rx2 * 1.12, ry * 1.12), f4, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.66));
+              prism(s, oval3(rx2, ry), f4, e, S.ledge * 0.6 + 0.045, 0, tone2());
+              prism(s, oval3(rx2 * 0.62, ry * 0.62), f4, e, S.ledge * 0.6 + 0.06, 0, shade(tone2(), 0.78));
+              const reach = Math.max(0.2, neck - S.capBand - rx2 - 0.05);
+              for (const sg of [-1, 1]) {
+                prism(s, [[sg * rx2 * 1.05, cy - ry * 0.1], [sg * (rx2 + reach), tN + 0.06], [sg * (rx2 + reach * 0.6), tN + 0.06], [sg * rx2 * 1.02, cy - ry * 0.6]], f4, e, S.ledge * 0.6 + 0.03, 0, shade(tone2(), 0.7));
+                volute(s, f4, e, sg * (rx2 + reach * 0.55), tN + 0.06 + Math.min(0.14, rise * 0.15), Math.min(0.14, rise * 0.15), tone2(), S.ledge * 0.6 + 0.05);
+              }
+            }
+          }
+        }
+        prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f4, e, S.ledge, S.back, tone2());
+      }
+    }
+    if (necked && st.shoulders === "oval" && Number.isFinite(neckFoot)) for (const sg of [-1, 1]) {
+      const xc = sg * (neck + foot) / 2, edge = edgeAt(prof, xc), base2 = y0 - S.oval.under, room3 = edge - bw - 0.08 - base2;
+      const ry = Math.min(S.oval.ry, room3 / 2), rx2 = Math.min(ry * S.oval.k, (foot - neck) * 0.3);
+      if (ry < 0.14 || rx2 < 0.1) continue;
+      const cy = base2 + room3 / 2, ring = (a, b, n = 20) => Array.from({ length: n }, (_, i) => [xc + a * Math.cos(2 * Math.PI * i / n), cy + b * Math.sin(2 * Math.PI * i / n)]);
+      const lit = tone2();
+      prism(s, ring(rx2 * 1.18, ry * 1.12), f4, e, S.oval.out, 0.02, shade(lit, 0.82));
+      prism(s, ring(rx2, ry), f4, e, S.oval.out + 0.015, 0, lit);
+      prism(s, ring(rx2 * 0.6, ry * 0.66), f4, e, S.oval.out + 0.025, 0, shade(lit, 0.42));
+      for (const dy of [1, -1]) prism(s, [[xc - rx2 * 0.45, cy + dy * ry * 0.95], [xc + rx2 * 0.45, cy + dy * ry * 0.95], [xc, cy + dy * (ry * 1.12 + 0.1)]], f4, e, S.oval.out + 0.02, 0, lit);
+      for (const sx of [-1, 1]) volute(s, f4, e, xc + sx * rx2 * 1.12, cy, Math.min(0.08, rx2 * 0.3), lit, S.oval.out + 0.02);
+    }
+    let festooned = false;
+    if (c.shape === "neck" && st.festoon && Number.isFinite(neckFoot)) {
+      const F = S.festoon, zt = tN - S.ledgeH - (st.hood ? 0.22 : 0) - 0.05, xe = neck - bw - F.r - 0.06, lo = clear ? clear[1] + 0.04 : neckFoot + 0.3;
+      const sag = Math.min(F.sag, zt - F.r - lo);
+      if (xe > 0.25 && sag >= 0.08) {
+        festooned = true;
+        const lit = tone2(), dark = shade(lit, 0.78), n = Math.max(7, Math.round(2 * xe / (F.r * 1.3)));
+        for (let i = 0; i <= n; i++) {
+          const u = i / n, x = -xe + 2 * xe * u, y = zt - F.r - sag * Math.sin(Math.PI * u), r = F.r * (0.65 + 0.35 * Math.sin(Math.PI * u));
+          prism(s, disc(x, y, r, 10), f4, e, F.out + i % 2 * 8e-3, 0.02, i % 2 ? dark : lit);
+        }
+        const dropLo = Math.max(neckFoot + 0.15, zt - F.drop);
+        for (const sg of [-1, 1]) {
+          prism(s, disc(sg * xe, zt - F.r * 0.6, F.r * 0.9, 10), f4, e, F.out + 0.015, 0.02, lit);
+          for (let k2 = 0, y = zt - F.r * 1.8; y > dropLo; k2++, y -= F.r * 1.25) prism(s, disc(sg * xe, y, F.r * Math.max(0.5, 0.9 - k2 * 0.07), 8), f4, e, F.out + k2 % 2 * 8e-3, 0.02, k2 % 2 ? dark : lit);
+        }
+        const py = zt - F.r - sag - F.r * 0.6;
+        if (py - F.pend > lo) prism(s, [[-F.r * 0.5, py], [F.r * 0.5, py], [F.r * 0.9, py - F.pend * 0.8], [0, py - F.pend], [-F.r * 0.9, py - F.pend * 0.8]], f4, e, F.out + 0.012, 0.02, lit);
+      }
+    }
+    if (necked && st.neck && !festooned && Number.isFinite(neckFoot)) {
+      const carve = (cy, rx3, ry) => {
+        const oval3 = (a, b, n = 18) => Array.from({ length: n }, (_, i) => [a * Math.cos(2 * Math.PI * i / n), cy + b * Math.sin(2 * Math.PI * i / n)]);
+        if (st.neck === "panel") {
+          const pw = rx3, ph = ry, b = 0.06;
+          for (const pts of [[[-pw, cy - ph], [pw, cy - ph], [pw, cy - ph + b], [-pw, cy - ph + b]], [[-pw, cy + ph - b], [pw, cy + ph - b], [pw, cy + ph], [-pw, cy + ph]], [[-pw, cy - ph], [-pw + b, cy - ph], [-pw + b, cy + ph], [-pw, cy + ph]], [[pw - b, cy - ph], [pw, cy - ph], [pw, cy + ph], [pw - b, cy + ph]]]) prism(s, pts, f4, e, 0.05, 0.02, tone2());
+          prism(s, [[-pw + b, cy - ph + b], [pw - b, cy - ph + b], [pw - b, cy + ph - b], [-pw + b, cy + ph - b]], f4, e, 0.025, 0, shade(tone2(), 0.86));
+        } else if (st.neck === "cartouche") {
+          prism(s, oval3(rx3 * 0.8, ry), f4, e, 0.06, 0.02, tone2());
+          prism(s, oval3(rx3 * 0.52, ry * 0.66), f4, e, 0.075, 0, shade(tone2(), 0.8));
+          for (const sg of [-1, 1]) volute(s, f4, e, sg * rx3 * 0.9, cy + ry * 0.35, Math.min(0.1, ry * 0.4), tone2(), 0.07);
+        } else {
+          prism(s, oval3(rx3 * 0.85, ry), f4, e, 0.06, 0.02, tone2());
+          prism(s, oval3(rx3 * 0.62, ry * 0.72), f4, e, 0.065, 0, GLASS);
+          prism(s, [[-0.02, cy - ry * 0.72], [0.02, cy - ry * 0.72], [0.02, cy + ry * 0.72], [-0.02, cy + ry * 0.72]], f4, e, 0.07, 0, tone2());
+          prism(s, [[-rx3 * 0.62, cy - 0.02], [rx3 * 0.62, cy - 0.02], [rx3 * 0.62, cy + 0.02], [-rx3 * 0.62, cy + 0.02]], f4, e, 0.07, 0, tone2());
+        }
+      };
+      const zl = clear ? clear[1] + 0.2 : neckFoot + 0.3, zh = tN - S.ledgeH - (st.hood ? 0.22 : 0.06) - 0.08, hh = zh - zl;
+      const rx2 = Math.min(neck * 0.55, 0.42);
+      if (hh >= 0.36 && rx2 >= 0.2) carve((zl + zh) / 2, rx2, Math.min(hh / 2, 0.32));
+      else if (st.neck !== "panel" && rx2 >= 0.2) {
+        const lo = clear ? clear[1] + 0.06 : neckFoot + 0.3, hi = tN - S.ledgeH - (st.hood ? 0.18 : 0) - 0.03, r = (hi - lo) / 2;
+        const rr = Math.min(r * 0.75, 0.16);
+        if (rr >= 0.08) carve((lo + hi) / 2, rr / 0.85, rr);
+      }
+    }
+    let top = Math.max(...prof.map(([, y]) => y)) + S.overhang;
+    if (c.shape === "spout") {
+      const hw = neck + S.overhang - 0.01;
+      prism(s, [[-hw, top], [hw, top], [hw, top + 0.08], [-hw, top + 0.08]], f4, e, S.coping + 0.02, S.back, tone2());
+      top += 0.08;
+    }
+    if ((c.shape === "step" || c.shape === "spout") && (st.crest === "pediment" || st.crest === "segmental")) {
+      const hw = neck + S.overhang + 0.06, rise = clamp3(hw * 0.4, 0.3, 0.6), pts = [[-hw, top]];
+      if (st.crest === "pediment") pts.push([0, top + rise]);
+      else for (let i = 1; i < 12; i++) {
+        const a = Math.PI * (1 - i / 12);
+        pts.push([hw * Math.cos(a), top + rise * Math.sin(a)]);
+      }
+      pts.push([hw, top]);
+      prism(s, pts, f4, e, S.cap, S.back, tone2());
+      top += rise;
+    }
+    if (st.crest === "crest") {
+      const hw = c.shape === "step" ? 0.15 : 0.18;
+      prism(s, [[-hw, top - 0.02], [hw, top - 0.02], [hw * 0.8, top + 0.22], [-hw * 0.8, top + 0.22]], f4, e, S.piece, 0.18, tone2());
+      prism(s, disc(0, top + 0.22 + 0.14, 0.14), f4, e, S.piece, 0.1, tone2());
+      if (c.shape === "bell") for (const sg of [-1, 1]) volute(s, f4, e, sg * (hw + 0.12), top + 0.1, 0.11, tone2(), S.piece);
+    }
+  }
+  function openingZ(c, d, y0) {
+    const T = d.T, lights = c.attic ?? 1;
+    if (!c.hoist && lights < 1) return null;
+    const capTop = c.shape === "neck" || c.shape === "raised" ? T - d.cap : c.shape === "bell" ? T - 0.35 : c.shape === "point" ? T * 0.72 : c.shape === "spout" ? T - spoutTop(c) - 0.1 : T - 0.25;
+    const z0 = c.shape === "raised" ? (c.bandM ?? 0.5) + 0.12 : Math.max(y0 + 0.3, c.shape === "point" ? 0.35 : y0 + 0.3);
+    const z1 = Math.min(capTop - 0.15, z0 + (c.hoist ? 1.5 : 1.15));
+    if (c.dress === "belt" && c.shape === "neck" && !c.hoist) {
+      const carved = !!c.stone?.neck;
+      const n0 = y0 + (T - y0) * (c.shoulderRise ?? BELT_GABLE.neckShoulder) + 0.15, n1 = Math.min(capTop - (carved ? 0.8 : 0.15), n0 + 1.15);
+      if (n0 > z0 && n1 - n0 >= 0.55) return [n0, n1];
+    }
+    return z1 - z0 < 0.55 ? null : [z0, z1];
+  }
+  function rowCrownAccents(s, c, prof, f4, e, W2, R, trimHex) {
+    const d = crownDims(c, W2), { T, foot, neck } = d;
+    const slope = (x) => R * (1 - Math.abs(x) / d.half);
+    const y0 = foot < d.half - 0.01 ? slope(-foot) + 0.04 : 0;
+    const stone = rowCrownStone(c);
+    if (stone) stoneCrown(s, c, stone, prof, f4, e, d, y0, trimHex, openingZ(c, d, y0));
+    else edgeBand(s, prof, f4, e, c.shape === "point" ? 0.2 : 0.15, foot, trimHex);
+    if (c.shape === "neck" && !stone) {
+      const tN = T - d.cap;
+      for (const side of [-1, 1]) {
+        const claw = prof.filter(([x, y]) => side * x >= neck - 1e-6 && side * x <= foot + 1e-6 && y <= tN - 0.3 && y > 1e-3);
+        if (claw.length >= 2) edgeBand(s, claw, f4, e, 0.3, foot, trimHex);
+        const r = clamp3((foot - neck) * 0.16, 0.14, 0.26), cx2 = side * (foot - r - 0.04), cy = y0 + r + 0.04, rim = [];
+        for (let i = 0; i <= 10; i++) {
+          const a = i / 10 * Math.PI * 2;
+          rim.push([cx2 + r * Math.cos(a), cy + r * Math.sin(a)]);
+        }
+        fan(s, f4, e, [cx2, cy], rim, trimHex);
+      }
+      const capRim = prof.filter(([, y]) => y >= tN - 1e-6);
+      if (capRim.length >= 3) fan(s, f4, e, [0, tN], capRim, trimHex);
+      rect(s, f4, e, -neck, neck, tN - 0.12, tN, trimHex, PROUD_HI2);
+    }
+    if (c.shape === "raised") {
+      const b = c.bandM ?? 0.5, tN = T - d.cap;
+      rect(s, f4, e, -d.half, d.half, Math.max(0, b - 0.3), b, trimHex, PROUD_HI2);
+      const capRim = prof.filter(([x, y]) => y >= tN - 1e-6 && Math.abs(x) <= neck + 1e-6);
+      if (capRim.length >= 3) fan(s, f4, e, [0, tN], capRim, trimHex);
+      else rect(s, f4, e, -neck, neck, tN, T, trimHex, PROUD_HI2);
+    }
+    if (c.shape === "bell" && !stone) for (const side of [-1, 1]) rect(s, f4, e, side < 0 ? -foot : foot - 0.4, side < 0 ? -foot + 0.4 : foot, y0, y0 + 0.32, trimHex, PROUD_HI2);
+    if (c.finials) finials(s, c, prof, f4, e, foot, neck, trimHex);
+    if (c.chimney && c.chimney.topM > T + 0.2) chimneyStack(s, c.chimney, f4, e, T, d.cap);
+    if (c.lights?.length) {
+      tracedLights(s, c.lights, prof, f4, e, trimHex);
+      return;
+    }
+    const oz = openingZ(c, d, y0);
+    if (!oz) return;
+    const [z0, z1] = oz;
+    const capTop = c.shape === "neck" || c.shape === "raised" ? T - d.cap : c.shape === "bell" ? T - 0.35 : c.shape === "point" ? T * 0.72 : c.shape === "spout" ? T - spoutTop(c) - 0.1 : T - 0.25;
+    const sp = spanAt(prof, z1), inner = sp ? Math.min(-sp[0], sp[1]) - 0.2 : 0;
+    const hw = Math.min(c.hoist ? 0.5 : 0.42, inner, (c.shape === "neck" || c.shape === "step" || c.shape === "raised" ? neck : foot) - 0.22);
+    if (hw < 0.22) return;
+    const fr = 0.08;
+    if (c.upperLight && !c.hoist && !c.lights?.length) {
+      const u0 = z1 + fr + 0.3, uw = Math.min(0.24, hw * 0.6), u1 = Math.min(capTop - 0.2, u0 + uw * 2.6);
+      const usp = spanAt(prof, u1), uin = usp ? Math.min(-usp[0], usp[1]) - 0.15 : 0;
+      if (u1 - u0 >= uw * 2 && uin >= uw + fr) {
+        rect(s, f4, e, -uw - fr, uw + fr, u0 - fr, u1 - uw, trimHex);
+        arch(s, f4, e, uw + fr, uw + fr * 0.6, u1 - uw, trimHex, PROUD2);
+        rect(s, f4, e, -uw, uw, u0, u1 - uw, GLASS, PROUD_HI2);
+        arch(s, f4, e, uw, uw, u1 - uw, GLASS, PROUD_HI2);
+      }
+    }
+    if (c.atticHead && !c.hoist) {
+      const rise = c.atticHead === "round" ? hw : Math.max(0.12, hw / 3), zs = z1 - rise;
+      if (zs - z0 >= 0.25) {
+        rect(s, f4, e, -hw - fr, hw + fr, z0 - fr, zs, trimHex);
+        arch(s, f4, e, hw + fr, rise + fr * 0.6, zs, trimHex, PROUD2);
+        rect(s, f4, e, -hw, hw, z0, zs, GLASS, PROUD_HI2);
+        arch(s, f4, e, hw, rise, zs, GLASS, PROUD_HI2);
+        rect(s, f4, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+        rect(s, f4, e, -0.025, 0.025, z0, zs, trimHex, PROUD_HI2 + 4e-3);
+        return;
+      }
+    }
+    rect(s, f4, e, -hw - fr, hw + fr, z0 - fr, z1 + fr, trimHex);
+    rect(s, f4, e, -hw, hw, z0, z1, GLASS, PROUD_HI2);
+    rect(s, f4, e, -hw - fr - 0.06, hw + fr + 0.06, z0 - fr - 0.07, z0 - fr, trimHex, PROUD_HI2);
+    if (c.hoist) rect(s, f4, e, -0.025, 0.025, z0, z1, trimHex, PROUD_HI2 + 4e-3);
+    else rect(s, f4, e, -hw, hw, (z0 + z1) / 2 - 0.025, (z0 + z1) / 2 + 0.025, trimHex, PROUD_HI2 + 4e-3);
   }
 
   // src/canalRecall/roofMesh.ts
@@ -858,13 +2376,13 @@
     const bell = shape === "bell", top = roofRiseM * (bell ? 1.3 : 1.55) + (bell ? 0.6 : 0.9);
     for (let i = 0; i <= N; i++) {
       const x = -half + widthM * i / N, t = Math.abs(x) / half;
-      let f2;
-      if (bell) f2 = t < 0.18 ? 1 : 0.12 + 0.88 * (0.5 + 0.5 * Math.cos(Math.PI * Math.pow((t - 0.18) / 0.82, 0.85)));
+      let f4;
+      if (bell) f4 = t < 0.18 ? 1 : 0.12 + 0.88 * (0.5 + 0.5 * Math.cos(Math.PI * Math.pow((t - 0.18) / 0.82, 0.85)));
       else {
         const tt = t < 0.26 ? 0 : (t - 0.26) / 0.74;
-        f2 = t < 0.26 ? 1 : 0.1 + 0.9 * (1 - Math.pow(tt, 0.6));
+        f4 = t < 0.26 ? 1 : 0.1 + 0.9 * (1 - Math.pow(tt, 0.6));
       }
-      add2(x, top * f2);
+      add2(x, top * f4);
     }
     pts[0][1] = 0;
     pts[pts.length - 1][1] = 0;
@@ -872,16 +2390,16 @@
   }
   var dedupe = (pts) => pts.filter((p, i) => i === 0 || p[0] !== pts[i - 1][0] || p[1] !== pts[i - 1][1]);
   function gableSlab(s, prof, e, L, topPart, topHex, t = 0.32) {
-    const f2 = e * L / 2, b = e * (L / 2 - t), st = s.dims.storeyM;
+    const f4 = e * L / 2, b = e * (L / 2 - t), st = s.dims.storeyM;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
       if (Math.abs(x1 - x0) > 1e-4) {
-        s.quad([f2, x0, 0], [f2, x1, 0], [f2, x1, y1], [f2, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [e, 0, 0]);
+        s.quad([f4, x0, 0], [f4, x1, 0], [f4, x1, y1], [f4, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [e, 0, 0]);
         s.quad([b, x0, 0], [b, x1, 0], [b, x1, y1], [b, x0, y0], s.wallUv(x0, 0), s.wallUv(x1, 0), s.wallUv(x1, y1), s.wallUv(x0, y0), "plate", [-e, 0, 0]);
-        s.quad([f2, x0, y0], [f2, x1, y1], [b, x1, y1], [b, x0, y0], [0, 0], [1, 0], [1, 1], [0, 1], topPart, [0, 0, 1], topPart === "trim" ? topHex : void 0);
+        s.quad([f4, x0, y0], [f4, x1, y1], [b, x1, y1], [b, x0, y0], [0, 0], [1, 0], [1, 1], [0, 1], topPart, [0, 0, 1], topPart === "trim" ? topHex : void 0);
       } else {
         const hi = Math.max(y0, y1), lo = Math.min(y0, y1), faceV = y1 > y0 ? -1 : 1;
-        s.quad([f2, x0, lo], [b, x0, lo], [b, x0, hi], [f2, x0, hi], [0, lo / st], [0.1, lo / st], [0.1, hi / st], [0, hi / st], "plate", [0, faceV, 0]);
+        s.quad([f4, x0, lo], [b, x0, lo], [b, x0, hi], [f4, x0, hi], [0, lo / st], [0.1, lo / st], [0.1, hi / st], [0, hi / st], "plate", [0, faceV, 0]);
       }
     }
   }
@@ -889,7 +2407,8 @@
     const P2 = (a, b, z) => d.axis === "v" ? [b, d.side * a, z] : [d.side * a, b, z];
     const n = d.axis === "v" ? [0, d.side, 0] : [d.side, 0, 0];
     const tan = (sg) => d.axis === "v" ? [sg, 0, 0] : [0, sg, 0];
-    const zf = d.surf(d.pf), zb = zf - 0.15, ph = d.band ? 0 : Math.min(0.5, d.dw * 0.4);
+    const flat = d.band || d.kind === "plain";
+    const zf = d.surf(d.pf), zb = zf - 0.15, ph = flat ? 0 : d.kind === "ornate-pinnacle" ? Math.min(0.75, d.dw * 0.55) : Math.min(0.5, d.dw * 0.4);
     let hd = d.hd, pb = -1;
     for (; hd >= 0.75; hd -= 0.1) {
       const need = zb + hd + ph + 0.06;
@@ -899,12 +2418,24 @@
       }
       if (pb >= 0) break;
     }
+    let back = null;
+    if (pb < 0 && d.standing) {
+      hd = d.hd;
+      pb = Math.max(0, d.pf - 1);
+      back = d.surf(pb);
+    }
     if (pb < 0) return false;
     const zt = zb + hd, b0 = d.c - d.dw / 2, b1 = d.c + d.dw / 2, accents = !!plan.accents, trim = plan.trimHex ?? TRIM_WHITE;
     const rep = d.band ? Math.max(1, Math.round(d.dw / 1.5)) : 1;
     s.quad(P2(d.pf, b0, zb), P2(d.pf, b1, zb), P2(d.pf, b1, zt), P2(d.pf, b0, zt), [0, 0], [rep, 0], [rep, 1], [0, 1], "dormerFace", n);
     for (const [b, sg] of [[b0, -1], [b1, 1]]) s.quad(P2(d.pf, b, zb), P2(pb, b, zb), P2(pb, b, zt), P2(d.pf, b, zt), [0, 0], [1, 0], [1, 1], [0, 1], accents ? "trim" : "dormerSide", tan(sg), accents ? trim : void 0);
-    if (d.band) {
+    if (back !== null) {
+      const nb = [-n[0], -n[1], 0], z0 = Math.min(back, zt);
+      s.quad(P2(pb, b1, z0), P2(pb, b0, z0), P2(pb, b0, zt), P2(pb, b1, zt), [0, 0], [1, 0], [1, 1], [0, 1], "dormerSide", nb);
+      if (!flat) s.tri(P2(pb, b1, zt), P2(pb, b0, zt), P2(pb, d.c, zt + ph), [0, 0], [0, 0], [0, 0], "dormerSide", nb);
+    }
+    if (d.kind) rowDormerDress(s, d, P2, n, b0, b1, zb, zt, ph, trim);
+    if (flat) {
       s.quad(P2(d.pf, b0, zt), P2(d.pf, b1, zt), P2(pb, b1, zt), P2(pb, b0, zt), [0, 0], [1, 0], [1, 1], [0, 1], "dormerSide", [0, 0, 1]);
       if (accents) s.quad(P2(d.pf + 0.012, b0, zt - 0.14), P2(d.pf + 0.012, b1, zt - 0.14), P2(d.pf + 0.012, b1, zt), P2(d.pf + 0.012, b0, zt), [0, 0], [0, 0], [0, 0], [0, 0], "decal", n, trim);
     } else {
@@ -917,9 +2448,61 @@
     }
     return true;
   }
-  function chimney(s, plan, L, W, R, surf) {
+  var ORNATE_STONE = "#e6e0d2";
+  var HOIST_HEX = "#3b2f27";
+  function rowDormerDress(s, d, P2, n, b0, b1, zb, zt, ph, trim) {
+    const f4 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex2 = trim) => {
+      s.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex2);
+      s.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex2);
+      for (const [c2, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(a0, c2, z0), P2(a1, c2, z0), P2(a1, c2, z1), P2(a0, c2, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex2);
+    };
+    if (d.kind === "plain") {
+      box(d.pf - 0.1, f4 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
+      if (d.hoist && d.kitHoist) {
+        box(d.pf - 0.2, f4 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
+        box(f4 + 0.72, f4 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
+      }
+      return;
+    }
+    if (d.kind !== "pediment" && d.kind !== "ornate-pinnacle") return;
+    if (d.kind === "ornate-pinnacle") {
+      const S = ORNATE_STONE, c2 = d.c, half = (b1 - b0) / 2 + 0.16;
+      box(d.pf - 0.1, f4 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
+      box(d.pf - 0.1, f4 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
+      box(d.pf - 0.1, f4 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
+      let z = zt + 0.12;
+      for (const [k, hh] of [[1, 0.24], [0.72, 0.22], [0.46, 0.2]]) {
+        box(d.pf - 0.1, f4 + 0.08, c2 - half * k, c2 + half * k, z, z + hh, S);
+        z += hh;
+      }
+      box(d.pf - 0.1, f4 + o, c2 - half * 0.56, c2 + half * 0.56, z, z + 0.08, S);
+      box(d.pf - 0.06, f4 + 0.06, c2 - 0.08, c2 + 0.08, z + 0.08, z + 0.32, S);
+      box(d.pf - 0.06, f4 + 0.07, c2 - 0.12, c2 + 0.12, z + 0.32, z + 0.38, S);
+      return;
+    }
+    box(d.pf - 0.1, f4 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
+    box(d.pf - 0.1, f4 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
+    box(d.pf - 0.1, f4 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
+    const apex = zt + 0.1 + ph + 0.08, c = d.c;
+    for (const [c0, c1] of [[b0 - 0.14, c], [c, b1 + 0.14]]) {
+      const z0 = c0 < c ? zt + 0.1 : apex, z1 = c0 < c ? apex : zt + 0.1;
+      s.quad(P2(f4 + o, c0, z0), P2(f4 + o, c1, z1), P2(f4 + o, c1, z1 + 0.12), P2(f4 + o, c0, z0 + 0.12), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, trim);
+    }
+    s.tri(P2(f4 + o - 0.02, b0 - 0.1, zt + 0.1), P2(f4 + o - 0.02, b1 + 0.1, zt + 0.1), P2(f4 + o - 0.02, c, apex - 0.02), [0, 0], [0, 0], [0, 0], "trim", n, trim);
+    if (d.hoist) {
+      const beam = (a0, a1, c0, c1, z0, z1) => {
+        s.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, HOIST_HEX);
+        s.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], HOIST_HEX);
+        for (const [cc, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(a0, cc, z0), P2(a1, cc, z0), P2(a1, cc, z1), P2(a0, cc, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], HOIST_HEX);
+      };
+      beam(d.pf - 0.2, f4 + 0.9, c - 0.11, c + 0.11, apex - 0.5, apex - 0.28);
+      beam(f4 + 0.72, f4 + 0.86, c - 0.05, c + 0.05, apex - 0.85, apex - 0.5);
+    }
+    box(d.pf - 0.05, f4 + o, c - 0.05, c + 0.05, apex + 0.08, apex + 0.38);
+  }
+  function chimney(s, plan, L, W2, R, surf) {
     if (plan.chimney === false || hash01(`${plan.seed}:chim`) >= 0.62) return;
-    const side = hash01(`${plan.seed}:chimside`) < 0.5 ? -1 : 1, cu = side * (L / 2 - 1.2), cv = (hash01(`${plan.seed}:chimv`) - 0.5) * W * 0.25;
+    const side = hash01(`${plan.seed}:chimside`) < 0.5 ? -1 : 1, cu = side * (L / 2 - 1.2), cv = (hash01(`${plan.seed}:chimv`) - 0.5) * W2 * 0.25;
     const cw = 0.42, top = R + 1.15 + hash01(`${plan.seed}:chimh`) * 0.5;
     const c = [[cu - cw, cv - cw], [cu + cw, cv - cw], [cu + cw, cv + cw], [cu - cw, cv + cw]];
     const base = Math.max(-0.3, Math.min(...c.map(([u, v]) => surf(u, v))) - 0.4), st = s.dims.storeyM;
@@ -932,9 +2515,9 @@
   function fascia(s, a, b, out, hex2, h = 0.16) {
     s.quad(a, b, [b[0], b[1], b[2] - h], [a[0], a[1], a[2] - h], [0, 0], [0, 0], [0, 0], [0, 0], "decal", out, hex2);
   }
-  function buildMansard(s, plan, L, W, R) {
-    const k = Math.min(1, W * 0.16), h1 = R * 0.88, trim = plan.trimHex ?? TRIM_WHITE;
-    const prof = [[-W / 2, 0], [-W / 2 + k, h1], [0, R], [W / 2 - k, h1], [W / 2, 0]];
+  function buildMansard(s, plan, L, W2, R) {
+    const k = Math.min(1, W2 * 0.16), h1 = R * 0.88, trim = plan.trimHex ?? TRIM_WHITE;
+    const prof = [[-W2 / 2, 0], [-W2 / 2 + k, h1], [0, R], [W2 / 2 - k, h1], [W2 / 2, 0]];
     for (let i = 0; i < prof.length - 1; i++) {
       const [v0, z0] = prof[i], [v1, z1] = prof[i + 1];
       s.slopePoly([[-L / 2, v0, z0], [L / 2, v0, z0], [L / 2, v1, z1], [-L / 2, v1, z1]], [0, (v0 + v1) / 2, (z0 + z1) / 2 - R * 0.4]);
@@ -944,44 +2527,92 @@
       s.tri([e * L / 2, a[0], a[1]], [e * L / 2, b[0], b[1]], [e * L / 2, 0, R * 0.4], s.wallUv(a[0], a[1]), s.wallUv(b[0], b[1]), s.wallUv(0, R * 0.4), "plate", [e, 0, 0]);
     }
     for (const sg of [-1, 1]) {
-      s.quad([-L / 2, sg * W / 2, 0], [L / 2, sg * W / 2, 0], [L / 2, sg * (W / 2 + 0.28), -0.1], [-L / 2, sg * (W / 2 + 0.28), -0.1], [0, 0], [L / s.dims.cellM, 0], [L / s.dims.cellM, 0.25], [0, 0.25], plan.accents ? "trim" : "slope", [0, sg * 0.3, 1], plan.accents ? trim : void 0);
-      if (plan.accents) fascia(s, [-L / 2, sg * (W / 2 + 0.28), -0.1], [L / 2, sg * (W / 2 + 0.28), -0.1], [0, sg, 0], trim, 0.22);
+      s.quad([-L / 2, sg * W2 / 2, 0], [L / 2, sg * W2 / 2, 0], [L / 2, sg * (W2 / 2 + 0.28), -0.1], [-L / 2, sg * (W2 / 2 + 0.28), -0.1], [0, 0], [L / s.dims.cellM, 0], [L / s.dims.cellM, 0.25], [0, 0.25], plan.accents ? "trim" : "slope", [0, sg * 0.3, 1], plan.accents ? trim : void 0);
+      if (plan.accents) fascia(s, [-L / 2, sg * (W2 / 2 + 0.28), -0.1], [L / 2, sg * (W2 / 2 + 0.28), -0.1], [0, sg, 0], trim, 0.22);
     }
     if (plan.dormers) {
       const n = Math.min(3, Math.floor((L - 2) / 3.6));
-      const surf = (a) => a >= W / 2 - k ? h1 * (W / 2 - a) / k : h1 + (R - h1) * (1 - a / (W / 2 - k));
-      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -L / 2 + (i + 0.5) * L / n, pf: W / 2 - k * 0.5, dw: 1.05, hd: 1.25, surf }, plan);
+      const surf = (a) => a >= W2 / 2 - k ? h1 * (W2 / 2 - a) / k : h1 + (R - h1) * (1 - a / (W2 / 2 - k));
+      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -L / 2 + (i + 0.5) * L / n, pf: W2 / 2 - k * 0.5, dw: 1.05, hd: 1.25, surf }, plan);
     }
   }
-  function buildMansardHip(s, plan, L, W, R) {
-    const k = Math.min(1.1, W * 0.17), trim = plan.trimHex ?? TRIM_WHITE, ov = 0.3, lip = -0.12;
-    const o = [[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]];
-    const inn = [[-L / 2 + k, -W / 2 + k], [L / 2 - k, -W / 2 + k], [L / 2 - k, W / 2 - k], [-L / 2 + k, W / 2 - k]];
+  function buildMansardHip(s, plan, L, W2, R) {
+    const k = plan.buurtKit?.pitchDeg ? pitchBandM(R, L, plan.buurtKit.pitchDeg) : plan.rowDormers ? Math.min(1.1, W2 * 0.17, R * 0.5) : Math.min(1.1, W2 * 0.17), trim = plan.trimHex ?? TRIM_WHITE, ov = 0.3, lip = -0.12;
+    const e = plan.streetEnds?.[1] && !plan.streetEnds?.[0] ? 1 : -1;
+    const open = (sv) => !!plan.rowJoins && (sv === e ? !!plan.rowJoins.right : !!plan.rowJoins.left);
+    const kv = (sv) => open(sv) ? 0 : k, ovv = (sv) => open(sv) ? 0 : ov;
+    const o = [[-L / 2, -W2 / 2], [L / 2, -W2 / 2], [L / 2, W2 / 2], [-L / 2, W2 / 2]];
+    const inn = [[-L / 2 + k, -W2 / 2 + kv(-1)], [L / 2 - k, -W2 / 2 + kv(-1)], [L / 2 - k, W2 / 2 - kv(1)], [-L / 2 + k, W2 / 2 - kv(1)]];
+    const sideOf = (i) => i === 0 ? -1 : i === 2 ? 1 : 0;
     for (let i = 0; i < 4; i++) {
+      if (sideOf(i) && open(sideOf(i))) continue;
       const j = (i + 1) % 4, mid = [(o[i][0] + o[j][0]) / 2, (o[i][1] + o[j][1]) / 2, 0];
       s.slopePoly([[o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [inn[j][0], inn[j][1], R], [inn[i][0], inn[i][1], R]], [mid[0], mid[1], 0.5]);
     }
+    for (const sv of [-1, 1]) if (open(sv)) {
+      const v = sv * W2 / 2, pts = [[-L / 2, 0], [L / 2, 0], [L / 2 - k, R], [-L / 2 + k, R]];
+      for (let i = 1; i < 3; i++) s.tri([pts[0][0], v, pts[0][1]], [pts[i][0], v, pts[i][1]], [pts[i + 1][0], v, pts[i + 1][1]], s.wallUv(pts[0][0], pts[0][1]), s.wallUv(pts[i][0], pts[i][1]), s.wallUv(pts[i + 1][0], pts[i + 1][1]), "plate", [0, sv, 0]);
+    }
     s.slopePoly(inn.map(([u, v]) => [u, v, R]), [0, 0, 1]);
-    const ex = [[-L / 2 - ov, -W / 2 - ov], [L / 2 + ov, -W / 2 - ov], [L / 2 + ov, W / 2 + ov], [-L / 2 - ov, W / 2 + ov]];
+    const ex = [[-L / 2 - ov, -W2 / 2 - ovv(-1)], [L / 2 + ov, -W2 / 2 - ovv(-1)], [L / 2 + ov, W2 / 2 + ovv(1)], [-L / 2 - ov, W2 / 2 + ovv(1)]];
     for (let i = 0; i < 4; i++) {
+      if (sideOf(i) && open(sideOf(i))) continue;
       const j = (i + 1) % 4, out = [(ex[i][0] + ex[j][0]) / 2, (ex[i][1] + ex[j][1]) / 2, 0];
       const part = plan.accents ? "trim" : "slope", hex2 = plan.accents ? trim : void 0;
       s.quad([o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [ex[j][0], ex[j][1], lip], [ex[i][0], ex[i][1], lip], [0, 0], [1, 0], [1, 0.25], [0, 0.25], part, [out[0] * 0.05, out[1] * 0.05, 1], hex2);
       if (plan.accents) fascia(s, [ex[i][0], ex[i][1], lip], [ex[j][0], ex[j][1], lip], [out[0], out[1], 0], trim, 0.26);
     }
+    if (plan.buurtKit && kitDrawsFront(plan.buurtKit)) {
+      const from = s.out.length;
+      drawKitFront(s, plan.buurtKit, L, W2, e);
+      for (let i = from; i < s.out.length; i++) s.out[i].kit = true;
+    }
     if (!plan.dormers) return;
-    const nE = W >= 7.5 ? 2 : 1, dwE = Math.min(1.3, (W - 2 * k) / nE - 0.5);
+    if (plan.rowDormers) {
+      rowDormersOnEnds(s, plan, L, W2, (a) => a >= L / 2 - k ? R * (L / 2 - a) / k : R, L / 2 - k * (plan.buurtKit?.dormer?.setback ?? 0.3));
+      return;
+    }
+    const nE = W2 >= 7.5 ? 2 : 1, dwE = Math.min(1.3, (W2 - 2 * k) / nE - 0.5);
     const surfU = (a) => a >= L / 2 - k ? R * (L / 2 - a) / k : R;
-    if (dwE >= 0.7) for (const e of [-1, 1]) for (let i = 0; i < nE; i++) dormer(s, { axis: "u", side: e, c: nE === 1 ? 0 : (i - 0.5) * (W / 2), pf: L / 2 - k * 0.35, dw: dwE, hd: 1.2, surf: surfU }, plan);
-    const narrow = W <= 8.5 && L >= 1.25 * W;
+    if (dwE >= 0.7) for (const e2 of [-1, 1]) for (let i = 0; i < nE; i++) dormer(s, { axis: "u", side: e2, c: nE === 1 ? 0 : (i - 0.5) * (W2 / 2), pf: L / 2 - k * 0.35, dw: dwE, hd: 1.2, surf: surfU }, plan);
+    const narrow = W2 <= 8.5 && L >= 1.25 * W2;
     if (!narrow) {
       const n = Math.min(4, Math.floor((L - 2 * k - 1) / 3));
-      const surfV = (a) => a >= W / 2 - k ? R * (W / 2 - a) / k : R;
-      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -(L / 2 - k) + (i + 0.5) * (L - 2 * k) / n, pf: W / 2 - k * 0.35, dw: 1.2, hd: 1.2, surf: surfV }, plan);
+      const surfV = (a) => a >= W2 / 2 - k ? R * (W2 / 2 - a) / k : R;
+      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -(L / 2 - k) + (i + 0.5) * (L - 2 * k) / n, pf: W2 / 2 - k * 0.35, dw: 1.2, hd: 1.2, surf: surfV }, plan);
     }
   }
-  function buildHipped(s, plan, L, W, R, ov, rc) {
-    const drop = ov * (R / (W / 2)), E = W / 2 + ov, Ue = L / 2 + ov, a = Math.max(0, L / 2 - W / 2);
+  var ROW_DORMER_TRIS = /* @__PURE__ */ new WeakSet();
+  function rowDormersOnEnds(s, plan, L, W2, surf, pf) {
+    const ds = plan.rowDormers ?? [];
+    if (!ds.length) return;
+    const ends = plan.streetEnds ? [-1, 1].filter((_, i) => plan.streetEnds[i]) : [-1];
+    const dw = Math.max(0.7, Math.min(1, W2 / ds.length - 1.1));
+    for (const e of ends) for (const dm2 of ds) {
+      const ornate = dm2.kind === "ornate-pinnacle", from = s.out.length;
+      const kd = plan.buurtKit?.dormer;
+      dormer(s, { axis: "u", side: e, c: e * (dm2.a - 0.5) * W2, pf: pf - (plan.rowDormerBackM ?? 0), dw: kd ? Math.min(kd.widthM, W2 / ds.length - 0.6) : ornate ? Math.min(1.25, dw + 0.25) : dw, hd: kd ? kd.heightM : ornate ? 1.45 : 1.15, surf, kind: dm2.kind, hoist: dm2.hoist, standing: true, ...plan.buurtKit ? { kitHoist: true } : {} }, plan);
+      for (let i = from; i < s.out.length; i++) ROW_DORMER_TRIS.add(s.out[i]);
+    }
+  }
+  function buildRowPitched(s, plan, L, W2, R) {
+    const e = plan.streetEnds?.[1] && !plan.streetEnds?.[0] ? 1 : -1, trim = plan.trimHex ?? TRIM_WHITE;
+    const open = (sv) => !!plan.rowJoins && (sv === e ? !!plan.rowJoins.right : !!plan.rowJoins.left);
+    const d = Math.min(R, L * 0.45), uS = e * L / 2, uR = e * (L / 2 - d), uB = -e * L / 2;
+    const hv = (sv) => open(sv) ? W2 / 2 : Math.max(0, W2 / 2 - Math.min(R, W2 / 2));
+    const top = (sv) => [uR, sv * hv(sv), R];
+    s.slopePoly([[uS, -W2 / 2, 0], [uS, W2 / 2, 0], top(1), top(-1)], [e, 0, 1]);
+    s.slopePoly([[uB, -W2 / 2, 0], [uB, W2 / 2, 0], top(1), top(-1)], [-e, 0, 1]);
+    for (const sv of [-1, 1]) {
+      const a = [uS, sv * W2 / 2, 0], b = [uB, sv * W2 / 2, 0], c = top(sv);
+      if (open(sv)) s.tri(a, b, c, s.wallUv(a[0], 0), s.wallUv(b[0], 0), s.wallUv(c[0], R), "plate", [0, sv, 0]);
+      else s.slopeTri(a, b, c, [0, sv, 1]);
+    }
+    if (plan.accents) fascia(s, [uS, -W2 / 2, 0], [uS, W2 / 2, 0], [e, 0, 0], trim);
+    if (plan.dormers) rowDormersOnEnds(s, plan, L, W2, (a) => a >= L / 2 - d ? R * (L / 2 - a) / d : R, L / 2 - d * 0.35);
+  }
+  function buildHipped(s, plan, L, W2, R, ov, rc) {
+    const drop = ov * (R / (W2 / 2)), E = W2 / 2 + ov, Ue = L / 2 + ov, a = Math.max(0, L / 2 - W2 / 2);
     const apex = (su) => [su * a, 0, R], trim = plan.trimHex ?? TRIM_WHITE;
     rc = Math.min(rc, ov * 2.2);
     for (const sv of [-1, 1]) s.slopePoly([[-Ue + rc, sv * E, -drop], [Ue - rc, sv * E, -drop], apex(1), apex(-1)], [0, sv, 1]);
@@ -990,8 +2621,8 @@
       if (rc > 0) for (const sv of [-1, 1]) {
         const cu = su * (Ue - rc), cv = sv * (E - rc), arc = [];
         for (let i = 0; i <= 3; i++) {
-          const f2 = i / 3 * Math.PI / 2;
-          arc.push([cu + su * rc * Math.sin(f2), cv + sv * rc * Math.cos(f2), -drop]);
+          const f4 = i / 3 * Math.PI / 2;
+          arc.push([cu + su * rc * Math.sin(f4), cv + sv * rc * Math.cos(f4), -drop]);
         }
         for (let i = 0; i < 3; i++) s.slopeTri(arc[i], arc[i + 1], apex(su), [su, sv, 1.4]);
       }
@@ -1000,112 +2631,133 @@
       for (const sv of [-1, 1]) fascia(s, [-Ue + rc, sv * E, -drop], [Ue - rc, sv * E, -drop], [0, sv, 0], trim);
       for (const su of [-1, 1]) fascia(s, [su * Ue, -E + rc, -drop], [su * Ue, E - rc, -drop], [su, 0, 0], trim);
     }
-    const surfV = (v) => R * (1 - Math.abs(v) / (W / 2));
-    const surf = (u, v) => Math.min(surfV(v), Math.abs(u) > a ? R * (1 - (Math.abs(u) - a) / (W / 2)) : R);
+    const surfV = (v) => R * (1 - Math.abs(v) / (W2 / 2));
+    const surf = (u, v) => Math.min(surfV(v), Math.abs(u) > a ? R * (1 - (Math.abs(u) - a) / (W2 / 2)) : R);
     if (plan.kind === "school") {
-      const pf = W / 2 * 0.7, need = surfV(pf) - 0.15 + 1.3 + 0.06, reach = a + W / 2 * (1 - need / R) - 0.4;
+      const pf = W2 / 2 * 0.7, need = surfV(pf) - 0.15 + 1.3 + 0.06, reach = a + W2 / 2 * (1 - need / R) - 0.4;
       const dw = Math.min(L * 0.7, 2 * reach);
       if (dw >= 2) for (const sd of [-1, 1]) dormer(s, { axis: "v", side: sd, c: 0, pf, dw, hd: 1.3, surf: (q2) => surfV(q2), band: true }, plan);
+    } else if (plan.rowDormers) {
+      if (plan.dormers) rowDormersOnEnds(s, plan, L, W2, (u) => u > a ? R * (1 - (u - a) / (W2 / 2)) : R, L / 2 - Math.min(0.9, W2 * 0.15));
     } else if (plan.dormers) {
       const n = Math.min(3, Math.floor((2 * a + 1) / 3.2));
-      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: n === 1 ? 0 : -a + (i + 0.5) * 2 * a / n, pf: W / 2 * 0.72, dw: 1.05, hd: 1.3, surf: (q2) => surfV(q2) }, plan);
+      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: n === 1 ? 0 : -a + (i + 0.5) * 2 * a / n, pf: W2 / 2 * 0.72, dw: 1.05, hd: 1.3, surf: (q2) => surfV(q2) }, plan);
     }
-    chimney(s, plan, L, W, R, surf);
+    chimney(s, plan, L, W2, R, surf);
   }
-  function halfHipSlopes(s, L, W, R, zc, ov) {
-    const drop = ov * (R / (W / 2)), E = W / 2 + ov, vc = W / 2 * (1 - zc / R), d = vc;
+  function halfHipSlopes(s, L, W2, R, zc, ov) {
+    const drop = ov * (R / (W2 / 2)), E = W2 / 2 + ov, vc = W2 / 2 * (1 - zc / R), d = vc;
     for (const sv of [-1, 1]) s.slopePoly([[-L / 2, sv * E, -drop], [L / 2, sv * E, -drop], [L / 2, sv * vc, zc], [L / 2 - d, 0, R], [-L / 2 + d, 0, R], [-L / 2, sv * vc, zc]], [0, sv, 1]);
     for (const su of [-1, 1]) s.slopeTri([su * L / 2, -vc, zc], [su * L / 2, vc, zc], [su * (L / 2 - d), 0, R], [su, 0, 1]);
   }
-  function buildSawtooth(s, plan, L, W, R) {
+  function buildSawtooth(s, plan, L, W2, R) {
     const n = Math.max(2, Math.round(L / 7)), p = L / n;
     for (let k = 0; k < n; k++) {
       const u0 = -L / 2 + k * p, u1 = u0 + p;
-      s.slopePoly([[u0, -W / 2, 0], [u0, W / 2, 0], [u1, W / 2, R], [u1, -W / 2, R]], [-R, 0, p]);
-      const rep = Math.max(1, Math.round(W / 1.6));
-      s.quad([u1, -W / 2, 0], [u1, W / 2, 0], [u1, W / 2, R], [u1, -W / 2, R], [0, 0], [rep, 0], [rep, 1], [0, 1], "dormerFace", [1, 0, 0]);
-      for (const sv of [-1, 1]) s.tri([u0, sv * W / 2, 0], [u1, sv * W / 2, 0], [u1, sv * W / 2, R], s.wallUv(u0, 0), s.wallUv(u1, 0), s.wallUv(u1, R), "plate", [0, sv, 0]);
+      s.slopePoly([[u0, -W2 / 2, 0], [u0, W2 / 2, 0], [u1, W2 / 2, R], [u1, -W2 / 2, R]], [-R, 0, p]);
+      const rep = Math.max(1, Math.round(W2 / 1.6));
+      s.quad([u1, -W2 / 2, 0], [u1, W2 / 2, 0], [u1, W2 / 2, R], [u1, -W2 / 2, R], [0, 0], [rep, 0], [rep, 1], [0, 1], "dormerFace", [1, 0, 0]);
+      for (const sv of [-1, 1]) s.tri([u0, sv * W2 / 2, 0], [u1, sv * W2 / 2, 0], [u1, sv * W2 / 2, R], s.wallUv(u0, 0), s.wallUv(u1, 0), s.wallUv(u1, R), "plate", [0, sv, 0]);
     }
     void plan;
   }
-  function buildRoofTriangles(rect, plan, h0, dims) {
-    const s = new RoofSink(rect, h0, dims);
-    const { len: L, wid: W } = rect, R = plan.riseM, trim = plan.trimHex ?? TRIM_WHITE, accents = !!plan.accents;
+  function buildRoofTriangles(rect4, plan, h0, dims) {
+    const s = new RoofSink(rect4, h0, dims);
+    const { len: L, wid: W2 } = rect4, R = plan.riseM, trim = plan.trimHex ?? TRIM_WHITE, accents = !!plan.accents;
     if (plan.kind === "mansard") {
-      buildMansard(s, plan, L, W, R);
+      buildMansard(s, plan, L, W2, R);
       return s.out;
     }
     if (plan.kind === "mansardHip") {
-      buildMansardHip(s, plan, L, W, R);
-      chimney(s, plan, L, W, R, () => R);
+      buildMansardHip(s, plan, L, W2, R);
+      chimney(s, plan, L, W2, R, () => R);
+      return s.out;
+    }
+    if (plan.kind === "hipped" && plan.rowDormers) {
+      buildRowPitched(s, plan, L, W2, R);
       return s.out;
     }
     if (plan.kind === "hipped") {
-      buildHipped(s, plan, L, W, R, 0.3, 0);
+      buildHipped(s, plan, L, W2, R, 0.3, 0);
       return s.out;
     }
     if (plan.kind === "school") {
-      buildHipped(s, plan, L, W, R, 0.45, Math.min(0.9, W * 0.12));
+      buildHipped(s, plan, L, W2, R, 0.45, Math.min(0.9, W2 * 0.12));
       return s.out;
     }
     if (plan.kind === "sawtooth") {
-      buildSawtooth(s, plan, L, W, R);
+      buildSawtooth(s, plan, L, W2, R);
       return s.out;
     }
     if (plan.kind === "parapet") return s.out;
-    const ov = 0.3, drop = ov * (R / (W / 2));
-    const surfV = (v) => R * (1 - Math.abs(v) / (W / 2));
-    const cornice = plan.kind === "gable" && plan.gable === "cornice";
+    const ov = 0.3, drop = ov * (R / (W2 / 2));
+    const surfV = (v) => R * (1 - Math.abs(v) / (W2 / 2));
+    const cornice = plan.kind === "gable" && plan.gable === "cornice" && !plan.rowCrown;
     if (plan.kind === "halfHipped" || cornice) {
-      const zc = cornice ? corniceHeight(R) : R * 0.55, vc = W / 2 * (1 - zc / R);
-      halfHipSlopes(s, L, W, R, zc, ov);
+      const zc = cornice ? corniceHeight(R) : R * 0.55, vc = W2 / 2 * (1 - zc / R);
+      halfHipSlopes(s, L, W2, R, zc, ov);
       for (const e of [-1, 1]) {
-        const f2 = e * L / 2;
+        const f4 = e * L / 2;
         if (cornice && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) {
-          const prof = gableProfile("cornice", W, R);
+          const prof = gableProfile("cornice", W2, R);
           gableSlab(s, prof, e, L, accents ? "trim" : "plate", trim);
-          if (accents) gableAccents(s, { shape: "cornice", prof, f: f2, e, W, R, trimHex: trim, shutterHex: "", shutters: false });
+          if (accents) gableAccents(s, { shape: "cornice", prof, f: f4, e, W: W2, R, trimHex: trim, shutterHex: "", shutters: false });
         } else {
-          s.quad([f2, -W / 2, 0], [f2, W / 2, 0], [f2, vc, zc], [f2, -vc, zc], s.wallUv(-W / 2, 0), s.wallUv(W / 2, 0), s.wallUv(vc, zc), s.wallUv(-vc, zc), "plate", [e, 0, 0]);
-          if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s, f2, e, [[[-W / 2, 0], [-vc, zc]], [[vc, zc], [W / 2, 0]]], trim);
+          s.quad([f4, -W2 / 2, 0], [f4, W2 / 2, 0], [f4, vc, zc], [f4, -vc, zc], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(vc, zc), s.wallUv(-vc, zc), "plate", [e, 0, 0]);
+          if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s, f4, e, [[[-W2 / 2, 0], [-vc, zc]], [[vc, zc], [W2 / 2, 0]]], trim);
         }
       }
       const d = vc;
-      chimney(s, plan, L, W, R, (u, v) => Math.min(surfV(v), Math.abs(u) > L / 2 - d ? zc + (R - zc) * (L / 2 - Math.abs(u)) / d : R));
-      if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W / 2 + ov), -drop], [L / 2, sv * (W / 2 + ov), -drop], [0, sv, 0], trim);
+      chimney(s, plan, L, W2, R, (u, v) => Math.min(surfV(v), Math.abs(u) > L / 2 - d ? zc + (R - zc) * (L / 2 - Math.abs(u)) / d : R));
+      if (plan.rowDormers && plan.dormers) rowDormersOnEnds(s, plan, L, W2, (a) => a >= L / 2 - d ? zc + (R - zc) * (L / 2 - a) / d : R, L / 2 - d * 0.6);
+      if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W2 / 2 + ov), -drop], [L / 2, sv * (W2 / 2 + ov), -drop], [0, sv, 0], trim);
       return s.out;
     }
-    for (const sv of [-1, 1]) s.slopePoly([[-L / 2, sv * (W / 2 + ov), -drop], [L / 2, sv * (W / 2 + ov), -drop], [L / 2, 0, R], [-L / 2, 0, R]], [0, sv * R, W / 2]);
-    if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W / 2 + ov), -drop], [L / 2, sv * (W / 2 + ov), -drop], [0, sv, 0], trim);
-    chimney(s, plan, L, W, R, (_u, v) => surfV(v));
+    for (const sv of [-1, 1]) s.slopePoly([[-L / 2, sv * (W2 / 2 + ov), -drop], [L / 2, sv * (W2 / 2 + ov), -drop], [L / 2, 0, R], [-L / 2, 0, R]], [0, sv * R, W2 / 2]);
+    if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W2 / 2 + ov), -drop], [L / 2, sv * (W2 / 2 + ov), -drop], [0, sv, 0], trim);
+    chimney(s, plan, L, W2, R, (_u, v) => surfV(v));
     for (const e of [-1, 1]) {
-      const f2 = e * L / 2;
+      const f4 = e * L / 2;
       const exterior = plan.gableEnds?.[e < 0 ? 0 : 1] !== false;
       const rear = plan.kind === "gable" && plan.streetEnds?.[e < 0 ? 0 : 1] === false;
       if (plan.kind === "pitched" || !exterior || rear) {
-        s.tri([f2, -W / 2, 0], [f2, W / 2, 0], [f2, 0, R], s.wallUv(-W / 2, 0), s.wallUv(W / 2, 0), s.wallUv(0, R), "plate", [e, 0, 0]);
-        if (accents && exterior && !rear) vergeBoards(s, f2, e, [[[-W / 2, 0], [0, R]], [[0, R], [W / 2, 0]]], trim);
+        s.tri([f4, -W2 / 2, 0], [f4, W2 / 2, 0], [f4, 0, R], s.wallUv(-W2 / 2, 0), s.wallUv(W2 / 2, 0), s.wallUv(0, R), "plate", [e, 0, 0]);
+        if (accents && exterior && !rear) vergeBoards(s, f4, e, [[[-W2 / 2, 0], [0, R]], [[0, R], [W2 / 2, 0]]], trim);
         continue;
       }
-      const prof = gableProfile(plan.gable, W, R);
+      if (plan.rowCrown) {
+        const prof2 = rowCrownProfile(plan.rowCrown, W2, R);
+        const stoneCrown2 = accents && !!rowCrownStone(plan.rowCrown);
+        gableSlab(s, prof2, e, L, accents && !stoneCrown2 ? "trim" : "plate", trim, stoneCrown2 ? ROW_STONE.plate : 0.32);
+        if (accents) rowCrownAccents(s, plan.rowCrown, prof2, f4, e, W2, R, trim);
+        continue;
+      }
+      const prof = gableProfile(plan.gable, W2, R);
       gableSlab(s, prof, e, L, accents && plan.gable !== "plain" ? "trim" : "plate", trim);
-      if (accents) gableAccents(s, { shape: plan.gable, prof, f: f2, e, W, R, trimHex: trim, shutterHex: plan.shutterHex ?? "#2f4a3a", shutters: !!plan.shutters, claws: plan.gable === "raisedNeck" ? clawArcs(W, R) : void 0, crownBase: crownBaseOf(plan.gable, W, R) });
+      if (accents) gableAccents(s, { shape: plan.gable, prof, f: f4, e, W: W2, R, trimHex: trim, shutterHex: plan.shutterHex ?? "#2f4a3a", shutters: !!plan.shutters, claws: plan.gable === "raisedNeck" ? clawArcs(W2, R) : void 0, crownBase: crownBaseOf(plan.gable, W2, R) });
     }
     if (plan.dormers) {
       const n = Math.min(3, Math.floor((L - 2) / 3.4));
-      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -L / 2 + (i + 0.5) * L / n, pf: W / 2 * 0.72, dw: 1.05, hd: 1.35, surf: surfV }, plan);
+      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s, { axis: "v", side: sd, c: -L / 2 + (i + 0.5) * L / n, pf: W2 / 2 * 0.72, dw: 1.05, hd: 1.35, surf: surfV }, plan);
+    }
+    const ke = plan.rowCrown && plan.buurtKit && plan.rowFrontN ? kitEndOf(rect4, plan.rowFrontN) : null;
+    if (ke !== null && kitDrawsFront(plan.buurtKit)) {
+      const from = s.out.length;
+      drawKitFront(s, plan.buurtKit, L, W2, ke);
+      for (let i = from; i < s.out.length; i++) s.out[i].kit = true;
     }
     return s.out;
   }
-  function roofTriangles(rect, plan, h0, dims) {
-    const triangles = buildRoofTriangles(rect, plan, h0, dims);
+  function roofTriangles(rect4, plan, h0, dims) {
+    const triangles = buildRoofTriangles(rect4, plan, h0, dims);
     if (!plan.nativeEnvelopeM || !triangles.length) return triangles;
-    const top = Math.max(...triangles.flatMap((t) => t.p.map((p) => p[2] - h0)));
+    const top = Math.max(...triangles.filter((t) => !t.kit).flatMap((t) => t.p.map((p) => p[2] - h0)));
     if (top <= 0) return triangles;
     const scale2 = plan.nativeEnvelopeM / top;
     return triangles.map((t) => {
+      if (t.kit) return t;
       const nz = t.n[2] / scale2, length = Math.hypot(t.n[0], t.n[1], nz);
-      const endDot = t.n[0] * rect.ux + t.n[1] * rect.uy;
+      const endDot = t.n[0] * rect4.ux + t.n[1] * rect4.uy;
       const sourceCrownShape = plan.kind === "gable" && t.part === "plate" && Math.abs(endDot) > 0.9 && plan.gableEnds?.[endDot < 0 ? 0 : 1] !== false && plan.streetEnds?.[endDot < 0 ? 0 : 1] !== false ? plan.gable : void 0;
       return {
         ...t,
@@ -1114,6 +2766,10 @@
         n: [t.n[0] / length, t.n[1] / length, nz / length]
       };
     });
+  }
+  function kitEndOf(rect4, n) {
+    const d = rect4.ux * n[0] + rect4.uy * n[1];
+    return Math.abs(d) < Math.SQRT1_2 ? null : d > 0 ? 1 : -1;
   }
 
   // src/canalRecall/landmarkForms.ts
@@ -1245,7 +2901,7 @@
   var NEMO_COPPER = "#4f9a82";
   var STEDELIJK_WHITE = "#efeee9";
   var EYE_WHITE = "#f1f1ee";
-  var GLASS = "#5d6c74";
+  var GLASS2 = "#5d6c74";
   var MUSEUM_KITS = [
     {
       // Van Gogh Museum, Rietveld building (1973): light grey stone blocks on a glazed ground floor,
@@ -1332,7 +2988,7 @@
       hides: ["w754299890", "w754299892"],
       forms: [
         // Glass ground floor, the white tub on it, the block behind it, and the canopy over all.
-        { on: "w754299890", z0: 0, z1: 4.6, outsetM: -0.8, hex: GLASS },
+        { on: "w754299890", z0: 0, z1: 4.6, outsetM: -0.8, hex: GLASS2 },
         { on: "w754299890", z0: 4.6, z1: 16.8, hex: STEDELIJK_WHITE },
         { on: "w754299892", z0: 0, z1: 15, hex: "#d9d6cf", half: { through: [4.879802, 52.357814], keepBearingDeg: 113.7 } },
         { on: "w754299892", z0: 16.8, z1: 17.6, hex: STEDELIJK_WHITE }
@@ -1348,7 +3004,7 @@
       roofs: [],
       hides: ["NL.IMBAG.Pand.0363100012237838"],
       forms: [
-        { on: "NL.IMBAG.Pand.0363100012237838", z0: 0, z1: 4.2, outsetM: -2, hex: GLASS },
+        { on: "NL.IMBAG.Pand.0363100012237838", z0: 0, z1: 4.2, outsetM: -2, hex: GLASS2 },
         { on: "NL.IMBAG.Pand.0363100012237838", z0: 4.2, z1: 5, z1High: 21, highBearingDeg: 0, hex: EYE_WHITE, half: { through: [4.90123, 52.38428], keepBearingDeg: 180 } },
         { on: "NL.IMBAG.Pand.0363100012237838", z0: 4.2, z1: 24.5, hex: EYE_WHITE, half: { through: [4.90123, 52.38428], keepBearingDeg: 0 } }
       ]
@@ -2847,10 +4503,10 @@
     const hip = mode !== "h" && facts?.roofFits !== false ? pitchedHip(facts, eavesM, WORSHIP_PITCHED_MIN_EAVES_M) : null;
     const eaves = hip?.eavesM ?? eavesM, rise = hip?.riseM ?? riseM;
     const rows = mode === "b" ? [] : worshipWindows(eaves);
-    const measured = rows.length ? null : measuredOpenings(eaves, era, facts, "#3a434c");
-    const windows = rows.length ? { rows, glassHex: "#3a434c" } : measured ?? void 0;
+    const measured2 = rows.length ? null : measuredOpenings(eaves, era, facts, "#3a434c");
+    const windows = rows.length ? { rows, glassHex: "#3a434c" } : measured2 ?? void 0;
     const roofHex = facts?.roofHex && (hip || mode === "h") ? facts.roofHex : void 0;
-    if (!hip && (mode === "b" || mode === "w" && !rows.length) && !measured) return { name: name2, wall: { plain: true, hex: hex2 }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
+    if (!hip && (mode === "b" || mode === "w" && !rows.length) && !measured2) return { name: name2, wall: { plain: true, hex: hex2 }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
     return {
       name: name2,
       wall: { plain: true, hex: hex2 },
@@ -3544,8 +5200,8 @@
   function schoolWall(id, era, facts = KIT_FACTS.get(id)) {
     if (facts?.wallHex) return { hex: schoolWallDisplay(facts.wallHex), source: "measured" };
     const period = facts?.year ? periodForYear(facts.year) : null;
-    const measured = period ? SCHOOL_PERIOD_WALLS[period] : void 0;
-    if (measured?.length) return { hex: schoolWallDisplay(stablePick(id, measured)), source: "period" };
+    const measured2 = period ? SCHOOL_PERIOD_WALLS[period] : void 0;
+    if (measured2?.length) return { hex: schoolWallDisplay(stablePick(id, measured2)), source: "period" };
     const walls2 = period ? PERIOD_WALLS.photo[period] : null;
     if (walls2?.length) return { hex: stablePick(id, walls2), source: "period" };
     return { hex: PUBLIC_WALL.s[era], source: "era" };
@@ -4165,11 +5821,11 @@
       }]
     }
   ];
-  var kitIds = (k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f2) => f2.on), ...k.body ?? []];
+  var kitIds = (k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f4) => f4.on), ...k.body ?? []];
   var HAND_KIT_IDS = new Set(HAND_KITS.flatMap(kitIds));
   var HAND_IDS = HAND_KIT_IDS;
   var KITS = [...HAND_KITS, ...[...GENERIC_WORSHIP_KITS, ...GENERIC_PUBLIC_KITS].filter((k) => kitIds(k).every((id) => !HAND_IDS.has(id)))];
-  var KIT_PART_IDS = new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f2) => f2.on)]));
+  var KIT_PART_IDS = new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f4) => f4.on)]));
   var KIT_HIDE_IDS = [...new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.hides ?? []]))];
   var KIT_MODELLED_IDS = /* @__PURE__ */ new Set([...KIT_PART_IDS, ...KITS.flatMap((k) => k.body ?? [])]);
   var KIT_ROOF = new Map(KITS.flatMap((k) => k.roofs.map((r) => [r.id, { roof: r, wall: k.wall }])));
@@ -4285,9 +5941,9 @@
     }
     if (t.finial !== false) stage(sink, cx2, cy, ang, "octagon", 0.35, 0, t.z1 + t.capM, t.z1 + t.capM + 1.6, "gold");
   }
-  function cloisterDome(sink, rect, z0, rise, inset, hex2) {
-    const { cx: cx2, cy, ux, uy } = rect, vx = -uy, vy = ux;
-    const ring = (d, z) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx2 + ux * i * (rect.len / 2 - d) + vx * j * (rect.wid / 2 - d), cy + uy * i * (rect.len / 2 - d) + vy * j * (rect.wid / 2 - d), z]);
+  function cloisterDome(sink, rect4, z0, rise, inset, hex2) {
+    const { cx: cx2, cy, ux, uy } = rect4, vx = -uy, vy = ux;
+    const ring = (d, z) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx2 + ux * i * (rect4.len / 2 - d) + vx * j * (rect4.wid / 2 - d), cy + uy * i * (rect4.len / 2 - d) + vy * j * (rect4.wid / 2 - d), z]);
     const steps = [0, 22, 45, 67, 90].map((deg) => deg * Math.PI / 180);
     let lower = ring(0, z0);
     for (let s = 1; s < steps.length; s++) {
@@ -4350,19 +6006,19 @@
     }
   }
   function roseWindow(sink, o, t, n, s, rose, glass, stone) {
-    const disc2 = (r2, k = 12) => Array.from({ length: k }, (_, i) => [s + Math.cos(i * 2 * Math.PI / k) * r2, rose.z + Math.sin(i * 2 * Math.PI / k) * r2]);
+    const disc3 = (r2, k = 12) => Array.from({ length: k }, (_, i) => [s + Math.cos(i * 2 * Math.PI / k) * r2, rose.z + Math.sin(i * 2 * Math.PI / k) * r2]);
     const r = rose.radiusM;
-    wallPolygon(sink, o, t, n, OFF.frame, disc2(r + 0.3), stone);
-    wallPolygon(sink, o, t, n, OFF.glass, disc2(r), glass);
+    wallPolygon(sink, o, t, n, OFF.frame, disc3(r + 0.3), stone);
+    wallPolygon(sink, o, t, n, OFF.glass, disc3(r), glass);
     for (let i = 0; i < 3; i++) {
       const a = i * Math.PI / 3, ca = Math.cos(a), sa = Math.sin(a), px = -sa * 0.09, pz = ca * 0.09;
       wallPolygon(sink, o, t, n, OFF.tracery, [[s - ca * r + px, rose.z - sa * r + pz], [s - ca * r - px, rose.z - sa * r - pz], [s + ca * r - px, rose.z + sa * r - pz], [s + ca * r + px, rose.z + sa * r + pz]], stone);
     }
-    wallPolygon(sink, o, t, n, OFF.tracery, disc2(r * 0.26, 8), stone);
+    wallPolygon(sink, o, t, n, OFF.tracery, disc3(r * 0.26, 8), stone);
   }
   function ribbon(sink, e, row, glass, frame) {
-    const inset = Math.min(0.6, e.len * 0.1), s0 = inset, s1 = e.len - inset, f2 = 0.1;
-    wallPolygon(sink, e.o, e.t, e.n, OFF.frame, [[s0 - f2, row.z0 - f2], [s1 + f2, row.z0 - f2], [s1 + f2, row.z1 + f2], [s0 - f2, row.z1 + f2]], frame);
+    const inset = Math.min(0.6, e.len * 0.1), s0 = inset, s1 = e.len - inset, f4 = 0.1;
+    wallPolygon(sink, e.o, e.t, e.n, OFF.frame, [[s0 - f4, row.z0 - f4], [s1 + f4, row.z0 - f4], [s1 + f4, row.z1 + f4], [s0 - f4, row.z1 + f4]], frame);
     wallPolygon(sink, e.o, e.t, e.n, OFF.glass, [[s0, row.z0], [s1, row.z0], [s1, row.z1], [s0, row.z1]], glass);
     const n = Math.max(1, Math.round((s1 - s0) / row.bayM));
     for (let k = 1; k < n; k++) {
@@ -4388,19 +6044,19 @@
   }
   function claddingOnEdge(sink, e, z0, z1, c) {
     if (e.len < 1 || z1 - z0 < 0.3) return;
-    const rect = (s02, s12, a, b, off, hex2) => wallPolygon(sink, e.o, e.t, e.n, off, [[s02, a], [s12, a], [s12, b], [s02, b]], hex2);
+    const rect4 = (s02, s12, a, b, off, hex2) => wallPolygon(sink, e.o, e.t, e.n, off, [[s02, a], [s12, a], [s12, b], [s02, b]], hex2);
     const pitch = c.pitchM ?? CLADDING_PITCH[c.kind], w = CLADDING_LINE[c.kind], inset = 0.1, s0 = inset, s1 = e.len - inset;
     const line = c.lineHex ?? (c.kind === "curtain" ? CURTAIN_FRAME_HEX : c.kind === "louvres" ? shadeHex(c.hex, 0.45) : shadeHex(c.hex, 0.78));
-    rect(0, e.len, z0, z1, OFF.plinth, c.kind === "louvres" ? line : c.hex);
+    rect4(0, e.len, z0, z1, OFF.plinth, c.kind === "louvres" ? line : c.hex);
     const vertical = (step) => {
       const n = Math.max(1, Math.round((s1 - s0) / step));
       for (let k = 1; k < n; k++) {
         const s = s0 + (s1 - s0) * k / n;
-        rect(s - w / 2, s + w / 2, z0, z1, OFF.frame, line);
+        rect4(s - w / 2, s + w / 2, z0, z1, OFF.frame, line);
       }
     };
     const horizontal = (step, hex2, wd, from = z0) => {
-      for (let z = from + step; z < z1 - wd / 2; z += step) rect(s0, s1, z - wd / 2, z + wd / 2, OFF.frame, hex2);
+      for (let z = from + step; z < z1 - wd / 2; z += step) rect4(s0, s1, z - wd / 2, z + wd / 2, OFF.frame, hex2);
     };
     switch (c.kind) {
       case "ribs":
@@ -4420,13 +6076,13 @@
         const row = c.rowM ?? CLADDING_ROW_M.curtain, band = Math.max(w, c.spandrelM ?? 0), bands = [[z0, z0 + w, line], [z1 - w, z1, line]];
         for (let z = z0 + row; z < z1 - band / 2 - w; z += row) bands.push([z - band / 2, z + band / 2, c.spandrelHex ?? line]);
         bands.sort((a, b) => a[0] - b[0]);
-        for (const [a, b, hex2] of bands) rect(0, e.len, a, b, OFF.frame, hex2);
+        for (const [a, b, hex2] of bands) rect4(0, e.len, a, b, OFF.frame, hex2);
         const n = Math.max(1, Math.round((s1 - s0) / pitch));
         for (let i = 0; i + 1 < bands.length; i++) {
           const a = bands[i][1], b = bands[i + 1][0];
           if (b - a > 0.05) for (let k = 1; k < n; k++) {
             const s = s0 + (s1 - s0) * k / n;
-            rect(s - w / 2, s + w / 2, a, b, OFF.frame, line);
+            rect4(s - w / 2, s + w / 2, a, b, OFF.frame, line);
           }
         }
         break;
@@ -4516,8 +6172,8 @@
     for (const t of spec.towers ?? []) {
       if ((t.shape ?? "square") !== "square" || t.lenM !== void 0 || t.capShape === "slant") continue;
       const [cx2, cy] = toLocal(t.at), a = towerAng(t), half = t.widthM / 2;
-      for (let f2 = 0; f2 < 4; f2++) {
-        const na = a + f2 * Math.PI / 2, n = [Math.cos(na), Math.sin(na)], tt = [-n[1], n[0]];
+      for (let f4 = 0; f4 < 4; f4++) {
+        const na = a + f4 * Math.PI / 2, n = [Math.cos(na), Math.sin(na)], tt = [-n[1], n[0]];
         const o = [cx2 + n[0] * half - tt[0] * half, cy + n[1] * half - tt[1] * half];
         for (const row of win.towerRows ?? []) {
           if (row.z1 > t.z1 - 0.6 || row.z0 < (t.z0 ?? 0)) continue;
@@ -4536,35 +6192,35 @@
     };
     const rectOf = (part) => fitRect(part.ring, 200);
     for (const tier of kit.tiers) {
-      const part = parts.get(tier.id), rect = part && rectOf(part);
-      if (!part || !rect) continue;
-      const width = Math.max(rect.len, rect.wid), ang = Math.atan2(rect.uy, rect.ux);
+      const part = parts.get(tier.id), rect4 = part && rectOf(part);
+      if (!part || !rect4) continue;
+      const width = Math.max(rect4.len, rect4.wid), ang = Math.atan2(rect4.uy, rect4.ux);
       const z0 = tier.z0 ?? part.minHeightM, z1 = tier.z1 ?? part.heightM;
       const sink = sinkFor(tier.id);
-      stage(sink, rect.cx, rect.cy, ang, tier.shape, width, width, z0, z1, tier.mat);
-      if (tier.z1 === void 0) stage(sink, rect.cx, rect.cy, ang, tier.shape, width + 0.9, width + 0.9, z1 - 0.55, z1, tier.mat === "brick" ? "stone" : tier.mat);
-      if (tier.clocks) clocks(sink, rect.cx, rect.cy, ang, width, (z0 + z1) / 2 - 0.4);
-      if (tier.columns) columns(sink, rect.cx, rect.cy, ang, width, z0 + 1, z1 - 0.8, tier.columns);
+      stage(sink, rect4.cx, rect4.cy, ang, tier.shape, width, width, z0, z1, tier.mat);
+      if (tier.z1 === void 0) stage(sink, rect4.cx, rect4.cy, ang, tier.shape, width + 0.9, width + 0.9, z1 - 0.55, z1, tier.mat === "brick" ? "stone" : tier.mat);
+      if (tier.clocks) clocks(sink, rect4.cx, rect4.cy, ang, width, (z0 + z1) / 2 - 0.4);
+      if (tier.columns) columns(sink, rect4.cx, rect4.cy, ang, width, z0 + 1, z1 - 0.8, tier.columns);
     }
     for (const stack of kit.stacks) {
-      const part = parts.get(stack.onId), rect = part && rectOf(part);
-      if (!part || !rect) continue;
-      const ang = Math.atan2(rect.uy, rect.ux);
+      const part = parts.get(stack.onId), rect4 = part && rectOf(part);
+      if (!part || !rect4) continue;
+      const ang = Math.atan2(rect4.uy, rect4.ux);
       let z = stack.startZ ?? part.heightM;
       for (const s of stack.stages) {
-        stage(sinkFor(stack.onId), rect.cx, rect.cy, ang, s.shape, s.w0, s.w1, z, z + s.h, s.mat);
+        stage(sinkFor(stack.onId), rect4.cx, rect4.cy, ang, s.shape, s.w0, s.w1, z, z + s.h, s.mat);
         z += s.h;
       }
     }
     for (const roof of kit.roofs) {
-      const part = parts.get(roof.id), rect = part && rectOf(part);
-      if (!part || !rect || rect.coverage < 0.7) continue;
+      const part = parts.get(roof.id), rect4 = part && rectOf(part);
+      if (!part || !rect4 || rect4.coverage < 0.7) continue;
       const eaves = part.heightM - roof.riseM;
       if (eaves < 4) continue;
       const plan = { kind: "pitched", gable: "plain", riseM: roof.riseM, dormers: false, material: "slate", tone: 0, seed: roof.id, chimney: false };
       const sink = sinkFor(roof.id);
       const hex2 = MAT_HEX[roof.mat === "tile" ? "tile" : roof.mat === "lead" ? "lead" : "slate"];
-      for (const t of roofTriangles(rect, plan, eaves, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
+      for (const t of roofTriangles(rect4, plan, eaves, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
         const slope = t.part === "slope";
         sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex2 : MAT_HEX.stone, n: t.n });
       }
@@ -4574,8 +6230,8 @@
       if (!part) continue;
       const sink = sinkFor(spec.id), hex2 = spec.roofHex ?? MAT_HEX[spec.mat === "tile" ? "tile" : spec.mat === "lead" ? "lead" : "slate"], gable = kit.wall?.hex ?? MAT_HEX.brick;
       const plan = { kind: "pitched", gable: "plain", riseM: spec.riseM, dormers: false, material: "slate", tone: 0, seed: spec.id, chimney: false };
-      for (const rect of hallRects(part.ring, spec.widthM, toLocal(spec.anchor))) {
-        for (const t of roofTriangles(rect, plan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
+      for (const rect4 of hallRects(part.ring, spec.widthM, toLocal(spec.anchor))) {
+        for (const t of roofTriangles(rect4, plan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
           const slope = t.part === "slope";
           sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex2 : gable, n: t.n });
         }
@@ -4587,9 +6243,9 @@
           sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex2 : gable, n: t.n });
         }
       } else if (spec.fit) {
-        const rect = fitRect(part.ring, 200);
-        if (rect && rect.coverage >= FIT_COVERAGE && rect.maxDev <= FIT_MAX_DEV_M && spec.riseM > 0) {
-          for (const t of roofTriangles(rect, plan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
+        const rect4 = fitRect(part.ring, 200);
+        if (rect4 && rect4.coverage >= FIT_COVERAGE && rect4.maxDev <= FIT_MAX_DEV_M && spec.riseM > 0) {
+          for (const t of roofTriangles(rect4, plan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
             const slope = t.part === "slope";
             sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex2 : gable, n: t.n });
           }
@@ -4597,13 +6253,13 @@
       }
       for (const wing of spec.wings ?? []) {
         const [cx2, cy] = toLocal(wing.at), b = wing.bearingDeg * Math.PI / 180;
-        const rect = { cx: cx2, cy, ux: Math.cos(b), uy: Math.sin(b), len: wing.lenM, wid: wing.widM, coverage: 1, maxDev: 0 };
+        const rect4 = { cx: cx2, cy, ux: Math.cos(b), uy: Math.sin(b), len: wing.lenM, wid: wing.widM, coverage: 1, maxDev: 0 };
         if (wing.roof === "dome") {
-          cloisterDome(sink, rect, spec.eavesM, wing.riseM, wing.insetM ?? Math.min(wing.lenM, wing.widM) * 0.35, hex2);
+          cloisterDome(sink, rect4, spec.eavesM, wing.riseM, wing.insetM ?? Math.min(wing.lenM, wing.widM) * 0.35, hex2);
           continue;
         }
         const wingPlan = { ...plan, kind: wing.roof === "hipped" ? "hipped" : "pitched", riseM: wing.riseM };
-        for (const t of roofTriangles(rect, wingPlan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
+        for (const t of roofTriangles(rect4, wingPlan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
           const slope = t.part === "slope";
           sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex2 : gable, n: t.n });
         }
@@ -4694,22 +6350,22 @@
     return null;
   }
   function hipOverRect(ring, plan, eavesM) {
-    const rect = fitRect(ring, 200);
-    if (!rect || rect.coverage < FIT_COVERAGE || rect.maxDev > FIT_MAX_DEV_M) return [];
-    return roofTriangles(rect, { ...plan, kind: "hipped" }, eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 });
+    const rect4 = fitRect(ring, 200);
+    if (!rect4 || rect4.coverage < FIT_COVERAGE || rect4.maxDev > FIT_MAX_DEV_M) return [];
+    return roofTriangles(rect4, { ...plan, kind: "hipped" }, eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 });
   }
-  function earClip(poly) {
-    const idx = poly.map((_, i) => i), out = [], ccw = signedArea(poly) > 0;
+  function earClip(poly3) {
+    const idx = poly3.map((_, i) => i), out = [], ccw = signedArea(poly3) > 0;
     const turn = (a, b, c) => ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) * (ccw ? 1 : -1);
     const inside = (p, a, b, c) => turn(a, b, p) > 0 && turn(b, c, p) > 0 && turn(c, a, p) > 0;
     let guard = 0;
     while (idx.length > 3 && guard++ < 1e4) {
       let clipped = false;
       for (let k = 0; k < idx.length; k++) {
-        const a = poly[idx[(k + idx.length - 1) % idx.length]], b = poly[idx[k]], c = poly[idx[(k + 1) % idx.length]];
+        const a = poly3[idx[(k + idx.length - 1) % idx.length]], b = poly3[idx[k]], c = poly3[idx[(k + 1) % idx.length]];
         if (turn(a, b, c) <= 1e-9) continue;
         if (idx.some((i) => {
-          const p = poly[i];
+          const p = poly3[i];
           return p !== a && p !== b && p !== c && inside(p, a, b, c);
         })) continue;
         out.push([a, b, c]);
@@ -4719,7 +6375,7 @@
       }
       if (!clipped) break;
     }
-    if (idx.length === 3) out.push([poly[idx[0]], poly[idx[1]], poly[idx[2]]]);
+    if (idx.length === 3) out.push([poly3[idx[0]], poly3[idx[1]], poly3[idx[2]]]);
     return out;
   }
   var KIT_ORIGIN = { lng: 4.9, lat: 52.37 };
@@ -4759,54 +6415,510 @@
     return out;
   }
 
-  // src/canalRecall/rendererShared/lightRig.ts
-  var SHADOW_FILL = 0.5;
-  var DEFAULT_LIGHT_RIG = {
-    // South-south-west afternoon sun: shadows fall north-north-east, so the
-    // canal-side facades that face the street on the main belt stay mostly lit.
-    sunAzimuthDeg: 215,
-    sunElevationDeg: 40,
-    // Mood pass (2026-10-13): a warmer afternoon sun (was #fff1dc), a less blue
-    // sky and a lighter, warmer street bounce (were #dbe8ff over #8d8270), so
-    // shade sides read as daylight rather than dusk. Bands: docs/LOOK.md §Parity.
-    sunColour: "#ffe9cc",
-    sunIntensity: 2.15,
-    skyColour: "#e3ebf6",
-    groundColour: "#998a72",
-    skyIntensity: 1.75,
-    shadows: true,
-    shadowMapSize: 2048,
-    shadowIntensity: 1 - SHADOW_FILL
+  // src/canalRecall/buildingRecipe/ironRailing.ts
+  var BALUSTER = { shaftM: 0.045, bulbM: 0.08, bulbHM: 0.26, bulbAtK: 0.42, railHM: 0.06, railDM: 0.08, baseHM: 0.07, insetM: 0.04, ironBarM: 0.018, ironPitchM: 0.14, turnedPitchM: 0.16 };
+  function guardRun(box, r, y, top, kind, guardM) {
+    const B = BALUSTER;
+    const rail3 = (ya, yb, w) => r.along === "x" ? box(r.a - w / 2, r.c + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, ["back"]) : box(r.at - w / 2, r.at + w / 2, ya, yb, r.a, r.c, ["back"]);
+    rail3(top - B.railHM, top, B.railDM);
+    rail3(y, y + B.baseHM, B.railDM * 0.8);
+    const pitch = kind === "iron" ? B.ironPitchM : B.turnedPitchM, count = Math.max(1, Math.floor((r.c - r.a) / pitch));
+    let balusters = 0;
+    for (let k = 1; k < count; k++) {
+      const t = r.a + (r.c - r.a) * k / count;
+      const post = (w, ya, yb, skip) => r.along === "x" ? box(t - w / 2, t + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, skip) : box(r.at - w / 2, r.at + w / 2, ya, yb, t - w / 2, t + w / 2, skip);
+      if (kind === "iron") post(B.ironBarM, y + B.baseHM, top - B.railHM, ["top", "bottom", "back"]);
+      else {
+        const span2 = guardM - B.railHM - B.baseHM, mid = y + B.baseHM + span2 * B.bulbAtK;
+        post(B.shaftM, y + B.baseHM, top - B.railHM, ["top", "bottom", "back"]);
+        post(B.bulbM, mid - B.bulbHM / 2, mid + B.bulbHM / 2, ["top", "bottom", "back"]);
+      }
+      balusters++;
+    }
+    return balusters;
+  }
+  var STAIR_RAIL = {
+    heightM: 0.9,
+    railM: 0.045,
+    footRailAboveM: 0.1,
+    barM: 0.02,
+    /** Bar pitch per style; `plain` has posts only, one a metre. */
+    pitch: { plain: 1, bars: 0.13, ornate: 0.11 },
+    /** `ornate`: the lower rail at this share of the guard height, a newel this wide with a finial this tall. */
+    ornateRailK: 0.28,
+    newelM: 0.07,
+    ornateNewelM: 0.1,
+    finialM: 0.12,
+    /** The streamed path draws bars at this pitch at the least (a 13 cm grille aliases to grey at street distance). */
+    streamPitchM: 0.26
   };
-  var SUNNY_LIGHT_RIG = { ...DEFAULT_LIGHT_RIG, ...SUNNY_LIGHT };
-  function sunDirection(azimuthDeg, elevationDeg) {
-    const az = azimuthDeg * Math.PI / 180, el = elevationDeg * Math.PI / 180;
-    return [Math.sin(az) * Math.cos(el), Math.cos(az) * Math.cos(el), Math.sin(el)];
+  function rakingBar(s, p, q2, w, h, along2) {
+    const across = (pt2, d, dy) => along2 === "x" ? [pt2[0], pt2[1] + dy, pt2[2] + d] : [pt2[0] + d, pt2[1] + dy, pt2[2]];
+    const lo = -w / 2, hi = w / 2, b = -h / 2, t = h / 2, nOut = along2 === "x" ? [0, 0, 1] : [1, 0, 0], nIn = along2 === "x" ? [0, 0, -1] : [-1, 0, 0];
+    s.quad(across(p, lo, t), across(q2, lo, t), across(q2, hi, t), across(p, hi, t), [0, 1, 0]);
+    s.quad(across(p, hi, b), across(q2, hi, b), across(q2, hi, t), across(p, hi, t), nOut);
+    s.quad(across(p, lo, t), across(q2, lo, t), across(q2, lo, b), across(p, lo, b), nIn);
+    s.quad(across(p, lo, b), across(p, hi, b), across(q2, hi, b), across(q2, lo, b), [0, -1, 0]);
   }
-  var SUN_DIRECTION = sunDirection(DEFAULT_LIGHT_RIG.sunAzimuthDeg, DEFAULT_LIGHT_RIG.sunElevationDeg);
-  var SUN_HORIZONTAL = (() => {
-    const a = DEFAULT_LIGHT_RIG.sunAzimuthDeg * Math.PI / 180;
-    return [Math.sin(a), Math.cos(a)];
-  })();
-  var BAKED_FACE_LIGHT = [SUN_HORIZONTAL[0] * 0.6, SUN_HORIZONTAL[1] * 0.6, 0.8];
-  var BAKED_WALL_MIN = 0.84;
-  function bakedFaceShade(n) {
-    const d = n[0] * BAKED_FACE_LIGHT[0] + n[1] * BAKED_FACE_LIGHT[1] + n[2] * BAKED_FACE_LIGHT[2];
-    return Math.max(0.5, Math.min(1, 0.58 + 0.42 * Math.max(0, d)));
+  function slopedRun(s, foot0, foot1, style, opts = {}) {
+    const R = STAIR_RAIL, H2 = opts.heightM ?? R.heightM, along2 = Math.abs(foot1[0] - foot0[0]) >= Math.abs(foot1[2] - foot0[2]) ? "x" : "z";
+    const up = (pt2, dy) => [pt2[0], pt2[1] + dy, pt2[2]];
+    let members = 0;
+    rakingBar(s, up(foot0, H2 - R.railM / 2), up(foot1, H2 - R.railM / 2), R.railM, R.railM, along2);
+    members++;
+    if (!(opts.stream && style !== "ornate") && style !== "plain") {
+      rakingBar(s, up(foot0, R.footRailAboveM), up(foot1, R.footRailAboveM), R.railM * 0.8, R.railM * 0.8, along2);
+      members++;
+    }
+    if (style === "ornate") {
+      rakingBar(s, up(foot0, H2 * R.ornateRailK), up(foot1, H2 * R.ornateRailK), R.railM * 0.8, R.railM * 0.8, along2);
+      members++;
+    }
+    const run = Math.hypot(foot1[0] - foot0[0], foot1[2] - foot0[2]);
+    const pitch = opts.stream ? Math.max(R.streamPitchM, R.pitch[style]) : R.pitch[style];
+    const count = Math.max(1, Math.round(run / pitch)), bw = style === "plain" ? R.railM : R.barM;
+    for (let k = 1; k < count; k++) {
+      const f4 = k / count, at = [foot0[0] + (foot1[0] - foot0[0]) * f4, foot0[1] + (foot1[1] - foot0[1]) * f4, foot0[2] + (foot1[2] - foot0[2]) * f4];
+      const y0 = at[1] + (style === "plain" ? 0 : R.footRailAboveM), y1 = at[1] + H2 - R.railM;
+      if (opts.stream) {
+        const d = bw / 2, n = along2 === "x" ? [0, 0, 1] : [1, 0, 0];
+        const p = (u, y) => along2 === "x" ? [at[0] + u, y, at[2]] : [at[0], y, at[2] + u];
+        s.quad(p(-d, y0), p(d, y0), p(d, y1), p(-d, y1), n);
+      } else s.box(at[0] - bw / 2, at[0] + bw / 2, y0, y1, at[2] - bw / 2, at[2] + bw / 2, ["top", "bottom"]);
+      members++;
+    }
+    if (opts.newel !== false) {
+      const n = (style === "ornate" ? R.ornateNewelM : R.newelM) / 2, top = foot0[1] + H2 + (style === "ornate" ? R.finialM : 0.02);
+      s.box(foot0[0] - n, foot0[0] + n, foot0[1], top, foot0[2] - n, foot0[2] + n, ["bottom"]);
+      members++;
+    }
+    return members;
   }
-  var BAKED_LID_SHADE = bakedFaceShade([0, 0, 1]);
-  var glslFloat = (v) => Number.isInteger(v) ? v.toFixed(1) : String(+v.toFixed(6));
-  var BAKED_SHADE_GLSL = `
-  float shade;
-  if (abs(n.z) < 0.5) { vec2 h = normalize(n.xy + vec2(1e-6, 0.0)); shade = ${glslFloat(BAKED_WALL_MIN)} + ${glslFloat(1 - BAKED_WALL_MIN)} * (0.5 + 0.5 * dot(h, vec2(${glslFloat(SUN_HORIZONTAL[0])}, ${glslFloat(SUN_HORIZONTAL[1])}))); }
-  else if (n.z < 0.0) shade = 0.5;
-  else shade = clamp(0.58 + 0.42 * max(0.0, dot(n, vec3(${BAKED_FACE_LIGHT.map(glslFloat).join(", ")}))), 0.5, 1.0);`;
+  function landingRun(s, r, y, style, opts = {}) {
+    const H2 = opts.heightM ?? STAIR_RAIL.heightM, top = y + H2;
+    if (!opts.stream && style !== "plain") {
+      const bars = guardRun(s.box, r, y, top, "iron", H2);
+      if (style === "ornate") {
+        const w = BALUSTER.railDM * 0.6, yy = y + H2 * STAIR_RAIL.ornateRailK;
+        if (r.along === "x") s.box(r.a, r.c, yy - w / 2, yy + w / 2, r.at - w / 2, r.at + w / 2, ["back"]);
+        else s.box(r.at - w / 2, r.at + w / 2, yy - w / 2, yy + w / 2, r.a, r.c, ["back"]);
+      }
+      return bars + 2;
+    }
+    const p0 = r.along === "x" ? [r.a, y, r.at] : [r.at, y, r.a], p1 = r.along === "x" ? [r.c, y, r.at] : [r.at, y, r.c];
+    return slopedRun(s, p0, p1, opts.stream ? style : "plain", { heightM: H2, stream: opts.stream, newel: false });
+  }
 
-  // src/canalRecall/streetFronts.ts
-  var CELL_RANGE = 2 ** 20;
+  // src/canalRecall/buildingRecipe/stoop.ts
+  var STOOP = {
+    riseM: 0.18,
+    treadM: 0.28,
+    sideWidthM: 1,
+    frontExtraM: 0.4,
+    frontLanding: { depth: 0.9, extra: 0.6 },
+    sideLanding: { depth: 1.2, extra: 0.4 },
+    slabM: 0.16,
+    pierM: 0.22,
+    railInsetM: 0.04,
+    sillTolM: 0.06,
+    underDoor: { minSillM: 1.4, widthM: 0.9, headroomM: 0.2, maxM: 2 },
+    underWindow: { minSillM: 0.8, widthM: 1 },
+    /** A solid stone cheek (rail: stone): thickness and height over the nosings. */
+    cheek: { widthM: 0.16, heightM: 0.7 },
+    /** Iron of the balustrades (wrought iron, painted black). */
+    ironHex: "#1d1f22",
+    /** The under-landing opening's dark panel. */
+    underHex: "#2a2622"
+  };
+  var r3 = (v) => Math.round(v * 1e3) / 1e3;
+  function planStoop(s, ctx) {
+    const problems = [], sill = ctx.sillM, flight = s.flight ?? "front", side = flight !== "front";
+    if (!(sill > 0)) return { plan: null, problems: ["stoop: the door is not raised (no basement under it)"] };
+    const steps = s.steps ?? Math.max(2, Math.round(sill / (s.riseM ?? STOOP.riseM)));
+    const rise = sill / steps;
+    if (s.riseM !== void 0 && Math.abs(steps * s.riseM - sill) > STOOP.sillTolM) problems.push(`stoop: ${steps} x ${s.riseM} m = ${r3(steps * s.riseM)} m misses the door sill at ${r3(sill)} m (the landing must meet the sill)`);
+    if (rise < 0.12 - 1e-9 || rise > 0.25 + 1e-9) problems.push(`stoop: ${steps} risers to a ${r3(sill)} m sill rise ${r3(rise)} m each (0.12..0.25)`);
+    const tread = s.treadM ?? STOOP.treadM;
+    const L = side ? STOOP.sideLanding : STOOP.frontLanding;
+    const depth = s.landing?.depth ?? L.depth, lw = s.landing?.width ?? ctx.doorWidthM + L.extra;
+    const width = s.widthM ?? (side ? Math.min(STOOP.sideWidthM, depth) : Math.min(lw, ctx.doorWidthM + STOOP.frontExtraM));
+    const dc = ctx.doorLeftM + ctx.doorWidthM / 2, lx0 = dc - lw / 2, lx1 = dc + lw / 2;
+    if (lw < ctx.doorWidthM + 0.1 - 1e-9) problems.push(`stoop.landing.width: ${r3(lw)} m is narrower than the door (${r3(ctx.doorWidthM)} m) + 0.1`);
+    if (lx0 < -1e-6 || lx1 > ctx.frontWidthM + 1e-6) problems.push(`stoop.landing: ${r3(lx0)}..${r3(lx1)} m runs past the front (0..${r3(ctx.frontWidthM)} m)`);
+    if (side && width > depth + 1e-6) problems.push(`stoop.widthM: a side flight (${r3(width)} m) is wider than its landing is deep (${r3(depth)} m)`);
+    if (!side && width > lw + 1e-6) problems.push(`stoop.widthM: the front flight (${r3(width)} m) is wider than its landing (${r3(lw)} m)`);
+    const run = (steps - 1) * tread;
+    const left = flight === "side-left" || flight === "double", right = flight === "side-right" || flight === "double";
+    if (left && lx0 - run < -1e-6) problems.push(`stoop: the left flight (${steps - 1} treads, ${r3(run)} m) runs past the front's left end`);
+    if (right && lx1 + run > ctx.frontWidthM + 1e-6) problems.push(`stoop: the right flight (${steps - 1} treads, ${r3(run)} m) runs past the front's right end`);
+    const projection = side ? Math.max(depth, width) : depth + run;
+    const zone = s.zone ?? ctx.zoneM;
+    if (zone !== void 0 && projection > zone + 0.01) problems.push(`stoop: projects ${r3(projection)} m, past the ${r3(zone)} m stoep zone${side ? "" : " (a side flight projects only its landing)"}`);
+    const under = s.under ?? "closed";
+    if (under === "door" && sill < STOOP.underDoor.minSillM) problems.push(`stoop.under: a door under a ${r3(sill)} m landing (needs ${STOOP.underDoor.minSillM} m)`);
+    if (under === "window" && sill < STOOP.underWindow.minSillM) problems.push(`stoop.under: a window under a ${r3(sill)} m landing (needs ${STOOP.underWindow.minSillM} m)`);
+    if (problems.length) return { plan: null, problems };
+    const boxes = [], rails = [];
+    if (under === "closed") boxes.push({ x0: lx0, x1: lx1, y0: 0, y1: sill, z0: 0, z1: depth, part: "body" });
+    else {
+      const slab2 = sill - STOOP.slabM;
+      boxes.push({ x0: lx0, x1: lx1, y0: slab2, y1: sill, z0: 0, z1: depth, part: "body", skip: [] });
+      for (const [a, b] of [[lx0, lx0 + STOOP.pierM], [lx1 - STOOP.pierM, lx1]]) boxes.push({ x0: a, x1: b, y0: 0, y1: slab2, z0: 0, z1: depth, part: "body" });
+      const w = Math.min(under === "door" ? STOOP.underDoor.widthM : STOOP.underWindow.widthM, lw - 2 * STOOP.pierM - 0.2);
+      const y0 = under === "door" ? 0.02 : r3(sill * 0.35), y1 = under === "door" ? Math.min(slab2 - STOOP.underDoor.headroomM, STOOP.underDoor.maxM) : slab2 - 0.25;
+      boxes.push({ x0: dc - w / 2, x1: dc + w / 2, y0, y1, z0: 0, z1: 0.02, part: "under" });
+    }
+    const fx0 = dc - width / 2, fx1 = dc + width / 2;
+    for (let k = 1; k < steps; k++) {
+      const y1 = k * rise, far = steps - k, near = steps - 1 - k;
+      if (!side) boxes.push({ x0: fx0, x1: fx1, y0: 0, y1, z0: depth + near * tread, z1: depth + far * tread, part: "body" });
+      if (left) boxes.push({ x0: lx0 - far * tread, x1: lx0 - near * tread, y0: 0, y1, z0: 0, z1: width, part: "body" });
+      if (right) boxes.push({ x0: lx1 + near * tread, x1: lx1 + far * tread, y0: 0, y1, z0: 0, z1: width, part: "body" });
+    }
+    const i = STOOP.railInsetM, railed2 = (s.rail ?? "iron") !== "none";
+    if (railed2) {
+      const level = (along2, a, c, at) => {
+        if (c - a > 0.15) rails.push({ kind: "level", run: { along: along2, a, c, at }, y: sill });
+      };
+      if (!side) {
+        for (const x of [fx0 + i, fx1 - i]) rails.push({ kind: "flight", foot0: [x, rise, depth + run - 0.05], foot1: [x, sill, depth], newel: true });
+        level("z", 0.02, depth, lx0 + i);
+        level("z", 0.02, depth, lx1 - i);
+        level("x", lx0 + i, fx0 + i, depth - i);
+        level("x", fx1 - i, lx1 - i, depth - i);
+      } else {
+        if (left) rails.push({ kind: "flight", foot0: [lx0 - run + 0.05, rise, width - i], foot1: [lx0, sill, width - i], newel: true });
+        if (right) rails.push({ kind: "flight", foot0: [lx1 + run - 0.05, rise, width - i], foot1: [lx1, sill, width - i], newel: true });
+        level("x", lx0, lx1, depth - i);
+        if (left && depth - width > 0.15) level("z", width, depth, lx0 + i);
+        if (right && depth - width > 0.15) level("z", width, depth, lx1 - i);
+        if (!left) level("z", 0.02, depth, lx0 + i);
+        if (!right) level("z", 0.02, depth, lx1 - i);
+      }
+    }
+    const x0 = Math.min(lx0, left ? lx0 - run : lx0, side ? lx0 : fx0), x1 = Math.max(lx1, right ? lx1 + run : lx1, side ? lx1 : fx1);
+    return { plan: {
+      flight,
+      steps,
+      riseM: r3(rise),
+      treadM: tread,
+      widthM: r3(width),
+      landing: { x0: r3(lx0), x1: r3(lx1), depth, top: sill },
+      material: s.material ?? "stone",
+      rail: s.rail ?? "iron",
+      railStyle: s.railStyle ?? "bars",
+      under,
+      boxes,
+      rails,
+      projectionM: r3(projection),
+      extent: [r3(x0), r3(x1)]
+    }, problems };
+  }
+  function emitStoop(plan, sinks, opts = {}) {
+    const count = { body: 0, iron: 0, under: 0 };
+    for (const b of plan.boxes) {
+      sinks[b.part].box(b.x0, b.x1, b.y0, b.y1, b.z0, b.z1, b.skip ?? ["back", "bottom"]);
+      count[b.part]++;
+    }
+    if (plan.rail === "none") return count;
+    for (const r of plan.rails) {
+      if (plan.rail === "stone") {
+        const C = STOOP.cheek, s = sinks.body;
+        if (r.kind === "level") {
+          const { along: along2, a, c, at } = r.run, w = C.widthM / 2;
+          if (along2 === "x") s.box(a, c, r.y, r.y + C.heightM, at - w, at + w, ["bottom"]);
+          else s.box(at - w, at + w, r.y, r.y + C.heightM, a, c, ["bottom"]);
+        } else {
+          const along2 = Math.abs(r.foot1[0] - r.foot0[0]) >= Math.abs(r.foot1[2] - r.foot0[2]) ? "x" : "z";
+          slopedCheek(s, r.foot0, r.foot1, C.widthM, C.heightM, along2);
+        }
+        count.body++;
+        continue;
+      }
+      count.iron += r.kind === "flight" ? slopedRun(sinks.iron, r.foot0, r.foot1, plan.railStyle, { stream: opts.stream, newel: r.newel }) : landingRun(sinks.iron, r.run, r.y, plan.railStyle, { stream: opts.stream });
+    }
+    return count;
+  }
+  function slopedCheek(s, p, q2, w, h, along2) {
+    const off = (pt2, d, dy) => along2 === "x" ? [pt2[0], pt2[1] + dy, pt2[2] + d] : [pt2[0] + d, pt2[1] + dy, pt2[2]];
+    const nO = along2 === "x" ? [0, 0, 1] : [1, 0, 0], nI = along2 === "x" ? [0, 0, -1] : [-1, 0, 0];
+    const lo = -w / 2, hi = w / 2, b = -0.2;
+    s.quad(off(p, lo, h), off(q2, lo, h), off(q2, hi, h), off(p, hi, h), [0, 1, 0]);
+    s.quad(off(p, hi, b), off(q2, hi, b), off(q2, hi, h), off(p, hi, h), nO);
+    s.quad(off(p, lo, b), off(q2, lo, b), off(q2, lo, h), off(p, lo, h), nI);
+  }
 
-  // src/canalRecall/coplanarSurfaces.ts
-  var NEAR_COS = Math.cos(2 * Math.PI / 180);
+  // src/canalRecall/facade/evidence.ts
+  var SOURCE_STRENGTH = [
+    /** Nothing was observed. The only source that may carry no observation. */
+    "default",
+    /** OSM tags: semantics and hand-mapped structure, not a measurement of this façade. */
+    "osm",
+    /** 3DBAG LoD2.2 reconstructed wall and roof surfaces. */
+    "3dbag",
+    /** AHN height model: eaves, ridge, and a terrace's stepped roofline. */
+    "ahn",
+    /** PDOK orthophoto: roof colour and material, measured not chosen. */
+    "pdok-ortho",
+    /**
+     * A vision model's typed judgement of a street-level crop (Jev, #326): bays, pui, a confident gable, finish.
+     * Read off a photo but not measured on it, so it ranks under the registry records and over aerial and survey
+     * sources (house line, docs/house-line.md). Added 2026-11-10; the relative order of every other source is unchanged.
+     */
+    "vision-judge",
+    /** BAG: authoritative identity, footprint and bouwjaar. */
+    "bag",
+    /** A Rijksmonument description naming gable type, bays, cornice or date. */
+    "monument-text",
+    /** A rectified street-level view of this elevation, measured. */
+    "streetlevel-measured",
+    /** A human looked at this building and corrected it. Outranks everything. */
+    "reviewed"
+  ];
+  var STRENGTH = new Map(SOURCE_STRENGTH.map((source, index) => [source, index]));
+
+  // src/canalRecall/facade/houseRecord.ts
+  var ALWAYS = ["reviewed", "default"];
+  var FIELD_SOURCES = {
+    // Footprint. Measured from BAG geometry; a rectified elevation can confirm
+    // the façade width, but nothing on the street can see how deep the plot runs.
+    plotWidthM: ["bag", "3dbag", "streetlevel-measured", ...ALWAYS],
+    depthM: ["bag", "3dbag", ...ALWAYS],
+    // Heights. AHN and the 3DBAG planes built from it; a rectified elevation
+    // scaled from the known plot width measures them too.
+    eavesHeightM: ["ahn", "3dbag", "streetlevel-measured", ...ALWAYS],
+    ridgeHeightM: ["ahn", "3dbag", "streetlevel-measured", ...ALWAYS],
+    ridgeSagM: ["ahn", "streetlevel-measured", ...ALWAYS],
+    storeys: ["3dbag", "osm", "monument-text", "streetlevel-measured", ...ALWAYS],
+    // Diminishing storey heights are a metric read off a rectified elevation.
+    // AHN gives the building's total height, never how it divides internally.
+    storeyHeights: ["streetlevel-measured", ...ALWAYS],
+    hasSouterrain: ["osm", "monument-text", "streetlevel-measured", ...ALWAYS],
+    hasBelEtage: ["osm", "monument-text", "streetlevel-measured", ...ALWAYS],
+    // The façade proper. Only something that looked at the front of the building
+    // — an image, or a description written by someone standing in front of it.
+    gable: ["monument-text", "streetlevel-measured", ...ALWAYS],
+    gableOrnament: ["monument-text", "streetlevel-measured", ...ALWAYS],
+    corniceType: ["monument-text", "streetlevel-measured", ...ALWAYS],
+    dressings: ["monument-text", "streetlevel-measured", ...ALWAYS],
+    windowType: ["monument-text", "streetlevel-measured", ...ALWAYS],
+    puiType: ["monument-text", "streetlevel-measured", ...ALWAYS],
+    hoistBeam: ["monument-text", "streetlevel-measured", ...ALWAYS],
+    bays: ["monument-text", "streetlevel-measured", ...ALWAYS],
+    // Metric positions across the façade. A description never states these in
+    // metres, so they come from a rectified image or from nothing.
+    bayOffsetsM: ["streetlevel-measured", ...ALWAYS],
+    doorPositionM: ["streetlevel-measured", ...ALWAYS],
+    hoistBeamOffsetM: ["streetlevel-measured", ...ALWAYS],
+    leanDeg: ["streetlevel-measured", ...ALWAYS],
+    // Bond and pointing are visible in a description; a sampled sRGB value is not.
+    brick: ["streetlevel-measured", ...ALWAYS]
+  };
+
+  // src/canalRecall/canalhouseRecipes.ts
+  var CANALHOUSE_COMPONENT_VERSIONS = Object.freeze({ shell: "3", roof: "11", frontage: "4", opening: "20", glazedBay: "1", facadeDetail: "11", ornament: "2", dormer: "8", nativeAperture: "1", cornice: "6", crown: "5", entrance: "9", hoist: "1" });
+
+  // src/canalRecall/blockBuilding/components.ts
+  var PORTAL = { jamb: 0.32, out: 2 * SHEET_PITCH, entH: 0.42, maxTympanumH: 1.4 };
+  var LETTER_STANDOFF = 0.012;
+  var LETTER_LIFT = SHEET_PITCH - LETTER_STANDOFF;
+  var FACING_OUT = 2 * SHEET_PITCH;
+  var SCREEN = { postW: 0.14, postOut: 3 * SHEET_PITCH, railH: 0.12, railOut: 2 * SHEET_PITCH, maxSegM: 9 };
+  var CURTAIN_GRID = { postW: 0.1, postOut: 3 * SHEET_PITCH, railH: 0.1, railOut: 2 * SHEET_PITCH, maxSegM: 9 };
+  var SPANDREL = { back: SHEET_PITCH, out: 2 * SHEET_PITCH, minH: 0.15 };
+  var CURTAIN_GRID_OVER_SPANDRELS = { ...CURTAIN_GRID, postOut: 4 * SHEET_PITCH, railOut: 3 * SHEET_PITCH };
+  var MESH_SCREEN = { from: 0.15, to: 0.92, joint: 0.06, back: SHEET_PITCH, out: 2 * SHEET_PITCH, minW: 0.4 };
+  var GLAZED_HALL = { post: 0.24, postOut: 4 * SHEET_PITCH, sillH: 0.12, sillOut: 0.15, headGap: 0.06, maxSegM: 9 };
+  var GLASS_COLUMN = {
+    bayOut: 0.45,
+    flushOut: 2 * SHEET_PITCH,
+    post: 0.18,
+    slabH: 0.18,
+    transomH: 0.1,
+    slabOverhang: 0.18,
+    maxSegM: 9,
+    /** fronts past the glass front: 9 and 18 cm, so glass, post and slab fronts stay clear of the 8 cm near band */
+    postOut: 2 * SHEET_PITCH,
+    slabOut: 4 * SHEET_PITCH
+  };
+
+  // src/canalRecall/buildingRecipe/fit.ts
+  var SASH_RAILS = { horizontalBars: [0.25, 0.5, 0.75], horizontalBarWidthsM: [0.03, 0.06, 0.03], mullionWidthM: 0.03 };
+  var WINDOW_BARS = {
+    sash: { verticalBars: [0.5], horizontalBars: [0.55] },
+    "two-light": { verticalBars: [0.5], horizontalBars: [0.8] },
+    "sash-small-panes": { verticalBars: [1 / 3, 2 / 3], horizontalBars: [0.25, 0.5, 0.75] },
+    cross: { verticalBars: [0.5], horizontalBars: [0.36] },
+    plain: {},
+    arched: { verticalBars: [0.5], horizontalBars: [0.55] },
+    shop: {},
+    // Tower and attic lights of a ladder front; storey windows get 4-6 bars by their height (ladderBars).
+    ladder: { horizontalBars: [0.2, 0.4, 0.6, 0.8] },
+    "sash-6-over-6": { verticalBars: [1 / 3, 2 / 3], ...SASH_RAILS },
+    "sash-8-over-8": { verticalBars: [0.25, 0.5, 0.75], ...SASH_RAILS },
+    "sash-4-over-4": { verticalBars: [0.5], ...SASH_RAILS },
+    // Keizersgracht 614 bel-etage (2023-03-27 strip): a large undivided sliding sash, one pane over one at the meeting rail.
+    "sash-1-over-1": { horizontalBars: [0.5], horizontalBarWidthsM: [0.06] },
+    "sash-9-over-9": { verticalBars: [1 / 3, 2 / 3], horizontalBars: [1 / 6, 1 / 3, 0.5, 2 / 3, 5 / 6], horizontalBarWidthsM: [0.03, 0.03, 0.06, 0.03, 0.03], mullionWidthM: 0.03 },
+    "six-pane": { verticalBars: [0.5], horizontalBars: [1 / 3, 2 / 3], mullionWidthM: 0.045 },
+    // T-venster: an undivided transom light over a pair of casements (the mullion stops under the transom).
+    "t-window": { horizontalBars: [0.76], horizontalBarWidthsM: [0.07], diagonalBars: [[[0.5, 0.05], [0.5, 0.73]]] },
+    // A small-paned top sash (three across, two up) over a large lower pane.
+    "small-over-one": { verticalBars: [0.5], horizontalBars: [0.62, 0.81], horizontalBarWidthsM: [0.06, 0.03], mullionWidthM: 0.045, diagonalBars: [[[1 / 3, 0.65], [1 / 3, 0.95]], [[2 / 3, 0.65], [2 / 3, 0.95]]] },
+    // Kruiskozijn: a heavy cross (mullion and a transom at 0.6) and thin glazing bars in the four lights.
+    "cross-transom": { verticalBars: [0.5], horizontalBars: [0.6], horizontalBarWidthsM: [0.07], diagonalBars: [[[0.25, 0.05], [0.25, 0.95]], [[0.75, 0.05], [0.75, 0.95]], [[0.05, 0.3], [0.95, 0.3]], [[0.05, 0.8], [0.95, 0.8]]] },
+    // De Baarsjes (Jan Evertsenstraat 1925-1927): side-hung casements under a fixed top light (transom at 0.8, measured on
+    // 101: the top light is 0.2 of the window), the mullion through both; the gridded top light adds two bars in it.
+    "casement-toplight": { verticalBars: [0.5], horizontalBars: [0.8], horizontalBarWidthsM: [0.05], mullionWidthM: 0.05 },
+    // Lampongstraat 2-10 (2025 strip): one undivided lower pane under a fixed top light (a transom, no mullion).
+    "casement-transom": { horizontalBars: [0.8], horizontalBarWidthsM: [0.05] },
+    "casement-gridded-toplight": { verticalBars: [0.5], horizontalBars: [0.8], horizontalBarWidthsM: [0.05], mullionWidthM: 0.05, diagonalBars: [[[0.25, 0.81], [0.25, 0.95]], [[0.75, 0.81], [0.75, 0.95]]] },
+    // A fixed centre light between two narrow casements (Jan Evertsenstraat 9-33: 0.35 | 0.6 | 0.35 m of a 1.3 m window).
+    "casement-triple": { verticalBars: [0.27, 0.73], mullionWidthM: 0.05 },
+    // Jan Evertsenstraat 129 / 93: two casement pairs under one top light (four lights); 133-135: a casement pair, no top light.
+    "casement-toplight-double": { verticalBars: [0.25, 0.5, 0.75], horizontalBars: [0.8], horizontalBarWidthsM: [0.05], mullionWidthM: 0.05 },
+    "casement-gridded-toplight-double": { verticalBars: [0.25, 0.5, 0.75], horizontalBars: [0.8], horizontalBarWidthsM: [0.05], mullionWidthM: 0.05, diagonalBars: [0.125, 0.375, 0.625, 0.875].map((x) => [[x, 0.81], [x, 0.95]]) },
+    "casement-pair": { verticalBars: [0.5], mullionWidthM: 0.05 },
+    "casement-small-panes": { verticalBars: [0.25, 0.5, 0.75], horizontalBars: [0.36, 0.8], horizontalBarWidthsM: [0.03, 0.05], mullionWidthM: 0.05 },
+    // Polanenstraat 229-311 (1935): narrow side lights either side of a wide fixed light, one top light band over all three.
+    "casement-sidelights-toplight": { verticalBars: [0.14, 0.86], horizontalBars: [0.86], horizontalBarWidthsM: [0.035], mullionWidthM: 0.035 }
+  };
+
+  // src/canalRecall/buildingRecipe/intent.ts
+  var GABLES = ["spout", "neck", "raised-neck", "bell", "step", "point", "cornice", "flat", "shouldered"];
+  var ROOF_MATERIALS = ["slate", "black-tile", "red-tile", "bitumen", "zinc", "copper"];
+
+  // src/canalRecall/facadeExtraCore.ts
+  function hash012(text) {
+    let h = 2166136261;
+    for (const c of text) {
+      h ^= c.charCodeAt(0);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) / 4294967296;
+  }
+  var BOX_TRIS = 8;
+
+  // src/canalRecall/facadeCells.ts
+  var CELL_KINDS = ["upper", "ground", "door", "plain", "shop"];
+  var CELL_VARIANTS = 2;
+  var CELL_LAYER_COUNT = FACADE_STYLES.length * CELL_VARIANTS * CELL_KINDS.length;
+  var hex = (value) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
+  var GLASS_TOP = hex("#7d93a0");
+  var GLASS_BOTTOM = hex("#1f2a33");
+  var STONE = hex("#b8ad98");
+  var STONE_LIGHT = hex("#cfc6b4");
+  var WHITE = hex("#ece8dd");
+  var CREAM = hex("#e2d9c2");
+  var DOOR_COLOURS = [hex("#2c4a3d"), hex("#3a2a22"), hex("#1f3b57"), hex("#5a2a24")];
+  var SHUTTER_COLOURS = [hex("#2f4a3a"), hex("#7a2f27"), hex("#27384f")];
+
+  // src/canalRecall/look/facadeRecord.ts
+  var FACADE_RECORDS_PER_ROW = 64;
+  var FACADE_ROOF_MATERIALS = [...ROOF_MATERIALS, "flat-bitumen", "unknown"];
+  var FACADE_WINDOW_PITCH_M = { canal: 2.5, c19: 2.2, school: 1.6, postwar: 1.8, modern: 2.1, tower: 1.5 };
+  var f = (name2, kind, byte, bit, width) => ({ name: name2, kind, byte, ...bit !== void 0 ? { bit, width } : {} });
+  var FACADE_FIELDS = [
+    // Row 0: pand
+    f("wall", "rgb", 0),
+    f("wallMaterial", "bits", 3, 0, 4),
+    f("wallSrc", "bits", 3, 4, 2),
+    f("lifted", "bits", 3, 6, 1),
+    f("frame", "rgb", 4),
+    f("frameSrc", "bits", 7, 0, 2),
+    f("glassTone", "bits", 7, 2, 3),
+    f("style", "bits", 7, 5, 3),
+    f("wallHcm", "u16", 8),
+    f("plinthDm", "u8", 10),
+    f("seed", "u8", 11),
+    f("roof", "rgb", 12),
+    f("roofMaterial", "bits", 15, 0, 4),
+    f("roofSrc", "bits", 15, 4, 2),
+    f("lid", "bits", 15, 6, 1),
+    // Row 1: street front
+    f("storeys", "u8", 16),
+    f("groundDm", "u8", 17),
+    f("upperDm", "u8", 18),
+    f("atticDm", "u8", 19),
+    f("baysGround", "u8", 20),
+    f("baysUpper", "u8", 21),
+    f("baysAttic", "u8", 22),
+    f("doorBay", "u8", 23),
+    f("windowKind", "u8", 24),
+    f("windowHead", "bits", 25, 0, 3),
+    f("archRing", "bits", 25, 3, 2),
+    f("keystone", "bits", 25, 5, 1),
+    f("tympanum", "bits", 25, 6, 2),
+    f("windowShare", "u8", 26),
+    f("windowHeightQ", "u8", 27),
+    f("cornice", "bits", 28, 0, 3),
+    f("corniceDepthDm", "bits", 28, 3, 3),
+    f("hoist", "bits", 28, 6, 1),
+    f("shutters", "bits", 28, 7, 1),
+    f("basement", "bits", 29, 0, 2),
+    f("souterrain", "bits", 29, 2, 1),
+    f("stoop", "bits", 29, 3, 1),
+    f("balconies", "bits", 29, 4, 1),
+    f("bayWindow", "bits", 29, 5, 1),
+    f("tallGround", "bits", 29, 6, 1),
+    f("dormers", "bits", 29, 7, 1),
+    f("statedMask", "u8", 30),
+    f("mirrored", "bits", 31, 0, 1),
+    f("shareQ", "bits", 31, 1, 7),
+    // Row 2: white-accent set
+    f("accent", "rgb", 32),
+    f("bands", "bits", 35, 0, 3),
+    f("bandLines", "bits", 35, 3, 3),
+    f("sills", "bits", 35, 6, 1),
+    f("quoins", "bits", 35, 7, 1),
+    f("spekSpacing", "u8", 36),
+    f("spekCourses", "u8", 37),
+    f("surround", "bits", 38, 0, 3),
+    f("archRingColour", "bits", 38, 3, 2),
+    f("quoinsKind", "bits", 38, 5, 2),
+    f("bandSillCm", "u8", 39),
+    f("bandHeadCm", "u8", 40),
+    f("bandTransomAt", "u8", 41),
+    f("band", "rgb", 42),
+    f("bandsSrc", "bits", 45, 0, 2),
+    f("surroundSrc", "bits", 45, 2, 2),
+    f("keystoneSrc", "bits", 45, 4, 2),
+    f("quoinsSrc", "bits", 45, 6, 2),
+    f("windowRevealCm", "u8", 46),
+    f("doorRevealCm", "u8", 47),
+    // Row 3: ground band (F2 owns the semantics; F1 fills the generic defaults)
+    f("groundKind", "bits", 48, 0, 4),
+    f("groundSrc", "bits", 48, 4, 2),
+    f("awning", "bits", 48, 6, 1),
+    f("stallriserOn", "bits", 48, 7, 1),
+    f("entrance", "bits", 49, 0, 3),
+    f("glazing", "bits", 49, 3, 2),
+    f("stallriser", "bits", 49, 5, 2),
+    f("fasciaOn", "bits", 49, 7, 1),
+    f("fascia", "rgb", 50),
+    f("shopPaint", "rgb", 53),
+    f("displayWindows", "u8", 56),
+    f("fasciaHeightDm", "u8", 57),
+    f("stallriserDm", "u8", 58),
+    f("shopStoreys2", "bits", 59, 0, 1),
+    f("souterrainUnderStoop", "bits", 59, 1, 1),
+    f("ribbonStorey1", "bits", 59, 2, 1),
+    f("door", "rgb", 60)
+  ];
+  var FIELD_BY_NAME = new Map(FACADE_FIELDS.map((x) => [x.name, x]));
+
+  // src/canalRecall/shopProps/flags.ts
+  function flag(global, query, env) {
+    let cached3;
+    return () => {
+      const g3 = globalThis;
+      if (typeof g3[global] === "boolean") return g3[global];
+      return cached3 ??= query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "1";
+    };
+  }
+  var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
+  var shopInteriorsOn = flag("__canalRecallShopInteriors", /[?&]shopInteriors=(1|all)\b/, "SHOP_INTERIORS");
+  var shopInteriorsAllOn = flag("__canalRecallShopInteriorsAll", /[?&]shopInteriors=all\b/, "SHOP_INTERIORS_ALL");
 
   // src/canalRecall/wallBays.ts
   function hashSeed(value) {
@@ -4818,17 +6930,452 @@
     return hash >>> 0;
   }
 
+  // src/canalRecall/retailRoomTone.ts
+  var ROOM_FAMILIES = ["shop", "takeaway", "sweet", "warm", "dark"];
+  var FAMILY_FILLERS = {
+    shop: ["promoPoster", "counterTill", "plinthDisplay", "drinksFridge", "blind"],
+    takeaway: ["tablesBright", "drinksFridge", "menuPoster", "windowBar"],
+    sweet: ["tablesBright", "windowBar", "menuPoster"],
+    warm: ["tablesWarm", "counterTill", "wallShelves", "lamps", "windowBar", "plinthDisplay", "plantGlass"],
+    dark: ["lounge", "lamps", "counterTill", "promoPoster", "plinthDisplay"]
+  };
+
+  // src/canalRecall/retailGoods.ts
+  var GOODS_W = 150;
+  var GOODS_H = 250;
+  var GOODS_KINDS = [
+    "aisles",
+    "drugstore",
+    "bread",
+    "butcher",
+    "cheese",
+    "produce",
+    "flowers",
+    "books",
+    "phones",
+    "gelato",
+    "waffles",
+    "doner",
+    "souvenirs",
+    "tobacco",
+    "exchange",
+    "bikes",
+    "coffeeshop",
+    "smartshop",
+    "clothing",
+    "magazines",
+    "ducks",
+    "deli",
+    "bowls",
+    "automatiek",
+    "fastfood",
+    "bainMarie",
+    "jars",
+    "liquor",
+    "hair",
+    "pharmacy",
+    "frites",
+    "cafe",
+    "optician",
+    "shoes",
+    "cosmetics",
+    "pancakes",
+    "brownBar",
+    "pizza",
+    "redWindow",
+    "tattoo",
+    // Lane shopfront-feedback-20261123: kinds a chain takes in place of its template's (retailChains.ts RetailChain.goods).
+    "sports",
+    "outdoor",
+    "luggage",
+    "lingerie"
+  ];
+  var GOODS_GRID = 2;
+  var GOODS_PER_LAYER = GOODS_GRID * GOODS_GRID;
+  var GOODS_LAYERS = Math.ceil(GOODS_KINDS.length / GOODS_PER_LAYER);
+  function stream(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = a + 1831565813 >>> 0;
+      let t = a;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var pick = (r, list) => list[Math.floor(r() * list.length) % list.length];
+  var W = GOODS_W;
+  var H = GOODS_H;
+  function rect2(p, x, y, w, h, fill) {
+    p.c.fillStyle = fill;
+    p.c.fillRect(x, y, w, h);
+  }
+  function round2(p, x, y, w, h, rad, fill) {
+    const c = p.c, q2 = Math.min(rad, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + q2, y);
+    c.lineTo(x + w - q2, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + q2);
+    c.lineTo(x + w, y + h - q2);
+    c.quadraticCurveTo(x + w, y + h, x + w - q2, y + h);
+    c.lineTo(x + q2, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - q2);
+    c.lineTo(x, y + q2);
+    c.quadraticCurveTo(x, y, x + q2, y);
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill();
+  }
+  function oval(p, x, y, rx2, ry, fill) {
+    p.c.beginPath();
+    p.c.ellipse(x, y, rx2, ry, 0, 0, Math.PI * 2);
+    p.c.fillStyle = fill;
+    p.c.fill();
+  }
+  function poly(p, pts, fill) {
+    const c = p.c;
+    c.beginPath();
+    c.moveTo(pts[0][0], pts[0][1]);
+    for (const [x, y] of pts.slice(1)) c.lineTo(x, y);
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill();
+  }
+  function vgrad(p, x, y, w, h, stops) {
+    const g3 = p.c.createLinearGradient(0, y, 0, y + h);
+    for (const [o, s] of stops) g3.addColorStop(o, s);
+    p.c.fillStyle = g3;
+    p.c.fillRect(x, y, w, h);
+  }
+  function glow(p, x, y, rad, rgb, a) {
+    const g3 = p.c.createRadialGradient(x, y, 0, x, y, rad);
+    g3.addColorStop(0, `rgba(${rgb},${a})`);
+    g3.addColorStop(1, `rgba(${rgb},0)`);
+    p.c.fillStyle = g3;
+    p.c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  var DADO_Y = 168;
+  function room(p, wall, floor, ceilingLight = "255,236,200", lights = 3) {
+    const o = p.room;
+    if (o) {
+      wall = o.wall;
+      floor = o.floor;
+      ceilingLight = o.light;
+      lights = o.lights;
+    }
+    rect2(p, 0, 0, W, H, wall);
+    vgrad(p, 0, 0, W, 40, [[0, "rgba(0,0,0,0.35)"], [1, "rgba(0,0,0,0)"]]);
+    if (o) {
+      rect2(p, 0, DADO_Y, W, H - 26 - DADO_Y, o.dado);
+      rect2(p, 0, DADO_Y - 3, W, 3, shade2(o.dado, 0.8));
+    }
+    rect2(p, 0, H - 26, W, 26, floor);
+    vgrad(p, 0, H - 26, W, 26, [[0, "rgba(0,0,0,0.25)"], [1, "rgba(0,0,0,0)"]]);
+    for (let k = 0; k < lights; k++) {
+      const x = W * (k + 0.5) / lights;
+      rect2(p, x - 9, 6, 18, 3, `rgb(${ceilingLight})`);
+      glow(p, x, 10, 34, ceilingLight, 0.28);
+    }
+  }
+  function shelves(p, ys, edge, x0 = 0, x1 = W) {
+    for (const y of ys) {
+      rect2(p, x0, y, x1 - x0, 4, edge);
+      rect2(p, x0, y + 4, x1 - x0, 2, "rgba(0,0,0,0.25)");
+    }
+  }
+  function packets(p, x0, x1, y, hMin, hMax, colours, wMin = 5, wMax = 11) {
+    for (let x = x0 + 1; x < x1 - 3; ) {
+      const w = wMin + p.r() * (wMax - wMin), h = hMin + p.r() * (hMax - hMin), col = pick(p.r, colours);
+      rect2(p, x, y - h, Math.min(w, x1 - x), h, col);
+      rect2(p, x, y - h, Math.min(w, x1 - x), Math.max(1.5, h * 0.18), "rgba(255,255,255,0.22)");
+      x += w + 0.8;
+    }
+  }
+  function mannequin(p, x, y, s, cloth, skin = "#e8dccb") {
+    oval(p, x, y - 150 * s, 9 * s, 11 * s, skin);
+    rect2(p, x - 3 * s, y - 140 * s, 6 * s, 8 * s, skin);
+    poly(p, [[x - 17 * s, y - 132 * s], [x + 17 * s, y - 132 * s], [x + 13 * s, y - 92 * s], [x + 24 * s, y - 40 * s], [x - 24 * s, y - 40 * s], [x - 13 * s, y - 92 * s]], cloth);
+    poly(p, [[x - 17 * s, y - 132 * s], [x - 23 * s, y - 128 * s], [x - 26 * s, y - 80 * s], [x - 19 * s, y - 80 * s]], cloth);
+    poly(p, [[x + 17 * s, y - 132 * s], [x + 23 * s, y - 128 * s], [x + 26 * s, y - 80 * s], [x + 19 * s, y - 80 * s]], cloth);
+    rect2(p, x - 9 * s, y - 40 * s, 5 * s, 34 * s, skin);
+    rect2(p, x + 4 * s, y - 40 * s, 5 * s, 34 * s, skin);
+    rect2(p, x - 1.5 * s, y - 6 * s, 3 * s, 6 * s, "#555");
+    rect2(p, x - 14 * s, y - 2 * s, 28 * s, 2 * s, "#444");
+  }
+  function rail(p, x0, x1, y, colours, len = 60) {
+    rect2(p, x0, y, x1 - x0, 3, "#8a8a88");
+    for (let x = x0 + 3; x < x1 - 6; x += 6 + p.r() * 3) {
+      const col = pick(p.r, colours), l = len * (0.7 + 0.4 * p.r());
+      poly(p, [[x, y + 3], [x + 9, y + 3], [x + 10, y + 3 + l], [x - 1, y + 3 + l]], col);
+      rect2(p, x, y + 3, 1.5, l, "rgba(0,0,0,0.25)");
+    }
+  }
+  function loaf(p, x, y, w, h, crust) {
+    oval(p, x, y, w / 2, h / 2, crust);
+    oval(p, x - w * 0.08, y - h * 0.18, w * 0.32, h * 0.2, "rgba(255,230,180,0.35)");
+    for (let k = -1; k <= 1; k++) rect2(p, x + k * w * 0.22 - 1, y - h * 0.35, 2, h * 0.45, "rgba(90,50,20,0.45)");
+  }
+  function bottle(p, x, y, h, glass, label) {
+    const w = h * 0.28;
+    round2(p, x - w / 2, y - h * 0.72, w, h * 0.72, w * 0.25, glass);
+    rect2(p, x - w * 0.18, y - h, w * 0.36, h * 0.3, glass);
+    rect2(p, x - w / 2, y - h * 0.5, w, h * 0.22, label);
+    rect2(p, x - w / 2 + 1, y - h * 0.7, 1.4, h * 0.6, "rgba(255,255,255,0.3)");
+  }
+  function menuBoard(p, x, y, w, h, bg, ink, photos = 0, photoCols = ["#c8782f", "#e0b04a", "#a8422a"]) {
+    rect2(p, x - 2, y - 2, w + 4, h + 4, "#141414");
+    rect2(p, x, y, w, h, bg);
+    let yy = y + 5;
+    if (photos) {
+      const pw = (w - 6 - (photos - 1) * 3) / photos;
+      for (let k = 0; k < photos; k++) {
+        round2(p, x + 3 + k * (pw + 3), yy, pw, h * 0.38, 2, pick(p.r, photoCols));
+        oval(p, x + 3 + k * (pw + 3) + pw / 2, yy + h * 0.2, pw * 0.3, h * 0.1, "rgba(255,240,200,0.35)");
+      }
+      yy += h * 0.38 + 4;
+    }
+    for (; yy < y + h - 4; yy += 6) {
+      rect2(p, x + 4, yy, (w - 8) * (0.45 + 0.35 * p.r()), 2.2, ink);
+      rect2(p, x + w - 14, yy, 10, 2.2, ink);
+    }
+  }
+  var PRODUCT = ["#d8452f", "#f2b92e", "#3f8f4a", "#2f6fb0", "#e8e2d2", "#c0392b", "#7cb342", "#ee7f2c", "#6a3d8f", "#f4f1ea"];
+  var PASTEL = ["#f4c6d6", "#bcd8f0", "#f6f0e4", "#d6eccf", "#f2b5c4", "#ffffff", "#c9b8e8", "#4a8fd6", "#e8457a"];
+  function shade2(hex2, k) {
+    const n = parseInt(hex2.slice(1), 16);
+    return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)))).map((v) => v.toString(16).padStart(2, "0")).join("");
+  }
+  function glassOver(p, lit) {
+    const c = p.c;
+    c.fillStyle = `rgba(22,18,14,${(0.5 - 0.3 * lit).toFixed(3)})`;
+    c.fillRect(0, 0, W, H);
+    vgrad(p, 0, 0, W, H * 0.4, [[0, "rgba(150,164,174,0.55)"], [0.5, "rgba(140,154,164,0.25)"], [1, "rgba(150,164,174,0)"]]);
+    poly(p, [[W * 0.58, 0], [W * 0.78, 0], [W * 0.38, H], [W * 0.18, H]], "rgba(214,222,228,0.08)");
+    vgrad(p, 0, 0, W, 10, [[0, "rgba(0,0,0,0.45)"], [1, "rgba(0,0,0,0)"]]);
+  }
+  var goodsPaint = { stream, pick, rect: rect2, round: round2, oval, poly, vgrad, glow, room, shelves, packets, mannequin, rail, loaf, bottle, menuBoard, glassOver, PRODUCT, PASTEL };
+
+  // src/canalRecall/retailTypeFaces.ts
+  var TYPE_FACES = ["serif", "condensed", "script"];
+
+  // src/canalRecall/retailChainLogos.gen.ts
+  var CHAIN_LOGO_PACK = { "size": 512, "pages": 19, "logos": { "leen-bakker": [0, 3, 3, 99, 140], "keurslager": [0, 309, 3, 105, 133], "da": [0, 251, 279, 118, 118], "kik": [0, 375, 279, 118, 118], "karwei": [1, 263, 3, 135, 104], "leonidas": [1, 146, 124, 137, 102], "loetje": [1, 313, 338, 152, 92], "america-today": [2, 3, 3, 152, 92], "wok-to-go": [2, 161, 3, 160, 87], "c-and-a": [2, 327, 3, 164, 85], "lidl": [14, 3, 3, 167, 84], "the-body-shop": [2, 3, 101, 168, 83], "levi-s": [2, 177, 101, 168, 83], "we": [2, 3, 190, 171, 82], "vomar": [2, 180, 190, 173, 81], "eye-wish": [2, 3, 278, 173, 81], "wibra": [2, 182, 278, 175, 80], "jysk": [2, 3, 365, 178, 78], "dekamarkt": [2, 187, 365, 179, 78], "lush": [3, 3, 3, 179, 78], "kpn": [3, 188, 3, 183, 77], "zara": [3, 3, 87, 182, 77], "normal": [3, 3, 170, 184, 76], "brainwash": [3, 193, 170, 190, 74], "service-apotheek": [3, 200, 252, 191, 73], "trekpleister": [3, 3, 331, 192, 73], "episode": [3, 3, 410, 197, 71], "bloem": [4, 209, 3, 202, 69], "kiko-milano": [4, 3, 79, 202, 69], "eazie": [4, 211, 79, 204, 69], "jd-sports": [4, 3, 154, 207, 68], "jamin": [4, 216, 154, 210, 67], "cotton-club": [4, 3, 228, 210, 67], "amazing-oriental": [12, 219, 3, 215, 65], "lucardi": [4, 229, 372, 220, 64], "new-york-pizza": [14, 176, 3, 222, 63], "de-pizzabakkers": [14, 3, 93, 221, 63], "aldi": [14, 230, 93, 221, 63], "praxis": [4, 230, 442, 227, 62], "salsa-shop": [5, 3, 3, 226, 62], "bruna": [12, 3, 76, 226, 62], "wagamama": [5, 3, 71, 228, 61], "kiehl-s": [5, 3, 138, 229, 61], "odido": [14, 3, 162, 233, 60], "spar-express": [5, 3, 205, 235, 60], "pearle": [14, 242, 162, 236, 59], "benu": [5, 3, 271, 238, 59], "sissy-boy": [5, 3, 336, 243, 58], "xenos": [5, 252, 336, 248, 57], "kwalitaria": [5, 3, 400, 248, 57], "kwantum": [5, 257, 400, 244, 57], "smullers": [6, 3, 3, 245, 57], "decathlon": [6, 254, 3, 244, 57], "gallgall-wordmark": [12, 235, 76, 247, 57], "tk-maxx": [6, 3, 66, 251, 56], "bever": [6, 3, 128, 253, 55], "primera": [6, 3, 189, 259, 54], "domino-s": [14, 3, 228, 259, 54], "toolstation": [6, 3, 309, 260, 54], "pandora": [6, 3, 369, 259, 54], "ijscuypje": [7, 3, 3, 265, 53], "subway": [14, 3, 288, 265, 53], "wakuli": [12, 3, 144, 266, 53], "blokker": [7, 3, 121, 265, 53], "plus": [7, 3, 180, 265, 53], "jumbo-wordmark": [12, 3, 203, 264, 53], "cigo": [14, 3, 347, 269, 52], "douglas": [7, 3, 239, 274, 51], "bbrood": [7, 3, 296, 273, 51], "timberland": [7, 3, 353, 277, 51], "ah-wordmark": [12, 3, 262, 276, 51], "starbucks": [12, 3, 319, 278, 50], "nelson-schoenen": [7, 3, 410, 278, 50], "guess": [8, 3, 3, 281, 50], "hermes": [8, 3, 59, 282, 50], "coffee-company": [8, 3, 115, 284, 49], "the-bulldog": [14, 3, 405, 288, 49], "bagels-and-beans": [14, 3, 460, 381, 48], "zeeman": [8, 3, 170, 290, 48], "spar-city": [8, 3, 224, 292, 48], "grapedistrict": [15, 3, 3, 290, 48], "gamma": [15, 3, 57, 292, 48], "ace-and-tate": [8, 3, 332, 291, 48], "wok-to-walk": [8, 3, 386, 291, 48], "simon-meijssen": [15, 3, 111, 411, 48], "mango": [8, 3, 440, 289, 48], "vlaamsch-broodhuys": [12, 3, 375, 295, 48], "vlaamsch-broodhuis": [12, 3, 429, 295, 48], "birkenstock": [9, 3, 3, 294, 48], "dirk-wordmark": [13, 3, 3, 395, 48], "samsonite": [9, 3, 57, 299, 47], "grandoptical": [9, 3, 110, 302, 46], "g-star-raw": [9, 3, 162, 304, 46], "hunkemoller": [9, 3, 214, 312, 45], "foot-locker": [9, 3, 265, 312, 45], "beter-horen": [9, 3, 316, 316, 44], "swarovski": [9, 3, 366, 322, 44], "claudia-strater": [9, 3, 416, 316, 44], "vitaminstore": [9, 3, 466, 328, 43], "mediamarkt": [10, 3, 3, 323, 43], "burberry": [10, 3, 52, 323, 43], "ici-paris-xl": [10, 3, 101, 334, 42], "hugo-boss": [10, 3, 149, 341, 41], "de-lekkere-dingen-bakker": [10, 3, 196, 353, 40], "holland-and-barrett": [10, 3, 242, 355, 39], "mac-cosmetics": [10, 3, 287, 356, 39], "hans-anders": [10, 3, 376, 382, 37], "le-pain-quotidien": [13, 3, 104, 502, 35], "victoria-s-secret": [10, 3, 419, 412, 34], "cafecito": [10, 3, 459, 451, 31], "het-zwarte-fietsenplan": [11, 3, 3, 502, 26], "h-and-m": [16, 3, 3, 146, 96], "alexanderhoeve": [16, 155, 3, 175, 80], "pipoos": [16, 3, 105, 205, 68], "kfc": [16, 214, 105, 217, 64], "intertoys": [16, 3, 179, 234, 60], "papa-john-s": [16, 243, 179, 244, 57], "beter-bed": [16, 3, 245, 249, 56], "nespresso": [16, 258, 245, 248, 56], "simon-levelt": [16, 3, 307, 254, 55], "taco-mundo": [16, 3, 368, 263, 53], "anne-and-max": [16, 3, 427, 263, 53], "pets-place": [17, 3, 3, 271, 52], "uniqlo": [17, 3, 61, 269, 52], "praxis-city": [17, 3, 119, 272, 51], "rituals": [17, 3, 176, 282, 50], "dunkin": [17, 3, 232, 279, 50], "flying-tiger-copenhagen": [17, 3, 288, 280, 50], "burger-king": [17, 3, 344, 376, 48], "ekoplaza": [17, 3, 398, 294, 48], "specsavers": [17, 3, 452, 292, 48], "gwk-travelex": [18, 3, 3, 414, 48], "vodafone": [18, 3, 57, 302, 48], "ekoplaza-foodmarqt": [18, 3, 111, 476, 48], "dille-and-kamille": [18, 3, 165, 409, 48], "massimo-gelato": [18, 3, 219, 497, 48], "de-bakkerszonen": [18, 3, 273, 440, 48], "bakkerij-kara-firin": [18, 3, 327, 502, 28], "halal-fried-chicken": [18, 3, 361, 502, 23] } };
+
+  // src/canalRecall/retailChainLogos.ts
+  var CHAIN_LOGO_PAGES = CHAIN_LOGO_PACK.pages;
+
+  // src/canalRecall/retailPaneFillers.ts
+  var FILLER_CELLS = ROOM_FAMILIES.flatMap((family) => FAMILY_FILLERS[family].map((filler) => ({ family, filler })));
+  var FILLER_LAYERS = Math.ceil(FILLER_CELLS.length / GOODS_PER_LAYER);
+  var { rect: rect3, round: round3, oval: oval2, poly: poly2, glow: glow2, room: room2, shelves: shelves2, packets: packets2, pick: pick2, PRODUCT: PRODUCT2 } = goodsPaint;
+
+  // src/canalRecall/retailPages.ts
+  var RETAIL_REAL_DEFAULT = true;
+  function retailRealEnabled(search, env) {
+    const q2 = search ? /[?&]retailReal=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_REAL_DEFAULT : v === "1";
+  }
+  var cached;
+  function retailRealOn() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallRetailReal === "boolean") return g3.__canalRecallRetailReal;
+    return cached ??= retailRealEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_REAL ?? null);
+  }
+  var GOODS_BASE = 2;
+  var TYPE_BASE = GOODS_BASE + GOODS_LAYERS;
+  var CHAIN_LOGO_BASE = TYPE_BASE + TYPE_FACES.length;
+  var VARIETY_BASE = CHAIN_LOGO_BASE + CHAIN_LOGO_PAGES;
+
+  // src/canalRecall/retailTemplates.ts
+  var CHAIN_TYPE_TEMPLATES = ["supermarket", "chemist", "fastFood", "pizza", "restaurant", "cafe", "clothes", "shoes", "optician", "telecom", "cosmetics", "liquor", "variety"];
+  var REAL_ONLY_TEMPLATES = [...CHAIN_TYPE_TEMPLATES, "tattoo", "snackbar"];
+  var LOOKS_N = {
+    // Lane chain-logos-20261116 (David's note and Arnhem photo; round-7 readers on two Amsterdam fronts, retailBrandStyles.gen.ts):
+    // light-blue 'Albert Heijn' with its mark on a dark grey band (was the AH blue board). Bruna: its red logo on a white
+    // board (the readers' white fascia with red lowercase letters; David: "white/blue colormatch is off").
+    ah: { fascia: "#3e434a", letters: "#3aa0e0", word: "ALBERT HEIJN", content: "shelves", lit: true },
+    jumbo: { fascia: "#ffcc00", letters: "#1d1d1b", word: "JUMBO", content: "shelves", lit: true },
+    dirk: { fascia: "#e30613", letters: "#ffffff", word: "DIRK", content: "shelves", lit: true },
+    etos: { fascia: "#f4f4f4", letters: "#0b4f9c", word: "ETOS", content: "shelves", lit: true },
+    hema: { fascia: "#e2001a", letters: "#ffffff", word: "HEMA", content: "shelves", lit: true },
+    action: { fascia: "#f4f4f4", letters: "#0a58a8", word: "ACTION", content: "shelves", lit: true },
+    febo: { fascia: "#f6d300", letters: "#d0101b", word: "FEBO", content: "automatiek", lit: true },
+    stach: { fascia: "#f3efe6", letters: "#1d1d1b", word: "STACH", content: "deli", lit: true },
+    sla: { fascia: "#ffffff", letters: "#2f7d32", word: "SLA", content: "bowls", lit: true },
+    bruna: { fascia: "#ffffff", letters: "#f00000", word: "BRUNA", content: "magazines", lit: true },
+    bestseller: { fascia: "#1d1d1b", letters: "#ffffff", word: "BESTSELLER", content: "magazines", lit: true, pavement: "racks" },
+    duck: { fascia: "#ffd400", letters: "#1d1d1b", word: "DUCK STORE", content: "ducks", lit: true },
+    moneyTransfer: { fascia: "#ffdd00", letters: "#1d1d1b", word: "MONEY TRANSFER", content: "stickers", lit: true },
+    // Round 6, measured on open panoramas (data/retail-ground/template-samples.json chains): Gall & Gall, Utrechtsestraat
+    // and three more: a near-black board (#282221) and front (#140e0f) with off-white letters (#d6d4c8); one historic
+    // branch is cream (held as the exception). McDonald's: charcoal or dark burgundy bands with white letters (Damrak
+    // McCafe, Leidsestraat, Ferdinand Bolstraat); its golden M wants the second logo layer (not drawn yet).
+    // Round 6b: both draw their Commons logo from the second logo page (retailLogos.ts LOGOS_2); the glyph cell has & and '.
+    gallgall: { fascia: "#282221", letters: "#e6e3d6", word: "GALL & GALL", content: "shelves", lit: true, frame: "#2a2321" },
+    mcdonalds: { fascia: "#2b2422", letters: "#ffffff", word: "McDONALD'S", content: "counter", lit: true, frame: "#3a3533" },
+    // Round 6b, from the fixed sampler's cuts (Ferdinand Bolstraat, Overtoom area, Javastraat, Bos en Lommerweg): red
+    // window frames (measured #95090d and #852629, drawn #a4201c by retailPuiPaint.ts drawnPaint), red decals, a red
+    // logo box over the door and red product racks out front. The board takes the brand red of its Commons logo
+    // (#e3061f, David 2026-11-15: a chain's sign colour may come from its logo; frames stay measured).
+    kruidvat: { fascia: "#e3061f", letters: "#ffffff", word: "KRUIDVAT", content: "shelves", lit: true, frame: "#a4201c", pavement: "promo", rack: "#c8102e" },
+    coffeeshop: { fascia: "#1f5a2e", letters: "#e8f0d8", word: "name", content: "frosted", lit: false },
+    smartshop: { fascia: "#2a1640", letters: "#ff4fd8", word: "name", content: "neon", lit: true },
+    brownBar: { fascia: "#24160e", letters: "#e2c48a", word: "name", content: "barGlow", lit: false, blade: "#7a1f12", frame: "#2a1a10", surround: "#2e1c12", paneM: 1.3 },
+    bike: { fascia: "#22313a", letters: "#ffffff", word: "name", content: "bikes", lit: false, pavement: "bikes" },
+    redLight: { fascia: "#2a0a12", letters: "#2a0a12", content: "redGlow", lit: true, tube: "#ff2a3a" },
+    doner: { fascia: "#d42a1e", letters: "#ffffff", word: "name", content: "menu", lit: true },
+    toko: { fascia: "#f3e7c9", letters: "#7a1f12", word: "name", content: "bainMarie", lit: true },
+    butcher: { fascia: "#b3121b", letters: "#ffffff", word: "SLAGERIJ", content: "meat", lit: true },
+    greengrocer: { fascia: "#2f6b2a", letters: "#ffffff", word: "name", content: "produce", lit: false, awning: "#2f6b2a", pavement: "crates" },
+    // Round 6, from open panoramas (scripts/retail-ground/front-photos.ts, data/retail-ground/template-samples.json):
+    // Het Groene Paradijs (green awnings, plant tables), Hugo's (green awnings, plant racks), Sevgi bloemhuis (green and
+    // white awning, white board, green letters, buckets out front), Arjan bloemen (dark grey awnings, a plant table and
+    // potted olives), Fleurmonde (dark board, white script). The pavement display is the signature; the awning green.
+    // Round 6b, from the fixed sampler's cuts (data/retail-ground/template-samples.json): De Ruyter Apotheek (white board,
+    // blue-grey 'apotheek', a green cross; board #909697 in shade, letters #4f5b68, cross #325649, drawn by
+    // retailPuiPaint.ts drawnPaint), Ferdinand Bol Apotheek (white board, blue letters, red doors), Transvaal Alphega
+    // (green signs, white frames). The cross hangs as a blade.
+    apotheek: { fascia: "#dfe6e7", letters: "#5c6875", word: "APOTHEEK", content: "shelves", lit: true, frame: "#dfe6e7", blade: "#3e6254" },
+    // Barbershop (black front, off-white letters: band #2b2825, letters #a0a59d), Hofman Kappers (black awnings, white
+    // letters), a barber's grey glass band with white letters: a dark band, pale letters; frames vary (left to the cell).
+    hairdresser: { fascia: "#403c39", letters: "#e1e6de", word: "name", content: "salon", lit: false },
+    florist: { fascia: "#24382c", letters: "#f4f1ea", word: "name", content: "produce", lit: false, awning: "#2f5d3f", pavement: "flowers" },
+    turkishBakery: { fascia: "#f2b01e", letters: "#7a1f12", word: "name", content: "bread", lit: true },
+    bakery: { fascia: "#f3e7c9", letters: "#6b3a1e", word: "name", content: "bread", lit: true },
+    nuts: { fascia: "#f2b01e", letters: "#1d1d1b", word: "name", content: "jars", lit: true },
+    frites: { fascia: "#f7c600", letters: "#c4161c", word: "FRITES", content: "counter", lit: true },
+    cheese: { fascia: "#f2c230", letters: "#3b2a12", word: "KAAS", content: "cheese", lit: true },
+    waffle: { fascia: "#ff6fa8", letters: "#ffffff", word: "name", content: "waffles", lit: true },
+    pancake: { fascia: "#7a1f12", letters: "#f3e7c9", word: "name", content: "curtains", lit: true, blade: "#c9a227", paneM: 1.2 },
+    souvenir: { fascia: "#c4161c", letters: "#ffffff", word: "SOUVENIRS", content: "souvenirs", lit: true, pavement: "racks" },
+    books: { fascia: "#1f2a24", letters: "#d9b765", word: "name", content: "books", lit: true, pavement: "boards" },
+    tobacco: { fascia: "#6e1216", letters: "#ffd200", word: "TABAK LOTTO", content: "placards", lit: true, blade: "#1a3a8f", doorM: 0.8, frame: "#2a2420" },
+    phone: { fascia: "#1d1d1b", letters: "#ffdd00", word: "PHONE", content: "stickers", lit: true },
+    gelato: { fascia: "#f6b6c8", letters: "#5a2340", word: "GELATO", content: "counter", lit: true },
+    exchange: { fascia: "#0a3d91", letters: "#ffffff", word: "EXCHANGE", content: "stickers", lit: true },
+    // Lane retail-real chain types: the chain's own colours replace fascia and letters (retailFront.ts input.chain).
+    supermarket: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    chemist: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    fastFood: { fascia: "#2b2422", letters: "#ffffff", content: "counter", lit: true },
+    pizza: { fascia: "#c4161c", letters: "#ffffff", content: "counter", lit: true },
+    restaurant: { fascia: "#2b2422", letters: "#ffffff", content: "counter", lit: false },
+    cafe: { fascia: "#2b2422", letters: "#ffffff", content: "counter", lit: false },
+    clothes: { fascia: "#1d1d1b", letters: "#ffffff", content: "shelves", lit: true },
+    shoes: { fascia: "#1d1d1b", letters: "#ffffff", content: "shelves", lit: true },
+    optician: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    telecom: { fascia: "#1d1d1b", letters: "#ffffff", content: "stickers", lit: true },
+    cosmetics: { fascia: "#1d1d1b", letters: "#ffffff", content: "shelves", lit: true },
+    liquor: { fascia: "#282221", letters: "#ffffff", content: "shelves", lit: true },
+    variety: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    tattoo: { fascia: "#1d1d1b", letters: "#e8dcc0", word: "name", content: "neon", lit: false },
+    snackbar: { fascia: "#1d1d1b", letters: "#f2d16b", word: "name", content: "counter", lit: true }
+  };
+  var TEMPLATE_REAL = {
+    ah: { goods: "aisles" },
+    jumbo: { goods: "aisles" },
+    dirk: { goods: "aisles" },
+    etos: { goods: "drugstore" },
+    hema: { goods: "drugstore" },
+    action: { goods: "aisles" },
+    febo: { goods: "automatiek" },
+    stach: { goods: "deli" },
+    sla: { goods: "bowls" },
+    bruna: { goods: "magazines" },
+    bestseller: { goods: "magazines" },
+    duck: { goods: "ducks" },
+    moneyTransfer: { goods: "exchange", face: "condensed" },
+    gallgall: { goods: "liquor" },
+    mcdonalds: { goods: "fastfood" },
+    kruidvat: { goods: "drugstore" },
+    coffeeshop: { goods: "coffeeshop", face: "script" },
+    smartshop: { goods: "smartshop", face: "condensed" },
+    brownBar: { goods: "brownBar", face: "serif" },
+    bike: { goods: "bikes", face: "condensed" },
+    redLight: { goods: "redWindow" },
+    doner: { goods: "doner", face: "condensed" },
+    toko: { goods: "bainMarie", face: "condensed" },
+    butcher: { goods: "butcher", face: "serif" },
+    greengrocer: { goods: "produce", face: "condensed" },
+    florist: { goods: "flowers", face: "script" },
+    apotheek: { goods: "pharmacy" },
+    hairdresser: { goods: "hair", face: "serif", lit: true },
+    turkishBakery: { goods: "bread", face: "condensed" },
+    bakery: { goods: "bread", face: "script" },
+    nuts: { goods: "jars", face: "script" },
+    frites: { goods: "frites", face: "condensed" },
+    cheese: { goods: "cheese", face: "serif" },
+    waffle: { goods: "waffles", face: "script" },
+    pancake: { goods: "pancakes", face: "serif" },
+    souvenir: { goods: "souvenirs", face: "condensed" },
+    books: { goods: "books", face: "serif" },
+    tobacco: { goods: "tobacco", face: "serif" },
+    phone: { goods: "phones", face: "condensed" },
+    gelato: { goods: "gelato", face: "script" },
+    exchange: { goods: "exchange", face: "condensed" },
+    supermarket: { goods: "aisles" },
+    chemist: { goods: "drugstore" },
+    fastFood: { goods: "fastfood" },
+    pizza: { goods: "pizza" },
+    restaurant: { goods: "cafe" },
+    cafe: { goods: "cafe" },
+    clothes: { goods: "clothing" },
+    shoes: { goods: "shoes" },
+    optician: { goods: "optician" },
+    telecom: { goods: "phones" },
+    cosmetics: { goods: "cosmetics" },
+    liquor: { goods: "liquor" },
+    variety: { goods: "aisles" },
+    tattoo: { goods: "tattoo", face: "serif" },
+    snackbar: { goods: "frites", face: "condensed" }
+  };
+  var REAL_ACCEPTED = /* @__PURE__ */ new Set([
+    "redLight",
+    // 3-0-3, and lane R's part (2-0 in its own review)
+    "brownBar",
+    // 5-0-2 with Hendrix (feedback 7be6c55a) a win
+    "coffeeshop",
+    "souvenir",
+    "cheese",
+    "smartshop",
+    "tobacco",
+    "doner",
+    "bakery",
+    "books",
+    "phone",
+    "gelato",
+    // each a net win, no loss
+    "snackbar",
+    // 0-2-0 with the red board, 2-0-1 with the dark one
+    "tattoo",
+    // 2-1-2
+    "shoes",
+    "supermarket",
+    "clothes",
+    "cafe",
+    "chemist",
+    "cosmetics",
+    // chain types, each a net win
+    // Lane shopfront-feedback-20261123: David's Shopfronts note 7fb182c1 ("can we see some ducks in the window?"; round n's
+    // window drew rows of flat yellow chips): Duck Store shows its goods cell, the rubber ducks on shelves. Not blind-judged.
+    "duck"
+  ]);
+  var realAccepted = (t) => REAL_ACCEPTED.has(t);
+  var LOOKS_REAL = Object.fromEntries(Object.entries(LOOKS_N).map(([k, v]) => [k, { ...v, ...TEMPLATE_REAL[k] }]));
+  var TEMPLATE_LOOKS = new Proxy(LOOKS_N, { get: (_, k) => (retailRealOn() && realAccepted(k) ? LOOKS_REAL : LOOKS_N)[k] });
+
   // src/canalRecall/bayTextures.ts
   var BAY_PX = 520;
   var STOREY_PX = 310;
   var GROUND_PX = 340;
   var SHOP_KINDS = ["groundShop", "shopCafe", "shopWindow", "shopBar", "shopDeli", "shopFlorist", "shopBike"];
   function canalGroundGeometry(v) {
-    const axes = Array.from({ length: v.windows }, (_, i) => (i + 0.5) / v.windows);
-    return { axes, width: 0.66 / v.windows, sill: v.groundAssembly === "tall-side-entry" ? 0.14 : 0.06, head: 0.91, doorAxis: axes[axes.length - 1] };
+    const axes2 = Array.from({ length: v.windows }, (_, i) => (i + 0.5) / v.windows);
+    return { axes: axes2, width: 0.66 / v.windows, sill: v.groundAssembly === "tall-side-entry" ? 0.14 : 0.06, head: 0.91, doorAxis: axes2[axes2.length - 1] };
   }
   function bayDoorGeometry(v) {
     const quiet = v.trimDensity === "restrained";
+    if (v.door === "portiek-pair") return { x: 30, width: 200, height: 236, bottom: 24, fanlight: false };
     if (v.groundAssembly) {
       const row = canalGroundGeometry(v);
       return { x: BAY_PX * (row.doorAxis - row.width / 2), width: BAY_PX * row.width, height: GROUND_PX * (row.head - row.sill), bottom: GROUND_PX * row.sill, fanlight: false };
@@ -4847,34 +7394,3604 @@
     if (v.entranceAssembly === "raised-plain") return { axis: 0.335, width: BAY_PX * 0.205, y: 78, height: 166 };
     if (v.entranceAssembly === "raised-pilaster") return { axis: 0.68, width: BAY_PX * 0.205, y: 78, height: 166 };
     if (quiet) return { axis: 0.66, width: v.family === "punched" ? 160 : 170, y: 88, height: 166 };
-    const g = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look);
-    return { axis: 0.64, ...g };
+    const g3 = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look);
+    return { axis: 0.64, ...g3 };
   }
   function bayWindowGeometry(v, y, h, look) {
-    const width = v.openingOccupancy !== void 0 ? BAY_PX * v.openingOccupancy / v.windows : (v.windows === 1 ? 150 : v.windows === 2 ? 112 : 82) * (v.proportions === "wide" ? 1.35 : v.proportions === "balanced" ? 1.12 : 1) * (look === "cartoon" ? 1.12 : 1);
+    const width = v.openingOccupancy !== void 0 ? BAY_PX * v.openingOccupancy / v.windows : (v.windows === 1 ? 150 : v.windows === 2 ? 112 : 82) * (v.proportions === "wide" ? 1.35 : v.proportions === "balanced" ? 1.12 : 1);
     const height = v.openingHeight !== void 0 ? Math.min((y === 70 || y === 76 ? GROUND_PX : STOREY_PX) * v.openingHeight, h * 1.18) : h * (v.proportions === "wide" ? 0.76 : v.proportions === "balanced" ? 0.88 : 1);
     return { width, y: y + (h - height) / 2, height };
   }
+  var BALCONY_BAND_TOP_PX = STOREY_PX - 112;
+
+  // src/canalRecall/look/realLook.ts
+  var DOOR_BINS = [
+    ["#252525", 9],
+    ["#1f1f1f", 7],
+    ["#2a2a2a", 7],
+    ["#4a2420", 3],
+    ["#8c2a26", 3],
+    ["#86482a", 3],
+    ["#26392e", 3],
+    ["#2f3433", 3],
+    ["#1f2b45", 1],
+    ["#d4b04a", 1]
+  ];
+  var REAL_DOOR_SWATCHES = DOOR_BINS.flatMap(([hex2, n]) => Array.from({ length: n }, () => hex2));
 
   // src/canalRecall/buurtProfiles/modern-pand-walls.json
-  var modern_pand_walls_default = {
+  var modern_pand_walls_default = { schemaVersion: 1, revision: "9d237f1b8d12c75f", licence: "measured from Gemeente Amsterdam panoramas, CC BY 4.0", walls: { "0363100012061174": "b593731", "0363100012061183": "b9a7765", "0363100012061191": "b926e5f", "0363100012061194": "b98827b", "0363100012061340": "pa09391", "0363100012061351": "p8a8b8b", "0363100012061397": "b302017", "0363100012061406": "b4f3427", "0363100012061421": "b70534f", "0363100012061423": "b613c37", "0363100012061425": "b795c58", "0363100012061426": "pb3acb5", "0363100012061476": "b2f201c", "0363100012061511": "pa49d9c", "0363100012061512": "b51312d", "0363100012061516": "p79797c", "0363100012061526": "b372722", "0363100012061572": "b573530", "0363100012061594": "b413531", "0363100012061601": "b402c27", "0363100012061662": "p8a8f91", "0363100012061674": "ba78471", "0363100012061693": "b433733", "0363100012061753": "bad817b", "0363100012061764": "b7f5751", "0363100012061766": "pe9e8e2", "0363100012061779": "b875e58", "0363100012061785": "b6d5650", "0363100012061789": "b58372e", "0363100012061817": "p928d8b", "0363100012061826": "p6f6f71", "0363100012061829": "b75635e", "0363100012061846": "b6b4e4a", "0363100012061854": "p777777", "0363100012061861": "b4e312d", "0363100012061868": "p808d90", "0363100012061873": "pe7e8e8", "0363100012061919": "b5f413d", "0363100012061941": "b6c5e59", "0363100012062013": "b472c25", "0363100012062024": "b644335", "0363100012062029": "pceccc5", "0363100012062065": "b856053", "0363100012062096": "b423532", "0363100012062103": "p989491", "0363100012062134": "p8e8f8e", "0363100012062137": "b4b3731", "0363100012062214": "b402723", "0363100012062237": "pe1d4d3", "0363100012062244": "b5e3e3a", "0363100012062268": "pdad8d8", "0363100012062299": "b6c5e5a", "0363100012062371": "b543929", "0363100012062421": "b8d655c", "0363100012062428": "pe1e4e3", "0363100012062465": "b68514a", "0363100012062493": "b2d221e", "0363100012062525": "p71706f", "0363100012062588": "pe7e8eb", "0363100012062590": "b9f8d88", "0363100012062733": "b452b23", "0363100012062781": "b9d7b68", "0363100012062783": "b6a463c", "0363100012062788": "b493c38", "0363100012062792": "b413431", "0363100012062814": "pe8e8e8", "0363100012062828": "pe1eaec", "0363100012062829": "p616467", "0363100012062904": "p7f8081", "0363100012062920": "b493224", "0363100012062921": "pe8d4cf", "0363100012062922": "b89605a", "0363100012062929": "pddd7d6", "0363100012062953": "pede7e1", "0363100012062954": "b745b54", "0363100012062969": "ba67e71", "0363100012063085": "p636568", "0363100012063090": "ba0786d", "0363100012063098": "b594b47", "0363100012063104": "b654736", "0363100012063223": "p797b7f", "0363100012063229": "pdddbd7", "0363100012063325": "b846e67", "0363100012063386": "pe8e8e7", "0363100012063392": "b795648", "0363100012063394": "pdedad6", "0363100012063418": "b7f5b4e", "0363100012063513": "b463935", "0363100012063521": "b2d211e", "0363100012063593": "p919191", "0363100012063604": "b865f56", "0363100012063608": "b5f524e", "0363100012063613": "pe8d8ce", "0363100012063619": "pe7d5d0", "0363100012063632": "b4c3933", "0363100012063637": "p898d90", "0363100012063640": "pe9e8e5", "0363100012063651": "b402a20", "0363100012063664": "b30201b", "0363100012063680": "b4e413d", "0363100012063682": "b463936", "0363100012063684": "b36241a", "0363100012063722": "b7b6c68", "0363100012063737": "p747475", "0363100012063924": "peee2cd", "0363100012063948": "b685752", "0363100012064015": "b714a45", "0363100012064029": "pe9e8e3", "0363100012064033": "pdfeaed", "0363100012064098": "p64666a", "0363100012064133": "b654736", "0363100012064146": "b886655", "0363100012064147": "bac8976", "0363100012064157": "baf8878", "0363100012064311": "pd3e1df", "0363100012064318": "bb1877d", "0363100012064332": "b6d5750", "0363100012064352": "b493c39", "0363100012064353": "b6c5852", "0363100012064374": "b623c37", "0363100012064385": "b715d57", "0363100012064491": "b856452", "0363100012064533": "p67686b", "0363100012064557": "b714e41", "0363100012064587": "p777878", "0363100012064595": "b9c8071", "0363100012064597": "pb08981", "0363100012064686": "b372622", "0363100012064713": "b4a2d29", "0363100012064740": "b997565", "0363100012064744": "b7e6659", "0363100012064793": "b453024", "0363100012064806": "b705b55", "0363100012064859": "b4b3e3b", "0363100012064888": "b886356", "0363100012064889": "b80706c", "0363100012064891": "b695955", "0363100012064915": "b835e51", "0363100012064954": "ba77c76", "0363100012064956": "ba67e79", "0363100012064959": "pe6d5d0", "0363100012064961": "b654e44", "0363100012064978": "pe4e9ec", "0363100012064987": "bac8976", "0363100012065080": "b5f514d", "0363100012065091": "b785947", "0363100012065096": "b4d3128", "0363100012065097": "b392c29", "0363100012065203": "pe0e0d7", "0363100012065216": "b4c3f3b", "0363100012065234": "p8a9496", "0363100012065271": "pe1dbd4", "0363100012065274": "b704a44", "0363100012065289": "b382c29", "0363100012065298": "pab8e83", "0363100012065310": "pdeeaee", "0363100012065315": "pe1dbd4", "0363100012065317": "b513b35", "0363100012065323": "p9e9ca4", "0363100012065332": "p717573", "0363100012065339": "b5c4944", "0363100012065340": "b40312c", "0363100012065343": "p7c7c7a", "0363100012065350": "b655854", "0363100012065352": "b765645", "0363100012065355": "b625450", "0363100012065358": "p908f8c", "0363100012065438": "pe7e8ea", "0363100012065462": "p9b989c", "0363100012065527": "p818486", "0363100012065550": "b754d48", "0363100012065571": "b685a56", "0363100012065625": "b3b2721", "0363100012065640": "b302017", "0363100012065661": "pece8df", "0363100012065727": "pe2e1d4", "0363100012065731": "b82624f", "0363100012065734": "pc9bdb0", "0363100012065775": "b331e1c", "0363100012065786": "b382c29", "0363100012065795": "b6e5751", "0363100012065800": "b836b64", "0363100012065811": "b714f41", "0363100012065841": "b694a39", "0363100012065847": "b473022", "0363100012065862": "b655550", "0363100012065900": "b553b38", "0363100012066021": "p66686d", "0363100012066022": "b574540", "0363100012066055": "b8b625c", "0363100012066070": "p5e6266", "0363100012066071": "b37251b", "0363100012066077": "b5a3d2c", "0363100012066079": "b3a2924", "0363100012066087": "p716f6a", "0363100012066095": "b6a5853", "0363100012066104": "b584a47", "0363100012066132": "p6c6f73", "0363100012066167": "b321f19", "0363100012066185": "bb1877d", "0363100012066304": "pebcdc2", "0363100012066306": "p757779", "0363100012066314": "b432b22", "0363100012066329": "b433633", "0363100012066364": "b735e58", "0363100012066381": "b3d291e", "0363100012066383": "p656b6b", "0363100012066396": "b5c4740", "0363100012066417": "pa99da1", "0363100012066465": "b473022", "0363100012066485": "b412c20", "0363100012066600": "pd9d9d9", "0363100012066605": "pe7e8ea", "0363100012066609": "p8b8b8a", "0363100012066619": "b624333", "0363100012066630": "b2d211e", "0363100012066649": "b6d493f", "0363100012066691": "b8a736c", "0363100012066702": "b55443e", "0363100012066704": "b6c5e5a", "0363100012066712": "b63423e", "0363100012066721": "b372b27", "0363100012066729": "b423632", "0363100012066770": "b463732", "0363100012066775": "b634339", "0363100012066779": "b523e38", "0363100012066804": "b402b1f", "0363100012066818": "pe6e8eb", "0363100012066835": "p7c7e82", "0363100012066873": "b3d2522", "0363100012066914": "b5a4640", "0363100012066962": "b685a56", "0363100012067063": "p939c9f", "0363100012067155": "b78504b", "0363100012067203": "b6a5448", "0363100012067285": "b4d403c", "0363100012067300": "pe0ddd4", "0363100012067304": "b2d211d", "0363100012067309": "b775846", "0363100012067317": "pa2a7ab", "0363100012067326": "b5b4944", "0363100012067359": "pecd7cc", "0363100012067448": "pece6ef", "0363100012067449": "b332723", "0363100012067455": "p8e8e8d", "0363100012067464": "p797c7e", "0363100012067480": "pe6e8ec", "0363100012067482": "p808083", "0363100012067490": "p939391", "0363100012067508": "b886059", "0363100012067550": "b79514b", "0363100012067558": "pe9dfdc", "0363100012067579": "b3a2d2a", "0363100012067621": "b7b5d59", "0363100012067629": "b452b24", "0363100012067630": "b2d211d", "0363100012067633": "b674538", "0363100012067639": "b6a4d41", "0363100012067677": "pede8df", "0363100012067683": "b473022", "0363100012067794": "b524541", "0363100012067862": "b4e413d", "0363100012067925": "b321f1a", "0363100012067960": "pe7e8e7", "0363100012068119": "b70534f", "0363100012068146": "p78797a", "0363100012068278": "p888889", "0363100012068320": "pdfd7d5", "0363100012068353": "pac8a7f", "0363100012068394": "b4a3d3a", "0363100012068412": "peee3df", "0363100012068417": "p67686b", "0363100012068418": "p696c6e", "0363100012068419": "pe0dbd4", "0363100012068421": "p7d7d7f", "0363100012068422": "b2f201c", "0363100012068423": "p727275", "0363100012068424": "b675854", "0363100012068425": "b7b6c68", "0363100012068432": "pe9e1d9", "0363100012068437": "p787879", "0363100012068439": "p6e6f71", "0363100012068442": "p83817f", "0363100012068444": "b967461", "0363100012068484": "pede2d0", "0363100012068494": "ba37a6f", "0363100012068505": "b875e58", "0363100012068548": "b795947", "0363100012068567": "b5c403c", "0363100012068606": "pe5e8ec", "0363100012068608": "p6c6e6d", "0363100012068644": "pdcdad6", "0363100012068649": "b6d4742", "0363100012068691": "pe9e8e9", "0363100012068830": "b402d28", "0363100012068832": "b6a5a56", "0363100012068868": "b3d312d", "0363100012068892": "b2d211e", "0363100012068934": "b3a2320", "0363100012068956": "b463935", "0363100012069004": "b7f6556", "0363100012069120": "b493c38", "0363100012069124": "b6b5d59", "0363100012069139": "pa59783", "0363100012069148": "b7b544e", "0363100012069229": "b7d554e", "0363100012069230": "b745c4f", "0363100012069232": "pe2dbd3", "0363100012069245": "bac8976", "0363100012069248": "b865e58", "0363100012069259": "p6c6d6d", "0363100012069280": "b635551", "0363100012069282": "b877772", "0363100012069294": "pebe7eb", "0363100012069299": "b766763", "0363100012069322": "b6a453c", "0363100012069353": "pe8e8e7", "0363100012069366": "b492c28", "0363100012069422": "pe0e1e2", "0363100012069452": "b55342f", "0363100012069453": "b392d29", "0363100012069469": "p676768", "0363100012069493": "b3c2721", "0363100012069501": "b432b22", "0363100012069502": "b2e221f", "0363100012069508": "pe4ded2", "0363100012069513": "b4a3630", "0363100012069519": "p646668", "0363100012069532": "b7d5550", "0363100012069536": "b5c3932", "0363100012069606": "b836656", "0363100012069652": "b6e5f5b", "0363100012069670": "b927a6d", "0363100012069743": "b806d68", "0363100012069760": "p858585", "0363100012069870": "b362a26", "0363100012069872": "b614c46", "0363100012069879": "b534642", "0363100012069883": "b6a433e", "0363100012069886": "b724e43", "0363100012069974": "b926b5f", "0363100012070075": "pebe0de", "0363100012070124": "pefd7b9", "0363100012070186": "b564844", "0363100012070208": "b514440", "0363100012070217": "b372823", "0363100012070271": "bac8976", "0363100012070325": "pe0dcd4", "0363100012070358": "b846351", "0363100012070530": "b766560", "0363100012070535": "p747474", "0363100012070537": "b3a2722", "0363100012070543": "p707274", "0363100012070544": "pe9e9dc", "0363100012070545": "pe7d3cf", "0363100012070546": "ba4826e", "0363100012070551": "b402f2a", "0363100012070557": "pb6b4b2", "0363100012070563": "b826250", "0363100012070566": "pe9e8e7", "0363100012070569": "b513b2e", "0363100012070670": "p858787", "0363100012070674": "p898b8a", "0363100012070726": "p9d9797", "0363100012070857": "b7e5c57", "0363100012070880": "pe6e8ea", "0363100012070884": "b423632", "0363100012070931": "b6f4a41", "0363100012070937": "b56342f", "0363100012070970": "b805c4f", "0363100012071008": "b865f55", "0363100012071041": "b5e3b37", "0363100012071161": "p9c969d", "0363100012071188": "b4e3f3a", "0363100012071226": "p6f7172", "0363100012071240": "b3f332f", "0363100012071280": "b3b2f2b", "0363100012071326": "b896756", "0363100012071366": "ba4826e", "0363100012071375": "pb2bbbe", "0363100012071392": "p818185", "0363100012071406": "pe0eaed", "0363100012071432": "p7d7d7d", "0363100012071487": "b34211c", "0363100012071534": "b805a51", "0363100012071632": "p676766", "0363100012071681": "pe7e8ea", "0363100012071682": "b785249", "0363100012071762": "b705342", "0363100012071780": "b4a3732", "0363100012071783": "b80675d", "0363100012071793": "pf2e6ca", "0363100012071794": "b433733", "0363100012071797": "b473a36", "0363100012071872": "b745f5a", "0363100012071883": "b5d402f", "0363100012071922": "b3b2e2b", "0363100012072014": "pefe1cb", "0363100012072076": "b402c27", "0363100012072094": "b574742", "0363100012072100": "pe7e8e9", "0363100012072104": "p6b6b6e", "0363100012072106": "pe8d5cf", "0363100012072124": "b331e1c", "0363100012072125": "b69554f", "0363100012072145": "p686a69", "0363100012072163": "p6b6c6f", "0363100012072169": "b7a534c", "0363100012072172": "b625551", "0363100012072211": "b72605b", "0363100012072300": "p777879", "0363100012072369": "p81807e", "0363100012072376": "b38241e", "0363100012072477": "b734f43", "0363100012072531": "ba37872", "0363100012072573": "p7c7e82", "0363100012072577": "b736460", "0363100012072628": "pdfeaed", "0363100012072634": "p838488", "0363100012072635": "p75787c", "0363100012072638": "b4a2f27", "0363100012072655": "b483b38", "0363100012072659": "b39251f", "0363100012072691": "b2d211e", "0363100012072698": "p7c7d80", "0363100012072705": "pf2e5d9", "0363100012072706": "pdcdcd7", "0363100012072718": "p6a6c6f", "0363100012072719": "b564641", "0363100012072755": "pe6e8ec", "0363100012072790": "b7a5b48", "0363100012072791": "b654039", "0363100012072793": "pa29c98", "0363100012072799": "pe6e3db", "0363100012072828": "pb9b9b9", "0363100012072838": "b947b73", "0363100012072844": "b805f4e", "0363100012072889": "b51312d", "0363100012072892": "b4e3e39", "0363100012072914": "pe6e8ec", "0363100012072941": "p87898b", "0363100012072985": "b594a45", "0363100012073014": "b79524b", "0363100012073031": "b453733", "0363100012073063": "p9b9ea0", "0363100012073078": "b745543", "0363100012073079": "b302017", "0363100012073108": "b7d5d4b", "0363100012073212": "b3e312e", "0363100012073248": "b7d5c4b", "0363100012073298": "b38211f", "0363100012073303": "b724e43", "0363100012073335": "b67413c", "0363100012073348": "pe9e8e2", "0363100012073352": "b643f38", "0363100012073353": "b524541", "0363100012073373": "p666767", "0363100012073448": "p78797a", "0363100012073479": "b6c5e5a", "0363100012073507": "bae8779", "0363100012073514": "b6b4e3d", "0363100012073515": "b856552", "0363100012073518": "b7c574b", "0363100012073519": "p696b6f", "0363100012073589": "p767675", "0363100012073607": "b312522", "0363100012073608": "b997365", "0363100012073612": "b7a5954", "0363100012073653": "b6c4641", "0363100012073712": "b483123", "0363100012073817": "b331e1c", "0363100012073869": "b786059", "0363100012073871": "bac8976", "0363100012073905": "b433633", "0363100012073997": "pf1dbbf", "0363100012074089": "b523e39", "0363100012074151": "b7b6153", "0363100012074177": "b704d41", "0363100012074341": "pa6a6ab", "0363100012074360": "b382b27", "0363100012074363": "b53322e", "0363100012074366": "b806b65", "0363100012074371": "pdfd9d5", "0363100012074393": "b3f322e", "0363100012074425": "pb6b6b5", "0363100012074433": "b6d4641", "0363100012074501": "p998d8a", "0363100012074535": "b7a544a", "0363100012074588": "p7f8386", "0363100012074590": "b4c3f3b", "0363100012074592": "b45322c", "0363100012074649": "b5a3833", "0363100012074665": "pe9e8e2", "0363100012074667": "b4e2f2b", "0363100012074672": "b573530", "0363100012074732": "pece7e9", "0363100012074774": "b39261b", "0363100012074800": "b473023", "0363100012074852": "b8b7468", "0363100012074972": "p5e6163", "0363100012075000": "pedddd0", "0363100012075012": "b987765", "0363100012075022": "b5e3b31", "0363100012075056": "pe9e8e2", "0363100012075106": "p878d90", "0363100012075108": "b5d4d49", "0363100012075109": "pe6e8eb", "0363100012075183": "pa49e9e", "0363100012075218": "pc2b3ac", "0363100012075219": "pd1dde0", "0363100012075229": "b4a3d3a", "0363100012075239": "b443834", "0363100012075315": "b342824", "0363100012075336": "b6f594d", "0363100012075340": "pd8ecef", "0363100012075398": "b836859", "0363100012075401": "pdfeaed", "0363100012075415": "b7e6861", "0363100012075418": "b3e312d", "0363100012075430": "b7c5f5b", "0363100012075441": "b4b3325", "0363100012075554": "bae827c", "0363100012075567": "pd5d1cc", "0363100012075608": "b704b42", "0363100012075717": "b4f423e", "0363100012075723": "b483b37", "0363100012075800": "pebe8e3", "0363100012075801": "p7e7d7e", "0363100012075806": "pa5a2a3", "0363100012075819": "b6f615d", "0363100012075864": "b81726e", "0363100012075897": "b4e3129", "0363100012075924": "pe9d6ce", "0363100012075946": "b755644", "0363100012075953": "p6d7073", "0363100012075967": "peae8e1", "0363100012075973": "b765f53", "0363100012075992": "pe7e8ea", "0363100012075996": "b3b2c28", "0363100012076109": "b684641", "0363100012076191": "p767576", "0363100012076200": "b8e6d5a", "0363100012076204": "p76787a", "0363100012076260": "b6e534f", "0363100012076275": "b614332", "0363100012076347": "b5f4130", "0363100012076365": "b403430", "0363100012076385": "b755344", "0363100012076484": "b574945", "0363100012076526": "p868584", "0363100012076535": "b413430", "0363100012076537": "b534541", "0363100012076561": "pa0a19f", "0363100012076564": "b865d58", "0363100012076582": "p6f6f70", "0363100012076623": "b7d594b", "0363100012076645": "b644736", "0363100012076773": "b5a4c49", "0363100012076780": "b5a4c48", "0363100012076789": "b4a2f26", "0363100012076885": "bb2867f", "0363100012076900": "b4d403c", "0363100012076903": "b80604d", "0363100012076908": "pdfddd5", "0363100012076914": "p88898a", "0363100012076916": "p7e7e7f", "0363100012076920": "pe6dbd0", "0363100012076963": "pe7ded4", "0363100012077055": "b32201b", "0363100012077068": "b7d645c", "0363100012077069": "b6b4a3b", "0363100012077074": "b6d5b56", "0363100012077078": "b6a443f", "0363100012077111": "b6d5954", "0363100012077120": "b8d645e", "0363100012077174": "bab8984", "0363100012077177": "pdbdad8", "0363100012077178": "b704944", "0363100012077199": "pe3e2da", "0363100012077229": "b675853", "0363100012077234": "pe0eaed", "0363100012077277": "b3b2b27", "0363100012077315": "p828587", "0363100012077318": "b5d4e4a", "0363100012077370": "b624b45", "0363100012077426": "b321f19", "0363100012077428": "pada5a1", "0363100012077514": "pdfdad5", "0363100012077535": "b503a30", "0363100012077570": "pddd8d6", "0363100012077581": "ba88172", "0363100012077582": "b5b453f", "0363100012077619": "pe6d8d0", "0363100012077623": "b866e67", "0363100012077638": "b6b4a3c", "0363100012077647": "b38251f", "0363100012077652": "baf8879", "0363100012077654": "pa7998d", "0363100012077691": "b3c302d", "0363100012077697": "b835a55", "0363100012077698": "b603b36", "0363100012077700": "b35241f", "0363100012077717": "pf3e2c8", "0363100012077732": "b422b21", "0363100012077989": "b69433d", "0363100012078005": "b3f332f", "0363100012078041": "b4c3f3b", "0363100012078061": "p868789", "0363100012078075": "p717579", "0363100012078077": "b2f201c", "0363100012078099": "b786155", "0363100012078103": "bb1877e", "0363100012078158": "p6f6f70", "0363100012078175": "pe9d7ce", "0363100012078218": "pe9e8e7", "0363100012078232": "b54443f", "0363100012078282": "p5c6063", "0363100012078322": "pe8dbcf", "0363100012078337": "bac8976", "0363100012078456": "b825d50", "0363100012078542": "b533d30", "0363100012078592": "b684e40", "0363100012078594": "p737575", "0363100012078614": "b5c3e2d", "0363100012078631": "pd0dfe1", "0363100012078693": "p6a6f71", "0363100012078714": "pe9e9e0", "0363100012078715": "b4d2f2b", "0363100012078729": "p797878", "0363100012078732": "b5b4437", "0363100012078736": "b6b4c3b", "0363100012078773": "b8e7263", "0363100012078790": "b392c28", "0363100012078863": "b372723", "0363100012078877": "peed5c3", "0363100012078896": "p727474", "0363100012078931": "pe9e8e3", "0363100012078936": "p7b7d7d", "0363100012078939": "pd6d7db", "0363100012079019": "p6f6f73", "0363100012079079": "p9c9897", "0363100012079124": "b775247", "0363100012079148": "b5e3a35", "0363100012079210": "p918c8a", "0363100012079282": "p7d7d7e", "0363100012079489": "p818385", "0363100012079510": "b30201b", "0363100012079539": "b7a5949", "0363100012079571": "b634534", "0363100012079596": "p5d5e62", "0363100012079627": "b856153", "0363100012079636": "pd1dee0", "0363100012079687": "pe9e8e2", "0363100012079698": "b6e4742", "0363100012079700": "pe9e8e6", "0363100012079712": "b5d4a45", "0363100012079713": "b7a534a", "0363100012079729": "b644541", "0363100012079788": "b745144", "0363100012079797": "b6b443f", "0363100012079847": "b6b544a", "0363100012079918": "b6c4a3c", "0363100012080137": "b653f3a", "0363100012080202": "b4b3e3a", "0363100012080301": "b6a433e", "0363100012080322": "p66676b", "0363100012080328": "pbbbcbd", "0363100012080355": "b7b534e", "0363100012080363": "b352925", "0363100012080414": "b5d4f4c", "0363100012080430": "b6e554b", "0363100012080460": "b533f39", "0363100012080486": "b4a3a36", "0363100012080487": "p797979", "0363100012080570": "pdfdfd5", "0363100012080605": "b321f1a", "0363100012080620": "pd4d8dc", "0363100012080657": "b7e5651", "0363100012080660": "b472e2a", "0363100012080685": "pae8679", "0363100012080744": "b3b2e2b", "0363100012080815": "b946f61", "0363100012080820": "b7c6862", "0363100012080868": "b3a2722", "0363100012080873": "p898888", "0363100012080952": "p7f8385", "0363100012081040": "p737373", "0363100012081044": "b4c3933", "0363100012081065": "pa0918b", "0363100012081071": "b4a3d39", "0363100012081083": "b734c46", "0363100012081097": "p6e7578", "0363100012081138": "pdddbd7", "0363100012081151": "b453935", "0363100012081168": "b795947", "0363100012081169": "b3d302d", "0363100012081178": "peee6ec", "0363100012081184": "pddd9d6", "0363100012081186": "b413430", "0363100012081205": "b321f19", "0363100012081264": "b3b2f2b", "0363100012081266": "b79594e", "0363100012081273": "pe0d9d4", "0363100012081297": "b392d29", "0363100012081310": "p8a8a87", "0363100012081313": "b332119", "0363100012081319": "p97979e", "0363100012081428": "p959699", "0363100012081432": "pdbdad8", "0363100012081434": "b442e21", "0363100012081463": "pdbebee", "0363100012081520": "b5a4a45", "0363100012081612": "pe0eaed", "0363100012081616": "p646362", "0363100012081629": "b5d3934", "0363100012081687": "b44342f", "0363100012081749": "b3a2320", "0363100012081793": "pe0dbd5", "0363100012081808": "p757577", "0363100012081813": "b2d211e", "0363100012081817": "b726460", "0363100012081836": "b7f6251", "0363100012081875": "b916c5e", "0363100012081921": "pdcdbd7", "0363100012081927": "b443834", "0363100012081933": "b9b7966", "0363100012081936": "p7b7d80", "0363100012081938": "b422922", "0363100012081941": "b352926", "0363100012081948": "b825d51", "0363100012081953": "b4f3328", "0363100012082081": "b7e665f", "0363100012082082": "b4c3c37", "0363100012082093": "b5d3834", "0363100012082095": "b4a3d39", "0363100012082096": "b81614f", "0363100012082097": "pe5d9d1", "0363100012082141": "pebe2e2", "0363100012082143": "b5a4944", "0363100012082151": "b765a54", "0363100012082153": "b4a3d39", "0363100012082159": "b34221a", "0363100012082160": "bb0887a", "0363100012082161": "b43302b", "0363100012082167": "b42322e", "0363100012082171": "b4b3229", "0363100012082221": "pe4dbd1", "0363100012082242": "b50433f", "0363100012082246": "b9a706a", "0363100012082270": "b341f1c", "0363100012082324": "b805852", "0363100012082383": "b9e7b68", "0363100012082469": "b6e605c", "0363100012082489": "b4e312d", "0363100012082563": "b836350", "0363100012082622": "b604c47", "0363100012082680": "b62433f", "0363100012082684": "b977562", "0363100012082699": "b4b3326", "0363100012082706": "b43302b", "0363100012082724": "b3c2d28", "0363100012082730": "b785f58", "0363100012082831": "pddd8d6", "0363100012082843": "p797d80", "0363100012082894": "pe7e9e7", "0363100012083034": "bb0857c", "0363100012083055": "b846c5f", "0363100012083169": "p9e9591", "0363100012083219": "p93908a", "0363100012083222": "p7b7d7f", "0363100012083230": "b3f2622", "0363100012083237": "b2f221e", "0363100012083316": "pe1ded4", "0363100012083320": "b503c36", "0363100012083333": "pdbcad7", "0363100012083335": "b493c38", "0363100012083337": "b433733", "0363100012083341": "ba68370", "0363100012083364": "b524541", "0363100012083370": "p6d6f6e", "0363100012083381": "b6f4843", "0363100012083398": "p958f8f", "0363100012083407": "p828283", "0363100012083408": "p686869", "0363100012083426": "pebe6ee", "0363100012083428": "b704d40", "0363100012083461": "pe0dbd5", "0363100012083502": "b795947", "0363100012083510": "b865e58", "0363100012083540": "p858482", "0363100012083568": "peae3e0", "0363100012083576": "p9c9998", "0363100012083621": "bae8979", "0363100012083627": "b6b5447", "0363100012083640": "b7a635c", "0363100012083641": "pdfd8e2", "0363100012083675": "pe3d8d2", "0363100012083691": "pe9e8e7", "0363100012083722": "b755d56", "0363100012083820": "b714a44", "0363100012083841": "b684f48", "0363100012083857": "pefd7ca", "0363100012083899": "pdedcd6", "0363100012083950": "p737575", "0363100012083975": "pe7e8e8", "0363100012084008": "p636669", "0363100012084065": "b2e211d", "0363100012084086": "b977d76", "0363100012084087": "p6c6b6b", "0363100012084088": "b735748", "0363100012084090": "b5b473b", "0363100012084091": "pe9d9ce", "0363100012084093": "b68433b", "0363100012084100": "b5a4030", "0363100012084111": "pe7e8eb", "0363100012084115": "b5b3832", "0363100012084133": "b98827b", "0363100012084136": "pdbdcd8", "0363100012084137": "b816758", "0363100012084167": "pe1e1d4", "0363100012084191": "b423632", "0363100012084197": "pe8e8e5", "0363100012084229": "b4d403c", "0363100012084235": "pe8e8e7", "0363100012084237": "p6b6d6f", "0363100012084248": "ba27d6d", "0363100012084293": "b633d38", "0363100012084305": "b331e1c", "0363100012084323": "b634135", "0363100012084381": "b53332c", "0363100012084392": "b2f201c", "0363100012084424": "b5c3a34", "0363100012084458": "b4c3c37", "0363100012084479": "pddddd7", "0363100012084523": "b574843", "0363100012084551": "p7a7b7e", "0363100012084581": "b3e2f2a", "0363100012084598": "pb0b7b9", "0363100012084787": "p848787", "0363100012084844": "b4d403c", "0363100012084886": "b544643", "0363100012084893": "p6f7476", "0363100012084896": "b554844", "0363100012084943": "b433632", "0363100012084945": "b3d312d", "0363100012084986": "pe0dad4", "0363100012085005": "p5c6164", "0363100012085021": "b704944", "0363100012085057": "pdfd9d5", "0363100012085096": "pdeddd6", "0363100012085145": "p616163", "0363100012085191": "b6e4f3d", "0363100012085245": "pada49f", "0363100012085279": "p777877", "0363100012085285": "b805d4e", "0363100012085294": "b352319", "0363100012085383": "b4c3f3b", "0363100012085397": "pe9e8e4", "0363100012085405": "pe1d5d3", "0363100012085440": "b4e413d", "0363100012085454": "b79615a", "0363100012085466": "b7a5d59", "0363100012085475": "b4d372a", "0363100012085480": "b553e30", "0363100012085503": "pb0bbbc", "0363100012085508": "b6c5047", "0363100012085509": "b4e3832", "0363100012085518": "p6e7476", "0363100012085552": "pe6e6e0", "0363100012085588": "p888989", "0363100012085591": "pe9e9de", "0363100012085619": "pe8e8e7", "0363100012085662": "b654837", "0363100012085726": "p6f706f", "0363100012085746": "b855f53", "0363100012085775": "pe7e8e7", "0363100012085783": "b93796a", "0363100012085794": "b5b4e4a", "0363100012085840": "p7b7b7c", "0363100012085883": "p5e6264", "0363100012085928": "b6a493b", "0363100012086015": "p75767a", "0363100012086021": "b4b3e3a", "0363100012086038": "pe6dad9", "0363100012086049": "peae8dc", "0363100012086073": "b786965", "0363100012086075": "b5f4340", "0363100012086090": "b675651", "0363100012086096": "pe6e8eb", "0363100012086113": "pd9d7d5", "0363100012086124": "b603b36", "0363100012086134": "p7d7d7e", "0363100012086161": "b5d3b37", "0363100012086173": "p848a8c", "0363100012086196": "p878787", "0363100012086323": "p707171", "0363100012086351": "pe8d4e8", "0363100012086358": "b855d57", "0363100012086384": "b4e413d", "0363100012086398": "pe2d8d3", "0363100012086460": "b3a2d29", "0363100012086476": "b714d42", "0363100012086497": "p626363", "0363100012086577": "b93715e", "0363100012086629": "b3d312d", "0363100012086661": "pa1a09f", "0363100012086705": "p848485", "0363100012086718": "p7a7979", "0363100012086773": "pe8dbcf", "0363100012086778": "b6c4b3d", "0363100012086812": "b473833", "0363100012086835": "p9b9d9b", "0363100012086843": "bab8a77", "0363100012086844": "b482d2a", "0363100012086854": "b573530", "0363100012086899": "b93725f", "0363100012086918": "b655753", "0363100012086924": "b68544f", "0363100012086926": "b332119", "0363100012086964": "b5d4f4b", "0363100012086976": "b473a36", "0363100012086985": "pdbebee", "0363100012086999": "bac8976", "0363100012087004": "b70615c", "0363100012087100": "bb1877d", "0363100012087123": "pe6e8ec", "0363100012087131": "b493c38", "0363100012087132": "b856452", "0363100012087133": "b906e5c", "0363100012087142": "b6c4640", "0363100012087146": "p939291", "0363100012087147": "b8d7a75", "0363100012087150": "pf1e7d8", "0363100012087205": "pece7e2", "0363100012087230": "b69453c", "0363100012087251": "b936963", "0363100012087266": "b6a5347", "0363100012087309": "b6d4b3d", "0363100012087332": "b422c20", "0363100012087338": "b473733", "0363100012087349": "pe3e9ec", "0363100012087358": "b533829", "0363100012087364": "pf4e3c2", "0363100012087369": "pe3dcd2", "0363100012087453": "b654b3d", "0363100012087472": "p686a6c", "0363100012087478": "b825a52", "0363100012087538": "p9b9b9a", "0363100012087545": "b4d2e2a", "0363100012087600": "p6e7074", "0363100012087653": "b423632", "0363100012087683": "pe9d6ce", "0363100012087733": "b806353", "0363100012087769": "pe8e9e2", "0363100012087884": "b7d6f6b", "0363100012087909": "b473a36", "0363100012087918": "pe7e8e8", "0363100012087921": "b685a56", "0363100012087967": "pe5d7d1", "0363100012087971": "b715d57", "0363100012088011": "b655652", "0363100012088083": "b7b534e", "0363100012088115": "b50433f", "0363100012088162": "pcac1c0", "0363100012088200": "pe6e8ec", "0363100012088312": "p7b7b7b", "0363100012088342": "b3a271c", "0363100012088365": "b4c3c38", "0363100012088440": "pede7e0", "0363100012088442": "b52332f", "0363100012088502": "b4e3526", "0363100012088525": "b564945", "0363100012088529": "b3c2f2c", "0363100012088555": "pe8e8ec", "0363100012088592": "b906660", "0363100012088605": "p646667", "0363100012088609": "b9a7565", "0363100012088742": "b30201b", "0363100012088744": "b3c271e", "0363100012088764": "pe7e8ea", "0363100012088780": "b382c28", "0363100012088844": "b3e2f2a", "0363100012088851": "pd8d9da", "0363100012088924": "b82625d", "0363100012088940": "p8b8a88", "0363100012088983": "b463834", "0363100012089012": "p5f6063", "0363100012089044": "b896357", "0363100012089062": "p818a8c", "0363100012089070": "b3b2c27", "0363100012089079": "b8a6558", "0363100012089149": "b63423d", "0363100012089150": "b725341", "0363100012089162": "b967461", "0363100012089166": "p888d90", "0363100012089167": "ba77c76", "0363100012089186": "b675853", "0363100012089232": "b5e4130", "0363100012089241": "b7e594e", "0363100012089244": "b321f1a", "0363100012089250": "ba98673", "0363100012089254": "bad827b", "0363100012089255": "b876c5e", "0363100012089258": "p767776", "0363100012089264": "b514440", "0363100012089278": "p878b8e", "0363100012089288": "b5d4335", "0363100012089289": "b514340", "0363100012089345": "b443834", "0363100012089363": "p767679", "0363100012089407": "b573531", "0363100012089515": "p626465", "0363100012089516": "pe7e8eb", "0363100012089547": "p707277", "0363100012089741": "pece7e4", "0363100012089765": "b33241f", "0363100012089770": "p6f797a", "0363100012089816": "b896661", "0363100012089848": "b472b27", "0363100012089903": "p7f8184", "0363100012089935": "pece7e0", "0363100012089994": "b805d4e", "0363100012090012": "b302421", "0363100012090018": "p878a8d", "0363100012090019": "b6b443f", "0363100012090048": "p6d6c6d", "0363100012090061": "pe6dcd1", "0363100012090062": "b7f5e4c", "0363100012090070": "b73605a", "0363100012090072": "p9a9899", "0363100012090077": "pe2e3e0", "0363100012090083": "pded7d5", "0363100012090151": "b6e4b3e", "0363100012090190": "b72514c", "0363100012090221": "b594b47", "0363100012090225": "b7a6761", "0363100012090247": "b6b4540", "0363100012090286": "p696b6c", "0363100012090297": "b7a5a48", "0363100012090312": "p787878", "0363100012090383": "pa09b96", "0363100012090384": "bac8976", "0363100012090393": "p939391", "0363100012090411": "b3b2b26", "0363100012090496": "b79514b", "0363100012090563": "p898a8a", "0363100012090568": "pdedad5", "0363100012090569": "p8d8e89", "0363100012090873": "pe8e9e0", "0363100012090900": "b513529", "0363100012090902": "b764f49", "0363100012090922": "b443430", "0363100012090923": "b785348", "0363100012090926": "b7b6258", "0363100012090929": "p767b79", "0363100012090952": "b704b41", "0363100012090957": "b785846", "0363100012090981": "pd6d8db", "0363100012090983": "b52433e", "0363100012090998": "b554541", "0363100012091015": "b997365", "0363100012091071": "b49302a", "0363100012091077": "b865e58", "0363100012091093": "ba47a73", "0363100012091135": "b4a3326", "0363100012091167": "b362a26", "0363100012091192": "b634036", "0363100012091237": "b39261b", "0363100012091240": "p767676", "0363100012091356": "b4f413d", "0363100012091393": "b63514c", "0363100012091397": "b32231f", "0363100012091445": "b856253", "0363100012091476": "pe6e8eb", "0363100012091500": "ba57a74", "0363100012091502": "p74797b", "0363100012091504": "p6c6c6d", "0363100012091506": "b2f201c", "0363100012091566": "b4c2e2a", "0363100012091569": "p757574", "0363100012091574": "b5b4741", "0363100012091584": "pc0ad9f", "0363100012091595": "p74787a", "0363100012091615": "b7d5d4b", "0363100012091622": "p747476", "0363100012091663": "b38261b", "0363100012091669": "b34211c", "0363100012091682": "p818487", "0363100012091699": "b524541", "0363100012091704": "b66403b", "0363100012091743": "b433633", "0363100012091764": "pece7e4", "0363100012091811": "b574a46", "0363100012091856": "b30201b", "0363100012091870": "ba68370", "0363100012091916": "pddebed", "0363100012091926": "b2d211e", "0363100012091928": "b906660", "0363100012091934": "b4c3833", "0363100012091943": "p737374", "0363100012092129": "b926961", "0363100012092141": "b6c534d", "0363100012092181": "b9e736d", "0363100012092190": "b331e1c", "0363100012092212": "b60514d", "0363100012092249": "pb29a89", "0363100012092274": "b634036", "0363100012092292": "b6d4a3e", "0363100012092336": "pe6d8d0", "0363100012092346": "p8b8c8b", "0363100012092347": "b755146", "0363100012092387": "b7a6b67", "0363100012092452": "b4f3e39", "0363100012092456": "b6e4841", "0363100012092459": "b302017", "0363100012092463": "pdfdcd5", "0363100012092464": "pdfdbd5", "0363100012092466": "p767675", "0363100012092468": "b493529", "0363100012092469": "ba4816e", "0363100012092479": "pe5e8ec", "0363100012092492": "b926961", "0363100012092508": "pdddad0", "0363100012092540": "ba37e6e", "0363100012092542": "b593632", "0363100012092586": "b4b2e2a", "0363100012092592": "b775b55", "0363100012092595": "b806556", "0363100012092758": "b685954", "0363100012092762": "pe8e8e3", "0363100012092785": "pa9a2a1", "0363100012092817": "b8b6757", "0363100012092840": "p737575", "0363100012092853": "p8e8c8b", "0363100012092886": "pe2dfda", "0363100012093087": "pcacac4", "0363100012093129": "p898887", "0363100012093144": "b7d564e", "0363100012093205": "paeaca8", "0363100012093267": "p978e82", "0363100012093273": "p77797c", "0363100012093323": "pe7e8eb", "0363100012093333": "b352925", "0363100012093334": "b443733", "0363100012093356": "b815c51", "0363100012093363": "b745544", "0363100012093394": "pbc898f", "0363100012093418": "pece7e9", "0363100012093428": "b2e201c", "0363100012093432": "b674b3b", "0363100012093458": "b907b75", "0363100012093534": "b56433e", "0363100012093535": "pdfd8d5", "0363100012093544": "b3c302c", "0363100012093576": "b584b47", "0363100012093587": "peedbcb", "0363100012093612": "b4b3a35", "0363100012093652": "b7b5b49", "0363100012093660": "pe5e9eb", "0363100012093680": "b4c362a", "0363100012093688": "b2d211d", "0363100012093696": "p777877", "0363100012093828": "ba07b6b", "0363100012093853": "p6d6d6d", "0363100012093892": "b3c291e", "0363100012093901": "b3a2823", "0363100012093931": "b6f503f", "0363100012093932": "pd0cdc8", "0363100012093937": "pd6d7db", "0363100012094001": "pe7e8ec", "0363100012094168": "p6e7272", "0363100012094217": "bac8976", "0363100012094236": "p616568", "0363100012094258": "b6f615d", "0363100012094263": "b906f5c", "0363100012094273": "p6b6f71", "0363100012094274": "pe4e2db", "0363100012094275": "bb2867f", "0363100012094277": "bb0877b", "0363100012094301": "b805c4e", "0363100012094401": "ba98673", "0363100012094409": "p7c7c7c", "0363100012094427": "pa7a7ad", "0363100012094436": "pebe7ef", "0363100012094438": "b422824", "0363100012094441": "b9e7c69", "0363100012094442": "b906c67", "0363100012094447": "pe8e8e6", "0363100012094454": "b50302c", "0363100012094483": "b403430", "0363100012094491": "b947e77", "0363100012094494": "p7b7a7b", "0363100012094498": "b331e1c", "0363100012094544": "b382b27", "0363100012094557": "pe1d9d4", "0363100012094562": "p878887", "0363100012094603": "p696a6c", "0363100012094683": "b6b453e", "0363100012094717": "b5e3a33", "0363100012094741": "pe8e8e7", "0363100012094753": "b5b3733", "0363100012094781": "b92715e", "0363100012094801": "pd1dde0", "0363100012094912": "b644236", "0363100012094931": "p818382", "0363100012095109": "bb28680", "0363100012095114": "b84625b", "0363100012095135": "p9c8c8c", "0363100012095154": "b77504b", "0363100012095172": "p5d6263", "0363100012095174": "b54352c", "0363100012095236": "b2f201c", "0363100012095279": "b815f4f", "0363100012095309": "b826050", "0363100012095355": "b937666", "0363100012095427": "b31201b", "0363100012095661": "p88888a", "0363100012095680": "bb2877e", "0363100012095694": "b7a5649", "0363100012095718": "p707170", "0363100012095727": "pdfddd5", "0363100012095775": "p8c8c8e", "0363100012095791": "b846c5f", "0363100012095800": "b846859", "0363100012095871": "b382c28", "0363100012095885": "pefdbcb", "0363100012095888": "pefe6e3", "0363100012095891": "b52322e", "0363100012095892": "b5d3934", "0363100012095893": "pddd9d6", "0363100012095911": "pefe8d7", "0363100012095935": "b3d302c", "0363100012095955": "bac8976", "0363100012096009": "b342825", "0363100012096014": "p767675", "0363100012096039": "p757b7d", "0363100012096044": "pe2e2dc", "0363100012096045": "pe8e8e8", "0363100012096077": "b554642", "0363100012096113": "p79797b", "0363100012096121": "pb0bbbd", "0363100012096169": "b7b564a", "0363100012096184": "b926c5f", "0363100012096198": "b443834", "0363100012096217": "b8a6b63", "0363100012096256": "b5f4e49", "0363100012096316": "b573530", "0363100012096352": "b46312b", "0363100012096361": "b6e4d3e", "0363100012096362": "b765545", "0363100012096427": "b6c4b3d", "0363100012096437": "b836b64", "0363100012096440": "b6f5851", "0363100012096510": "pebe8dc", "0363100012096610": "pdfdad5", "0363100012096654": "b2d211e", "0363100012096674": "b4e3427", "0363100012096708": "b8c6b58", "0363100012096712": "ba08d87", "0363100012096799": "pe0ddd4", "0363100012096802": "p8e8d8d", "0363100012096861": "b523935", "0363100012096871": "b7d6e6a", "0363100012096873": "b584a46", "0363100012096874": "pe6d8d0", "0363100012096880": "pbdbebf", "0363100012096971": "b765147", "0363100012097063": "pe8e8e8", "0363100012097075": "b665550", "0363100012097110": "pe5dad7", "0363100012097170": "b8d6c59", "0363100012097191": "b563c2c", "0363100012097247": "b785249", "0363100012097259": "pe8d6cf", "0363100012097356": "p707170", "0363100012097411": "p6a6c6f", "0363100012097419": "b524541", "0363100012097443": "bb1877d", "0363100012097445": "b3d2a1f", "0363100012097448": "pc3bbb2", "0363100012097452": "b583531", "0363100012097458": "pdcc7da", "0363100012097461": "b6d5f5b", "0363100012097468": "pdddbd6", "0363100012097470": "p848383", "0363100012097499": "p969594", "0363100012097506": "b5e3935", "0363100012097565": "b704e49", "0363100012097589": "b3b2b26", "0363100012097595": "b7a6b67", "0363100012097600": "b6e605c", "0363100012097623": "ba5826f", "0363100012097759": "b43322c", "0363100012097809": "b967461", "0363100012097812": "b694939", "0363100012097817": "p6b7073", "0363100012097818": "b674539", "0363100012097851": "b654736", "0363100012097865": "baa8474", "0363100012097872": "b745145", "0363100012097932": "b926862", "0363100012097943": "b754f46", "0363100012098018": "b432c21", "0363100012098051": "pd0dde0", "0363100012098078": "b493935", "0363100012098127": "p7c7c7b", "0363100012098143": "p8e9091", "0363100012098212": "b6d5d58", "0363100012098240": "b4d372a", "0363100012098250": "b3f2f2a", "0363100012098267": "bac8976", "0363100012098286": "b795548", "0363100012098287": "pa78d86", "0363100012098291": "paba49e", "0363100012098293": "b312522", "0363100012098294": "b73615c", "0363100012098315": "b4a3c38", "0363100012098401": "p7c7c7a", "0363100012098424": "b614a43", "0363100012098488": "b36231a", "0363100012098508": "b835f51", "0363100012098510": "b64504a", "0363100012098521": "b986e68", "0363100012098526": "pd6e3dd", "0363100012098529": "b3d312d", "0363100012098601": "b403330", "0363100012098602": "b342723", "0363100012098605": "b6e524e", "0363100012098639": "b574a46", "0363100012098672": "b866553", "0363100012098736": "b6d5f5b", "0363100012098738": "peee7df", "0363100012098763": "pe8d6cf", "0363100012098805": "bae837a", "0363100012098858": "p77797b", "0363100012098861": "b35211c", "0363100012098864": "b926963", "0363100012098903": "b9a7765", "0363100012098907": "p737578", "0363100012098912": "p6f6f71", "0363100012098917": "b453531", "0363100012098937": "p717275", "0363100012098941": "p878887", "0363100012098962": "b866e67", "0363100012098968": "b3d2f2b", "0363100012099136": "p626364", "0363100012099153": "b765146", "0363100012099154": "b5d4d48", "0363100012099206": "b70625e", "0363100012099207": "p918f8d", "0363100012099209": "b635551", "0363100012099264": "b331e1b", "0363100012099304": "pd3dcde", "0363100012099321": "b433632", "0363100012099330": "b513a2e", "0363100012099405": "p9a9b9c", "0363100012099413": "b423632", "0363100012099471": "b4d403c", "0363100012099476": "b574742", "0363100012099521": "b715240", "0363100012099552": "pe2e1d3", "0363100012099553": "b744d47", "0363100012099591": "pebddcd", "0363100012099619": "b54443f", "0363100012099680": "bae8978", "0363100012099682": "b62524e", "0363100012099683": "b7f6c66", "0363100012099686": "b4a3d3a", "0363100012099691": "p878787", "0363100012099711": "b463935", "0363100012099717": "b5c4e4a", "0363100012099730": "pe1d9d4", "0363100012099741": "b473a37", "0363100012099743": "b8d7060", "0363100012099755": "b3b2a25", "0363100012099767": "p818588", "0363100012099770": "b764f4a", "0363100012099815": "ba77c76", "0363100012099850": "b503a2e", "0363100012099852": "p5d6266", "0363100012099865": "b645652", "0363100012099876": "b6d5954", "0363100012099884": "b533c32", "0363100012099887": "peae7ed", "0363100012099909": "b7b5c57", "0363100012099958": "p626566", "0363100012099959": "b977562", "0363100012099966": "pe7e8eb", "0363100012100041": "b613b36", "0363100012100049": "p908e8c", "0363100012100103": "p888a8b", "0363100012100117": "p727372", "0363100012100258": "b8d635e", "0363100012100322": "p606669", "0363100012100342": "b533c35", "0363100012100354": "b766763", "0363100012100386": "b493935", "0363100012100406": "b73605a", "0363100012100415": "b604a43", "0363100012100418": "pb2a8a2", "0363100012100460": "pe7e8e8", "0363100012100468": "b443733", "0363100012100522": "b9c7f76", "0363100012100525": "b483934", "0363100012100527": "p8c8d8c", "0363100012100534": "pe7e8ea", "0363100012100554": "b815c50", "0363100012100610": "b4a3a36", "0363100012100613": "b3b2823", "0363100012100616": "b886157", "0363100012100635": "b724d43", "0363100012100677": "b362a27", "0363100012100680": "b554844", "0363100012100709": "b735043", "0363100012100853": "b785349", "0363100012100866": "b70524e", "0363100012100890": "bab877a", "0363100012100903": "b866055", "0363100012100957": "p979391", "0363100012100973": "b655753", "0363100012100994": "b836051", "0363100012101053": "b796059", "0363100012101096": "b7e5650", "0363100012101117": "pe6dcd3", "0363100012101141": "pd8d3d9", "0363100012101151": "b594b47", "0363100012101170": "b976d67", "0363100012101175": "b493c38", "0363100012101184": "p868788", "0363100012101185": "b493c38", "0363100012101188": "b6a524b", "0363100012101198": "p6f7375", "0363100012101208": "p636464", "0363100012101263": "b5a4c49", "0363100012101264": "b584a47", "0363100012101281": "pa0908a", "0363100012101289": "pdedbd6", "0363100012101301": "b3d2a1f", "0363100012101315": "pebe6ef", "0363100012101350": "b3c291e", "0363100012101376": "p757a7c", "0363100012101422": "b50413c", "0363100012101532": "b815953", "0363100012101656": "b6a443f", "0363100012101684": "b60504c", "0363100012101736": "b685a56", "0363100012101743": "p7d8285", "0363100012101750": "bab807a", "0363100012101754": "p747578", "0363100012101755": "p6b6d70", "0363100012101867": "p636465", "0363100012101949": "b947060", "0363100012101986": "b2f2320", "0363100012102028": "b725c55", "0363100012102046": "pe6dcd5", "0363100012102051": "b987663", "0363100012102052": "p606162", "0363100012102082": "b321f19", "0363100012102084": "b37241e", "0363100012102155": "bb28680", "0363100012102211": "p727474", "0363100012102238": "b896558", "0363100012102256": "p9a9593", "0363100012102283": "b331e1c", "0363100012102311": "pe1d8d3", "0363100012102314": "b92746f", "0363100012102317": "pd0dee1", "0363100012102321": "pe3eae6", "0363100012102371": "b42322e", "0363100012102380": "b412c20", "0363100012102381": "pb4b6b9", "0363100012102384": "b523731", "0363100012102410": "b553f33", "0363100012102442": "pe8e8e8", "0363100012102465": "b987663", "0363100012102476": "b3c2c28", "0363100012102518": "b4a3d3a", "0363100012102529": "b524541", "0363100012102565": "b3e312e", "0363100012102711": "bb28680", "0363100012102765": "b321f19", "0363100012102795": "b372723", "0363100012102904": "b695144", "0363100012102922": "b5d3834", "0363100012102929": "b634f4a", "0363100012102935": "b483124", "0363100012103004": "b2d211e", "0363100012103017": "b856a5b", "0363100012103094": "b594b48", "0363100012103124": "peed5c9", "0363100012103140": "pe9e8e3", "0363100012103144": "pe5dbd1", "0363100012103183": "b8a6957", "0363100012103197": "pe5e8ec", "0363100012103210": "b69433e", "0363100012103211": "b736460", "0363100012103219": "p78797c", "0363100012103269": "p606161", "0363100012103270": "p98a6a8", "0363100012103275": "pe5e8ec", "0363100012103289": "b755d56", "0363100012103292": "b9e7c68", "0363100012103297": "b4c2e2a", "0363100012103311": "b2f2320", "0363100012103313": "p67686b", "0363100012103361": "p6e6d6e", "0363100012103377": "pdeeaed", "0363100012103397": "b534642", "0363100012103414": "b685a56", "0363100012103436": "ba08983", "0363100012103513": "b936e5f", "0363100012103517": "b4c3f3c", "0363100012103520": "p65686b", "0363100012103521": "p92918b", "0363100012103537": "b6d5e5a", "0363100012103538": "bb28680", "0363100012103541": "b766864", "0363100012103545": "pf0ddca", "0363100012103546": "b402d23", "0363100012103610": "b413430", "0363100012103615": "b62433c", "0363100012103634": "p939494", "0363100012103636": "pc0ada0", "0363100012103638": "b413531", "0363100012103648": "b4e413d", "0363100012103666": "b50302c", "0363100012103695": "pbcbcbb", "0363100012103951": "b4c2e2a", "0363100012104031": "b7e5d4c", "0363100012104039": "p989493", "0363100012104183": "b463732", "0363100012104190": "pefd8c9", "0363100012104229": "p787977", "0363100012104236": "pedd6cb", "0363100012104288": "b643e39", "0363100012104332": "b766763", "0363100012104378": "b2d211e", "0363100012104394": "b4d403c", "0363100012104453": "b635551", "0363100012104459": "pb39383", "0363100012104472": "b665854", "0363100012104502": "b36241a", "0363100012104503": "b2f201c", "0363100012104519": "p8c8c8a", "0363100012104666": "b563f38", "0363100012104678": "b5b3c38", "0363100012104705": "pe6e8ea", "0363100012104715": "b65514c", "0363100012104716": "b7a6b67", "0363100012104725": "pe8e8e4", "0363100012104763": "p939393", "0363100012104765": "b594c48", "0363100012104767": "pe6dad0", "0363100012104781": "b6f5a54", "0363100012104798": "b423532", "0363100012104846": "pebe4dd", "0363100012104848": "b493935", "0363100012104853": "b93705f", "0363100012104870": "p8a898a", "0363100012104937": "p686a69", "0363100012104966": "b846762", "0363100012104980": "p76787a", "0363100012104986": "pe7e8e8", "0363100012105012": "b3c2924", "0363100012105016": "b623d38", "0363100012105017": "b493935", "0363100012105071": "b5c3834", "0363100012105094": "b423531", "0363100012105132": "b84726d", "0363100012105154": "pe9d5ce", "0363100012105200": "b493c38", "0363100012105201": "b563a2b", "0363100012105271": "p6e6f71", "0363100012105390": "b4d2f2b", "0363100012105495": "b896855", "0363100012105528": "b7b5e4e", "0363100012105615": "p96999d", "0363100012105617": "b4a322e", "0363100012105631": "b351f1d", "0363100012105635": "p767576", "0363100012105671": "b3a271c", "0363100012105703": "b745c4f", "0363100012105722": "b9b8b87", "0363100012105793": "b452a26", "0363100012105797": "p9b8c87", "0363100012105799": "b998073", "0363100012105826": "paeabae", "0363100012105890": "b5b3931", "0363100012105914": "b714a44", "0363100012106022": "p7e7f80", "0363100012106103": "b68433b", "0363100012106148": "b997564", "0363100012106159": "pe6e8ec", "0363100012106162": "b876155", "0363100012106174": "b846c5f", "0363100012106222": "p6c6f6f", "0363100012106284": "pdbdad8", "0363100012106327": "b58372f", "0363100012106412": "p797979", "0363100012106465": "b7c554d", "0363100012106467": "b342420", "0363100012106495": "b675753", "0363100012106512": "b413531", "0363100012106522": "b8e655f", "0363100012106553": "b6f4c40", "0363100012106582": "b7b6964", "0363100012106587": "p8b8f92", "0363100012106592": "b684641", "0363100012106596": "pe1dad3", "0363100012106633": "p5f6263", "0363100012106733": "b8a6956", "0363100012106759": "pb3ada6", "0363100012106780": "ba07d6a", "0363100012107021": "b7e665f", "0363100012107035": "b643f39", "0363100012107041": "p707171", "0363100012107131": "b634736", "0363100012107192": "b462c24", "0363100012107241": "pebcec5", "0363100012107275": "pb1a8a5", "0363100012107299": "b3e322e", "0363100012107316": "b43332f", "0363100012107349": "b442d21", "0363100012107360": "b4f302c", "0363100012107361": "b442925", "0363100012107362": "b6a443f", "0363100012107367": "b4a372c", "0363100012107370": "b302017", "0363100012107373": "b4e3729", "0363100012107421": "pede7e5", "0363100012107480": "b926962", "0363100012107488": "b875f58", "0363100012107503": "b664f48", "0363100012107511": "b825b52", "0363100012107517": "b52413c", "0363100012107518": "bac8976", "0363100012107572": "b684d41", "0363100012107589": "p7a7d82", "0363100012107592": "p797e80", "0363100012107597": "b573531", "0363100012107716": "pa3a4a8", "0363100012107783": "b916862", "0363100012107923": "p686767", "0363100012107926": "b705e59", "0363100012108017": "pb1b2b3", "0363100012108062": "p848486", "0363100012108071": "b4c372b", "0363100012108150": "pb98981", "0363100012108151": "b3a231e", "0363100012108216": "b4e2f2b", "0363100012108232": "b45322d", "0363100012108255": "b825b53", "0363100012108261": "b916761", "0363100012108294": "b8c6b59", "0363100012108321": "pe8e3dc", "0363100012108340": "p888888", "0363100012108345": "b443733", "0363100012108347": "b3a2e2a", "0363100012108359": "b2e201c", "0363100012108375": "p87898b", "0363100012108381": "b81604e", "0363100012108406": "p6c6b6c", "0363100012108411": "b2e211d", "0363100012108428": "b2d211e", "0363100012108473": "peae8e3", "0363100012108480": "p939699", "0363100012108514": "ba2806d", "0363100012108520": "p838280", "0363100012108522": "b604942", "0363100012108526": "b483024", "0363100012108536": "pd7d4d0", "0363100012108541": "b5a3b34", "0363100012108561": "b423532", "0363100012108568": "b856352", "0363100012108590": "p979696", "0363100012108861": "b70615d", "0363100012108928": "p858a8d", "0363100012108961": "pe3e2d3", "0363100012108979": "pefe7df", "0363100012109017": "b7e5650", "0363100012109057": "b796660", "0363100012109078": "p898888", "0363100012109100": "b734c46", "0363100012109101": "b704f3f", "0363100012109103": "b6e524c", "0363100012109105": "p5e6265", "0363100012109107": "b684839", "0363100012109109": "b352319", "0363100012109110": "b6f5b55", "0363100012109113": "ba37872", "0363100012109124": "b423632", "0363100012109145": "p969a9e", "0363100012109150": "p969697", "0363100012109153": "p6b6b6d", "0363100012109157": "bac8976", "0363100012109184": "b926f69", "0363100012109189": "p6b6c6e", "0363100012109246": "b997764", "0363100012109249": "b4b3630", "0363100012109265": "b483b37", "0363100012109300": "b976d66", "0363100012109308": "bac8976", "0363100012109315": "pefe7de", "0363100012109318": "b6a5852", "0363100012109360": "b645652", "0363100012109373": "p717172", "0363100012109513": "pc6bab6", "0363100012109528": "p676b6d", "0363100012109548": "b50433f", "0363100012109607": "b52332f", "0363100012109611": "ba58c7e", "0363100012109681": "b6f4c3f", "0363100012109737": "p838486", "0363100012109771": "p8b8a89", "0363100012109860": "p6c6c6d", "0363100012109866": "b846655", "0363100012109867": "b5a4d49", "0363100012109878": "b54332f", "0363100012109902": "b62493f", "0363100012109915": "b8f7871", "0363100012109917": "b997764", "0363100012109922": "b6e4e3d", "0363100012109924": "b523e38", "0363100012109932": "b493d39", "0363100012109933": "p87888b", "0363100012109935": "b7f5b4e", "0363100012109980": "b8e695b", "0363100012109985": "b2d211e", "0363100012109988": "p82817f", "0363100012110005": "b2e211d", "0363100012110024": "b2d211e", "0363100012110033": "pa7a2a0", "0363100012110056": "pd9d9d9", "0363100012110120": "b3a2e2a", "0363100012110173": "b432b21", "0363100012110202": "pe6e8e9", "0363100012110207": "p707478", "0363100012110224": "pe7d8d0", "0363100012110233": "b6b473d", "0363100012110237": "p6b6b6d", "0363100012110257": "b6b483c", "0363100012110259": "b61534f", "0363100012110353": "p727475", "0363100012110360": "b776763", "0363100012110380": "b443734", "0363100012110384": "p606366", "0363100012110403": "pa29e9a", "0363100012110453": "b463632", "0363100012110459": "p616264", "0363100012110502": "pe8e8eb", "0363100012110551": "b887165", "0363100012110565": "b4a3d39", "0363100012110593": "bad8977", "0363100012110623": "p6d7171", "0363100012110724": "b8f6660", "0363100012110789": "b2d211e", "0363100012110833": "b43302b", "0363100012110899": "pa89b94", "0363100012111003": "b3b2f2b", "0363100012111028": "p898a89", "0363100012111030": "p868686", "0363100012111081": "b493c38", "0363100012111092": "b6f4c3f", "0363100012111106": "b483b37", "0363100012111132": "b514340", "0363100012111165": "b7c594a", "0363100012111172": "b755245", "0363100012111177": "b533f39", "0363100012111188": "b7c544f", "0363100012111221": "b69463a", "0363100012111242": "p727374", "0363100012111290": "b362622", "0363100012111348": "b754e48", "0363100012111368": "pe2dad3", "0363100012111414": "pdfdad5", "0363100012111430": "b665854", "0363100012111453": "p676867", "0363100012111672": "b9e736d", "0363100012111773": "b4a3630", "0363100012111888": "pece6ef", "0363100012111896": "b443530", "0363100012111897": "b554744", "0363100012111978": "b4f423e", "0363100012112022": "b3a271c", "0363100012112064": "p77787c", "0363100012112067": "b754e48", "0363100012112091": "pe8e8e8", "0363100012112093": "p6e7073", "0363100012112102": "ba4816e", "0363100012112141": "b5b4742", "0363100012112143": "b392621", "0363100012112154": "b574a46", "0363100012112203": "b6e4f3d", "0363100012112224": "pe2dbd3", "0363100012112234": "b3f322f", "0363100012112238": "p8e9698", "0363100012112278": "pe3dbd7", "0363100012112292": "p7e8082", "0363100012112322": "b6b4c3a", "0363100012112391": "b51403b", "0363100012112452": "b896457", "0363100012112458": "pa1a5a8", "0363100012112487": "b4b3e3a", "0363100012112520": "b7f6252", "0363100012112532": "b53352a", "0363100012112588": "b3a271c", "0363100012112631": "p7c7c7e", "0363100012112638": "pe6e8eb", "0363100012112666": "b5e3a35", "0363100012112667": "p898a8c", "0363100012112709": "b685a56", "0363100012112767": "b583531", "0363100012112771": "b44302a", "0363100012112772": "b3d302d", "0363100012112776": "b926f5e", "0363100012112777": "b43332e", "0363100012112831": "pe7e8eb", "0363100012112936": "b6f4a41", "0363100012112943": "b745543", "0363100012113141": "b855c56", "0363100012113143": "b79534b", "0363100012113148": "pa1a1a0", "0363100012113190": "b845b55", "0363100012113222": "b302521", "0363100012113233": "b50433f", "0363100012113236": "b492f26", "0363100012113342": "pe0dad4", "0363100012113349": "p656668", "0363100012113358": "bac8976", "0363100012113391": "b483c38", "0363100012113405": "p858688", "0363100012113464": "b462f22", "0363100012113467": "b7b564a", "0363100012113505": "b835e52", "0363100012113525": "b9c7a67", "0363100012113535": "b352926", "0363100012113550": "pe8e9e3", "0363100012113584": "bb28680", "0363100012113603": "b584b47", "0363100012113604": "b482b28", "0363100012113605": "pe6e8eb", "0363100012113619": "b3e322e", "0363100012113676": "b604c47", "0363100012113733": "b6b443f", "0363100012113870": "p787875", "0363100012113901": "b483b37", "0363100012113917": "b352419", "0363100012113923": "pdfd8d5", "0363100012113953": "b4b3e3b", "0363100012113955": "b57403a", "0363100012113965": "p737679", "0363100012113972": "b876f62", "0363100012113984": "b4f423e", "0363100012114065": "pbab7b3", "0363100012114104": "b856d66", "0363100012114209": "b745044", "0363100012114234": "b5c453f", "0363100012114321": "p676c70", "0363100012114371": "b9e736d", "0363100012114399": "b312117", "0363100012114402": "b452a26", "0363100012114408": "bac8976", "0363100012114422": "b2d221e", "0363100012114427": "b79514c", "0363100012114434": "b593c38", "0363100012114437": "pe3e9ec", "0363100012114470": "p666866", "0363100012114472": "b523729", "0363100012114480": "p64666a", "0363100012114486": "p797a7b", "0363100012114493": "b6f584b", "0363100012114499": "b69473a", "0363100012114515": "b46312a", "0363100012114538": "b6e4842", "0363100012114546": "peae9dd", "0363100012114573": "b644d46", "0363100012114613": "p7a7b7a", "0363100012114716": "p606466", "0363100012114741": "b302017", "0363100012114742": "pe1e1db", "0363100012114782": "b443530", "0363100012114785": "b9a7865", "0363100012114787": "b79524c", "0363100012114791": "p8c8f92", "0363100012114813": "b403330", "0363100012114884": "p787978", "0363100012114895": "b331e1c", "0363100012114925": "b685a56", "0363100012114936": "b594842", "0363100012114996": "p6c7174", "0363100012115007": "b7a625b", "0363100012115061": "b5e3c32", "0363100012115101": "b997365", "0363100012115156": "pedd4c5", "0363100012115205": "b573530", "0363100012115215": "p5f6165", "0363100012115219": "b4a3b36", "0363100012115273": "b735551", "0363100012115275": "b4a3b36", "0363100012115305": "b3e2a1f", "0363100012115411": "b594b48", "0363100012115456": "b524541", "0363100012115471": "bb1877e", "0363100012115542": "b50433f", "0363100012115555": "b321f1a", "0363100012115574": "p636868", "0363100012115578": "pdddbd7", "0363100012115684": "p9ba1a4", "0363100012115728": "b826453", "0363100012115734": "b523629", "0363100012115756": "pe1d9d4", "0363100012115779": "pe2ded3", "0363100012115783": "b3d2a1e", "0363100012115820": "pe7d7cf", "0363100012115822": "b644a3b", "0363100012115838": "b72625e", "0363100012116067": "b6c5349", "0363100012116142": "b31221e", "0363100012116190": "b331e1c", "0363100012116200": "bb1877d", "0363100012116223": "pe7e8e8", "0363100012116372": "b644f43", "0363100012116382": "p7b7a7d", "0363100012116412": "pdeded6", "0363100012116501": "ba68171", "0363100012116531": "peddacc", "0363100012116533": "pe7d9cf", "0363100012116535": "baf8879", "0363100012116554": "p86898b", "0363100012116565": "p6b6e73", "0363100012116595": "b655753", "0363100012116611": "pe3ded2", "0363100012116631": "b6b443f", "0363100012116637": "bac8976", "0363100012116640": "bb2867f", "0363100012116641": "b48332d", "0363100012116648": "paeaaa6", "0363100012116649": "b9d7d78", "0363100012116707": "b957c75", "0363100012116714": "pebe2d9", "0363100012116728": "b665550", "0363100012116780": "pa09790", "0363100012116907": "b482c28", "0363100012116937": "b2d211d", "0363100012116974": "b302017", "0363100012117040": "b564641", "0363100012117080": "b473a36", "0363100012117081": "b493c38", "0363100012117085": "b58443e", "0363100012117100": "p6d6f71", "0363100012117102": "pe7e9e5", "0363100012117151": "p9a9895", "0363100012117152": "pe0e2e2", "0363100012117166": "b73615c", "0363100012117175": "b76504b", "0363100012117176": "pe5e9ea", "0363100012117346": "p7d7e7f", "0363100012117388": "p737476", "0363100012117450": "b352319", "0363100012117464": "p7c7e81", "0363100012117479": "b31221e", "0363100012117566": "b67413c", "0363100012117573": "p686b6d", "0363100012117588": "b51342a", "0363100012117622": "b6d5d59", "0363100012117629": "pe6e8ec", "0363100012117640": "b4f312a", "0363100012117677": "pded9d6", "0363100012117773": "b574945", "0363100012117864": "b9c726c", "0363100012117871": "p707173", "0363100012117894": "b674837", "0363100012118031": "pdfdcd5", "0363100012118038": "pe0dad4", "0363100012118039": "b735143", "0363100012118049": "b745045", "0363100012118059": "p7e8080", "0363100012118178": "b977363", "0363100012118181": "b63534f", "0363100012118226": "pe8e8e6", "0363100012118320": "b2d211d", "0363100012118351": "p605f5f", "0363100012118359": "b342825", "0363100012118370": "peee6e8", "0363100012118375": "b4d403c", "0363100012118389": "pa29189", "0363100012118445": "p616568", "0363100012118498": "p767677", "0363100012118512": "pe7e8e9", "0363100012118526": "p787879", "0363100012118652": "b9f8d87", "0363100012118654": "b73594a", "0363100012118677": "p7c7c7b", "0363100012118761": "p878887", "0363100012118773": "pe5dbd1", "0363100012118821": "b62403b", "0363100012118848": "pe0d9d4", "0363100012118855": "pe0dad4", "0363100012118933": "b493c39", "0363100012118980": "b4a3d39", "0363100012118994": "p636468", "0363100012119068": "p5b6062", "0363100012119074": "b6a4b3a", "0363100012119082": "p888a8d", "0363100012119099": "b3f322f", "0363100012119104": "b5c4f4b", "0363100012119116": "b634e48", "0363100012119117": "b9d726c", "0363100012119118": "b623e36", "0363100012119128": "b473a36", "0363100012119200": "b623f35", "0363100012119203": "b6a453e", "0363100012119219": "pf3e8bf", "0363100012119250": "pe6e8eb", "0363100012119261": "p968f8b", "0363100012119265": "b70625e", "0363100012119270": "p6e7375", "0363100012119271": "pe8e8e8", "0363100012119275": "b88605a", "0363100012119278": "p777877", "0363100012119330": "p5d6265", "0363100012119333": "b81695c", "0363100012119345": "p6d7375", "0363100012119366": "b725341", "0363100012119371": "b967462", "0363100012119376": "b66524d", "0363100012119378": "b403430", "0363100012119422": "b574743", "0363100012119428": "p7c7c7f", "0363100012119491": "b6b483b", "0363100012119523": "b49352f", "0363100012119526": "b2f2320", "0363100012119527": "p747476", "0363100012119554": "b583631", "0363100012119582": "b7f615c", "0363100012119593": "pb2a8a1", "0363100012119595": "p76797c", "0363100012119606": "p6e6e71", "0363100012119674": "b483b38", "0363100012119764": "b6d5548", "0363100012119791": "b7b5b49", "0363100012119826": "b6b4c3b", "0363100012119842": "b826e68", "0363100012119844": "p707070", "0363100012119883": "bb28680", "0363100012119893": "b382824", "0363100012119910": "b754e48", "0363100012119931": "b4f302a", "0363100012119975": "b966c66", "0363100012120016": "b5f504b", "0363100012120021": "b2f221e", "0363100012120061": "p737476", "0363100012120062": "p7c7d7e", "0363100012120075": "b473833", "0363100012120137": "b492c29", "0363100012120166": "pe1d6d3", "0363100012120192": "p929799", "0363100012120239": "p838486", "0363100012120246": "b70615c", "0363100012120247": "b7a6a65", "0363100012120281": "p848586", "0363100012120307": "p808c8e", "0363100012120328": "b59433d", "0363100012120345": "pebd3cc", "0363100012120348": "peedfd8", "0363100012120354": "pdfdfd6", "0363100012120377": "pe7e8e9", "0363100012120379": "pebe7ee", "0363100012120385": "pe0ded4", "0363100012120388": "pd0dee0", "0363100012120395": "p626262", "0363100012120398": "bae847a", "0363100012120429": "b8a6359", "0363100012120464": "p7e7f7e", "0363100012120471": "b56362d", "0363100012120509": "b85706a", "0363100012120518": "pe4d8d2", "0363100012120618": "b866353", "0363100012120646": "pe0eaed", "0363100012120653": "b6c4b3c", "0363100012120765": "b5a4c49", "0363100012120772": "p65686b", "0363100012120781": "b6f615d", "0363100012120789": "b2f201c", "0363100012120876": "b6c544d", "0363100012120899": "b3e312e", "0363100012120941": "b433632", "0363100012120987": "p717373", "0363100012120997": "p7b7b7a", "0363100012121019": "b7c564c", "0363100012121025": "b38231c", "0363100012121031": "p63676a", "0363100012121039": "pe6e8eb", "0363100012121043": "b8d6f5e", "0363100012121118": "b9f7a6a", "0363100012121203": "pd5c7c0", "0363100012121217": "b6a443f", "0363100012121271": "pd7dddb", "0363100012121307": "b6e554e", "0363100012121340": "b362a27", "0363100012121342": "b5f3f32", "0363100012121348": "b583631", "0363100012121365": "b7f5751", "0363100012121372": "b533829", "0363100012121403": "b6a4d49", "0363100012121435": "b5e514d", "0363100012121615": "b362723", "0363100012121646": "p6c6d6e", "0363100012121669": "b998079", "0363100012121693": "b675955", "0363100012121715": "b453227", "0363100012121733": "pa1a0a0", "0363100012121743": "b38251f", "0363100012121796": "peedfcb", "0363100012121807": "pebe8e2", "0363100012121817": "b916d5d", "0363100012121849": "pa9aeb0", "0363100012121911": "b623d37", "0363100012121968": "b9d7968", "0363100012122118": "b665752", "0363100012122168": "pdbd9d8", "0363100012122174": "b614332", "0363100012122189": "b462e23", "0363100012122198": "bac8976", "0363100012122202": "b82624f", "0363100012122214": "p73797b", "0363100012122258": "b513a2d", "0363100012122268": "b44312b", "0363100012122273": "b463732", "0363100012122277": "p7e7e81", "0363100012122295": "b382b27", "0363100012122303": "b5f524e", "0363100012122308": "b8a7b77", "0363100012122315": "b6d4e47", "0363100012122316": "b4d3e39", "0363100012122322": "pe6e8ec", "0363100012122335": "b413430", "0363100012122349": "b684839", "0363100012122368": "b3e312e", "0363100012122372": "b6d4641", "0363100012122426": "b392d2a", "0363100012122451": "b66413a", "0363100012122576": "b6f4a40", "0363100012122588": "b4b3e3a", "0363100012122664": "b875f58", "0363100012122692": "b70625e", "0363100012122707": "b583630", "0363100012122710": "b7f615d", "0363100012122771": "b866e67", "0363100012122775": "p979897", "0363100012122776": "ba08c87", "0363100012122779": "p6a6b6b", "0363100012122808": "b755145", "0363100012122816": "b352319", "0363100012122825": "pe3dad2", "0363100012122846": "b2d211e", "0363100012122870": "b513d38", "0363100012122895": "pe7e8e8", "0363100012122897": "b6f5d57", "0363100012122931": "p787878", "0363100012122939": "b564642", "0363100012122966": "pe3e9ec", "0363100012122979": "b654735", "0363100012122990": "b625450", "0363100012123027": "peae7ee", "0363100012123146": "p868787", "0363100012123204": "pe1eaec", "0363100012123219": "b5c4c47", "0363100012123299": "p7d7c7b", "0363100012123315": "b7b574a", "0363100012123324": "pdadadb", "0363100012123331": "b5b4a45", "0363100012123342": "p9b9fa2", "0363100012123346": "b846d66", "0363100012123412": "b674538", "0363100012123434": "b442b22", "0363100012123441": "b664437", "0363100012123442": "b6d5f5b", "0363100012123477": "pd7c7be", "0363100012123478": "b3a2721", "0363100012123499": "b3b2f2b", "0363100012123575": "peed9cb", "0363100012123577": "b835b55", "0363100012123592": "b583631", "0363100012123594": "b38261b", "0363100012123597": "pe7e8ec", "0363100012123680": "pa59a96", "0363100012123682": "b654f43", "0363100012123703": "b453834", "0363100012123756": "pe6e8eb", "0363100012123784": "b736561", "0363100012123847": "pe7dacf", "0363100012123853": "b734d44", "0363100012123871": "b362a27", "0363100012123872": "b896b5a", "0363100012124008": "b412d28", "0363100012124030": "pe8e8e8", "0363100012124035": "p7f807f", "0363100012124063": "pe9e8e9", "0363100012124083": "p6f7275", "0363100012124159": "pdedcd5", "0363100012124161": "b5f3e32", "0363100012124216": "pa6a5a3", "0363100012124271": "pe7e3d8", "0363100012124475": "b5f4231", "0363100012124484": "p8f9090", "0363100012124485": "b7a6357", "0363100012124535": "pa49ba1", "0363100012124607": "pe1d9d3", "0363100012124627": "b4e413d", "0363100012124643": "b69433e", "0363100012124670": "b7d6457", "0363100012124681": "b745443", "0363100012124697": "b563430", "0363100012124744": "p8a8886", "0363100012124747": "pe5d8d1", "0363100012124753": "b90695f", "0363100012124764": "b312117", "0363100012124768": "b67554f", "0363100012124769": "pecd4cc", "0363100012124796": "b624433", "0363100012124834": "p66686a", "0363100012124844": "b533f3a", "0363100012124851": "p6e7072", "0363100012124880": "b5e4a45", "0363100012124954": "b2f221e", "0363100012124963": "pede7de", "0363100012124993": "ba78471", "0363100012125215": "p696a6a", "0363100012125226": "b5b443d", "0363100012125243": "b6c5e5a", "0363100012125277": "b73514a", "0363100012125306": "b302017", "0363100012125314": "b40332f", "0363100012125336": "b654736", "0363100012125391": "b3c2e2a", "0363100012125394": "p5d5f5e", "0363100012125397": "ba48b84", "0363100012125402": "b302521", "0363100012125471": "b9b8c88", "0363100012125493": "peee7e4", "0363100012125607": "pe0d9d4", "0363100012125641": "b604942", "0363100012125657": "b5d3933", "0363100012125662": "p8f8d8a", "0363100012125669": "b563a2a", "0363100012125714": "b623d36", "0363100012125742": "b382c28", "0363100012125748": "b7a5851", "0363100012125749": "b674c46", "0363100012125758": "b2d211e", "0363100012125765": "pe1ddd4", "0363100012125774": "p838481", "0363100012125775": "pe5e8ec", "0363100012125777": "b775e57", "0363100012125779": "b584b47", "0363100012125780": "b584b47", "0363100012125783": "pe7e2e1", "0363100012125793": "pdfd7d5", "0363100012125832": "b7b5c49", "0363100012125838": "p707578", "0363100012125980": "pe2e9ed", "0363100012126035": "p696c70", "0363100012126039": "b5d4943", "0363100012126041": "b66534e", "0363100012126054": "b30201b", "0363100012126101": "b9e8273", "0363100012126110": "b3d2c27", "0363100012126112": "b52332b", "0363100012126113": "b534642", "0363100012126125": "b815e4f", "0363100012126136": "p636361", "0363100012126150": "b53403a", "0363100012126172": "p646869", "0363100012126175": "pede7e1", "0363100012126177": "b442e22", "0363100012126178": "b644a3a", "0363100012126188": "b906f5c", "0363100012126215": "pecd9dc", "0363100012126220": "b855d58", "0363100012126226": "pe7e9e7", "0363100012126247": "pcad8db", "0363100012126257": "b53332e", "0363100012126293": "b6c4540", "0363100012126364": "ba17f6c", "0363100012126384": "bac8976", "0363100012126552": "b321f1a", "0363100012126589": "pebd4cd", "0363100012126602": "b423430", "0363100012126608": "b4d403c", "0363100012126688": "b725d57", "0363100012126709": "b432c21", "0363100012126724": "pcabfc5", "0363100012126726": "b987663", "0363100012126730": "b40302c", "0363100012126866": "b302017", "0363100012126920": "pa0938c", "0363100012126929": "b8d645e", "0363100012126934": "p898f92", "0363100012126945": "pdedcd6", "0363100012126994": "bac8976", "0363100012127026": "b4c3b36", "0363100012127030": "bb28680", "0363100012127052": "b583c2b", "0363100012127076": "p8b8a87", "0363100012127087": "b6a4641", "0363100012127122": "pc6bcb4", "0363100012127138": "pe4dcd2", "0363100012127157": "b77625c", "0363100012127158": "p7e8082", "0363100012127192": "b9a7366", "0363100012127218": "b654237", "0363100012127233": "pe4e1d2", "0363100012127348": "pd0dee0", "0363100012127398": "b7d6963", "0363100012127405": "b643e39", "0363100012127406": "b453227", "0363100012127408": "b593731", "0363100012127413": "pebe5e2", "0363100012127414": "pe9d1ce", "0363100012127415": "b6f4843", "0363100012127429": "b534642", "0363100012127435": "b754d48", "0363100012127485": "pdeeaed", "0363100012127488": "b4a3d39", "0363100012127499": "b3f332f", "0363100012127529": "b65403b", "0363100012127543": "pebdbcd", "0363100012127591": "b745645", "0363100012127597": "b574a46", "0363100012127629": "b57382d", "0363100012127667": "bac8976", "0363100012127692": "b6b5751", "0363100012127697": "b654736", "0363100012127769": "paaa09e", "0363100012127780": "b926963", "0363100012127790": "b4f332f", "0363100012127887": "b5a3732", "0363100012128007": "pebded5", "0363100012128015": "p838483", "0363100012128060": "b816052", "0363100012128111": "b6d4b3e", "0363100012128127": "bb1877c", "0363100012128149": "b9a706a", "0363100012128196": "b67413c", "0363100012128198": "pabb2b1", "0363100012128218": "b8b615c", "0363100012128226": "b6c483f", "0363100012128235": "b4e413d", "0363100012128263": "pefe7de", "0363100012128280": "b3d2a1f", "0363100012128341": "b886058", "0363100012128348": "p6a6c6f", "0363100012128410": "p616365", "0363100012128412": "b5f3e32", "0363100012128445": "b5c4d48", "0363100012128488": "b38251b", "0363100012128509": "b9b7966", "0363100012128632": "b4b3e3a", "0363100012128651": "p9e928c", "0363100012128680": "b7b5b49", "0363100012128713": "b937971", "0363100012128745": "pe8e8e9", "0363100012128793": "pdfdbd5", "0363100012128795": "b453834", "0363100012128804": "p898b8b", "0363100012128864": "p868784", "0363100012128891": "b80604e", "0363100012128899": "b7f5850", "0363100012128960": "pdfdad5", "0363100012128968": "b5d3834", "0363100012128991": "p656a6c", "0363100012128992": "p8c8c8b", "0363100012129064": "b3b2923", "0363100012129069": "pd1dee0", "0363100012129085": "b836757", "0363100012129086": "pe4e9ec", "0363100012129107": "b46322c", "0363100012129137": "p777776", "0363100012129144": "b2e211d", "0363100012129157": "pc4d1d3", "0363100012129163": "pcfcbc4", "0363100012129200": "b816460", "0363100012129214": "pa49b98", "0363100012129239": "b68443b", "0363100012129312": "b896357", "0363100012129313": "b70625e", "0363100012129319": "p949c9e", "0363100012129320": "b6f4c3f", "0363100012129329": "p696b6a", "0363100012129331": "b584a46", "0363100012129335": "b70625e", "0363100012129336": "pe9e8e5", "0363100012129355": "b987663", "0363100012129364": "b805e4e", "0363100012129365": "b413430", "0363100012129559": "b745045", "0363100012129570": "b8c635d", "0363100012129661": "p656766", "0363100012129676": "b55392a", "0363100012129740": "b7c6e6a", "0363100012129808": "pe6e8ea", "0363100012129873": "p606060", "0363100012129882": "b9e7969", "0363100012129930": "b372b28", "0363100012129985": "p888784", "0363100012130018": "p626262", "0363100012130039": "b482b28", "0363100012130104": "b463a36", "0363100012130105": "pe9e8e4", "0363100012130120": "b746661", "0363100012130121": "b735c56", "0363100012130123": "b92705f", "0363100012130124": "b735546", "0363100012130127": "pece9cc", "0363100012130137": "p64676a", "0363100012130159": "baa7f79", "0363100012130184": "p70787a", "0363100012130185": "p5d6164", "0363100012130193": "b735043", "0363100012130196": "pd8d7da", "0363100012130217": "b6c5751", "0363100012130250": "b7f5e4d", "0363100012130306": "b5f514d", "0363100012130316": "b302017", "0363100012130365": "b715344", "0363100012130582": "b835c53", "0363100012130718": "b654736", "0363100012130732": "pe6d9d0", "0363100012130812": "peadbcd", "0363100012130876": "b53322e", "0363100012130878": "b403330", "0363100012130913": "b523d37", "0363100012130919": "b453835", "0363100012130945": "b392c29", "0363100012130961": "p757578", "0363100012130968": "b50423f", "0363100012130981": "b2f201c", "0363100012131006": "b9d726c", "0363100012131026": "p6d7174", "0363100012131039": "pe6e8eb", "0363100012131225": "pdeddd6", "0363100012131276": "b6f503e", "0363100012131282": "b423632", "0363100012131287": "b5c443d", "0363100012131288": "b5c4842", "0363100012131294": "b30201b", "0363100012131322": "p656a6d", "0363100012131324": "p7e7e7e", "0363100012131332": "b6b463e", "0363100012131333": "b3d2a24", "0363100012131345": "b8a6c5b", "0363100012131408": "p6f7477", "0363100012131451": "pe0eaed", "0363100012131467": "b322118", "0363100012131469": "b736561", "0363100012131521": "b4a3a36", "0363100012131526": "b623c37", "0363100012131533": "baa8674", "0363100012131535": "ba07e6b", "0363100012131539": "b321f19", "0363100012131541": "b3a2e2a", "0363100012131544": "p7b7a79", "0363100012131557": "b825954", "0363100012131558": "b574945", "0363100012131560": "b5a3c2d", "0363100012131561": "b7a524d", "0363100012131592": "b53342b", "0363100012131598": "pe1d4d3", "0363100012131633": "pdfd8d5", "0363100012131644": "p5f6465", "0363100012131647": "b563935", "0363100012131694": "pe8e8e8", "0363100012131737": "p868788", "0363100012131801": "b8a7a76", "0363100012131851": "pe7e8eb", "0363100012131886": "b9e736d", "0363100012132051": "b805951", "0363100012132052": "b5d3e3a", "0363100012132062": "pdcded7", "0363100012132073": "b876754", "0363100012132108": "b6a473b", "0363100012132138": "p6a6b6a", "0363100012132256": "b4a3731", "0363100012132264": "ba3806d", "0363100012132287": "p8b9093", "0363100012132306": "b6c483f", "0363100012132337": "b3d312d", "0363100012132403": "b665854", "0363100012132481": "b906761", "0363100012132487": "peee4e5", "0363100012132666": "pe9d6ce", "0363100012132673": "b6b5d59", "0363100012132729": "b4a3d3a", "0363100012132891": "b70524e", "0363100012132900": "b78625c", "0363100012132917": "b5b4d49", "0363100012132923": "pe7e8e9", "0363100012132944": "b846451", "0363100012132960": "p757b7d", "0363100012132967": "p9b9ea1", "0363100012132976": "pdbd8d7", "0363100012132977": "pe9e9dc", "0363100012133033": "p636b6e", "0363100012133175": "b593b2d", "0363100012133224": "b4d403c", "0363100012133225": "b645652", "0363100012133239": "b564642", "0363100012133246": "b5e4130", "0363100012133255": "b321f19", "0363100012133258": "b4c2e2a", "0363100012133347": "p808181", "0363100012133367": "pece0cd", "0363100012133418": "b2d211e", "0363100012133419": "bad8882", "0363100012133484": "b60514c", "0363100012133494": "b52352a", "0363100012133495": "pdcdcd7", "0363100012133505": "pddddd7", "0363100012133512": "b987563", "0363100012133516": "p727475", "0363100012133519": "b432825", "0363100012133527": "b352319", "0363100012133564": "peee5d9", "0363100012133664": "b866253", "0363100012133697": "pe5e9ec", "0363100012133750": "b785847", "0363100012133774": "p8c8b8a", "0363100012133782": "pe7e8eb", "0363100012133808": "b402b1f", "0363100012133812": "p787a7d", "0363100012133879": "b4d3425", "0363100012133903": "b7a524c", "0363100012133969": "p626363", "0363100012133996": "pe6dbd0", "0363100012134003": "b79534b", "0363100012134009": "p636464", "0363100012134033": "pece8e0", "0363100012134062": "pe9e8e8", "0363100012134065": "b50423f", "0363100012134066": "b55413b", "0363100012134069": "b4b2d29", "0363100012134088": "b896557", "0363100012134116": "b755955", "0363100012134131": "b926c5f", "0363100012134148": "p878685", "0363100012134250": "b5e3e34", "0363100012134263": "p797b7e", "0363100012134266": "p6c6e6d", "0363100012134277": "p898a89", "0363100012134278": "pe2ddd3", "0363100012134416": "b392d29", "0363100012134442": "b58443f", "0363100012134478": "b704e3f", "0363100012134485": "b3b2e2b", "0363100012134496": "b603f33", "0363100012134522": "b5f3a35", "0363100012134576": "pe3d5d3", "0363100012134702": "pa7a19c", "0363100012134707": "b43332f", "0363100012134722": "b382621", "0363100012134744": "b72635f", "0363100012134870": "b584a46", "0363100012134911": "b7f5d4d", "0363100012134912": "p7e7d7d", "0363100012134922": "b3b2c27", "0363100012134949": "b796661", "0363100012134955": "b7a534c", "0363100012134984": "bb0877b", "0363100012135088": "b44342f", "0363100012135194": "b50382b", "0363100012135252": "pe9c9c9", "0363100012135373": "b583630", "0363100012135433": "p98999d", "0363100012135450": "ba98672", "0363100012135485": "p868787", "0363100012135502": "b9e7a6d", "0363100012135513": "b45312b", "0363100012135519": "b584039", "0363100012135546": "p7a7978", "0363100012135566": "b6d5f5b", "0363100012135636": "ba98175", "0363100012135663": "pe8e8e8", "0363100012135681": "pdfdad5", "0363100012135688": "b775853", "0363100012135746": "p6e7275", "0363100012135846": "b6d554e", "0363100012135851": "b342521", "0363100012135856": "b69433e", "0363100012135903": "p8b8d8c", "0363100012135907": "p888887", "0363100012135991": "p6d7073", "0363100012136014": "b744d47", "0363100012136036": "b644943", "0363100012136056": "p999692", "0363100012136088": "p898987", "0363100012136141": "b5c3833", "0363100012136178": "p938d8a", "0363100012136201": "b31221e", "0363100012136206": "p848482", "0363100012136207": "pe1ded4", "0363100012136209": "b544743", "0363100012136224": "b524441", "0363100012136229": "b5e4130", "0363100012136233": "p988b85", "0363100012136235": "b724b45", "0363100012136238": "p919293", "0363100012136250": "pd1dee0", "0363100012136259": "b5b3833", "0363100012136270": "b44322c", "0363100012136284": "p686a6e", "0363100012136294": "b3b2f2c", "0363100012136295": "bb2867f", "0363100012136298": "pe7e8eb", "0363100012136306": "b473a36", "0363100012136319": "b7b544e", "0363100012136326": "p949596", "0363100012136392": "b3e2f2a", "0363100012136425": "b896855", "0363100012136447": "b664f48", "0363100012136494": "b7f5f4c", "0363100012136518": "p74767a", "0363100012136587": "pe6e8eb", "0363100012136588": "pe2dcd7", "0363100012136599": "pe8e8ea", "0363100012136603": "b633e38", "0363100012136606": "b9c8d88", "0363100012136690": "pe1d9d3", "0363100012136785": "pe4e9ec", "0363100012136796": "b3c2f2c", "0363100012136826": "p6d6d6d", "0363100012136858": "b60524e", "0363100012136891": "p727275", "0363100012136893": "p838384", "0363100012137016": "b6a493a", "0363100012137078": "p7c7d7e", "0363100012137115": "b3e322e", "0363100012137193": "b593833", "0363100012137197": "pb0a39d", "0363100012137280": "pb38988", "0363100012137357": "b57433d", "0363100012137358": "b7c6d69", "0363100012137368": "b5a392f", "0363100012137458": "pe8e8e4", "0363100012137509": "b875e59", "0363100012137555": "b342824", "0363100012137623": "p818184", "0363100012137625": "p8e8b8a", "0363100012137630": "pe9e8e2", "0363100012137651": "b7a645d", "0363100012137701": "b94837e", "0363100012137764": "paaa4a5", "0363100012137768": "b3b2b26", "0363100012137778": "b665854", "0363100012137779": "b8d645e", "0363100012137793": "b72625d", "0363100012137817": "b78524a", "0363100012137857": "pcee0e3", "0363100012137861": "p78787a", "0363100012137893": "p686a6d", "0363100012137921": "pa1adae", "0363100012137944": "b5d3934", "0363100012137970": "b5c3833", "0363100012137972": "bb0887b", "0363100012137993": "b9f766d", "0363100012138003": "b3f2622", "0363100012138012": "b825a54", "0363100012138099": "b655753", "0363100012138111": "b604c46", "0363100012138116": "p858684", "0363100012138139": "b68423d", "0363100012138166": "b6c4640", "0363100012138176": "b302017", "0363100012138181": "p797979", "0363100012138184": "pe6e8eb", "0363100012138197": "b644037", "0363100012138248": "b714e41", "0363100012138271": "pebe8e3", "0363100012138274": "b3a2d29", "0363100012138280": "b3b281d", "0363100012138304": "b50433f", "0363100012138345": "pede7e1", "0363100012138370": "b3b2b27", "0363100012138384": "p7c8284", "0363100012138431": "b9a7865", "0363100012138528": "ba18c86", "0363100012138648": "b503d38", "0363100012138688": "p6a6b6a", "0363100012138735": "b594b47", "0363100012138740": "b6f5a54", "0363100012138741": "b8e7871", "0363100012138744": "b643e39", "0363100012138747": "b655651", "0363100012138757": "p616366", "0363100012138758": "p908c8c", "0363100012138796": "p6f6f71", "0363100012138881": "b624034", "0363100012138887": "b3f322f", "0363100012138912": "pdfdad5", "0363100012138952": "p5d5f5f", "0363100012138967": "b5e4130", "0363100012138971": "b4c3629", "0363100012139028": "pe2e1e4", "0363100012139038": "b754e49", "0363100012139124": "p8a8b8c", "0363100012139204": "b88726b", "0363100012139228": "p74797b", "0363100012139268": "b6f5f5b", "0363100012139336": "p7b7c7b", "0363100012139340": "b835f51", "0363100012139345": "b362a26", "0363100012139373": "ba97e78", "0363100012139385": "b846a5d", "0363100012139402": "ba97f77", "0363100012139532": "b897164", "0363100012139536": "b6f503f", "0363100012139547": "b624333", "0363100012139598": "peae8e0", "0363100012139609": "p757575", "0363100012139613": "b998079", "0363100012139614": "b40332f", "0363100012139639": "pe6d8d0", "0363100012139646": "b7c6e69", "0363100012139666": "b543d30", "0363100012139686": "b9f7a6a", "0363100012139687": "b3a2d2a", "0363100012139717": "pe7e8ea", "0363100012139750": "p807f7f", "0363100012139825": "bac8976", "0363100012139855": "b775546", "0363100012139878": "b392823", "0363100012139957": "p8f8d85", "0363100012139963": "p9b8c86", "0363100012140008": "b4e413d", "0363100012140014": "b5b3a2e", "0363100012140019": "b5b3833", "0363100012140042": "b603b36", "0363100012140053": "p818386", "0363100012140067": "b6a493b", "0363100012140070": "p6a6c70", "0363100012140137": "p848587", "0363100012140139": "p9d9c97", "0363100012140144": "b7c6e6a", "0363100012140160": "b2d211e", "0363100012140258": "p7a7b7b", "0363100012140352": "p9ea9ab", "0363100012140474": "b4b3e3b", "0363100012140532": "p636468", "0363100012140540": "ba18c86", "0363100012140597": "b705140", "0363100012140609": "b6a5650", "0363100012140621": "b654a44", "0363100012140627": "pdfded5", "0363100012140657": "b81614f", "0363100012140787": "pe7e4e3", "0363100012140788": "b694e48", "0363100012140887": "b523b34", "0363100012140898": "b5d3f2e", "0363100012140956": "b4d403c", "0363100012141017": "b302017", "0363100012141053": "p81817f", "0363100012141107": "b5c4842", "0363100012141114": "pe1d6d3", "0363100012141189": "b493833", "0363100012141246": "b724e43", "0363100012141247": "b52392b", "0363100012141254": "b584b47", "0363100012141342": "b634945", "0363100012141347": "b815953", "0363100012141388": "ba67d72", "0363100012141429": "ba47973", "0363100012141489": "b6e584c", "0363100012141533": "pd7d7da", "0363100012141652": "b463834", "0363100012141655": "b6a5853", "0363100012141657": "p6e7275", "0363100012141734": "pe0dbd4", "0363100012141748": "b5c4437", "0363100012141767": "b362a27", "0363100012141772": "p5e5f5e", "0363100012141784": "p636260", "0363100012141794": "b68524c", "0363100012141796": "b613c37", "0363100012141797": "b5f3a35", "0363100012141802": "b5c3833", "0363100012141816": "b6e4b3f", "0363100012141832": "p676a6e", "0363100012141834": "b4c3f3b", "0363100012141837": "b3c2421", "0363100012141873": "b2d211e", "0363100012141874": "b5a4c48", "0363100012141878": "p85888b", "0363100012141898": "b5e504c", "0363100012141903": "b2d211e", "0363100012141922": "b936f5f", "0363100012141936": "b422f2a", "0363100012141967": "b8c7a75", "0363100012141998": "b53332e", "0363100012142035": "pe0eaed", "0363100012142046": "b49352f", "0363100012142089": "pa7a19c", "0363100012142120": "b735442", "0363100012142157": "b885f59", "0363100012142173": "b5a3732", "0363100012142208": "pe8e8ea", "0363100012142228": "bab8a78", "0363100012142254": "b483b38", "0363100012142315": "b43302b", "0363100012142390": "p696e71", "0363100012142400": "b442f29", "0363100012142402": "b6b4540", "0363100012142403": "b70513f", "0363100012142415": "b413431", "0363100012142416": "pdfdbd5", "0363100012142438": "b604d48", "0363100012142440": "b5b463a", "0363100012142448": "bb1867d", "0363100012142463": "pab9f98", "0363100012142549": "p9c8d86", "0363100012142560": "p757576", "0363100012142602": "pe3d7d2", "0363100012142630": "b50433f", "0363100012142672": "b3f2f2b", "0363100012142690": "p6b6b6b", "0363100012142721": "b7e574f", "0363100012142728": "b7b584a", "0363100012142737": "pece8e0", "0363100012142738": "b55352d", "0363100012142743": "p868585", "0363100012142773": "b3d312d", "0363100012142781": "ba47c6f", "0363100012142854": "b786a66", "0363100012142887": "b493327", "0363100012142908": "b967562", "0363100012142917": "b473a36", "0363100012142935": "bb28680", "0363100012142957": "pe6e8eb", "0363100012142959": "b9f766c", "0363100012142993": "b64544f", "0363100012143040": "b8d6c59", "0363100012143065": "b6b5954", "0363100012143079": "b322521", "0363100012143210": "b6b4e42", "0363100012143211": "b645551", "0363100012143232": "b5b4e4a", "0363100012143242": "b846451", "0363100012143244": "p828180", "0363100012143269": "b2d211e", "0363100012143286": "pe4e9ec", "0363100012143296": "p7c7d7f", "0363100012143324": "b81614e", "0363100012143369": "b9c7966", "0363100012143413": "b574a46", "0363100012143422": "b5d4f4b", "0363100012143428": "b4f302c", "0363100012143430": "pdbdbd8", "0363100012143431": "b5f4e49", "0363100012143440": "b6a443f", "0363100012143442": "b4c3f3b", "0363100012143521": "b453531", "0363100012143526": "pe0d9d4", "0363100012143561": "b61534f", "0363100012143587": "b5c3834", "0363100012143641": "pede6e9", "0363100012143664": "pe0eaed", "0363100012143669": "b946b63", "0363100012143700": "b6f615d", "0363100012143701": "pe6dbd0", "0363100012143703": "pe4e9ec", "0363100012143932": "b916f5d", "0363100012143935": "p787978", "0363100012143951": "b8a675d", "0363100012143957": "b362a27", "0363100012143992": "b5e3d30", "0363100012143995": "p797a7d", "0363100012144048": "b3a2e2a", "0363100012144166": "p6a6c6f", "0363100012144180": "b8b6a57", "0363100012144214": "b39261b", "0363100012144250": "p7a7a78", "0363100012144297": "b342825", "0363100012144300": "b7d6b66", "0363100012144307": "b574033", "0363100012144453": "b60514c", "0363100012144459": "b715240", "0363100012144571": "b766864", "0363100012144573": "p878a8a", "0363100012144645": "b8f685d", "0363100012144648": "p707376", "0363100012144674": "b3a2722", "0363100012144707": "b9c736b", "0363100012144746": "b6e605c", "0363100012144748": "p6c6d6e", "0363100012144749": "p6e6e70", "0363100012144759": "b755e57", "0363100012144761": "p596164", "0363100012144779": "b3d312d", "0363100012144835": "b2d211e", "0363100012144842": "b3d312d", "0363100012144845": "pccbebc", "0363100012144846": "b6a5550", "0363100012144854": "bac8976", "0363100012144855": "b92715e", "0363100012144863": "b70513f", "0363100012144869": "pe6ddd1", "0363100012144902": "b846655", "0363100012144903": "p727275", "0363100012144953": "pe8d3cf", "0363100012145050": "b3e2d28", "0363100012145067": "b3b291e", "0363100012145068": "p79797d", "0363100012145074": "b855c56", "0363100012145088": "b503627", "0363100012145089": "b5d3d30", "0363100012145094": "b2f201c", "0363100012145099": "p68686a", "0363100012145112": "pe5e8ec", "0363100012145238": "p757575", "0363100012145273": "b644736", "0363100012145298": "p6f7475", "0363100012145299": "b887975", "0363100012145339": "pdddbd6", "0363100012145348": "pe0eaed", "0363100012145350": "b856e67", "0363100012145351": "b382b28", "0363100012145524": "b936f5f", "0363100012145543": "b30231f", "0363100012145615": "b6e574d", "0363100012145624": "b2d211e", "0363100012145647": "b6d493e", "0363100012145654": "b54332f", "0363100012145681": "b6a5c58", "0363100012145735": "pe6e8e9", "0363100012145745": "p979794", "0363100012145763": "pe5e9eb", "0363100012145782": "b433632", "0363100012145804": "b916c5e", "0363100012145855": "ba27c77", "0363100012145921": "p6e7071", "0363100012145951": "b8b6958", "0363100012146025": "bac8976", "0363100012146034": "b69493a", "0363100012146061": "b715240", "0363100012146097": "pe9e8e3", "0363100012146117": "pcacac7", "0363100012146153": "b443530", "0363100012146169": "b583631", "0363100012146180": "b533c35", "0363100012146203": "b58382e", "0363100012146213": "p7f8082", "0363100012146248": "b796255", "0363100012146261": "bad8976", "0363100012146263": "b3e312d", "0363100012146268": "b635551", "0363100012146273": "b725341", "0363100012146276": "b736561", "0363100012146321": "b2f2420", "0363100012146328": "p696b6c", "0363100012146338": "b312522", "0363100012146342": "p78797a", "0363100012146344": "b41322d", "0363100012146346": "b715c57", "0363100012146350": "p64686b", "0363100012146357": "b7f5f4d", "0363100012146366": "b9c716b", "0363100012146367": "b4c362c", "0363100012146379": "pe6e8ec", "0363100012146381": "peee7de", "0363100012146384": "b603b36", "0363100012146386": "b523d31", "0363100012146404": "b776965", "0363100012146424": "b4f3c37", "0363100012146465": "b856053", "0363100012146520": "b4a3d39", "0363100012146523": "pe6e8eb", "0363100012146553": "b463935", "0363100012146598": "b6e605c", "0363100012146611": "peae8dd", "0363100012146632": "b8d6f5e", "0363100012146776": "p616363", "0363100012146786": "pe8e8e7", "0363100012146885": "p6b6b6c", "0363100012146920": "p939394", "0363100012146957": "b493327", "0363100012146995": "p78797c", "0363100012146999": "bab8376", "0363100012147018": "pdcd9d9", "0363100012147023": "b755644", "0363100012147044": "pb1988b", "0363100012147093": "b7b554c", "0363100012147096": "bac8976", "0363100012147109": "p81807e", "0363100012147202": "p787a7a", "0363100012147206": "pe9e8e5", "0363100012147327": "p898987", "0363100012147328": "bac8976", "0363100012147347": "p9d9e9b", "0363100012147348": "b39261b", "0363100012147350": "p9d9f9d", "0363100012147364": "pe7e8eb", "0363100012147398": "p5d5f62", "0363100012147496": "p7f8286", "0363100012147513": "b654642", "0363100012147556": "b422823", "0363100012147656": "b6b4d3b", "0363100012147701": "p63676b", "0363100012147717": "pb0b4b7", "0363100012147767": "pe7e8eb", "0363100012147787": "b825b51", "0363100012147800": "b6e4742", "0363100012147880": "pece9d5", "0363100012147902": "pb9b1aa", "0363100012147911": "b4a3d39", "0363100012147935": "b68423d", "0363100012147950": "b5e4842", "0363100012147963": "pdbd9d7", "0363100012148026": "b675752", "0363100012148089": "bac8976", "0363100012148099": "b9d7968", "0363100012148103": "b3f2c27", "0363100012148152": "b6f4c3f", "0363100012148158": "ba2796f", "0363100012148179": "b564845", "0363100012148192": "p7c7d81", "0363100012148211": "b795548", "0363100012148222": "p818080", "0363100012148224": "b3e322e", "0363100012148251": "pebe8e2", "0363100012148253": "pb8b2b3", "0363100012148261": "b735442", "0363100012148296": "p808688", "0363100012148298": "b725e59", "0363100012148353": "p8f8f8e", "0363100012148387": "p7f8789", "0363100012148388": "b6f514d", "0363100012148431": "b715e59", "0363100012148469": "b2d211e", "0363100012148558": "pb38e92", "0363100012148629": "p787879", "0363100012148680": "b412e23", "0363100012148690": "pe0d9d4", "0363100012148692": "b79625b", "0363100012148784": "b4f302c", "0363100012148824": "pe8c6c8", "0363100012148828": "b9e746e", "0363100012148831": "b493c38", "0363100012148888": "p8f8d87", "0363100012148898": "p999291", "0363100012148899": "pe4ded2", "0363100012148900": "b6a493a", "0363100012148930": "pdad8d8", "0363100012148978": "p666867", "0363100012149032": "b926963", "0363100012149042": "p77787a", "0363100012149070": "b2e211d", "0363100012149101": "p696a6a", "0363100012149175": "pece7ea", "0363100012149179": "pe6e8eb", "0363100012149250": "ba5836f", "0363100012149261": "b997067", "0363100012149268": "pe8e8e4", "0363100012149278": "b563430", "0363100012149378": "pead7cd", "0363100012149379": "p868686", "0363100012149380": "b432d20", "0363100012149381": "b665854", "0363100012149388": "pdcdbd7", "0363100012149389": "p636569", "0363100012149393": "b5c4b46", "0363100012149396": "pe7d7cf", "0363100012149397": "b534642", "0363100012149417": "pe6e8ec", "0363100012149422": "p7c7e81", "0363100012149425": "b5a4c48", "0363100012149428": "pe1d7d3", "0363100012149432": "b4f403b", "0363100012149451": "b926863", "0363100012149556": "b665550", "0363100012149577": "b685a56", "0363100012149580": "bb28680", "0363100012149601": "p686a6c", "0363100012149676": "b7b5e5a", "0363100012149807": "b3e2a1f", "0363100012149812": "pe2e9ec", "0363100012149918": "b634642", "0363100012149986": "b5e4f4a", "0363100012149987": "b7b544e", "0363100012149994": "b7b6660", "0363100012150082": "p848485", "0363100012150105": "b654f48", "0363100012150114": "ba98773", "0363100012150227": "b7a534c", "0363100012150238": "pddd8d6", "0363100012150279": "pdaebee", "0363100012150293": "bb1877e", "0363100012150298": "p7b7a79", "0363100012150400": "b674642", "0363100012150403": "b3e322e", "0363100012150463": "pe6ddd3", "0363100012150533": "pdee0d6", "0363100012150567": "p848484", "0363100012150649": "b6c4a45", "0363100012150650": "b67413c", "0363100012150692": "peddfdd", "0363100012150747": "b342825", "0363100012150754": "b8e665d", "0363100012150763": "b744d47", "0363100012150771": "bae837b", "0363100012150815": "b845c55", "0363100012150838": "pe6e8ec", "0363100012150865": "b967265", "0363100012150869": "pd8d3dd", "0363100012150870": "b4b3e3a", "0363100012150871": "b826e68", "0363100012150872": "b4d3933", "0363100012150876": "p696868", "0363100012150877": "p7a7c7b", "0363100012150885": "b88756f", "0363100012150893": "b5b3930", "0363100012150900": "b80685b", "0363100012150909": "b4a3d39", "0363100012150954": "b432a23", "0363100012150957": "p81807f", "0363100012150961": "b312117", "0363100012150966": "b4f3527", "0363100012150968": "b83716c", "0363100012150978": "b6a443f", "0363100012151017": "b896258", "0363100012151018": "ba0786c", "0363100012151043": "b87625d", "0363100012151114": "peed4c0", "0363100012151121": "pdcdbd7", "0363100012151137": "bac8976", "0363100012151187": "pe2d9d3", "0363100012151208": "p9c9899", "0363100012151222": "b977664", "0363100012151393": "pe1ded6", "0363100012151404": "p727476", "0363100012151406": "b554541", "0363100012151409": "pe6dad1", "0363100012151478": "pe8e8e7", "0363100012151534": "p82817f", "0363100012151588": "p74767a", "0363100012151605": "b514440", "0363100012151615": "p77787b", "0363100012151619": "p656669", "0363100012151668": "b493c39", "0363100012151674": "b785547", "0363100012151677": "b4b3e3b", "0363100012151718": "pf1e6e2", "0363100012151730": "p676e71", "0363100012151739": "pdfdbd5", "0363100012151769": "b423532", "0363100012151856": "p606466", "0363100012151861": "p6d6d6c", "0363100012151862": "p727272", "0363100012151873": "pdeddd6", "0363100012151875": "b84746f", "0363100012151877": "pece8dd", "0363100012151879": "b3c302c", "0363100012151906": "b372b28", "0363100012151910": "b382c28", "0363100012151935": "b91786b", "0363100012151941": "b5f3f3a", "0363100012151964": "bad8776", "0363100012151983": "b9c7a67", "0363100012152060": "b38251b", "0363100012152088": "pece4de", "0363100012152098": "b4a3a36", "0363100012152113": "b3f2a1e", "0363100012152158": "p8c8b8a", "0363100012152246": "pe9c9cb", "0363100012152277": "b755d56", "0363100012152283": "b4a3d39", "0363100012152309": "b987165", "0363100012152566": "b5a3f2f", "0363100012152611": "b3f302b", "0363100012152626": "pe0eaed", "0363100012152631": "b3d2923", "0363100012152658": "b4c382c", "0363100012152739": "peae9d9", "0363100012152771": "b6f4943", "0363100012152825": "p7c7c80", "0363100012152844": "p979394", "0363100012152868": "b866453", "0363100012152975": "b432f29", "0363100012153031": "p8e9093", "0363100012153044": "bac8976", "0363100012153207": "b675955", "0363100012153400": "b734e44", "0363100012153595": "pe6e8ec", "0363100012153667": "b966e64", "0363100012153726": "b734c47", "0363100012153791": "b574945", "0363100012153867": "p67686b", "0363100012153868": "b896855", "0363100012153870": "b534642", "0363100012153873": "pd7d8db", "0363100012153879": "b66403b", "0363100012153982": "p777675", "0363100012154012": "pe6e8ec", "0363100012154013": "pece6ef", "0363100012154025": "b846252", "0363100012154069": "b8b6a57", "0363100012154074": "b764e49", "0363100012154277": "b6d554e", "0363100012154305": "p78787a", "0363100012154314": "b5f4b46", "0363100012154335": "b604c47", "0363100012154449": "pc4c5c2", "0363100012154472": "p78787a", "0363100012154482": "pe9e8e3", "0363100012154486": "pa7aaad", "0363100012154501": "b433633", "0363100012154511": "b6e4f3e", "0363100012154515": "b866155", "0363100012154519": "b7c5c4a", "0363100012154574": "b574945", "0363100012154588": "b7f6150", "0363100012154589": "b473a36", "0363100012154604": "p596063", "0363100012154625": "b70625e", "0363100012154705": "pf0dac4", "0363100012154846": "pe8e8e7", "0363100012154854": "b645653", "0363100012154860": "pdddcd7", "0363100012154881": "b43332e", "0363100012154909": "b3b281d", "0363100012154913": "b9d7b68", "0363100012154919": "p777c7e", "0363100012155001": "pd8d9da", "0363100012155014": "p7c7c7f", "0363100012155019": "b412c1f", "0363100012155115": "p717272", "0363100012155169": "b342825", "0363100012155171": "b362723", "0363100012155172": "b5a4b46", "0363100012155189": "b7b534e", "0363100012155190": "pecdacc", "0363100012155215": "pe7e8eb", "0363100012155220": "b7a544b", "0363100012155228": "b493c38", "0363100012155235": "b492e26", "0363100012155245": "p818282", "0363100012155300": "pe8e8ea", "0363100012155422": "b483b38", "0363100012155452": "b674c48", "0363100012155473": "p787879", "0363100012155492": "b564742", "0363100012155572": "b5f4231", "0363100012155637": "p757777", "0363100012155701": "p929191", "0363100012155765": "b866b5d", "0363100012155879": "b665854", "0363100012156027": "b62504a", "0363100012156047": "p82817d", "0363100012156342": "p888889", "0363100012156481": "b70615c", "0363100012156487": "b5b3832", "0363100012156715": "pede7e3", "0363100012156742": "b412c20", "0363100012156745": "p7e8184", "0363100012156758": "b2d211e", "0363100012156783": "b978580", "0363100012156843": "pe8e8e8", "0363100012157006": "p959597", "0363100012157007": "p97999c", "0363100012157338": "b543f33", "0363100012157402": "b4c3b36", "0363100012157515": "b423532", "0363100012157516": "p6e7070", "0363100012157546": "b8e6f5d", "0363100012157549": "b987764", "0363100012157738": "pead4cd", "0363100012157794": "p606063", "0363100012157905": "b977064", "0363100012157935": "b6b493c", "0363100012158018": "p858487", "0363100012158217": "p797878", "0363100012158292": "b543d37", "0363100012158297": "pe9e8eb", "0363100012158365": "b9e736d", "0363100012158398": "b70514d", "0363100012158480": "b785646", "0363100012158511": "p757675", "0363100012158558": "pf2e0c9", "0363100012158599": "pe7e8eb", "0363100012158615": "b816962", "0363100012158660": "b6a4e3d", "0363100012158690": "b815c51", "0363100012158733": "b835b55", "0363100012158774": "pa79995", "0363100012158856": "p9b9694", "0363100012159057": "b452e21", "0363100012159128": "b433633", "0363100012159253": "b67433e", "0363100012159262": "b2f2420", "0363100012159265": "b5e4b46", "0363100012159266": "b524541", "0363100012159299": "b584a46", "0363100012159367": "b5e4a44", "0363100012159372": "bb0877c", "0363100012159388": "p818181", "0363100012159397": "b674540", "0363100012159427": "b8d7467", "0363100012159438": "pcbeff1", "0363100012159495": "b7d5d4b", "0363100012159519": "pe2e9ec", "0363100012159825": "b8a7062", "0363100012159830": "b7e665f", "0363100012159847": "ba57b73", "0363100012159859": "ba78b7c", "0363100012159892": "b9e7969", "0363100012159993": "b9e766b", "0363100012160026": "b79564c", "0363100012160104": "b5b4742", "0363100012160130": "b473a37", "0363100012160331": "b7a5948", "0363100012160355": "b3f332f", "0363100012160360": "b6e4f3d", "0363100012160391": "p89898a", "0363100012160418": "b493c38", "0363100012160577": "b38211e", "0363100012160658": "p9b9895", "0363100012160713": "pe1dad4", "0363100012160876": "p7d7e80", "0363100012160926": "b7d574e", "0363100012160952": "b8e7568", "0363100012160958": "ba48b84", "0363100012161007": "b493c38", "0363100012161159": "b866254", "0363100012161185": "ba38c85", "0363100012161266": "bac8976", "0363100012161362": "pe4dedc", "0363100012161413": "b53433f", "0363100012161473": "bac8976", "0363100012161507": "b5e3b33", "0363100012161723": "paaa8ab", "0363100012161755": "b9f7c6a", "0363100012161810": "p808184", "0363100012161843": "b6d4641", "0363100012161938": "b59433d", "0363100012162006": "p969091", "0363100012162062": "b44322d", "0363100012162075": "p828789", "0363100012162164": "p7f8386", "0363100012162590": "b6a483b", "0363100012162605": "b302421", "0363100012162677": "b8c635d", "0363100012162691": "pe7e8ec", "0363100012162724": "bab8a77", "0363100012162742": "b6b443f", "0363100012162804": "p6f7070", "0363100012162852": "b403330", "0363100012162990": "b9f7a6a", "0363100012163001": "b31211d", "0363100012163004": "p747776", "0363100012163114": "b615450", "0363100012163361": "p6f7170", "0363100012163441": "b5a3b34", "0363100012163483": "p948c89", "0363100012163490": "b3b2f2b", "0363100012163548": "b4f3b30", "0363100012163574": "b4d403c", "0363100012163668": "p858687", "0363100012163674": "p7a7f82", "0363100012163760": "b9e776b", "0363100012163791": "b644c3f", "0363100012164006": "pe7e8eb", "0363100012164036": "pe6e8eb", "0363100012164275": "b322118", "0363100012164405": "b633f3a", "0363100012164550": "p5d5f63", "0363100012164560": "pa6948f", "0363100012164574": "pa89692", "0363100012164611": "pe6e8eb", "0363100012164740": "p707173", "0363100012164931": "b5c3f2e", "0363100012164946": "bac8976", "0363100012164972": "b8c6659", "0363100012164987": "b422a22", "0363100012165057": "p98938d", "0363100012165069": "ba98673", "0363100012165098": "b5f4230", "0363100012165104": "p7e7e7f", "0363100012165106": "pd7d8db", "0363100012165126": "b5d3d2f", "0363100012165210": "b665651", "0363100012165224": "pe5e8ec", "0363100012165377": "pb6acb2", "0363100012165437": "pa19291", "0363100012165452": "ba68b7f", "0363100012165458": "pe0d6d4", "0363100012165467": "baa8a7f", "0363100012165468": "p96928f", "0363100012165558": "b422d20", "0363100012165560": "p727272", "0363100012165561": "b997068", "0363100012165615": "b856152", "0363100012165622": "b3b2f2b", "0363100012165650": "p636366", "0363100012165663": "b675a56", "0363100012165687": "b635551", "0363100012165696": "b422922", "0363100012165725": "pe7e8e8", "0363100012165735": "pe6dfdc", "0363100012165812": "b714a45", "0363100012165835": "p717375", "0363100012165841": "p7b7d80", "0363100012165845": "b39261b", "0363100012165913": "b3a2b26", "0363100012166200": "b4e403d", "0363100012166229": "b806a63", "0363100012166296": "p727171", "0363100012166332": "b704c40", "0363100012166463": "b987663", "0363100012166543": "peae6e2", "0363100012166698": "b806c66", "0363100012166783": "b665854", "0363100012166828": "b70513f", "0363100012166834": "b5a3830", "0363100012166913": "p979492", "0363100012166916": "p757678", "0363100012166920": "b967262", "0363100012166926": "b776661", "0363100012166927": "b9c8d89", "0363100012166943": "peae8e5", "0363100012166981": "b473b37", "0363100012166995": "p797a7b", "0363100012167021": "b524541", "0363100012167049": "pe4ded9", "0363100012167113": "b655753", "0363100012167115": "b4a3d3a", "0363100012167159": "b2d211d", "0363100012167197": "b433633", "0363100012167224": "pe6d9d0", "0363100012167296": "b52332c", "0363100012167413": "b856756", "0363100012167539": "p5d6366", "0363100012167564": "pe4e0da", "0363100012167565": "pe9e8e5", "0363100012167566": "pe6e2dc", "0363100012167569": "b8d726b", "0363100012167755": "b90736e", "0363100012167757": "b8b6d69", "0363100012167824": "b473a37", "0363100012167832": "b4c3f3c", "0363100012167837": "p7b7d80", "0363100012167850": "b58433d", "0363100012167854": "padacac", "0363100012167855": "p9d9c99", "0363100012167891": "pe1dbd5", "0363100012167975": "p79797a", "0363100012168032": "pdcdad7", "0363100012168081": "p7c7e81", "0363100012168082": "b6a514b", "0363100012168100": "p7c7c7f", "0363100012168101": "baf8782", "0363100012168121": "b422825", "0363100012168139": "pebe8e3", "0363100012168160": "b836350", "0363100012168183": "b705546", "0363100012168193": "p939198", "0363100012168217": "pe4e2dc", "0363100012168219": "pd7d7da", "0363100012168222": "pd8d7d9", "0363100012168225": "b825f4f", "0363100012168258": "b5a3831", "0363100012168304": "b7c544f", "0363100012168341": "pa2968f", "0363100012168446": "b3e322e", "0363100012168492": "pebe8e2", "0363100012168530": "b2f201c", "0363100012168544": "b856352", "0363100012168594": "pdfdad5", "0363100012168599": "p7d8184", "0363100012168615": "bac8976", "0363100012168620": "p717174", "0363100012168718": "b68423d", "0363100012168722": "b433733", "0363100012168724": "b473a36", "0363100012168725": "b4c3f3b", "0363100012168741": "peae8e3", "0363100012168777": "b312521", "0363100012168778": "pe5e3df", "0363100012168827": "pece4e0", "0363100012168830": "b5f4f4a", "0363100012168834": "pe7e8eb", "0363100012168836": "b896457", "0363100012168837": "b544643", "0363100012168865": "b6c483f", "0363100012168896": "p818184", "0363100012169029": "b382c28", "0363100012169080": "b5e3934", "0363100012169163": "b8e705f", "0363100012169215": "b674439", "0363100012169245": "pe8e8e9", "0363100012169272": "p676d6f", "0363100012169301": "pdedcd5", "0363100012169312": "b4d403c", "0363100012169332": "pdee3e4", "0363100012169342": "b402c26", "0363100012169352": "p8e8e8f", "0363100012169362": "b423632", "0363100012169393": "pe5d4d0", "0363100012169398": "b513834", "0363100012169399": "p9c98a1", "0363100012169412": "peae8e1", "0363100012169558": "b331e1c", "0363100012169573": "p737477", "0363100012169599": "b776965", "0363100012169616": "b482c28", "0363100012169632": "b867773", "0363100012169637": "b95796a", "0363100012169641": "p808286", "0363100012169653": "b331e1c", "0363100012169714": "b46332d", "0363100012169717": "b754e48", "0363100012169731": "b805853", "0363100012169733": "p8f9297", "0363100012169734": "b6e605c", "0363100012169735": "b7b5651", "0363100012169736": "b331e1b", "0363100012169761": "pf3e2c8", "0363100012169764": "p787878", "0363100012169778": "b5c423f", "0363100012169780": "b574945", "0363100012169798": "b2d211e", "0363100012169853": "b463732", "0363100012169909": "b78514b", "0363100012169937": "b3e2a24", "0363100012169994": "b805f4e", "0363100012170003": "pe0dad4", "0363100012170026": "b71635f", "0363100012170032": "b756763", "0363100012170042": "b835b55", "0363100012170049": "b655550", "0363100012170053": "pe7e8e7", "0363100012170091": "pe6e8eb", "0363100012170273": "pe0ded5", "0363100012170297": "p787978", "0363100012170309": "b674538", "0363100012170322": "peae8e0", "0363100012170332": "b765745", "0363100012170339": "b795548", "0363100012170342": "p9b9894", "0363100012170348": "b4d403c", "0363100012170376": "p6f7678", "0363100012170390": "b543929", "0363100012170392": "b57362e", "0363100012170407": "p74767a", "0363100012170465": "b382a26", "0363100012170551": "b452a26", "0363100012170554": "p989592", "0363100012170559": "b715a4d", "0363100012170562": "pe1eaed", "0363100012170563": "b7b6c68", "0363100012170576": "b775745", "0363100012170595": "pc6b7a3", "0363100012170617": "p8b8a89", "0363100012170619": "b61534f", "0363100012170623": "b302017", "0363100012170628": "p7f8082", "0363100012170643": "b69493a", "0363100012170644": "b4e3129", "0363100012170645": "b634534", "0363100012170656": "b4f3529", "0363100012170675": "p646566", "0363100012170679": "p616363", "0363100012170732": "pe9e8e2", "0363100012170745": "b7c554d", "0363100012170748": "p616364", "0363100012170774": "b613d35", "0363100012170809": "p858889", "0363100012170819": "pe1d9d3", "0363100012170873": "b634234", "0363100012170900": "b643f3a", "0363100012170915": "b623d38", "0363100012170928": "b2f2320", "0363100012170941": "b30201b", "0363100012170950": "b604032", "0363100012171002": "b725747", "0363100012171015": "peee7d9", "0363100012171019": "pdcdbd7", "0363100012171031": "b302017", "0363100012171135": "pddebed", "0363100012171141": "b69433e", "0363100012171156": "p938b88", "0363100012171162": "b766864", "0363100012171185": "b3a2320", "0363100012171220": "pe2d5d3", "0363100012171223": "pe7e8e8", "0363100012171341": "b4a3d39", "0363100012171370": "b7d6456", "0363100012171372": "pdfeaed", "0363100012171374": "pf1dbbe", "0363100012171452": "b55362c", "0363100012171521": "b3f322f", "0363100012171538": "b6b5751", "0363100012171543": "b6b544d", "0363100012171545": "b80604d", "0363100012171549": "b321f19", "0363100012171607": "p898d91", "0363100012171612": "pe3e9ec", "0363100012171613": "b311f1a", "0363100012171626": "b574742", "0363100012171627": "p6a6f72", "0363100012171656": "b734f44", "0363100012171657": "b755145", "0363100012171759": "b3d2521", "0363100012171781": "b634c45", "0363100012171793": "b8c6b58", "0363100012171794": "pe6dbd0", "0363100012171823": "p9fa0a0", "0363100012171833": "b2e221f", "0363100012171834": "pdcdbd7", "0363100012171835": "p9c9d9e", "0363100012171839": "b9e7b68", "0363100012171841": "b8e675c", "0363100012171912": "b2d211e", "0363100012171951": "pebddd4", "0363100012171991": "b7b5c57", "0363100012172011": "b432c21", "0363100012172054": "b514440", "0363100012172064": "ba07a71", "0363100012172065": "b856c65", "0363100012172082": "p686a6c", "0363100012172105": "p908e8b", "0363100012172106": "b704f3f", "0363100012172107": "b302017", "0363100012172253": "b694540", "0363100012172265": "b8e7f7b", "0363100012172268": "ba28881", "0363100012172385": "b443834", "0363100012172398": "b734c46", "0363100012172459": "pe3e1dd", "0363100012172516": "pefd7c2", "0363100012172521": "pd8e8eb", "0363100012172522": "pdcebee", "0363100012172570": "p5d5f62", "0363100012172597": "b392c28", "0363100012172598": "b40322e", "0363100012172600": "b524541", "0363100012172633": "b523e33", "0363100012172642": "b5b413e", "0363100012172650": "pe1eaec", "0363100012172655": "b37211e", "0363100012172659": "b755345", "0363100012172694": "b452926", "0363100012172698": "b714f41", "0363100012172740": "b513629", "0363100012172742": "b8f675f", "0363100012172830": "b846351", "0363100012172926": "p8a8b8f", "0363100012172931": "peddacc", "0363100012172935": "p9a8d81", "0363100012172939": "b6c4d3c", "0363100012172946": "b947b73", "0363100012172948": "b81726e", "0363100012173001": "pe3e9ec", "0363100012173002": "pe3dfd2", "0363100012173019": "b402e29", "0363100012173147": "pe6e8eb", "0363100012173172": "b50302c", "0363100012173178": "p99959d", "0363100012173183": "p7f8183", "0363100012173194": "pd7dcdb", "0363100012173196": "b6b544e", "0363100012173231": "baf8779", "0363100012173278": "b80726d", "0363100012173372": "b84635e", "0363100012173373": "b513c36", "0363100012173503": "b654743", "0363100012173566": "b321f19", "0363100012173615": "pe4e9ec", "0363100012173622": "b6a5c58", "0363100012173711": "p99938f", "0363100012173712": "pe3d9d2", "0363100012173713": "b674239", "0363100012173725": "p6b6d6f", "0363100012173728": "b5b463f", "0363100012173729": "b574844", "0363100012173745": "b3f2d22", "0363100012173765": "ba38574", "0363100012173772": "p989699", "0363100012173773": "bac8976", "0363100012173786": "pf2e5c9", "0363100012173794": "pede5dc", "0363100012173813": "b413431", "0363100012173825": "b81604e", "0363100012173828": "b7a5a48", "0363100012173834": "pece7e8", "0363100012173860": "pa7a7a7", "0363100012173891": "b603d33", "0363100012173904": "b8b6758", "0363100012173969": "b604643", "0363100012174087": "pd6d8db", "0363100012174304": "pd8d7da", "0363100012174305": "b331e1b", "0363100012174308": "b33241f", "0363100012174393": "b3e2b26", "0363100012174478": "b2d221e", "0363100012174500": "p978d8b", "0363100012174506": "b584b47", "0363100012174507": "b544643", "0363100012174516": "b896158", "0363100012174532": "b312117", "0363100012174604": "pe2e9ec", "0363100012174606": "b31201c", "0363100012174659": "b624c46", "0363100012174801": "pa49a8d", "0363100012174810": "b734c46", "0363100012174823": "p7a7c7e", "0363100012174830": "b5e3e34", "0363100012174924": "b5a4c48", "0363100012174934": "b665854", "0363100012175005": "b64493d", "0363100012175025": "b482b28", "0363100012175072": "p5f6062", "0363100012175083": "ba17770", "0363100012175085": "b331f1c", "0363100012175087": "b8a7671", "0363100012175093": "pdfd8d5", "0363100012175095": "ba67b75", "0363100012175096": "pe9e8e0", "0363100012175212": "b311f1a", "0363100012175221": "b331e1c", "0363100012175392": "p9f9288", "0363100012175442": "b33211c", "0363100012175468": "b482e25", "0363100012175495": "b735142", "0363100012175553": "b342622", "0363100012175677": "b7e5651", "0363100012175895": "p65676b", "0363100012175910": "bb0877c", "0363100012175911": "b8a6c68", "0363100012175914": "pe8e9e2", "0363100012176041": "b433633", "0363100012176105": "b564641", "0363100012176106": "b412724", "0363100012176107": "b412724", "0363100012176109": "b765f58", "0363100012176110": "b745d56", "0363100012176115": "b785349", "0363100012176165": "b4e3526", "0363100012176169": "b331e1c", "0363100012176177": "b3d2b26", "0363100012176189": "b4b3c37", "0363100012176649": "p717172", "0363100012176655": "b734c47", "0363100012176743": "b8b625d", "0363100012176870": "b603b36", "0363100012176877": "b704c42", "0363100012176879": "b775745", "0363100012176880": "b3e2b26", "0363100012176940": "b3d302d", "0363100012176989": "b3e2e2a", "0363100012177068": "b4a3d3a", "0363100012177070": "b392d29", "0363100012177106": "pdeeaed", "0363100012177172": "b422c20", "0363100012177238": "b866154", "0363100012177244": "b765644", "0363100012177274": "b36211e", "0363100012177314": "b4c3f3b", "0363100012177362": "b331e1c", "0363100012177474": "b574337", "0363100012177572": "p676769", "0363100012177573": "pe4e9ec", "0363100012177578": "pdaebee", "0363100012177685": "b483b38", "0363100012177698": "b8f807c", "0363100012177782": "b584137", "0363100012177821": "p6d7074", "0363100012177871": "b331e1c", "0363100012177940": "b2e211d", "0363100012177968": "pd8d7da", "0363100012177998": "b7b584a", "0363100012178067": "peadace", "0363100012178089": "pf3e3c9", "0363100012178093": "p898888", "0363100012178097": "pf4e2c4", "0363100012178152": "b392721", "0363100012178154": "b987564", "0363100012178188": "b7a534c", "0363100012178208": "b7c584a", "0363100012178209": "b80604e", "0363100012178273": "p908c85", "0363100012178310": "pdcdbd7", "0363100012178326": "b4e3526", "0363100012178336": "b7f5950", "0363100012178391": "b827470", "0363100012178408": "pf0e0ca", "0363100012178442": "b4c2e2a", "0363100012178456": "pdbdbd7", "0363100012178464": "b6d4742", "0363100012178510": "pece7e2", "0363100012178517": "b6f4941", "0363100012178526": "pe7e8e9", "0363100012178557": "b705a53", "0363100012178617": "b8e7f7a", "0363100012178619": "p9e857d", "0363100012178697": "b9d8d89", "0363100012178702": "b704944", "0363100012178709": "peae8e3", "0363100012178710": "b8e6d68", "0363100012178811": "pecdacd", "0363100012178813": "pe9dcce", "0363100012178814": "pebdfcd", "0363100012178862": "pe8e8ea", "0363100012178898": "b5c3b30", "0363100012179046": "pd0dde1", "0363100012179047": "b847571", "0363100012179121": "pe0eaeb", "0363100012179127": "b36201d", "0363100012179384": "b3e2a24", "0363100012179424": "b6c5e5a", "0363100012179485": "b513a2c", "0363100012179488": "b77504a", "0363100012179492": "p949b9d", "0363100012179557": "pe6e8ea", "0363100012179562": "pe9e8e6", "0363100012179579": "p6c6d70", "0363100012179583": "pdadad9", "0363100012179612": "b8a615b", "0363100012179711": "b533c32", "0363100012179756": "b4f302c", "0363100012179858": "p92989b", "0363100012179967": "b3d2e29", "0363100012180327": "b8a7b77", "0363100012180360": "b6b4540", "0363100012180393": "b5d3e2f", "0363100012180411": "b432c21", "0363100012180473": "b321f19", "0363100012180558": "ba78471", "0363100012180561": "b9f7d69", "0363100012180572": "b775846", "0363100012180573": "b82614f", "0363100012180579": "b573b2b", "0363100012180581": "b332218", "0363100012180583": "pe7ddd0", "0363100012180584": "b5b3e2d", "0363100012180585": "b5a3d2c", "0363100012180587": "b3a271c", "0363100012180588": "b3c271e", "0363100012180589": "b604231", "0363100012180590": "b432d21", "0363100012180591": "b67493a", "0363100012180592": "b6d4e3c", "0363100012180626": "p898a87", "0363100012180630": "b4b3d39", "0363100012180694": "pb2aea8", "0363100012180698": "baa8774", "0363100012180722": "p7f7e7e", "0363100012180728": "p8e8e8d", "0363100012180729": "p7a7979", "0363100012180733": "p7b7a7a", "0363100012180734": "p7c7d7d", "0363100012180741": "p817f7c", "0363100012180748": "p606161", "0363100012180791": "b856352", "0363100012180793": "p8d989a", "0363100012180794": "pa19b97", "0363100012180795": "b5d3f2e", "0363100012180798": "ba78471", "0363100012180813": "b745b51", "0363100012180832": "b694839", "0363100012180833": "b886a59", "0363100012180836": "b664537", "0363100012180954": "p7a7f83", "0363100012180957": "b412e29", "0363100012181020": "b533c35", "0363100012181059": "pdcdbd7", "0363100012181081": "p7d7c7e", "0363100012181127": "b654735", "0363100012181175": "p7b7c7d", "0363100012181177": "p818182", "0363100012181208": "b775646", "0363100012181214": "b413431", "0363100012181216": "b6f5f5a", "0363100012181230": "b876554", "0363100012181248": "b311f1b", "0363100012181303": "b9d8d89", "0363100012181307": "b352319", "0363100012181329": "b523629", "0363100012181337": "b3b2320", "0363100012181379": "p71716e", "0363100012181380": "pe6e8eb", "0363100012181381": "b3a2d2a", "0363100012181422": "pdbcfde", "0363100012181520": "baa8176", "0363100012181523": "p717170", "0363100012181528": "p7c7b7b", "0363100012181531": "b584641", "0363100012181579": "p9e9c9b", "0363100012181607": "baa827c", "0363100012181624": "p8e8f92", "0363100012181640": "b69473a", "0363100012181713": "ba2796f", "0363100012181714": "p6e7074", "0363100012181805": "b705c57", "0363100012181871": "p868887", "0363100012181893": "pebe9d0", "0363100012181965": "b32221e", "0363100012181984": "b3b2620", "0363100012182040": "b3f2b1f", "0363100012182045": "b6e4b3e", "0363100012182046": "b6e4b3e", "0363100012182208": "b55392a", "0363100012182209": "pdadad9", "0363100012182210": "b967062", "0363100012182217": "b796b67", "0363100012182219": "p6d6e71", "0363100012182274": "b937260", "0363100012182279": "pae9e9c", "0363100012182318": "b9f8476", "0363100012182327": "p8a8b8e", "0363100012182329": "b3a2320", "0363100012182341": "pdcebee", "0363100012182345": "pede0cc", "0363100012182348": "b997764", "0363100012182354": "p838386", "0363100012182451": "pb2b3b7", "0363100012182455": "b655550", "0363100012182475": "b72625d", "0363100012182486": "pbdad9e", "0363100012182512": "b3d291d", "0363100012182515": "pd0c4c8", "0363100012182518": "b311f18", "0363100012182535": "b81614e", "0363100012182538": "b3f332f", "0363100012182541": "pe8dccf", "0363100012182578": "b39261b", "0363100012182620": "pe1d9d4", "0363100012182639": "b2d211e", "0363100012182647": "b574946", "0363100012182671": "b906661", "0363100012182709": "b4a342e", "0363100012182783": "b7f584f", "0363100012182796": "b4b372c", "0363100012182798": "b4c3027", "0363100012182799": "b442c21", "0363100012182913": "b32221e", "0363100012182921": "b352319", "0363100012183006": "pdbd5d7", "0363100012183007": "pd9d2d3", "0363100012183009": "b78514b", "0363100012183010": "b613c37", "0363100012183051": "b533829", "0363100012183053": "b452e22", "0363100012183056": "b6e4a3f", "0363100012183061": "pa9a6a2", "0363100012183102": "pdddcd7", "0363100012184744": "b352824", "0363100012184936": "b4f302c", "0363100012185388": "b3e2e2a", "0363100012185408": "baf8879", "0363100012185409": "b785348", "0363100012185487": "b907770", "0363100012185488": "ba37b6e", "0363100012185490": "b9c7568", "0363100012185491": "pa69e9e", "0363100012185492": "b9d7771", "0363100012185493": "b725952", "0363100012185501": "pe9d3ce", "0363100012185505": "b503729", "0363100012185594": "b5e402f", "0363100012185682": "b866553", "0363100012185774": "b413430", "0363100012185775": "b4c3f3b", "0363100012185776": "b4b3e3a", "0363100012185777": "b4e413d", "0363100012185844": "b533e38", "0363100012185921": "b35221d", "0363100012185922": "b4d403c", "0363100012186002": "b79514c", "0363100012186194": "b321f19", "0363100012186293": "b7f6a64", "0363100012186295": "pefe5d0", "0363100012187451": "b332723", "0363100012189306": "p7c7c7c", "0363100012190009": "p646465", "0363100012191524": "b6c554e", "0363100012191915": "b865d57", "0363100012193820": "b3e2522", "0363100012194130": "b2e211d", "0363100012195130": "b9e756c", "0363100012195326": "b4d3731", "0363100012198469": "peee4e1", "0363100012199086": "b3f332f", "0363100012201311": "b311f1a", "0363100012201595": "b5a4c49", "0363100012201628": "p666665", "0363100012201672": "pe6e8ea", "0363100012201848": "b594238", "0363100012201849": "pe8e8ed", "0363100012201906": "p707070", "0363100012202597": "b573530", "0363100012202598": "p727374", "0363100012202894": "pcee1e3", "0363100012202927": "pe2e9ec", "0363100012204466": "b4b3224", "0363100012204884": "p948f90", "0363100012205436": "b483b37", "0363100012205769": "b614636", "0363100012206529": "b756763", "0363100012207223": "b3c281d", "0363100012207383": "b7c594a", "0363100012207503": "p898a8b", "0363100012207608": "b79655f", "0363100012207830": "pe6e8ec", "0363100012208029": "b6e605c", "0363100012208083": "b342825", "0363100012208306": "b423632", "0363100012211328": "b75615b", "0363100012213454": "b54332f", "0363100012213742": "p5f5f62", "0363100012213743": "b83665d", "0363100012214711": "b4e413d", "0363100012214712": "b564742", "0363100012214713": "b413531", "0363100012216988": "b6a5651", "0363100012217017": "b866661", "0363100012217018": "b3b2f2b", "0363100012217213": "pe3e9ec", "0363100012217960": "b47302a", "0363100012220839": "b6b4d3b", "0363100012221008": "pe4e9ec", "0363100012223982": "b38261b", "0363100012229139": "ba48b84", "0363100012230945": "b574338", "0363100012233413": "b2d211e", "0363100012233469": "p989695", "0363100012233470": "ba97e78", "0363100012233474": "b9d8d89", "0363100012233478": "bac8976", "0363100012233632": "b2d211e", "0363100012233635": "pafb8bb", "0363100012235000": "peae7ea", "0363100012235415": "pe0eaed", "0363100012236172": "bb2867f", "0363100012236723": "pa5acaf", "0363100012236811": "b473732", "0363100012236859": "b886f62", "0363100012236871": "p81888a", "0363100012237078": "pdbd6d7", "0363100012237116": "p626367", "0363100012237127": "b302421", "0363100012237143": "b2d211e", "0363100012237174": "bb2867e", "0363100012237197": "pa5acae", "0363100012237582": "b483b38", "0363100012237702": "pe1eaed", "0363100012237706": "pa2a1a1", "0363100012237707": "b65423d", "0363100012237719": "b563a2a", "0363100012237787": "b39221f", "0363100012237788": "pab898f", "0363100012237848": "pe3e9ec", "0363100012238016": "pe6e1d7", "0363100012238017": "pe4ded4", "0363100012238067": "b331e1c", "0363100012238220": "pe8e8e9", "0363100012238251": "b48352f", "0363100012238259": "pe8e8e5", "0363100012238303": "b382c28", "0363100012238305": "b412d28", "0363100012238306": "b41312c", "0363100012238308": "b41302b", "0363100012238309": "p696c6f", "0363100012238323": "b3f2f2b", "0363100012238324": "b70625e", "0363100012238326": "pebe9d5", "0363100012238347": "p616264", "0363100012238351": "pe9e8e7", "0363100012238361": "b372b27", "0363100012238362": "b382b28", "0363100012238363": "b382b28", "0363100012238371": "b624f49", "0363100012238383": "p737476", "0363100012238386": "b32201b", "0363100012238387": "pe1d7d3", "0363100012238391": "b30221e", "0363100012238392": "b2f211d", "0363100012238393": "b321f19", "0363100012238396": "b6b4d49", "0363100012238397": "b78514c", "0363100012238398": "b6b4a45", "0363100012238399": "b684b47", "0363100012238475": "b5f3a35", "0363100012238487": "pf2e1c9", "0363100012238517": "b4d2e2a", "0363100012238518": "b60514d", "0363100012238519": "b936963", "0363100012238646": "pe3d4d2", "0363100012238648": "b78524d", "0363100012238649": "b71524d", "0363100012238733": "p908d88", "0363100012238744": "b4f3d38", "0363100012238751": "p727274", "0363100012238752": "b5a4c48", "0363100012238755": "b413430", "0363100012238756": "b594b47", "0363100012238758": "p767a7b", "0363100012238760": "p797a7c", "0363100012238763": "p808081", "0363100012238764": "p7f8080", "0363100012238770": "b774f4a", "0363100012238780": "b623f36", "0363100012238781": "b583531", "0363100012238782": "b402822", "0363100012238783": "b442a23", "0363100012238784": "b613e34", "0363100012238785": "b5e3d31", "0363100012238786": "b674339", "0363100012238787": "b68443a", "0363100012238788": "b664238", "0363100012238789": "b472c26", "0363100012238790": "b56352e", "0363100012238791": "b54342d", "0363100012238792": "b57362f", "0363100012238793": "b593730", "0363100012238840": "pe0dcd4", "0363100012238842": "b362621", "0363100012238940": "pdcdbd7", "0363100012238943": "b554135", "0363100012239000": "b744d47", "0363100012239038": "b6f4d43", "0363100012239088": "b331e1c", "0363100012239089": "pe9e8ea", "0363100012239093": "pe8e8ea", "0363100012239099": "b473a36", "0363100012239172": "b765645", "0363100012239173": "pe0eaed", "0363100012239175": "b775745", "0363100012239177": "p5f6567", "0363100012239179": "b4b3731", "0363100012239228": "pe4e9ec", "0363100012239229": "b584944", "0363100012239237": "b503c36", "0363100012239269": "b392925", "0363100012239271": "b5e514d", "0363100012239295": "b302017", "0363100012239324": "b754f47", "0363100012239340": "b623d38", "0363100012239361": "b69443b", "0363100012239363": "b634d46", "0363100012239365": "b5c443d", "0363100012239367": "b533e38", "0363100012239410": "b30201b", "0363100012239411": "p73787b", "0363100012239414": "b463632", "0363100012239418": "b2d211e", "0363100012239419": "b2e211d", "0363100012239420": "b352723", "0363100012239421": "b311f1a", "0363100012239422": "b2d211e", "0363100012239423": "b322218", "0363100012239424": "b3c2f2b", "0363100012239462": "b3e312e", "0363100012239476": "b402d28", "0363100012239503": "b43342f", "0363100012239613": "b513e38", "0363100012239614": "b685043", "0363100012239628": "p767a7d", "0363100012239630": "b53443f", "0363100012239679": "b735a53", "0363100012239833": "b714a45", "0363100012239848": "pabacaf", "0363100012239849": "p9e9692", "0363100012240018": "b5c4e4a", "0363100012240019": "b5a4c48", "0363100012240262": "p6d6e71", "0363100012240274": "b664637", "0363100012240312": "b7b534d", "0363100012240319": "b6f4843", "0363100012240345": "b8f6660", "0363100012240397": "pbfc1c2", "0363100012240405": "b625450", "0363100012240427": "b362926", "0363100012240445": "b695144", "0363100012240446": "b52342b", "0363100012240607": "bb0887a", "0363100012240608": "bae8778", "0363100012240695": "b58392d", "0363100012240696": "b442925", "0363100012240697": "b382c29", "0363100012240899": "b4b342e", "0363100012240914": "b39221f", "0363100012240921": "b9e786f", "0363100012240951": "b987764", "0363100012240953": "pc7b0a1", "0363100012240954": "b735442", "0363100012240955": "b765644", "0363100012240956": "ba27e6d", "0363100012240957": "bac8976", "0363100012240958": "p99897d", "0363100012240994": "b382c29", "0363100012240996": "b302421", "0363100012240999": "b2d211e", "0363100012241000": "b3d312d", "0363100012241004": "b987464", "0363100012241010": "p949695", "0363100012241221": "pdfdad9", "0363100012241313": "b644635", "0363100012241314": "b36241a", "0363100012241365": "b7e5650", "0363100012241373": "b5d4f4b", "0363100012241376": "b5d3934", "0363100012241498": "b49352f", "0363100012241553": "p999897", "0363100012241620": "b5d4f4b", "0363100012241621": "bb2867e", "0363100012241631": "pe9e8e4", "0363100012241662": "b403430", "0363100012241679": "b4d403d", "0363100012241920": "p6a6c6e", "0363100012241921": "b70625e", "0363100012241922": "p686a6e", "0363100012241991": "b331e1c", "0363100012242008": "p686969", "0363100012242096": "b473a36", "0363100012242142": "b2e211d", "0363100012242144": "b33241f", "0363100012242206": "b70513f", "0363100012242209": "b70513f", "0363100012242260": "p65676b", "0363100012242261": "b50433f", "0363100012242262": "p5f6064", "0363100012242265": "p6b6c6e", "0363100012242270": "pe2e1d3", "0363100012242465": "b5b3833", "0363100012242758": "b5d3f2f", "0363100012242805": "b3d2a25", "0363100012242826": "b463935", "0363100012242866": "b3e291e", "0363100012242926": "b875f59", "0363100012242927": "b6b4d3b", "0363100012242965": "b4b3934", "0363100012243031": "b4b3a35", "0363100012243112": "b593a33", "0363100012243113": "b764f4a", "0363100012243134": "b321f19", "0363100012243137": "b645652", "0363100012243142": "b6a463c", "0363100012243146": "p626366", "0363100012243198": "b776965", "0363100012243261": "b867773", "0363100012243265": "b7d574d", "0363100012243272": "b786863", "0363100012243279": "b2d211d", "0363100012243292": "pe8e7e5", "0363100012243320": "b654736", "0363100012243322": "b6a4b3a", "0363100012243323": "b684a38", "0363100012243324": "b775745", "0363100012243325": "b654636", "0363100012243330": "pc8d0d2", "0363100012243334": "pb8c3c5", "0363100012243498": "b5c3f2e", "0363100012243512": "b593d39", "0363100012243694": "b3e312e", "0363100012243697": "b885f59", "0363100012243741": "bae847a", "0363100012243786": "b2f201c", "0363100012243819": "b4d372a", "0363100012243825": "p8c8c90", "0363100012243826": "p999695", "0363100012244096": "paeaeae", "0363100012244183": "bae8977", "0363100012244330": "b5f3a35", "0363100012244336": "pa18d7b", "0363100012244350": "p79797c", "0363100012244416": "b402d28", "0363100012244514": "pe9e3cf", "0363100012244598": "b533f39", "0363100012244607": "p989392", "0363100012244652": "pe5e9eb", "0363100012244680": "b594b48", "0363100012244682": "b5b4c48", "0363100012244683": "b5a4d49", "0363100012244684": "b5d423c", "0363100012244685": "bad8976", "0363100012244686": "b6c483d", "0363100012244687": "b6c493d", "0363100012244688": "b6d4a3e", "0363100012244689": "b6c483e", "0363100012244721": "b8a615b", "0363100012244800": "b48322c", "0363100012244801": "b483c38", "0363100012244802": "b4b3e3a", "0363100012244818": "pc5b5a3", "0363100012244819": "b9d7b68", "0363100012244820": "pc5b4a0", "0363100012244826": "pe8e8ea", "0363100012244847": "b483b38", "0363100012244861": "b4b3427", "0363100012244865": "b533d31", "0363100012244872": "p7b8080", "0363100012244873": "bac8976", "0363100012244874": "p8e8b89", "0363100012244875": "p8e8b8a", "0363100012244876": "p908e8d", "0363100012244877": "p949291", "0363100012244888": "b6e5e5a", "0363100012244889": "b6b5d59", "0363100012244930": "pe8e8e6", "0363100012244937": "b614b44", "0363100012244941": "b594b48", "0363100012245311": "p747576", "0363100012245312": "p868584", "0363100012245320": "b3c302c", "0363100012245325": "pdcd8d7", "0363100012245488": "b5d423e", "0363100012245490": "b55403a", "0363100012245491": "b493c38", "0363100012245492": "b332622", "0363100012245493": "b3f302b", "0363100012245506": "b4e3a2f", "0363100012245507": "b2d211e", "0363100012245607": "b66423a", "0363100012245608": "b3f322e", "0363100012245612": "b473833", "0363100012245614": "b4b3d39", "0363100012245616": "b4a3c38", "0363100012245618": "b433632", "0363100012245673": "b55352e", "0363100012245676": "b3d312d", "0363100012245678": "b392620", "0363100012245739": "b4c3731", "0363100012245740": "b43312c", "0363100012245741": "b4e3431", "0363100012245742": "b886755", "0363100012245770": "b5a3e35", "0363100012245775": "b7f706c", "0363100012245787": "b3c281d", "0363100012245788": "b463530", "0363100012245789": "b3d2a24", "0363100012245805": "b321f19", "0363100012246036": "b756763", "0363100012246037": "b583935", "0363100012246038": "b352824", "0363100012246040": "b443733", "0363100012246118": "b2f2320", "0363100012246127": "b41332f", "0363100012246161": "b8b7a75", "0363100012246190": "pd5cfcc", "0363100012246241": "b483b37", "0363100012246242": "b473a37", "0363100012246252": "b73635e", "0363100012246257": "b987364", "0363100012246287": "b322019", "0363100012246329": "peddacc", "0363100012246413": "b81604e", "0363100012246414": "b795a48", "0363100012246415": "b453531", "0363100012246416": "b413531", "0363100012246417": "b403430", "0363100012246448": "b7d5e4c", "0363100012246466": "b4b3833", "0363100012246473": "p5f605e", "0363100012246474": "b2d211e", "0363100012246476": "pd8ecef", "0363100012246477": "pd8ecef", "0363100012246503": "pe9e4d6", "0363100012246504": "pe9e9df", "0363100012246608": "b554744", "0363100012246609": "b624035", "0363100012246610": "b50433f", "0363100012246612": "b564642", "0363100012246613": "b56433e", "0363100012246614": "b554641", "0363100012246615": "b574945", "0363100012246632": "pe6e8ed", "0363100012246829": "b604e48", "0363100012246839": "bb0877c", "0363100012246848": "b35201d", "0363100012246869": "pb9abaa", "0363100012246878": "b534542", "0363100012246886": "pede8df", "0363100012246887": "b4a3224", "0363100012246905": "b573a2b", "0363100012246906": "pc3b9b1", "0363100012246907": "b785846", "0363100012246977": "pe8e8e7", "0363100012246981": "p5e5f62", "0363100012246982": "b473a36", "0363100012246987": "b463936", "0363100012247000": "b875e59", "0363100012247011": "b89605b", "0363100012247023": "pb8c4c6", "0363100012247024": "pdfeaed", "0363100012247030": "b321f1a", "0363100012247031": "pe6e8ec", "0363100012247032": "b382824", "0363100012247038": "bb1867f", "0363100012247115": "pe2dfd3", "0363100012247116": "pe2ded3", "0363100012247189": "p9b9ea0", "0363100012247193": "b7e605c", "0363100012247474": "b2d211e", "0363100012247491": "pe0deda", "0363100012247578": "pefe4cb", "0363100012247590": "p656567", "0363100012247591": "b534642", "0363100012247592": "p636468", "0363100012247596": "b372a26", "0363100012247598": "pe4e9ec", "0363100012247611": "b61483e", "0363100012247660": "b3f2623", "0363100012247661": "b412724", "0363100012247662": "b3d2521", "0363100012247663": "b432825", "0363100012247664": "b3c2421", "0363100012247672": "b4c2e2a", "0363100012247719": "b6f5852", "0363100012247745": "b5d423f", "0363100012247746": "b574a46", "0363100012247780": "pe5e9eb", "0363100012247781": "pe6e8ec", "0363100012247783": "pe6e8ec", "0363100012247785": "p6e6f70", "0363100012247796": "b5b4d49", "0363100012247797": "b5f514d", "0363100012247798": "b5b4a46", "0363100012247877": "bac8976", "0363100012247880": "b574945", "0363100012247942": "b5f514d", "0363100012248025": "pe9e6de", "0363100012248028": "pd7d8db", "0363100012248037": "b2d211d", "0363100012248039": "b533c35", "0363100012248057": "b3b271c", "0363100012248206": "b462f22", "0363100012248207": "b442e21", "0363100012248208": "b452f22", "0363100012248209": "p626462", "0363100012248217": "b997764", "0363100012248404": "b44342f", "0363100012248405": "p666667", "0363100012248460": "b50433f", "0363100012248461": "b473a36", "0363100012248462": "b4c3832", "0363100012248470": "b47322b", "0363100012248471": "b49362b", "0363100012248472": "b4a352e", "0363100012248473": "b433531", "0363100012248474": "b443632", "0363100012248475": "b46332e", "0363100012248532": "b86605b", "0363100012248680": "pefd7c4", "0363100012248681": "pbaaaa1", "0363100012248682": "pafa49b", "0363100012248684": "pb1a39a", "0363100012248685": "b503329", "0363100012248714": "b856452", "0363100012248742": "b775745", "0363100012248744": "b755543", "0363100012248761": "pe5e9eb", "0363100012248762": "pe8e8ea", "0363100012248763": "pe6e8ea", "0363100012248767": "b66403b", "0363100012248785": "pe5e8ec", "0363100012248786": "b3f312d", "0363100012248804": "b3b2b27", "0363100012248820": "b45342f", "0363100012248824": "b75554e", "0363100012248825": "b79534a", "0363100012248865": "b5a403c", "0363100012248866": "b5d403c", "0363100012248869": "b5e413d", "0363100012248870": "b5d3e39", "0363100012248902": "b5e413d", "0363100012248903": "b614440", "0363100012248965": "b5b413d", "0363100012248966": "b5e3f3b", "0363100012248967": "b57413b", "0363100012249002": "b39261b", "0363100012249042": "b31201b", "0363100012249118": "b483c38", "0363100012249119": "b422f2a", "0363100012249123": "pcfdfe2", "0363100012249130": "b432825", "0363100012249139": "pe2e9ec", "0363100012249140": "pe0eaed", "0363100012249191": "b3c302c", "0363100012249362": "b594b48", "0363100012249370": "pbcbfc4", "0363100012249414": "b331e1c", "0363100012249439": "b40302b", "0363100012249482": "b3c302c", "0363100012249488": "pe4e2e3", "0363100012249489": "pdcd8d7", "0363100012249500": "pd7d7d4", "0363100012249502": "pbebfbf", "0363100012249504": "pe6e6e6", "0363100012249505": "pe8e8e8", "0363100012249506": "pb0b0b1", "0363100012249509": "p5f6363", "0363100012249510": "p868688", "0363100012249520": "b2d211d", "0363100012249529": "b68423d", "0363100012249531": "b7e584e", "0363100012249546": "b2e211d", "0363100012249552": "b3c251f", "0363100012249558": "b50312d", "0363100012249612": "p626468", "0363100012249614": "b4e413d", "0363100012249642": "pf0e8cb", "0363100012249658": "b2d211d", "0363100012249661": "b412b25", "0363100012249680": "b7d554f", "0363100012249713": "b8a615b", "0363100012249720": "b8f6660", "0363100012249731": "b655753", "0363100012249760": "b534642", "0363100012249763": "b503b35", "0363100012249770": "p7d8285", "0363100012249778": "b764f49", "0363100012249782": "b4a3529", "0363100012249797": "pdfd6d5", "0363100012249798": "pe7e8e8", "0363100012249932": "peae8e6", "0363100012249960": "b7c554c", "0363100012249963": "b7c5f4f", "0363100012250003": "ba17670", "0363100012250004": "pe2ddd3", "0363100012250005": "p6d6e6c", "0363100012250007": "b452e21", "0363100012250009": "pe1ddd4", "0363100012250011": "p828483", "0363100012250017": "b312420", "0363100012250018": "pe3ded2", "0363100012250019": "b332219", "0363100012250042": "b33211b", "0363100012250153": "b2d211e", "0363100012250200": "pe6ddd0", "0363100012250203": "b998a85", "0363100012250222": "pdcdcd7", "0363100012250228": "b4b3e3a", "0363100012250230": "b452b24", "0363100012250237": "b53322e", "0363100012250239": "b594b47", "0363100012250247": "pebe9d7", "0363100012250249": "b5a3d2c", "0363100012250250": "b5f3a35", "0363100012250251": "pb9bab9", "0363100012250378": "pd8dada", "0363100012250379": "pd8dada", "0363100012250383": "pddded9", "0363100012250388": "p8e8f8e", "0363100012250392": "pe0e0d4", "0363100012250399": "pd3d4cf", "0363100012250605": "b423632", "0363100012250609": "b644541", "0363100012250628": "b2d211e", "0363100012250630": "b2d211e", "0363100012250702": "peae8e7", "0363100012250703": "peae8e7", "0363100012250704": "peae7e7", "0363100012250705": "peae8e4", "0363100012250706": "peae7df", "0363100012250707": "pebe8e2", "0363100012250759": "pe5dddc", "0363100012250801": "p8c898b", "0363100012250902": "pceb8ac", "0363100012250903": "b936c61", "0363100012250905": "bb0867b", "0363100012250919": "p838284", "0363100012250998": "pe5d4d1", "0363100012250999": "pe4d4d1", "0363100012251223": "pe0eaec", "0363100012251237": "b442e28", "0363100012251287": "b514440", "0363100012251303": "b8b6a57", "0363100012251336": "b5d3c37", "0363100012251424": "b593632", "0363100012251425": "b533b35", "0363100012251427": "b503c36", "0363100012251428": "p656767", "0363100012251429": "b4d3d38", "0363100012251430": "b54403a", "0363100012251431": "p646667", "0363100012251433": "pede7e0", "0363100012251434": "pebe5da", "0363100012251437": "pefe6dd", "0363100012251459": "b8c6b59", "0363100012251487": "pe1dad3", "0363100012251532": "pdcd9d7", "0363100012251546": "pcfc9c6", "0363100012251554": "p5f6165", "0363100012251556": "b563c2c", "0363100012251630": "b2d211e", "0363100012251648": "p9e978c", "0363100012251649": "b5e4130", "0363100012251787": "b34211c", "0363100012251802": "b33201a", "0363100012251908": "b482c28", "0363100012251909": "b7a524d", "0363100012251910": "b724b45", "0363100012251911": "b734b46", "0363100012251937": "b442926", "0363100012251938": "b432825", "0363100012251939": "b452a27", "0363100012251982": "pc0b4a6", "0363100012252112": "b7b6152", "0363100012252114": "b674538", "0363100012252163": "b402c26", "0363100012252207": "b5d3934", "0363100012252212": "pd8cfca", "0363100012252221": "pe9e8e8", "0363100012252229": "pc6c4c1", "0363100012252248": "b825a54", "0363100012252249": "b805852", "0363100012252250": "b89615b", "0363100012252260": "b937163", "0363100012252264": "b825f5a", "0363100012252266": "pbac5c8", "0363100012252286": "p989899", "0363100012252320": "b8d7369", "0363100012252329": "p808284", "0363100012252330": "p787b7e", "0363100012252331": "b785e57", "0363100012252332": "b968783", "0363100012252333": "b90786b", "0363100012252340": "b805a55", "0363100012252351": "b613c36", "0363100012252471": "b311f1a", "0363100012252472": "b4e3327", "0363100012252496": "p616162", "0363100012252516": "b584236", "0363100012252528": "b40332f", "0363100012252529": "b52322e", "0363100012252530": "b433633", "0363100012252548": "b61453c", "0363100012252692": "b302017", "0363100012252706": "b554743", "0363100012252764": "b3d2e29", "0363100012252765": "p686a69", "0363100012252767": "b4e3b35", "0363100012252768": "b7b5b49", "0363100012252772": "b331e1c", "0363100012252776": "b765345", "0363100012252781": "p787e80", "0363100012252782": "b856452", "0363100012252783": "b402b1f", "0363100012252784": "b6a493b", "0363100012252800": "b382823", "0363100012252823": "b302017", "0363100012252825": "b483123", "0363100012252827": "b584a46", "0363100012252834": "b321f1a", "0363100012252835": "b9c726c", "0363100012252849": "pd4d0c9", "0363100012252854": "b322018", "0363100012252855": "b34201a", "0363100012252857": "b664836", "0363100012252863": "ba57b72", "0363100012252864": "ba57c73", "0363100012252865": "b69433e", "0363100012252866": "bab8178", "0363100012252867": "bad8379", "0363100012252872": "bb1867f", "0363100012252873": "pd7d7db", "0363100012252981": "b2d211e", "0363100012252988": "b675955", "0363100012252997": "b331e1c", "0363100012253060": "b2d211e", "0363100012253315": "b726460", "0363100012253344": "b43302b", "0363100012253353": "b473023", "0363100012253418": "b69463a", "0363100012253432": "b946a65", "0363100012253499": "pd8dcda", "0363100012253520": "b3e2621", "0363100012253521": "b57382c", "0363100012253522": "b765e51", "0363100012253532": "p717375", "0363100012253538": "b3b261d", "0363100012253547": "b786058", "0363100012253551": "b9e7670", "0363100012253580": "pd9ecee", "0363100012253603": "b74645f", "0363100012253628": "b3e2e29", "0363100012253654": "p8d8b88", "0363100012253656": "pdfded9", "0363100012253698": "b79524c", "0363100012253700": "b473b37", "0363100012253701": "b4e3832", "0363100012253703": "b573c2c", "0363100012253707": "b392925", "0363100012253715": "b5c4c47", "0363100012253733": "b604541", "0363100012253766": "p919290", "0363100012253789": "b936c61", "0363100012253790": "b2d211e", "0363100012253816": "p838383", "0363100012254030": "p5d6264", "0363100012254032": "b35201d", "0363100012254038": "b2d211e", "0363100012254041": "b372824", "0363100012254080": "b503d38", "0363100012254088": "b4f403b", "0363100012254101": "pe2d9d3", "0363100012254103": "pe2d9d3", "0363100012254106": "pe2d8d3", "0363100012254107": "pe2d8d3", "0363100012254114": "p948e8c", "0363100012254115": "p98918e", "0363100012254117": "p97918e", "0363100012254332": "b594c48", "0363100012254336": "pe6e8ea", "0363100012254387": "pe1e0d4", "0363100012254391": "b5e504c", "0363100012254406": "pe3e9ed", "0363100012254409": "b524541", "0363100012254411": "p8a8b8f", "0363100012254419": "b453531", "0363100012254431": "b6d4b41", "0363100012254472": "b311f18", "0363100012254519": "b362a26", "0363100012254521": "b594944", "0363100012254525": "b786053", "0363100012254542": "b302017", "0363100012254552": "b7e5b4c", "0363100012254583": "b866453", "0363100012254592": "pe8e9e0", "0363100012254600": "b5e504c", "0363100012254671": "b40322e", "0363100012254674": "b423632", "0363100012254675": "b3f332f", "0363100012254677": "b40322e", "0363100012254787": "b2d211e", "0363100012254922": "p9c9695", "0363100012254971": "b66524c", "0363100012255037": "b7c544f", "0363100012255052": "b493d39", "0363100012255064": "b2d211e", "0363100012255065": "b331e1c", "0363100012255066": "b331e1c", "0363100012255067": "b331e1c", "0363100012255068": "b896756", "0363100012570103": "b866e61", "0363100012570133": "pdfeaed", "0363100012570345": "p686969", "0363100012570570": "bad897b", "0363100012571426": "b3c2822", "0363100012571562": "b302017", "0363100012571586": "b40302c", "0363100012571642": "b653f3a", "0363100012571651": "p7e8385", "0363100012571669": "pebe7e2", "0363100012571670": "b432c21", "0363100012572083": "b8e655e", "0363100012572085": "b76524d", "0363100012572086": "b764f4a", "0363100012572087": "b6e514d", "0363100012572088": "b694b47", "0363100012572325": "b6f503e", "0363100100091787": "p838382", "0457100000026393": "ba78572", "0457100000026691": "pb6b5b3", "0457100000026789": "b61534f", "0457100000054100": "p868687", "0457100000054101": "p868688", "0457100000054102": "p808081", "0457100000054108": "p89898a", "0457100000054140": "b412e29", "0457100000054154": "b69554f", "0457100000054155": "p7a7a7a", "0457100000054202": "p6b6b6c", "0457100000054209": "p757474", "0457100000054214": "b725a53", "0457100000054215": "b665854", "0457100000054267": "pe9e8e7", "0457100000054359": "pc1bfbc", "0457100000054523": "b927463", "0457100000054525": "b765e57", "0457100000054527": "p838384", "0457100000054536": "b876654", "0457100000054547": "b927463", "0457100000054554": "p7d7c7d", "0457100000054555": "b988073", "0457100000054556": "p7f7f7f", "0457100000054557": "b977f78", "0457100000054561": "b957b6c", "0457100000054568": "b906f5c", "0457100000054661": "b84695a", "0457100000054662": "b80685b", "0457100000054675": "b816657", "0457100000054677": "b8a6f60", "0457100000054681": "b8c7467", "0457100000054685": "p686767", "0457100000054686": "b876f62", "0457100000054687": "b8d7568", "0457100000054695": "b5d4d48", "0457100000054698": "p6c6c6c", "0457100000055091": "b64514c", "0457100000055264": "b42322e", "0457100000055308": "p818181", "0457100000055338": "pdbd5d7", "0457100000055507": "b493b37", "0457100000055590": "pe0ded5", "0457100000055594": "pdfded5", "0457100000055609": "p6d7074", "0457100000055654": "pd0dfe1", "0457100000055661": "b8b6a57", "0457100000056284": "b4d3426", "0457100000056291": "b543b2c", "0457100000056319": "p727273", "0457100000056320": "p6e6f70", "0457100000056321": "p797b7a", "0457100000056443": "b6f5750", "0457100000056445": "b644038", "0457100000056447": "b845c56", "0457100000056448": "b433633", "0457100000056449": "b402a24", "0457100000056461": "b8c635d", "0457100000056475": "b483428", "0457100000056489": "pdcebee", "0457100000056502": "b4e3526", "0457100000056604": "b4d3426", "0457100000056630": "b4e3a34", "0457100000056635": "pb6afb1", "0457100000056650": "pe8e9dc", "0457100000056881": "b613c37", "0457100000056895": "pf3e5c9", "0457100000057001": "b66514b", "0457100000057002": "b5c3f2e", "0457100000057004": "pe8e8ea", "0457100000057009": "bac8976", "0457100000057054": "b6c5549", "0457100000057055": "b785a4b", "0457100000057071": "b72625d", "0457100000057073": "b785947", "0457100000057079": "b795c4c", "0457100000057087": "b74605a", "0457100000057478": "pe7e8ec", "0457100000057636": "p868686", "0457100000057653": "b926962", "0457100000057690": "p969798", "0457100000057747": "p878b8e", "0457100000057749": "b43332f", "0457100000057803": "p757578", "0457100000057804": "p66676a", "0457100000057805": "b443733", "0457100000057806": "p5f6063", "0457100000057808": "b4f423e", "0457100000057958": "pe8e1db", "0457100000058190": "b6e605c", "0457100000058193": "p777879", "0457100000058195": "p7a7d7f", "0457100000058196": "p8b8d90", "0457100000058198": "p939699", "0457100000058212": "b3d312d", "0457100000058214": "b463632", "0457100000058396": "b5e4130", "0457100000058650": "pdcd8d7", "0457100000058707": "pe5dad1", "0457100000058751": "p65676a", "0457100000058983": "b4f3229", "0457100000058996": "pe7e8eb", "0457100000059045": "pe9e8e7", "0457100000059103": "b2e201c", "0457100000059110": "p9b8f8c", "0457100000059112": "pdddad6", "0457100000059162": "p6b6b6f", "0457100000059163": "p898783", "0457100000059170": "p7d7e81", "0457100000059384": "b634d46", "0457100000059409": "b5f524e", "0457100000059438": "b6e605c", "0457100000059609": "p666667", "0457100000059610": "b6d5d58", "0457100000059611": "p6f6f6f", "0457100000059618": "b6f5b56", "0457100000059619": "p676768", "0457100000059620": "b78615a", "0457100000059621": "b776059", "0457100000059622": "p646363", "0457100000059623": "b7a635c", "0457100000059628": "p686768", "0457100000059712": "b735c55", "0457100000059713": "p7e7d7d", "0457100000059717": "p747474", "0457100000059724": "b654f43", "0457100000059726": "b685145", "0457100000059790": "b6c564f", "0457100000059796": "p7a7c7e", "0457100000060231": "p68686a", "0457100000060235": "p626365", "0457100000060236": "p656567", "0457100000060245": "p656667", "0457100000060247": "p717273", "0457100000060297": "p98948f", "0457100000060298": "p93908b", "0457100000060299": "p938e8b", "0457100000060300": "p928e8b", "0457100000060509": "b6e4f3e", "0457100000061138": "b7b6d69", "0457100000061139": "b81726e", "0457100000061675": "ba27b6e", "0457100000061686": "bac807a", "0457100000061688": "b926961", "0457100000061691": "b966e63", "0457100000061693": "b846862", "0457100000061695": "p78797b", "0457100000061696": "b523935", "0457100000061711": "p69696a", "0457100000061712": "p7b7c7c", "0457100000061715": "p666668", "0457100000061716": "pa0a0a3", "0457100000061717": "p97999c", "0457100000061871": "b2d211e", "0457100000061887": "b4d3934", "0457100000061967": "p908e8c", "0457100000062018": "b3d302c", "0457100000062025": "b9c8376", "0457100000062026": "pdbdcd8", "0457100000062027": "ba58c7e", "0457100000062070": "b50433f", "0457100000062071": "b5a433c", "0457100000062072": "b514340", "0457100000062121": "b736561", "0457100000062123": "p8f9396", "0457100000062124": "b4b3d39", "0457100000062126": "p9d9695", "0457100000062141": "b625450", "0457100000062144": "pb2b2b2", "0457100000062146": "b53443f", "0457100000062152": "pdeddd6", "0457100000062155": "b483b37", "0457100000062381": "b4e403d", "0457100000062385": "b3c2a25", "0457100000062386": "p616466", "0457100000062397": "ba68674", "0457100000062398": "bac8976", "0457100000062438": "b564945", "0457100000062440": "b584944", "0457100000062442": "b554844", "0457100000062457": "p606366", "0457100000062458": "b50433f", "0457100000062500": "pdfdcd5", "0457100000062508": "pe0dcd5", "0457100000062509": "pdfdcd5", "0457100000062511": "pdfdcd5", "0457100000062512": "pe0dcd5", "0457100000062513": "pdedbd6", "0457100000062514": "pdfdcd5", "0457100000062528": "pe7e8e9", "0457100000062530": "b584844", "0457100000062537": "b594843", "0457100000062538": "b564743", "0457100000062600": "b331e1c", "0457100000062601": "b2f201c", "0457100000062611": "b3b2320", "0457100000062619": "b2d211e", "0457100000062622": "pbabec0", "0457100000062650": "b4e413d", "0457100000062651": "b533e38", "0457100000062652": "b554844", "0457100000062653": "p76777b", "0457100000062657": "b4b3e3b", "0457100000062722": "p959492", "0457100000062730": "b3b2f2c", "0457100000062731": "b3e322e", "0457100000062736": "pece4e2", "0457100000062737": "peae7ea", "0457100000062742": "b483b37", "0457100000062743": "b4c3f3b", "0457100000062756": "b45312b", "0457100000062757": "p636566", "0457100000062759": "pe7e8e9", "0457100000062770": "p616365", "0457100000062779": "b2f201c", "0457100000062788": "b2e201d", "0457100000062801": "p89898a", "0457100000062803": "p888886", "0457100000062850": "b766763", "0457100000062868": "b7b6761", "0457100000063582": "b403330", "0457100000063812": "pd8d8da", "0457100000063822": "b644a47", "0457100000064147": "b7b574b", "0457100000064150": "b886058", "0457100000064151": "b855e56", "0457100000064153": "b7c5e4f", "0457100000064179": "b7a534c", "0457100000064262": "b714c43", "0457100000064685": "p676769", "0457100000064822": "b6b5651", "0457100000064836": "b5b4843", "0457100000064892": "b4c3f3c", "0457100000064896": "p6b6b6d", "0457100000065223": "b714a44", "0457100000065225": "b6b4642", "0457100000065227": "b7e5651", "0457100000065231": "b68423d", "0457100000065239": "b744c47", "0457100000065253": "b744d48", "0457100000065255": "b5a4a46", "0457100000065257": "b5e4c47", "0457100000065259": "b744d48", "0457100000065273": "b553d36", "0457100000065275": "b5f3a35", "0457100000065277": "b584641", "0457100000065283": "b714a44", "0457100000065425": "b714a44", "0457100000065427": "b5b453f", "0457100000065429": "b5d4741", "0457100000065435": "b5f4b45", "0457100000065455": "b866055", "0457100000065457": "b7e584d", "0457100000065459": "b805b4f", "0457100000065465": "p9e9491", "0457100000065467": "b856054", "0457100000065469": "b845d53", "0457100000065475": "b7a554a", "0457100000065488": "b7f594f", "0457100000065496": "b7f594e", "0457100000065497": "b785349", "0457100000065503": "b815c50", "0457100000065526": "b805752", "0457100000065575": "b78504b", "0457100000065577": "b734c47", "0457100000065784": "b5d4c47", "0457100000066020": "b5b4d49", "0457100000066022": "b956d67", "0457100000066023": "b594944", "0457100000066035": "b403330", "0457100000066040": "p959088", "0457100000066041": "p939088", "0457100000066044": "b9b8073", "0457100000066128": "pe6e0d1", "0457100000066129": "pe5dfd1", "0457100000066131": "pe6d9d0", "0457100000066712": "b2d211e", "0457100000067320": "p666768", "0457100000067322": "p6d6d6d", "0457100000067327": "p767676", "0457100000067328": "p6f6f6f", "0457100000067500": "b4e3a35", "0457100000067502": "bb28680", "0457100000067503": "bae837b", "0457100000067515": "p9b8f8a", "0457100000067518": "peae2d9", "0457100000067519": "pe2dbd3", "0457100000067644": "b3f332f", "0457100000067645": "b46302a", "0457100000067646": "b916f5d", "0457100000067647": "p767a7d", "0457100000067649": "b51312d", "0457100000067650": "p938a86", "0457100000067651": "p978d88", "0457100000067653": "pe6d8d0", "0457100000067685": "b654945", "0457100000067686": "b6d4e49", "0457100000067687": "b4b3e3a", "0457100000067688": "b584a47", "0457100000067689": "b4d403c", "0457100000067690": "b524541", "0457100000067828": "b443834", "0457100000068319": "b50403c", "0457100000068349": "b805a4f", "0457100000068350": "b403330", "0457100000068351": "b7a534c", "0457100000068352": "b785349", "0457100000068353": "b735147", "0457100000068354": "b775149", "0457100000068355": "b7a544a", "0457100000068356": "b785348", "0457100000068358": "b795349", "0457100000068394": "p696b69", "0457100000068396": "b4c3d38", "0457100000068397": "b4a3d3a", "0457100000068398": "b463936", "0457100000068399": "b4d403c", "0457100000068423": "b79625c", "0457100000068424": "b725f59" } };
+
+  // src/canalRecall/buurtProfiles/modern-pand-wall-corrections.json
+  var modern_pand_wall_corrections_default = {
     schemaVersion: 1,
-    revision: "555c5e568d5cc6f9",
-    licence: "measured from Gemeente Amsterdam panoramas, CC BY 4.0",
-    walls: {},
-    note: "Empty on purpose (2026-10-30): the 320 px thumbnail samples are too close and steep (Haarlemmer Houttuinen: 8.6 m at pitch 39 read balcony shadow as dark brick). Needs a quality gate before per-pand walls ship; see TODO."
+    note: "Hand corrections to modern-pand-walls.json (derive.ts output) where the panorama sample read something other than the wall. Each row cites the photo; modernPandWall() prefers a correction over the measured row, so a derive.ts re-run keeps it.",
+    walls: {
+      "0363100012095236": {
+        wall: "b6e4a42",
+        measured: "b2f201c",
+        why: 'Feedback 174f6f (2026-11-13, "way too dark for our color palette"): Spaarndammerdijk 1-11 / Spaarndammerstraat 151 (2005, Albert Heijn) is red-brown brick piers between deep dark loggias; the per-pand sample averaged the loggia shadow into the brick. The piers read #594b49 raw on the overcast 2022 panorama thumbnail (pand-reference fbm2), a red-brown brick; drawn as #6e4a42 by judgement (wall colour by judgement, 2026-11-14).',
+        source: "Gemeente Amsterdam panorama thumbnail via scripts/pand-reference/run.ts --ids=0363100012095236 (CC BY 4.0)"
+      },
+      "0363100012061397": {
+        wall: "b412d28",
+        measured: "b302017",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 76 % of the centre box is sky, so the facade read near-black at raw rgb(26,28,26) whatever its colour; drawn in the lower-quartile wall of the buurt's 16 other measured modern pands (1997, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_10-43-25_02288/?width=320&aspect=1&fov=33&heading=169&pitch=35 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012061476": {
+        wall: "b847573",
+        measured: "b2f201c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(35,36,35); the centre box without its dark pixels (82 % of it) reads rgb(123,120,127), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-26_13-32-36_00229/?width=320&aspect=1&fov=70&heading=198&pitch=45 (captured 2025-09-26, CC BY 4.0)"
+      },
+      "0363100012063684": {
+        wall: "b3f322e",
+        measured: "b36241a",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 88 % of the centre box is sky, so the facade read near-black at raw rgb(33,39,38) whatever its colour; drawn in the lower-quartile wall of the buurt's 16 other measured modern pands (1958, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-17_11-47-20_01915/?width=320&aspect=1&fov=70&heading=279&pitch=41 (captured 2025-07-17, CC BY 4.0)"
+      },
+      "0363100012065775": {
+        wall: "b4c3f3b",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(32,28,30); the centre box without its dark pixels (72 % of it) reads rgb(64,66,67), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_10_02_08_06_04_00328/?width=320&aspect=1&fov=70&heading=93&pitch=27 (captured 2025-10-02, CC BY 4.0)"
+      },
+      "0363100012066167": {
+        wall: "b61483e",
+        measured: "b321f19",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 84 % of the centre box is sky, so the facade read near-black at raw rgb(39,35,30) whatever its colour; drawn in the lower-quartile wall of the buurt's 1 other measured modern pands (2001, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001082_pano_0004_000097/?width=320&aspect=1&fov=70&heading=237&pitch=18 (captured 2019-02-11, CC BY 4.0)"
+      },
+      "0363100012067304": {
+        wall: "b84797b",
+        measured: "b2d211d",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(22,20,23); the centre box without its dark pixels (96 % of it) reads rgb(114,121,120), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_10_01_11_49_16_00508/?width=320&aspect=1&fov=70&heading=263&pitch=45 (captured 2025-10-01, CC BY 4.0)"
+      },
+      "0363100012067449": {
+        wall: "b3f332f",
+        measured: "b332723",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 64 % of the centre box is sky, so the facade read near-black at raw rgb(42,41,44) whatever its colour; drawn in the lower-quartile wall of the buurt's 16 other measured modern pands (1989, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-30_05-16-46_00405/?width=320&aspect=1&fov=39&heading=173&pitch=43 (captured 2025-06-30, CC BY 4.0)"
+      },
+      "0363100012067630": {
+        wall: "b74797b",
+        measured: "b2d211d",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(26,27,30); the centre box without its dark pixels (63 % of it) reads rgb(82,88,88), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_09-52-43_00765/?width=320&aspect=1&fov=30&heading=336&pitch=22 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012068422": {
+        wall: "b493c38",
+        measured: "b2f201c",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 71 % of the centre box is sky, so the facade read near-black at raw rgb(33,36,37) whatever its colour; drawn in the lower-quartile wall of the buurt's 15 other measured modern pands (1989, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_09-59-55_00226/?width=320&aspect=1&fov=30&heading=99&pitch=45 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012068892": {
+        wall: "b6d6e71",
+        measured: "b2d211e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 66 % of the centre box is sky, so the facade read near-black at raw rgb(34,36,37) whatever its colour; drawn in the lower-quartile wall of the buurt's 3 other measured modern pands (1998, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002585_pano_0002_000890/?width=320&aspect=1&fov=36&heading=358&pitch=45 (captured 2022-05-18, CC BY 4.0)"
+      },
+      "0363100012071487": {
+        wall: "b7b5f4e",
+        measured: "b34211c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(41,37,33); the centre box without its dark pixels (60 % of it) reads rgb(107,101,92), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002401_pano_0003_000021/?width=320&aspect=1&fov=70&heading=128&pitch=26 (captured 2022-01-07, CC BY 4.0)"
+      },
+      "0363100012072124": {
+        wall: "b654c44",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(18,3,2); the centre box without its dark pixels (52 % of it) reads rgb(87,81,75), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001209_pano_0001_000357/?width=320&aspect=1&fov=70&heading=335&pitch=18 (captured 2019-06-03, CC BY 4.0)"
+      },
+      "0363100012072376": {
+        wall: "b4b3e3a",
+        measured: "b38241e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 68 % of the centre box is sky, so the facade read near-black at raw rgb(43,42,38) whatever its colour; drawn in the lower-quartile wall of the buurt's 10 other measured modern pands (2000, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_09-52-43_01096/?width=320&aspect=1&fov=47&heading=15&pitch=8 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012072691": {
+        wall: "bd1d8da",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(37,37,36); the centre box without its dark pixels (61 % of it) reads rgb(163,175,171), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_06-03-21_01155/?width=320&aspect=1&fov=30&heading=46&pitch=10 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012073607": {
+        wall: "b716f71",
+        measured: "b312522",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(40,40,40); the centre box without its dark pixels (74 % of it) reads rgb(100,102,100), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-18_07-44-47_02483/?width=320&aspect=1&fov=30&heading=131&pitch=45 (captured 2025-06-18, CC BY 4.0)"
+      },
+      "0363100012073817": {
+        wall: "be7e8ea",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(23,18,18); the centre box without its dark pixels (70 % of it) reads rgb(243,248,241), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_10_01_09_07_51_00991/?width=320&aspect=1&fov=70&heading=352&pitch=9 (captured 2025-10-01, CC BY 4.0)"
+      },
+      "0363100012077647": {
+        wall: "b807f7f",
+        measured: "b38251f",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(44,45,42); the centre box without its dark pixels (90 % of it) reads rgb(127,133,133), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-16_11-54-38_01270/?width=320&aspect=1&fov=30&heading=116&pitch=38 (captured 2025-07-16, CC BY 4.0)"
+      },
+      "0363100012079510": {
+        wall: "b382621",
+        measured: "b30201b",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 78 % of the centre box is sky, so the facade read near-black at raw rgb(26,31,30) whatever its colour; drawn in the lower-quartile wall of the buurt's 4 other measured modern pands (2010, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_09-21-07_00390/?width=320&aspect=1&fov=70&heading=51&pitch=45 (captured 2025-09-25, CC BY 4.0)"
+      },
+      "0363100012080605": {
+        wall: "ba5aaad",
+        measured: "b321f1a",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(31,31,28); the centre box without its dark pixels (94 % of it) reads rgb(120,130,128), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-11_13-45-30_00338/?width=320&aspect=1&fov=70&heading=191&pitch=23 (captured 2025-09-11, CC BY 4.0)"
+      },
+      "0363100012081205": {
+        wall: "b4f302c",
+        measured: "b321f19",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 77 % of the centre box is sky, so the facade read near-black at raw rgb(18,14,17) whatever its colour; drawn in the lower-quartile wall of the buurt's 14 other measured modern pands (2006, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-24_06-58-53_01563/?width=320&aspect=1&fov=35&heading=283&pitch=13 (captured 2025-09-24, CC BY 4.0)"
+      },
+      "0363100012082159": {
+        wall: "b5a3f33",
+        measured: "b34221a",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(40,38,35); the centre box without its dark pixels (63 % of it) reads rgb(72,70,62), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-28_11-59-30_00113/?width=320&aspect=1&fov=33&heading=277&pitch=16 (captured 2025-07-28, CC BY 4.0)"
+      },
+      "0363100012082270": {
+        wall: "b4d302c",
+        measured: "b341f1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(45,33,39); the centre box without its dark pixels (65 % of it) reads rgb(66,48,57), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_10-43-25_00435/?width=320&aspect=1&fov=30&heading=243&pitch=17 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012083237": {
+        wall: "b4c3f3b",
+        measured: "b2f221e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(43,43,42); the centre box without its dark pixels (75 % of it) reads rgb(64,67,66), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-17_11-47-20_01797/?width=320&aspect=1&fov=30&heading=77&pitch=37 (captured 2025-07-17, CC BY 4.0)"
+      },
+      "0363100012084065": {
+        wall: "be4e9ec",
+        measured: "b2e211d",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(30,35,34); the centre box without its dark pixels (82 % of it) reads rgb(237,247,246), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-09-09_08-42-32_02633/?width=320&aspect=1&fov=70&heading=344&pitch=43 (captured 2024-09-09, CC BY 4.0)"
+      },
+      "0363100012084305": {
+        wall: "b3e2e29",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(31,22,21); the centre box without its dark pixels (57 % of it) reads rgb(54,48,49), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002776_pano_0001_000297/?width=320&aspect=1&fov=30&heading=249&pitch=14 (captured 2022-08-31, CC BY 4.0)"
+      },
+      "0363100012084392": {
+        wall: "b8f9699",
+        measured: "b2f201c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(32,33,36); the centre box without its dark pixels (75 % of it) reads rgb(96,115,114), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-17_07-56-36_00541/?width=320&aspect=1&fov=30&heading=180&pitch=9 (captured 2025-07-17, CC BY 4.0)"
+      },
+      "0363100012085294": {
+        wall: "b81888b",
+        measured: "b352319",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(36,41,41); the centre box without its dark pixels (99 % of it) reads rgb(91,103,101), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-15_10-51-01_00010/?width=320&aspect=1&fov=30&heading=298&pitch=9 (captured 2025-09-15, CC BY 4.0)"
+      },
+      "0363100012086926": {
+        wall: "b616263",
+        measured: "b332119",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(41,36,32); the centre box without its dark pixels (62 % of it) reads rgb(69,71,68), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-28_11-59-30_01630/?width=320&aspect=1&fov=70&heading=167&pitch=31 (captured 2025-07-28, CC BY 4.0)"
+      },
+      "0363100012089244": {
+        wall: "b3e322e",
+        measured: "b321f1a",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 91 % of the centre box is sky, so the facade read near-black at raw rgb(40,41,45) whatever its colour; drawn in the lower-quartile wall of the buurt's 14 other measured modern pands (2000, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_10-53-53_02562/?width=320&aspect=1&fov=58&heading=193&pitch=40 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012089765": {
+        wall: "b686a6c",
+        measured: "b33241f",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 99 % of the centre box is sky, so the facade read near-black at raw rgb(40,40,44) whatever its colour; drawn in the lower-quartile wall of the buurt's 8 other measured modern pands (1992, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-24_10-07-36_00205/?width=320&aspect=1&fov=34&heading=124&pitch=45 (captured 2025-09-24, CC BY 4.0)"
+      },
+      "0363100012090012": {
+        wall: "b473a36",
+        measured: "b302421",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 77 % of the centre box is sky, so the facade read near-black at raw rgb(42,38,39) whatever its colour; drawn in the lower-quartile wall of the buurt's 10 other measured modern pands (1998, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_08-26-12_01676/?width=320&aspect=1&fov=70&heading=199&pitch=15 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012091669": {
+        wall: "b656667",
+        measured: "b34211c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(40,41,38); the centre box without its dark pixels (71 % of it) reads rgb(73,75,72), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_06-33-45_00973/?width=320&aspect=1&fov=30&heading=150&pitch=23 (captured 2025-09-01, CC BY 4.0)"
+      },
+      "0363100012091926": {
+        wall: "b392d29",
+        measured: "b2d211e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 74 % of the centre box is sky, so the facade read near-black at raw rgb(17,20,21) whatever its colour; drawn in the lower-quartile wall of the buurt's 18 other measured modern pands (1998, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_08-26-12_02710/?width=320&aspect=1&fov=34&heading=101&pitch=45 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012092190": {
+        wall: "b898d90",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(39,35,34); the centre box without its dark pixels (61 % of it) reads rgb(92,107,105), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_09-52-43_01085/?width=320&aspect=1&fov=42&heading=22&pitch=12 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012092459": {
+        wall: "b87898b",
+        measured: "b302017",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(38,42,40); the centre box without its dark pixels (94 % of it) reads rgb(109,122,120), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-01_06-33-45_09102/?width=320&aspect=1&fov=70&heading=63&pitch=23 (captured 2025-09-01, CC BY 4.0)"
+      },
+      "0363100012093688": {
+        wall: "be1eaed",
+        measured: "b2d211d",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(27,31,33); the centre box without its dark pixels (97 % of it) reads rgb(224,244,243), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-01_10-32-54_02210/?width=320&aspect=1&fov=70&heading=337&pitch=23 (captured 2025-07-01, CC BY 4.0)"
+      },
+      "0363100012094498": {
+        wall: "b6a6c6f",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(40,34,37); the centre box without its dark pixels (95 % of it) reads rgb(75,79,79), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-02_12-43-46_01973/?width=320&aspect=1&fov=47&heading=290&pitch=20 (captured 2025-07-02, CC BY 4.0)"
+      },
+      "0363100012095427": {
+        wall: "b7e8285",
+        measured: "b31201b",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(36,38,35); the centre box without its dark pixels (58 % of it) reads rgb(88,96,94), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-26_09-39-19_02043/?width=320&aspect=1&fov=30&heading=254&pitch=27 (captured 2025-09-26, CC BY 4.0)"
+      },
+      "0363100012098293": {
+        wall: "b878a8a",
+        measured: "b312522",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(40,40,39); the centre box without its dark pixels (92 % of it) reads rgb(102,108,107), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-04_06-44-53_02001/?width=320&aspect=1&fov=70&heading=129&pitch=28 (captured 2025-09-04, CC BY 4.0)"
+      },
+      "0363100012098488": {
+        wall: "be5e8ec",
+        measured: "b36231a",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(39,38,33); the centre box without its dark pixels (52 % of it) reads rgb(244,253,251), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-01_08-47-56_00180/?width=320&aspect=1&fov=70&heading=260&pitch=33 (captured 2025-07-01, CC BY 4.0)"
+      },
+      "0363100012099264": {
+        wall: "b86797b",
+        measured: "b331e1b",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(27,22,18); the centre box without its dark pixels (67 % of it) reads rgb(119,123,119), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002576_pano_0000_000079/?width=320&aspect=1&fov=43&heading=112&pitch=21 (captured 2022-05-12, CC BY 4.0)"
+      },
+      "0363100012102082": {
+        wall: "b686a6c",
+        measured: "b321f19",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 98 % of the centre box is sky, so the facade read near-black at raw rgb(28,27,32) whatever its colour; drawn in the lower-quartile wall of the buurt's 8 other measured modern pands (1992, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-24_10-07-36_00161/?width=320&aspect=1&fov=37&heading=121&pitch=45 (captured 2025-09-24, CC BY 4.0)"
+      },
+      "0363100012102084": {
+        wall: "b6a453c",
+        measured: "b37241e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 69 % of the centre box is sky, so the facade read near-black at raw rgb(43,46,45) whatever its colour; drawn in the lower-quartile wall of the buurt's 6 other measured modern pands (1993, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-31_08-46-40_02108/?width=320&aspect=1&fov=70&heading=323&pitch=45 (captured 2025-07-31, CC BY 4.0)"
+      },
+      "0363100012102283": {
+        wall: "b453027",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(42,33,29); the centre box without its dark pixels (51 % of it) reads rgb(58,53,47), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002635_pano_0003_000014/?width=320&aspect=1&fov=37&heading=78&pitch=18 (captured 2022-06-27, CC BY 4.0)"
+      },
+      "0363100012103004": {
+        wall: "b6f7172",
+        measured: "b2d211e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 99 % of the centre box is sky, so the facade read near-black at raw rgb(36,36,39) whatever its colour; drawn in the lower-quartile wall of the buurt's 8 other measured modern pands (1990, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-24_13-13-47_00752/?width=320&aspect=1&fov=70&heading=277&pitch=11 (captured 2025-09-24, CC BY 4.0)"
+      },
+      "0363100012104502": {
+        wall: "b4b3e3a",
+        measured: "b36241a",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 85 % of the centre box is sky, so the facade read near-black at raw rgb(38,44,44) whatever its colour; drawn in the lower-quartile wall of the buurt's 10 other measured modern pands (2002, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_08-26-12_01246/?width=320&aspect=1&fov=47&heading=75&pitch=28 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012104503": {
+        wall: "b3d2e28",
+        measured: "b2f201c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(29,28,25); the centre box without its dark pixels (60 % of it) reads rgb(49,51,48), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_06-03-21_01149/?width=320&aspect=1&fov=30&heading=45&pitch=10 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012105631": {
+        wall: "b493b36",
+        measured: "b351f1d",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(45,36,40); the centre box without its dark pixels (89 % of it) reads rgb(58,64,64), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-02_11-44-00_00715/?width=320&aspect=1&fov=30&heading=170&pitch=20 (captured 2025-07-02, CC BY 4.0)"
+      },
+      "0363100012106467": {
+        wall: "b755e57",
+        measured: "b342420",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 98 % of the centre box is sky, so the facade read near-black at raw rgb(38,40,44) whatever its colour; drawn in the lower-quartile wall of the buurt's 15 other measured modern pands (1986, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-24_06-58-53_00324/?width=320&aspect=1&fov=30&heading=254&pitch=12 (captured 2025-09-24, CC BY 4.0)"
+      },
+      "0363100012108151": {
+        wall: "bdfdbd5",
+        measured: "b3a231e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(48,39,34); the centre box without its dark pixels (85 % of it) reads rgb(199,201,178), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-28_13-40-42_01324/?width=320&aspect=1&fov=48&heading=98&pitch=23 (captured 2025-07-28, CC BY 4.0)"
+      },
+      "0363100012108428": {
+        wall: "b4e413d",
+        measured: "b2d211e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 79 % of the centre box is sky, so the facade read near-black at raw rgb(18,21,23) whatever its colour; drawn in the lower-quartile wall of the buurt's 11 other measured modern pands (1969, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-28_11-59-30_00637/?width=320&aspect=1&fov=70&heading=99&pitch=45 (captured 2025-07-28, CC BY 4.0)"
+      },
+      "0363100012109109": {
+        wall: "bd0dee0",
+        measured: "b352319",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(32,44,42); the centre box without its dark pixels (81 % of it) reads rgb(153,177,175), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-15_12-03-14_00006/?width=320&aspect=1&fov=35&heading=142&pitch=26 (captured 2025-09-15, CC BY 4.0)"
+      },
+      "0363100012110005": {
+        wall: "b72625d",
+        measured: "b2e211d",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 83 % of the centre box is sky, so the facade read near-black at raw rgb(17,14,15) whatever its colour; drawn in the lower-quartile wall of the buurt's 7 other measured modern pands (2001, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316060226-000462_pano_0003_003315/?width=320&aspect=1&fov=70&heading=226&pitch=13 (captured 2019-11-06, CC BY 4.0)"
+      },
+      "0363100012110024": {
+        wall: "b5f514d",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(38,39,40); the centre box without its dark pixels (52 % of it) reads rgb(81,83,86), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_12-01-53_00547/?width=320&aspect=1&fov=37&heading=80&pitch=35 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012110789": {
+        wall: "b6b7073",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(43,47,47); the centre box without its dark pixels (80 % of it) reads rgb(76,81,82), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-22_11-45-45_00297/?width=320&aspect=1&fov=30&heading=125&pitch=16 (captured 2025-09-22, CC BY 4.0)"
+      },
+      "0363100012111290": {
+        wall: "b473a36",
+        measured: "b362622",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 70 % of the centre box is sky, so the facade read near-black at raw rgb(45,41,38) whatever its colour; drawn in the lower-quartile wall of the buurt's 10 other measured modern pands (1998, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_09-52-43_01087/?width=320&aspect=1&fov=54&heading=20&pitch=9 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012113222": {
+        wall: "b473a36",
+        measured: "b302521",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 76 % of the centre box is sky, so the facade read near-black at raw rgb(41,39,37) whatever its colour; drawn in the lower-quartile wall of the buurt's 10 other measured modern pands (1998, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_08-26-12_01678/?width=320&aspect=1&fov=50&heading=199&pitch=14 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012113917": {
+        wall: "bac8976",
+        measured: "b352419",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(39,40,34); the centre box without its dark pixels (69 % of it) reads rgb(165,153,133), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_08-09-45_02961/?width=320&aspect=1&fov=30&heading=223&pitch=11 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012114422": {
+        wall: "b7d7c7e",
+        measured: "b2d221e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(38,36,34); the centre box without its dark pixels (56 % of it) reads rgb(124,127,127), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_09-52-43_00384/?width=320&aspect=1&fov=46&heading=329&pitch=32 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012114741": {
+        wall: "b462e22",
+        measured: "b302017",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(39,35,27); the centre box without its dark pixels (62 % of it) reads rgb(58,54,43), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316060226-000473_pano_0007_000340/?width=320&aspect=1&fov=70&heading=192&pitch=45 (captured 2019-11-08, CC BY 4.0)"
+      },
+      "0363100012115555": {
+        wall: "b493c38",
+        measured: "b321f1a",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(41,44,42); the centre box without its dark pixels (58 % of it) reads rgb(59,63,62), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-30_05-16-46_00392/?width=320&aspect=1&fov=43&heading=148&pitch=45 (captured 2025-06-30, CC BY 4.0)"
+      },
+      "0363100012116142": {
+        wall: "bd7d8db",
+        measured: "b31221e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(33,39,39); the centre box without its dark pixels (85 % of it) reads rgb(196,218,215), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-30_13-20-52_00348/?width=320&aspect=1&fov=70&heading=4&pitch=45 (captured 2025-07-30, CC BY 4.0)"
+      },
+      "0363100012116190": {
+        wall: "b795449",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(19,3,4); the centre box without its dark pixels (65 % of it) reads rgb(109,91,76), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001106_pano_0002_000025/?width=320&aspect=1&fov=70&heading=355&pitch=15 (captured 2019-02-18, CC BY 4.0)"
+      },
+      "0363100012116974": {
+        wall: "be3e9ec",
+        measured: "b302017",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(35,35,33); the centre box without its dark pixels (77 % of it) reads rgb(240,254,253), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001793_pano_0000_004237/?width=320&aspect=1&fov=49&heading=76&pitch=8 (captured 2020-07-07, CC BY 4.0)"
+      },
+      "0363100012117450": {
+        wall: "b41322e",
+        measured: "b352319",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(36,41,41); the centre box without its dark pixels (64 % of it) reads rgb(50,56,55), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-26_09-39-19_01656/?width=320&aspect=1&fov=70&heading=165&pitch=30 (captured 2025-09-26, CC BY 4.0)"
+      },
+      "0363100012117479": {
+        wall: "b7c7d7e",
+        measured: "b31221e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 72 % of the centre box is sky, so the facade read near-black at raw rgb(41,42,40) whatever its colour; drawn in the lower-quartile wall of the buurt's 15 other measured modern pands (1973, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-26_12-26-58_01014/?width=320&aspect=1&fov=30&heading=238&pitch=31 (captured 2025-09-26, CC BY 4.0)"
+      },
+      "0363100012119526": {
+        wall: "b707376",
+        measured: "b2f2320",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(46,46,47); the centre box without its dark pixels (81 % of it) reads rgb(80,84,85), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-10-02_10-04-24_02856/?width=320&aspect=1&fov=49&heading=120&pitch=45 (captured 2025-10-02, CC BY 4.0)"
+      },
+      "0363100012120789": {
+        wall: "be0eaec",
+        measured: "b2f201c",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 75 % of the centre box is sky, so the facade read near-black at raw rgb(33,34,36) whatever its colour; drawn in the lower-quartile wall of the buurt's 3 other measured modern pands (2009, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-09-12_06-43-09_00143/?width=320&aspect=1&fov=58&heading=5&pitch=10 (captured 2024-09-12, CC BY 4.0)"
+      },
+      "0363100012122816": {
+        wall: "b392d29",
+        measured: "b352319",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 98 % of the centre box is sky, so the facade read near-black at raw rgb(32,39,38) whatever its colour; drawn in the lower-quartile wall of the buurt's 18 other measured modern pands (1997, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_10-53-53_00124/?width=320&aspect=1&fov=70&heading=171&pitch=45 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012122846": {
+        wall: "b69463a",
+        measured: "b2d211e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 78 % of the centre box is sky, so the facade read near-black at raw rgb(23,27,27) whatever its colour; drawn in the lower-quartile wall of the buurt's 5 other measured modern pands (1988, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_08-09-45_03501/?width=320&aspect=1&fov=70&heading=239&pitch=45 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012124954": {
+        wall: "b3b2f2b",
+        measured: "b2f221e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 65 % of the centre box is sky, so the facade read near-black at raw rgb(38,43,41) whatever its colour; drawn in the lower-quartile wall of the buurt's 12 other measured modern pands (1984, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_10-43-25_01116/?width=320&aspect=1&fov=70&heading=87&pitch=42 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012125306": {
+        wall: "b7e5651",
+        measured: "b302017",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 93 % of the centre box is sky, so the facade read near-black at raw rgb(32,31,29) whatever its colour; drawn in the lower-quartile wall of the buurt's 16 other measured modern pands (1997, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-29_07-24-00_01208/?width=320&aspect=1&fov=53&heading=328&pitch=37 (captured 2025-09-29, CC BY 4.0)"
+      },
+      "0363100012125402": {
+        wall: "b7a7e82",
+        measured: "b302521",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(36,40,39); the centre box without its dark pixels (78 % of it) reads rgb(80,96,94), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-15_08-11-12_00392/?width=320&aspect=1&fov=35&heading=193&pitch=16 (captured 2025-09-15, CC BY 4.0)"
+      },
+      "0363100012125758": {
+        wall: "b3b2e2a",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(35,34,33); the centre box without its dark pixels (50 % of it) reads rgb(49,50,48), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-16_11-54-38_00386/?width=320&aspect=1&fov=34&heading=268&pitch=19 (captured 2025-07-16, CC BY 4.0)"
+      },
+      "0363100012126054": {
+        wall: "b6d6d6c",
+        measured: "b30201b",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 85 % of the centre box is sky, so the facade read near-black at raw rgb(23,27,27) whatever its colour; drawn in the lower-quartile wall of the buurt's 11 other measured modern pands (1956, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-17_06-04-09_01893/?width=320&aspect=1&fov=70&heading=107&pitch=43 (captured 2025-07-17, CC BY 4.0)"
+      },
+      "0363100012129144": {
+        wall: "b929699",
+        measured: "b2e211d",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(29,32,30); the centre box without its dark pixels (60 % of it) reads rgb(104,112,111), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_10_02_10_23_36_00683/?width=320&aspect=1&fov=51&heading=255&pitch=39 (captured 2025-10-02, CC BY 4.0)"
+      },
+      "0363100012130316": {
+        wall: "b55372c",
+        measured: "b302017",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(36,33,28); the centre box without its dark pixels (52 % of it) reads rgb(71,64,53), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002576_pano_0000_000125/?width=320&aspect=1&fov=30&heading=18&pitch=15 (captured 2022-05-12, CC BY 4.0)"
+      },
+      "0363100012130981": {
+        wall: "b423430",
+        measured: "b2f201c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(29,26,29); the centre box without its dark pixels (82 % of it) reads rgb(55,53,59), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-08_12-51-15_01776/?width=320&aspect=1&fov=47&heading=251&pitch=25 (captured 2025-09-08, CC BY 4.0)"
+      },
+      "0363100012131294": {
+        wall: "b41322d",
+        measured: "b30201b",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(27,33,32); the centre box without its dark pixels (75 % of it) reads rgb(47,57,55), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_10-43-25_00108/?width=320&aspect=1&fov=30&heading=154&pitch=45 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012131467": {
+        wall: "b7d574e",
+        measured: "b322118",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(41,36,30); the centre box without its dark pixels (77 % of it) reads rgb(111,94,84), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-16_10-37-33_00205/?width=320&aspect=1&fov=30&heading=350&pitch=34 (captured 2025-07-16, CC BY 4.0)"
+      },
+      "0363100012131539": {
+        wall: "b7e8082",
+        measured: "b321f19",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(41,39,34); the centre box without its dark pixels (97 % of it) reads rgb(108,111,109), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_10_02_08_06_04_00354/?width=320&aspect=1&fov=70&heading=67&pitch=33 (captured 2025-10-02, CC BY 4.0)"
+      },
+      "0363100012133418": {
+        wall: "b473a36",
+        measured: "b2d211e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 85 % of the centre box is sky, so the facade read near-black at raw rgb(35,34,36) whatever its colour; drawn in the lower-quartile wall of the buurt's 10 other measured modern pands (1998, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_08-26-12_01695/?width=320&aspect=1&fov=48&heading=179&pitch=14 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012133527": {
+        wall: "b6e7275",
+        measured: "b352319",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(37,46,44); the centre box without its dark pixels (82 % of it) reads rgb(79,83,83), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-26_07-29-39_01931/?width=320&aspect=1&fov=49&heading=117&pitch=45 (captured 2025-09-26, CC BY 4.0)"
+      },
+      "0363100012138176": {
+        wall: "b734c46",
+        measured: "b302017",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 84 % of the centre box is sky, so the facade read near-black at raw rgb(30,28,23) whatever its colour; drawn in the lower-quartile wall of the buurt's 12 other measured modern pands (2002, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_06-03-21_01063/?width=320&aspect=1&fov=30&heading=132&pitch=23 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012140160": {
+        wall: "b6f7476",
+        measured: "b2d211e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 92 % of the centre box is sky, so the facade read near-black at raw rgb(25,27,29) whatever its colour; drawn in the lower-quartile wall of the buurt's 10 other measured modern pands (1991, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-15_06-24-20_00702/?width=320&aspect=1&fov=36&heading=340&pitch=18 (captured 2025-07-15, CC BY 4.0)"
+      },
+      "0363100012141017": {
+        wall: "b5a3f35",
+        measured: "b302017",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(34,30,25); the centre box without its dark pixels (71 % of it) reads rgb(74,70,63), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_10_01_09_07_51_00948/?width=320&aspect=1&fov=70&heading=163&pitch=45 (captured 2025-10-01, CC BY 4.0)"
+      },
+      "0363100012143269": {
+        wall: "b412d28",
+        measured: "b2d211e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 71 % of the centre box is sky, so the facade read near-black at raw rgb(27,30,32) whatever its colour; drawn in the lower-quartile wall of the buurt's 16 other measured modern pands (1997, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_10-43-25_02285/?width=320&aspect=1&fov=33&heading=152&pitch=35 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012144835": {
+        wall: "b675752",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(34,31,29); the centre box without its dark pixels (66 % of it) reads rgb(92,89,86), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002576_pano_0000_000192/?width=320&aspect=1&fov=67&heading=232&pitch=45 (captured 2022-05-12, CC BY 4.0)"
+      },
+      "0363100012145624": {
+        wall: "b878b8e",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(34,34,35); the centre box without its dark pixels (81 % of it) reads rgb(96,102,102), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-04_06-44-53_01999/?width=320&aspect=1&fov=70&heading=119&pitch=27 (captured 2025-09-04, CC BY 4.0)"
+      },
+      "0363100012148469": {
+        wall: "beee5dc",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(10,5,2); the centre box without its dark pixels (75 % of it) reads rgb(248,229,203), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002563_pano_0002_000482/?width=320&aspect=1&fov=53&heading=353&pitch=21 (captured 2022-05-09, CC BY 4.0)"
+      },
+      "0363100012149070": {
+        wall: "b382621",
+        measured: "b2e211d",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 75 % of the centre box is sky, so the facade read near-black at raw rgb(23,28,28) whatever its colour; drawn in the lower-quartile wall of the buurt's 4 other measured modern pands (2010, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_09-21-07_00328/?width=320&aspect=1&fov=70&heading=42&pitch=45 (captured 2025-09-25, CC BY 4.0)"
+      },
+      "0363100012156758": {
+        wall: "b49352e",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(27,27,26); the centre box without its dark pixels (55 % of it) reads rgb(59,58,52), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-03_08-35-58_00431/?width=320&aspect=1&fov=40&heading=359&pitch=43 (captured 2025-07-03, CC BY 4.0)"
+      },
+      "0363100012159262": {
+        wall: "b3d2f2a",
+        measured: "b2f2420",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(35,39,38); the centre box without its dark pixels (60 % of it) reads rgb(48,50,53), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-22_09-57-45_00956/?width=320&aspect=1&fov=70&heading=232&pitch=21 (captured 2025-09-22, CC BY 4.0)"
+      },
+      "0363100012163001": {
+        wall: "b4d3f3c",
+        measured: "b31211d",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(42,44,45); the centre box without its dark pixels (70 % of it) reads rgb(64,67,69), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_10-43-25_02319/?width=320&aspect=1&fov=33&heading=149&pitch=33 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012164275": {
+        wall: "b4a3630",
+        measured: "b322118",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 68 % of the centre box is sky, so the facade read near-black at raw rgb(42,47,47) whatever its colour; drawn in the lower-quartile wall of the buurt's 16 other measured modern pands (1992, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-18_07-44-47_03334/?width=320&aspect=1&fov=30&heading=173&pitch=32 (captured 2025-06-18, CC BY 4.0)"
+      },
+      "0363100012168777": {
+        wall: "ba38574",
+        measured: "b312521",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 78 % of the centre box is sky, so the facade read near-black at raw rgb(37,40,40) whatever its colour; drawn in the lower-quartile wall of the buurt's 4 other measured modern pands (1978, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-14_05-25-22_01700/?width=320&aspect=1&fov=70&heading=252&pitch=45 (captured 2025-07-14, CC BY 4.0)"
+      },
+      "0363100012169558": {
+        wall: "b846a64",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(38,30,32); the centre box without its dark pixels (58 % of it) reads rgb(115,108,106), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-14_05-25-22_01534/?width=320&aspect=1&fov=70&heading=48&pitch=45 (captured 2025-07-14, CC BY 4.0)"
+      },
+      "0363100012169736": {
+        wall: "b7b5651",
+        measured: "b331e1b",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 87 % of the centre box is sky, so the facade read near-black at raw rgb(38,30,27) whatever its colour; drawn in the lower-quartile wall of the buurt's 14 other measured modern pands (2000, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-19_03-28-47_02552/?width=320&aspect=1&fov=70&heading=7&pitch=45 (captured 2025-06-19, CC BY 4.0)"
+      },
+      "0363100012170623": {
+        wall: "b4c2f27",
+        measured: "b302017",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(18,18,9); the centre box without its dark pixels (58 % of it) reads rgb(71,56,38), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/b_20250108_1041_Track13_Sphere_00017/?width=320&aspect=1&fov=70&heading=198&pitch=45 (captured 2025-01-08, CC BY 4.0)"
+      },
+      "0363100012170928": {
+        wall: "bafb4b7",
+        measured: "b2f2320",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(37,38,40); the centre box without its dark pixels (81 % of it) reads rgb(122,140,139), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-14_06-43-08_01306/?width=320&aspect=1&fov=70&heading=148&pitch=36 (captured 2025-07-14, CC BY 4.0)"
+      },
+      "0363100012170941": {
+        wall: "b775646",
+        measured: "b30201b",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(36,31,29); the centre box without its dark pixels (58 % of it) reads rgb(115,91,62), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002360_pano_0002_000028/?width=320&aspect=1&fov=70&heading=294&pitch=45 (captured 2021-12-29, CC BY 4.0)"
+      },
+      "0363100012171031": {
+        wall: "b886355",
+        measured: "b302017",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(21,14,2); the centre box without its dark pixels (76 % of it) reads rgb(135,106,65), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/b_20250109_1300_Track05_Sphere_00040/?width=320&aspect=1&fov=70&heading=326&pitch=45 (captured 2025-01-09, CC BY 4.0)"
+      },
+      "0363100012171549": {
+        wall: "b5c3b30",
+        measured: "b321f19",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 86 % of the centre box is sky, so the facade read near-black at raw rgb(35,34,37) whatever its colour; drawn in the lower-quartile wall of the buurt's 14 other measured modern pands (1973, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-03_03-29-47_03551/?width=320&aspect=1&fov=30&heading=125&pitch=24 (captured 2025-07-03, CC BY 4.0)"
+      },
+      "0363100012171833": {
+        wall: "b442e28",
+        measured: "b2e221f",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 78 % of the centre box is sky, so the facade read near-black at raw rgb(37,39,39) whatever its colour; drawn in the lower-quartile wall of the buurt's 15 other measured modern pands (1959, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-19_06-21-49_00294/?width=320&aspect=1&fov=44&heading=134&pitch=34 (captured 2025-06-19, CC BY 4.0)"
+      },
+      "0363100012173566": {
+        wall: "b624c46",
+        measured: "b321f19",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 94 % of the centre box is sky, so the facade read near-black at raw rgb(39,38,35) whatever its colour; drawn in the lower-quartile wall of the buurt's 15 other measured modern pands (1954, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-03_08-35-58_00035/?width=320&aspect=1&fov=70&heading=146&pitch=45 (captured 2025-07-03, CC BY 4.0)"
+      },
+      "0363100012174308": {
+        wall: "b463834",
+        measured: "b33241f",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(38,39,43); the centre box without its dark pixels (61 % of it) reads rgb(57,59,61), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-03_08-35-58_01279/?width=320&aspect=1&fov=70&heading=178&pitch=42 (captured 2025-07-03, CC BY 4.0)"
+      },
+      "0363100012174478": {
+        wall: "b493c38",
+        measured: "b2d221e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(38,40,39); the centre box without its dark pixels (76 % of it) reads rgb(60,63,62), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-14_05-25-22_01716/?width=320&aspect=1&fov=66&heading=215&pitch=45 (captured 2025-07-14, CC BY 4.0)"
+      },
+      "0363100012175085": {
+        wall: "b7a7877",
+        measured: "b331f1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(43,34,32); the centre box without its dark pixels (53 % of it) reads rgb(103,104,99), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-001653_pano_0001_000053/?width=320&aspect=1&fov=70&heading=21&pitch=45 (captured 2020-02-18, CC BY 4.0)"
+      },
+      "0363100012175221": {
+        wall: "b482b28",
+        measured: "b331e1c",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 63 % of the centre box is sky, so the facade read near-black at raw rgb(29,20,20) whatever its colour; drawn in the lower-quartile wall of the buurt's 2 other measured modern pands (1977, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-30_05-16-46_01258/?width=320&aspect=1&fov=70&heading=196&pitch=45 (captured 2025-06-30, CC BY 4.0)"
+      },
+      "0363100012175442": {
+        wall: "b766460",
+        measured: "b33211c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(32,39,38); the centre box without its dark pixels (83 % of it) reads rgb(106,101,110), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_03-46-32_02184/?width=320&aspect=1&fov=48&heading=192&pitch=45 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012176169": {
+        wall: "b4e3526",
+        measured: "b331e1c",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 96 % of the centre box is sky, so the facade read near-black at raw rgb(41,29,30) whatever its colour; drawn in the lower-quartile wall of the buurt's 3 other measured modern pands (1992, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_06-42-40_00410/?width=320&aspect=1&fov=56&heading=306&pitch=45 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012177274": {
+        wall: "b655551",
+        measured: "b36211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(44,37,38); the centre box without its dark pixels (84 % of it) reads rgb(86,86,90), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_06-42-40_00211/?width=320&aspect=1&fov=46&heading=44&pitch=41 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012177362": {
+        wall: "b452a26",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(41,34,37); the centre box without its dark pixels (51 % of it) reads rgb(57,46,49), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_04-42-37_01157/?width=320&aspect=1&fov=70&heading=195&pitch=45 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012177871": {
+        wall: "b6e605c",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(40,36,41); the centre box without its dark pixels (81 % of it) reads rgb(96,98,102), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-03_04-36-25_00101/?width=320&aspect=1&fov=44&heading=10&pitch=40 (captured 2025-07-03, CC BY 4.0)"
+      },
+      "0363100012177940": {
+        wall: "b7b584a",
+        measured: "b2e211d",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 97 % of the centre box is sky, so the facade read near-black at raw rgb(24,25,27) whatever its colour; drawn in the lower-quartile wall of the buurt's 10 other measured modern pands (1988, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-03_03-29-47_02872/?width=320&aspect=1&fov=45&heading=80&pitch=45 (captured 2025-07-03, CC BY 4.0)"
+      },
+      "0363100012180581": {
+        wall: "b614133",
+        measured: "b332218",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(43,40,35); the centre box without its dark pixels (63 % of it) reads rgb(81,72,60), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002048_pano_0000_000517/?width=320&aspect=1&fov=30&heading=319&pitch=30 (captured 2021-03-18, CC BY 4.0)"
+      },
+      "0363100012181965": {
+        wall: "b7b5651",
+        measured: "b32221e",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 89 % of the centre box is sky, so the facade read near-black at raw rgb(41,37,34) whatever its colour; drawn in the lower-quartile wall of the buurt's 14 other measured modern pands (2000, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-19_03-28-47_02555/?width=320&aspect=1&fov=43&heading=345&pitch=45 (captured 2025-06-19, CC BY 4.0)"
+      },
+      "0363100012182329": {
+        wall: "b6a443f",
+        measured: "b3a2320",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(47,35,36); the centre box without its dark pixels (62 % of it) reads rgb(103,66,69), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-07-03_03-29-47_03154/?width=320&aspect=1&fov=70&heading=36&pitch=45 (captured 2025-07-03, CC BY 4.0)"
+      },
+      "0363100012182518": {
+        wall: "b4b3126",
+        measured: "b311f18",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(43,33,24); the centre box without its dark pixels (51 % of it) reads rgb(63,58,45), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/b_20250108_1041_Track16_Sphere_00036/?width=320&aspect=1&fov=42&heading=208&pitch=29 (captured 2025-01-08, CC BY 4.0)"
+      },
+      "0363100012182913": {
+        wall: "b3d2e2a",
+        measured: "b32221e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(33,39,38); the centre box without its dark pixels (57 % of it) reads rgb(45,52,51), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-17_08-04-10_03585/?width=320&aspect=1&fov=30&heading=67&pitch=17 (captured 2025-06-17, CC BY 4.0)"
+      },
+      "0363100012186194": {
+        wall: "b7b5651",
+        measured: "b321f19",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 90 % of the centre box is sky, so the facade read near-black at raw rgb(38,31,29) whatever its colour; drawn in the lower-quartile wall of the buurt's 14 other measured modern pands (2000, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-19_03-28-47_02553/?width=320&aspect=1&fov=42&heading=340&pitch=45 (captured 2025-06-19, CC BY 4.0)"
+      },
+      "0363100012201311": {
+        wall: "be2d9d3",
+        measured: "b311f1a",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(29,24,21); the centre box without its dark pixels (55 % of it) reads rgb(222,200,183), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2024-12-23_09-14-39_18904/?width=320&aspect=1&fov=70&heading=17&pitch=43 (captured 2024-12-23, CC BY 4.0)"
+      },
+      "0363100012233632": {
+        wall: "b878483",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(34,36,34); the centre box without its dark pixels (81 % of it) reads rgb(131,142,141), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-29_06-46-33_00520/?width=320&aspect=1&fov=30&heading=345&pitch=34 (captured 2025-09-29, CC BY 4.0)"
+      },
+      "0363100012237143": {
+        wall: "b41322e",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(33,34,35); the centre box without its dark pixels (73 % of it) reads rgb(50,56,55), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-17_09-10-34_02029/?width=320&aspect=1&fov=68&heading=80&pitch=45 (captured 2025-06-17, CC BY 4.0)"
+      },
+      "0363100012239088": {
+        wall: "be7e8ea",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(15,3,13); the centre box without its dark pixels (58 % of it) reads rgb(244,244,242), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002078_pano_0000_002297/?width=320&aspect=1&fov=66&heading=17&pitch=43 (captured 2021-04-01, CC BY 4.0)"
+      },
+      "0363100012239295": {
+        wall: "b4a3934",
+        measured: "b302017",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(28,35,34); the centre box without its dark pixels (75 % of it) reads rgb(54,63,61), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-23_13-57-40_00027/?width=320&aspect=1&fov=70&heading=59&pitch=45 (captured 2025-09-23, CC BY 4.0)"
+      },
+      "0363100012241314": {
+        wall: "bdfeaed",
+        measured: "b36241a",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(33,40,38); the centre box without its dark pixels (89 % of it) reads rgb(226,247,246), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-24_09-24-09_00297/?width=320&aspect=1&fov=30&heading=51&pitch=17 (captured 2025-09-24, CC BY 4.0)"
+      },
+      "0363100012241991": {
+        wall: "b70605c",
+        measured: "b331e1c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(45,43,42); the centre box without its dark pixels (88 % of it) reads rgb(96,97,98), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/2025_10_02_10_23_36_00851/?width=320&aspect=1&fov=70&heading=331&pitch=45 (captured 2025-10-02, CC BY 4.0)"
+      },
+      "0363100012242142": {
+        wall: "b372824",
+        measured: "b2e211d",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 89 % of the centre box is sky, so the facade read near-black at raw rgb(31,36,37) whatever its colour; drawn in the lower-quartile wall of the buurt's 4 other measured modern pands (2017, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-30_12-53-56_00181/?width=320&aspect=1&fov=37&heading=159&pitch=14 (captured 2025-06-30, CC BY 4.0)"
+      },
+      "0363100012242144": {
+        wall: "b372824",
+        measured: "b33241f",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 92 % of the centre box is sky, so the facade read near-black at raw rgb(39,39,43) whatever its colour; drawn in the lower-quartile wall of the buurt's 4 other measured modern pands (2017, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-30_12-53-56_00173/?width=320&aspect=1&fov=38&heading=161&pitch=15 (captured 2025-06-30, CC BY 4.0)"
+      },
+      "0363100012243786": {
+        wall: "b3d2f2b",
+        measured: "b2f201c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(35,40,39); the centre box without its dark pixels (53 % of it) reads rgb(47,51,51), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-04_07-46-10_00181/?width=320&aspect=1&fov=70&heading=85&pitch=45 (captured 2025-09-04, CC BY 4.0)"
+      },
+      "0363100012245492": {
+        wall: "b55403a",
+        measured: "b332622",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 79 % of the centre box is sky, so the facade read near-black at raw rgb(37,42,42) whatever its colour; drawn in the lower-quartile wall of the buurt's 13 other measured modern pands (2017, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_12-28-12_01835/?width=320&aspect=1&fov=30&heading=229&pitch=15 (captured 2025-09-25, CC BY 4.0)"
+      },
+      "0363100012246118": {
+        wall: "b675955",
+        measured: "b2f2320",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 81 % of the centre box is sky, so the facade read near-black at raw rgb(37,38,40) whatever its colour; drawn in the lower-quartile wall of the buurt's 2 other measured modern pands (2018, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-30_12-53-56_00692/?width=320&aspect=1&fov=44&heading=275&pitch=45 (captured 2025-06-30, CC BY 4.0)"
+      },
+      "0363100012246848": {
+        wall: "b4d3f3b",
+        measured: "b35201d",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(51,43,45); the centre box without its dark pixels (58 % of it) reads rgb(67,65,70), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-20_10-43-25_00037/?width=320&aspect=1&fov=49&heading=165&pitch=33 (captured 2025-06-20, CC BY 4.0)"
+      },
+      "0363100012247030": {
+        wall: "b40332f",
+        measured: "b321f1a",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 82 % of the centre box is sky, so the facade read near-black at raw rgb(24,30,30) whatever its colour; drawn in the lower-quartile wall of the buurt's 12 other measured modern pands (2018, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-16_12-22-09_00141/?width=320&aspect=1&fov=70&heading=294&pitch=45 (captured 2025-06-16, CC BY 4.0)"
+      },
+      "0363100012249042": {
+        wall: "b554135",
+        measured: "b31201b",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 100 % of the centre box is sky, so the facade read near-black at raw rgb(25,28,30) whatever its colour; drawn in the lower-quartile wall of the buurt's 3 other measured modern pands (2019, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-30_12-00-21_01455/?width=320&aspect=1&fov=70&heading=31&pitch=33 (captured 2025-09-30, CC BY 4.0)"
+      },
+      "0363100012250042": {
+        wall: "b838486",
+        measured: "b33211b",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(35,38,36); the centre box without its dark pixels (71 % of it) reads rgb(111,121,119), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-26_09-25-50_00320/?width=320&aspect=1&fov=70&heading=33&pitch=45 (captured 2025-06-26, CC BY 4.0)"
+      },
+      "0363100012250153": {
+        wall: "b493c37",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(35,37,35); the centre box without its dark pixels (68 % of it) reads rgb(61,63,60), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-08-01_09-43-20_01129/?width=320&aspect=1&fov=44&heading=279&pitch=45 (captured 2025-08-01, CC BY 4.0)"
+      },
+      "0363100012251630": {
+        wall: "b73635f",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(33,30,30); the centre box without its dark pixels (79 % of it) reads rgb(100,101,105), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002215_pano_0000_004146/?width=320&aspect=1&fov=70&heading=42&pitch=14 (captured 2021-07-06, CC BY 4.0)"
+      },
+      "0363100012251787": {
+        wall: "b66686b",
+        measured: "b34211c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(41,40,38); the centre box without its dark pixels (86 % of it) reads rgb(73,76,75), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/TMX7316010203-002442_pano_0002_000147/?width=320&aspect=1&fov=70&heading=7&pitch=45 (captured 2022-01-26, CC BY 4.0)"
+      },
+      "0363100012252772": {
+        wall: "b4e3832",
+        measured: "b331e1c",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 79 % of the centre box is sky, so the facade read near-black at raw rgb(33,26,22) whatever its colour; drawn in the lower-quartile wall of the buurt's 8 other measured modern pands (2020, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_07-52-16_00266/?width=320&aspect=1&fov=46&heading=232&pitch=44 (captured 2025-09-25, CC BY 4.0)"
+      },
+      "0363100012252823": {
+        wall: "b483123",
+        measured: "b302017",
+        why: "Near-black artefact, sky-exposed (darkWallRule.ts, lane fb-placement2 2026-11-20): 66 % of the centre box is sky, so the facade read near-black at raw rgb(35,40,37) whatever its colour; drawn in the lower-quartile wall of the buurt's 10 other measured modern pands (2022, same decade where 5 or more), by the wall-colour-by-judgement ruling of 2026-11-14.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-06-19_08-46-57_00979/?width=320&aspect=1&fov=41&heading=318&pitch=39 (captured 2025-06-19, CC BY 4.0)"
+      },
+      "0363100012254038": {
+        wall: "b73797b",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(22,24,26); the centre box without its dark pixels (68 % of it) reads rgb(76,96,94), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-16_07-19-52_00027/?width=320&aspect=1&fov=68&heading=318&pitch=40 (captured 2025-09-16, CC BY 4.0)"
+      },
+      "0363100012254787": {
+        wall: "b6a6e71",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(33,35,36); the centre box without its dark pixels (84 % of it) reads rgb(70,80,80), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-25_07-52-16_00660/?width=320&aspect=1&fov=55&heading=68&pitch=28 (captured 2025-09-25, CC BY 4.0)"
+      },
+      "0363100012571562": {
+        wall: "b4d2f2a",
+        measured: "b302017",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(13,10,1); the centre box without its dark pixels (52 % of it) reads rgb(77,55,26), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/b_20250108_1349_Track14_Sphere_00022/?width=320&aspect=1&fov=42&heading=12&pitch=17 (captured 2025-01-08, CC BY 4.0)"
+      },
+      "0457100000059103": {
+        wall: "b41332f",
+        measured: "b2e201c",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(39,37,38); the centre box without its dark pixels (73 % of it) reads rgb(53,54,56), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-19_12-20-33_00441/?width=320&aspect=1&fov=35&heading=337&pitch=8 (captured 2025-09-19, CC BY 4.0)"
+      },
+      "0457100000061871": {
+        wall: "b40332f",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(34,36,35); the centre box without its dark pixels (55 % of it) reads rgb(51,55,54), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-19_12-20-33_01025/?width=320&aspect=1&fov=30&heading=73&pitch=12 (captured 2025-09-19, CC BY 4.0)"
+      },
+      "0457100000066712": {
+        wall: "b747475",
+        measured: "b2d211e",
+        why: "Near-black artefact (darkWallRule.ts, lane fb-placement2 2026-11-20): the warm-pixel mode read shadow/glass at raw rgb(33,33,32); the centre box without its dark pixels (62 % of it) reads rgb(86,87,81), calibrated through the 15 nearest population samples.",
+        source: "Gemeente Amsterdam panorama thumbnail https://api.data.amsterdam.nl/panorama/thumbnail/recording_2025-09-18_14-49-27_00052/?width=320&aspect=1&fov=54&heading=44&pitch=21 (captured 2025-09-18, CC BY 4.0)"
+      }
+    }
   };
 
   // src/canalRecall/buurtProfiles/modernPandWalls.ts
   var CODE = /^[bp][0-9a-f]{6}$/;
   var walls = validate(modern_pand_walls_default).walls;
+  var CORRECTED = correctionWalls(modern_pand_wall_corrections_default.walls);
+  function correctionWalls(rows) {
+    const out = {};
+    for (const [id, r] of Object.entries(rows)) {
+      if (!/^\d{16}$/.test(id) || !CODE.test(r.wall) || !r.why || !r.source) throw new Error(`modern-pand-wall-corrections: bad row ${id}`);
+      out[id] = r.wall;
+    }
+    return out;
+  }
   function validate(set) {
     if (set?.schemaVersion !== 1 || typeof set.walls !== "object") throw new Error("modern-pand-walls: bad schema");
     for (const [id, code] of Object.entries(set.walls)) if (!/^\d{16}$/.test(id) || !CODE.test(code)) throw new Error(`modern-pand-walls: bad row ${id} ${code}`);
     return set;
   }
 
+  // src/canalRecall/contemporary-walls.json
+  var contemporary_walls_default = {
+    schemaVersion: 1,
+    licence: "Gemeente Amsterdam panorama, CC BY 4.0",
+    source: "scripts/newbuild/sample-panos.ts (2005+ BAG pands, 2019+ panoramas)",
+    liftL: 12,
+    areas: {
+      Houthaven: {
+        centre: [
+          4.8775,
+          52.3935
+        ],
+        walls: [
+          "pe3e4de",
+          "b4a4342",
+          "beb9b76",
+          "bbf7d61",
+          "bc48266",
+          "bc38266",
+          "bc58367",
+          "bc5744c",
+          "bc6774e",
+          "bc6774d",
+          "b504544",
+          "b544644",
+          "b4f4242",
+          "b594842",
+          "b55423c",
+          "b55423c",
+          "b493b3a",
+          "b483b3b",
+          "b493a39",
+          "b423133",
+          "b704c40",
+          "b704c40",
+          "b5e5f5a",
+          "b554238",
+          "b6c5450",
+          "b67594b",
+          "pf5e9ad",
+          "bde9267",
+          "bde9368",
+          "bed9361",
+          "be3986c",
+          "be3986c",
+          "bf38c55",
+          "be98e60",
+          "bea9060",
+          "bec9260",
+          "bde9e82"
+        ]
+      },
+      IJburg: {
+        centre: [
+          4.99,
+          52.356
+        ],
+        walls: [
+          "pdeebe9",
+          "pe0eae9",
+          "babafad",
+          "b57565b",
+          "ba29890",
+          "b7c7579",
+          "b6d6d6d",
+          "b6e696a",
+          "pedd3c8",
+          "b6a6b6d",
+          "b656161",
+          "pf0e8d0",
+          "b686567",
+          "b757272",
+          "b4d4e52",
+          "b626066",
+          "b6d6d71",
+          "pffe0cc",
+          "bb4a298",
+          "b8c8078",
+          "b737a79",
+          "b767d7c",
+          "b7d554e",
+          "pdcebe9",
+          "b726f6f",
+          "b72726d",
+          "b3b3d3e",
+          "pc1be97"
+        ]
+      },
+      Overhoeks: {
+        centre: [
+          4.9,
+          52.386
+        ],
+        walls: [
+          "b4e514d",
+          "b464742"
+        ]
+      },
+      Sluisbuurt: {
+        centre: [
+          4.956,
+          52.373
+        ],
+        walls: [
+          "b8e9088"
+        ]
+      },
+      Zeeburgereiland: {
+        centre: [
+          4.961,
+          52.369
+        ],
+        walls: [
+          "b555050",
+          "b606162",
+          "b66615e",
+          "b4c5050",
+          "b3c3f3e",
+          "peeeba9",
+          "b4d4d4f",
+          "b88837d",
+          "b84807b",
+          "b807c78",
+          "pecddaf",
+          "b35373b",
+          "b4e504d",
+          "b6a6a69",
+          "b494a44",
+          "bd98c89",
+          "pf0e8ce",
+          "b586560",
+          "ba1877e",
+          "b5b4f41",
+          "pefe8d0",
+          "b7c7e78",
+          "pe0c6ab",
+          "b3d4241",
+          "pdcd5ba",
+          "b47423a"
+        ]
+      }
+    },
+    pands: {
+      "0363100012243292": "pe3e4de",
+      "0363100012247036": "b4a4342",
+      "0363100012247038": "beb9b76",
+      "0363100012247614": "bbf7d61",
+      "0363100012247615": "bc48266",
+      "0363100012247616": "bc38266",
+      "0363100012247617": "bc58367",
+      "0363100012247644": "bc5744c",
+      "0363100012247646": "bc6774e",
+      "0363100012247647": "bc6774d",
+      "0363100012247660": "b504544",
+      "0363100012247661": "b544644",
+      "0363100012247662": "b4f4242",
+      "0363100012247663": "b594842",
+      "0363100012247664": "b55423c",
+      "0363100012247665": "b55423c",
+      "0363100012247666": "b493b3a",
+      "0363100012247667": "b483b3b",
+      "0363100012247668": "b493a39",
+      "0363100012247670": "b423133",
+      "0363100012247671": "b704c40",
+      "0363100012247672": "b704c40",
+      "0363100012247676": "b5e5f5a",
+      "0363100012249552": "b554238",
+      "0363100012249558": "b6c5450",
+      "0363100012249559": "b67594b",
+      "0363100012249600": "pf5e9ad",
+      "0363100012252863": "bde9267",
+      "0363100012252864": "bde9368",
+      "0363100012252865": "bed9361",
+      "0363100012252866": "be3986c",
+      "0363100012252867": "be3986c",
+      "0363100012252868": "bf38c55",
+      "0363100012252869": "be98e60",
+      "0363100012252870": "bea9060",
+      "0363100012252871": "bec9260",
+      "0363100012252872": "bde9e82",
+      "0363100012064978": "pdeebe9",
+      "0363100012075239": "pe0eae9",
+      "0363100012083222": "babafad",
+      "0363100012090937": "b57565b",
+      "0363100012118178": "ba29890",
+      "0363100012124768": "b7c7579",
+      "0363100012126173": "b6d6d6d",
+      "0363100012129331": "b6e696a",
+      "0363100012137108": "pedd3c8",
+      "0363100012138735": "b6a6b6d",
+      "0363100012138740": "b656161",
+      "0363100012142737": "pf0e8d0",
+      "0363100012145615": "b686567",
+      "0363100012150762": "b757272",
+      "0363100012152611": "b4d4e52",
+      "0363100012154305": "b626066",
+      "0363100012154335": "b6d6d71",
+      "0363100012159847": "pffe0cc",
+      "0363100012159993": "bb4a298",
+      "0363100012160926": "b8c8078",
+      "0363100012162164": "b737a79",
+      "0363100012163674": "b767d7c",
+      "0363100012242465": "b7d554e",
+      "0363100012252877": "pdcebe9",
+      "0363100012253701": "b726f6f",
+      "0363100012254032": "b72726d",
+      "0363100012254787": "b3b3d3e",
+      "passage:0363100012106287:2": "pc1be97",
+      "0363100012238842": "b4e514d",
+      "0363100012252988": "b464742",
+      "0363100012570345": "b8e9088",
+      "0363100012241662": "b555050",
+      "0363100012241679": "b606162",
+      "0363100012243112": "b66615e",
+      "0363100012243694": "b4c5050",
+      "0363100012244416": "b3c3f3e",
+      "0363100012244956": "peeeba9",
+      "0363100012245320": "b4d4d4f",
+      "0363100012246907": "b88837d",
+      "0363100012246908": "b84807b",
+      "0363100012246909": "b807c78",
+      "0363100012247578": "pecddaf",
+      "0363100012248037": "b35373b",
+      "0363100012248057": "b4e504d",
+      "0363100012248771": "b6a6a69",
+      "0363100012249002": "b494a44",
+      "0363100012250003": "bd98c89",
+      "0363100012250004": "pf0e8ce",
+      "0363100012250005": "b586560",
+      "0363100012250006": "ba1877e",
+      "0363100012250007": "b5b4f41",
+      "0363100012250009": "pefe8d0",
+      "0363100012250011": "b7c7e78",
+      "0363100012250015": "pe0c6ab",
+      "0363100012250017": "b3d4241",
+      "0363100012250018": "pdcd5ba",
+      "0363100012250019": "b47423a"
+    },
+    bands: [
+      "0363100012238842",
+      "0363100012244416",
+      "0363100012252988",
+      "0363100012570345"
+    ],
+    tall: [
+      "0363100012247676"
+    ],
+    setback: [
+      "0363100012247232",
+      "0363100012250186"
+    ]
+  };
+
+  // src/canalRecall/contemporaryFamily.ts
+  function newbuildFamilyEnabled() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallNewbuildFamily === "boolean") return g3.__canalRecallNewbuildFamily;
+    try {
+      return new URLSearchParams(g3.location?.search ?? "").get("newbuildFamily") !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var SET = contemporary_walls_default;
+  var AREAS = SET.areas;
+  var SAMPLED = SET.pands ?? {};
+  var BANDS = new Set(SET.bands ?? []);
+  var TALL = new Set(SET.tall ?? []);
+  var SETBACK = new Set(SET.setback ?? []);
+  var POOLED = Object.values(AREAS).flatMap((a) => a.walls);
+  var KX2 = 111320 * Math.cos(52.37 * Math.PI / 180);
+
+  // src/canalRecall/buurtGenerator/kitFlag.ts
+  function buurtKitEnabled() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallBuurtKit === "boolean") return g3.__canalRecallBuurtKit;
+    try {
+      const q2 = new URLSearchParams(g3.location?.search ?? "").get("buurtKit");
+      if (q2 !== null) return q2 !== "0";
+    } catch {
+    }
+    return g3.process?.env?.BUURT_KIT !== "0";
+  }
+
+  // src/canalRecall/postwarKit/flag.ts
+  function postwarKitEnabled() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallPostwarKit === "boolean") return g3.__canalRecallPostwarKit;
+    try {
+      const q2 = new URLSearchParams(g3.location?.search ?? "").get("postwarKit");
+      if (q2 !== null) return q2 !== "0";
+    } catch {
+    }
+    return g3.process?.env?.POSTWAR_KIT !== "0";
+  }
+
+  // src/canalRecall/postwarKit/corrected-walls.json
+  var corrected_walls_default = {
+    schemaVersion: 1,
+    revision: "postwar-walls/v3 2026-11-21 (round 2: consensus over captures)",
+    licence: "measured from Gemeente Amsterdam panoramas, CC BY 4.0",
+    method: "scripts/postwar-kit/measure-walls.ts (brick-only patches of the projected upper-storey wall, postwarKit/wallPatch.ts)",
+    walls: {
+      "0363100012061525": "b977462",
+      "0363100012061779": "ba37872",
+      "0363100012061818": "b603d33",
+      "0363100012063104": "bc7aa8b",
+      "0363100012064221": "b623c37",
+      "0363100012064385": "bae8878",
+      "0363100012065289": "b6f4843",
+      "0363100012065603": "b755146",
+      "0363100012066359": "bcebda8",
+      "0363100012066364": "b4d2f2b",
+      "0363100012066844": "b76716b",
+      "0363100012067309": "b50312d",
+      "0363100012067444": "pe7e8e9",
+      "0363100012067983": "bddbb9f",
+      "0363100012068403": "peae8e5",
+      "0363100012068680": "b755245",
+      "0363100012068960": "b7f5651",
+      "0363100012071431": "b8c6b59",
+      "0363100012071682": "b53322e",
+      "0363100012072875": "ba18960",
+      "0363100012073607": "b916b5e",
+      "0363100012073608": "b724b46",
+      "0363100012074376": "b745b54",
+      "0363100012075138": "b815a51",
+      "0363100012075603": "b765345",
+      "0363100012075924": "bb1877d",
+      "0363100012076358": "b8d695a",
+      "0363100012077069": "b7d5b4c",
+      "0363100012077174": "b8d6c59",
+      "0363100012077463": "b8f695d",
+      "0363100012078379": "b734c47",
+      "0363100012078481": "ba17f6b",
+      "0363100012078958": "b5d3934",
+      "0363100012079282": "b6e4b3f",
+      "0363100012079847": "b805952",
+      "0363100012080820": "b815c4f",
+      "0363100012080855": "b6c4540",
+      "0363100012081013": "b6b463f",
+      "0363100012082324": "b50302c",
+      "0363100012082955": "b603b36",
+      "0363100012084209": "pdde6e6",
+      "0363100012084336": "bd5bda0",
+      "0363100012084765": "bd1bea6",
+      "0363100012085405": "bb28680",
+      "0363100012086079": "bab9d92",
+      "0363100012086476": "b66403b",
+      "0363100012086530": "b785547",
+      "0363100012086701": "b805850",
+      "0363100012086924": "b5c3833",
+      "0363100012087152": "bb28680",
+      "0363100012088698": "bb7a591",
+      "0363100012089241": "b7d5550",
+      "0363100012090902": "b885f59",
+      "0363100012091191": "b5b3733",
+      "0363100012091237": "bb0887a",
+      "0363100012091926": "b704944",
+      "0363100012092043": "peae8e4",
+      "0363100012092481": "bac8976",
+      "0363100012093535": "bb0887a",
+      "0363100012093931": "pe8e8e8",
+      "0363100012094283": "b654039",
+      "0363100012094683": "bb1877c",
+      "0363100012094781": "bd9bc9e",
+      "0363100012095174": "b795848",
+      "0363100012096427": "b6b4c3b",
+      "0363100012096573": "b5c3833",
+      "0363100012097882": "b92705e",
+      "0363100012098127": "b634534",
+      "0363100012098925": "pe7e8e8",
+      "0363100012099680": "baf887a",
+      "0363100012099815": "pddd6d8",
+      "0363100012099914": "b785547",
+      "0363100012101441": "b92705d",
+      "0363100012101512": "b67413c",
+      "0363100012101536": "bae8878",
+      "0363100012102476": "bb28680",
+      "0363100012103443": "ba17e6c",
+      "0363100012104007": "b896357",
+      "0363100012104236": "bb1877e",
+      "0363100012104501": "bb2867f",
+      "0363100012104532": "ba3816d",
+      "0363100012105031": "b5e6166",
+      "0363100012105724": "bac8976",
+      "0363100012106140": "b845b56",
+      "0363100012106222": "b886755",
+      "0363100012106633": "b7d554f",
+      "0363100012107044": "pb7b7bc",
+      "0363100012108790": "pd2d6d7",
+      "0363100012109575": "pe6e9ea",
+      "0363100012110851": "b876554",
+      "0363100012111255": "bd6bb98",
+      "0363100012111453": "bdcbc91",
+      "0363100012112732": "peae8e5",
+      "0363100012112735": "bd6be93",
+      "0363100012113128": "bb28680",
+      "0363100012113618": "b7c574c",
+      "0363100012114741": "b68423d",
+      "0363100012115810": "bb0877b",
+      "0363100012116139": "pe2eaea",
+      "0363100012118181": "b593631",
+      "0363100012118584": "b7b554c",
+      "0363100012118900": "b876454",
+      "0363100012120464": "b755445",
+      "0363100012121409": "b6b453f",
+      "0363100012124590": "baf847d",
+      "0363100012125376": "b815d4f",
+      "0363100012126364": "b78504b",
+      "0363100012126724": "b77504a",
+      "0363100012127790": "b67413c",
+      "0363100012128127": "bb1877e",
+      "0363100012129250": "bac8976",
+      "0363100012130193": "b997068",
+      "0363100012130582": "peae8e3",
+      "0363100012130876": "bbdac9c",
+      "0363100012130973": "bac8976",
+      "0363100012131211": "b6f503e",
+      "0363100012131324": "b8b6558",
+      "0363100012132237": "bac8976",
+      "0363100012132289": "b66413c",
+      "0363100012134103": "peae8e5",
+      "0363100012134707": "baf8878",
+      "0363100012135650": "pebe0d8",
+      "0363100012135856": "b986e68",
+      "0363100012136981": "b676566",
+      "0363100012139063": "b886357",
+      "0363100012139300": "b896964",
+      "0363100012141114": "bb2867f",
+      "0363100012141505": "bb0887a",
+      "0363100012143002": "b816250",
+      "0363100012143661": "bac8976",
+      "0363100012144014": "pe9e8e8",
+      "0363100012144707": "bb1877e",
+      "0363100012144909": "bac8976",
+      "0363100012145524": "b815d4f",
+      "0363100012145861": "b704d41",
+      "0363100012146214": "b8c6d65",
+      "0363100012146384": "b573531",
+      "0363100012147485": "b6f4843",
+      "0363100012148089": "bbbae9f",
+      "0363100012148379": "b8c6b58",
+      "0363100012148712": "ba67b74",
+      "0363100012149413": "b8d8a91",
+      "0363100012150227": "ba78072",
+      "0363100012150650": "b593a2e",
+      "0363100012151073": "b8b6957",
+      "0363100012151725": "pece8dd",
+      "0363100012154705": "bb0877b",
+      "0363100012155012": "b8d6c59",
+      "0363100012158703": "b906760",
+      "0363100012159108": "b765147",
+      "0363100012164968": "bac8976",
+      "0363100012165002": "bdebb94",
+      "0363100012165036": "ba68370",
+      "0363100012167300": "b9e776b",
+      "0363100012167589": "b69433e",
+      "0363100012168019": "b977463",
+      "0363100012168238": "b604231",
+      "0363100012168341": "b573530",
+      "0363100012168353": "b936c61",
+      "0363100012168722": "pe7e8e8",
+      "0363100012168856": "b825a54",
+      "0363100012169094": "bb09b77",
+      "0363100012169223": "b5e5858",
+      "0363100012169425": "b8c655b",
+      "0363100012169728": "b6f4943",
+      "0363100012170309": "b55352e",
+      "0363100012170338": "b877659",
+      "0363100012170371": "b664736",
+      "0363100012170384": "b7f5e4d",
+      "0363100012170461": "bac8976",
+      "0363100012170534": "b5e4130",
+      "0363100012170537": "b583531",
+      "0363100012170576": "bac8976",
+      "0363100012170585": "b8c746d",
+      "0363100012170608": "pb9b2b0",
+      "0363100012170623": "b654736",
+      "0363100012170644": "b7f5651",
+      "0363100012170678": "b4b3325",
+      "0363100012170703": "b785349",
+      "0363100012170753": "b89615a",
+      "0363100012171220": "b754e48",
+      "0363100012171627": "pe6e8ea",
+      "0363100012171834": "baf8879",
+      "0363100012171991": "b876254",
+      "0363100012172570": "bd5bd9e",
+      "0363100012172988": "bae9f92",
+      "0363100012173278": "b5d3934",
+      "0363100012173409": "bb0877c",
+      "0363100012174742": "bb2867f",
+      "0363100012178234": "bd5b086",
+      "0363100012178931": "b5c3833",
+      "0363100012180528": "b785447",
+      "0363100012180572": "b876654",
+      "0363100012180692": "b7c5b4a",
+      "0363100012180754": "b7c5c4a",
+      "0363100012180794": "b70685c",
+      "0363100012180795": "b765745",
+      "0363100012180954": "b704a42",
+      "0363100012180972": "b6b4d3b",
+      "0363100012181146": "bad8977",
+      "0363100012181502": "ba68370",
+      "0363100012181507": "b4e302b",
+      "0363100012181520": "bc8a277",
+      "0363100012181695": "bb1877e",
+      "0363100012183007": "pe9e8e6",
+      "0363100012183036": "b604032",
+      "0363100012185403": "b523728",
+      "0363100012229139": "b896159",
+      "0363100012237116": "b865e58",
+      "0363100012237174": "baa7f79",
+      "0363100012237434": "b4d4a50",
+      "0363100012238347": "b8d6b5a",
+      "0363100012238351": "b7a524c",
+      "0363100012238837": "bb0a18c",
+      "0363100012239265": "b835b55",
+      "0363100012239833": "bb28680",
+      "0363100012239868": "b5a3732",
+      "0363100012240252": "b6b4b3b",
+      "0363100012240312": "bb28680",
+      "0363100012240320": "bab827c",
+      "0363100012240949": "b775846",
+      "0363100012241221": "bcbaf98",
+      "0363100012241618": "b5a3733",
+      "0363100012243261": "pe8e8e8",
+      "0363100012243311": "b643e39",
+      "0363100012244665": "b694b39",
+      "0363100012246557": "b494f51",
+      "0363100012246569": "b6e4e3d",
+      "0363100012247038": "ba4816e",
+      "0363100012247154": "b68423d",
+      "0363100012249367": "bd7bd96",
+      "0363100012249415": "b563a2a",
+      "0363100012250609": "b875e59",
+      "0363100012252175": "bcbb99c",
+      "0363100012252878": "pe8e8eb",
+      "0363100012253306": "pe7e8eb",
+      "0363100012253708": "b54332f",
+      "0363100012254470": "b4f302c",
+      "0363100012254593": "b835e52"
+    }
+  };
+
+  // src/canalRecall/postwarKit/feature-reads.json
+  var feature_reads_default = {
+    schemaVersion: 1,
+    revision: "postwar-features/v1 2026-11-21",
+    licence: "read by eye from Gemeente Amsterdam panoramas, CC BY 4.0",
+    method: "scripts/postwar-kit/feature-sheets.ts + feature-reads.ts (usable, high-confidence reads only)",
+    features: {
+      "0363100012061525": {
+        balcony: "round",
+        balconyTone: "dark",
+        bearing: 192
+      },
+      "0363100012061690": {
+        balcony: "round",
+        balconyTone: "dark",
+        bearing: 248
+      },
+      "0363100012061791": {
+        balcony: "round",
+        balconyTone: "glass",
+        bearing: 192
+      },
+      "0363100012062705": {
+        balcony: "projecting",
+        balconyTone: "colour",
+        bearing: 66
+      },
+      "0363100012063104": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 192
+      },
+      "0363100012064632": {
+        balcony: "round",
+        balconyTone: "glass",
+        bearing: 159
+      },
+      "0363100012066844": {
+        balcony: "projecting",
+        balconyTone: "white",
+        bearing: 337
+      },
+      "0363100012067444": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        bearing: 131
+      },
+      "0363100012067983": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        erker: "white-glass",
+        erkerPlan: "canted",
+        erkerCount: 3,
+        bearing: 161
+      },
+      "0363100012068068": {
+        stair: "glazed-strip",
+        stairCount: 1,
+        bearing: 57
+      },
+      "0363100012068832": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 255
+      },
+      "0363100012069855": {
+        balcony: "band",
+        balconyTone: "white",
+        stair: "glazed-tower",
+        stairCount: 1,
+        bearing: 45
+      },
+      "0363100012073607": {
+        erker: "white-glass",
+        erkerPlan: "round",
+        erkerCount: 2,
+        bearing: 328
+      },
+      "0363100012074725": {
+        balcony: "projecting",
+        balconyTone: "white",
+        bearing: 65
+      },
+      "0363100012075138": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 282
+      },
+      "0363100012077174": {
+        stair: "glazed-strip",
+        stairCount: 1,
+        bearing: 5
+      },
+      "0363100012080820": {
+        erker: "white-glass",
+        erkerPlan: "round",
+        erkerCount: 1,
+        bearing: 315
+      },
+      "0363100012082596": {
+        stair: "glazed-tower",
+        stairCount: 1,
+        bearing: 258
+      },
+      "0363100012082890": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 164
+      },
+      "0363100012084209": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        bearing: 311
+      },
+      "0363100012085009": {
+        balcony: "round",
+        balconyTone: "glass",
+        bearing: 250
+      },
+      "0363100012086079": {
+        balcony: "projecting",
+        balconyTone: "white",
+        bearing: 247
+      },
+      "0363100012087152": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 78
+      },
+      "0363100012091343": {
+        balcony: "band",
+        balconyTone: "dark",
+        bearing: 338
+      },
+      "0363100012091899": {
+        balcony: "projecting",
+        balconyTone: "white",
+        bearing: 248
+      },
+      "0363100012092481": {
+        balcony: "band",
+        balconyTone: "glass",
+        bearing: 196
+      },
+      "0363100012092587": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 185
+      },
+      "0363100012094544": {
+        balcony: "band",
+        balconyTone: "dark",
+        bearing: 339
+      },
+      "0363100012094781": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 102
+      },
+      "0363100012095174": {
+        stair: "glazed-tower",
+        stairCount: 1,
+        bearing: 334
+      },
+      "0363100012096427": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 164
+      },
+      "0363100012098652": {
+        balcony: "round",
+        balconyTone: "white",
+        bearing: 172
+      },
+      "0363100012101441": {
+        stair: "glazed-strip",
+        stairCount: 2,
+        bearing: 335
+      },
+      "0363100012105031": {
+        stair: "glazed-strip",
+        stairCount: 1,
+        bearing: 16
+      },
+      "0363100012106168": {
+        balcony: "band",
+        balconyTone: "white",
+        bearing: 156
+      },
+      "0363100012108216": {
+        stair: "glazed-tower",
+        stairCount: 1,
+        bearing: 77
+      },
+      "0363100012110173": {
+        balcony: "round",
+        balconyTone: "glass",
+        bearing: 12
+      },
+      "0363100012111453": {
+        balcony: "projecting",
+        balconyTone: "white",
+        bearing: 224
+      },
+      "0363100012112106": {
+        balcony: "band",
+        balconyTone: "glass",
+        bearing: 180
+      },
+      "0363100012115810": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 96
+      },
+      "0363100012116139": {
+        stair: "glazed-strip",
+        stairCount: 1,
+        bearing: 221
+      },
+      "0363100012117197": {
+        balcony: "round",
+        balconyTone: "colour",
+        bearing: 159
+      },
+      "0363100012120520": {
+        balcony: "band",
+        balconyTone: "glass",
+        bearing: 162
+      },
+      "0363100012123823": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 339
+      },
+      "0363100012125391": {
+        balcony: "round",
+        balconyTone: "colour",
+        bearing: 271
+      },
+      "0363100012126724": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        bearing: 202
+      },
+      "0363100012129788": {
+        balcony: "band",
+        balconyTone: "glass",
+        bearing: 181
+      },
+      "0363100012130193": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 66
+      },
+      "0363100012130876": {
+        stair: "glazed-strip",
+        stairCount: 1,
+        bearing: 77
+      },
+      "0363100012135055": {
+        stair: "glazed-strip",
+        stairCount: 1,
+        bearing: 347
+      },
+      "0363100012135871": {
+        balcony: "projecting",
+        balconyTone: "white",
+        bearing: 248
+      },
+      "0363100012139300": {
+        balcony: "round",
+        balconyTone: "dark",
+        bearing: 264
+      },
+      "0363100012140019": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 255
+      },
+      "0363100012141114": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 153
+      },
+      "0363100012141505": {
+        balcony: "band",
+        balconyTone: "dark",
+        bearing: 167
+      },
+      "0363100012145102": {
+        balcony: "band",
+        balconyTone: "white",
+        bearing: 338
+      },
+      "0363100012145524": {
+        balcony: "round",
+        balconyTone: "colour",
+        bearing: 258
+      },
+      "0363100012146061": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        bearing: 282
+      },
+      "0363100012146384": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 64
+      },
+      "0363100012151073": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        stair: "glazed-strip",
+        stairCount: 1,
+        bearing: 65
+      },
+      "0363100012151123": {
+        erker: "white-glass",
+        erkerPlan: "box",
+        erkerCount: 1,
+        bearing: 341
+      },
+      "0363100012155012": {
+        balcony: "band",
+        balconyTone: "dark",
+        bearing: 196
+      },
+      "0363100012164932": {
+        balcony: "band",
+        balconyTone: "white",
+        bearing: 45
+      },
+      "0363100012165002": {
+        balcony: "round",
+        balconyTone: "dark",
+        bearing: 161
+      },
+      "0363100012168722": {
+        balcony: "projecting",
+        balconyTone: "white",
+        bearing: 112
+      },
+      "0363100012169094": {
+        stair: "glazed-strip",
+        stairCount: 1,
+        bearing: 225
+      },
+      "0363100012170382": {
+        balcony: "band",
+        balconyTone: "dark",
+        bearing: 44
+      },
+      "0363100012171626": {
+        balcony: "round",
+        balconyTone: "white",
+        bearing: 265
+      },
+      "0363100012171628": {
+        balcony: "round",
+        balconyTone: "dark",
+        bearing: 71
+      },
+      "0363100012173278": {
+        erker: "dark-glass",
+        erkerPlan: "box",
+        erkerCount: 1,
+        bearing: 292
+      },
+      "0363100012180528": {
+        balcony: "band",
+        balconyTone: "dark",
+        bearing: 212
+      },
+      "0363100012180549": {
+        balcony: "projecting",
+        balconyTone: "white",
+        bearing: 225
+      },
+      "0363100012180576": {
+        balcony: "round",
+        balconyTone: "white",
+        bearing: 45
+      },
+      "0363100012180618": {
+        balcony: "round",
+        balconyTone: "colour",
+        bearing: 30
+      },
+      "0363100012181261": {
+        balcony: "round",
+        balconyTone: "white",
+        bearing: 30
+      },
+      "0363100012185423": {
+        stair: "glazed-tower",
+        stairCount: 1,
+        bearing: 45
+      },
+      "0363100012233557": {
+        balcony: "projecting",
+        balconyTone: "white",
+        bearing: 159
+      },
+      "0363100012240951": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 168
+      },
+      "0363100012241618": {
+        balcony: "round",
+        balconyTone: "dark",
+        bearing: 281
+      },
+      "0363100012242648": {
+        balcony: "band",
+        balconyTone: "glass",
+        bearing: 247
+      },
+      "0363100012243732": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 302
+      },
+      "0363100012243829": {
+        balcony: "band",
+        balconyTone: "dark",
+        bearing: 259
+      },
+      "0363100012244665": {
+        balcony: "projecting",
+        balconyTone: "white",
+        bearing: 296
+      },
+      "0363100012244666": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        bearing: 291
+      },
+      "0363100012244667": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 286
+      },
+      "0363100012246557": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 213
+      },
+      "0363100012247154": {
+        balcony: "round",
+        balconyTone: "glass",
+        bearing: 35
+      },
+      "0363100012247676": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        bearing: 50
+      },
+      "0363100012249108": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 302
+      },
+      "0363100012252175": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        bearing: 122
+      },
+      "0363100012253061": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 122
+      },
+      "0363100012253635": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        bearing: 123
+      }
+    }
+  };
+
+  // src/canalRecall/postwarKit/sibling-features.json
+  var sibling_features_default = {
+    schemaVersion: 1,
+    revision: "postwar-siblings/v1 2026-11-21",
+    method: "scripts/postwar-kit/siblings.ts: same BAG year, touching footprints (<= 3 hops, <= 150 m), height within 1.5 m, no disagreeing read in the complex",
+    siblings: {
+      "0363100012063827": {
+        balcony: "projecting",
+        balconyTone: "white",
+        from: "0363100012091899"
+      },
+      "0363100012066455": {
+        balcony: "round",
+        balconyTone: "white",
+        from: "0363100012108575"
+      },
+      "0363100012072791": {
+        balcony: "round",
+        balconyTone: "glass",
+        from: "0363100012061791"
+      },
+      "0363100012076042": {
+        balcony: "round",
+        balconyTone: "dark",
+        from: "0363100012061690"
+      },
+      "0363100012083698": {
+        balcony: "projecting",
+        balconyTone: "white",
+        from: "0363100012135871"
+      },
+      "0363100012084323": {
+        balcony: "round",
+        balconyTone: "glass",
+        from: "0363100012110173"
+      },
+      "0363100012086718": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        from: "0363100012067983"
+      },
+      "0363100012087230": {
+        balcony: "projecting",
+        balconyTone: "white",
+        from: "0363100012091899"
+      },
+      "0363100012090151": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        from: "0363100012146061"
+      },
+      "0363100012096892": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        from: "0363100012094781"
+      },
+      "0363100012098294": {
+        balcony: "round",
+        balconyTone: "dark",
+        from: "0363100012139300"
+      },
+      "0363100012101170": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        from: "0363100012146061"
+      },
+      "0363100012101225": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        from: "0363100012094781"
+      },
+      "0363100012103872": {
+        balcony: "round",
+        balconyTone: "colour",
+        from: "0363100012117197"
+      },
+      "0363100012110279": {
+        balcony: "round",
+        balconyTone: "glass",
+        from: "0363100012061791"
+      },
+      "0363100012112341": {
+        balcony: "round",
+        balconyTone: "white",
+        from: "0363100012108575"
+      },
+      "0363100012113143": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        from: "0363100012146061"
+      },
+      "0363100012119450": {
+        balcony: "round",
+        balconyTone: "white",
+        from: "0363100012108575"
+      },
+      "0363100012122189": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        from: "0363100012140019"
+      },
+      "0363100012122451": {
+        balcony: "round",
+        balconyTone: "glass",
+        from: "0363100012061791"
+      },
+      "0363100012123225": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        from: "0363100012094781"
+      },
+      "0363100012125134": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        from: "0363100012067983"
+      },
+      "0363100012126736": {
+        balcony: "round",
+        balconyTone: "colour",
+        from: "0363100012117197"
+      },
+      "0363100012129349": {
+        balcony: "round",
+        balconyTone: "glass",
+        from: "0363100012061791"
+      },
+      "0363100012134214": {
+        balcony: "projecting",
+        balconyTone: "dark",
+        from: "0363100012094781"
+      },
+      "0363100012138881": {
+        balcony: "projecting",
+        balconyTone: "glass",
+        from: "0363100012146061"
+      },
+      "0363100012147884": {
+        balcony: "round",
+        balconyTone: "white",
+        from: "0363100012108575"
+      },
+      "0363100012180741": {
+        balcony: "projecting",
+        balconyTone: "white",
+        from: "0363100012169760"
+      },
+      "0363100012180742": {
+        balcony: "projecting",
+        balconyTone: "white",
+        from: "0363100012169760"
+      },
+      "0363100012180743": {
+        balcony: "projecting",
+        balconyTone: "white",
+        from: "0363100012169760"
+      },
+      "0363100012181435": {
+        balcony: "band",
+        balconyTone: "white",
+        from: "0363100012164932"
+      },
+      "0363100012181436": {
+        balcony: "band",
+        balconyTone: "white",
+        from: "0363100012164932"
+      },
+      "0363100012184744": {
+        balcony: "projecting",
+        balconyTone: "white",
+        from: "0363100012168722"
+      },
+      "0363100012243830": {
+        balcony: "band",
+        balconyTone: "dark",
+        from: "0363100012243829"
+      },
+      "0363100012246331": {
+        balcony: "band",
+        balconyTone: "dark",
+        from: "0363100012243829"
+      }
+    }
+  };
+
+  // src/canalRecall/postwarKit/measured-fronts.json
+  var measured_fronts_default = {
+    version: "postwar-fronts/v1",
+    date: "2026-11-20",
+    source: "Gemeente Amsterdam street panoramas (CC BY 4.0), aimed thumbnails read by eye; scripts/postwar-kit/sample-photos.ts",
+    fronts: [
+      {
+        id: "0363100012143235",
+        cluster: "C1",
+        address: "Bilderdijkstraat 50-64 (+1 street)",
+        at: [
+          4.870014,
+          52.370555
+        ],
+        year: 1993,
+        heightM: 15.6,
+        panoId: "TMX7316010203-002928_pano_0015_000059",
+        panoDate: "2023-01-12",
+        obliquityDeg: 1,
+        wall: "brick-brown",
+        balcony: "none",
+        balconyTone: null,
+        ground: "plain",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "low",
+        note: "tram occludes the ground"
+      },
+      {
+        id: "0363100012062705",
+        cluster: "C1",
+        address: "Jacob van Lennepkade 76-88 (+1 street)",
+        at: [
+          4.871253,
+          52.365296
+        ],
+        year: 1985,
+        heightM: 16.8,
+        panoId: "b_20241129_0829_Track38_Sphere_00035",
+        panoDate: "2024-11-29",
+        obliquityDeg: 5,
+        wall: "brick-brown",
+        balcony: "projecting",
+        balconyTone: "colour",
+        ground: "plain",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "green-railed slab balconies on the rounded corner"
+      },
+      {
+        id: "0363100012180955",
+        cluster: "C1",
+        address: "Sarphatistraat 204-248",
+        at: [
+          4.91287,
+          52.361924
+        ],
+        year: 1988,
+        heightM: 15.3,
+        panoId: "b_20241204_1003_Track16_Sphere_00012",
+        panoDate: "2024-12-04",
+        obliquityDeg: 1,
+        wall: "brick-brown",
+        balcony: "projecting",
+        balconyTone: "white",
+        ground: "plain",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "low",
+        note: "tree occludes most of the front"
+      },
+      {
+        id: "0363100012139269",
+        cluster: "C1",
+        address: "Dapperstraat 74-84 (+2 streets)",
+        at: [
+          4.927844,
+          52.361446
+        ],
+        year: 1985,
+        heightM: 15.4,
+        panoId: "TMX7316010203-001678_pano_0000_002046",
+        panoDate: "2020-04-29",
+        obliquityDeg: 4,
+        wall: "render-white",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "punched",
+        frames: "white",
+        erker: "white-glass",
+        confidence: "high",
+        note: "round white glazed oriels on the top storey"
+      },
+      {
+        id: "0363100012170678",
+        cluster: "C1",
+        address: "Sarphatistraat 340-368",
+        at: [
+          4.914413,
+          52.362271
+        ],
+        year: 1988,
+        heightM: 18.6,
+        panoId: "b_20241204_1003_Track17_Sphere_00030",
+        panoDate: "2024-12-04",
+        obliquityDeg: 0,
+        wall: "brick-red",
+        balcony: "none",
+        balconyTone: null,
+        ground: "plain",
+        window: "arched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "neo-traditional, segmental heads"
+      },
+      {
+        id: "0363100012150195",
+        cluster: "C1",
+        address: "Ferdinand Bolstraat 321",
+        at: [
+          4.891779,
+          52.349266
+        ],
+        year: 1985,
+        heightM: 21.9,
+        panoId: "recording_2025-07-15_09-44-59_01825",
+        panoDate: "2025-07-15",
+        obliquityDeg: 28,
+        wall: "brick-buff",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "punched",
+        frames: "white",
+        erker: "white-glass",
+        confidence: "high",
+        note: "pale glazed corner erkers"
+      },
+      {
+        id: "0363100012164968",
+        cluster: "C1",
+        address: "Sarphatistraat 143-159",
+        at: [
+          4.912632,
+          52.362443
+        ],
+        year: 2002,
+        heightM: 17.9,
+        panoId: "TMX7316010203-002857_pano_0009_000076",
+        panoDate: "2022-12-14",
+        obliquityDeg: 1,
+        wall: "brick-grey",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "punched",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "orange panel accents"
+      },
+      {
+        id: "0363100012130876",
+        cluster: "C1",
+        address: "Ferdinand Bolstraat 148-156 (+1 street)",
+        at: [
+          4.891066,
+          52.352186
+        ],
+        year: 1993,
+        heightM: 15,
+        panoId: "TMX7316010203-002115_pano_0000_005530",
+        panoDate: "2021-04-23",
+        obliquityDeg: 2,
+        wall: "render-colour",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "wide",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "pink-grey panel cladding, glazed stair tower"
+      },
+      {
+        id: "0363100012147485",
+        cluster: "C1",
+        address: "Servaes Noutsstraat 1-103 (+2 streets)",
+        at: [
+          4.904669,
+          52.355553
+        ],
+        year: 2e3,
+        heightM: 22.9,
+        panoId: "TMX7316060226-000011_pano_0000_005623",
+        panoDate: "2016-08-02",
+        obliquityDeg: 2,
+        wall: "brick-red",
+        balcony: "french",
+        balconyTone: "dark",
+        ground: "plain",
+        window: "tall",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "bright red brick, small iron balconies"
+      },
+      {
+        id: "0363100012165002",
+        cluster: "C1",
+        address: "Eerste Weteringplantsoen 40-74 (+1 street)",
+        at: [
+          4.889761,
+          52.359456
+        ],
+        year: 1986,
+        heightM: 15.8,
+        panoId: "TMX7316010203-002545_pano_0000_000167",
+        panoDate: "2022-04-26",
+        obliquityDeg: 22,
+        wall: "brick-buff",
+        balcony: "round",
+        balconyTone: "white",
+        ground: "plain",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "salmon brick, round white balcony stack at the corner"
+      },
+      {
+        id: "0363100012183036",
+        cluster: "C1",
+        address: "Sarphatistraat 14",
+        at: [
+          4.902902,
+          52.35988
+        ],
+        year: 1997,
+        heightM: 18.2,
+        panoId: "TMX7316010203-002964_pano_0006_000184",
+        panoDate: "2023-02-13",
+        obliquityDeg: 0,
+        wall: "brick-buff",
+        balcony: "none",
+        balconyTone: null,
+        ground: "plain",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "neo-classical tan brick"
+      },
+      {
+        id: "0363100012169760",
+        cluster: "C1",
+        address: "Oostenburgergracht 157-187 (+1 street)",
+        at: [
+          4.925407,
+          52.367914
+        ],
+        year: 1986,
+        heightM: 13.3,
+        panoId: "TMX7316010203-000739_pano_0000_003024",
+        panoDate: "2018-05-17",
+        obliquityDeg: 0,
+        wall: "brick-buff",
+        balcony: "projecting",
+        balconyTone: "white",
+        ground: "shop",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "yellow brick"
+      },
+      {
+        id: "0363100012098652",
+        cluster: "C1",
+        address: "Marcantilaan 1-57",
+        at: [
+          4.867959,
+          52.375375
+        ],
+        year: 1985,
+        heightM: 16.5,
+        panoId: "TMX7316010203-002627_pano_0000_000080",
+        panoDate: "2022-06-24",
+        obliquityDeg: 2,
+        wall: "brick-dark",
+        balcony: "round",
+        balconyTone: "white",
+        ground: "plain",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "round balconies on columns"
+      },
+      {
+        id: "0363100012097332",
+        cluster: "C1",
+        address: "Bos en Lommerplein 2-136 (+1 street)",
+        at: [
+          4.846459,
+          52.37839
+        ],
+        year: 2003,
+        heightM: 20.5,
+        panoId: "TMX7316010203-001714_pano_0000_000098",
+        panoDate: "2020-05-14",
+        obliquityDeg: 0,
+        wall: "brick-dark",
+        balcony: "projecting",
+        balconyTone: "dark",
+        ground: "shop",
+        window: "wide",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "glazed shop plinth"
+      },
+      {
+        id: "0363100012112106",
+        cluster: "C1",
+        address: "Zeeburgerdijk 275-375",
+        at: [
+          4.945634,
+          52.366401
+        ],
+        year: 2004,
+        heightM: 23.1,
+        panoId: "recording_2025-09-26_13-53-26_00267",
+        panoDate: "2025-09-26",
+        obliquityDeg: 0,
+        wall: "render-white",
+        balcony: "band",
+        balconyTone: "glass",
+        ground: "shop",
+        window: "strip",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "glass balustrade bands on every storey"
+      },
+      {
+        id: "0363100012165036",
+        cluster: "C1",
+        address: "Weteringschans 159-161 (+1 street)",
+        at: [
+          4.890414,
+          52.359891
+        ],
+        year: 1985,
+        heightM: 15.8,
+        panoId: "TMX7316010203-000702_pano_0000_000701",
+        panoDate: "2018-05-02",
+        obliquityDeg: 0,
+        wall: "brick-red",
+        balcony: "loggia",
+        balconyTone: "white",
+        ground: "glazed",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "stacked arched white loggias"
+      },
+      {
+        id: "0363100012082955",
+        cluster: "C1",
+        address: "Van Limburg Stirumstraat 22 (+2 streets)",
+        at: [
+          4.87471,
+          52.384608
+        ],
+        year: 1992,
+        heightM: 15,
+        panoId: "TMX7316010203-002367_pano_0005_000063",
+        panoDate: "2021-12-30",
+        obliquityDeg: 0,
+        wall: "brick-red",
+        balcony: "french",
+        balconyTone: "dark",
+        ground: "arcade",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "shopfronts behind ground-storey columns"
+      },
+      {
+        id: "0363100012118584",
+        cluster: "C1",
+        address: "Pontanusstraat 1-12",
+        at: [
+          4.926669,
+          52.365525
+        ],
+        year: 1997,
+        heightM: 16.7,
+        panoId: "recording_2024-09-16_10-54-06_01497",
+        panoDate: "2024-09-16",
+        obliquityDeg: 2,
+        wall: "brick-red",
+        balcony: "loggia",
+        balconyTone: "colour",
+        ground: "plain",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "coloured recessed gallery"
+      },
+      {
+        id: "0363100012180954",
+        cluster: "C1",
+        address: "Sarphatistraat 252-280",
+        at: [
+          4.913461,
+          52.362065
+        ],
+        year: 1988,
+        heightM: 18.7,
+        panoId: "TMX7316010203-002542_pano_0000_001476",
+        panoDate: "2022-04-25",
+        obliquityDeg: 0,
+        wall: "brick-red",
+        balcony: "none",
+        balconyTone: null,
+        ground: "plain",
+        window: "arched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "neo-traditional"
+      },
+      {
+        id: "0363100012170502",
+        cluster: "C1",
+        address: "Plantage Middenlaan 4",
+        at: [
+          4.909487,
+          52.367039
+        ],
+        year: 1996,
+        heightM: 15.2,
+        panoId: "TMX7316010203-002910_pano_0014_000080",
+        panoDate: "2023-01-02",
+        obliquityDeg: 28,
+        wall: "render-white",
+        balcony: "loggia",
+        balconyTone: "dark",
+        ground: "plain",
+        window: "wide",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "curved white render"
+      },
+      {
+        id: "0363100012148379",
+        cluster: "C1",
+        address: "Tweede Hugo de Grootstraat 43-97 (+1 street)",
+        at: [
+          4.870546,
+          52.374958
+        ],
+        year: 1995,
+        heightM: 16.4,
+        panoId: "TMX7316010203-002055_pano_0000_000532",
+        panoDate: "2021-03-22",
+        obliquityDeg: 2,
+        wall: "brick-buff",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "wide",
+        frames: "dark",
+        erker: "none",
+        confidence: "low",
+        note: "tree; orange-tan brick over a glazed shop storey"
+      },
+      {
+        id: "0363100012173278",
+        cluster: "C1",
+        address: "Marnixstraat 125-127 (+1 street)",
+        at: [
+          4.880902,
+          52.380769
+        ],
+        year: 1996,
+        heightM: 16.4,
+        panoId: "TMX7316010203-001540_pano_0000_000523",
+        panoDate: "2020-01-07",
+        obliquityDeg: 1,
+        wall: "brick-red",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "wide",
+        frames: "dark",
+        erker: "dark-glass",
+        confidence: "high",
+        note: "anthracite glazed erkers on red-brown brick"
+      },
+      {
+        id: "0363100012181831",
+        cluster: "C1",
+        address: "Nieuwe Prinsengracht 55-71 (+1 street)",
+        at: [
+          4.905969,
+          52.363835
+        ],
+        year: 1993,
+        heightM: 17.4,
+        panoId: "TMX7316010203-000354_pano_0002_000148",
+        panoDate: "2017-07-06",
+        obliquityDeg: 5,
+        wall: "render-white",
+        balcony: "loggia",
+        balconyTone: "glass",
+        ground: "plain",
+        window: "grid",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "white frame grid"
+      },
+      {
+        id: "0363100012102084",
+        cluster: "C1",
+        address: "Tweede Helmersstraat 118-206 (+1 street)",
+        at: [
+          4.873173,
+          52.363729
+        ],
+        year: 1993,
+        heightM: 17.8,
+        panoId: "TMX7316010203-001500_pano_0000_001960",
+        panoDate: "2019-12-09",
+        obliquityDeg: 3,
+        wall: "cladding",
+        balcony: "band",
+        balconyTone: "glass",
+        ground: "shop",
+        window: "strip",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "dark glass strip bands, curved"
+      },
+      {
+        id: "0363100012244665",
+        cluster: "C2",
+        address: "Mary van der Sluisstraat 496-570 (+1 street)",
+        at: [
+          4.964062,
+          52.375244
+        ],
+        year: 2016,
+        heightM: 22.2,
+        panoId: "TMX7316010203-000746_pano_0001_002501",
+        panoDate: "2018-05-23",
+        obliquityDeg: 1,
+        wall: "brick-brown",
+        balcony: "projecting",
+        balconyTone: "white",
+        ground: "plain",
+        window: "wide",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "multicolour brown brick, slab balconies"
+      },
+      {
+        id: "0363100012244667",
+        cluster: "C2",
+        address: "Mary van der Sluisstraat 364-426",
+        at: [
+          4.963645,
+          52.374664
+        ],
+        year: 2016,
+        heightM: 22.2,
+        panoId: "TMX7316010203-002307_pano_0005_000001",
+        panoDate: "2021-09-14",
+        obliquityDeg: 1,
+        wall: "brick-grey",
+        balcony: "projecting",
+        balconyTone: "white",
+        ground: "plain",
+        window: "wide",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "grey-brown brick"
+      },
+      {
+        id: "0363100012098127",
+        cluster: "C2",
+        address: "Witte de Withstraat 1-5 (+1 street)",
+        at: [
+          4.859152,
+          52.365154
+        ],
+        year: 2007,
+        heightM: 18.3,
+        panoId: "b_20241211_0838_Track67_Sphere_00139",
+        panoDate: "2024-12-11",
+        obliquityDeg: 3,
+        wall: "brick-red",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high"
+      },
+      {
+        id: "0363100012244666",
+        cluster: "C2",
+        address: "Mary van der Sluisstraat 428-494 (+1 street)",
+        at: [
+          4.963745,
+          52.374867
+        ],
+        year: 2016,
+        heightM: 19.3,
+        panoId: "recording_2025-09-25_09-56-37_00203",
+        panoDate: "2025-09-25",
+        obliquityDeg: 7,
+        wall: "brick-buff",
+        balcony: "projecting",
+        balconyTone: "glass",
+        ground: "plain",
+        window: "wide",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "cream brick, patterned glass balconies"
+      },
+      {
+        id: "0363100012240312",
+        cluster: "C2",
+        address: "Zeeburgerpad 54 (+1 street)",
+        at: [
+          4.939086,
+          52.367089
+        ],
+        year: 2021,
+        heightM: 21.5,
+        panoId: "TMX7316010203-002900_pano_0004_000005",
+        panoDate: "2022-12-28",
+        obliquityDeg: 1,
+        wall: "brick-dark",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "low",
+        note: "rain on lens"
+      },
+      {
+        id: "0363100012241366",
+        cluster: "C2",
+        address: "Valkenburgerstraat 130-146",
+        at: [
+          4.906142,
+          52.369727
+        ],
+        year: 2008,
+        heightM: 20.7,
+        panoId: "recording_2025-06-19_06-21-49_00969",
+        panoDate: "2025-06-19",
+        obliquityDeg: 1,
+        wall: "render-white",
+        balcony: "none",
+        balconyTone: null,
+        ground: "glazed",
+        window: "wide",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "pale stone cladding"
+      },
+      {
+        id: "0363100012170313",
+        cluster: "C2",
+        address: "Valkenburgerstraat 186-200",
+        at: [
+          4.905311,
+          52.369367
+        ],
+        year: 2007,
+        heightM: 23.1,
+        panoId: "recording_2025-06-17_08-04-10_03505",
+        panoDate: "2025-06-17",
+        obliquityDeg: 0,
+        wall: "render-colour",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "ochre, grey and white bays"
+      },
+      {
+        id: "0363100012237434",
+        cluster: "C2",
+        address: "Haarlemmerplein 10-36 (+1 street)",
+        at: [
+          4.884067,
+          52.385124
+        ],
+        year: 2012,
+        heightM: 21,
+        panoId: "TMX7316010203-002620_pano_0001_000079",
+        panoDate: "2022-06-22",
+        obliquityDeg: 2,
+        wall: "brick-dark",
+        balcony: "none",
+        balconyTone: null,
+        ground: "recessed",
+        window: "wide",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "purple-brown brick, recessed entrance storey"
+      },
+      {
+        id: "0363100012245785",
+        cluster: "C2",
+        address: "Oostenburgervoorstraat 1-11",
+        at: [
+          4.922088,
+          52.369026
+        ],
+        year: 2017,
+        heightM: 15.9,
+        panoId: "TMX7315120208-000056_pano_0000_000583",
+        panoDate: "2016-05-24",
+        obliquityDeg: 21,
+        usable: false,
+        note: "scaffold and lorry"
+      },
+      {
+        id: "0363100012180257",
+        cluster: "C2",
+        address: "Vijzelstraat 121-131",
+        at: [
+          4.892095,
+          52.362545
+        ],
+        year: 2006,
+        heightM: 17.2,
+        panoId: "TMX7316010203-001530_pano_0002_000269",
+        panoDate: "2019-12-20",
+        obliquityDeg: 1,
+        wall: "brick-red",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "tall",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "neo-traditional gables"
+      },
+      {
+        id: "0363100012105724",
+        cluster: "C2",
+        address: "Hoofdweg 458-576 (+2 streets)",
+        at: [
+          4.847783,
+          52.376208
+        ],
+        year: 2008,
+        heightM: 22.4,
+        panoId: "TMX7316010203-001701_pano_0000_008533",
+        panoDate: "2020-05-11",
+        obliquityDeg: 33,
+        wall: "brick-red",
+        balcony: "none",
+        balconyTone: null,
+        ground: "glazed",
+        window: "wide",
+        frames: "dark",
+        erker: "none",
+        confidence: "low",
+        note: "glass block above a curved brick plinth"
+      },
+      {
+        id: "0363100012129788",
+        cluster: "C2",
+        address: "Th. K. van Lohuizenlaan 202-286 (+1 street)",
+        at: [
+          4.946819,
+          52.366429
+        ],
+        year: 2006,
+        heightM: 23.7,
+        panoId: "recording_2024-09-16_07-18-19_02313",
+        panoDate: "2024-09-16",
+        obliquityDeg: 1,
+        wall: "render-white",
+        balcony: "band",
+        balconyTone: "glass",
+        ground: "glazed",
+        window: "strip",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "continuous glass balcony bands"
+      },
+      {
+        id: "0363100012111255",
+        cluster: "C2",
+        address: "Hoofdweg 578-720 (+2 streets)",
+        at: [
+          4.847064,
+          52.37761
+        ],
+        year: 2008,
+        heightM: 23.8,
+        panoId: "TMX7316010203-002556_pano_0000_000385",
+        panoDate: "2022-05-03",
+        obliquityDeg: 2,
+        wall: "brick-buff",
+        balcony: "loggia",
+        balconyTone: "wall",
+        ground: "plain",
+        window: "wide",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "deep horizontal loggias in tan brick"
+      },
+      {
+        id: "0363100012111896",
+        cluster: "C2",
+        address: "Marcusstraat 54-86 (+1 street)",
+        at: [
+          4.913191,
+          52.351569
+        ],
+        year: 2006,
+        heightM: 19,
+        panoId: "TMX7316010203-000239_pano_0002_000348",
+        panoDate: "2017-03-31",
+        obliquityDeg: 0,
+        wall: "brick-dark",
+        balcony: "none",
+        balconyTone: null,
+        ground: "glazed",
+        window: "tall",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "purple-brown brick, glazed plinth"
+      },
+      {
+        id: "0363100012246040",
+        cluster: "C2",
+        address: "Ferdinand Bolstraat 61-63",
+        at: [
+          4.890724,
+          52.354842
+        ],
+        year: 2017,
+        heightM: 18.2,
+        panoId: "TMX7316010203-001153_pano_0000_000631",
+        panoDate: "2019-05-02",
+        obliquityDeg: 3,
+        wall: "brick-dark",
+        balcony: "none",
+        balconyTone: null,
+        ground: "arcade",
+        window: "wide",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "open undercroft under the block"
+      },
+      {
+        id: "0363100012164929",
+        cluster: "C4",
+        address: "Bijltjespad 2-82 (+1 street)",
+        at: [
+          4.917078,
+          52.371194
+        ],
+        year: 1970,
+        heightM: 14.3,
+        panoId: "recording_2025-06-19_07-14-50_01653",
+        panoDate: "2025-06-19",
+        obliquityDeg: 22,
+        wall: "render-white",
+        balcony: "none",
+        balconyTone: null,
+        ground: "plain",
+        window: "grid",
+        frames: "dark",
+        erker: "none",
+        confidence: "low",
+        note: "tree; white concrete grid"
+      },
+      {
+        id: "0363100012143012",
+        cluster: "C4",
+        address: "Wijttenbachstraat 277-341 (+2 streets)",
+        at: [
+          4.928917,
+          52.36119
+        ],
+        year: 1983,
+        heightM: 15.1,
+        panoId: "TMX7316010203-002776_pano_0000_000227",
+        panoDate: "2022-08-31",
+        obliquityDeg: 3,
+        wall: "brick-red",
+        balcony: "round",
+        balconyTone: "white",
+        ground: "plain",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "low",
+        note: "tree and market stall at ground"
+      },
+      {
+        id: "0363100012064686",
+        cluster: "C4",
+        address: "Wibautstraat 31-55 (+2 streets)",
+        at: [
+          4.911007,
+          52.357336
+        ],
+        year: 1984,
+        heightM: 15.3,
+        panoId: "recording_2024-10-02_08-12-25_02246",
+        panoDate: "2024-10-02",
+        obliquityDeg: 3,
+        wall: "brick-red",
+        balcony: "projecting",
+        balconyTone: "dark",
+        ground: "shop",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high"
+      },
+      {
+        id: "0363100012167939",
+        cluster: "C4",
+        address: "Rozengracht 97-105",
+        at: [
+          4.879842,
+          52.372822
+        ],
+        year: 1981,
+        heightM: 14.1,
+        panoId: "recording_2025-07-03_08-35-58_01411",
+        panoDate: "2025-07-03",
+        obliquityDeg: 1,
+        wall: "brick-red",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "neo-traditional with white quoins"
+      },
+      {
+        id: "0363100012171626",
+        cluster: "C4",
+        address: "Sint Antoniesbreestraat 39-67",
+        at: [
+          4.900921,
+          52.370348
+        ],
+        year: 1982,
+        heightM: 15.4,
+        panoId: "TMX7316010203-002031_pano_0001_001828",
+        panoDate: "2021-03-08",
+        obliquityDeg: 4,
+        wall: "brick-red",
+        balcony: "round",
+        balconyTone: "white",
+        ground: "arcade",
+        window: "punched",
+        frames: "colour",
+        erker: "none",
+        confidence: "high",
+        note: "round white balconies, shop glazing behind white columns"
+      },
+      {
+        id: "0363100012185423",
+        cluster: "C4",
+        address: "Haarlemmer Houttuinen 491-545 (+1 street)",
+        at: [
+          4.885167,
+          52.384542
+        ],
+        year: 1982,
+        heightM: 15.2,
+        panoId: "TMX7316010203-000703_pano_0000_001536",
+        panoDate: "2018-05-02",
+        obliquityDeg: 0,
+        wall: "brick-brown",
+        balcony: "none",
+        balconyTone: null,
+        ground: "arcade",
+        window: "punched",
+        frames: "colour",
+        erker: "none",
+        confidence: "high",
+        note: "colonnade under a white beam, red frames"
+      },
+      {
+        id: "0363100012171991",
+        cluster: "C4",
+        address: "Jodenbreestraat 96-138 (+2 streets)",
+        at: [
+          4.90242,
+          52.368793
+        ],
+        year: 1966,
+        heightM: 19.8,
+        panoId: "b_20250108_1041_Track17_Sphere_00014",
+        panoDate: "2025-01-08",
+        obliquityDeg: 18,
+        wall: "brick-red",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "wide",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "white strip-window wing beside the brick"
+      },
+      {
+        id: "0363100012171628",
+        cluster: "C4",
+        address: "Pentagon 1-80 (+4 streets)",
+        at: [
+          4.90056,
+          52.369748
+        ],
+        year: 1983,
+        heightM: 17.7,
+        panoId: "TMX7316010203-000492_pano_0000_000044",
+        panoDate: "2017-11-17",
+        obliquityDeg: 4,
+        wall: "render-white",
+        balcony: "round",
+        balconyTone: "white",
+        ground: "arcade",
+        window: "wide",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "Pentagon: balconies on stilts over a V-column arcade"
+      },
+      {
+        id: "0363100012135758",
+        cluster: "C4",
+        address: "Roomtuintjes 21-90",
+        at: [
+          4.928502,
+          52.365543
+        ],
+        year: 1974,
+        heightM: 17.8,
+        panoId: "recording_2024-09-16_10-54-06_01481",
+        panoDate: "2024-09-16",
+        obliquityDeg: 7,
+        wall: "brick-brown",
+        balcony: "none",
+        balconyTone: null,
+        ground: "recessed",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "dark recessed plinth"
+      },
+      {
+        id: "0363100012120082",
+        cluster: "C4",
+        address: "Van Beuningenstraat 80-92 (+1 street)",
+        at: [
+          4.875809,
+          52.383524
+        ],
+        year: 1983,
+        heightM: 15,
+        panoId: "TMX7316010203-000043_pano_0000_000657",
+        panoDate: "2016-08-03",
+        obliquityDeg: 0,
+        wall: "brick-brown",
+        balcony: "loggia",
+        balconyTone: "wall",
+        ground: "shop",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high"
+      },
+      {
+        id: "0363100012101512",
+        cluster: "C4",
+        address: "Dapperstraat 271-287 (+2 streets)",
+        at: [
+          4.928623,
+          52.361647
+        ],
+        year: 1983,
+        heightM: 13.9,
+        panoId: "TMX7316010203-000749_pano_0000_001493",
+        panoDate: "2018-05-24",
+        obliquityDeg: 0,
+        wall: "brick-red",
+        balcony: "french",
+        balconyTone: "colour",
+        ground: "plain",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high"
+      },
+      {
+        id: "0363100012108575",
+        cluster: "C4",
+        address: "Djakartaterras 19-91 (+1 street)",
+        at: [
+          4.940408,
+          52.361298
+        ],
+        year: 1984,
+        heightM: 15.3,
+        panoId: "TMX7315120208-000047_pano_0000_001425",
+        panoDate: "2016-05-11",
+        obliquityDeg: 14,
+        wall: "brick-brown",
+        balcony: "round",
+        balconyTone: "white",
+        ground: "glazed",
+        window: "punched",
+        frames: "white",
+        erker: "brick",
+        confidence: "high",
+        note: "canted brick erkers, supermarket under a white band"
+      },
+      {
+        id: "0363100012062297",
+        cluster: "C4",
+        address: "Molukkenstraat 411-545 (+2 streets)",
+        at: [
+          4.941184,
+          52.359536
+        ],
+        year: 1983,
+        heightM: 14.5,
+        panoId: "recording_2025-09-26_09-39-19_00144",
+        panoDate: "2025-09-26",
+        obliquityDeg: 0,
+        wall: "brick-brown",
+        balcony: "projecting",
+        balconyTone: "white",
+        ground: "plain",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "stacked white slab balconies"
+      },
+      {
+        id: "0363100012174823",
+        cluster: "C4",
+        address: "Bloemgracht 210-286",
+        at: [
+          4.877403,
+          52.374248
+        ],
+        year: 1978,
+        heightM: 15,
+        panoId: "TMX7316010203-000205_pano_0000_000312",
+        panoDate: "2017-03-13",
+        obliquityDeg: 12,
+        wall: "brick-red",
+        balcony: "french",
+        balconyTone: "dark",
+        ground: "plain",
+        window: "tall",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "gabled canal-side block"
+      },
+      {
+        id: "0363100012105031",
+        cluster: "C5",
+        address: "Sumatrakade 553-615",
+        at: [
+          4.931181,
+          52.378566
+        ],
+        year: 1999,
+        heightM: 30.8,
+        panoId: "TMX7316010203-001667_pano_0000_001981",
+        panoDate: "2020-04-22",
+        obliquityDeg: 3,
+        wall: "brick-grey",
+        balcony: "none",
+        balconyTone: null,
+        ground: "glazed",
+        window: "wide",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "anthracite-grey brick"
+      },
+      {
+        id: "0363100012168116",
+        cluster: "C5",
+        address: "Dam 3-7 (+1 street)",
+        at: [
+          4.894357,
+          52.373069
+        ],
+        year: 1991,
+        heightM: 34.8,
+        panoId: "recording_2025-07-03_03-29-47_02655",
+        panoDate: "2025-07-03",
+        obliquityDeg: 34,
+        wall: "cladding",
+        balcony: "none",
+        balconyTone: null,
+        ground: "shop",
+        window: "wide",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "stone-clad, offices over shops"
+      },
+      {
+        id: "0363100012108699",
+        cluster: "C5",
+        address: "Jollemanhof 22-152",
+        at: [
+          4.92066,
+          52.376827
+        ],
+        year: 2004,
+        heightM: 34.2,
+        panoId: "recording_2025-06-16_09-52-43_01695",
+        panoDate: "2025-06-16",
+        obliquityDeg: 2,
+        wall: "render-white",
+        balcony: "none",
+        balconyTone: null,
+        ground: "plain",
+        window: "grid",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "pale concrete grid"
+      },
+      {
+        id: "0363100012107044",
+        cluster: "C5",
+        address: "Rietlandpark 123-191",
+        at: [
+          4.935306,
+          52.373432
+        ],
+        year: 2001,
+        heightM: 32.3,
+        panoId: "TMX7316010203-001908_pano_0000_002335",
+        panoDate: "2020-09-07",
+        obliquityDeg: 2,
+        wall: "cladding",
+        balcony: "none",
+        balconyTone: null,
+        ground: "plain",
+        window: "wide",
+        frames: "dark",
+        erker: "none",
+        confidence: "high",
+        note: "metal cladding over a dark plinth"
+      },
+      {
+        id: "0363100012085009",
+        cluster: "C5",
+        address: "Amstelboulevard 58-234 (+1 street)",
+        at: [
+          4.916314,
+          52.343544
+        ],
+        year: 1997,
+        heightM: 30,
+        panoId: "recording_2024-10-08_12-29-10_00388",
+        panoDate: "2024-10-08",
+        obliquityDeg: 2,
+        wall: "render-white",
+        balcony: "band",
+        balconyTone: "white",
+        ground: "arcade",
+        window: "wide",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "balcony bands over a brick-pillar arcade"
+      },
+      {
+        id: "0363100012098925",
+        cluster: "C5",
+        address: "Kramatplantsoen 1-201 (+1 street)",
+        at: [
+          4.946688,
+          52.365505
+        ],
+        year: 1998,
+        heightM: 36.3,
+        panoId: "recording_2024-09-16_07-18-19_01916",
+        panoDate: "2024-09-16",
+        obliquityDeg: 1,
+        wall: "render-white",
+        balcony: "none",
+        balconyTone: null,
+        ground: "glazed",
+        window: "punched",
+        frames: "white",
+        erker: "none",
+        confidence: "high"
+      },
+      {
+        id: "0363100012099815",
+        cluster: "C5",
+        address: "Geuzenkade 96-103 (+1 street)",
+        at: [
+          4.864033,
+          52.375088
+        ],
+        year: 2004,
+        heightM: 31.4,
+        panoId: "TMX7316010203-000274_pano_0002_002440",
+        panoDate: "2017-04-20",
+        obliquityDeg: 2,
+        wall: "brick-red",
+        balcony: "band",
+        balconyTone: "white",
+        ground: "plain",
+        window: "wide",
+        frames: "white",
+        erker: "none",
+        confidence: "high",
+        note: "long balcony strips; white render plinth"
+      }
+    ]
+  };
+
+  // src/canalRecall/postwarKit/facts.ts
+  var WALL_FAMILIES = ["brick-red", "brick-brown", "brick-dark", "brick-buff", "brick-grey", "render-white", "render-colour", "cladding"];
+  var BALCONY_KINDS = ["none", "projecting", "round", "band", "loggia", "french"];
+  var GROUND_KINDS = ["plain", "shop", "glazed", "recessed", "arcade"];
+  var WINDOW_KINDS = ["punched", "wide", "tall", "strip", "arched", "grid"];
+  var ERKER_KINDS = ["none", "dark-glass", "white-glass", "brick"];
+  var ROWS = measured_fronts_default.fronts;
+  function validateFronts(rows) {
+    const out = [];
+    for (const r of rows) {
+      if (!/^\d{16}$/.test(r.id)) throw new Error(`postwar fronts: bad id ${r.id}`);
+      if (r.usable === false) continue;
+      if (!WALL_FAMILIES.includes(r.wall) || !BALCONY_KINDS.includes(r.balcony) || !GROUND_KINDS.includes(r.ground) || !WINDOW_KINDS.includes(r.window) || !ERKER_KINDS.includes(r.erker) || !["white", "dark", "colour"].includes(r.frames)) throw new Error(`postwar fronts: bad row ${r.id}`);
+      out.push(r);
+    }
+    return out;
+  }
+  var MEASURED_FRONTS = validateFronts(ROWS);
+  var BY_ID = new Map(MEASURED_FRONTS.map((r) => [r.id, r]));
+  var tally = (rows, key) => {
+    const out = {};
+    for (const r of rows) out[key(r)] = (out[key(r)] ?? 0) + 1;
+    return out;
+  };
+  function distributionOf(rows) {
+    return { n: rows.length, wall: tally(rows, (r) => r.wall), balcony: tally(rows, (r) => r.balcony), ground: tally(rows, (r) => r.ground), window: tally(rows, (r) => r.window), frames: tally(rows, (r) => r.frames), erker: tally(rows, (r) => r.erker) };
+  }
+  var CLUSTER_DISTRIBUTION = Object.fromEntries(["C1", "C2", "C4", "C5"].map((c) => [c, distributionOf(MEASURED_FRONTS.filter((r) => r.cluster === c))]));
+
+  // src/canalRecall/postwarKit/kit.ts
+  var ERKER_GLASS_HEX = "#2c3236";
+  var ERKER_FRAME_HEX = "#1c1f22";
+  var ID16 = /^\d{16}$/;
+  function validateFeatures(set) {
+    if (set?.schemaVersion !== 1) throw new Error("postwar feature reads: bad schema");
+    for (const [id, f4] of Object.entries(set.features)) {
+      if (!ID16.test(id) || f4.balcony && !["projecting", "round", "band"].includes(f4.balcony) || f4.stair && !["glazed-strip", "glazed-tower"].includes(f4.stair) || f4.erker && !["dark-glass", "white-glass", "brick"].includes(f4.erker) || f4.erkerPlan && !["box", "canted", "round"].includes(f4.erkerPlan)) throw new Error(`postwar feature reads: bad row ${id}`);
+    }
+    return set.features;
+  }
+  function validateSiblings(set) {
+    if (set?.schemaVersion !== 1) throw new Error("postwar siblings: bad schema");
+    for (const [id, f4] of Object.entries(set.siblings)) if (!ID16.test(id) || !ID16.test(f4.from) || !["projecting", "round", "band"].includes(f4.balcony)) throw new Error(`postwar siblings: bad row ${id}`);
+    return set.siblings;
+  }
+  var FEATURE_READS = validateFeatures(feature_reads_default);
+  var SIBLING_READS = validateSiblings(sibling_features_default);
+  var FEATURE_READ_COUNT = Object.keys(FEATURE_READS).length;
+  var SIBLING_COUNT = Object.keys(SIBLING_READS).length;
+  var CODE2 = /^[bp][0-9a-f]{6}$/;
+  function validateWalls(set) {
+    if (set?.schemaVersion !== 1 || typeof set.walls !== "object") throw new Error("postwar corrected walls: bad schema");
+    for (const [id, code] of Object.entries(set.walls)) if (!/^\d{16}$/.test(id) || !CODE2.test(code)) throw new Error(`postwar corrected walls: bad row ${id} ${code}`);
+    return set;
+  }
+  var WALLS = validateWalls(corrected_walls_default).walls;
+  var CORRECTED_WALL_COUNT = Object.keys(WALLS).length;
+
   // src/canalRecall/bayLook.ts
+  var TALL_FRENCH_BALCONY = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.46, openingHeight: 0.8, sash: "plain", trimDensity: "restrained", lintel: "none", frameTone: "dark", wallMaterial: "brick", facadeAssembly: "french-balcony" };
+  var BALCONY_BAND = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.74, openingHeight: 0.78, sash: "plain", trimDensity: "restrained", lintel: "none", frameTone: "dark", wallMaterial: "brick", facadeAssembly: "balcony-band" };
+  var PLAN_ZUID_CASEMENT = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", proportions: "wide", openingOccupancy: 0.71, openingHeight: 0.56, sash: "transom", trimDensity: "restrained", lintel: "none", wallMaterial: "brick", door: "portiek-pair" };
+  var PLAN_ZUID_PAIRED = { ...PLAN_ZUID_CASEMENT, sash: "paired-transom", mullionShare: KIT_MULLION_SHARE };
   var BAY_KINDS = ["upper", "ground", "groundDoor", ...SHOP_KINDS, "plain"];
   var isShopKind = (kind) => SHOP_KINDS.includes(kind);
   var BAY_STYLES = {
@@ -4924,7 +11041,8 @@
     ],
     school: [
       { windows: 2, shape: "rect", shutters: false, paintedFrames: false },
-      { windows: 2, shape: "rect", shutters: false, paintedFrames: true }
+      { windows: 2, shape: "rect", shutters: false, paintedFrames: true },
+      ...buurtKitEnabled() ? [PLAN_ZUID_CASEMENT, PLAN_ZUID_PAIRED] : []
     ],
     modern: [
       { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.65, openingHeight: 0.52, sash: "plain", trimDensity: "restrained", lintel: "none", wallMaterial: "brick" },
@@ -4935,14 +11053,19 @@
       { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", proportions: "wide", lintel: "none", frameTone: "dark" },
       { windows: 1, shape: "rect", shutters: false, paintedFrames: false, family: "ribbon" },
       { windows: 1, shape: "rect", shutters: false, paintedFrames: false, family: "curtain" },
-      { windows: 3, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.57, openingHeight: 0.7, sash: "paired-transom", trimDensity: "restrained", lintel: "none", wallMaterial: "smooth", facadeAssembly: "stacked-open-balcony" }
+      { windows: 3, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.57, openingHeight: 0.7, sash: "paired-transom", trimDensity: "restrained", lintel: "none", wallMaterial: "smooth", facadeAssembly: "stacked-open-balcony" },
+      ...newbuildFamilyEnabled() ? [TALL_FRENCH_BALCONY, BALCONY_BAND] : []
     ]
   };
   var ARCHETYPES = Object.keys(BAY_STYLES);
+  var RESTRAINED_SHOP_CELL = { groundShop: "shopCafe", shopCafe: "shopCafe", shopBar: "shopBar", shopWindow: "shopWindow", shopDeli: "shopWindow", shopFlorist: "shopWindow", shopBike: "shopWindow" };
+  var sharedRestrainedShops = newbuildFamilyEnabled() || buurtKitEnabled();
+  var KIT_GROUND_SHARED = /* @__PURE__ */ new Set([PLAN_ZUID_CASEMENT, PLAN_ZUID_PAIRED]);
   function cellKey(archetype, style, kind, restrainedShop = false) {
+    if ((kind === "ground" || kind === "groundDoor") && style !== 0 && KIT_GROUND_SHARED.has(BAY_STYLES[archetype][style])) return cellKey(archetype, 0, kind, restrainedShop);
     const variant = { ...BAY_STYLES[archetype][style] };
     if (kind === "plain") return `${archetype}|plain|${variant.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")}`;
-    if (isShopKind(kind)) return `${archetype}|${kind}|${restrainedShop}`;
+    if (isShopKind(kind)) return `${archetype}|${restrainedShop && sharedRestrainedShops ? RESTRAINED_SHOP_CELL[kind] : kind}|${restrainedShop}`;
     if (kind === "upper") delete variant.groundAssembly;
     if (kind === "groundDoor" && variant.groundAssembly === "tall-side-entry") kind = "ground";
     return `${archetype}|${kind}|${JSON.stringify(variant)}`;
@@ -4958,11 +11081,20 @@
     }
   }
   for (const archetype of ARCHETYPES) for (const kind of SHOP_KINDS) {
-    cellLayers.set(cellKey(archetype, 0, kind, true), entries.length);
-    entries.push({ archetype, style: 0, kind, restrainedShop: true });
+    const key = cellKey(archetype, 0, kind, true);
+    if (cellLayers.has(key)) continue;
+    cellLayers.set(key, entries.length);
+    entries.push({ archetype, style: 0, kind: sharedRestrainedShops ? RESTRAINED_SHOP_CELL[kind] : kind, restrainedShop: true });
   }
   var FATIH_MASONRY_LAYER = entries.length;
   entries.push({ archetype: "school", style: 0, kind: "plain", originalMasonry: true });
+  var PAINTED_BASE_STYLE = { canal: 1, c19: 1 };
+  var PAINTED_KINDS = ["upper", "ground", "groundDoor", "plain"];
+  var paintedLayerIndex = /* @__PURE__ */ new Map();
+  if (sharedRestrainedShops) for (const archetype of ["canal", "c19"]) for (const kind of PAINTED_KINDS) {
+    paintedLayerIndex.set(`${archetype}|${kind}`, entries.length);
+    entries.push({ archetype, style: PAINTED_BASE_STYLE[archetype], kind, smooth: true });
+  }
   var BAY_ENTRIES = entries.map((e, layer) => ({ ...e, layer }));
   var BAY_LAYER_COUNT = BAY_ENTRIES.length;
   var DEFAULT_STYLE_INDICES = Object.fromEntries(ARCHETYPES.map((archetype) => [archetype, BAY_STYLES[archetype].flatMap((v, i) => v.openingOccupancy === void 0 && (!v.family || v.family === "masonry" || v.family === "punched") ? [i] : [])]));
@@ -4980,8 +11112,8 @@
     const sash = recipe.sash ?? (recipe.family === "punched" ? "plain" : "transom"), trim = recipe.trimDensity ?? "restrained";
     const material = recipe.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick");
     const key = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
-    const cached = recipeStyles.get(key);
-    if (cached) return cached[(h >>> 4) % cached.length];
+    const cached3 = recipeStyles.get(key);
+    if (cached3) return cached3[(h >>> 4) % cached3.length];
     const scored = styles.map((v, i) => ({ i, score: (v.shape === "segmental" === (recipe.windowHead === "segmental") ? 8e3 : 0) + ((v.openingGroup ?? "none") === (recipe.openingGroup ?? "none") ? 4e3 : 0) + ((v.groundAssembly ?? "none") === (recipe.groundAssembly ?? "none") ? 2e3 : 0) + ((v.entranceAssembly ?? "none") === (recipe.entranceAssembly ?? "none") ? 1e3 : 0) + ((v.facadeAssembly ?? "none") === (recipe.facadeAssembly ?? "none") ? 1e3 : 0) + ((v.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")) === material ? 25 : 0) + ((v.sash ?? "six-over-six") === sash ? 50 : 0) + (v.trimDensity === trim ? 40 : 0) + ((v.family ?? "masonry") === recipe.family ? 100 : 0) + ((v.proportions ?? "tall") === proportion ? 8 : 0) + (!!v.paleAccents === pale ? 12 : 0) + (v.frameTone === "dark" === dark ? 10 : 0) + ((v.lintel ?? "flat") === lintel ? 6 : 0) }));
     const max = Math.max(...scored.map((v) => v.score)), ties = scored.filter((v) => v.score === max);
     const indices = ties.map((v) => v.i);
@@ -4994,11 +11126,11 @@
   var BAY_W = 520;
   var STOREY_H = 310;
   var GROUND_H = 340;
-  var rowPx = (n, y, h, H, widthPx) => ({
+  var rowPx = (n, y, h, H2, widthPx) => ({
     axes: Array.from({ length: n }, (_, i) => (i + 0.5) / n),
     width: widthPx / BAY_W,
-    sill: (H - y - h) / H,
-    head: (H - y) / H
+    sill: (H2 - y - h) / H2,
+    head: (H2 - y) / H2
   });
   var BAY_DOOR = { axis: (0.14 * BAY_W + 59) / BAY_W, width: 118 / BAY_W, bottom: 24 / GROUND_H, top: (24 + 226) / GROUND_H, fanlight: true };
   function bayVariantOpenings(v, look = "photo") {
@@ -5012,17 +11144,17 @@
         ribbon: true
       };
     }
-    const row = (n, y, h, H) => {
-      const g = bayWindowGeometry({ ...v, windows: n }, y, h, look);
-      return { ...rowPx(n, g.y, g.height, H, g.width), arch: v.shape === "arch" };
+    const row = (n, y, h, H2) => {
+      const g3 = bayWindowGeometry({ ...v, windows: n }, y, h, look);
+      return { ...rowPx(n, g3.y, g3.height, H2, g3.width), arch: v.shape === "arch" };
     };
     const upper = v.archetype === "school" && !v.proportions ? { axes: [0.3, 0.7], width: 76 / BAY_W, sill: (STOREY_H - 248) / STOREY_H, head: (STOREY_H - 68) / STOREY_H } : row(v.windows, 62, 188, STOREY_H);
     const dw = bayDoorWindowGeometry(v, look), dg = bayDoorGeometry(v);
     const doorWindow = { ...rowPx(1, dw.y, dw.height, GROUND_H, dw.width), axes: [dw.axis] };
     const door = { axis: (dg.x + dg.width / 2) / BAY_W, width: dg.width / BAY_W, bottom: dg.bottom / GROUND_H, top: (dg.bottom + dg.height) / GROUND_H, fanlight: dg.fanlight };
     if (v.groundAssembly) {
-      const g = canalGroundGeometry(v), ground = { axes: v.groundAssembly === "tall-side-entry" ? g.axes.slice(0, -1) : g.axes, width: g.width, sill: g.sill, head: g.head };
-      return { upper, ground, doorWindow: { ...ground, axes: g.axes.slice(0, -1) }, door };
+      const g3 = canalGroundGeometry(v), ground = { axes: v.groundAssembly === "tall-side-entry" ? g3.axes.slice(0, -1) : g3.axes, width: g3.width, sill: g3.sill, head: g3.head };
+      return { upper, ground, doorWindow: { ...ground, axes: g3.axes.slice(0, -1) }, door };
     }
     if (v.entranceAssembly === "raised-plain") {
       const ground = { axes: [0.2, 0.47, 0.8], width: dw.width / BAY_W, sill: (GROUND_H - dw.y - dw.height) / GROUND_H, head: (GROUND_H - dw.y) / GROUND_H };
@@ -5087,98 +11219,264 @@
     }
   };
   var proceduralOpenings = (style) => PROCEDURAL[style];
+  var BAY_LOOK_STYLES = ["canal", "school", "modern"];
+  var presetOpenings = (id, style) => BAY_LOOK_STYLES.includes(style) ? bayLookOpenings(id, style) : proceduralOpenings(style);
 
-  // src/canalRecall/facadeCells.ts
-  var CELL_KINDS = ["upper", "ground", "door", "plain", "shop"];
-  var CELL_VARIANTS = 2;
-  var CELL_LAYER_COUNT = FACADE_STYLES.length * CELL_VARIANTS * CELL_KINDS.length;
-  var hex = (value) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
-  var GLASS_TOP = hex("#7d93a0");
-  var GLASS_BOTTOM = hex("#1f2a33");
-  var STONE = hex("#b8ad98");
-  var STONE_LIGHT = hex("#cfc6b4");
-  var WHITE = hex("#ece8dd");
-  var CREAM = hex("#e2d9c2");
-  var DOOR_COLOURS = [hex("#2c4a3d"), hex("#3a2a22"), hex("#1f3b57"), hex("#5a2a24")];
-  var SHUTTER_COLOURS = [hex("#2f4a3a"), hex("#7a2f27"), hex("#27384f")];
+  // src/canalRecall/look/pilasterTone.ts
+  var PILASTER_SHADE = 0.9;
+  var PILASTER_TONE_DEFAULT_ON = true;
+  function pilasterToneEnabled(search, env) {
+    const q2 = search ? /[?&]pilasterTone=(\w+)/.exec(search)?.[1] : void 0, v = q2 ?? env;
+    return v === "0" || v === "off" || v === "false" ? false : v === "1" || v === "on" || v === "true" ? true : PILASTER_TONE_DEFAULT_ON;
+  }
+  var cached2;
+  function pilasterToneOn() {
+    if (cached2 !== void 0) return cached2;
+    const g3 = globalThis;
+    return cached2 = pilasterToneEnabled(g3.location?.search ?? null, g3.process?.env?.PILASTER_TONE ?? null);
+  }
+  var PILASTER_ID = "corner-pilasters";
+  function pilasterStated(c) {
+    return !!(c.registerForce?.includes(PILASTER_ID) || c.statedFirst?.includes(PILASTER_ID) || c.recipe?.paleAccents === true);
+  }
+  function darker(hex2, k) {
+    const v = [1, 3, 5].map((i) => parseInt(hex2.slice(i, i + 2), 16));
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex2) || v.some((n) => !Number.isFinite(n))) return hex2;
+    return "#" + v.map((n) => Math.max(0, Math.min(255, Math.round(n * k))).toString(16).padStart(2, "0")).join("");
+  }
+  function pilasterHex(c, pale, on = pilasterToneOn()) {
+    if (!on || pilasterStated(c) || !c.wallHex) return pale;
+    return darker(c.wallHex, PILASTER_SHADE);
+  }
 
-  // src/canalRecall/streetFacadeRendering.ts
-  var PROCEDURAL_RECIPE_LAYER_OFFSET = CELL_LAYER_COUNT + 4;
-
-  // src/canalRecall/look/thinFade.ts
-  var THIN_CLASS = {
-    other: 0,
-    wall: 1,
-    roof: 2,
-    lid: 3,
-    trim: 4,
-    cornice: 5,
-    frontage: 6,
-    extrasStrip: 7,
-    extrasBox: 8,
-    extrasOther: 9,
-    shell: 10
-  };
-  var THIN_OWNER_CLASSES = [
-    { name: "other", id: THIN_CLASS.other, rgb: [0, 0, 0] },
-    { name: "wall", id: THIN_CLASS.wall, rgb: [255, 255, 255] },
-    { name: "roof", id: THIN_CLASS.roof, rgb: [255, 0, 0] },
-    { name: "lid", id: THIN_CLASS.lid, rgb: [128, 0, 128] },
-    { name: "trim-decal", id: THIN_CLASS.trim, rgb: [0, 255, 0] },
-    { name: "cornice", id: THIN_CLASS.cornice, rgb: [0, 0, 255] },
-    { name: "frontage", id: THIN_CLASS.frontage, rgb: [255, 255, 0] },
-    { name: "extras-strip", id: THIN_CLASS.extrasStrip, rgb: [255, 0, 255] },
-    { name: "extras-box", id: THIN_CLASS.extrasBox, rgb: [0, 255, 255] },
-    { name: "extras-other", id: THIN_CLASS.extrasOther, rgb: [128, 128, 0] },
-    { name: "shell", id: THIN_CLASS.shell, rgb: [0, 128, 128] }
-  ];
-  var THIN_FADE_FROM_PX = 1;
-  var THIN_FADE_TO_PX = 2;
-  var THIN_TRIM_DEPTH_BIAS = 4e-6;
-  var f = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
-  var v3 = (rgb) => `vec3(${rgb.map((c) => (c / 255).toFixed(4)).join(", ")})`;
-  var VERTEX_BODY = (
-    /* glsl */
-    `
-vThinM = thin.x * 0.01; vThinClass = thin.y;
-#ifdef CITY_THIN_FADE
-if (thin.y > ${f(THIN_CLASS.trim - 0.5)} && thin.y < ${f(THIN_CLASS.trim + 0.5)}) gl_Position.z -= ${THIN_TRIM_DEPTH_BIAS.toExponential()} * gl_Position.w;
-#endif
-`
-  );
-  var FRAGMENT_DECLS = (
-    /* glsl */
-    `
-uniform float thinFocalPx;
-varying float vThinM;
-flat varying float vThinClass;
-vec3 thinOwnerColour(float c) {
-${THIN_OWNER_CLASSES.map((k) => `  if (c < ${f(k.id + 0.5)}) return ${v3(k.rgb)};`).join("\n")}
-  return vec3(0.5);
-}
-`
-  );
-  var FRAGMENT_FADE = (
-    /* glsl */
-    `
-#ifdef CITY_THIN_FADE
-if (vThinM > 0.0) {
-  float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
-  float thinCover = clamp((thinPx - ${f(THIN_FADE_FROM_PX)}) / ${f(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
-  if (thinCover < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= thinCover) discard;
-}
-#endif
-`
-  );
-
-  // src/canalRecall/facadeExtraCore.ts
-  function hash012(text) {
-    let h = 2166136261;
-    for (const c of text) {
-      h ^= c.charCodeAt(0);
-      h = Math.imul(h, 16777619);
+  // src/canalRecall/projectionWindowFit.ts
+  var CUT_EPS_M = 0.02;
+  var CLEAR_M = 0.08;
+  var MIN_SCALE = 0.6;
+  function cutWindows(x0, x1, windows) {
+    return windows.filter((w) => {
+      const a = w.x - w.hw, b = w.x + w.hw, over = Math.min(x1, b) - Math.max(x0, a);
+      if (over <= CUT_EPS_M) return false;
+      return a < x0 - CUT_EPS_M || b > x1 + CUT_EPS_M;
+    });
+  }
+  function fitProjection(at, halfW, windows, len) {
+    if (!windows.length || !cutWindows(at - halfW, at + halfW, windows).length) return { x: at, scale: 1, how: "kept" };
+    const axes2 = [...new Set(windows.map((w) => +w.x.toFixed(3)))].sort((p, q2) => p - q2);
+    const byDistance = (xs) => xs.sort((p, q2) => Math.abs(p - at) - Math.abs(q2 - at) || p - q2);
+    const cands = [...byDistance([...axes2]), ...byDistance(axes2.slice(1).map((x, i) => (x + axes2[i]) / 2))];
+    for (const x of cands) {
+      let room3 = Math.min(halfW, x, len - x);
+      const near = (r) => [...cutWindows(x - r, x + r, windows), ...cutWindows(x - r - CLEAR_M, x + r + CLEAR_M, windows)];
+      for (let cuts = near(room3); cuts.length && room3 > 0; cuts = near(room3))
+        room3 = Math.min(...cuts.map((w) => Math.abs(w.x - x) - w.hw - CLEAR_M));
+      const own = windows.filter((w) => Math.abs(w.x - x) < 1e-3).reduce((m, w) => Math.max(m, w.hw), 0);
+      if (room3 < halfW * MIN_SCALE || own && room3 < own) continue;
+      const scale2 = room3 >= halfW ? 1 : room3 / halfW;
+      return { x, scale: scale2, how: scale2 === 1 ? "moved" : "narrowed" };
     }
-    return (h >>> 0) / 4294967296;
+    return null;
+  }
+  var projectionProbe = {};
+  function fitProjectionFor(id, kind, at, halfW, windows, len) {
+    const fit = fitProjection(at, halfW, windows, len);
+    projectionProbe.sink?.({ id, kind, wantedX: at, halfW, len, windows: windows.map((w) => ({ x: w.x, hw: w.hw })), fit });
+    return fit;
+  }
+
+  // src/canalRecall/houseLine/headGrammar.ts
+  var HEAD = {
+    block: 0.16,
+    minBlocks: 5,
+    rise: 1 / 6,
+    minRise: 0.22,
+    keyUp: 0.07,
+    keyDown: 0.04,
+    keyW: 0.26,
+    keyTopW: 0.32,
+    keyH: 0.36,
+    out: 0.04,
+    keyOut: 0.07,
+    quoinLong: 0.42,
+    quoinShort: 0.24,
+    quoinH: 0.27,
+    quoinGap: 0.06,
+    tablet: { w: 0.26, h: 0.36, gap: 0.12, out: 0.06, minH: 0.2 },
+    relieve: { over: 0.06, rise: 0.16, depth: 0.12, lift: 0.08 },
+    corner: { w: 0.22, h: 0.22, down: 0.08, out: 0.05 },
+    architrave: { w: 0.12, out: 0.03 },
+    hoodM: { over: 0.1, h: 0.14, gap: 0.02, out: 0.1 },
+    springerW: 0.18,
+    springerH: 0.2,
+    lintel: 0.16,
+    lintelOver: 0.12,
+    jack: { end: 0.15, mid: 0.22, endW: 0.16, midW: 0.18 },
+    jackOut: 0.06,
+    glassOut: 0.012,
+    flatFan: 2.2
+  };
+  function headGrammarOf(dressing, shape) {
+    const arch3 = shape === "round" ? "round" : shape === "segmental" ? "segmental" : "flat";
+    switch (dressing) {
+      // A white key on a brick arch of fanned voussoirs (Kinkerstraat 98/96/92): the arch is the window's own shape.
+      case "keystone":
+        return { shape: arch3, voussoirs: { alternate: "brick", depth: 0.24 }, keystone: "raised" };
+      // Jack blocks (Weteringschans 168096, 168042, 169016; head sheet 2026-11-14): a white lintel slab wider than the
+      // opening with a stepped crown of white blocks on it, one at each end and the tallest on the axis.
+      // On a round or segmental window (Herengracht 71's warehouse arches): the glass up into the arch, white blocks at its
+      // feet and a white key at its crown, the jack blocks of an arch.
+      case "jack-blocks":
+        return arch3 !== "flat" ? { shape: arch3, keystone: "plain", springers: true } : { shape: "flat", lintel: true, crown: "jack-blocks" };
+      // Segmental tympanum (Kinkerstraat 94/90/86-88): a brick segmental ring over a stone-filled tympanum, a white key.
+      case "segmental-tympanum":
+        return { shape: "segmental", voussoirs: { alternate: "brick", depth: 0.16 }, keystone: "plain", tympanum: true };
+      // Arch ring (Weteringschans 171218 top storey): a white half-round ring with a keystone, the glass up into the arch.
+      case "arch-ring":
+        return { shape: "round", voussoirs: { alternate: "white", depth: 0.15 }, keystone: "raised", springers: true };
+      // A stone tablet over the head (Herengracht 175404): a light block in the brick on the axis; over a relieving-arch
+      // head the arch's brick ring under it.
+      case "tablet":
+        return shape === "relieving" ? { shape: "flat", tablet: true, relieving: true } : { shape: "flat", tablet: true };
+      // A stated arched opening (RowGround.archedOpenings): the glass up into its arch inside a slim white frame.
+      case "arched-frame":
+        return { shape: arch3 === "flat" ? "segmental" : arch3, voussoirs: { alternate: "white", depth: 0.08 } };
+      case "stone-lintel":
+      case "dentil-lintel":
+        return { shape: "flat", lintel: true };
+      // Block surround (Kinkerstraat 100): alternating white quoins up both jambs and a keyed flat head of white blocks.
+      case "block-surround":
+        return { shape: arch3, voussoirs: { alternate: "white", depth: 0.2 }, keystone: "raised", surround: "blocks" };
+      // Lane R round 23, the De Pijp heads list's "kit cannot say" reads, each byte-identical when not stated:
+      // white blocks at the head's corners (Kuipersstraat 108702, Rustenburgerstraat 158127), the glass up into an arch;
+      case "corner-blocks":
+        return { shape: arch3, cornerBlocks: true };
+      // a moulded white surround with a cornice hood (Tweede Jan Steenstraat 164311, Ferdinand Bolstraat 164454); over an
+      // arch the surround follows it as a slim white ring;
+      case "moulded-hood":
+        return arch3 === "flat" ? { shape: "flat", architrave: true, hood: true } : { shape: arch3, voussoirs: { alternate: "white", depth: HEAD.architrave.w }, architrave: true, hood: true };
+      // an ornamental brick arch ring: wall brick and a darker burnt brick in turn, deeper than a plain ring (Ruysdaelkade
+      // 097582). A flat head reads it as segmental (the reads name it on arches only).
+      case "brick-arch-ring":
+        return { shape: arch3 === "flat" ? "segmental" : arch3, voussoirs: { alternate: "brick-dark", depth: 0.3 } };
+      // Alternating white voussoirs (Gerard Doustraat 162701, Sint Willibrordusstraat 163362, Tweede Jan Steenstraat 121708).
+      case "voussoirs":
+        return { shape: arch3 === "flat" ? "segmental" : arch3, voussoirs: { alternate: "white-brick", depth: 0.22 }, keystone: "raised", springers: true };
+      // A plain arched window (no dressing stated): the glass up into its arch, the brick round it.
+      case "none":
+        return arch3 !== "flat" ? { shape: arch3 } : null;
+      default:
+        return dressing && dressing !== "none" && arch3 !== "flat" ? { shape: arch3, voussoirs: { alternate: "white", depth: 0.16 }, keystone: "plain" } : null;
+    }
+  }
+  function headRise(g3, span2) {
+    const ring = g3.voussoirs?.depth ?? 0;
+    const arch3 = g3.shape === "round" ? span2 / 2 : g3.shape === "segmental" ? segRise(span2) : 0;
+    const key = g3.keystone ? Math.max(HEAD.keyH - HEAD.keyDown - ring, g3.keystone === "plain" ? 0 : HEAD.keyUp) : 0;
+    if (g3.tablet) return tabletFoot(g3, span2) + HEAD.tablet.h;
+    const crown2 = g3.crown === "jack-blocks" ? HEAD.jack.mid : 0, base = g3.lintel && !g3.voussoirs ? HEAD.lintel : arch3 + ring;
+    const corner = g3.cornerBlocks ? HEAD.corner.h - HEAD.corner.down : 0;
+    const hood = g3.hood ? (g3.shape === "flat" ? HEAD.architrave.w : arch3 + ring) + HEAD.hoodM.gap + HEAD.hoodM.h : 0;
+    return Math.max(g3.lintel ? HEAD.lintel : 0, arch3 + ring + key, base + crown2, corner, hood);
+  }
+  var tabletFoot = (g3, span2) => g3.relieving ? HEAD.relieve.lift + relieveRise(span2) + HEAD.relieve.depth - 0.04 : HEAD.tablet.gap;
+  var relieveRise = (span2) => Math.min(HEAD.relieve.rise, (span2 + 2 * HEAD.relieve.over) * 0.14);
+  var segRise = (span2) => Math.min(span2 / 2 * 0.8, Math.max(span2 * HEAD.rise, HEAD.minRise));
+  var tone = (p, i, n) => p === "white" ? "white" : p === "brick" ? "brick" : p === "brick-dark" ? Math.abs(i - (n - 1) / 2) % 2 < 0.5 ? "brick" : "stone" : Math.abs(i - (n - 1) / 2) % 2 < 0.5 ? "white" : "brick";
+  function headPieces(g3, x0, x1, z, sill) {
+    const out = [], L = x1 - x0, m = (x0 + x1) / 2;
+    if (L <= 0.05) return out;
+    if (g3.tablet) {
+      if (g3.relieving) {
+        const R0 = HEAD.relieve, l = x0 - R0.over, r = x1 + R0.over, S = r - l, rise = relieveRise(L), zs = z + R0.lift, Rr = (S * S / 4 + rise * rise) / (2 * rise), cz = zs + rise - Rr;
+        const half = Math.asin(Math.min(1, S / 2 / Rr)), n = Math.max(HEAD.minBlocks, Math.round(2 * half * Rr / 0.11)) | 1;
+        const pt2 = (t, d) => {
+          const a = -half + 2 * half * t;
+          return [m + (Rr + d) * Math.sin(a), cz + (Rr + d) * Math.cos(a)];
+        };
+        for (let i = 0; i < 8; i++) out.push({ pts: [[pt2(i / 8, 0)[0], zs], [pt2((i + 1) / 8, 0)[0], zs], pt2((i + 1) / 8, 0), pt2(i / 8, 0)], tone: "brick", out: HEAD.out * 0.4 });
+        for (let i = 0; i < n; i++) out.push({ pts: [pt2(i / n, 0), pt2((i + 1) / n, 0), pt2((i + 1) / n, R0.depth), pt2(i / n, R0.depth)], tone: i % 2 ? "stone" : "brick", out: HEAD.out * 0.6 + i % 2 * 4e-3 });
+      }
+      const T = HEAD.tablet, zb = z + tabletFoot(g3, L);
+      out.push({ pts: [[m - T.w / 2, zb], [m + T.w / 2, zb], [m + T.w / 2, zb + T.h], [m - T.w / 2, zb + T.h]], tone: "white", out: T.out });
+      return out;
+    }
+    if (g3.lintel && !g3.voussoirs) {
+      const l = x0 - HEAD.lintelOver, r = x1 + HEAD.lintelOver, zt = z + HEAD.lintel;
+      out.push({ pts: [[l, z], [r, z], [r, zt], [l, zt]], tone: "white", out: HEAD.out });
+      if (g3.crown === "jack-blocks") {
+        const J = HEAD.jack;
+        for (const [a, w, h] of [[l, J.endW, J.end], [m - J.midW / 2, J.midW, J.mid], [r - J.endW, J.endW, J.end]])
+          out.push({ pts: [[a, zt], [a + w, zt], [a + w, zt + h], [a, zt + h]], tone: "white", out: HEAD.jackOut });
+      }
+      return out;
+    }
+    const v = g3.voussoirs;
+    let at;
+    let arcLen;
+    if (g3.shape === "flat") {
+      const H2 = L * HEAD.flatFan;
+      at = (t) => {
+        const x = x0 + L * t, dx = x - m, len = Math.hypot(dx, H2);
+        return { p: [x, z], n: [dx / len, H2 / len] };
+      };
+      arcLen = L;
+    } else {
+      const rise = g3.shape === "round" ? L / 2 : segRise(L), R = (L * L / 4 + rise * rise) / (2 * rise), cz = z + rise - R;
+      const half = Math.asin(Math.min(1, L / 2 / R));
+      at = (t) => {
+        const a = -half + 2 * half * t, n = [Math.sin(a), Math.cos(a)];
+        return { p: [m + R * n[0], cz + R * n[1]], n };
+      };
+      arcLen = 2 * half * R;
+      const F = 8;
+      for (let i = 0; i < F; i++) {
+        const a = at(i / F).p, b = at((i + 1) / F).p;
+        out.push({ pts: [[a[0], z], [b[0], z], b, a], tone: g3.tympanum ? "stone" : "glass", out: g3.tympanum ? HEAD.out * 0.5 : HEAD.glassOut });
+      }
+    }
+    if (v) {
+      let n = v.count ?? Math.max(HEAD.minBlocks, Math.round(arcLen / HEAD.block));
+      if (n % 2 === 0) n++;
+      for (let i = 0; i < n; i++) {
+        const a = at(i / n), b = at((i + 1) / n), d = v.depth;
+        const ext = (q2, dd) => g3.shape === "flat" ? [q2.p[0] + q2.n[0] * dd / q2.n[1], q2.p[1] + dd] : [q2.p[0] + q2.n[0] * dd, q2.p[1] + q2.n[1] * dd];
+        out.push({ pts: [a.p, b.p, ext(b, d), ext(a, d)], tone: tone(v.alternate, i, n), out: HEAD.out + i % 2 * 4e-3 });
+      }
+    }
+    if (g3.keystone) {
+      const apex = at(0.5).p, h = Math.max(HEAD.keyH, (v?.depth ?? 0) + HEAD.keyDown + (g3.keystone === "plain" ? 0 : HEAD.keyUp));
+      const zb = apex[1] - HEAD.keyDown, zt = zb + h;
+      out.push({ pts: [[m - HEAD.keyW / 2, zb], [m + HEAD.keyW / 2, zb], [m + HEAD.keyTopW / 2, zt], [m - HEAD.keyTopW / 2, zt]], tone: "white", out: HEAD.keyOut });
+    }
+    if (g3.surround === "blocks" && sill !== void 0 && z - sill > 0.4) {
+      const step = HEAD.quoinH + HEAD.quoinGap;
+      for (const [edge, sg] of [[x0, -1], [x1, 1]]) for (let k = 0, zz = sill; zz + HEAD.quoinH <= z + 1e-9; k++, zz += step) {
+        const w = k % 2 ? HEAD.quoinShort : HEAD.quoinLong, xa = sg < 0 ? edge - w + 0.04 : edge - 0.04, xb = xa + w;
+        out.push({ pts: [[xa, zz], [xb, zz], [xb, zz + HEAD.quoinH], [xa, zz + HEAD.quoinH]], tone: "white", out: HEAD.out });
+      }
+    }
+    if (g3.cornerBlocks) for (const [x, s] of [[x0, -1], [x1, 1]]) {
+      const C = HEAD.corner, xa = s < 0 ? x - C.w + 0.06 : x - 0.06;
+      out.push({ pts: [[xa, z - C.down], [xa + C.w, z - C.down], [xa + C.w, z - C.down + C.h], [xa, z - C.down + C.h]], tone: "white", out: C.out });
+    }
+    if (g3.architrave) {
+      const A = HEAD.architrave, Hd = HEAD.hoodM;
+      if (sill !== void 0 && z - sill > 0.2) for (const [a, b] of [[x0 - A.w, x0], [x1, x1 + A.w]]) out.push({ pts: [[a, sill], [b, sill], [b, z], [a, z]], tone: "white", out: A.out });
+      let top = z;
+      if (g3.shape === "flat") {
+        out.push({ pts: [[x0 - A.w, z], [x1 + A.w, z], [x1 + A.w, z + A.w], [x0 - A.w, z + A.w]], tone: "white", out: A.out });
+        top = z + A.w;
+      } else top = at(0.5).p[1] + (v?.depth ?? 0);
+      if (g3.hood) {
+        const l = x0 - A.w - Hd.over, r = x1 + A.w + Hd.over, zb = top + Hd.gap;
+        out.push({ pts: [[l, zb], [r, zb], [r, zb + Hd.h], [l, zb + Hd.h]], tone: "white", out: Hd.out });
+      }
+    }
+    if (g3.springers) for (const [p, s] of [[at(0), -1], [at(1), 1]]) {
+      const xa = p.p[0] + (s < 0 ? -HEAD.springerW * 0.6 : -HEAD.springerW * 0.4), zb = p.p[1] - HEAD.springerH * 0.5;
+      out.push({ pts: [[xa, zb], [xa + HEAD.springerW, zb], [xa + HEAD.springerW, zb + HEAD.springerH], [xa, zb + HEAD.springerH]], tone: "white", out: HEAD.out + 0.01 });
+    }
+    return out;
   }
 
   // src/canalRecall/facadeOrnaments.ts
@@ -5197,8 +11495,10 @@ if (vThinM > 0.0) {
     const out = v.map((c) => Math.max(0, Math.min(255, Math.round(k <= 1 ? c * k : c + (255 - c) * (k - 1)))));
     return `#${out.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
   }
-  var BAY_LOOK_STYLES = ["canal", "school", "modern"];
-  var openingsOf = (c) => c.openings ?? (BAY_LOOK_STYLES.includes(c.style) ? bayLookOpenings(c.id, c.style) : proceduralOpenings(c.style));
+  var openingsOf = (c) => {
+    const o = c.openings ?? presetOpenings(c.id, c.style);
+    return c.layout.doorMirror ? { ...o, door: { ...o.door, axis: 1 - o.door.axis }, doorWindow: o.doorWindow ? { ...o.doorWindow, axes: o.doorWindow.axes.map((a) => 1 - a), ...o.doorWindow.widths ? { widths: [...o.doorWindow.widths] } : {} } : null } : o;
+  };
   var storeyZ = (c, s) => c.base + c.layout.groundM + s * c.layout.storeyM;
   function windowSpans(c, s) {
     const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, out = [];
@@ -5207,14 +11507,16 @@ if (vThinM > 0.0) {
       const row = s >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c.shopfront ? null : o.ground;
       if (!row) continue;
       const z = s >= 0 ? storeyZ(c, s) : c.base, h = s >= 0 ? l.storeyM : l.groundM;
-      for (const [index, axis] of row.axes.entries()) out.push({ x: (i + axis) * bw, hw: (row.widths?.[index] ?? row.width) * bw / 2, z0: z + row.sill * h, z1: z + row.head * h });
+      const share = s >= 0 ? c.rowDress?.windowShare : void 0;
+      for (const [index, axis] of row.axes.entries()) out.push({ x: (i + axis) * bw, hw: share ? share * bw / row.axes.length / 2 - ROW_FRAME_M : (row.widths?.[index] ?? row.width) * bw / 2, z0: z + row.sill * h, z1: z + row.head * h });
     }
     return out;
   }
+  var ROW_FRAME_M = 0.07;
   function doorSpan(c) {
     if (!c.layout.doorBays.length || !c.groundLevel) return null;
-    const d = openingsOf(c).door, bw = c.layout.bayWidthM, g = c.layout.groundM;
-    return { x: (c.layout.doorBays[0] + d.axis) * bw, hw: d.width * bw / 2, z0: c.base + d.bottom * g, z1: c.base + d.top * g };
+    const d = openingsOf(c).door, bw = c.layout.bayWidthM, g3 = c.layout.groundM;
+    return { x: (c.layout.doorBays[0] + d.axis) * bw, hw: d.width * bw / 2, z0: c.base + d.bottom * g3, z1: c.base + d.top * g3 };
   }
   function pierXs(c) {
     const xs = windowSpans(c, 0).map((w) => w.x).sort((a, b) => a - b), out = [Math.min(0.2, c.f.len / 4)];
@@ -5234,6 +11536,8 @@ if (vThinM > 0.0) {
     const per = Math.max(1, windowSpans(c, 0).length) * perWindow;
     return Math.max(1, Math.min(max, c.layout.storeys, Math.floor(s.room() / per)));
   }
+  var SPEKLAAG = { h: 0.14, pitch: 0.3, max: 3, out: 0.045 };
+  var EARED_SURROUND = { t: 0.13, out: 0.05, ear: 0.12, earH: 0.14, earOut: 0.07 };
   var CANAL = ["canal", "c19"];
   function restrainedDoorSurround(c, s, r) {
     const d = doorSpan(c);
@@ -5250,7 +11554,917 @@ if (vThinM > 0.0) {
       s.strip(c.f, d.x - 0.045, d.x + 0.045, 0.065, top - 0.025, cap + 0.06, pale);
     }
   }
+  var ROW_DRESS = {
+    block: { w: 0.15, tall: 0.3, short: 0.2, gap: 0.09, pier: 0.42, out: 0.05 },
+    keystone: { w: 0.18, h: 0.34, arch: 0.24, out: 0.06 },
+    tympanum: { rise: 0.32, ring: 0.14, out: 0.04 },
+    /** Lane R round 23: a patterned brick band at the heads (Tolstraat 108704, Pieter Aertszstraat 126746): a course of
+     *  the wall's darker brick across the front with a row of burnt-brick blocks on it, wall-family tones, never white. */
+    brickBand: { h: 0.32, out: 0.015, block: 0.12, pitch: 0.26, blockOut: 0.025, band: 0.84, dark: 0.64 },
+    cornice: { h: 1.15, frieze: 0.62, console: 0.16, pitch: 0.85, corona: 0.42, out: 0.45 }
+  };
+  function rowWindowsOf(c) {
+    const d = c.rowDress;
+    if (!d) return [];
+    if (d.windows?.length) return d.windows;
+    const out = [];
+    for (let k = 0; k < Math.min(6, c.layout.storeys); k++) for (const w of windowSpans(c, k)) {
+      const head = d.heads?.find((h) => w.x >= h.x0 - 1e-6 && w.x <= h.x1 + 1e-6 && (!h.storeys || h.storeys.includes(k + 1)));
+      out.push({ x0: w.x - w.hw, x1: w.x + w.hw, z0: w.z0, z1: w.z1, storey: k + 1, ...head ? { shape: head.shape, dressing: head.dressing } : {} });
+    }
+    return out;
+  }
+  var CONSOLE_MIN = 0.32;
+  var ROW_DENTILS = { w: 0.08, h: 0.12, pitch: 0.17, bed: 0.26 };
+  function rowHeadRise(w) {
+    if (w.dressing === "block-course") return ROW_DRESS.block.tall;
+    if (w.dressing === "brick-band") return ROW_DRESS.brickBand.h;
+    const g3 = headGrammarOf(w.dressing, w.shape);
+    return g3 ? headRise(g3, w.x1 - w.x0) : -Infinity;
+  }
+  function rowHeadsTop(c) {
+    let top = -Infinity;
+    for (const w of rowWindowsOf(c)) {
+      const rise = rowHeadRise(w), z = rise > -Infinity && w.dressing !== "block-course" && w.dressing !== "brick-band" ? headLine(c, w, rise) ?? w.z1 : w.z1;
+      top = Math.max(top, z + rise);
+    }
+    return top;
+  }
+  function blockCourse(c, s, row) {
+    const B = ROW_DRESS.block, z = Math.max(...row.map((w) => w.z1)), white = c.accentHex && c.accentHex !== "#ffffff" ? WHITE2 : WHITE2;
+    const xs = row.map((w) => [w.x0, w.x1]).sort((p, q2) => p[0] - q2[0]);
+    for (const [x0, x1] of xs) {
+      const n = Math.max(2, Math.round((x1 - x0 + 0.2) / (B.w + B.gap))), step = (x1 - x0 + 0.2) / n;
+      for (let i = 0; i < n; i++) {
+        const a = x0 - 0.1 + i * step + (step - B.w) / 2, h = i % 2 ? B.short : B.tall;
+        s.strip(c.f, a, a + B.w, B.out, z, Math.min(c.top, z + h), white);
+      }
+    }
+    const gaps = [];
+    let at = 0;
+    for (const [x0, x1] of xs) {
+      gaps.push([at, x0 - 0.12]);
+      at = x1 + 0.12;
+    }
+    gaps.push([at, c.f.len]);
+    for (const [g0, g1] of gaps) {
+      const n = Math.floor((g1 - g0) / B.pier);
+      for (let i = 0; i < n; i++) {
+        const a = g0 + (g1 - g0) * (i + 0.5) / n - B.w / 2;
+        s.strip(c.f, a, a + B.w, B.out, z, Math.min(c.top, z + (i % 2 ? B.short : B.tall)), white);
+      }
+    }
+  }
+  function brickBand(c, s, row) {
+    const B = ROW_DRESS.brickBand, z = Math.max(...row.map((w) => w.z1)), zt = Math.min(c.top, z + B.h);
+    if (zt - z < 0.1) return;
+    s.strip(c.f, 0, c.f.len, B.out, z, zt, shadeHex2(c.wallHex, B.band));
+    const n = Math.max(1, Math.floor(c.f.len / B.pitch)), zm = (z + zt) / 2;
+    for (let i = 0; i < n; i++) {
+      const x = (i + 0.5) * c.f.len / n;
+      s.strip(c.f, x - B.block / 2, x + B.block / 2, B.blockOut, zm - B.block / 2, zm + B.block / 2, shadeHex2(c.wallHex, B.dark));
+    }
+  }
+  var ARCH_GLASS = "#3d4955";
+  var ROW_GLASS = { light: "#566b79", pane: "#2c3b46" };
+  var ROW_TYPE_GLASS = { light: "#8d9ca5", pane: "#5f6f79", frame: 0.1, frameOut: 0.03 };
+  var ROW_SHOP = { glass: "#2f3a40", sheen: "#3b4950", panel: "#3c464b", doorHex: "#262c30", door: 1.05, post: 0.14, riser: 0.45, fascia: 0.45, side: 0.22, out: 0.03 };
+  var ROW_SASH_OUT = { glass: 0.014, frame: 0.024 };
+  var ROW_SASH_PANES = { "sash-8-over-8": 8, "sash-small-panes": 12, sash: 1, "small-over-one": 6, arched: 6 };
+  function sashGrid(n, w, h) {
+    let best = [1, n], err = Infinity;
+    for (let cols = 1; cols <= Math.min(4, n); cols++) {
+      if (n % cols) continue;
+      const rows = n / cols, e = Math.abs(Math.log(h / rows / (w / cols) / 1.3));
+      if (e < err - 1e-9) {
+        err = e;
+        best = [cols, rows];
+      }
+    }
+    return best;
+  }
+  function rowSashPieces(g3, x0, x1, z0, z1) {
+    const w = x1 - x0, h = z1 - z0, F = Math.min(g3.frameM, w * 0.2, h * 0.12), B = g3.barM;
+    if (w < 0.3 || h < 0.4) return [];
+    const gx0 = x0 + F, gx1 = x1 - F, gz0 = z0 + F, gz1 = z1 - F, out = [];
+    const glass = (a, b, hex2) => out.push({ x0: gx0, x1: gx1, z0: a, z1: b, out: ROW_SASH_OUT.glass, hex: hex2 });
+    const piece = (a0, a1, b0, b1) => out.push({ x0: a0, x1: a1, z0: b0, z1: b1, out: ROW_SASH_OUT.frame, hex: WHITE2 });
+    const vbar = (x, b0, b1) => piece(x - B / 2, x + B / 2, b0, b1);
+    const hbar = (z, wide = 1) => piece(gx0, gx1, z - B * wide / 2, z + B * wide / 2);
+    const split = gz1 - (gz1 - gz0) * 0.29;
+    glass(split, gz1, ROW_GLASS.light);
+    glass(gz0, split, ROW_GLASS.pane);
+    piece(x0, x1, gz1, z1);
+    piece(x0, x1, z0, gz0);
+    piece(x0, gx0, gz0, gz1);
+    piece(gx1, x1, gz0, gz1);
+    const gw = gx1 - gx0, gh = gz1 - gz0, mid = (gx0 + gx1) / 2;
+    if (g3.kind in ROW_SASH_PANES || g3.kind.startsWith("sash")) {
+      const n = g3.panes ?? ROW_SASH_PANES[g3.kind] ?? 1, zm = gz0 + gh / 2;
+      hbar(zm, 1.6);
+      const lower = g3.kind !== "small-over-one", [cols, rows] = sashGrid(n, gw, gh / 2);
+      for (let i = 1; i < cols; i++) vbar(gx0 + gw * i / cols, lower ? gz0 : zm, gz1);
+      for (const base of lower ? [gz0, zm] : [zm]) for (let j = 1; j < rows; j++) hbar(base + gh / 2 * j / rows);
+    } else if (g3.kind === "casement") vbar(mid, gz0, gz1);
+    else if (g3.kind === "cross") {
+      const zt = gz1 - gh * 0.36;
+      hbar(zt, 1.8);
+      vbar(mid, gz0, gz1);
+      out[out.length - 1].x0 = mid - B * 0.9;
+      out[out.length - 1].x1 = mid + B * 0.9;
+    } else {
+      const zt = g3.kind === "casement-toplight" ? gz1 - gh * 0.25 : split;
+      hbar(zt, 1.4);
+      vbar(mid, gz0, zt);
+    }
+    return out;
+  }
+  function headLine(c, w, rise) {
+    const room3 = c.top - (c.rowDress?.cornice ? 0.42 : 0.02), z = Math.min(w.z1, room3 - rise);
+    return z < (w.z0 + w.z1) / 2 ? null : z;
+  }
+  var TABLET_FOOT = 0.26;
+  function grammarHead(c, s, w, g3) {
+    if (g3.tablet) {
+      const room3 = c.top - (c.rowDress?.cornice ? 0.42 : c.roofKind === "gable" ? TABLET_FOOT : 0.02);
+      if (w.z1 + headRise(g3, w.x1 - w.x0) > room3 && g3.relieving) g3 = { ...g3, relieving: false };
+      if (w.z1 + headRise(g3, w.x1 - w.x0) > room3) {
+        const T = HEAD.tablet, z0 = Math.max(w.z1 + 0.06, room3 - T.h), m = (w.x0 + w.x1) / 2;
+        if (room3 - z0 >= T.minH) s.wallQuad(c.f, [[m - T.w / 2, z0], [m + T.w / 2, z0], [m + T.w / 2, room3], [m - T.w / 2, room3]], T.out, WHITE2);
+        return;
+      }
+    }
+    const z = headLine(c, w, headRise(g3, w.x1 - w.x0));
+    if (z === null) return;
+    const hex2 = { white: WHITE2, brick: shadeHex2(c.wallHex, 0.78), stone: shadeHex2(c.wallHex, 0.6), glass: ARCH_GLASS };
+    for (const p of headPieces(g3, w.x0, w.x1, z, w.z0)) s.wallQuad(c.f, p.pts, p.out, hex2[p.tone]);
+  }
+  var ROW_BASEMENT = { under: 0.05, out: 0.03, course: 0.32, joint: 0.025, ledge: 0.12, ledgeOut: 0.08, doorW: 1, doorH: 2.3, ring: 0.2, recess: "#202326" };
+  var ROW_ERKER = {
+    side: 0.32,
+    minW: 1.5,
+    depth: 0.75,
+    cant: 0.42,
+    foot: 0.85,
+    head: 0.3,
+    gap: 0.25,
+    post: 0.08,
+    rail: 0.09,
+    transom: 0.68,
+    bar: 0.06,
+    pane: 0.75,
+    glass: "#9eabb1",
+    glassOut: 0.012,
+    slab: 0.16,
+    slabOut: 0.06,
+    cap: 0.22,
+    capOut: 0.09,
+    console: { w: 0.16, arm: 0.18, drop: 0.55, inset: 0.14 },
+    railH: 0.95,
+    railPitch: 0.13,
+    post2: 0.035,
+    fullInset: 0.18
+  };
+  function erkerPlan(c) {
+    const e = c.rowDress?.erker;
+    if (!e) return null;
+    const rows = e.storeys.filter((k) => k >= 1 && k <= c.layout.storeys).sort((p, q2) => p - q2);
+    if (!rows.length) return null;
+    const E = ROW_ERKER, k0 = rows[0], k1 = rows[rows.length - 1];
+    const ws = windowSpans(c, k0 - 1), to = e.end === "start" ? 0 : e.end === "end" ? c.f.len : e.at;
+    const w = ws.length ? ws.reduce((a, b) => Math.abs(b.x - to) < Math.abs(a.x - to) ? b : a) : { x: e.at, hw: 0.45 };
+    const half = Math.max(E.minW / 2, w.hw + E.side);
+    const xa = e.width === "full" ? E.fullInset : Math.max(0.05, w.x - half), xb = e.width === "full" ? c.f.len - E.fullInset : Math.min(c.f.len - 0.05, w.x + half);
+    if (xb - xa < 1) return null;
+    const cant = e.kind === "canted" ? Math.min(E.cant, (xb - xa) / 4) : 0;
+    const zb = storeyZ(c, k0 - 1), top = c.top - (c.rowDress?.cornice ? 0.95 : 0.35);
+    const zt = Math.min(storeyZ(c, k1) - (k1 < c.layout.storeys ? E.gap : 0), top);
+    if (zt - zb < 1.2) return null;
+    return { xa, xb, fa: xa + cant, fb: xb - cant, d: E.depth, zb, zt, rows };
+  }
+  function rowErker(c, s) {
+    const p = erkerPlan(c), e = c.rowDress?.erker;
+    if (!p || !e) return;
+    const E = ROW_ERKER, f4 = c.f, { xa, xb, fa, fb, d, zb, zt } = p;
+    const P2 = (x, o, z) => [f4.x0 + f4.ux * x + f4.nx * o, f4.y0 + f4.uy * x + f4.ny * o, z];
+    const faces = [[[xa, 0], [fa, d]], [[fa, d], [fb, d]], [[fb, d], [xb, 0]]];
+    const quadOn = (q2, u0, u1, out, z0, z1, hex2) => {
+      const [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+      const nx = -dy / l, no = dx / l;
+      const X = (u) => a[0] + dx * u + nx * out, O = (u) => a[1] + dy * u + no * out;
+      const n = [f4.ux * nx + f4.nx * no, f4.uy * nx + f4.ny * no, 0];
+      s.quad(P2(X(u0), O(u0), z0), P2(X(u1), O(u1), z0), P2(X(u1), O(u1), z1), P2(X(u0), O(u0), z1), n, hex2);
+    };
+    for (const q2 of faces) if (Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]) > 0.05) quadOn(q2, 0, 1, 0, zb, zt, WHITE2);
+    s.box(f4, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE2, true);
+    s.box(f4, xa - E.capOut, xb + E.capOut, 0, d + E.capOut, zt, zt + E.cap, WHITE2, true);
+    for (const x of [xa + E.console.inset, xb - E.console.inset]) {
+      const C = E.console, z = zb - E.slab;
+      s.box(f4, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.arm, z, WHITE2, true);
+      s.slope(f4, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.drop, z - C.arm, WHITE2);
+    }
+    for (const k of p.rows) {
+      const zf = storeyZ(c, k - 1), za = zf + E.foot, zh = Math.min(zf + c.layout.storeyM - E.head, zt - 0.12);
+      if (zh - za < 0.6) continue;
+      const zm = za + (zh - za) * E.transom;
+      for (const q2 of faces) {
+        const l = Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]);
+        if (l < 0.2) continue;
+        const pu = E.post / l;
+        quadOn(q2, pu, 1 - pu, E.glassOut, za, zh, E.glass);
+        quadOn(q2, 0, 1, E.glassOut * 2, zm - E.rail / 2, zm + E.rail / 2, WHITE2);
+        quadOn(q2, 0, 1, E.glassOut * 2, za - 0.04, za + E.rail / 2, WHITE2);
+        const n = Math.max(1, Math.round(l / E.pane));
+        for (let i = 1; i < n; i++) {
+          const u = i / n, bu = E.bar / l / 2;
+          quadOn(q2, u - bu, u + bu, E.glassOut * 2, za, zh, WHITE2);
+        }
+      }
+    }
+    if (e.roofBalcony) {
+      const z0 = zt + E.cap, z1 = z0 + E.railH;
+      for (const q2 of faces) {
+        const l = Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]);
+        if (l < 0.1) continue;
+        const shifted = [[q2[0][0], Math.max(q2[0][1], 0.02)], [q2[1][0], Math.max(q2[1][1], 0.02)]];
+        quadOn(shifted, 0, 1, 0.02, z1 - 0.05, z1, IRON);
+        const n = Math.max(2, Math.round(l / E.railPitch));
+        for (let i = 0; i <= n; i++) {
+          const u = i / n, bu = E.post2 / l / 2;
+          quadOn(shifted, Math.max(0, u - bu), Math.min(1, u + bu), 0.02, z0, z1 - 0.05, IRON);
+        }
+      }
+    }
+  }
+  var ROW_GROUND_WALL = { out: 0.025, ledge: 0.22, ledgeOut: 0.12, scroll: 0.28, scrollH: 0.45 };
+  function groundWallBands(holes, x0, x1, z0, z1) {
+    const cuts = [.../* @__PURE__ */ new Set([z0, z1, ...holes.flatMap((h) => [h[2], h[3]]).filter((z) => z > z0 && z < z1)])].sort((a, b) => a - b), out = [];
+    for (let i = 0; i + 1 < cuts.length; i++) {
+      const za = cuts[i], zb = cuts[i + 1];
+      if (zb - za < 0.02) continue;
+      const cross4 = holes.filter((h) => h[2] < zb - 1e-6 && h[3] > za + 1e-6 && h[1] > x0 && h[0] < x1).sort((a, b) => a[0] - b[0]), xs = [];
+      let x = x0;
+      for (const h of cross4) {
+        if (h[0] - x > 0.05) xs.push([x, h[0]]);
+        x = Math.max(x, h[1]);
+      }
+      if (x1 - x > 0.05) xs.push([x, x1]);
+      if (xs.length) out.push([za, zb, xs]);
+    }
+    return out;
+  }
+  var RUSTIC = { course: 0.34, joint: 0.06, block: 0.95, stone: "#a3a199", jointHex: "#4f4d48", out: 0.07 };
+  var ROW_BANDS = { spek: 0.1, spekLines: [0.04, 0.5, 0.96], spekOut: 0.03, course: 0.2, courseOut: 0.08, margin: 0.06, floor: 0.1, floorOut: 0.05, floorHex: "#a9a193" };
+  var STOOP2 = { rise: 0.19, tread: 0.3, landing: 0.85, reach: 1.75, cheek: 0.22, side: 0.12, rail: 0.75, hex: "#a3a199", door: "#3b2f27", shutters: 0.4, maxRise: 3, lowRise: 0.95 };
+  function stoopHiddenWindows(c, x0, x1) {
+    const floor = storeyZ(c, 0);
+    const low = windowSpans(c, -1).length > 0 || (c.rowDress?.windows ?? []).some((w) => w.z1 <= floor + 0.2);
+    return low && floor - c.base > 0.6 ? [[Math.max(0, x0 - STOOP2.shutters), Math.min(c.f.len, x1 + STOOP2.shutters), c.base, floor - 0.1]] : [];
+  }
+  var STOOP_PARALLEL = { PD: 1.15, LW: 0.15, FW: 1, tread: 0.22, rise: 0.21, minTread: 0.18, railH: 0.9, rail: 0.05, bar: 0.13, barW: 0.025, iron: "#1d1f20" };
+  function stoopFlights(len, d, n, form) {
+    const P2 = STOOP_PARALLEL, lx0 = d.x - d.hw - P2.LW, lx1 = d.x + d.hw + P2.LW, steps = Math.max(1, n - 1);
+    const fit = (dir) => {
+      const room3 = (dir > 0 ? len - lx1 : lx0) - 0.05, t = Math.min(P2.tread, room3 / steps);
+      return t >= P2.minTread ? { dir, tread: t } : null;
+    };
+    const l = fit(-1), r = fit(1);
+    if (form === "double" && l && r) {
+      const t = Math.min(l.tread, r.tread);
+      return { lx0, lx1, flights: [{ dir: -1, tread: t }, { dir: 1, tread: t }] };
+    }
+    const one = l && r ? len - lx1 >= lx0 ? r : l : l ?? r;
+    return one ? { lx0, lx1, flights: [one] } : null;
+  }
+  function ironRail(c, s, out, xa, za, xb, zb) {
+    const P2 = STOOP_PARALLEL, h = P2.railH;
+    s.wallQuad(c.f, [[xa, za + h - P2.rail], [xb, zb + h - P2.rail], [xb, zb + h], [xa, za + h]], out, P2.iron);
+    const len = Math.abs(xb - xa), m = Math.max(1, Math.round(len / P2.bar));
+    for (let i = 0; i <= m; i++) {
+      const t = i / m, x = xa + (xb - xa) * t, z = za + (zb - za) * t, w = i === 0 || i === m ? 0.05 : P2.barW / 2;
+      s.strip(c.f, x - w, x + w, out, z, z + h - P2.rail / 2, P2.iron, 0.03);
+    }
+  }
+  function parallelStoop(c, s, d, n, rise, form, rail3) {
+    const P2 = STOOP_PARALLEL, plan = stoopFlights(c.f.len, d, n, form);
+    if (!plan) return false;
+    const { lx0, lx1, flights } = plan, steps = n - 1;
+    const ends = flights.map((f4) => f4.dir > 0 ? lx1 + steps * f4.tread : lx0 - steps * f4.tread);
+    let lo = Math.min(lx0, ...ends), hi = Math.max(lx1, ...ends);
+    for (const w of windowSpans(c, -1)) if (w.x + w.hw + STOOP2.shutters > lo && w.x - w.hw - STOOP2.shutters < hi) {
+      lo = Math.min(lo, w.x - w.hw);
+      hi = Math.max(hi, w.x + w.hw);
+    }
+    for (const [a, b, z0, z1] of stoopHiddenWindows(c, lo, hi)) s.strip(c.f, a, b, 0.1, z0, z1, c.wallHex);
+    s.box(c.f, lx0, lx1, 0, P2.PD, c.base, d.z0, STOOP2.hex);
+    for (const f4 of flights) for (let k = 0; k < steps; k++) {
+      const reach = (steps - k) * f4.tread, a = f4.dir > 0 ? lx1 : lx0 - reach, b = f4.dir > 0 ? lx1 + reach : lx0;
+      s.box(c.f, a, b, 0, P2.FW, c.base + k * rise, c.base + (k + 1) * rise, STOOP2.hex);
+    }
+    if (!rail3) return true;
+    ironRail(c, s, P2.PD - 0.02, lx0, d.z0, lx1, d.z0);
+    for (const f4 of flights) {
+      const x0 = f4.dir > 0 ? lx1 : lx0, x1 = x0 + f4.dir * steps * f4.tread;
+      ironRail(c, s, P2.FW - 0.02, x0, d.z0, x1 - f4.dir * f4.tread * 0.5, c.base + rise);
+    }
+    return true;
+  }
+  var ROW_DOORCASE = {
+    pilaster: 0.2,
+    gap: 0.08,
+    out: 0.12,
+    frieze: 0.22,
+    cornice: 0.12,
+    corniceOut: 0.22,
+    over: 0.1,
+    fan: 0.55,
+    bar: 0.04,
+    rise: 0.42,
+    stone: "#d9d0bd",
+    glass: "#2b3138",
+    black: "#1d201f",
+    /** The top of the dark 'plinth' strip (facadeExtras): a street door's pilasters stand on it, not through it. */
+    plinthTop: 0.5
+  };
+  function rowGroundSurround(c, s, d, dc, z0) {
+    const K2 = ROW_DOORCASE, hex2 = dc.material === "stone" ? K2.stone : WHITE2, L = c.f.len;
+    const wins = windowSpans(c, -1);
+    const opens = [[d.x - d.hw, d.x + d.hw, d.z1], ...wins.map((w) => [w.x - w.hw, w.x + w.hw, w.z1])].sort((p, q2) => p[0] - q2[0]);
+    const zt = Math.max(...opens.map((o) => o[2])) + 0.08, P2 = K2.pilaster + 0.06, zf = zt + K2.frieze + 0.08, zc = zf + K2.cornice;
+    const xs = [0, L - P2, ...[d.x - d.hw - 0.06 - P2, d.x + d.hw + 0.06].filter((a) => a > P2 + 0.1 && a + P2 < L - P2 - 0.1)];
+    const shadow = shadeHex2(hex2, 0.5);
+    for (const a of xs) for (const [p, q2] of [[a - 0.07, a], [a + P2, a + P2 + 0.07]]) if (p >= 0 && q2 <= L) s.strip(c.f, p, q2, 0.045, z0, zt, shadow);
+    s.strip(c.f, 0, L, 0.045, zt - 0.09, zt, shadow);
+    if (wins.length) {
+      const dl = d.x - d.hw - 0.06 - P2, dr = d.x + d.hw + 0.06 + P2;
+      for (const [a, b] of [[P2 + 0.08, dl - 0.08], [dr + 0.08, L - P2 - 0.08]]) {
+        if (b - a < 0.9) continue;
+        const g0 = z0 + 0.45, g1 = zt - 0.1, F = 0.07, bar = 0.06, tz = g0 + (g1 - g0) * 0.74;
+        s.strip(c.f, a, b, 0.05, g0, g1, K2.glass);
+        for (const [p, q2, r, u] of [[a, b, g0 - F, g0], [a, b, g1, g1 + F], [a - F, a, g0 - F, g1 + F], [b, b + F, g0 - F, g1 + F]]) s.strip(c.f, p, q2, 0.06, r, u, hex2);
+        for (const k of [1, 2]) {
+          const x = a + (b - a) * k / 3;
+          s.strip(c.f, x - bar / 2, x + bar / 2, 0.062, g0, g1, hex2);
+        }
+        s.strip(c.f, a, b, 0.062, tz - bar / 2, tz + bar / 2, hex2);
+        s.strip(c.f, a, b, 0.055, z0, g0 - F, shadeHex2(hex2, 0.92));
+      }
+    }
+    for (const a of xs) {
+      s.box(c.f, a, a + P2, 0, K2.out, z0, zt, hex2);
+      s.box(c.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex2);
+      s.box(c.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, zt - 0.12, zt, hex2);
+    }
+    s.box(c.f, 0, L, 0, K2.out, zt, zf, hex2);
+    s.strip(c.f, 0, L, K2.out + 5e-3, zf - 0.05, zf, shadow);
+    s.box(c.f, 0, L, 0, K2.corniceOut, zf, zc, hex2);
+  }
+  var ROW_GROUND_FRAME = { post: 0.15, rail: 0.12, beam: 0.18, out: 0.09, corniceOut: 0.16, cornice: 0.08, sill: 0.3, bar: 0.05, entresol: 0.58, tiers: 0.5, under: 0.3 };
+  function rowGroundFrame(c, s, d, dc, z0) {
+    const K2 = ROW_GROUND_FRAME, hex2 = dc.material === "stone" ? ROW_DOORCASE.stone : WHITE2, L = c.f.len, P2 = K2.post;
+    const wins = windowSpans(c, -1);
+    const opens = [{ a: d.x - d.hw, b: d.x + d.hw, z1: d.z1, door: true }, ...wins.map((w) => ({ a: w.x - w.hw, b: w.x + w.hw, z1: w.z1, door: false }))].sort((p, q2) => p.a - q2.a);
+    const next = Array.from({ length: c.layout.storeys + 1 }, (_, k) => storeyZ(c, k)).find((z) => z > z0 + 1.5);
+    const two = dc.tiers === 2 && next !== void 0, top = Math.max(...opens.map((o) => o.z1)) + 0.08;
+    const zt = two ? Math.max(top, next - K2.under - K2.beam - K2.cornice) : top, ze = z0 + (zt - z0) * Math.min(0.8, Math.max(0.4, dc.entresol ?? (two ? K2.tiers : K2.entresol)));
+    const cuts = [0, ...opens.slice(1).map((o, i) => (opens[i].b + o.a) / 2), L];
+    const shadow = shadeHex2(hex2, 0.5), leaf = dc.door === "black" ? ROW_DOORCASE.black : dc.door ?? STOOP2.door;
+    for (let i = 0; i < opens.length; i++) {
+      const a = cuts[i] + (i ? P2 / 2 : P2), b = cuts[i + 1] - (i + 1 < opens.length ? P2 / 2 : P2);
+      if (b - a < 0.3) continue;
+      const mid = (a + b) / 2, g0 = opens[i].door ? d.z0 : z0 + K2.sill;
+      s.strip(c.f, a, b, 0.05, ze + K2.rail / 2, zt, ROW_DOORCASE.glass);
+      s.strip(c.f, mid - K2.bar / 2, mid + K2.bar / 2, 0.06, ze, zt, hex2);
+      if (opens[i].door) {
+        s.strip(c.f, a, b, 0.05, g0, ze, leaf);
+        for (const [p, q2] of [[g0 + 0.15, g0 + (ze - g0) * 0.42], [g0 + (ze - g0) * 0.5, ze - 0.15]]) s.strip(c.f, a + 0.1, b - 0.1, 0.06, p, q2, shadeHex2(leaf, dc.door === "black" ? 1.1 : 1.12));
+      } else {
+        s.strip(c.f, a, b, 0.05, g0, ze - K2.rail / 2, ROW_DOORCASE.glass);
+        s.strip(c.f, mid - K2.bar / 2, mid + K2.bar / 2, 0.06, g0, ze, hex2);
+        s.strip(c.f, a, b, 0.06, g0 + (ze - g0) * 0.72 - K2.bar / 2, g0 + (ze - g0) * 0.72 + K2.bar / 2, hex2);
+        s.strip(c.f, a, b, 0.055, z0, g0, shadeHex2(hex2, 0.92));
+      }
+    }
+    for (let i = 0; i < cuts.length; i++) {
+      const a = i === 0 ? 0 : i === cuts.length - 1 ? L - P2 : cuts[i] - P2 / 2;
+      for (const [p, q2] of [[a - 0.06, a], [a + P2, a + P2 + 0.06]]) if (p >= 0 && q2 <= L) s.strip(c.f, p, q2, 0.045, z0, zt, shadow);
+      s.box(c.f, a, a + P2, 0, K2.out, z0, zt, hex2);
+    }
+    s.box(c.f, 0, L, 0, K2.out - 0.02, ze - K2.rail / 2, ze + K2.rail / 2, hex2);
+    s.strip(c.f, 0, L, 0.045, zt - 0.06, zt, shadow);
+    s.box(c.f, 0, L, 0, K2.out, zt, zt + K2.beam, hex2);
+    s.box(c.f, 0, L, 0, K2.corniceOut, zt + K2.beam, zt + K2.beam + K2.cornice, hex2);
+  }
+  var ROW_TIMBER_CORNICE = {
+    corona: 0.2,
+    coronaOut: 0.5,
+    bed: 0.16,
+    bedOut: 0.32,
+    architrave: 0.1,
+    archOut: 0.07,
+    modillion: { w: 0.1, h: 0.14, pitch: 0.34 },
+    console: { w: 0.2, h: 0.62, out: 0.3 },
+    frieze: { plain: 0.55, panels: 0.65, "attic-lights": 0.85, min: 0.3 },
+    /** The shadow under the corona between its supports, as the photos read it (the supports stand out light against it). */
+    soffit: 0.62,
+    light: { maxW: 1.4, h: 0.42, frame: 0.07 },
+    pediment: { slope: 0.3, band: 0.16 },
+    balustrade: { h: 0.72, baluster: 0.09, pitch: 0.24 },
+    paints: { white: WHITE2, cream: CREAM2, grey: "#8f918c" }
+  };
+  function rowTimberCornice(c, s, dr) {
+    const K2 = ROW_TIMBER_CORNICE, t = c.top, L = c.f.len;
+    const P2 = dr.paint ? K2.paints[dr.paint] ?? dr.paint : WHITE2;
+    const zc = t - K2.corona, zb = zc - K2.bed;
+    const ws = rowWindowsOf(c), topZ1 = ws.length ? Math.max(...ws.map((w) => w.z1)) : zb - K2.frieze.plain;
+    const top = ws.filter((w) => w.z1 > topZ1 - 0.3);
+    const fmax = dr.frieze ? K2.frieze[dr.frieze] : K2.frieze.plain;
+    const fz0 = Math.max(zb - fmax, Math.max(rowHeadsTop(c), topZ1) + 0.12), fh = zb - fz0;
+    if (dr.frieze && fh >= K2.frieze.min) {
+      s.strip(c.f, 0, L, 0.03, fz0, zb, P2);
+      s.box(c.f, 0, L, 0, K2.archOut, fz0 - K2.architrave, fz0, P2, true);
+      if (dr.frieze === "attic-lights") {
+        const sup = dr.supports === "modillions" ? K2.modillion.h : dr.supports === "dentils" ? ROW_DENTILS.h : 0, fr = fh - sup;
+        const lh = Math.min(K2.light.h, fr - 0.16), lz0 = fz0 + (fr - lh) / 2;
+        if (lh >= 0.18) for (const w of top) {
+          const xm = (w.x0 + w.x1) / 2, hw = Math.min(K2.light.maxW, (w.x1 - w.x0) * 0.95) / 2, F = K2.light.frame;
+          const R = 0.035, Wf = WHITE2, bar = 0.03, sh = shadeHex2(P2, 0.62);
+          s.strip(c.f, xm - hw - R, xm + hw + R, 0.035, lz0 - R, lz0 + lh + R, sh);
+          s.strip(c.f, xm - hw, xm + hw, 0.04, lz0, lz0 + lh, ROW_DOORCASE.glass);
+          s.strip(c.f, xm - hw, xm + hw, 0.05, lz0, lz0 + F * 0.6, Wf);
+          s.strip(c.f, xm - hw, xm + hw, 0.05, lz0 + lh - F * 0.6, lz0 + lh, Wf);
+          for (const x of [xm - hw, xm + hw - F * 0.6]) s.strip(c.f, x, x + F * 0.6, 0.05, lz0, lz0 + lh, Wf);
+          for (const k of [1, 2]) {
+            const x = xm - hw + 2 * hw * k / 3;
+            s.strip(c.f, x - bar / 2, x + bar / 2, 0.052, lz0, lz0 + lh, Wf);
+          }
+          if (lh >= 0.36) s.strip(c.f, xm - hw, xm + hw, 0.052, lz0 + lh * 0.55 - bar / 2, lz0 + lh * 0.55 + bar / 2, Wf);
+        }
+      } else if (dr.frieze === "panels") {
+        const xs = [0, ...top.map((w) => (w.x0 + w.x1) / 2), L].sort((a, b) => a - b), m = 0.12;
+        for (let i = 0; i + 1 < xs.length; i++) {
+          const a = xs[i] + m, b = xs[i + 1] - m, z0 = fz0 + m, z1 = zb - m;
+          if (b - a < 0.3 || z1 - z0 < 0.12) continue;
+          s.strip(c.f, a, b, 0.035, z0, z1, shadeHex2(P2, 0.9));
+          for (const [p, q2, r, u] of [[a, b, z0 - 0.04, z0], [a, b, z1, z1 + 0.04], [a - 0.04, a, z0 - 0.04, z1 + 0.04], [b, b + 0.04, z0 - 0.04, z1 + 0.04]]) s.strip(c.f, p, q2, 0.05, r, u, P2);
+        }
+      }
+    }
+    if (dr.supports === "modillions") {
+      s.strip(c.f, 0, L, 0.035, zb - K2.modillion.h, zb, shadeHex2(P2, K2.soffit));
+      const n = Math.max(3, Math.round(L / K2.modillion.pitch));
+      for (let i = 0; i < n; i++) {
+        const x = (i + 0.5) * L / n;
+        s.box(c.f, Math.max(0, x - K2.modillion.w / 2), Math.min(L, x + K2.modillion.w / 2), 0, K2.bedOut + 0.06, zb - K2.modillion.h, zb, P2);
+      }
+    } else if (dr.supports === "consoles") {
+      const h = Math.min(K2.console.h, Math.max(0.3, zb - fz0 + K2.bed)), W2 = K2.console.w / 2;
+      for (const x of pierXs(c)) {
+        const a = Math.max(0, x - W2), b = Math.min(L, x + W2);
+        s.strip(c.f, Math.max(0, a - 0.05), Math.min(L, b + 0.05), 0.035, zb - h - 0.04, zb, shadeHex2(P2, K2.soffit));
+        s.box(c.f, a, b, 0, K2.bedOut + 0.04, zb - 0.22, zb, P2);
+        s.box(c.f, a + 0.02, b - 0.02, 0, K2.console.out * 0.6, zb - h * 0.65, zb - 0.22, P2);
+        s.box(c.f, a + 0.04, b - 0.04, 0, K2.console.out * 0.35, zb - h, zb - h * 0.65, P2);
+        wallDisc(c, s, x, zb - 0.13, W2 * 0.8, K2.console.out + 0.02, shadeHex2(P2, 0.72));
+        wallDisc(c, s, x, zb - 0.13, W2 * 0.4, K2.console.out + 0.03, P2);
+        wallDisc(c, s, x, zb - h + 0.08, W2 * 0.55, K2.console.out * 0.35 + 0.02, shadeHex2(P2, 0.72));
+        s.wallQuad(c.f, [[x - W2 * 0.35, zb - 0.26], [x + W2 * 0.35, zb - 0.26], [x + 0.01, zb - h * 0.7], [x - 0.01, zb - h * 0.7]], K2.console.out * 0.6 + 0.01, shadeHex2(P2, 0.8));
+      }
+    } else if (dr.supports === "dentils") {
+      const D = ROW_DENTILS, n = Math.max(4, Math.round(L / D.pitch));
+      s.strip(c.f, 0, L, 0.035, zb - D.h, zb, shadeHex2(P2, K2.soffit));
+      for (let i = 0; i < n; i++) {
+        const x = (i + 0.5) * L / n;
+        s.box(c.f, Math.max(0, x - D.w / 2), Math.min(L, x + D.w / 2), 0, K2.bedOut + 0.06, zb - D.h, zb, P2);
+      }
+    }
+    s.box(c.f, 0, L, 0, K2.bedOut, zb, zc, shadeHex2(P2, 0.84), true);
+    s.box(c.f, 0, L, 0, K2.coronaOut, zc, t, P2, true);
+    if (dr.centre === "pediment" || dr.centre === "segmental") {
+      const w = L * (dr.centreShare ?? 0.5), a = (L - w) / 2, b = a + w, mid = L / 2, rise = w / 2 * K2.pediment.slope, B = K2.pediment.band;
+      if (dr.centre === "pediment") {
+        s.wallQuad(c.f, [[a, t], [b, t], [mid, t + rise], [mid, t + rise]], 0.04, shadeHex2(P2, 0.9));
+        for (const [p0, p1] of [[[a - 0.04, t], [mid, t + rise]], [[mid, t + rise], [b + 0.04, t]]]) {
+          wallBar(c, s, [p0[0], p0[1] - B * 0.35], [p1[0], p1[1] - B * 0.35], 0.05, 0.08, shadeHex2(P2, 0.6));
+          wallBar(c, s, [p0[0], p0[1] + B * 0.15], [p1[0], p1[1] + B * 0.15], B * 0.7, K2.bedOut - 0.08, shadeHex2(P2, 0.86));
+          wallBar(c, s, [p0[0], p0[1] + B * 0.6], [p1[0], p1[1] + B * 0.6], B * 0.55, K2.bedOut, P2);
+        }
+        s.box(c.f, a, b, 0, K2.bedOut - 0.08, t, t + 0.08, shadeHex2(P2, 0.86));
+      } else {
+        const n = 12, h = (u) => rise * 1.3 * Math.sin(Math.PI * u);
+        for (let i = 0; i < n; i++) {
+          const u0 = i / n, u1 = (i + 1) / n, x0 = a + w * u0, x1 = a + w * u1;
+          s.wallQuad(c.f, [[x0, t], [x1, t], [x1, t + h(u1)], [x0, t + h(u0)]], 0.06, P2);
+          wallBar(c, s, [x0, t + h(u0) + B / 2], [x1, t + h(u1) + B / 2], B, K2.bedOut, P2);
+        }
+      }
+    } else if (dr.centre === "balustrade") {
+      const w = L * (dr.centreShare ?? 1), a = (L - w) / 2, b = a + w, Bq = K2.balustrade, out = K2.coronaOut - 0.12;
+      s.box(c.f, a, b, 0.02, out, t, t + 0.12, P2);
+      const n = Math.max(2, Math.floor(w / Bq.pitch));
+      const bh = Bq.h - 0.24, bz = t + 0.12, bw = Bq.baluster;
+      for (let i = 0; i < n; i++) {
+        const x = a + (i + 0.5) * w / n;
+        s.box(c.f, x - bw / 2, x + bw / 2, out - 0.2, out - 0.06, bz, bz + bh * 0.45, P2);
+        s.box(c.f, x - bw * 0.28, x + bw * 0.28, out - 0.18, out - 0.08, bz + bh * 0.45, bz + bh * 0.8, P2);
+        s.box(c.f, x - bw * 0.42, x + bw * 0.42, out - 0.19, out - 0.07, bz + bh * 0.8, bz + bh, P2);
+      }
+      for (const x of [a, b - 0.2]) s.box(c.f, x, x + 0.2, 0.02, out, t + 0.12, t + Bq.h - 0.12, P2);
+      s.box(c.f, a, b, 0.02, out, t + Bq.h - 0.12, t + Bq.h, P2);
+    }
+  }
+  function wallDisc(c, s, x, z, r, out, hex2, n = 12) {
+    for (let i = 0; i < n; i++) {
+      const a0 = 2 * Math.PI * i / n, a1 = 2 * Math.PI * (i + 1) / n;
+      s.wallQuad(c.f, [[x, z], [x + r * Math.cos(a0), z + r * Math.sin(a0)], [x + r * Math.cos(a1), z + r * Math.sin(a1)], [x, z]], out, hex2);
+    }
+  }
+  function wallBar(c, s, p, q2, w, out, hex2) {
+    const dx = q2[0] - p[0], dz = q2[1] - p[1], L = Math.hypot(dx, dz) || 1, nx = -dz / L * w / 2, nz = dx / L * w / 2;
+    s.wallQuad(c.f, [[p[0] + nx, p[1] + nz], [q2[0] + nx, q2[1] + nz], [q2[0] - nx, q2[1] - nz], [p[0] - nx, p[1] - nz]], out, hex2);
+  }
+  function rowDoorcase(c, s, d, dc, z0 = d.z0, own = true) {
+    const K2 = ROW_DOORCASE, hex2 = dc.material === "stone" ? K2.stone : WHITE2, x0 = d.x - d.hw, x1 = d.x + d.hw;
+    const leaf = dc.door === "black" ? K2.black : dc.door ?? STOOP2.door;
+    const fan2 = dc.fanlight === false ? 0 : Math.min(K2.fan, (d.z1 - d.z0) * 0.25), zf = d.z1 - fan2;
+    s.strip(c.f, x0, x1, 0.03, d.z0, zf, leaf);
+    for (const [a2, b2] of [[d.z0 + 0.15, d.z0 + (zf - d.z0) * 0.42], [d.z0 + (zf - d.z0) * 0.5, zf - 0.15]]) s.strip(c.f, x0 + 0.1, x1 - 0.1, 0.045, a2, b2, shadeHex2(leaf, 1.1));
+    if (fan2 > 0) {
+      s.strip(c.f, x0, x1, 0.03, zf, d.z1, K2.glass);
+      s.strip(c.f, x0, x1, 0.05, zf, zf + K2.bar * 1.5, hex2);
+      if (dc.fanlight === "oval" || dc.fanlight === "oval-spoked") {
+        const xm = (x0 + x1) / 2, zm = (zf + d.z1) / 2, hx = (x1 - x0) / 2 - 0.03, hz = (d.z1 - zf) / 2 - 0.03, n = 18;
+        for (let i = 0; i < n; i++) {
+          const a0 = 2 * Math.PI * i / n, a1 = 2 * Math.PI * (i + 1) / n;
+          wallBar(c, s, [xm + hx * Math.cos(a0), zm + hz * Math.sin(a0)], [xm + hx * Math.cos(a1), zm + hz * Math.sin(a1)], K2.bar, 0.05, hex2);
+        }
+        if (dc.fanlight === "oval-spoked") {
+          for (const [p, q2] of [[[xm - hx, zm], [x0, zm]], [[xm + hx, zm], [x1, zm]], [[xm, zm + hz], [xm, d.z1]], [[xm, zm - hz], [xm, zf]]]) wallBar(c, s, p, q2, K2.bar, 0.05, hex2);
+        } else {
+          const pts = [[xm - hx * 0.4, zm], [xm, zm + hz * 0.45], [xm + hx * 0.4, zm], [xm, zm - hz * 0.45]];
+          for (let i = 0; i < 4; i++) wallBar(c, s, pts[i], pts[(i + 1) % 4], K2.bar, 0.05, hex2);
+        }
+      } else if (dc.fanlight === "diamond") {
+        const xm = (x0 + x1) / 2, zm = (zf + d.z1) / 2, hx = (x1 - x0) / 2, hz = (d.z1 - zf) / 2;
+        for (const k of [1, 0.5]) {
+          const pts = [[xm - hx * k, zm], [xm, zm + hz * k], [xm + hx * k, zm], [xm, zm - hz * k]];
+          for (let i = 0; i < 4; i++) wallBar(c, s, pts[i], pts[(i + 1) % 4], K2.bar, 0.05, hex2);
+        }
+      } else for (let i = 1; i < 4; i++) {
+        const x = x0 + (x1 - x0) * i / 4;
+        s.strip(c.f, x - K2.bar / 2, x + K2.bar / 2, 0.05, zf, d.z1, hex2);
+      }
+    }
+    s.strip(c.f, x0 - 0.06, x0, 0.06, z0, d.z1, hex2);
+    s.strip(c.f, x1, x1 + 0.06, 0.06, z0, d.z1, hex2);
+    if (!own) return;
+    const pl0 = x0 - K2.gap - K2.pilaster, pr1 = x1 + K2.gap + K2.pilaster;
+    for (const [a2, b2] of [[pl0, x0 - K2.gap], [x1 + K2.gap, pr1]]) {
+      s.box(c.f, a2, b2, 0, K2.out, z0, d.z1 + 0.05, hex2);
+      s.box(c.f, a2 - 0.03, b2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex2);
+      s.box(c.f, a2 - 0.03, b2 + 0.03, 0, K2.out + 0.03, d.z1 - 0.12, d.z1 + 0.05, hex2);
+    }
+    const zt = d.z1 + 0.05, zc = zt + K2.frieze;
+    s.box(c.f, pl0, pr1, 0, K2.out, zt, zc, hex2);
+    s.box(c.f, pl0 - K2.over, pr1 + K2.over, 0, K2.corniceOut, zc, zc + K2.cornice, hex2);
+    const top = zc + K2.cornice, a = pl0 - K2.over, b = pr1 + K2.over, mid = (a + b) / 2, rise = Math.min(K2.rise, (b - a) * 0.22);
+    if (dc.top === "pediment") {
+      s.wallQuad(c.f, [[a, top], [b, top], [mid, top + rise], [mid, top + rise]], K2.corniceOut - 0.04, hex2);
+      s.wallQuad(c.f, [[a - 0.04, top], [mid, top + rise + 0.06], [mid, top + rise - 0.04], [a + 0.12, top]], K2.corniceOut, shadeHex2(hex2, 1.04));
+      s.wallQuad(c.f, [[b + 0.04, top], [mid, top + rise + 0.06], [mid, top + rise - 0.04], [b - 0.12, top]], K2.corniceOut, shadeHex2(hex2, 1.04));
+    } else if (dc.top === "segmental") {
+      const n = 10;
+      for (let i = 0; i < n; i++) {
+        const t0 = i / n, t1 = (i + 1) / n, h = (t) => rise * Math.sin(Math.PI * t);
+        s.wallQuad(c.f, [[a + (b - a) * t0, top], [a + (b - a) * t1, top], [a + (b - a) * t1, top + h(t1)], [a + (b - a) * t0, top + h(t0)]], K2.corniceOut - 0.04, hex2);
+      }
+    }
+  }
+  function stoopDoor(c) {
+    const st = c.rowDress?.stoop;
+    if (!st || !c.groundLevel || c.layout.storeys < 1) return null;
+    if (st.at !== void 0) {
+      const floor = storeyZ(c, 0), above = (c.rowDress?.windows ?? []).filter((w3) => w3.z0 >= floor - 0.3), sill = Math.min(...above.map((w3) => w3.z0));
+      const traced = above.filter((w3) => w3.z0 < sill + 0.5).map((w3) => ({ x: (w3.x0 + w3.x1) / 2, hw: (w3.x1 - w3.x0) / 2, z1: w3.z1 }));
+      const ws2 = traced.length ? traced : windowSpans(c, 0);
+      if (!ws2.length) return null;
+      const w2 = ws2.reduce((a, b) => Math.abs(b.x - st.at) < Math.abs(a.x - st.at) ? b : a);
+      const x = st.exact && !traced.length ? Math.min(c.f.len - 0.6, Math.max(0.6, st.at)) : w2.x;
+      if (floor - c.base > STOOP2.maxRise) {
+        const head = Math.max(...windowSpans(c, -1).map((g3) => g3.z1), c.base + STOOP2.lowRise + 2.1);
+        return { x, hw: Math.max(w2.hw, 0.5), z0: c.base + STOOP2.lowRise, z1: Math.min(floor - 0.25, head) };
+      }
+      return { x, hw: Math.max(w2.hw, 0.5), z0: floor, z1: w2.z1 };
+    }
+    const ws = windowSpans(c, 0).sort((a, b) => a.x - b.x);
+    if (!ws.length) return null;
+    const w = st.end === "start" ? ws[0] : st.end === "end" ? ws[ws.length - 1] : ws.reduce((a, b) => Math.abs(b.x - c.f.len / 2) < Math.abs(a.x - c.f.len / 2) ? b : a);
+    return { x: w.x, hw: Math.max(w.hw, 0.5), z0: storeyZ(c, 0), z1: w.z1 };
+  }
+  function rowBandHoles(c) {
+    const m = ROW_BANDS.margin, holes = [];
+    for (const w of rowWindowsOf(c)) holes.push([w.x0 - m, w.x1 + m, w.z0 - m - 0.05, w.z1 + Math.max(0.08, rowHeadRise(w)) + m]);
+    for (const w of windowSpans(c, -1)) holes.push([w.x - w.hw - m, w.x + w.hw + m, w.z0 - m, w.z1 + m]);
+    for (const d of [doorSpan(c), stoopDoor(c)]) if (d) holes.push([d.x - d.hw - 0.3, d.x + d.hw + 0.3, d.z0 - m, d.z1 + 1]);
+    return holes;
+  }
+  function rowBand(c, s, holes, z0, z1, out, hex2) {
+    const cut = holes.filter((h) => h[2] < z1 && h[3] > z0).sort((a, b) => a[0] - b[0]);
+    let x = 0;
+    for (const h of [...cut, [c.f.len, c.f.len, 0, 0]]) {
+      if (Math.min(c.f.len, h[0]) - x > 0.12) s.strip(c.f, x, Math.min(c.f.len, h[0]), out, z0, z1, hex2);
+      x = Math.max(x, h[1]);
+    }
+  }
+  function rowBands(c, s, kind, hex2) {
+    if (!c.rowDress) return false;
+    const holes = rowBandHoles(c), l = c.layout, o = openingsOf(c), top = c.top - (c.rowDress.cornice ? 0.95 : 0.3);
+    if (kind === "speklagen") {
+      const byStorey = /* @__PURE__ */ new Map();
+      for (const w of rowWindowsOf(c)) (byStorey.get(w.storey) ?? byStorey.set(w.storey, []).get(w.storey)).push(w);
+      const med = (v) => v.sort((p, q2) => p - q2)[Math.floor(v.length / 2)];
+      for (const ws of byStorey.values()) {
+        const z0 = med(ws.map((w) => w.z0)), z1 = med(ws.map((w) => w.z1));
+        for (const f4 of ROW_BANDS.spekLines) {
+          const a = z0 + (z1 - z0) * f4 - ROW_BANDS.spek / 2;
+          if (a + ROW_BANDS.spek <= top) rowBand(c, s, holes, a, a + ROW_BANDS.spek, ROW_BANDS.spekOut, CREAM2);
+        }
+      }
+      return true;
+    }
+    for (let k = 0; k < Math.min(6, l.storeys); k++) {
+      const z = kind === "floor-cornices" ? storeyZ(c, k) - 0.06 : storeyZ(c, k) + o.upper.sill * l.storeyM - ROW_BANDS.course - 0.02;
+      if (z + ROW_BANDS.course > top) continue;
+      if (kind === "floor-cornices") rowBand(c, s, [], z, z + ROW_BANDS.floor, ROW_BANDS.floorOut, hex2);
+      else rowBand(c, s, holes, z, z + ROW_BANDS.course, ROW_BANDS.courseOut, hex2);
+    }
+    return true;
+  }
+  var BALCONY = { depth: 0.55, slab: 0.16, rail: 0.1, height: 0.95, post: 0.07, pitch: 0.16, side: 0.3 };
+  var PORCH = { pier: 0.22, out: 0.32, beam: 0.24, rise: 0.55 };
+  var ROW_COMPONENTS = [
+    { id: "row-rustication", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "plinth-face", build: (c, s) => {
+      if (!c.groundLevel) return;
+      const z0 = c.base, z1 = c.base + c.layout.groundM;
+      const holes = [...windowSpans(c, -1).map((w) => [w.x - w.hw - 0.05, w.x + w.hw + 0.05, w.z0, w.z1]), ...doorSpan(c) ? [((d) => [d.x - d.hw - 0.05, d.x + d.hw + 0.05, d.z0, d.z1])(doorSpan(c))] : []];
+      for (let z = z0; z < z1 - 0.05; z += RUSTIC.course) {
+        const za = z, zb = Math.min(z1, z + RUSTIC.course - RUSTIC.joint);
+        const cut = holes.filter((h) => h[2] < zb && h[3] > za).sort((a, b) => a[0] - b[0]);
+        let x = 0;
+        const course = Math.round((z - z0) / RUSTIC.course), shift = course % 2 ? RUSTIC.block / 2 : 0;
+        for (const h of [...cut, [c.f.len, c.f.len, 0, 0]]) {
+          const xe = Math.min(c.f.len, h[0]);
+          if (xe - x > 0.1) {
+            s.strip(c.f, x, xe, RUSTIC.out * 0.3, za, Math.min(z1, za + RUSTIC.course), RUSTIC.jointHex);
+            let a = x;
+            while (xe - a > 0.1) {
+              const next = Math.floor((a - shift) / RUSTIC.block + 1) * RUSTIC.block + shift, far = next - a < 0.1 ? next + RUSTIC.block : next;
+              const b = xe - far < 0.25 ? xe : Math.min(xe, far);
+              s.strip(c.f, a, b - (b < xe ? RUSTIC.joint : 0), RUSTIC.out, za, zb, RUSTIC.stone);
+              a = b;
+            }
+          }
+          x = Math.max(x, h[1]);
+        }
+      }
+    } },
+    { id: "row-balcony", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "balcony", build: (c, s) => {
+      const storey = c.rowDress?.balcony?.storeys[0] ?? 1, ws = rowWindowsOf(c).filter((w2) => w2.storey === storey);
+      if (!ws.length) return;
+      const mid = c.f.len / 2, w = ws.reduce((a, b) => Math.abs((b.x0 + b.x1) / 2 - mid) < Math.abs((a.x0 + a.x1) / 2 - mid) ? b : a);
+      const x0 = w.x0 - BALCONY.side, x1 = w.x1 + BALCONY.side, z = w.z0 - 0.05;
+      s.box(c.f, x0, x1, 0, BALCONY.depth, z - BALCONY.slab, z, STONE2, true);
+      s.box(c.f, x0 + 0.1, x1 - 0.1, 0, 0.12, z - BALCONY.slab - 0.22, z - BALCONY.slab, STONE2, true);
+      const top = z + BALCONY.height, n = Math.max(3, Math.round((x1 - x0) / BALCONY.pitch));
+      for (let i = 0; i <= n; i++) {
+        const x = x0 + 0.04 + (x1 - x0 - 0.08) * i / n;
+        s.box(c.f, x - BALCONY.post / 2, x + BALCONY.post / 2, BALCONY.depth - 0.1, BALCONY.depth - 0.03, z, top - BALCONY.rail, WHITE2);
+      }
+      s.box(c.f, x0, x1, BALCONY.depth - 0.13, BALCONY.depth, top - BALCONY.rail, top, WHITE2);
+      for (const xe of [x0, x1 - 0.12]) s.box(c.f, xe, xe + 0.12, 0, BALCONY.depth, z, top, WHITE2);
+    } },
+    { id: "row-erker", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-erker", build: (c, s) => {
+      rowErker(c, s);
+    } },
+    { id: "row-porch", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "door-surround", build: (c, s) => {
+      const d = stoopDoor(c) ?? doorSpan(c);
+      if (!d || !c.groundLevel) return;
+      const l = d.x - d.hw - PORCH.pier, r = d.x + d.hw + PORCH.pier, zt = Math.min(c.top - 0.6, d.z1 + 0.12);
+      for (const x of [l, r - PORCH.pier]) s.box(c.f, x, x + PORCH.pier, 0, PORCH.out, d.z0, zt, WHITE2);
+      s.box(c.f, l - 0.06, r + 0.06, 0, PORCH.out + 0.04, zt, zt + PORCH.beam, WHITE2, true);
+      const zb = zt + PORCH.beam, apex = zb + PORCH.rise;
+      s.wallQuad(c.f, [[l - 0.06, zb], [r + 0.06, zb], [d.x + 1e-3, apex], [d.x, apex]], PORCH.out + 0.02, WHITE2);
+      s.wallQuad(c.f, [[l + 0.12, zb + 0.06], [r - 0.12, zb + 0.06], [d.x + 1e-3, apex - 0.14], [d.x, apex - 0.14]], PORCH.out + 0.035, STONE2);
+    } },
+    { id: "row-glazing", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "glazing", build: (c, s) => {
+      if (!c.rowDress?.windowShare) return;
+      for (let k = 0; k < Math.min(6, c.layout.storeys); k++) for (const w of windowSpans(c, k)) {
+        const l = w.x - w.hw, r = w.x + w.hw, zt = w.z1 - (w.z1 - w.z0) * 0.29, F = ROW_TYPE_GLASS.frame;
+        s.wallQuad(c.f, [[l, zt], [r, zt], [r, w.z1], [l, w.z1]], 0.012, ROW_TYPE_GLASS.light);
+        s.wallQuad(c.f, [[l, w.z0], [r, w.z0], [r, zt], [l, zt]], 0.012, ROW_TYPE_GLASS.pane);
+        const fo = F - ROW_FRAME_M;
+        s.strip(c.f, l - ROW_FRAME_M, l + fo, ROW_TYPE_GLASS.frameOut, w.z0, w.z1 + ROW_FRAME_M, WHITE2);
+        s.strip(c.f, r - fo, r + ROW_FRAME_M, ROW_TYPE_GLASS.frameOut, w.z0, w.z1 + ROW_FRAME_M, WHITE2);
+        s.strip(c.f, l - ROW_FRAME_M, r + ROW_FRAME_M, ROW_TYPE_GLASS.frameOut, w.z1 - fo, w.z1 + ROW_FRAME_M, WHITE2);
+        s.strip(c.f, l - ROW_FRAME_M, r + ROW_FRAME_M, ROW_TYPE_GLASS.frameOut, w.z0 - ROW_FRAME_M, w.z0 + fo, WHITE2);
+        s.strip(c.f, l, r, 0.02, zt - 0.03, zt + 0.03, WHITE2);
+        const mh = c.rowDress.mullionShare ? (r - l) * c.rowDress.mullionShare / 2 : 0;
+        if (mh) s.strip(c.f, w.x - mh, w.x + mh, 0.025, w.z0, w.z1, WHITE2);
+        else s.strip(c.f, w.x - 0.025, w.x + 0.025, 0.02, w.z0, zt - 0.03, WHITE2);
+      }
+    } },
+    { id: "row-floors", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-floors", build: (c, s) => {
+      const fl = c.rowDress?.floorsM, top = c.top - (c.rowDress?.cornice ? 0.95 : 0.3);
+      if (!fl) return;
+      for (const f4 of fl) {
+        const z = c.base + f4;
+        if (z > c.base + 0.5 && z + ROW_BANDS.floor < top) rowBand(c, s, [], z - ROW_BANDS.floor / 2, z + ROW_BANDS.floor / 2, ROW_BANDS.floorOut, ROW_BANDS.floorHex);
+      }
+    } },
+    { id: "row-ground-wall", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-ground-wall", build: (c, s) => {
+      const gw = c.rowDress?.groundWalls;
+      if (!gw?.length || !c.groundLevel) return;
+      const z0 = c.base, z1 = c.base + c.layout.groundM;
+      const holes = [
+        ...windowSpans(c, -1).map((w) => [w.x - w.hw - 0.04, w.x + w.hw + 0.04, w.z0, w.z1]),
+        ...rowWindowsOf(c).filter((w) => w.z0 < z1 - 0.1).map((w) => [w.x0 - 0.04, w.x1 + 0.04, w.z0, w.z1]),
+        ...doorSpan(c) ? [((d) => [d.x - d.hw - 0.05, d.x + d.hw + 0.05, d.z0, d.z1])(doorSpan(c))] : []
+      ];
+      for (const g3 of gw) {
+        const x0 = Math.max(0, g3.x0), x1 = Math.min(c.f.len, g3.x1);
+        if (x1 - x0 < 0.3) continue;
+        for (const [za, zb, xs] of groundWallBands(holes, x0, x1, z0, z1)) for (const [a, b] of xs) s.strip(c.f, a, b, ROW_GROUND_WALL.out, za, zb, g3.hex);
+        if (g3.top === "plain") continue;
+        s.box(c.f, x0, x1, 0, ROW_GROUND_WALL.ledgeOut, z1 - ROW_GROUND_WALL.ledge, z1, g3.hex, true);
+        if (g3.top === "scrolled") for (const [a, b] of [[x0, x0 + ROW_GROUND_WALL.scroll], [x1 - ROW_GROUND_WALL.scroll, x1]]) s.box(c.f, a, b, 0, ROW_GROUND_WALL.ledgeOut * 0.8, z1 - ROW_GROUND_WALL.ledge - ROW_GROUND_WALL.scrollH, z1 - ROW_GROUND_WALL.ledge, g3.hex, true);
+      }
+    } },
+    { id: "row-basement", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-basement", build: (c, s) => {
+      const K2 = ROW_BASEMENT, top = storeyZ(c, 0) - K2.under;
+      if (top - c.base < 0.9) return;
+      for (const b of c.rowDress?.basements ?? []) {
+        const x0 = Math.max(0, b.x0), x1 = Math.min(c.f.len, b.x1);
+        if (x1 - x0 < 0.5) continue;
+        const doors = b.doors.map(([p, q2]) => {
+          const m = (p + q2) / 2, hw = Math.min(K2.doorW, (q2 - p) * 0.8) / 2;
+          return [Math.max(x0 + 0.1, m - hw), Math.min(x1 - 0.1, m + hw)];
+        }).filter(([p, q2]) => q2 - p > 0.5);
+        const over = (a, z) => doors.some(([p, q2]) => a > p - K2.ring - 0.05 && a < q2 + K2.ring + 0.05) && z > 0;
+        const holes = windowSpans(c, -1).filter((w) => w.x > x0 && w.x < x1 && !over(w.x, 1)).map((w) => [w.x - w.hw, w.x + w.hw, w.z0, w.z1]);
+        const zt = top, joint = shadeHex2(b.hex, 0.8);
+        for (const [za, zb, xs] of groundWallBands(holes, x0, x1, c.base, zt)) for (const [p, q2] of xs) {
+          s.strip(c.f, p, q2, K2.out, za, zb, b.hex);
+          for (let z = za + K2.course; z < zb - 0.05; z += K2.course) s.strip(c.f, p, q2, K2.out + 4e-3, z - K2.joint / 2, z + K2.joint / 2, joint);
+        }
+        s.box(c.f, x0, x1, 0, K2.ledgeOut, zt - K2.ledge, zt, shadeHex2(b.hex, 1.08), true);
+        for (const [p, q2] of doors) {
+          const w = q2 - p, m = (p + q2) / 2, rise = b.head === "round" ? w / 2 : Math.max(0.2, w / 5), zs = Math.min(zt - K2.ledge - 0.08 - rise - K2.ring, c.base + K2.doorH);
+          if (zs - c.base < 1.2) continue;
+          const N = 12, arc = (r, t) => {
+            const R = (w * w / 4 + rise * rise) / (2 * rise), cz = zs + rise - R, half = Math.asin(Math.min(1, w / 2 / R)), a = -half + 2 * half * t;
+            return [m + (R + r) * Math.sin(a), cz + (R + r) * Math.cos(a)];
+          };
+          s.wallQuad(c.f, [[p, c.base], [q2, c.base], [q2, zs], [p, zs]], K2.out + 6e-3, K2.recess);
+          for (let i = 0; i < N; i++) {
+            const a = arc(0, i / N), d = arc(0, (i + 1) / N);
+            s.wallQuad(c.f, [[a[0], zs], [d[0], zs], d, a], K2.out + 6e-3, K2.recess);
+          }
+          s.wallQuad(c.f, [[p + 0.08, c.base], [q2 - 0.08, c.base], [q2 - 0.08, zs - 0.05], [p + 0.08, zs - 0.05]], K2.out + 0.01, ROW_DOORCASE.black);
+          for (let i = 0; i < N; i++) {
+            const a0 = arc(0, i / N), a1 = arc(0, (i + 1) / N), b1 = arc(K2.ring, (i + 1) / N), b0 = arc(K2.ring, i / N);
+            s.wallQuad(c.f, [a0, a1, b1, b0], K2.out + 0.02 + i % 2 * 4e-3, shadeHex2(b.hex, i === N / 2 || i === N / 2 - 1 ? 1.16 : 1.06));
+          }
+          for (const [a, d] of [[p - K2.ring * 0.7, p], [q2, q2 + K2.ring * 0.7]]) s.strip(c.f, a, d, K2.out + 0.02, c.base, zs, shadeHex2(b.hex, 1.06));
+        }
+      }
+    } },
+    { id: "row-sash", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-sash", build: (c, s) => {
+      const g3 = c.rowDress?.glazing;
+      if (!g3) return;
+      for (const w of rowWindowsOf(c)) for (const p of rowSashPieces(g3, w.x0, w.x1, w.z0, w.z1)) s.wallQuad(c.f, [[p.x0, p.z0], [p.x1, p.z0], [p.x1, p.z1], [p.x0, p.z1]], p.out, p.hex);
+    } },
+    { id: "row-shopfront", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "shopfront", build: (c, s) => {
+      const sf = c.rowDress?.shopFront;
+      if (!sf || !c.groundLevel || c.f.len < 2) return;
+      const S = ROW_SHOP, z0 = c.base, z1 = Math.min(storeyZ(c, 0), c.top) - 0.05, L = c.f.len;
+      if (z1 - z0 < 2) return;
+      s.wallQuad(c.f, [[0.05, z0], [L - 0.05, z0], [L - 0.05, z1], [0.05, z1]], S.out, sf.frameHex);
+      const g0 = S.side, g1 = L - S.side, gz0 = z0 + S.riser, gz1 = z1 - S.fascia, tz = gz1 - Math.min(0.9, (gz1 - gz0) * 0.3);
+      const dw = Math.min(S.door, (g1 - g0) * 0.3), d0 = sf.doorEnd === "end" ? g1 - dw : sf.doorEnd === "centre" ? (L - dw) / 2 : g0, d1 = d0 + dw;
+      const w0 = sf.doorEnd === "start" ? d1 + S.post : g0, w1 = sf.doorEnd === "end" ? d0 - S.post : g1;
+      s.wallQuad(c.f, [[d0, z0 + 0.05], [d1, z0 + 0.05], [d1, tz], [d0, tz]], S.out + 0.01, S.doorHex);
+      if (sf.doorEnd !== "centre") {
+        s.wallQuad(c.f, [[w0, gz0], [w1, gz0], [w1, tz], [w0, tz]], S.out + 0.01, S.glass);
+        const ww = w1 - w0, hh = tz - gz0;
+        s.wallQuad(c.f, [[w0, tz - hh * 0.1], [w1, tz - hh * 0.1], [w1, tz], [w0, tz]], S.out + 0.012, S.sheen);
+        s.wallQuad(c.f, [[w0 + ww * 0.46, gz0], [w0 + ww * 0.53, gz0], [w0 + ww * 0.71, tz - hh * 0.16], [w0 + ww * 0.64, tz - hh * 0.16]], S.out + 0.014, S.sheen);
+      }
+      s.wallQuad(c.f, [[g0, tz + 0.08], [g1, tz + 0.08], [g1, gz1], [g0, gz1]], S.out + 0.01, S.panel);
+    } },
+    { id: "row-stoop", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "stoop", build: (c, s) => {
+      const d = stoopDoor(c);
+      if (!d) return;
+      const h = d.z0 - c.base;
+      if (h < 0.3) return;
+      const n = Math.max(2, Math.ceil(h / STOOP2.rise)), rise = h / n, x0 = d.x - d.hw - 0.1, x1 = d.x + d.hw + 0.1;
+      const form = c.rowDress?.stoop?.form, rail3 = !!c.rowDress?.stoop?.railing;
+      const nA = Math.max(2, Math.ceil(h / STOOP_PARALLEL.rise));
+      const along2 = c.rowDress?.stoop?.steps !== false && (form === "side" || form === "double") && stoopFlights(c.f.len, d, nA, form);
+      if (!along2 && c.rowDress?.stoop?.steps !== false && d.z0 >= storeyZ(c, 0) - 1e-6) for (const [a, b, z0, z1] of stoopHiddenWindows(c, x0 - STOOP2.cheek, x1 + STOOP2.cheek)) s.strip(c.f, a, b, 0.1, z0, z1, c.wallHex);
+      const dcase = c.rowDress?.stoop?.doorcase;
+      if (dcase?.span === "frame") rowGroundFrame(c, s, d, dcase, d.z0);
+      else if (dcase) rowDoorcase(c, s, d, dcase);
+      else {
+        s.strip(c.f, d.x - d.hw, d.x + d.hw, 0.03, d.z0, d.z1, STOOP2.door);
+        s.strip(c.f, d.x - d.hw - 0.1, d.x - d.hw, 0.05, d.z0, d.z1 + 0.1, WHITE2);
+        s.strip(c.f, d.x + d.hw, d.x + d.hw + 0.1, 0.05, d.z0, d.z1 + 0.1, WHITE2);
+        s.strip(c.f, d.x - d.hw - 0.1, d.x + d.hw + 0.1, 0.05, d.z1, d.z1 + 0.1, WHITE2);
+      }
+      if (c.rowDress?.stoop?.steps === false) return;
+      if (along2 && parallelStoop(c, s, d, nA, h / nA, form, rail3)) return;
+      const tread = n > 1 ? Math.min(STOOP2.tread, (STOOP2.reach - STOOP2.landing) / (n - 1)) : STOOP2.tread;
+      for (let k = 0; k < n; k++) s.box(c.f, x0, x1, 0, STOOP2.landing + (n - 1 - k) * tread, c.base + k * rise, c.base + (k + 1) * rise, STOOP2.hex);
+      const run = STOOP2.landing + (n - 1) * tread;
+      for (const [a0, a1] of [[x0 - STOOP2.cheek, x0], [x1, x1 + STOOP2.cheek]]) {
+        s.box(c.f, a0, a1, 0, run + STOOP2.side, c.base, c.base + Math.max(0.5, h * 0.5) + 0.25, STOOP2.hex);
+        s.box(c.f, a0, a1, 0, STOOP2.landing + STOOP2.side, c.base, d.z0 + STOOP2.rail, STOOP2.hex);
+      }
+      if (rail3) for (const x of [x0 - STOOP2.cheek / 2, x1 + STOOP2.cheek / 2]) for (let k = 0; k < n; k++) {
+        const o0 = k === n - 1 ? 0 : STOOP2.landing + (n - 2 - k) * tread, o1 = STOOP2.landing + (n - 1 - k) * tread, z = c.base + (k + 1) * rise + STOOP_PARALLEL.railH;
+        s.box(c.f, x - 0.025, x + 0.025, o0, o1, z - STOOP_PARALLEL.rail, z, STOOP_PARALLEL.iron);
+        s.box(c.f, x - 0.012, x + 0.012, o1 - 0.04, o1 - 0.015, c.base + (k + 1) * rise, z, STOOP_PARALLEL.iron);
+      }
+    } },
+    { id: "row-doorcase", styles: ["canal", "c19", "school"], p: 0, street: true, group: "door-frame", build: (c, s) => {
+      const dc = c.rowDress?.doorcase, d = doorSpan(c);
+      if (!dc || !d) return;
+      const z0 = Math.max(d.z0, Math.min(c.base + ROW_DOORCASE.plinthTop, d.z1 - 1));
+      if (dc.span === "frame") {
+        rowGroundFrame(c, s, d, dc, z0);
+        return;
+      }
+      rowDoorcase(c, s, d, dc, z0, dc.span !== "ground");
+      if (dc.span === "ground") rowGroundSurround(c, s, d, dc, z0);
+    } },
+    { id: "row-cornice", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "crown", rise: 1.6, build: (c, s) => {
+      const C = ROW_DRESS.cornice, t = c.top, kind = c.rowDress?.cornice;
+      if (c.rowDress?.corniceDress && c.roofKind !== "gable") {
+        rowTimberCornice(c, s, c.rowDress.corniceDress);
+        return;
+      }
+      if (!kind || c.roofKind === "gable") return;
+      const simple = kind === "simple";
+      if (kind === "frieze") {
+        const D = ROW_DENTILS, z0 = t - 0.2 - D.bed;
+        s.strip(c.f, 0, c.f.len, 0.02, z0, t - 0.2, shadeHex2(c.wallHex, 1.25));
+        const n = Math.max(4, Math.round(c.f.len / D.pitch));
+        for (let i = 0; i < n; i++) {
+          const x = (i + 0.5) * c.f.len / n;
+          s.box(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.02, 0.12, t - 0.2 - D.h, t - 0.2, WHITE2);
+        }
+        s.box(c.f, 0, c.f.len, 0, 0.22, t - 0.2, t, WHITE2, true);
+        return;
+      }
+      if (!simple) {
+        const z0 = Math.max(t - C.h, rowHeadsTop(c) + 0.04, Math.max(-Infinity, ...rowWindowsOf(c).map((w) => w.z1)) + 0.12), frieze = Math.min(C.frieze, t - 0.4 - z0);
+        if (frieze > 0.12 && kind !== "bracketed") s.strip(c.f, 0, c.f.len, 0.03, z0, z0 + frieze, CREAM2);
+        const n = Math.max(2, Math.round(c.f.len / C.pitch));
+        const c0 = Math.min(z0 + 0.1, t - 0.4 - CONSOLE_MIN);
+        for (let i = 0; i < n; i++) {
+          const x = (i + 0.5) * c.f.len / n;
+          s.box(c.f, Math.max(0, x - C.console / 2), Math.min(c.f.len, x + C.console / 2), 0.03, 0.3, c0, t - 0.4, WHITE2);
+        }
+        if (kind === "bracketed") {
+          const D = ROW_DENTILS, m = Math.max(4, Math.round(c.f.len / D.pitch));
+          for (let i = 0; i < m; i++) {
+            const x = (i + 0.5) * c.f.len / m;
+            s.strip(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.1, t - 0.4 - D.h, t - 0.4, WHITE2);
+          }
+        }
+      }
+      s.box(c.f, 0, c.f.len, 0, 0.3, t - 0.4, t - 0.2, WHITE2, true);
+      s.box(c.f, 0, c.f.len, 0, simple ? 0.3 : C.out, t - 0.2, t, WHITE2, true);
+    } },
+    { id: "row-heads", styles: ["canal", "c19", "school"], p: 0, wide: true, group: "window-head", build: (c, s) => {
+      const ws = rowWindowsOf(c);
+      const storeys = [...new Set(ws.filter((w) => w.dressing === "block-course").map((w) => w.storey))];
+      for (const k of storeys) blockCourse(c, s, ws.filter((w) => w.storey === k && w.dressing === "block-course"));
+      for (const k of new Set(ws.filter((w) => w.dressing === "brick-band").map((w) => w.storey))) brickBand(c, s, ws.filter((w) => w.storey === k && w.dressing === "brick-band"));
+      for (const w of ws) {
+        if (w.dressing === "block-course" || w.dressing === "brick-band") continue;
+        const g3 = headGrammarOf(w.dressing, w.shape);
+        if (g3) grammarHead(c, s, w, g3);
+      }
+      if (c.rowDress?.windows?.length) return;
+      for (const w of windowSpans(c, -1)) {
+        const h = c.rowDress?.heads?.find((q2) => q2.storeys?.includes(0) && w.x >= q2.x0 - 1e-6 && w.x <= q2.x1 + 1e-6);
+        const g3 = h && headGrammarOf(h.dressing, h.shape);
+        if (g3) grammarHead(c, s, { x0: w.x - w.hw, x1: w.x + w.hw, z0: w.z0, z1: w.z1, storey: 0, shape: h.shape, dressing: h.dressing }, g3);
+      }
+    } }
+  ];
   var ORNAMENT_COMPONENTS = [
+    ...ROW_COMPONENTS,
     { id: "kroonlijst", styles: CANAL, p: { canal: 0.6, c19: 0.15 }, wide: true, street: true, group: "crown", build: (c, s, r) => {
       if (c.roofKind === "gable") return;
       const t = c.top, hex2 = r < 0.75 ? WHITE2 : CREAM2;
@@ -5331,8 +12545,8 @@ if (vThinM > 0.0) {
     } },
     { id: "iron-balconies", styles: CANAL, p: { c19: 0.6, canal: 0.12 }, wide: true, street: true, group: "balcony", build: (c, s, r) => {
       if (c.layout.storeys < 1) return;
-      const per = openingsOf(c).upper.axes.length, all = r < 0.25, pick = per === 3 ? 1 : Math.floor(r * 7) % per;
-      const spans = (k) => windowSpans(c, k).filter((_, i) => all || i % per === pick);
+      const per = openingsOf(c).upper.axes.length, all = r < 0.25, pick3 = per === 3 ? 1 : Math.floor(r * 7) % per;
+      const spans = (k) => windowSpans(c, k).filter((_, i) => all || i % per === pick3);
       const n = all ? 1 : Math.max(1, Math.min(3, c.layout.storeys, Math.floor(s.room() / Math.max(1, spans(0).length * 44))));
       for (let k = 0; k < n; k++) for (const w of spans(k)) {
         const a0 = w.x - w.hw - 0.12, a1 = w.x + w.hw + 0.12, z = w.z0 - 0.02;
@@ -5377,6 +12591,7 @@ if (vThinM > 0.0) {
     } },
     { id: "white-window-frames", styles: CANAL, p: { canal: 0.3, c19: 0.35 }, wide: true, build: (c, s) => {
       if (openingsOf(c).ribbon || c.recipe?.windowHead === "segmental") return;
+      if (c.registerForce?.includes("eared-surrounds")) return;
       const groundCost = windowSpans(c, -1).length * 12;
       const n = Math.max(0, Math.min(5, c.layout.storeys, Math.floor((s.room() - groundCost) / Math.max(12, windowSpans(c, 0).length * 12))));
       for (let k = -1; k < n; k++) for (const w of windowSpans(c, k)) {
@@ -5387,27 +12602,58 @@ if (vThinM > 0.0) {
         s.strip(c.f, Math.max(0, w.x - w.hw - frame), Math.min(c.f.len, w.x + w.hw + frame), out, w.z1 - 0.02, Math.min(c.top, w.z1 + 0.05), colour);
       }
     } },
+    { id: "eared-surrounds", styles: CANAL, p: 0, wide: true, group: "window-head", build: (c, s) => {
+      const o = openingsOf(c);
+      if (o.ribbon || o.upper.arch || c.recipe?.windowHead === "segmental") return;
+      const S = EARED_SURROUND, colour = c.recipe?.frameHex ?? WHITE2, n = storeysThatFit(c, s, 20, 5);
+      for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
+        const l = w.x - w.hw, r = w.x + w.hw, head = Math.min(c.top, w.z1 + S.t);
+        if (l - S.t - S.ear < 0 || r + S.t + S.ear > c.f.len || head <= w.z1) continue;
+        s.strip(c.f, l - S.t, l + 0.01, S.out, w.z0, w.z1 + 0.02, colour);
+        s.strip(c.f, r - 0.01, r + S.t, S.out, w.z0, w.z1 + 0.02, colour);
+        s.strip(c.f, l - S.t - S.ear, r + S.t + S.ear, S.out + 0.01, w.z1, head, colour);
+        s.strip(c.f, l - S.t - S.ear, l - S.t + 0.02, S.earOut, w.z1 - S.earH, w.z1 + 0.02, colour);
+        s.strip(c.f, r + S.t - 0.02, r + S.t + S.ear, S.earOut, w.z1 - S.earH, w.z1 + 0.02, colour);
+      }
+    } },
     { id: "school-window-bars", styles: ["school"], p: 0.4, wide: true, build: (c, s, r) => {
       const hex2 = pickOf(SCHOOL_FRAMES, r), n = storeysThatFit(c, s, 12, 4);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
         const zt = w.z1 - (w.z1 - w.z0) * 0.3;
         s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.04, zt - 0.03, zt + 0.03, hex2);
-        for (const f2 of [-1 / 3, 1 / 3]) s.strip(c.f, w.x + f2 * w.hw * 2 - 0.025, w.x + f2 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex2);
+        for (const f4 of [-1 / 3, 1 / 3]) s.strip(c.f, w.x + f4 * w.hw * 2 - 0.025, w.x + f4 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex2);
       }
     } },
     // --- Bands and courses ---------------------------------------------------------------------
     { id: "floor-cornices", styles: CANAL, p: { canal: 0.3, c19: 0.2 }, wide: true, build: (c, s, r) => {
       const hex2 = r < 0.7 ? WHITE2 : STONE2;
+      if (rowBands(c, s, "floor-cornices", ROW_BANDS.floorHex)) return;
       for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
         const z = storeyZ(c, k);
-        s.strip(c.f, 0, c.f.len, 0.08, z - 0.03, z + 0.04, hex2);
+        s.strip(c.f, 0, c.f.len, 0.08, c.bandM ? z - c.bandM / 2 : z - 0.03, c.bandM ? z + c.bandM / 2 : z + 0.04, hex2);
+      }
+    } },
+    { id: "speklagen", styles: CANAL, p: 0, wide: true, build: (c, s) => {
+      if (rowBands(c, s, "speklagen", CREAM2)) return;
+      const o = openingsOf(c), l = c.layout, n = Math.min(6, l.storeys);
+      const zones = [[c.base + (o.ground?.head ?? o.door.top) * l.groundM, storeyZ(c, 0) + o.upper.sill * l.storeyM]];
+      for (let k = 0; k < n - 1; k++) zones.push([storeyZ(c, k) + o.upper.head * l.storeyM, storeyZ(c, k + 1) + o.upper.sill * l.storeyM]);
+      for (const [z0, z1] of zones) {
+        const room3 = Math.min(z1, c.top) - z0 - 0.06, count = Math.max(0, Math.min(SPEKLAAG.max, Math.floor(room3 / SPEKLAAG.pitch)));
+        if (!count) continue;
+        const gap = (Math.min(z1, c.top) - z0 - count * SPEKLAAG.h) / (count + 1);
+        for (let i = 0; i < count; i++) {
+          const a = z0 + gap * (i + 1) + SPEKLAAG.h * i;
+          s.strip(c.f, 0, c.f.len, SPEKLAAG.out, a, a + SPEKLAAG.h, CREAM2);
+        }
       }
     } },
     { id: "string-courses", styles: CANAL, p: { c19: 0.45, canal: 0.1 }, wide: true, build: (c, s) => {
+      if (rowBands(c, s, "string-courses", CREAM2)) return;
       const o = openingsOf(c);
       for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
         const z = storeyZ(c, k) + o.upper.sill * c.layout.storeyM;
-        s.strip(c.f, 0, c.f.len, 0.06, z - 0.1, z - 0.04, CREAM2);
+        s.strip(c.f, 0, c.f.len, 0.06, c.bandM ? z - 0.04 - c.bandM : z - 0.1, z - 0.04, CREAM2);
       }
     } },
     { id: "ribbon-bands", styles: ["school"], p: 0.35, wide: true, build: (c, s, r) => {
@@ -5428,7 +12674,7 @@ if (vThinM > 0.0) {
     // --- Piers, pilasters, fins ------------------------------------------------------------------
     { id: "corner-pilasters", styles: CANAL, p: { canal: 0.22, c19: 0.3 }, wide: true, street: true, build: (c, s, r) => {
       if (c.layout.storeys < 1) return;
-      const hex2 = r < 0.6 ? WHITE2 : STONE2, z0 = storeyZ(c, 0) - 0.15, z1 = c.top - 0.45;
+      const hex2 = pilasterHex(c, r < 0.6 ? WHITE2 : STONE2), z0 = storeyZ(c, 0) - 0.15, z1 = c.top - 0.45;
       const xs = c.f.len >= 9 && r < 0.3 ? pierXs(c) : [0, c.f.len];
       for (const x of xs.slice(0, 6)) {
         const a0 = Math.max(0, Math.min(c.f.len - 0.42, x - 0.21)), a1 = a0 + 0.42;
@@ -5444,14 +12690,16 @@ if (vThinM > 0.0) {
     // --- Projections --------------------------------------------------------------------------
     { id: "oriel", styles: ["school", "c19"], p: { school: 0.25, c19: 0.08 }, street: true, group: "oriel", build: (c, s, r) => {
       if (c.layout.storeys < 2 || c.f.len < 5.5) return;
-      const x = c.f.len * (r < 0.5 ? 0.5 : 0.3), z0 = storeyZ(c, 0) + 0.1, z1 = storeyZ(c, Math.min(2, c.layout.storeys - 1)) - 0.1;
+      const fit = fitProjectionFor(c.id, "oriel", c.f.len * (r < 0.5 ? 0.5 : 0.3), 1.38, [0, 1].filter((k2) => k2 < Math.min(2, c.layout.storeys - 1)).flatMap((k2) => windowSpans(c, k2)), c.f.len);
+      if (!fit) return;
+      const x = fit.x, k = fit.scale, z0 = storeyZ(c, 0) + 0.1, z1 = storeyZ(c, Math.min(2, c.layout.storeys - 1)) - 0.1;
       const glassZ0 = z0 + 0.7, glassZ1 = z1 - 0.35, frame = c.style === "school" ? pickOf(SCHOOL_FRAMES, r) : WHITE2;
-      s.box(c.f, x - 0.75, x + 0.75, 0, 0.4, z0 - 0.4, z0, SANDSTONE, true);
+      s.box(c.f, x - 0.75 * k, x + 0.75 * k, 0, 0.4, z0 - 0.4, z0, SANDSTONE, true);
       const body = shadeHex2(c.wallHex, 0.88);
-      for (const [hw, o] of [[1.3, 0.2], [1.05, 0.38], [0.7, 0.5]]) s.box(c.f, x - hw, x + hw, 0, o, z0, z1, body, true);
-      for (const [a0, a1, o] of [[x - 1.22, x - 1.1, 0.2], [x - 0.95, x - 0.8, 0.38], [x - 0.62, x + 0.62, 0.5], [x + 0.8, x + 0.95, 0.38], [x + 1.1, x + 1.22, 0.2]]) s.strip(c.f, a0, a1, o + 0.01, glassZ0, glassZ1, "#8ea6b4", 0.01);
-      s.strip(c.f, x - 0.6, x + 0.6, 0.53, glassZ0 + (glassZ1 - glassZ0) * 0.68, glassZ0 + (glassZ1 - glassZ0) * 0.72, frame, 0.03);
-      s.box(c.f, x - 1.38, x + 1.38, 0, 0.56, z1, z1 + 0.14, c.style === "school" ? "#4f7a6a" : STONE2, true);
+      for (const [hw, o] of [[1.3, 0.2], [1.05, 0.38], [0.7, 0.5]]) s.box(c.f, x - hw * k, x + hw * k, 0, o, z0, z1, body, true);
+      for (const [a0, a1, o] of [[-1.22, -1.1, 0.2], [-0.95, -0.8, 0.38], [-0.62, 0.62, 0.5], [0.8, 0.95, 0.38], [1.1, 1.22, 0.2]]) s.strip(c.f, x + a0 * k, x + a1 * k, o + 0.01, glassZ0, glassZ1, "#8ea6b4", 0.01);
+      s.strip(c.f, x - 0.6 * k, x + 0.6 * k, 0.53, glassZ0 + (glassZ1 - glassZ0) * 0.68, glassZ0 + (glassZ1 - glassZ0) * 0.72, frame, 0.03);
+      s.box(c.f, x - 1.38 * k, x + 1.38 * k, 0, 0.56, z1, z1 + 0.14, c.style === "school" ? "#4f7a6a" : STONE2, true);
     } },
     // --- Ground floor -------------------------------------------------------------------------
     { id: "rusticated-plinth", styles: CANAL, p: { c19: 0.4, canal: 0.12 }, wide: true, street: true, group: "plinth", build: (c, s) => {
@@ -5506,6 +12754,2343 @@ if (vThinM > 0.0) {
     } }
   ];
 
+  // src/canalRecall/stoopExtra.ts
+  var GENERIC_STOOP = {
+    /** Landing height when the spec gives no steps: five 0.18 m risers. */
+    sillM: 0.9,
+    /** Never above this share of the ground storey (the painted door must still show above the landing). */
+    maxSillShare: 0.42,
+    /** Half the carriageway of a one-lane canal quay: the BGT wegdeel p10 width of a residential way (3 m). The median
+     *  (5 m) left 0.5 m of pavement on Herengracht quays whose stoops are 1.2-2 m deep. */
+    carriageHalfM: 1.5,
+    stone: "#cfc6b4",
+    painted: "#efece4"
+  };
+  function genericStoopPlan(c) {
+    const s = c.stoop, d = doorSpan(c);
+    if (!s || !d || c.shopfront) return null;
+    const rise = s.riseM ?? STOOP.riseM;
+    const sill = Math.min(s.steps ? s.steps * rise : GENERIC_STOOP.sillM, GENERIC_STOOP.maxSillShare * c.layout.groundM);
+    const ctx = { doorLeftM: d.x - d.hw, doorWidthM: 2 * d.hw, sillM: sill, frontWidthM: c.f.len, zoneM: c.stoopReachM };
+    const under = s.under === "door" && sill < STOOP.underDoor.minSillM ? sill >= STOOP.underWindow.minSillM ? "window" : "closed" : s.under === "window" && sill < STOOP.underWindow.minSillM ? "closed" : s.under;
+    const want = { ...s, riseM: void 0, steps: s.steps ?? Math.max(2, Math.round(sill / rise)), ...under ? { under } : {} };
+    const leftRoom = d.x - d.hw, rightRoom = c.f.len - d.x - d.hw, toward = leftRoom >= rightRoom ? "side-left" : "side-right";
+    const order = [want.flight ?? "front", "front", toward, toward === "side-left" ? "side-right" : "side-left"];
+    const tries = [want, ...[...new Set(order)].map((flight) => ({ ...want, flight, widthM: void 0, landing: void 0 }))];
+    for (const t of tries) {
+      const p = planStoop(t, ctx);
+      if (p.plan) return { plan: p.plan, x0: 0 };
+    }
+    return null;
+  }
+  function wallSink(c, s, hex2) {
+    const f4 = c.f, base = c.base;
+    const P2 = (p) => [f4.x0 + f4.ux * p[0] + f4.nx * p[2], f4.y0 + f4.uy * p[0] + f4.ny * p[2], base + p[1]];
+    const N = (n) => [f4.ux * n[0] + f4.nx * n[2], f4.uy * n[0] + f4.ny * n[2], n[1]];
+    return {
+      // ExtraSink boxes leave out the back (against the wall) and the bottom unless asked: a stoop never needs either.
+      box: (x0, x1, y0, y1, z0, z1) => {
+        s.box(f4, x0, x1, z0, z1, base + y0, base + y1, hex2);
+      },
+      quad: (a, b, cc, d, n) => {
+        s.quad(P2(a), P2(b), P2(cc), P2(d), N(n), hex2);
+      }
+    };
+  }
+  var stoopExtraStats = { drawn: 0, noRoom: 0, noBudget: 0, simplified: 0 };
+  function streamStoopTris(plan) {
+    let n = 0;
+    const count = { box: () => {
+      n += BOX_TRIS;
+    }, quad: () => {
+      n += 2;
+    } };
+    emitStoop(plan, { body: count, iron: count, under: count }, { stream: true });
+    return n;
+  }
+  var RAIL_LADDER = ["ornate", "bars", "plain"];
+  function specStoopExtra(c, s) {
+    const got = genericStoopPlan(c);
+    if (!got) {
+      stoopExtraStats.noRoom++;
+      return false;
+    }
+    const stated = got.plan, room3 = s.room();
+    const ladder = RAIL_LADDER.slice(Math.max(0, RAIL_LADDER.indexOf(stated.railStyle)));
+    const plan = ladder.map((railStyle) => ({ ...stated, railStyle })).find((p) => streamStoopTris(p) <= room3) ?? stated;
+    if (plan.railStyle !== stated.railStyle) stoopExtraStats.simplified++;
+    const body = plan.material === "brick" ? c.wallHex : plan.material === "painted" ? GENERIC_STOOP.painted : GENERIC_STOOP.stone;
+    s.begin();
+    emitStoop(plan, { body: wallSink(c, s, body), iron: wallSink(c, s, STOOP.ironHex), under: wallSink(c, s, STOOP.underHex) }, { stream: true });
+    const kept = s.commit();
+    if (kept) stoopExtraStats.drawn++;
+    else stoopExtraStats.noBudget++;
+    return kept;
+  }
+
+  // src/canalRecall/rendererShared/lightRig.ts
+  var SHADOW_FILL = 0.5;
+  var DEFAULT_LIGHT_RIG = {
+    // South-south-west afternoon sun: shadows fall north-north-east, so the
+    // canal-side facades that face the street on the main belt stay mostly lit.
+    sunAzimuthDeg: 215,
+    sunElevationDeg: 40,
+    // Mood pass (2026-10-13): a warmer afternoon sun (was #fff1dc), a less blue
+    // sky and a lighter, warmer street bounce (were #dbe8ff over #8d8270), so
+    // shade sides read as daylight rather than dusk. Bands: docs/LOOK.md §Parity.
+    sunColour: "#ffe9cc",
+    sunIntensity: 2.15,
+    skyColour: "#e3ebf6",
+    groundColour: "#998a72",
+    skyIntensity: 1.75,
+    shadows: true,
+    shadowMapSize: 2048,
+    shadowIntensity: 1 - SHADOW_FILL
+  };
+  var SUNNY_LIGHT_RIG = { ...DEFAULT_LIGHT_RIG, ...SUNNY_LIGHT };
+  function sunDirection(azimuthDeg, elevationDeg) {
+    const az = azimuthDeg * Math.PI / 180, el = elevationDeg * Math.PI / 180;
+    return [Math.sin(az) * Math.cos(el), Math.cos(az) * Math.cos(el), Math.sin(el)];
+  }
+  var SUN_DIRECTION = sunDirection(DEFAULT_LIGHT_RIG.sunAzimuthDeg, DEFAULT_LIGHT_RIG.sunElevationDeg);
+  var SUN_HORIZONTAL = (() => {
+    const a = DEFAULT_LIGHT_RIG.sunAzimuthDeg * Math.PI / 180;
+    return [Math.sin(a), Math.cos(a)];
+  })();
+  var BAKED_FACE_LIGHT = [SUN_HORIZONTAL[0] * 0.6, SUN_HORIZONTAL[1] * 0.6, 0.8];
+  var BAKED_WALL_MIN = 0.84;
+  function bakedFaceShade(n) {
+    const d = n[0] * BAKED_FACE_LIGHT[0] + n[1] * BAKED_FACE_LIGHT[1] + n[2] * BAKED_FACE_LIGHT[2];
+    return Math.max(0.5, Math.min(1, 0.58 + 0.42 * Math.max(0, d)));
+  }
+  var BAKED_LID_SHADE = bakedFaceShade([0, 0, 1]);
+  var glslFloat = (v) => Number.isInteger(v) ? v.toFixed(1) : String(+v.toFixed(6));
+  var BAKED_SHADE_GLSL = `
+  float shade;
+  if (abs(n.z) < 0.5) { vec2 h = normalize(n.xy + vec2(1e-6, 0.0)); shade = ${glslFloat(BAKED_WALL_MIN)} + ${glslFloat(1 - BAKED_WALL_MIN)} * (0.5 + 0.5 * dot(h, vec2(${glslFloat(SUN_HORIZONTAL[0])}, ${glslFloat(SUN_HORIZONTAL[1])}))); }
+  else if (n.z < 0.0) shade = 0.5;
+  else shade = clamp(0.58 + 0.42 * max(0.0, dot(n, vec3(${BAKED_FACE_LIGHT.map(glslFloat).join(", ")}))), 0.5, 1.0);`;
+
+  // src/canalRecall/streetFronts.ts
+  var CELL_RANGE = 2 ** 20;
+
+  // src/canalRecall/coplanarSurfaces.ts
+  var NEAR_COS = Math.cos(2 * Math.PI / 180);
+
+  // src/canalRecall/streetFacadeRendering.ts
+  var PROCEDURAL_RECIPE_LAYER_OFFSET = CELL_LAYER_COUNT + 4;
+
+  // src/canalRecall/houseSpec/structurePrior.ts
+  var KX3 = 111320 * Math.cos(52.37 * Math.PI / 180);
+
+  // src/canalRecall/retailLogos.ts
+  var LOGOS = [
+    { key: "ah", aspect: 864 / 910 },
+    { key: "jumbo", aspect: 960 / 364 },
+    { key: "hema", aspect: 960 / 583 },
+    { key: "etos", aspect: 960 / 766 },
+    { key: "dirk", aspect: 960 / 557 },
+    { key: "action", aspect: 960 / 182 },
+    { key: "bruna", aspect: 219 / 60 }
+  ];
+  var LOGOS_2 = [
+    { key: "mcdonalds", aspect: 954 / 833 },
+    { key: "gallgall", aspect: 616 / 334 },
+    { key: "kruidvat", aspect: 960 / 252 }
+  ];
+  var GLYPH_FONT = { size: 0.9 * 26 / 32, baseline: 0.5 + 0.9 * (26 / 32) * 0.36 };
+
+  // src/canalRecall/look/thinFade.ts
+  var THIN_CLASS = {
+    other: 0,
+    wall: 1,
+    roof: 2,
+    lid: 3,
+    trim: 4,
+    cornice: 5,
+    frontage: 6,
+    extrasStrip: 7,
+    extrasBox: 8,
+    extrasOther: 9,
+    shell: 10
+  };
+  var THIN_OWNER_CLASSES = [
+    { name: "other", id: THIN_CLASS.other, rgb: [0, 0, 0] },
+    { name: "wall", id: THIN_CLASS.wall, rgb: [255, 255, 255] },
+    { name: "roof", id: THIN_CLASS.roof, rgb: [255, 0, 0] },
+    { name: "lid", id: THIN_CLASS.lid, rgb: [128, 0, 128] },
+    { name: "trim-decal", id: THIN_CLASS.trim, rgb: [0, 255, 0] },
+    { name: "cornice", id: THIN_CLASS.cornice, rgb: [0, 0, 255] },
+    { name: "frontage", id: THIN_CLASS.frontage, rgb: [255, 255, 0] },
+    { name: "extras-strip", id: THIN_CLASS.extrasStrip, rgb: [255, 0, 255] },
+    { name: "extras-box", id: THIN_CLASS.extrasBox, rgb: [0, 255, 255] },
+    { name: "extras-other", id: THIN_CLASS.extrasOther, rgb: [128, 128, 0] },
+    { name: "shell", id: THIN_CLASS.shell, rgb: [0, 128, 128] }
+  ];
+  var THIN_FADE_FROM_PX = 1;
+  var THIN_FADE_TO_PX = 2;
+  var THIN_TRIM_DEPTH_BIAS = 4e-6;
+  var f2 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
+  var v3 = (rgb) => `vec3(${rgb.map((c) => (c / 255).toFixed(4)).join(", ")})`;
+  var VERTEX_BODY = (
+    /* glsl */
+    `
+vThinM = thin.x * 0.01; vThinClass = thin.y;
+#ifdef CITY_THIN_FADE
+if (thin.y > ${f2(THIN_CLASS.trim - 0.5)} && thin.y < ${f2(THIN_CLASS.trim + 0.5)}) gl_Position.z -= ${THIN_TRIM_DEPTH_BIAS.toExponential()} * gl_Position.w;
+#endif
+`
+  );
+  var FRAGMENT_DECLS = (
+    /* glsl */
+    `
+uniform float thinFocalPx;
+varying float vThinM;
+flat varying float vThinClass;
+vec3 thinOwnerColour(float c) {
+${THIN_OWNER_CLASSES.map((k) => `  if (c < ${f2(k.id + 0.5)}) return ${v3(k.rgb)};`).join("\n")}
+  return vec3(0.5);
+}
+`
+  );
+  var FRAGMENT_FADE = (
+    /* glsl */
+    `
+#ifdef CITY_THIN_FADE
+if (vThinM > 0.0) {
+  float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
+  float thinCover = clamp((thinPx - ${f2(THIN_FADE_FROM_PX)}) / ${f2(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  if (thinCover < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= thinCover) discard;
+}
+#endif
+`
+  );
+
+  // src/canalRecall/engine/drawLimit.ts
+  var DRAW_LIMIT_DEFAULT = true;
+  var DRAW_LIMIT_RATIO_SPAN = 8;
+  var param = (name2) => {
+    const g3 = globalThis;
+    const m = new RegExp(`[?&]${name2}=([^&]*)`).exec(g3.location?.search ?? "");
+    return m ? decodeURIComponent(m[1]) : null;
+  };
+  function drawLimitFlag() {
+    const g3 = globalThis;
+    const asked = g3.__canalRecallDrawLimit ?? param("drawLimit");
+    if (asked === true || asked === "1" || asked === "true" || asked === "on") return true;
+    if (asked === false || asked === "0" || asked === "false" || asked === "off") return false;
+    return DRAW_LIMIT_DEFAULT;
+  }
+  var g = (x) => Number.isInteger(x) ? `${x}.0` : `${x}`;
+  var DRAW_LIMIT_GENTLE_FAR_GLSL = `(fogNear * (1.0 + fract(fogFar) * ${g(DRAW_LIMIT_RATIO_SPAN)}))`;
+
+  // src/canalRecall/look/depthFade.ts
+  var DEPTH_FADE_DESATURATE = 0.5;
+  var DEPTH_FADE_HAZE = 0.38;
+  var DEPTH_FADE_DETAIL_FROM_M = 250;
+  var DEPTH_FADE_DETAIL_FULL_M = 600;
+  var DEPTH_FADE_DETAIL_SPAN = 0.4;
+  function depthFadeStrength() {
+    const g3 = globalThis;
+    const fromUrl = typeof URLSearchParams === "function" ? new URLSearchParams(g3.location?.search ?? "").get("fadeStrength") : null;
+    const raw = g3.__canalRecallFadeStrength ?? fromUrl;
+    const n = raw === null || raw === void 0 || raw === "" ? NaN : Number(raw);
+    return Number.isFinite(n) ? Math.max(0, Math.min(2, n)) : 1;
+  }
+  var g2 = (x) => Number.isInteger(x) ? `${x}.0` : `${x}`;
+  var depthFadeFogFragment = (strength = depthFadeStrength()) => (
+    /* glsl */
+    `#ifdef USE_FOG
+	float fogFactor = smoothstep( fogNear, fogFar, vFogDepth );
+	float fadeLuma = dot( gl_FragColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
+	gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( fadeLuma ), fogFactor * ${g2(DEPTH_FADE_DESATURATE * strength)} );
+	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor * ${g2(DEPTH_FADE_HAZE * strength)} );
+#endif`
+  );
+  var DEPTH_FADE_FOG_FRAGMENT = depthFadeFogFragment(1);
+  var FOG_PARS = `uniform vec3 fogColor;
+	varying vec3 vFogEye;
+	#define vFogDepth length( vFogEye )
+	#ifdef FOG_EXP2
+		uniform float fogDensity;
+	#else
+		uniform float fogNear;
+		uniform float fogFar;
+	#endif`;
+  var DEPTH_FADE_FOG_PARS_FRAGMENT = (
+    /* glsl */
+    `#if defined( USE_FOG ) && ! defined( DEPTH_FADE_FOG_PARS )
+	${FOG_PARS}
+#endif`
+  );
+  var DEPTH_FADE_DETAIL_PARS = (
+    /* glsl */
+    `
+#if defined( USE_FOG ) && ! defined( DEPTH_FADE_FOG_PARS )
+#define DEPTH_FADE_FOG_PARS
+	${FOG_PARS}
+#endif
+`
+  );
+  var DEPTH_FADE_DETAIL_GLSL = (dist, strength = depthFadeStrength(), limit = drawLimitFlag()) => {
+    const far = limit ? DRAW_LIMIT_GENTLE_FAR_GLSL : "fogFar";
+    return `${g2(Math.min(1, strength))} * smoothstep(max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear), max(max(${g2(DEPTH_FADE_DETAIL_FULL_M)}, fogNear + (${far} - fogNear) * ${g2(DEPTH_FADE_DETAIL_SPAN)}), max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear) + 1.0), ${dist})`;
+  };
+
+  // src/canalRecall/coveredPassage.ts
+  var COVERED_BUILDING_OPACITY = 0.28;
+
+  // src/canalRecall/look/highlight.ts
+  var DESATURATE_AMOUNT = 0.4;
+  var OUTLINE_NEAR_M = 100;
+  var OUTLINE_FAR_M = 300;
+  var ROOF_WASH_MIN_UP = 0.35;
+  var RIM_PULSE_S = 2.4;
+  var RIM_STRENGTH = 0.9;
+  var RIM_POWER = 2.2;
+  var GHOST_COVERAGE = COVERED_BUILDING_OPACITY;
+  var HIGHLIGHT_GLSL = (
+    /* glsl */
+    `
+#ifdef HL_KEEP
+#define HL_PAINT(h) false
+#else
+#define HL_PAINT(h) ((h) > 0.5 && (h) < 1.5)
+#endif
+#define HL_GHOST(h) ((h) > 2.5 && fract(dot(floor(gl_FragCoord.xy), vec2(0.569840296, 0.754877666))) >= ${GHOST_COVERAGE.toFixed(3)})
+float hlState(float hidden) { return hidden > 3.5 ? 3.0 : (hidden > 2.5 ? 2.0 : (hidden > 1.5 ? 1.0 : 0.0)); }
+vec3 hlDesat(vec3 c, float h) { return h > 1.5 && h < 2.5 ? mix(c, vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), ${DESATURATE_AMOUNT.toFixed(2)}) : c; }`
+  );
+  var PASS_VERTEX = (
+    /* glsl */
+    `
+attribute float hidden;
+uniform vec2 hlViewport;
+uniform float hlWidthPx;
+uniform float hlFarScale;
+uniform vec3 hlCentre;
+uniform float hlDepthPush;
+uniform vec3 hlEye;
+varying vec3 vHlPos;
+varying vec3 vHlNormal;
+void main() {
+  vec4 p = vec4(position, 1.0);
+  vec3 n = normal;
+#ifdef USE_INSTANCING
+  p = instanceMatrix * p;
+  n = mat3(instanceMatrix) * n;
+#endif
+  vHlPos = p.xyz;
+  vHlNormal = n;
+#ifdef HL_MERGED
+  if (hidden < 1.5 || hidden > 2.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+#endif
+#ifdef HL_FEATURE
+  // A batched tile (3DBAG detailed mode): only the highlighted feature's vertices.
+  if (abs(HL_FEATURE - hlFeatureId) > 0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+#endif
+  mat4 mvp = projectionMatrix * modelViewMatrix;
+#ifdef HL_OUTLINE
+  // Behind the building's own surface (metres along the view ray), so it shows only past the silhouette.
+  vec3 away = p.xyz - hlEye;
+  if (dot(away, away) > 1e-6) p.xyz += normalize(away) * hlDepthPush;
+#endif
+  vec4 clip = mvp * p;
+#ifdef HL_OUTLINE
+  // Screen-space push: along the projected normal and away from the building's projected centre (closes the
+  // corners split normals leave open, and serves meshes without normals).
+  vec2 dir = vec2(0.0);
+  vec4 cn = mvp * vec4(n, 0.0);
+  vec2 dn = (cn.xy * clip.w - clip.xy * cn.w) * hlViewport;
+  if (dot(dn, dn) > 1e-12) dir += normalize(dn);
+  vec4 c4 = vec4(hlCentre, 1.0);
+#ifdef USE_INSTANCING
+  c4 = instanceMatrix * c4;
+#endif
+  vec4 cc = mvp * c4;
+  if (cc.w > 0.0 && clip.w > 0.0) {
+    vec2 dr = (clip.xy / clip.w - cc.xy / cc.w) * hlViewport;
+    if (dot(dr, dr) > 1e-6) dir += normalize(dr);
+  }
+  // Wider far away (outlineWidthPx): by the camera's distance to the building's centre, one width per outline.
+  float far = clamp((length(c4.xyz - hlEye) - ${OUTLINE_NEAR_M.toFixed(1)}) / ${(OUTLINE_FAR_M - OUTLINE_NEAR_M).toFixed(1)}, 0.0, 1.0);
+  float width = hlWidthPx * mix(1.0, hlFarScale, far);
+  if (dot(dir, dir) > 1e-12) clip.xy += normalize(dir) * width * 2.0 / hlViewport * clip.w;
+#endif
+  gl_Position = clip;
+}`
+  );
+  var PASS_FRAGMENT = (
+    /* glsl */
+    `
+uniform vec3 hlAccent;
+uniform vec3 hlEye;
+uniform float hlTime;
+uniform float hlHasNormal;
+uniform vec3 hlUp;
+uniform float hlWash;
+varying vec3 vHlPos;
+varying vec3 vHlNormal;
+void main() {
+#if defined(HL_OUTLINE)
+  gl_FragColor = vec4(hlAccent, 1.0);
+#elif defined(HL_ROOF)
+  // Roof wash: upward faces only (walls keep their own colours). Derived normals have no reliable sign: |up|.
+  vec3 n = hlHasNormal > 0.5 ? normalize(vHlNormal) : normalize(cross(dFdx(vHlPos), dFdy(vHlPos)));
+  float up = dot(n, hlUp);
+  if (hlHasNormal < 0.5) up = abs(up);
+  if (up < ${ROOF_WASH_MIN_UP.toFixed(2)} || hlWash <= 0.0) discard;
+  gl_FragColor = vec4(hlAccent, hlWash * smoothstep(${ROOF_WASH_MIN_UP.toFixed(2)}, ${(ROOF_WASH_MIN_UP + 0.15).toFixed(2)}, up));
+#else
+  vec3 n = hlHasNormal > 0.5 ? normalize(vHlNormal) : normalize(cross(dFdx(vHlPos), dFdy(vHlPos)));
+  vec3 v = normalize(hlEye - vHlPos);
+  float f = pow(1.0 - abs(dot(n, v)), ${RIM_POWER.toFixed(2)});
+  float pulse = 0.775 + 0.225 * sin(hlTime * 6.2831853 / ${RIM_PULSE_S.toFixed(2)});
+  gl_FragColor = vec4(hlAccent * f * ${RIM_STRENGTH.toFixed(2)} * pulse, 1.0);
+#endif
+}`
+  );
+  var POOL_KEY = Symbol("highlightPassPool");
+
+  // src/canalRecall/look/windowGridGlsl.ts
+  var glslF = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
+  var WINDOW_GRID_BAY_M = 3;
+  var WINDOW_GRID_STOREY_M = 3.2;
+  var WINDOW_GRID_BOX = { x0: 0.28, x1: 0.72, y0: 0.3, y1: 0.8, frame: 0.035 };
+  var WINDOW_GRID_GLSL = (
+    /* glsl */
+    `
+void cityWindowGrid(vec2 m, inout vec3 c, inout vec2 mk) {
+  vec2 cell = fract(m / vec2(${glslF(WINDOW_GRID_BAY_M)}, ${glslF(WINDOW_GRID_STOREY_M)}));
+  vec2 lo = vec2(${glslF(WINDOW_GRID_BOX.x0)}, ${glslF(WINDOW_GRID_BOX.y0)}), hi = vec2(${glslF(WINDOW_GRID_BOX.x1)}, ${glslF(WINDOW_GRID_BOX.y1)});
+  vec2 aa = max(fwidth(cell), vec2(1e-4));
+  vec2 inO = smoothstep(lo - aa, lo + aa, cell) * (1.0 - smoothstep(hi - aa, hi + aa, cell));
+  vec2 lg = lo + ${glslF(WINDOW_GRID_BOX.frame)}, hg = hi - ${glslF(WINDOW_GRID_BOX.frame)};
+  vec2 inG = smoothstep(lg - aa, lg + aa, cell) * (1.0 - smoothstep(hg - aa, hg + aa, cell));
+  float outer = inO.x * inO.y, glass = inG.x * inG.y;
+  // far away the cells shrink under a pixel: fade the grid to the wall rather than shimmer
+  float fade = 1.0 - smoothstep(0.08, 0.2, max(aa.x, aa.y));
+  vec3 win = mix(vec3(0.86, 0.85, 0.82), mix(vec3(0.17, 0.21, 0.25), vec3(0.33, 0.39, 0.44), cell.y), glass);
+  float k = outer * fade;
+  c = mix(c, win, k);
+  mk.r *= 1.0 - k;
+  mk.g *= 1.0 - k;
+}`
+  );
+
+  // src/canalRecall/look/maskPacking.ts
+  var accentGlsl = (m, c) => `(${m}.g + 1.0 - ${c}.a)`;
+
+  // src/canalRecall/roofTier.ts
+  var ROOF_TIER_MID_FADE_M = 15;
+  var ROOF_TIER_FAR_FADE_M = 40;
+  var CELL_MEAN_LOD_GLSL = "12.0";
+  var glsl = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
+  var ROOF_TIER_GLSL = (
+    /* glsl */
+    `
+uniform vec2 roofLayers;
+uniform vec3 roofTier;
+vec3 roofTierColour(vec3 fine, vec2 uv, float layer, float dist) {
+  if (roofLayers.x < 0.0 || layer < roofLayers.x - 0.5 || layer > roofLayers.y - 0.5) return fine;
+  float mid = smoothstep(roofTier.x - ${glsl(ROOF_TIER_MID_FADE_M)}, roofTier.x + ${glsl(ROOF_TIER_MID_FADE_M)}, dist);
+  if (mid <= 0.0) return fine;
+  float far = smoothstep(roofTier.y - ${glsl(ROOF_TIER_FAR_FADE_M)}, roofTier.y + ${glsl(ROOF_TIER_FAR_FADE_M)}, dist);
+  vec3 coarse = texture(cells, vec3(uv * roofTier.z, layer)).rgb;
+  vec3 flatMean = textureLod(cells, vec3(uv, layer), ${CELL_MEAN_LOD_GLSL}).rgb;
+  return mix(mix(fine, coarse, mid), flatMean, far);
+}`
+  );
+  var CELL_TAPS_GLSL = (
+    /* glsl */
+    `
+uniform vec4 cellTaps;
+uniform float cellTapsSdf;
+float cellTapW = 0.0;
+float cellTapsWeight(float rho) { return cellTaps.y > 1.5 && cellTaps.x >= 0.0 ? smoothstep(cellTaps.x, max(1.25 * cellTaps.x, cellTaps.x + 1e-3), rho) : 0.0; }
+void cellTapsSample(vec3 p, vec2 dx, vec2 dy, out vec4 cc, out vec2 mm) {
+  cc = vec4(0.0); mm = vec2(0.0);
+  float s = cellTaps.z;
+  if (cellTaps.y > 6.5) {
+    // 3 x 3 at -s, 0, s on both screen axes, tent weights 1/4 1/2 1/4.
+    vec2 gx = dx * cellTaps.w, gy = dy * cellTaps.w;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+      float w = (i == 0 ? 0.5 : 0.25) * (j == 0 ? 0.5 : 0.25);
+      vec3 q = vec3(p.xy + (float(i) * s) * dx + (float(j) * s) * dy, p.z);
+      cc += w * textureGrad(cells, q, gx, gy); mm += w * textureGrad(masks, q, gx, gy).rg;
+    }
+  } else if (cellTaps.y > 3.5) {
+    // 2 x 2 at +-s/2 on both screen axes, equal weights (the tent of a two-tap row).
+    vec2 gx = dx * cellTaps.w, gy = dy * cellTaps.w;
+    for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) {
+      vec3 q = vec3(p.xy + ((float(i) - 0.5) * s) * dx + ((float(j) - 0.5) * s) * dy, p.z);
+      cc += 0.25 * textureGrad(cells, q, gx, gy); mm += 0.25 * textureGrad(masks, q, gx, gy).rg;
+    }
+  } else {
+    // 2 taps at +-s/2 along the longer screen derivative; only that axis's gradient is scaled.
+    bool alongX = dot(dx, dx) >= dot(dy, dy);
+    vec2 ax = alongX ? dx : dy;
+    vec2 gx = alongX ? dx * cellTaps.w : dx, gy = alongX ? dy : dy * cellTaps.w;
+    for (int i = 0; i < 2; i++) {
+      vec3 q = vec3(p.xy + ((float(i) - 0.5) * s) * ax, p.z);
+      cc += 0.5 * textureGrad(cells, q, gx, gy); mm += 0.5 * textureGrad(masks, q, gx, gy).rg;
+    }
+  }
+}`
+  );
+  var FACADE_TIER_GLSL = (
+    /* glsl */
+    `${DEPTH_FADE_DETAIL_PARS}
+uniform vec2 cellTier;
+#ifdef CELL_TIER_PROBE
+// What the last cellTierSample saw (look/windowSdf.ts reads them: the ?cellDebug=rho view, the analytic windows' fade).
+float cellRho = 0.0; float cellFarTier = 0.0; float cellFar = 0.0;
+#endif
+#ifdef CELL_TIER_ANISO
+// The anisotropy-aware footprint (lane R3-D #233, off by default, ?cellTierAniso=1 adds the define): cellAniso is the anisotropy the
+// cells texture was given (look/texturePolicy.ts); <= 0 falls back to the major-axis rule in the same program (A/B).
+// cellAnisoRule = (flatten on the effective footprint 1/0, fade where the filter undersamples: 0 off, 1 on the |dFdx|/|dFdy|
+// axes, 2 on the footprint ellipse's axes; fade band from, to).
+uniform float cellAniso;
+uniform vec4 cellAnisoRule;
+#ifdef CELL_TIER_PROBE
+float cellRhoEff = 0.0; float cellUnder = 0.0; float cellFarFlat = 0.0; float cellFarUnder = 0.0;
+#endif
+#endif
+#ifdef CELL_LOD_BIAS
+// ?cellLodBias=<b> (lane R3-B #231, look/cellMips.ts): a mip bias on the facade cell sample, the cheap sharpness A/B.
+uniform float cellLodBias;
+#endif
+#ifdef CELL_TAPS
+${CELL_TAPS_GLSL}
+#endif
+void cellTierSample(vec3 p, float dist, out vec3 c, out vec2 m) {
+#ifdef CELL_LOD_BIAS
+  vec4 cc = texture(cells, p, cellLodBias); vec2 mm = texture(masks, p, cellLodBias).rg;
+#else
+  vec4 cc = texture(cells, p); vec2 mm = texture(masks, p).rg;
+#endif
+  c = cc.rgb; m = vec2(mm.r, ${accentGlsl("mm", "cc")});
+  float far = 0.0;
+#ifdef CELL_TIER_PROBE
+  cellRho = max(length(dFdx(p.xy)), length(dFdy(p.xy))) * float(textureSize(cells, 0).x);
+#endif
+  if (cellTier.x >= 0.0) {
+#ifdef CELL_TIER_ANISO
+    // The footprint the anisotropic filter samples at (EXT_texture_filter_anisotropic: N = min(ceil(major / minor),
+    // aniso) probes at level log2(major / N)), i.e. max(minor, major / aniso): flatten on that, not on the major axis, so
+    // a grazing wall keeps the windows the filter can still draw. Where major / (aniso x max(minor, 1)) passes 1 the
+    // probes no longer cover the footprint along the wall (minification stops at level 0 across it) and the grid
+    // beats against the pixels: fade toward the mean there instead.
+    float texels = float(textureSize(cells, 0).x);
+    vec2 ja = dFdx(p.xy) * texels, jb = dFdy(p.xy) * texels;
+    float lx = length(ja), ly = length(jb);
+    float major = max(lx, ly), minor = min(lx, ly);
+    float rhoEff = cellAniso > 0.0 && cellAnisoRule.x > 0.5 ? max(minor, major / cellAniso) : major;
+    float under = 0.0;
+    if (cellAniso > 0.0) {
+      if (cellAnisoRule.y > 1.5) {
+        // The footprint ellipse's own axes (the singular values of the uv Jacobian): on a wall receding diagonally
+        // across the screen both derivatives are long and min(|dFdx|, |dFdy|) hides how thin the footprint is.
+        float tr = dot(ja, ja) + dot(jb, jb), det = abs(ja.x * jb.y - ja.y * jb.x);
+        float s1 = sqrt(0.5 * (tr + sqrt(max(tr * tr - 4.0 * det * det, 0.0))));
+        under = s1 / (cellAniso * max(det / max(s1, 1e-6), 1.0));
+      } else under = major / (cellAniso * max(minor, 1.0));
+    }
+    float farFlat = smoothstep(cellTier.x, cellTier.y, rhoEff);
+    float farUnder = cellAniso > 0.0 && cellAnisoRule.y > 0.5 ? smoothstep(cellAnisoRule.z, cellAnisoRule.w, under) : 0.0;
+    far = max(farFlat, farUnder);
+#ifdef CELL_TIER_PROBE
+    cellRhoEff = rhoEff; cellUnder = under; cellFarFlat = farFlat; cellFarUnder = farUnder;
+#endif
+#else
+    float rho = max(length(dFdx(p.xy)), length(dFdy(p.xy))) * float(textureSize(cells, 0).x);
+    far = smoothstep(cellTier.x, cellTier.y, rho);
+#endif
+  }
+#ifdef CELL_TIER_PROBE
+  cellFarTier = far;
+#endif
+#if defined( USE_FOG ) && ! defined( DEPTH_FADE_LIMIT_ONLY )
+#if defined( FAR_WINDOWS ) && ! defined( CITY_WINDOW_SDF )
+  // ?farWindows on a look with painted windows only (storybook, ?windowSdf=0): the cell keeps its windows until
+  // the screen-footprint tier flattens them; faces with no UV footprint (far prisms, UV 0) still take the depth fade.
+  float farWinUv = max(length(dFdx(p.xy)), length(dFdy(p.xy)));
+  if (farWinUv <= 0.0) far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
+#else
+  far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
+#endif
+#endif
+#ifdef CELL_TIER_PROBE
+  cellFar = far;
+#if defined( FAR_WINDOWS ) && defined( CITY_WINDOW_SDF )
+  // ?farWindows (look/windowSdf.ts farWindowsEnabled): the analytic windows, which read cellFar, leave with the screen
+  // footprint tier only, not with the depth fade's detail blend; faces with no UV footprint (far prisms) keep it.
+  if (cellRho > 0.0) cellFar = cellFarTier;
+#endif
+#endif
+#ifdef CELL_TAPS
+  // The footprint prefilter (lane R4-D #246): above the threshold the one sample becomes several over the pixel (skipped
+  // where the tier or the depth fade has made the texel wholly the mean colour).
+  if (far < 1.0) {
+    vec2 tdx = dFdx(p.xy), tdy = dFdy(p.xy);
+    cellTapW = cellTapsWeight(max(length(tdx), length(tdy)) * float(textureSize(cells, 0).x));
+    if (cellTapW > 0.0) {
+      vec4 tc; vec2 tm; cellTapsSample(p, tdx, tdy, tc, tm);
+      c = mix(c, tc.rgb, cellTapW); m = mix(m, vec2(tm.r, ${accentGlsl("tm", "tc")}), cellTapW);
+    }
+  }
+#endif
+  if (far <= 0.0) return;
+  vec4 fc = textureLod(cells, p, ${CELL_MEAN_LOD_GLSL}); vec2 fm = textureLod(masks, p, ${CELL_MEAN_LOD_GLSL}).rg;
+  c = mix(c, fc.rgb, far); m = mix(m, vec2(fm.r, ${accentGlsl("fm", "fc")}), far);
+}`
+  );
+
+  // src/canalRecall/look/windowSdf.ts
+  var CELL_DEBUG_CLASSES = [
+    { name: "magnified (rho < 1)", rgb: [255, 0, 0] },
+    { name: "rho 1-2", rgb: [255, 255, 0] },
+    { name: "rho 2-4", rgb: [0, 255, 0] },
+    { name: "rho 4-8", rgb: [0, 255, 255] },
+    { name: "rho 8-16", rgb: [0, 0, 255] },
+    { name: "rho 16-tier", rgb: [255, 128, 0] },
+    { name: "tier far > 0", rgb: [255, 0, 255] },
+    { name: "depth-fade far > 0 (tier 0)", rgb: [255, 255, 255] },
+    // Lane R3-D (#233): with the anisotropy-aware tier, 'tier far' is the flatten on the effective footprint and this the
+    // fade where the filter undersamples along the wall.
+    { name: "under fade > 0", rgb: [128, 0, 255] },
+    { name: "roof layer", rgb: [128, 128, 128] }
+  ];
+  var CELL_DEBUG_FACADE_CLASSES = CELL_DEBUG_CLASSES.length - 1;
+  var WINDOW_TABLE_MAX = 3;
+  var SDF_BAY_PX = 520;
+  var BAY_PX_GLSL = SDF_BAY_PX.toFixed(1);
+  var WINDOW_MAX_GLSL = String(WINDOW_TABLE_MAX);
+  var v32 = (rgb) => `vec3(${rgb.map((c) => (c / 255).toFixed(4)).join(", ")})`;
+  var CELL_DEBUG_GLSL = (
+    /* glsl */
+    `
+#ifdef CELL_DEBUG_RHO
+vec3 cellDebugColour(float layer) {
+  if (roofLayers.x >= 0.0 && layer > roofLayers.x - 0.5 && layer < roofLayers.y - 0.5) return ${v32(CELL_DEBUG_CLASSES[9].rgb)};
+#if defined(CELL_TIER_ANISO) && defined(CELL_DEBUG_UNDER)
+  if (cellFarFlat > 0.001) return ${v32(CELL_DEBUG_CLASSES[6].rgb)};
+  if (cellFarTier <= 0.001 && cellFar > 0.001) return ${v32(CELL_DEBUG_CLASSES[7].rgb)};
+  if (cellUnder < 0.5) return ${v32(CELL_DEBUG_CLASSES[0].rgb)};
+  if (cellUnder < 0.75) return ${v32(CELL_DEBUG_CLASSES[1].rgb)};
+  if (cellUnder < 1.0) return ${v32(CELL_DEBUG_CLASSES[2].rgb)};
+  if (cellUnder < 1.5) return ${v32(CELL_DEBUG_CLASSES[3].rgb)};
+  if (cellUnder < 2.0) return ${v32(CELL_DEBUG_CLASSES[4].rgb)};
+  return ${v32(CELL_DEBUG_CLASSES[5].rgb)};
+#else
+#ifdef CELL_TIER_ANISO
+  if (cellFarFlat > 0.001) return ${v32(CELL_DEBUG_CLASSES[6].rgb)};
+  if (cellFarUnder > 0.001) return ${v32(CELL_DEBUG_CLASSES[8].rgb)};
+#else
+  if (cellFarTier > 0.001) return ${v32(CELL_DEBUG_CLASSES[6].rgb)};
+#endif
+  if (cellFar > 0.001) return ${v32(CELL_DEBUG_CLASSES[7].rgb)};
+  if (cellRho < 1.0) return ${v32(CELL_DEBUG_CLASSES[0].rgb)};
+  if (cellRho < 2.0) return ${v32(CELL_DEBUG_CLASSES[1].rgb)};
+  if (cellRho < 4.0) return ${v32(CELL_DEBUG_CLASSES[2].rgb)};
+  if (cellRho < 8.0) return ${v32(CELL_DEBUG_CLASSES[3].rgb)};
+  if (cellRho < 16.0) return ${v32(CELL_DEBUG_CLASSES[4].rgb)};
+  return ${v32(CELL_DEBUG_CLASSES[5].rgb)};
+#endif
+}
+#endif`
+  );
+  var WINDOW_SDF_FOOTPRINT = 1.25;
+  var WINDOW_SDF_FADE_PX = [2.5, 5];
+  var GLASS_STOPS = ["#6f8796", "#2f4350", "#1d2a33"];
+  var hexV3 = (hex2) => v32([parseInt(hex2.slice(1, 3), 16), parseInt(hex2.slice(3, 5), 16), parseInt(hex2.slice(5, 7), 16)]);
+  var WINDOW_SDF_GLSL = (
+    /* glsl */
+    `
+#ifdef CITY_WINDOW_SDF
+uniform highp sampler2D windowTable;
+// 1 in the game; the A/B probes set 0 to draw the painted cell in the same page and pose (tests/e2e/crisp-textures).
+uniform float windowSdfMix;
+// Band-limited windows (lane R3-B #231): [on, footprint, fade from px, fade to px], [frame min px, bar fade from px, to px, tent].
+// x = 0 is round two's shader exactly (?windowSdfBand=0).
+uniform vec4 windowSdfBand;
+uniform vec4 windowSdfShape;
+// Coverage of [a, b] by a pixel of width fw centred at x (exact for a box pixel; thin bars give their area). Band mode
+// with windowSdfShape.w = 1: a tent reaching fw either side instead (a partition of unity at the pixel pitch, so a thin bar's
+// summed coverage and its peak stay the same at every sub-pixel phase).
+float wsTentCdf(float u) { u = clamp(u, -1.0, 1.0); return u < 0.0 ? 0.5 * (1.0 + u) * (1.0 + u) : 1.0 - 0.5 * (1.0 - u) * (1.0 - u); }
+float wsCover(float x, float a, float b, float fw) {
+  if (windowSdfBand.x > 0.5 && windowSdfShape.w > 0.5) return max(wsTentCdf((b - x) / fw) - wsTentCdf((a - x) / fw), 0.0);
+  return clamp((min(b, x + 0.5 * fw) - max(a, x - 0.5 * fw)) / fw, 0.0, 1.0);
+}
+// Coverage of the opening [x0, x1] x [y0, top(x)] in canvas px (y up); shape 1 segmental, 2 arch.
+float wsOpening(vec2 p, vec2 fw, float x0, float x1, float y0, float y1, float shape, float rise) {
+  float cx = wsCover(p.x, x0, x1, fw.x);
+  if (shape > 1.5) {
+    float r = 0.5 * (x1 - x0), cy = y1 - r;
+    float below = wsCover(p.y, y0, cy, fw.y);
+    float d = length(p - vec2(x0 + r, cy)) - r, fwr = max(0.5 * (fw.x + fw.y), 1e-4);
+    float above = p.y > cy ? clamp(0.5 - d / fwr, 0.0, 1.0) : 0.0;
+    return max(cx * below, above * wsCover(p.y, cy, y1, fw.y));
+  }
+  float top = y1;
+  if (shape > 0.5) { float s = clamp((p.x - x0) / max(x1 - x0, 1e-4), 0.0, 1.0); top = y1 - rise + 4.0 * rise * s * (1.0 - s); }
+  return cx * wsCover(p.y, y0, top, fw.y);
+}
+float wsBarH(vec2 p, vec2 fw, float x0, float x1, float yc, float hw) { return wsCover(p.x, x0, x1, fw.x) * wsCover(p.y, yc - hw, yc + hw, fw.y); }
+float wsBarV(vec2 p, vec2 fw, float y0, float y1, float xc, float hw) { return wsCover(p.y, y0, y1, fw.y) * wsCover(p.x, xc - hw, xc + hw, fw.x); }
+// Band mode: a bar's weight as its width on screen (2 hw / fw across it) falls through the bar fade, and its area share
+// of the span it crosses (what the glass takes over as it fades).
+float wsBarFade(float hw, float fwAcross) { return windowSdfShape.z <= 0.0 ? 1.0 : smoothstep(windowSdfShape.y, windowSdfShape.z, 2.0 * hw / max(fwAcross, 1e-4)); }
+void windowSdf(vec2 uv, float layer, float weight, inout vec3 c, inout vec2 m) {
+  weight *= windowSdfMix;
+  if (weight <= 0.0) return;
+  int row = int(layer + 0.5);
+  vec4 head = texelFetch(windowTable, ivec2(0, row), 0);
+  int count = int(head.x + 0.5);
+  if (count <= 0) return;
+  bool band = windowSdfBand.x > 0.5;
+  vec2 cell = vec2(${BAY_PX_GLSL}, head.y);
+  vec2 p = fract(uv) * cell;
+  // The pixel's footprint from the continuous uv (fract jumps at the cell seam), in canvas px per framebuffer px.
+  vec2 fpx = max(fwidth(uv * cell), vec2(1e-3));
+  vec2 fw = fpx * (band ? windowSdfBand.y : ${WINDOW_SDF_FOOTPRINT.toFixed(2)});
+#ifdef CELL_TAPS
+  // The footprint prefilter's taps (roofTier.ts, lane R4-D #246) widen the edge box with the wall under the windows.
+  fw *= mix(1.0, cellTapsSdf, cellTapW);
+#endif
+  vec2 fade = band ? windowSdfBand.zw : vec2(${WINDOW_SDF_FADE_PX[0].toFixed(1)}, ${WINDOW_SDF_FADE_PX[1].toFixed(1)});
+  for (int i = 0; i < ${WINDOW_MAX_GLSL}; i++) {
+    if (i >= count) break;
+    vec4 r = texelFetch(windowTable, ivec2(1 + 4 * i, row), 0) * vec4(cell.x, cell.x, cell.y, cell.y);
+    // Windows never overlap in x: skip any whose opening (plus a footprint) does not hold this pixel.
+    if (p.x < r.x - fw.x || p.x > r.y + fw.x || p.y < r.z - fw.y || p.y > r.w + fw.y) continue;
+    vec4 t1 = texelFetch(windowTable, ivec2(2 + 4 * i, row), 0);
+    vec4 frame = texelFetch(windowTable, ivec2(3 + 4 * i, row), 0);
+    vec4 t3 = texelFetch(windowTable, ivec2(4 + 4 * i, row), 0);
+    float shape = t1.x, muntin = t1.y, ix = t1.z * cell.x, iy = t1.w * cell.y, rise = t3.x * cell.y, lift = t3.y;
+    // Small windows go back to the painted (mip-filtered) cell: a box-filtered grid of 2-4 px openings beats against
+    // the pixel grid as the camera moves (S3 still pan, DPR 2 and the phone), where the trilinear texel does not.
+    // Band mode measures the opening in true pixels (the footprint widens the box, not the size test).
+    vec2 fs = band ? fpx : fw;
+    float sizePx = min((r.y - r.x) / fs.x, (r.w - r.z) / fs.y);
+    float wk = weight * smoothstep(fade.x, fade.y, sizePx);
+    if (wk <= 0.0) continue;
+    float outer = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
+    if (outer <= 0.0) continue;
+    // Band mode: the frame ring at least frameMinPx wide on screen (widened into the glass, the outline stays), drawn
+    // at the contrast k that keeps its integrated tone: true ring area over the drawn ring's.
+    float k = 1.0, ixd = ix, iyd = iy;
+    if (band) {
+      ixd = min(max(ix, windowSdfShape.x * fpx.x), 0.35 * (r.y - r.x));
+      iyd = min(max(iy, windowSdfShape.x * fpx.y), 0.35 * (r.w - r.z));
+      float W = r.y - r.x, H = r.w - r.z;
+      float trueRing = W * H - max(W - 2.0 * ix, 0.0) * max(H - 2.0 * iy, 0.0);
+      float drawnRing = W * H - max(W - 2.0 * ixd, 0.0) * max(H - 2.0 * iyd, 0.0);
+      k = drawnRing > 0.0 ? clamp(trueRing / drawnRing, 0.0, 1.0) : 1.0;
+    }
+    float px0 = r.x + ixd, px1 = r.y - ixd, py0 = r.z + iyd, py1 = r.w - iyd;
+    float paneRise = shape > 0.5 && shape < 1.5 ? rise : 0.0;
+    float pane = wsOpening(p, fw, px0, px1, py0, py1, shape, paneRise);
+    // Muntins, the painter's bars (bayTextures.ts windowAt), positioned on the opening's height h from its top. In band
+    // mode each bar fades out by its width on screen and its lost area goes into the glass mean (barMean).
+    float h = r.w - r.z, top = r.w, xm = 0.5 * (r.x + r.y), bars = 0.0, barMean = 0.0;
+    float bh = 1.0, bv = 1.0;
+    float hp = max(py1 - py0, 1e-3), wp = max(px1 - px0, 1e-3);
+    if (muntin > 0.5 && muntin < 1.5) {
+      if (band) { bh = wsBarFade(2.0, fpx.y); barMean = (1.0 - bh) * 4.0 / hp; }
+      bars = bh * wsBarH(p, fw, px0, px1, top - 0.29 * h, 2.0);
+    } else if (muntin < 2.5 && muntin > 1.5) {
+      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 / wp; }
+      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.27 * h, 2.0), bv * wsBarV(p, fw, py0, py1, xm, 2.0));
+    } else if (muntin < 3.5 && muntin > 2.5) {
+      if (band) { bh = wsBarFade(4.0, fpx.y); bv = wsBarFade(4.0, fpx.x); barMean = (1.0 - bh) * 8.0 / hp + (1.0 - bv) * 8.0 / wp; }
+      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.42 * h - 4.0, 4.0), bv * wsBarV(p, fw, py0, py1, xm, 4.0));
+    } else if (muntin < 4.5 && muntin > 3.5) {
+      float bh3 = 1.0, bh15 = 1.0, bv15 = 1.0;
+      if (band) { bh3 = wsBarFade(3.0, fpx.y); bh15 = wsBarFade(1.5, fpx.y); bv15 = wsBarFade(1.5, fpx.x); barMean = ((1.0 - bh3) * 6.0 + (1.0 - bh15) * 6.0) / hp + (1.0 - bv15) * 6.0 / wp; }
+      bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, 3.0), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, 1.5), wsBarH(p, fw, px0, px1, top - 0.75 * h, 1.5)));
+      float third = (px1 - px0) / 3.0;
+      bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, 1.5), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, 1.5)));
+    } else if (muntin > 4.5) {
+      if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
+      float quarter = (px1 - px0) / 4.0;
+      bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    }
+    float glass = pane * (1.0 - bars);
+    // The glazing gradient down the opening, then the atlas's calm lift of dark texels (paintLookAtlas.ts).
+    float g = clamp((top - p.y) / max(h, 1e-3), 0.0, 1.0);
+    vec3 gc = g < 0.55 ? mix(${hexV3(GLASS_STOPS[0])}, ${hexV3(GLASS_STOPS[1])}, g / 0.55) : mix(${hexV3(GLASS_STOPS[1])}, ${hexV3(GLASS_STOPS[2])}, (g - 0.55) / 0.45);
+    float lum = (gc.r + gc.g + gc.b) / 3.0;
+    if (lum < ${(90 / 255).toFixed(5)}) gc += (vec3(${(150 / 255).toFixed(5)}) - gc) * lift * (1.0 - lum / ${(90 / 255).toFixed(5)});
+    if (band) {
+      // The glass takes the faded bars' mean; the drawn ring is frame over that glass at contrast k.
+      vec3 gm = mix(gc, frame.rgb, clamp(barMean, 0.0, 1.0));
+      float mf = frame.a * clamp(barMean, 0.0, 1.0);
+      c = mix(c, mix(gm, frame.rgb, k), outer * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, k)), outer * wk);
+      c = mix(c, mix(gm, frame.rgb, bars), pane * wk); m = mix(m, vec2(0.0, mix(mf, frame.a, bars)), pane * wk);
+      continue;
+    }
+    c = mix(c, frame.rgb, outer * wk); m = mix(m, vec2(0.0, frame.a), outer * wk);
+    c = mix(c, gc, glass * wk); m = mix(m, vec2(0.0), glass * wk);
+  }
+}
+#endif`
+  );
+
+  // src/canalRecall/look/facadeShader.ts
+  var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
+  var hexV32 = (hex2) => `vec3(${[1, 3, 5].map((i) => (parseInt(hex2.slice(i, i + 2), 16) / 255).toFixed(5)).join(", ")})`;
+  function fieldAccessors() {
+    const byte = (b) => `((frT${b >> 4}[${b >> 2 & 3}] >> ${(b & 3) * 8}u) & 255u)`;
+    return FACADE_FIELDS.map((x) => {
+      if (x.kind === "rgb") return `vec3 fr_${x.name}() { return vec3(float(${byte(x.byte)}), float(${byte(x.byte + 1)}), float(${byte(x.byte + 2)})) / 255.0; }`;
+      if (x.kind === "u16") return `float fr_${x.name}() { return float(${byte(x.byte)} | (${byte(x.byte + 1)} << 8u)); }`;
+      if (x.kind === "u8") return `float fr_${x.name}() { return float(${byte(x.byte)}); }`;
+      return `float fr_${x.name}() { return float((${byte(x.byte)} >> ${x.bit}u) & ${(1 << x.width) - 1}u); }`;
+    }).join("\n");
+  }
+  var PITCH_GLSL = `float frPitch(float style) { ${FACADE_STYLES.map((s, i) => `if (style < ${f1(i + 0.5)}) return ${f1(FACADE_WINDOW_PITCH_M[s])};`).join(" ")} return 2.0; }`;
+  var FACADE_WALL_MEAN = 1;
+  var FR_COURSE = 0.0625;
+  var FR_BRICK = 0.22;
+  var FR_JOINT = 0.012;
+  var FR_MORTAR = 1.35;
+  var FR_TONE = 0.14;
+  var JOINT_SHARE = FR_JOINT / FR_COURSE + FR_JOINT / FR_BRICK - FR_JOINT / FR_COURSE * (FR_JOINT / FR_BRICK);
+  var FR_PATTERN_MEAN = JOINT_SHARE * FR_MORTAR + (1 - JOINT_SHARE);
+  var FR_COURSING = [1, 0, 0.35, 0, 0, 0, 0];
+  var FR_MOTTLE = 0.6;
+  var FR_MOTTLE_V = 0.125;
+  var FR_MOTTLE_U = 0.22;
+  var FR_PALE_L = [0.55, 0.7];
+  var FR_PALE_K = 0.5;
+  var FACADE_PANES = [
+    [1, 2, 0, 0, 0],
+    [3, 4, 0, 0, 0],
+    [2, 2, 0, 0, 0],
+    [1, 1, 0, 0, 0],
+    [2, 1, 0, 0, 0],
+    [1, 1, 0, 0, 0],
+    [2, 1, 0, 0, 0],
+    [1, 5, 0, 0, 0],
+    [3, 4, 0, 0, 0],
+    [4, 4, 0, 0, 0],
+    [3, 6, 0, 0, 0],
+    [2, 3, 0, 0, 0],
+    [2, 1, 1, 1, 0.3],
+    [1, 1, 4, 1, 0.3],
+    [2, 1, 2, 1, 0.3],
+    [2, 1, 1, 1, 0.25],
+    [2, 1, 2, 1, 0.25],
+    [2, 1, 4, 2, 0.3],
+    [3, 1, 3, 1, 0.25],
+    [2, 1, 2, 1, 0.25],
+    [2, 1, 6, 2, 0.3],
+    [2, 1, 0, 0, 0],
+    [2, 4, 0, 0, 0],
+    [3, 1, 1, 1, 0.25]
+  ];
+  var FR_BAR = 0.04;
+  var FR_REVEAL_SHADE = 0.45;
+  var FR_CORNICE_M = [0, 0.25, 0.4, 0.55, 0.5];
+  var vec4s = (rows) => rows.map((r) => `vec4(${r.map(f1).join(", ")})`).join(", ");
+  var SURFACE_GLSL = (
+    /* glsl */
+    `
+const vec4 FR_PANES[${FACADE_PANES.length}] = vec4[${FACADE_PANES.length}](${vec4s(FACADE_PANES.map((r) => r.slice(0, 4)))});
+const float FR_PANE_TOP[${FACADE_PANES.length}] = float[${FACADE_PANES.length}](${FACADE_PANES.map((r) => f1(r[4])).join(", ")});
+// Bars dividing [a, b] into n parts (n - 1 bars of FR_BAR), box-filtered; their area share once a part is under a pixel.
+float frBars(float x, float a, float b, float n, float fw) {
+  if (n < 1.5) return 0.0;
+  float part = (b - a) / n, t = (x - a) / part, d = abs(t - floor(t + 0.5)) * part;
+  if (t < 0.5 || t > n - 0.5) return 0.0;
+  float c = clamp(0.5 + (${f1(FR_BAR / 2)} - d) / fw, 0.0, 1.0);
+  return mix(c, ${f1(FR_BAR)} / part, smoothstep(0.5 * part, part, fw));
+}
+// Glazing bars of a window kind over the pane [x0, x1] x [y0, y1]; a transom bar under the toplight.
+float frGlazing(vec2 p, vec2 fw, float x0, float x1, float y0, float y1, float kind) {
+  int k = int(clamp(kind, 0.0, ${f1(FACADE_PANES.length - 1)}) + 0.5);
+  vec4 g = FR_PANES[k]; float top = FR_PANE_TOP[k];
+  float split = top > 0.0 ? y1 - (y1 - y0) * top : y1;
+  float c;
+  if (p.y < split) c = max(frBars(p.x, x0, x1, g.x, fw.x), frBars(p.y, y0, split, g.y, fw.y));
+  else c = max(frBars(p.x, x0, x1, g.z, fw.x), frBars(p.y, split, y1, g.w, fw.y));
+  if (top > 0.0) c = max(c, frCover(p.y, split - ${f1(FR_BAR / 2)}, split + ${f1(FR_BAR / 2)}, fw.y));
+  return c;
+}
+// The reveal's shadow on the glass: a strip along the head and the left jamb as deep as the reveal (sun from the upper left).
+float frReveal(vec2 p, vec2 fw, float x0, float y1, float depth) {
+  return max(frCover(p.x, x0, x0 + depth, fw.x), frCover(p.y, y1 - depth, y1, fw.y)) * ${f1(FR_REVEAL_SHADE)};
+}
+float frHash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+// Brick coursing, mean 1 over the wall; it fades to its mean as a course falls under about two pixels. Brick patches
+// (two bricks x two courses) carry the brick's texture further out (FR_MOTTLE, S6c).
+float frBrick(vec2 w, vec2 fw, float material, float contrast) {
+  float amp = material < 0.5 ? ${f1(FR_COURSING[0])} : (material > 1.5 && material < 2.5 ? ${f1(FR_COURSING[2])} : 0.0);
+  if (amp <= 0.0) return 1.0;
+  float prow = floor(w.y / ${f1(FR_MOTTLE_V)}), pcol = floor((w.x + mod(prow, 2.0) * ${f1(0.5 * FR_MOTTLE_U)}) / ${f1(FR_MOTTLE_U)});
+  float brickPatch = 1.0 + amp * contrast * ${f1(FR_MOTTLE)} * (frHash(vec2(prow * 7.0 + 3.0, pcol * 3.0 + 11.0)) - 0.5)
+    * (1.0 - smoothstep(${f1(0.3 * FR_MOTTLE_V)}, ${f1(0.5 * FR_MOTTLE_V)}, max(fw.x, fw.y)));
+  amp *= contrast * (1.0 - smoothstep(${f1(0.25 * FR_COURSE)}, ${f1(0.6 * FR_COURSE)}, max(fw.x, fw.y)));
+  if (amp <= 0.0) return brickPatch;
+  float row = floor(w.y / ${f1(FR_COURSE)}), yy = w.y - row * ${f1(FR_COURSE)};
+  float x = w.x + mod(row, 2.0) * ${f1(0.5 * FR_BRICK)}, col = floor(x / ${f1(FR_BRICK)}), xx = x - col * ${f1(FR_BRICK)};
+  float joint = max(1.0 - frCover(yy, ${f1(FR_JOINT)}, ${f1(FR_COURSE)}, fw.y), 1.0 - frCover(xx, ${f1(FR_JOINT)}, ${f1(FR_BRICK)}, fw.x));
+  float tone = 1.0 + (frHash(vec2(row, col)) - 0.5) * ${f1(FR_TONE)};
+  return brickPatch * (1.0 + amp * (mix(tone, ${f1(FR_MORTAR)}, joint) / ${f1(FR_PATTERN_MEAN)} - 1.0));
+}
+// Speklagen: spekCourses stone courses every spekSpacing + spekCourses courses, averaged when under a pixel.
+float frSpek(float y, vec2 fw) {
+  float s = fr_spekSpacing(), n = fr_spekCourses();
+  if (s < 0.5 || n < 0.5) return 0.0;
+  float per = (s + n) * ${f1(FR_COURSE)}, h = n * ${f1(FR_COURSE)};
+  return mix(frCover(mod(y, per), 0.0, h, fw.y), h / per, smoothstep(0.5 * per, per, fw.y));
+}
+// Band lines of a storey: bandLines (sill 1, transom 2, head 4) when stated, else by the band kind.
+float frBandLines(float sv, float sh, float y0, float y1, float storey, vec2 fw) {
+  float b = fr_bands();
+  if (b < 0.5 || (b > 4.5 && b < 5.5)) return 0.0;
+  float l = fr_bandLines();
+  // Unstated lines: a storey band (storey, both, courses, painted) is the string course at each upper floor.
+  bool floorLine = l < 0.5 && (b < 1.5 || (b > 2.5 && b < 4.5) || b > 5.5);
+  bool sill = l > 0.5 && mod(l, 2.0) > 0.5;
+  bool transom = l > 0.5 && mod(floor(l / 2.0), 2.0) > 0.5;
+  bool head = l > 0.5 ? l > 3.5 : (b > 1.5 && b < 4.5);
+  float hs = fr_bandSillCm() * 0.01, hh = fr_bandHeadCm() * 0.01, c = 0.0;
+  if (sill && storey > 0.5) c = max(c, frCover(sv, y0 - hs, y0, fw.y));
+  if (floorLine && storey > 0.5) c = max(c, frCover(sv, 0.0, hs, fw.y));
+  if (head) c = max(c, frCover(sv, y1, y1 + hh, fw.y));
+  if (transom) { float t = y0 + (y1 - y0) * fr_bandTransomAt() / 255.0; c = max(c, frCover(sv, t - 0.04, t + 0.04, fw.y)); }
+  return c;
+}
+// The window's stone (WINDOW_SURROUNDS: 1 stone-lintel, 2 full-frame, 3 keystone, 4 sill, 5 eared-keystone; sills, keystone).
+float frSurround(vec2 p, vec2 fw, float x0, float x1, float y0, float y1, float head, float rise) {
+  float s = fr_surround(), c = 0.0;
+  if (s > 0.5 && s < 1.5) c = max(c, frCover(p.x, x0 - 0.08, x1 + 0.08, fw.x) * frCover(p.y, y1, y1 + 0.16, fw.y));
+  if ((s > 1.5 && s < 2.5) || s > 4.5) c = max(c, frOpening(p, fw, x0 - 0.09, x1 + 0.09, y0 - 0.09, y1 + 0.09, head, rise) - frOpening(p, fw, x0, x1, y0, y1, head, rise));
+  if (fr_sills() > 0.5 || (s > 3.5 && s < 4.5)) c = max(c, frCover(p.x, x0 - 0.06, x1 + 0.06, fw.x) * frCover(p.y, y0 - 0.08, y0, fw.y));
+  if (fr_keystone() > 0.5 || (s > 2.5 && s < 3.5) || s > 4.5) { float xc = 0.5 * (x0 + x1); c = max(c, frCover(p.x, xc - 0.09, xc + 0.09, fw.x) * frCover(p.y, y1 - 0.02, y1 + 0.2, fw.y)); }
+  return c;
+}
+// The eaves cornice band: CORNICES height under the wall top, a shadow line under it.
+float frCornice(float y, vec2 fw) {
+  int k = int(fr_cornice() + 0.5);
+  float h = k == 1 ? ${f1(FR_CORNICE_M[1])} : k == 2 ? ${f1(FR_CORNICE_M[2])} : k == 3 ? ${f1(FR_CORNICE_M[3])} : k == 4 ? ${f1(FR_CORNICE_M[4])} : 0.0;
+  if (h <= 0.0) return 0.0;
+  float top = fr_wallHcm() * 0.01;
+  return frCover(y, top - h, top, fw.y);
+}
+// Quoins: stones 0.25 m high at both ends of a front, alternately 0.45 and 0.3 m deep into the wall.
+float frQuoin(vec2 w, float len, vec2 fw) {
+  float k = floor(w.y / 0.25), d = mod(k, 2.0) < 0.5 ? 0.45 : 0.3;
+  float joint = frCover(w.y - k * 0.25, 0.015, 0.25, fw.y);
+  return max(frCover(w.x, 0.0, d, fw.x), frCover(w.x, len - d, len, fw.x)) * joint;
+}
+`
+  );
+  var FACADE_RECORD_VERTEX_DECLS = (
+    /* glsl */
+    `
+attribute vec3 wall;
+attribute float rec;
+attribute float wallKind;
+uniform float wallUnit;
+varying vec3 vWall;
+flat varying float vRec;
+flat varying float vWallKind;
+`
+  );
+  var FACADE_RECORD_VERTEX_BODY = (
+    /* glsl */
+    `
+vWall = wall * wallUnit; vRec = rec; vWallKind = wallKind;
+`
+  );
+  var FACADE_RECORD_GLSL = (
+    /* glsl */
+    `
+precision highp usampler2D;
+uniform usampler2D facadeRecords;
+uniform float recBase;
+uniform vec4 facadeKnobs;
+varying vec3 vWall;
+flat varying float vRec;
+flat varying float vWallKind;
+uvec4 frT0, frT1, frT2, frT3;
+void frFetch(float rec) {
+  int r = int(rec + 0.5);
+  ivec2 at = ivec2((r % ${FACADE_RECORDS_PER_ROW}) * 4, int(recBase + 0.5) + r / ${FACADE_RECORDS_PER_ROW});
+  frT0 = texelFetch(facadeRecords, at, 0); frT1 = texelFetch(facadeRecords, at + ivec2(1, 0), 0);
+  frT2 = texelFetch(facadeRecords, at + ivec2(2, 0), 0); frT3 = texelFetch(facadeRecords, at + ivec2(3, 0), 0);
+}
+${fieldAccessors()}
+${PITCH_GLSL}
+// Coverage of [a, b] by a box pixel of width fw centred at x (windowSdf.ts wsCover, box mode).
+float frCover(float x, float a, float b, float fw) { return clamp((min(b, x + 0.5 * fw) - max(a, x - 0.5 * fw)) / fw, 0.0, 1.0); }
+// Coverage of an opening [x0, x1] x [y0, top(x)]; head 1 segmental (rise), 2 round.
+float frOpening(vec2 p, vec2 fw, float x0, float x1, float y0, float y1, float head, float rise) {
+  float cx = frCover(p.x, x0, x1, fw.x);
+  if (head > 1.5 && head < 2.5) {
+    float r = 0.5 * (x1 - x0), cy = y1 - r;
+    float below = frCover(p.y, y0, cy, fw.y);
+    float d = length(p - vec2(x0 + r, cy)) - r, fwr = max(0.5 * (fw.x + fw.y), 1e-4);
+    float above = p.y > cy ? clamp(0.5 - d / fwr, 0.0, 1.0) : 0.0;
+    return max(cx * below, above * frCover(p.y, cy, y1, fw.y));
+  }
+  float top = y1;
+  if (head > 0.5 && head < 1.5) { float s = clamp((p.x - x0) / max(x1 - x0, 1e-4), 0.0, 1.0); top = y1 - rise + 4.0 * rise * s * (1.0 - s); }
+  return cx * frCover(p.y, y0, top, fw.y);
+}
+vec3 frGlass(float g) {
+  return g < 0.55 ? mix(${hexV32(GLASS_STOPS[0])}, ${hexV32(GLASS_STOPS[1])}, g / 0.55) : mix(${hexV32(GLASS_STOPS[1])}, ${hexV32(GLASS_STOPS[2])}, (g - 0.55) / 0.45);
+}
+${SURFACE_GLSL}
+vec3 facadeRecordColour(out vec2 m) {
+  frFetch(vRec);
+  vec2 w = vWall.xy;
+  vec2 fw = max(fwidth(w), vec2(1e-4));
+  float kind = vWallKind - 8.0 * step(7.5, vWallKind);
+  bool front = kind < 0.5;
+  m = vec2(1.0, 0.0);
+  if (kind > 6.5) { m = vec2(0.0); return fr_roof(); }
+  // The wall: the record colour at the atlas wall's mean (lookParity), brick coursing around it, speklagen over it.
+  vec3 wl = pow(fr_wall(), vec3(2.2));
+  float paleK = mix(1.0, ${f1(FR_PALE_K)}, smoothstep(${f1(FR_PALE_L[0])}, ${f1(FR_PALE_L[1])}, pow(dot(wl, vec3(0.2126, 0.7152, 0.0722)), 1.0 / 3.0)));
+  vec3 wallC = fr_wall() * ${f1(FACADE_WALL_MEAN)} * frBrick(w, fw, fr_wallMaterial(), facadeKnobs.x * paleK);
+  float spek = frSpek(w.y, fw);
+  vec3 bandC = fr_band();
+  wallC = mix(wallC, bandC, spek); m.r = 1.0 - spek;
+  if (kind > 2.5 && kind < 5.5 || kind > 5.5) return wallC;      // party wall, exposed strip, chamfer, crown field: blank
+  float plinth = fr_plinthDm() * 0.1, groundH = max(fr_groundDm() * 0.1, 0.5), upperH = max(fr_upperDm() * 0.1, 0.5);
+  float atticH = fr_atticDm() * 0.1, storeys = max(fr_storeys(), 1.0);
+  float v = w.y - plinth;
+  if (v < 0.0 || w.y > fr_wallHcm() * 0.01) return wallC;          // plinth band; the crown above the eaves
+  // The eaves cornice as a band under the wall top (S6b; the projecting ledge is S7's crown instance).
+  float corn = front ? frCornice(w.y, fw) : 0.0;
+  if (corn > 0.0) { wallC = mix(wallC, fr_accent(), corn); m.r *= 1.0 - corn; if (corn > 0.999) return wallC; }
+  float storey, sv, sh;
+  if (v < groundH) { storey = 0.0; sh = groundH; sv = v; }
+  else {
+    float u = (v - groundH) / upperH; storey = 1.0 + floor(u); sh = upperH; sv = (u - floor(u)) * upperH;
+    if (atticH > 0.0 && storey >= storeys - 1.0) { storey = storeys - 1.0; sh = atticH; sv = v - groundH - (storeys - 2.0) * upperH; }
+  }
+  if (storey > storeys - 0.5) return wallC;
+  float len = max(vWall.z, 1e-3), pitch = frPitch(fr_style());
+  float bays = front ? (storey < 0.5 ? fr_baysGround() : (atticH > 0.0 && storey > storeys - 1.5 && fr_baysAttic() > 0.0 ? fr_baysAttic() : fr_baysUpper())) : 0.0;
+  if (bays < 0.5) bays = max(1.0, floor(len / pitch + 0.5));
+  float bw = len / bays, bay = floor(w.x / bw), bx = w.x - bay * bw;
+  vec3 accentC = fr_accent();
+  // Quoins: alternating stones at both ends of a front (stated only).
+  if (front && fr_quoins() > 0.5) { float q = frQuoin(w, len, fw); wallC = mix(wallC, accentC, q); m.r *= 1.0 - q; }
+  // The door: a front's ground storey, in doorBay (254: the bay nearest the centre; 255 none).
+  float doorBay = fr_doorBay(), door = doorBay > 253.5 && doorBay < 254.5 ? floor((bays - 1.0) * 0.5) : doorBay;
+  vec2 p = vec2(bx, sv);
+  // A shop ground storey (groundKind shop / pui-glazed): stallriser, display glass and fascia across the front (S6b
+  // generic; F2 replaces this with the measured pui).
+  float gk = fr_groundKind();
+  if (front && storey < 0.5 && (abs(gk - 1.0) < 0.5 || abs(gk - 6.0) < 0.5) && !(abs(bay - door) < 0.5 && doorBay < 254.5)) {
+    float riser = fr_stallriserOn() > 0.5 || gk < 1.5 ? fr_stallriserDm() * 0.1 : 0.0, fascia = fr_fasciaOn() > 0.5 || gk < 1.5 ? max(fr_fasciaHeightDm() * 0.1, 0.3) : 0.0;
+    float top = sh - fascia;
+    float fasc = frCover(sv, top, sh, fw.y), glass = frOpening(p, fw, 0.08, bw - 0.08, riser, top - 0.08, 0.0, 0.0);
+    vec3 c = mix(wallC, fr_shopPaint(), max(fasc, frCover(sv, 0.0, riser, fw.y)));
+    c = mix(c, fr_fascia(), fasc);
+    c = mix(c, frGlass(clamp((top - sv) / max(top - riser, 0.1), 0.0, 1.0)), glass);
+    m = vec2(m.r * (1.0 - max(glass, max(fasc, frCover(sv, 0.0, riser, fw.y)))), 0.0);
+    return c;
+  }
+  float share = fr_windowShare() / 255.0, winH = fr_windowHeightQ() / 255.0;
+  vec3 frame = fr_frame();
+  if (front && storey < 0.5 && abs(bay - door) < 0.5 && doorBay < 254.5) {
+    float dw = min(1.2, bw * 0.7), x0 = 0.5 * (bw - dw), dh = min(sh * 0.85, 2.6);
+    float o = frOpening(p, fw, x0, x0 + dw, 0.0, dh, 0.0, 0.0), leaf = frOpening(p, fw, x0 + 0.06, x0 + dw - 0.06, 0.0, dh - 0.06, 0.0, 0.0);
+    vec3 c = mix(wallC, frame, o); c = mix(c, fr_door(), leaf);
+    m = vec2(m.r * (1.0 - o), 0.0);
+    return c;
+  }
+  // One window per bay, centred: width share x bay, height winH x storey, its top under the storey's head line.
+  float ww = clamp(share, 0.15, 0.9) * bw, wh = clamp(winH, 0.2, 0.92) * sh;
+  float x0 = 0.5 * (bw - ww), y0 = max(0.25, (sh - wh) * 0.55), y1 = min(sh - 0.1, y0 + wh);
+  float head = fr_windowHead(), rise = head > 0.5 && head < 1.5 ? min(0.1 * ww, 0.15) : 0.0;
+  if (head > 1.5 && head < 2.5) y1 = max(y1, y0 + 0.5 * ww + 0.2);
+  float hd = head > 2.5 ? 0.0 : head;
+  // Storey bands at the sill / head lines, then the window's own stone: lintel, frame, sill, keystone.
+  float bnd = frBandLines(sv, sh, y0, y1, storey, fw);
+  float acc = max(bnd, frSurround(p, fw, x0, x0 + ww, y0, y1, hd, rise));
+  wallC = mix(wallC, bnd > 0.0 ? bandC : accentC, acc); m.r *= 1.0 - acc;
+  float outer = frOpening(p, fw, x0, x0 + ww, y0, y1, hd, rise);
+  if (outer <= 0.0) return wallC;
+  float fr = min(0.07, 0.12 * ww);
+  float pane = frOpening(p, fw, x0 + fr, x0 + ww - fr, y0 + fr, y1 - fr, hd, rise);
+  float g = clamp((y1 - p.y) / max(y1 - y0, 1e-3), 0.0, 1.0);
+  vec3 c = mix(wallC, frame, outer);
+  vec3 glassC = frGlass(g) * (1.0 - frReveal(p, fw, x0 + fr, y1 - fr, fr_windowRevealCm() * 0.01 * facadeKnobs.y));
+  glassC = mix(glassC, frame, frGlazing(p, fw, x0 + fr, x0 + ww - fr, y0 + fr, y1 - fr, fr_windowKind()));
+  c = mix(c, glassC, pane);
+  m = vec2(m.r * (1.0 - outer), 0.0);
+  return c;
+}
+`
+  );
+
+  // src/canalRecall/world/facadeStreams.ts
+  var CROWN_KINDS = [...GABLES, "cornice-ledge"];
+
+  // src/canalRecall/world/cellFormat.ts
+  var STREAM_TAGS = ["STRS", "FOOT", "ATTR", "STYL", "ROOF", "GRP ", "HIDE", "SHEL", "SHL1", "FREC", "CROW"];
+  var BUILDING_TAGS = STREAM_TAGS.slice(0, 7);
+
+  // src/canalRecall/world/shellMesh.ts
+  var SHEL_UNIT_M = 2 ** -17;
+  var SHEL1_STREAMS = ["kind", "index", "dup", "xyCode", "dx", "dy", "quadZ", "quadH", "quadU", "quadDu", "quadV", "quadDv", "z", "u", "v", "layer", "shade", "colourSame", "colour", "bids"];
+  var SHEL2_STREAMS = [...SHEL1_STREAMS, "thinCm", "thinClass"];
+
+  // src/canalRecall/look/glassReflect.ts
+  var GLASS_REFLECT = {
+    f0: 0.6,
+    metalness: 0.2,
+    roughness: 0.12,
+    /** sin(elevation) of the skyline the street sees: the facades opposite fill the reflection below ~8 degrees up. */
+    skyline: 0.14,
+    /** sin(elevation) below which the reflection is the street. */
+    street: -0.2,
+    /** The sun glint's peak, in units of a sunlit white wall (clips to white), and its lobe exponent at roughness 0.12. */
+    glintPeak: 3,
+    /** Share of the reflected sky covered by drifting cloud (0 = the clear measured sky). */
+    clouds: 0.55
+  };
+  var GLASS_ENV_COLOURS = { zenith: SKY.zenith, horizon: SKY.horizon, facades: "#69635c", street: "#8f887c", sun: "#fff4e2", cloud: "#e9edf0" };
+  var lin2 = (v) => {
+    const s = v / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  var linHex = (hex2) => [1, 3, 5].map((i) => lin2(parseInt(hex2.slice(i, i + 2), 16)));
+  var GLASS_ENV_LINEAR = {
+    zenith: linHex(GLASS_ENV_COLOURS.zenith),
+    horizon: linHex(GLASS_ENV_COLOURS.horizon),
+    facades: linHex(GLASS_ENV_COLOURS.facades),
+    street: linHex(GLASS_ENV_COLOURS.street),
+    sun: linHex(GLASS_ENV_COLOURS.sun),
+    cloud: linHex(GLASS_ENV_COLOURS.cloud)
+  };
+  var bandWidth = (roughness) => 0.03 + 0.5 * roughness;
+  var glintExponent = (roughness) => 2 / Math.max(roughness * roughness, 1e-3);
+  var f3 = (x) => Number.isInteger(x) ? x.toFixed(1) : String(+x.toFixed(6));
+  var v33 = (c) => `vec3(${c.map(f3).join(", ")})`;
+  var GLASS_REFLECT_GLSL = (
+    /* glsl */
+    `
+vec3 cityGlassEnv(vec3 r) {
+  float w = ${f3(bandWidth(GLASS_REFLECT.roughness))};
+  float up = smoothstep(${f3(GLASS_REFLECT.skyline)}, 1.0, r.z);
+  float skyK = smoothstep(${f3(GLASS_REFLECT.skyline)} - w, ${f3(GLASS_REFLECT.skyline)} + w, r.z);
+  float lowK = smoothstep(${f3(GLASS_REFLECT.street)} - w, ${f3(GLASS_REFLECT.skyline)}, r.z);
+  float ck = 3.0 / (max(r.z, 0.0) + 0.3);
+  vec2 cp = r.xy * ck;
+  float cc = smoothstep(0.45, 0.85, 0.5 + 0.25 * (sin(cp.x * 1.7 + sin(cp.y * 2.3)) + sin(cp.y * 1.3 + sin(cp.x * 2.9 + 1.0))));
+  vec3 s = mix(mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, up), ${v33(GLASS_ENV_LINEAR.cloud)}, ${f3(GLASS_REFLECT.clouds)} * (skyK > 0.0 ? cc : 0.0));
+  vec3 b = mix(${v33(GLASS_ENV_LINEAR.street)}, ${v33(GLASS_ENV_LINEAR.facades)}, lowK);
+  return mix(b, s, skyK);
+}
+vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
+  float nv = clamp(dot(n, v), 0.0, 1.0);
+  vec3 r = 2.0 * nv * n - v;
+  vec3 sunDir = ${v33(SUN_DIRECTION)};
+  float glint = dot(n, sunDir) > 0.0 ? ${f3(GLASS_REFLECT.glintPeak)} * pow(max(dot(r, sunDir), 0.0), ${f3(glintExponent(GLASS_REFLECT.roughness))}) : 0.0;
+  vec3 f0 = mix(vec3(${f3(GLASS_REFLECT.f0)}), albedo, ${f3(GLASS_REFLECT.metalness)});
+  vec3 F = f0 + (max(vec3(${f3(1 - GLASS_REFLECT.roughness)}), f0) - f0) * pow(1.0 - nv, 5.0);
+  keep = (1.0 - F) * ${f3(1 - GLASS_REFLECT.metalness)};
+  return F * (cityGlassEnv(r) + glint * ${v33(GLASS_ENV_LINEAR.sun)});
+}`
+  );
+
+  // src/canalRecall/look/cityLook.ts
+  var CITY_LIT_LEVELS = { legacy: 0.9, sunny: 1 };
+  var cityLitLevel = (look = sceneLookFrom()) => CITY_LIT_LEVELS[look];
+  var CITY_LIT_LEVEL = cityLitLevel();
+  var LIFT = 255 / PHOTO_WALL_CELL_MEAN;
+  var STONE_GAIN = 255 / 228;
+  var STUCCO_GAIN = 255 / 243;
+  var WHITE_STUCCO_GAIN = 255 / 246;
+  var SLOT_LAYERS = [
+    { cell: "brick", tileM: SLOT_TILE_M.brick, clampUv: false, litGain: LIFT * CITY_LIT_LEVEL, skyTint: false },
+    { cell: "stucco", tileM: SLOT_TILE_M.stucco, clampUv: false, litGain: STUCCO_GAIN * CITY_LIT_LEVEL, skyTint: false },
+    { cell: "stone", tileM: SLOT_TILE_M.stone, clampUv: false, litGain: STONE_GAIN * CITY_LIT_LEVEL, skyTint: false },
+    { cell: "white", tileM: 1, clampUv: false, litGain: 1, skyTint: false },
+    { cell: "door", tileM: SLOT_TILE_M.door, clampUv: false, litGain: 1, skyTint: false },
+    { cell: "glass", tileM: SLOT_TILE_M.glass, clampUv: true, litGain: 1, skyTint: true },
+    { cell: "tile", tileM: SLOT_TILE_M.roofTile, clampUv: false, litGain: LIFT * CITY_LIT_LEVEL, skyTint: false },
+    { cell: "slate", tileM: SLOT_TILE_M.slate, clampUv: false, litGain: LIFT * CITY_LIT_LEVEL, skyTint: false },
+    { cell: "flat", tileM: SLOT_TILE_M.bitumen, clampUv: false, litGain: LIFT * CITY_LIT_LEVEL, skyTint: false },
+    // 2026-10-13 review: variants. The 20th-century brick is painted lighter (mean BRICK20_CELL_MEAN) and keeps the
+    // canal brick's gain, so it renders lighter by that ratio; the white render is gained to its mean like stucco.
+    { cell: "brick20", tileM: SLOT_TILE_M.brick, clampUv: false, litGain: LIFT * CITY_LIT_LEVEL, skyTint: false },
+    { cell: "whiteStucco", tileM: SLOT_TILE_M.stucco, clampUv: false, litGain: WHITE_STUCCO_GAIN * CITY_LIT_LEVEL, skyTint: false },
+    // 2026-10-14: measured glass (`tintSource: 'measured'`): the stock pane in grey at full strength, tinted to the measured hue with L >= 0.40 (palette.ts `glassTintCellValue`, `cityMeasuredGlassTint`: glass keeps the sky).
+    { cell: "glassTint", tileM: SLOT_TILE_M.glass, clampUv: true, litGain: 1, skyTint: true }
+  ];
+  var SLOT_LAYER_COUNT = SLOT_LAYERS.length;
+  var CELL_ORDINAL = Object.fromEntries(SLOT_LAYERS.map((l, i) => [l.cell, i]));
+  var WINDOW_GRID_LAYER_FLAG = 64;
+  var BRICK20_FROM = PERIOD_FROM.school;
+  var HIGHLIGHT_SRGB = "vec3(1.0, 0.824, 0.122)";
+  var HIGHLIGHT_GRAIN = 0.75;
+  var HIGHLIGHT_SHADE_GAIN = 1.8;
+  var glslFloat2 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
+  var HIGHLIGHT_GRAIN_GLSL = (
+    /* glsl */
+    `
+float cityGrain(vec3 cell) {
+  float g = clamp(dot(cell, vec3(0.299, 0.587, 0.114)) / ${glslFloat2(PHOTO_WALL_CELL_MEAN / 255)}, 0.45, 1.1);
+  return mix(1.0, g, ${glslFloat2(HIGHLIGHT_GRAIN)});
+}`
+  );
+  var SWAP_SLOTS = 32;
+  var SWAP_VERTEX_DECLS = (
+    /* glsl */
+    `
+#ifdef CITY_SWAP
+attribute float swapSlot;
+uniform vec4 citySwapUnder[${SWAP_SLOTS / 4}];
+uniform float cityUnder;
+flat varying float vCityUnder;
+#endif`
+  );
+  var SWAP_VERTEX_BODY = (
+    /* glsl */
+    `
+#ifdef CITY_SWAP
+int citySw = int(swapSlot + 0.5) - 1;
+vCityUnder = citySw >= 0 ? citySwapUnder[citySw / 4][citySw % 4] : cityUnder;
+#endif`
+  );
+  var BOX_PANE_UV = [0.5, 0.59];
+  var VERTEX_DECLS = (
+    /* glsl */
+    `
+#define BOX_PANE_UV vec2(${BOX_PANE_UV.map((v) => v.toFixed(2)).join(", ")})
+attribute float layer;
+attribute vec4 tint;
+attribute vec4 accent;
+attribute float hidden;
+uniform float slotBase;
+uniform vec4 slotParams[CITY_SLOT_COUNT];
+varying vec2 vFacUv;
+flat varying float vLayer;
+flat varying vec4 vSlot;
+flat varying float vGrid;
+varying vec3 vTint;
+varying vec3 vAccent;
+flat varying float vHighlight;
+varying float vFacDist;
+#ifdef CITY_VARIANT_UNIFORMS
+uniform float cityForce;
+uniform float cityBoxUv;
+#endif
+${SWAP_VERTEX_DECLS}
+${HIGHLIGHT_GLSL}`
+  );
+  var VERTEX_BODY2 = (
+    /* glsl */
+    `
+${SWAP_VERTEX_BODY}
+vTint = tint.rgb; vAccent = accent.rgb;
+vHighlight = hlState(hidden);
+#ifdef CITY_VARIANT_UNIFORMS
+if (cityForce > 0.5) vHighlight = cityForce;
+#endif
+#ifdef CITY_HIGHLIGHT
+vHighlight = 1.0;
+#endif
+#ifdef CITY_DIM
+vHighlight = 2.0;
+#endif
+vGrid = 0.0;
+#ifdef CITY_SLOT
+  // WINDOW_GRID_LAYER_FLAG on the slot ordinal: a blank wall painted with the shader window grid (cityWindowGrid).
+  vGrid = step(${WINDOW_GRID_LAYER_FLAG - 0.5}, layer);
+  int cityS = int(clamp(layer - ${WINDOW_GRID_LAYER_FLAG}.0 * vGrid + 0.5, 0.0, float(CITY_SLOT_COUNT - 1)));
+  vSlot = slotParams[cityS];
+  vLayer = slotBase + float(cityS);
+  #if defined(CITY_VARIANT_UNIFORMS)
+  if (cityBoxUv > 0.5) {
+    vec3 cityN = abs(normal);
+    vec3 cityQ = position * length(modelMatrix[0].xyz);
+    vec2 cityUv = cityN.y > max(cityN.x, cityN.z) ? cityQ.xz : (cityN.x > cityN.z ? cityQ.zy : cityQ.xy);
+    // A pane cell (glass: 0..1 per pane) has no pane to span on box-projected UVs: one flat mid-pane sample, not a
+    // gradient repeating every metre inside each modelled window (BOX_PANE_UV).
+    vFacUv = vSlot.y > 0.5 ? BOX_PANE_UV : cityUv * vSlot.x;
+    vSlot.y = 0.0;
+  } else {
+    vFacUv = vSlot.y > 0.5 ? uv : uv * vSlot.x;
+  }
+  #elif defined(CITY_BOX_UV)
+    vec3 cityN = abs(normal);
+    vec3 cityQ = position * length(modelMatrix[0].xyz);
+    vec2 cityUv = cityN.y > max(cityN.x, cityN.z) ? cityQ.xz : (cityN.x > cityN.z ? cityQ.zy : cityQ.xy);
+    // A pane cell (glass: 0..1 per pane) has no pane to span on box-projected UVs: one flat mid-pane sample, not a
+    // gradient repeating every metre inside each modelled window (BOX_PANE_UV).
+    vFacUv = vSlot.y > 0.5 ? BOX_PANE_UV : cityUv * vSlot.x;
+    vSlot.y = 0.0;
+  #else
+    vFacUv = vSlot.y > 0.5 ? uv : uv * vSlot.x;
+  #endif
+#else
+  vSlot = vec4(1.0, 0.0, 1.0, 0.0);
+  vLayer = layer;
+  vFacUv = uv;
+#endif`
+  );
+  var VERTEX_HIDE = (
+    /* glsl */
+    `
+vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
+if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`
+  );
+  var FRAGMENT_DECLS2 = (
+    /* glsl */
+    `
+precision highp sampler2DArray;
+uniform sampler2DArray cells;
+uniform sampler2DArray masks;
+uniform float flatColour;
+uniform float cityFade;
+uniform float wallGain;
+${ROOF_TIER_GLSL}
+${FACADE_TIER_GLSL}
+${CELL_DEBUG_GLSL}
+${WINDOW_SDF_GLSL}
+${WINDOW_GRID_GLSL}
+varying vec2 vFacUv;
+flat varying float vLayer;
+flat varying vec4 vSlot;
+flat varying float vGrid;
+varying vec3 vTint;
+varying vec3 vAccent;
+flat varying float vHighlight;
+varying float vFacDist;
+#ifdef CITY_SWAP
+flat varying float vCityUnder;
+#endif
+${HIGHLIGHT_GRAIN_GLSL}
+${HIGHLIGHT_GLSL}`
+  );
+  var FRAGMENT_FADE2 = (
+    /* glsl */
+    `
+if (HL_GHOST(vHighlight)) discard;
+#ifdef CITY_SWAP
+float cityHash = fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296)));
+if (cityFade < 1.0 && cityHash >= cityFade) discard;
+// The complement of a replacement dissolving in over (or out from) this mesh: where it draws, this one does not.
+if (cityHash < vCityUnder) discard;
+#else
+if (cityFade < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= cityFade) discard;
+#endif`
+  );
+  var FRAGMENT_CELL = (
+    /* glsl */
+    `
+vec2 cityUv = vSlot.y > 0.5 ? clamp(vFacUv, 0.0, 1.0) : vFacUv;
+vec3 cityP = vec3(cityUv, vLayer);
+vec3 cityC; vec2 cityM;
+#ifdef CITY_SLOT
+vec4 cityCC = texture(cells, cityP); vec2 cityMM = texture(masks, cityP).rg;
+cityC = cityCC.rgb; cityM = vec2(cityMM.r, ${accentGlsl("cityMM", "cityCC")});
+if (vGrid > 0.5) cityWindowGrid(vFacUv / vSlot.x, cityC, cityM);
+#else
+cellTierSample(cityP, vFacDist, cityC, cityM);
+#ifdef CITY_WINDOW_SDF
+windowSdf(cityUv, vLayer, 1.0 - cellFar, cityC, cityM);
+#endif
+cityC = roofTierColour(cityC, cityUv, vLayer, vFacDist);
+#endif
+float cityG = cityGrain(cityC);
+cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);`
+  );
+  var UNLIT_VERTEX = (
+    /* glsl */
+    `
+uniform mat3 enuFromWorld;
+${VERTEX_DECLS}
+varying float vShade;
+void main() {
+${VERTEX_BODY2}
+#ifdef USE_INSTANCING
+  mat4 cityModel = modelMatrix * instanceMatrix;
+  gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+#else
+  mat4 cityModel = modelMatrix;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+#endif
+#ifdef CITY_SLOT
+  // The city's fixed light (threeBuildingMesh.ts wallShade and the roof formula), from the ENU normal.
+  vec3 n = normalize(enuFromWorld * (mat3(cityModel) * normal));
+${BAKED_SHADE_GLSL}
+  vShade = shade;
+#else
+  vShade = tint.a;
+#endif
+${VERTEX_HIDE}
+}`
+  );
+  var UNLIT_FRAGMENT = (
+    /* glsl */
+    `
+precision highp float;
+${FRAGMENT_DECLS2}
+varying float vShade;
+void main() {
+${FRAGMENT_FADE2}
+${FRAGMENT_CELL}
+  if (HL_PAINT(vHighlight)) {
+    float hlShade = clamp(1.0 - (1.0 - vShade) * ${glslFloat2(HIGHLIGHT_SHADE_GAIN)}, 0.6, 1.0);
+    gl_FragColor = vec4(${HIGHLIGHT_SRGB} * (flatColour > 0.5 ? 1.0 : cityG) * hlShade, 1.0);
+    return;
+  }
+  if (flatColour > 0.5) cityC = vTint;
+  cityC = hlDesat(cityC, vHighlight);
+  gl_FragColor = vec4(cityC * vShade, 1.0);
+#ifdef CELL_DEBUG_RHO
+  gl_FragColor = vec4(cellDebugColour(vLayer), 1.0);
+#endif
+}`
+  );
+  var RECORD_VERTEX_DECLS = (
+    /* glsl */
+    `
+attribute float hidden;
+flat varying float vHighlight;
+varying float vFacDist;
+#ifdef CITY_VARIANT_UNIFORMS
+uniform float cityForce;
+uniform float cityBoxUv;
+#endif
+${SWAP_VERTEX_DECLS}
+${HIGHLIGHT_GLSL}
+${FACADE_RECORD_VERTEX_DECLS}`
+  );
+  var RECORD_VERTEX_BODY = (
+    /* glsl */
+    `
+${SWAP_VERTEX_BODY}
+vHighlight = hlState(hidden);
+#ifdef CITY_VARIANT_UNIFORMS
+if (cityForce > 0.5) vHighlight = cityForce;
+#endif
+${FACADE_RECORD_VERTEX_BODY}`
+  );
+  var RECORD_FRAGMENT_DECLS = (
+    /* glsl */
+    `
+uniform float flatColour;
+uniform float cityFade;
+uniform float wallGain;
+${FACADE_RECORD_GLSL}
+flat varying float vHighlight;
+varying float vFacDist;
+#ifdef CITY_SWAP
+flat varying float vCityUnder;
+#endif
+${HIGHLIGHT_GRAIN_GLSL}
+${HIGHLIGHT_GLSL}`
+  );
+
+  // src/canalRecall/houseLine/boxCells.ts
+  var SHOP_GLASS_UV = { u0: 0.08, u1: 0.92, v0: 1 - 321 / GROUND_PX, v1: 1 - 86 / GROUND_PX };
+
+  // src/canalRecall/shopProps/bikeMeshes.generated.ts
+  var OMAFIETS_LOW = {
+    frame: [0.653, 0.106, 0.347, 0.021, -4e-3, 0.222, 9e-3, 0.067, 0.232, 0.653, 0.106, 0.347, 9e-3, 0.067, 0.232, 0.633, 0.161, 0.39, 0.633, 0.161, 0.39, 9e-3, 0.067, 0.232, 0.021, -4e-3, 0.222, 0.633, 0.161, 0.39, 0.021, -4e-3, 0.222, 0.635, 0.093, 0.416, 0.653, 0.106, 0.347, 0.633, 0.161, 0.39, 0.635, 0.093, 0.416, 0.645, -0.147, 0.352, 0.03, -0.042, 0.167, 0.021, 4e-3, 0.222, 0.645, -0.147, 0.352, 0.021, 4e-3, 0.222, 0.647, -0.079, 0.379, 0.647, -0.079, 0.379, 0.021, 4e-3, 0.222, 9e-3, -0.067, 0.232, 0.647, -0.079, 0.379, 9e-3, -0.067, 0.232, 0.627, -0.134, 0.422, 9e-3, -0.067, 0.232, 0.021, 4e-3, 0.222, 0.03, -0.042, 0.167, 0.645, -0.147, 0.352, 0.647, -0.079, 0.379, 0.627, -0.134, 0.422, 0.639, 0.08, 0.384, 0.358, 0.157, 0.686, 0.665, 0.144, 0.404, 0.665, 0.144, 0.404, 0.358, 0.157, 0.686, 0.462, 0.18, 0.667, 0.358, 0.157, 0.686, 0.265, 0.06, 0.871, 0.462, 0.18, 0.667, 0.265, 0.06, 0.871, 0.308, 0.036, 0.877, 0.462, 0.18, 0.667, 0.264, 0.012, 0.818, 0.265, 0.06, 0.871, 0.358, 0.157, 0.686, 0.625, -0.085, 0.374, 0.339, -0.122, 0.825, 0.641, -0.16, 0.384, 0.625, -0.085, 0.374, 0.308, -0.036, 0.877, 0.339, -0.122, 0.825, 0.625, -0.085, 0.374, 0.375, -0.176, 0.677, 0.308, -0.036, 0.877, 0.375, -0.176, 0.677, 0.295, 0, 0.828, 0.308, -0.036, 0.877, -0.017, -0.023, 0.222, 0.237, 0, 0.867, 0.301, 0.04, 0.841, -0.017, -0.023, 0.222, 0.301, 0.04, 0.841, 0.02, 0.046, 0.207, 0.02, 0.046, 0.207, 0.301, 0.04, 0.841, 0.301, -0.04, 0.841, 0.02, 0.046, 0.207, 0.301, -0.04, 0.841, 0.057, -0.023, 0.192, 0.301, -0.04, 0.841, 0.301, 0.04, 0.841, 0.237, 0, 0.867, -0.017, -0.023, 0.222, 0.02, 0.046, 0.207, 0.057, -0.023, 0.192, -0.026, 0.055, 0.17, -0.026, -0.055, 0.244, -6e-3, 0.055, 0.26, -6e-3, 0.055, 0.26, -0.026, -0.055, 0.244, 0.066, -0.055, 0.244, -6e-3, 0.055, 0.26, 0.066, -0.055, 0.244, 0.077, 0.055, 0.22, 0.077, 0.055, 0.22, 0.066, -0.055, 0.244, 0.046, -0.055, 0.154, 0.077, 0.055, 0.22, 0.046, -0.055, 0.154, -0.026, 0.055, 0.17, -0.026, 0.055, 0.17, -6e-3, 0.055, 0.26, 0.077, 0.055, 0.22, 0.02, 0.044, 0.207, -0.068, -0.038, 0.288, -0.068, 0.038, 0.288, 0.02, 0.044, 0.207, -0.068, 0.038, 0.288, -0.068, -0.038, 0.288, 0.02, 0.044, 0.207, -0.068, -0.038, 0.288, 0.04, -0.022, 0.239, -0.465, -0.026, 0.839, -0.473, 0, 0.959, -0.394, 0.045, 0.959, -0.465, -0.026, 0.839, -0.394, 0.045, 0.959, -0.42, 0.052, 0.839, -0.42, 0.052, 0.839, -0.394, 0.045, 0.959, -0.394, -0.045, 0.959, -0.42, 0.052, 0.839, -0.394, -0.045, 0.959, -0.375, -0.026, 0.839, -0.394, -0.045, 0.959, -0.394, 0.045, 0.959, -0.473, 0, 0.959, -0.465, -0.026, 0.839, -0.42, 0.052, 0.839, -0.375, -0.026, 0.839, 0.16, 9e-3, 0.447, -0.118, 0.037, 0.271, 0.108, 0.037, 0.472, 0.16, 9e-3, 0.447, 0.021, 9e-3, 0.247, -0.118, 0.037, 0.271, -0.074, 9e-3, 0.31, -0.195, -9e-3, 0.387, 0.021, 9e-3, 0.247, 0.124, -0.041, 0.464, -0.118, 0.037, 0.271, -0.074, 9e-3, 0.31, -0.195, -9e-3, 0.387, -0.336, 9e-3, 0.852, -0.118, 0.037, 0.271, -0.195, -9e-3, 0.387, -0.336, -9e-3, 0.852, -0.336, 9e-3, 0.852, -0.336, 9e-3, 0.852, -0.074, 9e-3, 0.31, -0.118, 0.037, 0.271, -0.074, 9e-3, 0.31, -0.265, 0.026, 0.893, -0.265, -9e-3, 0.904, -0.336, 9e-3, 0.852, -0.265, 0.026, 0.893, -0.074, 9e-3, 0.31, -0.336, 9e-3, 0.852, -0.41, 9e-3, 0.908, -0.265, 0.026, 0.893, -0.265, 0.026, 0.893, -0.41, 9e-3, 0.908, -0.265, -9e-3, 0.904, -0.336, -9e-3, 0.852, -0.396, -0.037, 0.852, -0.336, 9e-3, 0.852, -0.336, 9e-3, 0.852, -0.396, -0.037, 0.852, -0.41, 9e-3, 0.908, -0.427, 0.113, 0.847, -0.654, 0.155, 0.374, -0.676, 0.097, 0.379, -0.427, 0.113, 0.847, -0.676, 0.097, 0.379, -0.472, 0.074, 0.863, -0.46, -0.108, 0.86, -0.654, -0.155, 0.374, -0.453, -0.047, 0.852, -0.453, -0.047, 0.852, -0.654, -0.155, 0.374, -0.676, -0.097, 0.379, -0.453, -0.047, 0.852, -0.654, -0.155, 0.374, -0.46, -0.108, 0.86, -0.466, 0.05, 0.854, -0.42, -0.05, 0.918, -0.392, 0.05, 0.908, -0.392, 0.05, 0.908, -0.392, -0.05, 0.83, -0.466, 0.05, 0.854],
+    dark: [0.584, 0.169, 0.331, 4e-3, 0.191, 0.173, 0.575, 0.184, 0.361, 0.575, 0.184, 0.361, 4e-3, 0.191, 0.173, -2e-3, 0.164, 0.194, 0.517, 0.176, 0.457, 0.68, 0.194, 0.484, 0.522, 0.191, 0.436, 0.522, 0.191, 0.436, 0.68, 0.194, 0.484, 0.682, 0.169, 0.476, -0.143, 0.299, 1.161, -0.28, 0.325, 1.209, -0.137, 0.281, 1.238, -0.28, 0.325, 1.209, -0.436, 0.225, 1.22, -0.137, 0.281, 1.238, -0.143, 0.299, 1.161, -0.436, 0.225, 1.22, -0.28, 0.325, 1.209, -0.339, 0.23, 1.177, -0.436, 0.225, 1.22, -0.143, 0.299, 1.161, -0.339, 0.23, 1.177, -0.415, -0.12, 1.214, -0.436, 0.225, 1.22, -0.436, 0.225, 1.22, -0.415, -0.12, 1.214, -0.339, 0.23, 1.177, -0.488, 0.119, 1.171, -0.492, -0.114, 1.205, -0.436, 0.225, 1.22, -0.415, -0.12, 1.214, -0.488, 0.119, 1.171, -0.436, 0.225, 1.22, -0.492, -0.114, 1.205, -0.415, -0.12, 1.214, -0.436, 0.225, 1.22, -0.415, -0.12, 1.214, -0.492, -0.114, 1.205, -0.488, 0.119, 1.171, -0.415, -0.12, 1.214, -0.444, -0.213, 1.184, -0.492, -0.114, 1.205, -0.492, -0.114, 1.205, -0.268, -0.312, 1.24, -0.415, -0.12, 1.214, -0.415, -0.12, 1.214, -0.136, -0.254, 1.217, -0.444, -0.213, 1.184, -0.268, -0.312, 1.24, -0.136, -0.254, 1.217, -0.415, -0.12, 1.214, -0.136, -0.254, 1.217, -0.144, -0.326, 1.182, -0.444, -0.213, 1.184, -0.136, 0.278, 1.248, -0.089, 0.251, 1.169, -0.145, 0.328, 1.167, -0.138, -0.309, 1.246, -0.095, -0.332, 1.164, -0.139, -0.247, 1.173, 0.56, 0.11, 0.868, 0.568, -0.11, 0.872, 0.552, -0.11, 0.887, 0.56, 0.11, 0.868, 0.552, -0.11, 0.887, 0.56, 0.11, 0.89, 0.56, 0.11, 0.89, 0.552, -0.11, 0.887, 0.568, -0.11, 0.872, 0.56, 0.11, 0.89, 0.568, -0.11, 0.872, 0.56, 0.11, 0.868, 0.82, 0.102, 0.872, 0.812, -0.11, 0.872, 0.828, -0.11, 0.887, 0.82, 0.102, 0.872, 0.828, -0.11, 0.887, 0.82, 0.118, 0.887, 0.82, 0.118, 0.887, 0.828, -0.11, 0.887, 0.812, -0.11, 0.872, 0.82, 0.118, 0.887, 0.812, -0.11, 0.872, 0.82, 0.102, 0.872, 0.56, 0.11, 0.89, 0.82, 0.118, 0.887, 0.82, 0.102, 0.872, 0.56, 0.11, 0.89, 0.82, 0.102, 0.872, 0.56, 0.11, 0.868, 0.552, -0.11, 0.887, 0.828, -0.11, 0.887, 0.812, -0.11, 0.872, 0.552, -0.11, 0.887, 0.812, -0.11, 0.872, 0.568, -0.11, 0.872, -0.335, 0, 0.638, -0.472, 0, 0.743, -0.456, 0, 0.778, -0.335, 0, 0.638, -0.456, 0, 0.778, -0.306, 0, 0.662, -0.472, 0, 0.743, -0.64, 0, 0.781, -0.64, 0, 0.819, -0.472, 0, 0.743, -0.64, 0, 0.819, -0.456, 0, 0.778, -0.64, 0, 0.781, -0.808, 0, 0.743, -0.824, 0, 0.778, -0.64, 0, 0.781, -0.824, 0, 0.778, -0.64, 0, 0.819, -0.808, 0, 0.743, -0.945, 0, 0.638, -0.974, 0, 0.662, -0.808, 0, 0.743, -0.974, 0, 0.662, -0.824, 0, 0.778, 1, 0, 0.55, 0.89, 0, 0.692, 0.914, 0, 0.721, 1, 0, 0.55, 0.914, 0, 0.721, 1.035, 0, 0.566, 0.89, 0, 0.692, 0.73, 0, 0.771, 0.738, 0, 0.808, 0.89, 0, 0.692, 0.738, 0, 0.808, 0.914, 0, 0.721, 0.73, 0, 0.771, 0.55, 0, 0.771, 0.542, 0, 0.808, 0.73, 0, 0.771, 0.542, 0, 0.808, 0.738, 0, 0.808, 0.55, 0, 0.771, 0.39, 0, 0.692, 0.366, 0, 0.721, 0.55, 0, 0.771, 0.366, 0, 0.721, 0.542, 0, 0.808, 0.39, 0, 0.692, 0.28, 0, 0.55, 0.245, 0, 0.566, 0.39, 0, 0.692, 0.245, 0, 0.566, 0.366, 0, 0.721],
+    saddle: [0.19, 0, 0.937, 0.282, 0.09, 0.92, 0.45, 0, 0.937, 0.19, 0, 0.937, 0.344, 0.056, 0.982, 0.282, 0.09, 0.92, 0.282, 0.09, 0.92, 0.344, 0.056, 0.982, 0.45, 0, 0.937, 0.45, 0, 0.937, 0.344, 0.056, 0.982, 0.396, -0.081, 0.937, 0.19, 0, 0.937, 0.45, 0, 0.937, 0.282, -0.09, 0.92, 0.282, -0.09, 0.92, 0.45, 0, 0.937, 0.396, -0.081, 0.937, 0.13, 0, 0.929, 0.2, -0.046, 0.944, 0.265, 0.019, 0.929],
+    tyre: [-0.301, 0, 0.384, -0.346, 0, 0.554, -0.307, 0, 0.577, -0.301, 0, 0.384, -0.307, 0, 0.577, -0.256, 0, 0.384, -0.346, 0, 0.554, -0.47, 0, 0.678, -0.448, 0, 0.717, -0.346, 0, 0.554, -0.448, 0, 0.717, -0.307, 0, 0.577, -0.47, 0, 0.678, -0.64, 0, 0.724, -0.64, 0, 0.769, -0.47, 0, 0.678, -0.64, 0, 0.769, -0.448, 0, 0.717, -0.64, 0, 0.724, -0.81, 0, 0.678, -0.832, 0, 0.717, -0.64, 0, 0.724, -0.832, 0, 0.717, -0.64, 0, 0.769, -0.81, 0, 0.678, -0.934, 0, 0.554, -0.973, 0, 0.577, -0.81, 0, 0.678, -0.973, 0, 0.577, -0.832, 0, 0.717, -0.934, 0, 0.554, -0.979, 0, 0.384, -1.024, 0, 0.384, -0.934, 0, 0.554, -1.024, 0, 0.384, -0.973, 0, 0.577, -0.979, 0, 0.384, -0.934, 0, 0.215, -0.973, 0, 0.192, -0.979, 0, 0.384, -0.973, 0, 0.192, -1.024, 0, 0.384, -0.934, 0, 0.215, -0.81, 0, 0.09, -0.832, 0, 0.051, -0.934, 0, 0.215, -0.832, 0, 0.051, -0.973, 0, 0.192, -0.81, 0, 0.09, -0.64, 0, 0.045, -0.64, 0, 0, -0.81, 0, 0.09, -0.64, 0, 0, -0.832, 0, 0.051, -0.64, 0, 0.045, -0.47, 0, 0.09, -0.448, 0, 0.051, -0.64, 0, 0.045, -0.448, 0, 0.051, -0.64, 0, 0, -0.47, 0, 0.09, -0.346, 0, 0.215, -0.307, 0, 0.192, -0.47, 0, 0.09, -0.307, 0, 0.192, -0.448, 0, 0.051, -0.346, 0, 0.215, -0.301, 0, 0.384, -0.256, 0, 0.384, -0.346, 0, 0.215, -0.256, 0, 0.384, -0.307, 0, 0.192, 0.979, 0, 0.384, 0.934, 0, 0.554, 0.973, 0, 0.577, 0.979, 0, 0.384, 0.973, 0, 0.577, 1.024, 0, 0.384, 0.934, 0, 0.554, 0.81, 0, 0.678, 0.832, 0, 0.717, 0.934, 0, 0.554, 0.832, 0, 0.717, 0.973, 0, 0.577, 0.81, 0, 0.678, 0.64, 0, 0.724, 0.64, 0, 0.769, 0.81, 0, 0.678, 0.64, 0, 0.769, 0.832, 0, 0.717, 0.64, 0, 0.724, 0.47, 0, 0.678, 0.448, 0, 0.717, 0.64, 0, 0.724, 0.448, 0, 0.717, 0.64, 0, 0.769, 0.47, 0, 0.678, 0.346, 0, 0.554, 0.307, 0, 0.577, 0.47, 0, 0.678, 0.307, 0, 0.577, 0.448, 0, 0.717, 0.346, 0, 0.554, 0.301, 0, 0.384, 0.256, 0, 0.384, 0.346, 0, 0.554, 0.256, 0, 0.384, 0.307, 0, 0.577, 0.301, 0, 0.384, 0.346, 0, 0.215, 0.307, 0, 0.192, 0.301, 0, 0.384, 0.307, 0, 0.192, 0.256, 0, 0.384, 0.346, 0, 0.215, 0.47, 0, 0.09, 0.448, 0, 0.051, 0.346, 0, 0.215, 0.448, 0, 0.051, 0.307, 0, 0.192, 0.47, 0, 0.09, 0.64, 0, 0.045, 0.64, 0, 0, 0.47, 0, 0.09, 0.64, 0, 0, 0.448, 0, 0.051, 0.64, 0, 0.045, 0.81, 0, 0.09, 0.832, 0, 0.051, 0.64, 0, 0.045, 0.832, 0, 0.051, 0.64, 0, 0, 0.81, 0, 0.09, 0.934, 0, 0.215, 0.973, 0, 0.192, 0.81, 0, 0.09, 0.973, 0, 0.192, 0.832, 0, 0.051, 0.934, 0, 0.215, 0.979, 0, 0.384, 1.024, 0, 0.384, 0.934, 0, 0.215, 1.024, 0, 0.384, 0.973, 0, 0.192],
+    chrome: [-0.547, 0, 0.909, -0.512, 0, 0.929, -0.5, 0, 0.862, -0.342, 0, 0.384, -0.382, 0, 0.533, -0.346, 0, 0.554, -0.342, 0, 0.384, -0.346, 0, 0.554, -0.301, 0, 0.384, -0.382, 0, 0.533, -0.491, 0, 0.642, -0.47, 0, 0.678, -0.382, 0, 0.533, -0.47, 0, 0.678, -0.346, 0, 0.554, -0.491, 0, 0.642, -0.64, 0, 0.682, -0.64, 0, 0.724, -0.491, 0, 0.642, -0.64, 0, 0.724, -0.47, 0, 0.678, -0.64, 0, 0.682, -0.789, 0, 0.642, -0.81, 0, 0.678, -0.64, 0, 0.682, -0.81, 0, 0.678, -0.64, 0, 0.724, -0.789, 0, 0.642, -0.898, 0, 0.533, -0.934, 0, 0.554, -0.789, 0, 0.642, -0.934, 0, 0.554, -0.81, 0, 0.678, -0.898, 0, 0.533, -0.938, 0, 0.384, -0.979, 0, 0.384, -0.898, 0, 0.533, -0.979, 0, 0.384, -0.934, 0, 0.554, -0.938, 0, 0.384, -0.898, 0, 0.236, -0.934, 0, 0.215, -0.938, 0, 0.384, -0.934, 0, 0.215, -0.979, 0, 0.384, -0.898, 0, 0.236, -0.789, 0, 0.127, -0.81, 0, 0.09, -0.898, 0, 0.236, -0.81, 0, 0.09, -0.934, 0, 0.215, -0.789, 0, 0.127, -0.64, 0, 0.087, -0.64, 0, 0.045, -0.789, 0, 0.127, -0.64, 0, 0.045, -0.81, 0, 0.09, -0.64, 0, 0.087, -0.491, 0, 0.127, -0.47, 0, 0.09, -0.64, 0, 0.087, -0.47, 0, 0.09, -0.64, 0, 0.045, -0.491, 0, 0.127, -0.382, 0, 0.236, -0.346, 0, 0.215, -0.491, 0, 0.127, -0.346, 0, 0.215, -0.47, 0, 0.09, -0.382, 0, 0.236, -0.342, 0, 0.384, -0.301, 0, 0.384, -0.382, 0, 0.236, -0.301, 0, 0.384, -0.346, 0, 0.215, 0.938, 0, 0.384, 0.898, 0, 0.533, 0.934, 0, 0.554, 0.938, 0, 0.384, 0.934, 0, 0.554, 0.979, 0, 0.384, 0.898, 0, 0.533, 0.789, 0, 0.642, 0.81, 0, 0.678, 0.898, 0, 0.533, 0.81, 0, 0.678, 0.934, 0, 0.554, 0.789, 0, 0.642, 0.64, 0, 0.682, 0.64, 0, 0.724, 0.789, 0, 0.642, 0.64, 0, 0.724, 0.81, 0, 0.678, 0.64, 0, 0.682, 0.491, 0, 0.642, 0.47, 0, 0.678, 0.64, 0, 0.682, 0.47, 0, 0.678, 0.64, 0, 0.724, 0.491, 0, 0.642, 0.382, 0, 0.533, 0.346, 0, 0.554, 0.491, 0, 0.642, 0.346, 0, 0.554, 0.47, 0, 0.678, 0.382, 0, 0.533, 0.342, 0, 0.384, 0.301, 0, 0.384, 0.382, 0, 0.533, 0.301, 0, 0.384, 0.346, 0, 0.554, 0.342, 0, 0.384, 0.382, 0, 0.236, 0.346, 0, 0.215, 0.342, 0, 0.384, 0.346, 0, 0.215, 0.301, 0, 0.384, 0.382, 0, 0.236, 0.491, 0, 0.127, 0.47, 0, 0.09, 0.382, 0, 0.236, 0.47, 0, 0.09, 0.346, 0, 0.215, 0.491, 0, 0.127, 0.64, 0, 0.087, 0.64, 0, 0.045, 0.491, 0, 0.127, 0.64, 0, 0.045, 0.47, 0, 0.09, 0.64, 0, 0.087, 0.789, 0, 0.127, 0.81, 0, 0.09, 0.64, 0, 0.087, 0.81, 0, 0.09, 0.64, 0, 0.045, 0.789, 0, 0.127, 0.898, 0, 0.236, 0.934, 0, 0.215, 0.789, 0, 0.127, 0.934, 0, 0.215, 0.81, 0, 0.09, 0.898, 0, 0.236, 0.938, 0, 0.384, 0.979, 0, 0.384, 0.898, 0, 0.236, 0.979, 0, 0.384, 0.934, 0, 0.215, -0.402, 0, 0.849, -0.429, 0.016, 0.849, -0.429, 0.016, 1.089, -0.402, 0, 0.849, -0.429, 0.016, 1.089, -0.402, 0, 1.089, -0.429, 0.016, 0.849, -0.429, -0.016, 0.849, -0.429, -0.016, 1.089, -0.429, 0.016, 0.849, -0.429, -0.016, 1.089, -0.429, 0.016, 1.089]
+  };
+
+  // src/canalRecall/shopProps/props.ts
+  var BIKE_PALETTE = [
+    { hex: "#161616", w: 5 },
+    { hex: "#1f2a3d", w: 2.5 },
+    { hex: "#29402f", w: 2 },
+    { hex: "#d6cbae", w: 1.5 },
+    { hex: "#6b1e2a", w: 1.5 },
+    { hex: "#3a3d40", w: 1 },
+    { hex: "#a9cfc6", w: 0.5 },
+    { hex: "#e4b9c2", w: 0.4 },
+    { hex: "#b8c8e0", w: 0.4 }
+  ];
+  var BIKE_HEXES = BIKE_PALETTE.map((c) => c.hex);
+  var OMAFIETS_SIZE = (() => {
+    const all = Object.values(OMAFIETS_LOW).flatMap((a) => [...a]), xs = all.filter((_, i) => i % 3 === 0), ys = all.filter((_, i) => i % 3 === 1);
+    return { lengthM: Math.max(...xs) - Math.min(...xs), widthM: Math.max(...ys) - Math.min(...ys) };
+  })();
+  var PRODUCE = {
+    apples: { hex: "#b8232b", hex2: "#d8452f", h: 0.05 },
+    oranges: { hex: "#ee8a1c", hex2: "#f2a23a", h: 0.05 },
+    greens: { hex: "#4f8a2e", hex2: "#7cb342", h: 0.05 },
+    bananas: { hex: "#f2d23a", hex2: "#d9c22e", h: 0.03 },
+    purple: { hex: "#4e2350", hex2: "#6a2f6e", h: 0.04 },
+    tomatoes: { hex: "#d8452f", hex2: "#c0392b", h: 0.04 },
+    lemons: { hex: "#f4e04d", hex2: "#e8cf2a", h: 0.04 },
+    potatoes: { hex: "#b8955f", hex2: "#a07f4c", h: 0.04 }
+  };
+  var POSTCARD_SPINNER_TRIS = 24 + 5 * 32;
+
+  // src/canalRecall/shopProps/layout.ts
+  var WIDTH = { stylingStation: 0.84, postcardSpinner: 0.62, bike: OMAFIETS_SIZE.lengthM, perpBike: OMAFIETS_SIZE.widthM, windowBike: OMAFIETS_SIZE.lengthM, bakfiets: 2.3, crate: 0.5, bucketTier: 1.2, plant: 0.4, barberStation: 0.8, washBasin: 0.6, counter: 1.1, shelfUnit: 1.4 };
+  var PRODUCE_ORDER = Object.keys(PRODUCE);
+
+  // src/canalRecall/retailFront.ts
+  var FRONT = {
+    /** Board under the ground storey's top (m), its height and how far it stands out. */
+    fasciaGapM: 0.12,
+    fasciaM: 0.6,
+    fasciaOutM: 0.12,
+    // Round 3b: letters and logos stand 3 cm proud of the board (raised letters). At 5 mm they z-fought the board at ride
+    // distance and read as dotted glyphs (Utrechtsestraat 61 zoom).
+    letterOutM: 0.03,
+    /** The window content's zone: from the stall riser to a little under the fascia. */
+    riserM: 0.5,
+    headGapM: 0.18,
+    /** Window content stands this far proud of the wall (the glass plane in the texture). */
+    contentOutM: 0.02,
+    /** At most this much of a long wall carries one template front (m): round 2's Kinkerstraat sheet showed 14 m fronts
+     *  over what the photo has as two or three shops; the Haarlemmerdijk traces' shopfronts are 4-8 m. */
+    maxSpanM: 9,
+    /** Round 2 doors: one per front (48 of the 66 traced Haarlemmerdijk fronts had one, ~0.75 m leaf), its head at most
+     *  this high, the frame's depth proud of the wall, and a traced door's recess when the trace gives none. */
+    doorM: 1,
+    doorHeadM: 2.4,
+    frameOutM: 0.09,
+    recessM: 0.5,
+    /** Round 3 (lane retail-look-20261114): the fascia's cornice cap (height, how far out) and the bead under the board;
+     *  the end posts, mullions (at most paneMaxM apart) and the transom bar at the door head; the sill over the riser;
+     *  the share of the glass's height that reflects the street. */
+    capM: 0.08,
+    capOutM: 0.2,
+    beadM: 0.04,
+    postM: 0.14,
+    mullionM: 0.06,
+    paneMaxM: 1.9,
+    transomM: 0.08,
+    sillOutM: 0.06,
+    reflectShare: 0.34
+  };
+  var INSIDE = { o0: FRONT.contentOutM + 2e-3, o1: FRONT.contentOutM + 0.022, deepM: 2.5, squash: 0.012, riserOutM: FRONT.contentOutM + 0.03 };
+
+  // src/canalRecall/retailFit/historic-puis.json
+  var historic_puis_default = {
+    version: 1,
+    about: "Register-pui monuments staged for the historic-pui host (historicPui.ts): published = drawn by default after a blind A/B by row; staged = only with ?retailFit=1. Lane retail-fit-20261120.",
+    puis: {
+      "0363100012168323": {
+        status: "staged",
+        review: "not drawn: the template stays (unread)",
+        template: "brownBar",
+        word: "BAR DU",
+        monument: "['3737', '4993']",
+        row: "",
+        source: "RCE monument register ['3737', '4993']: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "unread",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012168323 (all-walls.ts, square-on): no crop shows the pui (walls 186/279 frame neighbours)"
+      },
+      "0363100012169153": {
+        status: "staged",
+        review: "not drawn: the template stays (unread)",
+        template: "brownBar",
+        word: "MARCELLA",
+        monument: "273",
+        row: "",
+        source: "RCE monument register 273: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "unread",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012169153 (all-walls.ts, square-on): red-and-white striped awnings cover the sign zone"
+      },
+      "0363100012171123": {
+        status: "published",
+        review: "Published 2026-11-20 (round 5): kit pui won the blind on close browser crops (artifacts/retail-fit/blind-puis-r5, sides seeded, fresh opus judge), low. judge: closer than the bottle-lit template; still all black where the crop may show a cream frame and an arched centre door (re-read the frame on a square-on Leentje crop). Round 6 (doors, bars, top lights) beat round 5 in a blind (artifacts/retail-fit/blind-puis-r6p, fresh opus judge), high: cream pilasters and a centre door; no arch.",
+        template: "brownBar",
+        word: "LEENTJE",
+        monument: "5715",
+        row: "",
+        source: "RCE monument register 5715: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "band",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012171123 (all-walls.ts, square-on): CAFE LEENTJE painted on the flat frieze over the pui; script on the glass too",
+        front: {
+          frame: "#1f1d1b",
+          plinth: "#1f1d1b",
+          door: "#2a1f18",
+          sign: {
+            kind: "band",
+            ink: "#c9a650"
+          },
+          doors: [
+            {
+              at: 0.5
+            }
+          ],
+          pilaster: "#e3dccb"
+        },
+        frontSource: "Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012171123 (round 4, square-on) and the round-4 close crops (blind-puis-r4): black pui and frieze, CAFE LEENTJE in gilt capitals on the frieze, single-sheet windows, dark timber door; round 6 doors/glass on the same crops: arched centre door between two windows; cream pilasters on the dark pui"
+      },
+      "0363100012171655": {
+        status: "published",
+        review: "round 5: kit pui staged; not judged (the template front is out of view at every house-frames pose tried) Published 2026-11-20 (round 6): kit pui won the blind vs the template at the template pose (artifacts/retail-fit/blind-puis-r6n2, final code, fresh opus judge), high. Round 7 (blade or sash) beat round 6 in a blind (artifacts/retail-fit/blind-puis-r7, fresh opus judge), med: the black board on its bracket at the right (the photo's hangs higher, larger).",
+        template: "brownBar",
+        word: "ELFDE GEBOD",
+        monument: "6502",
+        row: "",
+        source: "RCE monument register 6502: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "glass",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012171655 (all-walls.ts, square-on): script lettering on the windows; no board",
+        front: {
+          frame: "#ece6d6",
+          plinth: "#3a2e26",
+          sign: {
+            kind: "glass",
+            ink: "#e9dcb0",
+            script: true
+          },
+          doors: [
+            {
+              at: 0.12,
+              w: 0.9
+            },
+            {
+              at: 0.45,
+              w: 0.9
+            }
+          ],
+          door: "#7a1f1c",
+          blade: {
+            at: 0.8,
+            z: 5.9,
+            w: 0.9,
+            h: 1.6,
+            shape: "rect",
+            board: "#1c1b1a",
+            iron: "#1c1b1a"
+          }
+        },
+        frontSource: "Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012171655 (round 4, square-on) and the round-4 close crops (blind-puis-r4): cream frames and pilasters, script lettering on the windows, dark plinth; round 6, at the template pose (TMX7316010203-001547_pano_0000_000514): two red doors at the left, the lettered window at the right; round 7 blade at the published pose: a black board with gilt lettering (not legible) on a scrolled iron bracket over the window, at the first-floor sill; round 8 re-read (scripts/retail-fit/blade-measure.ts on the pose photo: px per metre at the blade from the ground line and the eye height (horizon method), and from the nearest door leaf at 2.3 m; the mean of the two, about +-20%); round 8 blind vs main: won"
+      },
+      "0363100012171790": {
+        status: "published",
+        review: 'Published 2026-11-20 (round 5): kit pui won the blind on close browser crops (artifacts/retail-fit/blind-puis-r5, sides seeded, fresh opus judge), med-high. judge: cream frame, gridded panes and red script match; still a short "Stoof" for the long "Cafe Bar de Stoof", solid transom blocks. Round 6 (doors, bars, top lights) beat round 5 in a blind (artifacts/retail-fit/blind-puis-r6p, fresh opus judge), high: the red door at the left, a solid pane grid; the photo has white 6-over-6 sashes and a diamond transom. Round 7: a brown pui with white sashes lost to round 6 in the blind (the judge read the front as cream-framed), so it is not kept.',
+        template: "brownBar",
+        word: "STOOF",
+        monument: "['106', '5685', '5686', '5687']",
+        row: "",
+        source: "RCE monument register ['106', '5685', '5686', '5687']: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "neon",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012171790 (all-walls.ts, square-on): red script painted on the facade band (round-3 browser photo, house-frames pose 2025)",
+        front: {
+          frame: "#e6dfcb",
+          plinth: "#3b2c24",
+          panes: [
+            3,
+            4
+          ],
+          door: "#7a1f1c",
+          sign: {
+            kind: "neon",
+            ink: "#d8323a",
+            script: true
+          },
+          doors: [
+            {
+              at: 0
+            }
+          ]
+        },
+        frontSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012171790 (round 4, square-on) and the round-4 close crops (blind-puis-r4): cream frames with small panes (3 x 4), dark plinth, red door; "Cafe Bar de Stoof" a red script neon tube over the pui (sign corrected from band); round 6 doors/glass on the same crops: the red door at the left end, small-paned windows to its right'
+      },
+      "0363100012172030": {
+        status: "staged",
+        review: "round 5: kit pui staged; not judged (the template front is out of view at every house-frames pose tried); round 6: no panorama within 35 m at under 55 deg of the template wall (a narrow street), so no blind",
+        template: "brownBar",
+        word: "KEFFER",
+        monument: "6294",
+        row: "",
+        source: "RCE monument register 6294: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "glass",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012172030 (all-walls.ts, square-on): red painted pui, round logo lettered on the glass; no board",
+        front: {
+          frame: "#7e1d1a",
+          plinth: "#6e1a17",
+          door: "#6e1a17",
+          sign: {
+            kind: "glass",
+            ink: "#f2efe6"
+          }
+        },
+        frontSource: "Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012172030 (round 4, square-on) and the round-4 close crops (blind-puis-r4): red painted pui with panelled red plinth and door, the name lettered on the glass"
+      },
+      "0363100012172035": {
+        status: "published",
+        review: "Published 2026-11-20 (round 5): kit pui won the blind on close browser crops (artifacts/retail-fit/blind-puis-r5, sides seeded, fresh opus judge), high. judge: dark glass between cream pilasters with script on the glass, no fascia, as on the photo; still one glass field without the mullion/door split. Round 6 (doors, bars, top lights) beat round 5 in a blind (artifacts/retail-fit/blind-puis-r6p, fresh opus judge), med: the door at the left and separate bays; the cream pilasters and dark stall panels missing. Round 7 (blade or sash) beat round 6 in a blind (artifacts/retail-fit/blind-puis-r7, fresh opus judge), med: the round white T blade (the photo's larger, higher).",
+        template: "brownBar",
+        word: "TRIBE",
+        monument: "['6261', '6262']",
+        row: "",
+        source: "RCE monument register ['6261', '6262']: element 'Winkelpui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "glass",
+        signSource: 'Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012172035 (all-walls.ts, square-on): "Cafe & Coffee Bar" lettered on the glass of a black pui; no board',
+        front: {
+          frame: "#1c1b1a",
+          pilaster: "#e3dccb",
+          plinth: "#1c1b1a",
+          sign: {
+            kind: "glass",
+            ink: "#f2efe6",
+            script: true
+          },
+          doors: [
+            {
+              at: 0
+            }
+          ],
+          blade: {
+            at: 0.35,
+            z: 5.5,
+            w: 1.1,
+            h: 1.1,
+            shape: "round",
+            board: "#efece4",
+            iron: "#1c1b1a",
+            glyph: "T",
+            ink: "#1c1b1a"
+          }
+        },
+        frontSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012172035 (round 4, square-on) and the round-4 close crops (blind-puis-r4): black pui between cream cast-iron pilasters, "Cafe & Coffee Bar" etched white on the glass; round 6 doors/glass on the same crops: the "Entrance" door at the left end, then the glazed windows; round 7 blade at the published pose: a round white disc with the Tribe logo on an iron bracket at the storey line, over the pilaster right of the door; round 8 re-read (scripts/retail-fit/blade-measure.ts on the pose photo: px per metre at the blade from the ground line and the eye height (horizon method), and from the nearest door leaf at 2.3 m; the mean of the two, about +-20%); round 8 blind vs main: won'
+      },
+      "0363100012173636": {
+        status: "published",
+        review: "Published 2026-11-20 (round 5): kit pui won the blind on close browser crops (artifacts/retail-fit/blind-puis-r5, sides seeded, fresh opus judge), low. judge: the cafe is mostly hidden on the photo; the cream frame fits the white corner better than the dark template. Round 6: the door read tied round 5 (the shop is hidden on the photo), so it is not kept.",
+        template: "brownBar",
+        word: "T SMALLE",
+        monument: "990",
+        row: "",
+        source: "RCE monument register 990: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "glass",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012173636 (all-walls.ts, square-on): white pui, the name lettered small on the windows; a hanging bracket sign, no board",
+        front: {
+          frame: "#eeebe3",
+          plinth: "#d9d4c8",
+          panes: [
+            2,
+            3
+          ],
+          door: "#2f3a33",
+          sign: {
+            kind: "glass",
+            ink: "#f2efe6",
+            script: true
+          }
+        },
+        frontSource: "Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012173636 (round 4, square-on) and the round-4 close crops (blind-puis-r4): white pui, small-paned windows (2 x 3), the name small on the glass, dark green door"
+      },
+      "0363100012175493": {
+        status: "staged",
+        review: "not drawn: the template stays (unread)",
+        template: "brownBar",
+        word: "DOKTER",
+        monument: "5050",
+        row: "",
+        source: "RCE monument register 5050: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "unread",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012175493 (all-walls.ts, square-on): the pose frames the Kalverstraat shop next door, not the cafe"
+      },
+      "0363100012175559": {
+        status: "staged",
+        review: "not drawn: the template stays (unread)",
+        template: "brownBar",
+        word: "BAR BLEND",
+        monument: "['4844', '4845']",
+        row: "",
+        source: "RCE monument register ['4844', '4845']: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "unread",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012175559 (all-walls.ts, square-on): crops show brick and one window only"
+      },
+      "0363100012175623": {
+        status: "staged",
+        review: "not drawn: the template stays (board)",
+        template: "brownBar",
+        word: "SOHO",
+        monument: "4861",
+        row: "",
+        source: "RCE monument register 4861: element 'Pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "board",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012175623 (all-walls.ts, square-on): SOHO on a black projecting board/canopy over the doors"
+      },
+      "0363100012175701": {
+        status: "staged",
+        review: "not drawn: the template stays (board)",
+        template: "brownBar",
+        word: "ARENDSNEST",
+        monument: "1728",
+        row: "",
+        source: "RCE monument register 1728: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "board",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012175701 (all-walls.ts, square-on): dark red awnings with the name over the windows"
+      },
+      "0363100012182544": {
+        status: "staged",
+        review: "not drawn: the template stays (board)",
+        template: "brownBar",
+        word: "CASABLANCA",
+        monument: "6550",
+        row: "",
+        source: "RCE monument register 6550: element 'Pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "board",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012182544 (all-walls.ts, square-on): yellow CASABLANCA board over the door"
+      },
+      "0363100012182724": {
+        status: "staged",
+        review: "not drawn: the template stays (unread)",
+        template: "brownBar",
+        word: "RODE LAARS",
+        monument: "6505",
+        row: "",
+        source: "RCE monument register 6505: element 'pui' (monument-facts.json); template brownBar (shop-templates.json)",
+        sign: "unread",
+        signSource: "Gemeente Amsterdam panorama crop, artifacts/retail-fit/photos/puis/0363100012182724 (all-walls.ts, square-on): crops show brick and a shutter only"
+      },
+      "0363100012172609": {
+        status: "published",
+        template: "hairdresser",
+        word: "CIRKEL",
+        monument: "952",
+        source: "RCE monument register 952: element 'pui' (monument-facts.json); template hairdresser (shop-templates.json)",
+        sign: "none",
+        signSource: "Read on the Gemeente Amsterdam panorama at the template pose (artifacts/retail-fit/frames-puis-r6/off/pui-cirkel/photo.jpg, TMX7316010203-001054_pano_0000_004147), round 6: white pui, one large sheet window under a transom at the left, the black door right of centre, a narrow light at the right; no lettering on the pui",
+        review: "Published 2026-11-20 (round 6): kit pui won the blind vs the template at the template pose (artifacts/retail-fit/blind-puis-r6n2, final code, fresh opus judge), high. Round 7 (blade or sash) beat round 6 in a blind (artifacts/retail-fit/blind-puis-r7, fresh opus judge), med: the round disc on the left (the photo's larger, dark-rimmed).",
+        front: {
+          frame: "#e8e4da",
+          plinth: "#1f1d1b",
+          door: "#1f1d1b",
+          sheet: true,
+          doors: [
+            {
+              at: 0.68,
+              w: 0.85
+            }
+          ],
+          sign: {
+            kind: "none",
+            ink: "#1f1d1b"
+          },
+          blade: {
+            at: 0,
+            z: 4.8,
+            w: 1.1,
+            h: 1.1,
+            shape: "round",
+            board: "#e6e4de",
+            iron: "#1c1b1a"
+          }
+        },
+        frontSource: "Read on the Gemeente Amsterdam panorama at the template pose (artifacts/retail-fit/frames-puis-r6/off/pui-cirkel/photo.jpg, TMX7316010203-001054_pano_0000_004147), round 6: white pui, one large sheet window under a transom at the left, the black door right of centre, a narrow light at the right; no lettering on the pui; round 7 blade at the published pose: a large round disc on the left pilaster at the storey line; round 8 re-read (scripts/retail-fit/blade-measure.ts on the pose photo: px per metre at the blade from the ground line and the eye height (horizon method), and from the nearest door leaf at 2.3 m; the mean of the two, about +-20%); round 8 blind vs main: won"
+      },
+      "0363100012175048": {
+        status: "published",
+        template: "hairdresser",
+        word: "LEGENDS",
+        monument: "1985",
+        source: "RCE monument register 1985: element 'pui' (monument-facts.json); template hairdresser (shop-templates.json)",
+        sign: "glass",
+        signSource: "Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012175048 (round 5, square-on): cream-painted pui, one large window with the barber logo on the glass, a small box sign; no fascia",
+        front: {
+          frame: "#e8e4d8",
+          plinth: "#d9d4c8",
+          sign: {
+            kind: "glass",
+            ink: "#f2efe6"
+          },
+          doors: [
+            {
+              at: 0
+            }
+          ],
+          sheet: true,
+          blade: {
+            at: 0.1,
+            z: 3,
+            w: 0.45,
+            h: 0.4,
+            shape: "rect",
+            board: "#e8e6e0",
+            iron: "#1c1b1a"
+          }
+        },
+        frontSource: "Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012175048 (round 5, square-on): cream-painted pui, one large window with the barber logo on the glass, a small box sign; no fascia; round 6 doors/glass on the same crops: door at the left (barber pole), one large pane under a transom to its right; round 7 blade at the published pose: a small white box sign with the logo over the door (and a barber pole and flag, which the kit cannot say); round 8 re-read (blade-measure.ts: higher, larger) lost its blind (med): the photo hangs it at fascia level, kept at the round 7 read",
+        review: "Published 2026-11-20 (round 5b): kit pui won the blind on close browser crops (artifacts/retail-fit/blind-puis-r5b, sides seeded, fresh opus judge), med. judge: cream frame, no fascia board; the kit bay grid invents mullions where the photo has one big pane under a transom. Round 6 (doors, bars, top lights) beat round 5 in a blind (artifacts/retail-fit/blind-puis-r6p, fresh opus judge), med: a left door and one big pane under top lights; LEGENDS lettering invented (the photo has a round logo). Round 7 (blade or sash) beat round 6 in a blind (artifacts/retail-fit/blind-puis-r7, fresh opus judge), med: the small white box sign at the top left (no barber pole)."
+      },
+      "0363100012175133": {
+        status: "staged",
+        template: "coffeeshop",
+        word: "POPEYE",
+        monument: "1369",
+        source: "RCE monument register 1369: element 'Winkelpui' (monument-facts.json); template coffeeshop (shop-templates.json)",
+        sign: "unread",
+        signSource: "Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012175133 (round 5, square-on): crops do not show the sign zone legibly; round 6: the template pose (TMX7316010203-001054_pano_0000_002341) is blocked by a traffic sign",
+        review: "not drawn: the template stays"
+      },
+      "0363100012175575": {
+        status: "published",
+        template: "souvenir",
+        word: "",
+        monument: "5938",
+        source: "RCE monument register 5938: element 'pui' (monument-facts.json); template souvenir (shop-templates.json)",
+        sign: "none",
+        signSource: "Read on the Gemeente Amsterdam panorama at the template pose (artifacts/retail-fit/frames-puis-r6/off/pui-souvenir-5575/photo.jpg, TMX7316010203-002931_pano_0004_000012), round 6: dark pui with cream window frames, the windows in small panes either side of a door; no sign on the pui (2023-01-13)",
+        review: "Published 2026-11-20 (round 6): kit pui won the blind vs the template at the template pose (artifacts/retail-fit/blind-puis-r6n2, final code, fresh opus judge), high.",
+        front: {
+          frame: "#e3dccb",
+          plinth: "#2b2724",
+          pilaster: "#2b2724",
+          panes: [
+            2,
+            2
+          ],
+          doors: [
+            {
+              at: 0.5,
+              w: 0.9
+            }
+          ],
+          sign: {
+            kind: "none",
+            ink: "#e3dccb"
+          }
+        },
+        frontSource: "Read on the Gemeente Amsterdam panorama at the template pose (artifacts/retail-fit/frames-puis-r6/off/pui-souvenir-5575/photo.jpg, TMX7316010203-002931_pano_0004_000012), round 6: dark pui with cream window frames, the windows in small panes either side of a door; no sign on the pui (2023-01-13)"
+      },
+      "0363100012175605": {
+        status: "published",
+        template: "coffeeshop",
+        word: "NEW TIMES",
+        monument: "5650",
+        source: "RCE monument register 5650: element 'pui' (monument-facts.json); template coffeeshop (shop-templates.json)",
+        sign: "neon",
+        signSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012175605 (round 5, square-on): dark pui between cream pilasters, "New Times" in white-green script neon over the door (COFFEESHOP above it)',
+        front: {
+          frame: "#2a2622",
+          pilaster: "#e3dccb",
+          plinth: "#2a2622",
+          sign: {
+            kind: "neon",
+            ink: "#d8f0e0",
+            script: true,
+            above: "COFFEESHOP"
+          },
+          doors: [
+            {
+              at: 0.5
+            }
+          ]
+        },
+        frontSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012175605 (round 5, square-on): dark pui between cream pilasters, "New Times" in white-green script neon over the door (COFFEESHOP above it); round 6 doors/glass on the same crops: central glazed door; COFFEESHOP in small letters over the script name',
+        review: "Published 2026-11-20 (round 5b): kit pui won the blind on close browser crops (artifacts/retail-fit/blind-puis-r5b, sides seeded, fresh opus judge), med. judge: light lettering on a dark band between cream pilasters; the photo also says COFFEESHOP, and the door split is missing. Round 6 (doors, bars, top lights) beat round 5 in a blind (artifacts/retail-fit/blind-puis-r6p, fresh opus judge), med: COFFEESHOP over the script and a centre door; the infill too dark where the photo has glazed bays."
+      },
+      "0363100012176538": {
+        status: "staged",
+        template: "hairdresser",
+        word: "RAYMOND",
+        monument: "432",
+        source: "RCE monument register 432: element 'Pui' (monument-facts.json); template hairdresser (shop-templates.json)",
+        sign: "board",
+        signSource: "Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012176538 (round 5, square-on): the name is a poster panel over a red door (a board-like sign: the template stays)",
+        review: "not drawn: the template stays"
+      },
+      "0363100012176975": {
+        status: "published",
+        template: "hairdresser",
+        word: "CUT CRAP",
+        monument: "1355",
+        source: "RCE monument register 1355: element 'pui' (monument-facts.json); template hairdresser (shop-templates.json)",
+        sign: "band",
+        signSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012176975 (round 5, square-on): white pui, "HAIRCUTS & RECORDS" lettered on the frieze (the template says CUT CRAP), green door',
+        front: {
+          frame: "#ece8dc",
+          plinth: "#ece8dc",
+          panes: [
+            1,
+            2
+          ],
+          door: "#1f3a2e",
+          sign: {
+            kind: "band",
+            ink: "#7a2a22"
+          },
+          name: "HAIRCUTS",
+          doors: [
+            {
+              at: 0.38
+            }
+          ]
+        },
+        frontSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012176975 (round 5, square-on): white pui, "HAIRCUTS & RECORDS" lettered on the frieze (the template says CUT CRAP), green door; round 6 doors/glass on the same crops: narrow window, the green door left of centre, the wider window right',
+        review: "Published 2026-11-20 (round 5b): kit pui won the blind on close browser crops (artifacts/retail-fit/blind-puis-r5b, sides seeded, fresh opus judge), high. judge: HAIRCUTS on a cream frame; still no visible door or divided upper lights. Round 6 (doors, bars, top lights) beat round 5 in a blind (artifacts/retail-fit/blind-puis-r6p, fresh opus judge), low: window, door, window as on the photo; the door green and the panes coarse."
+      },
+      "0363100012177783": {
+        status: "published",
+        template: "hairdresser",
+        word: "GABRIEL",
+        monument: "5675",
+        source: "RCE monument register 5675: element 'pui' (monument-facts.json); template hairdresser (shop-templates.json)",
+        sign: "none",
+        signSource: "Read on the Gemeente Amsterdam panorama at the template pose (artifacts/retail-fit/frames-puis-r6/off/pui-gabriel/photo.jpg, TMX7316010203-001187_pano_0000_000240), round 6: white pui, a door with a transom at the left, one large sheet window over a dark panel at the right; only a small projecting blade sign (the kit cannot say it), no lettering on the pui",
+        review: "Published 2026-11-20 (round 6): kit pui won the blind vs the template at the template pose (artifacts/retail-fit/blind-puis-r6n2, final code, fresh opus judge), high. Round 7 (blade or sash) beat round 6 in a blind (artifacts/retail-fit/blind-puis-r7, fresh opus judge), low-med: the small white G board near the transom.",
+        front: {
+          frame: "#ece8de",
+          plinth: "#1f1d1b",
+          door: "#1f1d1b",
+          sheet: true,
+          doors: [
+            {
+              at: 0.2,
+              w: 0.9
+            }
+          ],
+          sign: {
+            kind: "none",
+            ink: "#1f1d1b"
+          },
+          blade: {
+            at: 0.45,
+            z: 3.5,
+            w: 0.5,
+            h: 0.7,
+            shape: "rect",
+            board: "#ece8de",
+            iron: "#1c1b1a",
+            glyph: "G",
+            ink: "#3a3a3a"
+          }
+        },
+        frontSource: "Read on the Gemeente Amsterdam panorama at the template pose (artifacts/retail-fit/frames-puis-r6/off/pui-gabriel/photo.jpg, TMX7316010203-001187_pano_0000_000240), round 6: white pui, a door with a transom at the left, one large sheet window over a dark panel at the right; only a small projecting blade sign (the kit cannot say it), no lettering on the pui; round 7 blade at the published pose: a small white board with a script name between the door and the window; round 8 re-read (scripts/retail-fit/blade-measure.ts on the pose photo: px per metre at the blade from the ground line and the eye height (horizon method), and from the nearest door leaf at 2.3 m; the mean of the two, about +-20%); round 8 blind vs main: won"
+      },
+      "0363100012178242": {
+        status: "staged",
+        template: "souvenir",
+        word: "",
+        monument: "859",
+        source: "RCE monument register 859: element 'Winkelpui' (monument-facts.json); template souvenir (shop-templates.json)",
+        sign: "band",
+        signSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012178242 (round 5, square-on): brown timber pui, "THE BULLDOG ..." in red letters on the frieze, lit windows (the template is a nameless souvenir)',
+        front: {
+          frame: "#5a2e1c",
+          plinth: "#4a2616",
+          door: "#5a2e1c",
+          sign: {
+            kind: "band",
+            ink: "#c4302b"
+          },
+          name: "THE BULLDOG"
+        },
+        frontSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012178242 (round 5, square-on): brown timber pui, "THE BULLDOG ..." in red letters on the frieze, lit windows (the template is a nameless souvenir)',
+        review: "round 6: staged; the only square pose (TMX7315120208-000073_pano_0005_000541, 2016-06-09) shows an older tenant (Holland Experience), so no fair blind"
+      },
+      "0363100012178416": {
+        status: "staged",
+        template: "coffeeshop",
+        word: "PRIX D AMI",
+        monument: "1425",
+        source: "RCE monument register 1425: element 'pui' (monument-facts.json); template coffeeshop (shop-templates.json)",
+        sign: "unread",
+        signSource: "Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012178416 (round 5, square-on): no crop",
+        review: "not drawn: the template stays; round 6: no panorama within 35 m at under 55 deg of the template wall (a narrow street), so no blind"
+      },
+      "0363100012178916": {
+        status: "published",
+        template: "souvenir",
+        word: "",
+        monument: "6073",
+        source: "RCE monument register 6073: element 'pui' (monument-facts.json); template souvenir (shop-templates.json)",
+        sign: "band",
+        signSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012178916 (round 5, square-on): white pui, "Bike Rental" in green on the frieze (the template is a nameless souvenir), dark green door',
+        front: {
+          frame: "#efece4",
+          plinth: "#efece4",
+          door: "#1c3a24",
+          sign: {
+            kind: "band",
+            ink: "#2e8b3a"
+          },
+          name: "BIKE RENTAL",
+          doors: [
+            {
+              at: 0.55
+            },
+            {
+              at: 0.85
+            }
+          ],
+          blade: {
+            at: 0.05,
+            z: 3,
+            w: 0.45,
+            h: 0.6,
+            shape: "rect",
+            board: "#2e7d3a",
+            iron: "#1c1b1a"
+          }
+        },
+        frontSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012178916 (round 5, square-on): white pui, "Bike Rental" in green on the frieze (the template is a nameless souvenir), dark green door; round 6 doors/glass on the same crops: a window at the left, then the green door and a dark door; round 7 blade at the published pose: a green board at the left end, under the Bike Rental lettering; round 8 re-read (blade-measure.ts: higher, larger) lost its blind (med): the photo hangs it at fascia level, kept at the round 7 read',
+        review: "Published 2026-11-20 (round 5b): kit pui won the blind on close browser crops (artifacts/retail-fit/blind-puis-r5b, sides seeded, fresh opus judge), high. judge: right name and white frame; still one window where the photo has two doors beside a smaller window. Round 6 (doors, bars, top lights) beat round 5 in a blind (artifacts/retail-fit/blind-puis-r6p, fresh opus judge), med: a door in the front where round 5 had none; the photo has two black doors further right (the kit drew one: the second did not fit beside the window). Round 7 (blade or sash) beat round 6 in a blind (artifacts/retail-fit/blind-puis-r7, fresh opus judge), med: the green blade at the left end (the photo's is boxier, yellow and white panels)."
+      },
+      "0363100012180407": {
+        status: "staged",
+        template: "coffeeshop",
+        word: "SAINT",
+        monument: "191",
+        source: "RCE monument register 191: element 'Pui' (monument-facts.json); template coffeeshop (shop-templates.json)",
+        sign: "band",
+        signSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012180407 (round 5, square-on): white stucco pui, "BIRD HOTEL" in dark letters on the frieze (the template says SAINT)',
+        front: {
+          frame: "#eeebe3",
+          plinth: "#eeebe3",
+          sign: {
+            kind: "band",
+            ink: "#3a3a3a"
+          },
+          name: "BIRD HOTEL"
+        },
+        frontSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012180407 (round 5, square-on): white stucco pui, "BIRD HOTEL" in dark letters on the frieze (the template says SAINT)',
+        review: "round 5b: kit pui staged; not judged (no change in view at the house-frames pose); round 6: no panorama within 35 m at under 55 deg of the template wall (a narrow street), so no blind"
+      },
+      "0363100012182602": {
+        status: "published",
+        template: "souvenir",
+        word: "",
+        monument: "4144",
+        source: "RCE monument register 4144: element 'pui' (monument-facts.json); template souvenir (shop-templates.json)",
+        sign: "neon",
+        signSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012182602 (round 5, square-on): dark frieze over white pilasters and plinth, "Little Souvenirs" in red script neon',
+        front: {
+          frame: "#2b2724",
+          pilaster: "#e8e4da",
+          plinth: "#e8e4da",
+          sign: {
+            kind: "neon",
+            ink: "#e0302a",
+            script: true
+          },
+          name: "Little Souvenirs",
+          doors: [
+            {
+              at: 0.5
+            }
+          ],
+          sash: "#e8e4da",
+          panes: [
+            2,
+            3
+          ]
+        },
+        frontSource: 'Read on the Gemeente Amsterdam panorama crops artifacts/retail-fit/photos/puis/0363100012182602 (round 5, square-on): dark frieze over white pilasters and plinth, "Little Souvenirs" in red script neon; round 6 doors/glass on the same crops: central door between barred windows; round 7 at the published pose: white-framed barred windows either side of the door',
+        review: "Published 2026-11-20 (round 5b): kit pui won the blind on close browser crops (artifacts/retail-fit/blind-puis-r5b, sides seeded, fresh opus judge), low-med. judge: red script over a light frame; the photo is dark, the name hard to confirm, the barred panes and centre door missing. Round 6 (doors, bars, top lights) beat round 5 in a blind (artifacts/retail-fit/blind-puis-r6p, fresh opus judge), med-high: the central door; the side windows lack their grid. Round 7 (blade or sash) beat round 6 in a blind (artifacts/retail-fit/blind-puis-r7, fresh opus judge), med: the white-sashed grid windows (the photo's bars finer and lighter)."
+      }
+    }
+  };
+
+  // src/canalRecall/retailFit/historicPui.ts
+  var STAGED_PUIS = historic_puis_default.puis ?? {};
+
+  // src/canalRecall/postwarKit/components.ts
+  var STYLES = ["postwar", "modern", "tower"];
+  var BAND = { depth: 1.3, slab: 0.18, rail: 1, inset: 0.3, maxStoreys: 8 };
+  var ROUND = { steps: [[1.55, 0.75], [0.95, 1.25]], slab: 0.16, rail: 1, maxStoreys: 6 };
+  var PROJECT = { halfW: 1.2, depth: 1.1, slab: 0.16, rail: 1, perStorey: 2, maxStoreys: 6 };
+  var ARCADE = { beam: 0.45, pier: 0.45, pitch: 3.6, recess: "#2b2a28", maxPiers: 14 };
+  var ERKER = { halfW: 1.2, depth: 0.6, frame: 0.12, maxStoreys: 6, maxPerWall: 4 };
+  var BAY = { halfW: 1.3, depth: 0.7, cant: 0.55, sill: 0.85, head: 0.35, frame: 0.08, white: "#e9e7e1", panel: "#dcdad3", glass: "#55646c", dark: "#2b2f33" };
+  var STAIR = { halfW: 0.85, frame: 0.1, out: 0.06, towerOut: 1.1, glass: "#5e7079", frameHex: "#d9d7d0", darkFrame: "#2a2d30", maxPerWall: 3 };
+  var FACE_TOL_DEG = 50;
+  function onReadFace(c) {
+    const want = c.postwarKit?.faceBearing;
+    if (want === void 0) return true;
+    const bearing = (Math.atan2(c.f.nx, c.f.ny) * 180 / Math.PI + 360) % 360, d = Math.abs(((bearing - want) % 360 + 540) % 360 - 180);
+    return d <= FACE_TOL_DEG;
+  }
+  var upperStoreys = (c, cap) => Math.max(0, Math.min(cap, c.layout.storeys));
+  var axes = (c) => windowSpans(c, 0).map((w) => w.x).sort((a, b) => Math.abs(a - c.f.len / 2) - Math.abs(b - c.f.len / 2) || a - b);
+  function balconyBand(c, s) {
+    if (!onReadFace(c)) return;
+    const hex2 = c.postwarKit?.balconyHex;
+    if (!hex2 || c.f.len < 3 && !c.postwarKit?.curved) return;
+    const a0 = c.postwarKit?.joinStart ? 0 : BAND.inset, a1 = c.f.len - (c.postwarKit?.joinEnd ? 0 : BAND.inset);
+    for (let k = 0; k < upperStoreys(c, BAND.maxStoreys); k++) {
+      const z = storeyZ(c, k);
+      if (z + BAND.rail > c.top - 0.2) break;
+      s.box(c.f, a0, a1, 0, BAND.depth, z - BAND.slab, z, "#d8d5ce", true);
+      s.strip(c.f, a0, a1, BAND.depth, z, z + BAND.rail, hex2, 0.06);
+    }
+  }
+  function roundBalconies(c, s) {
+    if (!onReadFace(c)) return;
+    const hex2 = c.postwarKit?.balconyHex;
+    if (!hex2 || c.f.len < 4) return;
+    const xs = axes(c).filter((x) => x - ROUND.steps[0][0] > 0.1 && x + ROUND.steps[0][0] < c.f.len - 0.1);
+    if (!xs.length) return;
+    const picks = c.f.len < 14 ? [xs[0]] : [xs.reduce((a, b) => b < a ? b : a), xs.reduce((a, b) => b > a ? b : a)];
+    for (let k = 0; k < upperStoreys(c, ROUND.maxStoreys); k++) {
+      const z = storeyZ(c, k);
+      if (z + ROUND.rail > c.top - 0.2) break;
+      for (const x of picks) for (const [hw, d] of ROUND.steps) s.box(c.f, x - hw, x + hw, 0, d, z - ROUND.slab, z + ROUND.rail, hex2, true);
+    }
+  }
+  function projectingBalconies(c, s) {
+    if (!onReadFace(c)) return;
+    const hex2 = c.postwarKit?.balconyHex;
+    if (!hex2) return;
+    const xs = axes(c).filter((x) => x - PROJECT.halfW > 0.05 && x + PROJECT.halfW < c.f.len - 0.05).sort((a, b) => a - b);
+    const every = xs.filter((_, i) => i % 2 === 0).slice(0, PROJECT.perStorey);
+    for (let k = 0; k < upperStoreys(c, PROJECT.maxStoreys); k++) {
+      const z = storeyZ(c, k);
+      if (z + PROJECT.rail > c.top - 0.2) break;
+      for (const x of every) {
+        s.box(c.f, x - PROJECT.halfW, x + PROJECT.halfW, 0, PROJECT.depth, z - PROJECT.slab, z, "#d8d5ce", true);
+        s.strip(c.f, x - PROJECT.halfW, x + PROJECT.halfW, PROJECT.depth, z, z + PROJECT.rail, hex2, 0.06);
+      }
+    }
+  }
+  function arcade(c, s) {
+    const pier = c.postwarKit?.pierHex;
+    if (!pier || !c.groundLevel) return;
+    if (c.postwarKit?.curved && c.f.len < 5) {
+      const z02 = c.base, z12 = c.base + c.layout.groundM, zb2 = z12 - ARCADE.beam;
+      s.strip(c.f, 0, c.f.len, 0.03, z02, zb2, ARCADE.recess);
+      s.box(c.f, 0, c.f.len, 0, 0.14, zb2, z12, pier, true);
+      return;
+    }
+    if (c.f.len < 5) return;
+    const z0 = c.base, z1 = c.base + c.layout.groundM, zb = z1 - ARCADE.beam;
+    s.strip(c.f, 0.05, c.f.len - 0.05, 0.03, z0, zb, ARCADE.recess);
+    const n = Math.min(ARCADE.maxPiers, Math.max(2, Math.round(c.f.len / ARCADE.pitch) + 1));
+    for (let i = 0; i < n; i++) {
+      const x = ARCADE.pier / 2 + (c.f.len - ARCADE.pier) * i / (n - 1);
+      s.box(c.f, x - ARCADE.pier / 2, x + ARCADE.pier / 2, 0, 0.12, z0, zb, pier);
+    }
+    s.box(c.f, 0, c.f.len, 0, 0.14, zb, z1, pier, true);
+  }
+  function erkerAxes(c, halfW) {
+    const xs = axes(c).filter((x) => x - halfW > 0.3 && x + halfW < c.f.len - 0.3);
+    if (!xs.length) return [];
+    const n = c.postwarKit?.erkerCount;
+    if (!n) return c.f.len < 16 ? [xs[0]] : [xs.reduce((a, b) => b < a ? b : a), xs.reduce((a, b) => b > a ? b : a)];
+    const sorted = [...xs].sort((a, b) => a - b), out = [];
+    const want = Math.min(n, ERKER.maxPerWall, Math.max(1, Math.floor(c.f.len / (2 * halfW + 1.2))));
+    if (want === 1) return [xs[0]];
+    for (let i = 0; i < want; i++) {
+      const x = sorted[Math.round(i * (sorted.length - 1) / (want - 1))];
+      if (out.every((o) => Math.abs(o - x) >= 2 * halfW + 0.6)) out.push(x);
+    }
+    return out;
+  }
+  function darkErkers(c, s) {
+    if (!onReadFace(c)) return;
+    const picks = erkerAxes(c, ERKER.halfW);
+    if (!picks.length || c.layout.storeys < 2) return;
+    const n = upperStoreys(c, ERKER.maxStoreys), z0 = storeyZ(c, 0) - 0.1, z1 = Math.min(c.top - 0.3, storeyZ(c, n));
+    if (z1 - z0 < 2) return;
+    for (const x of picks) {
+      s.box(c.f, x - ERKER.halfW, x + ERKER.halfW, 0, ERKER.depth, z0, z1, ERKER_GLASS_HEX, true);
+      for (let k = 0; k <= n; k++) {
+        const z = Math.min(z1 - ERKER.frame, storeyZ(c, k) - 0.1);
+        s.strip(c.f, x - ERKER.halfW, x + ERKER.halfW, ERKER.depth + 0.01, z, z + ERKER.frame, ERKER_FRAME_HEX);
+      }
+    }
+  }
+  function bayFaces(x, halfW, depth, plan) {
+    const xa = x - halfW, xb = x + halfW, inset = plan === "box" ? 0 : depth * BAY.cant / 0.7;
+    return [[[xa, 0], [xa + inset, depth]], [[xa + inset, depth], [xb - inset, depth]], [[xb - inset, depth], [xb, 0]]];
+  }
+  function bayQuad(c, s, q2, u0, u1, out, z0, z1, hex2) {
+    const f4 = c.f, [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, no = dx / l;
+    const P2 = (u, z) => {
+      const X = a[0] + dx * u + nx * out, O = a[1] + dy * u + no * out;
+      return [f4.x0 + f4.ux * X + f4.nx * O, f4.y0 + f4.uy * X + f4.ny * O, z];
+    };
+    s.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f4.ux * nx + f4.nx * no, f4.uy * nx + f4.ny * no, 0], hex2);
+  }
+  function bayStack(c, s, x, body, frame, glass) {
+    const n = upperStoreys(c, ERKER.maxStoreys), z0 = storeyZ(c, 0) - 0.1, z1 = Math.min(c.top - 0.3, storeyZ(c, n));
+    if (z1 - z0 < 2) return;
+    const plan = c.postwarKit?.erkerPlan ?? "box", faces = bayFaces(x, BAY.halfW, BAY.depth, plan);
+    s.begin();
+    for (const q2 of faces) bayQuad(c, s, q2, 0, 1, 0, z0, z1, body);
+    s.box(c.f, x - BAY.halfW, x + BAY.halfW, 0, BAY.depth, z0 - 0.12, z0, frame, true);
+    s.box(c.f, x - BAY.halfW, x + BAY.halfW, 0, BAY.depth, z1, z1 + 0.12, frame);
+    for (let k = 0; k < n; k++) {
+      const zf = storeyZ(c, k), za = zf + BAY.sill, zh = Math.min(zf + c.layout.storeyM - BAY.head, z1 - 0.1);
+      if (zh - za < 0.6) continue;
+      for (const q2 of faces) {
+        const l = Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]);
+        if (l < 0.25) continue;
+        const fu = BAY.frame / l;
+        bayQuad(c, s, q2, 0, 1, 0.01, za - BAY.frame, zh + BAY.frame, frame);
+        bayQuad(c, s, q2, fu, 1 - fu, 0.02, za, zh, glass);
+      }
+    }
+    s.commit();
+  }
+  function whiteErkers(c, s) {
+    if (!onReadFace(c)) return;
+    if (c.layout.storeys < 2) return;
+    for (const x of erkerAxes(c, BAY.halfW)) bayStack(c, s, x, BAY.panel, BAY.white, BAY.glass);
+  }
+  function brickErkers(c, s) {
+    if (!onReadFace(c)) return;
+    if (c.layout.storeys < 2) return;
+    for (const x of erkerAxes(c, BAY.halfW)) bayStack(c, s, x, shadeHex2(c.wallHex, 0.94), BAY.dark, BAY.glass);
+  }
+  function stairAxes(c) {
+    const bw = c.layout.bayWidthM, d = doorSpan(c);
+    const xs = d ? c.layout.doorBays.map((i) => (i + (d.x / bw - c.layout.doorBays[0])) * bw) : c.streetSide ? [c.f.len / 2] : [];
+    const lo = STAIR.halfW + 0.2, hi = c.f.len - STAIR.halfW - 0.2;
+    if (hi < lo) return [];
+    const out = [];
+    for (const x of xs.map((x2) => Math.max(lo, Math.min(hi, x2)))) if (out.every((o) => Math.abs(o - x) >= 2 * STAIR.halfW + 0.5)) out.push(x);
+    return out.slice(0, Math.min(STAIR.maxPerWall, c.postwarKit?.stairCount ?? 1));
+  }
+  function stairGlazing(c, s) {
+    if (!onReadFace(c)) return;
+    const kind = c.postwarKit?.stair;
+    if (!kind || c.layout.storeys < 2) return;
+    const z0 = storeyZ(c, 0) - 0.3, z1 = Math.min(c.top - 0.4, storeyZ(c, upperStoreys(c, 8)));
+    if (z1 - z0 < 2.5) return;
+    const out = kind === "glazed-tower" ? STAIR.towerOut : STAIR.out, frame = kind === "glazed-tower" ? STAIR.darkFrame : STAIR.frameHex;
+    for (const x of stairAxes(c)) {
+      s.begin();
+      if (kind === "glazed-tower") {
+        s.box(c.f, x - STAIR.halfW, x + STAIR.halfW, 0, out, z0, z1, STAIR.glass, true);
+        s.box(c.f, x - STAIR.halfW - 0.05, x + STAIR.halfW + 0.05, 0, out + 0.05, z1, z1 + 0.25, frame);
+      } else s.strip(c.f, x - STAIR.halfW, x + STAIR.halfW, out, z0, z1, STAIR.glass);
+      for (const xe of [x - STAIR.halfW, x + STAIR.halfW - STAIR.frame]) s.strip(c.f, xe, xe + STAIR.frame, out + 0.02, z0, z1, frame);
+      for (let k = 0; k <= upperStoreys(c, 8); k++) {
+        const z = Math.min(z1 - STAIR.frame, storeyZ(c, k) - 0.3);
+        if (z < z0) continue;
+        s.strip(c.f, x - STAIR.halfW, x + STAIR.halfW, out + 0.02, z, z + STAIR.frame, frame);
+      }
+      s.strip(c.f, x - 0.03, x + 0.03, out + 0.02, z0, z1, frame);
+      s.commit();
+    }
+  }
+  var POSTWAR_COMPONENTS = [
+    { id: "postwar-balcony-band", styles: STYLES, p: 0, wide: true, street: true, group: "balcony", build: (c, s) => balconyBand(c, s) },
+    { id: "postwar-round-balconies", styles: STYLES, p: 0, wide: true, street: true, group: "balcony", build: (c, s) => roundBalconies(c, s) },
+    { id: "postwar-projecting-balconies", styles: STYLES, p: 0, wide: true, street: true, group: "balcony", build: (c, s) => projectingBalconies(c, s) },
+    { id: "postwar-arcade", styles: STYLES, p: 0, wide: true, street: true, group: "postwar-ground", build: (c, s) => arcade(c, s) },
+    { id: "postwar-dark-erkers", styles: STYLES, p: 0, wide: true, street: true, group: "oriel", build: (c, s) => darkErkers(c, s) },
+    { id: "postwar-white-erkers", styles: STYLES, p: 0, wide: true, street: true, group: "oriel", build: (c, s) => whiteErkers(c, s) },
+    { id: "postwar-brick-erkers", styles: STYLES, p: 0, wide: true, street: true, group: "oriel", build: (c, s) => brickErkers(c, s) },
+    { id: "postwar-stair-glazing", styles: STYLES, p: 0, wide: true, street: true, group: "postwar-stair", build: (c, s) => stairGlazing(c, s) }
+  ];
+  var POSTWAR_COMPONENT_IDS = new Set(POSTWAR_COMPONENTS.map((c) => c.id));
+
   // src/canalRecall/facadeExtras.ts
   function openBalconyStack(c, s, depth = 0.85) {
     if (!c.layout.storeys || c.recipe?.facadeAssembly && c.assemblyOwner === false) return;
@@ -5546,26 +15131,26 @@ if (vThinM > 0.0) {
     for (let k = 0; k < levels; k++) {
       const opening2 = windowSpans(c, k).find((w) => Math.abs(w.x - target.x) < 1e-3);
       if (!opening2) continue;
-      const deck = storeyZ2(c, k) + 0.04, rail = deck + 0.9;
-      if (deck < c.base + c.layout.groundM || rail + 0.04 > c.top) continue;
+      const deck = storeyZ2(c, k) + 0.04, rail3 = deck + 0.9;
+      if (deck < c.base + c.layout.groundM || rail3 + 0.04 > c.top) continue;
       s.begin();
       s.box(c.f, a0, a1, 0, depth, deck - 0.08, deck, CONCRETE, true);
       const glass = Math.min(opening2.z0 + 8e-3, opening2.z1 - 0.04);
       if (glass > deck + 0.05) {
         const l = opening2.x - opening2.hw, right = opening2.x + opening2.hw, frame = c.recipe?.frameHex ?? WHITE3;
-        s.strip(c.f, l + 0.015, right - 0.015, 0.012, deck + 0.035, glass, GLASS2, 6e-3);
+        s.strip(c.f, l + 0.015, right - 0.015, 0.012, deck + 0.035, glass, GLASS3, 6e-3);
         s.strip(c.f, l - 0.015, l + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
         s.strip(c.f, right - 0.015, right + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
         if (divided) s.strip(c.f, opening2.x - 0.015, opening2.x + 0.015, 0.02, deck + 0.035, glass, frame, 0.01);
       }
-      s.strip(c.f, a0, a1, depth - 0.02, rail, rail + 0.04, railHex, 0.025);
+      s.strip(c.f, a0, a1, depth - 0.02, rail3, rail3 + 0.04, railHex, 0.025);
       for (let i = 0; i < 8; i++) {
         const x = a0 + 0.035 + (a1 - a0 - 0.07) * i / 7;
-        s.slope(c.f, x - 0.01, x + 0.01, depth - 0.02, depth - 0.02, rail + 0.02, deck, railHex);
+        s.slope(c.f, x - 0.01, x + 0.01, depth - 0.02, depth - 0.02, rail3 + 0.02, deck, railHex);
       }
       for (const [x, sign] of [[a0, -1], [a1, 1]]) {
         const side = { x0: c.f.x0 + c.f.ux * x, y0: c.f.y0 + c.f.uy * x, ux: c.f.nx, uy: c.f.ny, nx: c.f.ux * sign, ny: c.f.uy * sign, len: depth };
-        s.strip(side, 0.02, depth - 0.02, 0.015, rail, rail + 0.04, railHex, 0.025);
+        s.strip(side, 0.02, depth - 0.02, 0.015, rail3, rail3 + 0.04, railHex, 0.025);
       }
       s.commit();
     }
@@ -5577,7 +15162,7 @@ if (vThinM > 0.0) {
   var GREEN = "#3f7a3a";
   var DARKGREEN = "#2c4f33";
   var CONCRETE = "#b9b5ac";
-  var GLASS2 = "#5d6f7c";
+  var GLASS3 = "#5d6f7c";
   var FLOWERS = ["#e84a7f", "#f2b92e", "#ffffff", "#c04fd0", "#ff7a45", "#e8573d"];
   var SHUTTERS = ["#2c4f33", "#1f3550", "#7a1f2b", "#2a2a2a", "#3f6f5a"];
   var pickOf2 = (list, r) => list[Math.floor(r * list.length) % list.length];
@@ -5606,6 +15191,7 @@ if (vThinM > 0.0) {
       s.slope(c.f, x - 0.35, x + 0.35, 0, 1.1, c.top - 0.05, c.top - 0.4, WOOD);
     } },
     { id: "stoop", group: "stoop", styles: ["canal"], p: 0.5, build: (c, s) => {
+      if (c.stoop && specStoopExtra(c, s)) return;
       const x = doorX(c);
       if (x == null || !c.groundLevel) return;
       for (let k = 0; k < 3; k++) s.box(c.f, x - 0.75, x + 0.75, 0, 1.2 - k * 0.35, c.base + k * 0.18, c.base + (k + 1) * 0.18, STONE3);
@@ -5701,12 +15287,14 @@ if (vThinM > 0.0) {
     } },
     { id: "bay-window", group: "oriel", styles: ["c19", "school"], p: 0.2, build: (c, s) => {
       if (c.layout.storeys < 1 || c.f.len < 5) return;
-      const x = c.f.len / 2, z0 = storeyZ2(c, 0), z1 = z0 + c.layout.storeyM * Math.min(2, c.layout.storeys) - 0.2;
+      const fit = fitProjectionFor(c.id, "bay-window", c.f.len / 2, 1.18, windowSpans(c, 0), c.f.len);
+      if (!fit) return;
+      const x = fit.x, k = fit.scale, z0 = storeyZ2(c, 0), z1 = z0 + c.layout.storeyM * Math.min(2, c.layout.storeys) - 0.2;
       const zz1 = z0 + c.layout.storeyM - 0.25;
       void z1;
-      s.box(c.f, x - 1.1, x + 1.1, 0, 0.45, z0 + 0.15, zz1, c.wallHex, true);
-      for (const [a, b] of [[-0.95, -0.35], [-0.3, 0.3], [0.35, 0.95]]) s.box(c.f, x + a, x + b, 0.45, 0.47, z0 + 0.6, zz1 - 0.35, "#9fb6c4");
-      s.box(c.f, x - 1.18, x + 1.18, 0, 0.52, zz1, zz1 + 0.12, WHITE3, true);
+      s.box(c.f, x - 1.1 * k, x + 1.1 * k, 0, 0.45, z0 + 0.15, zz1, c.wallHex, true);
+      for (const [a, b] of [[-0.95, -0.35], [-0.3, 0.3], [0.35, 0.95]]) s.box(c.f, x + a * k, x + b * k, 0.45, 0.47, z0 + 0.6, zz1 - 0.35, "#9fb6c4");
+      s.box(c.f, x - 1.18 * k, x + 1.18 * k, 0, 0.52, zz1, zz1 + 0.12, WHITE3, true);
     } },
     { id: "cornice-brackets", group: "crown", styles: ["c19", "canal"], p: 0.35, build: (c, s) => {
       const z = c.top - 0.15;
@@ -5719,11 +15307,7 @@ if (vThinM > 0.0) {
       const z = c.base + Math.min(2.6, c.layout.groundM - 0.25);
       s.box(c.f, x - 0.65, x + 0.65, 0, 0.5, z, z + 0.06, c.style === "c19" ? "#3a3f45" : CONCRETE, true);
     } },
-    { id: "downpipe", styles: ALL, p: 0.4, build: (c, s) => {
-      const x = hash012(`${c.wallKey}:dp`) < 0.5 ? 0.15 : c.f.len - 0.15;
-      s.box(c.f, x - 0.05, x + 0.05, 0, 0.1, c.base, c.top - 0.2, "#4a4d50");
-      s.box(c.f, x - 0.15, x + 0.15, 0, 0.2, c.top - 0.45, c.top - 0.2, "#4a4d50");
-    } },
+    // No downpipe extra (removed 2026-11-13, feedback "what's with these vertical lines", user decision): a random 40 % of every wall drew a dark stripe street to eaves.
     { id: "gutter", group: "crown", styles: ["canal", "c19", "school"], p: 0.3, build: (c, s) => {
       s.box(c.f, 0, c.f.len, 0, 0.16, c.top - 0.12, c.top, "#3a3d40", true);
     } },
@@ -5777,7 +15361,9 @@ if (vThinM > 0.0) {
     { id: "glass-balconies", styles: ["modern", "tower"], p: 0.45, street: true, group: "balcony", build: (c, s) => {
       openBalconyStack(c, s, 0.85);
     } },
-    { id: "vertical-fins", styles: ["modern", "tower"], p: 0.25, build: (c, s) => {
+    // Fins are never dice (p 0, feedback 2026-11-13 "what are these vertical lines", Tollensstraat: pale 0.1 m boxes every 1.5 m from the
+    // ground floor to the crown, regardless of the windows, read as dotted ladder rails beside the slab edges). Drawn only where a register states them.
+    { id: "vertical-fins", styles: ["modern", "tower"], p: 0, build: (c, s) => {
       for (let x = 0.6; x < c.f.len - 0.3; x += 1.5) s.box(c.f, x - 0.05, x + 0.05, 0, 0.22, c.base + c.layout.groundM, c.top - 0.3, "#d6d2c8");
     } },
     { id: "garage-door", styles: ["postwar"], p: 0.12, build: (c, s) => {
@@ -5828,7 +15414,7 @@ if (vThinM > 0.0) {
       const { len, wid } = c.rect;
       if (len < 8 || wid < 6) return;
       roofBox(c, s, -len * 0.3, len * 0.3, -wid * 0.1, wid * 0.35, c.z, c.z + 2.6, "#5d6064");
-      roofBox(c, s, -len * 0.3, len * 0.3, -wid * 0.12, -wid * 0.1, c.z + 0.3, c.z + 2.2, GLASS2);
+      roofBox(c, s, -len * 0.3, len * 0.3, -wid * 0.12, -wid * 0.1, c.z + 0.3, c.z + 2.2, GLASS3);
     } },
     { id: "ac-units", styles: ["postwar", "modern", "tower", "school"], p: 0.35, build: (c, s) => {
       for (let k = 0; k < 3; k++) {
@@ -5839,7 +15425,7 @@ if (vThinM > 0.0) {
     { id: "skylights", styles: ALL, p: 0.3, build: (c, s) => {
       for (let k = 0; k < 2; k++) {
         const u = (hash012(`${c.id}:sk${k}`) - 0.5) * c.rect.len * 0.6;
-        roofBox(c, s, u - 0.6, u + 0.6, -0.5, 0.5, c.z, c.z + 0.35, GLASS2);
+        roofBox(c, s, u - 0.6, u + 0.6, -0.5, 0.5, c.z, c.z + 0.35, GLASS3);
       }
     } },
     { id: "solar-panels", styles: ["c19", "school", "postwar", "modern"], p: 0.25, build: (c, s) => {
@@ -5890,7 +15476,7 @@ if (vThinM > 0.0) {
     "iron-balconies",
     "brick-fins"
   ];
-  var ALL_WALL = [...ORNAMENT_COMPONENTS, ...STREET_FURNITURE];
+  var ALL_WALL = [...ORNAMENT_COMPONENTS, ...STREET_FURNITURE, ...postwarKitEnabled() ? POSTWAR_COMPONENTS : []];
   var WALL_COMPONENTS = [...FIRST.map((id) => ALL_WALL.find((c) => c.id === id)), ...ALL_WALL.filter((c) => !FIRST.includes(c.id))];
   var DEFINING_TRIM = /* @__PURE__ */ new Set(["white-window-frames", "white-lintels", "string-courses"]);
   var PROFILE_COMPONENTS = [...WALL_COMPONENTS.filter((comp) => comp.id === "door-surround"), ...WALL_COMPONENTS.filter((comp) => DEFINING_TRIM.has(comp.id)), ...WALL_COMPONENTS.filter((comp) => comp.id !== "door-surround" && !DEFINING_TRIM.has(comp.id))];
@@ -5931,8 +15517,8 @@ if (vThinM > 0.0) {
       if (!part.tris.length) continue;
       const start = v;
       for (const t of part.tris) {
-        const [r, g, b] = parseHex(t.hex);
-        const shade = bakedFaceShade(t.n);
+        const [r, g3, b] = parseHex(t.hex);
+        const shade4 = bakedFaceShade(t.n);
         for (let k = 0; k < 3; k++) {
           positions[v * 3] = t.p[k][0];
           positions[v * 3 + 1] = t.p[k][1];
@@ -5941,9 +15527,9 @@ if (vThinM > 0.0) {
           uvs[v * 2 + 1] = t.uv[k][1];
           layerArr[v] = part.id === "NL.IMBAG.Pand.0363100012167944" && t.layer === "plain" && layers.fatihMasonry !== void 0 ? layers.fatihMasonry : layers[t.layer];
           tints[v * 4] = r;
-          tints[v * 4 + 1] = g;
+          tints[v * 4 + 1] = g3;
           tints[v * 4 + 2] = b;
-          tints[v * 4 + 3] = shade * 255;
+          tints[v * 4 + 3] = shade4 * 255;
           indices[v] = v;
           v++;
         }
@@ -5954,7 +15540,7 @@ if (vThinM > 0.0) {
   }
 
   // src/canalRecall/landmarkFronts.ts
-  function arch(x0, x1, z, rise, segments = 8) {
+  function arch2(x0, x1, z, rise, segments = 8) {
     const r = ((x1 - x0) ** 2 / 4 + rise ** 2) / (2 * rise), cx2 = (x0 + x1) / 2, cz = z + rise - r;
     const half = Math.asin((x1 - x0) / 2 / r);
     return Array.from({ length: segments + 1 }, (_, i) => {
@@ -6003,9 +15589,9 @@ if (vThinM > 0.0) {
         tris.push({ p: [a, b, c], hex: e.hex, hint: [sgn, 0, 0] });
       }
     }
-    for (const f2 of front2.faces ?? []) for (let i = 2; i < f2.points.length; i++) {
-      const [a, b, c] = [f2.points[0], f2.points[i - 1], f2.points[i]].map(([x, z]) => toWorld(x, z, f2.out + d));
-      tris.push({ p: [a, b, c], hex: f2.hex, hint: [0, 0, 1] });
+    for (const f4 of front2.faces ?? []) for (let i = 2; i < f4.points.length; i++) {
+      const [a, b, c] = [f4.points[0], f4.points[i - 1], f4.points[i]].map(([x, z]) => toWorld(x, z, f4.out + d));
+      tris.push({ p: [a, b, c], hex: f4.hex, hint: [0, 0, 1] });
     }
     for (const grid of front2.windows) for (const cx2 of grid.xs) for (const [z0, z1] of grid.rows) {
       const x0 = cx2 - grid.w / 2, x1 = cx2 + grid.w / 2;
@@ -6083,12 +15669,12 @@ if (vThinM > 0.0) {
     const runs = [];
     let x = 0;
     for (const ch of text.toUpperCase()) {
-      const g = ch === " " ? null : glyph(ch);
-      if (!g) {
+      const g3 = ch === " " ? null : glyph(ch);
+      if (!g3) {
         x += 3;
         continue;
       }
-      g.forEach((row, r) => {
+      g3.forEach((row, r) => {
         for (let c = 0; c < row.length; c++) {
           if (row[c] !== "#") continue;
           let e = c;
@@ -6097,7 +15683,7 @@ if (vThinM > 0.0) {
           c = e;
         }
       });
-      x += g[0].length + 1;
+      x += g3[0].length + 1;
     }
     return { runs, width: Math.max(0, x - 1) };
   }
@@ -6110,7 +15696,7 @@ if (vThinM > 0.0) {
   }
 
   // src/canalRecall/storefronts.ts
-  var mixHex = (a, b, t) => "#" + [0, 2, 4].map((i) => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - t) + parseInt(b.slice(1 + i, 3 + i), 16) * t).toString(16).padStart(2, "0")).join("");
+  var mixHex2 = (a, b, t) => "#" + [0, 2, 4].map((i) => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - t) + parseInt(b.slice(1 + i, 3 + i), 16) * t).toString(16).padStart(2, "0")).join("");
   var luma = (hex2) => {
     const n = parseInt(hex2.slice(1), 16);
     return 0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255);
@@ -6136,9 +15722,9 @@ if (vThinM > 0.0) {
       return b;
     });
   }
-  var disc = (cx2, cz, r, out, hex2, n = 14) => ({ points: Array.from({ length: n }, (_, i) => [cx2 + r * Math.cos(2 * Math.PI * i / n), cz + r * Math.sin(2 * Math.PI * i / n)]), out, hex: hex2 });
+  var disc2 = (cx2, cz, r, out, hex2, n = 14) => ({ points: Array.from({ length: n }, (_, i) => [cx2 + r * Math.cos(2 * Math.PI * i / n), cz + r * Math.sin(2 * Math.PI * i / n)]), out, hex: hex2 });
   function compileStorefront(_slug, spec, wall) {
-    const GLASS3 = spec.glass ?? DARK_GLASS;
+    const GLASS4 = spec.glass ?? DARK_GLASS;
     const L = wall.lengthM, h = spec.heightM ?? 3.6;
     const half = Math.min(3.5, L / 2);
     const sh = spec.shift ?? 0, SNAP = 0.6;
@@ -6151,7 +15737,7 @@ if (vThinM > 0.0) {
     boxes.push({ x0, x1, z0: 0, z1: h, out1: WALL, hex: wallHex });
     const fasciaH = spec.fasciaH ?? (spec.text2 ? 0.85 : 0.7), fz0 = h - fasciaH - 0.05;
     const fascia2 = spec.fascia === false ? null : spec.fascia ?? frame;
-    const signText = spec.text ?? spec.name, letters = spec.letters ?? contrast(fascia2 ?? wallHex);
+    const signText2 = spec.text ?? spec.name, letters = spec.letters ?? contrast(fascia2 ?? wallHex);
     const pad = 0.15;
     if (fascia2) boxes.push({ x0: x0 + 0.05, x1: x1 - 0.05, z0: fz0, z1: h - 0.05, out0: WALL, out1: OUT + 0.06, hex: fascia2 });
     const signOut = fascia2 ? OUT + 0.06 : WALL;
@@ -6161,17 +15747,17 @@ if (vThinM > 0.0) {
     const ta = tx0 + pad + (spec.logo && logoAt === "left" ? 2 * logoR + 0.15 : 0) + (bladeAt === "left" && tx0 <= x0 + 0.4 ? 0.35 : 0);
     const tb = tx1 - pad - (spec.logo && logoAt === "right" ? 2 * logoR + 0.15 : 0) - (bladeAt === "right" && tx1 >= x1 - 0.4 ? 0.35 : 0);
     const m = Math.min(0.15, (h - 0.05 - fz0) * 0.18);
-    if (!signText) {
+    if (!signText2) {
     } else if (spec.text2) {
-      text(signText, ta, tb, fz0 + 0.38, h - 0.13, signOut, letters);
+      text(signText2, ta, tb, fz0 + 0.38, h - 0.13, signOut, letters);
       text(spec.text2, ta, tb, fz0 + 0.1, fz0 + 0.3, signOut, letters);
     } else {
       const mid = (fz0 + h - 0.05) / 2, half2 = spec.textH ? Math.min(spec.textH / 2, (h - 0.05 - fz0) / 2 - m) : (h - 0.05 - fz0) / 2 - m;
-      text(signText, ta, tb, mid - half2, mid + half2, signOut, letters);
+      text(signText2, ta, tb, mid - half2, mid + half2, signOut, letters);
     }
     if (spec.logo) {
       const cx2 = logoAt === "left" ? tx0 + pad + logoR : tx1 - pad - logoR, cz = (fz0 + h - 0.05) / 2;
-      faces.push(disc(cx2, cz, logoR, signOut + 0.01, spec.logo.ring ?? WHITE4), disc(cx2, cz, logoR * 0.78, signOut + 0.02, spec.logo.hex));
+      faces.push(disc2(cx2, cz, logoR, signOut + 0.01, spec.logo.ring ?? WHITE4), disc2(cx2, cz, logoR * 0.78, signOut + 0.02, spec.logo.hex));
     }
     let openTop = fz0 - 0.08;
     if (spec.banner) {
@@ -6187,9 +15773,9 @@ if (vThinM > 0.0) {
     const glassTop = spec.transom ? openTop - 0.5 : openTop;
     const doorHex = spec.doorHex ?? frame;
     const glazed = [];
-    const REC = OUT - 0.045, SHEEN = mixHex(GLASS3, "#c8d4de", 0.3);
+    const REC = OUT - 0.045, SHEEN = mixHex2(GLASS4, "#c8d4de", 0.3);
     const glassPane = (g0, g1, z0, z1, out) => {
-      boxes.push({ x0: g0, x1: g1, z0, z1, out0: WALL, out1: out, hex: GLASS3 });
+      boxes.push({ x0: g0, x1: g1, z0, z1, out0: WALL, out1: out, hex: GLASS4 });
       const w = g1 - g0, hh = z1 - z0;
       if (w > 0.4 && hh > 0.6) faces.push({ points: [[g0 + 0.55 * w, z1 - 0.04], [g0 + 0.8 * w, z1 - 0.04], [g0 + 0.38 * w, z0 + 0.3 * hh], [g0 + 0.13 * w, z0 + 0.3 * hh]], out: out + 2e-3, hex: SHEEN });
     };
@@ -6221,13 +15807,13 @@ if (vThinM > 0.0) {
           if (style === "arched") {
             glassPane(g0, g1, gBot, glassTop - 0.35, REC);
             boxes.push({ x0: g0, x1: g1, z0: glassTop - 0.35, z1: glassTop, out0: WALL, out1: OUT, hex: frame });
-            faces.push({ points: [[g0, glassTop - 0.35], ...arch(g1, g0, glassTop - 0.35, 0.3, 6).map(([x, z]) => [x, z])], out: OUT + 5e-3, hex: GLASS3 });
+            faces.push({ points: [[g0, glassTop - 0.35], ...arch2(g1, g0, glassTop - 0.35, 0.3, 6).map(([x, z]) => [x, z])], out: OUT + 5e-3, hex: GLASS4 });
           } else glassPane(g0, g1, gBot, glassTop, REC);
           const [cols, rows] = spec.grid ?? (style === "big" || style === "arched" ? [1, 1] : style === "split" ? [Math.max(1, Math.round(w / 1.4)), 1] : [Math.max(2, Math.round(w / 0.7)), 2]);
           paneGrid(g0, g1, gBot, style === "arched" ? glassTop - 0.35 : glassTop, cols, rows, REC);
           if (spec.transom) {
             const n = Math.max(2, Math.round(w / 0.55)), pw = (g1 - g0) / n;
-            for (let i = 0; i < n; i++) boxes.push({ x0: g0 + i * pw + 0.04, x1: g0 + (i + 1) * pw - 0.04, z0: glassTop + 0.08, z1: openTop - 0.08, out0: WALL, out1: REC, hex: GLASS3 });
+            for (let i = 0; i < n; i++) boxes.push({ x0: g0 + i * pw + 0.04, x1: g0 + (i + 1) * pw - 0.04, z0: glassTop + 0.08, z1: openTop - 0.08, out0: WALL, out1: REC, hex: GLASS4 });
             for (let i = 1; i < n; i++) boxes.push({ x0: g0 + i * pw - 0.04, x1: g0 + i * pw + 0.04, z0: glassTop + 0.08, z1: openTop - 0.08, out0: WALL, out1: OUT, hex: frame });
           }
           glazed.push([g0, g1]);
@@ -6239,18 +15825,18 @@ if (vThinM > 0.0) {
           if (shop) boxes.push({ x0: a, x1: b, z0: 0, z1: openTop, out0: WALL, out1: OUT, hex: frame });
           boxes.push({ x0: a + 0.08, x1: b - 0.08, z0: 0, z1: top, out0: shop ? OUT - 0.04 : WALL - 0.02, out1: shop ? OUT + 0.01 : WALL + 0.03, hex: shop ? doorHex : spec.doorHex ?? INK });
           if (shop) glassPane(a + 0.22, b - 0.22, 1, top - 0.18, OUT + 0.02);
-          if (top < openTop - 0.3) boxes.push({ x0: a + 0.12, x1: b - 0.12, z0: top + 0.08, z1: (shop ? openTop : top + 0.5) - 0.08, out0: shop ? OUT : WALL, out1: (shop ? OUT : WALL) + 0.01, hex: GLASS3 });
+          if (top < openTop - 0.3) boxes.push({ x0: a + 0.12, x1: b - 0.12, z0: top + 0.08, z1: (shop ? openTop : top + 0.5) - 0.08, out0: shop ? OUT : WALL, out1: (shop ? OUT : WALL) + 0.01, hex: GLASS4 });
           break;
         }
         case "C": {
           const top = Math.min(2.6, openTop - 0.1), mid = (a + b) / 2;
           boxes.push({ x0: a, x1: b, z0: 0, z1: openTop, out0: WALL, out1: OUT, hex: doorHex });
           for (const [l0, l1] of [[a + 0.1, mid - 0.04], [mid + 0.04, b - 0.1]]) {
-            boxes.push({ x0: l0 + 0.1, x1: l1 - 0.1, z0: 0.9, z1: top - 0.12, out0: OUT, out1: OUT + 0.01, hex: GLASS3 });
+            boxes.push({ x0: l0 + 0.1, x1: l1 - 0.1, z0: 0.9, z1: top - 0.12, out0: OUT, out1: OUT + 0.01, hex: GLASS4 });
             paneGrid(l0 + 0.1, l1 - 0.1, 0.9, top - 0.12, 2, 4, OUT + 0.01);
             boxes.push({ x0: l0 + 0.1, x1: l1 - 0.1, z0: 0.15, z1: 0.75, out0: OUT, out1: OUT + 0.03, hex: doorHex });
           }
-          boxes.push({ x0: a + 0.12, x1: b - 0.12, z0: top + 0.06, z1: openTop - 0.06, out0: OUT, out1: OUT + 0.01, hex: GLASS3 });
+          boxes.push({ x0: a + 0.12, x1: b - 0.12, z0: top + 0.06, z1: openTop - 0.06, out0: OUT, out1: OUT + 0.01, hex: GLASS4 });
           break;
         }
       }
@@ -6258,7 +15844,7 @@ if (vThinM > 0.0) {
     const firstDoor = bays.find((b) => b.kind === "C" || b.kind === "D");
     if (spec.archSign && firstDoor) {
       const { x0: a, x1: b } = firstDoor, z = openTop + 0.02;
-      faces.push({ points: [[a - 0.05, z], ...arch(b + 0.05, a - 0.05, z, 0.45, 8)], out: OUT + 0.05, hex: spec.archSign.hex });
+      faces.push({ points: [[a - 0.05, z], ...arch2(b + 0.05, a - 0.05, z, 0.45, 8)], out: OUT + 0.05, hex: spec.archSign.hex });
       text(spec.archSign.text, a + 0.15, b - 0.15, z + 0.05, z + 0.3, OUT + 0.06, spec.archSign.letters ?? contrast(spec.archSign.hex));
     }
     if (spec.lanterns && firstDoor) for (const x of [firstDoor.x0 - 0.2, firstDoor.x1 + 0.2]) {
@@ -6370,18 +15956,18 @@ if (vThinM > 0.0) {
     const kept = boxes.filter((b) => b.z1 - b.z0 > 0.02 && b.x1 - b.x0 > 0.02);
     const base = { name: spec.name, roofline: "unmeasured", ids: [wall.pand], start: wall.start, end: wall.end, depthM: 0.05 + (wall.outM ?? 0), extrusions, faces };
     if (spec.facade) {
-      const f2 = spec.facade, outline = f2.outline.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z]);
+      const f4 = spec.facade, outline = f4.outline.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z]);
       const ribs = [];
-      if (f2.ribs) for (let x = outline[0][0] + 0.15; x < outline[outline.length - 1][0] - 0.1; x += 0.35) {
+      if (f4.ribs) for (let x = outline[0][0] + 0.15; x < outline[outline.length - 1][0] - 0.1; x += 0.35) {
         let top = 0;
         for (let i = 1; i < outline.length; i++) {
           const [xa, za] = outline[i - 1], [xb, zb] = outline[i];
           if (x >= xa && x <= xb && xb > xa) top = za + (zb - za) * (x - xa) / (xb - xa);
         }
-        if (top > 0.3) ribs.push({ x0: x, x1: x + 0.06, z0: 0.05, z1: top - 0.05, out0: 0, out1: 0.04, hex: f2.ribs });
+        if (top > 0.3) ribs.push({ x0: x, x1: x + 0.06, z0: 0.05, z1: top - 0.05, out0: 0, out1: 0.04, hex: f4.ribs });
       }
       const reg = (o) => o.map(([x, z]) => [Math.min(L, Math.max(0, x + sh)), z]);
-      return { ...base, hex: f2.hex, outline, bodyTopM: f2.topM, slabs: (f2.slabs ?? []).map((sl) => ({ ...sl, outline: reg(sl.outline) })), boxes: [...ribs, ...spec.bays === "none" ? kept.slice(1) : kept], windows: (f2.windows ?? []).map((w) => ({ ...w, xs: w.xs.map((x) => x + sh), hex: GLASS3 })) };
+      return { ...base, hex: f4.hex, outline, bodyTopM: f4.topM, slabs: (f4.slabs ?? []).map((sl) => ({ ...sl, outline: reg(sl.outline) })), boxes: [...ribs, ...spec.bays === "none" ? kept.slice(1) : kept], windows: (f4.windows ?? []).map((w) => ({ ...w, xs: w.xs.map((x) => x + sh), hex: GLASS4 })) };
     }
     return { ...base, storefront: true, carrierHex: spec.buildingHex, hex: wallHex, outline: [[x0, 0.01], [x1, 0.01]], boxes: kept, windows: [] };
   }
@@ -6805,7 +16391,7 @@ if (vThinM > 0.0) {
     depthM: 0.4,
     hex: BIJ.stone,
     bodyTopM: 23.6,
-    outline: [[0, 23.6], [4.75, 23.6], [4.75, 29.3], ...arch(5.4, 21.1, 29.3, 3.2, 10), [21.25, 29.3], [21.25, 23.6], [26.45, 23.6]],
+    outline: [[0, 23.6], [4.75, 23.6], [4.75, 29.3], ...arch2(5.4, 21.1, 29.3, 3.2, 10), [21.25, 29.3], [21.25, 23.6], [26.45, 23.6]],
     boxes: [
       // The attic storey and pediment stand on the body as a block 8 m deep.
       { x0: 4.75, x1: 21.25, z0: 23.2, z1: 29.3, out0: -8.4, out1: 0, hex: BIJ.stone },
@@ -7181,8 +16767,8 @@ if (vThinM > 0.0) {
   }));
   var STOREFRONT_FRONTS = [...STOREFRONT_BY_SLUG.values()];
   var FRONT_LIST = [...Object.values(FRONTS), ...STOREFRONT_FRONTS];
-  var FRONT_PART_IDS = new Set(FRONT_LIST.flatMap((f2) => f2.ids));
-  var FRONT_OF = new Map(FRONT_LIST.flatMap((f2) => f2.ids.map((id) => [id, f2])));
+  var FRONT_PART_IDS = new Set(FRONT_LIST.flatMap((f4) => f4.ids));
+  var FRONT_OF = new Map(FRONT_LIST.flatMap((f4) => f4.ids.map((id) => [id, f4])));
 
   // src/canalRecall/facadeCompareViewer.ts
   var SETUPS = {
@@ -7206,16 +16792,16 @@ if (vThinM > 0.0) {
     ids: BEURS_IDS,
     kit: KITS.find((k) => k.name === "Beurs van Berlage")
   };
-  for (const [key, f2] of Object.entries(FRONTS)) if (!SETUPS[key]) SETUPS[key] = {
-    centre: [(f2.start[0] + f2.end[0]) / 2, (f2.start[1] + f2.end[1]) / 2],
-    ids: [...f2.ids, ...KITS.find((k) => k.name === f2.name) ? KIT_PART_IDS_OF(KITS.find((k) => k.name === f2.name)) : []],
-    kit: KITS.find((k) => k.name === f2.name) ?? { name: f2.name, tiers: [], stacks: [], roofs: [] }
+  for (const [key, f4] of Object.entries(FRONTS)) if (!SETUPS[key]) SETUPS[key] = {
+    centre: [(f4.start[0] + f4.end[0]) / 2, (f4.start[1] + f4.end[1]) / 2],
+    ids: [...f4.ids, ...KITS.find((k) => k.name === f4.name) ? KIT_PART_IDS_OF(KITS.find((k) => k.name === f4.name)) : []],
+    kit: KITS.find((k) => k.name === f4.name) ?? { name: f4.name, tiers: [], stacks: [], roofs: [] }
   };
   var q = new URLSearchParams(location.search);
   var storefront = q.get("storefront");
   if (storefront) {
-    const f2 = STOREFRONT_BY_SLUG.get(storefront);
-    SETUPS[storefront] = { centre: [(f2.start[0] + f2.end[0]) / 2, (f2.start[1] + f2.end[1]) / 2], ids: f2.ids, kit: { name: f2.name, tiers: [], stacks: [], roofs: [] } };
+    const f4 = STOREFRONT_BY_SLUG.get(storefront);
+    SETUPS[storefront] = { centre: [(f4.start[0] + f4.end[0]) / 2, (f4.start[1] + f4.end[1]) / 2], ids: f4.ids, kit: { name: f4.name, tiers: [], stacks: [], roofs: [] } };
   }
   var name = storefront ?? q.get("name") ?? "waag";
   var setup = SETUPS[name];
@@ -7242,17 +16828,17 @@ if (vThinM > 0.0) {
     const features = (await Promise.all([-1, 0, 1].flatMap((dx) => [-1, 0, 1].map((dy) => loadTile(tx + dx, ty + dy))))).flat();
     const local = (ring) => ring.map(([lng, lat]) => [(lng - clng) * kx, (lat - clat) * ky]);
     const mine = new Set(setup.ids), parts = /* @__PURE__ */ new Map(), context = [];
-    for (const f2 of features) {
-      const g = f2.geometry, ring = g.type === "Polygon" ? g.coordinates[0] : g.coordinates[0][0], id = String(f2.properties.id), pts = local(ring);
-      if (mine.has(id)) parts.set(id, { id, ring: pts, minHeightM: Number(f2.properties.minHeight) || 0, heightM: Number(f2.properties.height) });
-      else if (Math.hypot(pts[0][0], pts[0][1]) < 80) context.push({ pts, h: Number(f2.properties.height) || 8, min: Number(f2.properties.minHeight) || 0 });
+    for (const f4 of features) {
+      const g3 = f4.geometry, ring = g3.type === "Polygon" ? g3.coordinates[0] : g3.coordinates[0][0], id = String(f4.properties.id), pts = local(ring);
+      if (mine.has(id)) parts.set(id, { id, ring: pts, minHeightM: Number(f4.properties.minHeight) || 0, heightM: Number(f4.properties.height) });
+      else if (Math.hypot(pts[0][0], pts[0][1]) < 80) context.push({ pts, h: Number(f4.properties.height) || 8, min: Number(f4.properties.minHeight) || 0 });
     }
-    const prism = (pts, z0, z1, color) => {
+    const prism2 = (pts, z0, z1, color) => {
       const shape = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
-      const g = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.5, z1 - z0), bevelEnabled: false });
-      g.rotateX(-Math.PI / 2);
-      g.translate(0, z0, 0);
-      return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color }));
+      const g3 = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.5, z1 - z0), bevelEnabled: false });
+      g3.rotateX(-Math.PI / 2);
+      g3.translate(0, z0, 0);
+      return new THREE.Mesh(g3, new THREE.MeshLambertMaterial({ color }));
     };
     {
       const [ax2, ay2] = local([meta.wall.startLngLat])[0], [bx2, by2] = local([meta.wall.endLngLat])[0];
@@ -7285,19 +16871,19 @@ if (vThinM > 0.0) {
       const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: "#ddd7c6" }));
       ground.position.y = -0.05;
       scene.add(ground);
-      for (const c of context) scene.add(prism(c.pts, c.min, Math.max(c.min + 1, c.h), "#b9b2a4"));
+      for (const c of context) scene.add(prism2(c.pts, c.min, Math.max(c.min + 1, c.h), "#b9b2a4"));
     };
     const sceneFor = (variant) => {
       const scene = new THREE.Scene();
       lights(scene);
-      if (variant === "plain") for (const p of parts.values()) scene.add(prism(p.ring, p.minHeightM, p.heightM, "#d9c24a"));
+      if (variant === "plain") for (const p of parts.values()) scene.add(prism2(p.ring, p.minHeightM, p.heightM, "#d9c24a"));
       if (variant === "kit") {
         for (const h of setup.kit.roofs) {
           const p = parts.get(h.id);
-          if (p) scene.add(prism(p.ring, p.minHeightM, p.heightM - h.riseM, "#9a5240"));
+          if (p) scene.add(prism2(p.ring, p.minHeightM, p.heightM - h.riseM, "#9a5240"));
         }
         const unused = [...parts.values()].filter((p) => !setup.kit.tiers.some((t) => t.id === p.id) && !setup.kit.roofs.some((h) => h.id === p.id));
-        for (const p of unused) scene.add(prism(p.ring, p.minHeightM, p.heightM, storefront && front?.storefront ? front.carrierHex ?? "#8f5440" : front?.hex ?? "#9a5240"));
+        for (const p of unused) scene.add(prism2(p.ring, p.minHeightM, p.heightM, storefront && front?.storefront ? front.carrierHex ?? "#8f5440" : front?.hex ?? "#9a5240"));
         const chunk = buildKitChunk(kitGeometry(setup.kit, parts), { plain: 0, flat: 0, slope: 0 });
         const geometry = new THREE.BufferGeometry(), pos = new Float32Array(chunk.vertexCount * 3), col = new Float32Array(chunk.vertexCount * 3);
         for (let i = 0; i < chunk.vertexCount; i++) {
@@ -7332,15 +16918,15 @@ if (vThinM > 0.0) {
       return scene;
     };
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
-    const W = innerWidth, H = innerHeight;
-    renderer.setSize(W, H);
+    const W2 = innerWidth, H2 = innerHeight;
+    renderer.setSize(W2, H2);
     renderer.setScissorTest(true);
     document.body.style.margin = "0";
     document.body.appendChild(renderer.domElement);
     const [ax, ay] = local([meta.wall.startLngLat])[0], [bx, by] = local([meta.wall.endLngLat])[0];
     const mid = [(ax + bx) / 2, (ay + by) / 2], bearing = meta.wall.outwardBearingDeg * Math.PI / 180, buildingH = meta.wall.heightM - 1.5;
     const dist = Number(q.get("r") ?? 0) || Math.max(55, buildingH * 2.2), az = Number(q.get("az") ?? 0) * Math.PI / 180, el = Number(q.get("el") ?? 12) * Math.PI / 180;
-    const cam = new THREE.PerspectiveCamera(32, W / 3 / H, 0.5, 2e3), a = bearing + az;
+    const cam = new THREE.PerspectiveCamera(32, W2 / 3 / H2, 0.5, 2e3), a = bearing + az;
     let focus = mid, focusY = buildingH * 0.42, d = dist;
     if (storefront && front) {
       const [fx0, fx1] = [front.outline[0][0], front.outline[front.outline.length - 1][0]], t = (fx0 + fx1) / 2 / Math.hypot(bx - ax, by - ay);
@@ -7351,12 +16937,12 @@ if (vThinM > 0.0) {
     cam.position.set(focus[0] + Math.sin(a) * Math.cos(el) * d, focusY + Math.sin(el) * d, -(focus[1] + Math.cos(a) * Math.cos(el) * d));
     cam.lookAt(focus[0], focusY, -focus[1]);
     ["plain", "kit"].forEach((variant, i) => {
-      renderer.setViewport(i * W / 3, 0, W / 3, H);
-      renderer.setScissor(i * W / 3, 0, W / 3, H);
+      renderer.setViewport(i * W2 / 3, 0, W2 / 3, H2);
+      renderer.setScissor(i * W2 / 3, 0, W2 / 3, H2);
       renderer.render(sceneFor(variant), cam);
     });
     const ref = document.createElement("img");
-    Object.assign(ref.style, { position: "fixed", left: `${2 * W / 3}px`, top: "0", width: `${W / 3}px`, height: `${H}px`, objectFit: "contain", background: "#e9e4d4" });
+    Object.assign(ref.style, { position: "fixed", left: `${2 * W2 / 3}px`, top: "0", width: `${W2 / 3}px`, height: `${H2}px`, objectFit: "contain", background: "#e9e4d4" });
     ref.src = `${refBase}/${meta.image}`;
     document.body.appendChild(ref);
     await ref.decode().catch(() => {

@@ -141,7 +141,7 @@ test('mesh: a stamped building keeps its vertex range, so click picking (prismPi
 test('mesh: a stamped shed has no window or shop cells; a tank no window cells; an office keeps windows but no shop', () => {
   try {
     g.__canalRecallIndustrialKit = true;
-    for (const look of ['photo', 'storybook', 'cartoon'] as const) {
+    for (const look of ['photo', 'storybook'] as const) {
       const before = buildFeatureChunk([hall()], look, 'walls', streets);
       const usesBay = (c: ReturnType<typeof buildFeatureChunk>) => [...c.layers].some(l => l < BAY_ENTRIES.length && BAY_ENTRIES[l].kind !== 'plain');
       assert.ok(usesBay(before), `${look}: before draws window cells`);

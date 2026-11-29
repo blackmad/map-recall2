@@ -47,7 +47,7 @@ test('bayLookFor: byte-identical without the stamp; the stamp only replaces the 
   const id = 'NL.IMBAG.Pand.0363100012153271';
   assert.deepEqual(bayLookFor(id, 1895, 15, 'photo'), bayLookFor(id, 1895, 15, 'photo', undefined, undefined, undefined));
   assert.equal(bayLookFor(id, 1895, 15, 'photo', undefined, undefined, '#123456').wallHex, '#123456');
-  assert.equal(bayLookFor(id, 1895, 15, 'cartoon', undefined, undefined, '#123456').wallHex, bayLookFor(id, 1895, 15, 'cartoon').wallHex);
+  assert.equal(bayLookFor(id, 1895, 15, 'storybook', undefined, undefined, '#123456').wallHex, bayLookFor(id, 1895, 15, 'storybook').wallHex);
   const recipe = { family: 'masonry', period: 'c19', wallHex: '#654321' } as never;
   assert.equal(bayLookFor(id, 1895, 15, 'photo', undefined, recipe, '#123456').wallHex, bayLookFor(id, 1895, 15, 'photo', undefined, recipe).wallHex);
 });

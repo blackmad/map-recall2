@@ -77,7 +77,7 @@ test('surface cell: tintable, mean of the flat cell, seams every 2 m, low amplit
 });
 
 test('surface layer: after the slot layers, inside the byte range; none for the procedural set', () => {
-  for (const look of ['photo', 'storybook', 'cartoon'] as const) {
+  for (const look of ['photo', 'storybook'] as const) {
     const layer = flatRoofSurfaceLayer(look)!, { layers } = withSearch(OFF, () => lookAtlasLayers(look, true));
     assert.equal(layer, layers + SLOT_LAYER_COUNT, look);
     assert.ok(layer < 256);

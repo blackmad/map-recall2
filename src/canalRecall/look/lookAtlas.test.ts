@@ -14,7 +14,7 @@ test('a file is the colour bytes then the mask bytes, split and joined without l
   assert.deepEqual(lookAtlasBytesOf(atlas), bytes);
   assert.equal(lookAtlasArraysOf(bytes.subarray(1), 4, 2, 3), null, 'a short file is refused');
   assert.equal(lookAtlasFile('photo', 256, true), 'photo-256-slots.bin.gz');
-  assert.equal(lookAtlasFile('cartoon', 128, false), 'cartoon-128.bin.gz');
+  assert.equal(lookAtlasFile('storybook', 128, false), 'storybook-128.bin.gz');
 });
 
 test('the shipped extract is opt-in; the stored copy follows the deploy stamp and skips local servers', () => {

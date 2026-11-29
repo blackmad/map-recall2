@@ -9,8 +9,6 @@
 // - `cityFade`: the screen-door emergence after the overview;
 // - `flatColour`: the untextured look.
 // The baked per-wall shade (tint.a) is dropped: the sun and sky do it now.
-// `bands` (the cartoon look's quantised shade) has no lit equivalent yet and
-// is accepted but ignored.
 //
 // No normal attribute: chunk quads are flat, so `flatShading` derives the
 // face normal from screen derivatives. The CPU copies of positions are freed
@@ -24,7 +22,6 @@ import { FACADE_TIER_GLSL, FACADE_TIER_OFF, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, fac
 export type FacadeUniforms = {
   cells: { value: any };
   masks: { value: any };
-  bands: { value: number };
   flatColour: { value: number };
   cityFade: { value: number };
   /** The overview → city colour weight (overviewTransition/blend.ts): 1 = the city's own colour, 0 = `cityFlat`. */
@@ -75,7 +72,6 @@ export function createLitFacadeMaterial(THREE: any, uniforms?: Partial<FacadeUni
   const shared: FacadeUniforms = {
     cells: uniforms?.cells ?? { value: null },
     masks: uniforms?.masks ?? { value: null },
-    bands: uniforms?.bands ?? { value: 0 },
     flatColour: uniforms?.flatColour ?? { value: 0 },
     cityFade: uniforms?.cityFade ?? { value: 1 },
     cityTone: uniforms?.cityTone ?? { value: 1 },

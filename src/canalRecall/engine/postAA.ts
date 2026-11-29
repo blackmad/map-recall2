@@ -1,6 +1,6 @@
 // Post anti-aliasing spike (lane R3-A, #230, `?smaa=1`, off by default): SMAA 1x over the resolved MSAA frame.
 //
-// The pattern is the toon look's ToonPost (engine/toonLook.ts): after the frame, copy the default framebuffer into a
+// The pattern (first used by the deleted toon look's ToonPost, #161): after the frame, copy the default framebuffer into a
 // FramebufferTexture (one copy) and draw the result back to the screen. SMAA's three passes (edges, blend weights,
 // neighbourhood blend; three's examples/jsm/postprocessing/SMAAPass.js, bundled into the engine and resolving `three`
 // through the page's shim) read that copy as their colour input. The three programs are linked once on creation

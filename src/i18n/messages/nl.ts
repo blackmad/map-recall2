@@ -46,8 +46,6 @@ export const nl: Record<MessageKey, string> = {
   'setup.look.proceduralHint': 'Passende ramen en deuren',
   'setup.look.storybook': 'Sprookje',
   'setup.look.storybookHint': 'Zacht geschilderd, natuurlijke kleuren',
-  'setup.look.cartoon': 'Cartoon',
-  'setup.look.cartoonHint': 'Plat en vet, met contourlijnen',
   'setup.look.untextured': 'Zonder textuur',
   'setup.look.untexturedHint': 'Effen kleuren, het lichtst op de telefoon',
   'setup.route': 'Route',

@@ -5,7 +5,7 @@
 // A slot is a descriptor: `bayVariant(entry)` (bayLook.ts) fixes window count, axes, shape, sash and frame tone, and
 // the rect fractions come from the painter's own `bayWindowGeometry`, `canalGroundGeometry` and
 // `bayDoorWindowGeometry`. No per-building data. Door, shop and plain cells, the procedural cells, the roofs and the
-// drawn looks (storybook, cartoon: outlined, which the analytic frame does not draw) get no analytic windows.
+// the drawn look (storybook: outlined, which the analytic frame does not draw) get no analytic windows.
 //
 // Packed as a small RGBA float DataTexture, WINDOW_TABLE_WIDTH texels per layer row, read with texelFetch by layer
 // (not a uniform array: iOS fragment-uniform limits). Layout of a row:
@@ -43,7 +43,7 @@ function muntinOf(v: BayVariant): number {
   return v.family === 'punched' ? MUNTIN.cross : MUNTIN.sixOverSix;
 }
 
-/** windowAt's frame and inset for the photo look (`cartoon` false): the painter's literal values. */
+/** windowAt's frame and inset for the photo look (`drawn` false): the painter's literal values. */
 function windowOf(x: number, y: number, w: number, h: number, v: BayVariant): CanvasWindow {
   const restrained = v.trimDensity === 'restrained';
   const inset = restrained ? 5 : v.paleAccents ? 13 : 9;

@@ -149,7 +149,7 @@ export async function paintLookArrays(look: 'procedural' | Look, size = CELL_PX,
   copyCell(paintGlassBlockCell(),layers - 1);
   const surfaceLayer = flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer(look) : null;
   if (surfaceLayer !== null) copyCell(paintFlatRoofSurfaceCell(), surfaceLayer);
-  for (const [i, cell] of paintRoofLayers(LOOK_VARIANTS[look].cartoonRoofCells).entries()) { copyCell(cell, roofBase + i); await yieldBudget(); }
+  for (const [i, cell] of paintRoofLayers().entries()) { copyCell(cell, roofBase + i); await yieldBudget(); }
   const logoLayer = retailGroundOn() ? retailLogoLayer(look) : null;
   if (logoLayer !== null) { await paintLogoLayer(colour, mask, logoLayer, size); await paintLogoLayer(colour, mask, logoLayer + 1, size, LOGO_ATLAS_2_PATH); }
   if (logoLayer !== null && retailRealOn()) {

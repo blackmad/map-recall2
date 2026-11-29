@@ -31,7 +31,7 @@ test('invalid transport, changed native metadata/outline, stale source and absen
 });
 test('source height tolerance never suppresses a stock roof rejected by exact runtime metadata',()=>{
  const changed=structuredClone(feature);changed.properties.height=Number(feature.properties.height)+1e-7;
- for(const look of ['photo','storybook','cartoon','procedural']as const)for(const mode of ['walls','coarse']as const){
+ for(const look of ['photo','storybook','procedural']as const)for(const mode of ['walls','coarse']as const){
   const result=buildTransportedEnvelopeChunk([changed],{look,mode,surveyedEnvelopeData:[candidate]as any},clock);
   same(result.chunk,buildFeatureChunk([changed],look,mode));assert.deepEqual(result.boundParentIds,[]);
  }

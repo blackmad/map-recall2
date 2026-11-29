@@ -44,8 +44,6 @@ export const en = {
   'setup.look.proceduralHint': 'Fitted windows and doors',
   'setup.look.storybook': 'Storybook',
   'setup.look.storybookHint': 'Softly painted, natural colours',
-  'setup.look.cartoon': 'Cartoon',
-  'setup.look.cartoonHint': 'Flat, bold, cel-shaded',
   'setup.look.untextured': 'Untextured',
   'setup.look.untexturedHint': 'Plain colours, lightest on the phone',
   'setup.route': 'Route',

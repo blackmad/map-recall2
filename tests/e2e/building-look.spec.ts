@@ -6,11 +6,11 @@ import { PILOTS, loadWallPage, measurePilot } from '../../scripts/look/measured-
 
 test('a URL look is not overridden by the saved preference', async ({ page }) => {
   test.setTimeout(240_000);
-  await page.addInitScript(() => { (window as any).__canalRecallBuildings3d = 'cartoon'; });
+  await page.addInitScript(() => { (window as any).__canalRecallBuildings3d = 'storybook'; });
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: true, enterRacing: false });
   await page.waitForFunction(() => (window as any).canalRecallGame.vectorMap._facadesActive?.() === true, null, { timeout: 90_000 });
   await page.evaluate(() => (window as any).canalRecallGame.vectorMap.setBuildingLookPreference('untextured'));
-  expect(await page.evaluate(() => (window as any).canalRecallGame.vectorMap._buildings3dLook)).toBe('cartoon');
+  expect(await page.evaluate(() => (window as any).canalRecallGame.vectorMap._buildings3dLook)).toBe('storybook');
   await page.evaluate(() => (window as any).canalRecallGame.vectorMap.setBuildingLook('default'));
   expect(await page.evaluate(() => (window as any).canalRecallGame.vectorMap._buildings3dLook)).toBe('default');
 });
@@ -24,7 +24,7 @@ test('B cycles the building look through every renderer and back, saved with the
 
   expect(await look()).toBe('photo');
   const seen = ['photo'];
-  for (const [expected, label] of [['procedural', 'Painted'], ['storybook', 'Storybook'], ['cartoon', 'Cartoon'], ['untextured', 'Untextured'], ['photo', 'Photo']] as const) {
+  for (const [expected, label] of [['procedural', 'Painted'], ['storybook', 'Storybook'], ['untextured', 'Untextured'], ['photo', 'Photo']] as const) {
     await page.keyboard.press('b');
     await expect.poll(look, { timeout: 15_000 }).toBe(expected);
     seen.push(expected);
@@ -32,7 +32,7 @@ test('B cycles the building look through every renderer and back, saved with the
     await expect(page.locator('#canal-look-label')).toHaveText(`Buildings: ${label}`);
     await expect.poll(saved).toBe(expected);
   }
-  expect(seen).toEqual(['photo', 'procedural', 'storybook', 'cartoon', 'untextured', 'photo']);
+  expect(seen).toEqual(['photo', 'procedural', 'storybook', 'untextured', 'photo']);
   // The Settings panel shows the same choice (it reads the same preferences).
   expect(await page.evaluate(() => (window as any).canalRecallGame._prefs().buildingLook)).toBe('photo');
 });

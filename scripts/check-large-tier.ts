@@ -48,7 +48,7 @@ for (const c of CASES) {
   assert.ok(f, `${c.name}: in its tile`);
   assert.equal(f.properties.largeTier, c.archetype, `${c.name}: large tier ${c.archetype}`);
   assert.equal(f.properties.roofPlanned, undefined, `${c.name}: keeps its own flat form`);
-  for (const look of ['photo', 'procedural', 'storybook', 'cartoon'] as const) {
+  for (const look of ['photo', 'procedural', 'storybook'] as const) {
     const b = meshBuildingFor(f, look);
     assert.ok(b && !b.bare, `${c.name}: ${look} look draws a facade, not a bare box`);
     assert.ok(b.layoutScale && b.parapetM, `${c.name}: ${look} civic storeys and parapet`);

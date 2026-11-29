@@ -1115,7 +1115,7 @@ for (const c of [0.64, 1.4]) {
     const chain = model.buildTerrace({ ...P, chain: 'ah', shopsOn: 'first' });
     assert.equal((chain.features[0].properties.shopChain as string[])[0], 'ah');
     assert.equal(chain.features[1].properties.shopQuiet, true, 'houses without a shop stay quiet');
-    for (const look of ['photo', 'storybook', 'cartoon', 'procedural', 'untextured'] as const) {
+    for (const look of ['photo', 'storybook', 'procedural', 'untextured'] as const) {
       const c = model.buildTerraceChunks(model.buildTerrace({ ...P, look, shop: 'shopBar' }), look, true);
       assert.ok(c.walls.vertexCount > 300 && c.triangles > (look === 'untextured' ? 200 : 500), `${look}: terrace meshes (${c.triangles} tris)`);
     }

@@ -11,7 +11,7 @@ const recipe: ArchitecturalRecipe = { family: 'masonry', period: 'c19', confiden
 const near = (a: number, b: number) => Math.abs(a-b)<1e-8;
 
 test('quiet raised family coordinates three upper columns with paired glazing and a right entrance', () => {
-  for(const look of ['photo','storybook','cartoon'] as const){
+  for(const look of ['photo','storybook'] as const){
     const v=bayLookFor('quiet-training',1890,14,look,'quiet',recipe).variant;
     const o=recipeBayOpenings('quiet-training',recipe,look);
     assert.equal(v.entranceAssembly,'raised-plain');
@@ -35,7 +35,7 @@ test('quiet raised family coordinates three upper columns with paired glazing an
 test('painted reveals and quiet leaf match opening metadata; basement lights stay below landing', () => {
   const previous=globalThis.document;
   try{
-    for(const look of ['photo','storybook','cartoon'] as const)for(const kind of ['upper','ground','groundDoor'] as BayKind[]){
+    for(const look of ['photo','storybook'] as const)for(const kind of ['upper','ground','groundDoor'] as BayKind[]){
       const calls:Array<{method:string;args:number[];fill:unknown}>=[];
       const values:Record<string,unknown>={createLinearGradient:()=>({addColorStop(){}})};
       const ctx=new Proxy(values,{get(t,key){if(key in t)return t[String(key)];return (...args:number[])=>calls.push({method:String(key),args,fill:t.fillStyle});},set(t,key,value){t[String(key)]=value;return true;}});

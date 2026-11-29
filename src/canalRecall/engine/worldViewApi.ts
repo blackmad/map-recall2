@@ -138,7 +138,7 @@ export function hasWorldCamera(view: unknown): view is WorldView & { camera: Wor
 export const OWN_ENGINE_FILES = ['own-map-v1/overview.json.gz', 'roads-v2/streets-routing.bin.gz'] as const;
 
 /** The building looks a world view draws (vector-map.js setBuildingLook); 'default' is MapLibre's retired pattern layer. */
-export const BUILDING_LOOK_IDS = ['default', 'procedural', 'storybook', 'cartoon', 'photo', 'untextured'] as const;
+export const BUILDING_LOOK_IDS = ['default', 'procedural', 'storybook', 'photo', 'untextured'] as const;
 export type BuildingLookId = typeof BUILDING_LOOK_IDS[number];
 
 /**
@@ -148,7 +148,7 @@ export type BuildingLookId = typeof BUILDING_LOOK_IDS[number];
  */
 export function urlBuildingLook(raw: unknown): BuildingLookId | null {
   if (raw === true || raw === '1' || raw === 'true' || raw === 'on' || raw === 'procedural') return 'procedural';
-  if (raw === 'cartoon' || raw === 'photo' || raw === 'storybook' || raw === 'untextured') return raw;
+  if (raw === 'photo' || raw === 'storybook' || raw === 'untextured') return raw;
   if (raw === 'off' || raw === 'default') return 'default';
   return null;
 }

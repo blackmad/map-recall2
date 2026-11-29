@@ -3,7 +3,7 @@
 // over grey context buildings. One shared WebGL context draws into each card's 2D canvas, cards
 // build as they scroll into view, and the least recently used scenes give their GPU buffers back.
 // Page: `landmark-gallery.html`, not linked from the app. Deep link: `?kit=Westerkerk` opens one
-// kit large (`&look=cartoon`, `&az=120`, `&el=20` also work).
+// kit large (`&look=storybook`, `&az=120`, `&el=20` also work).
 
 import { HAND_KITS, type Kit } from './landmarkKits.js';
 import { setShopfronts } from './shopfronts.js';

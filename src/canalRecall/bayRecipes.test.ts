@@ -8,7 +8,7 @@ import type { ArchitecturalRecipe } from './streetAppearance.js';
 
 const recipe = (over: Partial<ArchitecturalRecipe> = {}): ArchitecturalRecipe => ({ family: 'masonry', period: 'c19', confidence: .8, ...over });
 test('year does not force ribbon glazing; observed families remain distinct', () => {
-  for (const look of ['photo', 'storybook', 'cartoon'] as const) {
+  for (const look of ['photo', 'storybook'] as const) {
     for (let i = 0; i < 50; i++) assert.equal(bayLookFor(`modern${i}`, 1965, 15, look).variant.family, 'punched');
     for (const family of ['punched', 'ribbon', 'curtain'] as const) {
       const chosen = bayLookFor('x', 1900, 12, look, 'quiet', recipe({ family }));
@@ -28,7 +28,7 @@ test('observed wall colours retain rendering-mode palette treatment', () => {
   const observed = recipe({ wallHex: '#b05a40' });
   assert.equal(bayLookFor('colour', 1900, 12, 'photo', 'quiet', observed).wallHex, '#b05a40');
   assert.notEqual(bayLookFor('colour', 1900, 12, 'storybook', 'quiet', observed).wallHex, '#b05a40');
-  assert.notEqual(bayLookFor('colour', 1900, 12, 'cartoon', 'quiet', observed).wallHex, '#b05a40');
+  assert.notEqual(bayLookFor('colour', 1900, 12, 'storybook', 'quiet', observed).wallHex, '#b05a40');
 });
 test('recipes select local masonry details without arching the glazing', () => {
   const pale = recipe({ paleAccents: true, lintel: 'arch', windowProportions: 'tall', wallHex: '#b05a40' });
@@ -42,12 +42,12 @@ test('recipes select local masonry details without arching the glazing', () => {
   assert.equal(bayLookOpenings('x', 'c19').upper.arch, false);
   assert.equal(bayLookFor('wallen', 1700, 15, 'photo', 'quiet', recipe({ period: 'canal', frameColor: 'dark' })).variant.frameTone, 'dark');
 });
-test('every bounded variant has contained openings and look-specific widths', () => {
+test('every bounded variant has contained openings, the same width in every look', () => {
   for (const entry of BAY_ENTRIES) {
     const v = bayVariant(entry), o = bayVariantOpenings(v);
     assert.ok(o.upper.width > 0 && o.upper.width <= 1);
     assert.ok(o.upper.sill >= 0 && o.upper.head <= 1 && o.upper.head > o.upper.sill);
-    if (!o.ribbon && v.archetype !== 'school' && !v.openingOccupancy) assert.ok(bayVariantOpenings(v, 'cartoon').upper.width > o.upper.width);
+    if (!o.ribbon && v.archetype !== 'school' && !v.openingOccupancy) assert.equal(bayVariantOpenings(v, 'storybook').upper.width, o.upper.width);
   }
 });
 test('street recipes use source-supported sparse sash and normalized occupancy', () => {

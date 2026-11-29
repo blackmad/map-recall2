@@ -26,7 +26,7 @@ test('on: the tall French-balcony and balcony-band presets are in the array', ()
 
 test('on: the bay cells fit byte layer indices in every array (procedural: cells, roofs, bays, glass block)', () => {
   assert.ok(PROCEDURAL_RECIPE_LAYER_OFFSET + BAY_LAYER_COUNT + 1 <= 256, `procedural ${PROCEDURAL_RECIPE_LAYER_OFFSET + BAY_LAYER_COUNT + 1}`);
-  for (const look of ['procedural', 'photo', 'storybook', 'cartoon'] as const) assert.ok(lookAtlasLayers(look, false).layers <= 256, look);
+  for (const look of ['procedural', 'photo', 'storybook'] as const) assert.ok(lookAtlasLayers(look, false).layers <= 256, look);
   // + 2 with the buurt kit (default on): the Plan Zuid presets' upper cells; their ground storeys share the school's (bayLook.ts KIT_GROUND_SHARED).
   assert.equal(BAY_LAYER_COUNT, process.env.BUURT_KIT === '0' ? 189 : 191, '191 off, + 6 preset cells, - 16 shared restrained shop cells, + 8 painted cells (lane W2), + 2 buurt kit upper cells');
 });
@@ -42,7 +42,7 @@ test('on: restrained shop kinds sharing a cell paint the same pixels, colour and
       for (const [layer, kinds] of byLayer) {
         const entry = BAY_ENTRIES[layer];
         assert.ok(entry.restrainedShop && entry.archetype === archetype, `${archetype} layer ${layer}`);
-        for (const look of ['photo', 'storybook', 'cartoon'] as const) {
+        for (const look of ['photo', 'storybook'] as const) {
           const digest = (kind: string) => { const t = bayTextures({ ...bayVariant(entry), kind: kind as never }, createCanvas(1, 1) as never, look); const h = createHash('sha1'); for (const c of [t.colour, t.mask] as never as { width: number; height: number; getContext(k: '2d'): { getImageData(x: number, y: number, w: number, h: number): { data: Uint8ClampedArray } } }[]) h.update(c.getContext('2d').getImageData(0, 0, c.width, c.height).data); return h.digest('hex'); };
           const want = digest(entry.kind);
           for (const kind of kinds) assert.equal(digest(kind), want, `${archetype} ${look} ${kind} vs ${entry.kind}`);

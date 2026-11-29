@@ -177,7 +177,6 @@ precision highp float;
 precision highp sampler2DArray;
 uniform sampler2DArray cells;
 uniform sampler2DArray masks;
-uniform float bands;
 // Untextured: the vertex colour alone, no brick, tile or grain from any cell.
 uniform float flatColour;
 uniform float cityFade;
@@ -206,8 +205,7 @@ void main() {
   c *= mix(vec3(1.0), vTint, m.r) * mix(vec3(1.0), vAccent, m.g);
   if (flatColour > 0.5) c = vTint;
   c = hlDesat(c, vHighlight);
-  float shade = bands > 0.5 ? floor(vShade * bands + 0.5) / bands : vShade;
-  fragColor = vec4(c * shade, 1.0);
+  fragColor = vec4(c * vShade, 1.0);
   if (cityTone < 1.0) fragColor.rgb = mix(cityFlat, fragColor.rgb, cityTone);
 }`;
 
@@ -620,7 +618,6 @@ export class ThreeBuildings {
     }
     material.uniforms.cells.value = set.colour;
     material.uniforms.masks.value = set.mask;
-    material.uniforms.bands.value = LOOK_VARIANTS[look].shadeBands;
     material.uniforms.flatColour.value = LOOK_VARIANTS[look].flatColour ? 1 : 0;
     // Lit facades take the sunny look's wall exposure (look/sunny.ts litFacadeWallGain), in the city look too since its re-level (2026-10-30).
     if (material.uniforms.wallGain) material.uniforms.wallGain.value = litFacadeWallGain(LOOK_VARIANTS[look].litWallGain);
@@ -630,7 +627,6 @@ export class ThreeBuildings {
       // Slot meshes (recipe houses, landmarks, building types) follow the look's shading rules, and in the
       // shared frame (one renderer) sample this very array: one texture for every building.
       const city = getCityLook(this.THREE);
-      city.uniforms.bands.value = LOOK_VARIANTS[look].shadeBands;
       city.uniforms.flatColour.value = LOOK_VARIANTS[look].flatColour ? 1 : 0;
       if (this.sharedFrame) city.bindAtlas(set);
     }
@@ -2556,14 +2552,13 @@ export class ThreeBuildings {
         ...(windowTable ? { windowTable: { value: windowTable } } : {}),
         ...(lodBias != null ? { cellLodBias: { value: lodBias } } : {}),
         ...(taps ? { cellTaps: { value: taps.cellTaps }, cellTapsSdf: { value: taps.cellTapsSdf } } : {}),
-        bands: { value: variant.shadeBands }, flatColour: { value: variant.flatColour ? 1 : 0 }, wallGain: { value: litFacadeWallGain(variant.litWallGain) },
+        flatColour: { value: variant.flatColour ? 1 : 0 }, wallGain: { value: litFacadeWallGain(variant.litWallGain) },
         roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() },
       }));
     }
     if (this.lit) {
       const windowTable = this.windowTableFor(cellSetOf(this.look));
       const material = createLitFacadeMaterial(THREE, { cityFlat: { value: CITY_FLAT }, roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() } }, { ...(windowTable ? { windowTable } : {}), farWindows: this.farWindows, lodBias: this.lodBiasFor(!!windowTable), aniso: this.anisoFor(), taps: this.tapsFor() });
-      material.uniforms.bands.value = LOOK_VARIANTS[this.look].shadeBands;
       material.uniforms.flatColour.value = LOOK_VARIANTS[this.look].flatColour ? 1 : 0;
       if (material.uniforms.wallGain) material.uniforms.wallGain.value = litFacadeWallGain(LOOK_VARIANTS[this.look].litWallGain);
       return material;
@@ -2571,7 +2566,7 @@ export class ThreeBuildings {
     const aniso = this.anisoFor(), anisoUniform = aniso != null ? facadeTierAnisoUniform(aniso) : null;
     return new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3, vertexShader: VERTEX, fragmentShader: FRAGMENT, defines: { ...highlightDefines(), ...(anisoUniform ? { CELL_TIER_ANISO: '' } : {}) },
-      uniforms: { cells: { value: null }, masks: { value: null }, bands: { value: LOOK_VARIANTS[this.look].shadeBands }, flatColour: { value: LOOK_VARIANTS[this.look].flatColour ? 1 : 0 }, cityFade: { value: 1 }, cityTone: { value: 1 }, cityFlat: { value: CITY_FLAT }, roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() }, ...(anisoUniform ? { cellAniso: { value: anisoUniform.cellAniso }, cellAnisoRule: { value: anisoUniform.cellAnisoRule } } : {}) }, side: THREE.FrontSide,
+      uniforms: { cells: { value: null }, masks: { value: null }, flatColour: { value: LOOK_VARIANTS[this.look].flatColour ? 1 : 0 }, cityFade: { value: 1 }, cityTone: { value: 1 }, cityFlat: { value: CITY_FLAT }, roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() }, ...(anisoUniform ? { cellAniso: { value: anisoUniform.cellAniso }, cellAnisoRule: { value: anisoUniform.cellAnisoRule } } : {}) }, side: THREE.FrontSide,
     });
   }
 

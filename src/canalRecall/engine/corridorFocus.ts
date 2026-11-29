@@ -2,7 +2,7 @@
 // frame is darkened and desaturated by up to CORRIDOR_DIM / CORRIDOR_DESAT (12 %), so the corridor is the subject.
 // The band is pure screen geometry, a wedge that is wide at the bottom of the frame (where the rider is) and narrows
 // toward the horizon (where the street meets the skyline): it reads nothing from the world, so it cannot reveal the
-// street under question or any answer. One extra full-frame pass, like the toon palette (engine/toonLook.ts).
+// street under question or any answer. One extra full-frame pass (FrameHost `post`).
 
 export const CORRIDOR_DIM = 0.12;
 export const CORRIDOR_DESAT = 0.12;

@@ -86,7 +86,6 @@ test('door, shop, plain and masonry cells carry no analytic windows; upper cells
 });
 
 test('the drawn looks get no table (their frames are outlined); procedural shifts the bay layers', () => {
-  assert.equal(windowTableData('cartoon').windows, 0);
   assert.equal(windowTableData('storybook').windows, 0);
   const photo = windowTableData('photo'), proc = windowTableData('procedural');
   assert.equal(photo.windows, proc.windows);

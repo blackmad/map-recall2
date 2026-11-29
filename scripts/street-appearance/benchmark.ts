@@ -48,7 +48,7 @@ for (const target of targets) {
     // benchmark empty profile work rather than the detailed game renderer.
     return decorateFacade({ ...f, properties: { ...f.properties, appearanceStyleSource: 'citywide-identity-palette-v3-not-measured', ...(row ? { constructionYear: row[0] } : {}) } });
   });
-  for (const look of ['photo', 'storybook', 'cartoon', 'procedural'] as const) for (const mode of ['walls', 'extras'] as const) {
+  for (const look of ['photo', 'storybook', 'procedural'] as const) for (const mode of ['walls', 'extras'] as const) {
     const before = () => { captured=undefined;self.onmessage({ data: { key: 'benchmark', gen: 1, look, mode, features, streets } }); return captured; };
     const currentOff = () => { candidateCaptured=undefined;candidateSelf.onmessage({ data: { key: 'benchmark', gen: 1, look, mode, features, streets, profiles: [], appearanceRevision: 'empty' } }); return candidateCaptured; };
     const after = () => { candidateCaptured=undefined;candidateSelf.onmessage({ data: { key: 'benchmark', gen: 1, look, mode, features, streets, profiles: catalog.profiles, appearanceRevision: catalog.revision } }); return candidateCaptured; };

@@ -225,7 +225,7 @@ class GameRouteRuntime {
   }
 
   /**
-   * B: the next building look (Default, Painted, Storybook, Cartoon, Photo), saved with the other
+   * B: the next building look (Photo, Painted, Storybook, Untextured), saved with the other
    * settings. A key press is explicit, so it also replaces a look set by the URL.
    */
   _cycleBuildingLook() {

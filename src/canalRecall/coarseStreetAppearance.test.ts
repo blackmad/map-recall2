@@ -29,7 +29,7 @@ test('coarse tiles retain local window grouping and palette without shaped roofs
   const previous = extraUsage.record;
   extraUsage.record = () => { reliefCalls++; };
   try {
-    for (const look of ['photo', 'storybook', 'cartoon', 'procedural'] as const) {
+    for (const look of ['photo', 'storybook', 'procedural'] as const) {
       const local = buildFeatureChunk([feature], look, 'coarse', streets, [profile]);
       const fallback = buildFeatureChunk([feature], look, 'coarse', streets);
       assert.notDeepEqual(local.tints, fallback.tints, `${look}: local palette reaches coarse walls`);

@@ -8,7 +8,7 @@ import {PROCEDURAL_RECIPE_LAYER_OFFSET} from './streetFacadeRendering.js';
 import type {Chunk} from './threeBuildingMesh.js';
 import surveyed85 from './fixtures/regular85SurveyEnvelope.json';
 import {buildTransportedEnvelopeChunk} from './surveyedEnvelopeTransport.js';
-const looks=['photo','storybook','cartoon','procedural'] as const;
+const looks=['photo','storybook','procedural'] as const;
 for(const {address,feature,front,plan,profile} of regularSamples){
 function firstHit(chunk:Chunk|Chunk[],along:number,z:number):{hit:any;layer:number|undefined}{
  if(Array.isArray(chunk))return chunk.map(c=>firstHit(c,along,z)).filter(r=>r.hit).sort((a,b)=>a.hit.distance-b.hit.distance)[0]??{hit:undefined,layer:undefined};

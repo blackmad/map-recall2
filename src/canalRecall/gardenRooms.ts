@@ -92,7 +92,7 @@ export function gardenRoomDesign(id: string, year: number | null): GardenRoomDes
   return { family: 'black', horizontal: false, wallHex, jointHex: T.blackJoint, accent: hash01(`${id}:black-accent`) < 0.5 ? { wallHex: ochre, jointHex: scaleHex(ochre, T.slatJointMul) } : null };
 }
 
-/** The design's colours as a look draws them (storybook/cartoon tone; photo and procedural keep the prior). */
+/** The design's colours as a look draws them (storybook tone; photo and procedural keep the prior). */
 export function designInLook(d: GardenRoomDesign, look: BuildingLook): GardenRoomDesign {
   if (cellSetOf(look) === 'procedural') return d;
   return { ...d, wallHex: lookHex(d.wallHex, look), jointHex: lookHex(d.jointHex, look), accent: d.accent && { wallHex: lookHex(d.accent.wallHex, look), jointHex: lookHex(d.accent.jointHex, look) } };
@@ -364,4 +364,4 @@ export function gardenRoomTriangles(input: GardenRoomInput): FlatTri[] {
 }
 
 /** The look's glazing tint for the glass front (the street crowns' own pane colour). */
-export const gardenRoomGlassHex = (look: BuildingLook): string => look === 'cartoon' ? GARDEN_ROOM_TONES.glassCartoon : GARDEN_ROOM_TONES.glass;
+export const gardenRoomGlassHex = (_look: BuildingLook): string => GARDEN_ROOM_TONES.glass;
