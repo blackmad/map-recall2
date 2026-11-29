@@ -38,7 +38,15 @@ export async function ensureStrip(face: string): Promise<string> {
   const target = path.join(STAGING, face, 'strip.jpg');
   const fits = async (f: string) => { const m = await sharp(f).metadata(); return m.width === strip.width && m.height === strip.height; };
   if (fs.existsSync(target) && await fits(target)) return target;
-  for (const a of ARCHIVES(face)) if (fs.existsSync(a) && await fits(a)) { fs.mkdirSync(path.dirname(target), {recursive: true}); fs.copyFileSync(a, target); return target; }
+  // Size alone is not registration: an archived re-strip can share strip.json's size with shifted spans. When the archive
+  // keeps its own strip.json, every tracked span must appear in it within 3 px (it may list extra pands).
+  const registered = (a: string) => {
+    const j = path.join(path.dirname(a), 'strip.json');
+    if (!fs.existsSync(j)) return true;
+    const s = readJson(j).spans as {pandId: string; px: [number, number]}[];
+    return (strip.spans as {pandId: string; px: [number, number]}[]).every(t => { const x = s.find(y => y.pandId === t.pandId); return !!x && Math.abs(x.px[0] - t.px[0]) <= 3 && Math.abs(x.px[1] - t.px[1]) <= 3; });
+  };
+  for (const a of ARCHIVES(face)) if (fs.existsSync(a) && await fits(a) && registered(a)) { fs.mkdirSync(path.dirname(target), {recursive: true}); fs.copyFileSync(a, target); return target; }
   const disc = readJson(path.join(dir, 'discovery.json'));
   console.log(`${face}: no strip on disk; intake on ${strip.date}`);
   await intake({face, street: disc.street, seed: disc.seed, from: disc.members[0], to: disc.members.at(-1), date: strip.date, ppm: strip.pixelsPerMetre});

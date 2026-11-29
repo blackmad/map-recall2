@@ -1,0 +1,217 @@
+/**
+ * Lean face pipeline, stage 3 (design): one front per design, written by ONE model call that corrects the measured draft,
+ * then assembled by code. Pure: prompt text, the answer schema, and the assembly (measured colours in, model colours for
+ * the wall out, crown/ground variants and per-plot placements) live here; the call is scripts/block-face/lean/author.ts.
+ *
+ * Rules the assembly enforces whatever the model wrote:
+ *   - the wall hex is measured (wallFit over the design's plots, median), never the model's: `palette.brick`,
+ *     `wallTint: measured` (not on stucco), `whitePoint` from the strip's white frames when they read; a plot whose own
+ *     measured wall is far from the design's (dE76 > PLOT_WALL_DE) keeps its own wall as a placement override;
+ *   - kit gaps go to `schemaLimits` as {component, what}; the model is told never to fit the nearest option.
+ */
+import type {HouseDesign, RhythmSpec} from '../intent.ts';
+import type {HouseTypeIntent, HousePlacement} from '../houseType.ts';
+import {rgbToLab} from '../../buildingRecipe/measureFacade.ts';
+import {swatch} from '../../buildingRecipe/intent.ts';
+import type {PlotFacts} from './facts.ts';
+import {measuredDraft} from './facts.ts';
+import type {PartitionDesign} from './partition.ts';
+import {typeFromDesign, type LeanDesign, type LeanPlot} from './designs.ts';
+
+export const PLOT_WALL_DE = 18;
+
+export interface AuthorAnswer {
+  description: string;
+  design: HouseDesign;
+  crowns?: Record<string, Record<string, unknown>>;
+  grounds?: Record<string, Record<string, unknown>>;
+  plots: {n: number; crown?: string; ground?: string; doorBay?: number | null}[];
+  rhythm: Partial<RhythmSpec>;
+  schemaLimits: {component: string; what: string}[];
+}
+
+export const AUTHOR_SCHEMA = {
+  type: 'object', additionalProperties: false, required: ['description', 'design', 'plots', 'rhythm', 'schemaLimits'],
+  properties: {
+    description: {type: 'string'},
+    design: {type: 'object', required: ['fronts', 'roof', 'palette'], properties: {fronts: {type: 'array', minItems: 1, maxItems: 1, items: {type: 'object'}}, roof: {type: 'object'}, palette: {type: 'object'}}},
+    crowns: {type: 'object', additionalProperties: {type: 'object'}},
+    grounds: {type: 'object', additionalProperties: {type: 'object'}},
+    plots: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['n'], properties: {n: {type: 'integer'}, crown: {type: 'string'}, ground: {type: 'string'}, doorBay: {type: ['integer', 'null']}}}},
+    rhythm: {type: 'object', properties: {bays: {type: 'string'}, windowsPerStorey: {type: 'string'}, symmetry: {type: 'string'}, groundFloor: {type: 'string'}, signage: {type: 'string'}, roofline: {type: 'string'}, photoRows: {type: 'array', items: {type: 'integer'}}, photoGroundRows: {type: 'integer'}, photoGables: {type: 'integer'}}},
+    schemaLimits: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['component', 'what'], properties: {component: {type: 'string'}, what: {type: 'string'}}}},
+  },
+} as const;
+
+export const AUTHOR_SYSTEM = `You author house fronts for a 3D street kit of Amsterdam, from rectified street photos. You correct a measured draft; you do not invent.
+Rules:
+- Use only the kit fields and values in the KIT VOCABULARY. A field you leave out takes a plain default.
+- Never write a wall colour: palette.brick, wallTint and whitePoint are measured by code and overwritten. You may name wallMaterial (brick, stucco, painted-brick) and give frame/door/stone/band/cornice hex colours as seen.
+- When the photo shows something the kit cannot express, do NOT pick the nearest option: leave it out and list it in schemaLimits as {component, what} (component = the kit part that is missing, what = what the photo shows, on which plots).
+- One design covers every plot of the group: the shared architecture. Differences between plots go in named crown variants (everything above the cornice: dormer, gable, flat), named ground variants (shop or door ground) and a per-plot doorBay (door position counted from the left, 0-based, as seen).
+- Storeys count the ground storey. Read storeys, window axes, window kinds, heads, bands, balconies, cornice and roofline off the photo; the measured numbers are from code and may be wrong where the photo is clear.
+- Answer only with JSON matching the schema.`;
+
+const hexToRgb = (h: string): [number, number, number] => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
+const toHex = (c: number[]) => '#' + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return s.length ? s[s.length >> 1] : NaN; };
+export const deltaE = (a: string, b: string) => { const p = rgbToLab(hexToRgb(a)), q = rgbToLab(hexToRgb(b)); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+export const medianHex = (hexes: string[]) => toHex([0, 1, 2].map(c => median(hexes.map(h => hexToRgb(h)[c]))));
+const luma = (h: string) => { const [r, g, b] = hexToRgb(h); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+
+/** The cleanest plot of a design: most usable strip, then the most wall pixels. */
+export function cleanestPlot(plots: PlotFacts[]): PlotFacts {
+  return [...plots].sort((a, b) => (b.quality?.usable ?? 0) - (a.quality?.usable ?? 0) || (b.wall?.pixels ?? 0) - (a.wall?.pixels ?? 0))[0];
+}
+
+/** The author prompt for one design. `number(p)` is the plot's label on the strip (1-based, street order). */
+export function authorPrompt(a: {street: string; stripDate: string; digest: string; exemplars: string; d: PartitionDesign; plots: PlotFacts[]; number: (pandId: string) => number;
+  images: {path: string; what: string}[]}): string {
+  const lines = a.plots.map(p => `plot ${a.number(p.pandId)} (${p.address}): ${JSON.stringify(measuredDraft(p))}; ground use ${p.ground.use}${p.ground.name ? ` (${p.ground.name})` : ''}`);
+  const crownGroups = a.d.crowns.length > 1 ? `\nCode grouped the tops (above the cornice) like this; confirm or correct with your crown variants: ${a.d.crowns.map(c => c.map(a.number).join('+')).join(' / ')}.` : '';
+  return `Street: ${a.street}. Photo date ${a.stripDate}. This design group has ${a.plots.length} plot(s): ${a.plots.map(p => a.number(p.pandId)).join(', ')}.${crownGroups}
+Images: ${a.images.map((im, i) => `image ${i + 1} = ${im.what}`).join('; ')}.
+
+MEASURED DRAFT (code; heights in metres over the pavement; may be wrong where the photo is clear):
+${lines.join('\n')}
+
+KIT VOCABULARY (path: type [values] (how many lane designs use it)):
+${a.digest}
+
+TWO REAL EXEMPLARS (lane-authored designs the user liked; the same shape as your answer's design and rhythm):
+${a.exemplars}
+
+Write: description (one line), design (fronts: exactly one front with id "front0", the shared architecture with the main crown and main ground; roof; palette without brick), crowns (only if plots differ above the cornice: name -> crown fields incl. gable), grounds (only if plots differ at the ground: name -> ground fields such as shopfront, doorBay, basement), plots (every plot number with its crown and ground variant names, "main" for the design's own, and doorBay), rhythm (bays, windowsPerStorey, symmetry, groundFloor, signage, roofline as short text; photoRows = glazed openings per row bottom to top as seen on the main plot; photoGables), schemaLimits.`;
+}
+
+export function repairPrompt(previous: unknown, errors: string[], digest?: string): string {
+  return `${digest ? `KIT VOCABULARY (path: type [values]):\n${digest}\n\n` : ''}Your previous answer failed the kit validator. Fix exactly these problems and answer with the full corrected JSON (same schema). Where a problem shows the kit cannot say something, remove that field and add a schemaLimits entry instead.\n\nPROBLEMS:\n${errors.map(e => `- ${e}`).join('\n')}\n\nPREVIOUS ANSWER:\n${JSON.stringify(previous)}`;
+}
+
+/** Plain defaults for required rhythm fields the model left out. */
+function rhythmOf(r: Partial<RhythmSpec>, citation: string): RhythmSpec {
+  return {bays: r.bays || 'as drawn', windowsPerStorey: r.windowsPerStorey || 'as drawn', symmetry: r.symmetry || 'as drawn', groundFloor: r.groundFloor || 'as drawn',
+    signage: r.signage || 'none', roofline: r.roofline || 'as drawn', citation, ...(r.photoRows ? {photoRows: r.photoRows} : {}),
+    ...(r.photoGroundRows !== undefined ? {photoGroundRows: r.photoGroundRows} : {}), ...(r.photoGables !== undefined ? {photoGables: r.photoGables} : {})};
+}
+
+/** Palette colour slots: a hex or a kit swatch name; anything else (an enum written into a colour) is dropped. */
+const COLOUR_SLOTS = ['frame', 'door', 'shutters', 'stone', 'band', 'cornice', 'glassBlock', 'sash'];
+export function cleanPalette(pal: Record<string, unknown>, isSwatch: (v: string) => boolean): Record<string, unknown> {
+  const out = {...pal};
+  for (const k of COLOUR_SLOTS) if (out[k] !== undefined && !(typeof out[k] === 'string' && (/^#[0-9a-f]{6}$/i.test(out[k] as string) || isSwatch(out[k] as string)))) delete out[k];
+  return out;
+}
+
+/** Measured palette: the wall from wallFit (median over the plots), white point from the strip's white frames. */
+export function measuredPalette(design: HouseDesign, plots: PlotFacts[]): HouseDesign['palette'] {
+  const pal = cleanPalette(design.palette as unknown as Record<string, unknown>, v => swatch(v) !== v);
+  delete pal.brick; delete pal.wallTint; delete pal.whitePoint;
+  const walls = plots.map(p => p.wall?.hex).filter((h): h is string => !!h);
+  const brick = walls.length ? medianHex(walls) : (plots.map(p => p.palette.wall).find(Boolean) ?? '#7a4a3a');
+  const frames = plots.map(p => p.palette.frame).filter((h): h is string => !!h && luma(h) > 140);
+  const stucco = pal.wallMaterial === 'stucco';
+  return {...pal, brick, ...(!stucco ? {wallTint: 'measured' as const} : {}), ...(!stucco && frames.length ? {whitePoint: medianHex(frames)} : {})} as HouseDesign['palette'];
+}
+
+/**
+ * Assemble the model's answer into a lean design and its plots. A group of one plot is an own design; a larger group is
+ * an inline face-local type placed by every plot.
+ */
+/**
+ * A front naming `storeyAxes` on a single `bays` count: the kit checks storeyAxes against bays only when bays is a
+ * per-storey array, and with a number the recipe's assembly goes non-finite (evertsen-52-66, 131498). The model means
+ * "this storey uses these axes of the full grid": bays becomes per storey (the axes' count where named) on that grid.
+ */
+export function normaliseAxes(front: Record<string, unknown>): Record<string, unknown> {
+  const axes = front.storeyAxes as Record<string, number[]> | undefined, n = front.bays, storeys = front.storeys;
+  if (!axes || typeof n !== 'number' || typeof storeys !== 'number') return front;
+  const at = (s: number) => axes[String(s)] ?? (s === storeys - 1 ? axes.last : undefined);
+  return {...front, axisGrid: front.axisGrid ?? n, bays: Array.from({length: storeys}, (_, s) => at(s)?.length ?? n)};
+}
+
+/**
+ * Crown variants the model names often leave out `cornice`, which every front needs (ruysch-307-393 159606). A variant
+ * with a flat top keeps the main front's cornice; a gable variant (step, neck, bell, spout, ...) takes none.
+ */
+export function completeCrowns(crowns: AuthorAnswer['crowns'], front: Record<string, unknown>): AuthorAnswer['crowns'] {
+  if (!crowns) return crowns;
+  return Object.fromEntries(Object.entries(crowns).map(([k, c]) => {
+    const v = c as Record<string, unknown>;
+    return [k, v.cornice !== undefined ? v : {...v, cornice: !v.gable || v.gable === 'flat' ? front.cornice ?? 'none' : 'none'}];
+  })) as AuthorAnswer['crowns'];
+}
+
+/** Fields a refusal never drops (the front cannot stand without them); a missing one gets the plain period value. */
+const REQUIRED_FILL: Record<string, unknown> = {cornice: 'none'};
+const ROOF_FILL: Record<string, unknown> = {material: 'slate'};
+const KEEP = new Set(['storeys', 'bays', 'storeyHeights', 'windows', 'gable', 'id', 'street']);
+
+/**
+ * After the one repair, refusals the validator still names are settled in code instead of another call: the refused
+ * optional field is dropped from the front and every crown/ground variant (a path with an index drops its top-level
+ * field), a required one missing (`cornice`, `roof.material`) takes the plain period value. Every settlement is returned
+ * as a schema limit ("read, not drawn"), never silent. Validator lines look like `front front0.<path>: <why>` or
+ * `<path>: <why>` for roof/palette.
+ */
+export function settleRefusals(answer: AuthorAnswer, errors: string[]): {answer: AuthorAnswer; limits: {component: string; what: string}[]} {
+  const a: AuthorAnswer = JSON.parse(JSON.stringify(answer)), limits: {component: string; what: string}[] = [];
+  const del = (o: any, path: string[]) => { for (const k of path.slice(0, -1)) { if (!o || typeof o !== 'object') return false; o = o[k]; } if (o && typeof o === 'object' && path.at(-1)! in o) { delete o[path.at(-1)!]; return true; } return false; };
+  for (const e of errors) {
+    let m = /^front front0\.([A-Za-z0-9_.[\]]+): (.*)$/.exec(e);
+    if (m) {
+      // An undefined value cannot be dropped (it is already absent): the part that needs it goes (`shopfront.awning.colour`
+      // undefined drops the awning). A path with an index drops its top-level field.
+      const raw = m[1], why = m[2], parts = raw.includes('[') ? [raw.split(/[.[]/)[0]] : raw.split('.');
+      const path = /undefined/.test(why) && parts.length > 1 ? parts.slice(0, -1) : parts;
+      const holders = [a.design.fronts[0] as any, ...Object.values(a.crowns ?? {}), ...Object.values(a.grounds ?? {})];
+      if (path.length === 1 && path[0] in REQUIRED_FILL && /undefined not in/.test(why)) {
+        for (const h of holders) if (h && h[path[0]] === undefined && h === a.design.fronts[0]) h[path[0]] = REQUIRED_FILL[path[0]];
+        for (const h of Object.values(a.crowns ?? {}) as any[]) if (h[path[0]] === undefined) h[path[0]] = REQUIRED_FILL[path[0]];
+        limits.push({component: raw, what: `not stated by the author; plain ${String(REQUIRED_FILL[path[0]])} (${why})`});
+        continue;
+      }
+      if (KEEP.has(path[0])) continue;
+      let dropped = false;
+      for (const h of holders) dropped = del(h, path) || dropped;
+      if (dropped) limits.push({component: raw, what: `read but refused by the kit after repair, not drawn: ${why}`});
+      continue;
+    }
+    m = /^(roof|palette)\.([A-Za-z0-9_]+): (.*)$/.exec(e);
+    if (m) {
+      const [, where, key, why] = m, o = (a.design as any)[where];
+      if (!o) continue;
+      if (where === 'roof' && key in ROOF_FILL && /undefined not in/.test(why)) { o[key] = ROOF_FILL[key]; limits.push({component: `roof.${key}`, what: `not stated by the author; plain ${String(ROOF_FILL[key])}`}); }
+      else if (where === 'palette' && key in o) { delete o[key]; limits.push({component: `palette.${key}`, what: `refused by the kit, not drawn: ${why}`}); }
+    }
+  }
+  return {answer: a, limits};
+}
+
+export function assembleDesign(a: {face: string; street: string; stripDate: string; d: PartitionDesign; plots: PlotFacts[]; answer: AuthorAnswer; number: (pandId: string) => number}): {design: LeanDesign; plots: LeanPlot[]} {
+  const {answer, plots} = a;
+  const front = normaliseAxes({...(answer.design.fronts[0] as unknown as Record<string, unknown>), id: 'front0', street: a.street});
+  const design: HouseDesign = {...answer.design, fronts: [front as unknown as HouseDesign['fronts'][number]], palette: measuredPalette(answer.design, plots)};
+  const cite = (p: PlotFacts) => `strip.jpg ${a.stripDate} plot ${a.number(p.pandId)} (lean pipeline)`;
+  const typeBrick = design.palette.brick;
+  if (plots.length === 1) {
+    const p = plots[0];
+    return {design: {id: a.d.id, design}, plots: [{pandId: p.pandId, slug: p.slug, address: p.address, groundFloor: p.ground, design: a.d.id, rhythm: rhythmOf(answer.rhythm, cite(p))}]};
+  }
+  const id = `${a.face}-${a.d.id}`;
+  const type: HouseTypeIntent = typeFromDesign({id, description: answer.description || id, design, rhythm: rhythmOf(answer.rhythm, cite(cleanestPlot(plots))),
+    evidence: [{face: a.face, pands: plots.map(p => p.pandId.slice(-6)), citation: `strip.jpg ${a.stripDate}, plots ${plots.map(p => a.number(p.pandId)).join(', ')}`}],
+    crowns: completeCrowns(answer.crowns, front), grounds: answer.grounds});
+  const byN = new Map(answer.plots.map(x => [x.n, x]));
+  const out: LeanPlot[] = plots.map(p => {
+    const x = byN.get(a.number(p.pandId));
+    const placement: Omit<HousePlacement, 'type'> = {};
+    if (x?.crown && x.crown !== 'main' && type.crowns[x.crown]) placement.crown = x.crown;
+    if (x?.ground && x.ground !== 'main' && type.grounds?.[x.ground]) placement.ground = x.ground;
+    const groundName = typeof placement.ground === 'string' ? placement.ground : 'main';
+    if (x && x.doorBay !== undefined && x.doorBay !== (type.grounds?.[groundName] as {doorBay?: number | null} | undefined)?.doorBay) placement.doorBay = x.doorBay;
+    if (p.wall && typeBrick && deltaE(p.wall.hex, typeBrick) > PLOT_WALL_DE) placement.paletteOverrides = {brick: p.wall.hex, ...(design.palette.wallMaterial !== 'stucco' ? {wallTint: 'measured' as const} : {})};
+    return {pandId: p.pandId, slug: p.slug, address: p.address, groundFloor: p.ground, design: a.d.id, placement, rhythm: {citation: cite(p)}};
+  });
+  return {design: {id: a.d.id, type}, plots: out};
+}

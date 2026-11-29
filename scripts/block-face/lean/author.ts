@@ -1,0 +1,91 @@
+/**
+ * Lean face pipeline, stage 3 (design) I/O: one model call per design (the kit digest, two lane-authored exemplars, the
+ * measured draft, the cleanest plot upscaled and one crop per other crown group), validated by the kit's own validator;
+ * the validator's errors feed ONE repair call. Pure parts: src/canalRecall/blockFace/lean/author.ts.
+ */
+import fs from 'node:fs';
+import {validateBlockFace, type BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
+import {AUTHOR_SCHEMA, AUTHOR_SYSTEM, assembleDesign, authorPrompt, cleanestPlot, repairPrompt, settleRefusals, type AuthorAnswer} from '../../../src/canalRecall/blockFace/lean/author.ts';
+import {expandToIntent, type LeanDesign, type LeanPlot} from '../../../src/canalRecall/blockFace/lean/designs.ts';
+import type {FaceFacts, PlotFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
+import type {PartitionDesign} from '../../../src/canalRecall/blockFace/lean/partition.ts';
+import {modelCall, type Backend, type Usage} from '../../lib/modelCall.ts';
+import path from 'node:path';
+import {plotCrop, STAGING} from './facts.ts';
+
+const labelled = (face: string) => path.resolve(STAGING, face, 'strip-labelled.png');
+
+/** Exemplar faces: never calibrated on (they are in every author prompt). */
+export const EXEMPLAR_FACES = ['schuyt-18-34', 'hooft-13-27'] as const;
+const EXEMPLARS: [string, number][] = [['schuyt-18-34', 1], ['hooft-13-27', 4]];
+let exemplarText: string | null = null;
+export function exemplars(): string {
+  if (exemplarText) return exemplarText;
+  exemplarText = EXEMPLARS.map(([face, i]) => {
+    const f: BlockFaceIntent = JSON.parse(fs.readFileSync(`scripts/block-face/faces/${face}/intent.json`, 'utf8')), h = f.houses[i];
+    const {citation: _c, schemaLimits: _s, ...rhythm} = h.rhythm;
+    const design = JSON.parse(JSON.stringify(h.design, (k, v) => k === 'notes' || k === 'evidence' ? undefined : v));
+    return `${h.address} (${face}):\n${JSON.stringify({design, rhythm})}`;
+  }).join('\n\n');
+  return exemplarText;
+}
+
+export const DIGEST = () => fs.readFileSync('scripts/block-face/lean/kit-digest.txt', 'utf8');
+
+export interface AuthorOptions { backend?: Backend; model?: string; effort?: 'low' | 'medium' | 'high'; stage?: string; ledgerFace?: string }
+export interface AuthorResult { design?: LeanDesign; plots?: LeanPlot[]; answer?: AuthorAnswer; errors: string[]; firstErrors?: string[]; settled?: {component: string; what: string}[]; calls: {ok: boolean; cached: boolean; usage: Usage; ms: number; repair: boolean}[] }
+
+/** Problems of one assembled design, on a mini face of its own plots. */
+export function designProblems(ff: FaceFacts, design: LeanDesign, plots: LeanPlot[]): string[] {
+  try {
+    const intent = expandToIntent({face: `${ff.face}-${design.id}`, street: ff.street, sources: [{id: 'strip', kind: 'street-panorama', capturedAt: ff.stripDate, image: ff.strip.image, license: 'Gemeente Amsterdam panorama, CC BY 4.0'}] as any,
+      designs: [design], plots, continuity: {streetLevel: 'shared', corniceGroups: [], identical: [], ...(plots.length === 1 ? {lonePand: {evidence: 'validation of one design'}} : {})}});
+    validateBlockFace(JSON.parse(JSON.stringify(intent)));
+    return [];
+  } catch (e) {
+    return String((e as Error).message).split('\n').map(s => s.replace(/^\s*-\s*/, '').trim()).filter(Boolean).slice(0, 25);
+  }
+}
+
+export async function authorDesign(ff: FaceFacts, d: PartitionDesign, o: AuthorOptions = {}): Promise<AuthorResult> {
+  const plots = d.plots.map(id => ff.plots.find(p => p.pandId === id)!) as PlotFacts[];
+  const number = (pandId: string) => ff.plots.findIndex(p => p.pandId === pandId) + 1;
+  const main = cleanestPlot(plots);
+  const images = [{path: plotCrop(ff.face, number(main.pandId) - 1, main.pandId, true), what: `plot ${number(main.pandId)} upscaled (the cleanest of the group)`}];
+  for (const c of d.crowns.slice(0, 4)) if (!c.includes(main.pandId)) images.push({path: plotCrop(ff.face, number(c[0]) - 1, c[0]), what: `plot ${number(c[0])} (its top differs)`});
+  // A plot with a different ground use than the main plot shows its ground.
+  // A row of three or more: the labelled strip, so the tops and grounds of every plot can be assigned.
+  if (plots.length >= 3 && fs.existsSync(labelled(ff.face))) images.push({path: labelled(ff.face), what: 'the whole face, plots numbered on the labels under the photo (assign each plot its crown and ground variant from this)'});
+  const other = plots.find(p => p.ground.use !== main.ground.use && !images.some(im => im.path.includes(p.pandId.slice(-6))));
+  if (other) images.push({path: plotCrop(ff.face, number(other.pandId) - 1, other.pandId), what: `plot ${number(other.pandId)} (its ground floor differs: ${other.ground.use})`});
+  const prompt = authorPrompt({street: ff.street, stripDate: ff.stripDate, digest: DIGEST(), exemplars: exemplars(), d, plots, number, images});
+  const base = {backend: o.backend ?? 'claude' as Backend, model: o.model ?? 'claude-sonnet-5-5', system: AUTHOR_SYSTEM, schema: AUTHOR_SCHEMA as object, images: images.map(i => i.path), stage: o.stage ?? 'author', face: o.ledgerFace ?? ff.face, effort: o.effort, timeoutMs: 600_000};
+  const calls: AuthorResult['calls'] = [];
+  const r = await modelCall<AuthorAnswer>({...base, prompt});
+  calls.push({ok: r.ok, cached: r.cached, usage: r.usage, ms: r.ms, repair: false});
+  if (!r.ok || !r.value || typeof r.value !== 'object') return {errors: [`author call failed: ${r.error ?? 'no answer'}`], calls};
+  let answer = r.value;
+  const assemble = (ans: AuthorAnswer) => { try { return assembleDesign({face: ff.face, street: ff.street, stripDate: ff.stripDate, d, plots, answer: ans, number}); } catch (e) { return {error: (e as Error).message}; } };
+  let built = assemble(answer), errors = 'error' in built ? [built.error] : designProblems(ff, built.design, built.plots);
+  const firstErrors = errors;
+  if (errors.length) {
+    // The repair sees the vocabulary, its answer and the validator's problems only: no images, no exemplars (cheap).
+    const rr = await modelCall<AuthorAnswer>({...base, images: [], prompt: repairPrompt(answer, errors, DIGEST()), stage: `${base.stage}-repair`});
+    calls.push({ok: rr.ok, cached: rr.cached, usage: rr.usage, ms: rr.ms, repair: true});
+    if (rr.ok && rr.value && typeof rr.value === 'object') {
+      answer = rr.value; built = assemble(answer);
+      errors = 'error' in built ? [built.error] : designProblems(ff, built.design, built.plots);
+    }
+  }
+  // Still refused after the repair: settle in code (drop the refused optional field, fill a missing required one),
+  // twice at most, each settlement a schema limit. No further model call.
+  let settled: {component: string; what: string}[] = [];
+  for (let k = 0; k < 2 && !('error' in built) && errors.length; k++) {
+    const s = settleRefusals(answer, errors);
+    if (!s.limits.length) break;
+    answer = {...s.answer, schemaLimits: [...(s.answer.schemaLimits ?? []), ...s.limits]}; settled = [...settled, ...s.limits];
+    built = assemble(answer); errors = 'error' in built ? [built.error] : designProblems(ff, built.design, built.plots);
+  }
+  if ('error' in built || errors.length) return {answer, errors, firstErrors, calls, settled};
+  return {design: built.design, plots: built.plots, answer, errors: [], firstErrors, calls, settled};
+}
