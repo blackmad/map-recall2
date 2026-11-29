@@ -91,7 +91,8 @@ b.add(sg,x<-10&&z>-27&&z<29?'glass':'slate');
  // including the lower hospitality level; no backing opaque prism.
  // West glazing stands at the cantilevered roof edge (x=-24.5, photo ref-w); the inner glass line at -10.3 is kept.
  for(let z=-27;z<=28;z+=3.9)b.box(-10.3,.55,z,.14,12.5,.14,'white');
+ // The south end runs on to the brick wing's corner at z 35.1 (roof plane edge; player note 10db9c4e: it stopped at 34.4, leaving a slit); the glass and its rails end there.
  for(let z=-17;z<=34.2;z+=3.9)b.box(-24.5,.55,z,.12,8.25,.12,'frame');
- b.box(-24.5,.55,8.6,.09,8.25,51.6,'glass');for(const y of[.55,4.5,8.6])b.box(-24.5,y,8.6,.22,.2,51.6,'frame');
+ b.box(-24.5,.55,8.95,.09,8.25,52.3,'glass');for(const y of[.55,4.5,8.6])b.box(-24.5,y,8.95,.22,.2,52.3,'frame');
  b.box(-10.3,.55,.5,.09,12.8,55,'glass');for(const y of[.55,6.2,13.0])b.box(-10.3,y,.5,.22,.2,55,'frame');
 }
