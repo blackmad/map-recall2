@@ -13,7 +13,7 @@ import { roomOf, type RoomSpec } from './retailRoomTone.js';
 import { shopVarietyOn } from './shopVariety.js';
 import { SALON3 } from './retailR3.js';
 import { retailIndie3On } from './retailIndie3.js';
-import { SALON3_ACCEPTED } from './retailIndependents.js';
+import { SALON3_ACCEPTED, SALON4_ACCEPTED } from './retailIndependents.js';
 
 /** A pane tile's width on the wall (m): a pane wider than 1.5 tiles takes two, and so on. */
 export const GOODS_TILE_M = 1.15;
@@ -865,7 +865,7 @@ export function paintGoods2Layer(ctx: Ctx2D, page: number, size: number): void {
   ctx.fillStyle = '#2a2420'; ctx.fillRect(0, 0, size, size);
   if (page !== 0) return;
   // Lane retail-r3: the dark-glass salon's room only while that salon can draw (held: the cell stays the layer's ground).
-  for (const kind of GOODS_KINDS_2) { if (kind === 'beautyDim' && !(SALON3.on() && SALON3_ACCEPTED)) continue; if ((kind === 'gallery' || kind === 'goodsMixed') && !retailIndie3On()) continue; const c = goodsCellPx(kind, size); paintGoods(ctx, kind, c.x, c.y, c.w, false); }
+  for (const kind of GOODS_KINDS_2) { if (kind === 'beautyDim' && !(SALON3.on() && SALON3_ACCEPTED) && !(retailIndie3On() && SALON4_ACCEPTED)) continue; if ((kind === 'gallery' || kind === 'goodsMixed') && !retailIndie3On()) continue; const c = goodsCellPx(kind, size); paintGoods(ctx, kind, c.x, c.y, c.w, false); }
 }
 
 /**

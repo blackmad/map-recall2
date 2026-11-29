@@ -68,9 +68,16 @@ export const indieDrawn = (t: string): boolean => isIndieTemplate(t) && retailIn
     : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
 /** Lane r25-c-shop-looks-20261129: round 4's templates (`?retailIndie3=0` off: not classified, not drawn). */
 export const INDIE_R4: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['sportsShop', 'drugstore', 'opticien', 'electronics', 'wineShop', 'gallery', 'famFood', 'famGoods', 'famServices', 'famHealth', 'famHoreca', 'homeShop', 'secondHand']);
-/** Round 4's that won or tied their blind A/B (docs/reports/retail-r4-20261129.md). */
-export const INDIE_R4_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['sportsShop', 'drugstore', 'opticien', 'electronics', 'wineShop', 'gallery', 'famFood', 'famGoods', 'famServices', 'famHealth', 'famHoreca', 'homeShop', 'secondHand']);
-/** Lane r25-c: the salon's fourth look (INDIE_R4_LOOKS) won or tied its blind A/B; drawn only with `retailIndie3` on. */
+/** Round 4's that won or tied their blind A/B (fresh opus judge, 32 sheets photo | A | B, sides shuffled, seed 29;
+ *  docs/reports/retail-r4-20261129.md). with : today : same
+ *    sportsShop 2:0:0, secondHand 2:0:0, famGoods 2:0:1, homeShop 1:0:1, opticien 1:0:1, famHoreca 1:0:0   won
+ *    electronics 1:1:0, famFood 1:1:0, famServices 1:1:0                                              tied
+ *    drugstore 1:2:0 (Pink Gellac and Parfumerie Omnia are dark or purple fronts, not a green drogist board),
+ *    wineShop 0:1:2 (Under the Grapevine has no board), gallery 0:0:1 (blocked: no evidence)           held
+ *    famHealth: no front in the sample (healthcare=* is not in the build's Overpass cache)               held */
+export const INDIE_R4_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['sportsShop', 'opticien', 'electronics', 'famFood', 'famGoods', 'famServices', 'famHoreca', 'homeShop', 'secondHand']);
+/** Lane r25-c: the salon's fourth look (INDIE_R4_LOOKS) won its blind A/B, 3:2:2 (wins Change laserclinic, Vief, Juni
+ *  nails; losses JDz and &Brows, white-framed fronts with no board); drawn only with `retailIndie3` on. */
 export const SALON4_ACCEPTED: boolean = true;
 
 /** Lane retail-r3-20261129: the dark-glass salon (INDIE_R3_LOOKS) LOST its blind A/B (fresh opus judge, 6 fronts on
@@ -212,9 +219,10 @@ export const INDIE_R3_LOOKS: Partial<Record<IndieTemplate, Partial<IndieLook>>> 
  * sheet (Star Hollywood Nails, Westerstraat massage, The Sunflower, China Massage, Anh Nail Studio, Kenza's, Orchidee) shows
  * no one frame colour: each front keeps its own painted pui. So this look leaves the frame and pui to the pand (no
  * `frame`, no head band), letters the name small on a warm mid-dark board (the pand's measured board where one was read,
- * retailShopBoard.ts), and shows a warm lit treatment room through ordinary glass (the round-2 `beauty` cell, no frosting).
+ * retailShopBoard.ts), and shows round 3's dim treatment room (`beautyDim`) through ordinary glass: a first frame with the
+ * round-2 white room read far brighter than every salon photo's glass (self-check, artifacts/retail-r4/ab front-30).
  */
 export const SALON4_LETTER_M = 0.48;
 export const INDIE_R4_LOOKS: Partial<Record<IndieTemplate, Partial<IndieLook>>> = {
-  beautySalon: { fascia: '#3a3234', letters: '#f1e6dc', goods: 'beauty', face: 'serif', lit: true, frame: undefined, board: undefined, glassWord: undefined, letterM: SALON4_LETTER_M },
+  beautySalon: { fascia: '#3a3234', letters: '#f1e6dc', goods: 'beautyDim', face: 'serif', lit: false, frame: undefined, board: undefined, glassWord: undefined, letterM: SALON4_LETTER_M },
 };

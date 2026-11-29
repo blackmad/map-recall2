@@ -4,6 +4,8 @@
  * as photo | A | B with the sides shuffled by a seed. The key goes to a separate file the judge never sees.
  *
  *   node --import tsx scripts/retail-ground/category-ab.ts --today=<frames dir> --with=<frames dir> --fronts=<ab-fronts.json> --out=<dir> [--seed=11]
+ *     [--plain] (lane r25-c: no shuffle, labelled photo | before | after, each row captioned) [--stack=<sheet prefix>]
+ *     (stack the rows into contact sheets of 10, e.g. a whole street's fronts)
  *
  * The crop: the wall's angular span (wallLenM at pick.distM, +3 m each side) across the frame's hfov, and the band from
  * the pavement to about 4.5 m up, from the pose's eye height, look-down and vfov (a pinhole frame).
@@ -38,13 +40,23 @@ for (const [pand, [category, name, street]] of Object.entries(fronts)) {
   const meta = await sharp(`${pt}/photo.jpg`).metadata(), scale = (meta.width ?? W) / W;
   let photo: Buffer, gT: Buffer, gW: Buffer;
   try { photo = await cut(`${pt}/photo.jpg`, scale); gT = await cut(`${pt}/game.png`, (await sharp(`${pt}/game.png`).metadata()).width! / W); gW = await cut(`${pw}/game.png`, (await sharp(`${pw}/game.png`).metadata()).width! / W); } catch (e) { console.log(`${pand}: crop failed`, JSON.stringify(box), String(e)); continue; }
-  const swap = rnd() < 0.5, A = swap ? gW : gT, B = swap ? gT : gW;
+  const plain = process.argv.includes('--plain'), swap = !plain && rnd() < 0.5, A = swap ? gW : gT, B = swap ? gT : gW;
   const w = (await sharp(photo).metadata()).width!, label = (s: string) => Buffer.from(`<svg width="${w}" height="30"><rect width="100%" height="100%" fill="#111"/><text x="8" y="21" font-family="Helvetica" font-size="18" fill="#eee">${s}</text></svg>`);
   const id = `front-${String(++n).padStart(2, '0')}`;
   await sharp({ create: { width: w * 3 + 20, height: H + 30, channels: 3, background: '#000' } })
-    .composite([{ input: label('photo'), left: 0, top: 0 }, { input: photo, left: 0, top: 30 }, { input: label('A'), left: w + 10, top: 0 }, { input: A, left: w + 10, top: 30 }, { input: label('B'), left: 2 * w + 20, top: 0 }, { input: B, left: 2 * w + 20, top: 30 }])
+    .composite([{ input: label(plain ? `photo · ${name ?? '?'} · ${category} · ${pand.slice(-6)}`.replace(/&/g, '&amp;') : 'photo'), left: 0, top: 0 }, { input: photo, left: 0, top: 30 }, { input: label(plain ? 'before' : 'A'), left: w + 10, top: 0 }, { input: A, left: w + 10, top: 30 }, { input: label(plain ? 'after' : 'B'), left: 2 * w + 20, top: 0 }, { input: B, left: 2 * w + 20, top: 30 }])
     .jpeg({ quality: 85 }).toFile(path.join(out, `${id}.jpg`));
   key[id] = { A: swap ? 'with' : 'today', B: swap ? 'today' : 'with', category, name, street };
 }
 fs.writeFileSync(path.join(path.dirname(out), `${path.basename(out)}-key.json`), JSON.stringify(key, null, 1));
 console.log(`${n} sheets -> ${out}`);
+if (arg('stack')) {
+  const rows = Object.keys(key).map(id => path.join(out, `${id}.jpg`)), WS = 1500;
+  for (let k = 0; k * 10 < rows.length; k++) {
+    const bufs = await Promise.all(rows.slice(k * 10, k * 10 + 10).map(f => sharp(f).resize({ width: WS }).toBuffer()));
+    const hs = await Promise.all(bufs.map(async b => (await sharp(b).metadata()).height!));
+    let y = 0; const comp = bufs.map((b, i) => { const c = { input: b, left: 0, top: y }; y += hs[i] + 6; return c; });
+    await sharp({ create: { width: WS, height: y, channels: 3, background: '#000' } }).composite(comp).jpeg({ quality: 80 }).toFile(`${arg('stack')}-${k + 1}.jpg`);
+  }
+  console.log(`stacked -> ${arg('stack')}-*.jpg`);
+}

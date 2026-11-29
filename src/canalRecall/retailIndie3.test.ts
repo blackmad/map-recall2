@@ -68,12 +68,12 @@ test('round 4 draws only with the flag on and an accepted look', () => {
   off(() => assert.equal(indieDrawn('beautySalon'), false));
 });
 
-test('salon 4: the pand keeps its frame, a small light name on a warm dark board, the lit beauty room', () => {
+test('salon 4: the pand keeps its frame, a small light name on a warm dark board, the dim treatment room', () => {
   if (!SALON4_ACCEPTED) return;
   on(() => {
     const l = TEMPLATE_LOOKS.beautySalon;
     assert.equal(l.frame, undefined); assert.equal(l.board, undefined); assert.equal(l.glassWord, undefined);
-    assert.equal(l.goods, 'beauty'); assert.equal(l.lit, true); assert.ok(l.letterM! <= 0.5);
+    assert.equal(l.goods, 'beautyDim'); assert.equal(l.lit, false); assert.ok(l.letterM! <= 0.5);
   });
 });
 
