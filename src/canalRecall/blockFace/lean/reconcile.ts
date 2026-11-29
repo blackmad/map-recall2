@@ -67,7 +67,7 @@ export function readMismatches(design: string, a: AuthorAnswer, plots: ReadPlot[
     if (r.erker === 'white' || r.erker === 'brick') {
       const bw = d.front.bayWindows as Obj | undefined;
       if (!bw) out.push({design, n: p.n, field: 'erker', read: r.erker, drawn: 'none', fix: `plot ${p.n} has a ${r.erker} erker (projecting bay window) on its upper storeys: bayWindows {bays, storeys${r.erker === 'white' ? ', finish "painted"' : ''}}`});
-      else if (r.erker === 'white' && bw.finish !== 'painted' && bw.bays) out.push({design, n: p.n, field: 'erker', read: 'white', drawn: 'brick erker', fix: `plot ${p.n}'s erker is white: bayWindows.finish "painted"`});
+      else if (r.erker === 'white' && bw.finish !== 'painted' && !bw.oriel) out.push({design, n: p.n, field: 'erker', read: 'white', drawn: 'brick erker', fix: `plot ${p.n}'s erker is white: bayWindows.finish "painted"`});
     }
     if (r.colsSure && r.cols > 0) {
       const drawn = upperBays(d.front);
@@ -153,8 +153,10 @@ export function applyReadFix(a0: AuthorAnswer, m: ReadMismatch, plots: ReadPlot[
     case 'erker': {
       const bw = front.bayWindows as Obj | undefined;
       if (!bw) return {why: 'an erker where the design has none: its axes and storeys are not read, the repair must place it'};
-      if (!bw.bays) return {why: 'finish "painted" needs a multi-bay erker (bayWindows.bays)'};
       if (!one) return {why: 'bayWindows is a body field; a shared design cannot give one plot its own finish'};
+      // finish "painted" exists on the box erker over axes (`bays`); a one-axis erker (`bay: k`) is the same box over
+      // axes k..k+1 (schuyt-18-34 plot 1: the white two-storey erker of Schuytstraat 30 drawn as brick).
+      if (!bw.bays) { if (typeof bw.bay !== 'number') return {why: 'an erker without its axes'}; bw.bays = {from: bw.bay, to: bw.bay + 1}; delete bw.bay; }
       bw.finish = 'painted';
       break;
     }

@@ -95,6 +95,9 @@ test('one-plot design: the fix goes into front0 (variants are ignored for one pl
   const r = reconcileInCode('d1', a, plots, () => []);
   assert.equal((r.answer.design.fronts[0] as any).bayWindows.finish, 'painted');
   assert.equal(r.answer.crowns, undefined);
+  // A one-axis erker (`bay`) becomes the box over that axis, painted (schuyt-18-34 plot 1).
+  const c = JSON.parse(JSON.stringify(a)); c.design.fronts[0].bayWindows = {bay: 0, storeys: [1], cap: 'flat'};
+  assert.deepEqual((reconcileInCode('d1', c, plots, () => []).answer.design.fronts[0] as any).bayWindows, {storeys: [1], cap: 'flat', bays: {from: 0, to: 1}, finish: 'painted'});
   // An erker where the design has none cannot be placed by code: not drawn, with the reason.
   const b = JSON.parse(JSON.stringify(a)); delete b.design.fronts[0].bayWindows;
   const fx = applyReadFix(b, readMismatches('d1', b, plots).find(m => m.field === 'erker')!, plots);
