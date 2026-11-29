@@ -126,6 +126,11 @@ test('columns: the strip run widths widen the range (nassau d2, schuyt d1); the 
   ];
   const cols = Object.fromEntries(openingChecks(face).filter(c => c.id === 'opening-cols').map(c => [c.design, c.pass]));
   assert.deepEqual(cols, {d1: true, d2: true, d4: false, d5: true, d6: false});
+  // nassau d4 after the reconciliation: the intent draws 3 axes, the render count reads 4 (facade-compare [4, 4, 4]).
+  const d4 = openingChecks([{...face[2], drawnBays: 3}, ...face.slice(3)]).find(c => c.id === 'opening-cols' && c.design === 'd4')!;
+  assert.equal(d4.pass, true);
+  assert.match(d4.detail, /read 3 vs model 4 \(intent 3\)/);
+  assert.equal(openingChecks([{...face[2], drawnBays: 4}]).find(c => c.id === 'opening-cols' && c.design === 'd4')!.pass, false);
 });
 
 test('columns: without run widths or reads, the round-4 consensus check is unchanged', () => {

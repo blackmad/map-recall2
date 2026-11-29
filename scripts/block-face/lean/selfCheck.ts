@@ -23,6 +23,14 @@ const luma = (h: string) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i
 
 export interface SelfCheckRun { /** Per plot, the wall as photographed and as rendered on the same pixels (facade-compare), when read. */ walls: ({photo: number[]; model: number[]; pass: boolean} | null)[]; dir: string; sheet: string; overlay: string; modelOrtho: string; checks: CheckResult[]; colour: ReturnType<typeof colourCheck>; passed: boolean; report: any; readings: PlotReading[]; instancing: any }
 
+/** The upper-storey bays a resolved house intent draws (its first front; per-storey bays: the median above the ground). */
+const drawnBaysOf = (h: any): number | undefined => {
+  const b = h?.fronts?.[0]?.bays;
+  if (typeof b === 'number') return b;
+  if (Array.isArray(b) && b.length > 1) { const u = b.slice(1).filter((v: unknown) => typeof v === 'number').sort((x: number, y: number) => x - y); return u.length ? u[u.length >> 1] : undefined; }
+  return undefined;
+};
+
 export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf: Map<string, string>, round: string, rowEaves: Set<string> = new Set()): Promise<SelfCheckRun> {
   // A plot the author marked `eaves: row` is held to the face's row line (continuity.ts), not its skyline shoulders.
   const rowLine = rowLineOf(ff.plots);
@@ -85,7 +93,7 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
     const sp = measureStripPalette({rgb, width: info.width, height: info.height, x0: p.px[0], x1: p.px[1], pixelsPerMetre: ff.pixelsPerMetre, eavesM: p.eaves.useM});
     const pal = intents[i].palette, brick = (pal.wallMaterial ?? 'brick') !== 'stucco';
     return {pandId: p.pandId, design: designOf.get(p.pandId) ?? '?', stripRows: p.upperWindowRows, stripCols: p.windowCols, modelUpper: fc[i].measured.bands.upper,
-      ...(p.windowColWidthsM ? {stripColWidthsM: p.windowColWidthsM} : {}), ...(p.read?.colsSure ? {readCols: {cols: p.read.cols, wideCols: p.read.wideCols}} : {}),
+      ...(p.windowColWidthsM ? {stripColWidthsM: p.windowColWidthsM} : {}), ...(p.read?.colsSure ? {readCols: {cols: p.read.cols, wideCols: p.read.wideCols}} : {}), ...(drawnBaysOf(intents[i]) !== undefined ? {drawnBays: drawnBaysOf(intents[i])} : {}),
       stripEavesM: rowEaves.has(p.pandId) ? rowLine : p.eaves.useM, modelEavesM: pp.eavesM,
       // Round 2: the wall as the render actually draws it (facade-compare samples photo and render on the same wall
       // pixels) when it was read; the palette estimate drove nassau-145-152's patch x1.33 to olive walls the render

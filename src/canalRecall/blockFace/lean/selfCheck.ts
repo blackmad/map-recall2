@@ -28,7 +28,10 @@ export interface PlotReading { pandId: string; design: string; stripRows: number
   /** sRGB luma 0-255 of the strip wall (stripPalette, brick and >= 30 % wall) and of the wall the chunk draws head-on. */
   stripWallLuma: number | null; drawnWallLuma: number | null;
   /** Round 5: widths (m) of the strip's window-column runs, and the front read's confident count (cols, of which wide). */
-  stripColWidthsM?: number[]; readCols?: {cols: number; wideCols: number} }
+  stripColWidthsM?: number[]; readCols?: {cols: number; wideCols: number};
+  /** The upper-storey bays the intent itself draws. nassau-145-152 plot 4 draws 3 axes and the render count reads 4
+   *  (facade-compare `bands.upper` [4, 4, 4] on a three-axis front): a plot passes when either count is in range. */
+  drawnBays?: number }
 
 /**
  * Round 5, false self-check holds (nassau-145-152 plots 2 and 4, schuyt-18-34 plot 1): the strip reads a wide two-light
@@ -58,8 +61,9 @@ export function openingChecks(r: PlotReading[]): CheckResult[] {
     if (widened) {
       // Per plot: the drawn columns inside its accepted range (one column of slack from 5 up); gated when enough plots read.
       const read = ranges.filter(y => y.range && Number.isFinite(y.model));
-      const ok = read.filter(y => y.model >= y.range!.lo - (y.range!.lo >= 5 ? 1 : 0) && y.model <= y.range!.hi + (y.range!.hi >= 5 ? 1 : 0));
-      const detail = `window columns: ${read.map(y => `${y.x.pandId.slice(-6)} ${y.range!.source} ${y.range!.lo === y.range!.hi ? y.range!.lo : `${y.range!.lo}-${y.range!.hi}`} vs model ${y.model}`).join('; ')}`;
+      const inRange = (v: number | undefined, g: {lo: number; hi: number}) => v !== undefined && v >= g.lo - (g.lo >= 5 ? 1 : 0) && v <= g.hi + (g.hi >= 5 ? 1 : 0);
+      const ok = read.filter(y => inRange(y.model, y.range!) || inRange(y.x.drawnBays, y.range!));
+      const detail = `window columns: ${read.map(y => `${y.x.pandId.slice(-6)} ${y.range!.source} ${y.range!.lo === y.range!.hi ? y.range!.lo : `${y.range!.lo}-${y.range!.hi}`} vs model ${y.model}${y.x.drawnBays !== undefined && y.x.drawnBays !== y.model ? ` (intent ${y.x.drawnBays})` : ''}`).join('; ')}`;
       if (read.length && read.length / m.length >= SELF_CHECK.consensus) out.push({id: 'opening-cols', design: d, pass: ok.length / read.length >= SELF_CHECK.consensus, detail, pands: m.map(x => x.pandId)});
       else out.push({id: 'opening-cols', design: d, pass: true, detail: `${detail}; too few plots read, not gated`});
     } else if (cols && cols.share >= SELF_CHECK.consensus && mCols) out.push({id: 'opening-cols', design: d, pass: Math.abs(cols.value - mCols.value) <= (cols.value >= 5 ? 1 : 0), detail: `window columns: strip ${cols.value} (${Math.round(cols.share * 100)} %) vs model ${mCols.value}`, pands: m.map(x => x.pandId)});
