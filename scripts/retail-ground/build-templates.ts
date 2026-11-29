@@ -508,6 +508,8 @@ fs.writeFileSync(STAGING, JSON.stringify(out));
 console.log(`fronts moved onto the wall facing addr:street (atOnStreetWall): ${onStreet}`);
 console.log(`spill (retailHosting.ts SPILL): ${spilled} POIs moved to a much bigger shop next door`);
 console.log(`staged ${placed.size} pands -> ${STAGING} (${(fs.statSync(STAGING).size / 1024).toFixed(0)} KB)`);
+// Lane r25-h-span-doors-20261129: the spans' street doors, level fascia and one board (span-doors.ts, spanDoors.ts).
+if (process.env.SHOP_SPAN_BUILD !== '0' && process.env.SPAN_DOORS_BUILD !== '0') await (await import('./span-doors.ts')).patchSpanExtras({ fetch: true });
 if (process.argv.includes('--publish')) { fs.copyFileSync(STAGING, PUBLISHED); console.log(`published -> ${PUBLISHED}`); }
 
 function edgeDistM(ring: [number, number][], x: number, y: number): number {
