@@ -1527,12 +1527,12 @@
       const theta2 = 2 * Math.PI * Math.random();
       const x0 = Math.random();
       const r1 = Math.sqrt(1 - x0);
-      const r2 = Math.sqrt(x0);
+      const r22 = Math.sqrt(x0);
       return this.set(
         r1 * Math.sin(theta1),
         r1 * Math.cos(theta1),
-        r2 * Math.sin(theta2),
-        r2 * Math.cos(theta2)
+        r22 * Math.sin(theta2),
+        r22 * Math.cos(theta2)
       );
     }
     /**
@@ -16045,8 +16045,8 @@
     function update(attribute, bufferType) {
       if (attribute.isInterleavedBufferAttribute) attribute = attribute.data;
       if (attribute.isGLBufferAttribute) {
-        const cached3 = buffers.get(attribute);
-        if (!cached3 || cached3.version < attribute.version) {
+        const cached5 = buffers.get(attribute);
+        if (!cached5 || cached5.version < attribute.version) {
           buffers.set(attribute, {
             buffer: attribute.buffer,
             type: attribute.type,
@@ -27427,11 +27427,11 @@ void main() {
 
   // src/canalRecall/shopProps/flags.ts
   function flag(global, query, env) {
-    let cached3;
+    let cached5;
     return () => {
       const g = globalThis;
       if (typeof g[global] === "boolean") return g[global];
-      return cached3 ??= query.test(g.location?.search ?? "") || g.process?.env?.[env] === "1";
+      return cached5 ??= query.test(g.location?.search ?? "") || g.process?.env?.[env] === "1";
     };
   }
   var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
@@ -27446,6 +27446,91 @@ void main() {
     sweet: ["tablesBright", "windowBar", "menuPoster"],
     warm: ["tablesWarm", "counterTill", "wallShelves", "lamps", "windowBar", "plinthDisplay", "plantGlass"],
     dark: ["lounge", "lamps", "counterTill", "promoPoster", "plinthDisplay"]
+  };
+
+  // src/canalRecall/retailR3.ts
+  function flag2(param, envName, global) {
+    const re = new RegExp(`[?&]${param}=([01])\\b`);
+    let cached5;
+    const enabled = (search, env) => {
+      const q2 = search ? re.exec(search)?.[1] : void 0;
+      const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+      return v === void 0 ? true : v === "1";
+    };
+    return {
+      enabled,
+      on() {
+        const g = globalThis;
+        if (typeof g[global] === "boolean") return g[global];
+        return cached5 ??= enabled(g.location?.search ?? null, g.process?.env?.[envName] ?? null);
+      }
+    };
+  }
+  var SALON3 = flag2("salon3", "SALON3", "__canalRecallSalon3");
+  var SHOP_BOARD = flag2("shopBoard", "SHOP_BOARD", "__canalRecallShopBoard");
+  var TPL_BLADE = flag2("tplBlade", "TPL_BLADE", "__canalRecallTplBlade");
+  var HB_MARK = flag2("hbMark", "HB_MARK", "__canalRecallHbMark");
+
+  // src/canalRecall/retailIndie2.ts
+  var RETAIL_INDIE2_DEFAULT = true;
+  function retailIndie2Enabled(search, env) {
+    const q2 = search ? /[?&]retailIndie2=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_INDIE2_DEFAULT : v === "1";
+  }
+  var cached;
+  function retailIndie2On() {
+    const g = globalThis;
+    if (typeof g.__canalRecallRetailIndie2 === "boolean") return g.__canalRecallRetailIndie2;
+    return cached ??= retailIndie2Enabled(g.location?.search ?? null, g.process?.env?.RETAIL_INDIE2 ?? null);
+  }
+
+  // src/canalRecall/retailIndependents.ts
+  var INDIE_TEMPLATES = ["eatery", "takeaway", "boutique", "beautySalon", "minimarket", "coffeeBar", "jeweller", "furnishing", "laundry", "fishmonger"];
+  var RETAIL_INDIE_DEFAULT = true;
+  function retailIndieEnabled(search, env) {
+    const q2 = search ? /[?&]retailIndie=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_INDIE_DEFAULT : v === "1";
+  }
+  var cached2;
+  function retailIndieOn() {
+    const g = globalThis;
+    if (typeof g.__canalRecallRetailIndie === "boolean") return g.__canalRecallRetailIndie;
+    return cached2 ??= retailIndieEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_INDIE ?? null);
+  }
+  var INDIE_ACCEPTED = /* @__PURE__ */ new Set(["takeaway", "boutique", "minimarket", "coffeeBar"]);
+  var INDIE_R2 = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
+  var INDIE_R2_ACCEPTED = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
+  var isIndieTemplate = (t) => INDIE_TEMPLATES.includes(t);
+  var indieDrawn = (t) => isIndieTemplate(t) && retailIndieOn() && (t === "beautySalon" && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
+  var SALON3_ACCEPTED = false;
+  var INDIE_LOOKS = {
+    eatery: { fascia: "#2b2724", letters: "#efe6d2", word: "name", content: "counter", lit: false, goods: "cafe", face: "serif" },
+    takeaway: { fascia: "#232323", letters: "#ffffff", word: "name", content: "counter", lit: true, goods: "fastfood", face: "condensed" },
+    boutique: { fascia: "#e9e6e0", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "clothing", face: "serif" },
+    beautySalon: { fascia: "#f1eeea", letters: "#4a3a40", word: "name", content: "salon", lit: true, goods: "hair", face: "script" },
+    minimarket: { fascia: "#f4f2ee", letters: "#c4161c", word: "name", content: "shelves", lit: true, goods: "aisles", face: "condensed" },
+    coffeeBar: { fascia: "#ece8df", letters: "#3a2e26", word: "name", content: "counter", lit: false, goods: "cafe", face: "script" },
+    // Lane retail-r2-20261129, read off 10-16 panorama cuts per category (artifacts/retail-r2/contact, CC BY 4.0):
+    //   jeweller    a dark board, gold serif letters (Wirin, Topkapi, Gotu Lobi), small lit vitrines on a dark wall.
+    //   furnishing  a near-black board or front (Moooi, Le Feu, Fabricati), cream letters, a warm lit showroom.
+    //   laundry     a blue board with white letters (Kinker Stomerij, Supervorm, Wassalon), machines and bagged garments.
+    //   fishmonger  a white board, navy letters (Molenaar, Vishandel 't Centrum), white tiles and an iced counter.
+    jeweller: { fascia: "#262022", letters: "#d9b56a", word: "name", content: "shelves", lit: true, goods: "jewels", face: "serif" },
+    furnishing: { fascia: "#2a2724", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif" },
+    laundry: { fascia: "#2756a0", letters: "#ffffff", word: "name", content: "shelves", lit: true, goods: "laundry", face: "condensed" },
+    fishmonger: { fascia: "#f2f0ea", letters: "#1f3f73", word: "name", content: "counter", lit: true, goods: "fish", face: "condensed" }
+  };
+  var INDIE_R2_LOOKS = {
+    // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
+    // wrong" (the panoramas letter the head board); the name goes on the dark board.
+    eatery: { fascia: "#2b2724", letters: "#d9b56a", goods: "dining", face: "serif", lit: false, board: "frame" },
+    beautySalon: { fascia: "#ece8e2", letters: "#5a4650", goods: "beauty", face: "script", lit: true, frame: "#ece8e2", board: "frame", glassWord: { ink: "#6a4a58", ground: "#dedad7", at: 0.5 } }
+  };
+  var SALON3_LETTER_M = 0.48;
+  var INDIE_R3_LOOKS = {
+    beautySalon: { fascia: "#262325", letters: "#ece4da", goods: "beautyDim", face: "serif", lit: false, frame: "#262325", board: "frame", glassWord: void 0, letterM: SALON3_LETTER_M }
   };
 
   // src/canalRecall/retailGoods.ts
@@ -27684,11 +27769,11 @@ void main() {
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_REAL_DEFAULT : v === "1";
   }
-  var cached;
+  var cached3;
   function retailRealOn() {
     const g = globalThis;
     if (typeof g.__canalRecallRetailReal === "boolean") return g.__canalRecallRetailReal;
-    return cached ??= retailRealEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_REAL ?? null);
+    return cached3 ??= retailRealEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_REAL ?? null);
   }
   var GOODS_BASE = 2;
   var TYPE_BASE = GOODS_BASE + GOODS_LAYERS;
@@ -27703,11 +27788,11 @@ void main() {
     return v === void 0 ? RETAIL_GROUND_DEFAULT : v === "1";
   }
   var RETAIL_HELD_KINDS = ["shopBar"];
-  var cached2;
+  var cached4;
   function retailGroundOn() {
     const g = globalThis;
     if (typeof g.__canalRecallRetailGround === "boolean") return g.__canalRecallRetailGround;
-    return cached2 ??= retailGroundEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_GROUND ?? null);
+    return cached4 ??= retailGroundEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_GROUND ?? null);
   }
   var PUI = {
     /** Glass share of the cell's width (Haarlemmerdijk median 0.63 of the whole front, door and posts included; a cell is
@@ -27724,8 +27809,71 @@ void main() {
     /** Frame width in px at 520 px a bay. */
     framePx: 9
   };
+  var RETAIL_TEMPLATES = [
+    "ah",
+    "jumbo",
+    "dirk",
+    "etos",
+    "hema",
+    "action",
+    "febo",
+    "stach",
+    "sla",
+    "bruna",
+    "bestseller",
+    "duck",
+    "moneyTransfer",
+    "gallgall",
+    "mcdonalds",
+    "kruidvat",
+    "coffeeshop",
+    "smartshop",
+    "brownBar",
+    "bike",
+    "redLight",
+    "doner",
+    "toko",
+    "butcher",
+    "greengrocer",
+    "florist",
+    "apotheek",
+    "hairdresser",
+    "turkishBakery",
+    "bakery",
+    "nuts",
+    "frites",
+    "cheese",
+    "waffle",
+    "pancake",
+    "souvenir",
+    "books",
+    "tobacco",
+    "phone",
+    "gelato",
+    "exchange",
+    // Lane retail-real: the shop types other chains draw under their own board (retailChains.ts); only a chain is given
+    // one, and only with retailReal on.
+    "supermarket",
+    "chemist",
+    "fastFood",
+    "pizza",
+    "restaurant",
+    "cafe",
+    "clothes",
+    "shoes",
+    "optician",
+    "telecom",
+    "cosmetics",
+    "liquor",
+    "variety",
+    // Lane retail-real (coordinator 2026-11-15, De Wallen): tattoo studios and snack bars, by type; only with retailReal on.
+    "tattoo",
+    "snackbar",
+    // Lane retail-categories-20261128 (retailIndependents.ts): independents' type fronts; only with retailReal and retailIndie on.
+    ...INDIE_TEMPLATES
+  ];
   var CHAIN_TYPE_TEMPLATES = ["supermarket", "chemist", "fastFood", "pizza", "restaurant", "cafe", "clothes", "shoes", "optician", "telecom", "cosmetics", "liquor", "variety"];
-  var REAL_ONLY_TEMPLATES = [...CHAIN_TYPE_TEMPLATES, "tattoo", "snackbar"];
+  var REAL_ONLY_TEMPLATES = [...CHAIN_TYPE_TEMPLATES, "tattoo", "snackbar", ...INDIE_TEMPLATES];
   var LOOKS_N = {
     // Lane chain-logos-20261116 (David's note and Arnhem photo; round-7 readers on two Amsterdam fronts, retailBrandStyles.gen.ts):
     // light-blue 'Albert Heijn' with its mark on a dark grey band (was the AH blue board). Bruna: its red logo on a white
@@ -27805,7 +27953,8 @@ void main() {
     liquor: { fascia: "#282221", letters: "#ffffff", content: "shelves", lit: true },
     variety: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
     tattoo: { fascia: "#1d1d1b", letters: "#e8dcc0", word: "name", content: "neon", lit: false },
-    snackbar: { fascia: "#1d1d1b", letters: "#f2d16b", word: "name", content: "counter", lit: true }
+    snackbar: { fascia: "#1d1d1b", letters: "#f2d16b", word: "name", content: "counter", lit: true },
+    ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, { goods: _g, face: _f, ...v }]) => [k, v]))
   };
   var TEMPLATE_REAL = {
     ah: { goods: "aisles" },
@@ -27863,7 +28012,8 @@ void main() {
     liquor: { goods: "liquor" },
     variety: { goods: "aisles" },
     tattoo: { goods: "tattoo", face: "serif" },
-    snackbar: { goods: "frites", face: "condensed" }
+    snackbar: { goods: "frites", face: "condensed" },
+    ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, v]) => [k, { goods: v.goods, face: v.face }]))
   };
   var REAL_ACCEPTED = /* @__PURE__ */ new Set([
     "redLight",
@@ -27896,28 +28046,22 @@ void main() {
     // window drew rows of flat yellow chips): Duck Store shows its goods cell, the rubber ducks on shelves. Not blind-judged.
     "duck"
   ]);
-  var realAccepted = (t) => REAL_ACCEPTED.has(t);
+  var realAccepted = (t) => REAL_ACCEPTED.has(t) || indieDrawn(t);
   var LOOKS_REAL = Object.fromEntries(Object.entries(LOOKS_N).map(([k, v]) => [k, { ...v, ...TEMPLATE_REAL[k] }]));
-  var TEMPLATE_LOOKS = new Proxy(LOOKS_N, { get: (_, k) => (retailRealOn() && realAccepted(k) ? LOOKS_REAL : LOOKS_N)[k] });
+  var r2 = (looks, real, over = INDIE_R2_LOOKS) => ({ ...looks, ...Object.fromEntries(Object.entries(over).map(([k, { goods, face, ...v }]) => [k, { ...looks[k], ...v, ...real ? { goods, face } : {} }])) });
+  var LOOKS_N_R2 = r2(LOOKS_N, false);
+  var LOOKS_REAL_R2 = r2(LOOKS_REAL, true);
+  var LOOKS_N_R3 = r2(LOOKS_N_R2, false, INDIE_R3_LOOKS);
+  var LOOKS_REAL_R3 = r2(LOOKS_REAL_R2, true, INDIE_R3_LOOKS);
+  var TEMPLATE_LOOKS = new Proxy(LOOKS_N, { get: (_, k) => {
+    const r3 = retailIndie2On() && SALON3.on();
+    return (retailRealOn() && realAccepted(k) ? r3 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL : r3 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N)[k];
+  } });
 
   // src/canalRecall/look/palette.ts
   var PHOTO_WALL_CELL_MEAN = 225;
-  var OUTLINE_INK = "#3b2a2a";
-  var PHOTO_CALM = { wallPull: 0.7, glassLift: 0.5, liftBrick: true };
-  var DRAWN_CALM = { wallPull: 0.35, glassLift: 0.25, liftBrick: false };
   var LOOK_VARIANTS = {
-    photo: { cells: "photo", flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 255 / PHOTO_WALL_CELL_MEAN },
-    procedural: { cells: "procedural", flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 1 },
-    untextured: { cells: "procedural", flatColour: true, ...PHOTO_CALM, outline: false, litWallGain: 1 },
-    // Storybook warms and lifts the natural palette a little, as an illustrator would.
-    storybook: {
-      cells: "storybook",
-      flatColour: false,
-      ...DRAWN_CALM,
-      outline: true,
-      litWallGain: 1,
-      tone: { hueShift: -4, satMul: 1.15, satAdd: 0, keepDarkBelow: 0, lightMul: 1, lightAdd: 0.03, lightMax: 0.9 }
-    }
+    photo: { wallPull: 0.7, glassLift: 0.5, liftBrick: true, litWallGain: 255 / PHOTO_WALL_CELL_MEAN }
   };
   var PERIOD_FROM = { canal: -Infinity, c19: 1860, school: 1915, modern: 1945 };
   function periodForYear(year) {
@@ -27925,10 +28069,7 @@ void main() {
   }
   var MEASURED_SLATE = ["#76808f", "#606b79", "#8c939c"];
   var ROOF_TONES = {
-    procedural: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
-    untextured: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
-    photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
-    storybook: { tile: ["#b9553a", "#a94a33", "#c46a45"], slate: ["#556070", "#4a5666", "#657282"] }
+    photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE }
   };
   var ROOF_SLOT_TONES = {
     "gravel": { hex: "#9e9281", luma: [112, 156], cell: "flat" },
@@ -27947,18 +28088,9 @@ void main() {
   var FLAT_ROOF_TONES = { gravel: ROOF_SLOT_TONES.gravel.hex, membrane: ROOF_SLOT_TONES["white-membrane"].hex, bitumen: ROOF_SLOT_TONES["bitumen-dark"].hex, pebble: ROOF_SLOT_TONES["bitumen-light"].hex };
   var FLAT_ROOF_GREYS = [FLAT_ROOF_TONES.gravel, FLAT_ROOF_TONES.membrane, FLAT_ROOF_TONES.bitumen, FLAT_ROOF_TONES.pebble];
   var CITY_ROOF = { tile: ROOF_TONES.photo.tile, slate: ROOF_TONES.photo.slate, flat: FLAT_ROOF_GREYS };
-  var ILLUSTRATED_WALLS = ["#d9674a", "#e58a5c", "#eab85f", "#f0dfb8", "#e5a396", "#9dbb9b", "#7ea3c2", "#c9714a", "#f2c14e", "#b9a1c9"];
-  var ILLUSTRATED_ACCENTS = ["#2a8c8c", "#e0a526", "#d9453d", "#2c4a7c", "#7a3b6e", "#2f6b45", "#4aa3d9"];
-  var ILLUSTRATED = {
-    canal: { walls: ILLUSTRATED_WALLS, accents: ILLUSTRATED_ACCENTS },
-    c19: { walls: ILLUSTRATED_WALLS, accents: ILLUSTRATED_ACCENTS },
-    school: { walls: ["#9c5a42", "#8a4b3a", "#a8664c", "#7a4a40"], accents: ["#2c4a7c", "#2a8c8c", "#e0a526"] },
-    modern: { walls: ["#f4efe6", "#dcdcd6", "#e9d9c0", "#b9c4cc", "#f0c9a9"], accents: ["#2a8c8c", "#d9453d", "#2c4a7c", "#e0a526"] }
-  };
   var PHOTO_PASTEL = ["#ffffff", "#f2d9c8", "#d9b9a4", "#e6c9b0", "#c9a38c", "#f0e4d2", "#ffd9b0", "#e8c0b0", "#d0c8c0"];
   var PHOTO_DARK_ACCENTS = ["#243a2f", "#1f2a3a", "#3a1f1c", "#222222", "#2f4a3c", "#6b2b2b", "#2c3e50"];
   var PALETTES = {
-    storybook: ILLUSTRATED,
     photo: {
       canal: { walls: PHOTO_PASTEL, accents: PHOTO_DARK_ACCENTS },
       c19: { walls: PHOTO_PASTEL, accents: PHOTO_DARK_ACCENTS },
@@ -27972,12 +28104,6 @@ void main() {
       c19: ["#b05a40", "#b05a40", "#bd6a45", "#a24d38", "#c58b5e", "#d3b184", "#e2d5ba", "#e2d5ba", "#d9c5a4", "#9a5846"],
       school: ["#8c4a38", "#7a4535", "#9a5240", "#6e3d33", "#a85a3c", "#5e3a32", "#b0603f"],
       modern: ["#c9b79a", "#b9ad9a", "#a8a49c", "#d3c6ad", "#8f8a82", "#bfb3a0", "#9c7a62", "#b05a40"]
-    },
-    storybook: {
-      canal: ["#b9583f", "#9a4a38", "#7a4a3c", "#4a5048", "#3f4a5a", "#ead9b0", "#c8664a"],
-      c19: ["#c8664a", "#d98b5f", "#e0b36a", "#ead9b0", "#d9b995", "#c9a08c", "#c8664a"],
-      school: ["#a8553f", "#9a5a48", "#b87a5c", "#c8664a", "#8a4e40"],
-      modern: null
     }
   };
   var PERIOD_PRIORS = {
@@ -28035,23 +28161,12 @@ void main() {
     if (heightM >= 28) return "modern";
     return "c19";
   }
-  var OUTLINE = OUTLINE_INK;
   var cache = /* @__PURE__ */ new Map();
   var Painter = class {
     constructor(ctx, pass, look2) {
       this.ctx = ctx;
       this.pass = pass;
       this.look = look2;
-    }
-    /** The illustrated look (storybook) draws outlined, flat-filled shapes. */
-    get drawn() {
-      return LOOK_VARIANTS[this.look].outline;
-    }
-    get lineW() {
-      return 3.5;
-    }
-    get glass() {
-      return ["#a3bccb", "#6a8799"];
     }
     get stone() {
       return "#e6dbc3";
@@ -28091,7 +28206,7 @@ void main() {
       return;
     }
     const smooth = material === "smooth" || archetype === "modern" && material !== "brick";
-    if (p.drawn || smooth || !isDrawable(brick)) {
+    if (smooth || !isDrawable(brick)) {
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = smooth ? "rgba(0,0,0,0.05)" : "rgba(60,30,20,0.16)";
@@ -28148,23 +28263,15 @@ void main() {
     ctx.closePath();
   }
   function windowAt(p, x, y, w, h, v) {
-    const { ctx } = p, drawn = p.drawn, line = drawn ? p.lineW : 0;
+    const { ctx } = p;
     const shape = v.shape, headRise = Math.min(w * 0.1, h * 0.07);
     const topR = shape === "arch" ? w / 2 : shape === "round" ? 18 : 6;
-    const outline = () => {
-      if (drawn) {
-        p.stroke(OUTLINE, line);
-        ctx.lineJoin = "round";
-        ctx.stroke();
-      }
-    };
     const shutterColour = "#ffffff";
     if (v.shutters && v.archetype === "canal" && (v.kind === "ground" || v.kind === "groundDoor")) {
       for (const sx of [x - w * 0.46, x + w * 1.06]) {
         p.fill("accent", shutterColour);
         p.rr(sx, y + 4, w * 0.4, h - 8, 5);
         ctx.fill();
-        outline();
         p.shade(() => {
           ctx.strokeStyle = "rgba(0,0,0,0.30)";
           ctx.lineWidth = 2;
@@ -28183,20 +28290,18 @@ void main() {
       ctx.fill();
     } else ctx.fillRect(x - 4, y - 4, w + 8, h + 8);
     const restrained = v.trimDensity === "restrained";
-    const stone = drawn ? p.stone : "#cfc8b8";
+    const stone = "#cfc8b8";
     if (v.lintel !== "none" && v.family !== "punched" && v.archetype !== "modern") {
       p.fill("ink", stone);
       if (v.lintel === "arch" || v.lintel === void 0 && shape === "arch") {
         ctx.beginPath();
         ctx.ellipse(x + w / 2, y + 2, w / 2 + (restrained ? 5 : 12), restrained ? 12 : 30, 0, Math.PI, 0);
         ctx.fill();
-        if (drawn) outline();
       } else {
-        p.rr(x - (restrained ? 4 : 12), y - (restrained ? 12 : 32), w + (restrained ? 8 : 24), restrained ? 8 : 26, drawn ? 4 : 1);
+        p.rr(x - (restrained ? 4 : 12), y - (restrained ? 12 : 32), w + (restrained ? 8 : 24), restrained ? 8 : 26, 1);
         ctx.fill();
-        outline();
         p.shade(() => {
-          if (!drawn && !restrained) {
+          if (!restrained) {
             ctx.strokeStyle = "rgba(80,58,44,0.7)";
             ctx.lineWidth = 2;
             for (let bx = x - 10; bx < x + w + 12; bx += 10) {
@@ -28209,12 +28314,11 @@ void main() {
         });
       }
       p.fill("ink", stone);
-      p.rr(x - (restrained ? 4 : 10), y + h + 2, w + (restrained ? 8 : 20), restrained ? 5 : 12, drawn ? 3 : 1);
+      p.rr(x - (restrained ? 4 : 10), y + h + 2, w + (restrained ? 8 : 20), restrained ? 5 : 12, 1);
       ctx.fill();
-      outline();
     }
     if (v.paleAccents && !v.entranceAssembly) {
-      p.fill("ink", p.drawn ? "#fffaf0" : "#eee9de");
+      p.fill("ink", "#eee9de");
       for (let by = y + 8; by < y + h; by += restrained ? 70 : 42) {
         ctx.fillRect(x - (restrained ? 10 : 18), by, restrained ? 10 : 18, restrained ? 12 : 18);
         ctx.fillRect(x + w, by, restrained ? 10 : 18, restrained ? 12 : 18);
@@ -28227,7 +28331,7 @@ void main() {
         ctx.fill();
       } else ctx.fillRect(x - 11, y - 11, w + 22, h + 22);
     }
-    const frameColour = v.openingGroup || v.frameTone === "dark" ? "#2c302f" : v.paintedFrames ? "#ffffff" : drawn ? "#fffaf0" : "#f1ede2";
+    const frameColour = v.openingGroup || v.frameTone === "dark" ? "#2c302f" : v.paintedFrames ? "#ffffff" : "#f1ede2";
     p.fill(v.paintedFrames ? "accent" : "ink", frameColour);
     if (shape === "segmental") segmentalPath(ctx, x, y, w, h, headRise);
     else if (shape === "arch") {
@@ -28241,18 +28345,12 @@ void main() {
       p.rr(x, y, w, h, Math.min(w / 2, 28));
     } else p.rr(x, y, w, h, topR);
     ctx.fill();
-    outline();
-    const m = restrained ? 5 : v.paleAccents ? drawn ? 16 : 13 : drawn ? 12 : 9;
+    const m = restrained ? 5 : v.paleAccents ? 13 : 9;
     p.shade(() => {
       const g = ctx.createLinearGradient(0, y, 0, y + h);
-      if (drawn) {
-        g.addColorStop(0, p.glass[0]);
-        g.addColorStop(1, p.glass[1]);
-      } else {
-        g.addColorStop(0, "#6f8796");
-        g.addColorStop(0.55, "#2f4350");
-        g.addColorStop(1, "#1d2a33");
-      }
+      g.addColorStop(0, "#6f8796");
+      g.addColorStop(0.55, "#2f4350");
+      g.addColorStop(1, "#1d2a33");
       ctx.fillStyle = g;
       if (shape === "segmental") {
         segmentalPath(ctx, x + m, y + m, w - 2 * m, h - 2 * m, headRise);
@@ -28294,17 +28392,6 @@ void main() {
       for (let c = 1; c < 3; c++) ctx.fillRect(x + m + (w - 2 * m) * c / 3 - 1.5, y + m, 3, h - 2 * m);
       for (const half of [0, 1]) ctx.fillRect(x + m, y + h / 4 + half * (h / 2) - 1.5, w - 2 * m, 3);
     }
-    p.shade(() => {
-      if (drawn) {
-        ctx.fillStyle = "rgba(255,255,255,0.75)";
-        ctx.beginPath();
-        ctx.moveTo(x + 20, y + h * 0.1 + 14);
-        ctx.lineTo(x + 36, y + h * 0.1 + 14);
-        ctx.lineTo(x + 20, y + h * 0.1 + 46);
-        ctx.closePath();
-        ctx.fill();
-      }
-    });
   }
   function canalGroundGeometry(v) {
     const axes = Array.from({ length: v.windows }, (_, i) => (i + 0.5) / v.windows);
@@ -28340,7 +28427,7 @@ void main() {
       portiekPair(p, g.x, y, g.width, g.height);
       return;
     }
-    p.fill("ink", p.drawn ? "#e8e3d8" : "#c9c7be");
+    p.fill("ink", "#c9c7be");
     ctx.fillRect(g.x - 5, y - 5, g.width + 10, g.height + 5);
     p.fill(v.entranceAssembly === "raised-plain" ? "ink" : "accent", v.entranceAssembly === "raised-plain" ? "#30342f" : "#ffffff");
     ctx.fillRect(g.x, y, g.width, g.height);
@@ -28360,7 +28447,7 @@ void main() {
     }
   }
   function portiekPair(p, x, y, w, h) {
-    const { ctx } = p, white = p.drawn ? "#f4f1ea" : "#e9e7e0", fw = 9, th = Math.round(h * 0.2);
+    const { ctx } = p, white = "#e9e7e0", fw = 9, th = Math.round(h * 0.2);
     p.fill("ink", white);
     ctx.fillRect(x - fw, y - fw, w + 2 * fw, h + fw);
     glassRect(p, x, y, w, th - fw, 1);
@@ -28384,33 +28471,23 @@ void main() {
     ctx.fillRect(x + lw + fw + 10, y + th + (h - th) * 0.55, 4, 13);
   }
   function doorAt(p, x, groundY, v) {
-    const { ctx } = p, drawn = p.drawn, w = 118, h = 226, top = groundY - h;
-    const line = () => {
-      if (drawn) {
-        p.stroke(OUTLINE, p.lineW);
-        ctx.lineJoin = "round";
-        ctx.stroke();
-      }
-    };
+    const { ctx } = p, w = 118, h = 226, top = groundY - h;
     p.fill("ink", "rgba(20,14,10,0.55)");
     ctx.fillRect(x - 5, top - 5, w + 10, h + 5);
-    p.fill("ink", drawn ? "#fff1cf" : "#d9d4c7");
-    p.rr(x - 14, top - 40, w + 28, h + 40, drawn ? 14 : 3);
+    p.fill("ink", "#d9d4c7");
+    p.rr(x - 14, top - 40, w + 28, h + 40, 3);
     ctx.fill();
-    line();
     p.fill("accent", "#ffffff");
-    p.rr(x, top, w, h, drawn ? 12 : 2);
+    p.rr(x, top, w, h, 2);
     ctx.fill();
-    line();
-    p.fill("ink", drawn ? "#a9e0f7" : "#1d2a33");
+    p.fill("ink", "#1d2a33");
     ctx.beginPath();
     ctx.arc(x + w / 2, top + 52, 38, Math.PI, 0);
     ctx.lineTo(x + w / 2 + 38, top + 66);
     ctx.lineTo(x + w / 2 - 38, top + 66);
     ctx.closePath();
     ctx.fill();
-    line();
-    p.stroke(drawn ? OUTLINE : "#f1ede2", 3);
+    p.stroke("#f1ede2", 3);
     if (p.pass === "colour") for (let i = 1; i < 4; i++) {
       ctx.beginPath();
       ctx.moveTo(x + w / 2, top + 66);
@@ -28429,10 +28506,9 @@ void main() {
       ctx.arc(x + w - 22, top + h * 0.55, 7, 0, Math.PI * 2);
       ctx.fill();
     });
-    p.fill("ink", drawn ? "#fff1cf" : "#bdb8ab");
-    p.rr(x - 26, groundY - 16, w + 52, 16, drawn ? 6 : 1);
+    p.fill("ink", "#bdb8ab");
+    p.rr(x - 26, groundY - 16, w + 52, 16, 1);
     ctx.fill();
-    line();
     void v;
   }
   function paintedGround(p, w, h) {
@@ -28440,29 +28516,16 @@ void main() {
     p.ctx.fillRect(0, 0, w, h);
   }
   function shopAt(p, w, groundY) {
-    const { ctx } = p, drawn = p.drawn, x = 36, top = 74, sw = w - 72, sh = groundY - top - 8;
-    const line = () => {
-      if (drawn) {
-        p.stroke(OUTLINE, p.lineW);
-        ctx.lineJoin = "round";
-        ctx.stroke();
-      }
-    };
+    const { ctx } = p, x = 36, top = 74, sw = w - 72, sh = groundY - top - 8;
     p.fill("ink", "rgba(20,14,10,0.5)");
     ctx.fillRect(x - 6, top - 6, sw + 12, sh + 6);
-    p.fill("wall", drawn ? "#fffaf0" : "#e4dfd2");
-    p.rr(x, top, sw, sh, drawn ? 10 : 2);
+    p.fill("wall", "#e4dfd2");
+    p.rr(x, top, sw, sh, 2);
     ctx.fill();
-    line();
     p.shade(() => {
       const g = ctx.createLinearGradient(0, top, 0, top + sh);
-      if (drawn) {
-        g.addColorStop(0, "#bdeaff");
-        g.addColorStop(1, "#7ec0e6");
-      } else {
-        g.addColorStop(0, "#7e97a6");
-        g.addColorStop(1, "#27363f");
-      }
+      g.addColorStop(0, "#7e97a6");
+      g.addColorStop(1, "#27363f");
       ctx.fillStyle = g;
       p.rr(x + 12, top + 12, sw - 24, sh - 24, 6);
       ctx.fill();
@@ -28471,12 +28534,11 @@ void main() {
       ctx.fillStyle = "#000";
       ctx.fillRect(x + 12, top + 12, sw - 24, sh - 24);
     }
-    p.fill("wall", drawn ? "#fffaf0" : "#e4dfd2");
+    p.fill("wall", "#e4dfd2");
     for (const mx of [x + sw * 0.36, x + sw * 0.7]) ctx.fillRect(mx - 4, top + 12, 8, sh - 24);
     p.fill("accent", "#ffffff");
     p.rr(x - 10, top - 44, sw + 20, 40, 6);
     ctx.fill();
-    line();
     p.shade(() => {
       ctx.fillStyle = "rgba(255,255,255,0.55)";
       for (let sx = x; sx < x + sw; sx += 60) ctx.fillRect(sx, top - 40, 30, 32);
@@ -28486,13 +28548,8 @@ void main() {
     const { ctx } = p;
     p.shade(() => {
       const g = ctx.createLinearGradient(0, y, 0, y + h);
-      if (p.drawn) {
-        g.addColorStop(0, p.glass[0]);
-        g.addColorStop(1, p.glass[1]);
-      } else {
-        g.addColorStop(0, "#7e97a6");
-        g.addColorStop(1, "#27363f");
-      }
+      g.addColorStop(0, "#7e97a6");
+      g.addColorStop(1, "#27363f");
       ctx.fillStyle = g;
       p.rr(x, y, w, h, r);
       ctx.fill();
@@ -28506,13 +28563,9 @@ void main() {
   function fascia(p, x, y, w, h) {
     const { ctx } = p;
     p.fill("accent", "#ffffff");
-    p.rr(x, y, w, h, p.drawn ? 8 : 2);
+    p.rr(x, y, w, h, 2);
     ctx.fill();
-    if (p.drawn) {
-      p.stroke(OUTLINE, p.lineW);
-      ctx.stroke();
-    }
-    p.fill("ink", p.drawn ? "#fffaf0" : "#e8e2d2");
+    p.fill("ink", "#e8e2d2");
     const letters = 7;
     for (let i = 0; i < letters; i++) ctx.fillRect(x + w * 0.16 + i * w * 0.68 / letters, y + h * 0.3, w * 0.68 / letters - 6, h * 0.4);
   }
@@ -28534,8 +28587,8 @@ void main() {
   }
   var BROWN_CAFE = { fasciaTop: 20, fasciaH: 46, glassTop: 90, riser: 72, side: 30, mullions: 3, transom: 0.26 };
   function brownCafeAt(p, w, groundY) {
-    const { ctx } = p, drawn = p.drawn, B = BROWN_CAFE;
-    const timber = drawn ? "#5a3b2c" : "#2e1c12", panel = drawn ? "#6d4a37" : "#3b261a";
+    const { ctx } = p, B = BROWN_CAFE;
+    const timber = "#2e1c12", panel = "#3b261a";
     const x0 = B.side, x1 = w - B.side, y0 = B.glassTop, y1 = groundY - B.riser, gw = x1 - x0, gh = y1 - y0;
     p.fill("ink", timber);
     ctx.fillRect(0, 10, w, groundY - 10);
@@ -28565,10 +28618,6 @@ void main() {
     p.fill("ink", timber);
     for (let k = 1; k < panes; k++) ctx.fillRect(x0 + Math.round(k * pw) - 4, y0, 8, gh);
     ctx.fillRect(x0, y0 + Math.round(gh * B.transom), gw, 6);
-    if (drawn) {
-      p.stroke(OUTLINE, p.lineW * 0.6);
-      ctx.strokeRect(x0, y0, gw, gh);
-    }
     p.shade(() => {
       ctx.fillStyle = "rgba(0,0,0,0.40)";
       ctx.fillRect(x0, y0, gw, 7);
@@ -28576,21 +28625,13 @@ void main() {
     });
   }
   function shopVariantAt(p, w, groundY, kind) {
-    const { ctx } = p, drawn = p.drawn;
-    const frame = drawn ? "#fffaf0" : "#e4dfd2";
-    const outline = () => {
-      if (drawn) {
-        p.stroke(OUTLINE, p.lineW);
-        ctx.lineJoin = "round";
-        ctx.stroke();
-      }
-    };
+    const { ctx } = p;
+    const frame = "#e4dfd2";
     if (kind === "shopCafe") {
       fascia(p, 24, 16, w - 48, 44);
       p.fill("wall", frame);
-      p.rr(24, 100, w - 48, groundY - 108, drawn ? 8 : 2);
+      p.rr(24, 100, w - 48, groundY - 108, 2);
       ctx.fill();
-      outline();
       glassRect(p, 36, 112, w - 72, groundY - 196, 6);
       p.fill("wall", frame);
       ctx.fillRect(w / 2 - 4, 112, 8, groundY - 196);
@@ -28599,20 +28640,18 @@ void main() {
       ctx.beginPath();
       for (let sx = 10; sx < w - 10; sx += 40) ctx.arc(sx + 20, 100, 20, 0, Math.PI);
       ctx.fill();
-      outline();
       p.shade(() => {
         ctx.fillStyle = "rgba(255,255,255,0.65)";
         for (let sx = 10; sx < w - 10; sx += 80) ctx.fillRect(sx, 66, 40, 34);
       });
       for (let cx = 60; cx < w - 40; cx += 110) {
-        p.fill("ink", drawn ? "#3a2a20" : "#2c2a28");
+        p.fill("ink", "#2c2a28");
         ctx.fillRect(cx - 3, groundY - 52, 6, 44);
         p.fill("accent", "#ffffff");
         ctx.beginPath();
         ctx.ellipse(cx, groundY - 54, 28, 8, 0, 0, Math.PI * 2);
         ctx.fill();
-        outline();
-        p.fill("ink", drawn ? "#3a2a20" : "#2c2a28");
+        p.fill("ink", "#2c2a28");
         for (const dx of [-38, 30]) {
           ctx.fillRect(cx + dx, groundY - 40, 8, 32);
           ctx.fillRect(cx + dx - 4, groundY - 42, 16, 6);
@@ -28621,18 +28660,16 @@ void main() {
     } else if (kind === "shopWindow") {
       fascia(p, 18, 24, w - 36, 62);
       p.fill("wall", frame);
-      p.rr(24, 102, w - 48, groundY - 110, drawn ? 8 : 2);
+      p.rr(24, 102, w - 48, groundY - 110, 2);
       ctx.fill();
-      outline();
       glassRect(p, 36, 114, w - 72, groundY - 134, 6);
       p.fill("wall", frame);
       for (const mx of [w * 0.34, w * 0.67]) ctx.fillRect(mx - 4, 114, 8, groundY - 134);
     } else if (kind === "shopDeli") {
       fascia(p, 24, 18, w - 48, 44);
       p.fill("wall", frame);
-      p.rr(24, 104, w - 48, groundY - 112, drawn ? 8 : 2);
+      p.rr(24, 104, w - 48, groundY - 112, 2);
       ctx.fill();
-      outline();
       glassRect(p, 36, 116, w - 72, groundY - 196, 6);
       p.fill("accent", "#ffffff");
       ctx.beginPath();
@@ -28642,7 +28679,6 @@ void main() {
       ctx.lineTo(4, 110);
       ctx.closePath();
       ctx.fill();
-      outline();
       p.shade(() => {
         ctx.fillStyle = "rgba(255,255,255,0.6)";
         for (let sx = 14; sx < w - 14; sx += 48) {
@@ -28657,7 +28693,7 @@ void main() {
       });
       const produce = ["#e85a3c", "#f2b92e", "#7cb342", "#ee7f2c", "#c0392b", "#9ccc65"];
       for (let i = 0, cx = 40; cx < w - 60; cx += 62, i++) {
-        p.fill("ink", drawn ? "#a0703f" : "#7a5a3a");
+        p.fill("ink", "#7a5a3a");
         ctx.fillRect(cx, groundY - 70, 52, 54);
         p.shade(() => {
           ctx.fillStyle = produce[i % produce.length];
@@ -28671,17 +28707,16 @@ void main() {
     } else if (kind === "shopFlorist") {
       fascia(p, 24, 22, w - 48, 52);
       p.fill("wall", frame);
-      p.rr(24, 92, w - 48, groundY - 100, drawn ? 8 : 2);
+      p.rr(24, 92, w - 48, groundY - 100, 2);
       ctx.fill();
-      outline();
       glassRect(p, 36, 104, w - 72, groundY - 124, 6);
       const blooms = ["#e84a7f", "#f2b92e", "#ffffff", "#c04fd0", "#ff7a45", "#e8573d"];
       for (let row = 0; row < 3; row++) for (let i = 0, cx = 30 + row * 14; cx < w - 40; cx += 44, i++) {
         const by = groundY - 14 - row * 34;
-        p.fill("ink", drawn ? "#3f6f5a" : "#33473d");
+        p.fill("ink", "#33473d");
         ctx.fillRect(cx, by - 26, 30, 26);
         p.shade(() => {
-          ctx.fillStyle = drawn ? "#4caf50" : "#3f7d3a";
+          ctx.fillStyle = "#3f7d3a";
           ctx.beginPath();
           ctx.arc(cx + 15, by - 30, 17, 0, Math.PI * 2);
           ctx.fill();
@@ -28696,9 +28731,8 @@ void main() {
     } else if (kind === "shopBike") {
       fascia(p, 18, 24, w - 36, 56);
       p.fill("wall", frame);
-      p.rr(24, 96, w - 48, groundY - 104, drawn ? 8 : 2);
+      p.rr(24, 96, w - 48, groundY - 104, 2);
       ctx.fill();
-      outline();
       glassRect(p, 36, 108, w - 72, groundY - 128, 6);
       const bike = (bx, by, s) => {
         ctx.beginPath();
@@ -28715,9 +28749,9 @@ void main() {
         ctx.lineTo(bx + 40 * s, by - 26 * s);
         ctx.stroke();
       };
-      p.stroke(drawn ? OUTLINE : "#1c1c1c", 5);
+      p.stroke("#1c1c1c", 5);
       for (let bx = 60; bx < w - 90; bx += 92) bike(bx, groundY - 70, 1);
-      p.stroke(drawn ? "#2a9d8f" : "#2f3a40", 6);
+      p.stroke("#2f3a40", 6);
       for (let bx = 30; bx < w - 70; bx += 70) bike(bx, groundY - 18, 0.9);
     } else {
       brownCafeAt(p, w, groundY);
@@ -28728,8 +28762,8 @@ void main() {
     const x0 = Math.round(w * (1 - PUI.glassShare) / 2), x1 = w - x0, y0 = Math.round(h * PUI.glassTop), y1 = Math.round(h * (1 - PUI.riser));
     const fT = Math.round(h * PUI.fasciaTop), fB = Math.round(h * PUI.fasciaBottom), f = PUI.framePx, gw = x1 - x0, gh = y1 - y0;
     const bar = kind === "shopBar";
-    const frame = bar ? "#2a1a10" : p.drawn ? "#fffaf0" : "#2e2b28";
-    if (bar && !p.drawn) {
+    const frame = bar ? "#2a1a10" : "#2e2b28";
+    if (bar) {
       p.fill("ink", "#2e1c12");
       ctx.fillRect(0, fB, w, h - fB);
       p.shade(() => {
@@ -28737,7 +28771,7 @@ void main() {
         for (let x = 6; x < w; x += 23) ctx.fillRect(x, fB, 2, h - fB);
       });
     }
-    if (!p.drawn && !bar) p.shade(() => {
+    if (!bar) p.shade(() => {
       ctx.fillStyle = "rgba(20,18,16,0.16)";
       ctx.fillRect(0, fB, w, h - fB);
     });
@@ -28745,7 +28779,7 @@ void main() {
     ctx.fillRect(0, fT, w, fB - fT);
     p.fill("ink", "rgba(0,0,0,0.35)");
     ctx.fillRect(0, fB, w, 4);
-    if (!p.drawn) p.shade(() => {
+    p.shade(() => {
       ctx.fillStyle = "rgba(0,0,0,0.38)";
       ctx.fillRect(0, fT, w, 9);
       ctx.fillStyle = "rgba(255,255,255,0.22)";
@@ -28761,19 +28795,11 @@ void main() {
       ctx.fillStyle = "rgba(255,255,255,0.12)";
       ctx.fillRect(x0 + 12, h - 20, gw - 24, 2);
     });
-    if (p.drawn || bar) {
+    if (bar) {
       p.fill("ink", frame);
       ctx.fillRect(x0 - f, y0 - f, gw + 2 * f, gh + 2 * f);
     }
     p.shade(() => {
-      if (p.drawn) {
-        const g2 = ctx.createLinearGradient(0, y0, 0, y1);
-        g2.addColorStop(0, p.glass[0]);
-        g2.addColorStop(1, p.glass[1]);
-        ctx.fillStyle = g2;
-        ctx.fillRect(x0, y0, gw, gh);
-        return;
-      }
       const g = ctx.createLinearGradient(0, y0, 0, y1);
       if (bar) {
         g.addColorStop(0, "#2a1a12");
@@ -28864,7 +28890,7 @@ void main() {
       ctx.fillStyle = "#000";
       ctx.fillRect(x0, y0, gw, gh);
     }
-    if (!p.drawn && !bar) {
+    if (!bar) {
       p.fill("wall", "#f6f3ec");
       const tz = y0 + Math.round(gh * 0.27);
       ctx.fillRect(x0, tz, gw, 8);
@@ -28878,9 +28904,8 @@ void main() {
       });
     }
     p.fill("ink", frame);
-    if (p.drawn && (kind === "shopDeli" || kind === "shopFlorist" || kind === "shopCafe")) ctx.fillRect(x0, y0 + Math.round(gh * 0.22), gw, 6);
     if (kind === "shopCafe") {
-      p.fill("ink", p.drawn ? "#ece6da" : "#5e564c");
+      p.fill("ink", "#5e564c");
       ctx.fillRect(x0, y0 + Math.round(gh * 0.62), gw, Math.round(gh * 0.38));
     }
     if (bar) {
@@ -28895,22 +28920,13 @@ void main() {
     }
   }
   function ribbon(p, w, y, h) {
-    const { ctx } = p, drawn = p.drawn;
-    p.fill("ink", drawn ? "#fffaf0" : "#cfd3d4");
+    const { ctx } = p;
+    p.fill("ink", "#cfd3d4");
     ctx.fillRect(14, y - 8, w - 28, h + 16);
-    if (drawn) {
-      p.stroke(OUTLINE, 6);
-      ctx.strokeRect(14, y - 8, w - 28, h + 16);
-    }
     p.shade(() => {
       const g = ctx.createLinearGradient(0, y, 0, y + h);
-      if (drawn) {
-        g.addColorStop(0, "#a9e0f7");
-        g.addColorStop(1, "#5aa8d8");
-      } else {
-        g.addColorStop(0, "#8fa6b4");
-        g.addColorStop(1, "#2d3d48");
-      }
+      g.addColorStop(0, "#8fa6b4");
+      g.addColorStop(1, "#2d3d48");
       ctx.fillStyle = g;
       ctx.fillRect(24, y, w - 48, h);
     });
@@ -28918,7 +28934,7 @@ void main() {
       ctx.fillStyle = "#000";
       ctx.fillRect(24, y, w - 48, h);
     }
-    p.fill("ink", drawn ? "#fffaf0" : "#cfd3d4");
+    p.fill("ink", "#cfd3d4");
     for (let mx = 24 + (w - 48) / 4; mx < w - 30; mx += (w - 48) / 4) ctx.fillRect(mx - 3, y, 6, h);
     p.fill("accent", "#ffffff");
     ctx.fillRect(14, y + h + 10, w - 28, 44);
@@ -28954,15 +28970,15 @@ void main() {
   var BALCONY_BAND_TOP_PX = STOREY_PX - 112;
   function balconyBand(p, w) {
     const { ctx } = p, top = BALCONY_BAND_TOP_PX;
-    p.fill("ink", p.drawn ? "#f2efe6" : "#c9c8c2");
+    p.fill("ink", "#c9c8c2");
     ctx.fillRect(0, top, w, STOREY_PX - top);
-    p.fill("ink", p.drawn ? "#2a2d2e" : "#6d6e6b");
+    p.fill("ink", "#6d6e6b");
     ctx.fillRect(0, top, w, 5);
-    p.fill("ink", p.drawn ? "#2a2d2e" : "#9c9b96");
+    p.fill("ink", "#9c9b96");
     ctx.fillRect(0, STOREY_PX - 8, w, 8);
   }
   function frenchBalconyRails(p, v, w, ww, y, h) {
-    const { ctx } = p, top = y + h * 0.64, bottom = y + h - 2, ink = p.drawn ? "#1f2224" : "#2a2d2e";
+    const { ctx } = p, top = y + h * 0.64, bottom = y + h - 2, ink = "#2a2d2e";
     p.fill("ink", ink);
     for (let i = 0; i < v.windows; i++) {
       const x0 = (i + 0.5) / v.windows * w - ww / 2 - 4, width = ww + 8;
@@ -28994,7 +29010,7 @@ void main() {
       });
     }
     if (v.entranceAssembly === "raised-pilaster" && !isBareBay(v.kind)) {
-      p.fill("ink", p.drawn ? "#fffaf0" : "#eee9de");
+      p.fill("ink", "#eee9de");
       for (const fraction of [0.26, 0.56, 0.84]) ctx.fillRect(0, h * fraction, w, 9);
     }
     const isShop = SHOP_KINDS.includes(v.kind);
@@ -29069,7 +29085,7 @@ void main() {
         windowAt(p, w * g.axis - g.width / 2, g.y, g.width, g.height, v);
       } else layoutWindows(p, v, w, 70, 150);
       if (v.archetype === "school") {
-        p.fill("ink", p.drawn ? "#fff1cf" : "#c9c1ae");
+        p.fill("ink", "#c9c1ae");
         ctx.fillRect(0, h - 70, w, 8);
       }
       if (v.archetype === "c19") {
@@ -29079,7 +29095,7 @@ void main() {
     } else {
       const [y, wh] = v.kind === "upperTall" ? [26, 250] : v.kind === "attic" ? [96, 118] : [62, 188];
       if (v.archetype === "school" && !v.proportions) {
-        p.fill("ink", p.drawn ? "#fff1cf" : "#c9c1ae");
+        p.fill("ink", "#c9c1ae");
         ctx.fillRect(0, 0, w, 16);
         ctx.fillRect(0, h - 10, w, 10);
         for (const cx of [0.3, 0.7]) {
@@ -29090,23 +29106,19 @@ void main() {
         p.fill("ink", p.stone);
         ctx.fillRect(0, h - (v.entranceAssembly === "raised-pilaster" ? 12 : v.trimDensity === "restrained" ? 4 : 12), w, v.entranceAssembly === "raised-pilaster" ? 12 : v.trimDensity === "restrained" ? 4 : 12);
         if (v.trimDensity !== "restrained") ctx.fillRect(0, y + wh + 4, w, 7);
-        if (p.drawn) {
-          p.stroke(OUTLINE, p.lineW * 0.5);
-          ctx.strokeRect(0, h - 12, w, 12);
-        }
       } else if (v.archetype === "canal" && v.kind !== "attic" && !v.openingGroup) {
         p.fill("ink", p.stone);
         ctx.fillRect(0, h - 7, w, 7);
       }
       if (v.kind === "upperTall" && v.archetype === "canal") {
-        p.fill("ink", p.drawn ? "#fffaf0" : "#2b2b2b");
+        p.fill("ink", "#2b2b2b");
         ctx.fillRect(w * 0.1, y + wh - 40, w * 0.8, 6);
         for (let bx = w * 0.1; bx < w * 0.9; bx += 18) ctx.fillRect(bx, y + wh - 40, 4, 38);
       }
     }
     if (ground && !isShop && v.entranceAssembly !== "raised-plain") {
       p.shade(() => {
-        ctx.fillStyle = p.drawn ? "rgba(40,24,24,0.30)" : "rgba(40,36,34,0.78)";
+        ctx.fillStyle = "rgba(40,36,34,0.78)";
         ctx.fillRect(0, h - 24, w, 24);
       });
     }
@@ -29134,13 +29146,12 @@ void main() {
   var lat0 = embed?.lat ?? num("lat", 52.3742);
   var lng0 = embed?.lng ?? num("lng", 4.8817);
   var radius = num("radius", 160);
-  var look = q.get("look") === "storybook" ? "storybook" : "photo";
+  var look = "photo";
   var mode = q.get("mode") === "repeat" ? "repeat" : "aligned";
   var kx = 111320 * Math.cos(lat0 * Math.PI / 180);
   var ky = 110540;
   var local = ([lng, lat]) => [(lng - lng0) * kx, (lat - lat0) * ky];
   var ROOFS = {
-    storybook: ["#b5574a", "#7f93a3", "#6b7785", "#a8786a"],
     photo: ["#8d5a48", "#7c8080", "#9a8f80", "#6e6a68"]
   };
   async function loadTile(z, x, y) {
@@ -29335,9 +29346,9 @@ void main() {
           o.geometry?.dispose();
         });
       }
-      scene.background = new Color(look === "storybook" ? "#bfe3f5" : "#d9e6ee");
-      ground.material.color.set(look === "storybook" ? "#f6efe0" : "#efeadf");
-      hemi.intensity = look === "storybook" ? 2.2 : 1.5;
+      scene.background = new Color("#d9e6ee");
+      ground.material.color.set("#efeadf");
+      hemi.intensity = 1.5;
       world = buildWorld(features, brick, renderer);
       scene.add(world.group);
       const doorIndex = q.get("door");
@@ -29360,14 +29371,8 @@ void main() {
         return b;
       };
       const refresh = () => {
-        lookButton.textContent = `Look: ${look}`;
         modeButton.textContent = `Windows: ${mode === "aligned" ? "fitted to walls" : "repeating (today)"}`;
       };
-      const lookButton = button("", () => {
-        look = look === "storybook" ? "photo" : "storybook";
-        refresh();
-        rebuild();
-      });
       const modeButton = button("", () => {
         mode = mode === "aligned" ? "repeat" : "aligned";
         refresh();

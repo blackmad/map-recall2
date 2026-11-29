@@ -568,13 +568,6 @@ test('the own overview takes the colours MapLibre\'s patched basemap draws under
   for (const cls of LANDUSE_CLASSES) assert.ok(g.landuse[cls], `landuse ${cls} has a ground colour`);
 });
 
-test('a URL building look (?buildings3d= or the global) parses to one look id', async () => {
-  const { urlBuildingLook } = await import('./worldViewApi');
-  for (const [raw, look] of [['photo', 'photo'], ['storybook', 'storybook'], ['untextured', 'untextured'],
-    ['1', 'procedural'], [true, 'procedural'], ['on', 'procedural'], ['procedural', 'procedural'], ['off', 'default'], ['default', 'default'],
-    [null, null], [undefined, null], ['banana', null], ['cartoon', null]] as const) assert.equal(urlBuildingLook(raw), look, String(raw));
-});
-
 test('overview footprints: MapLibre\'s zoom range and fade, one tile built per frame, only when they can show', async () => {
   const { footprintOpacity, footprintTile, OverviewFootprints, FOOTPRINT_MAX_ZOOM } = await import('./overviewFootprints');
   const { BLEND_END_ZOOM } = await import('../overviewTransition/blend');

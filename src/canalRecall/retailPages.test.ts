@@ -21,7 +21,7 @@ test('flag: default on, ?retailReal=0 and RETAIL_REAL=0 turn it off', () => {
 });
 
 test('layers: the last retail page stays under 256 (facade layers are bytes); off takes the two logo pages', () => {
-  const first = retailLogoLayer('bay')!;
+  const first = retailLogoLayer()!;
   assert.ok(first + retailPageCount(true) - 1 < 256, `last layer ${first + retailPageCount(true) - 1}`);
   assert.equal(retailPageCount(false), 2);
   assert.equal(TYPE_BASE, GOODS_BASE + GOODS_LAYERS); assert.equal(CHAIN_LOGO_BASE, TYPE_BASE + 3);

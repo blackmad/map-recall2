@@ -12,7 +12,7 @@
 // The final view is the settled frame (worldSettled, or --hold s). Reported: time to 50/90/100 % of the on-screen
 // buildings drawn, and the work spent on chunks/cells/tiles that are off screen in the final view.
 //
-//   PORT=4453 node scripts/detached-load.mjs <out.json> [--pan 800] [--side 0] [--hold 60] [--qs '...'] [--look photo]
+//   PORT=4453 node scripts/detached-load.mjs <out.json> [--pan 800] [--side 0] [--hold 60] [--qs '...']
 // Run through the browser queue: /tmp/canal-pw.sh node scripts/detached-load.mjs ...
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -46,7 +46,6 @@ const throttle = async p => {
   const bps = mbps > 0 ? mbps * 1e6 / 8 : -1;
   await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: latencyMs, downloadThroughput: bps, uploadThroughput: bps });
 };
-const look = opt('look', '');
 const origin = process.env.ORIGIN || `http://127.0.0.1:${process.env.PORT || 4453}`;
 // The game's path: /canal-drive/ on the dev server, /ride on the deployed site (Firebase rewrites /ride to ride.html).
 const gamePath = process.env.GAME_PATH || (process.env.ORIGIN ? '/ride' : '/canal-drive/');
@@ -120,7 +119,7 @@ const MOVE = async (pg, extra = '') => pg.evaluate(async ([panM, sideM, speed, o
   if (legs) { for (const l of legs) await window.__moveCam(0, 0, speed || 300, l); return; }
   await window.__moveCam(panM, sideM, speed, off);
 }, [panM, sideM, dragSpeed, noteOffset, legs]);
-const qs = `?ride=free&engine=own${look ? `&buildings3d=${look}` : ''}${extraQs ? `&${extraQs.replace(/^\?/, '')}` : ''}`;
+const qs = `?ride=free&engine=own${extraQs ? `&${extraQs.replace(/^\?/, '')}` : ''}`;
 await throttle(page);
 await page.goto(`${origin}${gamePath}${qs}`);
 await page.waitForFunction(() => window.canalRecallGame?.state === 4 && window.canalRecallGame.camera?.introOverview === 0 && window.canalRecallGame.freeRide, null, { timeout: 180_000 });
@@ -346,7 +345,7 @@ const sum = (a, f) => a.reduce((s, x) => s + (f(x) || 0), 0);
 const built = chunks.filter(c => c.done != null);
 const offBuilt = built.filter(c => c.onFinal === false);
 const report = {
-  pose: POSE, gpu, fps, panM, sideM, dragSpeed, latencyMs, mbps, arrivedAt, look: look || 'default', qs, settle: { rider: riderSettle, detached: detachedSettle, rider2: riderSettle2 },
+  pose: POSE, gpu, fps, panM, sideM, dragSpeed, latencyMs, mbps, arrivedAt, look: 'photo', qs, settle: { rider: riderSettle, detached: detachedSettle, rider2: riderSettle2 },
   final,
   fill: { t50: at(1, 0.5), t90: at(1, 0.9), t100: at(1, 1), bottomT50: at(2, 0.5), bottomT90: at(2, 0.9), bottomT100: at(2, 1), lastShare: timeline.at(-1) },
   work: {

@@ -6,7 +6,7 @@ import {compoundFeature as feature,compoundNeighbors as neighbors,compoundProfil
 import {bayLookFor} from './bayLook.js';
 import {PROCEDURAL_RECIPE_LAYER_OFFSET} from './streetFacadeRendering.js';
 import type {Chunk} from './threeBuildingMesh.js';
-const looks=['photo','storybook','procedural'] as const;
+const looks=['photo'] as const;
 function firstHit(chunk:Chunk,along:number,z:number){
  const p=new T.Vector3(front.x+front.ux*along,front.y+front.uy*along,z),normal=new T.Vector3(front.nx,front.ny,0);
  const geometry=new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(chunk.positions,3));geometry.setIndex(new T.BufferAttribute(chunk.indices,1));
@@ -19,8 +19,8 @@ test('native compound panes and recessed door remain visible and textured in ord
  assert.equal(feature.properties.constructionYear,1650,'1920 facade does not rewrite the official parent year');assert.ok(plan);
  for(const look of looks)for(const mode of ['walls','coarse'] as const){
   const chunk=buildFeatureChunk([feature],look,mode,streets,[profile]);
-  const layers=bayLookFor(String(feature.properties.id),1650,Number(feature.properties.height),look==='procedural'?'photo':look,undefined,profile.recipes[0].recipe).layers;
-  const offset=look==='procedural'?PROCEDURAL_RECIPE_LAYER_OFFSET:0;
+  const layers=bayLookFor(String(feature.properties.id),1650,Number(feature.properties.height),look,undefined,profile.recipes[0].recipe).layers;
+  const offset=0;
   for(const w of plan.windows){const{hit,layer}=firstHit(chunk,w.left+w.width*.41,w.bottom+w.height*.39);assert.ok(hit,`${look}/${mode}/${w.part}`);assert.equal(layer,layers.upper+offset,`${look}/${mode}/${w.part}: buried glazing`);assert.ok(Math.abs(hit.distance-(3-w.out))<.003);}
   const{hit,layer}=firstHit(chunk,plan.access.axis,plan.access.bottom+.95);assert.ok(hit);assert.equal(layer,layers.door+offset,'source access has a textured door');assert.ok(hit.distance>3.30&&hit.distance<3.36,'ordinary parent/trim does not close the portico');
   assert.ok(Array.from(chunk.positions).every(Number.isFinite));

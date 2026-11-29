@@ -4,37 +4,40 @@ import { renderSpecs } from '../../scripts/look/measured-swatches';
 import { sunlitMeasuredWall } from '../../src/canalRecall/look/sunny';
 import { PILOTS, loadWallPage, measurePilot } from '../../scripts/look/measured-walls';
 
-test('a URL look is not overridden by the saved preference', async ({ page }) => {
+// Photo look only (David 2026-11-29, #405 question 1a: "The photo look only, and the B key goes"). Named regression:
+// a returning player whose browser saved another Building look (David's own had storybook) lands on Photo, a URL
+// look is ignored, Settings offers no look, and B no longer changes anything. The parse side of every retired look
+// (storybook, procedural = Painted, untextured, default, cartoon) is pinned in scripts/check-canal-preferences.ts.
+//   PW_PORT=4756 npx playwright test building-look -g "photo look only" --project=desktop
+test('photo look only: a saved storybook look and a URL look load as photo, Settings has no look row, B does nothing', async ({ page }) => {
   test.setTimeout(240_000);
-  await page.addInitScript(() => { (window as any).__canalRecallBuildings3d = 'storybook'; });
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: true, enterRacing: false });
-  await page.waitForFunction(() => (window as any).canalRecallGame.vectorMap._facadesActive?.() === true, null, { timeout: 90_000 });
-  await page.evaluate(() => (window as any).canalRecallGame.vectorMap.setBuildingLookPreference('untextured'));
-  expect(await page.evaluate(() => (window as any).canalRecallGame.vectorMap._buildings3dLook)).toBe('storybook');
-  await page.evaluate(() => (window as any).canalRecallGame.vectorMap.setBuildingLook('default'));
-  expect(await page.evaluate(() => (window as any).canalRecallGame.vectorMap._buildings3dLook)).toBe('default');
-});
-
-test('B cycles the building look through every renderer and back, saved with the settings', async ({ page }) => {
-  test.setTimeout(240_000);
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: true, enterRacing: true });
+  await page.addInitScript(() => {
+    try {
+      const k = 'canalRecall.preferences.v1', p = JSON.parse(localStorage.getItem(k) || '{}');
+      if (!sessionStorage.getItem('look-seeded')) { localStorage.setItem(k, JSON.stringify({ ...p, buildingLook: 'storybook' })); sessionStorage.setItem('look-seeded', '1'); }
+    } catch { /* private window */ }
+    (window as any).__canalRecallBuildings3d = 'untextured';
+  });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: true, enterRacing: true, query: '?buildings3d=procedural' });
   await page.waitForFunction(() => (window as any).canalRecallGame.vectorMap._facadesActive?.() === true, null, { timeout: 90_000 });
   const look = () => page.evaluate(() => (window as any).canalRecallGame.vectorMap.buildingLook());
-  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('canalRecall.preferences.v1') || '{}').buildingLook);
-
+  const savedLook = () => page.evaluate(() => JSON.parse(localStorage.getItem('canalRecall.preferences.v1') || '{}').buildingLook);
   expect(await look()).toBe('photo');
-  const seen = ['photo'];
-  for (const [expected, label] of [['procedural', 'Painted'], ['storybook', 'Storybook'], ['untextured', 'Untextured'], ['photo', 'Photo']] as const) {
-    await page.keyboard.press('b');
-    await expect.poll(look, { timeout: 15_000 }).toBe(expected);
-    seen.push(expected);
-    // A brief label says what changed, and the choice is saved like the Settings control would.
-    await expect(page.locator('#canal-look-label')).toHaveText(`Buildings: ${label}`);
-    await expect.poll(saved).toBe(expected);
-  }
-  expect(seen).toEqual(['photo', 'procedural', 'storybook', 'untextured', 'photo']);
-  // The Settings panel shows the same choice (it reads the same preferences).
-  expect(await page.evaluate(() => (window as any).canalRecallGame._prefs().buildingLook)).toBe('photo');
+  expect(await page.evaluate(() => (window as any).canalRecallGame.vectorMap._threeBuildings?.getLook?.() ?? 'photo')).toBe('photo');
+  expect(await page.evaluate(() => 'buildingLook' in (window as any).canalRecallGame._prefs())).toBe(false);
+  // The next save drops the stale key, so it never comes back.
+  await page.evaluate(() => (window as any).canalRecallGame._savePreferences());
+  expect(await savedLook()).toBeUndefined();
+  // No look switches remain on the world view.
+  expect(await page.evaluate(() => { const v = (window as any).canalRecallGame.vectorMap; return [typeof v.setBuildingLook, typeof v.setBuildingLookPreference, typeof v.setBuildingsLook]; })).toEqual(['undefined', 'undefined', 'undefined']);
+  // B is no longer bound: the look, the saved settings and the HUD stay as they were.
+  for (let i = 0; i < 4; i++) await page.keyboard.press('b');
+  await page.waitForTimeout(500);
+  expect(await look()).toBe('photo');
+  expect(await savedLook()).toBeUndefined();
+  await expect(page.locator('#canal-look-label')).toHaveCount(0);
+  // The help overlay lists no B row.
+  expect(await page.evaluate(() => [...document.querySelectorAll('#help-panel td, [data-i18n="help.buildingLook"]')].some(td => td.textContent?.trim() === 'B' || td.getAttribute('data-i18n') === 'help.buildingLook'))).toBe(false);
 });
 
 // City look (`?cityLook=1`, src/canalRecall/look/cityLook.ts): a landmark GLB (untagged `brick` material, no UVs: its

@@ -28,7 +28,7 @@ import { segmentPoolDraw, wallVarietyOn } from './look/measuredWallPool.js';
 import { paletteFor } from './bayTextures.js';
 import { SPEC_SHOP_KIND } from './houseSpec/decorate.js';
 import { fieldsDraw, ownFields, specFieldsOn, type RouteAFields } from './houseSpec/routeAFields.js';
-import { PERIOD_WALLS, BARE_WALL_HEX, DEFAULT_FACADE_WALL_HEX, DEFAULT_SHOP_SIGN_HEX, FLAT_ROOF_GREYS, LOOK_VARIANTS, ROOF_SLOT_TONES, cellSetOf, hexToRgb, lookHex, roofTone, type BuildingLook } from './look/palette.js';
+import { PERIOD_WALLS, BARE_WALL_HEX, DEFAULT_FACADE_WALL_HEX, DEFAULT_SHOP_SIGN_HEX, FLAT_ROOF_GREYS, LOOK_VARIANTS, ROOF_SLOT_TONES, hexToRgb, roofTone, type BuildingLook } from './look/palette.js';
 import { decodeFurniture, MIN_CONFIDENCE, roofSlotHex } from './roofs/roofSlots.js';
 import { FLAT_LID_EXPOSURE, flatRoofPriorHex, flatRoofToneEnabled, lowConfidenceReading, mappedTowardPrior, roofStampConfident, scaleHex } from './roofs/flatRoofTone.js';
 import { BOX_MIN_M2, LIP_MIN_M2, flatRoofSurfaceEnabled, flatRoofSurfaceLayer } from './roofs/flatRoofSurface.js';
@@ -44,7 +44,7 @@ import { SUPERMARKET_CHAINS, type RedLightRow } from './shopfronts.js';
 import { appendAllotmentHouses, isAllotmentHouse } from './allotmentHouses.js';
 import { SHED_LID_HEX, isGardenShed, ringAreaM2, shedHeightM, shedWallHex } from './gardenSheds.js';
 import { SegmentGrid } from './streetFronts.js';
-import { ccwRing, designInLook, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
+import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, gardenRoomRule, gardenRoomTriangles, glassEdge, mainHouse, nearestStreetPoint, partyWalls, HOUSE_REACH_M, type Neighbour, type Pt } from './gardenRooms.js';
 import { GARDEN_ROOM_TONES } from './look/palette.js';
 import { buurtProfileAt } from './buurtProfiles/data.js';
 import { SETBACK_CLADDING_HEX, SETBACK_INSET_M, SETBACK_STOREY_M, insetRing } from './contemporaryFamily.js';
@@ -65,7 +65,7 @@ import { kitRoofEdge, lipMinAreaM2 } from './roofs/roofEdge.js';
 import { bikeFromCode } from './retailBikes.js';
 import { postwarExtraIds, type PostwarKit } from './postwarKit/kit.js';
 
-/** 'untextured' draws with the procedural cells' flat layer only: plain colours, real shapes (look/palette.ts). */
+/** The Building look: photo for every player (look/palette.ts, #405). */
 export type { BuildingLook };
 /**
  * The shopfront the decorator stamped (`shopKind`, or `shopQuiet` for none); undefined without the extract. Undefined
@@ -81,7 +81,6 @@ const shopfrontKindOf = (p: Record<string, unknown>): ShopKind | 'quiet' | undef
   // front drops the extract's shop, a shop keeps the extract's kind or draws the plain shop window. Absent = as before.
   p.specShop === false ? 'quiet' : typeof p.shopKind === 'string' ? p.shopKind as ShopKind : p.specShop === true ? SPEC_SHOP_KIND : p.shopQuiet ? 'quiet' : undefined;
 /** The texture set a look draws from (look/palette.ts `LOOK_VARIANTS`). */
-export { cellSetOf };
 export type Feature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
 /** One fixed origin for the whole city: float32 metres stay sub-millimetre within 10 km. */
 export const ORIGIN = { lng: 4.9, lat: 52.37 };
@@ -99,7 +98,7 @@ function measuredRoofOf(p: Record<string, unknown>, look: BuildingLook): { hex: 
   // A low-confidence stamp (sidecar at --min-confidence=0.2) only biases the flat-roof prior (applyFlatRoof).
   if (!isRoofSlot(p.roofSlot) || !roofStampConfident(p, MIN_CONFIDENCE)) return null;
   const rgb = typeof p.roofMeasured === 'string' && /^#[0-9a-f]{6}$/i.test(p.roofMeasured) ? hexToRgb(p.roofMeasured) : null;
-  const base = roofSlotHex(p.roofSlot, rgb), hex = cellSetOf(look) === 'procedural' ? base : lookHex(base, look);
+  const base = roofSlotHex(p.roofSlot, rgb), hex = base;
   const encoded = typeof p.roofFurniture === 'string' && p.roofFurniture ? p.roofFurniture.split(',').map(Number) : [];
   const furniture = encoded.length || p.roofTerrace ? { furniture: decodeFurniture(encoded), terrace: p.roofTerrace === true } : undefined;
   return { hex, cell: ROOF_SLOT_TONES[p.roofSlot].cell, furniture };
@@ -110,21 +109,21 @@ function measuredRoofOf(p: Record<string, unknown>, look: BuildingLook): { hex: 
  * hashed slot base), and a flat lid gets its own surface layer, a parapet lip from LIP_MIN_M2 and a generic roof box
  * from BOX_MIN_M2 without measured furniture (`?flatRoofSurface=0` keeps the shared flat cell and nothing on top).
  */
-function applyFlatRoof(building: MeshBuilding, p: Record<string, unknown>, look: BuildingLook, id: string, measured: ReturnType<typeof measuredRoofOf>, mapped: boolean, cells: ReturnType<typeof cellSetOf>, areaM2: number): void {
+function applyFlatRoof(building: MeshBuilding, p: Record<string, unknown>, look: BuildingLook, id: string, measured: ReturnType<typeof measuredRoofOf>, mapped: boolean, cells: BuildingLook, areaM2: number): void {
   if (!building.lid) return;
   if (flatRoofToneEnabled()) {
     const year = p.constructionYear === null || p.constructionYear === undefined || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
     const prior = flatRoofPriorHex(id, year, measured ? null : lowConfidenceReading(p, MIN_CONFIDENCE), MIN_CONFIDENCE);
-    const priorHex = cells === 'procedural' ? prior : lookHex(prior, look);
+    const priorHex = prior;
     let hex = building.lid.hex;
     if (!measured && !mapped) hex = priorHex;
     else if (!measured && mapped) hex = mappedTowardPrior(hex, priorHex);
-    // The lid's render gain (1.135 at U1) is a look-cells figure; procedural lids keep their tint.
-    if (cells !== 'procedural') hex = scaleHex(hex, FLAT_LID_EXPOSURE);
+    // The lid's render gain (1.135 at U1) is a look-cells figure.
+    hex = scaleHex(hex, FLAT_LID_EXPOSURE);
     building.lid = { ...building.lid, hex };
   }
   if (!flatRoofSurfaceEnabled()) return;
-  const surfaceLayer = flatRoofSurfaceLayer(cells);
+  const surfaceLayer = flatRoofSurfaceLayer();
   if (surfaceLayer !== null) building.lid = { ...building.lid, surfaceLayer };
   // A design-unit member's flat top sits behind its cornice with nothing wall-coloured over the eaves line (no lip, no box).
   building.flatRoof = { lip: areaM2 >= lipMinAreaM2(LIP_MIN_M2) && !designUnitOf(p), box: areaM2 >= BOX_MIN_M2 && !building.measuredRoof?.furniture.length && !designUnitOf(p), areaM2 };
@@ -139,25 +138,23 @@ function applyLargeTier(building: MeshBuilding, p: Record<string, unknown>, look
   const wall = typeof p.largeTierWall === 'string' ? p.largeTierWall : building.wallHex;
   const archetype = (['c19', 'school', 'modern'] as const).find(a => a === p.largeTier) ?? 'modern';
   const system = largeTierSystem(id, archetype, wall, Number(p.height) || building.heightM);
-  const set = cellSetOf(look);
-  const nominal = STYLE_DIMS[set === 'procedural' ? building.style : system.layout];
-  if (set !== 'procedural') {
-    const bayLook = set as Look;
-    building.style = system.layout;
-    // A real shop in the building (shopfronts extract) keeps its shop windows; otherwise a ground floor of windows.
-    const front = shopfrontOf(p);
-    const shopCell = !system.tuned && front && front !== 'quiet' ? front : system.groundShop;
-    const ground = shopCell ? bayLayer(system.archetype, 0, shopCell) : bayLayer(system.archetype, system.style, 'ground');
-    building.layers = { upper: bayLayer(system.archetype, system.style, 'upper'), ground, door: bayLayer(system.archetype, system.style, 'groundDoor') };
-    building.plainLayer = bayLayer(system.archetype, system.style, 'plain');
-    building.openings = bayVariantOpenings({ archetype: system.archetype, kind: 'upper', ...BAY_STYLES[system.archetype][system.style] }, bayLook);
-    building.accentHex = paletteFor(id, system.archetype, bayLook).accent;
-    building.wallHex = lookHex(wall, bayLook);
-    // A darker plinth under the window grid (the shop paint keeps its own colour).
-    building.groundHex = shopCell ? undefined : lookHex(plinthHex(wall), bayLook);
-    // Lane shop-band-ground (`?shopRun=1`): a real shop's runs that hold no shop draw the ground of windows.
-    if (shopCell && shopCell !== system.groundShop) quiet = { ground: bayLayer(system.archetype, system.style, 'ground'), groundHex: lookHex(plinthHex(wall), bayLook), accentHex: building.accentHex };
-  } else building.wallHex = wall;
+  const set = look;
+  const nominal = STYLE_DIMS[system.layout];
+  const bayLook = set as Look;
+  building.style = system.layout;
+  // A real shop in the building (shopfronts extract) keeps its shop windows; otherwise a ground floor of windows.
+  const front = shopfrontOf(p);
+  const shopCell = !system.tuned && front && front !== 'quiet' ? front : system.groundShop;
+  const ground = shopCell ? bayLayer(system.archetype, 0, shopCell) : bayLayer(system.archetype, system.style, 'ground');
+  building.layers = { upper: bayLayer(system.archetype, system.style, 'upper'), ground, door: bayLayer(system.archetype, system.style, 'groundDoor') };
+  building.plainLayer = bayLayer(system.archetype, system.style, 'plain');
+  building.openings = bayVariantOpenings({ archetype: system.archetype, kind: 'upper', ...BAY_STYLES[system.archetype][system.style] }, bayLook);
+  building.accentHex = paletteFor(id, system.archetype, bayLook).accent;
+  building.wallHex = wall;
+  // A darker plinth under the window grid (the shop paint keeps its own colour).
+  building.groundHex = shopCell ? undefined : plinthHex(wall);
+  // Lane shop-band-ground (`?shopRun=1`): a real shop's runs that hold no shop draw the ground of windows.
+  if (shopCell && shopCell !== system.groundShop) quiet = { ground: bayLayer(system.archetype, system.style, 'ground'), groundHex: plinthHex(wall), accentHex: building.accentHex };
   building.shop = false;
   building.layoutScale = { bay: system.bayM / nominal.bay, storey: system.storeyM / nominal.storey, ground: system.groundM / nominal.ground, doorEvery: 1000 };
   building.parapetM = system.parapetM;
@@ -282,45 +279,38 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const design = designUnitOf(p), sid = design ? design.seed : terraceSeedOf(p) ?? id;
   let building: MeshBuilding;
   let archetype: string | undefined, plain: number, roofBase: number, layout: FacadeStyle, profileWall: string | undefined, spandrelAccent: string | undefined, quietGround: number | undefined, postwar: PostwarKit | undefined;
-  if (cellSetOf(look) !== 'procedural') {
-    const year = p.constructionYear === null || p.constructionYear === undefined || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
-    const at = polygons[0]?.[0]?.[0];
-    const profile = at ? buurtProfileAt(at[0], at[1]) : null;
-    // House rows (lane R): a series member's bay preset is the series' (one preset per series, seeded by its id).
-    // The series' look (rowLook): its year, cornice line and bays per front, and no positional pool draw.
-    const rowLook = rowLookOf(p);
-    const lookYear = rowLook ? rowLook.year ?? year : year;
-    const bay = bayLookFor(rowLook?.seed ?? (typeof p.rowSeries === 'string' ? p.rowSeries : sid), lookYear, rowLook?.heightM ?? (Number(p.height) || heightM), look as Look, shopfrontOf(p) ?? 'quiet', undefined, periodWallOf(p), rowLook ? null : profile,
-      lookYear !== null && lookYear >= 1945 ? { footprintM2: footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
-      design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at));
-    archetype = bay.archetype; profileWall = bay.profileWall; spandrelAccent = bay.modern?.accent; postwar = bay.postwar;
-    // Design units: every unpainted member draws its segment's mid-range brick from the measured pool (one per segment,
-    // never the darkest tones; measuredWallPool.ts segmentPoolDraw), whatever its own profile or period wall said.
-    const segWall = design?.at && !specLookOf(p)?.painted ? segmentPoolDraw(design.at[0], design.at[1], bay.archetype, design.seed) : null;
-    if (segWall) profileWall = segWall;
-    building = { id, polygons, heightM, minHeightM, style: bay.layout, wallHex: segWall ?? bay.wallHex, accentHex: bay.accentHex, layers: bay.layers, groundHex: bay.groundHex };
-    // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
-    // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
-    const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
-    if (storeyScale !== 1) building.storeyScale = storeyScale;
-    building.openings = bayVariantOpenings({ ...bay.variant, kind: 'upper' }, look as Look);
-    plain = bay.plain; roofBase = BAY_LAYER_COUNT; layout = bay.layout; building.plainLayer = bay.plain;
-    quietGround = bay.quietGround ?? bayLayer(bay.archetype, bay.style, 'ground');
-    if ((FACADE_STYLES as readonly string[]).includes(String(p.facadeStyle)) && p.facadeStyle !== bay.layout) building.period = p.facadeStyle as FacadeStyle;
-    if (bay.contemporary?.setback) building.setbackCrown = true;
-  } else {
-    layout = (FACADE_STYLES as readonly string[]).includes(String(p.facadeStyle)) ? p.facadeStyle as FacadeStyle : 'c19';
-    building = { id, polygons, heightM, minHeightM, style: layout, wallHex: typeof p.sideColour === 'string' ? p.sideColour : DEFAULT_FACADE_WALL_HEX, shop: layout !== 'tower' && !!shopfrontOf(p) && shopfrontOf(p) !== 'quiet' };
-    building.openings = proceduralOpenings(layout);
-    plain = cellLayer(layout, 'plain', lookVariant(sid)); roofBase = CELL_LAYER_COUNT; building.plainLayer = plain;
-  }
+  const year = p.constructionYear === null || p.constructionYear === undefined || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
+  const at = polygons[0]?.[0]?.[0];
+  const profile = at ? buurtProfileAt(at[0], at[1]) : null;
+  // House rows (lane R): a series member's bay preset is the series' (one preset per series, seeded by its id).
+  // The series' look (rowLook): its year, cornice line and bays per front, and no positional pool draw.
+  const rowLook = rowLookOf(p);
+  const lookYear = rowLook ? rowLook.year ?? year : year;
+  const bay = bayLookFor(rowLook?.seed ?? (typeof p.rowSeries === 'string' ? p.rowSeries : sid), lookYear, rowLook?.heightM ?? (Number(p.height) || heightM), look as Look, shopfrontOf(p) ?? 'quiet', undefined, periodWallOf(p), rowLook ? null : profile,
+    lookYear !== null && lookYear >= 1945 ? { footprintM2: footprintAreaM2(feature.geometry), buildingType: typeof p.buildingType === 'string' ? p.buildingType : null, at: at ? [at[0], at[1]] as const : undefined } : undefined,
+    design?.look || design?.bays ? { ...design.look, ...(design.bays ? { bays: design.bays } : {}), ...specLookOf(p) } : specLookOf(p), rowLook ? undefined : design ? design.at : poolPointOf(polygons, at));
+  archetype = bay.archetype; profileWall = bay.profileWall; spandrelAccent = bay.modern?.accent; postwar = bay.postwar;
+  // Design units: every unpainted member draws its segment's mid-range brick from the measured pool (one per segment,
+  // never the darkest tones; measuredWallPool.ts segmentPoolDraw), whatever its own profile or period wall said.
+  const segWall = design?.at && !specLookOf(p)?.painted ? segmentPoolDraw(design.at[0], design.at[1], bay.archetype, design.seed) : null;
+  if (segWall) profileWall = segWall;
+  building = { id, polygons, heightM, minHeightM, style: bay.layout, wallHex: segWall ?? bay.wallHex, accentHex: bay.accentHex, layers: bay.layers, groundHex: bay.groundHex };
+  // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
+  // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
+  const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
+  if (storeyScale !== 1) building.storeyScale = storeyScale;
+  building.openings = bayVariantOpenings({ ...bay.variant, kind: 'upper' }, look as Look);
+  plain = bay.plain; roofBase = BAY_LAYER_COUNT; layout = bay.layout; building.plainLayer = bay.plain;
+  quietGround = bay.quietGround ?? bayLayer(bay.archetype, bay.style, 'ground');
+  if ((FACADE_STYLES as readonly string[]).includes(String(p.facadeStyle)) && p.facadeStyle !== bay.layout) building.period = p.facadeStyle as FacadeStyle;
+  if (bay.contemporary?.setback) building.setbackCrown = true;
   // A HouseSpec's reads (houseSpec/decorate.ts): the street run's bay count, crown and period, and a wall colour
   // measured on a street photo. Absent unless the spec extract stamped the pand (`?houseSpecs=0` = absent).
   const specRecipe = specRecipeOf(p);
   if (specRecipe) building.specRecipe = specRecipe;
   // Lane PR1: a pre-war photo-look pand with no stated storeys or bays guesses its street runs' grid from the read houses
   // around it (houseSpec/structurePrior.ts; the mesher applies it per run). `?structurePrior=0`: nothing set.
-  if (structurePriorOn() && !design && cellSetOf(look) !== 'procedural' && !specRecipe?.storeys && !specRecipe?.bays && !p.kitWall && !p.largeTier && !p.frontCarrier && !p.gardenShed) {
+  if (structurePriorOn() && !design && !specRecipe?.storeys && !specRecipe?.bays && !p.kitWall && !p.largeTier && !p.frontCarrier && !p.gardenShed) {
     const year = Number(p.constructionYear), at = polygons[0]?.[0];
     if (p.constructionYear !== null && p.constructionYear !== undefined && Number.isFinite(year) && year < STRUCTURE_PRIOR_TABLE.maxYear && at?.length && (building.style === 'canal' || building.style === 'c19' || building.style === 'school')) {
       building.structurePrior = { year, lng: at.reduce((s, q) => s + q[0], 0) / at.length, lat: at.reduce((s, q) => s + q[1], 0) / at.length };
@@ -328,10 +318,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   }
   if (p.registerFinish === 'light' || p.registerFinish === 'brick') building.registerFinish = p.registerFinish;
   // A spec'd shopfront's measured paint (H11) on the shop's ground storey, in the look's palette.
-  if (specRecipe?.shopHex && building.groundHex && shopfrontOf(p) !== 'quiet' && cellSetOf(look) !== 'procedural') building.groundHex = lookHex(specRecipe.shopHex, look as Look);
+  if (specRecipe?.shopHex && building.groundHex && shopfrontOf(p) !== 'quiet') building.groundHex = specRecipe.shopHex;
   // Lane retail-look round 4 (`?retailGround=1`): the pui paint measured on a street panorama (measure-pui.ts, stamped by
   // decorateShopTemplate) outranks both the guess and the spec's shop read.
-  const puiPaint = retailGroundOn() && cellSetOf(look) !== 'procedural' && typeof p.puiPaint === 'string' ? lookHex(p.puiPaint, look as Look) : undefined;
+  const puiPaint = retailGroundOn() && typeof p.puiPaint === 'string' ? p.puiPaint : undefined;
   // Round 5b: a dark reading only replaces a pale guess (retailPuiPaint.ts paintOverGuess).
   if (puiPaint && building.groundHex && shopfrontOf(p) !== 'quiet') building.groundHex = paintOverGuess(building.groundHex, puiPaint, p.puiDark === 1);
   // A sourced hex color survives PHOTO decoration; material-only hues remain explicitly display priors.
@@ -370,16 +360,16 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // A chain under a template whose real look has not won (REAL_ACCEPTED) draws as round n would: the template with its
   // name lettered, no chain colours or logo.
   const retailChain = chainRow && retailRealOn() && (realAccepted(template![0]) || chainOwnFront(chainKey!)) ? chainRow : undefined, chainWord = chainRow && !retailChain ? chainRow.word : undefined;
-  if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && !p.frontCarrier && cellSetOf(look) !== 'procedural'
+  if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && !p.frontCarrier
     // Lane chain-logos2: an own-front chain (CHAINS_OWN_FRONT) draws its real-only type template whether or not it won.
     && (!(REAL_ONLY_TEMPLATES as readonly string[]).includes(template[0]) || (retailRealOn() && (realAccepted(template[0]) || !!(retailChain && chainOwnFront(chainKey!)))))) {
     // Lane retail-r2 (`?chainBoard=0` off, retailChainBoards.ts): a chain whose board was measured in a colour its table
     // board is not draws the measured board, lettered, with no logo (the logo cell is painted on the table's board).
     const boardFix = retailChain && chainKey && chainBoardOn() ? chainBoardFix(chainKey, retailChain) : undefined;
-    const logoLayer = retailLogoLayer(cellSetOf(look)), tk = templateLogoKey(template[0], retailRealOn(), realAccepted(template[0])), cl = boardFix ? null : retailChain && chainKey ? chainLogo(chainKey) : tk ? chainLogo(tk) : null;
+    const logoLayer = retailLogoLayer(), tk = templateLogoKey(template[0], retailRealOn(), realAccepted(template[0])), cl = boardFix ? null : retailChain && chainKey ? chainLogo(chainKey) : tk ? chainLogo(tk) : null;
     const logo = cl ? { rect: cl.rect, aspect: cl.aspect, page: CHAIN_LOGO_BASE + cl.page } : boardFix ? null : logoFor(template[0] as RetailTemplate);
     // Lane retail-r3-20261129 (`?shopBoard=0` off): the pand's own board measured on its panorama (retailShopBoard.ts).
-    const shopBoard = SHOP_BOARD.on() ? shopBoardOf(p.shopBoard, h => lookHex(h, look as Look)) : undefined;
+    const shopBoard = SHOP_BOARD.on() ? shopBoardOf(p.shopBoard, h => h) : undefined;
     building.retailFront = { template: template[0] as RetailTemplate, at: [template[1], template[2]], ...(template[3] && !chainKey ? { word: template[3] } : chainWord ? { word: chainWord } : {}), ...(retailChain ? { chain: { fascia: boardFix?.fascia ?? retailChain.fascia, letters: boardFix?.letters ?? retailChain.letters, word: retailChain.word, ...(retailChain.goods ? { goods: retailChain.goods } : {}) } } : {}), ...(redRow?.s ? { redLight: { span: redRow.s, ...(redRow.d ? { doors: redRow.d } : {}), ...(redRow.t ? { tube: redRow.t } : {}), ...(redRow.c ? { curtains: redRow.c } : {}), ...(redRow.f ? { frameHex: redRow.f } : {}) } } : {}), ...(template[4] === 1 ? { nearest: true } : {}), ...(logo && logoLayer !== null ? { logo: { layer: logoLayer + logo.page, rect: logo.rect, aspect: logo.aspect } } : {}), ...(logoLayer !== null ? { letters: logoLayer } : {}), ...(logoLayer !== null && retailRealOn() && realAccepted(template[0]) ? { goods: logoLayer + GOODS_BASE, faces: logoLayer + TYPE_BASE, ...(shopVarietyOn() ? { variety: logoLayer + VARIETY_BASE } : {}), ...(retailIndie2On() ? { goods2: logoLayer + goods2Base() } : {}) } : {}), ...(puiPaint && p.puiDark !== 1 && !retailChain ? { paint: puiPaint } : {}), ...(shopBoard && !retailChain ? { board: shopBoard } : {}), ...(bikeFromCode(p.bikeShop) ? { bike: bikeFromCode(p.bikeShop)! } : {}), ...(retailChain?.awning ? { awning: retailChain.awning } : {}), ...(retailChain?.frame ? { frameHex: retailChain.frame } : {}), ...(typeof p.shopAwning === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopAwning) ? { awning: p.shopAwning } : {}), ...(retailBrandOn() && (chainKey ?? template[0]) in BRAND_STYLES ? { brand: chainKey ?? template[0] } : {}) };
     // Lane ground-floor (`?groundFloor=1`): the building's own ground floor, the shop in its openings.
     const gf = groundFloorOn() ? groundFloorOf(p.groundFloor) : undefined;
@@ -390,10 +380,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       const f = building.retailFront;
       building.accentHex = frontBoardHex({ chainFascia: f.chain?.fascia, paint: f.board?.fascia ?? f.paint, hasLogo: !!f.logo, lookFascia: TEMPLATE_LOOKS[f.template].fascia });
     }
-  } else if (template && !redRow && !p.frontCarrier && cellSetOf(look) !== 'procedural' && retailGroundOn() && groundFloorOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0])) {
+  } else if (template && !redRow && !p.frontCarrier && retailGroundOn() && groundFloorOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0])) {
     // Lane ground-floor fix round: a pand whose template is held or not accepted still draws its ground-floor record,
     // with a neutral shop fill (retailFront.ts `neutral`) and its name lettered on a dark board.
-    const gf = groundFloorOf(p.groundFloor), letters = retailLogoLayer(cellSetOf(look));
+    const gf = groundFloorOf(p.groundFloor), letters = retailLogoLayer();
     if (gf) {
       building.retailFront = { template: template[0] as RetailTemplate, at: [template[1], template[2]], ...(chainRow ? { word: chainRow.word } : template[3] && !chainKey ? { word: template[3] } : {}), ...(template[4] === 1 ? { nearest: true } : {}), ...(letters !== null ? { letters } : {}), neutral: true, groundFloor: gf };
       delete building.signature;
@@ -414,9 +404,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   building.lid = { hex: measured?.hex ?? mapped ?? FLAT_ROOF_GREYS[lookVariant(sid) % FLAT_ROOF_GREYS.length], flatLayer: roofBase + 3 };
   if (measured?.furniture) building.measuredRoof = measured.furniture;
   // A real flat roof (no planned pitched roof): lane R5-E's tone and surface (roofs/flatRoofTone.ts, flatRoofSurface.ts).
-  if ((!p.roofPlanned || p.roofShape === 'parapet') && !p.kitRoof && !p.kitWall && look !== 'untextured') applyFlatRoof(building, p, look, sid, measured, !!mapped, cellSetOf(look), footprintAreaM2(feature.geometry));
+  if ((!p.roofPlanned || p.roofShape === 'parapet') && !p.kitRoof && !p.kitWall) applyFlatRoof(building, p, look, sid, measured, !!mapped, look, footprintAreaM2(feature.geometry));
   // `?roofEdge=1` (roofs/roofEdge.ts): a flat kit roof (the generic school, feedback 8022e3's building) takes the edge band only.
-  else if (!building.flatRoof && look !== 'untextured' && (p.kitRoof || p.kitWall)) { const edge = kitRoofEdge(!building.roof, footprintAreaM2(feature.geometry)); if (edge) building.flatRoof = edge; }
+  else if (!building.flatRoof && (p.kitRoof || p.kitWall)) { const edge = kitRoofEdge(!building.roof, footprintAreaM2(feature.geometry)); if (edge) building.flatRoof = edge; }
   if (p.gardenShed) {
     // A back-garden shed (gardenSheds.ts): bare walls in a weathered muted colour, a tarred flat lid, nothing else.
     building.bare = true; building.wallHex = shedWallHex(id); building.lid = { hex: SHED_LID_HEX, flatLayer: roofBase + 3 };
@@ -425,7 +415,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // A garden room (gardenRooms.ts): flat-colour slat or black walls, the measured (or EPDM) lid. The glass,
       // joints and fascia come from buildFeatureChunk, which knows the neighbours.
       const year = p.constructionYear === null || p.constructionYear === undefined || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
-      building.wallHex = designInLook(gardenRoomDesign(id, year), look).wallHex;
+      building.wallHex = gardenRoomDesign(id, year).wallHex;
       building.plainLayer = roofBase + 3;
       building.lid = { hex: gardenRoomLidHex(p, measured?.hex ?? null, look), flatLayer: roofBase + 3 };
     }
@@ -449,7 +439,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       if (typeof p.roofDormer === 'boolean' && (plan.kind === 'pitched' || plan.kind === 'hipped' || plan.kind === 'gable' || plan.kind === 'halfHipped')) plan = { ...plan, dormers: p.roofDormer };
       // A row roof is its series' slate (roofMesh.ts ROW_SLATE_TONE), never a per-pand measured stamp; a buurt kit row its
       // series' tile as the panorama measured it (buurtGenerator/kit/roofKit.ts roofHex).
-      building.roof = { plan, roofHex: plan.buurtKit?.roofHex ? (cellSetOf(look) === 'procedural' ? plan.buurtKit.roofHex : lookHex(plan.buurtKit.roofHex, look)) : measured?.cell && measured.cell !== 'flat' && !plan.rowDormers ? measured.hex : roofHexFor(look, plan), dims: { bayM: dims.bay, storeyM: dims.storey, cellM: ROOF_CELL_M },
+      building.roof = { plan, roofHex: plan.buurtKit?.roofHex ? (plan.buurtKit.roofHex) : measured?.cell && measured.cell !== 'flat' && !plan.rowDormers ? measured.hex : roofHexFor(look, plan), dims: { bayM: dims.bay, storeyM: dims.storey, cellM: ROOF_CELL_M },
         layers: { slope: roofBase + (plan.material === 'tile' ? 0 : 1), plain, dormer: roofBase + 2 } };
       if(plan.repeatedTerrace){
         // One observed material family also owns exposed returns and roof-side closures.
@@ -460,23 +450,23 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   }
   // The industrial kit (industrial/industrialKit.ts): tanks, silos and sheds the industrial table names lose the house
   // grammar; offices on an estate keep their windows but not a guessed shopfront. Without the stamp, nothing changes.
-  const industrial = typeof p.industrial === 'string' && look !== 'untextured' && !p.kitWall && !p.frontCarrier && !p.gardenShed && industrialKitEnabled() ? p.industrial : null;
+  const industrial = typeof p.industrial === 'string' && !p.kitWall && !p.frontCarrier && !p.gardenShed && industrialKitEnabled() ? p.industrial : null;
   if (industrial === 'office') {
     if (!building.shopfront && !p.largeTier) { building.shop = false; if (building.layers && quietGround !== undefined) building.layers = { ...building.layers, ground: quietGround }; building.groundHex = undefined; }
   } else if (industrial === 'tank' || industrial === 'silo' || industrial === 'shed' || industrial === 'works') {
-    const cells = cellSetOf(look), tone = (hex: string) => cells === 'procedural' ? hex : lookHex(hex, look as Look);
+    const cells = look, tone = (hex: string) => hex;
     building.bare = true; building.plainWalls = false;
     building.wallHex = sourcedWall ?? tone(industrialWallHex(id, industrial));
-    const surface = (industrial === 'shed' || industrial === 'works') && flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer(cells) : null;
+    const surface = (industrial === 'shed' || industrial === 'works') && flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
     building.plainLayer = surface ?? roofBase + 3;
     building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.parapetM = undefined; building.layoutScale = undefined;
     building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined;
     if (industrial === 'tank') { building.roof = undefined; building.flatRoof = undefined; building.measuredRoof = undefined; }
     building.industrial = industrialMeshSpec(id, industrial, heightM - minHeightM, footprintAreaM2(feature.geometry), tone);
   }
-  // Facade extras for every faced building; the plain and Untextured looks stay light.
+  // Facade extras for every faced building.
   // Never on a landmark kit's walls: church hosts drew hoist beams and stray strips (user 2026-10-03).
-  building.extras = !building.bare && !p.kitWall && !p.largeTier && look !== 'untextured';
+  building.extras = !building.bare && !p.kitWall && !p.largeTier;
   // Lane shop-band-ground (`?shopRun=1`, shopRun.ts): the shop's anchor points (its businesses, template, chain and
   // signature); the mesher keeps the shop ground on the runs they pick and draws `quiet` on the rest.
   if (quietRun && (building.shopfront || building.shop) && !SHOP_RUN_EXEMPT.has(id) && !building.bare && !p.frontCarrier && !p.kitWall && !p.gardenShed) {
@@ -539,12 +529,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       building.accentHex = hex; building.signature = undefined; building.chain = undefined; if (building.layers) building.groundHex = hex;
     }
   }
-  if (look === 'untextured') {
-    // Untextured: one flat layer for every wall and roof face, so only colour and shape remain.
-    const flat = roofBase + 3;
-    building.bare = true; building.plainLayer = flat;
-    if (building.roof) building.roof = { ...building.roof, layers: { slope: flat, plain: flat, dormer: flat } };
-  }
+  
   // The city-wide palette level (look/paletteLevel.ts, `?paletteLevel=0` for the before): generic photo-look walls only; a
   // landmark kit, a large recipe and a bare shed keep their authored colour.
   if (look === 'photo' && !p.kitWall && !p.kitWallHex && !p.largeTier && !building.bare) building.wallHex = levelWallHex(building.wallHex);
@@ -554,7 +539,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   const pavilion = glazing ? undefined : pavilionFrontOf(id);
   if (glazing && !p.kitWall && !p.gardenShed && !p.frontCarrier && !(industrial && industrial !== 'office')) applyGlazing(building, glazing, look, p.colour);
   else if (pavilion && !p.kitWall && !p.gardenShed && !p.frontCarrier && !industrial && applyGlazing(building, pavilion.material, look, undefined, pavilion)) {
-    if (pavilion.retail && building.retailFront) building.retailFront = { ...building.retailFront, board: { fascia: lookHex(pavilion.retail.board.fascia, look as Look), letters: lookHex(pavilion.retail.board.letters, look as Look) } };
+    if (pavilion.retail && building.retailFront) building.retailFront = { ...building.retailFront, board: { fascia: pavilion.retail.board.fascia, letters: pavilion.retail.board.letters } };
   }
   return building;
 }
@@ -572,7 +557,7 @@ export function withSetbackCrown(b: MeshBuilding, look: BuildingLook): MeshBuild
   if (bodyTop - b.minHeightM < 2 * SETBACK_STOREY_M) return [b];
   const inset = insetRing(b.polygons[0][0], SETBACK_INSET_M);
   if (!inset) return [b];
-  const cladding = lookHex(SETBACK_CLADDING_HEX, look);
+  const cladding = SETBACK_CLADDING_HEX;
   const body: MeshBuilding = { ...b, heightM: bodyTop, setbackCrown: false, measuredRoof: undefined, flatRoof: b.flatRoof ? { ...b.flatRoof, box: false } : undefined };
   const crown: MeshBuilding = {
     ...b, id: `${b.id}:setback`, rangeOwner: b.id, polygons: [[inset]], minHeightM: bodyTop, heightM: top, setbackCrown: false,
@@ -616,8 +601,8 @@ function gardenRoomTrisFor(f: Feature, building: MeshBuilding, look: BuildingLoo
   const party = partyWalls(ring, neighbours);
   const house = mainHouse(ring, ringArea(ring), neighbours, streets);
   const year = f.properties.constructionYear === null || f.properties.constructionYear === undefined || !Number.isFinite(Number(f.properties.constructionYear)) ? null : Number(f.properties.constructionYear);
-  const tone = (hex: string) => cellSetOf(look) === 'procedural' ? hex : lookHex(hex, look);
-  return gardenRoomTriangles({ ring, heightM: building.heightM, glass: glassEdge(ring, party, house, house ? nearestStreetPoint(ring, streets) : null), party, design: designInLook(gardenRoomDesign(id, year), look), lidHex: building.lid?.hex ?? GARDEN_ROOM_TONES.lidEpdm, frameHex: tone(GARDEN_ROOM_TONES.frame), fasciaHex: tone(GARDEN_ROOM_TONES.fascia), glassHex: gardenRoomGlassHex(look) });
+  const tone = (hex: string) => hex;
+  return gardenRoomTriangles({ ring, heightM: building.heightM, glass: glassEdge(ring, party, house, house ? nearestStreetPoint(ring, streets) : null), party, design: gardenRoomDesign(id, year), lidHex: building.lid?.hex ?? GARDEN_ROOM_TONES.lidEpdm, frameHex: tone(GARDEN_ROOM_TONES.frame), fasciaHex: tone(GARDEN_ROOM_TONES.fascia), glassHex: gardenRoomGlassHex(look) });
 }
 
 /**
@@ -702,7 +687,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
       // Continue into local facade context below: coarse LOD drops relief and
       // shaped roofs, while its existing cheap window cells keep the street rhythm.
     }
-    if (building && mode !== 'shell' && profiles.length && look !== 'untextured' && !f.properties.kitWall && !f.properties.frontCarrier && !f.properties.largeTier && !f.properties.gardenShed && !building.industrial) {
+    if (building && mode !== 'shell' && profiles.length && !f.properties.kitWall && !f.properties.frontCarrier && !f.properties.largeTier && !f.properties.gardenShed && !building.industrial) {
       const localProfiles = profilesNearBuilding(profiles, building.polygons);
       if (!localProfiles.length) return building;
       const p = f.properties;
@@ -714,6 +699,6 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   }).filter((b): b is MeshBuilding => !!b).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.map(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b;}).filter((b):b is MeshBuilding=>!!b), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : {});
   // F1 record mode: allotment houses are appended in the legacy layout only (no record arrays for them yet).
   if (!garden.length || mode === 'extras' || chunk.record) return chunk;
-  const flatLayer = (cellSetOf(look) === 'procedural' ? CELL_LAYER_COUNT : BAY_LAYER_COUNT) + 3;
+  const flatLayer = (BAY_LAYER_COUNT) + 3;
   return appendAllotmentHouses(chunk, garden, ORIGIN, flatLayer, mode === 'coarse' || mode === 'shell');
 }

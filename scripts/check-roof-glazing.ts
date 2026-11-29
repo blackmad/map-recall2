@@ -1,6 +1,6 @@
 // Named regressions for the contemporary family's set-back crown (user feedback 2026-11-14 on build 2cd2fb7).
 //
-// 09e7bce0 "this generic roof window style is weird" (Grasweg / Buiksloterham, storybook, aerial pan): a blue curtain-wall
+// 09e7bce0 "this generic roof window style is weird" (Grasweg / Buiksloterham, aerial pan): a blue curtain-wall
 // band ran along the parapets of flat 2005+ blocks. It was the set-back top storey (threeBuildingFeatures.ts
 // withSetbackCrown, curtain cell BAY_STYLES.modern[7]) on a 35 % hash draw of every 2005+ housing pand of 14 m and more
 // (852 pands). On Grasweg 116-124 (BAG 0363100012252853, the bespoke grasweg-116.glb suppresses it) the crown was a
@@ -36,8 +36,8 @@ const GRASWEG = tileFeatures(tileKeyAt(4.8985, 52.3935));
 for (const [name, id] of [['Grasweg 116-124 (grasweg-116.glb)', 'NL.IMBAG.Pand.0363100012252853'], ['Grasweg 2025 block, orange (OSM w1443650337)', 'w1443650337'], ['Grasweg 2018 block (BAG 0363100012250965)', 'NL.IMBAG.Pand.0363100012250965']] as const) {
   const f = GRASWEG.find(x => x.properties.id === id);
   assert.ok(f, `${name}: in its tile`);
-  for (const look of ['storybook', 'photo'] as const) assert.ok(!meshBuildingFor(f, look)?.setbackCrown, `${name}: no set-back crown (${look})`);
-  const chunk = buildFeatureChunk([f], 'storybook');
+  for (const look of ['photo'] as const) assert.ok(!meshBuildingFor(f, look)?.setbackCrown, `${name}: no set-back crown (${look})`);
+  const chunk = buildFeatureChunk([f], 'photo');
   assert.deepEqual(chunk.ranges.map(r => r.id), [id], `${name}: one range, the pand's own`);
   console.log(`ok ${name}: no crown, one range`);
 }
@@ -48,9 +48,9 @@ const id = 'NL.IMBAG.Pand.0363100012247232';
 assert.ok(setbackTagged(id), 'Houthavenkade 26 carries the setback tag');
 const ring = [[4.8770, 52.3930], [4.8780, 52.3930], [4.8780, 52.3936], [4.8770, 52.3936], [4.8770, 52.3930]];
 const tagged = { type: 'Feature' as const, properties: { id, height: 26, minHeight: 0, constructionYear: 2018, facade: 'modern|x', facadeStyle: 'modern' }, geometry: { type: 'Polygon', coordinates: [ring] } } as unknown as Feature;
-assert.equal(meshBuildingFor(tagged, 'storybook')?.setbackCrown, true, 'a tagged block steps back');
+assert.equal(meshBuildingFor(tagged, 'photo')?.setbackCrown, true, 'a tagged block steps back');
 const neighbour = { ...tagged, properties: { ...tagged.properties, id: 'NL.IMBAG.Pand.0363100012247233' }, geometry: { type: 'Polygon', coordinates: [ring.map(([x, y]) => [x + 0.002, y])] } } as unknown as Feature;
-const chunk = buildFeatureChunk([tagged, neighbour], 'storybook');
+const chunk = buildFeatureChunk([tagged, neighbour], 'photo');
 assert.deepEqual(chunk.ranges.map(r => r.id), [id, neighbour.properties.id], 'crown merged into its pand, neighbour untouched');
 assert.equal(chunk.ranges[0].count + chunk.ranges[1].count, chunk.vertexCount);
 console.log('ok Houthavenkade 26 (tagged): crown drawn inside the pand range');
@@ -65,7 +65,7 @@ for (const x of fs.readdirSync(`${EXTRACT}/building-tiles/14`)) for (const file 
     const year = facts[shortBuildingId(String(raw.properties.id))]?.[0];
     if (!year || year < 2005 || Number(raw.properties.height) < 14) continue;
     candidates++;
-    const b = meshBuildingFor(decorate({ ...raw, properties: { ...raw.properties, constructionYear: year } }), 'storybook');
+    const b = meshBuildingFor(decorate({ ...raw, properties: { ...raw.properties, constructionYear: year } }), 'photo');
     if (b?.setbackCrown) { crowns++; assert.ok(setbackTagged(String(raw.properties.id)), `${raw.properties.id}: crown without the setback tag`); }
   }
 }

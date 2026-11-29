@@ -33,7 +33,7 @@ test('the flag: off by default; 1/all every lever; a list a subset; 0 none', () 
 test('off: bayLookFor is byte-identical to the levers asked off explicitly, every look', () => {
   for (const at of [...OUTSIDE, [4.8667, 52.3662] as const]) {
     const profile = buurtProfileAt(at[0], at[1]);
-    for (const id of IDS.slice(0, 12)) for (const year of [1650, 1900, 1925, null]) for (const look of ['photo', 'storybook'] as const) {
+    for (const id of IDS.slice(0, 12)) for (const year of [1650, 1900, 1925, null]) for (const look of ['photo'] as const) {
       const a = withReal(undefined, () => bayLookFor(id, year, 14, look, 'quiet', undefined, undefined, profile, undefined, undefined, at));
       const b = withReal('0', () => bayLookFor(id, year, 14, look, 'quiet', undefined, undefined, profile, undefined, undefined, at));
       assert.deepEqual(a, b, `${id} ${year} ${look}`);
@@ -61,20 +61,17 @@ test('walls: beyond the 600 m pool an unmeasured pre-1945 pand draws a measured 
   assert.ok(onC / n < offC / n, `mean chroma falls: ${(offC / n).toFixed(3)} -> ${(onC / n).toFixed(3)}`);
 });
 
-test('walls: a stamped measured wall and a recipe wall still win; other looks and modern pands are untouched', () => {
+test('walls: a stamped measured wall and a recipe wall still win; modern pands are untouched', () => {
   const at = OUTSIDE[0], profile = buurtProfileAt(at[0], at[1]);
   withReal('1', () => {
     assert.equal(bayLookFor(IDS[0], 1900, 14, 'photo', 'quiet', undefined, '#123456', profile, undefined, undefined, at).wallHex, '#123456');
     assert.equal(bayLookFor(IDS[0], 1900, 14, 'photo', 'quiet', { family: 'masonry', period: 'c19', wallHex: '#654321' } as any, undefined, profile, undefined, undefined, at).wallHex, '#654321');
   });
-  for (const look of ['storybook'] as const) assert.deepEqual(
-    withReal('1', () => bayLookFor(IDS[1], 1900, 14, look, 'quiet', undefined, undefined, profile, undefined, undefined, at)),
-    withReal('0', () => bayLookFor(IDS[1], 1900, 14, look, 'quiet', undefined, undefined, profile, undefined, undefined, at)), look);
   assert.equal(withReal('walls', () => bayLookFor(IDS[2], 1980, 30, 'photo', 'quiet', undefined, undefined, profile, undefined, undefined, at)).wallHex,
     withReal('0', () => bayLookFor(IDS[2], 1980, 30, 'photo', 'quiet', undefined, undefined, profile, undefined, undefined, at)).wallHex, 'modern');
 });
 
-test('doors: the measured shares, mostly black; photo look only', () => {
+test('doors: the measured shares, mostly black', () => {
   assert.equal(REAL_DOOR_SWATCHES.length, 40);
   const black = REAL_DOOR_SWATCHES.filter(h => hexToOklab(h)[0] < 0.3 && Math.hypot(hexToOklab(h)[1], hexToOklab(h)[2]) < 0.02).length / 40;
   assert.ok(black > 0.55 && black < 0.65, `black share ${black}`);
@@ -84,8 +81,6 @@ test('doors: the measured shares, mostly black; photo look only', () => {
   const at = OUTSIDE[1], profile = buurtProfileAt(at[0], at[1]);
   const on = withReal('doors', () => bayLookFor(IDS[3], 1900, 14, 'photo', 'quiet', undefined, undefined, profile, undefined, undefined, at));
   assert.ok(REAL_DOOR_SWATCHES.includes(on.accentHex));
-  assert.deepEqual(withReal('doors', () => bayLookFor(IDS[3], 1900, 14, 'storybook', 'quiet', undefined, undefined, profile)),
-    withReal('0', () => bayLookFor(IDS[3], 1900, 14, 'storybook', 'quiet', undefined, undefined, profile)));
 });
 
 test('trees: the sampled prior with a bounded per-tree spread, deterministic', () => {

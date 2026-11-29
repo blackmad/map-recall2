@@ -28,22 +28,9 @@ export function isPitchedView(view: string | null | undefined): boolean {
   return view === 'chase' || view === 'cockpit';
 }
 
-// Photo is the default; Untextured is the plain, cheapest look. The old MapLibre pattern layer
-// ('default') is no longer offered (user request 2026-10-02); a saved 'default' reads as Photo. Cartoon was deleted
-// 2026-11-28 (David: every viewer should see the player's look); a saved 'cartoon' reads as Photo too.
-export const BUILDING_LOOKS = ['photo', 'procedural', 'storybook', 'untextured'] as const;
-export type BuildingLookMode = typeof BUILDING_LOOKS[number];
-
-/** Names as the settings panel shows them. */
-export const BUILDING_LOOK_LABELS: Record<BuildingLookMode, string> = {
-  photo: 'Photo', procedural: 'Painted', storybook: 'Storybook', untextured: 'Untextured',
-};
-
-/** The look after `current` in settings order, wrapping round; anything unknown starts again at Photo. */
-export function nextBuildingLook(current: string | null | undefined): BuildingLookMode {
-  const index = BUILDING_LOOKS.indexOf(current as BuildingLookMode);
-  return BUILDING_LOOKS[(index + 1) % BUILDING_LOOKS.length];
-}
+// One building look, Photo, for every player (David 2026-11-29, #405: "The photo look only, and the B key goes").
+// The look setting, the B key and Painted, Storybook, Untextured and Cartoon are gone; a saved `buildingLook` of
+// any value is ignored by parsePreferences, so returning players land on the photo look.
 
 export const THEME_MODES = ['clean', '8bit', '16bit', 'psx', 'cyberpunk'] as const;
 export type ThemeMode = typeof THEME_MODES[number];

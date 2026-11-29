@@ -1,9 +1,6 @@
 import assert from 'node:assert/strict';
 import {
-  BUILDING_LOOKS,
-  BUILDING_LOOK_LABELS,
   PREFERENCES_STORAGE_KEY,
-  nextBuildingLook,
   ZOOM_DEFAULT_VERSION,
   applyDifficulty,
   CAMERA_TILT_MAX,
@@ -206,24 +203,21 @@ const memory = () => {
   assert.equal(parsePreferences({}, zoom).cityId, 'amsterdam');
 }
 
-// B cycles the building look in settings order and wraps; every look has a label.
+// One building look for every player (David 2026-11-29, #405: "The photo look only, and the B key goes"). Regression:
+// a saved buildingLook of any retired look (storybook, painted = 'procedural', untextured, default, cartoon) is
+// dropped on read, never written back, and the preferences carry no look at all, so every return lands on Photo.
 {
-  let look: string = BUILDING_LOOKS[0];
-  const seen: string[] = [look];
-  for (let i = 0; i < BUILDING_LOOKS.length; i++) { look = nextBuildingLook(look); seen.push(look); }
-  assert.deepEqual(seen, [...BUILDING_LOOKS, BUILDING_LOOKS[0]], 'one full turn visits every look in order and returns to the start');
-  assert.equal(nextBuildingLook('untextured'), 'photo', 'wraps from the last look');
-  assert.equal(nextBuildingLook('nonsense'), 'photo', 'an unknown look starts again at the first');
-  assert.equal(nextBuildingLook(undefined), 'photo');
-  // The retired 'default' pattern look is not offered; a saved one reads as Photo, the new default.
-  assert.ok(!(BUILDING_LOOKS as readonly string[]).includes('default'));
-  assert.equal(parsePreferences({ buildingLook: 'default' }, zoom).buildingLook, 'photo');
-  assert.equal(parsePreferences({}, zoom).buildingLook, 'photo');
-  // Cartoon was deleted 2026-11-28 (David: "always seeing the same view ... as any other players"): a saved one reads as Photo.
-  assert.ok(!(BUILDING_LOOKS as readonly string[]).includes('cartoon'));
-  assert.equal(parsePreferences({ buildingLook: 'cartoon' }, zoom).buildingLook, 'photo');
-  assert.equal(nextBuildingLook('storybook'), 'untextured', 'B goes from Storybook straight to Untextured');
-  for (const look of BUILDING_LOOKS) assert.ok(BUILDING_LOOK_LABELS[look], `${look} has a label`);
+  for (const old of ['storybook', 'procedural', 'painted', 'untextured', 'default', 'cartoon', 'photo']) {
+    const parsed = parsePreferences({ buildingLook: old }, zoom) as unknown as Record<string, unknown>;
+    assert.ok(!('buildingLook' in parsed), `a saved buildingLook '${old}' is ignored`);
+    const store = memory();
+    store.setItem(PREFERENCES_STORAGE_KEY, JSON.stringify({ ...defaultPreferences(zoom), buildingLook: old }));
+    const read = readPreferences(store, zoom) as unknown as Record<string, unknown>;
+    assert.ok(!('buildingLook' in read), `a stored buildingLook '${old}' does not survive readPreferences`);
+    writePreferences(store, readPreferences(store, zoom));
+    assert.ok(!store.getItem(PREFERENCES_STORAGE_KEY)!.includes('buildingLook'), `rewriting drops the stale '${old}' key`);
+  }
+  assert.ok(!('buildingLook' in (defaultPreferences(zoom) as unknown as Record<string, unknown>)));
 }
 
 console.log('canal preferences: checks passed');

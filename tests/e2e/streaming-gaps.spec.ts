@@ -47,7 +47,7 @@ test.describe('streaming gaps (F7)', () => {
     test.setTimeout(300_000);
     await page.route(/ingest\.(us\.)?sentry\.io/, r => r.fulfill({ status: 200, body: '{}' }));
     await useEngine(page);
-    await page.goto('/canal-drive/?buildings3d=storybook');
+    await page.goto('/canal-drive/');
     await expect.poll(() => page.evaluate(() => Boolean((window as any).canalRecallGame))).toBe(true);
     await expect(page.locator('#route-card')).toBeVisible();
     await setHiddenSelect(page, 'travel-mode', 'car');

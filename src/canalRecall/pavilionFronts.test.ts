@@ -10,7 +10,6 @@ import zlib from 'node:zlib';
 import { bayLayer } from './bayLook.ts';
 import { CURTAIN_STYLE } from './glassParts.ts';
 import { decorateFacade } from './genericFacades.ts';
-import { lookHex } from './look/palette.ts';
 import { PAVILION_FRONTS, pavilionsEnabled } from './pavilionFronts.ts';
 import { meshBuildingFor, type Feature } from './threeBuildingFeatures.ts';
 
@@ -22,7 +21,7 @@ const LOCKERPOINT = `${P}0363100012096166`, SHOP = `${P}0363100012106475`;
  *  styles it: the house grammar it drew. */
 const feature = (id: string) => { const f = features.find(x => x.properties.id === id); assert.ok(f, id); return decorateFacade<Feature>({ ...f!, properties: { ...f!.properties, constructionYear: 1999, appearanceStyleSource: 'citywide-identity-palette-v3-not-measured' } }); };
 const g = globalThis as { __canalRecallPavilions?: boolean };
-function build(f: Feature, look: 'photo' | 'storybook' | 'procedural', on: boolean) {
+function build(f: Feature, look: 'photo', on: boolean) {
   g.__canalRecallPavilions = on;
   try { return meshBuildingFor(f, look)!; } finally { delete g.__canalRecallPavilions; }
 }
@@ -44,9 +43,9 @@ test('db44c078 / b4d67d55: both pavilions are one-storey tile features with no O
   }
 });
 
-test('db44c078 / b4d67d55: every wall is glazing in the textured looks, with no house door, shop or sash cell', () => {
+test('db44c078 / b4d67d55: every wall is glazing, with no house door, shop or sash cell', () => {
   const curtain = bayLayer('modern', CURTAIN_STYLE, 'upper');
-  for (const id of [LOCKERPOINT, SHOP]) for (const look of ['photo', 'storybook'] as const) {
+  for (const id of [LOCKERPOINT, SHOP]) for (const look of ['photo'] as const) {
     const before = build(feature(id), look, false), after = build(feature(id), look, true);
     // Before: the house grammar, a faced wall with its own door cell (not the curtain) and facade extras.
     assert.equal(before.bare, undefined, `${id} ${look} before`);
@@ -56,8 +55,8 @@ test('db44c078 / b4d67d55: every wall is glazing in the textured looks, with no 
     assert.equal(after.style, 'modern');
     assert.equal(after.shop, false); assert.equal(after.shopfront, false); assert.equal(after.extras, false);
     assert.equal(after.shopRun, undefined, 'no quiet shop-run wall takes the sash cell back');
-    assert.equal(after.wallHex, lookHex(PAVILION_FRONTS[id].frameHex, look));
-    assert.equal(after.accentHex, lookHex(PAVILION_FRONTS[id].spandrelHex, look));
+    assert.equal(after.wallHex, PAVILION_FRONTS[id].frameHex);
+    assert.equal(after.accentHex, PAVILION_FRONTS[id].spandrelHex);
     assert.equal(after.heightM, before.heightM); assert.deepEqual(after.polygons, before.polygons);
   }
 });
@@ -69,32 +68,31 @@ test('b4d67d55: the shop keeps its template front, boarded as the photo reads it
   flags.__canalRecallRetailGround = true; flags.__canalRecallShopRun = true;
   try {
     g.__canalRecallPavilions = false;
-    const before = meshBuildingFor(tpl, 'storybook')!;
+    const before = meshBuildingFor(tpl, 'photo')!;
     // Before: a shopfront whose walls away from the template took the quiet ground (sash windows) on the shop run.
     assert.equal(before.shopfront, true);
     assert.ok(before.shopRun, 'the shop run was set');
     g.__canalRecallPavilions = true;
-    const b = meshBuildingFor(tpl, 'storybook')!;
+    const b = meshBuildingFor(tpl, 'photo')!;
     assert.equal(b.shopRun, undefined, 'no quiet wall');
     assert.equal(b.shopfront, false);
     assert.ok(b.retailFront, 'the souvenir template front is kept');
     assert.equal(b.retailFront!.template, 'souvenir');
-    assert.equal(b.retailFront!.board?.fascia, lookHex(PAVILION_FRONTS[SHOP].retail!.board.fascia, 'storybook'));
+    assert.equal(b.retailFront!.board?.fascia, PAVILION_FRONTS[SHOP].retail!.board.fascia);
   } finally { delete g.__canalRecallPavilions; delete flags.__canalRecallRetailGround; delete flags.__canalRecallShopRun; }
 });
 
-test('byte-identical when off, in the procedural look, and for every other feature of the tile', () => {
+test('byte-identical when off, and for every other feature of the tile', () => {
   for (const id of [LOCKERPOINT, SHOP]) {
     g.__canalRecallPavilions = false;
     const off = meshBuildingFor(feature(id), 'photo');
     delete g.__canalRecallPavilions;
     assert.notDeepEqual(meshBuildingFor(feature(id), 'photo'), off);
-    assert.deepEqual(build(feature(id), 'procedural', true), build(feature(id), 'procedural', false));
   }
   let same = 0;
   for (const f of features) {
     if (PAVILION_FRONTS[String(f.properties.id)]) continue;
-    assert.deepEqual(build(f, 'storybook', true), build(f, 'storybook', false));
+    assert.deepEqual(build(f, 'photo', true), build(f, 'photo', false));
     same++;
   }
   assert.ok(same > 500, `${same}`);

@@ -79,7 +79,6 @@ test('the c19 list: brick entries replaced, buff / cream / stucco entries byte-i
   withFlag('v2', () => {
     assert.equal(periodWallList('photo', 'c19', base), C19_WALLS_V2);
     for (const a of ['canal', 'school', 'modern'] as const) assert.equal(periodWallList('photo', a, PERIOD_WALLS.photo[a]), PERIOD_WALLS.photo[a]);
-    assert.equal(periodWallList('storybook', 'c19', PERIOD_WALLS.storybook.c19), PERIOD_WALLS.storybook.c19);
   });
 });
 

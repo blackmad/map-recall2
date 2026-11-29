@@ -47,7 +47,7 @@ test('without the extract no shop is guessed: no random third, no hashed shopfro
   let shops = 0;
   for (let i = 0; i < 200; i++) {
     const f: Feature = { type: 'Feature', properties: { id: `NL.IMBAG.Pand.99${i}`, height: 9, constructionYear: 1900 }, geometry: { type: 'Polygon', coordinates: [ring] } };
-    for (const look of ['procedural', 'photo'] as const) {
+    for (const look of ['photo'] as const) {
       const m = meshBuildingFor(f, look);
       if (m?.shop || m?.shopfront) shops++;
     }

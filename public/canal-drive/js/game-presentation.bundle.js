@@ -236,15 +236,6 @@
     "setup.view.chaseHint": "Low 3D, behind the vehicle",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Low 3D, over the bumper",
-    "setup.look": "Building look",
-    "setup.look.photo": "Photo",
-    "setup.look.photoHint": "Brick and sash windows",
-    "setup.look.procedural": "Painted",
-    "setup.look.proceduralHint": "Fitted windows and doors",
-    "setup.look.storybook": "Storybook",
-    "setup.look.storybookHint": "Softly painted, natural colours",
-    "setup.look.untextured": "Untextured",
-    "setup.look.untexturedHint": "Plain colours, lightest on the phone",
     "setup.route": "Route",
     "setup.route.surprise": "Surprise",
     "setup.route.surpriseHint": "Landmark to landmark",
@@ -560,7 +551,6 @@
     "help.spinTrackpad": "Spin 3D camera (trackpad twist in Safari)",
     "help.developerKeys": "Developer keys",
     "help.roadNames": "Road name labels",
-    "help.buildingLook": "Building look",
     "help.panCameraKeys": "Pan camera",
     "help.debugOverlay": "Debug overlay",
     "help.close": "Close",
@@ -981,7 +971,7 @@
     "ride.resume": "Resume",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} of {attempts} named",
     "ride.pauseStats": "{time}  \xB7  {km} km",
-    "ride.controlsHint": "?  help   \xB7   G  settings   \xB7   M  map   \xB7   O  north   \xB7   T  labels   \xB7   B  buildings   \xB7   P  pause",
+    "ride.controlsHint": "?  help   \xB7   G  settings   \xB7   M  map   \xB7   O  north   \xB7   T  labels   \xB7   P  pause",
     "hud.destination": "DESTINATION",
     "card.wikipedia": "W  WIKIPEDIA",
     "card.source": "W  SOURCE",
@@ -1030,15 +1020,6 @@
     "setup.view.chaseHint": "Laag 3D, achter het voertuig",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Laag 3D, over de motorkap",
-    "setup.look": "Gebouwen",
-    "setup.look.photo": "Foto",
-    "setup.look.photoHint": "Baksteen en schuiframen",
-    "setup.look.procedural": "Geschilderd",
-    "setup.look.proceduralHint": "Passende ramen en deuren",
-    "setup.look.storybook": "Sprookje",
-    "setup.look.storybookHint": "Zacht geschilderd, natuurlijke kleuren",
-    "setup.look.untextured": "Zonder textuur",
-    "setup.look.untexturedHint": "Effen kleuren, het lichtst op de telefoon",
     "setup.route": "Route",
     "setup.route.surprise": "Verrassing",
     "setup.route.surpriseHint": "Van landmark naar landmark",
@@ -1354,7 +1335,6 @@
     "help.spinTrackpad": "3D-camera draaien (trackpad-twist in Safari)",
     "help.developerKeys": "Ontwikkelaarstoetsen",
     "help.roadNames": "Straatnaamlabels",
-    "help.buildingLook": "Gebouwenstijl",
     "help.panCameraKeys": "Camera verschuiven",
     "help.debugOverlay": "Debugoverlay",
     "help.close": "Sluiten",
@@ -1775,7 +1755,7 @@
     "ride.resume": "Hervatten",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} van {attempts} benoemd",
     "ride.pauseStats": "{time}  \xB7  {km} km",
-    "ride.controlsHint": "?  help   \xB7   G  instellingen   \xB7   M  kaart   \xB7   O  noord   \xB7   T  labels   \xB7   B  gebouwen   \xB7   P  pauze",
+    "ride.controlsHint": "?  help   \xB7   G  instellingen   \xB7   M  kaart   \xB7   O  noord   \xB7   T  labels   \xB7   P  pauze",
     "hud.destination": "BESTEMMING",
     "card.wikipedia": "W  WIKIPEDIA",
     "card.source": "W  BRON",
@@ -3348,28 +3328,12 @@
 
   // src/canalRecall/look/palette.ts
   var PHOTO_WALL_CELL_MEAN = 225;
-  var PHOTO_CALM = { wallPull: 0.7, glassLift: 0.5, liftBrick: true };
-  var DRAWN_CALM = { wallPull: 0.35, glassLift: 0.25, liftBrick: false };
   var LOOK_VARIANTS = {
-    photo: { cells: "photo", flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 255 / PHOTO_WALL_CELL_MEAN },
-    procedural: { cells: "procedural", flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 1 },
-    untextured: { cells: "procedural", flatColour: true, ...PHOTO_CALM, outline: false, litWallGain: 1 },
-    // Storybook warms and lifts the natural palette a little, as an illustrator would.
-    storybook: {
-      cells: "storybook",
-      flatColour: false,
-      ...DRAWN_CALM,
-      outline: true,
-      litWallGain: 1,
-      tone: { hueShift: -4, satMul: 1.15, satAdd: 0, keepDarkBelow: 0, lightMul: 1, lightAdd: 0.03, lightMax: 0.9 }
-    }
+    photo: { wallPull: 0.7, glassLift: 0.5, liftBrick: true, litWallGain: 255 / PHOTO_WALL_CELL_MEAN }
   };
   var MEASURED_SLATE = ["#76808f", "#606b79", "#8c939c"];
   var ROOF_TONES = {
-    procedural: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
-    untextured: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
-    photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
-    storybook: { tile: ["#b9553a", "#a94a33", "#c46a45"], slate: ["#556070", "#4a5666", "#657282"] }
+    photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE }
   };
   var ROOF_SLOT_TONES = {
     "gravel": { hex: "#9e9281", luma: [112, 156], cell: "flat" },
@@ -3394,12 +3358,6 @@
       c19: ["#b05a40", "#b05a40", "#bd6a45", "#a24d38", "#c58b5e", "#d3b184", "#e2d5ba", "#e2d5ba", "#d9c5a4", "#9a5846"],
       school: ["#8c4a38", "#7a4535", "#9a5240", "#6e3d33", "#a85a3c", "#5e3a32", "#b0603f"],
       modern: ["#c9b79a", "#b9ad9a", "#a8a49c", "#d3c6ad", "#8f8a82", "#bfb3a0", "#9c7a62", "#b05a40"]
-    },
-    storybook: {
-      canal: ["#b9583f", "#9a4a38", "#7a4a3c", "#4a5048", "#3f4a5a", "#ead9b0", "#c8664a"],
-      c19: ["#c8664a", "#d98b5f", "#e0b36a", "#ead9b0", "#d9b995", "#c9a08c", "#c8664a"],
-      school: ["#a8553f", "#9a5a48", "#b87a5c", "#c8664a", "#8a4e40"],
-      modern: null
     }
   };
   var PERIOD_PRIORS = {

@@ -5,7 +5,7 @@ import { openRoute } from './helpers';
 // Review frames, not a regression (feedback fc427560 at IJdok; lane glass-parts-20261110,
 // docs/reports/glass-parts-20261110.md). Parks the rider at each view and shoots the chase camera, so before/after
 // frames of OSM glass/mirror parts can be compared, on desktop and on the iPhone project.
-//   GLASS_FRAMES_OUT=<dir> GLASS_FRAMES=<views.json> [GLASS_QUERY='?world=live'] [GLASS_LOOK=storybook] \
+//   GLASS_FRAMES_OUT=<dir> GLASS_FRAMES=<views.json> [GLASS_QUERY='?world=live'] \
 //     PW_PORT=4895 bash /tmp/canal-pw.sh npx playwright test glass-parts-frames --project=desktop --project=iphone --workers=1
 // Shots are named <id>-<project>.png.
 // views.json: [{ id, player: { x, y, angle }, zoom? }] (a feedback note's context.player and camera.zoom) or [{ id, eye: [lng, lat], target: [lng, lat] }]
@@ -34,12 +34,6 @@ test('glass parts: chase frames', async ({ page }, info) => {
   test.skip(!views.length, 'set GLASS_FRAMES=<views.json>');
   test.setTimeout(150_000 + views.length * 40_000);
   mkdirSync(OUT, { recursive: true });
-  await page.addInitScript((look) => {
-    try {
-      const prefs = JSON.parse(localStorage.getItem('canalRecall.preferences.v1') || '{}');
-      localStorage.setItem('canalRecall.preferences.v1', JSON.stringify({ ...prefs, buildingLook: look }));
-    } catch { /* private window */ }
-  }, process.env.GLASS_LOOK || 'storybook');
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false, enterRacing: false, query: process.env.GLASS_QUERY || '' });
   await page.waitForFunction(() => (window as any).canalRecallGame.state === 4, null, { timeout: 90_000 });
   for (const v of views) {

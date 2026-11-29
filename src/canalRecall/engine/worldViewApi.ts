@@ -20,7 +20,7 @@
 //   `_sharedFrame`, `_ownGround`, `_threeBuildings`, `_completeCity`, every
 //   `_ensure*` / `_sync*` loader, `appearanceRenderStatus`,
 //   `whenAppearanceRenderReady`, `elevationStatus`, `ownGroundStatus`,
-//   `setBuildingLook`/`setBuildingsLook` (specs only), `worldToLngLat`
+//   `worldToLngLat`
 //   (internal; `camera.project` replaces its spec uses), `resize` (only
 //   `resizeToViewport` is called).
 // Private fields the game still reads, kept as optional readonly members until
@@ -102,7 +102,6 @@ export interface WorldView extends VectorMap {
   setTreesVisible(visible: boolean): void;
   setDetailedBuildingsVisible(visible: boolean): void;
   setMeasuredColoursOnly(enabled: boolean): void;
-  setBuildingLookPreference?(look: string): void;
   buildingLook?(): string;
   toggleLabels(): boolean;
   _spoils?(name: string): boolean;
@@ -136,19 +135,3 @@ export function hasWorldCamera(view: unknown): view is WorldView & { camera: Wor
  * (MapLibre and `?engine=maplibre` deleted); engine.test.ts checks both files exist.
  */
 export const OWN_ENGINE_FILES = ['own-map-v1/overview.json.gz', 'roads-v2/streets-routing.bin.gz'] as const;
-
-/** The building looks a world view draws (vector-map.js setBuildingLook); 'default' is MapLibre's retired pattern layer. */
-export const BUILDING_LOOK_IDS = ['default', 'procedural', 'storybook', 'photo', 'untextured'] as const;
-export type BuildingLookId = typeof BUILDING_LOOK_IDS[number];
-
-/**
- * The look a URL or global asks for (`?buildings3d=` or `window.__canalRecallBuildings3d`), or null: the same values
- * vector-map.js `canalRecallBuildings3dLook` reads, so both engines honour the same links. A URL look beats the saved
- * preference (building-look.spec "a URL look is not overridden").
- */
-export function urlBuildingLook(raw: unknown): BuildingLookId | null {
-  if (raw === true || raw === '1' || raw === 'true' || raw === 'on' || raw === 'procedural') return 'procedural';
-  if (raw === 'photo' || raw === 'storybook' || raw === 'untextured') return raw;
-  if (raw === 'off' || raw === 'default') return 'default';
-  return null;
-}

@@ -14,7 +14,7 @@ test('diagnostic JSON clone carries no callback and worker builds sourced roofs 
  const snapshot=diagnosticEnvelopeTransport(payload());assert(snapshot);
  const job=structuredClone({look:'photo' as const,surveyedEnvelopeData:snapshot.envelopes});
  assert.deepEqual(job.surveyedEnvelopeData,[candidate]);
- for(const look of ['photo','storybook','procedural']as const)for(const mode of ['walls','coarse']as const){const result=buildTransportedEnvelopeChunk([feature],{...job,look,mode},clock);assert.deepEqual(result.boundParentIds,[candidate.nativeParentId]);assert(Array.from(result.chunk.positions).some((v,i)=>i%3===2&&v>25.5));}
+ for(const look of ['photo']as const)for(const mode of ['walls','coarse']as const){const result=buildTransportedEnvelopeChunk([feature],{...job,look,mode},clock);assert.deepEqual(result.boundParentIds,[candidate.nativeParentId]);assert(Array.from(result.chunk.positions).some((v,i)=>i%3===2&&v>25.5));}
  assert.deepEqual(buildTransportedEnvelopeChunk([feature],{...job,mode:'extras'},clock).boundParentIds,[]);
 });
 test('invalid transport, changed native metadata/outline, stale source and absent data preserve exact stock fallback',()=>{
@@ -31,7 +31,7 @@ test('invalid transport, changed native metadata/outline, stale source and absen
 });
 test('source height tolerance never suppresses a stock roof rejected by exact runtime metadata',()=>{
  const changed=structuredClone(feature);changed.properties.height=Number(feature.properties.height)+1e-7;
- for(const look of ['photo','storybook','procedural']as const)for(const mode of ['walls','coarse']as const){
+ for(const look of ['photo']as const)for(const mode of ['walls','coarse']as const){
   const result=buildTransportedEnvelopeChunk([changed],{look,mode,surveyedEnvelopeData:[candidate]as any},clock);
   same(result.chunk,buildFeatureChunk([changed],look,mode));assert.deepEqual(result.boundParentIds,[]);
  }
@@ -79,6 +79,6 @@ test('failed diagnostic loads restore fallback and stale load replies cannot re-
 });
 test('stale envelope chunk cannot install or acquire independent roof ownership',()=>{
  const map:any={getZoom:()=>17,triggerRepaint(){}};const browser:any=new ThreeBuildings(map,{}as any);browser.THREE={};browser.currentSource=()=>true;
- const source=[feature];const options:any={look:'procedural',appearanceRevision:'',hostOpeningRevision:'[]',surveyedEnvelopeRevision:'old'};
+ const source=[feature];const options:any={look:'photo',appearanceRevision:'',hostOpeningRevision:'[]',surveyedEnvelopeRevision:'old'};
  browser.install('near:a',source,{vertexCount:1},0,options,[candidate.nativeParentId]);assert.equal(browser.chunks.size,0);assert.equal(map._surveyedEnvelopeRoofIds,undefined);
 });

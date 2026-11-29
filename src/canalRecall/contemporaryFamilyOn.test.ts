@@ -26,7 +26,7 @@ test('on: the tall French-balcony and balcony-band presets are in the array', ()
 
 test('on: the bay cells fit byte layer indices in every array (procedural: cells, roofs, bays, glass block)', () => {
   assert.ok(PROCEDURAL_RECIPE_LAYER_OFFSET + BAY_LAYER_COUNT + 1 <= 256, `procedural ${PROCEDURAL_RECIPE_LAYER_OFFSET + BAY_LAYER_COUNT + 1}`);
-  for (const look of ['procedural', 'photo', 'storybook'] as const) assert.ok(lookAtlasLayers(look, false).layers <= 256, look);
+  for (const look of ['photo'] as const) assert.ok(lookAtlasLayers(look, false).layers <= 256, look);
   // + 2 with the buurt kit (default on): the Plan Zuid presets' upper cells; their ground storeys share the school's (bayLook.ts KIT_GROUND_SHARED).
   assert.equal(BAY_LAYER_COUNT, process.env.BUURT_KIT === '0' ? 189 : 191, '191 off, + 6 preset cells, - 16 shared restrained shop cells, + 8 painted cells (lane W2), + 2 buurt kit upper cells');
 });
@@ -42,7 +42,7 @@ test('on: restrained shop kinds sharing a cell paint the same pixels, colour and
       for (const [layer, kinds] of byLayer) {
         const entry = BAY_ENTRIES[layer];
         assert.ok(entry.restrainedShop && entry.archetype === archetype, `${archetype} layer ${layer}`);
-        for (const look of ['photo', 'storybook'] as const) {
+        for (const look of ['photo'] as const) {
           const digest = (kind: string) => { const t = bayTextures({ ...bayVariant(entry), kind: kind as never }, createCanvas(1, 1) as never, look); const h = createHash('sha1'); for (const c of [t.colour, t.mask] as never as { width: number; height: number; getContext(k: '2d'): { getImageData(x: number, y: number, w: number, h: number): { data: Uint8ClampedArray } } }[]) h.update(c.getContext('2d').getImageData(0, 0, c.width, c.height).data); return h.digest('hex'); };
           const want = digest(entry.kind);
           for (const kind of kinds) assert.equal(digest(kind), want, `${archetype} ${look} ${kind} vs ${entry.kind}`);
@@ -50,12 +50,6 @@ test('on: restrained shop kinds sharing a cell paint the same pixels, colour and
       }
     }
   } finally { releaseBayTextures(); if (previous === undefined) delete g.document; else g.document = previous; }
-});
-
-test('on: storybook new builds are no longer white boxes (user 1c694c0d)', () => {
-  const pale = (at: [number, number]) => ids.filter(id => lightnessOfHex(bayLookFor(id, 2018, 20, 'storybook', undefined, undefined, undefined, null, { footprintM2: 900, buildingType: null, at }).wallHex) >= 80).length / ids.length;
-  assert.ok(pale(HOUTHAVEN) < 0.15, `Houthaven pale share ${pale(HOUTHAVEN)}`);
-  assert.ok(pale(IJBURG) < 0.35, `IJburg pale share ${pale(IJBURG)}`);
 });
 
 test('on: window shape follows the area count (Houthaven wide, IJburg mostly tall)', () => {
@@ -82,14 +76,14 @@ test('on: a tagged block draws a set-back glazed top storey over a terrace, in i
   const ring = [[4.8770, 52.3930], [4.8780, 52.3930], [4.8780, 52.3936], [4.8770, 52.3936], [4.8770, 52.3930]];
   const id = 'NL.IMBAG.Pand.0363100012247232';
   const f = { type: 'Feature' as const, properties: { id, height: 20, minHeight: 0, constructionYear: 2018, facade: 'modern|x', facadeStyle: 'modern' }, geometry: { type: 'Polygon', coordinates: [ring] } };
-  const b = meshBuildingFor(f, 'storybook')!;
+  const b = meshBuildingFor(f, 'photo')!;
   assert.equal(b.setbackCrown, true);
-  const [body, crown] = withSetbackCrown(b, 'storybook');
+  const [body, crown] = withSetbackCrown(b, 'photo');
   assert.ok(crown, 'split');
   assert.ok(Math.abs(body.heightM - (20 - 3.1)) < 1e-9);
   assert.equal(crown.minHeightM, body.heightM);
   assert.equal(crown.heightM, 20);
-  const chunk = buildFeatureChunk([f], 'storybook');
+  const chunk = buildFeatureChunk([f], 'photo');
   assert.equal(chunk.buildingCount, 1, 'one pand');
   // One range for the pand, crown included: hiding the pand (a landmark's suppression) hides its crown too.
   assert.deepEqual(chunk.ranges.map(r => r.id), [id]);

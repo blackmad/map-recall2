@@ -4,8 +4,7 @@
 //
 // A slot is a descriptor: `bayVariant(entry)` (bayLook.ts) fixes window count, axes, shape, sash and frame tone, and
 // the rect fractions come from the painter's own `bayWindowGeometry`, `canalGroundGeometry` and
-// `bayDoorWindowGeometry`. No per-building data. Door, shop and plain cells, the procedural cells, the roofs and the
-// the drawn look (storybook: outlined, which the analytic frame does not draw) get no analytic windows.
+// `bayDoorWindowGeometry`. No per-building data. Door, shop and plain cells and the roofs get no analytic windows.
 //
 // Packed as a small RGBA float DataTexture, WINDOW_TABLE_WIDTH texels per layer row, read with texelFetch by layer
 // (not a uniform array: iOS fragment-uniform limits). Layout of a row:
@@ -73,7 +72,6 @@ function ribbonOf(w: number, y: number, h: number): CanvasWindow {
 export function canvasWindows(v: BayVariant, look: Look = 'photo'): { cellH: number; windows: CanvasWindow[]; reason?: string } {
   const w = BAY_PX, h = v.kind === 'upper' || v.kind === 'upperTall' || v.kind === 'attic' || v.kind === 'plain' ? STOREY_PX : GROUND_PX;
   const none = (reason: string) => ({ cellH: h, windows: [], reason });
-  if (LOOK_VARIANTS[look].outline) return none('drawn look (outlined)');
   if (v.kind === 'plain') return none('plain');
   if (isShop(v.kind)) return none('shop');
   if (v.kind === 'groundDoor') return none('door');
@@ -111,12 +109,12 @@ export function canvasWindows(v: BayVariant, look: Look = 'photo'): { cellH: num
 }
 
 /** The windows of every layer of a look's atlas (index = layer); layers with none carry the reason. */
-export function lookWindowLayers(look: 'procedural' | Look): LayerWindows[] {
+export function lookWindowLayers(look: Look): LayerWindows[] {
   const { layers } = lookAtlasLayers(look, false);
   const out: LayerWindows[] = Array.from({ length: layers }, (_, layer) => ({ layer, cellH: STOREY_PX, windows: [], reason: 'not a bay cell' }));
-  const bayLook: Look = look === 'procedural' ? 'photo' : look;
+  const bayLook: Look = look;
   for (const entry of BAY_ENTRIES) {
-    const layer = look === 'procedural' ? PROCEDURAL_RECIPE_LAYER_OFFSET + entry.layer : entry.layer;
+    const layer = entry.layer;
     if (entry.originalMasonry) { out[layer] = { layer, cellH: STOREY_PX, windows: [], reason: 'masonry cell' }; continue; }
     const got = canvasWindows(bayVariant(entry), bayLook);
     out[layer] = { layer, ...got, windows: got.windows.slice(0, WINDOW_TABLE_MAX) };
@@ -136,10 +134,10 @@ export function calmInk(rgb: readonly number[], glassLift: number): [number, num
 }
 
 /** The packed table: `data` RGBA float32, WINDOW_TABLE_WIDTH × `layers`, and the count of layers with windows. */
-export function windowTableData(look: 'procedural' | Look, layerCount?: number): { data: Float32Array; width: number; height: number; layersWithWindows: number; windows: number } {
+export function windowTableData(look: Look, layerCount?: number): { data: Float32Array; width: number; height: number; layersWithWindows: number; windows: number } {
   const rows = lookWindowLayers(look), height = Math.max(1, layerCount ?? rows.length);
-  // The calm pass runs on every non-procedural look (paintLookArrays); procedural bay cells keep their paint.
-  const glassLift = look === 'procedural' ? 0 : LOOK_VARIANTS[look].glassLift;
+  // The calm pass runs on the photo look's bay cells (paintLookArrays).
+  const glassLift = LOOK_VARIANTS[look].glassLift;
   const data = new Float32Array(WINDOW_TABLE_WIDTH * height * 4);
   let layersWithWindows = 0, windows = 0;
   for (const row of rows) {
@@ -161,7 +159,7 @@ export function windowTableData(look: 'procedural' | Look, layerCount?: number):
 }
 
 /** The table as a three.js DataTexture (nearest, no mips; texelFetch only). */
-export function createWindowTableTexture(THREE: any, look: 'procedural' | Look, layerCount?: number): any {
+export function createWindowTableTexture(THREE: any, look: Look, layerCount?: number): any {
   const { data, width, height } = windowTableData(look, layerCount);
   const t = new THREE.DataTexture(data, width, height, THREE.RGBAFormat, THREE.FloatType);
   t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true;
@@ -173,6 +171,6 @@ export function createWindowTableTexture(THREE: any, look: 'procedural' | Look, 
  * Every layer's window openings in cell uv (x of BAY_PX, y of the cell's canvas height, y down: the pitch does not
  * care), empty where the layer has none: the roll-off chain's window pitch (look/cellMips.ts rectWindowPitch, lane R3-E #240).
  */
-export function layerWindowRects(look: 'procedural' | Look): { x0: number; x1: number; y0: number; y1: number }[][] {
+export function layerWindowRects(look: Look): { x0: number; x1: number; y0: number; y1: number }[][] {
   return lookWindowLayers(look).map(row => row.windows.map(w => ({ x0: w.x / BAY_PX, x1: (w.x + w.w) / BAY_PX, y0: w.y / row.cellH, y1: (w.y + w.h) / row.cellH })));
 }

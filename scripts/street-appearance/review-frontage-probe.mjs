@@ -11,7 +11,7 @@ try{
  await page.locator('#route-card').evaluate(f=>f.requestSubmit());
  await page.waitForFunction(()=>window.canalRecallGame?.vectorMap?.ready===true,null,{timeout:120000});
  await page.waitForFunction(()=>Boolean(window.canalRecallGame.vectorMap._threeBuildings?.appearanceRevision));
- await page.evaluate(async()=>{const v=window.canalRecallGame.vectorMap;v.sync=()=>{};v.setBuildingLook('photo');await v.setBuildingsLook('photo');(v.map ?? v.cameraMap).jumpTo({center:[4.8979412,52.3713544],zoom:20.5,bearing:116,pitch:80});v._threeBuildings.setDetailCentre(4.8979412,52.3713544);v._completeCity.followCamera();});
+ await page.evaluate(async()=>{const v=window.canalRecallGame.vectorMap;v.sync=()=>{};(v.map ?? v.cameraMap).jumpTo({center:[4.8979412,52.3713544],zoom:20.5,bearing:116,pitch:80});v._threeBuildings.setDetailCentre(4.8979412,52.3713544);v._completeCity.followCamera();});
  await page.waitForTimeout(3000);
  await page.waitForFunction(()=>{const v=window.canalRecallGame.vectorMap,t=v._threeBuildings;return t.chunks.size&&!t.pending.length&&!t.inflight.size&&!v._completeCity.status().inFlight;},null,{timeout:120000});
  const audit=await page.evaluate(()=>{

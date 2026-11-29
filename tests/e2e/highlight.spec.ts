@@ -1,7 +1,7 @@
 /**
  * The default highlight (style a since 2026-10-13: outline + ground ring + beacon, src/canalRecall/look/highlight.ts)
  * is found on screen by its colour, in the default frame, the shared frame and MapLibre's fallback extrusions
- * (`?buildings3d=off`, where the marker draws the outline round the footprint's prism): parked facing the Anne Frank
+ * (where the marker draws the outline round the footprint's prism): parked facing the Anne Frank
  * House on the Westermarkt corner (the block of the user's 2026-10-13 screenshot), the accent appears only once the
  * card names it, and it sits on that building, not elsewhere. The building keeps its own colours (no yellow).
  * `?highlight=yellow` keeps the old yellow for comparison.

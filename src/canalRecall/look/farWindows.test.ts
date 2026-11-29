@@ -33,7 +33,7 @@ test('defines and keys: FAR_WINDOWS on facade chunks when asked (analytic or pai
   assert.equal(cityProgramKey({ ...v, farWindows: true }), 'city-look-v4|lit|chunk|swap|wsdf2|fwin');
   assert.ok('FAR_WINDOWS' in variantDefines({ ...v, farWindows: true }));
   assert.ok(!('FAR_WINDOWS' in variantDefines(v)));
-  assert.ok('FAR_WINDOWS' in variantDefines({ ...v, windows: false, farWindows: true }), 'storybook: the painted windows');
+  assert.ok('FAR_WINDOWS' in variantDefines({ ...v, windows: false, farWindows: true }), 'painted windows (?windowSdf=0)');
   assert.equal(cityProgramKey({ lit: true, kind: 'chunk', swap: true }), 'city-look-v4|lit|chunk|swap', 'flag off: the key of before');
   assert.ok(!('FAR_WINDOWS' in variantDefines({ lit: true, kind: 'slot', windows: true, farWindows: true })));
   const table = createWindowTableTexture(THREE, 'photo');

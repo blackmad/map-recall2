@@ -16,7 +16,7 @@ const profile = (id = 'south', segment = [ll(-20, 0), ll(30, 0)], side: -1 | 1 =
   evidence: [{ id: 'test-evidence', kind: 'user-reference', sha256: 'a'.repeat(64), inference: 'agent-visual-review', quality: .8, notes: 'Synthetic test fixture' }],
   recipes: [{ weight: 1, recipe: { family: 'masonry', period: 'c19', confidence: .8, wallHex, bayScale: .85, trim: { frames: .9, lintels: .8, cornice: .9, courses: .8, quoins: .7, arches: .1 } } }],
 });
-const base = (look: 'photo' | 'storybook' | 'procedural' = 'photo'): MeshBuilding => ({
+const base = (look: 'photo' = 'photo'): MeshBuilding => ({
   id: 'fixture', polygons: [[[ll(0, 5), ll(10, 5), ll(10, 15), ll(0, 15), ll(0, 5)]]],
   heightM: 12, minHeightM: 0, style: 'modern', wallHex: '#bbbbbb',
   streetAppearance: { profiles: [profile(), profile('west', [ll(-5, -20), ll(-5, 30)], -1, '#302c2b')], year: 1900, look },
@@ -53,12 +53,11 @@ test('back walls, courtyards, bare walls and landmark walls retain existing appe
   for (const flag of ['bare', 'plainWalls'] as const) { const held = { ...b, [flag]: true }; assert.equal(streetWallBuilding(held, south, origin, true), held); }
 });
 
-test('same profile choices survive look changes and procedural indices do not collide with roofs', () => {
-  for (const look of ['photo', 'storybook', 'procedural'] as const) {
+test('same profile choices are deterministic', () => {
+  for (const look of ['photo'] as const) {
     const a = streetWallBuilding(base(look), south, origin, true);
     assert.equal(a.recipe?.profileId, 'south'); assert.equal(a.style, 'c19');
     assert.deepEqual(a, streetWallBuilding(base(look), south, origin, true));
-    if (look === 'procedural') assert.ok(a.layers!.upper >= PROCEDURAL_RECIPE_LAYER_OFFSET && a.layers!.upper < 256);
   }
   const b = base(); b.streetAppearance!.mappedWallHex = '#112233';
   assert.equal(streetWallBuilding(b, south, origin, true).wallHex, '#112233');
@@ -68,14 +67,13 @@ test('profile-aware chunks remain deterministic and preserve feature data and id
   const b = base();
   const f: Feature = { type: 'Feature', geometry: { type: 'Polygon', coordinates: b.polygons[0] }, properties: { id: b.id, height: 12, facade: 'c19-priorBrickRed', facadeStyle: 'c19', constructionYear: 1900, sideColour: '#a4523b' } };
   const original = JSON.stringify(f), streets = new Float32Array([-20, 0, 30, 0]);
-  for (const look of ['photo', 'storybook', 'procedural', 'untextured'] as const) {
+  for (const look of ['photo'] as const) {
     const a = buildFeatureChunk([f], look, 'walls', streets, [profile()]);
     assert.deepEqual(a, buildFeatureChunk([f], look, 'walls', streets, [profile()]));
     assert.equal(a.ranges[0].id, b.id); assert.ok(a.vertexCount > 0);
     assert.ok([...a.positions].every(Number.isFinite));
     const without = buildFeatureChunk([f], look, 'walls', streets);
-    if (look === 'untextured') assert.deepEqual(a, without);
-    else assert.notDeepEqual(a.tints, without.tints, 'street evidence must actually reach the rendered wall');
+    assert.notDeepEqual(a.tints, without.tints, 'street evidence must actually reach the rendered wall');
   }
   assert.equal(JSON.stringify(f), original);
 });
@@ -119,7 +117,7 @@ test('short exposed native returns inherit only their exact admitted frontage co
     {id:'NL.IMBAG.Pand.0363100012177969',a:[4.899326,52.374393],b:[4.899315,52.374381]},
     {id:'NL.IMBAG.Pand.0363100012172010',a:[4.898855,52.374016],b:[4.898869,52.37401]},
   ];
-  for(const sample of samples)for(const look of ['photo','procedural'] as const){
+  for(const sample of samples)for(const look of ['photo'] as const){
     const building:MeshBuilding={...base(look),id:sample.id,shop:true,shopfront:true,accentHex:'#e58c35',groundHex:'#34974d',streetAppearance:{profiles,year:1994,look}};
     const wall={x0:(sample.a[0]-origin.lng)*kx,y0:(sample.a[1]-origin.lat)*110540,x1:(sample.b[0]-origin.lng)*kx,y1:(sample.b[1]-origin.lat)*110540,nx:1,ny:0,hole:false};
     const inherited=streetWallBuilding(building,wall,origin,false);
@@ -128,7 +126,7 @@ test('short exposed native returns inherit only their exact admitted frontage co
     assert.equal(inherited.plainWalls,false);assert.equal(inherited.recipe,undefined,'return gains no facade/roof source class');
     assert.notEqual(inherited.layers!.upper,inherited.plainLayer);assert.notEqual(inherited.layers!.ground,inherited.plainLayer);assert.equal(inherited.layers!.door,inherited.layers!.ground);
     const {BAY_ENTRIES,bayVariant}=await import('./bayLook.js');
-    const offset=look==='procedural'?PROCEDURAL_RECIPE_LAYER_OFFSET:0;
+    const offset=0;
     const variant=bayVariant(BAY_ENTRIES[inherited.layers!.upper-offset]);
     assert.equal(variant.windows,1);assert.equal(variant.openingGroup,'canal-return');
     assert.equal(inherited.groundHex,undefined,'stock shop paint cannot interrupt masonry');

@@ -75,7 +75,7 @@ test('looks: eatery and salon re-looked only with retailIndie2 on (no board, nam
 });
 
 test('pages: the second block sits after the fillers (every earlier layer keeps its index), under 256, and only with the switch', () => {
-  const first = retailLogoLayer('bay')!;
+  const first = retailLogoLayer()!;
   assert.equal(retailPageCount(true, true, false), goods2Base(true));
   assert.equal(retailPageCount(true, true, true), goods2Base(true) + 1);
   assert.equal(retailPageCount(false, true, true), 2);

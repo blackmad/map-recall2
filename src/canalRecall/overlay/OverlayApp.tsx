@@ -284,13 +284,6 @@ const viewChoices = (t: Translate): Choice<CanalPreferences['viewMode']>[] => [
   { value: 'chase', title: t('setup.view.chase'), hint: t('setup.view.chaseHint') },
 ];
 
-const buildingLookChoices = (t: Translate): Choice<CanalPreferences['buildingLook']>[] => [
-  { value: 'photo', title: t('setup.look.photo'), hint: t('setup.look.photoHint') },
-  { value: 'procedural', title: t('setup.look.procedural'), hint: t('setup.look.proceduralHint') },
-  { value: 'storybook', title: t('setup.look.storybook'), hint: t('setup.look.storybookHint') },
-  { value: 'untextured', title: t('setup.look.untextured'), hint: t('setup.look.untexturedHint') },
-];
-
 const routeChoices = (t: Translate): Choice<CanalPreferences['routePattern']>[] => [
   { value: 'surprise', title: t('setup.route.surprise'), hint: t('setup.route.surpriseHint') },
   { value: 'home', title: t('setup.route.home'), hint: t('setup.route.homeHint') },
@@ -375,13 +368,6 @@ function RideOptions({
       ) : null}
       <RangeRow label={t('options.zoom')} id={id('camera-zoom', 'live-zoom')} min="0.1" max="1.3" step="0.05"
         value={prefs.zoom} onChange={zoom => set({ zoom })} />
-      <ChoiceRow
-        label={t('setup.look')}
-        name={name('building-look')}
-        value={prefs.buildingLook}
-        onChange={value => set({ buildingLook: value })}
-        options={buildingLookChoices(t)}
-      />
       <ChoiceRow
         label={t('options.controls')}
         name={name('controls')}

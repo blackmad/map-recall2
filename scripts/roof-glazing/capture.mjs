@@ -18,7 +18,7 @@ await context.addInitScript(() => { try { const k = 'canalRecall.preferences.v1'
 await context.addInitScript(() => { let s = 0x5eed1234; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }; });
 const page = await context.newPage();
 page.on('pageerror', e => console.log('pageerror', String(e).slice(0, 200)));
-await page.goto(`http://127.0.0.1:${process.env.PW_PORT || 4443}/canal-drive/?engine=own&ride=free&buildings3d=storybook${qs ? `&${qs}` : ''}`);
+await page.goto(`http://127.0.0.1:${process.env.PW_PORT || 4443}/canal-drive/?engine=own&ride=free${qs ? `&${qs}` : ''}`);
 await page.waitForFunction(() => window.canalRecallGame?.state === 4 && window.canalRecallGame.camera?.introOverview === 0 && window.canalRecallGame.freeRide, null, { timeout: 240_000 });
 await page.evaluate(() => { const g = canalRecallGame; g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; };});
 fs.mkdirSync(outDir, { recursive: true });

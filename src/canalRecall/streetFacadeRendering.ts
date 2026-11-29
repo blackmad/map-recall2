@@ -15,7 +15,7 @@ const levelGenericWall = (hex: string, recipe: { wallHex?: string }): string => 
 export const PROCEDURAL_RECIPE_LAYER_OFFSET = CELL_LAYER_COUNT + 4;
 export type StreetFacadeContext = {
   profiles: readonly StreetAppearanceProfile[];
-  look: 'photo' | 'storybook' | 'procedural';
+  look: 'photo';
   year: number | null;
   /** Native total height, separate from the roof-adjusted wall top. */
   sourceHeightM?: number;
@@ -71,8 +71,8 @@ export function streetWallBuilding(building: MeshBuilding, wall: {
   }, { id: building.id, year: context.year, heightM: context.sourceHeightM ?? building.heightM, streetCorner: context.streetCorner }) : undefined;
   if (!recipe) return building;
   const bay = bayLookFor(building.id, context.year, building.heightM,
-    context.look === 'procedural' ? 'photo' : context.look, context.shopfront, recipe, context.periodWallHex);
-  const offset = context.look === 'procedural' ? PROCEDURAL_RECIPE_LAYER_OFFSET : 0;
+    context.look, context.shopfront, recipe, context.periodWallHex);
+  const offset = 0;
   return {
     ...building, style: bay.layout, period: recipe.period,
     wallHex: context.mappedWallHex ?? levelGenericWall(bay.wallHex, recipe),
@@ -279,8 +279,8 @@ function shortBakedFrontReturn(building:MeshBuilding, wall:{x0:number;y0:number;
     const ps=xy(profile.segment[0]),pe=xy(profile.segment[1]),dx=pe[0]-ps[0],dy=pe[1]-ps[1];
     const recipe=recipeForWall([profile],{...baked.frontage,frontage:baked.frontage,normal:[profile.side*dy,-profile.side*dx]},{id:building.id,year:context.year,heightM:context.sourceHeightM??building.heightM,streetCorner:context.streetCorner});
     if(!recipe?.openingGroup)continue;
-    const bay=bayLookFor(building.id,context.year,building.heightM,context.look==='procedural'?'photo':context.look,'quiet',recipe,context.periodWallHex);
-    const offset=context.look==='procedural'?PROCEDURAL_RECIPE_LAYER_OFFSET:0;
+    const bay=bayLookFor(building.id,context.year,building.heightM,context.look,'quiet',recipe,context.periodWallHex);
+    const offset=0;
     const style=BAY_STYLES.canal.findIndex(v=>v.openingGroup==='canal-return');
     const upper=bayLayer('canal',style,'upper')+offset,ground=bayLayer('canal',style,'ground')+offset;
     return {...building,style:'canal',wallHex:context.mappedWallHex??levelGenericWall(bay.wallHex,recipe),accentHex:bay.accentHex,plainLayer:bay.plain+offset,layers:{upper,ground,door:ground},groundHex:undefined,shop:false,shopfront:false,plainWalls:false,recipe:undefined};

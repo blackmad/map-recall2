@@ -5,12 +5,22 @@
 // graph in the landmark gallery (doors on any outer wall), chunks built on the main thread.
 
 import { VERTEX, FRAGMENT, buildLookTextures } from './threeBuildingsBrowser.js';
-import { cellSetOf, type BuildingLook } from './threeBuildingFeatures.js';
+import { type BuildingLook } from './threeBuildingFeatures.js';
 import type { Chunk } from './threeBuildingMesh.js';
 import { orbitPosition, type Orbit } from './galleryOrbit.js';
 
-export const LOOKS: readonly BuildingLook[] = ['photo', 'storybook', 'procedural', 'untextured'];
-export const LOOK_LABEL: Record<BuildingLook, string> = { photo: 'Photo', storybook: 'Storybook', procedural: 'Painted', untextured: 'Untextured' };
+/** The game's one Building look (#405); the galleries keep the picker so a URL `look=` still parses. */
+export const LOOKS: readonly BuildingLook[] = ['photo'];
+export const LOOK_LABEL: Record<BuildingLook, string> = { photo: 'Photo' };
+
+/** Grey context blocks: the vertex colour under the baked shade, no cell (the game shader's flat branch went with the untextured look). */
+const FLAT_FRAGMENT = /* glsl */ `
+precision highp float;
+in vec3 vTint;
+in float vShade;
+out vec4 fragColor;
+void main() { fragColor = vec4(vTint * vShade, 1.0); }
+`;
 
 export const getThree = (): any => (window as any).CanalRecallThree.THREE;
 
@@ -42,7 +52,7 @@ export class GalleryGL {
     this.renderer.setClearColor(new THREE.Color(background), 1);
   }
 
-  private texturesFor(set: 'procedural' | 'photo' | 'storybook') {
+  private texturesFor(set: 'photo') {
     let hit = this.sets.get(set);
     if (!hit) this.sets.set(set, hit = buildLookTextures(this.THREE, set, this.renderer.capabilities.getMaxAnisotropy()));
     return hit;
@@ -53,12 +63,12 @@ export class GalleryGL {
     const key = `${flat ? 'flat:' : ''}${look}`;
     let hit = this.materials.get(key);
     if (!hit) {
-      const THREE = this.THREE, set = await this.texturesFor(flat ? 'procedural' : cellSetOf(look));
+      const THREE = this.THREE, set = flat ? null : await this.texturesFor(look);
       hit = this.materials.get(key);
       if (!hit) {
         hit = new THREE.RawShaderMaterial({
-          glslVersion: THREE.GLSL3, vertexShader: VERTEX, fragmentShader: FRAGMENT, side: THREE.FrontSide,
-          uniforms: { cells: { value: set.colour }, masks: { value: set.mask }, flatColour: { value: flat || look === 'untextured' ? 1 : 0 } },
+          glslVersion: THREE.GLSL3, vertexShader: VERTEX, fragmentShader: flat ? FLAT_FRAGMENT : FRAGMENT, side: THREE.FrontSide,
+          uniforms: set ? { cells: { value: set.colour }, masks: { value: set.mask } } : {},
         });
         this.materials.set(key, hit);
       }

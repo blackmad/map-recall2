@@ -28,10 +28,10 @@ export const LOGO_ATLAS_2_PATH = 'materials/retail-logos/atlas-2.png';
 
 /**
  * The logo layer's ordinal: after the flat-roof surface layer (flatRoofSurfaceLayer), so the bay, roof, glass-block, slot
- * and surface layers keep theirs. Procedural cells have no room (their array stands at 256 layers) and no templates.
+ * and surface layers keep theirs.
  */
-export function retailLogoLayer(cells: string): number | null {
-  return cells === 'procedural' ? null : BAY_LAYER_COUNT + SURFACE_ROOF_LAYERS + 1 + SURFACE_SLOT_LAYERS + 1;
+export function retailLogoLayer(): number {
+  return BAY_LAYER_COUNT + SURFACE_ROOF_LAYERS + 1 + SURFACE_SLOT_LAYERS + 1;
 }
 
 /** A logo's cell in image space (x, y from the top-left, fractions) and the logo's fitted box inside it. */

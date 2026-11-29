@@ -208,7 +208,7 @@ async function ownerPasses(page: Page): Promise<Record<string, any>> {
       const codes: Record<number, string> = {};
       const code = (label: string) => { const c = fnv(label); codes[c] = label; return c; };
       const rgb = (c: number) => new THREE.Vector3((c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255);
-      const roofBase = tb?.look === 'procedural' ? 60 : 191;
+      const roofBase = 191;  // BAY_LAYER_COUNT: the photo atlas's first roof layer
       const vertexShader = `attribute vec3 abWall; attribute vec3 abRoof; attribute float layer; attribute float hidden; varying vec3 vC; varying float vH;
         uniform vec3 uOwner; uniform float useAttr;
         #include <common>

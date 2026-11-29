@@ -5,7 +5,7 @@ import { FLAT_LID_EXPOSURE, FLAT_ROOF_BANDS, PRIOR_JITTER, flatRoofBand, flatRoo
 import { BOX_MIN_M2, FLAT_SURFACE_BUDGET, LIP_H_M, LIP_W_M, SEAM_EVERY_M, LID_CELL_M, SURFACE_MEAN, flatRoofSurfaceEnabled, flatRoofSurfaceLayer, paintFlatRoofSurfaceCell, parapetLipTris, roofBoxTris, stairCorePoint } from './flatRoofSurface.ts';
 import { applyRoofFact } from './roofFacts.ts';
 import { meshBuildingFor, buildFeatureChunk, type Feature } from '../threeBuildingFeatures.ts';
-import { FLAT_ROOF_GREYS, FLAT_ROOF_PERIOD_PRIORS, hexToRgb, lookHex, lumaOf, type RGB } from '../look/palette.ts';
+import { FLAT_ROOF_GREYS, FLAT_ROOF_PERIOD_PRIORS, hexToRgb, lumaOf, type RGB } from '../look/palette.ts';
 import { lookAtlasLayers } from '../look/paintLookAtlas.ts';
 import { SLOT_LAYER_COUNT } from '../look/cityLook.ts';
 import { CELL_PX } from '../facadeCells.ts';
@@ -76,9 +76,9 @@ test('surface cell: tintable, mean of the flat cell, seams every 2 m, low amplit
   assert.ok(Math.abs(column(period / 2) - mean) < 6);
 });
 
-test('surface layer: after the slot layers, inside the byte range; none for the procedural set', () => {
-  for (const look of ['photo', 'storybook'] as const) {
-    const layer = flatRoofSurfaceLayer(look)!, { layers } = withSearch(OFF, () => lookAtlasLayers(look, true));
+test('surface layer: after the slot layers, inside the byte range', () => {
+  for (const look of ['photo'] as const) {
+    const layer = flatRoofSurfaceLayer(), { layers } = withSearch(OFF, () => lookAtlasLayers(look, true));
     assert.equal(layer, layers + SLOT_LAYER_COUNT, look);
     assert.ok(layer < 256);
     // The array holds it with or without slot layers. Since round n (8946319907, 2026-11-15) the retail look is on by
@@ -92,7 +92,6 @@ test('surface layer: after the slot layers, inside the byte range; none for the 
       assert.ok(lookAtlasLayers(look, false).total > layer, 'with the retail pages after it');
     } finally { delete g.__canalRecallRetailGround; }
   }
-  assert.equal(flatRoofSurfaceLayer('procedural'), null);
   // Off: the arrays are as before (the retail look off too: its pages extend any array).
   const g = globalThis as { __canalRecallRetailGround?: boolean };
   try {
@@ -177,7 +176,7 @@ test('meshBuildingFor: an unmeasured flat roof takes the period prior, its surfa
   const b = meshBuildingFor(feature({}), 'photo')!;
   const prior = lumaOf(hexToRgb(FLAT_ROOF_PERIOD_PRIORS['1970-1989'])) * FLAT_LID_EXPOSURE, y = lumaOf(hexToRgb(b.lid!.hex));
   assert.ok(Math.abs(y - prior) < prior * PRIOR_JITTER + 8, `lid ${b.lid!.hex} ${y} vs prior ${prior}`);
-  assert.equal(b.lid!.surfaceLayer, flatRoofSurfaceLayer('photo'));
+  assert.equal(b.lid!.surfaceLayer, flatRoofSurfaceLayer());
   assert.deepEqual(b.flatRoof, { lip: true, box: true, areaM2: b.flatRoof!.areaM2 });
   assert.ok(Math.abs(b.flatRoof!.areaM2! - 660) < 5);
   const small = meshBuildingFor(feature({}, box(8, 10)), 'photo')!;
@@ -240,7 +239,7 @@ test('chunks: the surface joins the walls and coarse chunks within the budget, l
   // while ExtraSink.box asks room for 12. Kept as it was with the flag off.)
   assert.ok(tris(extrasOff) - tris(extrasOn) >= 10, 'not drawn twice');
   // The lid samples the surface layer.
-  const surface = flatRoofSurfaceLayer('photo')!, off = withSearch(OFF, () => buildFeatureChunk(street, 'photo', 'walls'));
+  const surface = flatRoofSurfaceLayer()!, off = withSearch(OFF, () => buildFeatureChunk(street, 'photo', 'walls'));
   assert.ok([...buildFeatureChunk(street, 'photo', 'walls').layers].includes(surface) && ![...off.layers].includes(surface));
 });
 
@@ -256,9 +255,6 @@ test('lid exposure: 1/1.135 on look-cell lids (the U1 render gain); a mapped tag
   const m = mappedTowardPrior('#a99b84', '#737373', 0.5);
   const ym = lumaOf(hexToRgb(m)), ya = lumaOf(hexToRgb('#a99b84')), yp = lumaOf(hexToRgb('#737373'));
   assert.ok(Math.abs(ym - (ya + yp) / 2) < 6, `${m} ${ym} between ${ya} and ${yp}`);
-  // Procedural lids keep their tint (the gain was measured on look cells).
-  const proc = meshBuildingFor(feature({ roofColour: '#3a3a3a', colour: '#aa8866' }), 'procedural')!;
-  assert.equal(proc.lid!.hex, mappedTowardPrior('#3a3a3a', flatRoofPriorHex('NL.IMBAG.Pand.0363100012999001', 1978)));
 });
 
 test('stair core: an L-shaped roof whose spine runs outside it still finds a clear point (the grid fallback)', () => {
@@ -295,7 +291,7 @@ test('a low-confidence roof stamp (sidecar at 0.2) biases the prior and is not d
   const b = meshBuildingFor(feature(p), 'photo')!;
   const id = 'NL.IMBAG.Pand.0363100012999001', want = flatRoofPriorHex(id, 1978, lowConfidenceReading(p));
   assert.notEqual(want, flatRoofPriorHex(id, 1978), 'the reading moves the prior');
-  assert.equal(b.lid!.hex, scaleHex(lookHex(want, 'photo'), FLAT_LID_EXPOSURE));
+  assert.equal(b.lid!.hex, scaleHex(want, FLAT_LID_EXPOSURE));
   assert.equal(b.measuredRoof, undefined);
   // Flags off: the low-confidence stamp is ignored, as if the sidecar stopped at 0.35.
   const off = withSearch(OFF, () => meshBuildingFor(feature(p), 'photo')!), bare = withSearch(OFF, () => meshBuildingFor(feature({}), 'photo')!);

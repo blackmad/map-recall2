@@ -41,10 +41,6 @@ test('bayLookFor is byte-identical before 1945, without facts, and off the photo
     const facts = { footprintM2: 200 + i * 7, buildingType: i % 9 === 0 ? 'office' : null };
     for (const profile of [null, BUURT_PROFILES_FOR_TEST]) assert.deepEqual(bayLookFor(id, year, h, 'photo', undefined, undefined, undefined, profile, facts), bayLookFor(id, year, h, 'photo', undefined, undefined, undefined, profile));
   }
-  for (const id of ids.slice(0, 300)) {
-    const facts = { footprintM2: 900 };
-    assert.deepEqual(bayLookFor(id, 1985, 15, 'storybook', undefined, undefined, undefined, null, facts), bayLookFor(id, 1985, 15, 'storybook'));
-  }
 });
 
 test('a recipe and a measured period wall still win', () => {

@@ -85,13 +85,6 @@ test('door, shop, plain and masonry cells carry no analytic windows; upper cells
   for (let layer = BAY_ENTRIES.length; layer < layers; layer++) assert.equal(rows[layer].windows.length, 0);
 });
 
-test('the drawn looks get no table (their frames are outlined); procedural shifts the bay layers', () => {
-  assert.equal(windowTableData('storybook').windows, 0);
-  const photo = windowTableData('photo'), proc = windowTableData('procedural');
-  assert.equal(photo.windows, proc.windows);
-  assert.ok(proc.height > photo.height);
-});
-
 test('packing: header count, rects in uv (y up), shape/muntin codes, under 64 KB', () => {
   const t = windowTableData('photo');
   assert.equal(t.width, WINDOW_TABLE_WIDTH);

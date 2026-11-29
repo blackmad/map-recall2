@@ -18,7 +18,7 @@ const BEHIND = ['Stedelijk Museum Amsterdam', 'Concertgebouw', 'Van Gogh Museum'
 
 async function openPose(page: Page, query: string, pose: { lng: number; lat: number; bearing: number } = POSE): Promise<void> {
   await page.addInitScript(() => {
-    try { const k = 'canalRecall.preferences.v1', p = JSON.parse(localStorage.getItem(k) || '{}'); localStorage.setItem(k, JSON.stringify({ ...p, travelMode: 'car', cameraTilt: 15, buildingLook: 'storybook' })); } catch { /* storage off */ }
+    try { const k = 'canalRecall.preferences.v1', p = JSON.parse(localStorage.getItem(k) || '{}'); localStorage.setItem(k, JSON.stringify({ ...p, travelMode: 'car', cameraTilt: 15 })); } catch { /* storage off */ }
     let s = 0x5eed1234; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; };
   });
   await page.route(/ingest\.(us\.)?sentry\.io/, r => r.fulfill({ status: 200, body: '{}' }));

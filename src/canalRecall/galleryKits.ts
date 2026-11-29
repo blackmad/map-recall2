@@ -15,7 +15,6 @@
 import { KIT_HIDE_IDS, kitGeometry, kitIds, type Kit, type KitPartGeometry, type PartInput } from './landmarkKits.js';
 import { FRONT_LIST } from './landmarkFrontData.js';
 import { frontKitGeometry } from './landmarkFronts.js';
-import { lookHex } from './look/palette.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
 import { buildFeatureChunk, ORIGIN, type BuildingLook, type Feature } from './threeBuildingFeatures.js';
 import { fitDistance, outerRing, ringsFrame } from './galleryPipeline.js';
@@ -56,7 +55,7 @@ export function buildKitScene(kit: Kit, features: readonly Feature[], look: Buil
   const found = [...parts.keys()], missing = [...wanted].filter(id => !parts.has(id));
   if (!rings.length) return null;
 
-  const geometry: KitPartGeometry[] = kitGeometry(kit, parts).map(g => ({ ...g, tris: g.tris.map(t => ({ ...t, hex: lookHex(t.hex, look) })) }));
+  const geometry: KitPartGeometry[] = kitGeometry(kit, parts);
   for (const front of FRONT_LIST) {
     if (!front.ids.some(id => wanted.has(id) && parts.has(id))) continue;
     const g = frontKitGeometry(front, ORIGIN, look), held = geometry.find(x => x.id === g.id);
@@ -66,7 +65,7 @@ export function buildKitScene(kit: Kit, features: readonly Feature[], look: Buil
 
   const hostFeatures = own.filter(f => !KIT_HIDE_SET.has(String(f.properties.id))).map(decorate);
   const hosts = hostFeatures.length ? buildFeatureChunk(hostFeatures, look, 'walls') : null;
-  const extras = hostFeatures.length && look !== 'untextured' ? buildFeatureChunk(hostFeatures, look, 'extras') : null;
+  const extras = hostFeatures.length ? buildFeatureChunk(hostFeatures, look, 'extras') : null;
 
   let zMax = 0;
   for (const c of [kitChunk, hosts]) if (c) for (let i = 2; i < c.positions.length; i += 3) zMax = Math.max(zMax, c.positions[i]);
@@ -76,7 +75,10 @@ export function buildKitScene(kit: Kit, features: readonly Feature[], look: Buil
   const reach = base.halfDiag + contextRadiusM;
   const near = rest.filter(f => { const r = outerRing(f); return !!r && Math.hypot(r[0][0] - base.cx, r[0][1] - base.cy) <= reach; })
     .map(f => ({ type: 'Feature' as const, geometry: f.geometry, properties: { id: String(f.properties.id), height: Number(f.properties.height) || 8, minHeight: Number(f.properties.minHeight) || 0, sideColour: CONTEXT_GREY } }));
-  const context = near.length ? buildFeatureChunk(near, 'untextured', 'walls') : null;
+  const context = near.length ? buildFeatureChunk(near, 'photo', 'walls') : null;
+  // Grey context: the flat gallery shader draws the vertex tint, so every context wall takes CONTEXT_GREY (the
+  // untextured look that drew it grey went 2026-11-29, #405).
+  if (context) { const [r, g, b] = [1, 3, 5].map(i => parseInt(CONTEXT_GREY.slice(i, i + 2), 16)); for (let i = 0; i < context.tints.length; i += 4) { context.tints[i] = r; context.tints[i + 1] = g; context.tints[i + 2] = b; } }
 
   return {
     kit: kitChunk.vertexCount ? kitChunk : null, hosts: hosts?.vertexCount ? hosts : null, extras: extras?.vertexCount ? extras : null, context: context?.vertexCount ? context : null,

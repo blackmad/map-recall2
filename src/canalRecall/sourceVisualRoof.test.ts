@@ -24,7 +24,7 @@ test('native retained-front crowns share coherent eaves and preserve factual sou
   assert.equal(result.plan.gable,profile.recipes[front.recipeIndex].recipe.crownShape);
   assert.equal(result.feature.properties.constructionYear,1992);assert.equal(result.feature.properties.height,f.properties.height);assert.deepEqual(result.feature.geometry,f.geometry);
   assert.equal(Number(result.feature.properties.roofEavesHeightM)+result.plan.riseM,f.properties.height);
-  for(const look of ['photo','procedural','storybook','untextured'] as const){const building:MeshBuilding=meshBuildingFor(result.feature,look,false,result.plan)!;assert.equal(building.roof!.plan,result.plan);assert.equal(building.heightM,Number(f.properties.height)-result.plan.riseM);}
+  for(const look of ['photo'] as const){const building:MeshBuilding=meshBuildingFor(result.feature,look,false,result.plan)!;assert.equal(building.roof!.plan,result.plan);assert.equal(building.heightM,Number(f.properties.height)-result.plan.riseM);}
   assert.equal(JSON.stringify(f),original);
  }
 });

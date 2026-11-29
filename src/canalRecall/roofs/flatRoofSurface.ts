@@ -19,12 +19,11 @@ import { BAY_LAYER_COUNT } from '../bayLook.js';
  * The surface layer's ordinal in a bay-cell look's array: after the bay cells, the four roof cells, the glass block
  * and the city look's slot layers (look/paintLookAtlas.ts lookAtlasLayers; `SURFACE_SLOT_LAYERS` is cityLook.ts
  * SLOT_LAYER_COUNT, pinned by flatRoofSurface.test.ts, kept literal so the chunk worker does not load the city look).
- * The procedural cell set already fills 256 byte-addressed layers: it keeps the flat cell (null).
  */
 export const SURFACE_SLOT_LAYERS = 12;
 export const SURFACE_ROOF_LAYERS = 4;
-export function flatRoofSurfaceLayer(cells: string): number | null {
-  return cells === 'procedural' ? null : BAY_LAYER_COUNT + SURFACE_ROOF_LAYERS + 1 + SURFACE_SLOT_LAYERS;
+export function flatRoofSurfaceLayer(): number {
+  return BAY_LAYER_COUNT + SURFACE_ROOF_LAYERS + 1 + SURFACE_SLOT_LAYERS;
 }
 
 /** `?flatRoofSurface=0` restores the shared flat cell, no lip and no generic box. */

@@ -2,7 +2,7 @@
  * New-build census (lane/newbuild-kit-20261110, feedback 1c694c0d / 2c486751 / 75242f30).
  *
  * Runs every building tile through the game's decoration chain (galleryPipeline.gameDecorator, as
- * scripts/large-tier/audit.ts does) and meshBuildingFor in the photo and storybook looks, then counts:
+ * scripts/large-tier/audit.ts does) and meshBuildingFor in the photo look, then counts:
  *   (a) BAG pands built 2000 on, per buurt (coverage-v1 polygons): modelled (a GLB, chunk or building type covers
  *       them), else what the grammar draws (archetype x preset, wall lightness), plus the undated OSM-only outlines
  *       in the same buurten (new builds the BAG/3DBAG tiles lack, drawn as undated 1860-1914 houses);
@@ -70,8 +70,8 @@ const presetOf = (layer: number | undefined) => { const e = layer === undefined 
 
 type Tally = Record<string, number>;
 const bump = (t: Tally, k: string, n = 1) => { t[k] = (t[k] ?? 0) + n; };
-const newBuild: Record<string, { pands: number; areaM2: number; modelled: number; generic: number; draws: Tally; tones: Tally; storybookDraws: Tally; storybookTones: Tally; osmUndated: number; osmUndatedAreaM2: number; osmDraws: Tally }> = {};
-const areaRow = (k: string) => newBuild[k] ??= { pands: 0, areaM2: 0, modelled: 0, generic: 0, draws: {}, tones: {}, storybookDraws: {}, storybookTones: {}, osmUndated: 0, osmUndatedAreaM2: 0, osmDraws: {} };
+const newBuild: Record<string, { pands: number; areaM2: number; modelled: number; generic: number; draws: Tally; tones: Tally; osmUndated: number; osmUndatedAreaM2: number; osmDraws: Tally }> = {};
+const areaRow = (k: string) => newBuild[k] ??= { pands: 0, areaM2: 0, modelled: 0, generic: 0, draws: {}, tones: {}, osmUndated: 0, osmUndatedAreaM2: 0, osmDraws: {} };
 const cityByYear: Tally = {};
 const slabs: { id: string; heightM: number; minHeightM: number; areaM2: number; at: [number, number]; buurt: string }[] = [];
 const windowless: Tally = {}, windowlessArea: Tally = {};
@@ -99,8 +99,8 @@ for (const x of fs.readdirSync(root)) for (const file of fs.readdirSync(path.joi
     const wantWindowless = area >= 300 && heightM >= 6 && !isModelled && Number(p.minHeight || 0) < 3;
     if (!wantNew && !wantWindowless) continue;
     const feature = decorate({ ...raw, properties: p });
-    const photo = meshBuildingFor(feature, 'photo'), story = meshBuildingFor(feature, 'storybook');
-    if (!photo || !story) continue;
+    const photo = meshBuildingFor(feature, 'photo');
+    if (!photo) continue;
     const buurt = buurtAt(at[0], at[1]), areas = areaOf(buurt);
     const drawOf = (b: NonNullable<typeof photo>) => b.bare ? `bare:${feature.properties.gardenShed ? 'shed' : largeTierReason(feature.properties, feature.geometry)}` : feature.properties.kitWall ? `kit-${feature.properties.kitWall}` : feature.properties.largeTier ? `large-tier:${presetOf(b.layers?.upper)}` : presetOf(b.layers?.upper);
     if (year !== null && year >= 2000 && isBag) {
@@ -108,10 +108,10 @@ for (const x of fs.readdirSync(root)) for (const file of fs.readdirSync(path.joi
       for (const k of [...areas, 'city']) {
         const r = areaRow(k); r.pands++; r.areaM2 += Math.round(area);
         if (isModelled) { r.modelled++; continue; }
-        r.generic++; bump(r.draws, drawOf(photo)); bump(r.tones, tone(photo.wallHex)); bump(r.storybookDraws, drawOf(story)); bump(r.storybookTones, tone(story.wallHex));
+        r.generic++; bump(r.draws, drawOf(photo)); bump(r.tones, tone(photo.wallHex));
       }
     } else if (!isBag && year === null && !isModelled && areas.length && area >= 60) {
-      for (const k of areas) { const r = areaRow(k); r.osmUndated++; r.osmUndatedAreaM2 += Math.round(area); bump(r.osmDraws, drawOf(story)); }
+      for (const k of areas) { const r = areaRow(k); r.osmUndated++; r.osmUndatedAreaM2 += Math.round(area); bump(r.osmDraws, drawOf(photo)); }
     }
     if (wantWindowless) {
       const kitPlain = feature.properties.kitWall === 'plain' || feature.properties.kitWall === 'flat';

@@ -48,7 +48,7 @@ for (const c of CASES) {
   assert.ok(f, `${c.name}: in its tile`);
   assert.equal(f.properties.largeTier, c.archetype, `${c.name}: large tier ${c.archetype}`);
   assert.equal(f.properties.roofPlanned, undefined, `${c.name}: keeps its own flat form`);
-  for (const look of ['photo', 'procedural', 'storybook'] as const) {
+  for (const look of ['photo'] as const) {
     const b = meshBuildingFor(f, look);
     assert.ok(b && !b.bare, `${c.name}: ${look} look draws a facade, not a bare box`);
     assert.ok(b.layoutScale && b.parapetM, `${c.name}: ${look} civic storeys and parapet`);
@@ -97,7 +97,7 @@ for (const spot of BARE_SPOTS) for (const pand of spot.pands) {
   const f = tileFeatures(spot.camera[0], spot.camera[1]).find(x => x.properties.id === `NL.IMBAG.Pand.${pand}`);
   const g = f ?? (() => { for (const dx of [-0.01, 0, 0.01]) for (const dy of [-0.005, 0, 0.005]) { const h = tileFeatures(spot.camera[0] + dx, spot.camera[1] + dy).find(x => x.properties.id === `NL.IMBAG.Pand.${pand}`); if (h) return h; } return undefined; })();
   assert.ok(g, `${spot.name}: pand ${pand} in the extract`);
-  for (const look of ['photo', 'procedural'] as const) {
+  for (const look of ['photo'] as const) {
     const b = meshBuildingFor(g, look);
     assert.ok(b && !b.bare, `${spot.name}: ${look} look draws the generic facade under the yielded install`);
   }

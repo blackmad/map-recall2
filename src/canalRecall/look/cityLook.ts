@@ -613,7 +613,6 @@ const FRAGMENT_DECLS = /* glsl */ `
 precision highp sampler2DArray;
 uniform sampler2DArray cells;
 uniform sampler2DArray masks;
-uniform float flatColour;
 uniform float cityFade;
 uniform float wallGain;
 ${ROOF_TIER_GLSL}
@@ -698,10 +697,9 @@ ${FRAGMENT_FADE}
 ${FRAGMENT_CELL}
   if (HL_PAINT(vHighlight)) {
     float hlShade = clamp(1.0 - (1.0 - vShade) * ${glslFloat(HIGHLIGHT_SHADE_GAIN)}, 0.6, 1.0);
-    gl_FragColor = vec4(${HIGHLIGHT_SRGB} * (flatColour > 0.5 ? 1.0 : cityG) * hlShade, 1.0);
+    gl_FragColor = vec4(${HIGHLIGHT_SRGB} * cityG * hlShade, 1.0);
     return;
   }
-  if (flatColour > 0.5) cityC = vTint;
   cityC = hlDesat(cityC, vHighlight);
   gl_FragColor = vec4(cityC * vShade, 1.0);
 #ifdef CELL_DEBUG_RHO
@@ -731,7 +729,6 @@ if (cityForce > 0.5) vHighlight = cityForce;
 #endif
 ${FACADE_RECORD_VERTEX_BODY}`;
 const RECORD_FRAGMENT_DECLS = /* glsl */ `
-uniform float flatColour;
 uniform float cityFade;
 uniform float wallGain;
 ${FACADE_RECORD_GLSL}
@@ -756,7 +753,6 @@ export type CityLookUniforms = {
   masks: { value: any };
   slotBase: { value: number };
   slotParams: { value: any[] };
-  flatColour: { value: number };
   cityFade: { value: number };
   /** Lit chunks: gain on wall-masked bay texels (look/palette.ts `litWallGain`). */
   wallGain: { value: number };
@@ -795,7 +791,6 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     masks: init.masks ?? { value: null },
     slotBase: init.slotBase ?? { value: 0 },
     slotParams: init.slotParams ?? { value: slotParams().map(p => new THREE.Vector4(...p)) },
-    flatColour: init.flatColour ?? { value: 0 },
     cityFade: init.cityFade ?? { value: 1 },
     wallGain: init.wallGain ?? { value: 1 },
     roofLayers: init.roofLayers ?? { value: ROOF_LAYERS_OFF },
@@ -865,9 +860,8 @@ cityC *= vSlot.z;
 #else
 cityC *= mix(1.0, wallGain * ${glslFloat(CITY_LIT_LEVEL)}, cityM.r);
 #endif
-if (flatColour > 0.5) cityC = ${records ? 'fr_wall()' : 'vTint'};
 cityLuma = dot(cityC, vec3(0.299, 0.587, 0.114));
-diffuseColor.rgb *= HL_PAINT(vHighlight) ? ${HIGHLIGHT_LINEAR} * ${glslFloat(HIGHLIGHT_ALBEDO)} * pow(flatColour > 0.5 ? 1.0 : cityG, 2.2) : pow(hlDesat(cityC, vHighlight), vec3(2.2));`)
+diffuseColor.rgb *= HL_PAINT(vHighlight) ? ${HIGHLIGHT_LINEAR} * ${glslFloat(HIGHLIGHT_ALBEDO)} * pow(cityG, 2.2) : pow(hlDesat(cityC, vHighlight), vec3(2.2));`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 if (HL_PAINT(vHighlight)) totalEmissiveRadiance += ${HIGHLIGHT_LINEAR} * ${glslFloat(HIGHLIGHT_GLOW)};
 #ifdef CITY_SLOT

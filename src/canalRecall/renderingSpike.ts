@@ -22,14 +22,13 @@ const embed: Embed | undefined = (window as any).__SPIKE_EMBED;
 const q = new URLSearchParams(location.search);
 const num = (key: string, fallback: number) => q.get(key) !== null && Number.isFinite(Number(q.get(key))) ? Number(q.get(key)) : fallback;
 const lat0 = embed?.lat ?? num('lat', 52.3742), lng0 = embed?.lng ?? num('lng', 4.8817), radius = num('radius', 160);
-// The cartoon look this spike opened in was deleted 2026-11-28; the toggle is photo / storybook.
-let look: Look = q.get('look') === 'storybook' ? 'storybook' : 'photo';
+// The cartoon look this spike opened in was deleted 2026-11-28, Storybook 2026-11-29 (#405): photo only.
+const look: Look = 'photo';
 let mode: 'aligned' | 'repeat' = q.get('mode') === 'repeat' ? 'repeat' : 'aligned';
 const kx = 111_320 * Math.cos(lat0 * Math.PI / 180), ky = 110_540;
 const local = ([lng, lat]: number[]): [number, number] => [(lng - lng0) * kx, (lat - lat0) * ky]; // x east, y north
 
 const ROOFS: Record<Look, string[]> = {
-  storybook: ['#b5574a', '#7f93a3', '#6b7785', '#a8786a'],
   photo: ['#8d5a48', '#7c8080', '#9a8f80', '#6e6a68'],
 };
 
@@ -219,9 +218,9 @@ async function main(): Promise<void> {
   const stats = document.createElement('div');
   const rebuild = () => {
     if (world) { scene.remove(world.group); world.group.traverse((o: any) => { o.geometry?.dispose(); }); }
-    scene.background = new THREE.Color(look === 'storybook' ? '#bfe3f5' : '#d9e6ee');
-    ground.material.color.set(look === 'storybook' ? '#f6efe0' : '#efeadf');
-    hemi.intensity = look === 'storybook' ? 2.2 : 1.5;
+    scene.background = new THREE.Color('#d9e6ee');
+    ground.material.color.set('#efeadf');
+    hemi.intensity = 1.5;
     world = buildWorld(features, brick, renderer);
     scene.add(world.group);
     const doorIndex = q.get('door');
@@ -236,8 +235,7 @@ async function main(): Promise<void> {
     const bar = document.createElement('div');
     bar.style.cssText = 'position:fixed;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font:13px system-ui,sans-serif;max-width:calc(100vw - 24px)';
     const button = (label: string, on: () => void) => { const b = document.createElement('button'); b.textContent = label; b.style.cssText = 'padding:7px 12px;border-radius:8px;border:1px solid #0003;background:#fffe;color:#1f2328;cursor:pointer;font:inherit'; b.onclick = on; bar.appendChild(b); return b; };
-    const refresh = () => { lookButton.textContent = `Look: ${look}`; modeButton.textContent = `Windows: ${mode === 'aligned' ? 'fitted to walls' : 'repeating (today)'}`; };
-    const lookButton = button('', () => { look = look === 'storybook' ? 'photo' : 'storybook'; refresh(); rebuild(); });
+    const refresh = () => { modeButton.textContent = `Windows: ${mode === 'aligned' ? 'fitted to walls' : 'repeating (today)'}`; };
     const modeButton = button('', () => { mode = mode === 'aligned' ? 'repeat' : 'aligned'; refresh(); rebuild(); });
     button('Street level', () => { Object.assign(view, { yaw: -75, pitch: 4, dist: 34, ty: 5, tx: 0, tz: 0 }); door = null; place(); renderer.render(scene, camera); });
     button('Overview', () => { Object.assign(view, { yaw: 20, pitch: 28, dist: 70, ty: 6, tx: 0, tz: 0 }); door = null; place(); renderer.render(scene, camera); });

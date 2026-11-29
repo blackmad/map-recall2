@@ -11,7 +11,7 @@
 // after it, time to 90/100 % after the leg ends, plus every chunk build, world cell read, tile and request in pass 2.
 //
 //   ORIGIN=https://canalrecall-blackmad.web.app /tmp/canal-pw.sh node scripts/pan-fill.mjs <out.json> --chrome \
-//     --look storybook --legs "0,-2500;2500,-2500;3000,1500" --note --speed 300 [--qs 'panAhead=0'] [--shots dir]
+//     --legs "0,-2500;2500,-2500;3000,1500" --note --speed 300 [--qs 'panAhead=0'] [--shots dir]
 // Legs are metres east,north of the rider; --note appends the note's camera (1,072 m E, 711 m N of the rider).
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -26,7 +26,6 @@ const stepM = Number(opt('step', '350'));
 const holdS = Number(opt('hold', '20'));
 const everyMs = Number(opt('every', '150'));
 const extraQs = opt('qs', '');
-const look = opt('look', 'storybook');
 const shotsDir = opt('shots', '');
 const latencyMs = Number(opt('latency', '0')), mbps = Number(opt('mbps', '0'));
 const skipRef = opt('ref', '');
@@ -48,7 +47,7 @@ const browser = await chromium.launch({
   ...(useChrome ? { executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' } : {}),
 });
 const [vw, vh] = (process.env.VIEWPORT || '1326x761').split('x').map(Number);
-const qs = `?ride=free&engine=own&buildings3d=${look}${extraQs ? `&${extraQs.replace(/^\?/, '')}` : ''}`;
+const qs = `?ride=free&engine=own${extraQs ? `&${extraQs.replace(/^\?/, '')}` : ''}`;
 const errors = [];
 
 const INIT = () => {

@@ -29,7 +29,7 @@ test('coarse tiles retain local window grouping and palette without shaped roofs
   const previous = extraUsage.record;
   extraUsage.record = () => { reliefCalls++; };
   try {
-    for (const look of ['photo', 'storybook', 'procedural'] as const) {
+    for (const look of ['photo'] as const) {
       const local = buildFeatureChunk([feature], look, 'coarse', streets, [profile]);
       const fallback = buildFeatureChunk([feature], look, 'coarse', streets);
       assert.notDeepEqual(local.tints, fallback.tints, `${look}: local palette reaches coarse walls`);
@@ -61,9 +61,9 @@ test('coarse tiles retain local window grouping and palette without shaped roofs
 
 test('unsupported and untextured coarse surfaces remain unchanged', () => {
   const empty = { ...profile, confidence: .1 };
-  for (const look of ['photo', 'untextured'] as const) {
+  for (const look of ['photo'] as const) {
     const noProfiles = buildFeatureChunk([feature], look, 'coarse', streets);
-    const candidate = buildFeatureChunk([feature], look, 'coarse', streets, look === 'untextured' ? [profile] : [empty]);
+    const candidate = buildFeatureChunk([feature], look, 'coarse', streets, [empty]);
     assert.deepEqual(candidate, noProfiles);
   }
   const kit = { ...feature, properties: { ...feature.properties, kitWall: 'flat', kitWallHex: '#777777' } };

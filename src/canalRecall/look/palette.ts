@@ -17,10 +17,10 @@ import { measuredSingleGainOn } from './measuredSingleGain';
  *  - one roof-tone table and the flat-roof greys;
  *  - the `materialSlot` → texture cell / tint mapping that recipe GLBs and
  *    landmark GLBs carry;
- *  - the Building looks (photo / procedural / storybook / untextured) as
- *    parameter sets, not as branches scattered through the renderer (the
- *    cartoon look and the `?look=toon` mode built on it were deleted
- *    2026-11-28: every viewer sees the player's look).
+ *  - the one Building look, photo, as a parameter set (the cartoon look and
+ *    `?look=toon` were deleted 2026-11-28; Painted (procedural), Storybook
+ *    and Untextured, their palettes, cells and shader branches 2026-11-29,
+ *    #405: every player sees the same view).
  *
  * Every value here is a display prior, never evidence about a building.
  * Values were moved verbatim: the default render path is pixel-identical to
@@ -32,40 +32,19 @@ import { measuredSingleGainOn } from './measuredSingleGain';
 // Looks
 // ---------------------------------------------------------------------------
 
-/** The looks whose bay cells are painted from drawings (bayTextures.ts). */
-export type TexturedLook = 'photo' | 'storybook';
-/** The Building-look setting. */
-export type BuildingLook = 'procedural' | 'untextured' | TexturedLook;
-export const BUILDING_LOOKS: readonly BuildingLook[] = ['photo', 'procedural', 'storybook', 'untextured'];
-
-/** How authored (photo-natural) colours shift into a look; identity when undefined. */
-export type ToneShift = {
-  /** Degrees added to the hue. */
-  hueShift: number;
-  satMul: number;
-  satAdd: number;
-  /** Lightness at or above this is transformed; darker colours (glass, iron) keep theirs. */
-  keepDarkBelow: number;
-  lightMul: number;
-  lightAdd: number;
-  lightMax: number;
-};
+/** The look whose bay cells are painted from drawings (bayTextures.ts): photo, the only one since 2026-11-29 (#405). */
+export type TexturedLook = 'photo';
+/** The Building look: photo for every player (#405). Kept as a type so call sites name what they draw. */
+export type BuildingLook = TexturedLook;
+export const BUILDING_LOOKS: readonly BuildingLook[] = ['photo'];
 
 export type LookVariant = {
-  /** Which texture-array cell set the facade shader samples. */
-  cells: 'procedural' | TexturedLook;
-  /** Vertex colour only: no brick, tile or grain from any cell. */
-  flatColour: boolean;
   /** calmBayLayers: how far wall pixels are pulled toward their mean (brick reads as colour, not speckle). */
   wallPull: number;
   /** calmBayLayers: how much the darkest glass is lifted toward mid grey. */
   glassLift: number;
-  /** calmBayLayers: neutralise the brick photo and lift its mean to ~0.88 (photo only). */
+  /** calmBayLayers: neutralise the brick photo and lift its mean to ~0.88. */
   liftBrick: boolean;
-  /** Painted cells are drawn as outlined, flat-filled shapes (bayTextures.ts). */
-  outline: boolean;
-  /** Landmark fronts and kits: authored colour → this look (landmarkFronts.ts lookHex). */
-  tone?: ToneShift;
   /**
    * Shared frame only (lit facades): gain on the wall cell so its mean is 1,
    * i.e. the wall shows its tint, as a recipe house's or landmark's brick slot
@@ -79,23 +58,9 @@ export type LookVariant = {
 /** calmBayLayers lifts the photo look's wall cells to this mean (0..255). */
 export const PHOTO_WALL_CELL_MEAN = 225;
 
-/** Ink colour for the illustrated looks' outlines. */
-export const OUTLINE_INK = '#3b2a2a';
-
-const PHOTO_CALM = { wallPull: 0.7, glassLift: 0.5, liftBrick: true } as const;
-const DRAWN_CALM = { wallPull: 0.35, glassLift: 0.25, liftBrick: false } as const;
-
 export const LOOK_VARIANTS: Record<BuildingLook, LookVariant> = {
-  photo: { cells: 'photo', flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 255 / PHOTO_WALL_CELL_MEAN },
-  procedural: { cells: 'procedural', flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 1 },
-  untextured: { cells: 'procedural', flatColour: true, ...PHOTO_CALM, outline: false, litWallGain: 1 },
-  // Storybook warms and lifts the natural palette a little, as an illustrator would.
-  storybook: { cells: 'storybook', flatColour: false, ...DRAWN_CALM, outline: true, litWallGain: 1,
-    tone: { hueShift: -4, satMul: 1.15, satAdd: 0, keepDarkBelow: 0, lightMul: 1, lightAdd: 0.03, lightMax: 0.9 } },
+  photo: { wallPull: 0.7, glassLift: 0.5, liftBrick: true, litWallGain: 255 / PHOTO_WALL_CELL_MEAN },
 };
-
-/** The texture-cell set a look samples (`untextured` reuses procedural cells for layer indices). */
-export const cellSetOf = (look: BuildingLook): 'procedural' | TexturedLook => LOOK_VARIANTS[look].cells;
 
 // ---------------------------------------------------------------------------
 // Colour utilities
@@ -126,39 +91,6 @@ export function hslToRgb([h, s, l]: RGB): RGB {
   return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
 }
 const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-
-// The front transform's own HSL pair (landmarkFronts.ts, kept bit-exact: it
-// rounds differently from rgbToHsl/hslToRgb above, and fronts are authored
-// against it).
-const frontHsl = (hex: string): [number, number, number] => {
-  const n = parseInt(hex.replace('#', ''), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
-  const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
-  if (!d) return [0, 0, l];
-  const s = d / (1 - Math.abs(2 * l - 1));
-  const h = max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return [h * 60, s, l];
-};
-const frontHex = ([h, s, l]: [number, number, number]) => {
-  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
-  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
-  return '#' + [r, g, b].map(v => Math.round(Math.min(1, Math.max(0, v + m)) * 255).toString(16).padStart(2, '0')).join('');
-};
-
-/**
- * An authored (natural, photo-look) colour in a Building look. Fronts and kits
- * are authored once in measured colours; each look's `tone` shifts them so a
- * landmark sits in the look like its neighbours do without per-look authoring.
- */
-export function lookHex(hex: string, look: BuildingLook): string {
-  const t = LOOK_VARIANTS[look].tone;
-  if (!t) return hex;
-  const [h, s, l] = frontHsl(hex);
-  // Branches keep the original arithmetic bit-for-bit (no `+ 0`, no `% 360` without a shift).
-  const hue = t.hueShift ? (h + 360 + t.hueShift) % 360 : h;
-  const sat = Math.min(1, t.satAdd ? s * t.satMul + t.satAdd : s * t.satMul);
-  const light = l < t.keepDarkBelow ? l : Math.min(t.lightMax, t.lightAdd ? l + t.lightAdd : l * t.lightMul);
-  return frontHex([hue, sat, light]);
-}
 
 // ---------------------------------------------------------------------------
 // Eras: one scheme, 1860 / 1915 / 1945
@@ -196,10 +128,7 @@ export const MEASURED_SLATE: readonly string[] = ['#76808f', '#606b79', '#8c939c
 
 /** Roof colours per look: pantile and slate (a look's own tones, picked by the plan's `tone`). */
 export const ROOF_TONES: Record<BuildingLook, { tile: readonly string[]; slate: readonly string[] }> = {
-  procedural: { tile: ['#b5543a', '#a8482f', '#c0603f', '#9c4a35'], slate: MEASURED_SLATE },
-  untextured: { tile: ['#b5543a', '#a8482f', '#c0603f', '#9c4a35'], slate: MEASURED_SLATE },
   photo: { tile: ['#b5543a', '#a8482f', '#c0603f', '#9c4a35'], slate: MEASURED_SLATE },
-  storybook: { tile: ['#b9553a', '#a94a33', '#c46a45'], slate: ['#556070', '#4a5666', '#657282'] },
 };
 /**
  * Flat roofs: three kinds a reader can tell apart from 200 m, not one mid-grey
@@ -261,7 +190,7 @@ export function roofTone(look: BuildingLook, material: 'tile' | 'slate', tone: n
 }
 
 // ---------------------------------------------------------------------------
-// Walls: bay-cell looks (photo / storybook)
+// Walls: the photo look's bay cells
 // ---------------------------------------------------------------------------
 
 /** Wall colour for a building with no facade and no mapped colour (MapLibre's neutral building colour). */
@@ -271,20 +200,11 @@ export const DEFAULT_FACADE_WALL_HEX = '#a4523b';
 /** Shop signature colour when the extract names none. */
 export const DEFAULT_SHOP_SIGN_HEX = '#1f4d3a';
 
-const ILLUSTRATED_WALLS = ['#d9674a', '#e58a5c', '#eab85f', '#f0dfb8', '#e5a396', '#9dbb9b', '#7ea3c2', '#c9714a', '#f2c14e', '#b9a1c9'];
-const ILLUSTRATED_ACCENTS = ['#2a8c8c', '#e0a526', '#d9453d', '#2c4a7c', '#7a3b6e', '#2f6b45', '#4aa3d9'];
-const ILLUSTRATED: Record<Period, { walls: string[]; accents: string[] }> = {
-  canal: { walls: ILLUSTRATED_WALLS, accents: ILLUSTRATED_ACCENTS },
-  c19: { walls: ILLUSTRATED_WALLS, accents: ILLUSTRATED_ACCENTS },
-  school: { walls: ['#9c5a42', '#8a4b3a', '#a8664c', '#7a4a40'], accents: ['#2c4a7c', '#2a8c8c', '#e0a526'] },
-  modern: { walls: ['#f4efe6', '#dcdcd6', '#e9d9c0', '#b9c4cc', '#f0c9a9'], accents: ['#2a8c8c', '#d9453d', '#2c4a7c', '#e0a526'] },
-};
 const PHOTO_PASTEL = ['#ffffff', '#f2d9c8', '#d9b9a4', '#e6c9b0', '#c9a38c', '#f0e4d2', '#ffd9b0', '#e8c0b0', '#d0c8c0'];
 const PHOTO_DARK_ACCENTS = ['#243a2f', '#1f2a3a', '#3a1f1c', '#222222', '#2f4a3c', '#6b2b2b', '#2c3e50'];
 
 /** Archetype wall and accent palettes per look (the spike's palettes; `paletteFor`). */
 export const PALETTES: Record<TexturedLook, Record<Period, { walls: string[]; accents: string[] }>> = {
-  storybook: ILLUSTRATED,
   photo: {
     canal: { walls: PHOTO_PASTEL, accents: PHOTO_DARK_ACCENTS },
     c19: { walls: PHOTO_PASTEL, accents: PHOTO_DARK_ACCENTS },
@@ -299,8 +219,6 @@ export const PALETTES: Record<TexturedLook, Record<Period, { walls: string[]; ac
  * the way they do on the streets.
  */
 export const PHOTO_WALLS = ['#b05a40', '#b05a40', '#a24d38', '#bd6a45', '#9a5846', '#8c5a48', '#c58b5e', '#d3b184', '#a8766a', '#7f6258', '#d9c5a4'];
-/** Storybook: the natural palette, slightly warmed and softened, as an illustrator would paint it. */
-export const STORYBOOK_WALLS = ['#c8664a', '#c8664a', '#b9583f', '#d98b5f', '#e0b36a', '#ead9b0', '#c9a08c', '#b87a5c', '#9bb09a', '#8aa4b8', '#d9b995'];
 
 /**
  * Wall colours by period (user 2026-10-02, from the real-vs-game sheet: "one brick palette"
@@ -317,12 +235,6 @@ export const PERIOD_WALLS: Record<TexturedLook, Record<Period, readonly string[]
     school: ['#8c4a38', '#7a4535', '#9a5240', '#6e3d33', '#a85a3c', '#5e3a32', '#b0603f'],
     modern: ['#c9b79a', '#b9ad9a', '#a8a49c', '#d3c6ad', '#8f8a82', '#bfb3a0', '#9c7a62', '#b05a40'],
   },
-  storybook: {
-    canal: ['#b9583f', '#9a4a38', '#7a4a3c', '#4a5048', '#3f4a5a', '#ead9b0', '#c8664a'],
-    c19: ['#c8664a', '#d98b5f', '#e0b36a', '#ead9b0', '#d9b995', '#c9a08c', '#c8664a'],
-    school: ['#a8553f', '#9a5a48', '#b87a5c', '#c8664a', '#8a4e40'],
-    modern: null,
-  },
 };
 
 /**
@@ -331,7 +243,6 @@ export const PERIOD_WALLS: Record<TexturedLook, Record<Period, readonly string[]
  */
 export const GROUND_PAINTS: Record<TexturedLook, readonly string[]> = {
   photo: ['#f1eee6', '#f1eee6', '#f1eee6', '#e8dfc9', '#e8dfc9', '#2b2d2c', '#2f4a3a', '#5a2a26', '#25344a', '#8b8f8c'],
-  storybook: ['#f6f1e4', '#f6f1e4', '#f6f1e4', '#efe2c2', '#efe2c2', '#3a3d3c', '#3f6a52', '#8a3b33', '#3a527a', '#a3a8a4'],
 };
 
 // ---------------------------------------------------------------------------

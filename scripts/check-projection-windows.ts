@@ -21,7 +21,7 @@ import { cutWindows, projectionProbe, type ProjectionProbeRow } from '../src/can
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 // Postjesweg (d99e51), Jacob van Lennepkade (e058c8, 1a223c), Slotervaart / Stadionbuurt (18a9d3), Bellamyplein (47d096).
 const TILES = (arg('tiles') ?? '8412/5384,8413/5384,8411/5384').split(',');
-const look = (arg('look') ?? 'storybook') as BuildingLook;
+const look = (arg('look') ?? 'photo') as BuildingLook;
 const PIN = 'NL.IMBAG.Pand.0363100012104321';
 
 const rows: ProjectionProbeRow[] = [];

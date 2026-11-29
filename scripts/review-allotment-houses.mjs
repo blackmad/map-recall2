@@ -21,12 +21,10 @@ try {
 
   await page.locator('[data-place="nut"]').click();
   await page.waitForFunction(()=>Math.abs(document.querySelector('iframe').contentWindow.canalRecallGame.vectorMap.camera.center().lng-4.8603)<.0001);
-  await page.locator('#look').selectOption('storybook');
-  await page.waitForFunction(()=>document.querySelector('iframe').contentWindow.canalRecallGame.vectorMap._threeBuildings.look==='storybook');
-  report.demo=await page.evaluate(()=>{const v=document.querySelector('iframe').contentWindow.canalRecallGame.vectorMap;return{pass:true,parkButton:true,lookSwitch:true,treeLayer:{ready:v._inventoryTrees?.ready,enabled:v._inventoryTrees?.enabled,trees:v._inventoryTrees?.debugTrees,authoredTrees:v._inventoryTrees?.debugAuthoredTrees,sourceTotal:v._inventoryTrees?.index?.trees},status:document.querySelector('#status').textContent,gardenResident:v._threeBuildings.lastFeatures.filter(f=>f.properties.allotmentHouse).length,chunks:v._threeBuildings.chunks.size,suspended:v._completeCity.suspended,facadesOutOfZoom:v._facadesOutOfZoom};});
+  report.demo=await page.evaluate(()=>{const v=document.querySelector('iframe').contentWindow.canalRecallGame.vectorMap;return{pass:true,parkButton:true,treeLayer:{ready:v._inventoryTrees?.ready,enabled:v._inventoryTrees?.enabled,trees:v._inventoryTrees?.debugTrees,authoredTrees:v._inventoryTrees?.debugAuthoredTrees,sourceTotal:v._inventoryTrees?.index?.trees},status:document.querySelector('#status').textContent,gardenResident:v._threeBuildings.lastFeatures.filter(f=>f.properties.allotmentHouse).length,chunks:v._threeBuildings.chunks.size,suspended:v._completeCity.suspended,facadesOutOfZoom:v._facadesOutOfZoom};});
   report.demo.forcedIntroSuspension=stress;
   if(!report.demo.gardenResident||!report.demo.chunks||report.demo.suspended||report.demo.facadesOutOfZoom)throw Error('Demo building streaming did not resume');
-  console.log('Interactive demo boots, park selector and look switch pass.');
+  console.log('Interactive demo boots, and park selector pass.');
  } else for(const mobile of [false,true]){
   const page=await browser.newPage({viewport:mobile?{width:430,height:850}:{width:1440,height:1000},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
   watch(page);page.on('pageerror',e=>report.errors.push(e.message));
@@ -45,7 +43,7 @@ try {
   const targets=[{id:'sloterdijkermeer-wide',center:[4.853,52.38725],zoom:16.8,pitch:50,bearing:-25},{id:'sloterdijkermeer-south-heldout',center:[4.8508,52.38665],zoom:18.5,pitch:60,bearing:35},{id:'nut-en-genoegen-heldout',center:[4.8603,52.3872],zoom:18.3,pitch:60,bearing:-25},{id:'railway-transition',center:[4.8557,52.38825],zoom:18.4,pitch:58,bearing:155}];
   for(const camera of targets){
    const riderBefore=await page.evaluate(()=>({x:canalRecallGame.player.x,y:canalRecallGame.player.y}));
-   await page.evaluate(async camera=>{const v=canalRecallGame.vectorMap;v.setBuildingLook('photo');await v.setBuildingsLook('photo');(v.map ?? v.cameraMap).jumpTo(camera);v._facadesOutOfZoom=false;v._applyFacadeState();v._syncFacadeZoom(camera.zoom);v._completeCity.setSuspended(false);v._threeBuildings.setDetailCentre(...camera.center);v._completeCity.followCamera();(v.map ?? v.cameraMap).triggerRepaint();},camera);
+   await page.evaluate(async camera=>{const v=canalRecallGame.vectorMap;(v.map ?? v.cameraMap).jumpTo(camera);v._facadesOutOfZoom=false;v._applyFacadeState();v._syncFacadeZoom(camera.zoom);v._completeCity.setSuspended(false);v._threeBuildings.setDetailCentre(...camera.center);v._completeCity.followCamera();(v.map ?? v.cameraMap).triggerRepaint();},camera);
    await idle();
    const data=await page.evaluate(async()=>{
     const v=canalRecallGame.vectorMap,t=v._threeBuildings,intervals=[];let last=performance.now();
