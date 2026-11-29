@@ -8,8 +8,8 @@ import { FRAME_POSES } from '../../scripts/perf/framePoses';
 // from BURN_AFTER_S for BURN_FOR_S seconds. The spec records the notch, the ladder and each second's share of drawn
 // frames on time (within 1.5 target periods) and checks the governor stepped down under the load and came back to
 // notch 0 within 30 s of its end. A timing spec: run it alone in the normal slot on a quiet GPU, never as a merge gate.
-//   PW_PORT=<port> GPU_BURN=400 /tmp/canal-pw.sh npx playwright test tests/e2e/detail-governor.spec.ts --project=desktop --workers=1
-const BURN = Number(process.env.GPU_BURN ?? 400);
+//   PW_PORT=<port> GPU_BURN=1500 /tmp/canal-pw.sh npx playwright test tests/e2e/detail-governor.spec.ts --project=desktop --workers=1
+const BURN = Number(process.env.GPU_BURN ?? 1500);
 const BURN_AFTER_S = Number(process.env.GPU_BURN_AFTER ?? 30);
 const BURN_FOR_S = Number(process.env.GPU_BURN_FOR ?? 15);
 const TAIL_S = Number(process.env.GPU_BURN_TAIL ?? 45);
