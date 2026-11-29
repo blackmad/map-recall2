@@ -1,5 +1,5 @@
 {
-  "toolchain": "a675eea898f4744b1776a9f0ee9c1ab3b9ab999b3dc7bfb372ca25a318b3db3c",
+  "toolchain": "53086fbb5aa2409587201c68ba187f46d8a45476b5275b23ca71da8eff3e154d",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -347,6 +347,7 @@
     "mondriaan-tower": "921bf11e295eadc0175bb06b413f0e85e700bc3f322828a493ee954c6ce464b6",
     "monk-amsterdam": "fce9bacab6c5cec534aa4cf8282c97c8874fe3c1402cc9bc327919c396521861",
     "montelbaanstoren-amsterdam": "f0c9e7099738c292c95ff8065d39a65bc85d55e194f4e91651f860ae7a1d202c",
+    "monument-indie-nederland": "a508faf66eeb63c1912bde62d41a2754675a56108787d1c53395993fe7e352e5",
     "morgan-mees": "559bcbecb7f27160577c8d60d16877b4ac167414ba5ef09b0d044391b4ad7126",
     "motorkade-1": "cd6c347b0d48631070c612305b1f2287a75bcacc0fbc0cfb3a9e0247e0413cec",
     "moulin-rouge-amsterdam": "abae4f40e7b21c085fc169af64d2452f825adcb502b1cd0be3b8ce110060cf88",

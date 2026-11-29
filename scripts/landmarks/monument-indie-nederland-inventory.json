@@ -1,0 +1,238 @@
+{
+ "schemaVersion": 1,
+ "id": "monument-indie-nederland",
+ "pand": "0363100012186954",
+ "brief": "scripts/landmarks/monument-indie-nederland-brief.md",
+ "signature": [
+  "m-columns",
+  "m-crown",
+  "m-statue",
+  "m-pedestal",
+  "m-arcade",
+  "m-pond",
+  "m-pavilions"
+ ],
+ "walls": [
+  {
+   "tag": "w01-247",
+   "bearing": 247,
+   "lengthM": 3.8,
+   "centre": [
+    4.865654,
+    52.3501655
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002796_pano_0006_000248",
+   "capturedAt": "2022-09-05",
+   "checked": true,
+   "items": [
+    {
+     "id": "m-columns",
+     "kind": "tower",
+     "where": "the twin dark-brick column, two shafts 1 m wide and ~2.6 m deep, 3 m apart, 18.7 m tall",
+     "approxSizeM": [
+      4.0,
+      18.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002796_pano_0006_000248"
+    },
+    {
+     "id": "m-arcade",
+     "kind": "colonnade",
+     "where": "the long low brick wall either side of the column, pierced by six round arches each side that run down to the ground, with a dark coping",
+     "approxSizeM": [
+      88,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002796_pano_0006_000248"
+    },
+    {
+     "id": "m-back-cladding",
+     "kind": "other",
+     "where": "light stone blocks flanking the column foot where the wall meets it, standing just over the coping (~4.3 m)",
+     "approxSizeM": [
+      1.3,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002796_pano_0006_000248"
+    },
+    {
+     "id": "m-planter-walls",
+     "kind": "other",
+     "where": "low brick planter walls on the lawn in front of the arcade",
+     "approxSizeM": [
+      28,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002796_pano_0006_000248",
+     "how": "two straight 0.7 m brick walls; their hedges are left to the vegetation layer"
+    },
+    {
+     "id": "m-lamp",
+     "kind": "lamp",
+     "where": "a white lamp post on the path",
+     "approxSizeM": [
+      0.3,
+      8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002796_pano_0006_000248",
+     "skip": {
+      "reason": "too-small",
+      "note": "street furniture, not part of the monument; the city lamp layer places lamps"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-67",
+   "bearing": 67,
+   "lengthM": 3.8,
+   "centre": [
+    4.865685,
+    52.3501735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_12-06-07_02803",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "m-crown",
+     "kind": "other",
+     "where": "the light metal \"stralenboog\" over the columns: a ring arch rising ~3 m over the column tops with rays fanning out to ~5 m",
+     "approxSizeM": [
+      3.2,
+      5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_12-06-07_02803",
+     "how": "an extruded semicircular band on two legs off the column tops and eleven tapered rays, alternating long and short"
+    },
+    {
+     "id": "m-pedestal",
+     "kind": "other",
+     "where": "the light stone pedestal between and in front of the columns, ~2.75 m wide and ~3.6 m tall, with a plinth and a cap",
+     "approxSizeM": [
+      2.75,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_12-06-07_02803"
+    },
+    {
+     "id": "m-statue",
+     "kind": "sculpture",
+     "where": "the standing woman with the law scroll on the pedestal, ~4.8 m",
+     "approxSizeM": [
+      1.3,
+      4.8
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_12-06-07_02803",
+     "how": "a draped figure from two tapered cylinders and a head, with the scroll held before her"
+    },
+    {
+     "id": "m-lions",
+     "kind": "sculpture",
+     "where": "the two small lions flanking her feet (\"Mien met de hondjes\")",
+     "approxSizeM": [
+      0.45,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-07-29_12-06-07_02803",
+     "how": "a body block and a head block each side"
+    },
+    {
+     "id": "m-pond",
+     "kind": "other",
+     "where": "the U-shaped pond in front of the monument with a low stone kerb and a row of small fountain jets",
+     "approxSizeM": [
+      14.6,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_12-06-07_02803"
+    },
+    {
+     "id": "m-jets",
+     "kind": "other",
+     "where": "the small fountain jets in the pond",
+     "approxSizeM": [
+      0.1,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-29_12-06-07_02803",
+     "skip": {
+      "reason": "temporary",
+      "note": "the jets run only in season and are thin water columns the engine cannot draw as solids"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-67",
+   "bearing": 67,
+   "lengthM": 3.3,
+   "centre": [
+    4.8657155,
+    52.3501475
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001705_pano_0000_000824",
+   "capturedAt": "2020-05-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "m-curls",
+     "kind": "other",
+     "where": "the wall ends curl back 180 degrees towards the pond and return, with stone benches inside the curls (PDOK orthophoto)",
+     "approxSizeM": [
+      5,
+      4.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001705_pano_0000_000824",
+     "how": "eight wall segments round each curl, a 3 m return and a stone bench"
+    },
+    {
+     "id": "m-pavilions",
+     "kind": "other",
+     "where": "the two brick pavilions at the ends of the quay along the Noorder Amstelkanaal, each under a concave tiled roof sweeping up to a fin, with a white fascia and a small window towards the water (2021 canal panoramas, pand 570748)",
+     "approxSizeM": [
+      3.6,
+      6.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001705_pano_0000_000824",
+     "how": "a brick block from the quay up to a white fascia, a concave extruded tiled roof rising to a 4.4 m fin over the land end, a dark window and steps"
+    },
+    {
+     "id": "m-quay",
+     "kind": "other",
+     "where": "the brick quay wall along the canal with a hedge on top (pand 570748)",
+     "approxSizeM": [
+      150,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001705_pano_0000_000824",
+     "how": "a brick wall from the water up to 0.35 m above the street along the mapped canal edge, a 1 m hedge behind it"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
