@@ -26,6 +26,7 @@
  */
 import fs from 'node:fs';
 import { grid, local, near, bagUses, bagKey, type Building } from './city.ts';
+import { chainOwnFront } from '../../src/canalRecall/retailChains.ts';
 import { templateForTags, REAL_ONLY_TEMPLATES, realAccepted, CHAIN_TEMPLATES, type RetailTemplate } from '../../src/canalRecall/retailTemplates.ts';
 import { chainForTags, RETAIL_CHAINS } from '../../src/canalRecall/retailChains.ts';
 import { bagAllowsShop } from '../../src/canalRecall/shopGate.ts';
@@ -44,14 +45,17 @@ const neutral = new Set(templates.neutral ?? []), quiet = new Set(templates.quie
 const bespoke = new Set<string>();
 for (const c of JSON.parse(fs.readFileSync('public/canal-drive/ordinary-buildings-data/chunks.json', 'utf8')).chunks) for (const id of c.suppress ?? []) bespoke.add(String(id));
 for (const v of Object.values<any>(JSON.parse(fs.readFileSync(`${EX}/kit-pands.json`, 'utf8')).ids)) if (v.pand) bespoke.add(`NL.IMBAG.Pand.${v.pand}`);
-const drawnTemplate = (t: string) => !(REAL_ONLY_TEMPLATES as readonly string[]).includes(t) || realAccepted(t);
+// An own-front chain (CHAINS_OWN_FRONT) draws its real-only type template whether or not the look won, as
+// threeBuildingFeatures does; without this the census counted pipoos on JPH as held while the game drew it.
+const drawnTemplate = (t: string, word?: string) => !(REAL_ONLY_TEMPLATES as readonly string[]).includes(t) || realAccepted(t)
+  || (!!word && word.startsWith('@') && chainOwnFront(word.slice(1)));
 type State = 'dressed' | 'bespoke' | 'generic' | 'quietShop' | 'quiet';
 function stateOf(id: string): { state: State; template?: string; kind?: string } {
   if (bespoke.has(id)) return { state: 'bespoke' };
   const row = templates.buildings[id], t = row ? templates.templates[row[0]] : undefined;
   const isQuiet = quiet.has(id) || (!neutral.has(id) && shopfronts.buildings[id] === undefined && !t);
   const shopBag = bagAllowsShop(bagUses[bagKey(id)]);
-  if (t && drawnTemplate(t) && !isQuiet) return { state: 'dressed', template: t };
+  if (t && drawnTemplate(t, row?.[3]) && !isQuiet) return { state: 'dressed', template: t };
   if (isQuiet) return { state: shopBag ? 'quietShop' : 'quiet', template: t };
   const k = shopfronts.buildings[id];
   return { state: 'generic', template: t, kind: k === undefined ? 'groundShop(neutral)' : shopfronts.kinds[k] };
