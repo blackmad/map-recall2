@@ -22,7 +22,7 @@ jobs:
   # One job per (profile, pose): on the runner's software GL a desktop pose takes ~10 s a frame, so 13 poses in one
   # browser ran past every timeout (run 33999be021: westerkerk timed out, the test timeout closed the browser, and the
   # other 12 reported "not measured"). Each pose now gets its own runner, its own browser and stretched waits
-  # (FRAME_COUNTS_TIME_SCALE), and desktop streams at DPR 1 before counting at DPR 2 (FRAME_COUNTS_SETTLE_DPR); the
+  # (FRAME_COUNTS_TIME_SCALE), and desktop streams at DPR 0.25 before counting at DPR 2 (FRAME_COUNTS_SETTLE_DPR); the
   # gate job reads all of them. The pose list is scripts/perf/framePoses.ts: a pose
   # missing here is "not measured" in the gate, so the list cannot silently drift.
   counts:
@@ -49,14 +49,16 @@ jobs:
         env:
           FRAME_POSES: ${{ matrix.pose }}
           FRAME_COUNTS_TIME_SCALE: '6'
-          # Desktop: stream the world in at DPR 1 (a DPR-2 software-GL frame took ~18 s, run 46233441781), count at DPR 2.
-          FRAME_COUNTS_SETTLE_DPR: ${{ matrix.profile == 'desktop' && '1' || '' }}
+          # Desktop: stream the world in at DPR 0.25 (a DPR-2 software-GL frame took ~18 s, run 46233441781; at DPR 1 belt-36s
+          # installed a landmark pair every ~20 s, run 46248771110), count at DPR 2. Same counts on the Mac (lane r25-b).
+          FRAME_COUNTS_SETTLE_DPR: ${{ matrix.profile == 'desktop' && '0.25' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: frame-counts-${{ matrix.profile }}-${{ matrix.pose }}
           path: |
             artifacts/frame-counts/
+            artifacts/frame-counts-diag/
             playwright-report/
           retention-days: 14
 
