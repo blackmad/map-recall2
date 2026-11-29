@@ -1,10 +1,10 @@
 {
  "face": "nassau-145-152",
- "startedAt": "2026-11-29T20:31:57.013Z",
+ "startedAt": "2026-11-29T22:26:41.358Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
-  "partition": "claude-sonnet-5-5"
+  "partition": "claude-haiku-5-5"
  },
  "stages": {
   "facts": {
@@ -137,6 +137,96 @@
     }
    ]
   },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      17,
+      16.4
+     ],
+     "wall": [
+      "#4b452e",
+      "#443f34"
+     ],
+     "family": "dark",
+     "how": "chosen"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      15.7,
+      15.6
+     ],
+     "wall": [
+      "#5c5744",
+      "#3e3a2d"
+     ],
+     "family": "dark",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      15.72,
+      15.6
+     ],
+     "wall": [
+      "#796545",
+      "#7c5544"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      17.23,
+      15.9
+     ],
+     "wall": [
+      "#4e4632",
+      "#3f3a2d"
+     ],
+     "family": "dark",
+     "how": "clamped"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      15.82,
+      15.9
+     ],
+     "wall": [
+      "#797053",
+      "#916044"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    },
+    {
+     "n": 6,
+     "eaves": [
+      15.78,
+      15.7
+     ],
+     "wall": [
+      "#b8855b",
+      "#b27a61"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Stepped gable across the full front. The shoulders are read at the lowest steps, about 16.3–16.5 m.",
+    "2: Heavy stucco cornice. A dormer gable sits above it. The wall is dark grey-brown, so it could also be brown brick; the family is uncertain.",
+    "3: Heavy stucco cornice that continues from plot 2. The dormer above it is ignored.",
+    "4: Bell/mansard-shaped gable across the full width. The shoulders are read where its sloped sides begin. The wall is dark brown-black.",
+    "5: Heavy stucco cornice. The dormer above it is ignored.",
+    "6: Heavy stucco cornice that continues from plot 5. The dormer above it is ignored."
+   ]
+  },
   "partition": {
    "method": "code+model",
    "designs": [
@@ -155,13 +245,11 @@
     {
      "id": "d2",
      "plots": [
-      "0363100012161422",
-      "0363100012159694"
+      "0363100012161422"
      ],
      "crowns": [
       [
-       "0363100012161422",
-       "0363100012159694"
+       "0363100012161422"
       ]
      ],
      "mirrored": []
@@ -170,12 +258,14 @@
      "id": "d3",
      "plots": [
       "0363100012157426",
-      "0363100012160704"
+      "0363100012160704",
+      "0363100012159694"
      ],
      "crowns": [
       [
        "0363100012157426",
-       "0363100012160704"
+       "0363100012160704",
+       "0363100012159694"
       ]
      ],
      "mirrored": []
@@ -201,12 +291,12 @@
     "cached": false,
     "usage": {
      "input": 4,
-     "cacheCreation": 24343,
-     "cacheRead": 18178,
-     "output": 5082,
-     "total": 47607
+     "cacheCreation": 26772,
+     "cacheRead": 18830,
+     "output": 6809,
+     "total": 52415
     },
-    "ms": 35096,
+    "ms": 56776,
     "repair": false
    },
    {
@@ -214,12 +304,12 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 11579,
-     "cacheRead": 1537,
-     "output": 1610,
-     "total": 14728
+     "cacheCreation": 13448,
+     "cacheRead": 1705,
+     "output": 3434,
+     "total": 18589
     },
-    "ms": 9935,
+    "ms": 21294,
     "repair": true
    }
   ],
@@ -232,7 +322,7 @@
     "firstErrors": [
      "Invalid block face nassau-145-152-d1:",
      "Invalid intent nassau-164843:",
-     "front front0.windowHead: a relieving arch needs archRing {colour}"
+     "front front0.windowHead.archRing: style \"none\" draws only the keystone; set keystone: true"
     ],
     "errors": [],
     "settled": []
@@ -240,10 +330,13 @@
    {
     "design": "d2",
     "plots": [
-     2,
-     6
+     2
     ],
-    "firstErrors": [],
+    "firstErrors": [
+     "Invalid block face nassau-145-152-d2:",
+     "Invalid intent nassau-161422:",
+     "front front0.bandLines: only with bands \"painted\""
+    ],
     "errors": [],
     "settled": []
    },
@@ -251,9 +344,14 @@
     "design": "d3",
     "plots": [
      3,
-     5
+     5,
+     6
     ],
-    "firstErrors": [],
+    "firstErrors": [
+     "Invalid block face nassau-145-152-d3:",
+     "Invalid intent nassau-157426:",
+     "front front0.bandLines: only with bands \"painted\""
+    ],
     "errors": [],
     "settled": []
    },
@@ -265,7 +363,8 @@
     "firstErrors": [
      "Invalid block face nassau-145-152-d4:",
      "Invalid intent nassau-160273:",
-     "front front0.windowHead: a relieving arch needs archRing {colour}"
+     "front front0.bandLines: only with bands \"painted\"",
+     "front front0.windowHead.archRing: style \"none\" draws only the keystone; set keystone: true"
     ],
     "errors": [],
     "settled": []
@@ -295,25 +394,25 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip unread or no consensus ([2,1]); not gated",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 4 (100 % of 2 plots) vs model 3",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null,4,2]); not gated",
       "design": "d3"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "detail": "window columns: strip unread or no consensus ([null,3,1]); not gated",
       "design": "d3"
      },
      {
@@ -331,7 +430,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 0.793 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.402 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -341,10 +440,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "164843 ok; 161422 ok; 157426 ok; 160273 ok; 160704 hue +15 deg, too grey (-0.13); 159694 too saturated (+0.20)"
+      "detail": "164843 ok; 161422 ok; 157426 hue -14 deg, too saturated (+0.09), too light (+0.11); 160273 ok; 160704 ok; 159694 ok"
      }
     ],
-    "triangles": 15343,
+    "triangles": 15845,
     "instancing": {
      "groups": [
       [
@@ -352,7 +451,7 @@
        5
       ]
      ],
-     "savedPercent": 16.4
+     "savedPercent": 15.8
     }
    },
    {
@@ -378,25 +477,25 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip unread or no consensus ([2,1]); not gated",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 4 (100 % of 2 plots) vs model 3",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null,4,2]); not gated",
       "design": "d3"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "detail": "window columns: strip unread or no consensus ([null,3,1]); not gated",
       "design": "d3"
      },
      {
@@ -414,7 +513,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 0.998 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.006 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -424,10 +523,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "164843 ok; 161422 ok; 157426 ok; 160273 ok; 160704 hue +15 deg, too grey (-0.13), too dark (-0.12); 159694 ok"
+      "detail": "164843 ok; 161422 ok; 157426 hue -14 deg, too saturated (+0.22), too light (+0.19); 160273 ok; 160704 too saturated (+0.17); 159694 too saturated (+0.11)"
      }
     ],
-    "triangles": 15343,
+    "triangles": 15845,
     "instancing": {
      "groups": [
       [
@@ -435,7 +534,7 @@
        5
       ]
      ],
-     "savedPercent": 16.4
+     "savedPercent": 15.8
     }
    },
    {
@@ -461,25 +560,25 @@
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip unread or no consensus ([2,1]); not gated",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
       "design": "d2"
      },
      {
       "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 4 (100 % of 2 plots) vs model 3",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null,4,2]); not gated",
       "design": "d3"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "detail": "window columns: strip unread or no consensus ([null,3,1]); not gated",
       "design": "d3"
      },
      {
@@ -497,7 +596,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 0.998 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.006 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -507,10 +606,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "164843 ok; 161422 ok; 157426 ok; 160273 ok; 160704 ok; 159694 ok"
+      "detail": "164843 ok; 161422 ok; 157426 hue -14 deg, too saturated (+0.10); 160273 ok; 160704 too saturated (+0.11); 159694 too saturated (+0.11)"
      }
     ],
-    "triangles": 15343,
+    "triangles": 15845,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -518,14 +617,10 @@
    }
   ],
   "judge": {
-   "verdict": "hold",
-   "tags": [
-    "gable"
-   ],
-   "holds": [
-    4
-   ],
-   "note": "Plot 4's angular trapezoid front gable with a dormer is drawn as a round semicircular bell top, which changes the outline; the other misses are minor: plot 5's single bay window is missing and the two-storey projecting balconies on plots 2 and 6 are drawn as flat railings.",
+   "verdict": "pass",
+   "tags": [],
+   "holds": [],
+   "note": "The worst miss is on plot 4: the photo's clipped trapezoid gable is drawn as a round arch, and its projecting balconies on two storeys are drawn as flat railings on the wall. It still reads as the same house, and only two storeys have balconies, under the three needed to hold. Plot 5's single bay window is also missing, but that is one storey only.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
@@ -545,10 +640,8 @@
     },
     {
      "n": 4,
-     "verdict": "hold",
-     "tags": [
-      "gable"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 5,
@@ -573,10 +666,9 @@
   },
   {
    "id": "d2",
-   "kind": "shared",
+   "kind": "own",
    "plots": [
-    2,
-    6
+    2
    ]
   },
   {
@@ -584,7 +676,8 @@
    "kind": "shared",
    "plots": [
     3,
-    5
+    5,
+    6
    ]
   },
   {
@@ -597,28 +690,20 @@
  ],
  "schemaLimits": [
   {
-   "component": "balconies",
-   "what": "plot 1: white bracketed balconies carried on tall curved consoles reaching the storey below (plots 1)"
+   "component": "windowHead",
+   "what": "plot 1: arched door opening of the stoop entrance with stone imposts (plots 1)"
   },
   {
-   "component": "balconies.style per plot",
-   "what": "plot 6 has white timber balconies with turned rails on the right axis, plot 2 iron-rail slab balconies (plots 2, 6)"
-  },
-  {
-   "component": "dormer ornament",
-   "what": "pointed dormers with white fretwork tympanum, plots 2 and 6 (plots 2, 6)"
-  },
-  {
-   "component": "bayWindows per plot",
-   "what": "plot 5 has a white glazed oriel on storey 1 centre axis instead of plot 3's balcony (plots 3, 5)"
-  },
-  {
-   "component": "dormer ornament",
-   "what": "pointed dormers with white fretwork tympanum, plots 3 and 5 (plots 3, 5)"
+   "component": "bayWindows",
+   "what": "plot 5: white timber glazed oriel over centre-right axes on storey 1; per-plot upper variants not expressible (plots 3, 5, 6)"
   },
   {
    "component": "balconies",
-   "what": "plot 4 storey 2 balcony slab spans centre and right axes off-centre (plots 4)"
+   "what": "plot 6: white timber bracketed balconies with turned rails on storeys 1 and 2 over the wide right axis; plot 5 only an iron balconette on storey 3 (plots 3, 5, 6)"
+  },
+  {
+   "component": "bays",
+   "what": "plot 6: 2 axes (narrow left, wide double window right) instead of 3 (plots 3, 5, 6)"
   }
  ],
  "staged": {
@@ -626,8 +711,14 @@
   "manifestEntry": "artifacts/lean-faces/nassau-145-152/manifest-entry.json",
   "sheet": "artifacts/lean-faces/nassau-145-152/review/strip-sheet.png"
  },
- "status": "held:judge",
- "why": "judge holds plots 4: gable; self-check fails too",
- "tokens": 81554,
- "seconds": 78
+ "tokensByStage": {
+  "partition": 12649,
+  "author": 52415,
+  "author-repair": 18589,
+  "judge": 19056
+ },
+ "status": "held:self-check",
+ "why": "compile-gates: 164843/triangle-budget, 160273/triangle-budget; opening-cols/d2: window columns: strip 2 (100 %) vs model 3; opening-cols/d4: window columns: strip 2 (100 %) vs model 4",
+ "tokens": 102709,
+ "seconds": 190
 }
