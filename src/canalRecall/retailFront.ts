@@ -22,6 +22,7 @@ import { intoRoom, roomTris } from './shopProps/interiors.js';
 import { CHAIN_TEMPLATES, signText, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { TPL_BLADE } from './retailR3.js';
+import { frontPieces } from './spanDoors.js';
 
 export type V3 = [number, number, number];
 export type FrontTri = { p: V3[]; hex: string; n: V3; lit?: boolean; uv?: [number, number][]; layer?: number; accentHex?: string };
@@ -474,6 +475,10 @@ export type RetailFrontInput = {
   /** Lane r25-d (shopSpan.ts spanOnRun): one member of a business over several buildings. `word` the stretch of this
    *  front the board's lettering (or logo) is centred on, null when another member letters it; a join end has no post. */
   span?: { word: [number, number] | null; joinStart?: boolean; joinEnd?: boolean };
+  /** Lane r25-h (spanDoors.ts, `?spanDoors=0` off): a span member's own street door, the bay [a0, a1] along the wall
+   *  between its posts: the fascia and glass stop for it and the house's door stands set back in it (houseDoorOpening),
+   *  its leaf `hex`; over the door's transom the wall (`wallHex`) shows. Absent: the front as before. */
+  spanDoor?: { a0: number; a1: number; hex: string; wallHex?: string };
   /** Lane r24-d (farFronts.ts): the coarse tier's far form, without letters, props, mullions and glazing bars. */
   far?: boolean;
   /** A traced door (row-front ground box) over [a0, a1] metres along the wall: drawn set back `depthM` into a hole the
@@ -547,10 +552,13 @@ export type RetailFrontInput = {
 /** Where the door's head stands: under the fascia, at most FRONT.doorHeadM. */
 /** The glass bays of a front over [s0, s1] (either side of its door, inside the end posts), as retailFrontTris lays
  *  them out; a red-light row has one. Lane retail-pass round 2: the mesher cuts the wall behind these for rooms. */
-export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed'>, s0: number, s1: number): Array<[number, number]> {
+export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor'>, s0: number, s1: number): Array<[number, number]> {
   const door = retailDoor(input, s0, s1);
   if (TEMPLATE_LOOKS[input.template].content === 'redGlow') return [[s0 + 0.1, s1 - 0.1]];
-  return door ? [[s0 + FRONT.postM, door.a0 - FRONT.mullionM], [door.a1 + FRONT.mullionM, s1 - FRONT.postM]] : [[s0 + FRONT.postM, s1 - FRONT.postM]];
+  // Lane r25-h: a span member's street door splits the front in two pieces, each between its posts (an end post or the
+  // door bay's); the shop door stands in one of them.
+  return frontPieces(s0, s1, input.spanDoor && [input.spanDoor.a0, input.spanDoor.a1]).flatMap(([p0, p1]): Array<[number, number]> =>
+    door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + FRONT.postM, door.a0 - FRONT.mullionM], [door.a1 + FRONT.mullionM, p1 - FRONT.postM]] : [[p0 + FRONT.postM, p1 - FRONT.postM]]);
 }
 
 export function doorHead(base: number, groundM: number): number {
@@ -564,9 +572,17 @@ export function doorHead(base: number, groundM: number): number {
  * was the round-2 default and read as a painted panel). Window rows (red-light) have none. The mesher cuts the wall
  * over the returned span (threeBuildingMesh retailFrontOn), so the recess is open.
  */
-export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
+export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor'>, s0: number, s1: number): { a0: number; a1: number; depthM: number } | null {
   const look = TEMPLATE_LOOKS[input.template];
   if (look.content === 'redGlow' || s1 - s0 < 1.2) return null;
+  // Lane r25-h: with a span member's street door the shop door goes in the longer piece beside it (a traced door only
+  // when it lies clear of the bay).
+  if (input.spanDoor) {
+    const { a0: b0, a1: b1 } = input.spanDoor, [p0, p1] = frontPieces(s0, s1, [b0, b1]).sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0];
+    const traced = input.door && (input.door.a1 <= b0 - FRONT.postM || input.door.a0 >= b1 + FRONT.postM) ? input.door : undefined;
+    const d = retailDoor({ template: input.template, seed: input.seed, ...(traced ? { door: traced } : {}) }, p0, p1);
+    return d && (d.a1 <= b0 - FRONT.postM + 1e-6 || d.a0 >= b1 + FRONT.postM - 1e-6) ? d : null;
+  }
   if (input.door) {
     const a0 = Math.max(s0 + FRONT.postM, input.door.a0), a1 = Math.min(s1 - FRONT.postM, input.door.a1);
     return a1 - a0 > 0.5 ? { a0, a1, depthM: input.door.depthM > 0 ? input.door.depthM : FRONT.recessM } : null;
@@ -767,17 +783,23 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   const board = own ? own.fascia : plainHead ? frame : input.paint && !input.logo ? input.paint : look.fascia, cap = own ? shadeHex(own.fascia, 0.85) : plainHead ? shadeHex(frame, 0.85) : input.paint && !input.logo ? shadeHex(input.paint, 0.85) : look.cap ?? shadeHex(look.fascia, 0.72);
   const ink = own ? own.letters : input.paint && !input.logo ? (hexLuma(input.paint) > 0.35 ? '#2b2724' : '#f4f1ea') : look.letters;
   const onWall = look.mount === 'wall', wallHex = input.wallHex ?? '#cfc6b4';
-  if (onWall) {
-    // Round 7: no board; the wall itself (its colour over whatever the ground cell painted there) carries the letters.
-    b.panel(s0, s1, 0.006, bottom, top, wallHex);
-  } else {
-    b.slab(s0, s1, 0.01, FRONT.fasciaOutM, bottom, top, board, 'bottom', true, look.lit);
-    b.slab(s0 - 0.04, s1 + 0.04, 0.01, FRONT.capOutM, top, top + FRONT.capM, cap, 'bottom');
+  // Lane r25-h (spanDoors.ts): a span member's street door: the board, cap and bead stop either side of its bay.
+  const sd = input.spanDoor, pieces = frontPieces(s0, s1, sd && [sd.a0, sd.a1]);
+  for (const [p0, p1] of pieces) {
+    if (onWall) {
+      // Round 7: no board; the wall itself (its colour over whatever the ground cell painted there) carries the letters.
+      b.panel(p0, p1, 0.006, bottom, top, wallHex);
+    } else {
+      b.slab(p0, p1, 0.01, FRONT.fasciaOutM, bottom, top, board, 'bottom', true, look.lit);
+      b.slab(p0 - 0.04, p1 + 0.04, 0.01, FRONT.capOutM, top, top + FRONT.capM, cap, 'bottom');
+    }
+    b.slab(p0, p1, 0.01, FRONT.fasciaOutM - 0.02, puiTop, bottom, frame, 'bottom');
   }
-  b.slab(s0, s1, 0.01, FRONT.fasciaOutM - 0.02, puiTop, bottom, frame, 'bottom');
   // Lane r25-d: a span member letters the board only where shopSpan.ts puts the whole run's middle.
   const word = input.span?.word === null ? undefined : input.chain ? input.chain.word : look.word === 'name' ? (input.word ? signText(input.word) : input.word) : look.word;
-  const [w0, w1] = input.span?.word ?? [s0, s1];
+  let [w0, w1] = input.span?.word ?? [s0, s1];
+  // Lane r25-h: lettering that would cross the door bay keeps to the longer stretch of board beside it.
+  if (sd && w0 < sd.a1 && w1 > sd.a0) [w0, w1] = ([[w0, Math.min(w1, sd.a0)], [Math.max(w0, sd.a1), w1]] as Array<[number, number]>).sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0];
   if (onWall && word) {
     // Channel letters on the wall, standing a letter's depth proud of it, as tall as the band would have been.
     b.word(word, w0 + 0.2, w1 - 0.2, (top + bottom) / 2, 0.006 + FRONT.letterOutM, FRONT.fasciaM - 0.04, look.letters, wallHex, look.lit, input.letters);
@@ -802,6 +824,12 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   // End posts: the pui's frame against the neighbours, in the timber or the frame colour.
   // Lane r25-d: no post where a span member's front runs on into the next building's.
   if (!windows) { if (!input.span?.joinStart) b.fin(s0, s0 + FRONT.postM, 0, FRONT.frameOutM, base, puiTop, timber); if (!input.span?.joinEnd) b.fin(s1 - FRONT.postM, s1, 0, FRONT.frameOutM, base, puiTop, timber); }
+  // Lane r25-h: the posts framing the door bay (up through the board's ends) and the house's door in it.
+  if (sd && !windows) {
+    b.fin(sd.a0 - FRONT.postM, sd.a0, 0, FRONT.frameOutM, base, top, timber);
+    b.fin(sd.a1, sd.a1 + FRONT.postM, 0, FRONT.frameOutM, base, top, timber);
+    houseDoor(b, sd, base, head, puiTop, top);
+  }
   const door = retailDoor(input, s0, s1);
   if (door) {
     const d = door.depthM, { a0: d0, a1: d1 } = door;
@@ -860,7 +888,7 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   // Lane retail-r2: the name on the glass of the widest pane (a restaurant's gilt letters, a salon's frosted film).
   if (look.glassWord && word && !input.logo && !windows) glassName(b, look, input, word, segs, zr, head);
   const awning = input.awning ?? look.awning;
-  if (awning) b.slope(s0, s1, 1.1, bottom - 0.05, bottom - 0.55, awning);
+  if (awning) for (const [p0, p1] of pieces) b.slope(p0, p1, 1.1, bottom - 0.05, bottom - 0.55, awning);
   if (look.blade) {
     const at = door && door.a0 < (s0 + s1) / 2 ? s0 + 0.3 : s1 - 0.3;
     // Lane retail-r3-20261129 (`?tplBlade=0`: before): the bracket at the fascia cap's top and the board under it, so
@@ -875,11 +903,54 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   if (props?.outside) {
     // Lane shop-goods: the template's pavement props (shopProps/layout.ts) either side of the door; a rental fleet's
     // bikes all in its colour.
-    const runs = (door ? [[s0 + 0.1, door.a0 - 0.12], [door.a1 + 0.12, s1 - 0.1]] : [[s0 + 0.1, s1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
+    const runs = pieces.flatMap(([p0, p1]) => door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + 0.1, door.a0 - 0.12], [door.a1 + 0.12, p1 - 0.1]] : [[p0 + 0.1, p1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
     b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], base + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
-  } else if (!far) pavement(b, look, s0, s1, base, input.seed);
+  } else if (!far) {
+    // Lane r25-h: the pavement display keeps clear of the house door (the longer piece beside it).
+    const [p0, p1] = sd ? [...pieces].sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] : [s0, s1];
+    pavement(b, look, p0, p1, base, input.seed);
+  }
   return b.out;
+}
+
+/** Lane r25-h (spanDoors.ts): how far a span member's house door stands back, and the opening the mesher cuts for it
+ *  (the whole bay, up to the pui's top). */
+export const HOUSE_DOOR = { recessM: 0.22, frameM: 0.08 } as const;
+export function retailPuiTop(base: number, groundM: number): number {
+  return base + Math.min(Math.max(2.8, groundM), 4.6) - FRONT.fasciaGapM - FRONT.fasciaM - FRONT.beadM;
+}
+export function houseDoorOpening(input: Pick<RetailFrontInput, 'spanDoor'>, base: number, groundM: number): { a0: number; a1: number; depthM: number; z1: number } | null {
+  return input.spanDoor ? { a0: input.spanDoor.a0, a1: input.spanDoor.a1, depthM: HOUSE_DOOR.recessM, z1: retailPuiTop(base, groundM) } : null;
+}
+/**
+ * A house's street door in a span's door bay [a0, a1]: the recess's reveals, soffit and step, an architrave and a
+ * panelled leaf (the read colour) at its back up to the door head, the transom bar and a transom light over it to the
+ * pui's top (Amsterdam's upstairs doors carry one: the JPH 132-144 row, Wiel tot Wiel), and the wall over the bay up to
+ * the board's top where the fascia stops.
+ */
+function houseDoor(b: Builder, sd: NonNullable<RetailFrontInput['spanDoor']>, base: number, head: number, puiTop: number, top: number): void {
+  const { a0, a1, hex } = sd, d = HOUSE_DOOR.recessM, f = HOUSE_DOOR.frameM, light = hexLuma(hex) > 0.4;
+  const trim = light ? shadeHex(hex, 0.9) : '#e9e5dc', rev = shadeHex(sd.wallHex ?? '#8a6a58', 0.55);
+  b.face([b.P(a0, -d, base), b.P(a0, 0, base), b.P(a0, 0, puiTop), b.P(a0, -d, puiTop)], b.N(1, 0, 0), rev);
+  b.face([b.P(a1, -d, base), b.P(a1, 0, base), b.P(a1, 0, puiTop), b.P(a1, -d, puiTop)], b.N(-1, 0, 0), rev);
+  b.face([b.P(a0, -d, puiTop), b.P(a1, -d, puiTop), b.P(a1, 0, puiTop), b.P(a0, 0, puiTop)], [0, 0, -1], '#2a2622');
+  b.face([b.P(a0, -d, base + 0.02), b.P(a1, -d, base + 0.02), b.P(a1, 0, base + 0.02), b.P(a0, 0, base + 0.02)], [0, 0, 1], '#6d6a64');
+  // The architrave round the leaf and the transom, then the leaf: a lower and an upper raised panel, a small light.
+  b.panel(a0, a1, -d, base + 0.02, puiTop, trim);
+  const l0 = a0 + f, l1 = a1 - f, lw = l1 - l0, lh = head - base - 0.04;
+  b.panel(l0, l1, -d + 0.01, base + 0.02, head, hex);
+  if (!b.far) {
+    const raised = shadeHex(hex, light ? 0.93 : 1.18);
+    b.panel(l0 + lw * 0.18, l1 - lw * 0.18, -d + 0.02, base + 0.02 + lh * 0.08, base + 0.02 + lh * 0.42, raised);
+    b.panel(l0 + lw * 0.18, l1 - lw * 0.18, -d + 0.02, base + 0.02 + lh * 0.52, base + 0.02 + lh * 0.86, glassTone('#4a4642', 0.6));
+  }
+  if (puiTop - head > 0.25) {
+    b.panel(l0, l1, -d + 0.01, head, head + FRONT.transomM, trim);
+    b.panel(l0, l1, -d + 0.015, head + FRONT.transomM, puiTop - f, glassTone('#7f8b93', 0.5));
+  }
+  // The wall over the bay, where the fascia stops (the wall cut ends at the pui's top).
+  b.panel(a0, a1, 0.006, puiTop, top + FRONT.capM, sd.wallHex ?? '#8a6a58');
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

@@ -93,6 +93,7 @@ import { groundFloorFor } from './groundFloor/extract.js';
 import { shopAnchorsFor, shopRunOn } from './shopRun.js';
 import { retailFsqOn } from './retailFsq.js';
 import { shopFillOn, shopSpanOn } from './shopSpan.js';
+import { spanDoorsOn, spanEvenOn } from './spanDoors.js';
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
 let extract: ShopfrontExtract | null = null;
@@ -107,7 +108,11 @@ export type RedLightRow = { s?: [number, number, number, number]; d?: number; t?
 export type ShopTemplateExtract = { version: 1; templates: string[]; /** Lane retail-r3: pand id -> "#board/#letters" measured on its panorama (measure-board.ts). */ boards?: Record<string, string>; buildings: Record<string, [number, number, number, string?, (0 | 1)?, RedLightRow?]>; paint?: Record<string, string>; prior?: Record<string, string>; /** Round 5b: the measured pands whose reading was dark. */ dark?: string[]; /** Round 6: bike shops' class (retailBikes.ts bikeCode). */ bikes?: Record<string, string>; /** Round 7: measured awning colour per pand (measure-awning.ts). */ awnings?: Record<string, string>; /** Lane retail-real round 6 (sign reads, retailSignReads.ts): pands whose read front is an unsigned shop (vacant or unreadable, or a kind no template draws), and pands with no shopfront at all. */ neutral?: string[]; quiet?: string[]; /** Lane r25-a-fsq: rows only Foursquare OS Places filled (retailFsq.ts; `?retailFsq=0` ignores them). */ fsq?: string[];
   /** Lane r25-d (shopSpan.ts): each member of a business over several buildings -> the whole run [lng0, lat0, lng1, lat1];
    *  the members whose row the span added (`?shopSpan=0` ignores both); the fill's rows (`?shopFill=0` ignores them). */
-  spans?: Record<string, [number, number, number, number]>; spanAdded?: string[]; fill?: string[] };
+  spans?: Record<string, [number, number, number, number]>; spanAdded?: string[]; fill?: string[];
+  /** Lane r25-h (spanDoors.ts): a span member's street door bay on the span line [lng0, lat0, lng1, lat1, leaf hex?]
+   *  (`?spanDoors=0` ignores it); the span's one ground storey (m) and one board "#board/#letters[/#frame]"
+   *  (`?spanEven=0` ignores both). */
+  spanDoors?: Record<string, [number, number, number, number] | [number, number, number, number, string]>; spanGround?: Record<string, number>; spanBoards?: Record<string, string> };
 let templates: ShopTemplateExtract | null = null, darkReads: Set<string> = new Set(), neutralReads: Set<string> = new Set(), quietReads: Set<string> = new Set(), fsqRows: Set<string> = new Set(), spanRows: Set<string> = new Set(), fillRows: Set<string> = new Set();
 /** Install the template extract (only the flag's loader calls this); null removes it. Absent = nothing stamped. */
 export function setShopTemplates(data: ShopTemplateExtract | null): void {
@@ -137,12 +142,15 @@ export function decorateShopTemplate<T extends GeoFeature>(feature: T): T {
   const stamp = paint && /^#[0-9a-f]{6}$/i.test(paint) && feature.properties.puiPaint === undefined;
   const bike = name ? templates.bikes?.[id] : undefined, awning = name ? templates.awnings?.[id] : undefined;
   // Lane retail-r3-20261129: the pand's own board measured on its panorama (retailShopBoard.ts; `?shopBoard=0` ignores it).
-  const board = name ? templates.boards?.[id] : undefined;
+  // Lane r25-h: a span member takes the span's one board (and its frame colour) with `?spanEven` on.
+  const spanBoard = name && span && spanEvenOn() ? /^(#[0-9a-f]{6}\/#[0-9a-f]{6})(?:\/(#[0-9a-f]{6}))?$/i.exec(templates.spanBoards?.[id] ?? '') : null;
+  const board = name ? spanBoard?.[1] ?? templates.boards?.[id] : undefined;
+  const spanDoor = name && span && spanDoorsOn() ? templates.spanDoors?.[id] : undefined, spanGround = name && span && spanEvenOn() ? templates.spanGround?.[id] : undefined;
   // Lane ground-floor (`?groundFloor=1`): the pand's ground-floor record, from the extract only the flag's loader installs.
   // Not keyed on `name`: a feature that arrives with its shopTemplate already stamped still takes its record.
   const gf = row && feature.properties.groundFloor === undefined ? groundFloorFor(id) : undefined;
   if (!name && !stamp && !gf) return feature;
-  return { ...feature, properties: { ...feature.properties, ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
+  return { ...feature, properties: { ...feature.properties, ...(gf ? { groundFloor: gf } : {}), ...(name && span ? { shopSpan: span } : {}), ...(spanDoor ? { shopSpanDoor: spanDoor } : {}), ...(spanGround ? { shopSpanGround: spanGround } : {}), ...(spanBoard?.[2] ? { shopSpanFrame: spanBoard[2] } : {}), ...(name ? { shopTemplate: row![5] ? [name, row![1], row![2], row![3] ?? '', row![4] === 1 ? 1 : 0, row![5]] : [name, row![1], row![2], ...(row![3] || row![4] ? [row![3] ?? ''] : []), ...(row![4] === 1 ? [1] : [])] } : {}), ...(bike ? { bikeShop: bike } : {}), ...(awning ? { shopAwning: awning } : {}), ...(board ? { shopBoard: board } : {}), ...(stamp ? { puiPaint: paint, ...(darkReads.has(id) && templates.paint?.[id] ? { puiDark: 1 } : {}) } : {}) } };
 }
 
 /** Install the published extract; null removes it (every building falls back to the old random shops). */

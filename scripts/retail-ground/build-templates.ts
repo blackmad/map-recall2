@@ -269,7 +269,13 @@ if (!process.argv.includes('--no-reads') && fs.existsSync(READS)) {
     readCount[c.action] = (readCount[c.action] ?? 0) + 1;
     if (c.action === 'keep') continue;
     if (c.action === 'template') {
-      if (c.template === p.t) { readCount.sameTemplate = (readCount.sameTemplate ?? 0) + 1; continue; }
+      // Same template: keep the row, but a read that names a different business renames it (r25-i 2026-11-29: Al
+      // Basha -> Jammou, Seafood Bistro -> Noodlebar; the old OSM name otherwise stayed lettered on the front).
+      if (c.template === p.t) {
+        readCount.sameTemplate = (readCount.sameTemplate ?? 0) + 1;
+        if (c.tags.name && !p.chain && !sameName(c.tags.name, p.name)) { placed.set(id, { ...p, name: c.tags.name, tags: `${p.tags} name=${c.tags.name} source=sign-read` }); readCount.renamed = (readCount.renamed ?? 0) + 1; }
+        continue;
+      }
       // Lane retail-categories: a read that names an independents' business (retailIndependents.ts) was a neutral front
       // before those templates; it stays listed neutral, so `?retailIndie=0` draws it as before.
       if (isIndieTemplate(c.template)) neutral.push(id);
@@ -508,6 +514,8 @@ fs.writeFileSync(STAGING, JSON.stringify(out));
 console.log(`fronts moved onto the wall facing addr:street (atOnStreetWall): ${onStreet}`);
 console.log(`spill (retailHosting.ts SPILL): ${spilled} POIs moved to a much bigger shop next door`);
 console.log(`staged ${placed.size} pands -> ${STAGING} (${(fs.statSync(STAGING).size / 1024).toFixed(0)} KB)`);
+// Lane r25-h-span-doors-20261129: the spans' street doors, level fascia and one board (span-doors.ts, spanDoors.ts).
+if (process.env.SHOP_SPAN_BUILD !== '0' && process.env.SPAN_DOORS_BUILD !== '0') await (await import('./span-doors.ts')).patchSpanExtras({ fetch: true });
 if (process.argv.includes('--publish')) { fs.copyFileSync(STAGING, PUBLISHED); console.log(`published -> ${PUBLISHED}`); }
 
 function edgeDistM(ring: [number, number][], x: number, y: number): number {

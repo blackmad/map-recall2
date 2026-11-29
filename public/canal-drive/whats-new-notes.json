@@ -3,6 +3,22 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "Front doors between the shop windows",
+      "text": "Where one shop runs along several houses, the street doors to the flats above now stand between its windows again, instead of glass painted over them. The city's address register says which houses have flats with a door on that street. The shop's board also runs at one even height along the whole row, in the colours from the street photo: Wiel tot Wiel on Jan Pieter Heijestraat is white with blue letters, and the Albert Heijn a few doors down keeps its seven windows with house doors in between.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-span-doors.jpg",
+          "alt": "Jan Pieter Heijestraat, Wiel tot Wiel: the 2025 street photo above the game, where a white shopfront with blue letters now runs level across the houses with white front doors between the windows",
+          "caption": "Wiel tot Wiel, Jan Pieter Heijestraat: the 2025 photo, the game now",
+          "guard": {
+              "kind": "single",
+              "reason": "photo beside the game at the same pose, not a before/after"
+            }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Press H when the ride stutters",
       "text": "The game now keeps a short flight record of every frame it draws. If the ride freezes or stutters, press H: the last ten seconds are saved with your feedback (sign in to feedback to send it), with what the game was doing in each slow frame, such as loading a building, a street's ground or a tree row. Each slow frame then has a named cause, so the fixes go where you felt the hitch instead of where a benchmark guessed it."
     },

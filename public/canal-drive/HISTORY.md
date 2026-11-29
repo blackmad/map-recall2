@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Every storefront spec checked against its newest photo (r25-i, 2026-11-29)
+
+- **Why.** Pasta e Pizza on Van Woustraat had been drawn as a 5 m mint box (David: "wtf is this hideousness"), so all 302 hand specs in `storefrontSpecs.ts` were read against their newest panorama.
+- **Result:** 169 fine; 65 misread and 2 broken respecced (Anjappar was a 5.8 m grey box, now a red lettered awning; Cinq's floating letters and brown tower repaint removed); 11 gone and nulled; 20 hidden under installed models left alone; 35 left for want of a usable capture. Each changed line carries a `// r25-i 2026-11-29` reason. 291 fronts are built.
+- **Closed shops renamed** (same day): 10 of the 11 gone specs still lettered their old OSM name through `shop-templates.json`. Sign reads (`data/retail-ground/sign-reads.json`, reader `opus r25-i`) now name what the photo shows: A Tavola → Orloff, Al Basha → Jammou, Bánh Mì Bà Mỹ → Amori, La Maschera → Comestibles, Lombardo's → Stach, Seafood Bistro → Noodlebar, Fiaschetteria Pistoia → Saint-Jean, Muang Thai → Undo (beauty); Any Thaim is a dwelling (quiet) and Petit Caron a closed front (neutral). `build-templates.ts` used to skip a read whose template matched the row, so a same-trade successor kept the old name; it now renames the row, which also applied four older 2025 reads (Vrij Walvis → Cafe Old Town, Lunar Bar → Crazy Karaoke, Kooi → New Times, Green Budget → Flagship Bike).
+- `storefrontSpecs.ts`, `storefrontWalls.generated.ts` and `storefronts.ts` joined the world pipeline's CODE list, so a spec edit now invalidates the cells instead of waiting for a forced recompile.
+
+## House doors inside shop spans; one fascia and one board per span (2026-11-29)
+
+- **Why.** A shop spread over several houses (AH 142-H on Jan Pieter Heijestraat, over 7 panden) painted glass across the street doors to the flats above, and its fascia stepped from house to house (Wiel tot Wiel). David: "we need to keep residential entrances interspersed"; "should probably try to make this even".
+- **Doors** (`?spanDoors=0` turns it off): a span member gets a recessed house door if BAG has woonfunctie units addressed on the span's street (`scripts/retail-ground/span-doors.ts`, PDOK BAG OGC API). The position is read from a panorama where one exists (`data/retail-ground/span-door-reads.json`, 17), else it is the member's end away from the span's middle (142). Fascia, glass and awning stop for a 1.15 m bay; the shop door moves to the longer glass piece.
+- **Even** (`?spanEven=0` turns it off): one ground-storey height per span, measured with the game's own layout (`spanGround`); Wiel tot Wiel 3.57 m, AH 3.4 m. A span shares one board (`spanBoards`); Wiel tot Wiel is white with blue letters, read off the 2025 panorama.
+- Typed rules in `src/canalRecall/spanDoors.ts`; byte-identical with both flags off; tests in `test:shopfront-gate`.
+
 ## A flight recorder for hitches, and key H (P-A, 2026-11-29)
 
 - **Why.** Nothing in the shipped game could say which frame was long, how long, or why, on David's Mac. About 11 perf verdicts since October were explained by machine load, another GPU job, the harness or a stale deploy.
