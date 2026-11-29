@@ -82,3 +82,22 @@ test('needsIndex: true for a new list or an eye moved 250 m, false after index (
   occ.index(list, [4.8905, 52.3702]);
   assert.equal(occ.stats.indexes, 1, 'index skips exactly when needsIndex is false');
 });
+
+// Lane r23-a (feedback 6297869b): a first-person pin for a whole building (anyFrontage) is drawn while any of the
+// building's walls facing the eye is in clear sight (the Concertgebouw seen from Concertgebouwplein), and hidden when
+// a nearer block covers every one (the Concertgebouw from Van Baerlestraat 70, behind the shop row).
+test('anyFrontage: a landmark seen from its side keeps its pin; one behind a nearer block loses it', () => {
+  const street = { lng: at(0, -40)[0], lat: at(0, -40)[1], altitudeM: 1.8 };
+  // A 60 x 40 m hall north of the eye; its anchor sits near the north wall, which faces away from the eye.
+  const hall = box('hall', -30, 0, 30, 40, 20);
+  const occ = new LabelOcclusion();
+  occ.index([hall], [street.lng, street.lat]);
+  assert.equal(occ.occluded('hall-nearest', at(0, 38), street), true, 'the nearest-wall rule: the north wall faces away');
+  assert.equal(occ.occluded('hall-any', at(0, 38), street, true), false, 'any wall: the south wall faces the eye in clear sight');
+  // A shop row between the eye and the hall hides it.
+  const row = box('row', -60, -25, 60, -15, 15);
+  const hidden = new LabelOcclusion();
+  hidden.index([hall, row], [street.lng, street.lat]);
+  assert.equal(hidden.occluded('hall-any', at(0, 38), street, true), true, 'every facing wall is behind the shop row');
+  assert.equal(hidden.front.has('hall-any'), false, 'a pin test writes no label frontage');
+});

@@ -64,6 +64,9 @@ export interface FreeRidePlace extends WorldPoint {
 
 export interface FreeRideNearby extends FreeRidePlace {
   distance: number;
+  /** A landmark pin moved off its facade (freeRideRuntime facadeNudge): its own point inside the building, which the
+   *  first-person sightline test reads (game/fpsPinCull.ts), so the building is the pin's host, not its occluder. */
+  inside?: { x: number; y: number };
 }
 
 /**
