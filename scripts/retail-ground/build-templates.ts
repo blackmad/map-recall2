@@ -65,7 +65,17 @@ const fsqAdds = retailFsqOn() ? sourceHosts.adds.filter(a => a.source === 'fsq' 
 // The node stands on its address's unit (inside the pand), not at FSQ's point, so the front faces that unit.
 const fsqNodes: Node[] = fsqAdds.map((a, i) => ({ id: FSQ_ID0 - i, lat: a.at![1], lon: a.at![0], tags: { ...a.tags, 'source:retail': a.id } }));
 for (const [i, a] of fsqAdds.entries()) addressHostsFsq.set(String(FSQ_ID0 - i), { pand: a.pand!, at: a.at! });
-const allNodes0 = [...await nodes(), ...sourceAdds, ...fsqNodes];
+const osmNodes = await nodes();
+// Lane r25-c-shop-looks-20261129 (round 4b): health practices (`healthcare=*` with no shop or amenity tag: physios,
+// psychologists, clinics) are not in the shop/amenity cache; they come from the census's broad Overpass cache
+// (.cache/retail-ground/overpass-broad-20261129.json, nodes and way centres), their own id range, and only round 4
+// classifies them (famHealth), so they are placed last and never displace a row (r4Only below).
+const BROAD = '.cache/retail-ground/overpass-broad-20261129.json', HEALTH_ID0 = 9_000_000_000_000;
+const known = new Set(osmNodes.map(n => n.id));
+const healthNodes: Node[] = fs.existsSync(BROAD) ? (JSON.parse(fs.readFileSync(BROAD, 'utf8')).elements as Array<{ type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }>)
+  .filter(e => e.tags?.healthcare && !e.tags.shop && !e.tags.amenity && !(e.type === 'node' && known.has(e.id)) && (e.lat ?? e.center?.lat) !== undefined)
+  .map((e, i) => ({ id: HEALTH_ID0 + i, lat: (e.lat ?? e.center!.lat), lon: (e.lon ?? e.center!.lon), tags: { ...e.tags!, 'source:retail': `osm-${e.type}/${e.id}` } })) : [];
+const allNodes0 = [...osmNodes, ...sourceAdds, ...fsqNodes, ...healthNodes];
 // Lane r25-c-shop-looks-20261129: a node only round 4 classifies (`?retailIndie3=0` gives it no template, or another one)
 // is placed after every other node, never displaces a row and stays out of the spill test's `occupied`, so with the flag
 // off every other row is exactly as before (the round-4 rows are then undrawn: the plain pui they had).

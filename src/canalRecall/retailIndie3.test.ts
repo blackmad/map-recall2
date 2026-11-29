@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { retailIndie3Enabled } from './retailIndie3.js';
-import { INDIE_R4, INDIE_R4_ACCEPTED, SALON4_ACCEPTED, indieDrawn, indieR4ForTags } from './retailIndependents.js';
+import { INDIE_LOOKS, INDIE_R4, INDIE_R4_ACCEPTED, SALON4_ACCEPTED, indieDrawn, indieR4ForTags } from './retailIndependents.js';
 import { TEMPLATE_LOOKS, templateForTags } from './retailTemplates.js';
 import { GOODS_KINDS_2, goodsCell } from './retailGoods.js';
 import { ORIGIN, meshBuildingFor, type Feature } from './threeBuildingFeatures.js';
@@ -43,6 +43,7 @@ test('named fronts take their round-4 template; off they take none', () => {
     ['Contempera, Overtoom 0363100012107058', { shop: 'houseware', name: 'Contempera' }, 'homeShop'],
     ['ReLove Outlet, Albert Cuypstraat 0363100012158056', { shop: 'second_hand', name: 'ReLove Outlet' }, 'secondHand'],
     ['a dentist', { amenity: 'dentist', name: 'Tandarts Kinker' }, 'famHealth'],
+    ['a physio from the broad cache (round 4b)', { healthcare: 'physiotherapist', name: 'Fysio Kinker' }, 'famHealth'],
     ['a cocktail bar', { amenity: 'bar', bar: 'cocktail', name: 'Lounge 21' }, 'famHoreca'],
   ];
   for (const [what, tags, t] of cases) {
@@ -102,3 +103,10 @@ test('on: a round-4 row draws its front (more triangles than the plain pand)', (
   const b = on(() => meshBuildingFor(shop(id, {}), 'photo'));
   assert.notEqual(JSON.stringify(a), JSON.stringify(b));
 });
+
+// Round 4b: the drugstore's dark board (the green one lost 1-2) and the wine shop with no board (the board lost 0-1).
+test('round 4b looks: a dark drugstore board; a wine front with no board, its name small on the dark head band', () => on(() => {
+  const d = INDIE_LOOKS.drugstore, w = INDIE_LOOKS.wineShop;
+  assert.ok(parseInt(d.fascia.slice(1, 3), 16) < 0x40, d.fascia); assert.equal(d.goods, 'cosmetics');
+  assert.equal(w.board, 'frame'); assert.ok(parseInt(w.frame!.slice(1, 3), 16) < 0x40); assert.ok(w.letterM! <= 0.4);
+}));
