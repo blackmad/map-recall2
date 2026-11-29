@@ -88,3 +88,20 @@ export function detailBlock(rider: LngLat, direction: readonly [number, number] 
   }
   return { x, y, dx, dy, keys };
 }
+
+/**
+ * Ring distance to the tile `x/y` (frame budget notch 2, engine/frameBudget.ts): metres from a point to the tile's centre
+ * minus half its side, i.e. to the circle inscribed in it (negative inside it). A tile-granular ring on the nearest
+ * point never drops a tile of the 2x2 block (each touches the rider's side, within ~half a tile); on this distance a
+ * ring of 220 m drops the diagonal tile when the rider is near the middle of its own tile and the far pair when near
+ * an edge, and keeps all four near a corner.
+ */
+export function ringDistanceToTile(at: LngLat, key: string, zoom: number): number {
+  const [x, y] = key.split('/').map(Number);
+  const n = 2 ** zoom;
+  const lat = (t: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * t) / n))) * 180) / Math.PI;
+  const cLng = ((x + 0.5) / n) * 360 - 180, cLat = lat(y + 0.5);
+  const mLng = M_PER_DEG_LAT * Math.cos((at[1] * Math.PI) / 180);
+  const side = ((360 / n) * mLng + (lat(y) - lat(y + 1)) * M_PER_DEG_LAT) / 2;
+  return Math.hypot((at[0] - cLng) * mLng, (at[1] - cLat) * M_PER_DEG_LAT) - side / 2;
+}

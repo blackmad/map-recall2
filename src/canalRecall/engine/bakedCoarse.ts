@@ -350,7 +350,19 @@ export class BakedCoarse {
    * still arriving / dissolving in after a return), so the far prisms stand in for it until `drawn` (farPartHidden).
    * Always false with the release off: the far tier's tile-wide hand-over is unchanged there.
    */
-  holdsFar(cell: string): boolean { return this.enabled && this.releaseM !== null && this.covered.has(cell) && !this.drawn(cell); }
+  holdsFar(cell: string): boolean { return this.enabled && (this.releaseM !== null || this.streetReleaseEver) && this.covered.has(cell) && !this.drawn(cell); }
+
+  /** Frame budget notch 4 (frameBudget.ts NotchSettings.farCellM): at street level, cells this far from the eye go to the far prisms. */
+  private streetReleaseM: number | null = null;
+  /** The street release was ever on: from then on far prisms stand in for a covered cell until it draws (holdsFar), as with the aerial release. */
+  private streetReleaseEver = false;
+  setStreetRelease(m: number | null): void {
+    const next = m != null && m > 0 ? m : null;
+    if (next === this.streetReleaseM) return;
+    this.streetReleaseM = next;
+    if (next != null) this.streetReleaseEver = true;
+    if (this.enabled) this.applyRelease();
+  }
 
   /**
    * The facade layer's resident cells (the cells of its buildings): re-plan when they change. Called from inside its
@@ -386,7 +398,10 @@ export class BakedCoarse {
   }
 
   private applyRelease(): void {
-    const next = releasedCells(this.covered, this.eye, !this.liftOn, this.releaseM, this.released, key => !!this.host.farReady?.(key));
+    const farReady = (key: string) => !!this.host.farReady?.(key);
+    const next = this.liftOn && this.streetReleaseM != null
+      ? releasedCells(this.covered, this.eye, true, this.streetReleaseM, this.released, farReady)
+      : releasedCells(this.covered, this.eye, !this.liftOn, this.releaseM, this.released, farReady);
     if (next.size === this.released.size && [...next].every(k => this.released.has(k))) return;
     const back = [...this.released].filter(k => !next.has(k));
     for (const key of next) if (!this.released.has(key)) {

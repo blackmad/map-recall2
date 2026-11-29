@@ -81,7 +81,8 @@ import { cutMesh, disposeTiles, growTileSpheres } from './rendererShared/tiledGe
 import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
-import { DETAIL_LEAD_M, DETAIL_LEAD_M_TOUCH, DETAIL_MAX_TILES, DETAIL_MAX_TILES_TOUCH, detailBlock, type DetailBlock } from './detailRing.js';
+import { DETAIL_LEAD_M, DETAIL_LEAD_M_TOUCH, DETAIL_MAX_TILES, DETAIL_MAX_TILES_TOUCH, detailBlock, ringDistanceToTile, type DetailBlock } from './detailRing.js';
+import { ringDetailKeys } from './engine/frameBudget.js';
 import { ROUTE_AHEAD_M, ROUTE_AHEAD_MAX_TILES, headingAheadTiles, routeAheadTiles, withAhead } from './engine/routeAhead.js';
 import { worldCameraOf } from './engine/worldCameraOf.js';
 import type { WorldCamera } from './engine/worldViewApi.js';
@@ -1532,12 +1533,24 @@ export class ThreeBuildings {
     const aheadOn = on;
     const direction = this.motion.direction, aheadM = ROUTE_AHEAD_M[this.detailZoom] ?? 300;
     const ahead = !aheadOn ? null : routeAheadTiles(this.route, [lng, lat], this.detailZoom, aheadM, this.routeCursor) ?? (direction ? headingAheadTiles([lng, lat], direction, this.detailZoom, aheadM) : null);
-    const next = withAhead(block.keys, ahead, ROUTE_AHEAD_MAX_TILES[this.detailZoom] ?? 2);
+    const all = withAhead(block.keys, ahead, ROUTE_AHEAD_MAX_TILES[this.detailZoom] ?? 2);
+    // Frame budget notch 2 (engine/frameBudget.ts): detail only within the ring; null (notch 0 and 1) keeps the block.
+    const ring = this.detailRingM, zoom = this.detailZoom;
+    const next = ringDetailKeys(all, ring, k => ringDistanceToTile([lng, lat], k, zoom));
     if (next.length === this.detailTiles.size && next.every(k => this.detailTiles.has(k))) return;
     this.detailTiles = new Set(next);
     this.setFeatures(this.lastFeatures);
   }
   private rider: [number, number] | null = null;
+  /** Frame budget notch 2: detail tiles beyond this many metres of the rider go back to coarse shells (null: the block). */
+  private detailRingM: number | null = null;
+  /** The notch's detail ring (engine/frameBudget.ts NotchSettings.detailRingM); a change regroups at once. */
+  setDetailRing(m: number | null): void {
+    const next = m != null && m > 0 ? m : null;
+    if (next === this.detailRingM) return;
+    this.detailRingM = next;
+    if (this.rider) this.setDetailCentre(this.rider[0], this.rider[1]);
+  }
   /** Detail (`near:`) chunks installed so far, for the aerial pan harness (scripts/aerial-pan.mjs `detailInstalls`). */
   detailInstalls = 0;
   private readonly motion = new MotionEstimate();
