@@ -7617,5 +7617,17 @@
    "bytes": 5612,
    "triangles": 104
   }
+ },
+ "eden-hotel": {
+  "sourceHash": "2f630bb3763d0ff4",
+  "buildVersion": 2,
+  "bytes": 117772,
+  "triangles": 5548,
+  "lod2": {
+   "sourceHash": "2f630bb3763d0ff4",
+   "buildVersion": 6,
+   "bytes": 20916,
+   "triangles": 632
+  }
  }
 }

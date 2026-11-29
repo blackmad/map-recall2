@@ -3,8 +3,8 @@
   "notes": [
     {
       "date": "2026-11-29",
-      "title": "Four more landmarks",
-      "text": "New hand-built buildings: the old Leesmuseum on the Rokin, with its Art Nouveau brick front; the Freemasons' lodge on the Vondelstraat, with its two domed towers and the star window over the door; Onder de Ooievaar on the corner of the Prinsengracht and the Utrechtsestraat, with its round corner tower and the stork on the chimney; and Café De IJsbreker on the Weesperzijde, with its café arches, gables and dormers facing the Amstel.",
+      "title": "Five more landmarks",
+      "text": "New hand-built buildings: the old Leesmuseum on the Rokin, with its Art Nouveau brick front; the Freemasons' lodge on the Vondelstraat, with its two domed towers and the star window over the door; Onder de Ooievaar on the corner of the Prinsengracht and the Utrechtsestraat, with its round corner tower and the stork on the chimney; and Café De IJsbreker on the Weesperzijde, with its café arches, gables and dormers facing the Amstel. And the Eden Hotel on the Amstel: the hotel front with its canopy, the white-topped 1899 house beside it, and the striped brick corner building on the Amstelstraat, with its oriel and arched windows.",
       "images": [
         {
           "src": "whats-new/2026-11-29-rokin-leesmuseum.jpg",
@@ -51,6 +51,22 @@
               0.32,
               0.18,
               0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-11-29-eden-hotel.jpg",
+          "alt": "Amstelstraat corner of the Eden Hotel: before, plain red brick; after, banded purple-brown brick with cream stone, an oriel and arched windows",
+          "caption": "Eden Hotel, Amstelstraat corner: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.02,
+              0.0,
+              0.96,
+              1.0
             ]
           }
         }
