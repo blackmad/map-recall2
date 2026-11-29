@@ -34,6 +34,8 @@ import {roofHeightAt} from '../buildingRecipe/facts.ts';
 import type {CanalhousePoint} from '../canalhouseRecipes.ts';
 import {CURVED_GABLES, type FrontRoofHint} from './frontRoofSpecs.ts';
 import {pandRoofFacts} from '../buildingRecipe/houseFrontRoof.ts';
+import {fillIntentSlots, type KitRetailInput, type SlotDecision} from '../kitRetail/kitRetail.ts';
+import {addCornerShop, type CornerShopReport} from '../kitRetail/cornerShop.ts';
 export {SADDLE_FULL_FRONT_DROP_M, crossGablesOf, frontRoofSpecs, type FrontRoofHint} from './frontRoofSpecs.ts';
 export {pandRoofFacts, type PandRoofOptions} from '../buildingRecipe/houseFrontRoof.ts';
 
@@ -69,6 +71,8 @@ export interface BlockFaceResult {
   recipeRoofs?: RecipeRoofReport[];
   /** Row coherence: every member the row line or ridge clamped. */
   rowClamps?: RowClamp[];
+  /** `kitRetail` only: the slot decision per pand and the side-face shopfronts drawn. */
+  kitRetail?: {decisions: Record<string, SlotDecision>; corners: (CornerShopReport & {pandId: string; why: string})[]};
   /** Crowns taken from the photo (`continuity.crownFromPhoto`): applied patches and fronts that kept their authored crown. */
   photoCrowns?: {patches: PhotoCrownPatch[]; kept: {pand: string; front: string; why: string}[]};
   instancing: InstancingPlan; slitsClosed: {left: string; right: string; gapM: number}[]; frontSnaps: FrontSnap[]; rears: RearReport[]; chunk: ChunkResult; ground: FaceGroundPlan; gates: FaceGate[]; interference: Interference[]; perPand: {pand: string; slug: string; triangles: number; eavesM: number; roofMaxM: number; roofMaxFactsM: number; storeyHeightsM: number[]; fronts: {id: string; widthM: number; eavesM: number; storeyHeightsM: number[]}[]}[]; passed: boolean }
@@ -551,6 +555,11 @@ export interface FacePlanOptions {
   roofSource?: 'recipe' | 'survey';
   /** AHN terrain (scripts/lib/terrainField.ts): every pand's heights stand on its trusted ground (`trustFactsGround`). */
   terrainAt?: TerrainAt | null;
+  /**
+   * Kit retail slot (kitRetail.ts, lane r25-g): the live retail decision per pand fills the baked sign where it is newer
+   * than the strip, and side street faces with shop use draw a shopfront (cornerShop.ts). Absent = byte-identical.
+   */
+  kitRetail?: KitRetailInput;
 }
 
 /** What the face compile decides before any GLB exists: the facts every pand is compiled from, and how its roof was chosen. */
@@ -572,6 +581,8 @@ export interface PreparedFace {
  */
 function facePlanner(face: BlockFaceIntent, factsByPand: Map<string, BuildingFacts>, options: FacePlanOptions) {
   let intents = houseIntents(face);
+  let kitDecisions: Map<string, SlotDecision> | undefined;
+  if (options.kitRetail) ({intents, decisions: kitDecisions} = fillIntentSlots(intents, p => face.houses.find(h => h.pandId === p)?.groundFloor?.photoDate, options.kitRetail));
   const facts = faceFactsOnTrustedGround(face, factsByPand, options.terrainAt);
   const slits = closeFrontSlits(facts);
   const roofSource = options.roofSource ?? face.continuity.roof?.source ?? 'survey', keepSurvey = new Set(face.continuity.roof?.keepSurvey ?? []);
@@ -655,7 +666,7 @@ function facePlanner(face: BlockFaceIntent, factsByPand: Map<string, BuildingFac
     const kind = f.roofSource?.kind ?? 'survey', mate = kind !== 'front' && face.continuity.corniceGroups.some(g => g.pands.includes(f.pandId) && g.pands.some(p => ground.facts.find(x => x.pandId === p)?.roofSource?.kind === 'front'));
     return `${kind}${f.rowClamp ? '+row' : ''}${mate ? '+mate' : ''}`;
   };
-  return {intents, facts, slits, ground, photoCrowns, recipeRoofs: () => recipeRoofs, classes: () => ground.facts.map(classOf),
+  return {intents, kitDecisions, facts, slits, ground, photoCrowns, recipeRoofs: () => recipeRoofs, classes: () => ground.facts.map(classOf),
     plan: (current: BuildingFacts[]) => withCanopies(withRoofs(planFaceGround(face, current, undefined, options.strip, extras)))};
 }
 
@@ -666,13 +677,24 @@ export function prepareFaceFacts(face: BlockFaceIntent, factsByPand: Map<string,
 }
 
 export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<string, BuildingFacts>, name = `face-${face.id}`, options: FacePlanOptions & {inferRears?: boolean} = {}): Promise<BlockFaceResult> {
-  const planner = facePlanner(face, factsByPand, options), {intents, facts, slits, photoCrowns} = planner;
+  const planner = facePlanner(face, factsByPand, options), {intents, facts, slits, photoCrowns, kitDecisions} = planner;
   let ground = planner.ground, current = slits.facts;
   // Compile, measure the facade-plane steps at the party lines, snap the small ones (survey noise), recompile.
   const rears = new Map<string, RearReport>();
   // Faces model the street side only; without this the backs of a straight row are one blank plane (GLB audit blank-wall).
-  const decorate = options.inferRears === false ? undefined : (built: CompiledBuilding, input: {id: string}) => {
+  const corners = new Map<string, (CornerShopReport & {pandId: string; why: string})[]>();
+  // Side street faces with shop use (kitRetail): before the rear grid, so the rears' budget counts them.
+  const cornerShops = (built: CompiledBuilding, i: number) => {
+    const p = options.kitRetail?.pands.get(intents[i].pandId);
+    if (!p?.sides.length) return;
+    const sf = intents[i].fronts.find(fr => fr.shopfront)?.shopfront, palette = built.recipe.palette.value;
+    const decision = kitDecisions?.get(intents[i].pandId), word = decision?.use === 'live' ? decision.word : sf?.sign?.text ?? (p.live?.word ? p.live.word.toUpperCase() : undefined);
+    const style = {pui: sf?.colour ?? palette.trim, fascia: sf?.fasciaColour ?? sf?.sign?.background ?? sf?.colour ?? palette.trim, glass: palette.glass, letters: sf?.sign?.textColour, sign: word && /^[A-Z0-9&'.\- ]{1,40}$/.test(word) ? word : null};
+    corners.set(intents[i].id, p.sides.map(side => ({...addCornerShop(built.group, side, built.anchorRD, built.fit.fronts[0].storeyHeightsM[0], style, intents[i].pandId), pandId: intents[i].pandId, why: side.why})));
+  };
+  const decorate = options.inferRears === false ? (options.kitRetail ? (built: CompiledBuilding, input: {id: string}) => cornerShops(built, intents.findIndex(x => x.id === input.id)) : undefined) : (built: CompiledBuilding, input: {id: string}) => {
     const f = built.facts, i = intents.findIndex(x => x.id === input.id), report = built.fit.fronts[0];
+    if (options.kitRetail) cornerShops(built, i);
     // The rear grid spends what is left of the pand's triangle budget (the gate below counts rears too).
     const maxTriangles = BUDGET_TRIANGLES * intents[i].fronts.length - groupTriangles(built.group);
     rears.set(input.id, addInferredRear(built.group, f, built.anchorRD, report.storeyHeightsM, report.eavesM, built.recipe.palette.value.glass, built.recipe.palette.value.trim, ground.facts.filter((_, j) => j !== i), {maxTriangles}));
@@ -797,6 +819,6 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     interference.push(item);
   }
   const instancing = planInstancing(intents, sizes, perPand.map(p => p.triangles));
-  return {...(photoCrowns ? {photoCrowns} : {}), ...(recipeRoofs ? {recipeRoofs} : {}), ...(ground.rowClamps ? {rowClamps: ground.rowClamps} : {}), instancing, slitsClosed: slits.closed, frontSnaps, rears: intents.map(x => rears.get(x.id)).filter((r): r is RearReport => !!r), chunk, ground, gates, interference, perPand, passed: gates.every(x => x.pass) && interference.every(x => x.pass)};
+  return {...(photoCrowns ? {photoCrowns} : {}), ...(recipeRoofs ? {recipeRoofs} : {}), ...(options.kitRetail ? {kitRetail: {decisions: Object.fromEntries(kitDecisions ?? []), corners: [...corners.values()].flat()}} : {}), ...(ground.rowClamps ? {rowClamps: ground.rowClamps} : {}), instancing, slitsClosed: slits.closed, frontSnaps, rears: intents.map(x => rears.get(x.id)).filter((r): r is RearReport => !!r), chunk, ground, gates, interference, perPand, passed: gates.every(x => x.pass) && interference.every(x => x.pass)};
 }
 export {chunkFrame};

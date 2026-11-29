@@ -34,6 +34,11 @@ export interface ChunkManifestEntry {
   replaces: string[];
   /** House rows (ROW_FRONT=1): the chunk baked without the street walls the row draws (a row record's `wallOnly`). */
   rowFront?: {modelUrl: string; sha256: string; bytes: number; triangles: number};
+  /**
+   * Kit retail variant (kitRetail/kitRetail.ts, lane r25-g): the same face compiled with the live retail names in its sign
+   * slots and shopfronts on its side street faces, from shop-templates.json as of `asOf`. Drawn unless `?kitRetail=0`.
+   */
+  kitRetail?: {modelUrl: string; sha256: string; bytes: number; triangles: number; asOf: string};
   footprint: {type: 'MultiPolygon'; coordinates: number[][][][]};
   pands: Pick<PandMeta, 'recipeId' | 'pandId' | 'buildingId' | 'address' | 'frontage' | 'bounds' | 'triangles' | 'ranges'>[];
   /**

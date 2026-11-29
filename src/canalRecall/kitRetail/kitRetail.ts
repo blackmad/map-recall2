@@ -1,0 +1,275 @@
+/**
+ * Kit retail slot (lane r25-g-kit-shopfronts-20261129, David 2026-11-29: "for kit houses like Pieter Cornelisz.
+ * Hooftstraat 29 (16 houses), are we adding retail into those static models?").
+ *
+ * A kit house (block-face chunk or per-house recipe GLB) bakes its shopfront from a dated photo strip: the pui, stall
+ * riser, entrance, glazing split and fascia are measured, and so is the sign. The live retail layer (shop-templates.json:
+ * OSM > horeca licence > Foursquare) never runs on those pands (threeBuildingFeatures.ts skips a suppressed pand), so a
+ * shop that changed hands keeps its old name, and a corner pand's second street face draws as blank wall.
+ *
+ * This module makes the sign a slot: the measured geometry and colours stay, the live decision supplies the name.
+ *  - no live business, or a live row with no name: the baked sign stays (the fallback);
+ *  - live and baked agree: unchanged;
+ *  - they disagree: the live name wins only when its source is newer than the strip date.
+ * And it finds the corner faces: a footprint edge at right angles to the front that sees a street (the same three-ray
+ * test as streetFronts.ts) on a pand whose ground floor is a shop (BAG winkelfunctie or an OSM shop).
+ *
+ * Pure and data-only; the compile hook is blockFace/compile.ts (`kitRetail` option), the geometry cornerShop.ts.
+ * Absent the option every compile is byte-identical.
+ */
+import {SIGN_TEXT, type ShopfrontIntent} from '../buildingRecipe/intent.ts';
+
+/** shop-templates.json, the parts this module reads (shopfronts.ts decorateShopTemplate owns the full format). */
+export interface ShopTemplateTable {
+  source: string;
+  templates: string[];
+  buildings: Record<string, [number, number, number, string?, (0 | 1)?, unknown?]>;
+  fsq?: string[];
+  awnings?: Record<string, string>;
+}
+
+export interface LiveShop {
+  template: string;
+  /** The lettered name, `@key` resolved to the chain's word; absent when the row carries no name. */
+  word?: string;
+  chainKey?: string;
+  at: [number, number];
+  /** Filled by Foursquare only (no OSM/licence row). */
+  fsq: boolean;
+  /** Source date (YYYY-MM-DD) of the table, or of the pand's own OSM check_date when newer. */
+  asOf: string | null;
+  awning?: string;
+}
+
+const DATE = /(\d{4}-\d{2}-\d{2})/;
+/** The date in the table's `source` line ("… Overpass 2026-11-14"). */
+export function sourceDateOf(source: string | undefined): string | null {
+  return source ? DATE.exec(source)?.[1] ?? null : null;
+}
+
+export function pandKey(pandId: string): string {
+  return pandId.startsWith('NL.IMBAG.Pand.') ? pandId : `NL.IMBAG.Pand.${pandId}`;
+}
+
+/** The live retail decision for one pand, or null when the table has no business there. */
+export function liveShopOf(table: ShopTemplateTable, pandId: string, chainWord: (key: string) => string | undefined = () => undefined, checkDate?: string | null): LiveShop | null {
+  const key = pandKey(pandId), row = table.buildings[key];
+  if (!row) return null;
+  const template = table.templates[row[0]];
+  if (!template) return null;
+  const raw = row[3], chainKey = raw?.startsWith('@') ? raw.slice(1) : undefined;
+  const word = chainKey ? chainWord(chainKey) : raw;
+  const tableDate = sourceDateOf(table.source);
+  const asOf = [tableDate, checkDate ?? null].filter((d): d is string => !!d).sort().at(-1) ?? null;
+  return {template, ...(word ? {word} : {}), ...(chainKey ? {chainKey} : {}), at: [row[1], row[2]], fsq: !!table.fsq?.includes(key), asOf,
+    ...(table.awnings?.[key] ? {awning: table.awnings[key]} : {})};
+}
+
+/** Articles and joiners a shortened sign drops ("De Peperbol" / PEPERBOL, "Arie Op De Hoek" / ARIE OP HOEK, 't Centrum). */
+const STOP = new Set(['DE', 'HET', 'THE', 'T', 'EEN', 'EN', 'AND', 'LE', 'LA']);
+/** Upper-case letters and digits only, accents folded, articles and `&` dropped: the comparison key of a shop name. */
+export function nameKey(s: string | undefined | null): string {
+  return (s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim().split(' ').filter(w => w && !STOP.has(w)).join('');
+}
+
+/** Levenshtein distance, capped (cap + 1 once the lengths alone differ by more). */
+export function editDistance(a: string, b: string, cap = 3): number {
+  if (Math.abs(a.length - b.length) > cap) return cap + 1;
+  let prev = Array.from({length: b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/**
+ * Two names agree when their keys are equal, one (4+ characters) lies inside the other (AMSTERDAM BIKE STORE / BIKE
+ * STORE, Tommy Hilfiger / HILFIGER), or they differ by a misspelling (one edit per six letters: Bvlgari / BULGARI).
+ */
+export function namesAgree(a: string | undefined, b: string | undefined): boolean {
+  const x = nameKey(a), y = nameKey(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const [s, l] = x.length <= y.length ? [x, y] : [y, x];
+  if (s.length >= 4 && l.includes(s)) return true;
+  return s.length >= 6 && editDistance(s, l) <= Math.floor(s.length / 6);
+}
+
+/** A name as sign lettering: the kit's glyph set (intent.ts SIGN_TEXT), capitals, at most 24 characters; null when nothing is left. */
+export function signTextOf(word: string): string | null {
+  const t = word.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9&'.\- ]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 24).trim();
+  return t && SIGN_TEXT.test(t) ? t : null;
+}
+
+export type SlotWhy = 'no-shopfront' | 'no-live' | 'no-live-name' | 'agree' | 'multi-shop' | 'baked-unnamed' | 'live-fresher' | 'baked-fresher' | 'live-undated' | 'unletterable';
+export interface SlotDecision { use: 'baked' | 'live'; why: SlotWhy; word?: string; bakedName?: string; liveName?: string; photoDate?: string | null; liveAsOf?: string | null }
+
+/** The name the strip read: the business name, else the sign's letters. */
+export function bakedNameOf(sf: ShopfrontIntent | undefined): string | undefined {
+  return sf?.name ?? sf?.sign?.text ?? undefined;
+}
+
+/** The strip date of a baked shopfront: the house's groundFloor.photoDate, else the first date in the evidence line. */
+export function photoDateOf(sf: ShopfrontIntent | undefined, groundFloorDate?: string | null): string | null {
+  return groundFloorDate ?? (sf?.evidence ? DATE.exec(sf.evidence)?.[1] ?? null : null);
+}
+
+export function decideShopSlot(sf: ShopfrontIntent | undefined, live: LiveShop | null, photoDate: string | null): SlotDecision {
+  const bakedName = bakedNameOf(sf);
+  const base = {bakedName, photoDate, ...(live?.word ? {liveName: live.word} : {}), liveAsOf: live?.asOf ?? null};
+  if (!sf) return {use: 'baked', why: 'no-shopfront', ...base};
+  if (!live) return {use: 'baked', why: 'no-live', ...base};
+  if (!live.word || nameKey(live.word).length < 3) return {use: 'baked', why: 'no-live-name', ...base};
+  // The strip read no name (a monogram, a blank board): the measured front keeps it; the slot replaces names, not boards.
+  if (!bakedName) return {use: 'baked', why: 'baked-unnamed', ...base};
+  if (namesAgree(bakedName, live.word)) return {use: 'baked', why: 'agree', ...base};
+  if (!live.asOf) return {use: 'baked', why: 'live-undated', ...base};
+  // The strip is the evidence until a newer source says otherwise; an undated strip loses to any dated live row.
+  if (photoDate && live.asOf <= photoDate) return {use: 'baked', why: 'baked-fresher', ...base};
+  const word = signTextOf(live.word);
+  if (!word) return {use: 'baked', why: 'unletterable', ...base};
+  return {use: 'live', why: 'live-fresher', word, ...base};
+}
+
+/** Black or white letters, whichever reads on the board. */
+export function lettersFor(boardHex: string): string {
+  const v = parseInt(boardHex.slice(1), 16), l = (0.2126 * (v >> 16 & 255) + 0.7152 * (v >> 8 & 255) + 0.0722 * (v & 255)) / 255;
+  return l > 0.55 ? '#1c1c1a' : '#f0ece4';
+}
+
+/**
+ * The shopfront with the live name in the slot: geometry, colours, mount, span and letter colour stay the strip's. A
+ * baked front with no sign takes one on its fascia (or on the glass when it has none). `use: 'baked'` returns `sf` itself.
+ */
+export function fillShopSlot(sf: ShopfrontIntent, d: SlotDecision): ShopfrontIntent {
+  if (d.use !== 'live' || !d.word) return sf;
+  const note = `kit retail: live name "${d.liveName}" (${d.liveAsOf}) replaces the ${d.photoDate ?? 'undated'} strip's "${d.bakedName ?? 'no name'}"`;
+  const board = sf.fasciaColour ?? sf.sign?.background ?? sf.colour;
+  const sign = sf.sign
+    ? {...sf.sign, text: d.word}
+    : {text: d.word, textColour: lettersFor(sf.fascia ? board : sf.colour), ...(sf.fascia ? {} : {mount: 'glazing' as const}), span: 0.7};
+  return {...sf, name: d.liveName, sign, evidence: sf.evidence ? `${sf.evidence}; ${note}` : note};
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Corner and side faces.
+
+export type P2 = [number, number];
+export interface Seg { a: P2; b: P2 }
+export interface SideFace { a: P2; b: P2; n: P2; lengthM: number; streetM: number }
+
+/** Distance along the ray (o, d unit) to segment s, or Infinity. */
+export function rayHit(o: P2, d: P2, s: Seg): number {
+  const ex = s.b[0] - s.a[0], ey = s.b[1] - s.a[1], den = d[0] * ey - d[1] * ex;
+  if (Math.abs(den) < 1e-12) return Infinity;
+  const wx = s.a[0] - o[0], wy = s.a[1] - o[1];
+  const t = (wx * ey - wy * ex) / den, u = (wx * d[1] - wy * d[0]) / den;
+  return t > 0 && u >= 0 && u <= 1 ? t : Infinity;
+}
+
+export const SIDE_FACE = {
+  /** A side face is at least this long (a 1.5 m corner splay or a pier is not a shopfront). */
+  minLengthM: 3,
+  /** |n . front| under this: at right angles to the front (a back wall has -1, the front +1). */
+  maxFrontDot: 0.5,
+  /** streetFronts.ts STREET_REACH_M. */
+  reachM: 32,
+};
+
+/**
+ * The footprint edges (metres, any planar frame) that face a street other than the front: at right angles to the front
+ * normal, `minLengthM` long, and, from a quarter, half and three quarters along, a ray out of the wall meets a street
+ * segment before any other building's wall (`obstacles` must not hold the pand's own edges).
+ */
+export function sideStreetFaces(rings: P2[][], frontNormal: P2, obstacles: readonly Seg[], streets: readonly Seg[], opts: Partial<typeof SIDE_FACE> = {}): SideFace[] {
+  const o = {...SIDE_FACE, ...opts}, fl = Math.hypot(frontNormal[0], frontNormal[1]) || 1, out: SideFace[] = [];
+  for (const ring of rings) {
+    const pts = ring.length > 1 && ring[0][0] === ring.at(-1)![0] && ring[0][1] === ring.at(-1)![1] ? ring.slice(0, -1) : ring;
+    const area = pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0), sign = area > 0 ? 1 : -1;
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      if (len < o.minLengthM) continue;
+      const n: P2 = [sign * dy / len, -sign * dx / len];
+      if (Math.abs((n[0] * frontNormal[0] + n[1] * frontNormal[1]) / fl) >= o.maxFrontDot) continue;
+      let best = Infinity;
+      for (const f of [0.25, 0.5, 0.75]) {
+        const p: P2 = [a[0] + dx * f + n[0] * 0.05, a[1] + dy * f + n[1] * 0.05];
+        const street = Math.min(...streets.map(s => rayHit(p, n, s)));
+        if (!(street <= o.reachM)) continue;
+        const blocked = Math.min(Infinity, ...obstacles.map(s => rayHit(p, n, s)));
+        if (blocked >= street) best = Math.min(best, street);
+      }
+      if (Number.isFinite(best)) out.push({a, b, n, lengthM: +len.toFixed(2), streetM: +best.toFixed(2)});
+    }
+  }
+  return out;
+}
+
+/** BAG/OSM ground use of a pand, as the block-face intake stores it (scripts/block-face/faces/<face>/uses.json). */
+export interface PandGroundUse {
+  groundUnits?: {address?: string; use?: string; areaM2?: number}[];
+  osm?: {lngLat?: P2; tags?: Record<string, string>}[];
+}
+
+export type SideEvidence = 'osm-shop-on-side' | 'bag-shop-on-side-street' | 'bag-shop-corner';
+const SHOP_USES = ['winkelfunctie', 'bijeenkomstfunctie'];
+const isShopTag = (t: Record<string, string> | undefined) => !!t && !!(t.shop || ['restaurant', 'cafe', 'bar', 'pub', 'fast_food', 'ice_cream', 'pharmacy', 'bank'].includes(t.amenity ?? '') || t.craft || t.office === 'estate_agent');
+
+/** Segment distance. */
+export function segDistance(p: P2, a: P2, b: P2): number {
+  const ex = b[0] - a[0], ey = b[1] - a[1], l2 = ex * ex + ey * ey || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * ex + (p[1] - a[1]) * ey) / l2));
+  return Math.hypot(p[0] - (a[0] + ex * t), p[1] - (a[1] + ey * t));
+}
+
+/**
+ * Why a side face draws a shopfront, or null: an OSM shop of the pand nearer that face than the front; a BAG shop unit
+ * addressed on another street than the front; or a BAG shop unit in a corner pand whose front is a shop (the shop wraps
+ * the corner, PC Hooftstraat 29 / Hobbemastraat). `toPlane` maps the OSM lng/lat into the faces' frame.
+ */
+export function sideShopEvidence(side: SideFace, front: Seg, frontStreet: string, use: PandGroundUse | undefined, frontIsShop: boolean, toPlane: (lngLat: P2) => P2): SideEvidence | null {
+  if (!use) return null;
+  for (const o of use.osm ?? []) {
+    if (!o.lngLat || !isShopTag(o.tags)) continue;
+    const p = toPlane(o.lngLat);
+    if (segDistance(p, side.a, side.b) + 0.5 < segDistance(p, front.a, front.b)) return 'osm-shop-on-side';
+  }
+  const shops = (use.groundUnits ?? []).filter(u => SHOP_USES.includes(u.use ?? ''));
+  if (shops.some(u => u.address && !u.address.startsWith(frontStreet))) return 'bag-shop-on-side-street';
+  if (shops.length && frontIsShop) return 'bag-shop-corner';
+  return null;
+}
+
+export function osmCheckDateOf(use: PandGroundUse | undefined): string | null {
+  return (use?.osm ?? []).map(o => o.tags?.check_date ?? o.tags?.['survey:date']).filter((d): d is string => !!d && DATE.test(d)).map(d => DATE.exec(d)![1]).sort().at(-1) ?? null;
+}
+
+/** What the compile hook needs per pand (prepared by scripts/kit-retail/kit-retail.ts from the data files). */
+export interface KitRetailPand {
+  live: LiveShop | null;
+  /** Side faces in RD metres that draw a shopfront, with the reason. */
+  sides: (SideFace & {why: SideEvidence})[];
+}
+export interface KitRetailInput { pands: Map<string, KitRetailPand> }
+
+/** One pand's slot decision over its fronts: one live business per pand, so a pand with two baked shops keeps both. */
+export function decidePand<F extends {shopfront?: ShopfrontIntent}>(fronts: readonly F[], live: LiveShop | null, groundFloorDate: string | null | undefined): {decision: SlotDecision; front: number} {
+  const shops = fronts.map((f, k) => ({f, k})).filter(x => x.f.shopfront);
+  if (shops.length !== 1) return {decision: {use: 'baked', why: shops.length ? 'multi-shop' : 'no-shopfront', bakedName: shops.map(x => bakedNameOf(x.f.shopfront)).filter(Boolean).join(' | ') || undefined, liveAsOf: live?.asOf ?? null, ...(live?.word ? {liveName: live.word} : {})}, front: -1};
+  const sf = shops[0].f.shopfront!;
+  return {decision: decideShopSlot(sf, live, photoDateOf(sf, groundFloorDate)), front: shops[0].k};
+}
+
+/** The intents with the live names in their slots; the same objects where nothing changes (byte-identical compile). */
+export function fillIntentSlots<I extends {pandId: string; fronts: {shopfront?: ShopfrontIntent}[]}>(intents: I[], dates: (pandId: string) => string | null | undefined, input: KitRetailInput): {intents: I[]; decisions: Map<string, SlotDecision>} {
+  const decisions = new Map<string, SlotDecision>();
+  const out = intents.map(intent => {
+    const p = input.pands.get(intent.pandId);
+    const {decision, front} = decidePand(intent.fronts, p?.live ?? null, dates(intent.pandId));
+    decisions.set(intent.pandId, decision);
+    if (decision.use !== 'live') return intent;
+    return {...intent, fronts: intent.fronts.map((f, k) => k === front ? {...f, shopfront: fillShopSlot(f.shopfront!, decision)} : f)};
+  });
+  return {intents: out, decisions};
+}
