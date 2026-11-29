@@ -690,7 +690,9 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     const sf = intents[i].fronts.find(fr => fr.shopfront)?.shopfront, palette = built.recipe.palette.value;
     const decision = kitDecisions?.get(intents[i].pandId), word = decision?.use === 'live' ? decision.word : sf?.sign?.text ?? (p.live?.word ? p.live.word.toUpperCase() : undefined);
     const style = {pui: sf?.colour ?? palette.trim, fascia: sf?.fasciaColour ?? sf?.sign?.background ?? sf?.colour ?? palette.trim, glass: palette.glass, letters: sf?.sign?.textColour, sign: word && /^[A-Z0-9&'.\- ]{1,40}$/.test(word) ? word : null};
-    corners.set(intents[i].id, p.sides.map(side => ({...addCornerShop(built.group, side, built.anchorRD, built.fit.fronts[0].storeyHeightsM[0], style, intents[i].pandId), pandId: intents[i].pandId, why: side.why})));
+    corners.set(intents[i].id, p.sides.map(side => ({...addCornerShop(built.group, side, built.anchorRD, built.fit.fronts[0].storeyHeightsM[0],
+      // A BAG shop unit addressed on the side street is another business whose name no source gives: a blank fascia.
+      side.why === 'bag-shop-on-side-street' ? {...style, sign: null} : style, intents[i].pandId), pandId: intents[i].pandId, why: side.why})));
   };
   const decorate = options.inferRears === false ? (options.kitRetail ? (built: CompiledBuilding, input: {id: string}) => cornerShops(built, intents.findIndex(x => x.id === input.id)) : undefined) : (built: CompiledBuilding, input: {id: string}) => {
     const f = built.facts, i = intents.findIndex(x => x.id === input.id), report = built.fit.fronts[0];

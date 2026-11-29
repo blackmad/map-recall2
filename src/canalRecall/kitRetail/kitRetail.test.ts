@@ -96,7 +96,9 @@ test('?kitRetail=0 draws the baked chunk; a chunk without a variant is the same 
   assert.equal(kitRetailEnabled('?x=1'), true);
   assert.equal(kitRetailEnabled(null, '0'), false);
   const manifest = JSON.parse(fs.readFileSync('public/canal-drive/ordinary-buildings-data/chunks.json', 'utf8'));
-  const c = manifest.chunks.find((x: {id: string}) => x.id === 'chunk-face-hooft-29-63');
+  // The entry as it is without a variant (an installed variant is set below).
+  const {kitRetail: _installed, ...c} = manifest.chunks.find((x: {id: string}) => x.id === 'chunk-face-hooft-29-63');
+  void _installed;
   const g = globalThis as {__canalRecallKitRetail?: boolean};
   g.__canalRecallKitRetail = true;
   const plain = chunkSpecWith(c, new Set());
