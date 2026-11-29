@@ -1,0 +1,137 @@
+/**
+ * Lean face pipeline: stages 1-6 for ONE face, state in files, staged output only (never installs).
+ *
+ *   node --import tsx scripts/block-face/lean/run-face.ts --face=<id> [--author-model=claude-sonnet-5-5] [--judge-model=claude-sonnet-5-5]
+ *        [--partition-model=claude-haiku-5-5] [--no-judge] [--patch-rounds=2] [--retail=allow] [--ledger-face=<face>#2 (a rerun's own cap account)]
+ *
+ * State: scripts/block-face/faces/<face>/lean.json (facts summary, partition, designs, checks, judge, tokens, status).
+ * Images and rounds: artifacts/lean-faces/<face>/{plots/, r0/, r1/, ...}; the staged result is
+ * artifacts/lean-faces/<face>/{intent.json, chunk.glb, manifest-entry.json, report.json, review/}.
+ * A face stops at the 150k-token cap (modelCall refuses further calls; logged, never retried automatically). A face that
+ * carries a retail-template shopfront on an un-authored face is held as `retail-conflict` before any model call (design
+ * correction 4), except ceintuurbaan-157-191, which the pilot shows both ways (`--retail=allow`).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import {expandToIntent, type FaceDesigns, type LeanDesign, type LeanPlot} from '../../../src/canalRecall/blockFace/lean/designs.ts';
+import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
+import type {Partition} from '../../../src/canalRecall/blockFace/lean/partition.ts';
+import {scaleWall, SELF_CHECK} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
+import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
+import {FACE_CAP_TOKENS, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
+import {faceFacts, FACES, LEAN_OUT} from './facts.ts';
+import {partitionFace} from './partition.ts';
+import {authorDesign} from './author.ts';
+import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
+import {judgeFace} from './judge.ts';
+import {leanContinuity} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
+
+export {leanContinuity};
+
+export const RETAIL_BOTH_WAYS = new Set(['ceintuurbaan-157-191']);
+
+export interface RunOptions { authorModel?: string; authorBackend?: Backend; judgeModel?: string; partitionModel?: string; judge?: boolean; patchRounds?: number; retail?: 'hold' | 'allow'; ledgerFace?: string }
+
+export type LeanStatus = 'staged' | 'held:retail-conflict' | 'held:author-invalid' | 'held:judge' | 'held:self-check' | 'stopped:cap' | 'failed';
+
+const laneAuthored = (face: string) => {
+  const f = path.join(FACES, face, 'intent.json');
+  if (!fs.existsSync(f)) return false;
+  const a = JSON.parse(fs.readFileSync(f, 'utf8')).authoring?.author ?? '';
+  return !/^(auto-place|review)/.test(a);
+};
+
+function writeState(face: string, state: Record<string, unknown>) {
+  fs.writeFileSync(path.join(FACES, face, 'lean.json'), JSON.stringify(state, null, 1) + '\n');
+}
+
+export async function runFace(face: string, o: RunOptions = {}) {
+  const t0 = Date.now(), ledgerFace = o.ledgerFace ?? face;
+  const tokens = () => faceTokens(ledgerFace, readLedger());
+  const outDir = path.resolve(LEAN_OUT, face);
+  fs.mkdirSync(outDir, {recursive: true});
+  const state: Record<string, any> = {face, startedAt: new Date().toISOString(), models: {author: o.authorModel ?? 'claude-sonnet-5-5', judge: o.judgeModel ?? 'claude-sonnet-5-5', partition: o.partitionModel ?? 'claude-haiku-5-5'}, stages: {}};
+  const stop = (status: LeanStatus, why: string) => { state.status = status; state.why = why; state.tokens = tokens(); state.seconds = Math.round((Date.now() - t0) / 1000); writeState(face, state); console.log(`${face}: ${status} (${why}); ${state.tokens} tokens`); return state; };
+
+  // 1. Seed.
+  const ff = await faceFacts(face);
+  state.stages.facts = {plots: ff.plots.map(p => ({pandId: p.pandId, address: p.address, year: p.builtYear, widthM: p.widthM, eaves: p.eaves, storeys: p.storeys, cols: p.windowCols, rows: p.upperWindowRows, wall: p.wall?.hex ?? null, ground: p.ground.use, retailTemplate: p.retailTemplate}))};
+  const retail = ff.plots.filter(p => p.retailTemplate).map(p => p.pandId);
+  if (retail.length && !laneAuthored(face) && !(o.retail === 'allow' || RETAIL_BOTH_WAYS.has(face))) return stop('held:retail-conflict', `${retail.length} plot(s) carry a retail-template shopfront the chunk would replace: ${retail.map(p => p.slice(-6)).join(', ')}`);
+
+  // 2. Partition.
+  const {partition} = await partitionFace(ff, {model: o.partitionModel, noModel: false});
+  state.stages.partition = {method: partition.method, designs: partition.designs, unclear: partition.unclear};
+  const number = (id: string) => ff.plots.findIndex(p => p.pandId === id) + 1;
+  console.log(`${face}: partition ${partition.designs.map(d => `${d.id}[${d.plots.map(number).join(',')}]`).join(' ')} (${partition.method})`);
+
+  // 3. Design: one author call per design (+ at most one repair).
+  const designs: LeanDesign[] = [], plots: LeanPlot[] = [], schemaLimits: {component: string; what: string}[] = [], authorLog: any[] = [];
+  for (const d of partition.designs) {
+    if (tokens() >= FACE_CAP_TOKENS) return stop('stopped:cap', `cap reached before authoring ${d.id}`);
+    const r = await authorDesign(ff, d, {model: o.authorModel, backend: o.authorBackend, ledgerFace});
+    authorLog.push({design: d.id, plots: d.plots.map(number), calls: r.calls, firstErrors: r.firstErrors, errors: r.errors, settled: r.settled ?? []});
+    if (!r.design) { state.stages.author = authorLog; return stop(tokens() >= FACE_CAP_TOKENS ? 'stopped:cap' : 'held:author-invalid', `${d.id}: ${r.errors.slice(0, 3).join('; ')}`); }
+    designs.push(r.design); plots.push(...r.plots!);
+    for (const l of r.answer?.schemaLimits ?? []) schemaLimits.push({component: l.component, what: `${l.what} (plots ${d.plots.map(number).join(', ')})`});
+  }
+  state.stages.author = authorLog;
+  plots.sort((a, b) => number(a.pandId) - number(b.pandId));
+
+  // 4. Expand.
+  const fd: FaceDesigns = {face, street: ff.street, designs, plots, schemaLimits,
+    sources: [{id: `strip-${ff.stripDate}`, kind: 'street-panorama', capturedAt: ff.stripDate, image: path.relative(process.cwd(), ff.strip.image), license: 'Gemeente Amsterdam panorama, CC BY 4.0'}] as any,
+    continuity: leanContinuity(ff, partition),
+    authoring: {author: `lean-faces pipeline (author ${state.models.author})`, passes: 1, startedAt: state.startedAt, note: 'scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per design, numeric self-check, structure judge'}};
+  const designOf = new Map(partition.designs.flatMap(d => d.plots.map(p => [p, d.id] as const)));
+
+  // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
+  const rounds: SelfCheckRun[] = [];
+  let intent = expandToIntent(fd);
+  for (let k = 0; k <= (o.patchRounds ?? 2); k++) {
+    const run = await selfCheck(ff, intent, designOf, `r${k}`);
+    rounds.push(run);
+    console.log(`${face} r${k}: ${run.checks.map(c => `${c.pass ? 'ok' : 'FAIL'} ${c.id}${c.design ? '/' + c.design : ''}`).join(' | ')}`);
+    const col = run.colour;
+    const [lo, hi] = SELF_CHECK.overDrawn;
+    if (col.pass || !Number.isFinite(col.median)) break;
+    // Colour patch: scale every measured wall by the face's strip-over-drawn ratio (clamped into the bar's middle).
+    const ratio = Math.max(0.5, Math.min(2, col.median));
+    for (const d of fd.designs) {
+      const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette;
+      if (pal?.brick) pal.brick = scaleWall(pal.brick, ratio);
+    }
+    for (const p of fd.plots) if (p.placement?.paletteOverrides?.brick) p.placement.paletteOverrides.brick = scaleWall(p.placement.paletteOverrides.brick, ratio);
+    intent = expandToIntent(fd);
+    console.log(`${face}: colour patch x${ratio.toFixed(3)} (bar ${lo}-${hi})`);
+  }
+  const last = rounds.at(-1)!;
+  state.stages.selfCheck = rounds.map(r => ({dir: path.relative(process.cwd(), r.dir), checks: r.checks.map(c => ({id: c.id, pass: c.pass, detail: c.detail, ...(c.design ? {design: c.design} : {})})), triangles: r.report.triangles?.chunk, instancing: {groups: r.instancing.groups.map((g: any) => g.members.map((m: string) => number(m))), savedPercent: r.instancing.savedPercent}}));
+
+  // 6. Judge.
+  let judged: any = null;
+  if (o.judge !== false) {
+    if (tokens() >= FACE_CAP_TOKENS) return stop('stopped:cap', 'cap reached before the judge');
+    judged = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: last.modelOrtho, spans: ff.plots.map(p => p.px), outDir: last.dir}, {model: o.judgeModel, ledgerFace});
+    state.stages.judge = {verdict: judged.verdict, tags: judged.tags, holds: judged.holds, note: judged.answer?.note, identicalPlots: judged.answer?.identicalPlots, plots: judged.answer?.plots, error: judged.error};
+  }
+
+  // 7. Stage: copy the last round's outputs to the face's staging folder (never installs).
+  for (const f of ['intent.json', 'chunk.glb', 'manifest-entry.json', 'report.json']) fs.copyFileSync(path.join(last.dir, f), path.join(outDir, f));
+  fs.cpSync(path.join(last.dir, 'review'), path.join(outDir, 'review'), {recursive: true});
+  state.designs = fd.designs.map(d => ({id: d.id, kind: d.type ? 'shared' : 'own', plots: fd.plots.filter(p => p.design === d.id).map(p => number(p.pandId))}));
+  state.schemaLimits = schemaLimits;
+  state.staged = {intent: path.relative(process.cwd(), path.join(outDir, 'intent.json')), manifestEntry: path.relative(process.cwd(), path.join(outDir, 'manifest-entry.json')), sheet: path.relative(process.cwd(), path.join(outDir, 'review', 'strip-sheet.png'))};
+  const numericOk = last.checks.every(c => c.pass);
+  if (judged && judged.verdict === 'hold') return stop('held:judge', `judge holds plots ${judged.holds.join(', ')}: ${judged.tags.join(', ')}${numericOk ? '' : '; self-check fails too'}`);
+  if (!numericOk) return stop('held:self-check', last.checks.filter(c => !c.pass).map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`).join('; '));
+  return stop('staged', 'self-check and judge pass; manifest entry staged, not installed');
+}
+
+if (process.argv[1]?.endsWith('lean/run-face.ts')) {
+  const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
+  const face = arg('face');
+  if (!face) throw Error('Use --face=<id>');
+  await runFace(face, {authorModel: arg('author-model'), judgeModel: arg('judge-model'), partitionModel: arg('partition-model'), judge: !process.argv.includes('--no-judge'),
+    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, retail: arg('retail') === 'allow' ? 'allow' : 'hold', ledgerFace: arg('ledger-face')});
+}

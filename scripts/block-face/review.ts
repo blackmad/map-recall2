@@ -60,15 +60,20 @@ export function frontBands(intentFronts: {id: string; basement?: string; shopfro
   });
 }
 
-export async function reviewFace(faceId: string, glbOverride?: string, label?: string) {
-  const dir = path.join(FACES, faceId), stage = path.join(STAGING, faceId), out = path.join(stage, 'review');
+export async function reviewFace(faceId: string, glbOverride?: string, label?: string, opts: {/** An intent other than faces/<face>/intent.json. */ intent?: unknown; /** Where report.json and chunk.glb are and review/ goes (default staging/block-face/<face>). */ stageDir?: string; /** The strip image (default strip.json `image`). */ stripImage?: string} = {}) {
+  const dir = path.join(FACES, faceId), stage = opts.stageDir ?? path.join(STAGING, faceId), out = path.join(stage, 'review');
   await fs.mkdir(out, {recursive: true});
   const strip = JSON.parse(await fs.readFile(path.join(dir, 'strip.json'), 'utf8'));
   // Validated: a typed house's rhythm spec is its type's plus what the house states (blockFace/houseType.ts).
-  const face: BlockFaceIntent = validateBlockFace(JSON.parse(await fs.readFile(path.join(dir, 'intent.json'), 'utf8')));
+  const face: BlockFaceIntent = validateBlockFace(opts.intent !== undefined ? JSON.parse(JSON.stringify(opts.intent)) : JSON.parse(await fs.readFile(path.join(dir, 'intent.json'), 'utf8')));
+  if (opts.stripImage) strip.image = opts.stripImage;
   const report = JSON.parse(await fs.readFile(path.join(stage, 'report.json'), 'utf8'));
   const glb = glbOverride ?? path.join(stage, 'chunk.glb');
-  const W = strip.width, H = strip.height, ppm = strip.pixelsPerMetre, x0 = strip.x0M, x1 = strip.x1M, top = strip.heightM;
+  // The chunk is framed on its members (report.frame); the strip on its own frame, which can include a pand the face
+  // trimmed (nassau-145-152 drops 116526). Chunk x = strip x - shift, shift = the frames' mid offset along the strip.
+  const shift = report.frame?.midRD && strip.frame?.midRD && strip.frame?.uRD
+    ? (report.frame.midRD[0] - strip.frame.midRD[0]) * strip.frame.uRD[0] + (report.frame.midRD[1] - strip.frame.midRD[1]) * strip.frame.uRD[1] : 0;
+  const W = strip.width, H = strip.height, ppm = strip.pixelsPerMetre, x0 = strip.x0M - shift, x1 = strip.x1M - shift, top = strip.heightM;
   // The strip's facade foot (blockFace/stripFoot.ts, #157): the model stands on it instead of the strip's bottom row.
   // Drawn between the photo's foot and the eaves line, as the edge NCC reads it (stripLikeness.ts footOffsetM).
   const stripRaw = await sharp(strip.image).removeAlpha().raw().toBuffer({resolveWithObject: true});

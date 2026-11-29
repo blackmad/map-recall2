@@ -107,7 +107,7 @@ export function claudeArgs(req: ModelCallRequest): string[] {
 function claudePrompt(req: ModelCallRequest): string {
   if (!req.images?.length) return req.prompt;
   const list = req.images.map((p, i) => `  image ${i + 1}: ${p}`).join('\n');
-  return `Read these images with the Read tool first:\n${list}\n\n${req.prompt}`;
+  return `Read these images with the Read tool first, all of them in one turn (parallel Read calls):\n${list}\n\n${req.prompt}`;
 }
 
 /** Parses `claude -p --output-format json` output. */
@@ -167,6 +167,8 @@ async function callOllama(req: ModelCallRequest) {
 
 /** Makes one model call (or serves it from the cache), records it in the ledger and returns the parsed answer. */
 export async function modelCall<T = unknown>(req: ModelCallRequest): Promise<ModelCallResult<T>> {
+  // Calls run from a neutral working directory: an image path must be absolute or the model cannot open it.
+  if (req.images?.length) req = {...req, images: req.images.map(p => path.resolve(p))};
   const key = callKey(req);
   const cacheFile = path.join(CACHE, `${key}.json`);
   const t0 = Date.now();
@@ -185,6 +187,8 @@ export async function modelCall<T = unknown>(req: ModelCallRequest): Promise<Mod
     if (spent >= cap) return record({ok: false, raw: '', error: `face ${req.face} is at ${spent} tokens, cap ${cap}: stopped, not retried`, usage: ZERO, ms: 0, cached: false, key});
   }
   const out = req.backend === 'claude' ? await callClaude(req) : await callOllama(req);
+  // A schema call that came back as prose (the model refused or could not read an image) is a failure, never cached.
+  if (req.schema && !out.error && (out.value === null || typeof out.value !== 'object')) out.error = `no structured answer: ${String(out.raw).slice(0, 200)}`;
   const res: ModelCallResult<T> = {ok: !out.error, value: out.value as T, raw: out.raw, error: out.error, usage: out.usage, ms: Date.now() - t0, cached: false, key};
   if (res.ok) {
     fs.mkdirSync(CACHE, {recursive: true});
