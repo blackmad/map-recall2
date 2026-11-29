@@ -636,6 +636,25 @@ const deepestPoint = (polygon: Array<Array<[number, number]>>): [number, number]
     assert.equal(plazaAt(world.bgt, w.x, w.y), null, `${label} is not a BGT plaza`);
     assert.ok(world.blocked(w.x, w.y, world.bgt), `${label} stays off-road with the BGT plazas`);
   }
+  // Named regression (feedback 4fa81157, 2026-11-28, build eb7e2b0, "why can't I bike in here"): the Museumplein north
+  // of the lawn, between Paulus Potterstraat and the pond, by the Van Gogh Museum. BGT maps it as wegdeel
+  // voetgangersgebied `half verhard` (gravel under the tree rows: G0363.5bc038b6…, 87a456e4…, 6dfcdbaf…, 58d42ec7…),
+  // which the plaza rule left out as unpaved, so the rider stood on the Paulus Potterstraat corridor edge facing open
+  // square. Gravel squares now ride (bgtPlazas.ts BGT_SQUARE_FYSIEK); the lawn above stays blocked.
+  {
+    const report: [number, number] = [52.359064, 4.882367];
+    const gravel: Array<[string, [number, number]]> = [['12 m south', [52.35895, 4.88245]], ['30 m south', [52.35880, 4.88250]], ['by the pond, south-east', [52.35870, 4.88280]]];
+    const mp = plazaWorld(report);
+    const rw = mp.toWorld(...report);
+    assert.equal(mp.blocked(rw.x, rw.y, mp.bgt), false, 'Museumplein (4fa81157): the report position rides');
+    for (const [label, at] of gravel) {
+      const w = mp.toWorld(...at);
+      assert.ok(mp.blocked(w.x, w.y, mp.plazas), `Museumplein (4fa81157): the gravel ${label} is off every corridor and square without the BGT plazas`);
+      assert.equal(mp.blocked(w.x, w.y, mp.bgt), false, `Museumplein (4fa81157): the gravel ${label} rides with them`);
+      const steps = mp.reachable(report, at, mp.bgt);
+      assert.ok(steps !== null && steps < 80, `Museumplein (4fa81157): the gravel ${label} is reached from the report position (${steps} m flood path)`);
+    }
+  }
   // The largest shipped pieces ride at their deepest point: the guard's plaza branch finds a corridor contact
   // within roadsNear(…, 4) of every plaza point.
   for (const feature of [...bgtPlazas].sort((a, b) => b.plazaArea - a.plazaArea).slice(0, 3)) {
@@ -644,7 +663,7 @@ const deepestPoint = (polygon: Array<Array<[number, number]>>): [number, number]
     const w = world.toWorld(...at);
     assert.equal(world.blocked(w.x, w.y, world.bgt), false, `${feature.id} (${feature.plazaArea} m²): its deepest point ${at.map(v => v.toFixed(6)).join(',')} rides`);
   }
-  bgtSummary = `; BGT plazas: ${bgtPlazas.length} pieces, Waterlooplein reached in ${wlRide.steps} m, lawns and the Radarweg inner courtyard blocked, 2 reviewed erf exceptions ride`;
+  bgtSummary = `; BGT plazas: ${bgtPlazas.length} pieces, Waterlooplein reached in ${wlRide.steps} m, lawns and the Radarweg inner courtyard blocked, 2 reviewed erf exceptions ride, the Museumplein gravel square (4fa81157) rides`;
   // Negatives: closed rings that stay blocked. Frederiksplein is a park
   // (lawn around the fountain); the Piet Heinkade ring (routing_4258 path 6,
   // 10,159 m², the largest closed street ring in the centre) loops around a
@@ -815,6 +834,51 @@ let deadEndSummary = '';
   const cruising = simulate([52.363120, 4.944941], 0, 180, true);
   assert.equal(cruising.turned, 0, 'Javaplantsoen: a bike riding freely is never turned round');
   deadEndSummary = `; Javaplantsoen dead end: forward ${stuck.lastNet.toFixed(2)} m before (quarter turns ${sideways.map(m => m.toFixed(1)).join('/')} m), turned round and ${freed.lastNet.toFixed(1)} m after; north footway closest ${north.toFixed(1)} m`;
+}
+
+{
+  // Named regression (feedback bdbf1bf2, 2026-11-28, build eb7e2b0, "got stuck, couldn't drive past here"): by the
+  // Olympic Stadium, at the west end of the Jan Wilsbrug approach (unnamed cycleway OSM 98662845) where it meets the
+  // Piet Kranenbergpad (cycleway 27256698), facing west. Ahead is the Kleine Jan Wilsbrug (OSM 27302446,
+  // highway=footway bridge=yes, no bicycle tag), which leads only to the footways of the island between the Schinkel
+  // arms (27302449, 144080278, 933032698/9; none reaches a street). Foot-only by OSM and Dutch law, so this stays a
+  // stop BY DESIGN (D2 rule, bikeAccess.ts isRideablePathAdmission): the junction is not a dead end, the three
+  // cycleway directions ride, and held west into the footbridge the bike stops at the corridor edge and the
+  // dead-end turn-round (trackDeadEnd) turns it round. Flip this pin only with a product decision on foot-only
+  // bridges (walk-the-bike link, or a "footpath" notice), see the lane hand-back.
+  const report: [number, number] = [52.344424, 4.851012];
+  const world = plazaWorld(report, 400);
+  const at = world.toWorld(...report);
+  const ride = (headingDeg: number, frames = 240, recovery = false) => {
+    const bike: CarKinematics = { x: at.x, y: at.y, angle: headingDeg * Math.PI / 180, vx: 0, vy: 0, speed: 0 };
+    const stall = { frames: 0, anchorX: 0, anchorY: 0 };
+    const dead = { frames: 0, anchorX: 0, anchorY: 0, anchorAngle: 0 };
+    let blockedFrames = 0, edgeFrames = 0, turned = 0;
+    const excessAt = (x: number, y: number) => { const c = world.guard(x, y, world.bgt, bike.angle); return c ? c.dist - c.width : Infinity; };
+    for (let i = 0; i < frames; i++) {
+      bike.speed = Math.min(260, bike.speed + 120 / 60);
+      bike.vx = Math.cos(bike.angle) * bike.speed; bike.vy = Math.sin(bike.angle) * bike.speed;
+      const previous = { x: bike.x, y: bike.y };
+      bike.x += bike.vx / 60; bike.y += bike.vy / 60;
+      const guard = constrainCarToRoad(bike, previous, world.guard(bike.x, bike.y, world.bgt, bike.angle), world.guard(previous.x, previous.y, world.bgt, bike.angle),
+        { edgeTolerance: 4, blockedFrames, excessAt, holdHeading: edgeFrames > 12 });
+      blockedFrames = guard === 'rolled-back' ? blockedFrames + 1 : 0;
+      edgeFrames = trackEdgeStall(stall, guard, 0, bike.x, bike.y);
+      if (trackDeadEnd(dead, { wantsForward: true, guard, x: bike.x, y: bike.y, angle: bike.angle, turning: false })) turned++;
+      if (recovery && turned) break;
+    }
+    return { metres: Math.hypot(bike.x - at.x, bike.y - at.y) / PIXELS_PER_METER, turned };
+  };
+  assert.equal(world.blocked(at.x, at.y, world.bgt), false, 'Jan Wilsbrug (bdbf1bf2): the report position is on a corridor');
+  // World headings: 0 east, 90 south (y grows south). The note's heading was 165 (west, a little south).
+  const west = ride(165);
+  assert.ok(west.metres < 15, `Jan Wilsbrug (bdbf1bf2): west into the Kleine Jan Wilsbrug footbridge the bike stops at the corridor edge (${west.metres.toFixed(1)} m)`);
+  assert.ok(west.turned >= 1, 'Jan Wilsbrug (bdbf1bf2): held there, the dead-end turn-round fires');
+  for (const [label, heading] of [['east over the Jan Wilsbrug', 0], ['south on the Piet Kranenbergpad', 90], ['north on the Piet Kranenbergpad', 270]] as const) {
+    const r = ride(heading);
+    assert.ok(r.metres > 50, `Jan Wilsbrug (bdbf1bf2): ${label} rides (${r.metres.toFixed(1)} m in 4 s)`);
+  }
+  deadEndSummary += `; Jan Wilsbrug junction: west to the footbridge ${west.metres.toFixed(1)} m (by design), three cycleways ride`;
 }
 
 let ferrySummary = '';

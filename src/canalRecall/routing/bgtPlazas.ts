@@ -12,7 +12,8 @@
  *    Nieuwmarkt and the Stationsplein as voetpad, not plein),
  *  - at least BGT_PLAZA_MIN_WIDTH_METRES across (a morphological opening of the union): squares, forecourts and wide
  *    quays stay, ordinary sidewalks and narrow pedestrian streets (which the corridors carry) drop out,
- *  - paved: fysiek_voorkomen open or gesloten verharding (never half verhard, onverhard or erf),
+ *  - paved: fysiek_voorkomen open or gesloten verharding (never onverhard or erf; half verhard only for a
+ *    voetgangersgebied or plein, BGT_SQUARE_FYSIEK),
  *  - at ground level (relatieve_hoogteligging 0), status bestaand, no eind_registratie,
  *  - dissolved with its rideable neighbours, reaching BGT_PLAZA_REACH_METRES into adjoining paved road surface so it
  *    meets the corridor of the street beside it, cut by BGT walls and fences (scheiding),
@@ -79,16 +80,25 @@ export interface BgtSurfaceAttributes {
   eind: string | null;
 }
 
-/** Paved, in BGT's words. Half paved (gravel, shell) and unpaved ground never ride as plaza. */
+/** Paved, in BGT's words. Half paved (gravel, shell) rides only as a square (BGT_SQUARE_FYSIEK); unpaved never. */
 export const BGT_PAVED_FYSIEK: readonly string[] = ['open verharding', 'gesloten verharding'];
+
+/**
+ * A pedestrian area or square surfaced in gravel or shell is still the square (feedback 4fa81157, 2026-11-28, "why
+ * can't I bike in here": the Museumplein north of the lawn, by the Van Gogh Museum and Paulus Potterstraat, is BGT
+ * wegdeel voetgangersgebied `half verhard`). Measured city-wide 2026-11-29: 28 polygons, 16,000 m², 9,600 m² of it on
+ * the Museumplein; `plein` has none. Footpaths (`voetpad`) in half verhard (1,859 polygons, 1.0 km², park paths) and
+ * every other class stay paved-only.
+ */
+export const BGT_SQUARE_FYSIEK: readonly string[] = [...BGT_PAVED_FYSIEK, 'half verhard'];
 
 /**
  * The rideable plaza classes: the one list the look lane and the integrator read. `functie: null` means any
  * (onbegroeidterreindeel has no functie; its fysiek_voorkomen already says paved vs erf vs unpaved).
  */
 export const RIDEABLE_PLAZA_CLASSES: ReadonlyArray<Readonly<{ collection: BgtPlazaCollection; functie: string | null; fysiek: readonly string[] }>> = [
-  { collection: 'wegdeel', functie: 'voetgangersgebied', fysiek: BGT_PAVED_FYSIEK },
-  { collection: 'wegdeel', functie: 'plein', fysiek: BGT_PAVED_FYSIEK },
+  { collection: 'wegdeel', functie: 'voetgangersgebied', fysiek: BGT_SQUARE_FYSIEK },
+  { collection: 'wegdeel', functie: 'plein', fysiek: BGT_SQUARE_FYSIEK },
   { collection: 'wegdeel', functie: 'woonerf', fysiek: BGT_PAVED_FYSIEK },
   { collection: 'wegdeel', functie: 'voetpad', fysiek: BGT_PAVED_FYSIEK },
 ];
