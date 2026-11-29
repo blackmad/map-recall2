@@ -141317,7 +141317,7 @@
         "concrete": "#d8dad5",
         "sandstone": "#3b2f27",
         "blue": "#6b675e",
-        "ochre": "#7f878b",
+        "ochre": "#4a5054",
         "canopyGlass": "#3c4640"
       },
       "attribution": {
@@ -141468,8 +141468,8 @@
         "depthMetres": 36.617802143096924,
         "depthCoverage": 0.6102967023849487
       },
-      "triangles": 37262,
-      "bytes": 499056,
+      "triangles": 36693,
+      "bytes": 490684,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }

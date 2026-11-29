@@ -32,7 +32,7 @@ const EP = ringFrame(src.facadeRing, 14), EN = ringFrame(src.facadeRing, 15), EW
 type Col = 'brick' | 'red' | 'stone' | 'greyBrick' | 'green' | 'copper' | 'glass' | 'frame' | 'bronze' | 'canopyGlass' | 'gold' | 'slate' | 'pink' | 'ochre' | 'concrete' | 'sandstone' | 'blue';
 
 // storey levels (Weesperplein 2024 crop, h = (1356 - y) / 43.5), shared by both fronts
-const PLINTH = 2.35, BEL: [number, number] = [2.95, 5.65], R2: [number, number] = [6.8, 8.9], R3: [number, number] = [9.8, 12.25];
+const ROOF = 21.3, PLINTH = 2.35, BEL: [number, number] = [2.95, 5.65], R2: [number, number] = [6.8, 8.9], R3: [number, number] = [9.8, 12.25];
 const R4: [number, number] = [13.3, 15.8], R5: [number, number] = [16.8, 19.45], CORNICE = 20.4, TILE = 4.42;
 const tP = (x: number) => +(x / 43.5).toFixed(2);
 const tN = (x: number) => +(x / 33.06).toFixed(2);
@@ -114,7 +114,9 @@ export function buildWeesperplein4(_w: number, _d: number, b: BuildingTools) {
   // ground up the facade plane to 29-31 m) is flattened to the main roof at 21.25 m (reshapeShell's compress with s = 0, a
   // vertex edit that keeps the shell closed); walls left with no height drop out. The drum and copper dome stand on that cap.
   const CAP = 21.25, inBox = (x: number, z: number) => x > 25.3 && x < 32.8 && z > -4.9 && z < 1.7;
-  const surfaces = reshapeShell(src.surfaces, {compress: [{inside: inBox, y0: CAP, s: 0}]});
+  // The 1990 roof storey and atrium vault come out of the 3DBAG scan as a heap of planes from 24 to 31 m; the whole shell is
+  // capped at the main roof (21.3 m) and the roof storey is drawn on top as one deliberate mass (roofStorey below).
+  const surfaces = reshapeShell(src.surfaces, {compress: [{inside: inBox, y0: CAP, s: 0}, {inside: () => true, y0: ROOF, s: 0}]});
   const flat = (s: Surface) => s.type === 'WallSurface' && Math.max(...s.rings[0].map(p => p[1])) - Math.min(...s.rings[0].map(p => p[1])) < 0.02;
   addShell(b, {...src, surfaces} as never, {
     wall: 'brick', roof: 'slate', skip: s => flat(s),
@@ -126,7 +128,6 @@ export function buildWeesperplein4(_w: number, _d: number, b: BuildingTools) {
     },
     roofFor: s => {
       const ys = s.rings[0].map(p => p[1]), lo = Math.min(...ys), hi = Math.max(...ys);
-      if (lo > 23) return 'concrete';
       return hi < 13 && hi - lo > 0.6 ? 'pink' : 'slate';
     },
   });
@@ -136,6 +137,7 @@ export function buildWeesperplein4(_w: number, _d: number, b: BuildingTools) {
   canalFront(b);
   westSide(b);
   southSide(b);
+  roofStorey(b);
   setSink(sink0);
 }
 
@@ -318,7 +320,7 @@ function westSide(b: BuildingTools) {
   slab(b, F, gt - 1.95, 5.9, 0.6, 1.1, 0.06, 'red');
   slab(b, F, gt - 1.95, 5.9, 0.22, 1.1, 0.12, 'canopyGlass');
   for (const y of [6.08, 6.4, 6.72]) slab(b, F, gt - 1.95, y, 0.15, 0.15, 0.18, 'frame');
-  for (const [a, c] of [[7.3, 10.2], [11.2, 14.2], [15.2, 18.4], [19.4, 22.4], [23.4, 26.0]] as const) for (const t of [16.6, 18.8]) win(b, F, t, 1.3, a, c, {seg: true});
+  for (const [a, c] of [[7.3, 10.2], [11.2, 14.2], [15.2, 18.4]] as const) for (const t of [16.6, 18.8]) win(b, F, t, 1.3, a, c, {seg: true});
 }
 
 /**
@@ -332,21 +334,52 @@ function westSide(b: BuildingTools) {
  */
 function southSide(b: BuildingTools) {
   const inner = {f: {origin: [0.74, -1.92] as [number, number], tangent: [0.9586, -0.2849] as [number, number], n: [0.2849, 0.9586] as [number, number]}, len: 8.0};
-  const walls: {F: Frame; len: number; big: number[]; small: number[]; top: number}[] = [
-    {F: ringFrame(src.facadeRing, 3).f, len: 11.4, big: [1.9, 5.7, 9.5], small: [1.6, 4.15, 6.7, 9.25], top: 27.8},
-    {F: ringFrame(src.facadeRing, 7).f, len: 4.4, big: [2.2], small: [1.0, 3.4], top: 28.0},
-    {F: inner.f, len: inner.len, big: [2.1, 5.9], small: [1.3, 3.85, 6.4], top: 27.9},
+  const walls: {F: Frame; len: number; big: number[]; small: number[]}[] = [
+    {F: ringFrame(src.facadeRing, 3).f, len: 11.4, big: [1.9, 5.7, 9.5], small: [1.6, 4.15, 6.7, 9.25]},
+    {F: ringFrame(src.facadeRing, 7).f, len: 4.4, big: [2.2], small: [1.0, 3.4]},
+    {F: inner.f, len: inner.len, big: [2.1, 5.9], small: [1.3, 3.85, 6.4]},
   ];
   for (const w of walls) {
     for (const t of w.big) archWin(b, w.F, t, 2.6, 9.0, 14.3);
     for (const t of w.small) archWin(b, w.F, t, 1.5, 16.3, 18.9);
     slab(b, w.F, w.len / 2, 15.3, w.len - 0.1, 0.18, 0.16, 'stone');
-    // the roof storey: white overhang, grey louvred cladding, a glazed band with mullions
+    // the white overhang the 1990 roof storey stands behind
     slab(b, w.F, w.len / 2, 20.4, w.len - 0.04, 0.3, 0.7, 'concrete');
-    slab(b, w.F, w.len / 2, 20.7, w.len - 0.1, w.top - 20.8, 0.08, 'ochre');
-    const gw = w.len - 2.0;
-    slab(b, w.F, w.len / 2, 22.0, gw, 4.2, 0.14, 'glass');
-    const n = Math.max(1, Math.round(gw / 1.3));
-    for (let k = 0; k <= n; k++) slab(b, w.F, w.len / 2 - gw / 2 + (gw * k) / n, 22.0, 0.08, 4.2, 0.2, 'ochre');
+  }
+}
+
+/**
+ * The 1990 roof storey (register: "glazed roof storey with two floating canopies"), drawn as one mass instead of the
+ * 3DBAG heap: a dark zinc box set back 3 m from the canal front and 0.8 m behind the courtyard walls' white overhang,
+ * between the east and west wings (whose roofs stay flat at 21.3 m, 3DBAG 21.1-21.4), 21.3-26.8 m, with a band of dark
+ * glazing and fins (w05-160.alt.jpg, w04-163.alt.jpg: dark louvred glazing over the white overhang), the atrium's
+ * shallow pitched roof over it to 28.2 m (3DBAG atrium 28-31 m, the orthophoto's glazed barrel vault), and the two white
+ * canopies seen floating over the canal front at its ends on the 2016 canal pano (w01-343, top corners).
+ * Frame: the canal front (EN, t from the east end, out = north); the box spans t 12-38 (x 11.6 to -13.2) and 3-17.5 m in.
+ */
+function roofStorey(b: BuildingTools) {
+  const F = EN.f, t0 = 12, t1 = 38, d0 = 3, d1 = 17.5, top = 26.8, L = t1 - t0, tc = (t0 + t1) / 2;
+  // the box without the sink stagger, so its four faces sit exactly where the glazing below measures from
+  const sink0 = getSink();
+  setSink(0);
+  slab(b, F, tc, ROOF, L, top - ROOF, d1 - d0, 'ochre', -d1);
+  setSink(sink0, true);
+  // glazed bands with fins on the canal and courtyard faces and on the two ends
+  const fins = (G: Frame, len: number) => {
+    slab(b, G, len / 2, 22.1, len - 2, 3.9, 0.12, 'glass');
+    const n = Math.round((len - 2) / 2.4);
+    for (let k = 0; k <= n; k++) slab(b, G, 1 + ((len - 2) * k) / n, 22.1, 0.12, 3.9, 0.2, 'ochre');
+  };
+  fins(sub(F, t0, -d0, 0), L);
+  fins(sub(F, t1, -d1, Math.PI), L);
+  fins(sub(F, t0, -d1, -Math.PI / 2), d1 - d0);
+  fins(sub(F, t1, -d0, Math.PI / 2), d1 - d0);
+  // shallow pitched atrium roof (11 deg) along the block, and a thin coping round the box top
+  const half = (d1 - d0) / 2 + 0.25, rise = 1.4, shape = new T.Shape([new T.Vector2(-half, 0), new T.Vector2(half, 0), new T.Vector2(0, rise)]);
+  put(b, F, new T.ExtrudeGeometry(shape, {depth: L + 0.5, bevelEnabled: false}).translate(0, 0, -(L + 0.5) / 2).rotateY(-Math.PI / 2), tc, top, -(d0 + d1) / 2, 'slate');
+  // the two floating white canopies over the ends of the canal front
+  for (const [a, c] of [[12.5, 21], [29, 37.5]] as const) {
+    slab(b, F, (a + c) / 2, 27.5, c - a, 0.28, 9.5, 'concrete', -d0 - 7.0);
+    for (const t of [a + 1, c - 1]) slab(b, F, t, top, 0.2, 27.5 - top, 0.2, 'ochre', -d0 - 0.6);
   }
 }
