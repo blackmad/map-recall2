@@ -19,10 +19,53 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # One job per (profile, pose): on the runner's software GL a desktop pose takes ~10 s a frame, so 13 poses in one
+  # browser ran past every timeout (run 33999be021: westerkerk timed out, the test timeout closed the browser, and the
+  # other 12 reported "not measured"). Each pose now gets its own runner, its own browser and stretched waits
+  # (FRAME_COUNTS_TIME_SCALE), and desktop streams at DPR 1 before counting at DPR 2 (FRAME_COUNTS_SETTLE_DPR); the
+  # gate job reads all of them. The pose list is scripts/perf/framePoses.ts: a pose
+  # missing here is "not measured" in the gate, so the list cannot silently drift.
   counts:
-    name: frame counts (${{ matrix.profile }})
+    name: frame counts (${{ matrix.profile }} ${{ matrix.pose }})
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, iphone]
+        pose: [westerkerk, nassaukade, bloemgracht-80, s1-hoftuin, s3-slab-user, ijburg-edge, belt-24s, belt-36s, belt-48s, aerial-marineterrein-user, aerial-singelgracht-user, aerial-science-park-user, aerial-nieuwmarkt-user]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Software GL (SwiftShader) in the bundled Chromium. The spec writes artifacts/frame-counts/<profile>/<pose>.json
+      # (or nothing when it dies before measuring, which the gate reads as "not measured").
+      - run: npx playwright test tests/e2e/frame-counts.spec.ts --project=${{ matrix.profile }} --workers=1 --retries=0
+        continue-on-error: true
+        env:
+          FRAME_POSES: ${{ matrix.pose }}
+          FRAME_COUNTS_TIME_SCALE: '6'
+          # Desktop: stream the world in at DPR 1 (a DPR-2 software-GL frame took ~18 s, run 46233441781), count at DPR 2.
+          FRAME_COUNTS_SETTLE_DPR: ${{ matrix.profile == 'desktop' && '1' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frame-counts-${{ matrix.profile }}-${{ matrix.pose }}
+          path: |
+            artifacts/frame-counts/
+            playwright-report/
+          retention-days: 14
+
+  gate:
+    name: frame budget gate (${{ matrix.profile }})
+    needs: counts
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -34,20 +77,17 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      # Software GL (SwiftShader) in the bundled Chromium; one worker, so poses never share the GPU process.
-      - run: npx playwright test tests/e2e/frame-counts.spec.ts --project=${{ matrix.profile }} --workers=1 --retries=0
-        continue-on-error: true
-      # The gate itself: fails on any pose over a ceiling or not measured (also when the spec failed before writing).
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frame-counts-${{ matrix.profile }}-*
+          path: downloaded
+      # Each artifact holds artifacts/frame-counts/<profile>/<pose>.json; gather them into one results dir.
+      - run: |
+          mkdir -p artifacts/frame-counts/${{ matrix.profile }}
+          find downloaded -path '*/${{ matrix.profile }}/*.json' -exec cp {} artifacts/frame-counts/${{ matrix.profile }}/ \;
+          ls artifacts/frame-counts/${{ matrix.profile }}
+      # The gate itself: fails on any pose over a ceiling or not measured (also when a pose's spec failed before writing).
       # iPhone counts vary 11-26 % between page loads on main (lane 1 acceptance runs 3-4), so they report until perf
       # lane 5 makes touch residency deterministic; desktop gates (integrator 2026-11-29).
       - run: npx tsx scripts/perf/frame-budget-gate.ts artifacts/frame-counts --profile ${{ matrix.profile }}
         continue-on-error: ${{ matrix.profile == 'iphone' }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: frame-counts-${{ matrix.profile }}
-          path: |
-            artifacts/frame-counts/
-            playwright-report/
-          retention-days: 14

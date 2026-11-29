@@ -23,6 +23,16 @@ const FRAMES = BUDGET.frames;
 const PICK = (process.env.FRAME_POSES ?? '').split(',').filter(Boolean);
 const POSES = PICK.length ? FRAME_POSES.filter(p => PICK.includes(p.name)) : FRAME_POSES;
 const REPORT_ONLY = !!process.env.FRAME_COUNTS_REPORT_ONLY;
+// Wall-clock allowance multiplier for slow GL (CI's software GL takes ~10 s a frame at the desktop pose's 3024 x 1964
+// drawing buffer, so a 150 s settle saw three polls and gave up on a settled world, run 33999be021).
+// FRAME_COUNTS_TIME_SCALE=6 stretches every wait and the test timeout; the counts and the criteria are unchanged.
+const TIME_SCALE = Math.max(1, Number(process.env.FRAME_COUNTS_TIME_SCALE) || 1);
+const ms = (base: number) => Math.round(base * TIME_SCALE);
+// FRAME_COUNTS_SETTLE_DPR=1: the world streams in (first jump, ground re-plan) at this pixel ratio, then the device's
+// ratio is restored before the second jump's settle and the counted frames. On CI's software GL a desktop frame at
+// DPR 2 took ~18 s (trace of run 46233441781), so landmark installs (one per frame) never finished in 900 s; at DPR 1
+// a frame fills a quarter of the pixels. The counted frames are always at the device's ratio.
+const SETTLE_DPR = Number(process.env.FRAME_COUNTS_SETTLE_DPR) || 0;
 // The wall clock the page sees (Date only; timers and rAF run): a fixed Thursday noon in Amsterdam, so nothing that
 // reads the date (market days) changes the frame from one day to the next. FRAME_COUNTS_CLOCK=0 leaves the clock alone.
 const FIXED_CLOCK = process.env.FRAME_COUNTS_CLOCK === '0' ? null : new Date('2026-06-18T10:00:00Z');
@@ -52,7 +62,7 @@ async function holdPose(page: Page, pose: FramePose): Promise<{ center: number[]
 
 for (const pose of POSES) {
   test(`frame counts: ${pose.name}`, async ({ browser, baseURL }, info) => {
-    test.setTimeout(420_000);
+    test.setTimeout(ms(420_000));
     const profile = info.project.name as Profile;
     // Desktop: David's 14-inch MacBook Pro frame (tests/perf/budgets.json _desktopPerfViewport: 1512 x 982 CSS px at
     // DPR 2). iPhone: the project's device (iPhone 13, touch).
@@ -71,21 +81,23 @@ for (const pose of POSES) {
     const [lng, lat] = pose.rider, face = pose.face;
     const query = ['engine=own', 'travel=car', 'governor=0', 'glCounters=1', profile === 'desktop' ? 'tier=high' : ''].filter(Boolean).join('&');
     await page.goto(`/canal-drive/?${query}#race=${lat},${lng},${lat},${lng},${face[1]},${face[0]}`);
-    await expect.poll(() => page.evaluate(() => Boolean((window as any).canalRecallGame?.player?.x)), { timeout: 150_000 }).toBe(true);
+    await expect.poll(() => page.evaluate(() => Boolean((window as any).canalRecallGame?.player?.x)), { timeout: ms(150_000) }).toBe(true);
     await page.evaluate(() => {
       const g = (window as any).canalRecallGame;
       g.state = 4; g._quizFreezesRide = () => false; g.player.handleInput = () => {};
       g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; };
     });
-    await expect.poll(() => page.evaluate(() => { const vm = (window as any).canalRecallGame.vectorMap; return vm.engine === 'own' && !!vm._threeBuildings?.ready; }), { timeout: 180_000 }).toBe(true);
+    await expect.poll(() => page.evaluate(() => { const vm = (window as any).canalRecallGame.vectorMap; return vm.engine === 'own' && !!vm._threeBuildings?.ready; }), { timeout: ms(180_000) }).toBe(true);
     // Hold, settle, re-plan the ground at the pose (its ring LOD depends on the path that led there), settle, jump
     // again over the landed ground, settle for a shot (world-v1-ab.spec.ts fixedShot's sequence).
+    const deviceRatio: number | null = SETTLE_DPR ? await page.evaluate((r: number) => { const h = (window as any).canalRecallGame.vectorMap.host, d = h.getPixelRatio(); h.setPixelRatio(r); return d; }, SETTLE_DPR) : null;
     await holdPose(page, pose);
-    await settleForShot(page, `${pose.name} first jump`, 150_000);
+    await settleForShot(page, `${pose.name} first jump`, ms(150_000));
     await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; if (g?.centre && g.ready) { g.residencyAt = null; g.updateResidency(); } });
-    await settleForShot(page, `${pose.name} ground re-planned`, 120_000);
+    await settleForShot(page, `${pose.name} ground re-planned`, ms(120_000));
+    if (deviceRatio !== null) await page.evaluate((d: number) => (window as any).canalRecallGame.vectorMap.host.setPixelRatio(d), deviceRatio);
     const camera = await holdPose(page, pose);
-    const world = await settleForShot(page, `${pose.name} second jump`, 150_000);
+    const world = await settleForShot(page, `${pose.name} second jump`, ms(150_000));
     // FRAMES forced frames, each counted alone (engine/glCounters.ts totals before and after one host render).
     const measured = await page.evaluate(async (n: number) => {
       const vm = (window as any).canalRecallGame.vectorMap, perf = (window as any).__canalPerf, gl = perf?.gl;
