@@ -307,7 +307,10 @@ test('retail look: the pinned shops keep their templates; the Kinkerstraat 98/10
     assert.ok(row, `${what}: in the template extract`);
     assert.equal(extract.templates[row[0]], template, what);
   }
-  assert.equal(extract.buildings['NL.IMBAG.Pand.0363100012158180'], undefined, '0363100012158180: no template');
+  // Kinkerstraat 98 (no business in any source) drew the plain pui; lane r25-d's BAG fill (shopSpan.ts fillTemplate) gives
+  // it the goods family by its winkel unit, a row only the fill adds (`?shopFill=0` draws the plain pui again).
+  const k98 = extract.buildings['NL.IMBAG.Pand.0363100012158180'];
+  assert.ok(!k98 || (extract.templates[k98[0]] === 'famGoods' && (extract as { fill?: string[] }).fill?.includes('NL.IMBAG.Pand.0363100012158180')), '0363100012158180: no template but the fill');
   // Kinkerstraat 104 (Indianaweg, shop=clothes) had no template in round 3; lane retail-categories-20261128 gives OSM's
   // independent clothes shops the boutique front (retailIndependents.ts, won its blind A/B).
   const k104 = extract.buildings['NL.IMBAG.Pand.0363100012159635'];

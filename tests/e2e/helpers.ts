@@ -63,6 +63,13 @@ export async function useBundlesDir(page: Page): Promise<void> {
     const file = join(staged, /\/canal-drive\/([\w/.-]+?)(\?.*)?$/.exec(new URL(route.request().url()).pathname)![1]);
     return existsSync(file) ? route.fulfill({ body: readFileSync(file), contentType: file.endsWith('.json') ? 'application/json' : file.endsWith('.glb') ? 'model/gltf-binary' : 'application/octet-stream' }) : route.continue();
   });
+  // `STAGED_EXTRACTS_DIR=<dir>` serves any /data/extracts/amsterdam/<file> (not world-v1) that exists as <dir>/<file>: a
+  // lane's staged extract (shop-templates.json from build-templates.ts without --publish) under ?world=live.
+  const extracts = process.env.STAGED_EXTRACTS_DIR;
+  if (extracts) await page.route(/\/data\/extracts\/amsterdam\/([\w.-]+\.json)(\?.*)?$/, route => {
+    const file = join(extracts, new URL(route.request().url()).pathname.split('/').pop()!);
+    return existsSync(file) ? route.fulfill({ body: readFileSync(file), contentType: 'application/json' }) : route.continue();
+  });
   const dir = process.env.BUNDLES_DIR;
   if (!dir) return;
   await page.route(/\/canal-drive\/js\/([\w-]+\.bundle\.js)(\?.*)?$/, route => {

@@ -86,6 +86,9 @@ export const RETAIL_TEMPLATES = [
   'tattoo', 'snackbar',
   // Lane retail-categories-20261128 (retailIndependents.ts): independents' type fronts; only with retailReal and retailIndie on.
   ...INDIE_TEMPLATES,
+  // Lane r25-d-shop-hosting-20261129: an honestly vacant unit (OSM shop=vacant or disused:*): papered glass and a
+  // TE HUUR board. Only rows the fill lists (`?shopFill=0` drops them, shopSpan.ts shopFillOn).
+  'vacant',
 ] as const;
 /** The chain-type templates (lane retail-real): drawn only for a chain, only with retailReal on. */
 export const CHAIN_TYPE_TEMPLATES: readonly RetailTemplate[] = ['supermarket', 'chemist', 'fastFood', 'pizza', 'restaurant', 'cafe', 'clothes', 'shoes', 'optician', 'telecom', 'cosmetics', 'liquor', 'variety'];
@@ -174,7 +177,7 @@ export function templateForTags(tags: Record<string, string>): RetailTemplate | 
 
 /** Window content the front builder draws behind (or in front of) the glass. */
 export type Content = 'shelves' | 'salon' | 'barGlow' | 'menu' | 'bainMarie' | 'meat' | 'produce' | 'bread' | 'automatiek' | 'deli' | 'bowls'
-  | 'books' | 'magazines' | 'placards' | 'ducks' | 'souvenirs' | 'cheese' | 'frosted' | 'neon' | 'bikes' | 'redGlow' | 'counter' | 'stickers' | 'waffles' | 'curtains' | 'jars';
+  | 'books' | 'magazines' | 'placards' | 'ducks' | 'souvenirs' | 'cheese' | 'frosted' | 'neon' | 'bikes' | 'redGlow' | 'counter' | 'stickers' | 'waffles' | 'curtains' | 'jars' | 'papered';
 /** What a template draws. Colours are house colours or measured street colours; chains with a sourced logo also draw it
  *  from the logo layer (retailLogos.ts). */
 export type TemplateLook = {
@@ -308,6 +311,9 @@ const LOOKS_N: Record<RetailTemplate, TemplateLook> = {
   tattoo: { fascia: '#1d1d1b', letters: '#e8dcc0', word: 'name', content: 'neon', lit: false },
   snackbar: { fascia: '#1d1d1b', letters: '#f2d16b', word: 'name', content: 'counter', lit: true },
   ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, { goods: _g, face: _f, ...v }]) => [k, v])) as Record<(typeof INDIE_TEMPLATES)[number], TemplateLook>,
+  // Lane r25-d: a vacant unit as the street shows one: whitewashed or papered glass, an agent's white board with red
+  // TE HUUR, no goods, a plain grey frame.
+  vacant: { fascia: '#f4f2ec', letters: '#c8341f', word: 'TE HUUR', content: 'papered', lit: false, frame: '#5b5a57' },
 };
 
 /** Lane retail-real (2026-11-15): what each template's window shows and the face its name is lettered in. Blind round 1
@@ -333,6 +339,7 @@ export const TEMPLATE_REAL: Record<RetailTemplate, Partial<Pick<TemplateLook, 'g
   telecom: { goods: 'phones' }, cosmetics: { goods: 'cosmetics' }, liquor: { goods: 'liquor' }, variety: { goods: 'aisles' },
   tattoo: { goods: 'tattoo', face: 'serif' }, snackbar: { goods: 'frites', face: 'condensed' },
   ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, v]) => [k, { goods: v.goods, face: v.face }])) as Record<(typeof INDIE_TEMPLATES)[number], Partial<Pick<TemplateLook, 'goods' | 'face' | 'lit'>>>,
+  vacant: {},
 };
 /**
  * The templates whose retail-real look won its blind photo A/B on held-out fronts (lane retail-real, 2026-11-16: r1 37
