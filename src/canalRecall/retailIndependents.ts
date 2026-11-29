@@ -23,6 +23,7 @@
 // Only templates in INDIE_ACCEPTED draw; a category that lost its blind A/B stays off.
 import type { GoodsKind } from './retailGoods.js';
 import { retailIndie2On } from './retailIndie2.js';
+import { SALON3 } from './retailR3.js';
 
 // Lane retail-r2-20261129 appends jewellers, furniture and interior shops, launderettes and vishandels (INDIE_R2); with
 // `?retailIndie2=0` (retailIndie2.ts) they are not classified or drawn, so indices and round 1 are unchanged.
@@ -58,7 +59,14 @@ export const INDIE_R2_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTempla
 export const isIndieTemplate = (t: string): t is IndieTemplate => (INDIE_TEMPLATES as readonly string[]).includes(t);
 /** An indie template draws: the flag is on and it won its A/B (round 2's: with `retailIndie2` on, round 1's: not re-looked). */
 export const indieDrawn = (t: string): boolean => isIndieTemplate(t) && retailIndieOn()
-  && (retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
+  && (t === 'beautySalon' && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED
+    : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
+
+/** Lane retail-r3-20261129: the dark-glass salon (INDIE_R3_LOOKS) LOST its blind A/B (fresh opus judge, 6 fronts on
+ *  Javastraat, Van Woustraat, Albert Cuypstraat, Ferdinand Bolstraat, Overtoom, Haarlemmerdijk: with 0, today 4, same 2,
+ *  two photos blocked). The judged salons are cream or white painted fronts with a light or no board; a black board and
+ *  frame read worse than the plain pui. Held: the rows stay staged and undrawn, `salon3` changes nothing while false. */
+export const SALON3_ACCEPTED: boolean = false;
 
 const has = (list: string | undefined, re: RegExp) => !!list && list.toLowerCase().split(/[;,]/).some(v => re.test(v.trim()));
 /**
@@ -85,7 +93,7 @@ export function indieTemplateForTags(tags: Record<string, string>): IndieTemplat
 }
 
 /** The looks (retailTemplates.ts TemplateLook fields; typed there to keep the import one way). */
-type IndieLook = { fascia: string; letters: string; word: 'name'; content: 'counter' | 'shelves' | 'salon'; lit: boolean; goods: GoodsKind; face: 'serif' | 'condensed' | 'script'; frame?: string; board?: 'frame'; glassWord?: { ink: string; ground: string; at: number } };
+type IndieLook = { letterM?: number; fascia: string; letters: string; word: 'name'; content: 'counter' | 'shelves' | 'salon'; lit: boolean; goods: GoodsKind; face: 'serif' | 'condensed' | 'script'; frame?: string; board?: 'frame'; glassWord?: { ink: string; ground: string; at: number } };
 export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   eatery: { fascia: '#2b2724', letters: '#efe6d2', word: 'name', content: 'counter', lit: false, goods: 'cafe', face: 'serif' },
   takeaway: { fascia: '#232323', letters: '#ffffff', word: 'name', content: 'counter', lit: true, goods: 'fastfood', face: 'condensed' },
@@ -117,4 +125,17 @@ export const INDIE_R2_LOOKS: Partial<Record<IndieTemplate, Partial<IndieLook>>> 
   // wrong" (the panoramas letter the head board); the name goes on the dark board.
   eatery: { fascia: '#2b2724', letters: '#d9b56a', goods: 'dining', face: 'serif', lit: false, board: 'frame' },
   beautySalon: { fascia: '#ece8e2', letters: '#5a4650', goods: 'beauty', face: 'script', lit: true, frame: '#ece8e2', board: 'frame', glassWord: { ink: '#6a4a58', ground: '#dedad7', at: 0.5 } },
+};
+
+/**
+ * Lane retail-r3-20261129: the salon's third look (`?salon3=0` off; round 2's light front lost 1-3, round 1's white board
+ * 1-2). On the beauty contact sheets and round 2's salon fronts (&Brows, Veranda, De Japanse Headspa, Massage Ying Ying;
+ * Sabrinails, Sara Beauty Spa, Himalaya, O An Chi) most salons are a dark painted front: a near-black frame and head
+ * band, the name small in light letters on it, and dark glass with a dim treatment room behind (a chair, a nail table,
+ * a lamp), not a lit white room. The name stays on the head band (round 2's eatery judge: glass lettering "reads as
+ * wrong"), held to SALON3_LETTER_M (the serif face's smallest quad is 0.47 m, caps about 0.25 m) so it reads as a small sign, not a board-filling name.
+ */
+export const SALON3_LETTER_M = 0.48;
+export const INDIE_R3_LOOKS: Partial<Record<IndieTemplate, Partial<IndieLook>>> = {
+  beautySalon: { fascia: '#262325', letters: '#ece4da', goods: 'beautyDim', face: 'serif', lit: false, frame: '#262325', board: 'frame', glassWord: undefined, letterM: SALON3_LETTER_M },
 };

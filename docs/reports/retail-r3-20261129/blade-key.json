@@ -1,0 +1,44 @@
+{
+ "front-01": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": "Flamingo's",
+  "street": "Kinkerstraat"
+ },
+ "front-02": {
+  "A": "today",
+  "B": "with",
+  "category": "blade",
+  "name": "Bar Billie",
+  "street": "Kinkerstraat"
+ },
+ "front-03": {
+  "A": "today",
+  "B": "with",
+  "category": "blade",
+  "name": "Ebeling",
+  "street": "Overtoom"
+ },
+ "front-04": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": "Craft Draft",
+  "street": "Overtoom"
+ },
+ "front-05": {
+  "A": "today",
+  "B": "with",
+  "category": "blade",
+  "name": "tobacco",
+  "street": "Leidsestraat"
+ },
+ "front-06": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": "apotheek",
+  "street": "Haarlemmerdijk"
+ }
+}

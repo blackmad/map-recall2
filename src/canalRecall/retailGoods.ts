@@ -11,6 +11,8 @@
 // transom bar), scaled to the square cell; the quad stretches it back. Deterministic (seeded), no text, no images.
 import { roomOf, type RoomSpec } from './retailRoomTone.js';
 import { shopVarietyOn } from './shopVariety.js';
+import { SALON3 } from './retailR3.js';
+import { SALON3_ACCEPTED } from './retailIndependents.js';
 
 /** A pane tile's width on the wall (m): a pane wider than 1.5 tiles takes two, and so on. */
 export const GOODS_TILE_M = 1.15;
@@ -32,7 +34,8 @@ export const GOODS_KINDS = [
  * a jeweller's lit vitrines on a dark wall, a furniture or interior shop's sofa and lamps, a launderette or stomerij
  * (machines, garments in plastic), a vishandel's iced counter, and a beauty or nail salon's white treatment room.
  */
-export const GOODS_KINDS_2 = ['dining', 'jewels', 'furnishing', 'laundry', 'fish', 'beauty'] as const;
+// Lane retail-r3-20261129 appends `beautyDim` (the dark-glass salon's room) in the block's seventh cell: no cell moves.
+export const GOODS_KINDS_2 = ['dining', 'jewels', 'furnishing', 'laundry', 'fish', 'beauty', 'beautyDim'] as const;
 export type GoodsKind = (typeof GOODS_KINDS)[number] | (typeof GOODS_KINDS_2)[number];
 export const GOODS2_GRID = 3;
 export const GOODS2_LAYERS = 1;
@@ -760,6 +763,22 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     round(p, 132, 180, 12, 22, 3, '#d8d0c8'); oval(p, 138, 170, 12, 14, '#5a8a5a');
     rect(p, 0, 204, W, 46, 'rgba(240,240,240,0.75)');
   },
+  beautyDim(p) {
+    // Lane retail-r3-20261129: a salon behind dark glass (Sabrinails, Sara Beauty Spa, Himalaya, O An Chi, De Japanse
+    // Headspa): a dim warm-grey room, a pale treatment chair and a nail table caught by one lamp, a mirror's glint, a
+    // shelf of bottles in shadow, a plant; no white room.
+    rect(p, 0, 0, W, H, '#2a2624'); vgrad(p, 0, 0, W, H, [[0, '#35302d'], [0.6, '#272321'], [1, '#161312']]);
+    rect(p, 8, 62, 60, 3, '#4a4440'); rect(p, 8, 92, 60, 3, '#4a4440');
+    for (const y of [62, 92]) for (let x = 12; x < 64; x += 7) round(p, x, y - 12 - p.r() * 4, 5, 12 + p.r() * 4, 1.5, pick(p.r, ['#7a5a64', '#a87a88', '#5a4a52', '#c8b0b8']));
+    rect(p, 88, 38, 46, 60, '#4a4648'); vgrad(p, 90, 40, 42, 56, [[0, 'rgba(255,245,235,0.28)'], [1, 'rgba(255,245,235,0.04)']]);
+    glow(p, 111, 30, 40, '255,220,180', 0.5); oval(p, 111, 28, 7, 3, '#ffe2bc');
+    round(p, 86, 132, 44, 34, 10, '#9a8a86'); round(p, 80, 158, 56, 14, 6, '#857470'); rect(p, 106, 172, 4, 28, '#3a3432');
+    rect(p, 12, 150, 54, 6, '#8a7e78'); rect(p, 16, 156, 4, 44, '#3a3432'); rect(p, 58, 156, 4, 44, '#3a3432');
+    rect(p, 36, 118, 2, 32, '#5a5250'); oval(p, 37, 118, 8, 3.5, '#f4e6d0'); glow(p, 37, 126, 22, '255,226,190', 0.55);
+    for (let k = 0; k < 5; k++) oval(p, 24 + k * 6, 147, 2, 3, pick(p.r, ['#c8406a', '#8a3048', '#d8a0b0']));
+    round(p, 132, 182, 12, 20, 3, '#5a5450'); oval(p, 138, 172, 12, 13, '#3a5a3a');
+    rect(p, 0, 212, W, 38, '#141110');
+  },
 };
 
 function shade(hex: string, k: number): string {
@@ -787,7 +806,7 @@ const LIT: Partial<Record<GoodsKind, number>> = {
   automatiek: 1, fastfood: 0.7, bowls: 0.75, optician: 0.85, bread: 0.7, butcher: 0.8, frites: 0.75, bainMarie: 0.7, doner: 0.7,
   coffeeshop: 0.2, smartshop: 0.35, redWindow: 1, tattoo: 0.3, brownBar: 0.25, liquor: 0.45, cosmetics: 0.5, hair: 0.8, books: 0.55, cheese: 0.6, pancakes: 0.55,
   sports: 0.85, outdoor: 0.6, luggage: 0.85, lingerie: 0.4,
-  dining: 0.15, jewels: 0.35, furnishing: 0.45, laundry: 0.55, fish: 0.6, beauty: 0.75,
+  dining: 0.15, jewels: 0.35, furnishing: 0.45, laundry: 0.55, fish: 0.6, beauty: 0.75, beautyDim: 0.2,
 };
 
 /**
@@ -818,7 +837,8 @@ export function paintGoodsLayer(ctx: Ctx2D, page: number, size: number, oneRoom 
 export function paintGoods2Layer(ctx: Ctx2D, page: number, size: number): void {
   ctx.fillStyle = '#2a2420'; ctx.fillRect(0, 0, size, size);
   if (page !== 0) return;
-  for (const kind of GOODS_KINDS_2) { const c = goodsCellPx(kind, size); paintGoods(ctx, kind, c.x, c.y, c.w, false); }
+  // Lane retail-r3: the dark-glass salon's room only while that salon can draw (held: the cell stays the layer's ground).
+  for (const kind of GOODS_KINDS_2) { if (kind === 'beautyDim' && !(SALON3.on() && SALON3_ACCEPTED)) continue; const c = goodsCellPx(kind, size); paintGoods(ctx, kind, c.x, c.y, c.w, false); }
 }
 
 /**
