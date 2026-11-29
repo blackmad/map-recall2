@@ -14,6 +14,16 @@
 //  - Feed-forward, by counts (frameBudget.ts feedForward): a settled census over the tier's weighted ceiling is one
 //    notch down at once; the notch it asks for is a floor the feedback cannot step above.
 // The applied notch is the larger of the two. Ride start and any gap are not judged for `settleMs` (loading).
+//
+// The excuse rule (docs/handoffs/fable-cp1-hitch-recorder-answer-20261129.md §4, cp3 §4): the levers cut render cost
+// only, so a frame made long by work they cannot touch is not judged. `drawnFrame(interval, excusedMs, uploadBytes)`:
+//  - a frame over MISS_FACTOR periods that would be within it without `excusedMs` (arrival marks charged to the
+//    interval, unnamed entry lag, non-submit phase time above its running median; governorExcuse.ts measures them) is
+//    not judged: it leaves the window's judged frames and its missed frames, and `stats.excused` counts it;
+//  - frames within UPLOAD_QUIET_MS after a declared upload of UPLOAD_QUIET_BYTES or more are not judged either;
+//  - a window with under half its frames judged gives no verdict (`stats.noVerdict`): it neither advances the slow run
+//    nor adds clean time, so a stuttering stream reads neither slow nor clean.
+// Submit time and idle waits are never excused. Both arguments at 0 (`?governorExcuse=0`) keep the old rule exactly.
 
 import { MAX_NOTCH, feedForward, feedForwardState, recordFeedForward, settleFeedForward, type FeedForwardState, type FrameCensus, type TierBudget } from './frameBudget.js';
 import type { GovernorStep, RenderGovernor } from '../renderGovernor.js';
@@ -35,6 +45,12 @@ export const SETTLE_MS = 12_000;
 export const GAP_MS = 1000;
 /** After a notch change, the feed-forward waits this long (the 600 ms dissolves, the rebuilds) before a census counts. */
 export const FEED_SETTLE_MS = 1500;
+/** Frames this long (summed intervals) after a large declared upload are not judged (cp1 §4). */
+export const UPLOAD_QUIET_MS = 250;
+/** A declared upload this large in one frame's interval starts the quiet period (4 MiB). */
+export const UPLOAD_QUIET_BYTES = 4 * 1024 * 1024;
+/** A window with under this share of its frames judged gives no verdict. */
+export const MIN_JUDGED_SHARE = 0.5;
 /** Refresh periods the learned cadence snaps to (Hz). */
 export const REFRESH_HZ = [240, 165, 144, 120, 100, 90, 75, 60, 50, 48, 40, 30, 24] as const;
 
@@ -105,6 +121,10 @@ export class DetailGovernor {
   private winMs = 0;
   private winFrames = 0;
   private winMissed = 0;
+  /** Every drawn frame of the window, judged or not (winFrames counts the judged ones). */
+  private winAll = 0;
+  /** What is left of the upload quiet period, ms. */
+  private quietLeft = 0;
   private slowRun = 0;
   private cleanMs = 0;
   /** Clean windows since the last step up (the first up needs UP_AFTER_MS, each next one more clean window). */
@@ -112,7 +132,7 @@ export class DetailGovernor {
   private sinceChangeMs = Infinity;
   /** Ladder steps the governor took (they come back first on the way up, pixel ratio only). */
   private ladderSteps = 0;
-  readonly stats = { windows: 0, slowWindows: 0, frames: 0, missed: 0 };
+  readonly stats = { windows: 0, slowWindows: 0, frames: 0, missed: 0, excused: 0, quiet: 0, noVerdict: 0 };
   /** A report-only tier's feed-forward: the last census's weighted count and whether it would have stepped down. */
   feedForwardReport = { weighted: 0, wouldStep: false, overCensuses: 0 };
 
@@ -141,24 +161,41 @@ export class DetailGovernor {
 
   /** Riding stopped (menu, loading, a paused tab, a paced aerial flight): what follows is judged afresh after the settle. */
   gap(): void {
-    this.winMs = 0; this.winFrames = 0; this.winMissed = 0; this.slowRun = 0; this.cleanMs = 0; this.upStreak = false;
+    this.winMs = 0; this.winFrames = 0; this.winMissed = 0; this.winAll = 0; this.slowRun = 0; this.cleanMs = 0; this.upStreak = false;
+    this.quietLeft = 0;
     this.settleLeft = this.settleMs;
   }
 
-  /** One drawn frame's interval while riding; returns the step to apply, if any. */
-  drawnFrame(intervalMs: number): DetailStep | null {
+  /**
+   * One drawn frame's interval while riding; returns the step to apply, if any. `excusedMs`: the part of the interval
+   * the levers cannot buy back (arrivals, unnamed entry lag, phase excess; never submit or idle). `uploadBytes`: the
+   * declared upload charged to the interval. Both 0: the rule without excuses.
+   */
+  drawnFrame(intervalMs: number, excusedMs = 0, uploadBytes = 0): DetailStep | null {
     if (!(intervalMs > 0) || intervalMs > GAP_MS) { this.gap(); return null; }
     this.sinceChangeMs += intervalMs;
     if (this.settleLeft > 0) { this.settleLeft -= intervalMs; return null; }
     const target = this.targetMs();
     if (target == null) return null;
-    this.winMs += intervalMs; this.winFrames++;
-    this.stats.frames++;
-    if (intervalMs > MISS_FACTOR * target) { this.winMissed++; this.stats.missed++; }
+    this.winMs += intervalMs; this.winAll++;
+    // The upload quiet period: this frame and those within UPLOAD_QUIET_MS after it are not judged.
+    const quiet = this.quietLeft > 0 || uploadBytes >= UPLOAD_QUIET_BYTES;
+    this.quietLeft = uploadBytes >= UPLOAD_QUIET_BYTES ? UPLOAD_QUIET_MS : Math.max(0, this.quietLeft - intervalMs);
+    const limit = MISS_FACTOR * target;
+    if (quiet) this.stats.quiet++;
+    else if (intervalMs > limit && excusedMs > 0 && intervalMs - excusedMs <= limit) this.stats.excused++;
+    else {
+      this.winFrames++;
+      this.stats.frames++;
+      if (intervalMs > limit) { this.winMissed++; this.stats.missed++; }
+    }
     if (this.winMs < WINDOW_MS) return null;
     const share = this.winMissed / Math.max(1, this.winFrames), ms = this.winMs;
-    this.winMs = 0; this.winFrames = 0; this.winMissed = 0;
+    const verdict = this.winFrames >= MIN_JUDGED_SHARE * this.winAll;
+    this.winMs = 0; this.winFrames = 0; this.winMissed = 0; this.winAll = 0;
     this.stats.windows++;
+    // Under half the frames judged: no verdict, neither slow nor clean (a stuttering stream must not step detail up).
+    if (!verdict) { this.stats.noVerdict++; return null; }
     if (share > MISS_SHARE) {
       this.stats.slowWindows++;
       this.cleanMs = 0; this.upStreak = false;
@@ -277,6 +314,10 @@ export function governDetail(host: DetailGovernedHost, governor: DetailGovernor,
   applyLadder: (step: GovernorStep) => void;
   census?: () => FrameCensus | null;
   censusMs?: number;
+  /** The excused ms of the interval that just ended (governorExcuse.ts); absent: none (`?governorExcuse=0`). */
+  excusedMs?: (intervalMs: number, now: number) => number;
+  /** The declared upload bytes charged to that interval; read after `excusedMs`. */
+  uploadBytes?: () => number;
   now?: () => number;
   requestFrame?: (cb: (t: number) => void) => unknown;
   onStep?: (step: DetailStep) => void;
@@ -301,7 +342,9 @@ export function governDetail(host: DetailGovernedHost, governor: DetailGovernor,
     const t = now(), interval = last ? t - last : 0;
     last = t;
     if (!options.active()) { governor.gap(); return; }
-    apply(governor.drawnFrame(interval));
+    const excused = options.excusedMs && interval > 0 ? options.excusedMs(interval, t) : 0;
+    const upload = options.uploadBytes && interval > 0 ? options.uploadBytes() : 0;
+    apply(governor.drawnFrame(interval, excused, upload));
     const every = options.censusMs ?? 500;
     if (options.census && t - lastCensus >= every) {
       lastCensus = t;
