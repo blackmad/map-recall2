@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Round 20261129a: first-person view, cartoon gone, two landmarks, loading bar, perf rulings (2026-11-29)
+
+- **First person (lane/fps-view-20261128, c518c3f058).** David: the eye felt low, far street names distracted, zooming out bounced to third person, the puff trail sat in the sky, pins behind the rider showed.
+  - Eye 1.8 m and fov 65 by a blind grid over three poses (1.8 won two of three; 65 is a compromise between the 65 and 72 picks). `?fpsEye=1.6&fpsFov=72` is the old view.
+  - Zoom now changes the lens (50–80 deg) and never leaves first person (`?fpsZoom=0`). Drag looks around and eases back (`?fpsDrag=0`).
+  - Eye-level label caps: street names within 45 m, at most 3 POIs within 60 m (`?fpsLabels=0`; `fpsLineM`, `fpsPoiM`, `fpsPoiMax`). Rider puffs, skids and glyph hidden in first person (`?fpsRiderFx=0`).
+  - `offView.ts`: pins, names and route lines behind the eye or past the far plane are not drawn (`?offViewPins=0`). Free Ride at Van Baerlestraat: 3 places behind the rider at four headings, 0 pins drawn.
+  - The first puffs "after" frame showed flat ground: a capture artefact from reusing one page across reloads; each frame now opens a fresh context and waits for the own ground.
+- **Cartoon deleted (lane/no-cartoon-20261128, aec90b006b).** David: "I'm always seeing the same view when I'm playing as any other players." The cartoon look and `?look=toon` (#161) are gone from palette, shaders, roof cells, painter, Settings, the B cycle and dev pages; a saved `cartoon` preference reads as Photo. Default-look atlases are byte-identical (sha256 of all five). No cartoon atlases ever shipped, so nothing left `public/`.
+  - The 2026-11-14 "cartoon-y" note (a9198f35) was most likely the Storybook look (door accents match the storybook set), chosen in Settings or by the B key. Storybook, Painted and Untextured remain player options for now.
+- **Landmarks r21-B (lane/r21-b-20261128, f4864e053c):** Amstel 179 / Sarphatistraat 23 (1872 house with the 1927 cafe, Bar Lempicka; 5,188 triangles; blind won medium-high) and Herengracht 179–189 (the Cassa bank and its brick office block; 12,557 triangles; blind won high). Their unseen side walls are party walls behind neighbours.
+- **Loading bar.** David: it "jumps too quickly to 'settling the map'". The route steps now fill 0–50 %, and the start hold owns 50–94 % on an eased clock (`loadProgress.ts`, tau 2.5 s), so the bar keeps moving while the city builds; the intro hold ends at 99 %.
+- **swap-zfight** gates at a 150 px excess ceiling instead of 0 (main 77–98 px; the round-1 bug was 292). **audit:glb** stays out of check:canal: a full run is 53 min, 453 pass / 162 fail of 615.
+- **Perf end-game plan** (`docs/handoffs/perf-endgame-plan-20261128.md`, Fable). David's rulings: the engine may lower distant detail itself; hard ceilings fail merges and only David raises one; battery behaves as mains. The GPU lane (`docs/perf/desktop-gpu-20261128.md`): on a quiet Mac the own-engine ride costs 5.5–6.6 ms GPU a frame at dpr 2 and 60 fps; the 11-28 choppiness was another Metal job sharing the GPU. `desktop-power.mjs` takes `GAME_PATH` and records GPU use by process.
+
 ## Round 20261128a: landmark residency by bytes (2026-11-28)
 
 - lane/landmark-residency-20261127 (4bc2c6e342). At street level the landmark budget is now GPU bytes rather than a model count: 256 MB on desktop, 20 MB on touch. Nothing within 500 m is given back while a farther model can be. Aerial keeps the old count budget, because aerial GPU memory is already over its 700 MB line.
