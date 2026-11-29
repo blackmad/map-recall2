@@ -30,6 +30,8 @@ export interface PlotFacts {
   /** Round 3 front read (frontRead.ts): the wall family by eye, and whether a gable rises over the whole width. */
   family?: import('./frontRead.ts').WallFamily;
   gableOverFullWidth?: boolean;
+  /** Round 4 (white.ts): the strip's cornice band under the cornice line the pipeline uses, median sRGB; absent = unread. */
+  corniceBand?: string;
   palette: PandMeasure['palette'];
   bandRunsM: [number, number][];
   /** Strip structure (balcony stack, bay, open axes). */

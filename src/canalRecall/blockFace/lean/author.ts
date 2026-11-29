@@ -18,6 +18,7 @@ import type {PlotFacts} from './facts.ts';
 import {measuredDraft} from './facts.ts';
 import type {PartitionDesign} from './partition.ts';
 import {typeFromDesign, type LeanDesign, type LeanPlot} from './designs.ts';
+import {corniceTone} from './white.ts';
 
 export const PLOT_WALL_DE = 18;
 
@@ -155,7 +156,11 @@ export function measuredPalette(design: HouseDesign, plots: PlotFacts[]): HouseD
   const brick = walls.length ? medianHex(walls) : (plots.map(p => p.palette.wall).find(Boolean) ?? '#7a4a3a');
   const frames = plots.map(p => p.palette.frame).filter((h): h is string => !!h && luma(h) > 140);
   const stucco = pal.wallMaterial === 'stucco';
-  return {...pal, brick, ...(!stucco ? {wallTint: 'measured' as const} : {}), ...(!stucco && frames.length ? {whitePoint: medianHex(frames)} : {})} as HouseDesign['palette'];
+  const whitePoint = !stucco && frames.length ? medianHex(frames) : undefined;
+  // Round 4 (white.ts): the cornice paint from the strip's cornice band against the white frames, not the author's hex.
+  const tone = corniceTone(plots.map(p => p.corniceBand).filter((h): h is string => !!h), whitePoint, typeof pal.frame === 'string' ? swatch(pal.frame) : undefined);
+  if (tone) pal.cornice = tone.cornice;
+  return {...pal, brick, ...(!stucco ? {wallTint: 'measured' as const} : {}), ...(whitePoint ? {whitePoint} : {})} as HouseDesign['palette'];
 }
 
 /**

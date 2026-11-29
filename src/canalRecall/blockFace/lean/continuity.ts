@@ -44,5 +44,9 @@ export function leanContinuity(ff: FaceFacts, partition: Partition, rowEaves: Se
     const rest = run.filter(id => !off.has(id));
     if (rest.length > 1) corniceGroups.push({pands: rest, evidence: `lean pipeline: one design, one cornice line on strip.jpg ${ff.stripDate}`});
   }
-  return {streetLevel: 'shared', corniceGroups, identical: [], partyClip: true, ...(measuredEaves.length ? {measuredEaves} : {})};
+  // Round 4: one attic line per design (its plots need not be adjacent): a design is one row, whose roof behind the
+  // cornice reads as one line; 3DBAG's set-back roof storeys otherwise lift single members (Ruyschstraat 331/355).
+  const atticLines = partition.designs.filter(d => d.plots.length >= 2).map(d => ({pands: ff.plots.map(p => p.pandId).filter(id => d.plots.includes(id)),
+    evidence: `lean pipeline: design ${d.id}, one row; its roof behind the cornice is one line on strip.jpg ${ff.stripDate}`}));
+  return {streetLevel: 'shared', corniceGroups, identical: [], partyClip: true, ...(measuredEaves.length ? {measuredEaves} : {}), ...(atticLines.length ? {atticLines} : {})};
 }

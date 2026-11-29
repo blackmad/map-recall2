@@ -609,7 +609,8 @@ function facePlanner(face: BlockFaceIntent, factsByPand: Map<string, BuildingFac
     };
     let made = plan.facts.map((f, i) => sources[i] === 'survey' ? null : make(i));
     // One attic line per cornice group (the photo reads them as one roof): the lowest member's top, in NAP.
-    for (const g of face.continuity.corniceGroups) {
+    // `atticLines` (absent = byte-identical): the same line for measured-cornice rows whose roofs read as one.
+    for (const g of [...face.continuity.corniceGroups, ...(face.continuity.atticLines ?? [])]) {
       const ids = g.pands.map(p => face.houses.findIndex(h => h.pandId === p)).filter(i => made[i]?.report.form === 'attic');
       if (ids.length < 2) continue;
       const nap = Math.min(...ids.map(i => made[i]!.report.ridgeM + plan.facts[i].heights.groundNAP));

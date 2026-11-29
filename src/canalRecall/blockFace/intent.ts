@@ -113,6 +113,14 @@ export interface BlockFaceIntent {
     /** Houses with the same design (the later ones use `sameAs`); evidence on the strip. */
     identical: {pands: string[]; evidence: string}[];
     /**
+     * Houses whose front roofs read as ONE attic line on the photo although their cornices are measured one by one
+     * (`measuredEaves`, so no cornice group): with a recipe/front roof every attic member is capped at the lowest member's
+     * attic top, as a cornice group's members are. Ruyschstraat 331/355 (round 4): a set-back roof storey 3DBAG reads at
+     * 18.2 m let the design's attic rise stand 2.2 m over the cornice on two houses of a row whose others show 0.6 m.
+     * Absent = byte-identical.
+     */
+    atticLines?: {pands: string[]; evidence: string}[];
+    /**
      * Eaves read off the rectified strip where 3DBAG misreads them (a cornice front hiding a gabled roof, a gable foot
      * under a dormer): `stripRow` is the pixel row of the cornice top / gable foot on `strip.jpg` (strip.json gives the
      * scale and ground); `front` names the front of a multi-front pand (default: every front of the pand).
@@ -283,7 +291,7 @@ export function validateBlockFace(input: unknown, order?: string[], load: TypeLo
     }
     for (const k of ['bays', 'windowsPerStorey', 'symmetry', 'groundFloor', 'signage', 'roofline', 'citation'] as const) if (!h.rhythm?.[k]) problems.push(`${at}.rhythm.${k} required (acceptance checklist: rhythm spec before modelling)`);
   }
-  for (const g of [...(face?.continuity?.corniceGroups ?? []), ...(face?.continuity?.identical ?? [])]) {
+  for (const g of [...(face?.continuity?.corniceGroups ?? []), ...(face?.continuity?.identical ?? []), ...(face?.continuity?.atticLines ?? [])]) {
     for (const p of g.pands) if (!pands.has(p)) problems.push(`continuity group lists ${p}, not on this face`);
     if (!g.evidence) problems.push(`continuity group ${g.pands.map(p => p.slice(-6)).join('+')} needs evidence`);
   }
