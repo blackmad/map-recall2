@@ -15,14 +15,23 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { USD_PER_TOKEN, MODEL, ask, parseAnswers, quality, type PromptVersion } from './judge.ts';
 import { usability, hardPass, type CropFlags } from './flags.ts';
+import { orderRecencyFirst, pickRecencyFirst } from '../panoramas/pick.ts';
 
 export type Cand = { year: number; panoIds: string[]; file: string; reasons: string[]; hard: boolean; score?: number; occluded?: number; quality?: number };
 export type Pick = { pandId: string; cands: Cand[]; first?: Cand; best?: Cand };
 
-/** Best = highest quality among hard-passing judged candidates; ties go to the newer year. `first` = the first year tried, the one-year baseline. */
+/** A judged crop at or over this Jev quality counts as usable for the recency rule. */
+export const USABLE_QUALITY = 0.5;
+/**
+ * Best, recency first (panoramas/recency.ts, lane r25-e): among hard-passing judged candidates of quality >= USABLE_QUALITY,
+ * the highest quality inside the newest two years wins (never one more than 2 years older than the newest); an older year
+ * only when no newer one is usable. With none usable, the highest quality (ties to the newer year) as before.
+ * `first` = the first year tried, the one-year baseline.
+ */
 export function choose(cands: Cand[]): { first?: Cand; best?: Cand } {
   const judged = cands.filter(c => c.hard && c.quality !== undefined);
-  const best = [...judged].sort((a, b) => b.quality! - a.quality! || b.year - a.year)[0];
+  const recent = pickRecencyFirst(judged, { year: c => c.year, usable: c => c.quality! >= USABLE_QUALITY || `quality ${c.quality}`, prefer: c => -c.quality! });
+  const best = recent.pick ?? orderRecencyFirst(judged, { year: c => c.year, prefer: c => -c.quality!, preferWindowYears: Infinity, preferMaxYearsOlder: Infinity })[0];
   return { first: cands[0], best };
 }
 

@@ -16,6 +16,7 @@
  * the panel's ends project onto the crop. Only when the main panel alone has no evidence, so every house that pairs
  * today keeps its pieces.
  */
+import {captureYear, orderRecencyFirst, pickRecencyFirst} from '../panoramas/recency.ts';
 import {WALL_ANGLE_TOLERANCE_DEG, WALL_OFFSET_TOLERANCE_M} from '../facade/wallSurfaceMatch.ts';
 
 export const CROP_MIN_OVERLAP = 0.6;
@@ -72,14 +73,19 @@ export function matchCropToPanel(c: CropWall, p: PanelPlan, anchorRD: Xy): CropM
   return {relation, tag: c.tag, panel: p.index, offsetM: r3(offsetM), angleDeg: r3(angleDeg), overlapFraction: r3(overlapFraction), alongAtUMin: r3(s0), alongAtUMax: r3(s1)};
 }
 
+/** A matching crop at or over this evidence quality counts as usable for the recency rule. */
+export const USABLE_CROP_QUALITY = 0.2;
 /**
- * The best matching crop for a panel: the evidence quality `min(1, overlap) - foliage - washedOut / 2 - obliquity / 90`
- * (a leaf-off, straight, full view wins over a newer summer one), then the newest.
+ * The best matching crop for a panel, recency first (panoramas/recency.ts, lane r25-e): among crops of evidence quality
+ * `min(1, overlap) - foliage - washedOut / 2 - obliquity / 90` >= USABLE_CROP_QUALITY, the best quality inside the newest
+ * two capture years wins (a leaf-off, straight, full view beats a newer summer one only there), else the newest year;
+ * with none usable, the best quality, then the newest.
  */
 export function bestCropForPanel(crops: CropWall[], p: PanelPlan, anchorRD: Xy): {crop: CropWall; match: CropMatch} | null {
   const ok = crops.map(crop => ({crop, match: matchCropToPanel(crop, p, anchorRD)})).filter(m => m.match.relation === 'match');
-  ok.sort((x, y) => quality(y) - quality(x) || (y.crop.capturedAt ?? '').localeCompare(x.crop.capturedAt ?? ''));
-  return ok[0] ?? null;
+  const year = (m: {crop: CropWall}) => captureYear({capturedAt: m.crop.capturedAt});
+  const recent = pickRecencyFirst(ok, {year, usable: m => quality(m) >= USABLE_CROP_QUALITY, prefer: m => -quality(m), quality: (x, y) => quality(y) - quality(x)});
+  return recent.pick ?? orderRecencyFirst(ok, {year, prefer: m => -quality(m), preferWindowYears: Infinity, preferMaxYearsOlder: Infinity})[0] ?? null;
 }
 
 /** Evidence quality of a crop for a panel (higher is better). */

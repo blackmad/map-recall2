@@ -28,6 +28,7 @@ import jpeg from 'jpeg-js';
 import { lngLatToRd } from '../../src/canalRecall/facade/rdNew.ts';
 import { CACHE_DIR, http, neighbourhood, normId, panoTracker, purgeFiles } from '../pand-reference/core.ts';
 import { listPanos, type PanoPick, type Wall } from '../pand-reference/select.ts';
+import { newestFirst } from '../panoramas/pick.ts';
 import { loadPano, rectifyWall } from '../pand-reference/rectify.ts';
 import { vehicleBand } from '../../src/canalRecall/retailPuiPaint.ts';
 import { ERKER_WHITE, VIEW_GATE, WALL_BAND, WALL_GATE, erkerFinishOf, isFoliage, labOf, localFront, rowErkerFinish, visibleAlong, voteWall, wallBrickOf, whiteRefOf, whiteShareOf, brickShareOf, type ErkerRead, type WallRead } from '../../src/canalRecall/buurtGenerator/measure.ts';
@@ -164,7 +165,7 @@ for (const [id, row] of rows) {
   const byDate = new Map<string, typeof cands>();
   for (const c of cands) { const l = byDate.get(c.date) ?? []; l.push(c); byDate.set(c.date, l); }
   for (const l of byDate.values()) l.sort((a, b) => Math.abs(a.t - len / 2) - Math.abs(b.t - len / 2));
-  const dates = [...byDate.keys()].sort().reverse(), picks: typeof cands = [];
+  const dates = newestFirst(byDate.keys()), picks: typeof cands = [];
   for (const d of dates) if (picks.length < 4) picks.push(byDate.get(d)![0]);
   for (const d of dates) for (const c of byDate.get(d)!) if (picks.length < 4 && picks.every(x => x.p.pano_id !== c.p.pano_id && (x.date !== c.date || Math.abs(x.t - c.t) >= 15))) picks.push(c);
   if (!picks.length) { skipped[id] = 'no panorama faces the row'; continue; }

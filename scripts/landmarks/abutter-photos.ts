@@ -16,7 +16,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 import {ROOT, readJson, indexAround, byIdIndex} from '../lib/placedFootprints';
 import {landmarkModels} from '../lib/landmarkAbutterCandidates';
-import {cachedBytes, cachedJson} from '../pand-reference/core';
+import {cachedBytes} from '../pand-reference/core';
+import {captureYear, listPanoramas, orderRecencyFirst} from '../panoramas/pick.ts';
 import {lngLatToRd} from '../../src/canalRecall/rdCoordinates';
 import {NOTCH_GATE_SCORE} from '../../src/canalRecall/landmarks/landmarkAbutters';
 import type {LngLat, Ring} from '../../src/canalRecall/landmarks/osmUnderModels';
@@ -45,18 +46,14 @@ const mPerDegLat = 111_320;
 const metres = (a: LngLat, b: LngLat) => Math.hypot((b[0] - a[0]) * mPerDegLat * Math.cos((a[1] * Math.PI) / 180), (b[1] - a[1]) * mPerDegLat);
 const bearing = (from: LngLat, to: LngLat) => (Math.atan2((to[0] - from[0]) * Math.cos((from[1] * Math.PI) / 180), to[1] - from[1]) * 180 / Math.PI + 360) % 360;
 
-async function panos(c: LngLat, radius: number): Promise<any[]> {
-  const url = `https://api.data.amsterdam.nl/panorama/panoramas/?near=${c[0].toFixed(6)},${c[1].toFixed(6)}&radius=${radius}&srid=4326&page_size=500`;
-  const json: any = await cachedJson(url);
-  return json._embedded?.panoramas ?? [];
-}
+const panos = (c: LngLat, radius: number): Promise<any[]> => listPanoramas({ near: c, radius, pageSize: 500 }, 1);
 
-/** Two views: the nearest recent panorama, and a second one at least 12 m from it (another angle). */
+/** Two views: the nearest capture of the newest mission year (recency first, scripts/panoramas/pick.ts), and a second one at least 12 m from it (another angle). */
 async function views(c: LngLat, sizeM: number) {
   let list: any[] = [];
   for (const r of [30, 55, 90]) { list = await panos(c, r); if (list.length) break; }
-  const scored = list.map(p => { const at = p.geometry.coordinates as LngLat, d = metres(c, at), year = Number(p.mission_year ?? String(p.timestamp).slice(0, 4)); return {p, at, d, year, rank: d - Math.min(6, Math.max(0, year - 2016)) * 2}; })
-    .filter(x => x.d >= 6).sort((a, b) => a.rank - b.rank);
+  const scored = orderRecencyFirst(list.map(p => { const at = p.geometry.coordinates as LngLat, d = metres(c, at), year = captureYear(p); return {p, at, d, year}; })
+    .filter(x => x.d >= 6), { year: x => x.year, quality: (a, b) => a.d - b.d });
   const first = scored[0], second = first ? scored.find(x => metres(x.at, first.at) >= 12) : undefined;
   const out: {panoId: string; year: number; distM: number; headingDeg: number; url: string; jpeg: Buffer}[] = [];
   for (const v of [first, second].filter(Boolean) as typeof scored) {

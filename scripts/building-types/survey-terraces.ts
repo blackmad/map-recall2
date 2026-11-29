@@ -10,6 +10,7 @@
  * Flags: --area-bbox (anchor + street window from the members instead of Nieuw-West), --margin=<m> metres of context left/right of the house (default 4), --limit=N, --members=<ids.json> to survey only those terraces' panden.
  */
 import fs from 'node:fs';
+import {captureYear, isLeafOffMonth, orderRecencyFirst, panoramaListUrl} from '../../src/canalRecall/panoramas/recency.ts';
 import path from 'node:path';
 import sharp from 'sharp';
 import {perspectiveCrop} from '../street-appearance/perspective.ts';
@@ -103,13 +104,15 @@ async function shoot(m: Mem, topM: number, flip = false): Promise<Shot | null> {
   const n: Pt = flip ? [-front.normal[0], -front.normal[1]] : front.normal, t: Pt = flip ? [-front.tangent[0], -front.tangent[1]] : front.tangent, frontage = rect.length;
   const mid: Pt = [rect.center[0] + n[0] * rect.width / 2, rect.center[1] + n[1] * rect.width / 2];
   const target = flip ? 30 : 16, want: Pt = [mid[0] + n[0] * target, mid[1] + n[1] * target], [lng, lat] = localToLngLat(anchor, want);
-  const listing = JSON.parse((await bytes(`https://api.data.amsterdam.nl/panorama/panoramas/?near=${lng},${lat}&radius=${flip ? 70 : 30}&page_size=250&timestamp_after=2019-01-01`, `${SCRATCH}/pano-list/${m.id}${flip ? '-flip' : ''}.json`)).toString());
-  const cands = (listing._embedded?.panoramas ?? []).map((p: any) => {
+  const listing = JSON.parse((await bytes(panoramaListUrl({near: [lng, lat], radius: flip ? 70 : 30, pageSize: 250, timestampAfter: '2019-01-01', srid: null}), `${SCRATCH}/pano-list/${m.id}${flip ? '-flip' : ''}.json`)).toString());
+  const near = (listing._embedded?.panoramas ?? []).map((p: any) => {
     const c = lngLatToLocal(anchor, p.geometry.coordinates[0], p.geometry.coordinates[1]), dx = c[0] - mid[0], dz = c[1] - mid[1];
     const depth = dx * n[0] + dz * n[1], lateral = Math.abs(dx * t[0] + dz * t[1]);
-    const month = Number(String(p.timestamp).slice(5, 7)), leafOff = month <= 4 || month >= 11;
-    return {p, c, depth, lateral, score: lateral + 0.35 * Math.abs(depth - target) - (leafOff ? 6 : 0) - (p.timestamp > '2023' ? 1 : 0)};
-  }).filter((x: any) => x.depth > 5 && x.depth < (flip ? 70 : 40)).sort((a: any, b: any) => a.score - b.score);
+    return {p, c, depth, lateral, score: lateral + 0.35 * Math.abs(depth - target)};
+  }).filter((x: any) => x.depth > 5 && x.depth < (flip ? 70 : 40));
+  // Recency first (scripts/panoramas/pick.ts, lane r25-e): the newest mission year; a leaf-off month only wins between the
+  // newest two years; inside a year a square view at moderate distance.
+  const cands = orderRecencyFirst(near, {year: (x: any) => captureYear(x.p), prefer: (x: any) => isLeafOffMonth(String(x.p.timestamp)), quality: (a: any, b: any) => a.score - b.score});
   const best = cands[0];
   if (!best) return null;
   const dist = Math.hypot(best.c[0] - mid[0], best.c[1] - mid[1]), heading = bearingDeg(mid[0] - best.c[0], mid[1] - best.c[1]);

@@ -20,6 +20,7 @@ import sharp from 'sharp';
 import { execSync } from 'node:child_process';
 import { CACHE_DIR, findPands, http, lngLatToRd, neighbourhood, nearestOnSeg, panoTracker, purgeFiles, type Footprint } from '../pand-reference/core.ts';
 import { listPanos, pickWall, rankPanos } from '../pand-reference/select.ts';
+import { orderRecencyFirst } from '../panoramas/pick.ts';
 import { aimPose, frameFor, gridConvergenceDeg, projectRd, type WallQuad } from '../house-frames/pose.ts';
 import { cutPerspective, loadEquirect, rectifyFromFrame } from '../house-frames/photo.ts';
 import { PUI_BAND, vehicleBand } from '../../src/canalRecall/retailPuiPaint.ts';
@@ -84,8 +85,9 @@ for (const e of want) {
   let done = 0; const tried: string[] = [];
   try {
     // `--newest` (lane retail-real round 5): the latest capture first, so a shop check is not judged on a 2019 front.
-    const ranked = rankPanos(shop, await listPanos(shop.mid, 30), AIM.window);
-    if (process.argv.includes('--newest')) ranked.sort((p, q) => String(q.timestamp).slice(0, 7).localeCompare(String(p.timestamp).slice(0, 7)));
+    // rankPanos is recency first (scripts/panoramas/pick.ts); --newest also orders the newest month first inside a year.
+    let ranked = rankPanos(shop, await listPanos(shop.mid, 30), AIM.window);
+    if (process.argv.includes('--newest')) ranked = orderRecencyFirst(ranked, { year: c => c.missionYear, quality: (p, q) => String(q.timestamp).slice(0, 7).localeCompare(String(p.timestamp).slice(0, 7)) });
     for (const pick of ranked.slice(0, AIM.tries)) {
       if (done >= PER) break;
       const img = await loadEquirect(pick.record, 'small'); if (!img) continue;

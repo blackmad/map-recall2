@@ -23,6 +23,7 @@ import jpeg from 'jpeg-js';
 import { lngLatToRd } from '../../src/canalRecall/facade/rdNew.ts';
 import { CACHE_DIR, http, neighbourhood, normId, panoTracker, purgeFiles } from '../pand-reference/core.ts';
 import { listPanos, type PanoPick, type Wall } from '../pand-reference/select.ts';
+import { newestFirst } from '../panoramas/pick.ts';
 import { loadPano, rectifyWall } from '../pand-reference/rectify.ts';
 import { VIEW_GATE, localFront, visibleAlong } from '../../src/canalRecall/buurtGenerator/measure.ts';
 import { measureCrop } from '../../src/canalRecall/houseSpec/writers/pixel.ts';
@@ -141,7 +142,7 @@ for (const [id, row] of rows) {
   const byDate = new Map<string, typeof cands>();
   for (const c of cands) { const l = byDate.get(c.date) ?? []; l.push(c); byDate.set(c.date, l); }
   for (const l of byDate.values()) l.sort((a, b) => Math.abs(a.offM - 14) - Math.abs(b.offM - 14));
-  const dates = [...byDate.keys()].sort().reverse(), picks = dates.slice(0, PER_ROW).map(d => byDate.get(d)![0]);
+  const dates = newestFirst(byDate.keys()), picks = dates.slice(0, PER_ROW).map(d => byDate.get(d)![0]);
   // Round 19 (--retry=N): up to N more captures (other dates, then the next stand-off of a date) for members no pick counted.
   const extra = dates.flatMap(d => byDate.get(d)!).filter(c => !picks.includes(c)).slice(0, RETRY);
   const reads = new Map<string, BaysCapture[]>();

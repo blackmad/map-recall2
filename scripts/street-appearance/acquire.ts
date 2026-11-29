@@ -7,6 +7,7 @@ import path from 'node:path';
 import { storePanoramaFile } from '../da-costa-block/panorama-file-cache.ts';
 import { aggregateObservations, sha256, type Observation } from './pipeline.ts';
 import { perspectiveCrop } from './perspective.ts';
+import { captureYear, panoramaListUrl, panoramaRecordUrl, pickRecencyFirst } from '../../src/canalRecall/panoramas/recency.ts';
 import { validateStreetAppearanceCatalog, profileLocation, type StreetAppearanceCatalog } from '../../src/canalRecall/streetAppearance.ts';
 const arg = (key: string, fallback='') => process.argv.find(x=>x.startsWith(`--${key}=`))?.slice(key.length+3) ?? fallback;
 const root = path.resolve(arg('cache','.cache/street-appearance'));
@@ -27,11 +28,15 @@ for(const p of seeds.profiles) {
   const heading=(Math.atan2(nx,ny)*180/Math.PI+360)%360;
   const key=`${p.id}-${Math.round(along)}`; count++;
   try {
-   const selectionKey=sha256(JSON.stringify({lng,lat,radiusM:18})).slice(0,12);
+   const selectionKey=sha256(JSON.stringify({lng,lat,radiusM:18,picker:'recency-v1'})).slice(0,12);
    const metadataFile=path.join(root,key+'.'+selectionKey+'.json');let camera:any;
    try {camera=JSON.parse(await fs.readFile(metadataFile,'utf8'));}catch{
-    const pick=await json(`https://api.data.amsterdam.nl/panorama/thumbnail/?lon=${lng}&lat=${lat}&radius=18&width=1200&fov=90&aspect=1.6&horizon=0.35`);
-    if(!pick.pano_id)throw Error('no panorama');camera=await json(`https://api.data.amsterdam.nl/panorama/panoramas/${encodeURIComponent(pick.pano_id)}/`);await fs.writeFile(metadataFile,JSON.stringify(camera,null,2)+'\n');
+    // Recency first (scripts/panoramas/pick.ts, lane r25-e): the captures within 18 m, the newest mission year, the nearest inside it
+    // (was the thumbnail endpoint's own choice, which did not prefer new years).
+    const listed:any[]=[];for(let url:string|null=panoramaListUrl({near:[lng,lat],radius:18,pageSize:100});url;){const page=await json(url);listed.push(...(page._embedded?.panoramas??[]));url=page._links?.next?.href??null;}
+    const kx=111320*Math.cos(lat*Math.PI/180),dist=(c:any)=>Math.hypot((c.geometry.coordinates[0]-lng)*kx,(c.geometry.coordinates[1]-lat)*110540);
+    const pick=pickRecencyFirst<any>(listed.filter(c=>c._links?.equirectangular_medium?.href),{year:captureYear,quality:(a,b)=>dist(a)-dist(b)}).pick;
+    if(!pick?.pano_id)throw Error('no panorama');camera=await json(panoramaRecordUrl(pick.pano_id));await fs.writeFile(metadataFile,JSON.stringify(camera,null,2)+'\n');
    }
    const url=camera._links.equirectangular_medium.href;
    const sourceFile=path.join(root,'panoramas',camera.pano_id+'.jpg');let source:Buffer;

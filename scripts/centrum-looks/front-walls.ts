@@ -28,6 +28,7 @@ import jpeg from 'jpeg-js';
 import { lngLatToRd } from '../../src/canalRecall/facade/rdNew.ts';
 import { CACHE_DIR, http, neighbourhood, normId, panoTracker, purgeFiles } from '../pand-reference/core.ts';
 import { listPanos, rankPanos, type Wall } from '../pand-reference/select.ts';
+import { orderRecencyFirst } from '../panoramas/pick.ts';
 import { loadPano, rectifyWall } from '../pand-reference/rectify.ts';
 import { WALL_GATE, isFoliage, labOf, visibleAlong, voteWall, wallBrickOf, VIEW_GATE, type WallRead } from '../../src/canalRecall/buurtGenerator/measure.ts';
 import { districtPands } from '../buurt-generators/generate.ts';
@@ -107,8 +108,8 @@ for (const id of ids) {
   let picks;
   try { picks = rankPanos(wall, await listPanos({ x: mid.x + nx * 12, y: mid.y + ny * 12 }, 30)).filter(p => p.record?._links?.equirectangular_medium?.href); }
   catch (e) { skipped[id] = `pano list: ${(e as Error).message}`; continue; }
-  // newest date first, one per date, then the rest
-  const byDate = [...picks].sort((p, q) => String(q.timestamp).localeCompare(String(p.timestamp)));
+  // newest date first (recency first, scripts/panoramas/pick.ts), one per date, then the rest
+  const byDate = orderRecencyFirst(picks, { year: p => p.missionYear, quality: (p, q) => String(q.timestamp).localeCompare(String(p.timestamp)) });
   const seenDates = new Set<string>(), order = [...byDate.filter(p => { const d = String(p.timestamp).slice(0, 10); if (seenDates.has(d)) return false; seenDates.add(d); return true; }), ...byDate].filter((p, i, a) => a.indexOf(p) === i).slice(0, FRONT_BAND.tries);
   if (!order.length) { skipped[id] = 'no panorama faces the front'; continue; }
   const own = normId(id);

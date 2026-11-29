@@ -1,0 +1,3894 @@
+{
+ "about": "Jan Pieter Heijestraat pand 0363100012216988 (pipoos): its pickWall street wall and the 35 m panorama list (api.data.amsterdam.nl, CC BY 4.0), trimmed to the fields rankPanos reads. Captured 2026-11-29 for lane r25-e: the old rankPanos order took a 2019 capture through house:frames.",
+ "wall": {
+  "a": {
+   "x": 119440.37933698308,
+   "y": 485990.19020691095
+  },
+  "b": {
+   "x": 119437.90466799254,
+   "y": 485996.5503282708
+  },
+  "len": 6.824597447841646,
+  "nx": 0.9319408812728561,
+  "ny": 0.36261025056163587,
+  "mid": {
+   "x": 119439.14200248782,
+   "y": 485993.37026759086
+  },
+  "roadDistM": 3.773424375106843,
+  "facing": 0.9073194639041297
+ },
+ "panoramas": [
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001016",
+   "timestamp": "2019-11-11T10:03:59.247180Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86518742712829,
+     52.3606872522578,
+     45.8022466925904
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001015",
+   "timestamp": "2019-11-11T10:03:57.912260Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86516044563442,
+     52.3607298819063,
+     45.8401257172227
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001017",
+   "timestamp": "2019-11-11T10:04:00.647160Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86521351874352,
+     52.3606448248266,
+     45.7581351147965
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001126",
+   "timestamp": "2022-09-02T08:36:51.982710Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86524266114146,
+     52.3606939891382,
+     43.7573742894456
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001125",
+   "timestamp": "2022-09-02T08:36:50.957760Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86521434267728,
+     52.3607368284616,
+     43.8189598154277
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001127",
+   "timestamp": "2022-09-02T08:36:52.992710Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86527075595557,
+     52.3606513224926,
+     43.6783484807238
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000612",
+   "timestamp": "2019-11-11T09:54:26.928210Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86527817825353,
+     52.3607003936447,
+     45.8513384182006
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002900",
+   "timestamp": "2016-08-09T10:50:13.052420Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8652742296351,
+     52.3607116189647,
+     45.4427869589999
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00140",
+   "timestamp": "2024-11-29T09:28:26Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865284469253451,
+     52.36071086359434,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008491",
+   "timestamp": "2020-05-11T10:53:43.857440Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86529266776232,
+     52.3606915101263,
+     45.4257396031171
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002374_pano_0002_000043",
+   "timestamp": "2021-12-31T10:32:38.517380Z",
+   "mission_year": "2021",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8652697142806,
+     52.3607297013937,
+     45.6115191578865
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008490",
+   "timestamp": "2020-05-11T10:53:43.172540Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86526542853435,
+     52.3607335596029,
+     45.4520159866661
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000611",
+   "timestamp": "2019-11-11T09:54:25.838210Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86525356868202,
+     52.3607418896725,
+     45.8535711439326
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002374_pano_0002_000044",
+   "timestamp": "2021-12-31T10:32:39.642360Z",
+   "mission_year": "2021",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86529633215294,
+     52.3606873838041,
+     45.5872881161049
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002901",
+   "timestamp": "2016-08-09T10:50:13.892210Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86530017208319,
+     52.3606695007301,
+     45.4168980177492
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002899",
+   "timestamp": "2016-08-09T10:50:12.252230Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86524727823691,
+     52.3607534887622,
+     45.4571332857013
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000613",
+   "timestamp": "2019-11-11T09:54:29.013300Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86530284193419,
+     52.3606588019296,
+     45.833695365116
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00141",
+   "timestamp": "2024-11-29T09:28:27Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865308887527646,
+     52.360668036777895,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001018",
+   "timestamp": "2019-11-11T10:04:02.272170Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86524034001324,
+     52.3606026029822,
+     45.7527011409402
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001014",
+   "timestamp": "2019-11-11T10:03:56.582280Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86513403243381,
+     52.3607729312326,
+     45.8696054806933
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00139",
+   "timestamp": "2024-11-29T09:28:25Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865259613287856,
+     52.36075345479431,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00230",
+   "timestamp": "2025-06-30T05:22:41Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865312386828956,
+     52.3607037785007,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001598",
+   "timestamp": "2022-09-02T09:59:09.611560Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86531226983111,
+     52.3607116671878,
+     45.53427034989
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000009",
+   "timestamp": "2023-01-10T10:11:46.013890Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86529168325979,
+     52.3607374279601,
+     45.9280892563984
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004306",
+   "timestamp": "2021-03-25T12:00:10.915120Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86529875946021,
+     52.3607314869625,
+     45.6957601374015
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002877",
+   "timestamp": "2019-12-09T09:46:28.545650Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86530776986672,
+     52.3607208572892,
+     45.5549610732123
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001512",
+   "timestamp": "2018-06-12T12:58:01.424240Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86532054001358,
+     52.3606967188452,
+     47.8398254048079
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001124",
+   "timestamp": "2022-09-02T08:36:49.672730Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86518625289956,
+     52.36078006505,
+     43.8765870211646
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000008",
+   "timestamp": "2023-01-10T10:11:45.383650Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86532162416359,
+     52.3606948361427,
+     45.9078999273479
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00231",
+   "timestamp": "2025-06-30T05:22:41Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865285483762285,
+     52.36074567761248,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001513",
+   "timestamp": "2018-06-12T12:58:02.159260Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86529201449297,
+     52.3607419111206,
+     47.8810871932656
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004305",
+   "timestamp": "2021-03-25T12:00:09.975230Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86532658283067,
+     52.3606893223241,
+     45.6644012099132
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008492",
+   "timestamp": "2020-05-11T10:53:44.597440Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86531942113255,
+     52.3606494309896,
+     45.3913810411468
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002266",
+   "timestamp": "2022-05-02T07:19:01.611800Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86532403023337,
+     52.3607053222908,
+     45.6210544724017
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0008_000156",
+   "timestamp": "2023-01-10T10:08:14.350510Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86532409131131,
+     52.3607058238807,
+     45.543183548376
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002374_pano_0002_000042",
+   "timestamp": "2021-12-31T10:32:37.422360Z",
+   "mission_year": "2021",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86524316163737,
+     52.3607721917296,
+     45.6165121169761
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001599",
+   "timestamp": "2022-09-02T09:59:10.301500Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86528464820068,
+     52.360753538137,
+     45.5476285675541
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008489",
+   "timestamp": "2020-05-11T10:53:42.497460Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86523809762628,
+     52.3607755535332,
+     45.4637157376856
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002374_pano_0002_000045",
+   "timestamp": "2021-12-31T10:32:40.797370Z",
+   "mission_year": "2021",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86532283682919,
+     52.3606450190273,
+     45.5681057162583
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002267",
+   "timestamp": "2022-05-02T07:19:02.111760Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8652969630855,
+     52.360747613703,
+     45.6393354842439
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002876",
+   "timestamp": "2019-12-09T09:46:27.755690Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86533718876677,
+     52.3606770019784,
+     45.5091085955501
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000610",
+   "timestamp": "2019-11-11T09:54:25.033370Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86522782447106,
+     52.36078350539,
+     45.8363370345905
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001597",
+   "timestamp": "2022-09-02T09:59:08.921540Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86533931032657,
+     52.3606695386086,
+     45.4947656774893
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002878",
+   "timestamp": "2019-12-09T09:46:29.355660Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86527824752799,
+     52.3607648098868,
+     45.5640281159431
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001128",
+   "timestamp": "2022-09-02T08:36:54.177730Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86529852406059,
+     52.360608843171,
+     43.6279526725411
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00229",
+   "timestamp": "2025-06-30T05:22:40Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865339888542546,
+     52.36066215165409,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002902",
+   "timestamp": "2016-08-09T10:50:14.852210Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86532375331436,
+     52.3606269218331,
+     45.4117249650881
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004307",
+   "timestamp": "2021-03-25T12:00:11.810150Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86527164905661,
+     52.3607737109206,
+     45.7146497294307
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000010",
+   "timestamp": "2023-01-10T10:11:46.663630Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86526455905523,
+     52.3607792542568,
+     45.922563594766
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002265",
+   "timestamp": "2022-05-02T07:19:01.111760Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8653509008626,
+     52.3606630723189,
+     45.5725175086409
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0008_000155",
+   "timestamp": "2023-01-10T10:08:13.640510Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86535248630404,
+     52.3606643785861,
+     45.5209133932367
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001511",
+   "timestamp": "2018-06-12T12:58:00.694230Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86534854077376,
+     52.3606518592432,
+     47.7680411590263
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00142",
+   "timestamp": "2024-11-29T09:28:27Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865331362019813,
+     52.36062446439194,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002898",
+   "timestamp": "2016-08-09T10:50:11.467290Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86521982368653,
+     52.360795309188,
+     45.4560273047537
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000007",
+   "timestamp": "2023-01-10T10:11:44.763650Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8653525292188,
+     52.3606527906594,
+     45.8773762350902
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00138",
+   "timestamp": "2024-11-29T09:28:25Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86523366961256,
+     52.360794908736686,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00232",
+   "timestamp": "2025-06-30T05:22:42Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865258917962255,
+     52.36078760516818,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001514",
+   "timestamp": "2018-06-12T12:58:02.904290Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8652629338577,
+     52.3607870773868,
+     47.9115703301504
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004304",
+   "timestamp": "2021-03-25T12:00:08.980160Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86535515134226,
+     52.3606473194913,
+     45.6280435491353
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002268",
+   "timestamp": "2022-05-02T07:19:02.616850Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86526953309695,
+     52.3607898549782,
+     45.6527857920155
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001600",
+   "timestamp": "2022-09-02T09:59:10.986550Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8652572746881,
+     52.3607952484146,
+     45.5518263718113
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008493",
+   "timestamp": "2020-05-11T10:53:45.557420Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8653449068069,
+     52.3606073826966,
+     45.3868357939646
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002875",
+   "timestamp": "2019-12-09T09:46:26.955680Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86536715188819,
+     52.3606336429857,
+     45.4900767495856
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001596",
+   "timestamp": "2022-09-02T09:59:08.231530Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86536615328801,
+     52.3606275429868,
+     45.489353873767
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001019",
+   "timestamp": "2019-11-11T10:04:04.072140Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86526708717944,
+     52.3605602578232,
+     45.7182673308998
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002374_pano_0002_000041",
+   "timestamp": "2021-12-31T10:32:36.422360Z",
+   "mission_year": "2021",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86521617557741,
+     52.3608146739398,
+     45.6020271098241
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001013",
+   "timestamp": "2019-11-11T10:03:55.257240Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8651100829951,
+     52.3608164220716,
+     45.9159287195653
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002879",
+   "timestamp": "2019-12-09T09:46:30.195650Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86524866868466,
+     52.3608090886203,
+     45.5673413071781
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008488",
+   "timestamp": "2020-05-11T10:53:41.832590Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86521054450948,
+     52.3608174520253,
+     45.457609873265
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00228",
+   "timestamp": "2025-06-30T05:22:39Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865368517265964,
+     52.36062080838904,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001123",
+   "timestamp": "2022-09-02T08:36:48.212740Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86515846452699,
+     52.360823261628,
+     43.9376429505646
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004308",
+   "timestamp": "2021-03-25T12:00:12.670130Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8652463492897,
+     52.3608162733682,
+     45.7140470696613
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000614",
+   "timestamp": "2019-11-11T09:54:56.257880Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86534571192632,
+     52.3605902033899,
+     45.8253793492913
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000609",
+   "timestamp": "2019-11-11T09:54:24.243230Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86520154178964,
+     52.3608253078079,
+     45.8145185792819
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002264",
+   "timestamp": "2022-05-02T07:19:00.601770Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8653779331349,
+     52.360620962928,
+     45.5718883480877
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0008_000154",
+   "timestamp": "2023-01-10T10:08:12.950560Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86538153729658,
+     52.3606231286458,
+     45.5375254759565
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000011",
+   "timestamp": "2023-01-10T10:11:47.333630Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86523783106172,
+     52.3608210082607,
+     45.9086551843211
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000620",
+   "timestamp": "2019-11-11T09:55:05.227860Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86539440364199,
+     52.3607229994299,
+     45.8203272121027
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002903",
+   "timestamp": "2016-08-09T10:50:16.202210Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86534907526734,
+     52.3605844759881,
+     45.4034960949793
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001510",
+   "timestamp": "2018-06-12T12:57:59.949300Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86537731924369,
+     52.3606072500665,
+     47.7463573915884
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000621",
+   "timestamp": "2019-11-11T09:55:06.392770Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86536780860994,
+     52.3607653870728,
+     45.7939901780337
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000006",
+   "timestamp": "2023-01-10T10:11:44.148640Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86538344520336,
+     52.3606113158815,
+     45.8954597664997
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00233",
+   "timestamp": "2025-06-30T05:22:43Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865233056953008,
+     52.36082951784982,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00137",
+   "timestamp": "2024-11-29T09:28:24Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86520604902619,
+     52.36083539359002,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004303",
+   "timestamp": "2021-03-25T12:00:08.015260Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86538525381682,
+     52.3606060195318,
+     45.6306044543162
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002897",
+   "timestamp": "2016-08-09T10:50:10.697270Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86519200653057,
+     52.3608372106246,
+     45.4637131197378
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00143",
+   "timestamp": "2024-11-29T09:28:28Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865355587169854,
+     52.36057932686295,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001129",
+   "timestamp": "2022-09-02T08:37:07.467680Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8653185760888,
+     52.3605571212286,
+     43.0117849381641
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001515",
+   "timestamp": "2018-06-12T12:58:03.674240Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86523386718799,
+     52.3608325929062,
+     47.9499183474109
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002269",
+   "timestamp": "2022-05-02T07:19:03.126790Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86524263253107,
+     52.3608318460893,
+     45.6610469594598
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000619",
+   "timestamp": "2019-11-11T09:55:04.117830Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86541965182459,
+     52.360680347854,
+     45.8125304244459
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001601",
+   "timestamp": "2022-09-02T09:59:11.676460Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86523091394812,
+     52.3608373711024,
+     45.5606313375756
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000622",
+   "timestamp": "2019-11-11T09:55:07.662750Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86534078823797,
+     52.3608072687763,
+     45.7841127868742
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002874",
+   "timestamp": "2019-12-09T09:46:26.135680Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86539679968525,
+     52.3605903956518,
+     45.5030435137451
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001595",
+   "timestamp": "2022-09-02T09:59:07.536490Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86539312945615,
+     52.3605852770663,
+     45.4919268609956
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008494",
+   "timestamp": "2020-05-11T10:53:47.917400Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86536993291139,
+     52.3605654583759,
+     45.3502007080242
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002374_pano_0002_000040",
+   "timestamp": "2021-12-31T10:32:35.537390Z",
+   "mission_year": "2021",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86518888033697,
+     52.360856981516,
+     45.6130155548453
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002880",
+   "timestamp": "2019-12-09T09:46:31.050760Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86522020053068,
+     52.3608540089503,
+     45.5818566679955
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00227",
+   "timestamp": "2025-06-30T05:22:39Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865398200443617,
+     52.36057967648295,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008487",
+   "timestamp": "2020-05-11T10:53:41.177450Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86518309278362,
+     52.3608594905121,
+     45.4769207881764
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000618",
+   "timestamp": "2019-11-11T09:55:03.012970Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86544584882752,
+     52.3606380217267,
+     45.8278290163726
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004309",
+   "timestamp": "2021-03-25T12:00:13.475100Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8652207414506,
+     52.3608587172152,
+     45.7461273754016
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002263",
+   "timestamp": "2022-05-02T07:19:00.071780Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86540461306079,
+     52.3605785182674,
+     45.5606807135046
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001020",
+   "timestamp": "2019-11-11T10:04:05.972130Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86529150670988,
+     52.3605176100762,
+     45.720985610038
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0008_000153",
+   "timestamp": "2023-01-10T10:08:12.265670Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86541052632309,
+     52.3605815115036,
+     45.5478704376146
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001012",
+   "timestamp": "2019-11-11T10:03:54.027540Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86508789725147,
+     52.3608602697561,
+     45.899076375179
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000012",
+   "timestamp": "2023-01-10T10:11:48.068600Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86521201430126,
+     52.3608630858211,
+     45.9223140226677
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000608",
+   "timestamp": "2019-11-11T09:54:23.413240Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86517441757588,
+     52.3608667965069,
+     45.8212200095877
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001122",
+   "timestamp": "2022-09-02T08:36:46.482790Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86513110620883,
+     52.3608671019995,
+     44.0185172660276
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0010_000000",
+   "timestamp": "2023-01-10T10:18:32.684910Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86522129298993,
+     52.3608683848528,
+     45.8210015343502
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000615",
+   "timestamp": "2019-11-11T09:54:57.942860Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86538841920887,
+     52.3605508980096,
+     45.8336404412985
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000005",
+   "timestamp": "2023-01-10T10:11:43.528630Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86541371992237,
+     52.3605698943494,
+     45.8976565646008
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001509",
+   "timestamp": "2018-06-12T12:57:59.184240Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8654063215743,
+     52.3605626858443,
+     47.7117629079148
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00136",
+   "timestamp": "2024-11-29T09:28:23Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86517864967842,
+     52.36087329094116,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002904",
+   "timestamp": "2016-08-09T10:50:19.622180Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86537723559389,
+     52.3605420264844,
+     45.4081015046686
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00234",
+   "timestamp": "2025-06-30T05:22:43Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865207472907819,
+     52.36087159352632,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000623",
+   "timestamp": "2019-11-11T09:55:09.007780Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86531380587209,
+     52.3608490981969,
+     45.7757133254781
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004302",
+   "timestamp": "2021-03-25T12:00:07.110180Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86541265364612,
+     52.3605639737251,
+     45.6131067350507
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002270",
+   "timestamp": "2022-05-02T07:19:03.641760Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86521564010221,
+     52.3608737962784,
+     45.6906232396141
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002896",
+   "timestamp": "2016-08-09T10:50:09.962250Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86516313742481,
+     52.3608786491816,
+     45.476936602965
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001516",
+   "timestamp": "2018-06-12T12:58:04.464260Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86520449081369,
+     52.3608782210854,
+     47.9946734216064
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001602",
+   "timestamp": "2022-09-02T09:59:12.371540Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86520517836704,
+     52.3608796029031,
+     45.5796130727977
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00144",
+   "timestamp": "2024-11-29T09:28:29Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865386183195155,
+     52.3605292292115,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000617",
+   "timestamp": "2019-11-11T09:55:01.747900Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86547056588671,
+     52.3605953604729,
+     45.8552378434688
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002873",
+   "timestamp": "2019-12-09T09:46:25.340650Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86542648485159,
+     52.3605476350031,
+     45.5306001687422
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001594",
+   "timestamp": "2022-09-02T09:59:06.826550Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86542134844643,
+     52.36054365469,
+     45.5133257675916
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001130",
+   "timestamp": "2022-09-02T08:38:02.482320Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8653833508743,
+     52.3605152005356,
+     45.2538377884775
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008495",
+   "timestamp": "2020-05-11T10:54:08.897290Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86539697110583,
+     52.3605215525877,
+     45.4412294700742
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00226",
+   "timestamp": "2025-06-30T05:22:38Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86542848226286,
+     52.36053881684026,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002374_pano_0002_000039",
+   "timestamp": "2021-12-31T10:32:34.732390Z",
+   "mission_year": "2021",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86516086804462,
+     52.3608992320935,
+     45.6169577427208
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002881",
+   "timestamp": "2019-12-09T09:46:31.875670Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86519192872567,
+     52.3608991400761,
+     45.5951057579368
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008486",
+   "timestamp": "2020-05-11T10:53:40.532580Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86515519978583,
+     52.3609005729276,
+     45.4682209789753
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002262",
+   "timestamp": "2022-05-02T07:18:59.506830Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86543154660991,
+     52.3605362541899,
+     45.5898190541193
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004310",
+   "timestamp": "2021-03-25T12:00:14.245180Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86519572895531,
+     52.360901252232,
+     45.7703488888219
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0008_000152",
+   "timestamp": "2023-01-10T10:08:11.550560Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86543986170032,
+     52.3605401509831,
+     45.5990170054138
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000616",
+   "timestamp": "2019-11-11T09:55:00.028030Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86545771148659,
+     52.3605537248621,
+     45.794710543938
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000624",
+   "timestamp": "2019-11-11T09:55:10.262740Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86528706574951,
+     52.3608909019556,
+     45.7557736411691
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000013",
+   "timestamp": "2023-01-10T10:11:48.998600Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8651880070985,
+     52.3609055361949,
+     45.9286192078143
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000607",
+   "timestamp": "2019-11-11T09:54:22.573300Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86514657889309,
+     52.3609079783672,
+     45.7991024097428
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001021",
+   "timestamp": "2019-11-11T10:04:08.367090Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86531663240476,
+     52.3604751064745,
+     45.7148963082582
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00135",
+   "timestamp": "2024-11-29T09:28:22Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865147376753316,
+     52.36090851083048,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001011",
+   "timestamp": "2019-11-11T10:03:52.737270Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86506632355331,
+     52.3609038269332,
+     45.8521582633257
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0000_000468",
+   "timestamp": "2019-11-11T09:00:52.317260Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86540182901401,
+     52.3605036564668,
+     45.6295748287812
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0010_000001",
+   "timestamp": "2023-01-10T10:18:34.009980Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86519613720217,
+     52.3609114403748,
+     45.8378241788596
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000004",
+   "timestamp": "2023-01-10T10:11:42.883660Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86544381747199,
+     52.3605283785006,
+     45.948270293884
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00235",
+   "timestamp": "2025-06-30T05:22:44Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865181243748093,
+     52.360913594450366,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001508",
+   "timestamp": "2018-06-12T12:57:58.389290Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8654338788481,
+     52.3605191381031,
+     47.7095166817307
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004301",
+   "timestamp": "2021-03-25T12:00:06.180180Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86544067034339,
+     52.3605221360298,
+     45.6487760096788
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002271",
+   "timestamp": "2022-05-02T07:19:04.156770Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86518859531714,
+     52.3609157799313,
+     45.7041117204353
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002905",
+   "timestamp": "2016-08-09T10:50:23.627190Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86542317018331,
+     52.3605081112514,
+     45.4551373878494
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001603",
+   "timestamp": "2022-09-02T09:59:13.071500Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8651796146745,
+     52.360921588855,
+     45.5845507308841
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001517",
+   "timestamp": "2018-06-12T12:58:05.274230Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86517485685775,
+     52.3609240114015,
+     48.0198286464438
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00145",
+   "timestamp": "2024-11-29T09:29:09Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86541521565478,
+     52.36048600028704,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001593",
+   "timestamp": "2022-09-02T09:59:06.086530Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86545097317799,
+     52.3605022947904,
+     45.5273337755352
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002872",
+   "timestamp": "2019-12-09T09:46:24.580660Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86545511630735,
+     52.3605045393513,
+     45.546795329079
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_002906",
+   "timestamp": "2016-08-09T10:50:26.602190Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86548979744553,
+     52.3605273086151,
+     45.4392556156963
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00134",
+   "timestamp": "2024-11-29T09:28:21Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865106758895227,
+     52.360934432118476,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000625",
+   "timestamp": "2019-11-11T09:55:11.402730Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86525914340234,
+     52.3609322876253,
+     45.7694386625662
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008496",
+   "timestamp": "2020-05-11T10:54:10.052490Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86542442544837,
+     52.3604793798869,
+     45.4777490198612
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001131",
+   "timestamp": "2022-09-02T08:38:04.282310Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86541402129673,
+     52.3604742263271,
+     45.4553684229031
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00225",
+   "timestamp": "2025-06-30T05:22:37Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865459672897974,
+     52.360498069048106,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002374_pano_0002_000038",
+   "timestamp": "2021-12-31T10:32:33.987390Z",
+   "mission_year": "2021",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86513274129282,
+     52.3609413521153,
+     45.6035747881979
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_001237",
+   "timestamp": "2016-08-09T10:01:10.532030Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86510187743042,
+     52.3609401739744,
+     47.05466614943
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008485",
+   "timestamp": "2020-05-11T10:53:39.887480Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86512741545829,
+     52.3609419033019,
+     45.4426267351955
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002261",
+   "timestamp": "2022-05-02T07:18:58.896820Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86545995165267,
+     52.3604945517242,
+     45.5866253739223
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004311",
+   "timestamp": "2021-03-25T12:00:15.010270Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86516984956099,
+     52.3609438643625,
+     45.7736234953627
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002882",
+   "timestamp": "2019-12-09T09:46:32.650640Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86516368151123,
+     52.36094407465,
+     45.5907314606011
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0008_000151",
+   "timestamp": "2023-01-10T10:08:10.780610Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86546905541198,
+     52.3604987539409,
+     45.6225606594235
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_001236",
+   "timestamp": "2016-08-09T10:00:58.457120Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86501623451393,
+     52.3609297095482,
+     47.2079403717071
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002228_pano_0003_000250",
+   "timestamp": "2021-07-12T08:17:34.869580Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86502721991737,
+     52.3609364093459,
+     47.2000901829451
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000014",
+   "timestamp": "2023-01-10T10:11:50.513590Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8651864339937,
+     52.3609490990132,
+     45.9172770278528
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002228_pano_0003_000249",
+   "timestamp": "2021-07-12T08:17:31.329680Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86495259703545,
+     52.3609199228103,
+     47.1179392868653
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_001235",
+   "timestamp": "2016-08-09T10:00:55.627150Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86494125324529,
+     52.3609168915371,
+     47.1797452075407
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001022",
+   "timestamp": "2019-11-11T10:04:10.822170Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865345809785,
+     52.3604337816929,
+     45.6556165432557
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000003",
+   "timestamp": "2023-01-10T10:11:42.198660Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86547354978249,
+     52.3604870664813,
+     45.9394132541493
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0010_000002",
+   "timestamp": "2023-01-10T10:18:35.119960Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86517077970332,
+     52.360954347238,
+     45.8401083275676
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001086",
+   "timestamp": "2019-11-11T10:05:34.906240Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86499058456539,
+     52.3609348202545,
+     45.8121909201145
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0000_000469",
+   "timestamp": "2019-11-11T09:00:53.532300Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86542781159946,
+     52.3604614718592,
+     45.631598347798
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00236",
+   "timestamp": "2025-06-30T05:22:45Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865154253302403,
+     52.36095541225628,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_000864",
+   "timestamp": "2018-06-12T12:46:51.278560Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86499325763666,
+     52.3609360616616,
+     45.7502232985571
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_006727",
+   "timestamp": "2020-05-11T10:20:52.342400Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86501880388554,
+     52.3609419440838,
+     45.6182734463364
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_000865",
+   "timestamp": "2018-06-12T12:46:54.688530Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86506287191865,
+     52.3609494906082,
+     45.6354409726337
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000276_pano_0000_001902",
+   "timestamp": "2017-04-21T13:40:08.871460Z",
+   "mission_year": "2017",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86508024935337,
+     52.3609519653554,
+     45.4173216540366
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004216",
+   "timestamp": "2021-03-25T11:57:57.811210Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86499412782652,
+     52.3609371032031,
+     47.0449350997806
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001990",
+   "timestamp": "2022-09-02T10:07:09.869200Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86495604657886,
+     52.360927045609,
+     47.144602233544
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004300",
+   "timestamp": "2021-03-25T12:00:05.190170Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86546939378656,
+     52.3604805367319,
+     45.6223420593888
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0000_000472",
+   "timestamp": "2019-11-11T09:01:05.107080Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86548284582776,
+     52.3604885650603,
+     45.5433663558215
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001087",
+   "timestamp": "2019-11-11T10:05:37.691260Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86504241066421,
+     52.3609480259088,
+     45.7273153895512
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002272",
+   "timestamp": "2022-05-02T07:19:04.671750Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86516113099531,
+     52.3609577145725,
+     45.7083864836022
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001085",
+   "timestamp": "2019-11-11T10:05:32.336270Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8649389013076,
+     52.3609227041374,
+     45.8135414058343
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001507",
+   "timestamp": "2018-06-12T12:57:57.549270Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86546237001076,
+     52.3604758568361,
+     47.6797402836382
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00131",
+   "timestamp": "2024-11-29T09:27:57Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86497338218339,
+     52.360933493291576,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_001238",
+   "timestamp": "2016-08-09T10:01:12.442130Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8651710341223,
+     52.3609580024231,
+     46.9104428915307
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-07-31_07-49-05_01006",
+   "timestamp": "2025-07-31T08:10:59Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86502848239233,
+     52.360946876434866,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001991",
+   "timestamp": "2022-09-02T10:07:11.764160Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86502365269465,
+     52.3609460073682,
+     47.0803737826645
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001039_pano_0002_003059",
+   "timestamp": "2019-01-07T10:21:21.057070Z",
+   "mission_year": "2018",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86498255159929,
+     52.3609373876567,
+     45.7625191062689
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004217",
+   "timestamp": "2021-03-25T11:58:06.396120Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86508786435285,
+     52.3609558225658,
+     46.7567554647103
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-07-31_07-49-05_01005",
+   "timestamp": "2025-07-31T08:10:44Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.864959650782027,
+     52.36093142844826,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track43_Sphere_00004",
+   "timestamp": "2024-11-29T10:21:00Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865166439813648,
+     52.360960265453656,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_006726",
+   "timestamp": "2020-05-11T10:20:31.762440Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8649169005083,
+     52.3609178587836,
+     45.4552445942536
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000276_pano_0000_001901",
+   "timestamp": "2017-04-21T13:40:00.021700Z",
+   "mission_year": "2017",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86494153766648,
+     52.3609272527962,
+     45.571723561734
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002228_pano_0003_000248",
+   "timestamp": "2021-07-12T08:17:28.784570Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86488200112114,
+     52.3609046392267,
+     46.897013743408
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001039_pano_0002_003060",
+   "timestamp": "2019-01-07T10:21:23.177030Z",
+   "mission_year": "2018",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86505770451666,
+     52.3609551451452,
+     45.6561431596056
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004215",
+   "timestamp": "2021-03-25T11:57:51.576260Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86491939010666,
+     52.360921182742,
+     47.0138888154179
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_000863",
+   "timestamp": "2018-06-12T12:46:44.338600Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86491907359138,
+     52.3609212898915,
+     45.7494434434921
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001604",
+   "timestamp": "2022-09-02T09:59:13.796460Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86515364257124,
+     52.3609634201422,
+     45.5811030399054
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001989",
+   "timestamp": "2022-09-02T10:07:07.704190Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86488833103608,
+     52.360910127179,
+     47.0148215414956
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_001234",
+   "timestamp": "2016-08-09T10:00:54.047340Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86486841516318,
+     52.3609016806996,
+     47.1158404788002
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001039_pano_0002_003058",
+   "timestamp": "2019-01-07T10:21:19.562100Z",
+   "mission_year": "2018",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86490927718271,
+     52.3609196990403,
+     45.6741440147161
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001084",
+   "timestamp": "2019-11-11T10:05:30.711250Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86488039121159,
+     52.3609092238095,
+     45.7187888054177
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-07-31_07-49-05_01004",
+   "timestamp": "2025-07-31T08:10:39Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.864891333356103,
+     52.36091470642999,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00130",
+   "timestamp": "2024-11-29T09:27:49Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.864884519646981,
+     52.36091237550365,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-07-31_07-49-05_01007",
+   "timestamp": "2025-07-31T08:11:03Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86509518763711,
+     52.36096587415096,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002228_pano_0003_000251",
+   "timestamp": "2021-07-12T08:17:39.444550Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86509084739486,
+     52.3609656317669,
+     47.2382328687236
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001088",
+   "timestamp": "2019-11-11T10:05:40.211200Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8650900178905,
+     52.3609666514657,
+     45.5124772675335
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_001518",
+   "timestamp": "2018-06-12T12:58:06.104210Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86514490723575,
+     52.3609700341171,
+     48.0351117225364
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001039_pano_0002_003061",
+   "timestamp": "2019-01-07T10:21:25.807070Z",
+   "mission_year": "2018",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86513435208036,
+     52.3609706040681,
+     45.4598555061966
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_002953",
+   "timestamp": "2018-06-12T13:35:43.274980Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86516690040695,
+     52.3609728382523,
+     45.5874511711299
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_006725",
+   "timestamp": "2020-05-11T10:20:30.552460Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86484447185545,
+     52.3609007192493,
+     45.4196232110262
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004214",
+   "timestamp": "2021-03-25T11:57:50.161300Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86485018533505,
+     52.3609056297036,
+     47.0040339278057
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_000862",
+   "timestamp": "2018-06-12T12:46:42.983600Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86484753915718,
+     52.360905072388,
+     45.7177339605987
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001592",
+   "timestamp": "2022-09-02T09:59:05.271610Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8654817846168,
+     52.3604614215584,
+     45.494314879179
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_000626",
+   "timestamp": "2019-11-11T09:55:12.657770Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86523001731837,
+     52.3609734069972,
+     45.792492736131
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001500_pano_0000_002871",
+   "timestamp": "2019-12-09T09:46:23.805690Z",
+   "mission_year": "2019",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86548339012438,
+     52.3604614942103,
+     45.5177038060501
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001039_pano_0002_003057",
+   "timestamp": "2019-01-07T10:21:18.417070Z",
+   "mission_year": "2018",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86483762167394,
+     52.3609023240712,
+     45.6579722380266
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001992",
+   "timestamp": "2022-09-02T10:07:14.574150Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86508137844382,
+     52.360973544027,
+     46.966670403257
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002788_pano_0000_001988",
+   "timestamp": "2022-09-02T10:07:06.244220Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86482021646339,
+     52.3608934096619,
+     47.0045603550971
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track23_Sphere_00129",
+   "timestamp": "2024-11-29T09:27:46Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.864826678236932,
+     52.360897407341284,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002228_pano_0003_000247",
+   "timestamp": "2021-07-12T08:17:27.624590Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86481281796001,
+     52.3608891274162,
+     46.8525947770104
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-07-31_07-49-05_01003",
+   "timestamp": "2025-07-31T08:10:37Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.864823533266677,
+     52.36089769005923,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001083",
+   "timestamp": "2019-11-11T10:05:29.731250Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86481715514816,
+     52.3608946130923,
+     45.7086325837299
+    ]
+   }
+  },
+  {
+   "pano_id": "b_20241129_0829_Track43_Sphere_00005",
+   "timestamp": "2024-11-29T10:21:02Z",
+   "mission_year": "2024",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865230145303032,
+     52.36097719167106,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-07-31_08-46-40_00011",
+   "timestamp": "2025-07-31T08:46:56Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865217154674795,
+     52.36097954310769,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_001239",
+   "timestamp": "2016-08-09T10:01:14.712010Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86523317969826,
+     52.3609790766966,
+     47.0350990863517
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000052_pano_0002_001233",
+   "timestamp": "2016-08-09T10:00:53.037350Z",
+   "mission_year": "2016",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86479653634146,
+     52.3608858760548,
+     47.1150394678116
+    ]
+   }
+  },
+  {
+   "pano_id": "recording_2025-06-30_05-16-46_00224",
+   "timestamp": "2025-06-30T05:22:36Z",
+   "mission_year": "2025",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86549092029226,
+     52.360457483277116,
+     0
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000276_pano_0000_001900",
+   "timestamp": "2017-04-21T13:39:45.516630Z",
+   "mission_year": "2017",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86480980890262,
+     52.3608951725783,
+     45.6797422999516
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008497",
+   "timestamp": "2020-05-11T10:54:11.097280Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86545184642867,
+     52.3604371094543,
+     45.5073004774749
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002787_pano_0000_001132",
+   "timestamp": "2022-09-02T08:38:05.777350Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86544225395212,
+     52.3604325487012,
+     45.5952617842704
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004312",
+   "timestamp": "2021-03-25T12:00:15.770130Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86514101324911,
+     52.3609853204749,
+     45.7905988665298
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002374_pano_0002_000037",
+   "timestamp": "2021-12-31T10:32:33.282410Z",
+   "mission_year": "2021",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86510453740029,
+     52.3609837456543,
+     45.5812995592132
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002929_pano_0000_000045",
+   "timestamp": "2023-01-12T09:56:06.362610Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86516676231227,
+     52.3609856841745,
+     46.7108894502744
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002553_pano_0000_002260",
+   "timestamp": "2022-05-02T07:18:58.216900Z",
+   "mission_year": "2022",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86549246918758,
+     52.3604542703334,
+     45.5442867306992
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001039_pano_0002_003062",
+   "timestamp": "2019-01-07T10:21:27.702060Z",
+   "mission_year": "2018",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86520876930133,
+     52.3609850232161,
+     45.5529602980241
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_008484",
+   "timestamp": "2020-05-11T10:53:39.237570Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.865100416574,
+     52.360984579622,
+     45.4288084814325
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0008_000150",
+   "timestamp": "2023-01-10T10:08:09.920620Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8655017363046,
+     52.3604585829361,
+     45.601488687098
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002374_pano_0003_000000",
+   "timestamp": "2021-12-31T10:32:51.752240Z",
+   "mission_year": "2021",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8654556870652,
+     52.3604342731563,
+     45.5835006181151
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002921_pano_0009_000015",
+   "timestamp": "2023-01-10T10:11:51.983600Z",
+   "mission_year": "2022",
+   "mission_type": "woz",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86523145950969,
+     52.360984202284,
+     46.1037592897192
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000276_pano_0000_001903",
+   "timestamp": "2017-04-21T13:40:12.336420Z",
+   "mission_year": "2017",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86521291820025,
+     52.360987758433,
+     45.4425600105897
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_002952",
+   "timestamp": "2018-06-12T13:35:36.905040Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86509997326045,
+     52.3609878313036,
+     45.5602774340659
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_002954",
+   "timestamp": "2018-06-12T13:35:49.784970Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86523665898219,
+     52.3609880072268,
+     45.9013436660171
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004213",
+   "timestamp": "2021-03-25T11:57:49.236290Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86478203420357,
+     52.3608891516111,
+     47.0061393259093
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_006724",
+   "timestamp": "2020-05-11T10:20:29.722520Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86477272624642,
+     52.3608835194994,
+     45.4202137170359
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_007030",
+   "timestamp": "2020-05-11T10:29:20.628600Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86522741649576,
+     52.3609907758911,
+     45.7006723964587
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-001702_pano_0000_007031",
+   "timestamp": "2020-05-11T10:29:22.883580Z",
+   "mission_year": "2020",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86515920796616,
+     52.3609936688228,
+     45.5665509654209
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-000787_pano_0000_000861",
+   "timestamp": "2018-06-12T12:46:41.928610Z",
+   "mission_year": "2018",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.8647760722272,
+     52.3608887054553,
+     45.7225164668635
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316060226-000477_pano_0001_001023",
+   "timestamp": "2019-11-11T10:04:13.527050Z",
+   "mission_year": "2019",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86536069850267,
+     52.3603928630594,
+     45.6219263458624
+    ]
+   }
+  },
+  {
+   "pano_id": "TMX7316010203-002060_pano_0000_004219",
+   "timestamp": "2021-03-25T11:58:10.891180Z",
+   "mission_year": "2021",
+   "mission_type": "bi",
+   "surface_type": "L",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     4.86524693848911,
+     52.3609904981381,
+     46.8434833791107
+    ]
+   }
+  }
+ ]
+}

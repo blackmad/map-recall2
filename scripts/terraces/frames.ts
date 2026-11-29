@@ -9,7 +9,7 @@
 // cut to the same pose (scripts/house-frames/pose.ts, photo.ts); plus one as-played chase frame.
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import sharp from 'sharp';
-import { cachedJson } from '../pand-reference/core.ts';
+import { captureYear, listPanoramas, orderRecencyFirst, pickRecencyFirst } from '../panoramas/pick.ts';
 import { cutPerspective, loadEquirect } from '../house-frames/photo.ts';
 import { fpsFor, frameFor, gridConvergenceDeg, PANO_EYE_HEIGHT_M, type FramePose } from '../house-frames/pose.ts';
 import { lngLatToRd } from '../../src/canalRecall/rdCoordinates.ts';
@@ -34,13 +34,14 @@ const M = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
 /**
  * Street panoramas 6-25 m from the target. The terraces must be out: warm months (April-September) in the daytime
  * (09:00 UTC and later; the 2025 missions drove at 03:00-06:00 UTC with every terrace stacked), never the lockdowns
- * (2020-03 to 2021-05, terraces shut); then the newest year and nearest to 12 m.
+ * (2020-03 to 2021-05, terraces shut). Recency first (scripts/panoramas/pick.ts, lane r25-e): among the captures that
+ * pass all three, the newest mission year, nearest to 12 m inside it; the rest after them in the old score order.
  */
 async function pickPanos(t: (typeof TERRACE_POSES)[number]): Promise<{ rec: Pano; d: number; heading: number }[]> {
   const [lng, lat] = t.target;
-  const j = await cachedJson(`https://api.data.amsterdam.nl/panorama/panoramas/?near=${lng.toFixed(6)},${lat.toFixed(6)}&radius=${t.maxM ?? 25}&srid=4326&page_size=200`);
+  const listed = await listPanoramas({ near: [lng, lat], radius: t.maxM ?? 25, pageSize: 200 }, 1);
   const all: { rec: Pano; d: number; heading: number }[] = [];
-  for (const p of (j._embedded?.panoramas ?? []) as Pano[]) {
+  for (const p of listed as Pano[]) {
     if ((p.tags ?? []).includes('surface-water')) continue;
     const [plng, plat] = p.geometry.coordinates, dx = (lng - plng) * M(lat), dy = (lat - plat) * 110_540, d = Math.hypot(dx, dy);
     if (d < (t.minM ?? 6) || d > (t.maxM ?? 25)) continue;
@@ -51,8 +52,10 @@ async function pickPanos(t: (typeof TERRACE_POSES)[number]): Promise<{ rec: Pano
     const m = +p.timestamp.slice(5, 7), h = +p.timestamp.slice(11, 13), ym = p.timestamp.slice(0, 7);
     return (m >= 4 && m <= 9 ? 2 : 0) + (h >= 9 ? 2 : h >= 8 ? 1 : 0) - (ym >= '2020-03' && ym <= '2021-05' ? 4 : 0);
   };
-  all.sort((a, b) => score(b.rec) - score(a.rec) || b.rec.timestamp.slice(0, 4).localeCompare(a.rec.timestamp.slice(0, 4)) || Math.abs(a.d - 12) - Math.abs(b.d - 12));
-  return all;
+  const near12 = (a: { d: number }, b: { d: number }) => Math.abs(a.d - 12) - Math.abs(b.d - 12);
+  const r = pickRecencyFirst(all, { year: a => captureYear(a.rec), usable: a => score(a.rec) >= 4 || 'terraces stacked (night, cold month or lockdown)', quality: near12 });
+  const rest = orderRecencyFirst(r.rejected.map(x => x.item), { year: a => captureYear(a.rec), prefer: a => -score(a.rec), preferWindowYears: Infinity, preferMaxYearsOlder: Infinity, quality: near12 });
+  return [...r.ordered, ...rest];
 }
 
 async function prep(): Promise<void> {
