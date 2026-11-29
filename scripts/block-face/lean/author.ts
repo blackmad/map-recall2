@@ -3,9 +3,10 @@
  * measured draft, the cleanest plot upscaled and one crop per other crown group), validated by the kit's own validator;
  * the validator's errors feed ONE repair call. Pure parts: src/canalRecall/blockFace/lean/author.ts.
  */
+import {rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import fs from 'node:fs';
 import {validateBlockFace, type BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
-import {AUTHOR_SCHEMA, AUTHOR_SYSTEM, assembleDesign, authorPrompt, cleanestPlot, repairPrompt, settleRefusals, type AuthorAnswer} from '../../../src/canalRecall/blockFace/lean/author.ts';
+import {AUTHOR_SCHEMA, AUTHOR_SYSTEM, assembleDesign, authorPrompt, cleanestPlot, faceAuthorPrompt, faceRepairPrompt, FACE_AUTHOR_SCHEMA, repairPrompt, settleRefusals, type AuthorAnswer, type FaceAuthorAnswer} from '../../../src/canalRecall/blockFace/lean/author.ts';
 import {expandToIntent, type LeanDesign, type LeanPlot} from '../../../src/canalRecall/blockFace/lean/designs.ts';
 import type {FaceFacts, PlotFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import type {PartitionDesign} from '../../../src/canalRecall/blockFace/lean/partition.ts';
@@ -19,15 +20,20 @@ const labelled = (face: string) => path.resolve(STAGING, face, 'strip-labelled.p
 export const EXEMPLAR_FACES = ['schuyt-18-34', 'hooft-13-27'] as const;
 const EXEMPLARS: [string, number][] = [['schuyt-18-34', 1], ['hooft-13-27', 4]];
 let exemplarText: string | null = null;
-export function exemplars(): string {
+/** A face never sees itself as an exemplar (schuyt-18-34 is a pilot face too): its exemplar is left out. */
+export function exemplars(exclude?: string): string {
+  if (exclude && EXEMPLARS.some(([f]) => f === exclude)) return exemplarList(EXEMPLARS.filter(([f]) => f !== exclude));
   if (exemplarText) return exemplarText;
-  exemplarText = EXEMPLARS.map(([face, i]) => {
+  exemplarText = exemplarList(EXEMPLARS);
+  return exemplarText;
+}
+function exemplarList(list: [string, number][]): string {
+  return list.map(([face, i]) => {
     const f: BlockFaceIntent = JSON.parse(fs.readFileSync(`scripts/block-face/faces/${face}/intent.json`, 'utf8')), h = f.houses[i];
     const {citation: _c, schemaLimits: _s, ...rhythm} = h.rhythm;
     const design = JSON.parse(JSON.stringify(h.design, (k, v) => k === 'notes' || k === 'evidence' ? undefined : v));
     return `${h.address} (${face}):\n${JSON.stringify({design, rhythm})}`;
   }).join('\n\n');
-  return exemplarText;
 }
 
 export const DIGEST = () => fs.readFileSync('scripts/block-face/lean/kit-digest.txt', 'utf8');
@@ -88,4 +94,57 @@ export async function authorDesign(ff: FaceFacts, d: PartitionDesign, o: AuthorO
   }
   if ('error' in built || errors.length) return {answer, errors, firstErrors, calls, settled};
   return {design: built.design, plots: built.plots, answer, errors: [], firstErrors, calls, settled};
+}
+
+export interface FaceAuthorResult { byDesign: Map<string, AuthorResult>; calls: AuthorResult['calls']; errors: string[] }
+
+/**
+ * Round 2: every design of the face in ONE call (labelled strip + the cleanest plot of each design upscaled, read in one
+ * turn; digest and exemplars once), then ONE repair call for all refused designs (no images), then the code settlement.
+ */
+export async function authorFace(ff: FaceFacts, designs: PartitionDesign[], o: AuthorOptions = {}): Promise<FaceAuthorResult> {
+  const number = (pandId: string) => ff.plots.findIndex(p => p.pandId === pandId) + 1;
+  const rowLineM = rowLineOf(ff.plots);
+  const plotsOf = (d: PartitionDesign) => d.plots.map(id => ff.plots.find(p => p.pandId === id)!) as PlotFacts[];
+  const images: {path: string; what: string}[] = [];
+  if (fs.existsSync(labelled(ff.face))) images.push({path: labelled(ff.face), what: 'the whole face, plots numbered on the labels under the photo'});
+  for (const d of designs) { const m = cleanestPlot(plotsOf(d)); images.push({path: plotCrop(ff.face, number(m.pandId) - 1, m.pandId, true), what: `plot ${number(m.pandId)} upscaled (design ${d.id})`}); }
+  const digest = DIGEST();
+  const prompt = faceAuthorPrompt({street: ff.street, stripDate: ff.stripDate, digest, exemplars: exemplars(ff.face), designs, plots: ff.plots, number, images});
+  const base = {backend: o.backend ?? 'claude' as Backend, model: o.model ?? 'claude-sonnet-5-5', system: AUTHOR_SYSTEM, schema: FACE_AUTHOR_SCHEMA as object, stage: o.stage ?? 'author', face: o.ledgerFace ?? ff.face, effort: o.effort, timeoutMs: 900_000};
+  const calls: AuthorResult['calls'] = [], byDesign = new Map<string, AuthorResult>();
+  const r = await modelCall<FaceAuthorAnswer>({...base, prompt, images: images.map(i => i.path)});
+  calls.push({ok: r.ok, cached: r.cached, usage: r.usage, ms: r.ms, repair: false});
+  if (!r.ok || !Array.isArray(r.value?.designs)) return {byDesign, calls, errors: [`author call failed: ${r.error ?? 'no answer'}`]};
+  const answers = new Map<string, AuthorAnswer>(r.value!.designs.map(a => [a.id, a]));
+  const check = (d: PartitionDesign, ans: AuthorAnswer | undefined) => {
+    if (!ans) return {errors: [`${d.id}: no answer for this design`]};
+    try { const b = assembleDesign({face: ff.face, street: ff.street, stripDate: ff.stripDate, d, plots: plotsOf(d), answer: ans, number, rowLineM}); return {built: b, errors: designProblems(ff, b.design, b.plots)}; }
+    catch (e) { return {errors: [(e as Error).message]}; }
+  };
+  const state = new Map(designs.map(d => [d.id, {answer: answers.get(d.id), ...check(d, answers.get(d.id)), first: [] as string[]}]));
+  for (const st of state.values()) st.first = st.errors;
+  const failed = designs.filter(d => state.get(d.id)!.errors.length && state.get(d.id)!.answer);
+  if (failed.length) {
+    const rr = await modelCall<FaceAuthorAnswer>({...base, images: [], prompt: faceRepairPrompt(failed.map(d => ({id: d.id, answer: state.get(d.id)!.answer, errors: state.get(d.id)!.errors})), digest), stage: `${base.stage}-repair`});
+    calls.push({ok: rr.ok, cached: rr.cached, usage: rr.usage, ms: rr.ms, repair: true});
+    for (const a of (rr.ok && Array.isArray(rr.value?.designs) ? rr.value!.designs : [])) {
+      const d = failed.find(x => x.id === a.id);
+      if (d) { const st = state.get(d.id)!; Object.assign(st, {answer: a, built: undefined}, check(d, a)); }
+    }
+  }
+  const errors: string[] = [];
+  for (const d of designs) {
+    const st = state.get(d.id)! as {answer?: AuthorAnswer; built?: ReturnType<typeof assembleDesign>; errors: string[]; first: string[]};
+    let settled: {component: string; what: string}[] = [];
+    for (let k = 0; k < 2 && st.answer && st.errors.length; k++) {
+      const sr = settleRefusals(st.answer, st.errors, p6 => { const i = d.plots.findIndex(id => id.endsWith(p6)); return i < 0 ? undefined : number(d.plots[i]); });
+      if (!sr.limits.length) break;
+      st.answer = {...sr.answer, schemaLimits: [...(sr.answer.schemaLimits ?? []), ...sr.limits]}; settled = [...settled, ...sr.limits];
+      Object.assign(st, {built: undefined}, check(d, st.answer));
+    }
+    if (st.errors.length || !st.built) errors.push(...st.errors.map(e => `${d.id}: ${e}`));
+    byDesign.set(d.id, {design: st.errors.length ? undefined : st.built?.design, plots: st.errors.length ? undefined : st.built?.plots, answer: st.answer, errors: st.errors, firstErrors: st.first, settled, calls: []});
+  }
+  return {byDesign, calls, errors};
 }

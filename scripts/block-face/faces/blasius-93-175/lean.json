@@ -1,0 +1,208 @@
+{
+ "face": "blasius-93-175",
+ "startedAt": "2026-11-29T20:17:34.542Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-sonnet-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012104085",
+     "address": "Blasiusstraat 93A",
+     "year": 1991,
+     "widthM": 25.78,
+     "eaves": {
+      "bagM": 13.95,
+      "skylineM": null,
+      "useM": 13.95,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 10,
+     "rows": 3,
+     "wall": "#53594d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012071678",
+     "address": "Blasiusstraat 105",
+     "year": 1952,
+     "widthM": 5.05,
+     "eaves": {
+      "bagM": 15.11,
+      "skylineM": null,
+      "useM": 15.11,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#474f42",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160922",
+     "address": "Blasiusstraat 107",
+     "year": 1952,
+     "widthM": 5.25,
+     "eaves": {
+      "bagM": 14.44,
+      "skylineM": null,
+      "useM": 14.44,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#4f5843",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012165667",
+     "address": "Blasiusstraat 109",
+     "year": 1954,
+     "widthM": 5.25,
+     "eaves": {
+      "bagM": 14.55,
+      "skylineM": null,
+      "useM": 14.55,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": 4,
+     "wall": "#727666",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012162116",
+     "address": "Blasiusstraat 111",
+     "year": 1954,
+     "widthM": 5.25,
+     "eaves": {
+      "bagM": 14.53,
+      "skylineM": 12.53,
+      "useM": 12.53,
+      "why": "strip skyline 12.53 m (3DBAG 14.53)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#7f7b68",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012119020",
+     "address": "Blasiusstraat 113",
+     "year": 1954,
+     "widthM": 5.5,
+     "eaves": {
+      "bagM": 15.29,
+      "skylineM": null,
+      "useM": 15.29,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 1,
+     "rows": 2,
+     "wall": "#5d584d",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012084336",
+     "address": "Blasiusstraat 115A",
+     "year": 1987,
+     "widthM": 31.91,
+     "eaves": {
+      "bagM": 11.48,
+      "skylineM": null,
+      "useM": 11.48,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 10,
+     "rows": 3,
+     "wall": "#303634",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012089563",
+     "address": "Blasiusstraat 135",
+     "year": 1954,
+     "widthM": 10.33,
+     "eaves": {
+      "bagM": 12.76,
+      "skylineM": null,
+      "useM": 12.76,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": null,
+     "wall": "#50514d",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012090102",
+     "address": "Blasiusstraat 149",
+     "year": 1987,
+     "widthM": 19.97,
+     "eaves": {
+      "bagM": 12.55,
+      "skylineM": 12.38,
+      "useM": 12.38,
+      "why": "strip skyline 12.38 m (3DBAG 12.55)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 6,
+     "rows": 3,
+     "wall": "#4e504b",
+     "ground": "shop",
+     "retailTemplate": true
+    }
+   ]
+  }
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 090102",
+ "tokens": 0,
+ "seconds": 63
+}

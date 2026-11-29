@@ -1,6 +1,6 @@
 {
  "face": "nassau-145-152",
- "startedAt": "2026-11-29T19:24:40.923Z",
+ "startedAt": "2026-11-29T20:31:57.013Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -195,47 +195,47 @@
    ],
    "unclear": []
   },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 24343,
+     "cacheRead": 18178,
+     "output": 5082,
+     "total": 47607
+    },
+    "ms": 35096,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 11579,
+     "cacheRead": 1537,
+     "output": 1610,
+     "total": 14728
+    },
+    "ms": 9935,
+    "repair": true
+   }
+  ],
   "author": [
    {
     "design": "d1",
     "plots": [
      1
     ],
-    "calls": [
-     {
-      "ok": true,
-      "cached": true,
-      "usage": {
-       "input": 4,
-       "cacheCreation": 15615,
-       "cacheRead": 15311,
-       "output": 1745,
-       "total": 32675
-      },
-      "ms": 0,
-      "repair": false
-     },
-     {
-      "ok": true,
-      "cached": true,
-      "usage": {
-       "input": 2,
-       "cacheCreation": 10013,
-       "cacheRead": 1438,
-       "output": 1188,
-       "total": 12641
-      },
-      "ms": 0,
-      "repair": true
-     }
-    ],
     "firstErrors": [
      "Invalid block face nassau-145-152-d1:",
      "Invalid intent nassau-164843:",
-     "front front0.balconies.rail: only a timber-bracketed balcony has a rail choice",
      "front front0.windowHead: a relieving arch needs archRing {colour}"
     ],
-    "errors": []
+    "errors": [],
+    "settled": []
    },
    {
     "design": "d2",
@@ -243,40 +243,9 @@
      2,
      6
     ],
-    "calls": [
-     {
-      "ok": true,
-      "cached": true,
-      "usage": {
-       "input": 4,
-       "cacheCreation": 15902,
-       "cacheRead": 15598,
-       "output": 2006,
-       "total": 33510
-      },
-      "ms": 0,
-      "repair": false
-     },
-     {
-      "ok": true,
-      "cached": true,
-      "usage": {
-       "input": 2,
-       "cacheCreation": 10182,
-       "cacheRead": 1438,
-       "output": 1291,
-       "total": 12913
-      },
-      "ms": 0,
-      "repair": true
-     }
-    ],
-    "firstErrors": [
-     "Invalid block face nassau-145-152-d2:",
-     "Invalid intent nassau-161422:",
-     "front front0.balconies: timber-bracketed already projects; drop projecting"
-    ],
-    "errors": []
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
    },
    {
     "design": "d3",
@@ -284,84 +253,22 @@
      3,
      5
     ],
-    "calls": [
-     {
-      "ok": true,
-      "cached": true,
-      "usage": {
-       "input": 4,
-       "cacheCreation": 15927,
-       "cacheRead": 15565,
-       "output": 2371,
-       "total": 33867
-      },
-      "ms": 0,
-      "repair": false
-     },
-     {
-      "ok": true,
-      "cached": true,
-      "usage": {
-       "input": 2,
-       "cacheCreation": 10103,
-       "cacheRead": 1438,
-       "output": 1197,
-       "total": 12740
-      },
-      "ms": 0,
-      "repair": true
-     }
-    ],
-    "firstErrors": [
-     "Invalid block face nassau-145-152-d3:",
-     "Invalid intent nassau-157426:",
-     "front front0.balconies.rail: only a timber-bracketed balcony has a rail choice"
-    ],
-    "errors": []
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
    },
    {
     "design": "d4",
     "plots": [
      4
     ],
-    "calls": [
-     {
-      "ok": true,
-      "cached": true,
-      "usage": {
-       "input": 4,
-       "cacheCreation": 15854,
-       "cacheRead": 15318,
-       "output": 2901,
-       "total": 34077
-      },
-      "ms": 0,
-      "repair": false
-     },
-     {
-      "ok": true,
-      "cached": false,
-      "usage": {
-       "input": 2,
-       "cacheCreation": 10330,
-       "cacheRead": 1438,
-       "output": 1420,
-       "total": 13190
-      },
-      "ms": 8871,
-      "repair": true
-     }
-    ],
     "firstErrors": [
      "Invalid block face nassau-145-152-d4:",
      "Invalid intent nassau-160273:",
-     "front front0.balconies.rail: only a timber-bracketed balcony has a rail choice",
-     "front front0.bandHeights: only with bands \"painted\"",
-     "front front0.bandLines: only with bands \"painted\"",
-     "front front0.dormerBody: a box dormer is brick (or zinc, or stone)",
-     "front front0.dormerSize: not on a mansard (its dormers stand on the roof face)"
+     "front front0.windowHead: a relieving arch needs archRing {colour}"
     ],
-    "errors": []
+    "errors": [],
+    "settled": []
    }
   ],
   "selfCheck": [
@@ -371,7 +278,7 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "160273/height-vs-3dbag"
+      "detail": "164843/triangle-budget, 160273/triangle-budget"
      },
      {
       "id": "opening-rows",
@@ -424,20 +331,20 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 1.329 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.793 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
-      "pass": false,
-      "detail": "164843 model 17.941 vs strip 17"
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "164843 ok; 161422 ok; 157426 ok; 160273 ok; 160704 hue +16 deg, too grey (-0.13); 159694 too saturated (+0.19)"
+      "detail": "164843 ok; 161422 ok; 157426 ok; 160273 ok; 160704 hue +15 deg, too grey (-0.13); 159694 too saturated (+0.20)"
      }
     ],
-    "triangles": 15383,
+    "triangles": 15343,
     "instancing": {
      "groups": [
       [
@@ -445,7 +352,7 @@
        5
       ]
      ],
-     "savedPercent": 16.5
+     "savedPercent": 16.4
     }
    },
    {
@@ -454,7 +361,7 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "160273/height-vs-3dbag"
+      "detail": "164843/triangle-budget, 160273/triangle-budget"
      },
      {
       "id": "opening-rows",
@@ -507,20 +414,20 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.009 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.998 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
-      "pass": false,
-      "detail": "164843 model 17.941 vs strip 17"
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "164843 too light (+0.11); 161422 too light (+0.10); 157426 too light (+0.15); 160273 ok; 160704 hue +16 deg, too grey (-0.10); 159694 too saturated (+0.17)"
+      "detail": "164843 ok; 161422 ok; 157426 ok; 160273 ok; 160704 hue +15 deg, too grey (-0.13), too dark (-0.12); 159694 ok"
      }
     ],
-    "triangles": 15383,
+    "triangles": 15343,
     "instancing": {
      "groups": [
       [
@@ -528,31 +435,103 @@
        5
       ]
      ],
-     "savedPercent": 16.5
+     "savedPercent": 16.4
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/nassau-145-152/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "164843/triangle-budget, 160273/triangle-budget"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([2,1]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 4 (100 % of 2 plots) vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 4",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.998 (6 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "164843 ok; 161422 ok; 157426 ok; 160273 ok; 160704 ok; 159694 ok"
+     }
+    ],
+    "triangles": 15343,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
     }
    }
   ],
   "judge": {
    "verdict": "hold",
    "tags": [
-    "gable",
-    "balconies",
-    "roofline"
+    "gable"
    ],
    "holds": [
-    1,
     4
    ],
-   "note": "Plot 1's stepped gable is drawn as a plain raised block, and its three stacked projecting balconies are drawn as flat railings on the wall; plot 4's curved bell-shaped gable top is drawn as a boxy sloped roof with one window.",
+   "note": "Plot 4's angular trapezoid front gable with a dormer is drawn as a round semicircular bell top, which changes the outline; the other misses are minor: plot 5's single bay window is missing and the two-storey projecting balconies on plots 2 and 6 are drawn as flat railings.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
      "n": 1,
-     "verdict": "hold",
-     "tags": [
-      "gable",
-      "balconies"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 2,
@@ -568,7 +547,6 @@
      "n": 4,
      "verdict": "hold",
      "tags": [
-      "roofline",
       "gable"
      ]
     },
@@ -619,60 +597,28 @@
  ],
  "schemaLimits": [
   {
-   "component": "door head",
-   "what": "round-arched recessed entrance with cream springer blocks at the left bay, plot 1 (plots 1)"
+   "component": "balconies",
+   "what": "plot 1: white bracketed balconies carried on tall curved consoles reaching the storey below (plots 1)"
   },
   {
-   "component": "balcony consoles",
-   "what": "heavy cream console brackets under each projecting centre balcony, plot 1 (plots 1)"
-  },
-  {
-   "component": "balcony rail",
-   "what": "turned balusters on the projecting guard balconies at the centre bay, storeys 1-3, plot 1 (plots 1)"
+   "component": "balconies.style per plot",
+   "what": "plot 6 has white timber balconies with turned rails on the right axis, plot 2 iron-rail slab balconies (plots 2, 6)"
   },
   {
    "component": "dormer ornament",
-   "what": "the pointed dormer has open timber tracery (radiating struts) in its gable; seen on plot 2 (plots 2, 6)"
+   "what": "pointed dormers with white fretwork tympanum, plots 2 and 6 (plots 2, 6)"
   },
   {
-   "component": "balconies.rail",
-   "what": "the balcony rails are white timber balusters on large timber brackets; seen on plot 2 (plots 2, 6)"
-  },
-  {
-   "component": "groundFront",
-   "what": "ground storey rendered grey (stucco/plaster) below the brick upper storeys on plot 3; no grounded colour available (plots 3, 5)"
-  },
-  {
-   "component": "balconies",
-   "what": "storey-1 centre balcony is a projecting stone slab on brackets, while storey 3 has a shallow iron balconette; both are modelled as guards (plot 3) (plots 3, 5)"
-  },
-  {
-   "component": "balconies.rail",
-   "what": "storey-3 balconette has an iron railing, but a rail choice only exists for timber-bracketed balconies (plot 3) (plots 3, 5)"
+   "component": "bayWindows per plot",
+   "what": "plot 5 has a white glazed oriel on storey 1 centre axis instead of plot 3's balcony (plots 3, 5)"
   },
   {
    "component": "dormer ornament",
-   "what": "pointed dormer has an ornamental star/sunburst tympanum (plot 3) (plots 3, 5)"
-  },
-  {
-   "component": "dormer",
-   "what": "three-light dormer with a raised centre light and finial-topped posts (plot 4) (plots 4)"
-  },
-  {
-   "component": "dormerBody",
-   "what": "the box dormer on the mansard is painted timber; the kit only allows brick, zinc or stone for a box dormer (plot 4) (plots 4)"
+   "what": "pointed dormers with white fretwork tympanum, plots 3 and 5 (plots 3, 5)"
   },
   {
    "component": "balconies",
-   "what": "storey 2 has a projecting concrete slab balcony and storey 3 only a small iron balconette, both on the centre bay; the kit uses one balcony style for both and has no iron-rail choice for guard balconies (plot 4) (plots 4)"
-  },
-  {
-   "component": "bandLines",
-   "what": "white sill and head band courses at set heights; the kit only takes band positions with painted bands (plot 4) (plots 4)"
-  },
-  {
-   "component": "windowHead",
-   "what": "jack-block heads also break through the white band courses as notched blocks (plot 4) (plots 4)"
+   "what": "plot 4 storey 2 balcony slab spans centre and right axes off-centre (plots 4)"
   }
  ],
  "staged": {
@@ -681,7 +627,7 @@
   "sheet": "artifacts/lean-faces/nassau-145-152/review/strip-sheet.png"
  },
  "status": "held:judge",
- "why": "judge holds plots 1, 4: gable, balconies, roofline; self-check fails too",
- "tokens": 32072,
- "seconds": 35
+ "why": "judge holds plots 4: gable; self-check fails too",
+ "tokens": 81554,
+ "seconds": 78
 }

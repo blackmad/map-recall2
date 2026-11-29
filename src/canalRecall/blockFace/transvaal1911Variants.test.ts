@@ -64,6 +64,16 @@ test('outlines: a shouldered gable rises plumb, then rakes to a point; the halve
   assert.deepEqual(r3(right), [[0, 17.1], [4, 14.2], [4, 13]]);
   // A flat top is cut on its centre line.
   assert.deepEqual(halfCrown(shoulderedProfile(4, 13, {shoulder: 1, rise: 1, flatTop: 1}), 'left').at(-1), [2, 15]);
+  // curve: convex (Nassaukade 147A): the same ends and top, each rake a quarter ellipse above the straight one.
+  const cv = shoulderedProfile(6, 15.8, {shoulder: 0.3, rise: 2, flatTop: 1.4, curve: 'convex'});
+  assert.deepEqual(r3([cv[0], cv[1], cv.at(-2)!, cv.at(-1)!]), [[0, 15.8], [0, 16.1], [6, 16.1], [6, 15.8]]);
+  assert.equal(Math.max(...cv.map(p => p[1])), 18.1);
+  assert.deepEqual(r3(cv.filter(p => p[1] === 18.1)), [[2.3, 18.1], [3.7, 18.1]]);
+  const straightY = (x: number) => 16.1 + 2 * x / 2.3;
+  for (const [x, y] of cv.slice(2, 9)) assert.ok(y >= straightY(x) - 1e-9, `convex rake over the straight one at x ${x}`);
+  for (let k = 1; k < cv.length; k++) assert.ok(cv[k][0] >= cv[k - 1][0] - 1e-9, 'x never goes back');
+  const pointed = shoulderedProfile(4, 13, {shoulder: 1, rise: 1, curve: 'convex'});
+  assert.equal(pointed.filter(p => p[1] === 15).length, 1, 'a pointed convex crown has one apex');
 });
 
 test('Retiefstraat 71D-73A: the shouldered gable stands on the far two axes at the measured shoulder and rise, mirrored with the door', async () => {

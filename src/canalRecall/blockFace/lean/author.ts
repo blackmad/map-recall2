@@ -9,6 +9,7 @@
  *     measured wall is far from the design's (dE76 > PLOT_WALL_DE) keeps its own wall as a placement override;
  *   - kit gaps go to `schemaLimits` as {component, what}; the model is told never to fit the nearest option.
  */
+import {lineOf} from './continuity.ts';
 import type {HouseDesign, RhythmSpec} from '../intent.ts';
 import type {HouseTypeIntent, HousePlacement} from '../houseType.ts';
 import {rgbToLab} from '../../buildingRecipe/measureFacade.ts';
@@ -25,7 +26,7 @@ export interface AuthorAnswer {
   design: HouseDesign;
   crowns?: Record<string, Record<string, unknown>>;
   grounds?: Record<string, Record<string, unknown>>;
-  plots: {n: number; crown?: string; ground?: string; doorBay?: number | null}[];
+  plots: {n: number; crown?: string; ground?: string; doorBay?: number | null; /** `row`: the body ends at the row's cornice line, only its gable rises above */ eaves?: 'row' | 'own'}[];
   rhythm: Partial<RhythmSpec>;
   schemaLimits: {component: string; what: string}[];
 }
@@ -37,7 +38,7 @@ export const AUTHOR_SCHEMA = {
     design: {type: 'object', required: ['fronts', 'roof', 'palette'], properties: {fronts: {type: 'array', minItems: 1, maxItems: 1, items: {type: 'object'}}, roof: {type: 'object'}, palette: {type: 'object'}}},
     crowns: {type: 'object', additionalProperties: {type: 'object'}},
     grounds: {type: 'object', additionalProperties: {type: 'object'}},
-    plots: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['n'], properties: {n: {type: 'integer'}, crown: {type: 'string'}, ground: {type: 'string'}, doorBay: {type: ['integer', 'null']}}}},
+    plots: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['n'], properties: {n: {type: 'integer'}, crown: {type: 'string'}, ground: {type: 'string'}, doorBay: {type: ['integer', 'null']}, eaves: {type: 'string', enum: ['row', 'own']}}}},
     rhythm: {type: 'object', properties: {bays: {type: 'string'}, windowsPerStorey: {type: 'string'}, symmetry: {type: 'string'}, groundFloor: {type: 'string'}, signage: {type: 'string'}, roofline: {type: 'string'}, photoRows: {type: 'array', items: {type: 'integer'}}, photoGroundRows: {type: 'integer'}, photoGables: {type: 'integer'}}},
     schemaLimits: {type: 'array', items: {type: 'object', additionalProperties: false, required: ['component', 'what'], properties: {component: {type: 'string'}, what: {type: 'string'}}}},
   },
@@ -82,6 +83,47 @@ TWO REAL EXEMPLARS (lane-authored designs the user liked; the same shape as your
 ${a.exemplars}
 
 Write: description (one line), design (fronts: exactly one front with id "front0", the shared architecture with the main crown and main ground; roof; palette without brick), crowns (only if plots differ above the cornice: name -> crown fields incl. gable), grounds (only if plots differ at the ground: name -> ground fields such as shopfront, doorBay, basement), plots (every plot number with its crown and ground variant names, "main" for the design's own, and doorBay), rhythm (bays, windowsPerStorey, symmetry, groundFloor, signage, roofline as short text; photoRows = glazed openings per row bottom to top as seen on the main plot; photoGables), schemaLimits.`;
+}
+
+/**
+ * One call for the whole face (round 2, cost): every design of the partition authored together, the digest and
+ * exemplars sent once, all images read in one turn. Each design answer has the single-design shape plus its `id`.
+ */
+export interface FaceAuthorAnswer { designs: (AuthorAnswer & {id: string})[] }
+export const FACE_AUTHOR_SCHEMA = {
+  type: 'object', additionalProperties: false, required: ['designs'],
+  properties: {designs: {type: 'array', minItems: 1, items: {...AUTHOR_SCHEMA, required: ['id', ...AUTHOR_SCHEMA.required], properties: {id: {type: 'string'}, ...AUTHOR_SCHEMA.properties}}}},
+} as const;
+
+export function faceAuthorPrompt(a: {street: string; stripDate: string; digest: string; exemplars: string; designs: PartitionDesign[]; plots: PlotFacts[]; number: (pandId: string) => number;
+  images: {path: string; what: string}[]}): string {
+  const byId = new Map(a.plots.map(p => [p.pandId, p]));
+  const groups = a.designs.map(d => {
+    const ps = d.plots.map(id => byId.get(id)!);
+    const lines = ps.map(p => `  plot ${a.number(p.pandId)} (${p.address}): ${JSON.stringify(measuredDraft(p))}; ground use ${p.ground.use}${p.ground.name ? ` (${p.ground.name})` : ''}`);
+    const crowns = d.crowns.length > 1 ? `\n  code grouped its tops: ${d.crowns.map(c => c.map(a.number).join('+')).join(' / ')} (confirm or correct with crown variants)` : '';
+    return `DESIGN ${d.id}: plots ${d.plots.map(a.number).join(', ')}${crowns}\n${lines.join('\n')}`;
+  });
+  return `Street: ${a.street}. Photo date ${a.stripDate}. The face has ${a.plots.length} plots, numbered left to right on the labelled strip. Code partitioned them into ${a.designs.length} design(s); author EVERY design, one entry each, with its id.
+Images: ${a.images.map((im, i) => `image ${i + 1} = ${im.what}`).join('; ')}.
+
+MEASURED DRAFT per design (code; heights in metres over the pavement; may be wrong where the photo is clear):
+${groups.join('\n\n')}
+
+KIT VOCABULARY (path: type [values] (how many lane designs use it)):
+${a.digest}
+
+REAL EXEMPLARS (lane-authored designs the user liked; the same shape as each design's design and rhythm):
+${a.exemplars}
+
+For each design write: id, description (one line), design (fronts: exactly one front with id "front0", the shared architecture with the main crown and main ground; roof; palette without brick), crowns (only if its plots differ above the cornice: name -> crown fields incl. gable and cornice), grounds (only if its plots differ at the ground: name -> ground fields such as shopfront, groundFront, doorBay, basement), plots (each of ITS plot numbers with crown and ground variant names, "main" for the design's own, doorBay, and eaves: "row" when the plot's front body ends at the same cornice line as its neighbours and only its gable or roof front rises above it (code may have read the gable's shoulders or a mansard's break as eaves), else leave it out), rhythm (bays, windowsPerStorey, symmetry, groundFloor, signage, roofline as short text; photoRows = glazed openings per row bottom to top on its main plot; photoGables), schemaLimits.
+A plot whose ground use is not residential has a shop or another non-house ground: give it a shopfront when the photo shows display windows, otherwise a groundFront (the plain ground-front kinds in the vocabulary), never a bare house door alone.`;
+}
+
+/** One repair call for every design the validator refused (no images). */
+export function faceRepairPrompt(failed: {id: string; answer: unknown; errors: string[]}[], digest: string): string {
+  return `KIT VOCABULARY (path: type [values]):\n${digest}\n\nThese designs failed the kit validator. Fix exactly the listed problems and answer with {"designs": [...]} holding the full corrected JSON of each listed design (same shape, same id). Where a problem shows the kit cannot say something, remove that field and add a schemaLimits entry instead.\n\n` +
+    failed.map(f => `DESIGN ${f.id}\nPROBLEMS:\n${f.errors.map(e => `- ${e}`).join('\n')}\nPREVIOUS ANSWER:\n${JSON.stringify(f.answer)}`).join('\n\n');
 }
 
 export function repairPrompt(previous: unknown, errors: string[], digest?: string): string {
@@ -132,13 +174,15 @@ export function normaliseAxes(front: Record<string, unknown>): Record<string, un
 
 /**
  * Crown variants the model names often leave out `cornice`, which every front needs (ruysch-307-393 159606). A variant
- * with a flat top keeps the main front's cornice; a gable variant (step, neck, bell, spout, ...) takes none.
+ * with a flat top, or a gable over part of the front (`crownAt`, the cornice runs beside it), keeps the main front's
+ * cornice; a full-width gable variant (step, neck, bell, spout, ...) takes none.
  */
 export function completeCrowns(crowns: AuthorAnswer['crowns'], front: Record<string, unknown>): AuthorAnswer['crowns'] {
   if (!crowns) return crowns;
   return Object.fromEntries(Object.entries(crowns).map(([k, c]) => {
     const v = c as Record<string, unknown>;
-    return [k, v.cornice !== undefined ? v : {...v, cornice: !v.gable || v.gable === 'flat' ? front.cornice ?? 'none' : 'none'}];
+    const at = v.crownAt as {from: number; to: number} | undefined, partial = !!at && (at.from > 0.02 || at.to < 0.98);
+    return [k, v.cornice !== undefined ? v : {...v, cornice: !v.gable || v.gable === 'flat' || partial ? front.cornice ?? 'none' : 'none'}];
   })) as AuthorAnswer['crowns'];
 }
 
@@ -154,8 +198,31 @@ const KEEP = new Set(['storeys', 'bays', 'storeyHeights', 'windows', 'gable', 'i
  * as a schema limit ("read, not drawn"), never silent. Validator lines look like `front front0.<path>: <why>` or
  * `<path>: <why>` for roof/palette.
  */
-export function settleRefusals(answer: AuthorAnswer, errors: string[]): {answer: AuthorAnswer; limits: {component: string; what: string}[]} {
+export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPand?: (pand6: string) => number | undefined): {answer: AuthorAnswer; limits: {component: string; what: string}[]} {
   const a: AuthorAnswer = JSON.parse(JSON.stringify(answer)), limits: {component: string; what: string}[] = [];
+  // A trading ground (BAG use other than housing) the author gave no shop or ground front: a plain wall ground front, its
+  // bays the front's ground axes with the plot's door (round 2, item 4: never refuse a non-residential ground).
+  for (const e of errors) {
+    const t = /^house (\d{6}): (\S+) ground floor needs a shopfront/.exec(e), n = t && plotOfPand?.(t[1]);
+    if (!t || !n) continue;
+    const f0 = a.design.fronts[0] as any, axes = Array.isArray(f0.bays) ? f0.bays[0] : f0.bays ?? 3, plot = a.plots.find(p => p.n === n);
+    const door = plot?.doorBay ?? (typeof f0.doorBay === 'number' ? f0.doorBay : 0);
+    const name = `plain-${n}`;
+    a.grounds = {...(a.grounds ?? {}), [name]: {groundFront: {kind: 'wall', bays: Array.from({length: Math.max(1, axes)}, (_, i) => i === door ? 'door' : 'window'), evidence: `lean pipeline: BAG ${t[2]} ground with no display windows read; plain wall ground front`}, basement: 'none'}};
+    if (plot) plot.ground = name; else a.plots.push({n, ground: name});
+    limits.push({component: 'groundFront', what: `plot ${n}: ${t[2]} ground without a shop read; plain wall ground front (door at axis ${door})`});
+  }
+  // The reverse (schuyt-18-34 plot 2): a residential plot left on its design's shop ground. A ground variant replaces
+  // the type ground whole, so a door-only variant is the plain house ground (the body's windows continue).
+  for (const e of errors) {
+    const t = /^house (\d{6}): residential ground floor must not have a shopfront/.exec(e), n = t && plotOfPand?.(t[1]);
+    if (!t || !n) continue;
+    const f0 = a.design.fronts[0] as any, plot = a.plots.find(p => p.n === n);
+    const door = plot?.doorBay ?? (typeof f0.doorBay === 'number' ? f0.doorBay : 0), name = `house-${n}`;
+    a.grounds = {...(a.grounds ?? {}), [name]: {doorBay: door, basement: 'none'}};
+    if (plot) plot.ground = name; else a.plots.push({n, ground: name});
+    limits.push({component: 'shopfront', what: `plot ${n}: residential ground (BAG and photo) given its design's shop ground; plain house ground (door at axis ${door})`});
+  }
   const del = (o: any, path: string[]) => { for (const k of path.slice(0, -1)) { if (!o || typeof o !== 'object') return false; o = o[k]; } if (o && typeof o === 'object' && path.at(-1)! in o) { delete o[path.at(-1)!]; return true; } return false; };
   for (const e of errors) {
     let m = /^front front0\.([A-Za-z0-9_.[\]]+): (.*)$/.exec(e);
@@ -172,6 +239,7 @@ export function settleRefusals(answer: AuthorAnswer, errors: string[]): {answer:
         continue;
       }
       if (KEEP.has(path[0])) continue;
+      if (/use basement "none"/.test(why)) { for (const h of holders) if (h && h.groundFront) h.basement = 'none'; limits.push({component: 'basement', what: `a ground front stands on the street: basement none (${why})`}); continue; }
       let dropped = false;
       for (const h of holders) dropped = del(h, path) || dropped;
       if (dropped) limits.push({component: raw, what: `read but refused by the kit after repair, not drawn: ${why}`});
@@ -188,15 +256,62 @@ export function settleRefusals(answer: AuthorAnswer, errors: string[]): {answer:
   return {answer: a, limits};
 }
 
-export function assembleDesign(a: {face: string; street: string; stripDate: string; d: PartitionDesign; plots: PlotFacts[]; answer: AuthorAnswer; number: (pandId: string) => number}): {design: LeanDesign; plots: LeanPlot[]} {
+/**
+ * Crown proportions from the strip (round 2, item 2a): authors misread `crownRise` (4.5 m necks where the photo shows
+ * 2.5 m, ruysch-307-393 plot 6). For a gabled crown, the measured top (skyline eaves + measured crown rise) over the
+ * design's cornice line (median eaves of its plots), in top-storey heights, replaces the author's value when they differ
+ * by more than 30 %. A `shouldered` gable scales its shoulder and rise together. Returns the corrected crown and a note.
+ */
+export const CROWN_RISE_TOL = 0.3;
+/**
+ * A skyline crown reading the kit can believe: no taller than 4.5 m, nor than 1.25 x its width + 0.6 m. Branches over
+ * the sky stretch the reading (schuyt-18-34 plots 2 and 5: step gables read 6.8 m tall over 2-2.6 m, drawn as spires).
+ */
+export const plausibleCrown = (c: {widthM: number; riseM: number}) => c.riseM <= Math.min(4.5, 1.25 * c.widthM + 0.6);
+export function measuredCrown(crown: Record<string, unknown>, plots: PlotFacts[], lineM: number, topStoreyM: number): {crown: Record<string, unknown>; note?: string} {
+  const gable = crown.gable as string | undefined;
+  if (!gable || gable === 'cornice' || gable === 'flat' || !(topStoreyM > 0)) return {crown};
+  const over = plots.filter(p => p.crown && p.eaves.skylineM !== null && plausibleCrown(p.crown)).map(p => p.eaves.skylineM! + p.crown!.riseM - lineM).filter(v => v > 0.4).sort((a, b) => a - b);
+  if (!over.length) return {crown};
+  const m = over[over.length >> 1];
+  if (gable === 'shouldered' && crown.shouldered) {
+    const sh = crown.shouldered as {shoulder: number; rise: number; flatTop?: number}, total = sh.shoulder + sh.rise;
+    if (Math.abs(total - m) / m <= CROWN_RISE_TOL) return {crown};
+    const k = m / total;
+    return {crown: {...crown, shouldered: {...sh, shoulder: +(sh.shoulder * k).toFixed(2), rise: +(sh.rise * k).toFixed(2)}}, note: `shouldered ${total.toFixed(2)} m -> measured ${m.toFixed(2)} m`};
+  }
+  const want = +(m / topStoreyM).toFixed(2), had = crown.crownRise as number | undefined;
+  if (had !== undefined && Math.abs(had - want) / want <= CROWN_RISE_TOL) return {crown};
+  return {crown: {...crown, crownRise: Math.max(0.3, Math.min(2.5, want))}, note: `crownRise ${had ?? 'default'} -> measured ${want} (top ${m.toFixed(2)} m over the cornice line)`};
+}
+
+export function assembleDesign(a: {face: string; street: string; stripDate: string; d: PartitionDesign; plots: PlotFacts[]; answer: AuthorAnswer; number: (pandId: string) => number; /** the face's row cornice line (median eaves of every plot) */ rowLineM?: number}): {design: LeanDesign; plots: LeanPlot[]} {
   const {answer, plots} = a;
   const front = normaliseAxes({...(answer.design.fronts[0] as unknown as Record<string, unknown>), id: 'front0', street: a.street});
-  const design: HouseDesign = {...answer.design, fronts: [front as unknown as HouseDesign['fronts'][number]], palette: measuredPalette(answer.design, plots)};
+  // The roof is the one the street front implies (blockFace/recipeRoof.ts, `source: front`): the photo cannot see behind
+  // the front, and 3DBAG's rear volumes stood up to 3 m over the dormers in the render (ruysch-307-393 plots 4 and 7).
+  const roof = {...(answer.design.roof as unknown as Record<string, unknown>), source: 'front'} as Record<string, unknown>;
+  const f0 = front as Record<string, any>, heights = (f0.storeyHeights as number[] | undefined) ?? [], topStorey = heights.at(-1) ?? 3.2;
+  // A dormered cornice row shares one attic line (`roof.rise`): left to the 3DBAG p95 per plot, two identical plots of
+  // ruysch-307-393 stood a storey-tall slate block over their neighbours. The attic reaches the dormer top plus 0.25 m.
+  if (roof.rise === undefined && !roof.hip && (f0.gable === 'cornice' || f0.gable === 'flat') && f0.dormers) {
+    const dz = (f0.dormerSize as {sill?: number; rise?: number} | undefined) ?? {};
+    roof.rise = +Math.max(0.3, Math.min(1, ((dz.sill ?? 0.3) + (dz.rise ?? 1.5) + 0.25) / topStorey)).toFixed(2);
+  }
+  // The crown proportions from the strip (measuredCrown): the main crown and every gabled crown variant.
+  const atRow = (p: PlotFacts) => a.rowLineM !== undefined && answer.plots.find(x => x.n === a.number(p.pandId))?.eaves === 'row';
+  const line = lineOf(plots.map(p => atRow(p) ? a.rowLineM! : p.eaves.useM)), crownNotes: string[] = [];
+  const variantPlots = (name: string) => plots.filter(p => (answer.plots.find(x => x.n === a.number(p.pandId))?.crown ?? 'main') === name);
+  const mainFix = measuredCrown(front, variantPlots('main'), line, topStorey);
+  if (mainFix.note) { Object.assign(front, mainFix.crown); crownNotes.push(`main: ${mainFix.note}`); }
+  if (answer.crowns) for (const [k, c] of Object.entries(answer.crowns)) { const r = measuredCrown(c, variantPlots(k), line, topStorey); if (r.note) { answer.crowns[k] = r.crown; crownNotes.push(`${k}: ${r.note}`); } }
+  if (crownNotes.length) (roof as Record<string, unknown>).evidence = `${roof.evidence ?? ''}${roof.evidence ? '; ' : ''}crowns from the strip: ${crownNotes.join('; ')}`;
+  const design: HouseDesign = {...answer.design, roof: roof as unknown as HouseDesign['roof'], fronts: [front as unknown as HouseDesign['fronts'][number]], palette: measuredPalette(answer.design, plots)};
   const cite = (p: PlotFacts) => `strip.jpg ${a.stripDate} plot ${a.number(p.pandId)} (lean pipeline)`;
   const typeBrick = design.palette.brick;
   if (plots.length === 1) {
     const p = plots[0];
-    return {design: {id: a.d.id, design}, plots: [{pandId: p.pandId, slug: p.slug, address: p.address, groundFloor: p.ground, design: a.d.id, rhythm: rhythmOf(answer.rhythm, cite(p))}]};
+    return {design: {id: a.d.id, design}, plots: [{pandId: p.pandId, slug: p.slug, address: p.address, groundFloor: p.ground, design: a.d.id, rhythm: rhythmOf(answer.rhythm, cite(p)), ...(atRow(p) ? {eavesAtRow: true as const} : {})}]};
   }
   const id = `${a.face}-${a.d.id}`;
   const type: HouseTypeIntent = typeFromDesign({id, description: answer.description || id, design, rhythm: rhythmOf(answer.rhythm, cite(cleanestPlot(plots))),
@@ -211,7 +326,7 @@ export function assembleDesign(a: {face: string; street: string; stripDate: stri
     const groundName = typeof placement.ground === 'string' ? placement.ground : 'main';
     if (x && x.doorBay !== undefined && x.doorBay !== (type.grounds?.[groundName] as {doorBay?: number | null} | undefined)?.doorBay) placement.doorBay = x.doorBay;
     if (p.wall && typeBrick && deltaE(p.wall.hex, typeBrick) > PLOT_WALL_DE) placement.paletteOverrides = {brick: p.wall.hex, ...(design.palette.wallMaterial !== 'stucco' ? {wallTint: 'measured' as const} : {})};
-    return {pandId: p.pandId, slug: p.slug, address: p.address, groundFloor: p.ground, design: a.d.id, placement, rhythm: {citation: cite(p)}};
+    return {pandId: p.pandId, slug: p.slug, address: p.address, groundFloor: p.ground, design: a.d.id, placement, rhythm: {citation: cite(p)}, ...(atRow(p) ? {eavesAtRow: true as const} : {})};
   });
   return {design: {id: a.d.id, type}, plots: out};
 }

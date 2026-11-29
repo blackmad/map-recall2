@@ -1,6 +1,6 @@
 {
  "face": "ruysch-307-393",
- "startedAt": "2026-11-29T19:19:06.320Z",
+ "startedAt": "2026-11-29T20:22:13.738Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -280,6 +280,34 @@
    ],
    "unclear": []
   },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 22139,
+     "cacheRead": 19184,
+     "output": 3658,
+     "total": 44985
+    },
+    "ms": 1,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 11760,
+     "cacheRead": 1537,
+     "output": 1847,
+     "total": 15146
+    },
+    "ms": 11483,
+    "repair": true
+   }
+  ],
   "author": [
    {
     "design": "d1",
@@ -296,43 +324,18 @@
      10,
      11
     ],
-    "calls": [
-     {
-      "ok": true,
-      "cached": true,
-      "usage": {
-       "input": 4,
-       "cacheCreation": 20971,
-       "cacheRead": 17818,
-       "output": 3325,
-       "total": 42118
-      },
-      "ms": 1,
-      "repair": false
-     },
-     {
-      "ok": true,
-      "cached": true,
-      "usage": {
-       "input": 2,
-       "cacheCreation": 10770,
-       "cacheRead": 1438,
-       "output": 2190,
-       "total": 14400
-      },
-      "ms": 0,
-      "repair": true
-     }
-    ],
     "firstErrors": [
      "Invalid block face ruysch-307-393-d1:",
      "Invalid intent ruysch-155605:",
-     "front front0.balconies.rail: only a timber-bracketed balcony has a rail choice",
-     "front front0.bandHeights: only with bands \"painted\"",
-     "front front0.bandLines: only with bands \"painted\"",
-     "front front0.bandTransomAt: only with bands \"painted\""
+     "front front0.windowHead: a relieving arch needs archRing {colour}"
     ],
-    "errors": []
+    "errors": [],
+    "settled": [
+     {
+      "component": "crownFinial",
+      "what": "read but refused by the kit after repair, not drawn: needs a step, neck or bell gable (a flat top to stand on)"
+     }
+    ]
    }
   ],
   "selfCheck": [
@@ -342,7 +345,61 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "156748/roof-behind-crown, 157939/footprint-vs-bag"
+      "detail": "157939/footprint-vs-bag"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (80 % of 11 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 3 (82 %) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 0.729 (11 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "155605 hue +18 deg; 162696 hue +15 deg; 159606 ok; 161684 ok; 155674 ok; 156748 ok; 162898 ok; 157939 too light (+0.11); 163888 ok; 159831 ok; 236020 hue -18 deg"
+     }
+    ],
+    "triangles": 24009,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       5,
+       7
+      ],
+      [
+       2,
+       4,
+       8,
+       10
+      ]
+     ],
+     "savedPercent": 43.2
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/ruysch-307-393/r1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "157939/footprint-vs-bag"
      },
      {
       "id": "opening-rows",
@@ -359,144 +416,148 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.135 (11 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.045 (11 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
-      "pass": false,
-      "detail": "156748 model 14.97 vs strip 15.65"
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "155605 ok; 162696 ok; 159606 ok; 161684 ok; 155674 ok; 156748 ok; 162898 ok; 157939 too light (+0.11); 163888 ok; 159831 ok; 236020 hue -18 deg"
+      "detail": "155605 ok; 162696 ok; 159606 ok; 161684 ok; 155674 hue -13 deg; 156748 ok; 162898 hue -16 deg; 157939 ok; 163888 ok; 159831 ok; 236020 hue -22 deg"
      }
     ],
-    "triangles": 24955,
+    "triangles": 24009,
     "instancing": {
      "groups": [
       [
        1,
-       5
+       5,
+       7
       ],
       [
        2,
-       4
-      ],
-      [
-       3,
-       9
-      ],
-      [
+       4,
        8,
        10
       ]
      ],
-     "savedPercent": 36.4
+     "savedPercent": 43.2
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/ruysch-307-393/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "157939/footprint-vs-bag"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (80 % of 11 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 3 (82 %) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.987 (11 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "155605 ok; 162696 ok; 159606 ok; 161684 ok; 155674 ok; 156748 ok; 162898 ok; 157939 ok; 163888 ok; 159831 ok; 236020 ok"
+     }
+    ],
+    "triangles": 24009,
+    "instancing": {
+     "groups": [
+      [
+       2,
+       4,
+       8,
+       10
+      ]
+     ],
+     "savedPercent": 25.8
     }
    }
   ],
   "judge": {
    "verdict": "hold",
    "tags": [
-    "balconies",
-    "white-detail",
     "gable",
-    "roofline",
-    "identical-plots-differ",
-    "ground-floor"
+    "ground-floor",
+    "roofline"
    ],
    "holds": [
-    1,
-    2,
-    3,
-    4,
-    5,
     6,
-    7,
-    8,
-    9,
-    10,
-    11
+    9
    ],
-   "note": "Every plot in the photo has projecting balconies stacked over three storeys, but the model draws them all as flush railings on the wall; the gables on plots 3, 6 and 9 are also wrong, with tall neck and bell gables where the photo has a small dormer gable (3, 9) and a stepped, pointed gable (6); the cornice houses get a cream band the photo doesn't have; plots 4 and 7 get brick blocks on the roof that the matching plots don't have; and plots 6 and 9 are missing their shop fronts.",
-   "identicalPlots": "drawn-different",
+   "note": "Worst miss: plot 9's tall pointed gable with a window is drawn as a small, low nub with no window; plot 6's pointed, stepped gable is drawn as a round bell; and the white-framed shop fronts in plots 6 and 9 are drawn as ordinary house fronts.",
+   "identicalPlots": "drawn-identical",
    "plots": [
     {
      "n": 1,
-     "verdict": "hold",
-     "tags": [
-      "balconies",
-      "white-detail"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 2,
-     "verdict": "hold",
-     "tags": [
-      "balconies",
-      "white-detail"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 3,
-     "verdict": "hold",
-     "tags": [
-      "balconies",
-      "gable",
-      "roofline"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 4,
-     "verdict": "hold",
-     "tags": [
-      "balconies",
-      "white-detail",
-      "roofline",
-      "identical-plots-differ"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 5,
-     "verdict": "hold",
-     "tags": [
-      "balconies",
-      "white-detail"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 6,
      "verdict": "hold",
      "tags": [
-      "balconies",
       "gable",
       "ground-floor"
      ]
     },
     {
      "n": 7,
-     "verdict": "hold",
-     "tags": [
-      "balconies",
-      "white-detail",
-      "roofline",
-      "identical-plots-differ"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 8,
-     "verdict": "hold",
-     "tags": [
-      "balconies",
-      "white-detail"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 9,
      "verdict": "hold",
      "tags": [
-      "balconies",
       "gable",
       "roofline",
       "ground-floor"
@@ -504,19 +565,13 @@
     },
     {
      "n": 10,
-     "verdict": "hold",
-     "tags": [
-      "balconies",
-      "white-detail"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 11,
-     "verdict": "hold",
-     "tags": [
-      "balconies",
-      "white-detail"
-     ]
+     "verdict": "pass",
+     "tags": []
     }
    ]
   }
@@ -542,28 +597,24 @@
  ],
  "schemaLimits": [
   {
-   "component": "balcony rail",
-   "what": "iron railings on the projecting guard balconies of the centre axis, on all plots (rail choice exists only for timber-bracketed balconies) (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+   "component": "groundFront",
+   "what": "plots 6 and 9: one wide glazed window spanning two ground axes in place of two house windows (residential) (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
   },
   {
-   "component": "stone band lines",
-   "what": "light stone bands at sill and transom level with set heights, on all plots (bandLines/bandHeights/bandTransomAt only work with painted bands) (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+   "component": "windowHead",
+   "what": "decorated brick relieving arches with patterned tympana only over the side axes, centre axis behind the balconies plain (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
   },
   {
-   "component": "dormer ornament",
-   "what": "pointed ornament / finial on top of the flat-roofed white dormers on plots 7, 8, 10 and 11 (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+   "component": "dormers",
+   "what": "dormers on plots 7, 8, 10, 11 carry a spiky star-shaped finial ornament on their top (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
   },
   {
-   "component": "ground rustication",
-   "what": "white banded-stone ground storey with arched heads on plot 1 (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+   "component": "groundFront",
+   "what": "plot 1: ground storey with white stone-block arch dressings around door and windows (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
   },
   {
-   "component": "ground wide window",
-   "what": "one wide ground-floor window across two axes on plot 6, and a wide glazed pui on plot 9 (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
-  },
-  {
-   "component": "balcony consoles",
-   "what": "each centre balcony slab sits on carved stone brackets, on all plots (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
+   "component": "crownFinial",
+   "what": "read but refused by the kit after repair, not drawn: needs a step, neck or bell gable (a flat top to stand on) (plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11)"
   }
  ],
  "staged": {
@@ -572,7 +623,7 @@
   "sheet": "artifacts/lean-faces/ruysch-307-393/review/strip-sheet.png"
  },
  "status": "held:judge",
- "why": "judge holds plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11: balconies, white-detail, gable, roofline, identical-plots-differ, ground-floor; self-check fails too",
- "tokens": 77376,
- "seconds": 24
+ "why": "judge holds plots 6, 9: gable, ground-floor, roofline; self-check fails too",
+ "tokens": 96285,
+ "seconds": 84
 }
