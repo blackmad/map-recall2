@@ -72,6 +72,8 @@ function hash01(s: string): number {
 
 export class Builder {
   readonly out: FrontTri[] = [];
+  /** Lane r24-d (farFronts.ts): the far form draws no letters, glyphs or props. */
+  far = false;
   constructor(readonly e: WallFrame) {}
   P(a: number, o: number, z: number): V3 { const e = this.e; return [e.x0 + e.ux * a + e.nx * o, e.y0 + e.uy * a + e.ny * o, z]; }
   N(a: number, o: number, z: number): V3 { const e = this.e; return [e.ux * a + e.nx * o, e.uy * a + e.ny * o, z]; }
@@ -91,6 +93,7 @@ export class Builder {
   }
   /** Lane shop-goods: a prop's triangles (shopProps/kit.ts, x along, y out, z up) placed by `at`, each wound to its normal. */
   put(tris: readonly PropTri[], at: (p: readonly [number, number, number]) => [number, number, number], recolour?: (hex: string) => string): void {
+    if (this.far) return;
     for (const t of tris) {
       const [A, B, C] = t.p.map(q => { const [a, o, z] = at(q); return this.P(a, o, z); }), n = this.N(t.n[0], t.n[1], t.n[2]);
       const u = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], w = [C[0] - A[0], C[1] - A[1], C[2] - A[2]];
@@ -151,6 +154,7 @@ export class Builder {
   /** Round 7: one glyph on a face across the wall (a blade sign's side), the face's normal along +-u, reading left to
    *  right for a rider facing it: its texture's u runs along the viewer's right (-normal x up). */
   sideGlyph(ch: string, a: number, side: 1 | -1, oMid: number, zMid: number, h: number, layer: number, hex: string, accent: string, lit: boolean): void {
+    if (this.far) return;
     const q = glyphLayout(ch).quads[0];
     if (!q) return;
     const w = (q.a1 - q.a0) * h, n = this.N(side, 0, 0), right: V3 = [-n[1], n[0], 0];
@@ -166,7 +170,7 @@ export class Builder {
   /** The word centred on [a0, a1] at height zMid, letters at most `maxH` m tall, from the logo layer's lettering cell
    *  (retailLogos.ts glyphLayout); the shortest form that fits at legible size (fitWord), else nothing: a plain board. */
   word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }): void {
-    if (layer === undefined && !face) return;
+    if (this.far || (layer === undefined && !face)) return;
     const fit = fitWord(text, a1 - a0, maxH, face?.face);
     if (!fit) return;
     const { quads, width } = face ? typeLayout(face.face, fit.text) : glyphLayout(fit.text), h = fit.heightM, w0 = (a0 + a1) / 2 - (width * h) / 2;
@@ -458,6 +462,8 @@ function pavement(b: Builder, look: TemplateLook, a0: number, a1: number, base: 
 
 export type RetailFrontInput = {
   template: RetailTemplate; word?: string; seed: string;
+  /** Lane r24-d (farFronts.ts): the coarse tier's far form, without letters, props, mullions and glazing bars. */
+  far?: boolean;
   /** A traced door (row-front ground box) over [a0, a1] metres along the wall: drawn set back `depthM` into a hole the
    *  mesher cuts (retailFrontCut). Absent: one flush door at an end of the front. */
   door?: { a0: number; a1: number; depthM: number };
@@ -722,7 +728,8 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   // Round 7: the chain's measured brand style over its template (retailBrandStyles.ts).
   const brand = input.brand && retailBrandOn() && brandAccepted(input.brand) ? brandLook(input.brand) : undefined, look: TemplateLook = brand ? { ...look0, ...brand } : look0;
   if (s1 - s0 < 1.2) return [];
-  const b = new Builder(e);
+  const b = new Builder(e), far = !!input.far;
+  b.far = far;
   // Lane retail-fit round 5: a historic pui draws its own front (or only its name) in the template's place.
   if (input.host) { historicPuiFront(b, input.host, input, s0, s1, base, base + Math.min(Math.max(2.8, groundM), 4.6), retailDoor(input, s0, s1)); return b.out; }
   const top = base + Math.min(Math.max(2.8, groundM), 4.6) - FRONT.fasciaGapM, bottom = top - FRONT.fasciaM;
@@ -822,7 +829,7 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
       const h = (head - zr) * PASS_REFLECT_SHARE, o = FRONT.contentOutM + 0.025;
       REFLECT.forEach((hex, k) => b.panel(c0, c1, o, head - h * (k + 1) / REFLECT.length, head - h * k / REFLECT.length, hex));
     } else fillPanes(b, look, input, c0, c1, zr, head, bay, panes, pw, seed, recs);
-    if (props?.inside && !room) insideRelief(b, props, c0, c1, base, head, input.seed, bay, look.lit);
+    if (props?.inside && !room && !far) insideRelief(b, props, c0, c1, base, head, input.seed, bay, look.lit);
     // The transom bar at the door head, the transom lights over it (dark glass with the sky in it).
     const hasLights = puiTop - head > 0.25;
     if (hasLights) {
@@ -830,9 +837,9 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
       b.panel(c0, c1, FRONT.contentOutM, head + FRONT.transomM, puiTop, lightHex);
     }
     // Mullions: their fronts only (round 3c: the 6 cm ends were 4 tris each).
-    for (let k = 1; k < panes; k++) { const a = c0 + k * pw; b.panel(a - FRONT.mullionM / 2, a + FRONT.mullionM / 2, FRONT.frameOutM - 0.03, zr, puiTop, frame); }
+    if (!far) for (let k = 1; k < panes; k++) { const a = c0 + k * pw; b.panel(a - FRONT.mullionM / 2, a + FRONT.mullionM / 2, FRONT.frameOutM - 0.03, zr, puiTop, frame); }
     // Transom lights carry their own glazing bars (two per pane) on cafés and small-paned fronts.
-    if (hasLights && look.paneM) for (let k = 0; k < panes; k++) for (const t of [1 / 3, 2 / 3]) { const a = c0 + (k + t) * pw; b.panel(a - 0.02, a + 0.02, 0.055, head + FRONT.transomM, puiTop, frame); }
+    if (hasLights && look.paneM && !far) for (let k = 0; k < panes; k++) for (const t of [1 / 3, 2 / 3]) { const a = c0 + (k + t) * pw; b.panel(a - 0.02, a + 0.02, 0.055, head + FRONT.transomM, puiTop, frame); }
   }
   if (recs && look.goods) varyPanes(recs, door ? [[door.a0, door.a1]] : [], look.goods, input);
   // Lane retail-r2: the name on the glass of the widest pane (a restaurant's gilt letters, a salon's frosted film).
@@ -856,7 +863,7 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
     const runs = (door ? [[s0 + 0.1, door.a0 - 0.12], [door.a1 + 0.12, s1 - 0.1]] : [[s0 + 0.1, s1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
     b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], base + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
-  } else pavement(b, look, s0, s1, base, input.seed);
+  } else if (!far) pavement(b, look, s0, s1, base, input.seed);
   return b.out;
 }
 
@@ -940,6 +947,7 @@ export function groundFloorFrontTris(input: RetailFrontInput, gf: GroundFloorDra
   // brand says otherwise; a template's own bright board and awning draw only for a chain or an accepted brand.
   const brandish = !input.neutral && (!!input.chain || (CHAIN_TEMPLATES as readonly string[]).includes(input.template) || !!(input.brand && retailBrandOn() && brandAccepted(input.brand)));
   const look0 = frontLook(input), look: TemplateLook = brandish ? look0 : { ...look0, awning: undefined, blade: undefined, lit: false }, b = new Builder(e);
+  b.far = !!input.far;
   const painted = gf.groundFinish.material === 'painted-pui';
   const finish = gf.groundFinish.hex ?? (gf.groundFinish.material === 'brick' && input.wallHex ? input.wallHex : painted ? input.frameHex ?? GF_DARK : GF_FINISH_HEX[gf.groundFinish.material]);
   const masonry = !painted;
