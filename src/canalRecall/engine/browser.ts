@@ -11,3 +11,8 @@ export { worldCameraOf, boundsContain, onViewChange } from './worldCameraOf';
 export { RiderCoverTracker } from './riderCover';
 export { clearCamera, sightlineBlocker, blockingFeature, featureBox, CLEARANCE_MAX_DROP } from './cameraClearance';
 export { GameCameraSolver } from './gameCamera';
+// The hitch flight recorder's page side (hitchKey.ts): GC canary, LoAF, heap, the hitch key, the ride tally.
+// `?hitchRecorder=0` leaves it out.
+import { installHitchRecorder } from './hitchKey';
+export { installHitchRecorder };
+if (typeof window !== 'undefined') installHitchRecorder();

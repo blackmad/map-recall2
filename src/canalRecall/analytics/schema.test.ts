@@ -15,7 +15,7 @@ const sample: AnalyticsEvent[] = [
   { t: 'ride_length', mode: 'bike', outcome: 'finished', minutes: '3-5min', distance: '1-2km' },
   { t: 'answer', mode: 'bike', kind: 'street', prompt: 'route', input: 'multiple', outcome: 'correct' },
   { t: 'buurt', mode: 'bike', code: 'AA01' },
-  { t: 'perf', device: 'desktop', tier: 'smooth' },
+  { t: 'perf', device: 'desktop', tier: 'smooth', h34: 'lt1', h100: '0', longest: '50-100ms', cause: 'arrival', cadence: '1-5pct' },
   { t: 'graphics_failure', device: 'tablet', kind: 'webgl-context-lost' },
 ];
 
@@ -127,4 +127,12 @@ test('buckets', () => {
   assert.equal(answeredBucket(11), '11+');
   assert.equal(seqBucket(1), '1');
   assert.equal(seqBucket(9), '4+');
+});
+
+test('perf: a stored key from before the hitch buckets still parses (as unknown); the tally buckets', async () => {
+  const { hitchBuckets } = await import('./schema');
+  assert.deepEqual(parseCounterKey('perf|device=desktop|tier=smooth'), { t: 'perf', device: 'desktop', tier: 'smooth', h34: 'unknown', h100: 'unknown', longest: 'unknown', cause: 'unknown', cadence: 'unknown' });
+  assert.deepEqual(hitchBuckets(null), { h34: 'unknown', h100: 'unknown', longest: 'unknown', cause: 'unknown', cadence: 'unknown' });
+  assert.deepEqual(hitchBuckets({ minutes: 3, drawn: 10800, judged: 10790, h34: 2, h100: 0, longestMs: 87, cadenceBreaks: 200, msByClass: { 'gpu submit': 300, arrival: 120 } }),
+    { h34: 'lt1', h100: '0', longest: '50-100ms', cause: 'gpu-submit', cadence: '1-5pct' });
 });

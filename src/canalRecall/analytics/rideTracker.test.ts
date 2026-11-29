@@ -49,7 +49,7 @@ test('a finished ride: start, buurten once each, answers, end, length, perf', ()
     { t: 'ride_end', mode: 'bike', outcome: 'finished', step: 'finished', progress: '75-100', answered: '1-2' },
     // 3 minutes since riding began (loading and intro do not count); 600 m sampled.
     { t: 'ride_length', mode: 'bike', outcome: 'finished', minutes: '3-5min', distance: '500m-1km' },
-    { t: 'perf', device: 'phone', tier: 'smooth' },
+    { t: 'perf', device: 'phone', tier: 'smooth', h34: 'unknown', h100: 'unknown', longest: 'unknown', cause: 'unknown', cadence: 'unknown' },
   ]);
   assert.equal(tracker.active, false);
 });

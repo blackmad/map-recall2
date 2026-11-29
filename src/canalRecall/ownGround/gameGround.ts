@@ -72,6 +72,7 @@ import { cutClone, fadeClone, groundProgram, type GroundMarking } from './ground
 import { MARKING_FADE_STRENGTH } from '../look/markingFade.js';
 import { flatLayerTones } from '../overviewTiles/layerColours.js';
 import { MotionEstimate, aheadRankXY, lookAheadEnabled } from '../streamingLookAhead.js';
+import { hitchBegin, hitchEnd, hitchMark } from '../engine/hitchRecorder.js';
 
 export interface GroundHost {
   /** Ask for another frame. */
@@ -800,7 +801,7 @@ export class OwnGround {
       const c = this.centre, reach = c ? { x: c[0], y: c[1], r: this.reachM, h: 25 } : null;
       for (const meshes of this.reachMeshes.values()) for (const m of meshes) setTileReach(m, reach);
     }
-    if (visible && (this.overlayDirty || this.overlayRevision !== this.surfaceRevision)) this.rebuildOverlays();
+    if (visible && (this.overlayDirty || this.overlayRevision !== this.surfaceRevision)) { hitchBegin(); this.rebuildOverlays(); hitchEnd('ribbon-rebuild'); }
     this.setBasemapHidden(visible && this.coversRider());
     return visible && this.resident.size > 0;
   }
@@ -1002,6 +1003,7 @@ export class OwnGround {
     this.farStats.built++;
     this.farStats.buildMs.push(b.stats.buildMs);
     this.stats.installMs.push(performance.now() - t0);
+    hitchMark('ground-install', t0, performance.now() - t0, b.stats.bytes, b.key);
     this.syncFar();
     this.host.repaint();
   }
@@ -1474,6 +1476,7 @@ export class OwnGround {
     if (fade) this.fading.add(cell.key);
     this.syncFar();
     this.stats.installMs.push(performance.now() - t0);
+    hitchMark('ground-install', t0, performance.now() - t0, bytes, cell.key);
     const asked = this.requestedAt.get(`${cell.key}:${levelOf(cell.lod, cell.detail)}`);
     // A groundFirstAlone stand-in leaves the ask open: the full build's latency is the one recorded.
     const provisional = !!(cell as BuiltCell & { arrival?: { provisional?: boolean } }).arrival?.provisional;

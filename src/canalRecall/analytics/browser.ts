@@ -13,7 +13,7 @@ import { buurtLocator, bboxOf, polygonsOf, type Buurt } from '../coverage/covera
 import { AnalyticsClient, randomSessionId } from './client';
 import { deviceClass } from './device';
 import { RideTracker, type GameLike } from './rideTracker';
-import { GRAPHICS_FAILURES, type AnalyticsEvent } from './schema';
+import { GRAPHICS_FAILURES, type AnalyticsEvent, type HitchTallyLike } from './schema';
 
 const SAMPLE_MS = 2000;
 
@@ -89,6 +89,7 @@ function install(): CanalRecallAnalyticsApi {
     device,
     now: () => performance.now() / 1000,
     buurtAt: (lng, lat, cityId) => (cityId === 'amsterdam' && locate ? locate([lng, lat]) : null),
+    hitch: () => (window as unknown as { __canalHitchTallyFlush?: () => HitchTallyLike | null }).__canalHitchTallyFlush?.() ?? null,
   });
 
   emit({ t: 'session', device });

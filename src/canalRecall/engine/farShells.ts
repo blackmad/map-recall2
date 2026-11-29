@@ -17,6 +17,7 @@ export { farPartHidden, nearTileCells, tileBounds } from './farHandover.js';
 import { shellOrigin } from '../world/shellMesh.js';
 import { LeavingFades, farHandFadeFlag, popFadeFlag } from './popFade.js';
 import { computeBoundingSphereFast, fastBoundsFlag } from '../geometryBounds.js';
+import { hitchBegin, hitchEnd } from './hitchRecorder.js';
 
 /** A cell's SW corner in chunk metres (the far meshes' position). */
 export function farCellOrigin(key: string): [number, number] { const [i, j] = parseCellKey(key); return shellOrigin(i, j); }
@@ -165,7 +166,13 @@ export class FarShells {
     return this.shared;
   }
 
+  /** One far-shell install, as a flight-recorder mark (hitchRecorder.ts) with its bytes. */
   private install(data: FarCellData): void {
+    hitchBegin();
+    try { this.installNow(data); } finally { hitchEnd('far-install', data.positions.byteLength + data.layers.byteLength + data.tints.byteLength + data.indices.byteLength, data.key); }
+  }
+
+  private installNow(data: FarCellData): void {
     const scene = this.host.scene(), material = this.host.material(), THREE = this.host.THREE;
     if (!scene || !material || !data.indices.length) { this.knownTriangles.set(data.key, 0); return; }
     const [ox, oy] = this.host.origin(data.key), n = data.layers.length;

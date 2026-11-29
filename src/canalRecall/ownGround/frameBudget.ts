@@ -11,6 +11,8 @@
  * the budget. Pure state with injected clock and frame source, unit-tested in frameBudget.test.ts.
  */
 
+import { hitchRecorder } from '../engine/hitchRecorder.js';
+
 export const GROUND_FRAME_BUDGET_MS = 8;
 /** Frames a resumed slice waits at most for a budget other slices spent (the gate never starves a slice). */
 export const MAX_REGATES = 4;
@@ -58,7 +60,12 @@ export class FrameBudget {
   async yield(since?: number): Promise<void> {
     const t = this.deps.now();
     if (this.spentFrame !== this.frame) { this.spentFrame = this.frame; this.spent = 0; }
-    this.spent += Math.max(0, t - (since ?? this.resumedAt));
+    const t0 = since ?? this.resumedAt;
+    this.spent += Math.max(0, t - t0);
+    // The slice as a flight-recorder mark (hitchRecorder.ts; the arrival scheduler's future spent()). The budget's own
+    // `since` default spans idle time between slices; the mark starts no earlier than the last work the recorder saw.
+    const rec = hitchRecorder();
+    if (rec) { const s0 = rec.clipStart(t0); if (t > s0) rec.mark('ground-slice', s0, t - s0); }
     if (this.spent >= this.budgetMs) {
       this.deferrals++;
       await this.deps.nextFrame();
