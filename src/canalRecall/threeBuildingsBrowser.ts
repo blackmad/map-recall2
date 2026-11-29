@@ -41,7 +41,7 @@ import { decorateRoof, exceptLandmarks as exceptLandmarksOf, fitRect, localOuter
 import { BAY_ENTRIES, BAY_LAYER_COUNT, FATIH_MASONRY_LAYER, bayLayer, bayLookFor, bayVariant } from './bayLook.js';
 import { paintGlassBlockCell } from './glassBlockTexture.js';
 import { bayTextures, releaseBayTextures, type Look } from './bayTextures.js';
-import { KITS, KIT_HIDE_IDS, KIT_MODELLED_IDS, KIT_PART_IDS, decorateKitRoof, kitGeometry, type KitPartGeometry, type PartInput } from './landmarkKits.js';
+import { KITS, KIT_HIDE_IDS, KIT_MODELLED_IDS, KIT_PART_IDS, decorateKitRoof, kitGeometry, kitMergeOn, type KitPartGeometry, type PartInput } from './landmarkKits.js';
 import { FRONT_LIST, FRONT_PART_IDS, decorateFront } from './landmarkFrontData.js';
 import { frontKitGeometry } from './landmarkFronts.js';
 import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN, lookHex } from './look/palette.js';
@@ -1751,7 +1751,7 @@ export class ThreeBuildings {
       this.busy.set(w, key);
       const mode = this.modeFor(key), special = key === KIT_KEY || key.startsWith(BOAT_PREFIX);
       // `?terraceRows=1` (terraceRows.ts): the worker cannot read the page's query, so the job carries the flag.
-      pool.post(w, { key, gen, ...options, features: source, mode, shellRoofs: true, ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }),
+      pool.post(w, { key, gen, ...options, features: source, mode, shellRoofs: true, ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }), ...(kitMergeOn() ? {} : { kitMerge: false }),
         ...(mode === 'walls' && !special && this.recordChunks() ? { facadeRecord: { specBase: houseSpecsBase() } } : {}),
         special: key === KIT_KEY ? 'kits' : key.startsWith(BOAT_PREFIX) ? 'boats' : undefined,
         boats: key.startsWith(BOAT_PREFIX) ? this.boatTiles.get(key.slice(BOAT_PREFIX.length)) ?? [] : undefined,

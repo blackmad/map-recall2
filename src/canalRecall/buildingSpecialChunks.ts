@@ -1,5 +1,5 @@
 /** Original kit/houseboat geometry shared by worker and inline fallback. */
-import { KITS, kitGeometry, type PartInput, type KitPartGeometry } from './landmarkKits.js';
+import { KITS, kitGeometry, kitMergeOn, type PartInput, type KitPartGeometry } from './landmarkKits.js';
 import { FRONT_LIST } from './landmarkFrontData.js';
 import { frontKitGeometry } from './landmarkFronts.js';
 import { lookHex } from './look/palette.js';
@@ -18,14 +18,15 @@ export function buildSpecialKits(source: Feature[], look: BuildingLook, layers: 
     parts.set(id, { id, ring: outer.map(([lng, lat]) => [(lng - ORIGIN.lng) * kx, (lat - ORIGIN.lat) * ky] as [number, number]), minHeightM: Number(f.properties.minHeight) || 0, heightM: Number(f.properties.height) });
   }
   // Kits and fronts are authored in natural colours; each look recolours them like its neighbours.
-  const geometry: KitPartGeometry[] = KITS.flatMap(kit => kitGeometry(kit, parts)).map(g => ({ ...g, tris: g.tris.map(t => ({ ...t, hex: lookHex(t.hex, look) })) }));
+  const merge = kitMergeOn();
+  const geometry: KitPartGeometry[] = KITS.flatMap(kit => kitGeometry(kit, parts, merge)).map(g => ({ ...g, tris: g.tris.map(t => ({ ...t, hex: lookHex(t.hex, look) })) }));
   for (const front of FRONT_LIST) {
     if (!front.ids.some(id => parts.has(id))) continue;
     const g = frontKitGeometry(front, ORIGIN, look), held = geometry.find(x => x.id === g.id);
     // One range per id: a front shares its first carrier's range (a kit roof on the Beurs hall), so hiding the answer hides both.
     if (held) held.tris.push(...g.tris); else geometry.push(g);
   }
-  return buildKitChunk(geometry, layers);
+  return buildKitChunk(geometry, layers, merge);
 }
 
 export function buildSpecialBoats(boats: readonly Houseboat[], look: BuildingLook, layers: KitLayers): Chunk {

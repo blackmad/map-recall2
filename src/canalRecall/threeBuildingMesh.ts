@@ -1700,7 +1700,11 @@ function regularCanalTriangles(plan:RegularCanalFrontagePlan|RepeatedTerraceFron
  * by material kind (bare wall, flat colour, roof tiles) and the colour per
  * triangle. One range per part id, so a part can be hidden with the answer.
  */
-export function buildKitChunk(parts: readonly KitPartGeometry[], layers: { plain: number; flat: number; slope: number; fatihMasonry?: number }): Chunk {
+export function buildKitChunk(input: readonly KitPartGeometry[], layers: { plain: number; flat: number; slope: number; fatihMasonry?: number }, merge = true): Chunk {
+  // One range per part id, however many kits draw on it (NEMO's body trim and its deck forms, ffe14c15): the browser
+  // keys ranges by id, so a second range of an id shadowed the first, whose triangles then never hid. `merge` false
+  // (`?kitMerge=0`, landmarkKits.ts kitMergeOn): one range per entry, as before.
+  const parts = merge ? mergeKitParts(input) : input;
   let tris = 0;
   for (const part of parts) tris += part.tris.length;
   const vertexCount = tris * 3;
@@ -1726,4 +1730,15 @@ export function buildKitChunk(parts: readonly KitPartGeometry[], layers: { plain
     ranges.push({ id: part.id, start, count: v - start });
   }
   return { positions, uvs, layers: layerArr, tints, accents, indices, ranges, vertexCount, quadCount: Math.ceil(tris / 2), wallCount: 0, buildingCount: ranges.length, kinds: { kit: tris } };
+}
+
+/** `parts` with every id's triangles in one entry, in the order each id first appears (buildKitChunk). */
+export function mergeKitParts(parts: readonly KitPartGeometry[]): KitPartGeometry[] {
+  const byId = new Map<string, KitPartGeometry>();
+  for (const part of parts) {
+    const held = byId.get(part.id);
+    if (held) held.tris.push(...part.tris);
+    else byId.set(part.id, { ...part, tris: [...part.tris] });
+  }
+  return [...byId.values()];
 }

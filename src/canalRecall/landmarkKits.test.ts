@@ -426,3 +426,30 @@ test('#49: a kit without a facade entry is the same object; every entry is a lis
     assert.ok(kitGeometry(kit!, parts)[0].tris.length > 100, `${id}: draws its cladding`);
   }
 });
+
+// Player note ffe14c15 (lane nemo-lines-20261129): NEMO's "extra lines". The NEMO kit's coping trim and the NEMO deck
+// kit's forms both drew on the four deck parts; the kit chunk gave each kit its own range of an id, the browser keyed
+// ranges by id, and the coping's shadowed range never hid under the shown GLB. Built from the mapped NEMO parts.
+test('NEMO kit chunk: one range per part id covering every vertex, and no coping over the deck forms (ffe14c15)', async () => {
+  const { buildSpecialKits } = await import('./buildingSpecialChunks.js');
+  const nemo = JSON.parse(fs.readFileSync(new URL('../../scripts/landmarks/nemo-footprints.json', import.meta.url), 'utf8')) as { parts: { osmId: string; geometry: unknown; properties: { height: string } }[] };
+  const features = nemo.parts.map(p => ({ type: 'Feature', geometry: p.geometry, properties: { id: p.osmId, height: Number(p.properties.height), minHeight: 0 } }));
+  const layers = { plain: 0, flat: 1, slope: 2 };
+  const g = globalThis as { __canalRecallKitMerge?: boolean };
+  const build = (merge: boolean) => { g.__canalRecallKitMerge = merge; try { return buildSpecialKits(features as never, 'photo' as never, layers); } finally { delete g.__canalRecallKitMerge; } };
+  const deck = ['w1390692765', 'w1390692768', 'w1390692771', 'w1390692772'];
+  const after = build(true), before = build(false);
+  const ids = after.ranges.map(r => r.id);
+  assert.equal(new Set(ids).size, ids.length, 'one range per id');
+  assert.equal(after.ranges.reduce((n, r) => n + r.count, 0), after.vertexCount, 'every kit vertex is in a range');
+  for (const id of deck) assert.ok(ids.includes(id), `${id}: the deck form draws`);
+  // The old chunk: a second range for each deck part, and the coping's vertices lost to the browser's id map.
+  assert.ok(before.ranges.length > new Set(before.ranges.map(r => r.id)).size, 'the pre-fix chunk repeated ids');
+  const kept = new Map(before.ranges.map(r => [r.id, r.count]));
+  assert.ok([...kept.values()].reduce((n, c) => n + c, 0) < before.vertexCount, 'the pre-fix chunk orphaned vertices');
+  // No coping band on a part whose prism the deck forms replace: the NEMO kit alone draws nothing on the deck parts.
+  const kit = KITS.find(k => k.name === 'NEMO')!;
+  const parts = new Map(features.map(f => [f.properties.id, { id: f.properties.id, ring: [[0, 0], [30, 0], [30, 18], [0, 18], [0, 0]] as V2[], minHeightM: 0, heightM: f.properties.height }]));
+  assert.deepEqual(kitGeometry(kit, parts, true).map(p => p.id).filter(id => deck.includes(id)), []);
+  assert.deepEqual(kitGeometry(kit, parts, false).map(p => p.id).filter(id => deck.includes(id)).sort(), [...deck].sort());
+});
