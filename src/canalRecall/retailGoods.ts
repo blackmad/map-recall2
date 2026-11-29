@@ -25,7 +25,18 @@ export const GOODS_KINDS = [
   // Lane shopfront-feedback-20261123: kinds a chain takes in place of its template's (retailChains.ts RetailChain.goods).
   'sports', 'outdoor', 'luggage', 'lingerie',
 ] as const;
-export type GoodsKind = (typeof GOODS_KINDS)[number];
+/**
+ * Lane retail-r2-20261129: the second goods block, one layer of 3 x 3 cells after the pane fillers (retailPages.ts
+ * goods2Base), so every earlier layer keeps its index and `?retailIndie2=0` draws the atlas as before. Kinds read from
+ * the high-street panoramas none of the first block could say: a restaurant's dim dining room (tables, pendant lamps),
+ * a jeweller's lit vitrines on a dark wall, a furniture or interior shop's sofa and lamps, a launderette or stomerij
+ * (machines, garments in plastic), a vishandel's iced counter, and a beauty or nail salon's white treatment room.
+ */
+export const GOODS_KINDS_2 = ['dining', 'jewels', 'furnishing', 'laundry', 'fish', 'beauty'] as const;
+export type GoodsKind = (typeof GOODS_KINDS)[number] | (typeof GOODS_KINDS_2)[number];
+export const GOODS2_GRID = 3;
+export const GOODS2_LAYERS = 1;
+export const isGoods2 = (k: string): k is (typeof GOODS_KINDS_2)[number] => (GOODS_KINDS_2 as readonly string[]).includes(k);
 /** Cells per goods layer (2 x 2). */
 export const GOODS_GRID = 2;
 export const GOODS_PER_LAYER = GOODS_GRID * GOODS_GRID;
@@ -33,8 +44,13 @@ export const GOODS_LAYERS = Math.ceil(GOODS_KINDS.length / GOODS_PER_LAYER);
 
 /** A goods kind's layer (0-based among the goods layers) and uv rect on it (u0, v0, u1, v1; v up, rows bottom-first),
  *  inset half a texel's worth so mips do not bleed the neighbour cell. */
-export function goodsCell(kind: GoodsKind): { page: number; rect: [number, number, number, number] } {
-  const i = GOODS_KINDS.indexOf(kind), page = Math.floor(i / GOODS_PER_LAYER), k = i % GOODS_PER_LAYER;
+export function goodsCell(kind: GoodsKind): { page: number; rect: [number, number, number, number]; block?: 2 } {
+  if (isGoods2(kind)) {
+    // The second block: page 0 of goods2Base, a 3 x 3 grid, inset as the first block's cells (in its smaller cell).
+    const i = GOODS_KINDS_2.indexOf(kind), c = i % GOODS2_GRID, r = Math.floor(i / GOODS2_GRID), s = 1 / GOODS2_GRID, inset = 0.008;
+    return { page: 0, block: 2, rect: [c * s + inset, 1 - (r + 1) * s + inset, (c + 1) * s - inset, 1 - r * s - inset] };
+  }
+  const i = GOODS_KINDS.indexOf(kind as (typeof GOODS_KINDS)[number]), page = Math.floor(i / GOODS_PER_LAYER), k = i % GOODS_PER_LAYER;
   const c = k % GOODS_GRID, r = Math.floor(k / GOODS_GRID), s = 1 / GOODS_GRID, inset = 0.012;
   // Image rows run top-down; the array's v runs bottom-up.
   const y0 = r * s, y1 = (r + 1) * s;
@@ -42,7 +58,8 @@ export function goodsCell(kind: GoodsKind): { page: number; rect: [number, numbe
 }
 /** A cell's box in a layer image (px, from the top-left) for a layer `size` px square. */
 export function goodsCellPx(kind: GoodsKind, size: number): { page: number; x: number; y: number; w: number } {
-  const i = GOODS_KINDS.indexOf(kind), k = i % GOODS_PER_LAYER, w = size / GOODS_GRID;
+  if (isGoods2(kind)) { const i = GOODS_KINDS_2.indexOf(kind), w = size / GOODS2_GRID; return { page: 0, x: (i % GOODS2_GRID) * w, y: Math.floor(i / GOODS2_GRID) * w, w }; }
+  const i = GOODS_KINDS.indexOf(kind as (typeof GOODS_KINDS)[number]), k = i % GOODS_PER_LAYER, w = size / GOODS_GRID;
   return { page: Math.floor(i / GOODS_PER_LAYER), x: (k % GOODS_GRID) * w, y: Math.floor(k / GOODS_GRID) * w, w };
 }
 
@@ -652,6 +669,97 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     rect(p, 4, 162, W - 8, 68, '#3a6a3a'); rect(p, 4, 162, W - 8, 5, '#ffffff');
     for (let k = 0; k < 4; k++) rect(p, 14, 150 - k * 6, 50, 5, '#f4efe2');
   },
+  // Lane retail-r2-20261129 (the second block, GOODS_KINDS_2), read off the high-street panoramas.
+  dining(p) {
+    // A restaurant by day (Pastai, Zondag, Lucca Due, Pasta Pasta): a dim warm room behind dark glass, pendant lamps, a
+    // banquette along the back wall under framed pictures, laid tables with chairs nearest the glass.
+    rect(p, 0, 0, W, H, '#2a1d15'); vgrad(p, 0, 0, W, H, [[0, '#3a2a1e'], [0.55, '#2a1c13'], [1, '#170f0a']]);
+    for (const x of [22, 96]) { rect(p, x, 62, 34, 26, '#4a3a2a'); rect(p, x + 3, 65, 28, 20, pick(p.r, ['#6a5440', '#5a4a3e', '#7a5a3a'])); }
+    rect(p, 0, 128, W, 6, '#5a3a24'); rect(p, 0, 134, W, 36, '#4a2a1c'); rect(p, 0, 168, W, 6, '#2a180e');
+    for (const x of [38, 112]) { rect(p, x, 0, 1, 40, '#111'); poly(p, [[x - 10, 50], [x + 10, 50], [x + 6, 40], [x - 6, 40]], '#1e1a16'); glow(p, x, 54, 34, '255,180,100', 0.55); oval(p, x, 52, 6, 2.5, '#ffd9a0'); }
+    for (const x of [40, 112]) {
+      oval(p, x, 184, 30, 7, '#efe6d4'); rect(p, x - 28, 184, 56, 6, '#d8ccb6'); rect(p, x - 2, 190, 4, 32, '#1e1612');
+      round(p, x - 42, 166, 9, 54, 2, '#1c120c'); round(p, x + 33, 166, 9, 54, 2, '#1c120c');
+      oval(p, x - 9, 180, 4.5, 2, '#ffffff'); oval(p, x + 10, 180, 4.5, 2, '#ffffff'); rect(p, x - 1, 172, 2, 8, '#f4efe2'); glow(p, x, 170, 9, '255,200,120', 0.8);
+    }
+    rect(p, 0, H - 22, W, 22, '#1a100a');
+  },
+  jewels(p) {
+    // A juwelier (Wirin, Topkapi, Schatkamer): a dark wall, lit vitrines with small gold and silver pieces on velvet steps,
+    // spot lights from the ceiling, a bust with a necklace; a dark counter low down.
+    rect(p, 0, 0, W, H, '#1c1818'); vgrad(p, 0, 0, W, H, [[0, '#262020'], [1, '#100c0c']]);
+    for (let k = 0; k < 4; k++) { const x = 18 + k * 38; rect(p, x - 4, 4, 8, 3, '#fff6e0'); glow(p, x, 8, 26, '255,240,210', 0.35); }
+    for (const [x0, x1] of [[6, 70], [80, 144]] as const) {
+      rect(p, x0, 40, x1 - x0, 120, '#3a2e2a'); vgrad(p, x0 + 2, 42, x1 - x0 - 4, 116, [[0, 'rgba(255,240,215,0.28)'], [1, 'rgba(255,240,215,0.06)']]);
+      for (const [y, vel] of [[78, '#2a1a3a'], [118, '#3a1418'], [156, '#1a2638']] as const) {
+        rect(p, x0 + 4, y - 2, x1 - x0 - 8, 6, vel); rect(p, x0 + 4, y + 4, x1 - x0 - 8, 2, 'rgba(0,0,0,0.4)');
+        for (let x = x0 + 9; x < x1 - 8; x += 9 + p.r() * 5) { const g = pick(p.r, ['#e8c060', '#f2d98a', '#d9dde0', '#c8a040', '#ffffff']); oval(p, x, y - 5, 2.6, 2.6, g); glow(p, x, y - 5, 5, '255,245,220', 0.6); }
+      }
+    }
+    oval(p, 75, 176, 9, 11, '#d8cfc4'); poly(p, [[62, 188], [88, 188], [94, 226], [56, 226]], '#cfc6bb');
+    p.c.lineWidth = 1.6; p.c.strokeStyle = '#f0cf70'; p.c.beginPath(); p.c.ellipse(75, 192, 11, 8, 0, 0.2, Math.PI - 0.2); p.c.stroke();
+    rect(p, 0, 212, W, 38, '#120e0e'); rect(p, 0, 212, W, 3, '#3a302a');
+  },
+  furnishing(p) {
+    // A meubel- or interieurwinkel (Moooi, Le Feu, Fabricati, Tiftix): a warm showroom, a sofa and an armchair, a floor
+    // lamp and big pendant shades lit, a sideboard with vases and framed art, a rug.
+    room(p, '#cbbba2', '#7a5e44', '255,214,160', 2);
+    vgrad(p, 0, 20, W, 150, [[0, 'rgba(60,40,25,0.25)'], [1, 'rgba(60,40,25,0)']]);
+    rect(p, 20, 46, 40, 30, '#efe8da'); rect(p, 23, 49, 34, 24, pick(p.r, ['#3a5a7a', '#b8583a', '#5a6a4a']));
+    rect(p, 90, 52, 46, 34, '#2a2420'); rect(p, 93, 55, 40, 28, '#d8c8a8');
+    for (const x of [42, 112]) { rect(p, x, 0, 1, 26, '#222'); oval(p, x, 34, 16, 9, pick(p.r, ['#e8d8b0', '#c8a050', '#f4efe2'])); glow(p, x, 40, 34, '255,200,130', 0.6); }
+    rect(p, 92, 112, 50, 30, '#6a4a30'); rect(p, 92, 110, 50, 4, '#8a6a48');
+    for (const x of [100, 118, 132]) round(p, x - 4, 92 + p.r() * 6, 8, 18, 3, pick(p.r, ['#e8e0d0', '#2f5a5a', '#c8783a', '#3a3a3a']));
+    rect(p, 18, 92, 2, 106, '#2a2420'); oval(p, 19, 88, 12, 8, '#f4e8c8'); glow(p, 19, 92, 30, '255,210,140', 0.65);
+    oval(p, 75, 226, 70, 12, pick(p.r, ['#8a7a68', '#b8a890', '#6a5a5a']));
+    const sofa = pick(p.r, ['#6a7a6a', '#b8a48a', '#3a4a5a', '#a8583a', '#5a4a6a']);
+    round(p, 26, 160, 92, 30, 8, shade(sofa, 0.85)); round(p, 20, 182, 104, 28, 8, sofa); round(p, 16, 172, 16, 40, 6, shade(sofa, 0.9)); round(p, 112, 172, 16, 40, 6, shade(sofa, 0.9));
+    rect(p, 24, 210, 4, 10, '#2a2018'); rect(p, 116, 210, 4, 10, '#2a2018');
+    round(p, 40, 170, 18, 16, 4, pick(p.r, ['#e8d8b0', '#c86a3a', '#f4efe2'])); round(p, 88, 172, 18, 14, 4, pick(p.r, ['#2f4a5a', '#e8d8b0']));
+  },
+  laundry(p) {
+    // A wasserette or stomerij (Wassalon Overtoom, Wash-o-matic, Kinker Stomerij, Clean Center): a bright room, front
+    // loaders in a row with round dark doors, garments in clear covers hanging on a rail above, a counter by the glass.
+    room(p, '#e9eef0', '#b8c0c4', '250,255,255', 3);
+    rect(p, 6, 36, W - 12, 3, '#8a9094');
+    for (let x = 10; x < W - 14; x += 11 + p.r() * 3) { const l = 46 + p.r() * 22; rect(p, x + 4, 39, 1, 5, '#555'); poly(p, [[x, 44], [x + 10, 44], [x + 11, 44 + l], [x - 1, 44 + l]], pick(p.r, ['#3a3a46', '#e8e6e0', '#6a7a9a', '#2a2a2a', '#c8c0b0'])); poly(p, [[x - 1, 44], [x + 11, 44], [x + 12, 46 + l], [x - 2, 46 + l]], 'rgba(235,245,255,0.35)'); }
+    for (const [y, n] of [[118, 4], [166, 4]] as const) for (let k = 0; k < n; k++) {
+      const x = 6 + k * 35; round(p, x, y, 32, 44, 2, '#f6f8f8'); rect(p, x, y, 32, 7, '#d8dde0'); rect(p, x + 22, y + 2, 7, 3, '#5a8ac8');
+      oval(p, x + 16, y + 27, 11, 11, '#9aa4aa'); oval(p, x + 16, y + 27, 8.5, 8.5, '#2a3036'); oval(p, x + 13, y + 24, 3, 3, 'rgba(255,255,255,0.35)');
+    }
+    rect(p, 0, 212, W, 38, '#d0d6da'); rect(p, 0, 212, W, 4, '#5a8ac8');
+  },
+  fish(p) {
+    // A vishandel (Volendammer Vishandel, Vishandel 't Centrum, Cape de l'eau): white tiles, a lit counter of crushed ice
+    // with whole fish, salmon fillets and prawns, a blue band and a price board behind.
+    room(p, '#eef2f2', '#c4cccc', '250,255,255', 2);
+    for (let y = 22; y < 150; y += 9) rect(p, 0, y, W, 0.8, 'rgba(120,140,150,0.3)');
+    for (let x = 0; x < W; x += 9) rect(p, x, 22, 0.8, 128, 'rgba(120,140,150,0.22)');
+    rect(p, 0, 92, W, 8, '#2f5a8a');
+    menuBoard(p, 20, 40, W - 40, 42, '#1d2a3a', '#f4f1ea');
+    rect(p, 4, 132, W - 8, 98, '#d6dcde'); rect(p, 8, 136, W - 16, 56, 'rgba(225,240,248,0.85)');
+    for (let row = 0; row < 3; row++) for (let x = 12 + row * 5; x < W - 18; x += 20 + p.r() * 6) {
+      const y = 150 + row * 14, kind = p.r();
+      if (kind < 0.45) { oval(p, x + 7, y, 9, 3.2, pick(p.r, ['#9aa6ae', '#b8c2c8', '#7a868e'])); poly(p, [[x - 2, y], [x - 7, y - 3.5], [x - 7, y + 3.5]], '#8a969e'); oval(p, x + 13, y - 0.5, 1, 1, '#1d1d1b'); }
+      else if (kind < 0.75) round(p, x, y - 4, 16, 8, 2, pick(p.r, ['#f08a5a', '#ec7a4a', '#f4a070']));
+      else for (let k = 0; k < 4; k++) oval(p, x + k * 4, y, 2.4, 1.8, '#f0907a');
+    }
+    rect(p, 4, 196, W - 8, 34, '#b8c0c4'); rect(p, 4, 196, W - 8, 3, '#2f5a8a');
+  },
+  beauty(p) {
+    // A schoonheids- or nagelsalon (Sabrinails, &Brows, Sara Beauty Spa): a white room, a manicure table under a lamp, a
+    // pale treatment chair, a shelf of bottles, a plant; a frosted strip low on the glass.
+    room(p, '#f4f0ee', '#d8d0cc', '255,248,240', 3);
+    shelves(p, [70, 98], '#ffffff', 8, 70);
+    for (const y of [70, 98]) packets(p, 10, 68, y, 10, 18, ['#f4c6d6', '#e8457a', '#ffffff', '#c9b8e8', '#d9a0b0', '#b83a5a'], 3, 6);
+    rect(p, 84, 40, 54, 64, '#d8dde0'); vgrad(p, 87, 43, 48, 58, [[0, 'rgba(255,255,255,0.5)'], [1, 'rgba(255,255,255,0.1)']]);
+    round(p, 86, 128, 44, 36, 10, '#f2e6e8'); round(p, 80, 156, 56, 16, 6, '#e8d4d8'); rect(p, 106, 172, 4, 30, '#b8b0ac');
+    rect(p, 12, 150, 54, 6, '#ffffff'); rect(p, 16, 156, 4, 44, '#d8d0cc'); rect(p, 58, 156, 4, 44, '#d8d0cc');
+    rect(p, 36, 116, 2, 34, '#c8c0bc'); oval(p, 37, 116, 9, 4, '#ffffff'); glow(p, 37, 122, 18, '255,250,235', 0.6);
+    for (let k = 0; k < 5; k++) oval(p, 24 + k * 6, 147, 2, 3, pick(p.r, ['#e8457a', '#b83a5a', '#f4c6d6', '#c8262d']));
+    round(p, 132, 180, 12, 22, 3, '#d8d0c8'); oval(p, 138, 170, 12, 14, '#5a8a5a');
+    rect(p, 0, 204, W, 46, 'rgba(240,240,240,0.75)');
+  },
 };
 
 function shade(hex: string, k: number): string {
@@ -679,6 +787,7 @@ const LIT: Partial<Record<GoodsKind, number>> = {
   automatiek: 1, fastfood: 0.7, bowls: 0.75, optician: 0.85, bread: 0.7, butcher: 0.8, frites: 0.75, bainMarie: 0.7, doner: 0.7,
   coffeeshop: 0.2, smartshop: 0.35, redWindow: 1, tattoo: 0.3, brownBar: 0.25, liquor: 0.45, cosmetics: 0.5, hair: 0.8, books: 0.55, cheese: 0.6, pancakes: 0.55,
   sports: 0.85, outdoor: 0.6, luggage: 0.85, lingerie: 0.4,
+  dining: 0.15, jewels: 0.35, furnishing: 0.45, laundry: 0.8, fish: 0.8, beauty: 0.75,
 };
 
 /**
@@ -704,6 +813,12 @@ export function paintGoods(ctx: Ctx2D, kind: GoodsKind, x: number, y: number, si
 export function paintGoodsLayer(ctx: Ctx2D, page: number, size: number, oneRoom = shopVarietyOn()): void {
   ctx.fillStyle = '#2a2420'; ctx.fillRect(0, 0, size, size);
   for (const kind of GOODS_KINDS) { const c = goodsCellPx(kind, size); if (c.page === page) paintGoods(ctx, kind, c.x, c.y, c.w, oneRoom); }
+}
+/** Lane retail-r2: the second block's layer (`page` 0), every cell of it. Its kinds have no family room. */
+export function paintGoods2Layer(ctx: Ctx2D, page: number, size: number): void {
+  ctx.fillStyle = '#2a2420'; ctx.fillRect(0, 0, size, size);
+  if (page !== 0) return;
+  for (const kind of GOODS_KINDS_2) { const c = goodsCellPx(kind, size); paintGoods(ctx, kind, c.x, c.y, c.w, false); }
 }
 
 /**

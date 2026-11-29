@@ -16,7 +16,8 @@
 import type { GoodsKind } from './retailGoods.js';
 import type { TypeFace } from './retailTypeFaces.js';
 import { retailRealOn } from './retailPages.js';
-import { INDIE_LOOKS, INDIE_TEMPLATES, indieDrawn, indieTemplateForTags } from './retailIndependents.js';
+import { INDIE_LOOKS, INDIE_R2_LOOKS, INDIE_TEMPLATES, indieDrawn, indieTemplateForTags } from './retailIndependents.js';
+import { retailIndie2On } from './retailIndie2.js';
 
 export const RETAIL_GROUND_DEFAULT = true;
 export function retailGroundEnabled(search?: string | null, env?: string | null): boolean {
@@ -215,6 +216,12 @@ export type TemplateLook = {
   /** Round 7: `plate` glazes the panes as dark reflective plate glass, with no goods (the interior is the shop-interiors
    *  lane's); absent: goods or the template's content. */
   window?: 'plate';
+  /** Lane retail-r2-20261129: `frame` draws no lettered board; the pui's head band is in the frame colour (a restaurant's
+   *  or salon's dark or white painted front with no sign board). */
+  board?: 'frame';
+  /** Lane retail-r2: the name lettered small on the glass of the widest pane, `at` up the glass, `ink` on a `ground`
+   *  strip (the lettering cell's ground: the dark of a dining room's glass, a salon's frosted film). */
+  glassWord?: { ink: string; ground: string; at: number };
 };
 const LOOKS_N: Record<RetailTemplate, TemplateLook> = {
   // Lane chain-logos-20261116 (David's note and Arnhem photo; round-7 readers on two Amsterdam fronts, retailBrandStyles.gen.ts):
@@ -342,10 +349,15 @@ export const REAL_ACCEPTED: ReadonlySet<RetailTemplate> = new Set<RetailTemplate
 /** Accepted: in REAL_ACCEPTED, or an independents' template that won and is on (retailIndependents.ts indieDrawn). */
 export const realAccepted = (t: string): boolean => REAL_ACCEPTED.has(t as RetailTemplate) || indieDrawn(t);
 const LOOKS_REAL = Object.fromEntries(Object.entries(LOOKS_N).map(([k, v]) => [k, { ...v, ...TEMPLATE_REAL[k as RetailTemplate] }])) as Record<RetailTemplate, TemplateLook>;
+// Lane retail-r2-20261129: round 1's eatery and beauty-salon looks re-looked (retailIndependents.ts INDIE_R2_LOOKS), only
+// with `retailIndie2` on; the goods and face only with retailReal, as every template's.
+const r2 = (looks: Record<RetailTemplate, TemplateLook>, real: boolean) => ({ ...looks, ...Object.fromEntries(Object.entries(INDIE_R2_LOOKS).map(([k, { goods, face, ...v }]) => [k, { ...looks[k as RetailTemplate], ...v, ...(real ? { goods, face } : {}) }])) }) as Record<RetailTemplate, TemplateLook>;
+const LOOKS_N_R2 = r2(LOOKS_N, false), LOOKS_REAL_R2 = r2(LOOKS_REAL, true);
 /** The templates' looks: with retailReal (retailPages.ts) the goods and faces are added; `?retailReal=0` is round n's. */
-export const TEMPLATE_LOOKS: Record<RetailTemplate, TemplateLook> = new Proxy(LOOKS_N, { get: (_, k: string) => (retailRealOn() && realAccepted(k) ? LOOKS_REAL : LOOKS_N)[k as RetailTemplate] });
+export const TEMPLATE_LOOKS: Record<RetailTemplate, TemplateLook> = new Proxy(LOOKS_N, { get: (_, k: string) => (retailRealOn() && realAccepted(k) ? (retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL) : (retailIndie2On() ? LOOKS_N_R2 : LOOKS_N))[k as RetailTemplate] });
 
-export const TRADE_WORDS = /^(BAKKERIJ|BAKKER|WARME|BANKETBAKKERIJ|KEURSLAGERIJ|SLAGERIJ|SLAGER|GROENTE|FRUIT|GROENTEN|RESTAURANT|SNACKBAR|SIGARENMAGAZIJN|TABAK|KAAS|KAASHANDEL)$/;
+// Lane retail-r2-20261129: the trades of its new fronts (Vishandel Molenaar, Juwelier Kenneth, Stomerij Supervorm).
+export const TRADE_WORDS = /^(BAKKERIJ|BAKKER|WARME|BANKETBAKKERIJ|KEURSLAGERIJ|SLAGERIJ|SLAGER|GROENTE|FRUIT|GROENTEN|RESTAURANT|SNACKBAR|SIGARENMAGAZIJN|TABAK|KAAS|KAASHANDEL|VISHANDEL|VISWINKEL|STOMERIJ|STOMERIJEN|JUWELIER|JUWELIERS|EDELSMID|GOUDSMID|MEUBELMAKERIJ|MEUBELMAKERS)$/;
 /** A name's words with trade words dropped when the business's own name remains; the trade alone otherwise. */
 export const ownWords = (all: string[]): string[] => { const own = all.filter(w => !TRADE_WORDS.test(w)); return own.length ? own : all; };
 /** The fascia text for a staged word: drops a trade word when the own name is also staged. A row staged before round 3b

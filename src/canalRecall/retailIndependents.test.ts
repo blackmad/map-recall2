@@ -6,11 +6,12 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { INDIE_ACCEPTED, INDIE_LOOKS, INDIE_TEMPLATES, indieDrawn, indieTemplateForTags, retailIndieEnabled } from './retailIndependents.js';
 import { REAL_ONLY_TEMPLATES, RETAIL_TEMPLATES, TEMPLATE_LOOKS, realAccepted, templateForTags } from './retailTemplates.js';
-import { GOODS_KINDS } from './retailGoods.js';
+import { GOODS_KINDS, GOODS_KINDS_2 } from './retailGoods.js';
 import { ORIGIN, meshBuildingFor, type Feature } from './threeBuildingFeatures.js';
 
-const g = globalThis as { __canalRecallRetailIndie?: boolean };
-const withIndie = <T>(on: boolean, f: () => T): T => { g.__canalRecallRetailIndie = on; try { return f(); } finally { delete g.__canalRecallRetailIndie; } };
+// Round 1's expectations, with round 2 (retailIndie2.ts, lane retail-r2-20261129) off; retailR2.test.ts covers round 2.
+const g = globalThis as { __canalRecallRetailIndie?: boolean; __canalRecallRetailIndie2?: boolean };
+const withIndie = <T>(on: boolean, f: () => T): T => { g.__canalRecallRetailIndie = on; g.__canalRecallRetailIndie2 = false; try { return f(); } finally { delete g.__canalRecallRetailIndie; delete g.__canalRecallRetailIndie2; } };
 
 test('flag: on by default, URL beats env', () => {
   assert.equal(retailIndieEnabled(null, null), true);
@@ -40,7 +41,7 @@ test('the independents: OSM categories the census found without a template (high
     [{ amenity: 'fast_food', name: 'Snackbar Babo' }, 'snackbar'],
     [{ shop: 'convenience', name: 'Groente en fruit Sener' }, 'greengrocer'],
     [{ shop: 'supermarket', brand: 'Albert Heijn', 'brand:wikidata': 'Q1653985', name: 'Albert Heijn' }, 'ah'],
-    [{ shop: 'jewelry', name: 'Gems by Shy' }, null], // no template yet
+    [{ shop: 'jewelry', name: 'Gems by Shy' }, null], // round 2's (retailR2.test.ts)
     [{ shop: 'hairdresser', name: 'Tony Hairstyling' }, 'hairdresser'],
   ];
   withIndie(true, () => { for (const [tags, want] of cases) assert.equal(templateForTags(tags), want, JSON.stringify(tags)); });
@@ -56,7 +57,7 @@ test('templates: appended after every earlier one (indices unchanged), real-only
   assert.deepEqual(RETAIL_TEMPLATES.slice(at + 1), [...INDIE_TEMPLATES]);
   for (const t of INDIE_TEMPLATES) {
     assert.ok(REAL_ONLY_TEMPLATES.includes(t), t);
-    assert.ok(GOODS_KINDS.includes(INDIE_LOOKS[t].goods), `${t}: goods ${INDIE_LOOKS[t].goods}`);
+    assert.ok([...GOODS_KINDS, ...GOODS_KINDS_2].includes(INDIE_LOOKS[t].goods as never), `${t}: goods ${INDIE_LOOKS[t].goods}`);
     assert.equal(TEMPLATE_LOOKS[t].word, 'name');
   }
 });

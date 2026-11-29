@@ -105,7 +105,8 @@ test('round 3c lettering: one textured bold-sans quad per letter, never wider th
     const named = retailFrontTris({ template: t, seed: 'x', word: 'KOEKEMANNETJE', letters: 99 }, e, 0.3, 0.3 + L, 0, 3.6).filter(tri => tri.layer === 99);
     assert.equal(retailFrontTris({ template: t, seed: 'x', word: 'KOEKEMANNETJE' }, e, 0.3, 0.3 + L, 0, 3.6).filter(tri => tri.layer === 99).length, 0);
     for (const tri of named) {
-      assert.equal(tri.hex, look.letters); assert.equal(tri.accentHex, look.fascia);
+      // Lane retail-r2: a board-less look letters its name on the glass, ink on the glass's ground.
+      assert.equal(tri.hex, look.glassWord?.ink ?? look.letters); assert.equal(tri.accentHex, look.glassWord?.ground ?? look.fascia);
       for (const [x] of tri.p) assert.ok(x >= 0.5 - 1e-6 && x <= 0.1 + L + 1e-6, `${t} on ${L} m: a letter at ${x}`);
     }
   }
@@ -284,8 +285,12 @@ const LOOK_PINS: Array<[string, string, string]> = [
   ['0363100012092013', 'ah', 'Albert Heijn, Kinkerstraat 89'],
   ['0363100012169187', 'ah', 'Albert Heijn, Westerstraat 79'],
   ['0363100012233666', 'hema', 'HEMA, Ferdinand Bolstraat 93A'],
-  // Round 5: Pouw's front is the 15 m white shopfront next door (retailHosting.ts SPILL), not its 23 m2 node unit.
-  ['0363100012165106', 'butcher', 'Keurslagerij Pouw, Haarlemmerdijk 95'],
+  // Round 5 spilled Pouw onto the 15 m white shopfront next door (retailHosting.ts SPILL). Lane retail-r2-20261129: that
+  // front is the jeweller Diva's (Haarlemmerdijk 97, OSM n11237905551), which now has a template and takes it; Pouw is on
+  // its own unit, as the panorama shows (recording_2025-07-03_06-23-16_00183: the keurslager's striped awning and
+  // SLAGERIJ blade on the narrow unit, the white front beside it) and as round 1's census expected (its (c) list).
+  ['0363100012176699', 'butcher', 'Keurslagerij Pouw, Haarlemmerdijk 95'],
+  ['0363100012165106', 'jeweller', 'Diva, Haarlemmerdijk 97'],
   ['0363100012173480', 'books', 'De Kookboekhandel, Haarlemmerdijk 133'],
   ['0363100012178799', 'bakery', 'Bakkerij Verhagen, Utrechtsestraat 61'],
   ['0363100012152738', 'doner', 'Kebab House, Ferdinand Bolstraat 23'],

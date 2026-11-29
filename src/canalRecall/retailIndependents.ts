@@ -22,8 +22,11 @@
 // of one of these templates is not drawn (the front is the plain pui, as before). Absent rows: nothing changes.
 // Only templates in INDIE_ACCEPTED draw; a category that lost its blind A/B stays off.
 import type { GoodsKind } from './retailGoods.js';
+import { retailIndie2On } from './retailIndie2.js';
 
-export const INDIE_TEMPLATES = ['eatery', 'takeaway', 'boutique', 'beautySalon', 'minimarket', 'coffeeBar'] as const;
+// Lane retail-r2-20261129 appends jewellers, furniture and interior shops, launderettes and vishandels (INDIE_R2); with
+// `?retailIndie2=0` (retailIndie2.ts) they are not classified or drawn, so indices and round 1 are unchanged.
+export const INDIE_TEMPLATES = ['eatery', 'takeaway', 'boutique', 'beautySalon', 'minimarket', 'coffeeBar', 'jeweller', 'furnishing', 'laundry', 'fishmonger'] as const;
 export type IndieTemplate = (typeof INDIE_TEMPLATES)[number];
 
 export const RETAIL_INDIE_DEFAULT = true;
@@ -48,9 +51,14 @@ export function retailIndieOn(): boolean {
  *      dark glass with no board, and a board and a room the photo lacks read worse than the plain pui. Their rows stay
  *      staged and undrawn; a later look (no board unless the photo has one) can re-run the A/B. */
 export const INDIE_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['takeaway', 'boutique', 'minimarket', 'coffeeBar']);
+/** Lane retail-r2-20261129: the templates round 2 adds or re-looks (`?retailIndie2=0` off). */
+export const INDIE_R2: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['eatery', 'beautySalon', 'jeweller', 'furnishing', 'laundry', 'fishmonger']);
+/** Round 2's that won their blind A/B (INDIE_R2_VERDICTS); drawn only with `retailIndie2` on. */
+export const INDIE_R2_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['eatery', 'beautySalon', 'jeweller', 'furnishing', 'laundry', 'fishmonger']);
 export const isIndieTemplate = (t: string): t is IndieTemplate => (INDIE_TEMPLATES as readonly string[]).includes(t);
-/** An indie template draws: the flag is on and it won its A/B. */
-export const indieDrawn = (t: string): boolean => isIndieTemplate(t) && retailIndieOn() && INDIE_ACCEPTED.has(t);
+/** An indie template draws: the flag is on and it won its A/B (round 2's: with `retailIndie2` on, round 1's: not re-looked). */
+export const indieDrawn = (t: string): boolean => isIndieTemplate(t) && retailIndieOn()
+  && (retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
 
 const has = (list: string | undefined, re: RegExp) => !!list && list.toLowerCase().split(/[;,]/).some(v => re.test(v.trim()));
 /**
@@ -66,15 +74,45 @@ export function indieTemplateForTags(tags: Record<string, string>): IndieTemplat
   if (shop === 'clothes' || shop === 'shoes' || shop === 'bag' || shop === 'boutique' || shop === 'fashion_accessories' || shop === 'fashion') return 'boutique';
   if (shop === 'beauty' || shop === 'massage' || shop === 'nails' || has(tags.beauty, /^nails$/)) return 'beautySalon';
   if (shop === 'convenience' || shop === 'supermarket') return 'minimarket';
+  if (!retailIndie2On()) return null;
+  // Lane retail-r2-20261129: the census's next categories (jewelry 20, furniture and interior 21, laundry and dry
+  // cleaning 11, seafood 10 generic fronts on the 22 streets).
+  if (shop === 'jewelry' || shop === 'watches') return 'jeweller';
+  if (shop === 'furniture' || shop === 'interior_decoration' || shop === 'lighting' || shop === 'bed') return 'furnishing';
+  if (shop === 'laundry' || shop === 'dry_cleaning') return 'laundry';
+  if (shop === 'seafood') return 'fishmonger';
   return null;
 }
 
 /** The looks (retailTemplates.ts TemplateLook fields; typed there to keep the import one way). */
-export const INDIE_LOOKS: Record<IndieTemplate, { fascia: string; letters: string; word: 'name'; content: 'counter' | 'shelves' | 'salon'; lit: boolean; goods: GoodsKind; face: 'serif' | 'condensed' | 'script' }> = {
+type IndieLook = { fascia: string; letters: string; word: 'name'; content: 'counter' | 'shelves' | 'salon'; lit: boolean; goods: GoodsKind; face: 'serif' | 'condensed' | 'script'; frame?: string; board?: 'frame'; glassWord?: { ink: string; ground: string; at: number } };
+export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   eatery: { fascia: '#2b2724', letters: '#efe6d2', word: 'name', content: 'counter', lit: false, goods: 'cafe', face: 'serif' },
   takeaway: { fascia: '#232323', letters: '#ffffff', word: 'name', content: 'counter', lit: true, goods: 'fastfood', face: 'condensed' },
   boutique: { fascia: '#e9e6e0', letters: '#262626', word: 'name', content: 'shelves', lit: true, goods: 'clothing', face: 'serif' },
   beautySalon: { fascia: '#f1eeea', letters: '#4a3a40', word: 'name', content: 'salon', lit: true, goods: 'hair', face: 'script' },
   minimarket: { fascia: '#f4f2ee', letters: '#c4161c', word: 'name', content: 'shelves', lit: true, goods: 'aisles', face: 'condensed' },
   coffeeBar: { fascia: '#ece8df', letters: '#3a2e26', word: 'name', content: 'counter', lit: false, goods: 'cafe', face: 'script' },
+  // Lane retail-r2-20261129, read off 10-16 panorama cuts per category (artifacts/retail-r2/contact, CC BY 4.0):
+  //   jeweller    a dark board, gold serif letters (Wirin, Topkapi, Gotu Lobi), small lit vitrines on a dark wall.
+  //   furnishing  a near-black board or front (Moooi, Le Feu, Fabricati), cream letters, a warm lit showroom.
+  //   laundry     a blue board with white letters (Kinker Stomerij, Supervorm, Wassalon), machines and bagged garments.
+  //   fishmonger  a white board, navy letters (Molenaar, Vishandel 't Centrum), white tiles and an iced counter.
+  jeweller: { fascia: '#262022', letters: '#d9b56a', word: 'name', content: 'shelves', lit: true, goods: 'jewels', face: 'serif' },
+  furnishing: { fascia: '#2a2724', letters: '#efe6d2', word: 'name', content: 'shelves', lit: true, goods: 'furnishing', face: 'serif' },
+  laundry: { fascia: '#2756a0', letters: '#ffffff', word: 'name', content: 'shelves', lit: true, goods: 'laundry', face: 'condensed' },
+  fishmonger: { fascia: '#f2f0ea', letters: '#1f3f73', word: 'name', content: 'counter', lit: true, goods: 'fish', face: 'condensed' },
+};
+
+/**
+ * Lane retail-r2-20261129: round 1's losers re-looked (David: "a no-board / dark-glass variant that matches what the
+ * panoramas show"). Round 1's judge: many real restaurants and salons are dark glass with no fascia board, and a board
+ * plus a bright room read worse than the plain pui. From the eatery and beauty contact sheets (Pastai, Zondag, Lucca Due,
+ * Pasta Pasta; Sabrinails, &Brows, Sara Beauty Spa, Himalaya): no lettered board, the pui's head in its frame colour;
+ * the name small on the glass; an eatery's room dim and warm (tables, pendant lamps: goods `dining`), a salon's white
+ * (a treatment chair and a nail table: goods `beauty`) behind white frames.
+ */
+export const INDIE_R2_LOOKS: Partial<Record<IndieTemplate, Partial<IndieLook>>> = {
+  eatery: { fascia: '#2b2724', letters: '#d9b56a', goods: 'dining', face: 'serif', lit: false, board: 'frame', glassWord: { ink: '#d9b56a', ground: '#241b15', at: 0.5 } },
+  beautySalon: { fascia: '#ece8e2', letters: '#5a4650', goods: 'beauty', face: 'script', lit: true, frame: '#ece8e2', board: 'frame', glassWord: { ink: '#6a4a58', ground: '#dedad7', at: 0.5 } },
 };
