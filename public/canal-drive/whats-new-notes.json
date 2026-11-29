@@ -3,6 +3,29 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "The Labouchère bank on the Singel",
+      "text": "Spuistraat 172, the 1906 Labouchère bank that runs through to the Singel and is now a hotel, stands where the game showed an empty lot: pale stone fronts with corner towers, bays, a mansard roof with dormers, and its gateway. And the glass annex of the Concertgebouw now meets the brick wing, with no gap between them.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-spuistraat-172.jpg",
+          "alt": "The Singel at the Spuistraat bank: before, an empty paved lot; after, a pale stone bank with towers, bays and a mansard roof",
+          "caption": "Spuistraat 172 from the Singel: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.3,
+              0.1,
+              0.45,
+              0.45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Restaurants, jewellers and more get real fronts",
       "text": "Restaurants now show a dark front with their name on the board and a dim dining room behind the glass. Jewellers, furniture shops, launderettes and fishmongers get fronts of their own too, and chain boards like Primera and Holland & Barrett take their real colours. Hanging signs now sit just above the awning instead of across the upstairs windows. Across fifteen high streets, about 220 more fronts are dressed.",
       "images": [
