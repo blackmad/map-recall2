@@ -4,6 +4,8 @@ import {addShell, type Surface} from './worship-shell';
 import {archSlab, disc, getSink, letters, patternPanel, put, ringFrame, ringSlab, segBand, setSink, slab, type Frame} from './nearbar-kit';
 import {turretFacets} from '../../src/canalRecall/landmarks/cornerTurret';
 import {clockDome} from '../../src/canalRecall/landmarks/clockDome';
+import {steppedGable} from '../../src/canalRecall/landmarks/steppedGable';
+import {reshapeShell} from './shell-gable-fit';
 import source from './weesperplein-4-footprints.json';
 
 /**
@@ -109,14 +111,19 @@ function oriel(b: BuildingTools, F: Frame, t: number, apothem: number, sides: nu
 export function buildWeesperplein4(_w: number, _d: number, b: BuildingTools) {
   const tower = clockDome({sides: 8, apothem: 2.8, centre: [2.85, -3.1], drum: [20.9, 28.9], cornice: {h: 0.35, out: 0.22}, dome: {rise: 3.0, finial: 0.7}, dials: {count: 4, y: 30.25, r: 0.9}});
   // The shell's tower (its stepped blocks in a plan box round the south bay, the bay front and south return running from the
-  // ground up the facade plane to 29-31 m) is flattened to the main roof at 21.25 m, which keeps the shell closed; walls
-  // left with no height drop out. The drum and copper dome stand on that cap.
-  const CAP = 21.25, inBox = (p: number[]) => p[0] > 25.3 && p[0] < 32.8 && p[2] > -4.9 && p[2] < 1.7;
-  const surfaces = src.surfaces.map(s => (s.rings[0].every(inBox) ? {...s, rings: s.rings.map(r => r.map(p => [p[0], Math.min(p[1], CAP), p[2]]))} : s));
+  // ground up the facade plane to 29-31 m) is flattened to the main roof at 21.25 m (reshapeShell's compress with s = 0, a
+  // vertex edit that keeps the shell closed); walls left with no height drop out. The drum and copper dome stand on that cap.
+  const CAP = 21.25, inBox = (x: number, z: number) => x > 25.3 && x < 32.8 && z > -4.9 && z < 1.7;
+  const surfaces = reshapeShell(src.surfaces, {compress: [{inside: inBox, y0: CAP, s: 0}]});
   const flat = (s: Surface) => s.type === 'WallSurface' && Math.max(...s.rings[0].map(p => p[1])) - Math.min(...s.rings[0].map(p => p[1])) < 0.02;
   addShell(b, {...src, surfaces} as never, {
     wall: 'brick', roof: 'slate', skip: s => flat(s),
-    wallFor: s => (Math.min(...s.rings[0].map(p => p[1])) > 21.55 ? 'ochre' : 'brick'),
+    wallFor: s => {
+      const r = s.rings[0], ys = r.map(p => p[1]);
+      if (Math.min(...ys) > 21.55) return 'ochre';
+      // the low rendered 1990 entrance block in the courtyard notch (x 0-12, z -5..7.5, roofs 3-8.6 m): white (w05-160)
+      return Math.max(...ys) < 8.7 && r.every(p => p[0] > -0.5 && p[0] < 12.5 && p[2] > -5 && p[2] < 7.6) ? 'concrete' : 'brick';
+    },
     roofFor: s => {
       const ys = s.rings[0].map(p => p[1]), lo = Math.min(...ys), hi = Math.max(...ys);
       if (lo > 23) return 'concrete';
@@ -128,6 +135,7 @@ export function buildWeesperplein4(_w: number, _d: number, b: BuildingTools) {
   weesperpleinFront(b, tower);
   canalFront(b);
   westSide(b);
+  southSide(b);
   setSink(sink0);
 }
 
@@ -256,19 +264,89 @@ function canalFront(b: BuildingTools) {
   slab(b, F, L / 2, CORNICE + 0.8, L - 0.04, 0.16, 0.38, 'stone');
 }
 
-/** The side-street wing (edge 0, read on the 43 deg oblique 2022/2025 crops, +-0.5 m): the arched gateway with the arms panel, an arched window. */
+/** Round-headed window: stone surround, glass, a transom at the springing and a centre mullion. */
+function archWin(b: BuildingTools, F: Frame, t: number, w: number, y0: number, y1: number, out = 0) {
+  archSlab(b, F, t, y0 - 0.08, w + 0.24, y1 - y0 + 0.2, 0.06, 'stone', out);
+  archSlab(b, F, t, y0, w, y1 - y0, 0.12, 'glass', out);
+  slab(b, F, t, y1 - w / 2 - 0.04, w, 0.07, 0.18, 'frame', out);
+  slab(b, F, t, y0, 0.07, y1 - y0 - w / 2, 0.18, 'frame', out);
+  slab(b, F, t, y0 - 0.2, w + 0.3, 0.12, 0.2, 'stone', out);
+}
+
+/**
+ * The side street (edge 0, 20.25 m, t from the canal end; 3DBAG sections: canal block to t 7.5 at 21.3 m, a low link to
+ * t 10.5 at 10.2 m, the stepped-gable wing to t 15.1 at 21.3 m, the gateway block to the south end at 28.1 m). Read from
+ * TMX7316010203-002544_pano_0000_002309 (2022, w03-251.jpg, 43 deg oblique) and the 2025 crop w03-251.alt.jpg; the
+ * oblique crops disagree on positions by metres, so the bays are laid out in the 3DBAG sections, +-0.7 m.
+ */
 function westSide(b: BuildingTools) {
-  const F = EW.f, g = 17.6;
-  archSlab(b, F, g, 0, 4.3, 5.7, 0.12, 'stone');
-  slab(b, F, g, 0, 3.5, 3.4, 0.18, 'sandstone');
-  archSlab(b, F, g, 3.4, 3.5, 1.75, 0.18, 'glass');
+  const F = EW.f;
+  // the low link: small round-headed lights at the ground, two storeys of paired sashes, a cornice
+  for (const t of [8.35, 9.65]) {
+    archWin(b, F, t, 0.6, 0.9, 2.7);
+    win(b, F, t, 0.6, 3.9, 6.3, {sill: true});
+    win(b, F, t, 0.6, 7.0, 8.9, {sill: true});
+  }
+  slab(b, F, 9.0, 9.55, 3.0, 0.22, 0.22, 'stone');
+  // the stepped-gable wing at the canal end (t 0-7.5, 21.3 m; it lines up with the 3DBAG block on the camera-matched
+  // overlay of the 2022 crop): a narrow and a wide round-arched window at the ground, a stone console carrying an iron
+  // balcony under the first-floor pair, three storeys of stone-framed sashes on its left half (the right half is blank
+  // brick with a downpipe), and the crow-stepped crown over the 21.3 m wall
+  archWin(b, F, 1.4, 1.0, 0.9, 3.4);
+  archWin(b, F, 3.6, 2.0, 0.9, 4.0);
+  for (const [y, w, o] of [[4.35, 2.4, 0.3], [4.6, 2.2, 0.55], [4.85, 2.4, 0.75]] as const) slab(b, F, 2.7, y, w, 0.25, o, 'stone');
+  railing(b, F, 2.7, 2.3, 5.1, 0.95, 0.4);
+  for (const [t, w] of [[1.4, 0.7], [2.3, 0.7], [3.1, 0.7], [4.3, 1.0]] as const) win(b, F, t, w, 5.4, 8.3, {seg: true});
+  for (const [t, w] of [[1.4, 0.7], [4.3, 1.0]] as const) win(b, F, t, w, 9.6, 12.4, {seg: true});
+  for (const [t, w] of [[2.3, 0.9], [4.3, 1.2]] as const) win(b, F, t, w, 13.5, 17.6, {seg: true});
+  slab(b, F, 3.75, 20.3, 7.3, 0.2, 0.24, 'stone');
+  const g = steppedGable({width: 7.3, y0: 21.3, stepsPerSide: 3, rise: 1.1, run: 0.8, coping: 0.14, overhang: 0.05});
+  for (const r of g.tiers) slab(b, F, 3.75 + (r.t0 + r.t1) / 2, r.y0, r.t1 - r.t0, r.y1 - r.y0, 0.45, 'brick');
+  for (const c of g.copings) slab(b, F, 3.75 + (c.t0 + c.t1) / 2, c.y, c.t1 - c.t0, c.h, 0.5, 'stone', 0.06);
+  // the middle block (t 10.5-15.1, 21.3 m): arched door and a wide arched window at the ground, three storeys of sashes
+  archSlab(b, F, 11.45, 0, 1.6, 3.6, 0.1, 'stone');
+  slab(b, F, 11.45, 0, 1.2, 2.6, 0.2, 'sandstone');
+  archSlab(b, F, 11.45, 2.6, 1.2, 0.8, 0.16, 'glass');
+  archWin(b, F, 13.6, 2.0, 0.9, 4.0);
+  for (const [a0, a1] of [[5.4, 8.3], [9.6, 12.4], [13.5, 17.0]] as const) for (const [t, w] of [[11.45, 0.9], [13.6, 1.4]] as const) win(b, F, t, w, a0, a1, {seg: true});
+  // the gateway block: the arched gateway with the Amsterdam arms panel and four storeys of tall windows above
+  const gt = 17.6;
+  archSlab(b, F, gt, 0, 4.3, 5.7, 0.12, 'stone');
+  slab(b, F, gt, 0, 3.5, 3.4, 0.18, 'sandstone');
+  archSlab(b, F, gt, 3.4, 3.5, 1.75, 0.18, 'glass');
   // Amsterdam arms panel beside the gateway: red field, black pale, three white saltires drawn as squares
-  slab(b, F, g - 2.75, 5.9, 0.85, 1.1, 0.06, 'red');
-  slab(b, F, g - 2.75, 5.9, 0.3, 1.1, 0.12, 'canopyGlass');
-  for (const y of [6.08, 6.4, 6.72]) slab(b, F, g - 2.75, y, 0.18, 0.18, 0.18, 'frame');
-  const w = 11.1;
-  archSlab(b, F, w, 0.95, 2.4, 3.55, 0.12, 'stone');
-  archSlab(b, F, w, 1.1, 2.0, 3.25, 0.18, 'glass');
-  slab(b, F, w, 1.1, 2.0, 0.08, 0.24, 'frame');
-  slab(b, F, w, 2.6, 2.0, 0.07, 0.24, 'frame');
+  slab(b, F, gt - 1.95, 5.9, 0.6, 1.1, 0.06, 'red');
+  slab(b, F, gt - 1.95, 5.9, 0.22, 1.1, 0.12, 'canopyGlass');
+  for (const y of [6.08, 6.4, 6.72]) slab(b, F, gt - 1.95, y, 0.15, 0.15, 0.18, 'frame');
+  for (const [a, c] of [[7.3, 10.2], [11.2, 14.2], [15.2, 18.4], [19.4, 22.4], [23.4, 26.0]] as const) for (const t of [16.6, 18.8]) win(b, F, t, 1.3, a, c, {seg: true});
+}
+
+/**
+ * The courtyard (south) walls, read through the gate of the Weesperstraat side on recording_2025-06-19_04-38-42_00590
+ * (2025, w05-160.alt.jpg: the facade stands ~6 m behind the rectified plane, so 38 px/m, h = 20.5 - (y - 700) / 38) and
+ * over the neighbouring 1803 hall on TMX7315120208-000070_pano_0019_000715 (2016, w04-163.alt.jpg): a brick wall with two-
+ * storey round-headed windows (2.6 m wide, 9.0-14.3 m, 3.8 m pitch) and smaller round-headed lights above (1.6 m wide,
+ * 16.3-18.9 m, 2.55 m pitch), under the 1990 glazed roof storey on a white overhang at 20.5 m. Edge 13 is the party wall
+ * with the 1971 office (BAG 0363100012182921) and stays blank; below 8.6 m edge 3 is hidden by the 1803 hall (BAG
+ * 0363100012165756), which is not this pand and is not drawn.
+ */
+function southSide(b: BuildingTools) {
+  const inner = {f: {origin: [0.74, -1.92] as [number, number], tangent: [0.9586, -0.2849] as [number, number], n: [0.2849, 0.9586] as [number, number]}, len: 8.0};
+  const walls: {F: Frame; len: number; big: number[]; small: number[]; top: number}[] = [
+    {F: ringFrame(src.facadeRing, 3).f, len: 11.4, big: [1.9, 5.7, 9.5], small: [1.6, 4.15, 6.7, 9.25], top: 27.8},
+    {F: ringFrame(src.facadeRing, 7).f, len: 4.4, big: [2.2], small: [1.0, 3.4], top: 28.0},
+    {F: inner.f, len: inner.len, big: [2.1, 5.9], small: [1.3, 3.85, 6.4], top: 27.9},
+  ];
+  for (const w of walls) {
+    for (const t of w.big) archWin(b, w.F, t, 2.6, 9.0, 14.3);
+    for (const t of w.small) archWin(b, w.F, t, 1.5, 16.3, 18.9);
+    slab(b, w.F, w.len / 2, 15.3, w.len - 0.1, 0.18, 0.16, 'stone');
+    // the roof storey: white overhang, grey louvred cladding, a glazed band with mullions
+    slab(b, w.F, w.len / 2, 20.4, w.len - 0.04, 0.3, 0.7, 'concrete');
+    slab(b, w.F, w.len / 2, 20.7, w.len - 0.1, w.top - 20.8, 0.08, 'ochre');
+    const gw = w.len - 2.0;
+    slab(b, w.F, w.len / 2, 22.0, gw, 4.2, 0.14, 'glass');
+    const n = Math.max(1, Math.round(gw / 1.3));
+    for (let k = 0; k <= n; k++) slab(b, w.F, w.len / 2 - gw / 2 + (gw * k) / n, 22.0, 0.08, 4.2, 0.2, 'ochre');
+  }
 }

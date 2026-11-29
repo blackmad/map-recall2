@@ -141442,7 +141442,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -27.485076904296875,
+          -27.906095504760742,
           -4.7683716530855236e-8,
           -29.248802185058594
         ],
@@ -141463,13 +141463,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 60.994388580322266,
+        "widthMetres": 61.41540718078613,
         "heightMetres": 32.950000810623166,
         "depthMetres": 36.617802143096924,
         "depthCoverage": 0.6102967023849487
       },
-      "triangles": 29094,
-      "bytes": 396956,
+      "triangles": 37406,
+      "bytes": 501136,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }

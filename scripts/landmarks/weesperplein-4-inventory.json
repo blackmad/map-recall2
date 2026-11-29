@@ -303,32 +303,68 @@
    "checked": true,
    "items": [
     {
+     "id": "ww-stepped-gable",
+     "kind": "other",
+     "where": "crow-stepped gable crowning the wing at the canal end of the side street (t 0-7.5)",
+     "approxSizeM": [
+      7.3,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002544_pano_0000_002309",
+     "how": "steppedGable.ts: three treads a side, 1.1 m rises, 0.8 m runs, stone copings, on the 21.3 m shell wall"
+    },
+    {
+     "id": "ww-bay-console",
+     "kind": "balcony-ironwork",
+     "where": "stepped stone console carrying a small iron balcony under the first-floor window pair",
+     "approxSizeM": [
+      2.4,
+      1.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002544_pano_0000_002309",
+     "how": "three stepped stone slabs and a barred railing"
+    },
+    {
      "id": "ww-gateway",
      "kind": "window-shape",
-     "where": "large round-arched gateway with a stone surround at the wing's end, an Amsterdam arms (XXX) tile panel over it",
+     "where": "large round-arched gateway with a stone surround at the south end, an Amsterdam arms (XXX) tile panel beside it",
      "approxSizeM": [
       3.6,
       5.2
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-19_04-38-42_00317",
-     "how": "arched stone surround and dark opening on the shell wall; the arms panel as a small red/black pattern panel",
-     "note": "positions read on the 43 deg oblique crop, about +-0.5 m"
+     "how": "arched stone surround, dark doors and glazed fanlight; the arms panel as red field, black pale and three white squares",
+     "note": "positions read on the 43 deg oblique crops, about +-0.7 m"
     },
     {
      "id": "ww-arched-windows",
      "kind": "window-shape",
-     "where": "round-arched ground-floor window and door in stone surrounds",
+     "where": "round-arched door and wide arched window at the wing's ground floor; small arched lights in the low link",
      "approxSizeM": [
       2.0,
       3.2
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-19_04-38-42_00317",
-     "how": "arched glass and stone ring on the shell wall"
+     "how": "stone surround, glass, transom and mullion; the door as a dark leaf under a glazed fanlight"
+    },
+    {
+     "id": "ww-windows",
+     "kind": "window-shape",
+     "where": "three storeys of stone-framed sashes with segmental heads on the wing, four storeys on the gateway block, paired sashes on the low link",
+     "approxSizeM": [
+      1.3,
+      3.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002544_pano_0000_002309",
+     "how": "win() with segmental stone heads"
     }
    ],
-   "note": "West side of the pand on the side street (edge 0, 20.2 m), read only obliquely (43 deg, 2022; 2025 alt): a lower red-brick wing with arched ground-floor openings, a corbelled bay console, an Amsterdam-arms tile panel by the big arched gateway at its end."
+   "note": "West side on the side street (edge 0, 20.2 m), read only obliquely (43 deg, 2022; 2025 alt); the crops disagree on positions by metres, so bays are laid out in the 3DBAG sections as the camera-matched overlay lines them up: stepped-gable wing t 0-7.5 (21.3 m), low link to 10.5 (10.2 m), middle block to 15.1 (21.3 m), gateway block to the south end (28.1 m)."
   },
   {
    "tag": "w04-163",
@@ -342,8 +378,33 @@
    "panoId": "TMX7315120208-000070_pano_0019_000715",
    "capturedAt": "2016-06-07",
    "checked": true,
-   "items": [],
-   "note": "A one-storey 1910 wing of the pand under a hipped red pantile roof with a dormer; plain brick with white-framed windows and stone sills. Nothing notable beyond the massing, which the shell and the pantile roof give."
+   "items": [
+    {
+     "id": "ws-arched-windows",
+     "kind": "window-shape",
+     "where": "courtyard walls above the neighbouring hall: two-storey round-headed windows and smaller round-headed lights above",
+     "approxSizeM": [
+      2.6,
+      5.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_00590",
+     "how": "archWin rows at 9.0-14.3 m (3.8 m pitch) and 16.3-18.9 m (2.55 m pitch) on edges 3, 7 and the inner courtyard wall"
+    },
+    {
+     "id": "ws-roof-storey",
+     "kind": "canopy",
+     "where": "1990 glazed roof storey on a white overhang over the courtyard walls",
+     "approxSizeM": [
+      11.4,
+      7.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_04-38-42_00590",
+     "how": "white overhang slab at 20.4 m, grey cladding, a glazed band with mullions"
+    }
+   ],
+   "note": "The one-storey hall under red pantiles with a dormer in front of this wall is the neighbouring pand BAG 0363100012165756 (bouwjaar 1803), not this pand, and is not drawn; checked on the PDOK BAG WFS outlines over the 2025 orthophoto. Behind it the pand's own courtyard wall rises to the 1990 roof storey (3DBAG 28 m)."
   },
   {
    "tag": "w05-160",
@@ -358,7 +419,7 @@
    "capturedAt": "2025-06-19",
    "checked": true,
    "items": [],
-   "note": "Courtyard side behind railings, mostly hidden by the modern neighbour; nothing notable."
+   "note": "Through the gate: the pand's white rendered low entrance block in the courtyard notch (3DBAG 7.2 m, drawn white) and behind it the brick courtyard wall with round-headed windows and the glazed roof storey (items under w04-163). The glass office on the right is BAG 0363100012182921 (1971), not this pand; edge 13 is the party wall with it and stays blank."
   },
   {
    "tag": "w06-250",
@@ -373,7 +434,7 @@
    "capturedAt": "2016-06-07",
    "checked": true,
    "items": [],
-   "note": "Gable end of the small two-storey wing house with bargeboards; ordinary windows, nothing notable beyond the massing."
+   "note": "The two-storey house with the bargeboard gable on the left and the glass office on the right are neighbours (BAG 0363100012165756 and 0363100012182921), not this pand; the pand's edge 12 here is the 4.1 m side of its low white entrance block."
   },
   {
    "tag": "w07-161",
@@ -388,7 +449,7 @@
    "capturedAt": "2016-06-07",
    "checked": true,
    "items": [],
-   "note": "Front of the small two-storey wing house with a curved eaves cornice; ordinary windows, nothing notable beyond the massing."
+   "note": "The two-storey house with the curved eaves cornice belongs to the neighbouring pand BAG 0363100012165756 (bouwjaar 1803) standing in front of the courtyard notch; not drawn."
   }
  ],
  "sources": [
