@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Every storefront spec checked against its newest photo (r25-i, 2026-11-29)
+
+- **Why.** Pasta e Pizza on Van Woustraat had been drawn as a 5 m mint box (David: "wtf is this hideousness"), so all 302 hand specs in `storefrontSpecs.ts` were read against their newest panorama.
+- **Result:** 169 fine; 65 misread and 2 broken respecced (Anjappar was a 5.8 m grey box, now a red lettered awning; Cinq's floating letters and brown tower repaint removed); 11 gone and nulled; 20 hidden under installed models left alone; 35 left for want of a usable capture. Each changed line carries a `// r25-i 2026-11-29` reason. 291 fronts are built.
+- `storefrontSpecs.ts`, `storefrontWalls.generated.ts` and `storefronts.ts` joined the world pipeline's CODE list, so a spec edit now invalidates the cells instead of waiting for a forced recompile.
+
 ## House doors inside shop spans; one fascia and one board per span (2026-11-29)
 
 - **Why.** A shop spread over several houses (AH 142-H on Jan Pieter Heijestraat, over 7 panden) painted glass across the street doors to the flats above, and its fascia stepped from house to house (Wiel tot Wiel). David: "we need to keep residential entrances interspersed"; "should probably try to make this even".
