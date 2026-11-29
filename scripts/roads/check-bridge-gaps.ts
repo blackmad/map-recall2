@@ -2,7 +2,9 @@
 // way probed as scripts/roads/probe-bridge-gaps.ts does, with the fix (at most maxGapM2 of carriageway off the road)
 // and without it (`bridgeGaps: false`, at least pinMin: the pin is live). Exit 1 on a failed check.
 //
-//   npx tsx scripts/roads/check-bridge-gaps.ts [--only=id,id]
+//   npx tsx scripts/roads/check-bridge-gaps.ts [--only=id,id] [--shard=i/n]
+//
+// --shard=i/n runs every n-th regression from the i-th (check:canal runs the shards side by side, 2026-11-29).
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -19,6 +21,7 @@ const read = async (path: string) => {
   return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b);
 };
 const only = process.argv.find(a => a.startsWith('--only='))?.slice(7).split(',');
+const shard = process.argv.find(a => a.startsWith('--shard='))?.slice(8).split('/').map(Number) as [number, number] | undefined;
 
 const cached = (store: GroundStore) => {
   const cache = new Map<string, BuiltCell>();
@@ -35,8 +38,9 @@ await on.init(); await dryOn.init(); await off.init();
 const cellOn = cached(on), cellDry = cached(dryOn), cellOff = cached(off);
 let failed = 0;
 const check = (ok: boolean, msg: string) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`); if (!ok) failed++; };
-for (const reg of BRIDGE_GAPS) {
+for (const [index, reg] of BRIDGE_GAPS.entries()) {
   if (only && !only.includes(reg.id)) continue;
+  if (shard && index % shard[1] !== shard[0]) continue;
   const [x, y] = toLocal(reg.at[0], reg.at[1]), key = on.cellAt(x, y), ids = new Set([reg.way]);
   const [a] = reg.dry ? await probeCell(dryOn, key, cellDry, ids) : await probeCell(on, key, cellOn, ids), [b] = await probeCell(off, key, cellOff, ids);
   if (!a || !b) { check(false, `${reg.id}: way ${reg.way} not found as a bridge way in cell ${key}`); continue; }

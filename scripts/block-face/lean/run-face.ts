@@ -2,7 +2,7 @@
  * Lean face pipeline: stages 1-6 for ONE face, state in files, staged output only (never installs).
  *
  *   node --import tsx scripts/block-face/lean/run-face.ts --face=<id> [--author-model=claude-sonnet-5-5] [--judge-model=claude-sonnet-5-5]
- *        [--partition-model=claude-haiku-5-5] [--no-judge] [--patch-rounds=2] [--retail=allow] [--ledger-face=<face>#2 (a rerun's own cap account)]
+ *        [--partition-model=claude-haiku-5-5] [--no-judge] [--patch-rounds=2] [--retail=allow|hold] [--ledger-face=<face>#2 (a rerun's own cap account)]
  *
  * State: scripts/block-face/faces/<face>/lean.json (facts summary, partition, designs, checks, judge, tokens, status).
  * Images and rounds: artifacts/lean-faces/<face>/{plots/, r0/, r1/, ...}; the staged result is
@@ -16,12 +16,12 @@ import path from 'node:path';
 import {expandToIntent, type FaceDesigns, type LeanDesign, type LeanPlot} from '../../../src/canalRecall/blockFace/lean/designs.ts';
 import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import type {Partition} from '../../../src/canalRecall/blockFace/lean/partition.ts';
-import {scaleWall, SELF_CHECK} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
+import {scaleWall, SELF_CHECK, wallTowardPhoto} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {FACE_CAP_TOKENS, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
 import {faceFacts, FACES, LEAN_OUT} from './facts.ts';
 import {partitionFace} from './partition.ts';
-import {authorDesign} from './author.ts';
+import {authorFace} from './author.ts';
 import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
 import {leanContinuity} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
@@ -57,44 +57,73 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const ff = await faceFacts(face);
   state.stages.facts = {plots: ff.plots.map(p => ({pandId: p.pandId, address: p.address, year: p.builtYear, widthM: p.widthM, eaves: p.eaves, storeys: p.storeys, cols: p.windowCols, rows: p.upperWindowRows, wall: p.wall?.hex ?? null, ground: p.ground.use, retailTemplate: p.retailTemplate}))};
   const retail = ff.plots.filter(p => p.retailTemplate).map(p => p.pandId);
-  if (retail.length && !laneAuthored(face) && !(o.retail === 'allow' || RETAIL_BOTH_WAYS.has(face))) return stop('held:retail-conflict', `${retail.length} plot(s) carry a retail-template shopfront the chunk would replace: ${retail.map(p => p.slice(-6)).join(', ')}`);
+  if (retail.length && !laneAuthored(face) && o.retail !== 'allow' && !(o.retail === undefined && RETAIL_BOTH_WAYS.has(face))) return stop('held:retail-conflict', `${retail.length} plot(s) carry a retail-template shopfront the chunk would replace: ${retail.map(p => p.slice(-6)).join(', ')}`);
 
   // 2. Partition.
-  const {partition} = await partitionFace(ff, {model: o.partitionModel, noModel: false});
+  const {partition} = await partitionFace(ff, {model: o.partitionModel, noModel: false, ledgerFace});
   state.stages.partition = {method: partition.method, designs: partition.designs, unclear: partition.unclear};
   const number = (id: string) => ff.plots.findIndex(p => p.pandId === id) + 1;
   console.log(`${face}: partition ${partition.designs.map(d => `${d.id}[${d.plots.map(number).join(',')}]`).join(' ')} (${partition.method})`);
 
-  // 3. Design: one author call per design (+ at most one repair).
+  // 3. Design: ONE author call for every design of the face (+ at most one repair call), then the code settlement.
   const designs: LeanDesign[] = [], plots: LeanPlot[] = [], schemaLimits: {component: string; what: string}[] = [], authorLog: any[] = [];
+  if (tokens() >= FACE_CAP_TOKENS) return stop('stopped:cap', 'cap reached before authoring');
+  const fa = await authorFace(ff, partition.designs, {model: o.authorModel, backend: o.authorBackend, ledgerFace});
+  state.stages.authorCalls = fa.calls;
   for (const d of partition.designs) {
-    if (tokens() >= FACE_CAP_TOKENS) return stop('stopped:cap', `cap reached before authoring ${d.id}`);
-    const r = await authorDesign(ff, d, {model: o.authorModel, backend: o.authorBackend, ledgerFace});
-    authorLog.push({design: d.id, plots: d.plots.map(number), calls: r.calls, firstErrors: r.firstErrors, errors: r.errors, settled: r.settled ?? []});
-    if (!r.design) { state.stages.author = authorLog; return stop(tokens() >= FACE_CAP_TOKENS ? 'stopped:cap' : 'held:author-invalid', `${d.id}: ${r.errors.slice(0, 3).join('; ')}`); }
+    const r = fa.byDesign.get(d.id);
+    authorLog.push({design: d.id, plots: d.plots.map(number), firstErrors: r?.firstErrors, errors: r?.errors, settled: r?.settled ?? []});
+    if (!r?.design) { state.stages.author = authorLog; return stop(tokens() >= FACE_CAP_TOKENS ? 'stopped:cap' : 'held:author-invalid', fa.errors.slice(0, 3).join('; ') || `${d.id}: no design`); }
     designs.push(r.design); plots.push(...r.plots!);
     for (const l of r.answer?.schemaLimits ?? []) schemaLimits.push({component: l.component, what: `${l.what} (plots ${d.plots.map(number).join(', ')})`});
   }
   state.stages.author = authorLog;
   plots.sort((a, b) => number(a.pandId) - number(b.pandId));
+  const rowEaves = new Set(plots.filter(p => p.eavesAtRow).map(p => p.pandId));
 
   // 4. Expand.
   const fd: FaceDesigns = {face, street: ff.street, designs, plots, schemaLimits,
     sources: [{id: `strip-${ff.stripDate}`, kind: 'street-panorama', capturedAt: ff.stripDate, image: path.relative(process.cwd(), ff.strip.image), license: 'Gemeente Amsterdam panorama, CC BY 4.0'}] as any,
-    continuity: leanContinuity(ff, partition),
-    authoring: {author: `lean-faces pipeline (author ${state.models.author})`, passes: 1, startedAt: state.startedAt, note: 'scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per design, numeric self-check, structure judge'}};
+    continuity: leanContinuity(ff, partition, rowEaves),
+    authoring: {author: `lean-faces pipeline (author ${state.models.author})`, passes: 1, startedAt: state.startedAt, note: 'scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge'}};
   const designOf = new Map(partition.designs.flatMap(d => d.plots.map(p => [p, d.id] as const)));
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
   const rounds: SelfCheckRun[] = [];
   let intent = expandToIntent(fd);
   for (let k = 0; k <= (o.patchRounds ?? 2); k++) {
-    const run = await selfCheck(ff, intent, designOf, `r${k}`);
+    let run: SelfCheckRun;
+    // A compile the kit refuses (ceintuurbaan-157-191: pand 163860's BAG front is no straight wall) ends the run as
+    // `failed` with the reason, after the tokens are spent; the page shows it rather than a stack trace.
+    try { run = await selfCheck(ff, intent, designOf, `r${k}`, rowEaves); }
+    catch (e) { state.stages.author = authorLog; return stop('failed', `compile: ${(e as Error).message.split('\n')[0]}`); }
     rounds.push(run);
     console.log(`${face} r${k}: ${run.checks.map(c => `${c.pass ? 'ok' : 'FAIL'} ${c.id}${c.design ? '/' + c.design : ''}`).join(' | ')}`);
     const col = run.colour;
     const [lo, hi] = SELF_CHECK.overDrawn;
-    if (col.pass || !Number.isFinite(col.median)) break;
+    if (k === (o.patchRounds ?? 2)) break;
+    if (col.pass || !Number.isFinite(col.median)) {
+      // Per-plot wall patch (wallTowardPhoto): plots facade-compare reads off the photo get their own brick.
+      const off = ff.plots.map((p, i) => ({p, w: run.walls[i]})).filter(x => x.w && !x.w.pass);
+      if (!off.length) break;
+      for (const {p, w} of off) {
+        const lp = fd.plots.find(x => x.pandId === p.pandId)!, d = fd.designs.find(x => x.id === lp.design)!;
+        // A coursed wall (`bands: courses`) shows its band colour over much of the wall (bilder-236022-167243 plot 1
+        // drew a dark brick front yellow): the band moves with the brick.
+        if (d.design) {
+          const pal = d.design.palette as any, coursed = (d.design.fronts?.[0] as any)?.bands === 'courses';
+          if (pal?.brick) pal.brick = wallTowardPhoto(pal.brick, w!.photo, w!.model);
+          if (coursed && pal?.band) pal.band = wallTowardPhoto(pal.band, w!.photo, w!.model);
+          continue;
+        }
+        const base = lp.placement?.paletteOverrides?.brick ?? (d.type ? Object.values(d.type.palettes)[0]?.brick : undefined);
+        if (!base) continue;
+        lp.placement = {...(lp.placement ?? {}), paletteOverrides: {...(lp.placement?.paletteOverrides ?? {}), brick: wallTowardPhoto(base, w!.photo, w!.model), wallTint: 'measured'}} as any;
+      }
+      intent = expandToIntent(fd);
+      console.log(`${face}: wall patch toward the photo on plots ${off.map(x => number(x.p.pandId)).join(', ')}`);
+      continue;
+    }
     // Colour patch: scale every measured wall by the face's strip-over-drawn ratio (clamped into the bar's middle).
     const ratio = Math.max(0.5, Math.min(2, col.median));
     for (const d of fd.designs) {
@@ -133,5 +162,5 @@ if (process.argv[1]?.endsWith('lean/run-face.ts')) {
   const face = arg('face');
   if (!face) throw Error('Use --face=<id>');
   await runFace(face, {authorModel: arg('author-model'), judgeModel: arg('judge-model'), partitionModel: arg('partition-model'), judge: !process.argv.includes('--no-judge'),
-    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, retail: arg('retail') === 'allow' ? 'allow' : 'hold', ledgerFace: arg('ledger-face')});
+    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face')});
 }

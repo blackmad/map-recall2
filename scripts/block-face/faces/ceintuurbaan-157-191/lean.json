@@ -1,0 +1,545 @@
+{
+ "face": "ceintuurbaan-157-191",
+ "startedAt": "2026-11-29T20:19:55.675Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-sonnet-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012236440",
+     "address": "Ceintuurbaan 157A",
+     "year": 1888,
+     "widthM": 17.12,
+     "eaves": {
+      "bagM": 16.49,
+      "skylineM": 15.32,
+      "useM": 15.32,
+      "why": "strip skyline 15.32 m (3DBAG 16.49)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 4,
+     "rows": 2,
+     "wall": "#f7cc8a",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012163961",
+     "address": "Ceintuurbaan 159",
+     "year": 1888,
+     "widthM": 6.16,
+     "eaves": {
+      "bagM": 13.87,
+      "skylineM": 21.82,
+      "useM": 13.87,
+      "why": "3DBAG (skyline 21.82 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#f0c78b",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012164626",
+     "address": "Ceintuurbaan 161",
+     "year": 1890,
+     "widthM": 6.04,
+     "eaves": {
+      "bagM": 16.99,
+      "skylineM": 16.3,
+      "useM": 16.3,
+      "why": "strip skyline 16.3 m (3DBAG 16.99)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#f5be7f",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161742",
+     "address": "Ceintuurbaan 163",
+     "year": 1890,
+     "widthM": 6.04,
+     "eaves": {
+      "bagM": 16.41,
+      "skylineM": 16.3,
+      "useM": 16.3,
+      "why": "strip skyline 16.3 m (3DBAG 16.41)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#f2ba7a",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012166175",
+     "address": "Ceintuurbaan 165",
+     "year": 1890,
+     "widthM": 6.04,
+     "eaves": {
+      "bagM": 16.31,
+      "skylineM": null,
+      "useM": 16.31,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#ebbf7d",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160287",
+     "address": "Ceintuurbaan 167",
+     "year": 1890,
+     "widthM": 6.04,
+     "eaves": {
+      "bagM": 16.59,
+      "skylineM": 16.2,
+      "useM": 16.2,
+      "why": "strip skyline 16.2 m (3DBAG 16.59)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#947550",
+     "ground": "shop",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012158646",
+     "address": "Ceintuurbaan 169",
+     "year": 1890,
+     "widthM": 6.04,
+     "eaves": {
+      "bagM": 16.27,
+      "skylineM": 16.65,
+      "useM": 16.65,
+      "why": "strip skyline 16.65 m (3DBAG 16.27)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 4,
+     "rows": null,
+     "wall": "#957650",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163561",
+     "address": "Ceintuurbaan 171",
+     "year": 1890,
+     "widthM": 6.04,
+     "eaves": {
+      "bagM": 16.36,
+      "skylineM": null,
+      "useM": 16.36,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#f3ca87",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163475",
+     "address": "Ceintuurbaan 173",
+     "year": 1889,
+     "widthM": 6.39,
+     "eaves": {
+      "bagM": 17.12,
+      "skylineM": 19.6,
+      "useM": 19.6,
+      "why": "strip skyline 19.6 m (3DBAG 17.12)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#f1cf90",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159758",
+     "address": "Ceintuurbaan 175",
+     "year": 1889,
+     "widthM": 4.23,
+     "eaves": {
+      "bagM": 16.86,
+      "skylineM": 16.9,
+      "useM": 16.9,
+      "why": "strip skyline 16.9 m (3DBAG 16.86)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#f3d393",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163860",
+     "address": "Ceintuurbaan 177",
+     "year": 1889,
+     "widthM": 6.42,
+     "eaves": {
+      "bagM": 16.82,
+      "skylineM": 18.23,
+      "useM": 18.23,
+      "why": "strip skyline 18.23 m (3DBAG 16.82)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#9d8055",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012165605",
+     "address": "Ceintuurbaan 179",
+     "year": 1889,
+     "widthM": 6.11,
+     "eaves": {
+      "bagM": 17.38,
+      "skylineM": 17.23,
+      "useM": 17.23,
+      "why": "strip skyline 17.23 m (3DBAG 17.38)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#efcf8b",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159693",
+     "address": "Ceintuurbaan 181",
+     "year": 1889,
+     "widthM": 6.11,
+     "eaves": {
+      "bagM": 15.55,
+      "skylineM": 16.93,
+      "useM": 16.93,
+      "why": "strip skyline 16.93 m (3DBAG 15.55)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#efd192",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012156001",
+     "address": "Ceintuurbaan 183",
+     "year": 1889,
+     "widthM": 6.55,
+     "eaves": {
+      "bagM": 15.45,
+      "skylineM": 21.1,
+      "useM": 15.45,
+      "why": "3DBAG (skyline 21.1 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": 4,
+     "wall": "#8a7657",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160842",
+     "address": "Ceintuurbaan 185",
+     "year": 1890,
+     "widthM": 5.67,
+     "eaves": {
+      "bagM": 16.62,
+      "skylineM": null,
+      "useM": 16.62,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": 4,
+     "wall": "#f2ce8b",
+     "ground": "shop",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012077688",
+     "address": "Ceintuurbaan 187",
+     "year": 1890,
+     "widthM": 6.11,
+     "eaves": {
+      "bagM": 16.42,
+      "skylineM": 18.52,
+      "useM": 18.52,
+      "why": "strip skyline 18.52 m (3DBAG 16.42)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#9f7854",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012163696",
+     "address": "Ceintuurbaan 189",
+     "year": 1890,
+     "widthM": 6.11,
+     "eaves": {
+      "bagM": 16.37,
+      "skylineM": null,
+      "useM": 16.37,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#7f653d",
+     "ground": "shop",
+     "retailTemplate": true
+    }
+   ]
+  },
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012236440"
+     ],
+     "crowns": [
+      [
+       "0363100012236440"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012163961",
+      "0363100012164626",
+      "0363100012161742",
+      "0363100012166175",
+      "0363100012160287",
+      "0363100012158646",
+      "0363100012163561"
+     ],
+     "crowns": [
+      [
+       "0363100012163961",
+       "0363100012164626",
+       "0363100012161742",
+       "0363100012166175",
+       "0363100012160287",
+       "0363100012158646",
+       "0363100012163561"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d3",
+     "plots": [
+      "0363100012163475"
+     ],
+     "crowns": [
+      [
+       "0363100012163475"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d4",
+     "plots": [
+      "0363100012159758",
+      "0363100012163860",
+      "0363100012165605",
+      "0363100012159693",
+      "0363100012156001",
+      "0363100012160842",
+      "0363100012077688",
+      "0363100012163696"
+     ],
+     "crowns": [
+      [
+       "0363100012159758",
+       "0363100012163860",
+       "0363100012165605",
+       "0363100012159693",
+       "0363100012156001",
+       "0363100012160842",
+       "0363100012077688",
+       "0363100012163696"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 27329,
+     "cacheRead": 20500,
+     "output": 8201,
+     "total": 56034
+    },
+    "ms": 1,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 12269,
+     "cacheRead": 1537,
+     "output": 2403,
+     "total": 16211
+    },
+    "ms": 1,
+    "repair": true
+   }
+  ],
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1
+    ],
+    "firstErrors": [
+     "Invalid block face ceintuurbaan-157-191-d1:",
+     "Invalid intent ceintuurbaan-236440:",
+     "front front0.shopfront.sign.text: 1..40 of A-Z a-z 0-9 & ' - . space",
+     "front front0.shopfront.sign: a wall-mounted sign with a fascia board; mount it on the fascia or drop the board"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "firstErrors": [
+     "Invalid block face ceintuurbaan-157-191-d2:",
+     "Invalid intent ceintuurbaan-163961:",
+     "front front0.roofFront: a mansard rises behind a cornice/flat front (gable bell)",
+     "front front0.dormerSize: not on a mansard (its dormers stand on the roof face)"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d3",
+    "plots": [
+     9
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d4",
+    "plots": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   }
+  ]
+ },
+ "status": "failed",
+ "why": "compile: 0363100012163860: Grouped frontage is not a straight surveyed wall",
+ "tokens": 83675,
+ "seconds": 9
+}

@@ -123,10 +123,19 @@ export const capWidthOf = (f: FrontIntent, neck: number) => f.crownCapWidth === 
 
 /**
  * A `shouldered` gable `width` wide (FrontIntent.shouldered): plumb sides `shoulder` over the eaves, then straight rakes
- * to the top (a point, or a flat top `flatTop` wide). Its top is eaves + shoulder + rise.
+ * to the top (a point, or a flat top `flatTop` wide); `curve: "convex"` bends each rake into a quarter ellipse. Its top is
+ * eaves + shoulder + rise.
  */
 export function shoulderedProfile(width: number, eaves: number, s: NonNullable<FrontIntent['shouldered']>): CanalhousePoint[] {
   const sy = eaves + s.shoulder, top = sy + s.rise, tw = Math.min(s.flatTop ?? 0, width * 0.8), mid = width / 2;
+  if (s.curve === 'convex') {
+    // Convex rakes (Nassaukade 147A, 1890s): a quarter ellipse from the shoulder, steep at the foot and flattening into
+    // the top, the curved hips of a broad roof front. 8 segments a side.
+    const x1 = tw > 0.01 ? mid - tw / 2 : mid, N = 8;
+    const left: CanalhousePoint[] = Array.from({length: N}, (_, k) => { const t = (k + 1) / N * Math.PI / 2; return [x1 * (1 - Math.cos(t)), sy + s.rise * Math.sin(t)] as CanalhousePoint; });
+    const right = left.map(([x, y]) => [width - x, y] as CanalhousePoint).reverse();
+    return [[0, eaves], [0, sy], ...left, ...(tw > 0.01 ? right : right.slice(1)), [width, sy], [width, eaves]];
+  }
   return [[0, eaves], [0, sy], ...(tw > 0.01 ? [[mid - tw / 2, top], [mid + tw / 2, top]] as CanalhousePoint[] : [[mid, top]] as CanalhousePoint[]), [width, sy], [width, eaves]];
 }
 

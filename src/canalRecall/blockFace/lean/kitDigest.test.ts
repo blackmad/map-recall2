@@ -33,3 +33,9 @@ test('fields: enums take the validator values, numbers their observed range, map
   assert.equal(f('palette.brick').kind, 'colour');
   assert.match(kitDigestText(d), /fronts\[\]\.gable: one of spout\|/);
 });
+
+test('a palette slot is a colour, never the front enum of the same name (palette.cornice is not none|simple|...)', () => {
+  const d = buildKitDigest([{fronts: [{cornice: 'simple'}], palette: {cornice: '#eeeeee'}}], SRC);
+  assert.equal(d.fields.find(x => x.path === 'fronts[].cornice')!.kind, 'enum');
+  assert.equal(d.fields.find(x => x.path === 'palette.cornice')!.kind, 'colour');
+});

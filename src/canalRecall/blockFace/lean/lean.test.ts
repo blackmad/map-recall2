@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {bestNcc, groupingAgreement, mirror, partitionPlots, regroup, type Grey, type PlotFeature} from './partition.ts';
-import {assembleDesign, deltaE, measuredPalette, medianHex, normaliseAxes, completeCrowns, settleRefusals, type AuthorAnswer} from './author.ts';
+import {assembleDesign, deltaE, measuredPalette, medianHex, normaliseAxes, completeCrowns, settleRefusals, measuredCrown, type AuthorAnswer} from './author.ts';
 import {colourCheck, openingChecks, scaleWall, type PlotReading} from './selfCheck.ts';
 import {faceVerdict} from './judge.ts';
 import {cheapestWithin, fieldAgreement, maskIoU, openingAgreement} from './calibrate.ts';
@@ -155,4 +155,51 @@ test('settleRefusals: an undefined colour drops the part that needs it', () => {
   const ans = {description: '', design: {fronts: [{storeys: 3, bays: 3, shopfront: {colour: '#111111', awning: {style: 'rigid'}}}], roof: {}, palette: {}}, plots: [], rhythm: {} as any, schemaLimits: []} as unknown as AuthorAnswer;
   const {answer} = settleRefusals(ans, ['front front0.shopfront.awning.colour: unknown colour undefined']);
   assert.deepEqual((answer.design.fronts[0] as any).shopfront, {colour: '#111111'});
+});
+
+test('settleRefusals: a trading ground without a shop gets a plain wall ground front on that plot only', () => {
+  const ans = {description: '', design: {fronts: [{storeys: 4, bays: 3, doorBay: 0}], roof: {}, palette: {}}, plots: [{n: 1}, {n: 2, doorBay: 2}], rhythm: {} as any, schemaLimits: []} as unknown as AuthorAnswer;
+  const {answer, limits} = settleRefusals(ans, ['house 161889: other ground floor needs a shopfront (or a historic groundFront)'], p => p === '161889' ? 2 : undefined);
+  assert.deepEqual((answer.grounds as any)['plain-2'].groundFront.bays, ['window', 'window', 'door']);
+  assert.equal(answer.plots[1].ground, 'plain-2'); assert.equal(answer.plots[0].ground, undefined); assert.equal(limits.length, 1);
+});
+
+test('measuredCrown: a gable far off the strip takes the measured rise; close ones and cornices stay', () => {
+  const p = facts('0000000000000301', '#6a5048');
+  p.eaves = {bagM: 15.9, skylineM: 15.65, useM: 15.65, why: ''}; p.crown = {widthM: 1.85, riseM: 1.92};
+  const r = measuredCrown({gable: 'bell', crownRise: 1.4}, [p], 15.07, 3.2);
+  assert.equal(r.crown.crownRise, 0.78); assert.ok(r.note);
+  assert.equal(measuredCrown({gable: 'bell', crownRise: 0.85}, [p], 15.07, 3.2).note, undefined);
+  assert.equal(measuredCrown({gable: 'cornice', dormers: 1}, [p], 15.07, 3.2).note, undefined);
+  const sh = measuredCrown({gable: 'shouldered', shouldered: {shoulder: 2, rise: 3}}, [p], 15.07, 3.2).crown.shouldered as any;
+  assert.ok(Math.abs(sh.shoulder + sh.rise - 2.5) < 0.02);
+});
+
+test('settle: a residential plot on its design\'s shop ground gets a plain house ground variant', async () => {
+  const {settleRefusals} = await import('./author.ts');
+  const answer: any = {description: 'x', design: {fronts: [{id: 'front0', gable: 'cornice', doorBay: 1, shopfront: {kind: 'kit'}}]}, plots: [{n: 1, ground: 'main'}, {n: 2, ground: 'main'}], rhythm: {}};
+  const {answer: a, limits}: any = settleRefusals(answer, ['house 157345: residential ground floor must not have a shopfront'], p => p === '157345' ? 2 : undefined);
+  assert.deepEqual(a.grounds['house-2'], {doorBay: 1, basement: 'none'});
+  assert.equal(a.plots.find((p: any) => p.n === 2).ground, 'house-2');
+  assert.equal(a.plots.find((p: any) => p.n === 1).ground, 'main');
+  assert.equal(limits[0].component, 'shopfront');
+});
+
+test('measuredCrown ignores implausible skyline crowns (branches over the sky)', async () => {
+  const {measuredCrown, plausibleCrown} = await import('./author.ts');
+  assert.equal(plausibleCrown({widthM: 2.02, riseM: 6.8}), false);
+  assert.equal(plausibleCrown({widthM: 5, riseM: 2.5}), true);
+  const plot: any = {eaves: {useM: 12, skylineM: 12, bagM: 12}, crown: {widthM: 2.02, riseM: 6.8}};
+  const r = measuredCrown({gable: 'step', crownRise: 0.6}, [plot], 12, 3.2);
+  assert.equal(r.note, undefined);
+  assert.equal(r.crown.crownRise, 0.6);
+});
+
+test('wallTowardPhoto moves a drawn olive wall toward the photographed red-brown, channel by channel, clamped', async () => {
+  const {wallTowardPhoto} = await import('./selfCheck.ts');
+  const out = wallTowardPhoto('#797053', [0x7f, 0x62, 0x45], [0x80, 0x77, 0x58]);
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(out.slice(i, i + 2), 16));
+  assert.ok(r > g + 15 && g > b, `warmer than the input: ${out}`);
+  assert.equal(wallTowardPhoto('#808080', [128, 128, 128], [128, 128, 128]), '#808080');
+  assert.equal(wallTowardPhoto('#404040', [255, 255, 255], [10, 10, 10]), wallTowardPhoto('#404040', [255, 255, 255], [20, 20, 20]), 'ratio clamped');
 });

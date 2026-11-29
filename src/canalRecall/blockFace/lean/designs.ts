@@ -27,6 +27,8 @@ export interface LeanDesign {
 }
 
 export interface LeanPlot {
+  /** Not part of the intent: the author's `eaves: row` (continuity measures it at the row's cornice line). */
+  eavesAtRow?: true;
   pandId: string;
   slug: string;
   address: string;

@@ -1,0 +1,145 @@
+{
+ "face": "baerle-53-65",
+ "startedAt": "2026-11-29T20:15:12.941Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-sonnet-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012166538",
+     "address": "Van Baerlestraat 53",
+     "year": 1905,
+     "widthM": 6.65,
+     "eaves": {
+      "bagM": 14.51,
+      "skylineM": 15.3,
+      "useM": 15.3,
+      "why": "strip skyline 15.3 m (3DBAG 14.51)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#98785b",
+     "ground": "shop",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012237213",
+     "address": "Van Baerlestraat 55",
+     "year": 1905,
+     "widthM": 12.15,
+     "eaves": {
+      "bagM": 16.22,
+      "skylineM": 16.05,
+      "useM": 16.05,
+      "why": "strip skyline 16.05 m (3DBAG 16.22)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#9d7c5c",
+     "ground": "services",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012166495",
+     "address": "Van Baerlestraat 59",
+     "year": 1905,
+     "widthM": 6.21,
+     "eaves": {
+      "bagM": 16.03,
+      "skylineM": 16.15,
+      "useM": 16.15,
+      "why": "strip skyline 16.15 m (3DBAG 16.03)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": 4,
+     "wall": "#a17e5f",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161109",
+     "address": "Van Baerlestraat 61",
+     "year": 1902,
+     "widthM": 6.31,
+     "eaves": {
+      "bagM": 17.64,
+      "skylineM": 16.77,
+      "useM": 16.77,
+      "why": "strip skyline 16.77 m (3DBAG 17.64)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": 4,
+     "wall": "#7b5e3e",
+     "ground": "other",
+     "retailTemplate": true
+    },
+    {
+     "pandId": "0363100012156833",
+     "address": "Van Baerlestraat 63",
+     "year": 1902,
+     "widthM": 6.17,
+     "eaves": {
+      "bagM": 15.13,
+      "skylineM": 16.93,
+      "useM": 16.93,
+      "why": "strip skyline 16.93 m (3DBAG 15.13)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#7c5e33",
+     "ground": "shop",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163472",
+     "address": "Van Baerlestraat 65",
+     "year": 1902,
+     "widthM": 5.94,
+     "eaves": {
+      "bagM": 15.2,
+      "skylineM": 16.75,
+      "useM": 16.75,
+      "why": "strip skyline 16.75 m (3DBAG 15.20)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#8a5433",
+     "ground": "shop",
+     "retailTemplate": false
+    }
+   ]
+  }
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 161109",
+ "tokens": 0,
+ "seconds": 50
+}

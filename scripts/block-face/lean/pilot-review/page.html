@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean pilot review</title>
+<style>
+  :root { --bg: #f4f2ee; --card: #fff; --ink: #1d1d1b; --muted: #6b6a66; --line: #dedbd4; --good: #2f7d3c; --wrong: #b3362b; --pin: #e8590c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--card); border-bottom: 1px solid var(--line); padding: 10px 20px; display: flex; gap: 18px; align-items: baseline; flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; }
+  header .budget { color: var(--muted); }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav a { font-size: 13px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; }
+  nav a.good { border-color: var(--good); color: var(--good); } nav a.wrong { border-color: var(--wrong); color: var(--wrong); }
+  main { max-width: 2100px; margin: 0 auto; padding: 16px 20px 80px; }
+  section.face { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin: 0 0 28px; padding: 16px; }
+  .head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+  .head h2 { margin: 0 0 2px; font-size: 19px; }
+  .status { font-size: 13px; color: var(--muted); }
+  .status b.staged { color: var(--good); } .status b.held { color: var(--wrong); }
+  .actions { display: flex; gap: 8px; align-items: center; }
+  button { font: inherit; padding: 6px 16px; border-radius: 6px; border: 1px solid var(--line); background: #fafaf8; cursor: pointer; }
+  button.good.on { background: var(--good); color: #fff; border-color: var(--good); }
+  button.wrong.on { background: var(--wrong); color: #fff; border-color: var(--wrong); }
+  button.pinmode.on { background: var(--pin); color: #fff; border-color: var(--pin); }
+  .layer { margin-top: 12px; }
+  .layer .label { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 3px; }
+  .frame { position: relative; width: 100%; line-height: 0; }
+  .frame img { width: 100%; height: auto; display: block; border-radius: 3px; }
+  .frame .plots { position: absolute; left: 0; right: 0; top: 0; height: 22px; pointer-events: none; }
+  .frame .plot { position: absolute; top: 0; height: 100%; border-left: 1px dashed rgba(255,255,255,.8); font: 600 12px/22px sans-serif; color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; padding-left: 4px; white-space: nowrap; overflow: hidden; }
+  .frame.pinning { cursor: crosshair; }
+  .pin { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--pin); border: 2px solid #fff; box-shadow: 0 0 0 1px #0006; font: 700 10px/14px sans-serif; color: #fff; text-align: center; }
+  .missing { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 3px; line-height: 1.4; }
+  .facts { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; margin-top: 14px; }
+  @media (max-width: 900px) { .facts { grid-template-columns: 1fr; } }
+  .facts h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 4px; }
+  .facts p { margin: 0 0 10px; }
+  table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  td, th { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--line); } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  textarea { width: 100%; min-height: 54px; font: inherit; padding: 6px; border: 1px solid var(--line); border-radius: 4px; }
+  ul.pins { margin: 6px 0 0; padding-left: 18px; font-size: 13px; } ul.pins button { padding: 0 6px; font-size: 12px; margin-left: 6px; }
+  .err { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: var(--wrong); color: #fff; padding: 8px 14px; border-radius: 6px; display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lean pilot review</h1>
+  <span class="budget" id="budget"></span>
+  <nav id="nav"></nav>
+</header>
+<main id="main"><p>Loading…</p></main>
+<div class="err" id="err"></div>
+<script>
+let state = null, pinMode = null;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const fmt = n => n.toLocaleString('en-GB');
+const img = p => p ? `/img?path=${encodeURIComponent(p)}` : null;
+
+function showError(msg) { const e = $('#err'); e.textContent = msg; e.style.display = 'block'; setTimeout(() => e.style.display = 'none', 6000); }
+
+async function load() {
+  const r = await fetch('/api/pilot');
+  if (!r.ok) { $('#main').innerHTML = `<p>${esc((await r.json()).error)}</p>`; return; }
+  state = await r.json();
+  render();
+}
+
+async function write(key, body) {
+  const r = await fetch(`/api/marks/${encodeURIComponent(key)}`, {method: 'POST', headers: {'content-type': 'application/json', 'x-review-token': state.token}, body: JSON.stringify({expectedRevision: state.marks.revision, ...body})});
+  const j = await r.json();
+  if (!r.ok) { showError(j.error); if (r.status === 409) await load(); return; }
+  state.marks = j;
+  renderFace(key);
+  renderNav();
+}
+
+function layer(f, name, label, src, marks) {
+  const pins = (marks?.pins ?? []).map((p, i) => ({...p, i: i + 1})).filter(p => p.layer === name);
+  if (!src) return `<div class="layer"><div class="label">${label}</div><div class="missing">No ${label.toLowerCase()}: ${esc(f.status)}${f.why ? ' — ' + esc(f.why) : ''}</div></div>`;
+  const w = f.stripWidth || Math.max(1, ...f.plots.map(p => p.px[1]));
+  const plotLabels = name === 'photo' ? `<div class="plots">${f.plots.map(p => `<div class="plot" style="left:${p.px[0] / w * 100}%;width:${(p.px[1] - p.px[0]) / w * 100}%">${p.n} ${esc(p.address)}</div>`).join('')}</div>` : '';
+  return `<div class="layer"><div class="label">${label}</div><div class="frame${pinMode === f.key ? ' pinning' : ''}" data-key="${esc(f.key)}" data-layer="${name}"><img src="${src}" alt="${label} of ${esc(f.face)}" data-w="${w}">${plotLabels}${pins.map(p => `<div class="pin" style="left:${p.x * 100}%;top:${p.y * 100}%" title="${esc(p.note)}">${p.i}</div>`).join('')}</div></div>`;
+}
+
+function faceHtml(f) {
+  const m = state.marks.faces[f.key];
+  const held = f.status.startsWith('held') || f.status.startsWith('stopped') || f.status === 'failed';
+  const stages = f.stages.map(s => `<tr><td>${esc(s.stage)}</td><td>${esc(s.model)}</td><td class="n">${s.calls}</td><td class="n">${fmt(s.tokens)}</td></tr>`).join('');
+  const judge = f.judge ? `<b>${esc(f.judge.verdict)}</b>${f.judge.holds.length ? ` (holds plots ${f.judge.holds.join(', ')})` : ''}: ${esc(f.judge.note)}` : 'not run';
+  return `
+  <div class="head">
+    <div><h2>${esc(f.face)}${f.variant ? ` <small>— ${esc(f.variant)}</small>` : ''}</h2>
+      <div class="status">${esc(f.street)} · strip ${esc(f.stripDate)} · <b class="${held ? 'held' : 'staged'}">${esc(f.status)}</b> · ${fmt(f.tokens)} tokens${f.roundTokens !== f.tokens ? ` (${fmt(f.roundTokens)} with this round's earlier runs)` : ''}</div></div>
+    <div class="actions">
+      <button class="good${m?.mark === 'good' ? ' on' : ''}" data-act="good">Good</button>
+      <button class="wrong${m?.mark === 'wrong' ? ' on' : ''}" data-act="wrong">Wrong</button>
+      <button class="pinmode${pinMode === f.key ? ' on' : ''}" data-act="pin">${pinMode === f.key ? 'Click an image…' : 'Add pin'}</button>
+    </div>
+  </div>
+  ${layer(f, 'photo', 'Photo (rectified strip)', img(f.images.photo), m)}
+  ${layer(f, 'render', 'Render', img(f.images.render), m)}
+  ${f.images.lane ? layer(f, 'lane', 'Lane face render (for comparison)', img(f.images.lane), m) : ''}
+  ${layer(f, 'overlay', 'Overlay', img(f.images.overlay), m)}
+  <div class="facts">
+    <div>
+      <h3>Claude's read (photo vs render)</h3><p>${esc(f.read) || '<i>none yet</i>'}</p>
+      <h3>Judge</h3><p>${judge}</p>
+      ${f.status !== 'staged' && f.why ? `<h3>Why ${esc(f.status)}</h3><p>${esc(f.why)}</p>` : ''}
+      <h3>Your note</h3><textarea data-act="note" placeholder="What is wrong, or anything to keep">${esc(m?.note ?? '')}</textarea>
+      ${m?.pins?.length ? `<ul class="pins">${m.pins.map((p, i) => `<li>${i + 1} (${esc(p.layer)}): ${esc(p.note)}<button data-unpin="${esc(p.id)}">remove</button></li>`).join('')}</ul>` : ''}
+    </div>
+    <div>
+      <h3>Model calls (this run)</h3>
+      <table><tr><th>stage</th><th>model</th><th class="n">calls</th><th class="n">tokens</th></tr>${stages}<tr><td><b>total</b></td><td></td><td class="n">${f.stages.reduce((s, r) => s + r.calls, 0)}</td><td class="n"><b>${fmt(f.tokens)}</b></td></tr></table>
+    </div>
+  </div>`;
+}
+
+function renderFace(key) {
+  const f = state.manifest.faces.find(x => x.key === key), el = document.getElementById(`f-${key}`);
+  el.innerHTML = faceHtml(f);
+  bind(el, f);
+}
+
+function bind(el, f) {
+  el.querySelectorAll('[data-act=good],[data-act=wrong]').forEach(b => b.onclick = () => { const v = b.dataset.act; write(f.key, {mark: state.marks.faces[f.key]?.mark === v ? null : v}); });
+  $('[data-act=pin]', el).onclick = () => { pinMode = pinMode === f.key ? null : f.key; renderFace(f.key); };
+  $('[data-act=note]', el).onchange = e => write(f.key, {note: e.target.value});
+  el.querySelectorAll('[data-unpin]').forEach(b => b.onclick = () => write(f.key, {removePin: b.dataset.unpin}));
+  el.querySelectorAll('.frame').forEach(fr => fr.onclick = e => {
+    if (pinMode !== f.key) return;
+    const r = $('img', fr).getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const note = prompt('Pin note: what is wrong here?');
+    pinMode = null;
+    if (note === null) { renderFace(f.key); return; }
+    write(f.key, {addPin: {x, y, layer: fr.dataset.layer, note}});
+  });
+}
+
+function renderNav() {
+  const b = state.manifest.budget;
+  $('#budget').textContent = `${state.manifest.faces.length} entries · round spend ${fmt(b.spent)} of ${fmt(b.roundTokens)} tokens · marks rev ${state.marks.revision}`;
+  $('#nav').innerHTML = state.manifest.faces.map(f => `<a href="#f-${esc(f.key)}" class="${state.marks.faces[f.key]?.mark ?? ''}">${esc(f.face)}${f.variant ? ' ~' : ''}</a>`).join('');
+}
+
+function render() {
+  // Authored faces (with a render) first, in pilot order (the two re-measured faces lead); held entries after them.
+  const ORDER = ['nassau', 'ruysch', 'bilder', 'schuyt', 'verhulst', 'ceintuurbaan', 'baerle', 'commelin', 'blasius'];
+  const rank = f => (f.images.render ? 0 : 100) + Math.max(0, ORDER.findIndex(p => f.face.startsWith(p)));
+  state.manifest.faces.sort((a, b) => rank(a) - rank(b) || a.key.localeCompare(b.key));
+  renderNav();
+  $('#main').innerHTML = state.manifest.faces.map(f => `<section class="face" id="f-${esc(f.key)}"></section>`).join('');
+  for (const f of state.manifest.faces) renderFace(f.key);
+}
+load();
+</script>
+</body>
+</html>

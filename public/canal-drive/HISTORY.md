@@ -34,6 +34,10 @@
 - **Manifest:** `chunks.json` is built from one `install.json` per face (`scripts/block-face/lean/install-entries.ts`), byte-identical including the 48 `kitRetail` fields. `compile.ts --install` writes the face's shard and rebuilds; if another writer changed `chunks.json` first, it re-imports.
 - `scripts/worktrees/new.sh` falls back to a plain checkout when its clone reference has been pruned.
 
+## check:canal as one parallel runner (2026-11-29, night)
+
+`npm run check:canal` now runs every step of core, rail, rest and joins from one list (`scripts/check-canal/steps.ts`). It uses 75 % of the cores (`CHECK_CANAL_JOBS`), starts wide steps first, splits the long poles (`check:bridge-gaps --shard=i/6`, `check:rail-joins --jobs=4`), runs the Playwright specs one at a time on a private port, and prints one failure summary. Loaded timings: 11.1–13.5 min, against 26.9 for the old `&&` chain, and 34.5 min on a busy evening. The `--part=` runs keep CI's names. `test:check-canal` proves that all 920 leaf commands of the old chain still run. Why: the old chain stopped at its first failure and hid everything after it, and half an hour per gate kept pushes rare. The long pole now is the city-wide crossing audit in test:own-ground (591 s; `auditCity()` builds every cell twice).
+
 ## Ring houses as block faces; smoothness by recorder; the Ring gate retired (2026-11-29)
 
 - **Why.** David: four plans for generic buildings "still suck" while one-off block-face runs (`schuyt-18-34`, `hooft-13-27`) "work great"; and the ride still "hitching janky" after many count-driven perf rounds. The survey (plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`) found the generic plans used a thin per-building read on a renderer that ignored most of it, and that no gate or tool measured a long frame on a real ride.
