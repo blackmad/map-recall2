@@ -10,7 +10,7 @@ import type { DeviceClass } from './device';
 import { perfTier, type GovernorLike } from './device';
 import {
   CITIES, ENTRIES, PROMPTS, QUESTION_KINDS, ANSWER_INPUTS,
-  answeredBucket, distanceBucket, hitchBuckets, minutesBucket, progressBucket, seqBucket, type HitchTallyLike,
+  answeredBucket, distanceBucket, minutesBucket, progressBucket, seqBucket,
   type AnalyticsEvent, type MODES, type STEPS,
 } from './schema';
 
@@ -46,8 +46,6 @@ export interface RideTrackerOptions {
   now: () => number;
   /** Buurt code at a point, or null (outside Amsterdam, or the index not loaded yet). */
   buurtAt?: (lng: number, lat: number, cityId: string) => string | null;
-  /** The hitch recorder's whole-ride tally at ride end (engine/hitchKey.ts), or null. */
-  hitch?: () => HitchTallyLike | null;
 }
 
 interface Ride {
@@ -203,8 +201,6 @@ export class RideTracker {
       t: 'ride_length', mode: ride.mode, outcome,
       minutes: minutesBucket(this.o.now() - (ride.roadAt ?? ride.startedAt)), distance: distanceBucket(ride.metres),
     });
-    let tally: HitchTallyLike | null = null;
-    try { tally = this.o.hitch?.() ?? null; } catch { tally = null; }
-    this.o.emit({ t: 'perf', device: this.o.device, tier: perfTier(this.game?.vectorMap?._renderGovernor), ...hitchBuckets(tally) });
+    this.o.emit({ t: 'perf', device: this.o.device, tier: perfTier(this.game?.vectorMap?._renderGovernor) });
   }
 }

@@ -31,9 +31,14 @@ export const kindIndex = (kind: string): number => KIND_INDEX[kind] ?? KIND_INDE
 export const STEP_KINDS: ReadonlySet<string> = new Set(['notch-step', 'pixel-ratio-step', 'tier-probe']);
 /** Not main-thread work at all: stamps. */
 export const STAMP_KINDS: ReadonlySet<string> = new Set(['gc-canary', 'loaf', 'hitch-key', 'pause']);
-/** Kinds whose ms are arrival work (everything else that is neither a step nor a stamp). */
-export const isArrivalKind = (kind: string): boolean => !STEP_KINDS.has(kind) && !STAMP_KINDS.has(kind) && kind !== 'program';
+/** Steady per-frame work that is marked for its ms but is not an arrival: label placement runs on a timer whatever streams in,
+ * so it falls to the `frame` class (executor's ruling on the lane's open question, 2026-11-29). */
+export const FRAME_WORK_KINDS: ReadonlySet<string> = new Set(['label-place']);
+/** Kinds whose ms are arrival work (everything else that is neither a step, a stamp nor steady frame work). */
+export const isArrivalKind = (kind: string): boolean => !STEP_KINDS.has(kind) && !STAMP_KINDS.has(kind) && !FRAME_WORK_KINDS.has(kind) && kind !== 'program';
 const NOT_ARRIVAL_MASK = HITCH_KINDS.reduce((m, k, i) => (isArrivalKind(k) ? m : m | (1 << i)), 0) >>> 0;
+/** Kinds stored as events whatever their size (steps, stamps, programs); frame work obeys the size floor like arrivals. */
+const ALWAYS_STORE_MASK = HITCH_KINDS.reduce((m, k, i) => (isArrivalKind(k) || FRAME_WORK_KINDS.has(k) ? m : m | (1 << i)), 0) >>> 0;
 
 /** Row flags. */
 export const HR_FLAG = { drawn: 1, capSkip: 2, idle: 4, covered: 8, pacedSkip: 16, riding: 32, aerial: 64, hitchKey: 128 } as const;
@@ -297,7 +302,7 @@ export class HitchRecorder {
     if (!(NOT_ARRIVAL_MASK & bit)) { this.d[1] += ms; if (this.d[5] + ms > this.d[8]) this.d[8] = this.d[5] + ms; }
     this.pendMask |= bit;
     if (bytes > 0) this.d[2] += bytes / 1024;
-    if (ms < EVENT_MIN_MS && bytes < EVENT_MIN_BYTES && !(NOT_ARRIVAL_MASK & bit)) return;
+    if (ms < EVENT_MIN_MS && bytes < EVENT_MIN_BYTES && !(ALWAYS_STORE_MASK & bit)) return;
     const e = this.events & (EVENT_SLOTS - 1);
     this.et[e] = this.d[5];
     this.ems[e] = ms;

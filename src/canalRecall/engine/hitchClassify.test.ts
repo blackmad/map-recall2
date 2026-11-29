@@ -106,10 +106,11 @@ test('snapped holds: a one-period slip counts whatever the jitter; cadence break
 });
 
 test('the summary ranks classes by ms and keeps kinds over long frames and over everything', () => {
-  const ev = ride(6, { marks: s => [{ t: s + 6, ms: 30, kind: 'tree-rebuild' }, { t: 100, ms: 3, kind: 'label-place' }] });
+  const ev = ride(6, { marks: s => [{ t: s + 6, ms: 30, kind: 'tree-rebuild' }, { t: 100, ms: 3, kind: 'ribbon-rebuild' }] });
   const s = classifyHitches(ev);
   assert.equal(s.byClass[0].class, 'arrival');
-  assert.equal(s.byKindLong['tree-rebuild'], 30); assert.equal(s.byKindAll['label-place'], 3);
+  assert.equal(s.byKindLong['tree-rebuild'], 30); assert.equal(s.byKindAll['ribbon-rebuild'], 3);
+  assert.equal(classifyHitches(ride(6, { marks: () => [{ t: 100, ms: 3, kind: 'label-place' }] })).byKindAll['label-place'], undefined, 'label placement is frame work, not an arrival');
   assert.equal(s.namedMs, s.longMs);
 });
 
