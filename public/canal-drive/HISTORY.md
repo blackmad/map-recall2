@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## CI frame counts match the Mac, r25-b (2026-11-29)
+
+- **Desktop frame-count gate green on CI and still blocking (lane/r25-b-ci-counts-20261129, 19ea997b4e).** David ruled the gate stays blocking, so the fix had to make the runner measure the Mac's world. Every change is in the harness (`frame-counts.spec.ts`, workflow env); no game code changed.
+  - **Westerkerk +1.6 %:** the rider stands inside the detail block's hysteresis band. CI's start frames are more than 2 s apart, so `MotionEstimate`'s stall rule forgot the start-up jump and the block took the north half. Reproduced on the Mac under SwiftShader (2,320,759 triangles). The spec caps the gap the estimate sees at 1999 ms (`FRAME_COUNTS_STALLS=1` turns this off).
+  - **belt-36s spread of 43 %:** the shadow map's 120-pass age refresh landed on a counted frame. The age now restarts before the 5 counted frames.
+  - **Landmark settle hang:** Playwright's fixed clock froze `Date`, so `compileAsync`'s 2 s cap never fired. The harness now replaces `Date` only, running in real time from the fixed Thursday.
+  - **Slow streaming:** CI streams at a pixel ratio of 0.25 and restores 2 before counting. While only landmarks are pending, frames pause (`FRAME_COUNTS_DRAIN=0` turns this off).
+  - CI now reads the Mac's triangles exactly at westerkerk and belt-36s. Per-pose diagnostics are uploaded as `frame-counts-diag`.
+
 ## Frame budget and detail governor, r24-e (2026-11-29)
 
 - **Perf end-game lane 2 (lane/r24-e-20261129, cc0cc71926).** `engine/frameBudget.ts` keeps a weighted frame census (near ×1, far ×0.2, per the #404 ruling) and four detail notches. `engine/detailGovernor.ts` steps them only when frames are missed. `engine/gpuBurn.ts` adds a synthetic GPU load for the e2e. All of it is on by default; `?frameBudget=0` restores the old behaviour.
