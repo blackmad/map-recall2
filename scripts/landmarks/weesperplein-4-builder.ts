@@ -269,7 +269,7 @@ function archWin(b: BuildingTools, F: Frame, t: number, w: number, y0: number, y
   archSlab(b, F, t, y0 - 0.08, w + 0.24, y1 - y0 + 0.2, 0.06, 'stone', out);
   archSlab(b, F, t, y0, w, y1 - y0, 0.12, 'glass', out);
   slab(b, F, t, y1 - w / 2 - 0.04, w, 0.07, 0.18, 'frame', out);
-  slab(b, F, t, y0, 0.07, y1 - y0 - w / 2, 0.18, 'frame', out);
+  if (w >= 1.6) slab(b, F, t, y0, 0.07, y1 - y0 - w / 2, 0.18, 'frame', out);
   slab(b, F, t, y0 - 0.2, w + 0.3, 0.12, 0.2, 'stone', out);
 }
 
