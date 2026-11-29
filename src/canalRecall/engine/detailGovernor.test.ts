@@ -106,7 +106,29 @@ test('past the last notch the ladder steps: pixel ratio, then shadows; pixels co
   assert.ok(ladderSteps.length >= 1, 'the ladder took over');
   const first = ladderSteps[0].step as Extract<DetailStep, { kind: 'ladder' }>;
   assert.equal(first.step.kind, 'pixelRatio');
-  assert.equal(steps.filter(s => s.step.kind === 'notch' && s.step.to > s.step.from).length, 4, 'every notch before the ladder');
+});
+
+test('a severe window (>= 50 % missed) goes straight to the pixel ladder; milder ones walk the notches', () => {
+  // A fill-bound burn: at pixel ratio r the GPU needs 6 + 20 r^2 / 4 ms (20 ms at 2x); notches save ~0.2 ms each.
+  const ladder = new RenderGovernor({ initialPixelRatio: 2, shadows: true, maxPixelRatio: 2 });
+  const g = new DetailGovernor({ capFps: () => 60, ladder });
+  const burn = (t: number) => t >= 30_000 && t < 45_000;
+  const { steps, onTime } = ride(g, 120, (t, n) => (burn(t) ? 6 + 20 * ladder.pixelRatio ** 2 / 4 : 6) - 0.2 * n, { ladder });
+  const first = steps[0];
+  assert.equal(first.step.kind, 'ladder', JSON.stringify(steps.map(s => s.step)));
+  assert.ok(first.at - 30_000 <= 2_500, `first ladder step ${first.at - 30_000} ms after the burn`);
+  // Frames on time within 6 s of the burn starting, and held until it ends.
+  const held = onTime.slice(36, 44);
+  assert.ok(held.every(x => x >= 0.97), `on time 36-44 s: ${held.map(x => x.toFixed(2))}`);
+  assert.equal(steps.filter(s => s.step.kind === 'notch' && s.step.to > s.step.from).length, 0, 'no notch walked under a severe load');
+  assert.equal(ladder.pixelRatio, 2, 'pixels back after the burn');
+  // A mild load (share under 50 %) still walks the notches first.
+  const mild = new RenderGovernor({ initialPixelRatio: 2, shadows: true, maxPixelRatio: 2 });
+  const g2 = new DetailGovernor({ capFps: () => 60, ladder: mild });
+  let k = 0;
+  const r2 = ride(g2, 40, (_t, n) => ((k++ % 5 === 0) && n < 2 ? 20 : 6), { ladder: mild });
+  assert.equal(r2.steps[0]?.step.kind, 'notch');
+  assert.equal(mild.pixelRatio, 2);
 });
 
 test('feed-forward: a census over the ceiling is one notch down, without waiting for missed frames', () => {

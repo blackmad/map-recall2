@@ -25,6 +25,8 @@ export const MISS_FACTOR = 1.5;
 export const MISS_SHARE = 0.05;
 /** Consecutive slow windows before the first step down. */
 export const SLOW_WINDOWS_TO_STEP = 2;
+/** A window with at least this share missed goes straight to the pixel-ratio ladder (integrator 2026-11-29, §10). */
+export const SEVERE_SHARE = 0.5;
 /** Clean riding time before the first step up; further steps up need one clean window each. */
 export const UP_AFTER_MS = 20_000;
 /** Riding time not judged after the ride starts or resumes (governMapRender's 12 s). */
@@ -160,7 +162,13 @@ export class DetailGovernor {
     if (share > MISS_SHARE) {
       this.stats.slowWindows++;
       this.cleanMs = 0; this.upStreak = false;
-      if (++this.slowRun < SLOW_WINDOWS_TO_STEP) return null;
+      ++this.slowRun;
+      // A severe window (SEVERE_SHARE or more missed: the frame is far past what a notch's ~0.2-0.8 ms can buy back)
+      // goes straight to the pixel-ratio ladder, without waiting for a second window. Integrator, 2026-11-29, from the
+      // §10 rulings (#404): the notches cannot absorb such a load (gpuBurn=1500 walked all four for 13 s before the
+      // ladder held the frame). Below SEVERE_SHARE the notches step in their normal order.
+      if (share >= SEVERE_SHARE) { const step = this.ladderDown(share); if (step) return step; }
+      if (this.slowRun < SLOW_WINDOWS_TO_STEP) return null;
       return this.down(share);
     }
     this.slowRun = 0;
@@ -179,8 +187,16 @@ export class DetailGovernor {
       this.sinceChangeMs = 0;
       return this.push({ kind: 'notch', from, to: this.notch, by: 'feedback', missedShare: share });
     }
+    return this.ladderDown(share);
+  }
+
+  /** One rung of today's ladder (pixel ratio, then shadows), or null when it has none left. */
+  private ladderDown(share: number): DetailStep | null {
     const step = this.ladder?.stepDown(this.p75Guess(share)) ?? null;
     if (!step) return null;
+    if (this.lastUp) this.upLocked = true;
+    this.lastUp = false;
+    this.slowRun = 0;
     if (step.kind === 'pixelRatio') this.ladderSteps++;
     return this.push({ kind: 'ladder', step, missedShare: share });
   }
