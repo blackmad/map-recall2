@@ -15,6 +15,7 @@ import type {SignatureModelSpec} from './signaturePlacement';
 import {chunkWallExposure} from '../look/chunkWallExposure.ts';
 import {chunkLod2IsCurrent} from './landmarkLod.ts';
 import {rowFrontFlagNow} from '../houseLine/rowFrontFlag.ts';
+import {kitRetailOn} from '../kitRetail/flag.ts';
 
 export {pandIndexForFace} from '../streetChunks/extras.ts';
 
@@ -65,7 +66,8 @@ export function rowWallChunks(json: unknown): Set<string> {
  * The variant's lod2 is the original's, so it is dropped (the sha no longer matches).
  */
 export function chunkSpecWith(c: ChunkManifestEntry, wallChunks: ReadonlySet<string>): SignatureModelSpec {
-  const model = c.rowFront && wallChunks.has(c.id) && rowFrontFlagNow() ? c.rowFront : null;
+  // A row-front variant (walls drawn by the row) outranks the kit retail one: the two are not compiled together.
+  const model = c.rowFront && wallChunks.has(c.id) && rowFrontFlagNow() ? c.rowFront : c.kitRetail && kitRetailOn() ? c.kitRetail : null;
   const length = c.bounds.max[0] - c.bounds.min[0], width = c.bounds.max[2] - c.bounds.min[2];
   return {
     id: c.id, assetKind: 'ordinary-building', buildingCategory: 'street-survey', name: c.name, landmarkId: '',
