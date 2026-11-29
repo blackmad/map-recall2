@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Kit houses take live shop names and get their side shopfronts, r25-g (2026-11-29)
+
+- **Why.** David asked whether kit houses (PC Hooftstraat 29–63, 16 houses) carry retail. They did, but baked from the photo strip, so a shop that changed hands kept its old sign. Corner pands also drew their side-street face as blank wall: PCH 29's Tesla showroom on Hobbemastraat drew no shop.
+- **Inventory** (`scripts/kit-retail/kit-retail.ts`): 576 baked shopfronts in 215 chunks and 178 recipe houses. 26 have a live name newer than the strip (Vacheron Constantin → IWC on PCH 49; Jil Sander → Church's). 95 side faces on 60 pands have shop use and drew wall.
+- **Now** (`src/canalRecall/kitRetail/`, `?kitRetail=0` off):
+  - The kit keeps the photo-measured shopfront: frame, stall riser, entrance, glazing and colours.
+  - A live name replaces the baked sign only when its source is newer than the strip date.
+  - Side faces with shop use get a ground-storey shopfront. Evidence: an OSM shop on that side, a BAG unit addressed on the side street, or a BAG shop in a corner pand whose front is a shop. A side-street unit with no known name gets a blank fascia.
+- **Installed** as `.kr.glb` variants on 40 chunks: about 100 side shopfronts and 25 name swaps, +5.3k triangles and +45 primitives city-wide.
+- **The kit still cannot say:**
+  - logos, goods, awnings and interiors on kit fronts (they are atlas cells; this needs a runtime overlay);
+  - the upper storeys of side faces (building modelling, Fable);
+  - corner piers.
+- **Recipe-house variants:** no install path yet.
+
 ## One panorama picker, newest year first, r25-e (2026-11-29)
 
 - **Why.** David found JPH reviewed against a 2019 photo while 2024–2025 captures exist ("recency obviously matters a ton"). About 40 scripts listed and sorted panoramas their own way. The main picker (`pand-reference/select.ts`) weighed a year as 0.3° of obliquity, so a squarer old capture always won.

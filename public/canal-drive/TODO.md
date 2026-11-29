@@ -50,7 +50,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 - 1,967 stored panorama picks have a usable capture 2+ years newer (`docs/reports/pano-recency-census-20261129.json`, an upper bound by geometry). Nothing is re-picked yet. David decides whether to re-pick the 16 stale eyeball pins, and whether to re-measure the block faces and postwar fronts against new photos.
 - Open question for David: should a capture inside the two-year foliage window (Sportstraat: 2024 over 2025) be flagged STALE, or only gaps of 2+ years?
-- Lanes running: r25-f (free-ride frame hitches; David saw major hitches on Ferdinand Bolstraat on the live build), r25-g (kit-house shopfronts filled by live retail, corner shop faces; PCH 29 Hobbemastraat side draws blank).
+- Lane running: r25-f (free-ride frame hitches; David saw major hitches on Ferdinand Bolstraat on the live build).
+- Kit retail (r25-g merged): logos, goods, awnings and interiors are not yet drawn on kit fronts and need a runtime overlay. Recipe houses have no variant install path. Re-run `kit-retail.ts --stage` and `install-variant.ts` after each shop-templates refresh. For David: should a strip front read with no name (116 houses, e.g. PCH 55 → LA PERLA) take the live name? Should the 52 corner faces inferred from BAG alone stay drawn (they are installed now)?
 
 ## Design units (P0): option A approved on #397 — Ring gate #399 waiting on David
 
