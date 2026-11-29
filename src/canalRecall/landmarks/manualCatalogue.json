@@ -115357,6 +115357,475 @@
   }
  },
  {
+  "id": "weesperzijde-23",
+  "name": "Café De IJsbreker (Weesperzijde 23)",
+  "modelUrl": "./models/weesperzijde-23.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012127170"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90710123,
+    52.35752995
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 28.6,
+   "widthMetres": 67.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.90710123,
+    52.35752995
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012127170 (3DBAG CC BY 4.0, BAG CC0: Weesperzijde 23 and Swammerdamstraat 40) in native east/south metres (scripts/landmarks/weesperzijde-23-footprints.json, bag-shell-prepare.ts); the Weesperzijde front read from the rectified Gemeente Amsterdam panoramas TMX7316010203-002910_pano_0005_000073 (2023) and TMX7316010203-000720_pano_0002_000642 (2018), Swammerdamstraat 40 from recording_2025-06-20_12-01-53_00556 (2025), CC BY 4.0; the roof from rijksmonument 526992 (low broken hipped roof, two steekkappen with tuitgevels, two dormers with pediments) over the 3DBAG 19 m top. Per wall in scripts/landmarks/weesperzijde-23-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 20,
+  "galleryView": {
+   "theta": -1.2,
+   "phi": 1.25
+  },
+  "bagYear": 1885,
+  "materialOverrides": {
+   "brick": "#87695f",
+   "red": "#b8735a",
+   "stone": "#e9e4d8",
+   "greyBrick": "#9a978e",
+   "frame": "#f0eee8",
+   "glass": "#343e47",
+   "dark": "#2b2b2d",
+   "bronze": "#2e3332",
+   "slate": "#5d6063",
+   "concrete": "#6f6d69",
+   "ochre": "#d6c39a"
+  },
+  "attribution": {
+   "title": "Weesperzijde 23, Amsterdam: Café De IJsbreker, café-restaurant with dwellings above (A.L. van Gendt, 1884-85; rijksmonument 526992)",
+   "author": "Map Recall",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002910_pano_0005_000073/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012127170 (CC0): the neo-renaissance Amstel front with its three arched café windows in plaster archivolts, the two portals with balconies, the pediments, segmental heads and iron anchors, the attic frieze and bracketed cornice, the two pointed gables with oculi and the ANNO 1885 plaques, the low hipped roof with two dormers, and the Swammerdamstraat 40 front, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9073045,
+      52.3575379
+     ],
+     [
+      4.9072667,
+      52.3576133
+     ],
+     [
+      4.9072441,
+      52.3576556
+     ],
+     [
+      4.9072393,
+      52.3576645
+     ],
+     [
+      4.9071607,
+      52.3576494
+     ],
+     [
+      4.9070757,
+      52.3576331
+     ],
+     [
+      4.9071198,
+      52.3575443
+     ],
+     [
+      4.9070753,
+      52.357535
+     ],
+     [
+      4.9070291,
+      52.3576241
+     ],
+     [
+      4.9069227,
+      52.3576036
+     ],
+     [
+      4.9068638,
+      52.3575923
+     ],
+     [
+      4.9066964,
+      52.3575601
+     ],
+     [
+      4.9067087,
+      52.3575325
+     ],
+     [
+      4.9067101,
+      52.3575327
+     ],
+     [
+      4.9067491,
+      52.3574451
+     ],
+     [
+      4.9067477,
+      52.3574448
+     ],
+     [
+      4.9067542,
+      52.3574303
+     ],
+     [
+      4.90676,
+      52.3574171
+     ],
+     [
+      4.9070142,
+      52.3574709
+     ],
+     [
+      4.9071698,
+      52.3575039
+     ],
+     [
+      4.9071921,
+      52.3574557
+     ],
+     [
+      4.9072144,
+      52.3574075
+     ],
+     [
+      4.9073852,
+      52.3574456
+     ],
+     [
+      4.9073924,
+      52.3574348
+     ],
+     [
+      4.9076903,
+      52.3575156
+     ],
+     [
+      4.9076557,
+      52.3575715
+     ],
+     [
+      4.9073708,
+      52.3575133
+     ],
+     [
+      4.9073214,
+      52.3575041
+     ],
+     [
+      4.9073045,
+      52.3575379
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "prinsengracht-808",
+  "name": "Onder de Ooievaar (Prinsengracht 808 / Utrechtsestraat 119)",
+  "modelUrl": "./models/prinsengracht-808.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012182664"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89924082,
+    52.3619412
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 11.8,
+   "widthMetres": 20.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.89924082,
+    52.3619412
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012182664 (3DBAG CC BY 4.0, BAG CC0: Prinsengracht 808 and Utrechtsestraat 119) in native east/south metres (scripts/landmarks/prinsengracht-808-footprints.json, bag-shell-prepare.ts); the Prinsengracht front read from the rectified Gemeente Amsterdam panorama of 2025-01-20 (leaf-off, x01-345-4) and the 2023-01-30 corner view, the Utrechtsestraat front from the 2021-03-15 and 2025-07-14 views (CC BY 4.0); the corner tower on the 3DBAG tower top (21.7 m). Rijksmonument 518367. Per wall in scripts/landmarks/prinsengracht-808-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 22,
+  "galleryView": {
+   "theta": 2.6,
+   "phi": 1.25
+  },
+  "bagYear": 1906,
+  "materialOverrides": {
+   "brick": "#7e5546",
+   "stone": "#cdc2a6",
+   "greyBrick": "#7d7a72",
+   "frame": "#ece9e0",
+   "white": "#f2f0ea",
+   "glass": "#343e47",
+   "dark": "#2e2622",
+   "red": "#a3322b",
+   "slate": "#55595b",
+   "ochre": "#c9a24a",
+   "bronze": "#2e3332"
+  },
+  "attribution": {
+   "title": "Prinsengracht 808 / Utrechtsestraat 119, Amsterdam: Onder de Ooievaar, corner building with shops and dwellings (Gebr. van Gendt, 1906-07; rijksmonument 518367)",
+   "author": "Map Recall",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012182664 (CC0): the round corner oriel tower on its corbel with a slate cap, the pointed gable with its white timber oriel, the chimney with the stork, the arched entrance with the lettered tile panel, the triple arched window and the arcade of the first floor, the white box oriels, the red shop awning and the stone-banded window rows, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8993953,
+      52.3619843
+     ],
+     [
+      4.8993934,
+      52.3619832
+     ],
+     [
+      4.899349,
+      52.3619753
+     ],
+     [
+      4.8993335,
+      52.3619725
+     ],
+     [
+      4.8993329,
+      52.3619739
+     ],
+     [
+      4.8993197,
+      52.3619715
+     ],
+     [
+      4.8992977,
+      52.3619676
+     ],
+     [
+      4.8992807,
+      52.3619645
+     ],
+     [
+      4.8992596,
+      52.3619607
+     ],
+     [
+      4.8991345,
+      52.3619382
+     ],
+     [
+      4.899135,
+      52.3619371
+     ],
+     [
+      4.8991246,
+      52.361926
+     ],
+     [
+      4.8991227,
+      52.3619258
+     ],
+     [
+      4.8991244,
+      52.3619211
+     ],
+     [
+      4.8991296,
+      52.3619191
+     ],
+     [
+      4.8991418,
+      52.3618854
+     ],
+     [
+      4.8991384,
+      52.3618822
+     ],
+     [
+      4.8991401,
+      52.3618775
+     ],
+     [
+      4.8994227,
+      52.3619173
+     ],
+     [
+      4.8993953,
+      52.3619843
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "vondelstraat-39",
+  "name": "Freemasons' lodge (Vondelstraat 39-41)",
+  "modelUrl": "./models/vondelstraat-39.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012235904"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87628577,
+    52.36174984
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 29,
+   "widthMetres": 30.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.87628577,
+    52.36174984
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012235904 (3DBAG CC BY 4.0, BAG CC0: Vondelstraat 39 and 41) in native east/south metres (scripts/landmarks/vondelstraat-39-footprints.json, bag-shell-prepare.ts); the Vondelstraat front read from the rectified Gemeente Amsterdam panorama of 2024-12-11 (leaf-off, x01-336-0) and a 2019 view, the Constantijn Huygensstraat wall from the 2021-03-24 view (x02-246-3) (CC BY 4.0). Per wall in scripts/landmarks/vondelstraat-39-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.25
+  },
+  "bagYear": 1908,
+  "materialOverrides": {
+   "brick": "#8f6f58",
+   "stone": "#cdb88e",
+   "greyBrick": "#7a7468",
+   "frame": "#ece9e0",
+   "glass": "#343e47",
+   "dark": "#2b2b2d",
+   "bronze": "#5a3a26",
+   "slate": "#55595b",
+   "copper": "#7d8b77",
+   "blue": "#2f5f9a",
+   "green": "#3aa3a8",
+   "gold": "#e0c35a",
+   "ochre": "#c9a24a",
+   "concrete": "#d9d6cc"
+  },
+  "attribution": {
+   "title": "Vondelstraat 39-41, Amsterdam: Freemasons' lodge building with the round star window between two towers",
+   "author": "Map Recall",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012235904 (CC0): the two square towers with octagonal copper lanterns, the pointed gable, the round stained-glass window with the yellow pentagon and pentagram (starRose kit), the arched portal, the stone bands and window groups, the entrance wing and corner house and the banded side wall, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.87651,
+      52.3617624
+     ],
+     [
+      4.8764185,
+      52.361885
+     ],
+     [
+      4.8762642,
+      52.3618419
+     ],
+     [
+      4.8762274,
+      52.3618316
+     ],
+     [
+      4.8761938,
+      52.3618222
+     ],
+     [
+      4.8761907,
+      52.3618263
+     ],
+     [
+      4.8761714,
+      52.3618307
+     ],
+     [
+      4.8761548,
+      52.3618261
+     ],
+     [
+      4.8761476,
+      52.3618142
+     ],
+     [
+      4.8761506,
+      52.3618102
+     ],
+     [
+      4.8761141,
+      52.3617999
+     ],
+     [
+      4.8762004,
+      52.3616852
+     ],
+     [
+      4.8762454,
+      52.3616232
+     ],
+     [
+      4.8763008,
+      52.3616388
+     ],
+     [
+      4.8763094,
+      52.3616532
+     ],
+     [
+      4.8763063,
+      52.3616572
+     ],
+     [
+      4.8763438,
+      52.3616678
+     ],
+     [
+      4.8763656,
+      52.3616388
+     ],
+     [
+      4.8765398,
+      52.361688
+     ],
+     [
+      4.876561,
+      52.3616939
+     ],
+     [
+      4.87651,
+      52.3617624
+     ]
+    ]
+   ]
+  }
+ },
+ {
   "id": "rokin-102-leesmuseum",
   "name": "Het Leesmuseum, Rokin 102",
   "modelUrl": "./models/rokin-102-leesmuseum.glb",

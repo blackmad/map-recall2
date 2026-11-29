@@ -1,0 +1,173 @@
+{
+ "schemaVersion": 1,
+ "id": "vondelstraat-39",
+ "pand": "0363100012235904",
+ "brief": "scripts/landmarks/vondelstraat-39-brief.md",
+ "signature": [
+  "v-rose",
+  "v-towers",
+  "v-lanterns",
+  "v-gable",
+  "v-portal"
+ ],
+ "walls": [
+  {
+   "tag": "w01-246",
+   "bearing": 246,
+   "lengthM": 21.6,
+   "centre": [
+    4.8761825,
+    52.3617135
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002059_pano_0000_003078 x02-246-3 (2021-03-24)",
+   "capturedAt": "2021-03-24",
+   "checked": true,
+   "items": [],
+   "note": "Constantijn Huygensstraat hall wall, ring edge 8: blank brick, two buff dash courses, white coping at 14.3 m (x02-246-3, 2021-03-24); no ornament."
+  },
+  {
+   "tag": "w02-336",
+   "bearing": 336,
+   "lengthM": 16.9,
+   "centre": [
+    4.8763085,
+    52.3618555
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_0838_Track04_Sphere_00007",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "v-rose",
+     "kind": "window-shape",
+     "where": "round stained-glass window over the portal: yellow pentagon with a dark pentagram on blue and turquoise panes, stone ring under a stone arch on two jambs (x 255-385, y 330-460)",
+     "approxSizeM": [
+      2.7,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track04_Sphere_00007 x01-336-0 (2024-12-11, artifacts/r22c/panos/vondelstraat-39/index.json)"
+    },
+    {
+     "id": "v-towers",
+     "kind": "tower",
+     "where": "two square brick towers flanking the temple front, stone bands and slit windows (x 50-140 and 500-590, to y 175)",
+     "approxSizeM": [
+      1.8,
+      15.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track04_Sphere_00007 x01-336-0 (2024-12-11, artifacts/r22c/panos/vondelstraat-39/index.json)"
+    },
+    {
+     "id": "v-lanterns",
+     "kind": "dome",
+     "where": "octagonal open lanterns with stone posts and domed green copper caps on both towers (y 100-175)",
+     "approxSizeM": [
+      1.8,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track04_Sphere_00007 x01-336-0 (2024-12-11, artifacts/r22c/panos/vondelstraat-39/index.json)"
+    },
+    {
+     "id": "v-gable",
+     "kind": "tower",
+     "where": "pointed brick gable with stone copings and three small lights, chimney at the apex (apex y 115)",
+     "approxSizeM": [
+      6.6,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track04_Sphere_00007 x01-336-0 (2024-12-11, artifacts/r22c/panos/vondelstraat-39/index.json)"
+    },
+    {
+     "id": "v-portal",
+     "kind": "window-shape",
+     "where": "round-arched portal with stone voussoirs, dark fanlight and brown double doors (x 230-410, to y 700)",
+     "approxSizeM": [
+      3.6,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track04_Sphere_00007 x01-336-0 (2024-12-11, artifacts/r22c/panos/vondelstraat-39/index.json)"
+    },
+    {
+     "id": "v-lettering",
+     "kind": "lettering",
+     "where": "stone plaque with lettering under the storey windows (y 670-690)",
+     "approxSizeM": [
+      1.4,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241211_0838_Track04_Sphere_00007 x01-336-0 (2024-12-11, artifacts/r22c/panos/vondelstraat-39/index.json)",
+     "how": "a plain stone plaque; the inscription is not legible in the panoramas, so no text is drawn"
+    },
+    {
+     "id": "v-frieze-tiles",
+     "kind": "relief",
+     "where": "small square tiles in the stone frieze over the storey windows (y 545-560)",
+     "approxSizeM": [
+      5.6,
+      0.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20241211_0838_Track04_Sphere_00007 x01-336-0 (2024-12-11, artifacts/r22c/panos/vondelstraat-39/index.json)",
+     "how": "flat ochre square tiles at the measured pitch; their pattern is not modelled"
+    },
+    {
+     "id": "v-wing-door",
+     "kind": "canopy",
+     "where": "raised entrance of the low west wing on steps, double door with a stone transom (x 610-700)",
+     "approxSizeM": [
+      2.2,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track04_Sphere_00007 x01-336-0 (2024-12-11, artifacts/r22c/panos/vondelstraat-39/index.json)"
+    }
+   ],
+   "note": "Vondelstraat front, ring edge 1, t from the east end; t = x/50 - 0.75, h = (930 - y)/50."
+  },
+  {
+   "tag": "w03-156",
+   "bearing": 156,
+   "lengthM": 14.7,
+   "centre": [
+    4.876466,
+    52.3616685
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002921_pano_0006_000042",
+   "capturedAt": "2023-01-10",
+   "checked": true,
+   "items": [],
+   "note": "Rear wall to the courtyard, plain brick; no ornament seen."
+  },
+  {
+   "tag": "w04-155",
+   "bearing": 155,
+   "lengthM": 4.1,
+   "centre": [
+    4.8762755,
+    52.361633
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002921_pano_0006_000043",
+   "capturedAt": "2023-01-10",
+   "checked": true,
+   "items": [],
+   "note": "Short rear return, plain brick; no ornament seen."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -8960,6 +8960,21 @@
       "updatedAt": "2026-11-29T03:11:02.906Z",
       "version": "a7e386f19719b967",
       "dateSource": "asset-update"
+    },
+    "prinsengracht-808": {
+      "updatedAt": "2026-11-29T03:19:22.445Z",
+      "version": "7ccdb299e88a6384",
+      "dateSource": "asset-update"
+    },
+    "vondelstraat-39": {
+      "updatedAt": "2026-11-29T03:21:32.889Z",
+      "version": "2ccb8ccb90b044ff",
+      "dateSource": "asset-update"
+    },
+    "weesperzijde-23": {
+      "updatedAt": "2026-11-29T03:20:53.294Z",
+      "version": "c1a25a4b8f8406b9",
+      "dateSource": "asset-update"
     }
   }
 }

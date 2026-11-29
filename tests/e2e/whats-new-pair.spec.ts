@@ -8,7 +8,7 @@
  * Not part of check:canal. Run through the browser queue with a private port:
  *   WN_PAIRS=scripts/whats-new/pairs/2026-11-22.json WN_OUT=<dir> PW_PORT=4901 \
  *     bash /tmp/canal-pw.sh npx playwright test tests/e2e/whats-new-pair.spec.ts --project=desktop --workers=1
- * WN_ONLY=name,name shoots a subset.
+ * WN_ONLY=name,name shoots a subset. BUNDLES_DIR=<dir> serves a lane's scratch-built bundles on the "after" side.
  *
  * The "before" world, one of:
  *  - before.ref: a git commit. Every file under public/ that differs between that commit and HEAD is served from the
@@ -83,6 +83,13 @@ async function shoot(page: Page, pair: Pair, side: Side, label: string): Promise
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   if (side.ref) console.log(`${pair.name} ${label}: ${await serveFromRef(page, side.ref)} public/ files served from ${side.ref}`);
   if (side.stripLandmarks?.length) await stripLandmarks(page, side.stripLandmarks);
+  // BUNDLES_DIR (a lane's scratch-built bundles, as bare-fronts-shots.spec.ts): the "after" side of a lane whose catalogue
+  // is newer than the committed bundles; the "before" side of a ref keeps the committed ones.
+  const bundles = process.env.BUNDLES_DIR;
+  if (bundles && !side.ref) await page.route(/\/js\/[^/?]+\.bundle\.js(\?|$)/, route => {
+    const file = `${bundles}/${new URL(route.request().url()).pathname.split('/').pop()}`;
+    try { return route.fulfill({ body: readFileSync(file), contentType: 'application/javascript' }); } catch { return route.continue(); }
+  });
   await openRoute(page, { travelMode: 'car', query: side.query ?? pair.query ?? '', abortHeavyTiles: true });
   if (pair.view === 'cockpit') {
     await page.evaluate(() => { const g = (window as any).canalRecallGame; g.viewMode = 'cockpit'; g.camera.viewMode = 'cockpit'; g.camera.northUp = false; });

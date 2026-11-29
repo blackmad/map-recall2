@@ -1,0 +1,358 @@
+{
+ "schemaVersion": 1,
+ "id": "weesperzijde-23",
+ "pand": "0363100012127170",
+ "brief": "scripts/landmarks/weesperzijde-23-brief.md",
+ "signature": [
+  "f-cafe-arches",
+  "f-gables",
+  "f-anno",
+  "f-balconies",
+  "f-pediments",
+  "f-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-255",
+   "bearing": 255,
+   "lengthM": 16.5,
+   "centre": [
+    4.906731,
+    52.3574905
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002910_pano_0005_000073",
+   "capturedAt": "2023-01-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "f-cafe-arches",
+     "kind": "window-shape",
+     "where": "three arched caf\u00e9 windows: half-round fanlights with radial bars under white plaster archivolts with keystones, over rusticated brick piers (x 170-690, y 630-900)",
+     "approxSizeM": [
+      10.4,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073"
+    },
+    {
+     "id": "f-gables",
+     "kind": "tower",
+     "where": "two pointed gables (tuitgevels) over the outer bays breaking the cornice, stone copings and a cap, with steekkappen behind (register: twee steekkappen met tuitgevels)",
+     "approxSizeM": [
+      3.1,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073"
+    },
+    {
+     "id": "f-oculi",
+     "kind": "window-shape",
+     "where": "round oculus with a plaster ring in each gable (y 50-100)",
+     "approxSizeM": [
+      1.2,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073"
+    },
+    {
+     "id": "f-anno",
+     "kind": "lettering",
+     "where": "plaques ANNO (north gable) and 1885 (south gable) under the oculi (y 140-185)",
+     "approxSizeM": [
+      1.5,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073"
+    },
+    {
+     "id": "f-portals",
+     "kind": "other",
+     "where": "the two portals of the dwellings at the ends: dark double doors between plaster columns under an entablature, a small round-arched light over (x 40-160, 720-815)",
+     "approxSizeM": [
+      3.0,
+      5.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073",
+     "how": "columns as plaster piers with caps, doors as dark panels, the light as an arched window in a plaster band"
+    },
+    {
+     "id": "f-balconies",
+     "kind": "balcony-ironwork",
+     "where": "balcony on scroll consoles with an iron railing on each outer bay at the first floor; a small balconet on the south bay second floor (y 540-600, 355-380)",
+     "approxSizeM": [
+      3.0,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073"
+    },
+    {
+     "id": "f-pediments",
+     "kind": "window-shape",
+     "where": "triangular plaster pediments over the four middle first-floor windows, segmental heads over the outer ones and over every second- and attic-storey window",
+     "approxSizeM": [
+      1.6,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073"
+    },
+    {
+     "id": "f-anchors",
+     "kind": "other",
+     "where": "wrought-iron S-anchors (krulankers) between the axes at the first and second floors (register)",
+     "approxSizeM": [
+      0.4,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073",
+     "how": "a vertical bar with a short cross bar each"
+    },
+    {
+     "id": "f-speklagen",
+     "kind": "other",
+     "where": "white plaster bands at the sill and lintel lines and the attic frieze with small diamond inlays (register: sierbanden)",
+     "approxSizeM": [
+      16.5,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073"
+    },
+    {
+     "id": "f-cornice",
+     "kind": "other",
+     "where": "the bracketed main cornice (y 95-130)",
+     "approxSizeM": [
+      16.5,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073"
+    },
+    {
+     "id": "f-dormers",
+     "kind": "window-shape",
+     "where": "two small dormers with pediments (frontons) on the low hipped roof between the gables (register)",
+     "approxSizeM": [
+      1.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073"
+    },
+    {
+     "id": "f-quoins",
+     "kind": "other",
+     "where": "plaster quoin strips up the outer bays",
+     "approxSizeM": [
+      0.3,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073",
+     "how": "alternating long and short plaster blocks"
+    },
+    {
+     "id": "f-signband",
+     "kind": "sign",
+     "where": "dark caf\u00e9 sign band with DE YSBREEKER over the lower glazing (2018-2023)",
+     "approxSizeM": [
+      10.0,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073",
+     "how": "dark band with small light letters; the window graphics are skipped"
+    },
+    {
+     "id": "f-window-graphics",
+     "kind": "sign",
+     "where": "DE YSBREEKER window lettering and the Y crest on the glass",
+     "approxSizeM": [
+      2.0,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073",
+     "skip": {
+      "reason": "too-small",
+      "note": "graphics on the glass, below 0.3 m letter height"
+     }
+    },
+    {
+     "id": "f-railings",
+     "kind": "balcony-ironwork",
+     "where": "low cast-iron railing panels in front of the caf\u00e9 windows (y 865-900)",
+     "approxSizeM": [
+      2.3,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002910_pano_0005_000073",
+     "how": "bar railings"
+    }
+   ],
+   "note": "The Weesperzijde (Amstel) front, ring edge 6, t from the north end; rectified 50 px/m, h = (940 - y) / 50, both the 2023 and 2018 crops."
+  },
+  {
+   "tag": "w02-160",
+   "bearing": 160,
+   "lengthM": 12.4,
+   "centre": [
+    4.9073025,
+    52.357429
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "Back and court walls of the caf\u00e9 wings: plain brick from the 3DBAG shell, no ornament seen from the street (the crop for this wall shows a neighbour or the main front from behind)."
+  },
+  {
+   "tag": "w03-343",
+   "bearing": 343,
+   "lengthM": 11.7,
+   "centre": [
+    4.90716,
+    52.357651
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "Back and court walls of the caf\u00e9 wings: plain brick from the 3DBAG shell, no ornament seen from the street (the crop for this wall shows a neighbour or the main front from behind)."
+  },
+  {
+   "tag": "w04-254",
+   "bearing": 254,
+   "lengthM": 11.1,
+   "centre": [
+    4.9071945,
+    52.357458
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "Back and court walls of the caf\u00e9 wings: plain brick from the 3DBAG shell, no ornament seen from the street (the crop for this wall shows a neighbour or the main front from behind)."
+  },
+  {
+   "tag": "w05-73",
+   "bearing": 73,
+   "lengthM": 10.4,
+   "centre": [
+    4.907055,
+    52.3575815
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "Back and court walls of the caf\u00e9 wings: plain brick from the 3DBAG shell, no ornament seen from the street (the crop for this wall shows a neighbour or the main front from behind)."
+  },
+  {
+   "tag": "w06-254",
+   "bearing": 254,
+   "lengthM": 10.3,
+   "centre": [
+    4.9071,
+    52.3575905
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002910_pano_0005_000073",
+   "capturedAt": "2023-01-02",
+   "checked": true,
+   "items": [],
+   "note": "Back and court walls of the caf\u00e9 wings: plain brick from the 3DBAG shell, no ornament seen from the street (the crop for this wall shows a neighbour or the main front from behind)."
+  },
+  {
+   "tag": "w07-69",
+   "bearing": 69,
+   "lengthM": 6.7,
+   "centre": [
+    4.9076755,
+    52.357546
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_12-01-53_00556",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-shopfront",
+     "kind": "window-shape",
+     "where": "Swammerdamstraat 40: arched shopfront with buff surround and a side door",
+     "approxSizeM": [
+      3.3,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_12-01-53_00556"
+    },
+    {
+     "id": "s-bands",
+     "kind": "other",
+     "where": "buff stone bands at the sills and imposts, dark segmental heads over the windows",
+     "approxSizeM": [
+      6.7,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_12-01-53_00556"
+    },
+    {
+     "id": "s-dormer",
+     "kind": "window-shape",
+     "where": "central dormer with a finial over the cornice",
+     "approxSizeM": [
+      1.5,
+      2.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-20_12-01-53_00556",
+     "how": "dormer box with a pediment; the finial skipped"
+    }
+   ],
+   "note": "Swammerdamstraat 40, ring edge 12: an ordinary 1880s house front in the same pand, four storeys and three axes."
+  },
+  {
+   "tag": "w08-73",
+   "bearing": 73,
+   "lengthM": 6.1,
+   "centre": [
+    4.9072555,
+    52.357641
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_12-01-53_00552",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [],
+   "note": "Back and court walls of the caf\u00e9 wings: plain brick from the 3DBAG shell, no ornament seen from the street (the crop for this wall shows a neighbour or the main front from behind)."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonument 526992 (RCE register)",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/526992",
+   "licence": "CC0"
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-808",
+ "pand": "0363100012182664",
+ "brief": "scripts/landmarks/prinsengracht-808-brief.md",
+ "signature": [
+  "p-stork",
+  "p-tower",
+  "p-gable",
+  "p-gable-oriel",
+  "p-tile-panel",
+  "p-box-oriel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-345",
+   "bearing": 345,
+   "lengthM": 18.3,
+   "centre": [
+    4.8992665,
+    52.3619625
+   ],
+   "evidence": "photo",
+   "panoId": "x01-345-4 (2025-01-20), see artifacts/r22c/panos/prinsengracht-808/index.json",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "p-stork",
+     "kind": "sculpture",
+     "where": "the stork standing on the chimney cap beside the gable, beak to the canal (x 680-715, y 40-80): the building's name",
+     "approxSizeM": [
+      0.5,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "p-gable",
+     "kind": "tower",
+     "where": "pointed gable with stone copings over the middle bay (apex y 75)",
+     "approxSizeM": [
+      3.6,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "p-gable-oriel",
+     "kind": "window-shape",
+     "where": "white timber oriel in the gable on a panelled base (x 525-665, y 170-345)",
+     "approxSizeM": [
+      2.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "p-tower",
+     "kind": "tower",
+     "where": "round corner oriel tower on a corbel from the first floor, stone bands, windows on every storey, slate cap with a finial (3DBAG top 21.7 m)",
+     "approxSizeM": [
+      2.9,
+      16.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "p-tile-panel",
+     "kind": "lettering",
+     "where": "lettered tile panel over the entrance arch, yellow ground (x 275-445, y 680-715)",
+     "approxSizeM": [
+      3.4,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)",
+     "how": "ochre panel with two rows of dark letter strokes; the text is not legible on any crop"
+    },
+    {
+     "id": "p-entrance",
+     "kind": "window-shape",
+     "where": "big round-arched entrance with stone surround over two doors and a light in the arch (x 290-450)",
+     "approxSizeM": [
+      3.3,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "p-triple-arch",
+     "kind": "window-shape",
+     "where": "triple round-arched first-floor window under a dark brick hood on stone consoles (x 525-665)",
+     "approxSizeM": [
+      2.8,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "p-arcade",
+     "kind": "window-shape",
+     "where": "arcade of four small arched lights on the east part of the first floor under a brick hood",
+     "approxSizeM": [
+      2.8,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "p-box-oriel",
+     "kind": "window-shape",
+     "where": "white box oriel over the corner shop (x 705-865, y 690-835)",
+     "approxSizeM": [
+      3.2,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "p-awning",
+     "kind": "canopy",
+     "where": "red shop awning ONDER DE OOIEVAAR over the corner caf\u00e9 (x 515-900)",
+     "approxSizeM": [
+      7.7,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)",
+     "how": "red box awning; the lettering skipped (shop signage, under 0.2 m)"
+    },
+    {
+     "id": "p-balcony",
+     "kind": "balcony-ironwork",
+     "where": "iron railing on a stone slab in front of the balcony door under the gable (x 530-665, y 450-490)",
+     "approxSizeM": [
+      2.9,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "p-bands",
+     "kind": "other",
+     "where": "stone bands and lintels through the brick",
+     "approxSizeM": [
+      18.3,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "p-kiosk",
+     "kind": "other",
+     "where": "flower kiosk in front of the east part (2025)",
+     "approxSizeM": [
+      4,
+      3
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250120 x01-345-4 (2025-01-20, artifacts/r22c/panos/prinsengracht-808/index.json)",
+     "skip": {
+      "reason": "not-visible",
+      "note": "a separate street kiosk, not this pand"
+     }
+    }
+   ],
+   "note": "Prinsengracht front, ring edge 0, t from the east end. The brief crop (TMX7316010203-000355_pano_0000_000597) looked at the quay wall from a boat; read from the 2025-01-20 street-side view instead, 50 px/m, h = (981 - y) / 50."
+  },
+  {
+   "tag": "w02-257",
+   "bearing": 257,
+   "lengthM": 5.5,
+   "centre": [
+    4.899134,
+    52.361904
+   ],
+   "evidence": "photo",
+   "panoId": "x02-257-0 (2021-03-15)",
+   "capturedAt": "2021-03-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "u-bay",
+     "kind": "window-shape",
+     "where": "wide flat white-framed bay window on the first floor of the Utrechtsestraat front",
+     "approxSizeM": [
+      3.6,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "x02-257-0 (2021-03-15, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "u-head",
+     "kind": "relief",
+     "where": "carved head on the tower corbel facing the corner (y 460-500 on the 2021 view)",
+     "approxSizeM": [
+      0.5,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "x02-257-0 (2021-03-15, artifacts/r22c/panos/prinsengracht-808/index.json)",
+     "how": "an ellipsoid head on a tapered block on the corbel"
+    },
+    {
+     "id": "u-awning",
+     "kind": "canopy",
+     "where": "the red awning continues round the corner over the shop window",
+     "approxSizeM": [
+      4,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "x02-257-0 (2021-03-15, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    },
+    {
+     "id": "u-rows",
+     "kind": "window-shape",
+     "where": "two windows a storey under stone lintels, three storeys, two small lights in the top storey",
+     "approxSizeM": [
+      3.8,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "x02-257-0 (2021-03-15, artifacts/r22c/panos/prinsengracht-808/index.json)"
+    }
+   ],
+   "note": "Utrechtsestraat front, ring edge 4 and the corner, t from the tower."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonument 518367",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/518367",
+   "licence": "CC0"
+  }
+ ]
+}

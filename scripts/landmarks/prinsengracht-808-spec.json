@@ -1,0 +1,29 @@
+{
+ "id": "prinsengracht-808",
+ "name": "Onder de Ooievaar (Prinsengracht 808 / Utrechtsestraat 119)",
+ "heightMetres": 22,
+ "bagYear": 1906,
+ "galleryView": {"theta": 2.6, "phi": 1.25},
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012182664 (3DBAG CC BY 4.0, BAG CC0: Prinsengracht 808 and Utrechtsestraat 119) in native east/south metres (scripts/landmarks/prinsengracht-808-footprints.json, bag-shell-prepare.ts); the Prinsengracht front read from the rectified Gemeente Amsterdam panorama of 2025-01-20 (leaf-off, x01-345-4) and the 2023-01-30 corner view, the Utrechtsestraat front from the 2021-03-15 and 2025-07-14 views (CC BY 4.0); the corner tower on the 3DBAG tower top (21.7 m). Rijksmonument 518367. Per wall in scripts/landmarks/prinsengracht-808-inventory.json.",
+ "materialOverrides": {
+  "brick": "#7e5546",
+  "stone": "#cdc2a6",
+  "greyBrick": "#7d7a72",
+  "frame": "#ece9e0",
+  "white": "#f2f0ea",
+  "glass": "#343e47",
+  "dark": "#2e2622",
+  "red": "#a3322b",
+  "slate": "#55595b",
+  "ochre": "#c9a24a",
+  "bronze": "#2e3332"
+ },
+ "attribution": {
+  "title": "Prinsengracht 808 / Utrechtsestraat 119, Amsterdam: Onder de Ooievaar, corner building with shops and dwellings (Gebr. van Gendt, 1906-07; rijksmonument 518367)",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012182664 (CC0): the round corner oriel tower on its corbel with a slate cap, the pointed gable with its white timber oriel, the chimney with the stork, the arched entrance with the lettered tile panel, the triple arched window and the arcade of the first floor, the white box oriels, the red shop awning and the stone-banded window rows, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+ }
+}
