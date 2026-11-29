@@ -1,0 +1,28 @@
+{
+  "id": "rokin-102-leesmuseum",
+  "countedBy": "lane r22-b-20261129 from the rectified 2025 frontal crop of the whole Rokin front (recording_2025-06-16_06-42-40_01738, 60 px/m, scripts/landmarks/_r22b-crop.ts in the lane; base at the pavement); not yet blind-counted. Glazed openings only; the panelled wooden doors are not glazed and are not counted. The mezzanine and first-floor light groups are not counted: their stone piers (0.25-0.27 m) fall under the tool's 0.3 m ribbon merge, so a count there measures the merge, not the photo.",
+  "facades": [
+    {
+      "name": "Rokin front, middle arcade",
+      "bearing": 103,
+      "photo": "artifacts/landmark-briefs/rokin-102-leesmuseum/w03-103.alt.jpg",
+      "rows": [
+        6
+      ],
+      "columns": 6,
+      "symmetric": true,
+      "openings": [
+        "glass"
+      ],
+      "heightM": [
+        12.3,
+        13.8
+      ],
+      "note": "The middle's six round-headed lights in three pairs between the sill band and the arcade springing (photo x 285-650). alongM is from the model silhouette's viewer-left edge (the rear wing reaches about 2 m south of the front), cropped in plain brick between the gable bay's triple light and the tower bay's single light, which stand on other levels and widths and are not counted.",
+      "alongM": [
+        6.9,
+        13.9
+      ]
+    }
+  ]
+}

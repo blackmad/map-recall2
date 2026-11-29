@@ -1,5 +1,5 @@
 {
-  "toolchain": "d826c3b16f046fa2b3ce9f93387436e9fd338973287fc15a039b3ae088d0fc1d",
+  "toolchain": "eba48b17c01b61d8caffd7cfe5bcd5f4ed9840a54594c6efceb994bb8e67d2d1",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -464,6 +464,7 @@
     "rioolgemaal-zeeburgerdijk": "93d118416a2725e19977c984690ccb00b2e30b613947aaaaa7e540b178b6b200",
     "rode-hoed": "4485886ca530451f33d93a31a12b7fa24773e088a19c139715716225883b9d3f",
     "roeterseiland-rec-a": "a4c3bdf74e377d3e133c2c2dc5ccfe70db19b75ee5c4bff657c4da5756870632",
+    "rokin-102-leesmuseum": "d2c56a34419e2ea995b3a4b0a353d74e941d99dae1fabf2b6df7c79330a112dd",
     "ronde-lutherse-kerk": "9a82840ee794a60c78f483f59ad4035798c87a416a1513fec23a74e084a344cd",
     "roode-bioscoop": "65b8cd8654e832afe47695ef83dda558e04ed1074c1dc8a72fe70ec61273fafa",
     "roode-leeuw-damrak": "a78724d24293cf08f401bcde787ca816004f417bc86b217166f67ad477ec277f",

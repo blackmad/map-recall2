@@ -1,0 +1,245 @@
+{
+ "schemaVersion": 1,
+ "id": "rokin-102-leesmuseum",
+ "pand": "0363100012168349",
+ "brief": "scripts/landmarks/rokin-102-leesmuseum-brief.md",
+ "signature": [
+  "l-arches",
+  "l-gable",
+  "l-balcony",
+  "l-arcade",
+  "l-tower",
+  "l-cornice-dormers",
+  "l-plaque"
+ ],
+ "walls": [
+  {
+   "tag": "w01-8",
+   "bearing": 8,
+   "lengthM": 29.4,
+   "centre": [
+    4.8916375,
+    52.369482
+   ],
+   "evidence": "inferred",
+   "panoId": "TMX7316010203-002628_pano_0000_000284",
+   "capturedAt": "2022-06-27",
+   "checked": true,
+   "items": [],
+   "note": "The Watersteeg side: no panorama stands in the steeg; the brief crop (TMX7316010203-002628_pano_0000_000284, 33 m, 44 deg) shows Hajenius across the steeg, not this wall. Left as the plain brick shell."
+  },
+  {
+   "tag": "w02-182",
+   "bearing": 182,
+   "lengthM": 24.9,
+   "centre": [
+    4.8916915,
+    52.369328
+   ],
+   "evidence": "inferred",
+   "panoId": "TMX7316010203-001658_pano_0000_002676",
+   "capturedAt": "2020-04-21",
+   "checked": true,
+   "items": [],
+   "note": "The south side of the rear wing faces the backs of the Rokin/Kalverstraat neighbours; the brief crop (TMX7316010203-001658_pano_0000_002676) shows a neighbour shopfront, not this wall. Left as the plain brick shell."
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 11.3,
+   "centre": [
+    4.8919015,
+    52.3694005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_01738",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "l-arches",
+     "kind": "window-shape",
+     "where": "first floor, three great round arches (centres t 2.2, 6.6, 11.1 m from the south end) over triple doors/lights with a transom and a half-round fanlight, toothed light-stone archivolts, springing 8.8 m",
+     "approxSizeM": [
+      3.9,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "how": "firstFloor(): lights() + roundLight() + toothedArch()"
+    },
+    {
+     "id": "l-gable",
+     "kind": "other",
+     "where": "left (south) bay t 0-4.5: steep point gable from 19.9 m to 22.8 m with stone copings, kneelers and a stone finial; triple, pair and single lights in stone surrounds, stone quoins",
+     "approxSizeM": [
+      4.5,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "how": "gableBay()"
+    },
+    {
+     "id": "l-balcony",
+     "kind": "balcony-ironwork",
+     "where": "stone balcony across the whole front at 5.7-5.9 m on nine stepped stone consoles, stone posts and a wrought-iron railing",
+     "approxSizeM": [
+      13.6,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "how": "balcony(): slab, consoles, posts, bar railing and returns"
+    },
+    {
+     "id": "l-arcade",
+     "kind": "window-shape",
+     "where": "second floor middle: six round-headed lights in three pairs with stone colonnettes, toothed stone heads, continuous sill and impost bands (12.2-14.6 m)",
+     "approxSizeM": [
+      6.4,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "how": "secondFloor()"
+    },
+    {
+     "id": "l-tower",
+     "kind": "tower",
+     "where": "right (north) bay t 10.9-13.6: brick tower bay rising to 19.8 m with a bracketed white cornice on its front and Watersteeg faces, a tiled pyramid (3DBAG) and a metal finial; a paired light at 16.7-18.2 m",
+     "approxSizeM": [
+      2.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "how": "towerBay(): cornice, brackets, finial; pyramid from the 3DBAG shell in tile red"
+    },
+    {
+     "id": "l-cornice-dormers",
+     "kind": "other",
+     "where": "middle: white bracketed cornice at 16.4-16.8 m with 9 consoles; red pantile roof with a two-tier middle dormer and two side dormers (zinc cheeks, white frames)",
+     "approxSizeM": [
+      6.9,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "how": "middleTop()"
+    },
+    {
+     "id": "l-plaque",
+     "kind": "lettering",
+     "where": "ground floor left of the shop windows: stone plaque GEBOUW / LEESMUSEUM in dark capitals (3.7-4.5 m)",
+     "approxSizeM": [
+      1.1,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "how": "letters() on a stone panel"
+    },
+    {
+     "id": "l-porch",
+     "kind": "window-shape",
+     "where": "south end: arched panelled double door in a toothed stone archivolt, in the 0.46 m BAG recess (edge 12); four small lights over it under a stone lintel",
+     "approxSizeM": [
+      2.0,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "how": "porch(): archSlab door in the recess, brick skin above"
+    },
+    {
+     "id": "l-side-arches",
+     "kind": "window-shape",
+     "where": "second floor side bays: the gable bay's smaller arch over a triple light and the tower bay's tall round-headed light, each with a wrought-iron balconette on stone brackets",
+     "approxSizeM": [
+      3.3,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "how": "secondFloor() + balconette()"
+    },
+    {
+     "id": "l-shopfronts",
+     "kind": "window-shape",
+     "where": "ground floor: two shop windows (2.95 m) in stone frames centred under the middle and north arches, each under four barred lights between stone sill and lintel bands; a second panelled door with transom",
+     "approxSizeM": [
+      3.3,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "how": "groundFloor()"
+    },
+    {
+     "id": "l-sign-post",
+     "kind": "sign",
+     "where": "green P-fiets totem in front of the building (street furniture, not the building)",
+     "approxSizeM": [
+      0.9,
+      2.6
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "skip": {
+      "reason": "not-visible",
+      "note": "street furniture standing on the pavement, not part of the building"
+     }
+    },
+    {
+     "id": "l-shop-graphics",
+     "kind": "sign",
+     "where": "FASHION FOR GOOD window graphics and logo",
+     "approxSizeM": [
+      2.9,
+      2.0
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_06-42-40_01738",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant window graphics, changes with the tenant (2022 vs 2025 differ)"
+     }
+    }
+   ],
+   "note": "The whole 13.6 m Rokin front (ring vertices 12-0) was re-rectified at 60 px/m from recording_2025-06-16_06-42-40_01738 (frontal, 22 m); the brief crop of TMX7316010203-002542_pano_0003_000123 (2022) covers edge 14 only and its 2021 alt TMX7316010203-002357_pano_0000_000027 shows the roof and dormers."
+  },
+  {
+   "tag": "w04-10",
+   "bearing": 10,
+   "lengthM": 4.2,
+   "centre": [
+    4.8918815,
+    52.369461
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000019_pano_0000_003538",
+   "capturedAt": "2016-08-15",
+   "checked": true,
+   "items": [],
+   "note": "The crop looks south along the Rokin from Hajenius; the 4.2 m Watersteeg corner return of the tower bay is seen edge-on only. The plinth, impost band, quoins and the tower cornice wrap it (watersteegReturn(), towerBay())."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Rijksmonumentenregister 518450 (Sociëteit Het Leesmuseum)",
+   "url": "https://monumentenregister.cultureelerfgoed.nl/monumenten/518450",
+   "licence": "open data"
+  },
+  {
+   "name": "BAG verblijfsobjecten of pand 0363100012168349 (Rokin 102, Watersteeg 3)",
+   "url": "https://api.data.amsterdam.nl/v1/bag/verblijfsobjecten/?ligtInPanden.identificatie=0363100012168349",
+   "licence": "CC0"
+  }
+ ]
+}

@@ -8955,6 +8955,11 @@
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
       "dateSource": "asset-update"
+    },
+    "rokin-102-leesmuseum": {
+      "updatedAt": "2026-11-29T03:11:02.906Z",
+      "version": "a7e386f19719b967",
+      "dateSource": "asset-update"
     }
   }
 }
