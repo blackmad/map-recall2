@@ -34,8 +34,16 @@ const ms = (base: number) => Math.round(base * TIME_SCALE);
 // DPR 2 took ~18 s (trace of run 46233441781), so landmark installs (one per frame) never finished in 900 s; at DPR 1
 // a frame fills a quarter of the pixels. The counted frames are always at the device's ratio.
 const SETTLE_DPR = Number(process.env.FRAME_COUNTS_SETTLE_DPR) || 0;
-// The wall clock the page sees (Date only; timers and rAF run): a fixed Thursday noon in Amsterdam, so nothing that
-// reads the date (market days) changes the frame from one day to the next. FRAME_COUNTS_CLOCK=0 leaves the clock alone.
+// The detail block's look-ahead never reads a slow frame as a stall (see the init script); FRAME_COUNTS_STALLS=1 lets it.
+const NO_STALLS = process.env.FRAME_COUNTS_STALLS !== '1';
+// The wall clock the page sees: a Thursday noon in Amsterdam, so nothing that reads the date (market days and hours)
+// changes the frame from one day to the next. Date alone, starting at that instant and running at wall-clock speed;
+// timers, rAF and performance.now are the browser's own. Not page.clock.setFixedTime: that installs Playwright's fake
+// timers, and its Date never advances. SharedFrame.compileAsync (rendererShared/sharedFrame.ts) ends its program poll
+// on Date.now() + 2 s, so under the fake clock a landmark's precompile only ended when the fake setTimeout chain came
+// round, about once a frame: on CI's software GL (frames of seconds) landmark installs, two at a time, ran past the
+// 900 s settle and belt-36s / s3-slab-user sat on pending ["landmarks"] (lane r25-b: 11 s open with every program
+// ready, locally under SwiftShader). FRAME_COUNTS_CLOCK=0 leaves the clock alone.
 const FIXED_CLOCK = process.env.FRAME_COUNTS_CLOCK === '0' ? null : new Date('2026-06-18T10:00:00Z');
 let SHA: string | null = null;
 try { SHA = execFileSync('git', ['rev-parse', '--short=10', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { SHA = null; }
@@ -58,8 +66,12 @@ async function probeWorld(page: Page): Promise<unknown> {
     return {
       t: Math.round(performance.now()), gpu, parallel, pixelRatio: vm?.host?.getPixelRatio?.() ?? null,
       detail: tb ? { tiles: [...(tb.detailTiles ?? [])], block: tb.detailBlockState ?? null, speed: tb.motion?.speed ?? null, rider: tb.rider ?? null, features: tb.lastFeatures?.length ?? null, chunks } : null,
-      landmarks: s ? { pending: [...(s._pending?.keys?.() ?? [])].map((id: string) => { const m = specOf(id); return { id, name: m?.name ?? null, factory: !!m?.sceneFactory, shared: !!m?.sharedModel }; }), shown: s.shown?.size ?? null, failed: [...(s._failed ?? [])].slice(0, 20), suspended: !!s._suspended, requests: (w.__canalRecallLandmarkRequests ?? []).slice(-12), compiles: w.__frameCountsCompiles ?? null, loads: w.__frameCountsLoads ?? null } : null,
-      pendingWork: vm?.pendingWork?.() ?? null,
+      landmarks: s ? { pending: [...(s._pending?.keys?.() ?? [])].map((id: string) => { const m = specOf(id); return { id, name: m?.name ?? null, factory: !!m?.sceneFactory, shared: !!m?.sharedModel }; }), shown: s.shown?.size ?? null, failed: [...(s._failed ?? [])].slice(0, 20), suspended: !!s._suspended, requests: (w.__canalRecallLandmarkRequests ?? []).slice(-12), compiles: w.__frameCountsCompiles ? { started: w.__frameCountsCompiles.started, resolved: w.__frameCountsCompiles.resolved, dateNow: Date.now(), open: w.__frameCountsCompiles.open.map((rec: any) => {
+        const r = vm._sharedFrame?.renderer, notReady: unknown[] = [];
+        for (const m of rec.mats ?? []) { let st: unknown; try { const prog = r.properties.get(m)?.currentProgram; st = prog ? prog.isReady?.() : 'no program'; if (st !== true) notReady.push({ m: m.type, name: m.name, st, prog: prog?.name ?? null }); } catch (e) { notReady.push({ m: m?.type, err: String(e).slice(0, 80) }); } }
+        return { name: rec.name, at: rec.at, dateAt: rec.dateAt, mats: rec.mats?.length ?? null, notReady: notReady.slice(0, 6) };
+      }) } : null, loads: w.__frameCountsLoads ?? null } : null,
+      pendingWork: vm?.pendingWork?.() ?? null, detailCalls: w.__frameCountsDetailCalls ?? null,
     };
   });
 }
@@ -94,11 +106,56 @@ for (const pose of POSES) {
     const page = await context.newPage();
     const errors: string[] = [];
     page.on('pageerror', e => errors.push(String(e.message).slice(0, 300)));
-    if (FIXED_CLOCK) await page.clock.setFixedTime(FIXED_CLOCK);
+    if (FIXED_CLOCK) await page.addInitScript((base: number) => {
+      const Real = Date, start = performance.now(), now = () => Math.floor(base + performance.now() - start);
+      const Shifted = function (this: unknown, ...args: unknown[]) {
+        if (!new.target) return new Real(now()).toString();
+        return args.length ? new (Real as any)(...args) : new Real(now());
+      } as unknown as DateConstructor;
+      Object.setPrototypeOf(Shifted, Real);
+      (Shifted as any).prototype = Real.prototype;
+      (Shifted as any).now = now;
+      (window as any).Date = Shifted;
+    }, FIXED_CLOCK.getTime());
     await page.addInitScript(() => { let seed = 0x5eed1234; Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0x100000000; }; });
     await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
     await page.route(/ingest\.(us\.)?sentry\.io|google-analytics|googletagmanager/, route => route.fulfill({ status: 200, body: '{}' }));
-    await page.addInitScript(() => { (window as any).__canalRecallLandmarkRequests = []; });
+    await page.addInitScript((noStalls: boolean) => {
+      const w = window as any;
+      w.__canalRecallLandmarkRequests = [];
+      // The detail block's history (diagnostics): every setDetailCentre call until the harness holds the pose.
+      const calls: unknown[] = w.__frameCountsDetailCalls = [];
+      const hook = setInterval(() => {
+        const tb = w.canalRecallGame?.vectorMap?._threeBuildings;
+        if (!tb?.setDetailCentre) return;
+        clearInterval(hook);
+        // No stalls (FRAME_COUNTS_STALLS=1 off): the facade detail block's look-ahead (streamingLookAhead.ts
+        // MotionEstimate) reads a gap over 2 s between frames as a stall and forgets the rider's motion. The start's
+        // subject jitter (westerkerk: rider, 21 m north, rider) leads the block south on the Mac (frames ~1 s apart),
+        // and the hysteresis then keeps that half (the rider stands at 0.45 of the z16 tile, inside the 0.12 band). On
+        // CI's software GL the start frames are > 2 s apart, the jitter read as stalls, the block took the north half:
+        // +107k extras and +53k near-facade triangles (319k / 177k vs 212k / 125k), westerkerk 1.6 % over its ceiling.
+        // The estimate here sees at most 1999 ms between updates, so the same positions give the same block as on a
+        // machine whose frames are not stalls. A no-op on the Mac (its gaps are under 2 s).
+        const m = tb.motion;
+        if (noStalls && m?.update) {
+          const update = m.update.bind(m);
+          let lastReal: number | null = null, virtual = 0;
+          m.update = (lng: number, lat: number, t: number) => {
+            virtual += lastReal === null ? 0 : Math.min(Math.max(0, t - lastReal), 1999);
+            lastReal = t;
+            update(lng, lat, virtual);
+          };
+        }
+        const orig = tb.setDetailCentre.bind(tb);
+        tb.setDetailCentre = (lng: number, lat: number) => {
+          orig(lng, lat);
+          const b = tb.detailBlockState, last = calls[calls.length - 1] as any;
+          const rec = { t: Math.round(performance.now()), lng: +lng.toFixed(6), lat: +lat.toFixed(6), v: +(tb.motion?.speed ?? 0).toFixed(2), b: b ? `${b.x}/${b.y} ${b.dx},${b.dy} n${b.keys.length}` : null, n: 1 };
+          if (last && last.lng === rec.lng && last.lat === rec.lat && last.b === rec.b) last.n++; else if (calls.length < 400) calls.push(rec);
+        };
+      }, 0);
+    }, NO_STALLS);
     await useEngine(page);
     const [lng, lat] = pose.rider, face = pose.face;
     const query = ['engine=own', 'travel=car', 'governor=0', 'glCounters=1', profile === 'desktop' ? 'tier=high' : ''].filter(Boolean).join('&');
@@ -115,7 +172,17 @@ for (const pose of POSES) {
     await page.evaluate(() => {
       const w = window as any, vm = w.canalRecallGame.vectorMap, sf = vm._sharedFrame, s = vm._signatureLandmarks;
       const c = w.__frameCountsCompiles = { started: 0, resolved: 0, open: [] as unknown[] };
-      if (sf?.compileAsync) { const orig = sf.compileAsync.bind(sf); sf.compileAsync = (o: any, ...rest: any[]) => { c.started++; const rec = { name: o?.name ?? o?.type ?? '?', at: Math.round(performance.now()) }; c.open.push(rec); return orig(o, ...rest).finally(() => { c.resolved++; c.open.splice(c.open.indexOf(rec), 1); }); }; }
+      if (sf?.compileAsync) { const orig = sf.compileAsync.bind(sf); sf.compileAsync = (o: any, ...rest: any[]) => {
+        c.started++;
+        const rec: any = { name: o?.name ?? o?.type ?? '?', at: Math.round(performance.now()), dateAt: Date.now() };
+        const r = sf.renderer, rc = r?.compile;
+        // The materials this compile waits on, so a probe can say which program never reports ready.
+        if (rc) r.compile = (...a: any[]) => { const out = rc.apply(r, a); rec.mats = out ? [...out] : []; return out; };
+        let p: Promise<void>;
+        try { p = orig(o, ...rest); } finally { if (rc) r.compile = rc; }
+        c.open.push(rec);
+        return p.finally(() => { c.resolved++; c.open.splice(c.open.indexOf(rec), 1); });
+      }; }
       const l = w.__frameCountsLoads = { started: 0, done: 0, failed: 0, open: [] as string[] };
       const loader = s?._loader;
       if (loader?.load) { const orig = loader.load.bind(loader); loader.load = (url: string, ok: any, progress: any, fail: any) => { l.started++; l.open.push(url); const end = () => l.open.splice(l.open.indexOf(url), 1); return orig(url, (g: any) => { l.done++; end(); ok?.(g); }, progress, (e: any) => { l.failed++; end(); fail?.(e); }); }; }
@@ -143,23 +210,31 @@ for (const pose of POSES) {
       const vm = (window as any).canalRecallGame.vectorMap, perf = (window as any).__canalPerf, gl = perf?.gl;
       if (!gl) return null;
       gl.markWarm();
-      const frames: { triangles: number; draws: number }[] = [];
+      // The shadow map's age refresh (sharedFrame.ts: redrawn every shadowRefreshFrames = 120 main passes even when
+      // nothing moved) lands on a counted frame by chance: the Mac's runs counted at age 101-105, CI's belt-36s caught
+      // one (frame 2 of 5: 4.36 M vs 2.46 M triangles, "forced frames disagree by 43.56 %"). The ceilings are the
+      // steady frame's, so the age restarts here and five frames never reach it; a redraw for a real change (the
+      // box or the casters moved) still lands in the counts and fails the spread check.
+      if (vm._sharedFrame && typeof vm._sharedFrame.shadowAge === 'number') vm._sharedFrame.shadowAge = 0;
+      const frames: { triangles: number; draws: number }[] = [], shadows: { age: number | null; redraw: number }[] = [];
+      const sf = vm._sharedFrame;
       for (let k = 0; k < n; k++) {
-        const a = gl.report().total;
+        const a = gl.report().total, age = sf?.shadowAge ?? null, r0 = sf?.shadowRedraws ?? 0;
         await new Promise<void>(r => { vm.host.once('render', () => r()); vm.host.triggerRepaint(); });
         const b = gl.report().total;
         frames.push({ triangles: Math.round(b.triangles - a.triangles), draws: b.draws - a.draws });
+        shadows.push({ age, redraw: (sf?.shadowRedraws ?? 0) - r0 });
       }
       const rep = gl.report();
       const tb = vm._threeBuildings;
       const detail = tb ? { tiles: [...(tb.detailTiles ?? [])], block: tb.detailBlockState ?? null, speed: tb.motion?.speed ?? null, rider: tb.rider ?? null, installs: tb.detailInstalls ?? null } : null;
-      return { detail, frames, programs: vm.host.renderer.info.programs?.length ?? null, gpuMB: rep.resident.totalMB, tier: perf.tier ?? null, pixelRatio: vm.host.getPixelRatio?.() ?? null, byOwner: rep.byOwner.slice(0, 12), compiles: rep.sinceWarm.compiles };
+      return { detail, shadows, frames, programs: vm.host.renderer.info.programs?.length ?? null, gpuMB: rep.resident.totalMB, tier: perf.tier ?? null, pixelRatio: vm.host.getPixelRatio?.() ?? null, byOwner: rep.byOwner.slice(0, 12), compiles: rep.sinceWarm.compiles };
     }, FRAMES);
     const result: PoseResult & Record<string, unknown> = {
       pose: pose.name, profile, settled: !!(world.settled && measured), unsettled: world.settled ? (measured ? undefined : 'glCounters missing') : world,
       frames: measured?.frames ?? [], programs: measured?.programs ?? null, gpuMB: measured?.gpuMB ?? null,
       tier: measured?.tier ?? null, pixelRatio: measured?.pixelRatio ?? null, sha: SHA, at: new Date().toISOString(),
-      camera, detail: measured?.detail ?? null, byOwner: measured?.byOwner ?? null, compilesDuringFrames: measured?.compiles ?? null, errors: errors.slice(0, 5),
+      camera, detail: measured?.detail ?? null, shadows: measured?.shadows ?? null, byOwner: measured?.byOwner ?? null, compilesDuringFrames: measured?.compiles ?? null, errors: errors.slice(0, 5),
     };
     mkdirSync(`${OUT}/${profile}`, { recursive: true });
     writeFileSync(`${OUT}/${profile}/${pose.name}.json`, JSON.stringify(result, null, 1));
