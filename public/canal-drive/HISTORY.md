@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Round 20261129b: player-note fixes, independent shops, four landmarks (2026-11-29)
+
+- **Kit notes (lane/kit-feedback-20261129, 958adc905d).**
+  - Stoops no longer cover doors: random 'stoop'/'double-stoop'/'portiek' blocks (0.54–0.8 m) stood in front of a painted door whose sill is ~0.24 m up; they now stop at the sill, and a stated stoop draws a raised door in a white frame (`stoopDoorStep.ts`, `?stoopDoor=0`; regression `stoopDoor.test.ts`; notes 94a6ec37, 6b3aa469).
+  - Iron wall anchors only at the two ends of a continuous wall run; ground shutters sized to each ground window and skipped where they would hit a door or window (`wallDressFit.ts`, `?dressFit=0`; pinned on pand 0363100012181525; note 1122f31d).
+  - National Holocaust Museum coplanar area 370 → 1.3 m² (4a426bcf). Rijksmuseum: bays per wing height, no window rows through roofs; coplanar 102 → 72 m², triangles 39,354 → 30,551 (67465532; f8cfe13f partly).
+  - A 156 × 3.4 m register-gap sliver at Olympiaplein was drawn as a 4.6 m wall across the Lyceumbrug junction; `bagGaps.ts` no longer fills slivers (≥ 60 m long, < 6 m wide) (1584a2dc).
+  - Amsterdams Lyceum motto: one letter size and reading order (57d63baa; the sill lines remain).
+  - Blind A/B picked after in 5 of 5 sets.
+- **Independent shops (lane/retail-categories-20261128, d8d14995b2).** Census of 15 high streets: 947 generic fronts, 71 % because OSM knew the business but no template covered its category (restaurants, clothes, takeaways, salons were chain-only). New real-only templates in `retailIndependents.ts` (`?retailIndie=0`): coffee bar, takeaway, boutique and minimarket won their blinds; eatery and beauty salon lost (real ones are often dark glass with no board) and stay off. Dressed fronts 461 → 768 over 22 streets; Kinkerstraat/Ferdinand Bolstraat street pairs won 8 of 8. H&B Ferdinand Bolstraat's other cells take its board colour (`?retailNotes=0`; e285e8bf). Report: `docs/reports/retail-categories-20261128.md`. Sources: Amsterdam horeca licences (CC BY, fills 22 of 222 OSM-blank fronts, not wired); KvK open data has only 2 postcode digits; FSQ OS Places is a gated download (David's call).
+- **Landmarks.** Weesperplein 4 (lane/r21-a-20261128, 842f2b5685): clock dome kit part (`clockDome.ts`), stepped-gable side wing and gateway, courtyard walls read from the photo, the 1990 roof storey as one set-back glazed mass instead of raw 3DBAG planes; blind won high on both fronts. lane/r21-c-20261128 (b4c6f65670): Willem de Zwijgerkerk second pass (name plate, entrance, NW wing; medium), De Zonne-Wijzer (rijksmonument 504657; high) and Monument Indië-Nederland with its arcade, pond and quay pavilions (high).
+- **Ground notes (lane/ground-feedback-20261129, d3ee03582c).** Museumplein's gravel ('half verhard') voetgangersgebied/plein now rides (4fa81157; gravel voetpad and woonerf still do not). The engine's flat cycle centrelines stop drawing above zoom 19, so they no longer float at street level (`?cycleLinesNear=1`; b18e9fc8). The Kleine Jan Wilsbrug is a footway-only bridge: the stop there is by design and is now pinned (bdbf1bf2). Over-water census: 3,675 OSM buildings ≥ 50 % over water (2,240 houseboats); 56 also on a bridge; the Kinkerbrug guardhouse needs a deck-contact test as well.
+- **Tests.** rendererShared no longer expects the cartoon `bands` uniform; the house-frames likeness lens follows `LIKENESS_VFOV_DEG` (the first-person fov, now 65).
+
 ## Round 20261129a: first-person view, cartoon gone, two landmarks, loading bar, perf rulings (2026-11-29)
 
 - **First person (lane/fps-view-20261128, c518c3f058).** David: the eye felt low, far street names distracted, zooming out bounced to third person, the puff trail sat in the sky, pins behind the rider showed.
