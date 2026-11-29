@@ -1,0 +1,32 @@
+{
+ "id": "spuistraat-172",
+ "name": "Spuistraat 172 (former bank, W Amsterdam The Bank)",
+ "heightMetres": 28,
+ "bagYear": 1912,
+ "galleryView": {
+  "theta": 0.9,
+  "phi": 1.2
+ },
+ "measuredOverrides": true,
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012175847 (3DBAG CC BY 4.0, BAG CC0: Spuistraat 172) in native east/south metres (scripts/landmarks/spuistraat-172-footprints.json, bag-shell-prepare.ts), mansard eaves and ridge snapped; the Spuistraat fronts read from the rectified Gemeente Amsterdam panoramas TMX7316010203-001047_pano_0000_003663 (2019), TMX7316010203-000719_pano_0000_000125 (2018) and TMX7316010203-001047_pano_0000_003655 (2018), the Singel front from TMX7316010203-001975_pano_0000_001433 and _001431 (2021), the Paleisstraat front from TMX7316010203-002306_pano_0002_001692 (2021), CC BY 4.0. Rijksmonument 518453. Per wall in scripts/landmarks/spuistraat-172-inventory.json.",
+ "materialOverrides": {
+  "sandstone": "#b2a690",
+  "greyBrick": "#7d807c",
+  "glass": "#2f3a42",
+  "bronze": "#4a3a2e",
+  "slate": "#55595a",
+  "ochre": "#4b4d4e",
+  "copper": "#6f9c8c",
+  "white": "#c9c4b6",
+  "red": "#3a2e26",
+  "blue": "#5a5d5b"
+ },
+ "attribution": {
+  "title": "Spuistraat 172, Amsterdam: classicist sandstone bank block between the Spuistraat and the Singel (register 1906-1908; rijksmonument 518453)",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-000719_pano_0000_000125/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012175847 (CC0): the rusticated granite plinth, pilasters, hooded three-light cross windows, string course, relieving arches, bracketed crown cornice and pedimented dormers of the Spuistraat and Singel fronts, the three tower bays, the round-arched entrance pavilion with its corbelled gable, the plain south block with paired cross windows under deep eaves, and the pale stone block on the Singel, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+ }
+}

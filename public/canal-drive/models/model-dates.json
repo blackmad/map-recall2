@@ -191,6 +191,16 @@
       "version": "cf80a625ffe92a04",
       "dateSource": "asset-update"
     },
+    "amstel-179.lod1": {
+      "updatedAt": "2026-11-29T01:23:57.344Z",
+      "version": "8fa3c176012b69e5",
+      "dateSource": "asset-update"
+    },
+    "amstel-179.lod2": {
+      "updatedAt": "2026-11-29T01:23:57.344Z",
+      "version": "4b496af566554d9d",
+      "dateSource": "asset-update"
+    },
     "amstel-hotel": {
       "updatedAt": "2026-10-13T20:17:51.781Z",
       "version": "e41dd9b73159c0b8",
@@ -312,13 +322,13 @@
       "dateSource": "asset-update"
     },
     "amsterdams-lyceum": {
-      "updatedAt": "2026-11-29T00:14:00.843Z",
-      "version": "8fe5dc825485f631",
+      "updatedAt": "2026-11-29T02:13:20.043Z",
+      "version": "815bec64eeb2d6fa",
       "dateSource": "asset-update"
     },
     "amsterdams-lyceum.lod1": {
-      "updatedAt": "2026-11-07T01:19:43.666Z",
-      "version": "ce377f75b3447864",
+      "updatedAt": "2026-11-29T01:23:57.345Z",
+      "version": "a8f0a5aad4f34679",
       "dateSource": "asset-update"
     },
     "amsterdams-lyceum.lod2": {
@@ -1432,8 +1442,8 @@
       "dateSource": "asset-update"
     },
     "concertgebouw": {
-      "updatedAt": "2026-10-20T10:13:09.110Z",
-      "version": "6bbde10baab9fa29",
+      "updatedAt": "2026-11-29T01:48:06.048Z",
+      "version": "a925d2edca6f5080",
       "dateSource": "asset-update"
     },
     "concertgebouw.lod1": {
@@ -2094,6 +2104,11 @@
     "de-zonne-wijzer": {
       "updatedAt": "2026-11-28T23:46:55.989Z",
       "version": "1068ad5ba2b178dd",
+      "dateSource": "asset-update"
+    },
+    "de-zonne-wijzer.lod2": {
+      "updatedAt": "2026-11-29T01:23:57.359Z",
+      "version": "2a68a35372fe93c8",
       "dateSource": "asset-update"
     },
     "delamar": {
@@ -3254,6 +3269,16 @@
     "herengracht-179": {
       "updatedAt": "2026-11-28T23:35:02.031Z",
       "version": "fb006a39ec2c82db",
+      "dateSource": "asset-update"
+    },
+    "herengracht-179.lod1": {
+      "updatedAt": "2026-11-29T01:23:57.369Z",
+      "version": "2836e545658f263e",
+      "dateSource": "asset-update"
+    },
+    "herengracht-179.lod2": {
+      "updatedAt": "2026-11-29T01:23:57.369Z",
+      "version": "4144c80c0210ace3",
       "dateSource": "asset-update"
     },
     "herepoort-bergpoort": {
@@ -5081,6 +5106,11 @@
       "version": "a1c477a3d9cf44f3",
       "dateSource": "asset-update"
     },
+    "monument-indie-nederland.lod2": {
+      "updatedAt": "2026-11-29T01:23:57.403Z",
+      "version": "72d431be0a1704cb",
+      "dateSource": "asset-update"
+    },
     "morgan-mees": {
       "updatedAt": "2026-11-15T09:07:23.885Z",
       "version": "67fd98a5064e4938",
@@ -5332,13 +5362,13 @@
       "dateSource": "asset-update"
     },
     "national-holocaust-museum.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.422Z",
-      "version": "002352e6424818e4",
+      "updatedAt": "2026-11-29T01:23:57.407Z",
+      "version": "283721d1d2253d79",
       "dateSource": "asset-update"
     },
     "national-holocaust-museum.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.173Z",
-      "version": "3b19d7ea5c195605",
+      "updatedAt": "2026-11-29T01:23:57.407Z",
+      "version": "0ebd9ff720d4985c",
       "dateSource": "asset-update"
     },
     "national-monument-on-the-dam": {
@@ -6687,13 +6717,13 @@
       "dateSource": "asset-update"
     },
     "rijksmuseum.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.699Z",
-      "version": "a71748fe7d35fb4e",
+      "updatedAt": "2026-11-29T01:23:57.675Z",
+      "version": "60b57644dc8a8a42",
       "dateSource": "asset-update"
     },
     "rijksmuseum.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.181Z",
-      "version": "a1319426dd02acb1",
+      "updatedAt": "2026-11-29T01:23:57.675Z",
+      "version": "5a2caf2b742c0d17",
       "dateSource": "asset-update"
     },
     "rinus-michelslaan-1": {
@@ -7369,6 +7399,11 @@
     "sportplaza-mercator.lod2": {
       "updatedAt": "2026-11-16T04:16:49.151Z",
       "version": "907b35773402dc33",
+      "dateSource": "asset-update"
+    },
+    "spuistraat-172": {
+      "updatedAt": "2026-11-29T01:58:40.706Z",
+      "version": "2b4568f951ef113f",
       "dateSource": "asset-update"
     },
     "stadhuis": {
@@ -8351,6 +8386,16 @@
       "version": "8a0f45aeaf4a761e",
       "dateSource": "asset-update"
     },
+    "weesperplein-4.lod1": {
+      "updatedAt": "2026-11-29T01:23:57.716Z",
+      "version": "53b7fa0a710884fe",
+      "dateSource": "asset-update"
+    },
+    "weesperplein-4.lod2": {
+      "updatedAt": "2026-11-29T01:23:57.716Z",
+      "version": "2f5ef645c22ebab2",
+      "dateSource": "asset-update"
+    },
     "welgelegen": {
       "updatedAt": "2026-11-23T07:53:15.575Z",
       "version": "5894dda4be49c5c3",
@@ -8607,13 +8652,13 @@
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerkerk.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.753Z",
-      "version": "ac09e4c379b68171",
+      "updatedAt": "2026-11-29T01:23:57.726Z",
+      "version": "e3b20666292e4610",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerkerk.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.200Z",
-      "version": "6266015a9dc2ba95",
+      "updatedAt": "2026-11-29T01:23:57.726Z",
+      "version": "172d5e5d3a57aa17",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-350": {

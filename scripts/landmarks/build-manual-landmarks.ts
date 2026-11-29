@@ -325,6 +325,7 @@ import {buildMuntplein1} from './muntplein-1-builder';
 import {buildAmstel179} from './amstel-179-builder';
 import {buildHerengracht179} from './herengracht-179-builder';
 import {buildWeesperplein4} from './weesperplein-4-builder';
+import {buildSpuistraat172} from './spuistraat-172-builder';
 import {buildMetzKeizersgracht455} from './metz-keizersgracht-455-builder';
 import {buildHajeniusRokin} from './hajenius-rokin-builder';
 import {buildLeidsestraat1} from './leidsestraat-1-builder';
@@ -1370,6 +1371,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='amstel-179')buildAmstel179(w,d,helpers);
     else if(id==='herengracht-179')buildHerengracht179(w,d,helpers);
     else if(id==='weesperplein-4')buildWeesperplein4(w,d,helpers);
+    else if(id==='spuistraat-172')buildSpuistraat172(w,d,helpers);
     else if(id==='metz-keizersgracht-455')buildMetzKeizersgracht455(w,d,helpers);
     else if(id==='hajenius-rokin')buildHajeniusRokin(w,d,helpers);
     else if(id==='leidsestraat-1')buildLeidsestraat1(w,d,helpers);

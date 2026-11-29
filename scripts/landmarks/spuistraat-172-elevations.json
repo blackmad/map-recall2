@@ -1,0 +1,72 @@
+{
+ "id": "spuistraat-172",
+ "countedBy": "lane r22-a-20261129 from the rectified brief crops w01-97.jpg (2019, 49.3 px/m), w03-99.jpg (2018, 50 px/m) and w02-283.alt.jpg (2021, 49.7 px/m); not yet blind-counted. Storey rows R1-R3 only (heightM 4-17 m): the granite plinth is cropped (planters, bikes, cars) and the dormers stand above 18 m.",
+ "facades": [
+  {
+   "name": "Spuistraat plain block",
+   "bearing": 97,
+   "photo": "artifacts/landmark-briefs/spuistraat-172/w01-97.jpg",
+   "rows": [
+    14,
+    14,
+    14
+   ],
+   "columns": 14,
+   "symmetric": true,
+   "gables": 0,
+   "alongM": [
+    4.2,
+    30.5
+   ],
+   "heightM": [
+    4.0,
+    17.0
+   ],
+   "note": "14 paired cross windows per storey at 1.89 m pitch (each pair one opening, mullion < 0.3 m)"
+  },
+  {
+   "name": "Spuistraat ornate front",
+   "bearing": 99,
+   "photo": "artifacts/landmark-briefs/spuistraat-172/w03-99.jpg",
+   "rows": [
+    4,
+    4,
+    4
+   ],
+   "columns": 4,
+   "symmetric": true,
+   "gables": 0,
+   "alongM": [
+    38.8,
+    54.8
+   ],
+   "heightM": [
+    4.0,
+    17.0
+   ],
+   "note": "four bays at 4 m pitch, three-light cross windows (one opening each); the junction tower bay and the entrance pavilion are cropped"
+  },
+  {
+   "name": "Singel front",
+   "bearing": 283,
+   "photo": "artifacts/landmark-briefs/spuistraat-172/w02-283.alt.jpg",
+   "rows": [
+    7,
+    7,
+    7
+   ],
+   "columns": 7,
+   "symmetric": false,
+   "gables": 0,
+   "alongM": [
+    5.5,
+    35.3
+   ],
+   "heightM": [
+    4.0,
+    17.0
+   ],
+   "note": "north tower bay one three-light window per storey + six ornate bays"
+  }
+ ]
+}
