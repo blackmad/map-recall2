@@ -1282,16 +1282,16 @@
       "bytes": 416940,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "0adaa9325bb55a51",
+        "sourceHash": "10de8fffad9b7141",
         "buildVersion": 2,
-        "bytes": 99932,
-        "triangles": 5545
+        "bytes": 109828,
+        "triangles": 6033
       },
       "lod2": {
-        "sourceHash": "0adaa9325bb55a51",
+        "sourceHash": "10de8fffad9b7141",
         "buildVersion": 6,
-        "bytes": 75180,
-        "triangles": 4545
+        "bytes": 77748,
+        "triangles": 4581
       }
     },
     "spinoza-standbeeld": {

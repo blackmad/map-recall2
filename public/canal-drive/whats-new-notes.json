@@ -3,6 +3,45 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "Rijksmuseum passage and the Museumplein pavilions",
+      "text": "The Rijksmuseum's passage block, seen from the Stadhouderskade, now has its front: arcade, pointed tracery window, pinnacles and gable, and the jagged crack that ran across it is gone. On Museumplein, the glass stair pavilion by the Zigeunermonument and the Museumshop on the Paulus Potterstraat are glass on every side instead of drawing house doors and sash windows. Window shutters also no longer open inside a second front door.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-rijksmuseum-passage.jpg",
+          "alt": "Rijksmuseum from the Museumbrug: before, a plain red brick block between the towers; after, a gable with a pointed tracery window above the passage",
+          "caption": "Rijksmuseum passage: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.43,
+              0.0,
+              0.15,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-11-29-museumplein-pavilion.jpg",
+          "alt": "Museumplein: before, a cream house with green doors; after, a glass pavilion",
+          "caption": "Museumplein pavilion: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.42,
+              0.28,
+              0.21,
+              0.3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Five more landmarks",
       "text": "New hand-built buildings: the old Leesmuseum on the Rokin, with its Art Nouveau brick front; the Freemasons' lodge on the Vondelstraat, with its two domed towers and the star window over the door; Onder de Ooievaar on the corner of the Prinsengracht and the Utrechtsestraat, with its round corner tower and the stork on the chimney; and Café De IJsbreker on the Weesperzijde, with its café arches, gables and dormers facing the Amstel. And the Eden Hotel on the Amstel: the hotel front with its canopy, the white-topped 1899 house beside it, and the striped brick corner building on the Amstelstraat, with its oriel and arched windows.",
       "images": [
