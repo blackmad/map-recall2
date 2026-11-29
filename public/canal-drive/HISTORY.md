@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Ring houses as block faces; smoothness by recorder; the Ring gate retired (2026-11-29)
+
+- **Why.** David: four plans for generic buildings "still suck" while one-off block-face runs (`schuyt-18-34`, `hooft-13-27`) "work great"; and the ride still "hitching janky" after many count-driven perf rounds. The survey (plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`) found the generic plans used a thin per-building read on a renderer that ignored most of it, and that no gate or tool measured a long frame on a real ride.
+- **Decided.** Every ordinary ring house becomes a block-face chunk authored face by face by a scripted, capped pipeline (subscription `claude -p`, local models, Jev, measurement code; no API-billed calls). Smoothness is recorded and attributed first (flight recorder, hitch key, headed ride gate at dpr 2), then fixed by ranked cause.
+- **Retired.** The design-units Ring route and its block-by-block gate #399. The last board state of that route, kept for the seeds: Ring tier C on main behind `?designUnits=1` (3,235 segments, AHN eaves, one design per segment); Gordel with `GORDEL_RULE` disagreed with 27 % of units holding liked rows; Centrum joins gave 425 segments and joined 18 of 60 photo-read separate runs; the T8 ledger with the flag on read A 3 %, B 2 %, C 85 %, D 10 %. Data staged in `artifacts/design-units/staging/` of worktree `integrator-design-units-20261119`; report `docs/reports/design-units-phase0-20261119.md`; hand-off `docs/handoffs/design-units-inflight-20261119.md`.
+
 ## Free-ride hitches cut by a quarter to a third, r25-f (2026-11-29)
 
 - **Why.** David, riding the live build on Ferdinand Bolstraat: "even at this lower rez, I'm getting major frame hitches". The rails bench showed none, because its route is warm.
