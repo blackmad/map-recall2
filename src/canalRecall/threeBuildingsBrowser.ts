@@ -93,6 +93,7 @@ import { arrayMips, arrayRolloffMips, cellLodBiasFlag, cellTierBandFlag, cellTie
 import { uploadArrayMips, type ArrayMipUploadResult } from './look/arrayMipUpload.js';
 import { AtlasAerialSwitch, atlasAerialEnabled, atlasAerialMeasureOnly, chunkLodEstimate, focalPxOf } from './look/atlasAerial.js';
 import { isAerialView } from './rendererShared/aerialView.js';
+import { hitchBegin, hitchEnd } from './engine/hitchRecorder.js';
 
 /** A query flag's raw value, or null (tolerates a page without URLSearchParams). */
 function pageFlag(name: string): string | null {
@@ -1009,6 +1010,10 @@ export class ThreeBuildings {
 
   /** The resident building set from the tile streamer; rebuilds only chunks whose features changed. */
   setFeatures(features: readonly Feature[]): void {
+    hitchBegin();
+    try { this.setFeaturesNow(features); } finally { hitchEnd('features-set'); }
+  }
+  private setFeaturesNow(features: readonly Feature[]): void {
     if (features !== this.lastFeatures) {
       // The index is built only if some group's context must be recomputed (contextFor).
       this.contextIndex = undefined;
@@ -1541,7 +1546,8 @@ export class ThreeBuildings {
     const next = ringDetailKeys(all, ring, k => ringDistanceToTile([lng, lat], k, zoom));
     if (next.length === this.detailTiles.size && next.every(k => this.detailTiles.has(k))) return;
     this.detailTiles = new Set(next);
-    this.setFeatures(this.lastFeatures);
+    hitchBegin();
+    try { this.setFeaturesNow(this.lastFeatures); } finally { hitchEnd('detail-regroup'); }
   }
   private rider: [number, number] | null = null;
   /** Frame budget notch 2: detail tiles beyond this many metres of the rider go back to coarse shells (null: the block). */
@@ -1994,13 +2000,14 @@ export class ThreeBuildings {
       }
       const lift = job.lift as (GroundLift & { todo?: string[] }) | undefined;
       if (lift?.todo?.length) {
-        this.applyGroundLift(job.chunk.positions, job.ranges!, lift, deadline);
+        hitchBegin(); this.applyGroundLift(job.chunk.positions, job.ranges!, lift, deadline); hitchEnd('chunk-stage', 0, job.key);
         if (lift.todo?.length) break; // out of budget: carry on next frame
       }
       // Installs per frame within the upload budget (the first always): the geometry upload follows at the next render.
-      if (!this.uploadBudget.take(chunkBytes(job.chunk))) break;
+      const bytes = chunkBytes(job.chunk);
+      if (!this.uploadBudget.take(bytes)) break;
       this.staged.shift();
-      this.install(job.key, job.source, job.chunk, job.ms, job.options, job.boundParentIds, lift);
+      hitchBegin(); this.install(job.key, job.source, job.chunk, job.ms, job.options, job.boundParentIds, lift); hitchEnd('chunk-install', bytes, job.key);
       if (performance.now() > deadline) break;
     }
     this.scheduleStage();

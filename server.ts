@@ -103,6 +103,21 @@ async function startServer() {
     if (!isLoopback(req.socket.remoteAddress)) { res.status(404).end(); return; }
     res.set('cache-control', 'no-store').json(await sampleMachineLoad());
   });
+  // The hitch key's dump on localhost (engine/hitchKey.ts): the machine's load and per-process GPU share are added and
+  // the lot written to artifacts/perf/hitch-dumps/<iso>.json (loopback only). Sent as text/plain: the global JSON parser
+  // stops at 100 kB and a dump may be 256 kB.
+  app.post('/api/hitch-dump', express.text({ type: 'text/plain', limit: '2mb' }), async (req, res) => {
+    if (!isLoopback(req.socket.remoteAddress)) { res.status(404).end(); return; }
+    let body: { dump?: unknown };
+    try { body = JSON.parse(typeof req.body === 'string' ? req.body : ''); } catch { res.status(400).json({ error: 'expected JSON text' }); return; }
+    if (typeof body?.dump !== 'string' || !body.dump.startsWith('hr1:')) { res.status(400).json({ error: 'expected { dump: "hr1:..." }' }); return; }
+    const at = new Date().toISOString();
+    const dir = path.join(process.cwd(), 'artifacts', 'perf', 'hitch-dumps');
+    await fs.mkdir(dir, { recursive: true });
+    const file = path.join(dir, `${at.replace(/[:.]/g, '-')}.json`);
+    await fs.writeFile(file, JSON.stringify({ at, machine: await sampleMachineLoad(), ...body }, null, 1));
+    res.json({ ok: true, file: path.relative(process.cwd(), file) });
+  });
 
   // API routes
   app.get('/api/health', (_req, res) => {

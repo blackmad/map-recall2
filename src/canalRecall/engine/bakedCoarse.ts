@@ -33,6 +33,7 @@ import type { BakedRange } from '../world/bakedCellArrays.js';
 import type { FacadeRecordSet } from '../world/facadeStreams.js';
 import { orderByDistance } from '../rendererShared/baseRefreshBudget.js';
 import { FrameAdmit } from './arrivalPace.js';
+import { hitchBegin, hitchEnd } from './hitchRecorder.js';
 import { HiddenRunSkip, cellSkipEnabled } from './cellSkip.js';
 
 /** A cell's SW corner in chunk metres (the baked meshes' position). */
@@ -498,7 +499,14 @@ export class BakedCoarse {
     });
   }
 
+  /** One whole-cell install, as a flight-recorder mark (hitchRecorder.ts) with the bytes it uploads. */
   private install(data: BakedCellData | BakedRecordCellData, relift: boolean): void {
+    hitchBegin();
+    const u0 = this.uploads;
+    try { this.installNow(data, relift); } finally { hitchEnd('baked-install', this.uploads - u0, data.key); }
+  }
+
+  private installNow(data: BakedCellData | BakedRecordCellData, relift: boolean): void {
     const scene = this.host.scene(), shared = this.host.material(), THREE = this.host.THREE;
     this.knownTriangles.set(data.key, data.triangles);
     if (!scene || !shared || !data.indices.length) return;

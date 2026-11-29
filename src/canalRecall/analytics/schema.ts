@@ -44,6 +44,15 @@ export const ANSWER_INPUTS = ['multiple', 'typing'] as const;
 export const ANSWER_OUTCOMES = ['correct', 'wrong', 'no-idea'] as const;
 /** From the render governor: no step taken, stepped down, or at the pixel-ratio floor. */
 export const PERF_TIERS = ['smooth', 'reduced', 'floor', 'unknown'] as const;
+/**
+ * The hitch recorder's whole-ride tally (engine/hitchKey.ts), bucketed: frames held ≥ 34 and ≥ 100 ms a minute, the
+ * longest frame, the class with the most long-frame ms (engine/hitchClassify.ts, spaces as dashes), and the share of
+ * drawn frames off the display cadence. `unknown` without a tally (`?hitchRecorder=0`, an older page).
+ */
+export const HITCH_RATES = ['0', 'lt1', '1-3', '3-10', '10+', 'unknown'] as const;
+export const LONGEST_FRAMES = ['lt50ms', '50-100ms', '100-250ms', '250ms-1s', '1s+', 'unknown'] as const;
+export const HITCH_CAUSES = ['none', 'step', 'compile', 'gc', 'arrival', 'stacked', 'gpu-submit', 'frame', 'script', 'gpu-present', 'pacing', 'busy', 'unknown'] as const;
+export const CADENCE_BREAKS = ['lt1pct', '1-5pct', '5-20pct', '20pct+', 'unknown'] as const;
 /** mapGuard's GraphicsFailure events. */
 export const GRAPHICS_FAILURES = ['dead-gpu-shader', 'webgl-context-lost', 'webgl-context-restored', 'webgl-unavailable'] as const;
 /** Amsterdam gebieden buurt code (coverage-v1/buurten.json `code`, e.g. AA01). */
@@ -65,7 +74,7 @@ export const EVENT_FIELDS = {
   /** One per buurt per ride, when the rider first enters it. */
   buurt: { mode: MODES, code: BUURT_CODE },
   /** Once per finished or abandoned ride that reached the road. */
-  perf: { device: DEVICES, tier: PERF_TIERS },
+  perf: { device: DEVICES, tier: PERF_TIERS, h34: HITCH_RATES, h100: HITCH_RATES, longest: LONGEST_FRAMES, cause: HITCH_CAUSES, cadence: CADENCE_BREAKS },
   graphics_failure: { device: DEVICES, kind: GRAPHICS_FAILURES },
 } as const satisfies Record<string, Record<string, FieldRule>>;
 
@@ -161,6 +170,11 @@ export function counterKey(event: AnalyticsEvent): string {
   return [event.t, ...Object.keys(fields).map(key => `${key}=${values[key]}`)].join('|');
 }
 
+/** Fields added to an event after its counters began: a stored key without them reads them as these. */
+const LEGACY_DEFAULTS: Partial<Record<EventType, Record<string, string>>> = {
+  perf: { h34: 'unknown', h100: 'unknown', longest: 'unknown', cause: 'unknown', cadence: 'unknown' },
+};
+
 /** Inverse of `counterKey`, for the report; null for anything that is not a valid key. */
 export function parseCounterKey(key: string): AnalyticsEvent | null {
   const [t, ...parts] = key.split('|');
@@ -170,7 +184,24 @@ export function parseCounterKey(key: string): AnalyticsEvent | null {
     if (at <= 0) return null;
     raw[part.slice(0, at)] = part.slice(at + 1);
   }
+  const legacy = own(LEGACY_DEFAULTS, t) ? LEGACY_DEFAULTS[t as EventType]! : null;
+  if (legacy) for (const [k, v] of Object.entries(legacy)) if (!own(raw, k)) raw[k] = v;
   return validateEvent(raw);
+}
+
+/** The hitch tally (engine/hitchKey.ts HitchTally) as the `perf` event's buckets. */
+export interface HitchTallyLike { minutes: number; drawn: number; h34: number; h100: number; longestMs: number; cadenceBreaks: number; judged: number; msByClass: Record<string, number> }
+export function hitchBuckets(t: HitchTallyLike | null | undefined): { h34: (typeof HITCH_RATES)[number]; h100: (typeof HITCH_RATES)[number]; longest: (typeof LONGEST_FRAMES)[number]; cause: (typeof HITCH_CAUSES)[number]; cadence: (typeof CADENCE_BREAKS)[number] } {
+  if (!t || !(t.minutes > 0) || !(t.judged > 0)) return { h34: 'unknown', h100: 'unknown', longest: 'unknown', cause: 'unknown', cadence: 'unknown' };
+  const rate = (n: number): (typeof HITCH_RATES)[number] => { const r = n / t.minutes; return n === 0 ? '0' : r < 1 ? 'lt1' : r < 3 ? '1-3' : r < 10 ? '3-10' : '10+'; };
+  const ms = t.longestMs;
+  const longest = ms < 50 ? 'lt50ms' : ms < 100 ? '50-100ms' : ms < 250 ? '100-250ms' : ms < 1000 ? '250ms-1s' : '1s+';
+  const top = Object.entries(t.msByClass).filter(([c]) => c !== 'pause').sort((a, b) => b[1] - a[1])[0];
+  const name = top ? top[0].replace(/ /g, '-') : 'none';
+  const cause = (HITCH_CAUSES as readonly string[]).includes(name) ? name as (typeof HITCH_CAUSES)[number] : 'unknown';
+  const pct = 100 * t.cadenceBreaks / t.judged;
+  const cadence = pct < 1 ? 'lt1pct' : pct < 5 ? '1-5pct' : pct < 20 ? '5-20pct' : '20pct+';
+  return { h34: rate(t.h34), h100: rate(t.h100), longest, cause, cadence };
 }
 
 // ---------------------------------------------------------------------------

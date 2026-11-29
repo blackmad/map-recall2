@@ -32,6 +32,7 @@ import { FAR_LANDMARK_M, isFarLayer, type FrameCensus } from '../engine/frameBud
 import { plainBounds, type LngLatBounds } from '../engine/worldStreamer.js';
 import { worldCameraOf } from '../engine/worldCameraOf.js';
 import { framePhases } from '../engine/framePhases.js';
+import { hitchRecorder, PH } from '../engine/hitchRecorder.js';
 import type { LngLat, WorldCamera } from '../engine/worldViewApi.js';
 import { chooseTileDraws } from './tiledGeometry.js';
 import { updateDrawnWorld, type WorldNode } from './drawnWorld.js';
@@ -768,6 +769,25 @@ export class SharedFrame {
     sm.render = function (...args: unknown[]) { const t = performance.now(); try { return own.apply(this, args); } finally { phases.add('three shadow map (inside render main)', performance.now() - t); } };
   }
 
+  /**
+   * The flight recorder's shadow slot and `shadow-redraw` mark (hitchRecorder.ts): three's shadow map render, timed
+   * only when it redraws (`needsUpdate`); a held map returns at once and is not a mark. Once per shadow map (a restored
+   * context brings a new renderer).
+   */
+  private wrapShadowHitch(renderer: any): void {
+    const sm = renderer?.shadowMap;
+    if (!sm || typeof sm.render !== 'function' || sm.__hitchWrapped) return;
+    sm.__hitchWrapped = true;
+    const own = sm.render;
+    // three's WebGLShadowMap.render(lights, scene, camera); fixed arity, no rest array per frame.
+    sm.render = function (this: { needsUpdate: boolean }, lights: unknown, scene: unknown, camera: unknown) {
+      const rec = hitchRecorder();
+      if (!rec || !this.needsUpdate) return own.call(this, lights, scene, camera);
+      rec.open(PH.shadow); rec.begin();
+      try { return own.call(this, lights, scene, camera); } finally { rec.end('shadow-redraw'); rec.close(PH.shadow); }
+    };
+  }
+
   private renderPass(pass: FramePass, gl: WebGL2RenderingContext, args: any): void {
     const renderer = this.renderer;
     if (!renderer) return;
@@ -797,6 +817,8 @@ export class SharedFrame {
     this.worldFromMercatorM.fromArray(fm.worldFromMercator);
     const phases = framePhases();
     if (phases && !this.shadowPhaseWrapped) this.wrapShadowPhase(renderer, phases);
+    const rec = hitchRecorder();
+    if (rec) this.wrapShadowHitch(renderer);
     const view = this.frameView ?? this.readView();
     if (this.scene.fog || this.markingFade) this.rangeFog(fm, view);
     const ctx: FrameContext = {
@@ -807,13 +829,16 @@ export class SharedFrame {
     this.checkView(view, `${pass} start`);
     const drawn: Handle[] = [];
     const drawnIds: string[] = [];
+    if (rec) rec.open(PH.beforeRender);
     for (const entry of this.registry.all()) {
       const handle = entry.participant;
       if (entry.pass !== pass) { handle.wrapper.visible = false; continue; }
       let ok = false;
       const b0 = phases ? performance.now() : 0;
+      if (rec) rec.participantBegin();
       try { ok = handle.participant.beforeRender?.(ctx) !== false; }
       catch (error) { console.warn(`Shared frame participant ${entry.id} failed`, error); }
+      if (rec) rec.participantEnd(rec.labelOf(entry.id));
       if (phases) phases.add(`beforeRender ${entry.id}`, performance.now() - b0);
       this.checkView(view, `after ${entry.id}`);
       handle.wrapper.visible = ok;
@@ -826,6 +851,7 @@ export class SharedFrame {
       drawnIds.push(entry.id);
     }
     this.lastDrawn[pass] = drawnIds;
+    if (rec) rec.close(PH.beforeRender);
     if (!drawn.length) return;
     const t0 = performance.now();
     renderer.resetState();
@@ -878,12 +904,16 @@ export class SharedFrame {
       this.updateWorld(phases);
       const r1 = phases ? performance.now() : 0;
       let ok: boolean;
+      // Submit without the shadow pass inside it (that is its own slot and a `shadow-redraw` mark).
+      if (rec) rec.openExcept(PH.submit, PH.shadow);
       try { ok = renderLosingContext(renderer, this.scene, this.camera, gl); }
-      finally { if (primer) { disposeShadowPrimer(primer); this.shadowPrimed = true; } }
+      finally { if (primer) { disposeShadowPrimer(primer); this.shadowPrimed = true; } if (rec) rec.closeExcept(PH.submit, PH.shadow); }
       if (phases) phases.add('three render main', performance.now() - r1);
       if (!ok) return;
     } else {
       const r0 = phases ? performance.now() : 0;
+      if (rec) rec.open(PH.submit);
+      try {
       renderer.shadowMap.needsUpdate = false;
       this.updateWorld(phases);
       for (const handle of drawn) {
@@ -898,6 +928,7 @@ export class SharedFrame {
       const ok = renderLosingContext(renderer, this.scene, this.camera, gl);
       if (phases) phases.add('three render overlay', performance.now() - r0);
       if (!ok) return;
+      } finally { if (rec) rec.close(PH.submit); }
     }
     const s = this.stats[pass];
     s.ms = performance.now() - t0; s.calls = renderer.info.render.calls; s.triangles = renderer.info.render.triangles; s.frames++;

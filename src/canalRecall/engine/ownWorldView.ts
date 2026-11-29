@@ -17,6 +17,7 @@
 // labels, landmarks, trees: steps 4–5, lane L5).
 
 import { framePhases } from './framePhases';
+import { hitchBegin, hitchEnd, hitchRecorder, PH } from './hitchRecorder';
 import { chooseTier, retier, TIER_RECHECK_AFTER_MS, TIER_SETTINGS, type QualityTier } from '../renderGovernor';
 import { tierProbe } from './tierProbe';
 import { GlCounters, GlResident, objectLabel } from './glCounters';
@@ -63,7 +64,7 @@ import { gameLabelContext, type LabelContext } from '../ownMap/labelPolicy';
 import { buildSpoilerIndex, type SpoilerIndex } from '../orientationPois';
 import { ownPoiFeatures, type OrientationPoiFile } from '../ownPois';
 import { cameraFrame } from '../ownMap/mapCamera';
-import { fromLocal, toLocal } from '../ownMap/frame';
+import { fromLocal, toLocal, ORIGIN as LOCAL_ORIGIN, KX as LOCAL_KX, KY as LOCAL_KY } from '../ownMap/frame';
 import { placeAliases } from './placeNames';
 import { CityExtras } from './cityExtras';
 import { gameTileEnricher } from '../gameTileEnricher';
@@ -629,7 +630,10 @@ export class OwnWorldView implements WorldViewOracles {
     const was = this.detailNotch;
     this.detailNotch = Math.max(0, Math.min(NOTCH_NAMES.length - 1, Math.floor(n) || 0));
     this.notchTarget = settings;
+    const rec = hitchRecorder();
+    if (rec) rec.begin();
     this.applyNotchLevers();
+    if (rec) { rec.end('notch-step', 0, `${was}->${this.detailNotch} ${why}`); rec.setNotch(this.detailNotch); }
     if (was !== this.detailNotch && why !== 'boot') {
       const perf = W().__canalPerf ?? {};
       W().__canalPerf = { ...perf, notchHistory: [...(perf.notchHistory ?? []).slice(-49), { at: Math.round(performance.now()), from: was, to: this.detailNotch, why }] };
@@ -658,8 +662,10 @@ export class OwnWorldView implements WorldViewOracles {
     const current = this.qualityTier;
     if (!current || !this.host?.renderer) return;
     const ratio = ceilingBase ?? this.host.getPixelRatio();
+    hitchBegin();
     const probe = tierProbe(THREE, this.host.renderer, { deviceMemory: W().navigator?.deviceMemory, hardwareConcurrency: W().navigator?.hardwareConcurrency, dpr, coarse: coarse() },
       { budgetMs: 300, width: Math.max(container.clientWidth, W().innerWidth || 0) * ratio, height: Math.max(container.clientHeight, W().innerHeight || 0) * ratio });
+    hitchEnd('tier-probe');
     const next = retier(current, probe);
     const perf = W().__canalPerf ?? {};
     W().__canalPerf = { ...perf, tierHistory: [...(perf.tierHistory ?? []), { at: Math.round(performance.now()), frameMs: probe.frameMs, from: current.tier, to: next?.tier ?? current.tier }] };
@@ -974,7 +980,7 @@ export class OwnWorldView implements WorldViewOracles {
     const revision = this._ownGround?.surfaceRevision;
     const restart = revision !== undefined && revision !== this.bakedGroundRevision;
     this.bakedGroundRevision = revision;
-    baked.refreshShellBases({ ms: this.baseSliceMs(), restart });
+    hitchBegin(); baked.refreshShellBases({ ms: this.baseSliceMs(), restart }); hitchEnd('bases-baked');
     baked.frame();
   }
 
@@ -1020,7 +1026,7 @@ export class OwnWorldView implements WorldViewOracles {
     if (this.extrasRebaseDue) {
       lap?.('ground update: consumers');
       this.extrasRebaseDue = false;
-      this.extras.refreshGroundBases();
+      hitchBegin(); this.extras.refreshGroundBases(); hitchEnd('bases-extras');
       lap?.('ground update: extras bases');
       return;
     }
@@ -1031,10 +1037,10 @@ export class OwnWorldView implements WorldViewOracles {
     this.groundRefreshAt = now;
     this.groundRevision = ground.surfaceRevision;
     lap?.('ground update: consumers');
-    tb?.refreshGroundBases?.();
+    hitchBegin(); tb?.refreshGroundBases?.(); hitchEnd('bases-buildings', 0, 'street');
     lap?.('ground update: building bases');
     if (this.stagedGroundHook) { this.extrasRebaseDue = true; return; }
-    this.extras.refreshGroundBases();
+    hitchBegin(); this.extras.refreshGroundBases(); hitchEnd('bases-extras');
     lap?.('ground update: extras bases');
   }
 
@@ -1061,7 +1067,7 @@ export class OwnWorldView implements WorldViewOracles {
     this.groundBasesHeld = false;
     lap?.('ground update: consumers');
     const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart };
-    tb?.refreshGroundBases?.(budget);
+    hitchBegin(); tb?.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'sliced');
     this.groundBaseStats.slices++;
     lap?.('ground update: building bases (sliced)');
     // An older buildings bundle ignores the budget and re-bases everything at once: that is done too.
@@ -1069,7 +1075,7 @@ export class OwnWorldView implements WorldViewOracles {
     this.groundBasesSlicing = false;
     // The extras (trees, furniture, landmarks) re-base on the next frame, as the staged hook does.
     if (this.stagedGroundHook) this.extrasRebaseDue = true;
-    else { this.extras.refreshGroundBases(); lap?.('ground update: extras bases'); }
+    else { hitchBegin(); this.extras.refreshGroundBases(); hitchEnd('bases-extras'); lap?.('ground update: extras bases'); }
     return true;
   }
 
@@ -1167,7 +1173,10 @@ export class OwnWorldView implements WorldViewOracles {
         return blocked;
       });
     } else this._labels.setOcclusion(null);
+    const rec = hitchRecorder();
+    if (rec) { rec.open(PH.labels); rec.begin(); }
     this._labels.draw(frame, [x0, y0, x1, y1], zoom, this.host.getPixelRatio(), p => { const [lng, lat] = fromLocal(p[0], p[1]); return cam.project([lng, lat]); }, [lx, ly, zoom, cam.bearing, cam.pitch]);
+    if (rec) { rec.end('label-place'); rec.close(PH.labels); }
   }
 
   private indexLabelOcclusion(features: Parameters<LabelOcclusion['index']>[0], centre: [number, number]): void {
@@ -1494,6 +1503,8 @@ export class OwnWorldView implements WorldViewOracles {
 
   sync(camera: GameCamera & { projector?: unknown }, loader: LoaderFrame, canvas: HTMLCanvasElement): void {
     if (!this.ready || !camera || !loader || !canvas || loader._lastCenterLat == null) return;
+    const rec = hitchRecorder();
+    if (rec) rec.open(PH.sync);
     this.loader = loader;
     if (this.notchTarget) this.applyNotchLevers();
     const phases = framePhases();
@@ -1591,6 +1602,23 @@ export class OwnWorldView implements WorldViewOracles {
     }
     lap('city follow');
     camera.projector = pitch > 0 || view.introFlat > 0 ? (x: number, y: number) => this.projectWorld(x, y, loader, canvas) : null;
+    if (rec) { this.recordMotion(rec, view.zoom, pitch, view.lngLat[1]); rec.close(PH.sync); }
+  }
+
+  /** The flight recorder's per-frame state (hitchRecorder.ts): riding, aerial, camera eye in metres, bearing, speed. */
+  private recordMotion(rec: NonNullable<ReturnType<typeof hitchRecorder>>, zoom: number, pitch: number, lat: number): void {
+    const game = W().canalRecallGame;
+    rec.setState(!!game && game.state === 4, isAerialView(zoom, pitch, lat), !!game && game.state === LOADING_STATE);
+    const cam = this.cameraMap.camera;
+    // The eye in the ownMap local frame (toLocal's metres), without the arrays eye()/toLocal make: the centre's local
+    // position plus the frame's eye offset (east/north metres about the centre, the same frame renderFrame used).
+    const f = cam.frame();
+    const m = rec.motion;
+    m[0] = (cam.lng - LOCAL_ORIGIN.lng) * LOCAL_KX + f.eye[0];
+    m[1] = (cam.lat - LOCAL_ORIGIN.lat) * LOCAL_KY + f.eye[1];
+    // Speed is game px (3 px a metre, as the head bob reads it).
+    m[2] = cam.bearing; m[3] = (Number(game?.player?.speed) || 0) / 3;
+    rec.commitMotion();
   }
 
   /**

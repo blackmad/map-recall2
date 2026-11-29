@@ -129,8 +129,9 @@ export class HitchRecorder {
    * into `motion` and committed. `mark(kind, t0, ms)` and `setMotion` remain for after-the-fact and off-frame callers.
    */
   private readonly d = new Float64Array(8);
-  /** Phase slot start times. */
+  /** Phase slot start times, and an inner slot's value at open (openExcept). */
   private readonly ps = new Float64Array(8);
+  private readonly psIn = new Uint16Array(8);
   /** begin/end stack. */
   private readonly stk = new Float64Array(16);
   private sp = 0;
@@ -174,6 +175,8 @@ export class HitchRecorder {
     this.ph[p] = 0; this.ph[p + 1] = 0; this.ph[p + 2] = 0; this.ph[p + 3] = 0;
     this.ph[p + 4] = 0; this.ph[p + 5] = 0; this.ph[p + 6] = 0; this.ph[p + 7] = 0;
     this.bpTop[i] = 0; this.bpMs[i] = 0;
+    // A begin() whose end() an exception skipped does not outlive its frame.
+    this.sp = 0;
   }
   /** Start timing phase `slot` (PH). */
   open(slot: number): void { this.ps[slot] = this.now(); }
@@ -182,6 +185,18 @@ export class HitchRecorder {
     if (!this.inFrame) return;
     const k = this.row * 8 + slot;
     this.ph[k] = sat16(this.ph[k] + (this.now() - this.ps[slot]) * 50);
+  }
+  /** `open(slot)`, remembering slot `inner` as it stands, so `closeExcept` leaves out what `inner` gains meanwhile. */
+  openExcept(slot: number, inner: number): void {
+    this.ps[slot] = this.now();
+    this.psIn[slot] = this.inFrame ? this.ph[this.row * 8 + inner] : 0;
+  }
+  closeExcept(slot: number, inner: number): void {
+    if (!this.inFrame) return;
+    const k = this.row * 8 + slot;
+    const gained = this.ph[this.row * 8 + inner] - this.psIn[slot];
+    const add = (this.now() - this.ps[slot]) * 50 - (gained > 0 ? gained : 0);
+    this.ph[k] = sat16(this.ph[k] + (add > 0 ? add : 0));
   }
   /** Add `ms` to phase slot `slot` of the frame in progress. */
   phase(slot: number, ms: number): void {
@@ -402,7 +417,7 @@ export class HitchRecorder {
   /** The last `seconds` as classifier evidence, without encoding (the harness's in-page read). */
   evidence(seconds: number): DecodedDump {
     const s = this.snapshot(seconds);
-    return decodedOf(s);
+    return snapshotDecoded(s);
   }
 }
 
@@ -447,7 +462,8 @@ export interface DecodedDump {
   counts: Record<string, number>;
 }
 
-function decodedOf(s: HitchSnapshot): DecodedDump {
+/** A snapshot read as a decoded dump, without encoding it. */
+export function snapshotDecoded(s: HitchSnapshot): DecodedDump {
   const map = (cs: Column[]) => Object.fromEntries(cs.map(c => [c.name, c.a]));
   const count = (cs: Column[]) => (cs.length ? cs[0].a.length / cs[0].w : 0);
   return {
