@@ -306,7 +306,7 @@ export interface FrontIntent {
    * 42-44: 1.2 / 2.9 m over 7.75 m. The crown top is eaves + shoulder + rise (`crownRise` is not used). Only with
    * `gable: "shouldered"`; absent elsewhere = byte-identical.
    */
-  shouldered?: {shoulder: number; rise: number; flatTop?: number};
+  shouldered?: {shoulder: number; rise: number; flatTop?: number; /** `convex`: curved rakes, steep at the shoulder and flattening into the top (Nassaukade 147A); absent = straight. */ curve?: 'convex'};
   /**
    * One crown over two pands (a pair module, blockFace/houseType.ts `pair`): this front carries the `left` or `right`
    * half of a symmetric crown whose centre line is the party wall at the crown span's end (`crownAt.to = 1` for the left
@@ -2153,7 +2153,8 @@ export function validateIntent(input: unknown): CanalHouseIntent {
         if (!(sh.shoulder >= 0.1 && sh.shoulder <= 3)) problems.push(`${at}.shouldered.shoulder: 0.1..3 m`);
         if (!(sh.rise >= 0.3 && sh.rise <= 5)) problems.push(`${at}.shouldered.rise: 0.3..5 m`);
         if (sh.flatTop !== undefined && !(sh.flatTop >= 0 && sh.flatTop <= 4)) problems.push(`${at}.shouldered.flatTop: 0..4 m`);
-        if (Object.keys(sh).some(k => !['shoulder', 'rise', 'flatTop'].includes(k))) problems.push(`${at}.shouldered: unknown field (shoulder, rise, flatTop)`);
+        if (sh.curve !== undefined && sh.curve !== 'convex') problems.push(`${at}.shouldered.curve: convex (absent = straight rakes)`);
+        if (Object.keys(sh).some(k => !['shoulder', 'rise', 'flatTop', 'curve'].includes(k))) problems.push(`${at}.shouldered: unknown field (shoulder, rise, flatTop, curve)`);
       }
       if (f.crownRise !== undefined) problems.push(`${at}.crownRise: a shouldered gable's top is shoulder + rise`);
     }
