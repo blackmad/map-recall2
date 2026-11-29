@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Ring ledger and a sharded chunk manifest, Phase 0 (2026-11-29)
+
+- **Why.** Nothing said why a ring house is still generic, and one manifest file written by several scripts lost three chunks to a concurrent write.
+- **Ledger** (`npm run ring:ledger`, `src/canalRecall/blockFace/lean/ringLedger.ts`): one row per ring pand with its route and, when generic, the reason, mirroring the game's own bypasses. 59,564 pands: landmark 668, bespoke 49, lane chunk 445, auto chunk 472, recipe 236, kit house 4,911, house spec 4,631, dice 38,025, minor 10,127.
+- **Auto-placed audit** (`npm run ring:audit-auto`): 215 chunks are 56 lane-authored (451 pands) and 159 auto-placed (661 pands).
+- **Manifest:** `chunks.json` is built from one `install.json` per face (`scripts/block-face/lean/install-entries.ts`), byte-identical including the 48 `kitRetail` fields. `compile.ts --install` writes the face's shard and rebuilds; if another writer changed `chunks.json` first, it re-imports.
+- `scripts/worktrees/new.sh` falls back to a plain checkout when its clone reference has been pruned.
+
 ## Ring houses as block faces; smoothness by recorder; the Ring gate retired (2026-11-29)
 
 - **Why.** David: four plans for generic buildings "still suck" while one-off block-face runs (`schuyt-18-34`, `hooft-13-27`) "work great"; and the ride still "hitching janky" after many count-driven perf rounds. The survey (plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`) found the generic plans used a thin per-building read on a renderer that ignored most of it, and that no gate or tool measured a long frame on a real ride.

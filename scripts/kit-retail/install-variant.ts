@@ -6,6 +6,7 @@
  *
  *   node --import tsx scripts/kit-retail/install-variant.ts --stage-dir=staging/kit-retail --faces=hooft-29-63,...
  */
+import {importManifest} from '../block-face/lean/install-entries.ts';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,3 +30,6 @@ for (const face of faces) {
   console.log(`${face}: kitRetail variant ${file} (${bytes.length} B, ${report.triangles.chunk} tris, asOf ${asOf})`);
 }
 fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1) + '\n');
+// The manifest is built from per-face shards (scripts/block-face/faces/<face>/install.json, faces-and-smoothness Phase 0):
+// carry the new kitRetail fields into them so the shards and chunks.json stay byte-identical.
+importManifest(manifest);

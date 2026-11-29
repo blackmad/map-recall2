@@ -19,6 +19,8 @@ if [ -n "$EXISTING" ]; then
   exit 2
 fi
 $G -C "$ROOT" fetch -q origin main || true
+# The clone reference is itself a lane worktree and gets pruned; without it, fall back to a plain checkout.
+if [ "${NO_CLONE:-0}" != 1 ] && ! { [ -d "$REF/.git" ] || [ -f "$REF/.git" ]; }; then echo "clone reference $REF is gone; plain checkout" >&2; NO_CLONE=1; fi
 NC=(--no-checkout); [ "${NO_CLONE:-0}" = 1 ] && NC=()
 if $G -C "$ROOT" show-ref --verify --quiet "refs/heads/$BRANCH"; then $G -C "$ROOT" worktree add "${NC[@]}" "$DIR" "$BRANCH"
 else $G -C "$ROOT" worktree add "${NC[@]}" --no-track -b "$BRANCH" "$DIR" "$BASE"; fi
