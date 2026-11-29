@@ -115355,5 +115355,210 @@
     ]
    ]
   }
+ },
+ {
+  "id": "rokin-102-leesmuseum",
+  "name": "Het Leesmuseum, Rokin 102",
+  "modelUrl": "./models/rokin-102-leesmuseum.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012168349"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89183338,
+    52.36942375
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 19.7,
+   "widthMetres": 34.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.89183338,
+    52.36942375
+   ],
+   "northOffsetDegrees": 0,
+   "source": "3DBAG LoD2.2 shell of BAG pand 0363100012168349 (3DBAG CC BY 4.0, BAG CC0: Rokin 102 and Watersteeg 3) in native east/south metres (scripts/landmarks/rokin-102-leesmuseum-footprints.json, bag-shell-prepare.ts); the Rokin front read from the rectified Gemeente Amsterdam panorama recording_2025-06-16_06-42-40_01738 (2025, frontal, 60 px/m over the whole 13.6 m front) with TMX7316010203-002357_pano_0000_000027 (2021, roof and dormers) and TMX7316010203-002542_pano_0003_000123 (2022, ground floor), CC BY 4.0; heights from the pavement, fitted to the 3DBAG eaves (16.9 m), gable ridge (22.3 m) and tower pyramid (20.2-22.2 m). Rijksmonument 518450 (Sociëteit Het Leesmuseum, C.B. Posthumus Meyjes sr., 1902-1904). The Watersteeg side has no panorama and is inferred. Per wall in scripts/landmarks/rokin-102-leesmuseum-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 23,
+  "galleryView": {
+   "theta": 1.3,
+   "phi": 1.2
+  },
+  "bagYear": 1902,
+  "materialOverrides": {
+   "brick": "#946a55",
+   "stone": "#c9c1b0",
+   "white": "#e4e0d6",
+   "red": "#80574c",
+   "greyBrick": "#77797a",
+   "frame": "#ddd8cc",
+   "glass": "#39424a",
+   "ochre": "#6c4838",
+   "bronze": "#2a2c2d",
+   "slate": "#5a5f63",
+   "dark": "#2b2d2e",
+   "concrete": "#6f6d6a",
+   "green": "#3a3836",
+   "sandstone": "#e4e0d6"
+  },
+  "attribution": {
+   "title": "Rokin 102, Amsterdam: Het Leesmuseum, society building of brick and stone (C.B. Posthumus Meyjes sr., 1902-1904; rijksmonument 518450)",
+   "author": "Map Recall",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-16_06-42-40_01738/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012168349 (CC0): the point gable with its stone copings, kneelers and finial, the arched porch door, the three great round arches with toothed stone archivolts over triple doors and fanlights, the stone balcony on nine consoles with its wrought-iron railing, the six-light round-headed arcade, the bracketed cornice and dormers on the tiled roof, the tower bay with its cornice and finial, the barred lights over the shop windows and the GEBOUW LEESMUSEUM plaque, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8919174,
+      52.3694497
+     ],
+     [
+      4.8919173,
+      52.3694503
+     ],
+     [
+      4.8919172,
+      52.3694508
+     ],
+     [
+      4.891917,
+      52.3694514
+     ],
+     [
+      4.8919167,
+      52.369452
+     ],
+     [
+      4.8919163,
+      52.3694525
+     ],
+     [
+      4.8919158,
+      52.369453
+     ],
+     [
+      4.8919153,
+      52.3694535
+     ],
+     [
+      4.8919147,
+      52.3694539
+     ],
+     [
+      4.891914,
+      52.3694544
+     ],
+     [
+      4.8919133,
+      52.3694547
+     ],
+     [
+      4.8919126,
+      52.3694551
+     ],
+     [
+      4.8919117,
+      52.3694554
+     ],
+     [
+      4.8919109,
+      52.3694557
+     ],
+     [
+      4.89191,
+      52.3694559
+     ],
+     [
+      4.8919091,
+      52.369456
+     ],
+     [
+      4.8918482,
+      52.3694621
+     ],
+     [
+      4.891421,
+      52.3694982
+     ],
+     [
+      4.8914085,
+      52.3694447
+     ],
+     [
+      4.8916033,
+      52.3694263
+     ],
+     [
+      4.8915945,
+      52.3693866
+     ],
+     [
+      4.8915112,
+      52.3693927
+     ],
+     [
+      4.8915065,
+      52.3693288
+     ],
+     [
+      4.8918713,
+      52.3693234
+     ],
+     [
+      4.8918738,
+      52.3693302
+     ],
+     [
+      4.8918674,
+      52.3693311
+     ],
+     [
+      4.8918743,
+      52.36935
+     ],
+     [
+      4.8918808,
+      52.3693491
+     ],
+     [
+      4.8918897,
+      52.3693733
+     ],
+     [
+      4.8919011,
+      52.3694043
+     ],
+     [
+      4.891904,
+      52.3694122
+     ],
+     [
+      4.8919154,
+      52.3694432
+     ],
+     [
+      4.8919172,
+      52.369448
+     ],
+     [
+      4.8919174,
+      52.3694489
+     ],
+     [
+      4.8919174,
+      52.3694497
+     ]
+    ]
+   ]
+  }
  }
 ]
