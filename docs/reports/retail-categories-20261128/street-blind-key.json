@@ -1,0 +1,42 @@
+{
+ "street-1": {
+  "k": "kinker-pior",
+  "A": "before",
+  "B": "after"
+ },
+ "street-2": {
+  "k": "kinker-lepaname",
+  "A": "after",
+  "B": "before"
+ },
+ "street-3": {
+  "k": "kinker-hongkong",
+  "A": "before",
+  "B": "after"
+ },
+ "street-4": {
+  "k": "fbol-drippys",
+  "A": "after",
+  "B": "before"
+ },
+ "street-5": {
+  "k": "fbol-concept404",
+  "A": "before",
+  "B": "after"
+ },
+ "street-6": {
+  "k": "n4-hb-side",
+  "A": "after",
+  "B": "before"
+ },
+ "street-7": {
+  "k": "n4-hb-front",
+  "A": "after",
+  "B": "before"
+ },
+ "street-8": {
+  "k": "k104",
+  "A": "after",
+  "B": "before"
+ }
+}
