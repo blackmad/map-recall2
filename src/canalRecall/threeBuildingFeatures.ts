@@ -51,7 +51,8 @@ import { periodWallList } from './look/brickLift.js';
 import { hashSeed } from './wallBays.js';
 import { industrialKitEnabled, industrialMeshSpec, industrialWallHex } from './industrial/industrialKit.js';
 import { applyGlazing, glazingOf } from './glassParts.js';
-import { REAL_ONLY_TEMPLATES, RETAIL_HELD, RETAIL_TEMPLATES, realAccepted, retailGroundOn, type RetailTemplate } from './retailTemplates.js';
+import { REAL_ONLY_TEMPLATES, RETAIL_HELD, RETAIL_TEMPLATES, TEMPLATE_LOOKS, realAccepted, retailGroundOn, type RetailTemplate } from './retailTemplates.js';
+import { frontBoardHex, retailNotesOn } from './retailNotes.js';
 import { SHOP_RUN_EXEMPT, shopRunOn } from './shopRun.js';
 import { paintOverGuess } from './retailPuiPaint.js';
 import { terraceSeedOf, withTerraceSeeds } from './terraceRows.js';
@@ -374,6 +375,11 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     const gf = groundFloorOn() ? groundFloorOf(p.groundFloor) : undefined;
     if (gf && !redRow?.s) building.retailFront.groundFloor = gf;
     delete building.signature;
+    // David's note e285e8bf (retailNotes.ts): the pand's other shop cells take the front's board colour, not the hashed sign colour.
+    if (retailNotesOn() && building.accentHex && !spandrelAccent) {
+      const f = building.retailFront;
+      building.accentHex = frontBoardHex({ chainFascia: f.chain?.fascia, paint: f.paint, hasLogo: !!f.logo, lookFascia: TEMPLATE_LOOKS[f.template].fascia });
+    }
   } else if (template && !redRow && !p.frontCarrier && cellSetOf(look) !== 'procedural' && retailGroundOn() && groundFloorOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0])) {
     // Lane ground-floor fix round: a pand whose template is held or not accepted still draws its ground-floor record,
     // with a neutral shop fill (retailFront.ts `neutral`) and its name lettered on a dark board.
