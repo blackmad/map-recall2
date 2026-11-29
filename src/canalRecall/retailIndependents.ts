@@ -72,10 +72,11 @@ export const INDIE_R4: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['spo
  *  docs/reports/retail-r4-20261129.md). with : today : same
  *    sportsShop 2:0:0, secondHand 2:0:0, famGoods 2:0:1, homeShop 1:0:1, opticien 1:0:1, famHoreca 1:0:0   won
  *    electronics 1:1:0, famFood 1:1:0, famServices 1:1:0                                              tied
- *    drugstore 1:2:0 (Pink Gellac and Parfumerie Omnia are dark or purple fronts, not a green drogist board),
- *    wineShop 0:1:2 (Under the Grapevine has no board), gallery 0:0:1 (blocked: no evidence)           held
- *    famHealth: no front in the sample (healthcare=* is not in the build's Overpass cache)               held */
-export const INDIE_R4_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['sportsShop', 'opticien', 'electronics', 'famFood', 'famGoods', 'famServices', 'famHoreca', 'homeShop', 'secondHand']);
+ *  Round 4b (second blind, fresh opus judge, 23 sheets, seed 31), after round 4's holds:
+ *    drugstore 3:2:2 (dark board; the green one lost 1:2:0; Body & Beauty and Pink Gellac now win)
+ *    wineShop 4:0:3 (no board, the name on a dark head band; the board lost 0:1:2)
+ *    gallery 3:1:2 (round 4's only sheet was blocked), famHealth 2:0:1 (healthcare=* nodes from the broad cache)  won */
+export const INDIE_R4_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['sportsShop', 'opticien', 'electronics', 'famFood', 'famGoods', 'famServices', 'famHoreca', 'homeShop', 'secondHand', 'drugstore', 'wineShop', 'gallery', 'famHealth']);
 /** Lane r25-c: the salon's fourth look (INDIE_R4_LOOKS) won its blind A/B, 3:2:2 (wins Change laserclinic, Vief, Juni
  *  nails; losses JDz and &Brows, white-framed fronts with no board); drawn only with `retailIndie3` on. */
 export const SALON4_ACCEPTED: boolean = true;
@@ -171,10 +172,14 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   //   Tickets, King's Tailor: posters and blinds, not a display); famHealth a pale board, blue-grey letters, its own glass;
   //   famHoreca a dark board, cream serif letters, a dim room.
   sportsShop: { fascia: '#1e1f22', letters: '#ffffff', word: 'name', content: 'shelves', lit: true, goods: 'sports', face: 'condensed' },
-  drugstore: { fascia: '#2c4a3c', letters: '#f2ede0', word: 'name', content: 'shelves', lit: true, goods: 'drugstore', face: 'serif' },
+  // Round 4b (the first green board lost 1-2: Pink Gellac and Parfumerie Omnia are dark fronts, Froccella red letters on
+  // black, Skins and Zamalia dark wood): a near-black board, warm light serif letters, lit shelves of cosmetics.
+  drugstore: { fascia: '#231f22', letters: '#f2e6e0', word: 'name', content: 'shelves', lit: true, goods: 'cosmetics', face: 'serif' },
   opticien: { fascia: '#f3f2ee', letters: '#262626', word: 'name', content: 'shelves', lit: true, goods: 'optician', face: 'serif' },
   electronics: { fascia: '#f2f2ef', letters: '#1f4fa0', word: 'name', content: 'shelves', lit: true, goods: 'phones', face: 'condensed' },
-  wineShop: { fascia: '#282221', letters: '#e6dcc4', word: 'name', content: 'shelves', lit: false, goods: 'liquor', face: 'serif' },
+  // Round 4b (the board lost 0-1: Under the Grapevine and Chabrol are board-less dark painted fronts): no board, the
+  // pui's head band in a dark frame colour with the name small on it, dim shelves of bottles.
+  wineShop: { fascia: '#2a2321', letters: '#d9c9a0', word: 'name', content: 'shelves', lit: false, goods: 'liquor', face: 'serif', frame: '#2a2321', board: 'frame', letterM: 0.4 },
   gallery: { fascia: '#ebe8e2', letters: '#2a2a2a', word: 'name', content: 'shelves', lit: true, goods: 'gallery', face: 'serif' },
   famFood: { fascia: '#efe7d6', letters: '#5a2e1e', word: 'name', content: 'counter', lit: true, goods: 'deli', face: 'serif' },
   famGoods: { fascia: '#2c2b2d', letters: '#efe6d2', word: 'name', content: 'shelves', lit: true, goods: 'goodsMixed', face: 'serif' },
