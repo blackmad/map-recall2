@@ -1,0 +1,593 @@
+{
+ "schemaVersion": 1,
+ "id": "eden-hotel",
+ "pand": "0363100012186290",
+ "brief": "scripts/landmarks/eden-hotel-brief.md",
+ "signature": [
+  "e-canopy-lettering",
+  "e-tile-panels",
+  "e-bands",
+  "h-consoles",
+  "h-attic",
+  "s-speklagen",
+  "s-gable",
+  "s-tower"
+ ],
+ "walls": [
+  {
+   "tag": "w01-185",
+   "bearing": 185,
+   "lengthM": 30,
+   "centre": [
+    4.8984455,
+    52.3662765
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0002_000154",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "a-fascia",
+     "kind": "lettering",
+     "where": "Amstelstraat back entrance: dark fascia with gold capitals EDEN HOTEL AMSTERDAM and gold logo squares at both ends (x 925-1380, y 840-870)",
+     "approxSizeM": [
+      9.0,
+      0.6
+     ],
+     "plan": "modelled",
+     "how": "green (dark grey) fascia slab, letters in gold, two gold squares",
+     "seenIn": "TMX7316010203-002865_pano_0002_000154 (2022-12-15)"
+    },
+    {
+     "id": "a-bay",
+     "kind": "window-shape",
+     "where": "glazed metal bay over the back entrance through four storeys (x 1100-1240, y 380-795)",
+     "approxSizeM": [
+      2.8,
+      8.3
+     ],
+     "plan": "modelled",
+     "how": "metal box with glass, mullions and transoms",
+     "seenIn": "TMX7316010203-002865_pano_0002_000154 (2022-12-15)"
+    },
+    {
+     "id": "a-gables",
+     "kind": "tower",
+     "where": "two pointed brick gables with a small arched light each over the west wing (x 110-285, 465-640)",
+     "approxSizeM": [
+      3.5,
+      2.4
+     ],
+     "plan": "modelled",
+     "how": "poly gables with raked copings and roof prisms",
+     "seenIn": "TMX7316010203-002865_pano_0002_000154 (2022-12-15)"
+    },
+    {
+     "id": "a-shopbays",
+     "kind": "other",
+     "where": "five dark red-brown glazed shop bays of the west wing ground storey; the illegible brasserie name over the first",
+     "approxSizeM": [
+      2.8,
+      3.0
+     ],
+     "plan": "modelled",
+     "how": "frames, glass, fascia slabs; the brasserie lettering is not legible and is not drawn",
+     "seenIn": "TMX7316010203-002865_pano_0002_000154 (2022-12-15)"
+    },
+    {
+     "id": "a-hoods",
+     "kind": "window-shape",
+     "where": "segmental bay windows under curved hoods in the top row of the west wing",
+     "approxSizeM": [
+      2.0,
+      1.0
+     ],
+     "plan": "simplified",
+     "how": "flat bays with a brick hood slab; the curve is square",
+     "seenIn": "TMX7316010203-002865_pano_0002_000154 (2022-12-15)"
+    }
+   ],
+   "note": "Amstelstraat, ring edges 5-6: dark brick hotel wing with two gables and shop bays; the back entrance with a glazed bay and the lettered fascia (eden-hotel-builder amstelstraat())."
+  },
+  {
+   "tag": "w02-118",
+   "bearing": 118,
+   "lengthM": 27.1,
+   "centre": [
+    4.898957,
+    52.3667475
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000019_pano_0000_005290",
+   "capturedAt": "2016-08-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "c-lantern-02",
+     "kind": "lamp",
+     "where": "wall lantern over the stoop of the canal house in the middle of the row",
+     "approxSizeM": [
+      0.4,
+      0.6
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a 40 cm lantern"
+     },
+     "seenIn": "TMX7316060226-000019_pano_0000_005290 (2016-08-15)"
+    }
+   ],
+   "note": "Ring edge 25: brick canal houses with white-framed sash windows, white plaster ground storeys and stoops; drawn by canalWalls() as storeys of white-framed windows."
+  },
+  {
+   "tag": "w03-282",
+   "bearing": 282,
+   "lengthM": 17.6,
+   "centre": [
+    4.898221,
+    52.3663885
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track01_Sphere_00277",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "w-scaffold",
+     "kind": "sign",
+     "where": "scaffold wrap with a 100 MONTADITOS banner over the whole wall in 2024",
+     "approxSizeM": [
+      17,
+      10
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "temporary",
+      "note": "building wrap during works, 2024-12"
+     },
+     "seenIn": "b_20241203_1333_Track01_Sphere_00277 (2024-12-03)"
+    }
+   ],
+   "note": "Ring edge 60, west: wrapped in scaffolding in 2024; the 2021 view shows brick fronts with white-framed windows (canalWalls())."
+  },
+  {
+   "tag": "w04-19",
+   "bearing": 19,
+   "lengthM": 14.6,
+   "centre": [
+    4.8991755,
+    52.3665855
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002628_pano_0000_000004",
+   "capturedAt": "2022-06-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "c-lantern-178",
+     "kind": "lamp",
+     "where": "wrought-iron wall lantern on a scroll bracket beside no. 178, left edge at first-floor height",
+     "approxSizeM": [
+      0.6,
+      1.2
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "not-visible",
+      "note": "on the neighbouring front no. 178, outside this pand"
+     },
+     "seenIn": "TMX7316010203-002628_pano_0000_000004 (2022-06-27)"
+    }
+   ],
+   "note": "Ring edge 18: brick fronts over a white plaster ground storey with black doors (176a-176c); canalWalls()."
+  },
+  {
+   "tag": "w05-6",
+   "bearing": 6,
+   "lengthM": 13.1,
+   "centre": [
+    4.898676,
+    52.3668995
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000711_pano_0000_003817",
+   "capturedAt": "2018-05-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "e-canopy",
+     "kind": "canopy",
+     "where": "flat dark grey canopy over the hotel entrance, ground storey of the hotel front (t 0.1-6.2), about 2 m deep",
+     "approxSizeM": [
+      6.1,
+      0.65
+     ],
+     "plan": "modelled",
+     "how": "eden-hotel-builder canopy(): box with a lighter soffit",
+     "seenIn": "TMX7316010203-002310_pano_0001_000655 (2021-09-15, north-front chord)"
+    },
+    {
+     "id": "e-canopy-lettering",
+     "kind": "lettering",
+     "where": "white capitals EDEN HOTEL AMSTERDAM on the canopy front (EDEN HOTEL A in 2022 w11-298, OTEL AMSTERDAM in 2021 w05-6.alt), a gold logo square with an E at each end",
+     "approxSizeM": [
+      4.8,
+      0.3
+     ],
+     "plan": "modelled",
+     "how": "nearbar-kit letters on the canopy front; logo squares as gold slabs with an E; capitals in the concrete (off-white) colour",
+     "seenIn": "TMX7316010203-002865_pano_0002_000208 (2022-12-15) and TMX7316010203-002310_pano_0001_000658 (2021)"
+    },
+    {
+     "id": "e-tile-panels",
+     "kind": "other",
+     "where": "six buff tile panels with dark diamonds under the windows of the two top rows (y 285-315 and 420-450)",
+     "approxSizeM": [
+      1.3,
+      0.6
+     ],
+     "plan": "modelled",
+     "how": "nearbar-kit patternPanel, a diamond chain",
+     "seenIn": "TMX7316010203-000711_pano_0000_003817 (2018-05-08)"
+    },
+    {
+     "id": "e-bands",
+     "kind": "other",
+     "where": "cream stone courses at the sill and head lines, pier blocks, two wide buff tile bands (y 553-583, 683-713)",
+     "approxSizeM": [
+      6.6,
+      0.6
+     ],
+     "plan": "modelled",
+     "how": "speklagen courses stopped at the windows; buff slabs",
+     "seenIn": "TMX7316010203-000711_pano_0000_003817 (2018-05-08)"
+    },
+    {
+     "id": "e-stone-storey",
+     "kind": "colonnade",
+     "where": "grey stone first storey with pilasters on the piers and a cornice over it (y 718-855)",
+     "approxSizeM": [
+      6.6,
+      2.8
+     ],
+     "plan": "modelled",
+     "how": "stone facing, four pilasters, cornice slab",
+     "seenIn": "TMX7316010203-000711_pano_0000_003817 (2018-05-08)"
+    },
+    {
+     "id": "e-parapet",
+     "kind": "other",
+     "where": "brick parapet with a corbelled frieze between two corner piers with stone caps, over the top row",
+     "approxSizeM": [
+      6.6,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "brick parapet slab, frieze as a pink (dark brick) strip, piers with cream caps; the corbel table is one strip",
+     "seenIn": "TMX7316010203-000711_pano_0000_003817 (2018-05-08)"
+    },
+    {
+     "id": "h-attic",
+     "kind": "other",
+     "where": "the house beside the entrance: white attic frieze with three small lights under a deep crown moulding (y 150-305)",
+     "approxSizeM": [
+      6.5,
+      3.0
+     ],
+     "plan": "modelled",
+     "how": "frieze slab in the concrete (off-white plaster) colour, small sash windows, two-step crown moulding",
+     "seenIn": "TMX7316010203-000711_pano_0000_003817 (2018-05-08)"
+    },
+    {
+     "id": "h-consoles",
+     "kind": "other",
+     "where": "four tall white scroll consoles on the piers carrying the attic cornice (x 335, 440, 545, 650)",
+     "approxSizeM": [
+      0.3,
+      2.2
+     ],
+     "plan": "modelled",
+     "how": "new kit component src/canalRecall/landmarks/scrollConsole.ts (volute bracket profile), extruded",
+     "seenIn": "TMX7316010203-000711_pano_0000_003817 (2018-05-08)"
+    },
+    {
+     "id": "h-crest",
+     "kind": "crest",
+     "where": "raised white crest over the middle axis of the attic, a pedestal with a segmental hood and a finial (x 460-525, to y 85)",
+     "approxSizeM": [
+      1.5,
+      1.4
+     ],
+     "plan": "simplified",
+     "how": "stacked concrete-coloured (off-white) blocks with a segmental band; the scroll carving is not drawn",
+     "seenIn": "TMX7316010203-000711_pano_0000_003817 (2018-05-08)"
+    },
+    {
+     "id": "h-keystones",
+     "kind": "other",
+     "where": "white keystones over every window head with brick relieving arches, white courses at the springing line",
+     "approxSizeM": [
+      0.3,
+      0.4
+     ],
+     "plan": "modelled",
+     "how": "concrete-coloured (off-white) keystone slabs, pink brick segBand arches, speklagen courses",
+     "seenIn": "TMX7316010203-000711_pano_0000_003817 (2018-05-08)"
+    },
+    {
+     "id": "h-stoop",
+     "kind": "balcony-ironwork",
+     "where": "stone stoop with iron rails to the door in the east axis of the house, white door surround and transom light",
+     "approxSizeM": [
+      1.3,
+      1.0
+     ],
+     "plan": "simplified",
+     "how": "four stepped slabs and two rail bars",
+     "seenIn": "TMX7316010203-000711_pano_0000_003817 (2018-05-08)"
+    },
+    {
+     "id": "h-sign-b",
+     "kind": "sign",
+     "where": "small red B plaque beside the door (x 445, y 905)",
+     "approxSizeM": [
+      0.2,
+      0.2
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a 20 cm house plaque"
+     },
+     "seenIn": "TMX7316010203-000711_pano_0000_003817 (2018-05-08)"
+    }
+   ],
+   "note": "The hotel front and the 1899 house beside the entrance, ring edge 36 (eden-hotel-builder eden(), house142())."
+  },
+  {
+   "tag": "w06-95",
+   "bearing": 95,
+   "lengthM": 12.5,
+   "centre": [
+    4.8989685,
+    52.366426
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track01_Sphere_00258",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "c-fields",
+     "kind": "sign",
+     "where": "small fields projecting sign over the shop door of the low wing",
+     "approxSizeM": [
+      0.6,
+      0.4
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "a 60 cm blade sign; the low wing is drawn as the shell"
+     },
+     "seenIn": "b_20241203_1333_Track01_Sphere_00258 (2024-12-03)"
+    }
+   ],
+   "note": "Ring edge 13: a low shop wing (4.2 m) with large white-framed windows; drawn as the 3DBAG shell."
+  },
+  {
+   "tag": "w07-109",
+   "bearing": 109,
+   "lengthM": 11.4,
+   "centre": [
+    4.899251,
+    52.3665165
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000019_pano_0000_005296",
+   "capturedAt": "2016-08-15",
+   "checked": true,
+   "items": [],
+   "note": "Ring edge 17: brick with large white-framed windows over a grey stone ground storey; canalWalls()."
+  },
+  {
+   "tag": "w08-28",
+   "bearing": 28,
+   "lengthM": 9,
+   "centre": [
+    4.8989965,
+    52.366661
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002628_pano_0000_000006",
+   "capturedAt": "2022-06-27",
+   "checked": true,
+   "items": [],
+   "note": "Ring edge 22: brick with large white sash windows over a white plaster ground storey and a garage door; canalWalls()."
+  },
+  {
+   "tag": "w09-282",
+   "bearing": 282,
+   "lengthM": 8.6,
+   "centre": [
+    4.8983235,
+    52.366748
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000019_pano_0000_005272",
+   "capturedAt": "2016-08-15",
+   "checked": true,
+   "items": [],
+   "note": "Ring edge 47: brick with tall dark-framed windows and a stoop; canalWalls()."
+  },
+  {
+   "tag": "w10-290",
+   "bearing": 290,
+   "lengthM": 7.3,
+   "centre": [
+    4.8985465,
+    52.366638
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "Ring edge 53: no panorama; inferred brick front, canalWalls()."
+  },
+  {
+   "tag": "w11-298",
+   "bearing": 298,
+   "lengthM": 6.3,
+   "centre": [
+    4.8989165,
+    52.366655
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002865_pano_0002_000208",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [],
+   "note": "Ring edge 23 (2022): the slot and the hotel canopy seen past it from the quay; the canopy and lettering are on w05-6."
+  },
+  {
+   "tag": "w12-8",
+   "bearing": 8,
+   "lengthM": 5.7,
+   "centre": [
+    4.8989135,
+    52.3668835
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001609_pano_0001_000014",
+   "capturedAt": "2020-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "s-speklagen",
+     "kind": "other",
+     "where": "the striped corner building: cream courses every half metre up the red brick, broken by every window",
+     "approxSizeM": [
+      15.5,
+      13
+     ],
+     "plan": "modelled",
+     "how": "speklagen.ts courses per ring edge",
+     "seenIn": "TMX7316010203-002310_pano_0001_000655 (2021-09-15, north-front chord)"
+    },
+    {
+     "id": "s-gable",
+     "kind": "tower",
+     "where": "pointed brick gable with stone copings, an arched light and a pinnacle (chord x 215-400, apex y 55)",
+     "approxSizeM": [
+      3.8,
+      5.4
+     ],
+     "plan": "modelled",
+     "how": "poly gable, raked copings, pinnacle, roof prism behind",
+     "seenIn": "TMX7316010203-002310_pano_0001_000655 (2021-09-15, north-front chord)"
+    },
+    {
+     "id": "s-tower",
+     "kind": "tower",
+     "where": "square tower over the narrow bay, two arched lights, copper pyramid cap and spike (chord x 405-535, to y 15)",
+     "approxSizeM": [
+      2.6,
+      6.2
+     ],
+     "plan": "simplified",
+     "how": "brick box with cream courses, four-sided copper cone; the cap is drawn as one pyramid",
+     "seenIn": "TMX7316010203-002310_pano_0001_000655 (2021-09-15, north-front chord)"
+    },
+    {
+     "id": "s-oriel",
+     "kind": "window-shape",
+     "where": "three-light oriel on a stone corbel over the ground storey of the corner part (chord x 30-165, y 850-975)",
+     "approxSizeM": [
+      2.7,
+      2.5
+     ],
+     "plan": "simplified",
+     "how": "box bay with three lights on a corbel slab and a slate cap; the canted sides are square",
+     "seenIn": "TMX7316010203-002310_pano_0001_000655 (2021-09-15, north-front chord)"
+    },
+    {
+     "id": "s-arches",
+     "kind": "window-shape",
+     "where": "round-headed windows in cream surrounds on the first floor and in the top row; arched recesses with barred windows and the arched door in the dark stone ground storey",
+     "approxSizeM": [
+      1.9,
+      4.3
+     ],
+     "plan": "modelled",
+     "how": "archSlab windows and archBand recesses",
+     "seenIn": "TMX7316010203-002310_pano_0001_000655 (2021-09-15, north-front chord)"
+    },
+    {
+     "id": "s-lunettes",
+     "kind": "other",
+     "where": "tile lunettes with blue ornament over the second-floor windows under the gable",
+     "approxSizeM": [
+      2.0,
+      1.1
+     ],
+     "plan": "simplified",
+     "how": "patternPanel in buff and blue, rectangular",
+     "seenIn": "TMX7316010203-002310_pano_0001_000655 (2021-09-15, north-front chord)"
+    },
+    {
+     "id": "s-pinnacles",
+     "kind": "other",
+     "where": "corner pinnacles on the corner part parapet (y 230-260)",
+     "approxSizeM": [
+      0.4,
+      1.2
+     ],
+     "plan": "simplified",
+     "how": "square shaft with a four-sided cap",
+     "seenIn": "TMX7316010203-002310_pano_0001_000655 (2021-09-15, north-front chord)"
+    },
+    {
+     "id": "s-anchors",
+     "kind": "other",
+     "where": "iron fleur anchors between the windows",
+     "approxSizeM": [
+      0.3,
+      0.5
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "30 cm anchors"
+     },
+     "seenIn": "TMX7316010203-002310_pano_0001_000655 (2021-09-15, north-front chord)"
+    }
+   ],
+   "note": "The striped corner building, ring edges 26-30, measured on the 2021 chord crop (eden-hotel-builder striped()); the slot on edge 34 (slot())."
+  },
+  {
+   "tag": "w13-118",
+   "bearing": 118,
+   "lengthM": 5.3,
+   "centre": [
+    4.899037,
+    52.366621
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000019_pano_0000_005294",
+   "capturedAt": "2016-08-15",
+   "checked": true,
+   "items": [],
+   "note": "Ring edge 21: white plaster ground storey with a shop window under brick; canalWalls()."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

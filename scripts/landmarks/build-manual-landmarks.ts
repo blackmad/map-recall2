@@ -455,6 +455,7 @@ import {buildZuiderbad} from './zuiderbad-builder';
 import {buildMarnixbad} from './marnixbad-builder';
 import {buildBungehuis} from './bungehuis-builder';
 import {buildDeBurcht} from './de-burcht-builder';
+import {buildEdenHotel} from './eden-hotel-builder';
 import {buildEersteOpenluchtschool} from './eerste-openluchtschool-builder';
 import {buildBlauwbrug} from './blauwbrug-builder';
 import {buildMagereBrug} from './magere-brug-builder';
@@ -1172,6 +1173,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='cromhouthuizen')buildCromhouthuizen(w,d,helpers);
     else if(id==='waldorf-astoria-herengracht')buildWaldorfAstoriaHerengracht(w,d,helpers);
     else if(id==='de-burcht')buildDeBurcht(w,d,helpers);
+    else if(id==='eden-hotel')buildEdenHotel(w,d,helpers);
     else if(id==='eerste-openluchtschool')buildEersteOpenluchtschool(w,d,helpers);
     else if(id==='blauwbrug')buildBlauwbrug(w,d,helpers);
     else if(id==='magere-brug')buildMagereBrug(w,d,helpers);

@@ -143000,6 +143000,481 @@
         "bytes": 13500,
         "triangles": 405
       }
+    },
+    "eden-hotel": {
+      "id": "eden-hotel",
+      "name": "Eden Hotel (Amstel 144)",
+      "modelUrl": "./models/eden-hotel.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012186290"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89862166,
+          52.36659573
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 71.1,
+        "widthMetres": 73.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.89862166,
+          52.36659573
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012186290 (3DBAG CC BY 4.0, BAG CC0: Amstel 142-144 with the Eden Hotel, the striped corner building, the canal houses round the block and the Amstelstraat wing) in native east/south metres (scripts/landmarks/eden-hotel-footprints.json, bag-shell-prepare.ts); the Amstel front read from the rectified Gemeente Amsterdam panoramas TMX7316010203-000711_pano_0000_003817 (2018), TMX7316010203-002310_pano_0001_000655 (2021) and TMX7316010203-002865_pano_0002_000208 (2022), the Amstelstraat wing from TMX7316010203-002865_pano_0002_000154 (2022), CC BY 4.0. Per wall in scripts/landmarks/eden-hotel-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 24,
+      "galleryView": {
+        "theta": 3.1,
+        "phi": 1.25
+      },
+      "bagYear": 1899,
+      "materialOverrides": {
+        "brick": "#8e5243",
+        "red": "#9b5645",
+        "greyBrick": "#79584a",
+        "pink": "#57443d",
+        "stone": "#e3d7bd",
+        "ochre": "#d2bd8f",
+        "sandstone": "#a7a59e",
+        "concrete": "#ece8de",
+        "blue": "#5e5a55",
+        "frame": "#efece4",
+        "bronze": "#64291f",
+        "glass": "#343e47",
+        "green": "#4b4e50",
+        "gold": "#c9a24a",
+        "slate": "#66676a",
+        "copper": "#7d8b77"
+      },
+      "attribution": {
+        "title": "Amstel 142-144, Amsterdam: the Eden Hotel and the buildings of its block (BAG 1899)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002310_pano_0001_000655/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012186290 (CC0): the hotel's banded brick Amstel front with its buff tile panels, grey stone first storey and the lettered entrance canopy, the house beside it with its white attic on scroll consoles, the striped corner building with its speklagen, oriel, gable and tower, the Amstelstraat wing with the back entrance, and the canal houses round the block, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8981936,
+              52.3663088
+            ],
+            [
+              4.8981951,
+              52.3663086
+            ],
+            [
+              4.8981999,
+              52.3663048
+            ],
+            [
+              4.8981952,
+              52.3663025
+            ],
+            [
+              4.8982136,
+              52.3662874
+            ],
+            [
+              4.8982189,
+              52.3662888
+            ],
+            [
+              4.898223,
+              52.3662856
+            ],
+            [
+              4.8982229,
+              52.3662847
+            ],
+            [
+              4.8982717,
+              52.3662821
+            ],
+            [
+              4.8982716,
+              52.3662811
+            ],
+            [
+              4.8984167,
+              52.3662734
+            ],
+            [
+              4.8984698,
+              52.3662716
+            ],
+            [
+              4.89847,
+              52.3662726
+            ],
+            [
+              4.8984927,
+              52.3662714
+            ],
+            [
+              4.8986325,
+              52.3662658
+            ],
+            [
+              4.8986621,
+              52.3662645
+            ],
+            [
+              4.8986682,
+              52.3663093
+            ],
+            [
+              4.8988009,
+              52.3663042
+            ],
+            [
+              4.8988024,
+              52.3663195
+            ],
+            [
+              4.8987731,
+              52.3663206
+            ],
+            [
+              4.8987787,
+              52.3663753
+            ],
+            [
+              4.8989588,
+              52.3663684
+            ],
+            [
+              4.8989729,
+              52.3664803
+            ],
+            [
+              4.8990077,
+              52.3664735
+            ],
+            [
+              4.8990244,
+              52.3665058
+            ],
+            [
+              4.8992221,
+              52.3664659
+            ],
+            [
+              4.8992612,
+              52.3665395
+            ],
+            [
+              4.8992744,
+              52.3665629
+            ],
+            [
+              4.8990714,
+              52.3666036
+            ],
+            [
+              4.8990609,
+              52.3665837
+            ],
+            [
+              4.8990162,
+              52.3665984
+            ],
+            [
+              4.8990522,
+              52.3666396
+            ],
+            [
+              4.8989358,
+              52.3666778
+            ],
+            [
+              4.898892,
+              52.3666278
+            ],
+            [
+              4.8988628,
+              52.366637
+            ],
+            [
+              4.8990452,
+              52.3668545
+            ],
+            [
+              4.8989991,
+              52.3668681
+            ],
+            [
+              4.898998,
+              52.3668676
+            ],
+            [
+              4.8989973,
+              52.3668681
+            ],
+            [
+              4.8989952,
+              52.3668667
+            ],
+            [
+              4.8989944,
+              52.3668668
+            ],
+            [
+              4.898994,
+              52.3668664
+            ],
+            [
+              4.8989529,
+              52.3668786
+            ],
+            [
+              4.8989523,
+              52.3668777
+            ],
+            [
+              4.8988695,
+              52.3668852
+            ],
+            [
+              4.8988281,
+              52.3668966
+            ],
+            [
+              4.8988215,
+              52.3668886
+            ],
+            [
+              4.8988201,
+              52.3668868
+            ],
+            [
+              4.8988162,
+              52.366888
+            ],
+            [
+              4.8988136,
+              52.3668849
+            ],
+            [
+              4.8988148,
+              52.3668845
+            ],
+            [
+              4.8988138,
+              52.3668833
+            ],
+            [
+              4.898769,
+              52.3668895
+            ],
+            [
+              4.8987695,
+              52.3668918
+            ],
+            [
+              4.8986744,
+              52.3668973
+            ],
+            [
+              4.8985786,
+              52.3669032
+            ],
+            [
+              4.8985774,
+              52.3669033
+            ],
+            [
+              4.8985541,
+              52.3668214
+            ],
+            [
+              4.8985866,
+              52.3668179
+            ],
+            [
+              4.8985791,
+              52.3667914
+            ],
+            [
+              4.8985465,
+              52.3667949
+            ],
+            [
+              4.8985434,
+              52.366784
+            ],
+            [
+              4.8985374,
+              52.3667573
+            ],
+            [
+              4.8984924,
+              52.3667601
+            ],
+            [
+              4.8984886,
+              52.3667435
+            ],
+            [
+              4.8984595,
+              52.366746
+            ],
+            [
+              4.8984652,
+              52.3667709
+            ],
+            [
+              4.8983331,
+              52.3667842
+            ],
+            [
+              4.8983283,
+              52.3667694
+            ],
+            [
+              4.89832,
+              52.3667439
+            ],
+            [
+              4.8983083,
+              52.366708
+            ],
+            [
+              4.8983076,
+              52.3667069
+            ],
+            [
+              4.8985022,
+              52.3666885
+            ],
+            [
+              4.8984987,
+              52.3666762
+            ],
+            [
+              4.8985165,
+              52.3666738
+            ],
+            [
+              4.8985199,
+              52.3666765
+            ],
+            [
+              4.8985618,
+              52.3666665
+            ],
+            [
+              4.8985248,
+              52.3666053
+            ],
+            [
+              4.8985161,
+              52.3665551
+            ],
+            [
+              4.8985102,
+              52.3665213
+            ],
+            [
+              4.898584,
+              52.3665173
+            ],
+            [
+              4.8985763,
+              52.3664634
+            ],
+            [
+              4.8984875,
+              52.3664681
+            ],
+            [
+              4.8984871,
+              52.3664541
+            ],
+            [
+              4.8982445,
+              52.3664666
+            ],
+            [
+              4.8982438,
+              52.3664641
+            ],
+            [
+              4.898243,
+              52.366464
+            ],
+            [
+              4.8982167,
+              52.3663826
+            ],
+            [
+              4.8982174,
+              52.3663824
+            ],
+            [
+              4.8982153,
+              52.366378
+            ],
+            [
+              4.8982145,
+              52.3663781
+            ],
+            [
+              4.8982014,
+              52.3663384
+            ],
+            [
+              4.8982031,
+              52.3663382
+            ],
+            [
+              4.8981936,
+              52.3663088
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -29.53556251525879,
+          -4.7683716530855236e-8,
+          -35.77827835083008
+        ],
+        "max": [
+          44.616451263427734,
+          24.177000045776367,
+          37.013832092285156
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89862166,
+          52.36659573
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 74.15201377868652,
+        "heightMetres": 24.177000093460084,
+        "depthMetres": 72.79211044311523,
+        "depthCoverage": 0.9863429599338108
+      },
+      "triangles": 30803,
+      "bytes": 423172,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
