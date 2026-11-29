@@ -3,6 +3,29 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "Shops on the side street, and today's names on kit houses",
+      "text": "About 100 corner buildings with a shop now show that shop on their side street too, instead of a blank wall: on PC Hooftstraat, Kinkerstraat, Jan Evertsenstraat, Van Baerlestraat and more. The modelled houses on shopping streets also keep their shopfront's shape and colours from the photo, but now letter today's shop name when it is newer than the photo, and fill in a name where the photo's sign wasn't readable: about 90 fronts, such as WoodHouse and Menspire on Bilderdijkstraat.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-kit-corner-shops.jpg",
+          "alt": "PC Hooftstraat 29 seen from Hobbemastraat: before, a blank brick wall; after, a row of shop windows under a black fascia",
+          "caption": "PC Hooftstraat 29, Hobbemastraat side: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.0,
+              0.4,
+              0.42,
+              0.22
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Sports shops, opticians, salons: about 900 more shopfronts",
       "text": "About 150 more shopfronts on the high streets now look like what they sell instead of an empty shop: sports shops, opticians, electronics, second-hand and home shops, beauty salons (in their own frame colour), and, for every other known trade, a front in its family's style: food, goods, services or horeca. On the 15 busiest shopping streets the empty fronts drop from 427 to 277; across the centre, from 2,222 to 1,344.",
       "images": [
