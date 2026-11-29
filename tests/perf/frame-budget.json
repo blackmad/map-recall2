@@ -1,0 +1,430 @@
+{
+ "note": "FIXED per-pose frame ceilings (perf end-game lane 1, docs/handoffs/perf-endgame-plan-20261128.md §3; David 2026-11-28: a merge that pushes a pinned pose over its triangle, draw, program or GPU-byte ceiling FAILS; only David raises one, through a needs-david issue; a lane that trips one fixes its content). Interim notch-0 ceilings until lane 2's notches exist: today's main + the stated headroom, recorded once, never re-pinned as \"measured max + 1\". `measured` is the run they came from (the larger of two runs); `planBudget` is the §2 tier budget every pose must reach later (printed as \"over plan\", not gated yet). Triangles and draws are per frame, every pass (shadow included), the heaviest of `frames` forced frames; programs = renderer.info.programs; gpuMB = engine/glCounters.ts resident totalMB (4-byte texels) at the settled pose in a fresh page.",
+ "source": {
+  "date": "2026-11-28",
+  "main": "eb7e2b0570",
+  "headroomPct": 5,
+  "how": "two runs of tests/e2e/frame-counts.spec.ts on the M4 Pro (Chrome, ANGLE Metal, headless), desktop 1512x982 @2 tier=high, iPhone 13 profile (touch tier); ceiling = ceil(max of the two runs x 1.05)"
+ },
+ "planBudget": {
+  "desktop": {
+   "triangles": 2400000,
+   "draws": 320,
+   "programs": 45,
+   "gpuMB": 560
+  },
+  "iphone": {
+   "triangles": 900000,
+   "draws": 250,
+   "programs": 43,
+   "gpuMB": 250
+  }
+ },
+ "frames": 5,
+ "frameSpreadPct": 0.5,
+ "poses": {
+  "aerial-marineterrein-user": {
+   "kind": "aerial",
+   "ceilings": {
+    "desktop": {
+     "triangles": 1561000,
+     "draws": 273,
+     "programs": 32,
+     "gpuMB": 480
+    },
+    "iphone": {
+     "triangles": 331000,
+     "draws": 237,
+     "programs": 34,
+     "gpuMB": 188
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 1486054,
+     "draws": 260,
+     "programs": 30,
+     "gpuMB": 457
+    },
+    "iphone": {
+     "triangles": 314413,
+     "draws": 225,
+     "programs": 32,
+     "gpuMB": 178.7
+    }
+   }
+  },
+  "aerial-nieuwmarkt-user": {
+   "kind": "aerial",
+   "ceilings": {
+    "desktop": {
+     "triangles": 2166000,
+     "draws": 297,
+     "programs": 42,
+     "gpuMB": 534
+    },
+    "iphone": {
+     "triangles": 753000,
+     "draws": 254,
+     "programs": 37,
+     "gpuMB": 255
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 2062794,
+     "draws": 282,
+     "programs": 40,
+     "gpuMB": 507.9
+    },
+    "iphone": {
+     "triangles": 716438,
+     "draws": 241,
+     "programs": 35,
+     "gpuMB": 242.8
+    }
+   }
+  },
+  "aerial-science-park-user": {
+   "kind": "aerial",
+   "ceilings": {
+    "desktop": {
+     "triangles": 3025000,
+     "draws": 349,
+     "programs": 40,
+     "gpuMB": 576
+    },
+    "iphone": {
+     "triangles": 857000,
+     "draws": 359,
+     "programs": 35,
+     "gpuMB": 216
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 2880151,
+     "draws": 332,
+     "programs": 38,
+     "gpuMB": 547.7
+    },
+    "iphone": {
+     "triangles": 816185,
+     "draws": 341,
+     "programs": 33,
+     "gpuMB": 204.9
+    }
+   }
+  },
+  "aerial-singelgracht-user": {
+   "kind": "aerial",
+   "ceilings": {
+    "desktop": {
+     "triangles": 2664000,
+     "draws": 303,
+     "programs": 44,
+     "gpuMB": 605
+    },
+    "iphone": {
+     "triangles": 670000,
+     "draws": 248,
+     "programs": 38,
+     "gpuMB": 303
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 2536201,
+     "draws": 288,
+     "programs": 41,
+     "gpuMB": 575.8
+    },
+    "iphone": {
+     "triangles": 637629,
+     "draws": 236,
+     "programs": 36,
+     "gpuMB": 288.2
+    }
+   }
+  },
+  "belt-24s": {
+   "kind": "belt",
+   "ceilings": {
+    "desktop": {
+     "triangles": 1862000,
+     "draws": 283,
+     "programs": 49,
+     "gpuMB": 604
+    },
+    "iphone": {
+     "triangles": 717000,
+     "draws": 245,
+     "programs": 45,
+     "gpuMB": 243
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 1773304,
+     "draws": 269,
+     "programs": 46,
+     "gpuMB": 574.4
+    },
+    "iphone": {
+     "triangles": 682335,
+     "draws": 233,
+     "programs": 42,
+     "gpuMB": 230.9
+    }
+   }
+  },
+  "belt-36s": {
+   "kind": "belt",
+   "ceilings": {
+    "desktop": {
+     "triangles": 2569000,
+     "draws": 278,
+     "programs": 49,
+     "gpuMB": 683
+    },
+    "iphone": {
+     "triangles": 757000,
+     "draws": 275,
+     "programs": 46,
+     "gpuMB": 300
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 2446556,
+     "draws": 264,
+     "programs": 46,
+     "gpuMB": 649.9
+    },
+    "iphone": {
+     "triangles": 720533,
+     "draws": 261,
+     "programs": 43,
+     "gpuMB": 285.3
+    }
+   }
+  },
+  "belt-48s": {
+   "kind": "belt",
+   "ceilings": {
+    "desktop": {
+     "triangles": 2437000,
+     "draws": 255,
+     "programs": 45,
+     "gpuMB": 644
+    },
+    "iphone": {
+     "triangles": 607000,
+     "draws": 228,
+     "programs": 41,
+     "gpuMB": 271
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 2320442,
+     "draws": 242,
+     "programs": 42,
+     "gpuMB": 613.2
+    },
+    "iphone": {
+     "triangles": 577514,
+     "draws": 217,
+     "programs": 39,
+     "gpuMB": 257.9
+    }
+   }
+  },
+  "bloemgracht-80": {
+   "kind": "street",
+   "ceilings": {
+    "desktop": {
+     "triangles": 2586000,
+     "draws": 288,
+     "programs": 45,
+     "gpuMB": 564
+    },
+    "iphone": {
+     "triangles": 874000,
+     "draws": 314,
+     "programs": 46,
+     "gpuMB": 290
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 2462855,
+     "draws": 274,
+     "programs": 42,
+     "gpuMB": 536.8
+    },
+    "iphone": {
+     "triangles": 831618,
+     "draws": 299,
+     "programs": 43,
+     "gpuMB": 275.6
+    }
+   }
+  },
+  "ijburg-edge": {
+   "kind": "street",
+   "ceilings": {
+    "desktop": {
+     "triangles": 603000,
+     "draws": 187,
+     "programs": 26,
+     "gpuMB": 353
+    },
+    "iphone": {
+     "triangles": 255000,
+     "draws": 162,
+     "programs": 26,
+     "gpuMB": 132
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 573825,
+     "draws": 178,
+     "programs": 24,
+     "gpuMB": 336.1
+    },
+    "iphone": {
+     "triangles": 242634,
+     "draws": 154,
+     "programs": 24,
+     "gpuMB": 125
+    }
+   }
+  },
+  "nassaukade": {
+   "kind": "street",
+   "ceilings": {
+    "desktop": {
+     "triangles": 2213000,
+     "draws": 275,
+     "programs": 35,
+     "gpuMB": 530
+    },
+    "iphone": {
+     "triangles": 847000,
+     "draws": 321,
+     "programs": 38,
+     "gpuMB": 251
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 2107042,
+     "draws": 261,
+     "programs": 33,
+     "gpuMB": 504.6
+    },
+    "iphone": {
+     "triangles": 806504,
+     "draws": 305,
+     "programs": 36,
+     "gpuMB": 238.8
+    }
+   }
+  },
+  "s1-hoftuin": {
+   "kind": "street",
+   "ceilings": {
+    "desktop": {
+     "triangles": 1966000,
+     "draws": 263,
+     "programs": 41,
+     "gpuMB": 457
+    },
+    "iphone": {
+     "triangles": 704000,
+     "draws": 284,
+     "programs": 42,
+     "gpuMB": 199
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 1872091,
+     "draws": 250,
+     "programs": 39,
+     "gpuMB": 434.5
+    },
+    "iphone": {
+     "triangles": 669657,
+     "draws": 270,
+     "programs": 40,
+     "gpuMB": 189.3
+    }
+   }
+  },
+  "s3-slab-user": {
+   "kind": "street",
+   "ceilings": {
+    "desktop": {
+     "triangles": 5400000,
+     "draws": 494,
+     "programs": 46,
+     "gpuMB": 665
+    },
+    "iphone": {
+     "triangles": 1567000,
+     "draws": 365,
+     "programs": 45,
+     "gpuMB": 254
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 5142162,
+     "draws": 470,
+     "programs": 43,
+     "gpuMB": 632.9
+    },
+    "iphone": {
+     "triangles": 1491517,
+     "draws": 347,
+     "programs": 42,
+     "gpuMB": 241.6
+    }
+   }
+  },
+  "westerkerk": {
+   "kind": "street",
+   "ceilings": {
+    "desktop": {
+     "triangles": 2285000,
+     "draws": 258,
+     "programs": 46,
+     "gpuMB": 583
+    },
+    "iphone": {
+     "triangles": 614000,
+     "draws": 262,
+     "programs": 41,
+     "gpuMB": 221
+    }
+   },
+   "measured": {
+    "desktop": {
+     "triangles": 2175364,
+     "draws": 245,
+     "programs": 43,
+     "gpuMB": 554.7
+    },
+    "iphone": {
+     "triangles": 584387,
+     "draws": 249,
+     "programs": 39,
+     "gpuMB": 210.3
+    }
+   }
+  }
+ }
+}

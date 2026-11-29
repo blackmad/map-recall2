@@ -5,11 +5,13 @@
 //              from its summary against the budget for --device (default desktop); without it those rows print external.
 //   --pop-in   also runs scripts/pop-in.mjs (feeds no budget row; costs minutes); off by default.
 //   --report <json>  {rowKey: measurement} for reportOnly rows measured elsewhere (heap-ride, time-to-ride-device, ...).
-// Runs ride-perf-owners and motion-stutter for one variant string,
-// collects their JSON into artifacts/perf/gate-<variant>-<date>.json and prints
+// Runs motion-stutter for one variant string,
+// collects its JSON into artifacts/perf/gate-<variant>-<date>.json and prints
 // one line per budget from tests/perf/budgets.json. Budgets are never changed here.
-// Row -> collector mapping and the pass/fail rule live in perf-gate-lib.mjs. Exits 1 when a collector failed or any
-// row it owns is n/a (a gate that cannot measure must fail loudly). Needs PORT=<dev server port> in the environment.
+// Row -> collector mapping and the pass/fail rule live in perf-gate-lib.mjs. Exits 1 when a collector failed, any
+// row it owns is n/a (a gate that cannot measure must fail loudly) or any row is OVER (2026-11-28, perf end-game
+// lane 1: a budget is a limit, not a finding; only David raises one). Needs PORT=<dev server port> in the environment.
+// The per-frame count ceilings (triangles, draws, programs, GPU MB at pinned poses) are scripts/perf/frame-budget-gate.ts.
 // Dry run: PERF_GATE_FIXTURE=<collected.json> skips the browsers and evaluates a saved gate JSON.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -42,9 +44,6 @@ const readJson = f => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8'))
 let collected;
 if (fixture) collected = JSON.parse(fs.readFileSync(fixture, 'utf8'));
 else {
-  // Owners: its last stdout line is only a summary; the full result is artifacts/perf-owners/<label>.json (gl.drawCallsMedian).
-  const owners = run('scripts/ride-perf-owners.mjs', [tag, variant]);
-  const ownersFile = `artifacts/perf-owners/${tag}.json`;
   // Motion: ride mode (warm-up 10 s, 60 s measured, warm run, unthrottled) with GL counters for the program count.
   const motionOut = path.join(dir, `gate-${tag}-${date}-motion.json`);
   // The P4 counters-gate route (landmark to landmark, see the header of motion-stutter.mjs); DPR 2 is the 14-inch MacBook
@@ -55,10 +54,9 @@ else {
   const popin = withPopIn ? run('scripts/pop-in.mjs', [popOut, ...(variant ? ['--qs', variant] : [])]) : null;
   const aerialOut = path.join(dir, `gate-${tag}-${date}-aerial.json`);
   const aerial = withAerial ? run('scripts/aerial-pan.mjs', [aerialOut, '--device', device, ...(variant ? ['--qs', variant] : [])]) : null;
-  for (const [name, r] of [['ride-perf-owners', owners], ['motion-stutter', motion], ['pop-in', popin], ['aerial-pan', aerial]]) if (r && r.status !== 0) console.error(`collector ${name} exited ${r.status}\n${r.stderr.slice(-800)}`);
+  for (const [name, r] of [['motion-stutter', motion], ['pop-in', popin], ['aerial-pan', aerial]]) if (r && r.status !== 0) console.error(`collector ${name} exited ${r.status}\n${r.stderr.slice(-800)}`);
   collected = {
     variant, date,
-    ownersStatus: owners.status, owners: fs.existsSync(ownersFile) && owners.status === 0 ? readJson(ownersFile) : null,
     motionStatus: motion.status, motion: readJson(motionOut),
     ...(popin ? { popInStatus: popin.status, popIn: readJson(popOut) } : {}),
     ...(aerial ? { aerialStatus: aerial.status, aerial: aerial.status === 0 ? readJson(aerialOut) : null } : {}),
@@ -72,5 +70,5 @@ fs.writeFileSync(outFile, JSON.stringify(collected, null, 1));
 
 const verdict = evaluate(budgets, collected, { aerial: withAerial, device });
 console.log(`gate ${tag} ${date}: ${formatGate(verdict)}  -> ${outFile}`);
-if (verdict.over.length) console.log(`OVER BUDGET (findings, budgets unchanged): ${verdict.over.join(', ')}`);
+if (verdict.over.length) { console.error(`perf gate FAILED: over budget: ${verdict.over.join(', ')} (fix the content; only David raises a budget, via a needs-david issue)`); process.exitCode = 1; }
 if (verdict.naKeys.length) { console.error(`perf gate FAILED: not measured: ${verdict.naKeys.join(', ')}`); process.exitCode = 1; }
