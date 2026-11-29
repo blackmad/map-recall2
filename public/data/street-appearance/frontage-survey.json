@@ -70,11 +70,11 @@
     },
     {
       "file": "src/canalRecall/threeBuildingFeatures.ts",
-      "sha256": "7df19db7652e7f3acb8994693fe006905e5bcf66d45e5d58485655538b463eb3"
+      "sha256": "7404b6739de3e7576ecd290975fc412f458ce8c6abc66de744a1da6aea6cbdd0"
     },
     {
       "file": "src/canalRecall/threeBuildingMesh.ts",
-      "sha256": "a23bdf7bd651b0a349bc06522f735d2bd4016f45512e0a2807c08f6078f9ca33"
+      "sha256": "ca8fe0d1700a45202bebd8e6369ac50898e0829927b0a9046eea07e6b517b327"
     },
     {
       "file": "src/canalRecall/genericFacades.ts",
@@ -86,7 +86,7 @@
     },
     {
       "file": "src/canalRecall/threeBuildingsBrowser.ts",
-      "sha256": "726b75a7651d95d46e6aa85d657356fafdd73eb887be4f8abfcae8dd659ba0a6"
+      "sha256": "3501ba949080b83c2c39643658e2ed07eebebf7534bbc8140d653cddcf6a1da2"
     },
     {
       "file": "src/canalRecall/streetCrown.ts",
