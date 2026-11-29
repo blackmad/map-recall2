@@ -3,6 +3,29 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "Forty more shops get their real trade",
+      "text": "Shopfronts that OpenStreetMap and the city's horeca licences left blank now take their trade from Foursquare's open places data, where a place was confirmed in 2024 or later: launderettes, boutiques, eateries, jewellers, phone shops and more, 40 blank fronts on the inner high streets and about 375 across the centre. Van Woustraat's Elan Wash-o-Matic now looks like a launderette instead of an empty shop.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-fsq-shopfronts.jpg",
+          "alt": "Van Woustraat: before, a blank shopfront between Pasta e Pizza and Kaldi; after, a launderette front with a blue Elan Wash-o-Matic board",
+          "caption": "Van Woustraat launderette: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.41,
+              0.55,
+              0.19,
+              0.13
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "One look for everyone, footbridges, and bridge houses on their piers",
       "text": "Every rider now sees the same photo look: the Painted, Storybook and Untextured choices and the B key are gone, and a saved choice loads as the photo look. Footbridges that join two parts of the city, 62 in all, now let you get off and walk your bike across, slowly; the Kleine Jan Wilsbrug onto Parkeiland is open. Bridgekeepers' houses beside a bridge now stand on a brick pier out of the water at deck height, as the Kinkerbrug house does, instead of floating over the canal.",
       "images": [

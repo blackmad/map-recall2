@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Foursquare shopfronts, r25-a (2026-11-29)
+
+- **FSQ OS Places as the third shop source (lane/r25-a-fsq-20261129, 9b888bae2f).** David accepted the Hugging Face terms on 2026-11-29. DuckDB streamed release dt=2026-11-17: the footer scan of 100 files took 112 s and only 5 row groups touch Amsterdam, so no file was downloaded whole. The staged extract is `data/retail-ground/fsq-places-amsterdam-20261117.json` (32,601 open places, provenance and NOTICE inside).
+  - Precedence: OSM > horeca licence > FSQ. FSQ adds come last in their own id range and never displace a row. Off-switch `?retailFsq=0`; in baked cells it works only with `?world=live`.
+  - FSQ points are coarse: 2 in 3 points inside a pand name another unit's address. So the address outranks the point; address joins sit a median 5.9 m away.
+  - Freshness rule from the panorama check of 38 joins: readable matches were 6/9 when refreshed since 2024 and 4/15 when older. So places last refreshed before 2024-01-01, and closed places, are dropped.
+  - Results: 40 of the 205 blank (b) fronts filled, 35 drawn. 375 pands filled across the centre. Census of the 15 streets: generic 457 → 427.
+  - Blind A/B over 6 fronts: with 5, today 1. The loss, a natuurdrogist filed as a pharmacy, now maps to a chemist; a test pins it.
+  - Credits page carries the Apache 2.0 NOTICE line. Report: `docs/reports/retail-fsq-20261129.md`.
+
 ## Round 20261129b: player-note fixes, independent shops, four landmarks (2026-11-29)
 
 - **Kit notes (lane/kit-feedback-20261129, 958adc905d).**
