@@ -9,8 +9,8 @@
  },
  "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012186290 (3DBAG CC BY 4.0, BAG CC0: Amstel 142-144 with the Eden Hotel, the striped corner building, the canal houses round the block and the Amstelstraat wing) in native east/south metres (scripts/landmarks/eden-hotel-footprints.json, bag-shell-prepare.ts); the Amstel front read from the rectified Gemeente Amsterdam panoramas TMX7316010203-000711_pano_0000_003817 (2018), TMX7316010203-002310_pano_0001_000655 (2021) and TMX7316010203-002865_pano_0002_000208 (2022), the Amstelstraat wing from TMX7316010203-002865_pano_0002_000154 (2022), CC BY 4.0. Per wall in scripts/landmarks/eden-hotel-inventory.json.",
  "materialOverrides": {
-  "brick": "#8e5243",
-  "red": "#9b5645",
+  "brick": "#a17d67",
+  "red": "#957973",
   "greyBrick": "#79584a",
   "pink": "#57443d",
   "stone": "#e3d7bd",
@@ -24,7 +24,8 @@
   "green": "#4b4e50",
   "gold": "#c9a24a",
   "slate": "#66676a",
-  "copper": "#7d8b77"
+  "copper": "#7d8b77",
+  "dark": "#3a332e"
  },
  "attribution": {
   "title": "Amstel 142-144, Amsterdam: the Eden Hotel and the buildings of its block (BAG 1899)",

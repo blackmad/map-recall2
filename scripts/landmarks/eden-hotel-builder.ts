@@ -87,14 +87,14 @@ function sashWin(b: BuildingTools, F: Frame, t: number, w: number, y0: number, y
   if (o.sill !== false) slab(b, F, t, y0 - 0.15, w + 0.2, 0.1, 0.17, o.sill ?? 'stone', out);
 }
 
-/** Round-headed two-light window with a cream surround. */
+/** Round-headed two-light window of the striped building: a cream surround, near-black frame and bars. */
 function archSash(b: BuildingTools, F: Frame, t: number, w: number, y0: number, y1: number, surround = 'stone', out = 0) {
   archSlab(b, F, t, y0 - 0.12, w + 0.36, y1 - y0 + 0.3, 0.045, surround, out, 6);
   out += 0.025;
-  archSlab(b, F, t, y0 - 0.04, w + 0.08, y1 - y0 + 0.08, 0.07, 'frame', out, 6);
+  archSlab(b, F, t, y0 - 0.04, w + 0.08, y1 - y0 + 0.08, 0.07, 'dark', out, 6);
   archSlab(b, F, t, y0, w, y1 - y0, 0.11, 'glass', out, 6);
-  slab(b, F, t, y0, 0.07, y1 - y0 - w / 2, 0.15, 'bronze', out);
-  slab(b, F, t, y1 - w / 2 - 0.04, w, 0.07, 0.15, 'bronze', out);
+  slab(b, F, t, y0, 0.07, y1 - y0 - w / 2, 0.15, 'dark', out);
+  slab(b, F, t, y1 - w / 2 - 0.04, w, 0.07, 0.15, 'dark', out);
   slab(b, F, t, y0 - 0.15, w + 0.3, 0.12, 0.18, surround, out);
 }
 
@@ -272,13 +272,17 @@ function striped(b: BuildingTools) {
     [672, 85, [[985, 795, true], [725, 575, false], [505, 440, true]]],
   ];
   const openings: BandOpening[] = [];
+  const jambs: {t: number; half: number; y0: number; y1: number; m: ReturnType<typeof onStriped>}[] = [];
   for (const [x, wx, rs] of COLS) {
     const m = at(px(x)), w = px(wx);
     for (const [ya, yb, arched] of rs) {
       const y0 = hS(ya), y1 = hS(yb);
       openings.push({t0: px(x) - w / 2 - 0.2, t1: px(x) + w / 2 + 0.2, y0: y0 - 0.3, y1: y1 + 0.15});
       if (arched) archSash(b, m.F, m.t, w, y0, y1);
-      else { slab(b, m.F, m.t, y0 - 0.12, w + 0.36, y1 - y0 + 0.24, 0.045, 'stone'); sashWin(b, m.F, m.t, w, y0, y1, {sill: 'stone', out: 0.025}); }
+      else { slab(b, m.F, m.t, y0 - 0.12, w + 0.36, y1 - y0 + 0.24, 0.045, 'stone'); sashWin(b, m.F, m.t, w, y0, y1, {sill: 'stone', out: 0.025, frame: 'dark', sash: 'dark'}); }
+      // the two big first-floor arches carry a cream hood moulding round the surround
+      if (arched && ya >= 970) archBand(b, m.F, m.t, y0 - 0.12, w + 0.62, y1 - y0 + 0.43, 0.13, 0.09, 'stone', 0, 6);
+      jambs.push({t: px(x), half: w / 2 + 0.18, y0: y0 - 0.12, y1: y1 + (arched ? 0 : 0.12), m});
     }
   }
   // the three small arched lights over the oriel
@@ -291,12 +295,24 @@ function striped(b: BuildingTools) {
     patternPanel(b, m.F, m.t, y, w, h, ['0100100', '1011101', '0100100'], 'ochre', 'bronze', 0.04, 0.04);
     openings.push({t0: px(x) - w / 2 - 0.03, t1: px(x) + w / 2 + 0.03, y0: y - 0.03, y1: y + h + 0.03});
   }
-  // speklagen: cream courses every 0.5 m up the brick, stopping at the windows
+  // speklagen: narrow cream courses with plain brick fields between, stopping at the windows. Measured on the rectified
+  // 2021 chord (striped.jpg, brightness profiles of three brick piers): bands 7-9 px tall every 36-42 px at 50 px/m and
+  // the 0.93 chord scale, i.e. 0.13 m courses at about 0.7 m centres, one at 10.87 m
   const rowsY: {y: number; h: number}[] = [];
-  for (let y = hS(985); y < 17.3; y += 0.5) rowsY.push({y, h: 0.16});
+  for (let y = 10.87 - 0.7 * Math.floor((10.87 - hS(985)) / 0.7); y < 17.3; y += 0.7) rowsY.push({y, h: 0.13});
   for (let k = 0; k + 1 < SBREAKS.length; k++) {
     const a = SBREAKS[k], c = SBREAKS[k + 1];
     for (const r of speklagen({t0: a, t1: c, bands: rowsY, openings, gap: 0.03})) sSlab(b, r.t0, r.t1, r.y, r.h, 0.03, 'stone');
+  }
+  // quoin blocks down the window jambs, midway between the courses, long and short in turn
+  for (const j of jambs) {
+    let k = 0;
+    for (const r of rowsY) {
+      const y = r.y + 0.35 - 0.07;
+      if (y < j.y0 || y + 0.14 > j.y1) continue;
+      const q = k++ % 2 ? 0.18 : 0.32;
+      for (const s of [-1, 1]) slab(b, j.m.F, j.m.t + s * (j.half + q / 2), y, q, 0.14, 0.03, 'stone');
+    }
   }
   // first-floor stone string course and the cornice line of the right part
   sSlab(b, 0.05, SL, hS(745) + 0.1, 0.2, 0.18, 'stone');
@@ -381,7 +397,7 @@ function aSlab(b: BuildingTools, t: number, y: number, w: number, h: number, d: 
 }
 function aWin(b: BuildingTools, t: number, w: number, y0: number, y1: number, o: SashOpts = {}) {
   const m = onAmstelstraat(t);
-  sashWin(b, m.F, m.t, w, y0, y1, {sash: 'frame', panes: w > 1.2 ? 2 : 1, transom: false, sill: 'blue', ...o});
+  sashWin(b, m.F, m.t, w, y0, y1, {frame: 'dark', sash: 'dark', panes: w > 1.2 ? 2 : 1, transom: false, sill: 'blue', ...o});
 }
 
 function amstelstraat(b: BuildingTools) {
@@ -409,7 +425,7 @@ function amstelstraat(b: BuildingTools) {
     const t = px((x0 + x1) / 2), w = px(x1 - x0), m = onAmstelstraat(t), y0 = PAR;
     poly(b, m.F, m.t, y0 - 0.3, [[-w / 2, 0], [w / 2, 0], [0, hA(0) - y0 + 0.3]], WO, 'pink');
     rake(b, m.F, m.t, w, y0, hA(0), 'blue');
-    sashWin(b, m.F, m.t, 0.75, hA(125), hA(65), {sill: false, transom: false, panes: 1, sash: 'frame', out: WO});
+    sashWin(b, m.F, m.t, 0.75, hA(125), hA(65), {sill: false, transom: false, panes: 1, frame: 'dark', sash: 'dark', out: WO});
     roofPrism(b, m.F, m.t, w, y0, hA(0) - 0.15, 0.4, 5, 'slate');
   }
   // shop bays: dark red-brown frames, glass, a fascia
