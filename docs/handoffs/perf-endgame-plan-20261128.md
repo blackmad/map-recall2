@@ -216,3 +216,8 @@ run over the published `world-v1/shells`.
 - **Slot C, notch order:** 1 shadow casters within 150 m only (0.6-0.85 ms); 2 detail ring 300 -> 220 m; 3 trees thinned (<= 0.2 ms); 4 landmarks past 300 m at mid level and baked cells past 600 m as prisms (~0 ms GPU; counts and memory only).
 - **Slot D:** landmarks first (0.68 ms, 36-90 draws), then baked blocks.
 - **Hitches under contention** need a CPU profile for lane 4; ~12 MB/s uploads while riding; shadow map redraws on ~40 % of frames.
+
+## 10. David's rulings, 2026-11-29 (#404)
+
+1. **Do not cut every frame to 2.4 M raw triangles.** The target for lanes 2–3 is the **weighted** budget from slot B: near layers and shadow casters weight 1, far layers (baked cells, overview, landmarks past 300 m) weight 0.2. Today's fixed ceilings in `tests/perf/frame-budget.json` stay as the no-growth gate. Notches step down only through the governor: feed-forward on the weighted count, and feedback on missed frames. On a machine that holds its frames (David's Mac: ~6 ms GPU of 16.7), the top notch keeps full detail. The iPhone keeps its own memory gates (lane 5).
+2. **Desktop aerial GPU limit raised from 700 MB to 800 MB** (measured 759 + ~5 %). The iPhone aerial limit stays at 400 MB.
