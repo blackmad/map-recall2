@@ -28,6 +28,11 @@ const REPORT_ONLY = !!process.env.FRAME_COUNTS_REPORT_ONLY;
 // FRAME_COUNTS_TIME_SCALE=6 stretches every wait and the test timeout; the counts and the criteria are unchanged.
 const TIME_SCALE = Math.max(1, Number(process.env.FRAME_COUNTS_TIME_SCALE) || 1);
 const ms = (base: number) => Math.round(base * TIME_SCALE);
+// FRAME_COUNTS_SETTLE_DPR=1: the world streams in (first jump, ground re-plan) at this pixel ratio, then the device's
+// ratio is restored before the second jump's settle and the counted frames. On CI's software GL a desktop frame at
+// DPR 2 took ~18 s (trace of run 46233441781), so landmark installs (one per frame) never finished in 900 s; at DPR 1
+// a frame fills a quarter of the pixels. The counted frames are always at the device's ratio.
+const SETTLE_DPR = Number(process.env.FRAME_COUNTS_SETTLE_DPR) || 0;
 // The wall clock the page sees (Date only; timers and rAF run): a fixed Thursday noon in Amsterdam, so nothing that
 // reads the date (market days) changes the frame from one day to the next. FRAME_COUNTS_CLOCK=0 leaves the clock alone.
 const FIXED_CLOCK = process.env.FRAME_COUNTS_CLOCK === '0' ? null : new Date('2026-06-18T10:00:00Z');
@@ -85,10 +90,12 @@ for (const pose of POSES) {
     await expect.poll(() => page.evaluate(() => { const vm = (window as any).canalRecallGame.vectorMap; return vm.engine === 'own' && !!vm._threeBuildings?.ready; }), { timeout: ms(180_000) }).toBe(true);
     // Hold, settle, re-plan the ground at the pose (its ring LOD depends on the path that led there), settle, jump
     // again over the landed ground, settle for a shot (world-v1-ab.spec.ts fixedShot's sequence).
+    const deviceRatio: number | null = SETTLE_DPR ? await page.evaluate((r: number) => { const h = (window as any).canalRecallGame.vectorMap.host, d = h.getPixelRatio(); h.setPixelRatio(r); return d; }, SETTLE_DPR) : null;
     await holdPose(page, pose);
     await settleForShot(page, `${pose.name} first jump`, ms(150_000));
     await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; if (g?.centre && g.ready) { g.residencyAt = null; g.updateResidency(); } });
     await settleForShot(page, `${pose.name} ground re-planned`, ms(120_000));
+    if (deviceRatio !== null) await page.evaluate((d: number) => (window as any).canalRecallGame.vectorMap.host.setPixelRatio(d), deviceRatio);
     const camera = await holdPose(page, pose);
     const world = await settleForShot(page, `${pose.name} second jump`, ms(150_000));
     // FRAMES forced frames, each counted alone (engine/glCounters.ts totals before and after one host render).
