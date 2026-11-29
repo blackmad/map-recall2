@@ -5,6 +5,7 @@
  *   PORT=4401 npm run dev                      # only for the in-game shot (skip with --no-game)
  *   node --import tsx scripts/landmarks/review-sheet.ts --id=nassaukerk [--bag=0363100012237328] [--glb=...]
  *        [--out=artifacts/review/<id>] [--port=4401] [--walls=6] [--no-game] [--inventory] [--ring=<n> for a MultiPolygon footprint]
+ *        [--pano=<bearing>:<panoId>,...: use this panorama for the wall facing <bearing> (+-10 deg) instead of the top-ranked one]
  *        [--browser: the GLB tiles in Chromium as before lane H12; default Node, docs/house-line.md §8]
  *        [--chords=lng,lat,lng,lat,bearing;...: extra walls given by their end points and outward bearing, for a front
  *         whose BAG ring is stepped in edges under 3 m or a short chamfer, which the exposed-wall selector drops]
@@ -272,7 +273,12 @@ async function main() {
       const bearing = bearingOf(w);
       const head = `wall ${bearing} deg (${['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(bearing / 45) % 8]}), ${w.len.toFixed(1)} m`;
       let pick: PanoPick | undefined;
-      try { pick = rankPanos(w, await listPanos(w.mid))[0]; } catch (e) { console.log('panorama lookup failed', String(e).split('\n')[0]); }
+      try {
+        const ranked = rankPanos(w, await listPanos(w.mid));
+        // --pano=<bearing>:<panoId>,...: a named panorama for a wall (within 10 deg), e.g. when the nearest one looks at a quay wall from a boat
+        const want = (arg('pano') ?? '').split(',').filter(Boolean).map(v => v.split(':')).find(([br]) => Math.abs(((Number(br) - bearing + 540) % 360) - 180) <= 10)?.[1];
+        pick = (want && ranked.find(p => p.panoId === want)) || ranked[0];
+      } catch (e) { console.log('panorama lookup failed', String(e).split('\n')[0]); }
       const pano = pick ? await loadPano(pick) : null;
       let tiles: Buffer[];
       if (pick && pano) {
