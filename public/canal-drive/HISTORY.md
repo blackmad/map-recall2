@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Shop looks round 4, r25-c (2026-11-29)
+
+- **13 looks for fronts whose trade is known but had no look (lane/r25-c-shop-looks-20261129, 76b18a1b3e; `?retailIndie3=0`).** Part of the shopfront coverage plan (`docs/handoffs/shopfront-coverage-plan-20261129.md`, steps 2–3).
+  - Trade looks: sportsShop, opticien, electronics, homeShop, secondHand; drugstore, wineShop and gallery are held.
+  - Trade-family fallbacks: famFood, famGoods, famServices, famHoreca; famHealth is held for lack of `healthcare=*` in the Overpass cache.
+  - Two new goods cells fill the last free goods2 slots.
+  - Salon accepted on its fourth look. The pand keeps its own frame colour (the earlier looks repainted it), with a small light name on a warm dark board.
+  - Blind A/B over 32 sheets: with 16, today 8, same 8; only wins and ties accepted.
+  - Census: 15 streets generic 427 → 277; inner city 2,222 → 1,344. Jan Pieter Heijestraat 19 → 13 (the 4 salons, Fight Fans, Speijers Platen).
+  - Report: `docs/reports/retail-r4-20261129.md`. The JPH sheets cover all 50 fronts as photo | before | after.
+
 ## CI frame counts match the Mac, r25-b (2026-11-29)
 
 - **Desktop frame-count gate green on CI and still blocking (lane/r25-b-ci-counts-20261129, 19ea997b4e).** David ruled the gate stays blocking, so the fix had to make the runner measure the Mac's world. Every change is in the harness (`frame-counts.spec.ts`, workflow env); no game code changed.

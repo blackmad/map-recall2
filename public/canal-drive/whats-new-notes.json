@@ -3,6 +3,29 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "Sports shops, opticians, salons: about 900 more shopfronts",
+      "text": "About 150 more shopfronts on the high streets now look like what they sell instead of an empty shop: sports shops, opticians, electronics, second-hand and home shops, beauty salons (in their own frame colour), and, for every other known trade, a front in its family's style: food, goods, services or horeca. On the 15 busiest shopping streets the empty fronts drop from 427 to 277; across the centre, from 2,222 to 1,344.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-shop-looks-r4.jpg",
+          "alt": "Overtoom: before, a long dark blank shopfront; after, a lit Run2Day window full of sports kit under its board",
+          "caption": "Run2Day, Overtoom: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.46,
+              0.5,
+              0.22,
+              0.22
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Forty more shops get their real trade",
       "text": "Shopfronts that OpenStreetMap and the city's horeca licences left blank now take their trade from Foursquare's open places data, where a place was confirmed in 2024 or later: launderettes, boutiques, eateries, jewellers, phone shops and more, 40 blank fronts on the inner high streets and about 375 across the centre. Van Woustraat's Elan Wash-o-Matic now looks like a launderette instead of an empty shop.",
       "images": [
