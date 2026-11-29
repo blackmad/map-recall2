@@ -1,5 +1,5 @@
 {
-  "toolchain": "f9105993f92d4d625b64d0a49ad4e350ad7504844a35b9c8c3fbeb1852888838",
+  "toolchain": "174ea7f2b727b8c5a6477e34535513aa5a0bef305a2af8fd7d147fce895de982",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -440,6 +440,7 @@
     "port-van-cleve": "9805e640897056fb573682ad0968ccd6f6829c8befa8692134f35f467c09aec9",
     "portuguese-synagogue": "5fac4de1c22159dec37091867344d834db2caf350dca1700ab0e4c594c023e36",
     "posthoornkerk": "0ad7a0c8e4fe3cde6bf631f94abc2d8971f1a3a16c586dc62d46972d0bd7f5c6",
+    "prinsengracht-808": "49fd98b95e64f7580b5e7a011b67bd0dec3104b78248c00423caf15ad4eb8021",
     "pulitzer-amsterdam": "7aeb83ee6db76ac1aefc748bb5fbfb2bb5bf56f57eb017523ec2d65216c7400f",
     "q-factory": "e30525d8053c4d822f657b542cea950dd19570f6ac2c3e050be09947acc4bbf3",
     "raadhuisstraat-52": "484f9333e5d6846651afc2c212c0f52fd31da60c91ec51de08902846ce3478a3",
@@ -561,6 +562,7 @@
     "vondelmonument": "b9f22c7d3591314b221ede056432cf32140f910d066d618191b1a706c0e65928",
     "vondelpark-bandstand": "920a66303d626b5fc7d04d61e8bb909e61ba6863b1ffa4d432788550f980626f",
     "vondelpark-open-air-theater": "a124caaa6a95450fcc90c973e7838619365fd13326cb5cd4d959f1583e510008",
+    "vondelstraat-39": "db3317c1a985bc95347258eeb09616c793db1fc247af61774b0d976e9685cb09",
     "vondeltuin": "acc38a5128b69ea352b4bd84a0e930f96de4363153befd1f5af9207f49547d1c",
     "voormalige-schouwburgpoort": "96d778799a799bb6513b7095db6ff702c2df38e75b21e2d6e44d580fcbb513c0",
     "vredeskerk": "b1e399dc9c73e742d972cca99709d963bf2a9165e6b399a16d3776a71dd57b34",
@@ -575,6 +577,7 @@
     "waterdraagster-bellamyplein": "fa22d3ac0c708ba1aecf6bdede47929d7db6607589b00baa4ee841475c6b7530",
     "watertoren-amstelveenseweg": "8ca64e4515a77ef9a9f746e41b228af470170282cad878ac0c2d503355d6026a",
     "weesperplein-4": "d0baad8e2676415a3985d012aaa48915881d5e0592bcbaa87c1abc97f3a89c8c",
+    "weesperzijde-23": "d1865f0e871805341eddcaac660f4e648f73898cf85076fa5f1b4b243a264570",
     "welgelegen": "7558b40e79b99557c4f20eba6780c3593c705a620b4c4a2d44edc78b319f0312",
     "weltevreden": "b4aeb3e2ee858b652201f11f667ce8012a6296b5b40a712f37c45d6066ac879c",
     "wereldmuseum-amsterdam": "1067121f5f5ae2971e476c06b0794dc2a0288a165013db76c5c938efb2a74d36",

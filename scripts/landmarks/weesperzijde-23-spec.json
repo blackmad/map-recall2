@@ -1,0 +1,32 @@
+{
+ "id": "weesperzijde-23",
+ "name": "Caf\u00e9 De IJsbreker (Weesperzijde 23)",
+ "heightMetres": 20,
+ "bagYear": 1885,
+ "galleryView": {
+  "theta": -1.2,
+  "phi": 1.25
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012127170 (3DBAG CC BY 4.0, BAG CC0: Weesperzijde 23 and Swammerdamstraat 40) in native east/south metres (scripts/landmarks/weesperzijde-23-footprints.json, bag-shell-prepare.ts); the Weesperzijde front read from the rectified Gemeente Amsterdam panoramas TMX7316010203-002910_pano_0005_000073 (2023) and TMX7316010203-000720_pano_0002_000642 (2018), Swammerdamstraat 40 from recording_2025-06-20_12-01-53_00556 (2025), CC BY 4.0; the roof from rijksmonument 526992 (low broken hipped roof, two steekkappen with tuitgevels, two dormers with pediments) over the 3DBAG 19 m top. Per wall in scripts/landmarks/weesperzijde-23-inventory.json.",
+ "materialOverrides": {
+  "brick": "#87695f",
+  "red": "#b8735a",
+  "stone": "#e9e4d8",
+  "greyBrick": "#9a978e",
+  "frame": "#f0eee8",
+  "glass": "#343e47",
+  "dark": "#2b2b2d",
+  "bronze": "#2e3332",
+  "slate": "#5d6063",
+  "concrete": "#6f6d69",
+  "ochre": "#d6c39a"
+ },
+ "attribution": {
+  "title": "Weesperzijde 23, Amsterdam: Caf\u00e9 De IJsbreker, caf\u00e9-restaurant with dwellings above (A.L. van Gendt, 1884-85; rijksmonument 526992)",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002910_pano_0005_000073/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012127170 (CC0): the neo-renaissance Amstel front with its three arched caf\u00e9 windows in plaster archivolts, the two portals with balconies, the pediments, segmental heads and iron anchors, the attic frieze and bracketed cornice, the two pointed gables with oculi and the ANNO 1885 plaques, the low hipped roof with two dormers, and the Swammerdamstraat 40 front, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+ }
+}

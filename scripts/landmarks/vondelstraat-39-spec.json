@@ -1,0 +1,35 @@
+{
+ "id": "vondelstraat-39",
+ "name": "Freemasons' lodge (Vondelstraat 39-41)",
+ "heightMetres": 18,
+ "bagYear": 1908,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.25
+ },
+ "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012235904 (3DBAG CC BY 4.0, BAG CC0: Vondelstraat 39 and 41) in native east/south metres (scripts/landmarks/vondelstraat-39-footprints.json, bag-shell-prepare.ts); the Vondelstraat front read from the rectified Gemeente Amsterdam panorama of 2024-12-11 (leaf-off, x01-336-0) and a 2019 view, the Constantijn Huygensstraat wall from the 2021-03-24 view (x02-246-3) (CC BY 4.0). Per wall in scripts/landmarks/vondelstraat-39-inventory.json.",
+ "materialOverrides": {
+  "brick": "#93604b",
+  "stone": "#cdb88e",
+  "greyBrick": "#7c675d",
+  "frame": "#ece9e0",
+  "glass": "#343e47",
+  "dark": "#2b2b2d",
+  "bronze": "#5a3a26",
+  "slate": "#55595b",
+  "copper": "#7d8b77",
+  "blue": "#2f5f9a",
+  "green": "#3aa3a8",
+  "gold": "#e6d98f",
+  "ochre": "#c9a24a",
+  "concrete": "#d9d6cc"
+ },
+ "attribution": {
+  "title": "Vondelstraat 39-41, Amsterdam: Freemasons' lodge building with the round star window between two towers",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012235904 (CC0): the two square towers with octagonal copper lanterns, the pointed gable, the round stained-glass window with the yellow pentagon and pentagram (starRose kit), the arched portal, the stone bands and window groups, the entrance wing and corner house and the banded side wall, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+ }
+}
