@@ -199,7 +199,9 @@ notes.push(`Retail: census rows with a drawn template ${dressed.size} (all stree
 notes.push(`Retail templates on generic ring pands: ${rows.filter(r => isGenericRoute(r.route) && dressed.has(`NL.IMBAG.Pand.${r.pand}`)).length}; on faces with a strip record and no chunk (retail-conflict; minor pands take the minor reason first): ${s.retailConflict.pands} pands on ${s.retailConflict.faces} faces.`);
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'ledger.json'), JSON.stringify({ generatedAt: new Date().toISOString(), method: 'scripts/block-face/lean/ledger.ts', summary: s, rows }) + '\n');
-const md = summaryMarkdown(s, notes);
-fs.mkdirSync(path.dirname(arg('md') ?? 'docs/reports/ring-ledger-20261129.md'), { recursive: true });
-fs.writeFileSync(arg('md') ?? 'docs/reports/ring-ledger-20261129.md', md + '\n');
+const md = summaryMarkdown(s, notes), MD = arg('md') ?? 'docs/reports/ring-ledger-20261129.md';
+// Text after the marker is hand-written (the audit and the chunks.json writers) and kept across runs.
+const MARK = '<!-- hand-written below -->', kept = fs.existsSync(MD) ? fs.readFileSync(MD, 'utf8').split(MARK)[1] : undefined;
+fs.mkdirSync(path.dirname(MD), { recursive: true });
+fs.writeFileSync(MD, md + '\n' + (kept !== undefined ? MARK + kept : ''));
 console.log(md);

@@ -46,3 +46,36 @@ Auto-place holds by stage: match 2365, likeness 616, evidence 298, run 286, revi
 - Retail: census rows with a drawn template 6920 (all streets), of them in the ring 6176; ring pands with a shopfront baked into their chunk 248.
 - Retail templates on generic ring pands: 5693; on faces with a strip record and no chunk (retail-conflict; minor pands take the minor reason first): 882 pands on 299 faces.
 
+<!-- hand-written below -->
+
+## Figures against the plan
+
+| plan | measured | note |
+|---|---|---|
+| 59,564 ring pands | 59,564 BAG pands in 198 buurten | exact (coverage-v1 buurt polygons, centroid rule) |
+| ~37,400 non-minor on dice | 38,025 on dice; 42,656 with house-spec | dice excludes 4,911 kit-house pands (house rows + building types) and 4,631 HouseSpec-described pands |
+| 960 pands on 323 un-authored faces with a retail-template shopfront | 882 pands on 299 faces (members of a face directory with a strip record); 968 on 318 counting the face the buurt survey proposed | the plan's figure sits between the two |
+| 159 auto-placed (661 pands), 56 lane (451) | 159 / 661, 56 / 451 | exact; bree-107-149-r1 counts as auto (reviewed after auto-placement) |
+| 54 cover part of a ring segment | 54 partial (44 parent faces), 11 whole, 94 in no ring segment (42 of those draw ring pands) | `artifacts/ring-ledger/auto-placed-audit.json` |
+
+## Auto-placed audit inputs
+
+Of the 105 non-partial auto chunks, 70 have a strip image and 59 a review sheet on disk (source-data block-face-strips,
+_pruned-sheets, liked-faces archive). 8 of the 11 whole-segment chunks have neither: their staging was pruned, so the judge
+call needs a re-intake (`block-face:intake`) or the source-data strips first.
+
+## chunks.json writers
+
+| writer | writes | needs for shards |
+|---|---|---|
+| `scripts/block-face/compile.ts --install` (`installFace`) | upserts one face entry | done: writes `faces/<face>/install.json`, rebuilds chunks.json (`lean/install-entries.ts installEntry`) |
+| `scripts/block-face/batch.ts --install` | through `installFace` | done (same path) |
+| `scripts/kit-retail/install-variant.ts` | sets `kitRetail` on named chunk rows in place | write the field into the face's `install.json` entry (`readShards`, edit `shards.get(face).chunks[i].entry.kitRetail`, write the shard) and then `--write`; or, minimally, run `install-entries.ts --import` after it |
+| `scripts/block-face/row-wall-variant.ts --install` | sets `rowFront` on a chunk row in place | same as kit retail: edit the entry in the face's shard, then rebuild |
+| `scripts/landmarks/build-landmark-lods.ts --chunks` | writes `lod2` into every chunk row (after each chunk) | edit each shard's entry `lod2`, rebuild once at the end (one write instead of 215) |
+| `scripts/street-chunks/build.ts --install` | rewrites the whole manifest (its own chunks + kept `chunk-face-*`) | its non-face chunks belong in `faces/_unfaced/install.json`; write that shard and rebuild |
+| `scripts/glb/compress-existing.ts --write --manifest=…chunks.json` | rewrites `bytes`/`sha256`/`modelUrl` per row | edit the shard entries, rebuild |
+
+Until each is converted, `install-entries.ts --check` (and the `committed shards reproduce chunks.json` test) fails after
+it runs; `--import` brings the shards up to date, and `installEntry` re-imports by itself before an install so no edit is
+lost. `auto-place.ts` and `kit-retail.ts` only read chunks.json. No chunk today lacks a face directory, so `_unfaced` is empty.
