@@ -32,7 +32,11 @@ const ms = (base: number) => Math.round(base * TIME_SCALE);
 // FRAME_COUNTS_SETTLE_DPR=1: the world streams in (first jump, ground re-plan) at this pixel ratio, then the device's
 // ratio is restored before the second jump's settle and the counted frames. On CI's software GL a desktop frame at
 // DPR 2 took ~18 s (trace of run 46233441781), so landmark installs (one per frame) never finished in 900 s; at DPR 1
-// a frame fills a quarter of the pixels. The counted frames are always at the device's ratio.
+// a frame fills a quarter of the pixels. The counted frames are always at the device's ratio. The ratio is set as soon
+// as the frame host exists (the start's own landmark loads stream at it too; CI's belt-36s took 513 s to reach the
+// buildings at DPR 2). Lane r25-b: at DPR 1 CI still installed a landmark pair every ~20 s (each precompile and upload
+// waits behind the queued software-GL frames), 135 of belt-36s's ~250 after 40 min; CI's workflow streams at 0.25.
+// The Mac at 0.25 counts the same triangles and draws as at 2 at westerkerk, nassaukade, s3-slab-user and belt-36s.
 const SETTLE_DPR = Number(process.env.FRAME_COUNTS_SETTLE_DPR) || 0;
 // The detail block's look-ahead never reads a slow frame as a stall (see the init script); FRAME_COUNTS_STALLS=1 lets it.
 const NO_STALLS = process.env.FRAME_COUNTS_STALLS !== '1';
@@ -53,7 +57,7 @@ test.afterEach(async () => { await context?.close(); context = null; });
 test.beforeEach(({}, info) => { test.skip(info.project.name !== 'desktop' && info.project.name !== 'iphone', 'desktop and iphone profiles only'); });
 
 // Diagnostics (lane r25-b): what the page's world is made of at each settle step, written to
-// artifacts/frame-counts-diag/<profile>/<pose>.json (outside the gate's results dir) so a CI pose that differs from
+// artifacts/frame-counts-diag/<pose>.<profile>.diag.json (outside the gate's results dir and its */<profile>/*.json copy) so a CI pose that differs from
 // the Mac or never settles says why: GL renderer, the facade detail block and its chunks, landmark loads in flight.
 async function probeWorld(page: Page): Promise<unknown> {
   return page.evaluate(() => {
@@ -71,6 +75,7 @@ async function probeWorld(page: Page): Promise<unknown> {
         for (const m of rec.mats ?? []) { let st: unknown; try { const prog = r.properties.get(m)?.currentProgram; st = prog ? prog.isReady?.() : 'no program'; if (st !== true) notReady.push({ m: m.type, name: m.name, st, prog: prog?.name ?? null }); } catch (e) { notReady.push({ m: m?.type, err: String(e).slice(0, 80) }); } }
         return { name: rec.name, at: rec.at, dateAt: rec.dateAt, mats: rec.mats?.length ?? null, notReady: notReady.slice(0, 6) };
       }) } : null, loads: w.__frameCountsLoads ?? null } : null,
+      host: vm?.host?.stats ? { ...vm.host.stats } : null,
       pendingWork: vm?.pendingWork?.() ?? null, detailCalls: w.__frameCountsDetailCalls ?? null,
     };
   });
@@ -120,8 +125,17 @@ for (const pose of POSES) {
     await page.addInitScript(() => { let seed = 0x5eed1234; Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0x100000000; }; });
     await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
     await page.route(/ingest\.(us\.)?sentry\.io|google-analytics|googletagmanager/, route => route.fulfill({ status: 200, body: '{}' }));
-    await page.addInitScript((noStalls: boolean) => {
+    await page.addInitScript(({ noStalls, settleDpr }: { noStalls: boolean; settleDpr: number }) => {
       const w = window as any;
+      if (settleDpr) {
+        const early = setInterval(() => {
+          const host = w.canalRecallGame?.vectorMap?.host;
+          if (!host?.setPixelRatio) return;
+          clearInterval(early);
+          w.__frameCountsDeviceRatio = host.getPixelRatio();
+          host.setPixelRatio(settleDpr);
+        }, 0);
+      }
       w.__canalRecallLandmarkRequests = [];
       // The detail block's history (diagnostics): every setDetailCentre call until the harness holds the pose.
       const calls: unknown[] = w.__frameCountsDetailCalls = [];
@@ -155,7 +169,7 @@ for (const pose of POSES) {
           if (last && last.lng === rec.lng && last.lat === rec.lat && last.b === rec.b) last.n++; else if (calls.length < 400) calls.push(rec);
         };
       }, 0);
-    }, NO_STALLS);
+    }, { noStalls: NO_STALLS, settleDpr: SETTLE_DPR });
     await useEngine(page);
     const [lng, lat] = pose.rider, face = pose.face;
     const query = ['engine=own', 'travel=car', 'governor=0', 'glCounters=1', profile === 'desktop' ? 'tier=high' : ''].filter(Boolean).join('&');
@@ -190,14 +204,23 @@ for (const pose of POSES) {
     const diag: unknown[] = [];
     const writeDiag = async (step: string) => {
       try { diag.push({ step, ...(await probeWorld(page) as object) }); } catch (e) { diag.push({ step, error: String(e).slice(0, 200) }); }
-      mkdirSync(`${DIAG}/${profile}`, { recursive: true });
-      writeFileSync(`${DIAG}/${profile}/${pose.name}.json`, JSON.stringify(diag, null, 1));
+      mkdirSync(DIAG, { recursive: true });
+      writeFileSync(`${DIAG}/${pose.name}.${profile}.diag.json`, JSON.stringify(diag, null, 1));
     };
     await writeDiag('ready');
-    const deviceRatio: number | null = SETTLE_DPR ? await page.evaluate((r: number) => { const h = (window as any).canalRecallGame.vectorMap.host, d = h.getPixelRatio(); h.setPixelRatio(r); return d; }, SETTLE_DPR) : null;
+    const deviceRatio: number | null = SETTLE_DPR ? await page.evaluate((r: number) => { const w = window as any, h = w.canalRecallGame.vectorMap.host, d = w.__frameCountsDeviceRatio ?? h.getPixelRatio(); h.setPixelRatio(r); return d; }, SETTLE_DPR) : null;
     await holdPose(page, pose);
     await settleForShot(page, `${pose.name} first jump`, ms(150_000));
     await writeDiag('first jump');
+    if (process.env.FRAME_COUNTS_DPR_PROBE) diag.push({ step: 'render ms by pixel ratio', ...(await page.evaluate(async () => {
+      const host = (window as any).canalRecallGame.vectorMap.host, keep = host.getPixelRatio(), out: Record<string, number> = {};
+      for (const r of [0.25, 0.5, 1, 2]) {
+        host.setPixelRatio(r);
+        for (let k = 0; k < 3; k++) { const t0 = performance.now(); await new Promise<void>(res => { host.once('render', () => res()); host.triggerRepaint(); }); out[`${r}#${k}`] = Math.round(performance.now() - t0); }
+      }
+      host.setPixelRatio(keep);
+      return out;
+    })) });
     await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; if (g?.centre && g.ready) { g.residencyAt = null; g.updateResidency(); } });
     await settleForShot(page, `${pose.name} ground re-planned`, ms(120_000));
     await writeDiag('ground re-planned');
