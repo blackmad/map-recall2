@@ -48,7 +48,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - 9 dressed fronts changed template without a photo check: Kinkerstraat 085030 (ONLY → fishmonger), 160226, 236512, 156102; De Clercqstraat 077995; Overtoom 130677, 138646; Nieuwendijk 179077; Van Woustraat 161714 (EkoPlaza → H&B), 236830.
     - 3 moved by address without a photo check: Volendam Vishandel, Jordino, Wouters Naaimachines.
     - My Broodje needs two fronts in one pand. Wiel tot Wiel's board colour needs measuring.
-    - For David: should the AH 142-H span stay over all 7 unit panden, or only the members the photo confirms?
+    - AH 142-H keeps all 7 unit panden (David 2026-11-29: "I count at least 6 AH windows"), but residential entrances must stay between the shop bays. Today a span member paints its whole run as glass over the street doors to the flats. Lane r25-h is running (`?spanDoors`: BAG residential units and a door position per member, read from the panorama).
   - The kit cannot yet express a frame colour per pand, a per-pand no-board front, or board colours beyond the 36 measured.
   - Harness bug: `house:frames` with a scratch `BUNDLES_DIR` draws no buildings, because `useBundlesDir` routes only `*.bundle.js`.
 - **FSQ leftovers (r25-a):** 19 fresh fills lose to a same-name OSM node on a neighbouring pand; 5 sit outside their pand without an address. FSQ "Retail > Boutique" maps to nothing. There are no templates for cosmetics, sporting goods, textiles or electronics, which FSQ often names. Salon fills draw nothing until a salon look wins. A closing-down shop (Nusselein, Kinkerstraat) passes the freshness rule. Re-pull when FSQ publishes a new release.

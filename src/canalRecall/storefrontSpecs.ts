@@ -324,7 +324,9 @@ export const STOREFRONT_SPECS: Record<string, StorefrontSpec | null> = {
   'pancakes-amsterdam-aan-t-ij-77894': null,
   'pannenkoekerij-gansi-87577': null,
   'papa-ali-mix-grill-82440': { name: 'Papa Ali', frame: '#2a2c2e', doorHex: '#2a2c2e', wall: '#ecebe6', fascia: '#ecebe6', fasciaH: 0.7, text: 'PAPA MIX GRILL', letters: '#c8282a', span: [0.4, 4.9], bays: 'B:0.3 d:0.8 B:0.2 W', grid: [2, 2], terrace: true, heightM: 4.4 },
-  'pasta-e-pizza-62433': { name: 'Pasta e Pizza', frame: '#2f4a3a', doorHex: '#2f4a3a', wall: '#9ad8b0', buildingHex: '#9ad8b0', fascia: '#9ad8b0', fasciaH: 0.8, text: 'PASTA E PIZZA', letters: '#c8282a', span: [0.9, 6.0], bays: 'W:2.8 B:0.2 d:0.6 B:0.2 d:0.6', awning: 'flat', awningHex: '#2a3a30', awningOver: [0, 0], heightM: 5.0 },
+  // Respecced 2026-11-29 from the 2024-09-04 panorama (David: "wtf is this hideousness"): a white front and board, red
+  // letters, a dark green awning over the window, ordinary shop height; the old mint wall and 5 m box were a misread.
+  'pasta-e-pizza-62433': { name: 'Pasta e Pizza', frame: '#2f4a3a', doorHex: '#2f4a3a', wall: '#ecebe6', fascia: '#ecebe6', fasciaH: 0.6, text: 'PASTA E PIZZA', letters: '#c8282a', span: [0.9, 6.0], bays: 'W:2.8 B:0.2 d:0.6 B:0.2 d:0.6', awning: 'flat', awningHex: '#2a4a36', awningOver: [0, 0], heightM: 3.8 },
   'pasta-paradijs-52857': { name: 'Pasta Paradijs', frame: '#2a2a2c', doorHex: '#8a3a20', wall: '#2a2a2c', fascia: '#ecebe6', fasciaH: 0.6, text: 'PASTA PARADIJS', letters: '#c8282a', span: [0, 5.1], bays: 'd:0.9 W:2.6 d:0.8', heightM: 3.9 },
   'pastai-60962': null,
   'pastini-72218': { name: 'Pastini', frame: '#ecebe6', wall: '#ecebe6', fascia: '#2a2c2e', fasciaH: 0.5, text: 'PASTINI', letters: '#d8d4cc', span: [0.4, 3.7], bays: 'W', grid: [3, 3], heightM: 3.4, facade: { outline: [[0.4, 6.2], [3.7, 6.2]], hex: '#ecebe6', windows: [{ xs: [2.0], rows: [[4.0, 5.8]], w: 2.4, frameHex: '#ecebe6' }] } },
