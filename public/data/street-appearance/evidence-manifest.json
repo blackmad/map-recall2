@@ -1383,7 +1383,7 @@
   "holdoutPriorTransfer": [],
   "frontageSurvey": {
     "url": "frontage-survey.json",
-    "sha256": "10799b3912a13878bf1abb11b69e0c574a1e577862108a58104391270fa20d92",
+    "sha256": "607359ae8f9adab692aace689a5c0c6669a6ba582bdba1bc28cc84d2e38be7ff",
     "assignments": 33
   }
 }
