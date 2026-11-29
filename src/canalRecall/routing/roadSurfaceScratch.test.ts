@@ -163,9 +163,11 @@ test('a repeated query on one scratch returns what it holds; any change of point
   }
 });
 
-test('a warmed contactsInto allocates (almost) nothing per span (desktop-perf 2026-11-27: Math.hypot boxed ~90 bytes a span)', async () => {
-  const { segments, index } = await network([52.3745, 4.8840]);
+test('a warmed contactsInto allocates (almost) nothing per span (desktop-perf 2026-11-27: Math.hypot boxed ~90 bytes a span)', async (t) => {
   const v8 = await import('node:v8');
+  // total_allocated_bytes is newer than CI's Node; without the counter the measurement is NaN, not a failure.
+  if (typeof (v8.getHeapStatistics() as unknown as { total_allocated_bytes?: number }).total_allocated_bytes !== 'number') { t.skip('v8 heap statistics have no total_allocated_bytes on this Node'); return; }
+  const { segments, index } = await network([52.3745, 4.8840]);
   const scratch = new RoadQueryScratch();
   scratch.memo = false;
   const points = [...probes(segments, 2000)];
