@@ -6431,6 +6431,11 @@
       "version": "6ba2660e8ff824af",
       "dateSource": "asset-update"
     },
+    "prinsengracht-808": {
+      "updatedAt": "2026-11-29T03:19:22.445Z",
+      "version": "7ccdb299e88a6384",
+      "dateSource": "asset-update"
+    },
     "pulitzer-amsterdam": {
       "updatedAt": "2026-10-20T10:14:54.042Z",
       "version": "a4cfccd473d8830d",
@@ -6784,6 +6789,11 @@
     "roeterseiland-rec-a.lod2": {
       "updatedAt": "2026-11-22T15:06:27.888Z",
       "version": "8dabd13bc54fef19",
+      "dateSource": "asset-update"
+    },
+    "rokin-102-leesmuseum": {
+      "updatedAt": "2026-11-29T03:11:02.906Z",
+      "version": "a7e386f19719b967",
       "dateSource": "asset-update"
     },
     "ronde-lutherse-kerk": {
@@ -8196,6 +8206,11 @@
       "version": "ada9026b437a03ae",
       "dateSource": "asset-update"
     },
+    "vondelstraat-39": {
+      "updatedAt": "2026-11-29T03:21:32.889Z",
+      "version": "2ccb8ccb90b044ff",
+      "dateSource": "asset-update"
+    },
     "vondeltuin": {
       "updatedAt": "2026-10-20T10:15:02.663Z",
       "version": "28c954de1ae9491b",
@@ -8394,6 +8409,11 @@
     "weesperplein-4.lod2": {
       "updatedAt": "2026-11-29T01:23:57.716Z",
       "version": "2f5ef645c22ebab2",
+      "dateSource": "asset-update"
+    },
+    "weesperzijde-23": {
+      "updatedAt": "2026-11-29T03:20:53.294Z",
+      "version": "c1a25a4b8f8406b9",
       "dateSource": "asset-update"
     },
     "welgelegen": {
@@ -8954,26 +8974,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
-      "dateSource": "asset-update"
-    },
-    "rokin-102-leesmuseum": {
-      "updatedAt": "2026-11-29T03:11:02.906Z",
-      "version": "a7e386f19719b967",
-      "dateSource": "asset-update"
-    },
-    "prinsengracht-808": {
-      "updatedAt": "2026-11-29T03:19:22.445Z",
-      "version": "7ccdb299e88a6384",
-      "dateSource": "asset-update"
-    },
-    "vondelstraat-39": {
-      "updatedAt": "2026-11-29T03:21:32.889Z",
-      "version": "2ccb8ccb90b044ff",
-      "dateSource": "asset-update"
-    },
-    "weesperzijde-23": {
-      "updatedAt": "2026-11-29T03:20:53.294Z",
-      "version": "c1a25a4b8f8406b9",
       "dateSource": "asset-update"
     }
   }

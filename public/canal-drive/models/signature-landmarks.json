@@ -143236,7 +143236,19 @@
       },
       "triangles": 11762,
       "bytes": 173252,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a7e386f19719b967",
+        "buildVersion": 2,
+        "bytes": 79620,
+        "triangles": 4165
+      },
+      "lod2": {
+        "sourceHash": "a7e386f19719b967",
+        "buildVersion": 6,
+        "bytes": 9952,
+        "triangles": 232
+      }
     },
     "weesperzijde-23": {
       "id": "weesperzijde-23",
@@ -143446,7 +143458,19 @@
       },
       "triangles": 13867,
       "bytes": 189576,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c1a25a4b8f8406b9",
+        "buildVersion": 2,
+        "bytes": 55184,
+        "triangles": 2315
+      },
+      "lod2": {
+        "sourceHash": "c1a25a4b8f8406b9",
+        "buildVersion": 6,
+        "bytes": 11056,
+        "triangles": 277
+      }
     },
     "prinsengracht-808": {
       "id": "prinsengracht-808",
@@ -143620,7 +143644,19 @@
       },
       "triangles": 5552,
       "bytes": 88396,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7ccdb299e88a6384",
+        "buildVersion": 2,
+        "bytes": 41964,
+        "triangles": 1529
+      },
+      "lod2": {
+        "sourceHash": "7ccdb299e88a6384",
+        "buildVersion": 6,
+        "bytes": 6612,
+        "triangles": 111
+      }
     },
     "vondelstraat-39": {
       "id": "vondelstraat-39",
@@ -143801,7 +143837,19 @@
       },
       "triangles": 4927,
       "bytes": 83828,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2ccb8ccb90b044ff",
+        "buildVersion": 2,
+        "bytes": 43868,
+        "triangles": 1507
+      },
+      "lod2": {
+        "sourceHash": "2ccb8ccb90b044ff",
+        "buildVersion": 6,
+        "bytes": 5612,
+        "triangles": 104
+      }
     }
   }
 }

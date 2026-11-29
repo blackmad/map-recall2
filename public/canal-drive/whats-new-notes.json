@@ -3,6 +3,61 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "Four more landmarks",
+      "text": "New hand-built buildings: the old Leesmuseum on the Rokin, with its Art Nouveau brick front; the Freemasons' lodge on the Vondelstraat, with its two domed towers and the star window over the door; Onder de Ooievaar on the corner of the Prinsengracht and the Utrechtsestraat, with its round corner tower and the stork on the chimney; and Café De IJsbreker on the Weesperzijde, with its café arches, gables and dormers facing the Amstel.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-rokin-leesmuseum.jpg",
+          "alt": "Rokin: before, a plain dark brick block; after, the ornate brick front of the old Leesmuseum",
+          "caption": "Leesmuseum, Rokin: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.38,
+              0.05,
+              0.21,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-11-29-vondelstraat-lodge.jpg",
+          "alt": "Vondelstraat: before, a grey block; after, the lodge with two domed towers and a star window",
+          "caption": "Freemasons' lodge, Vondelstraat: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.38,
+              0.44,
+              0.3,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-11-29-onder-de-ooievaar.jpg",
+          "alt": "Prinsengracht corner: before, a cream block; after, a brick house with a round corner tower",
+          "caption": "Onder de Ooievaar, Prinsengracht: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.6,
+              0.32,
+              0.18,
+              0.52
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Shop boards in their own colours",
       "text": "Independent shops whose board colour two street-level photos agree on now paint it in that colour instead of one colour for every shop of their kind: Gotu Lobi on the Albert Cuypstraat is red with gold letters, as it is in the street. Hanging signs on pubs, pharmacies and tobacconists now sit under a bracket on the shopfront instead of climbing into the upstairs windows.",
       "images": [
