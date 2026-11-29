@@ -17,6 +17,7 @@
  *
  *   node --max-old-space-size=8192 --import tsx scripts/retail-ground/high-street-census.ts [--routes=600] [--json=out.json] [--md=out.md]
  *
+ * --all classifies every street's pands, not only the brief's (rows carry their street; the tables still list the brief's).
  * --templates=<shop-templates.json> reads another extract (a before/after census of one change; RETAIL_INDIE2=0 for round 2's
  * before). Inputs: building tiles, streets-routing.json, shopfronts.json, shop-templates.json, chunks.json, kit-pands.json,
  * .cache/industrial/bag-uses.json, .cache/retail-ground/overpass-broad-20261129.json (nwr shop/amenity/office/craft/
@@ -140,7 +141,7 @@ for (const list of grid.values()) for (const b of list) {
   const st = streetOf(b); if (!st) continue;
   const s = streetsSeen.get(st.name) ?? streetsSeen.set(st.name, { pands: 0, shopBag: 0 }).get(st.name)!;
   s.pands++; if (bagAllowsShop(bagUses[bagKey(b.id)])) s.shopBag++;
-  if (!BRIEF.includes(st.name) && !(arg('extra') ?? '').split(',').includes(st.name)) continue;
+  if (!process.argv.includes('--all') && !BRIEF.includes(st.name) && !(arg('extra') ?? '').split(',').includes(st.name)) continue;
   const so = stateOf(b.id);
   if (so.state === 'quiet') { quietCount.set(st.name, (quietCount.get(st.name) ?? 0) + 1); continue; }
   const r: Row = { id: b.id, street: st.name, ...so, at: [b.cx, b.cy] };

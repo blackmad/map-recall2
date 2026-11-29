@@ -12,6 +12,7 @@
 import { roomOf, type RoomSpec } from './retailRoomTone.js';
 import { shopVarietyOn } from './shopVariety.js';
 import { SALON3 } from './retailR3.js';
+import { retailIndie3On } from './retailIndie3.js';
 import { SALON3_ACCEPTED } from './retailIndependents.js';
 
 /** A pane tile's width on the wall (m): a pane wider than 1.5 tiles takes two, and so on. */
@@ -35,7 +36,9 @@ export const GOODS_KINDS = [
  * (machines, garments in plastic), a vishandel's iced counter, and a beauty or nail salon's white treatment room.
  */
 // Lane retail-r3-20261129 appends `beautyDim` (the dark-glass salon's room) in the block's seventh cell: no cell moves.
-export const GOODS_KINDS_2 = ['dining', 'jewels', 'furnishing', 'laundry', 'fish', 'beauty', 'beautyDim'] as const;
+// Lane r25-c-shop-looks-20261129 appends `gallery` and `goodsMixed` in the block's last two cells (painted only with
+// `?retailIndie3` on): no cell moves.
+export const GOODS_KINDS_2 = ['dining', 'jewels', 'furnishing', 'laundry', 'fish', 'beauty', 'beautyDim', 'gallery', 'goodsMixed'] as const;
 export type GoodsKind = (typeof GOODS_KINDS)[number] | (typeof GOODS_KINDS_2)[number];
 export const GOODS2_GRID = 3;
 export const GOODS2_LAYERS = 1;
@@ -779,6 +782,30 @@ const PAINTERS: Record<GoodsKind, (p: P) => void> = {
     round(p, 132, 182, 12, 20, 3, '#5a5450'); oval(p, 138, 172, 12, 13, '#3a5a3a');
     rect(p, 0, 212, W, 38, '#141110');
   },
+  gallery(p) {
+    // Lane r25-c: an art gallery or lijstenmaker (Gallery 100, Enari, The Route): a white room lit from track spots, a few
+    // framed works hung at eye height with space between, one on an easel, a plinth with a small sculpture, a pale floor.
+    room(p, '#f1efeb', '#cfc8bc', '255,250,240', 3);
+    for (const [x, y, w, h] of [[10, 70, 40, 52], [64, 62, 62, 44], [8, 136, 30, 30]] as const) {
+      rect(p, x - 2, y - 2, w + 4, h + 4, pick(p.r, ['#1d1d1b', '#c8a050', '#f8f8f6']));
+      rect(p, x, y, w, h, pick(p.r, ['#3a5a8a', '#c86a3a', '#e8d8a8', '#2f4a3a', '#a83a3a', '#5a4a6a']));
+      rect(p, x + w * 0.2, y + h * 0.3, w * 0.5, h * 0.35, pick(p.r, ['#f4efe2', '#1d1d1b', '#e8b040', '#6a8aaa']));
+      glow(p, x + w / 2, y - 10, 26, '255,245,225', 0.35);
+    }
+    rect(p, 96, 150, 28, 60, '#f8f6f2'); rect(p, 96, 150, 28, 3, '#d8d4cc'); round(p, 104, 128, 12, 22, 5, pick(p.r, ['#3a3a3a', '#b87a3a', '#8a9aa0']));
+    poly(p, [[56, 210], [66, 130], [70, 130], [62, 210]], '#6a4a30'); rect(p, 50, 136, 32, 40, '#e8e0d0'); rect(p, 53, 139, 26, 34, pick(p.r, ['#4a6a5a', '#c84a3a']));
+    rect(p, 0, 210, W, 40, '#d8d2c6');
+  },
+  goodsMixed(p) {
+    // Lane r25-c: a shop of goods no trade cell says (toys, music, stationery, hardware, party, games): a lit room, wall
+    // shelves of boxed and loose goods in mixed colours, a display table in the middle with stacked items, a counter.
+    room(p, '#e8e2d8', '#a8987e', '255,240,215', 3);
+    shelves(p, [52, 84, 116], '#f4f0e8', 4, W - 4);
+    for (const y of [52, 84, 116]) packets(p, 6, W - 6, y, 12, 24, ['#c8402e', '#2f6fb0', '#e8b040', '#3a8a4a', '#f4efe2', '#6a4a8a', '#1d1d1b', '#e87a3a'], 6, 14);
+    rect(p, 24, 168, 102, 8, '#7a5e44'); rect(p, 28, 176, 6, 34, '#5a4632'); rect(p, 116, 176, 6, 34, '#5a4632');
+    for (let x = 30; x < 120; x += 12 + p.r() * 6) round(p, x, 148 + p.r() * 6, 10, 20 - p.r() * 6, 2, pick(p.r, ['#c8402e', '#2f6fb0', '#e8b040', '#3a8a4a', '#f4efe2']));
+    rect(p, 0, 210, W, 40, '#bcae96');
+  },
 };
 
 function shade(hex: string, k: number): string {
@@ -806,7 +833,7 @@ const LIT: Partial<Record<GoodsKind, number>> = {
   automatiek: 1, fastfood: 0.7, bowls: 0.75, optician: 0.85, bread: 0.7, butcher: 0.8, frites: 0.75, bainMarie: 0.7, doner: 0.7,
   coffeeshop: 0.2, smartshop: 0.35, redWindow: 1, tattoo: 0.3, brownBar: 0.25, liquor: 0.45, cosmetics: 0.5, hair: 0.8, books: 0.55, cheese: 0.6, pancakes: 0.55,
   sports: 0.85, outdoor: 0.6, luggage: 0.85, lingerie: 0.4,
-  dining: 0.15, jewels: 0.35, furnishing: 0.45, laundry: 0.55, fish: 0.6, beauty: 0.75, beautyDim: 0.2,
+  dining: 0.15, jewels: 0.35, furnishing: 0.45, laundry: 0.55, fish: 0.6, beauty: 0.75, beautyDim: 0.2, gallery: 0.7, goodsMixed: 0.65,
 };
 
 /**
@@ -838,7 +865,7 @@ export function paintGoods2Layer(ctx: Ctx2D, page: number, size: number): void {
   ctx.fillStyle = '#2a2420'; ctx.fillRect(0, 0, size, size);
   if (page !== 0) return;
   // Lane retail-r3: the dark-glass salon's room only while that salon can draw (held: the cell stays the layer's ground).
-  for (const kind of GOODS_KINDS_2) { if (kind === 'beautyDim' && !(SALON3.on() && SALON3_ACCEPTED)) continue; const c = goodsCellPx(kind, size); paintGoods(ctx, kind, c.x, c.y, c.w, false); }
+  for (const kind of GOODS_KINDS_2) { if (kind === 'beautyDim' && !(SALON3.on() && SALON3_ACCEPTED)) continue; if ((kind === 'gallery' || kind === 'goodsMixed') && !retailIndie3On()) continue; const c = goodsCellPx(kind, size); paintGoods(ctx, kind, c.x, c.y, c.w, false); }
 }
 
 /**

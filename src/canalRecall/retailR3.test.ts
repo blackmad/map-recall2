@@ -2,6 +2,9 @@
 // panoramas (retailShopBoard.ts, measure-board.ts), the template blade bounded to the fascia cap (retailFront.ts
 // templateBladeBand). Each switch off is byte-identical to before (retailR3.ts).
 //   node --import tsx --test src/canalRecall/retailR3.test.ts
+// Lane r25-c-shop-looks-20261129: these pin rounds 2 and 3, which round 4 (`?retailIndie3`) shadows for the salon;
+// retailIndie3.test.ts covers round 4 on.
+(globalThis as { __canalRecallRetailIndie3?: boolean }).__canalRecallRetailIndie3 = false;
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { HB_MARK, SALON3, SHOP_BOARD, TPL_BLADE } from './retailR3.js';

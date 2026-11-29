@@ -24,10 +24,13 @@
 import type { GoodsKind } from './retailGoods.js';
 import { retailIndie2On } from './retailIndie2.js';
 import { SALON3 } from './retailR3.js';
+import { retailIndie3On } from './retailIndie3.js';
 
 // Lane retail-r2-20261129 appends jewellers, furniture and interior shops, launderettes and vishandels (INDIE_R2); with
 // `?retailIndie2=0` (retailIndie2.ts) they are not classified or drawn, so indices and round 1 are unchanged.
-export const INDIE_TEMPLATES = ['eatery', 'takeaway', 'boutique', 'beautySalon', 'minimarket', 'coffeeBar', 'jeweller', 'furnishing', 'laundry', 'fishmonger'] as const;
+export const INDIE_TEMPLATES = ['eatery', 'takeaway', 'boutique', 'beautySalon', 'minimarket', 'coffeeBar', 'jeweller', 'furnishing', 'laundry', 'fishmonger',
+  // Lane r25-c-shop-looks-20261129 (INDIE_R4, `?retailIndie3=0` off): the census's next trades, then five trade families.
+  'sportsShop', 'drugstore', 'opticien', 'electronics', 'wineShop', 'gallery', 'famFood', 'famGoods', 'famServices', 'famHealth', 'famHoreca', 'homeShop', 'secondHand'] as const;
 export type IndieTemplate = (typeof INDIE_TEMPLATES)[number];
 
 export const RETAIL_INDIE_DEFAULT = true;
@@ -59,8 +62,16 @@ export const INDIE_R2_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTempla
 export const isIndieTemplate = (t: string): t is IndieTemplate => (INDIE_TEMPLATES as readonly string[]).includes(t);
 /** An indie template draws: the flag is on and it won its A/B (round 2's: with `retailIndie2` on, round 1's: not re-looked). */
 export const indieDrawn = (t: string): boolean => isIndieTemplate(t) && retailIndieOn()
-  && (t === 'beautySalon' && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED
+  && (INDIE_R4.has(t) ? retailIndie2On() && retailIndie3On() && INDIE_R4_ACCEPTED.has(t)
+    : t === 'beautySalon' && retailIndie2On() && retailIndie3On() && SALON4_ACCEPTED ? true
+    : t === 'beautySalon' && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED
     : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
+/** Lane r25-c-shop-looks-20261129: round 4's templates (`?retailIndie3=0` off: not classified, not drawn). */
+export const INDIE_R4: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['sportsShop', 'drugstore', 'opticien', 'electronics', 'wineShop', 'gallery', 'famFood', 'famGoods', 'famServices', 'famHealth', 'famHoreca', 'homeShop', 'secondHand']);
+/** Round 4's that won or tied their blind A/B (docs/reports/retail-r4-20261129.md). */
+export const INDIE_R4_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['sportsShop', 'drugstore', 'opticien', 'electronics', 'wineShop', 'gallery', 'famFood', 'famGoods', 'famServices', 'famHealth', 'famHoreca', 'homeShop', 'secondHand']);
+/** Lane r25-c: the salon's fourth look (INDIE_R4_LOOKS) won or tied its blind A/B; drawn only with `retailIndie3` on. */
+export const SALON4_ACCEPTED: boolean = true;
 
 /** Lane retail-r3-20261129: the dark-glass salon (INDIE_R3_LOOKS) LOST its blind A/B (fresh opus judge, 6 fronts on
  *  Javastraat, Van Woustraat, Albert Cuypstraat, Ferdinand Bolstraat, Overtoom, Haarlemmerdijk: with 0, today 4, same 2,
@@ -89,11 +100,42 @@ export function indieTemplateForTags(tags: Record<string, string>): IndieTemplat
   if (shop === 'furniture' || shop === 'interior_decoration' || shop === 'lighting' || shop === 'bed') return 'furnishing';
   if (shop === 'laundry' || shop === 'dry_cleaning') return 'laundry';
   if (shop === 'seafood') return 'fishmonger';
+  if (!retailIndie3On()) return null;
+  return indieR4ForTags(tags);
+}
+
+// Lane r25-c-shop-looks-20261129: round 4. The census's next trades (sports 23, chemist/cosmetics/perfumery 34,
+// optician 31, electronics and phone repair 40, wine and drink 56, art and galleries 53 generic fronts in the inner
+// city), then the trade families: any business whose trade is known but no template claims draws its family's front
+// (food, goods, services, health, horeca) instead of the plain pui. Vacant and disused units are not a trade.
+const R4_FOOD = /^(deli|tea|coffee|chocolate|pasta|spices|farm|health_food|dairy|frozen_food|food|organic|wholesale|beverages_food|cannery|caterer|herbalist|patisserie)$/;
+const R4_SERVICES = /^(tailor|shoe_repair|copyshop|travel_agency|ticket|locksmith|key_cutter|photo|photo_studio|funeral_directors|pawnbroker|money_lender|rental|storage_rental|printing|repair|tailor;dry_cleaning|estate_agent|insurance|lottery|bookmaker|internet_cafe|car_rental|bicycle_rental|post_office|travel)$/;
+const R4_HEALTH = /^(dentist|doctors|clinic|veterinary|hospital|medical_supply|physiotherapist|alternative|psychotherapist|optometrist|podiatrist|speech_therapist|audiologist|counselling|nursing|rehabilitation|laboratory|blood_donation|occupational_therapist|dietitian)$/;
+const R4_HORECA = /^(bar|nightclub|hookah_lounge|casino|biergarten|stripclub|music_venue|karaoke_box|gambling|adult_gaming_centre|amusement_arcade|escape_game|hotel|hostel|guest_house|apartment)$/;
+export function indieR4ForTags(tags: Record<string, string>): IndieTemplate | null {
+  const { amenity, shop, craft, office, healthcare, tourism, leisure } = tags;
+  if (shop === 'vacant' || tags['disused:shop'] || tags['disused:amenity']) return null;
+  if (shop === 'sports' || shop === 'outdoor' || shop === 'fishing' || shop === 'scuba_diving' || shop === 'ski') return 'sportsShop';
+  if (shop === 'chemist' || shop === 'cosmetics' || shop === 'perfumery') return 'drugstore';
+  if (shop === 'optician' || shop === 'hearing_aids' || shop === 'sunglasses') return 'opticien';
+  if (shop === 'computer' || shop === 'electronics' || shop === 'hifi' || shop === 'camera' || shop === 'telecommunication' || shop === 'appliance' || shop === 'video_games'
+    || craft === 'electronics_repair' || shop === 'repair' && /phone|gsm|telefoon|mobile|iphone|computer|pc\b|laptop/i.test(tags.name ?? '')) return 'electronics';
+  if (shop === 'wine' || shop === 'alcohol' || shop === 'beverages') return 'wineShop';
+  if (shop === 'art' || tourism === 'gallery' || shop === 'frame' || amenity === 'arts_centre') return 'gallery';
+  // Home goods read as the round-2 showroom (sofa, lamps, a sideboard) on the home contact sheet; second-hand and charity
+  // shops as a boutique (racks of clothes). Their own names, so `?retailIndie3=0` leaves those rows undrawn.
+  if (shop === 'houseware' || shop === 'kitchen' || shop === 'curtain' || shop === 'flooring' || shop === 'carpet' || shop === 'interior' || shop === 'bathroom_furnishing' || shop === 'antiques') return 'homeShop';
+  if (shop === 'second_hand' || shop === 'charity' || shop === 'wigs') return 'secondHand';
+  if (shop && R4_FOOD.test(shop)) return 'famFood';
+  if (amenity && R4_HEALTH.test(amenity) || healthcare || shop === 'medical_supply' || shop === 'massage_chair') return 'famHealth';
+  if (amenity && R4_HORECA.test(amenity) || leisure && R4_HORECA.test(leisure) || tourism && R4_HORECA.test(tourism)) return 'famHoreca';
+  if (shop && R4_SERVICES.test(shop) || amenity && R4_SERVICES.test(amenity) || office || craft || leisure === 'fitness_centre' || leisure === 'sports_centre' || leisure === 'dance' || amenity === 'childcare' || amenity === 'bank' || amenity === 'studio') return 'famServices';
+  if (shop) return 'famGoods';
   return null;
 }
 
 /** The looks (retailTemplates.ts TemplateLook fields; typed there to keep the import one way). */
-type IndieLook = { letterM?: number; fascia: string; letters: string; word: 'name'; content: 'counter' | 'shelves' | 'salon'; lit: boolean; goods: GoodsKind; face: 'serif' | 'condensed' | 'script'; frame?: string; board?: 'frame'; glassWord?: { ink: string; ground: string; at: number } };
+type IndieLook = { window?: 'plate'; letterM?: number; fascia: string; letters: string; word: 'name'; content: 'counter' | 'shelves' | 'salon' | 'frosted'; lit: boolean; goods?: GoodsKind; face: 'serif' | 'condensed' | 'script'; frame?: string; board?: 'frame'; glassWord?: { ink: string; ground: string; at: number } };
 export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   eatery: { fascia: '#2b2724', letters: '#efe6d2', word: 'name', content: 'counter', lit: false, goods: 'cafe', face: 'serif' },
   takeaway: { fascia: '#232323', letters: '#ffffff', word: 'name', content: 'counter', lit: true, goods: 'fastfood', face: 'condensed' },
@@ -110,6 +152,30 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
   furnishing: { fascia: '#2a2724', letters: '#efe6d2', word: 'name', content: 'shelves', lit: true, goods: 'furnishing', face: 'serif' },
   laundry: { fascia: '#2756a0', letters: '#ffffff', word: 'name', content: 'shelves', lit: true, goods: 'laundry', face: 'condensed' },
   fishmonger: { fascia: '#f2f0ea', letters: '#1f3f73', word: 'name', content: 'counter', lit: true, goods: 'fish', face: 'condensed' },
+  // Lane r25-c-shop-looks-20261129, read off 9-14 panorama cuts per trade (artifacts/retail-r4/contact, CC BY 4.0):
+  //   sportsShop   a black board with white condensed letters (Run2Day, Smit-Cruyff, Peter Jan), a lit room of kit.
+  //   drugstore    a dark green board, cream serif letters (Grimme, Hermanusje's DROGIST), lit shelves of bottles.
+  //   opticien     a white board, dark letters, a lit wall of frames.
+  //   electronics  a white board, blue condensed letters (Electronics City, PC Rider, Radio Holi), lit phones and posters.
+  //   wineShop     a near-black board, cream serif letters, dim shelves of bottles (as Gall & Gall's measured board).
+  //   gallery      a pale board, dark small serif letters, a white room with framed work.
+  //   famFood      a cream board, brown serif letters, a deli counter; famGoods a charcoal board, cream letters, a lit
+  //   room of mixed goods; famServices a navy board, white letters, no goods: the pand's own shop glass (De Beste, Tours &
+  //   Tickets, King's Tailor: posters and blinds, not a display); famHealth a pale board, blue-grey letters, its own glass;
+  //   famHoreca a dark board, cream serif letters, a dim room.
+  sportsShop: { fascia: '#1e1f22', letters: '#ffffff', word: 'name', content: 'shelves', lit: true, goods: 'sports', face: 'condensed' },
+  drugstore: { fascia: '#2c4a3c', letters: '#f2ede0', word: 'name', content: 'shelves', lit: true, goods: 'drugstore', face: 'serif' },
+  opticien: { fascia: '#f3f2ee', letters: '#262626', word: 'name', content: 'shelves', lit: true, goods: 'optician', face: 'serif' },
+  electronics: { fascia: '#f2f2ef', letters: '#1f4fa0', word: 'name', content: 'shelves', lit: true, goods: 'phones', face: 'condensed' },
+  wineShop: { fascia: '#282221', letters: '#e6dcc4', word: 'name', content: 'shelves', lit: false, goods: 'liquor', face: 'serif' },
+  gallery: { fascia: '#ebe8e2', letters: '#2a2a2a', word: 'name', content: 'shelves', lit: true, goods: 'gallery', face: 'serif' },
+  famFood: { fascia: '#efe7d6', letters: '#5a2e1e', word: 'name', content: 'counter', lit: true, goods: 'deli', face: 'serif' },
+  famGoods: { fascia: '#2c2b2d', letters: '#efe6d2', word: 'name', content: 'shelves', lit: true, goods: 'goodsMixed', face: 'serif' },
+  famServices: { fascia: '#2c3a4e', letters: '#ffffff', word: 'name', content: 'shelves', lit: false, face: 'condensed' },
+  famHealth: { fascia: '#eef1f1', letters: '#3a5a6e', word: 'name', content: 'shelves', lit: false, face: 'condensed' },
+  famHoreca: { fascia: '#2b2724', letters: '#e9d9b0', word: 'name', content: 'counter', lit: false, goods: 'dining', face: 'serif' },
+  homeShop: { fascia: '#2a2724', letters: '#efe6d2', word: 'name', content: 'shelves', lit: true, goods: 'furnishing', face: 'serif' },
+  secondHand: { fascia: '#e9e6e0', letters: '#262626', word: 'name', content: 'shelves', lit: true, goods: 'clothing', face: 'serif' },
 };
 
 /**
@@ -138,4 +204,17 @@ export const INDIE_R2_LOOKS: Partial<Record<IndieTemplate, Partial<IndieLook>>> 
 export const SALON3_LETTER_M = 0.48;
 export const INDIE_R3_LOOKS: Partial<Record<IndieTemplate, Partial<IndieLook>>> = {
   beautySalon: { fascia: '#262325', letters: '#ece4da', goods: 'beautyDim', face: 'serif', lit: false, frame: '#262325', board: 'frame', glassWord: undefined, letterM: SALON3_LETTER_M },
+};
+
+/**
+ * Lane r25-c-shop-looks-20261129: the salon's fourth look (`?retailIndie3=0` off). Three looks lost on the frame: round 1's
+ * white board 1-2, round 2's light frame and frosted glass 1-3, round 3's black frame and board 0-4. The r4 salon contact
+ * sheet (Star Hollywood Nails, Westerstraat massage, The Sunflower, China Massage, Anh Nail Studio, Kenza's, Orchidee) shows
+ * no one frame colour: each front keeps its own painted pui. So this look leaves the frame and pui to the pand (no
+ * `frame`, no head band), letters the name small on a warm mid-dark board (the pand's measured board where one was read,
+ * retailShopBoard.ts), and shows a warm lit treatment room through ordinary glass (the round-2 `beauty` cell, no frosting).
+ */
+export const SALON4_LETTER_M = 0.48;
+export const INDIE_R4_LOOKS: Partial<Record<IndieTemplate, Partial<IndieLook>>> = {
+  beautySalon: { fascia: '#3a3234', letters: '#f1e6dc', goods: 'beauty', face: 'serif', lit: true, frame: undefined, board: undefined, glassWord: undefined, letterM: SALON4_LETTER_M },
 };

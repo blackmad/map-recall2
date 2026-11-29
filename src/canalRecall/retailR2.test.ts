@@ -2,6 +2,9 @@
 // goods block (retailGoods.ts GOODS_KINDS_2), the generic blade sign's height (shopSignature.ts bladeBand) and chain
 // boards in their measured colour (retailChainBoards.ts). Each switch off is byte-identical to before.
 //   node --import tsx --test src/canalRecall/retailR2.test.ts
+// Lane r25-c-shop-looks-20261129: these pin rounds 2 and 3, which round 4 (`?retailIndie3`) shadows for the salon;
+// retailIndie3.test.ts covers round 4 on.
+(globalThis as { __canalRecallRetailIndie3?: boolean }).__canalRecallRetailIndie3 = false;
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { retailIndie2Enabled } from './retailIndie2.js';
@@ -68,7 +71,7 @@ test('looks: eatery and salon re-looked only with retailIndie2 on (no board, nam
       if (INDIE_R2_ACCEPTED.has('eatery')) assert.equal(TEMPLATE_LOOKS.eatery.goods, 'dining');
     });
   } finally { delete g.__canalRecallRetailReal; }
-  for (const t of ['jeweller', 'furnishing', 'laundry', 'fishmonger'] as const) assert.ok(isGoods2(INDIE_LOOKS[t].goods), t);
+  for (const t of ['jeweller', 'furnishing', 'laundry', 'fishmonger'] as const) assert.ok(isGoods2(INDIE_LOOKS[t].goods!), t);
   const rects = new Set<string>();
   for (const k of GOODS_KINDS_2) { const c = goodsCell(k); assert.equal(c.block, 2); assert.equal(c.page, 0); rects.add(c.rect.join()); for (const v of c.rect) assert.ok(v > 0 && v < 1, k); }
   assert.equal(rects.size, GOODS_KINDS_2.length);

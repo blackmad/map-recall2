@@ -57,7 +57,9 @@ test('templates: appended after every earlier one (indices unchanged), real-only
   assert.deepEqual(RETAIL_TEMPLATES.slice(at + 1), [...INDIE_TEMPLATES]);
   for (const t of INDIE_TEMPLATES) {
     assert.ok(REAL_ONLY_TEMPLATES.includes(t), t);
-    assert.ok([...GOODS_KINDS, ...GOODS_KINDS_2].includes(INDIE_LOOKS[t].goods as never), `${t}: goods ${INDIE_LOOKS[t].goods}`);
+    // Lane r25-c: the services and health families show the pand's own shop glass (no goods cell), as the panoramas do.
+    if (t === 'famServices' || t === 'famHealth') assert.equal(INDIE_LOOKS[t].goods, undefined, t);
+    else assert.ok([...GOODS_KINDS, ...GOODS_KINDS_2].includes(INDIE_LOOKS[t].goods as never), `${t}: goods ${INDIE_LOOKS[t].goods}`);
     assert.equal(TEMPLATE_LOOKS[t].word, 'name');
   }
 });
