@@ -10,7 +10,7 @@ const close = (a: number, b: number, tol: number, msg?: string) => assert.ok(Mat
 const frameOf = (pose: ReturnType<typeof fpsPose>, w = 1440, h = 900) =>
   cameraFrame({ center: [0, 0], zoom: pose.zoom, bearing: pose.bearing, pitch: pose.pitch, fovDeg: pose.fovDeg }, { width: w, height: h }, LAT);
 
-test('the camera model eye is 1.6 m over the rider for any heading', () => {
+test('the camera model eye is FPS_EYE_HEIGHT_M over the rider for any heading', () => {
   for (const bearing of [0, 37, 90, 211, -150]) {
     const pose = fpsPose({ rider: [4.88, LAT], bearingDeg: bearing, viewportHeightPx: 900 });
     const frame = frameOf(pose);
@@ -31,7 +31,7 @@ test('backM moves the eye back along the heading and keeps its height', () => {
 test('a lower pitch ceiling and a bob lift are honoured', () => {
   const pose = fpsPose({ rider: [4.88, LAT], bearingDeg: 0, viewportHeightPx: 900, maxPitchDeg: 80, bobM: 0.02 });
   assert.equal(pose.pitch, 80);
-  close(pose.eye.heightM, 1.62, 1e-9);
+  close(pose.eye.heightM, FPS_EYE_HEIGHT_M + 0.02, 1e-9);
 });
 
 test('zoom round-trips', () => {
@@ -112,4 +112,50 @@ test('an eye inside a footprint (a passage, or a rider off the road) is stuck: n
 
 test('a low footprint under the eye (a kerb-height sliver below 1.6 m - 0.75 m) does not block', () => {
   assert.equal(guard(wallEast(4.88, LAT, 0.1, 0.5), [4.88, LAT]).back, 0);
+});
+
+test('fpsEye and fpsFov override the lens within bounds; junk falls back to the defaults', async () => {
+  const { fpsLensFromQuery, FPS_EYE_HEIGHT_M: eye, FPS_FOV_DEG: fov } = await import('./fpsCamera');
+  assert.deepEqual(fpsLensFromQuery(''), { eyeHeightM: eye, fovDeg: fov });
+  assert.deepEqual(fpsLensFromQuery('?fpsEye=1.6&fpsFov=72'), { eyeHeightM: 1.6, fovDeg: 72 });
+  assert.deepEqual(fpsLensFromQuery('?fpsEye=abc&fpsFov=500'), { eyeHeightM: eye, fovDeg: fov });
+  const pose = fpsPose({ rider: [4.88, LAT], bearingDeg: 30, viewportHeightPx: 900, eyeHeightM: 1.8, fovDeg: 60 });
+  close(frameOf(pose).eye[2], 1.8, 1e-3, 'eye 1.8');
+  assert.equal(pose.fovDeg, 60);
+});
+
+// Named regression (lane fps-view-20261128, the user: "zooming out in FPS mode bounces you to third-person view"):
+// zoom inside first person changes the lens, bounded, and never goes past the bounds however far the player zooms.
+test('zoom inside the first-person view widens and narrows the lens within bounds', async () => {
+  const { fpsZoomFov, FPS_ZOOM_FOV_MIN_DEG, FPS_ZOOM_FOV_MAX_DEG } = await import('./fpsCamera');
+  const out = fpsZoomFov(65, 1 / 1.25);
+  assert.ok(out > 65 && out < 70, `zoom out widens a little: ${out}`);
+  assert.ok(fpsZoomFov(65, 1.25) < 65, 'zoom in narrows');
+  let f = 65;
+  for (let i = 0; i < 100; i++) f = fpsZoomFov(f, 0.5);
+  assert.equal(f, FPS_ZOOM_FOV_MAX_DEG);
+  for (let i = 0; i < 100; i++) f = fpsZoomFov(f, 2);
+  assert.equal(f, FPS_ZOOM_FOV_MIN_DEG);
+  assert.equal(fpsZoomFov(65, NaN), 65);
+  assert.equal(fpsZoomFov(65, 0), 65);
+});
+
+test('fpsLabels=0 turns the eye-level label caps off; the caps parse', async () => {
+  const { fpsLabelCapsFromQuery, FPS_LABEL_CAPS } = await import('./fpsCamera');
+  assert.deepEqual(fpsLabelCapsFromQuery(''), FPS_LABEL_CAPS);
+  assert.equal(fpsLabelCapsFromQuery('?fpsLabels=0'), null);
+  assert.deepEqual(fpsLabelCapsFromQuery('?fpsLineM=30&fpsPoiMax=2'), { ...FPS_LABEL_CAPS, lineDepthM: 30, poiMax: 2 });
+});
+
+test('a drag looks around within bounds and the head eases back to the heading on release', async () => {
+  const { dragFpsLook, releaseFpsLook, FPS_LOOK_MAX_YAW_DEG, FPS_LOOK_MAX_DOWN_DEG } = await import('./fpsCamera');
+  let look = dragFpsLook({ yawDeg: 0, downDeg: 0 }, -100, 40);
+  assert.ok(look.yawDeg > 0, 'dragging left turns the head right');
+  assert.ok(look.downDeg === 0, 'dragging down does not look above the pitch ceiling');
+  look = dragFpsLook(look, 0, -80);
+  assert.ok(look.downDeg > 0, 'dragging up looks down');
+  look = dragFpsLook(look, -1e5, -1e5);
+  assert.deepEqual(look, { yawDeg: FPS_LOOK_MAX_YAW_DEG, downDeg: FPS_LOOK_MAX_DOWN_DEG });
+  for (let i = 0; i < 120; i++) look = releaseFpsLook(look, 1 / 60);
+  assert.deepEqual(look, { yawDeg: 0, downDeg: 0 }, 'back on the heading within 2 s');
 });

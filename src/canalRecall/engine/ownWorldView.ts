@@ -70,7 +70,7 @@ import { LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { clearBackM, FPS_EYE_HEIGHT_M, fpsPose, fpsRequested, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
+import { clearBackM, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsRequested, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
@@ -1067,6 +1067,8 @@ export class OwnWorldView implements WorldViewOracles {
     // From the air only (no occlusion there): full placements in slices, and at most every 800 ms while panning.
     this._labels.placeBudgetMs = aerial ? this.labelBudgetMs : null;
     this._labels.clipTries = this.labelClipTriesOn;
+    // At eye level: near street names and a few near POIs only (engine/fpsCamera.ts FPS_LABEL_CAPS, `?fpsLabels=0`).
+    this._labels.fpsCaps = this.fpsDrawn ? this.fpsLabelCaps : null;
     // From the air only signature-landmark POIs keep their names (`?labelAerialPois=all`: every POI, as before).
     this._labels.aerialPoisOnly = this._labels.hoodsOnce = aerial && this.labelAerialPois !== 'all';
     // ... and only the AERIAL_POI_MAX of them nearest and most prominent (`?labelAerialPois=N`).
@@ -1563,12 +1565,46 @@ export class OwnWorldView implements WorldViewOracles {
   private fpsDrawn = false;
   private fpsLensSet = false;
   private fpsSaved: { maxPitch: number; maxZoom: number } | null = null;
+  /** `?fpsEye=` / `?fpsFov=` (engine/fpsCamera.ts fpsLensFromQuery), read once. */
+  private readonly fpsLens = (() => { try { return fpsLensFromQuery(globalThis.location?.search ?? ''); } catch { return fpsLensFromQuery(''); } })();
+  /** The lens after the player zoomed inside the first-person view (fpsZoomBy); null: the default lens. */
+  private fpsFov: number | null = null;
+  /** The first-person label caps (engine/fpsCamera.ts FPS_LABEL_CAPS; `?fpsLabels=0` null: the chase rules). */
+  private readonly fpsLabelCaps = (() => { try { return fpsLabelCapsFromQuery(globalThis.location?.search ?? ''); } catch { return fpsLabelCapsFromQuery(''); } })();
   /** Measurement: the last first-person pose and its clearance (specs read it). */
   _fpsStuckInfo: unknown = null;
   _lastFps: { pose: FpsPose; backM: number; stuckId: string | null; elevation: number } | null = null;
   fpsCameraOn(): boolean { return this.fps; }
+  /** The first-person view is drawn this frame (on, riding, not panned off or in a start flight). */
+  fpsActive(): boolean { return this.fpsDrawn; }
+  /**
+   * A player zoom inside the first-person view (presentationRuntime.ts hands over the game zoom's new/old factor and
+   * holds the game zoom): the lens narrows or widens within FPS_ZOOM_FOV_MIN_DEG..MAX and the view stays first-person.
+   * Returns the fov now in force.
+   */
+  fpsZoomBy(zoomRatio: number): number {
+    this.fpsFov = fpsZoomFov(this.fpsFov ?? this.fpsLens.fovDeg, zoomRatio);
+    this.host.triggerRepaint();
+    return this.fpsFov;
+  }
+  /** Head turn while dragging in first person (engine/fpsCamera.ts dragFpsLook); eased back on release. */
+  private fpsLook: FpsLook = { yawDeg: 0, downDeg: 0 };
+  private fpsLookHeld = false;
+  /** A drag inside the first-person view looks around (presentationRuntime.ts; `?fpsDrag=0` pans as before). */
+  fpsLookBy(dxPx: number, dyPx: number): FpsLook {
+    this.fpsLookHeld = true;
+    this.fpsLook = dragFpsLook(this.fpsLook, dxPx, dyPx);
+    this.host.triggerRepaint();
+    return this.fpsLook;
+  }
+  /** The drag ended: the head eases back to the heading. */
+  fpsLookRelease(): void { this.fpsLookHeld = false; this.host.triggerRepaint(); }
+  /** Measurement: the current head turn. */
+  fpsLookNow(): FpsLook { return { ...this.fpsLook }; }
   setFpsCamera(on: boolean): void {
     this.fps = on;
+    this.fpsFov = null;
+    this.fpsLook = { yawDeg: 0, downDeg: 0 }; this.fpsLookHeld = false;
     try { globalThis.localStorage?.setItem('canalRecallCam', on ? 'fps' : 'chase'); } catch { /* storage may be blocked */ }
     this.host.triggerRepaint();
   }
@@ -1594,7 +1630,11 @@ export class OwnWorldView implements WorldViewOracles {
     const speed = Number(W().canalRecallGame?.player?.speed) || 0, pxPerM = 3;
     const bobM = this.fpsBob ? headBobM(Number(W().canalRecallGame?.player?.distancePx) / pxPerM || 0, speed / pxPerM) : 0;
     const vp = this.host.viewport(), maxPitchDeg = MAX_PITCH_DEG;
-    const base = { rider: view.subject, bearingDeg: this.fpsYaw, viewportHeightPx: vp.height, bobM, maxPitchDeg };
+    if (!this.fpsLookHeld && (this.fpsLook.yawDeg || this.fpsLook.downDeg)) {
+      this.fpsLook = releaseFpsLook(this.fpsLook, dt);
+      if (this.fpsLook.yawDeg || this.fpsLook.downDeg) this.host.triggerRepaint();
+    }
+    const base = { rider: view.subject, bearingDeg: this.fpsYaw + this.fpsLook.yawDeg, lookDownDeg: FPS_LOOK_DOWN_DEG + this.fpsLook.downDeg, viewportHeightPx: vp.height, bobM, maxPitchDeg, eyeHeightM: this.fpsLens.eyeHeightM, fovDeg: this.fpsFov ?? this.fpsLens.fovDeg };
     let backM = 0, stuckId: string | null = null;
     const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
     if (city?.sampleFeatures) {
@@ -1612,7 +1652,7 @@ export class OwnWorldView implements WorldViewOracles {
         // The rider is inside a footprint (a covered passage): ghost it rather than lose the view.
         const f = blockerAt(0) as { properties?: Record<string, unknown>; id?: unknown } | null;
         stuckId = f ? String(f.properties?.id ?? f.id ?? '') || null : null;
-        this._fpsStuckInfo = f ? { id: stuckId, top: footprintTopM(f.properties), exact: !!eyeInsideBuilding({ lngLat: fpsPose({ ...base }).eye.lngLat, altitude: elevation + FPS_EYE_HEIGHT_M }, resident, 0), eye: fpsPose({ ...base }).eye.lngLat, elevation, reach } : null;
+        this._fpsStuckInfo = f ? { id: stuckId, top: footprintTopM(f.properties), exact: !!eyeInsideBuilding({ lngLat: fpsPose({ ...base }).eye.lngLat, altitude: elevation + this.fpsLens.eyeHeightM }, resident, 0), eye: fpsPose({ ...base }).eye.lngLat, elevation, reach } : null;
       }
       if (stuckId !== this.fpsStuckId) { this.fpsStuckId = stuckId; this._threeBuildings?.setGhosted?.('eye', stuckId ? [stuckId] : []); }
     }

@@ -162,23 +162,17 @@ class HUD {
     ctx.lineWidth = 7;
     ctx.setLineDash([18, 12]);
     ctx.beginPath();
-    if (routePath && routePath.length > 1) {
-      const first = camera.worldToScreen(routePath[0].x, routePath[0].y);
-      ctx.moveTo(first.x, first.y);
-      for (let i = 1; i < routePath.length; i++) {
-        const point = camera.worldToScreen(routePath[i].x, routePath[i].y);
-        ctx.lineTo(point.x, point.y);
-      }
-    } else {
-      ctx.moveTo(start.x, start.y);
-      ctx.lineTo(end.x, end.y);
-    }
+    // Behind the eye (first person) points project mirrored: the pen lifts there (renderer.js tracePath, offViewPins=0 off).
+    if (routePath && routePath.length > 1) tracePath(ctx, routePath.map(p => camera.worldToScreen(p.x, p.y)));
+    else tracePath(ctx, [start, end]);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = '#FACC15';
-    ctx.beginPath();
-    ctx.arc(end.x, end.y, 10, 0, Math.PI * 2);
-    ctx.fill();
+    if (!end.offView || offViewDrawn()) {
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath();
+      ctx.arc(end.x, end.y, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
   }
 

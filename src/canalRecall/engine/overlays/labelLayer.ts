@@ -21,6 +21,7 @@ import { toLocal, type Vec2 } from '../../ownMap/frame';
 import { lineLength } from '../../ownMap/geometry';
 import type { OverviewData, StreetClass } from '../../ownMap/overviewFormat';
 import type { CameraFrame } from '../../ownMap/mapCamera';
+import type { FpsLabelCaps } from '../fpsCamera';
 
 const BUCKET = 500;
 const CLASS_LABEL_MINZOOM: Record<StreetClass, number> = { major: 12.5, secondary: 13.5, tertiary: 14.5, minor: 15.3, service: 16.8, cycle: 16.3, path: 17 };
@@ -136,6 +137,19 @@ export class LabelLayer {
    * names fill the free room. Set by the world view while aerial (`?labelSticky=0` off).
    */
   sticky = false;
+  /**
+   * The first-person view's label caps (engine/fpsCamera.ts FPS_LABEL_CAPS; set by the world view while the eye is on
+   * the rider, `?fpsLabels=0` off): street and water names placed only within `lineDepthM` of the eye, map POIs within
+   * `poiDepthM`, at most `poiMax` of them, nearest first. Game points are exempt. null: the chase rules.
+   */
+  get fpsCaps(): FpsLabelCaps | null { return this._fpsCaps; }
+  set fpsCaps(c: FpsLabelCaps | null) {
+    const same = c === this._fpsCaps || (!!c && !!this._fpsCaps && c.lineDepthM === this._fpsCaps.lineDepthM && c.poiDepthM === this._fpsCaps.poiDepthM && c.poiMax === this._fpsCaps.poiMax);
+    if (!same) { this._fpsCaps = c; this.fpsLines = new WeakMap(); this.rev++; }
+  }
+  private _fpsCaps: FpsLabelCaps | null = null;
+  /** Street and water candidates with the first-person reach, one copy per candidate while the caps hold. */
+  private fpsLines = new WeakMap<LabelCandidate, LabelCandidate>();
   /** Calm frame (#161 lever 3, `?labelCalm=1`): at most six POI names, corridor first, none in the top third, shops within 150 m. */
   calm = labelCalmFlag();
   /** Line labels try only centres that can land on screen (ownMap/labels.ts; `?labelClipTries=0` off, lane R3-F #241). */
@@ -419,6 +433,24 @@ export class LabelLayer {
       if (pois.length > this._aerialPoiMax) {
         for (const c of rankAerialPois(pois, pose, this.sticky ? this.winners : null).slice(this._aerialPoiMax)) seen.delete(c);
       }
+    }
+    if (this._fpsCaps) {
+      // Eye level: names past the cross street ahead and POIs along the far horizon only clutter the corridor.
+      const caps = this._fpsCaps, ex = frame.eye[0], ey = frame.eye[1];
+      const pois: Array<{ c: LabelCandidate; d: number }> = [];
+      for (const c of [...seen]) {
+        if (c.kind === 'poi') {
+          const d = c.at ? Math.hypot(c.at[0] - ex, c.at[1] - ey) : Infinity;
+          seen.delete(c);
+          if (d <= caps.poiDepthM) pois.push({ c, d });
+        } else if (c.kind === 'street' || c.kind === 'water') {
+          let capped = this.fpsLines.get(c);
+          if (!capped) { capped = { ...c, maxDepth: caps.lineDepthM }; this.fpsLines.set(c, capped); }
+          seen.delete(c); seen.add(capped);
+        }
+      }
+      pois.sort((a, b) => a.d - b.d || (a.c.id < b.c.id ? -1 : a.c.id > b.c.id ? 1 : 0));
+      for (const { c } of pois.slice(0, caps.poiMax)) seen.add({ ...c, maxDepth: caps.poiDepthM });
     }
     // Game point labels always compete first (priority above every map label).
     for (const points of this.extra.values()) for (const p of points) seen.add({ id: p.id, text: p.text, kind: p.kind, priority: 1e6 + p.priority, at: toLocal(p.lngLat[0], p.lngLat[1]), minZoom: p.minZoom ?? 0 });

@@ -25,6 +25,8 @@ export interface LabelCandidate {
   path?: Vec2[];
   minZoom?: number;
   maxZoom?: number;
+  /** In place of the placement's `maxDepth` (the first-person view's short reach for street names and POIs). */
+  maxDepth?: number;
 }
 
 export interface Projected { x: number; y: number; depth: number }
@@ -170,10 +172,11 @@ export class LabelPlacement {
   private place(c: LabelCandidate): void {
     const opts = this.opts, { width: W, height: H, zoom } = opts, pad = this.pad, grid = this.grid, out = this.out;
     const size = opts.fontSize(c.kind, zoom);
+    const maxDepth = c.maxDepth ?? opts.maxDepth;
     if (c.at) {
       // Project before measuring: most candidates in the gathered cells are off screen.
       const p = opts.project(c.at);
-      if (p.depth <= 0 || (opts.maxDepth && p.depth > opts.maxDepth) || p.x < -50 || p.x > W + 50 || p.y < 0 || p.y > H) return;
+      if (p.depth <= 0 || (maxDepth && p.depth > maxDepth) || p.x < -50 || p.x > W + 50 || p.y < 0 || p.y > H) return;
       if (this.tooClose(c.text, p.x, p.y)) return;
       const { textW } = this.measure(c);
       const box: Box = [p.x - textW / 2 - pad, p.y - size / 2 - pad, p.x + textW / 2 + pad, p.y + size / 2 + pad];
@@ -187,7 +190,7 @@ export class LabelPlacement {
     const runs: Array<Array<{ x: number; y: number; q: Vec2 }>> = [[]];
     for (const q of c.path) {
       const p = opts.project(q);
-      const ok = p.depth > 0 && (!opts.maxDepth || p.depth < opts.maxDepth);
+      const ok = p.depth > 0 && (!maxDepth || p.depth < maxDepth);
       if (ok) runs[runs.length - 1].push({ x: p.x, y: p.y, q });
       else if (runs[runs.length - 1].length) runs.push([]);
     }

@@ -1,5 +1,20 @@
 "use strict";
 (() => {
+  // src/canalRecall/game/offView.ts
+  var cached = null;
+  function hidesOffView(p, search) {
+    if (!p?.offView) return false;
+    if (search !== void 0) return new URLSearchParams(search).get("offViewPins") !== "0";
+    if (cached === null) {
+      try {
+        cached = new URLSearchParams(globalThis.location?.search ?? "").get("offViewPins") !== "0";
+      } catch {
+        cached = true;
+      }
+    }
+    return cached;
+  }
+
   // src/i18n/messages/en.ts
   var en = {
     // --- Language switch ------------------------------------------------------
@@ -2392,8 +2407,8 @@
     return { x: cx, y: cy, dist: Math.hypot(px - cx, py - cy) };
   }
   function spanOf(index, id) {
-    const cached = index.spanCache[id];
-    if (cached) return cached;
+    const cached2 = index.spanCache[id];
+    if (cached2) return cached2;
     const segIdx = index.spanSeg[id], code = index.spanPt[id], width = index.widths[segIdx];
     let span;
     if (code >= 0) {
@@ -6520,7 +6535,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
         const range = Math.hypot(point.x - this.player.x, point.y - this.player.y);
         if (range > BRIDGE_LABEL_RANGE) continue;
         const screen = this.camera.worldToScreen(point.x, point.y);
-        if (screen.x < 0 || screen.x > CANVAS_W || screen.y < 0 || screen.y > CANVAS_H) continue;
+        if (hidesOffView(screen) || screen.x < 0 || screen.x > CANVAS_W || screen.y < 0 || screen.y > CANVAS_H) continue;
         const clearance = Math.max(0, Math.min(
           1,
           (range - BRIDGE_LABEL_CLEARANCE) / BRIDGE_LABEL_CLEARANCE

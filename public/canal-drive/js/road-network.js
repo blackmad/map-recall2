@@ -15,6 +15,8 @@
 // diverge from the tested versions.
 const SURFACE = window.CanalRecallRoadSurface;
 const GRAPH = window.CanalRecallRoadGraph;
+// `?offViewPins=0`: names behind the eye are drawn (mirrored) as before (game/offView.ts, feedback 6297869b).
+const offViewPinsOn = () => { try { return new URLSearchParams(location.search).get('offViewPins') === '0'; } catch (_) { return false; } };
 if (!SURFACE || !GRAPH) {
   throw new Error('road-network.js needs road-surface.bundle.js and road-graph.bundle.js');
 }
@@ -789,6 +791,8 @@ class RoadNetwork {
         const screen = camera.worldToScreen(lbl.x, lbl.y);
         const screenX = screen.x;
         const screenY = screen.y;
+        // Behind the eye (first person) the projection mirrors into the view: not a name to draw (feedback 6297869b).
+        if (screen.offView && !offViewPinsOn()) { if (fade) fade.drop(lbl); continue; }
         if (screenX < -150 || screenX > CANVAS_W + 150 || screenY < -150 || screenY > CANVAS_H + 150) continue;
         const printed = shownText ? shownText(lbl.text) : lbl.text;
         const tw = ctx.measureText(printed).width;
@@ -840,6 +844,7 @@ class RoadNetwork {
         const alpha = fade.want(lbl, false, { noHold: true });
         if (alpha <= 0) continue;
         const screen = camera.worldToScreen(lbl.x, lbl.y);
+        if (screen.offView && !offViewPinsOn()) { fade.drop(lbl); continue; }
         draw(lbl, screen.x, screen.y, shownText ? shownText(lbl.text) : lbl.text, angleOf(lbl).angle, alpha);
       }
     }
