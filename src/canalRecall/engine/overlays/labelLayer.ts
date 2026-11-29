@@ -10,6 +10,7 @@
 // the road ahead, as answeredStreetNameLayer did) and the ferry landings.
 
 import { setDrawn, sharedLedger } from '../../game/labelDrawLedger';
+import { markerDuplicatePoiIds, type MarkedPlace } from '../../labels/labelDedupe';
 import { framePhases } from '../framePhases';
 import { LABEL_ROOT_CLASS } from '../../labels/labelStyle';
 import { placeLabels, drawPlacedLabels, LabelPlacement, type LabelCandidate, type LabelKind, type LabelPaint, type PlacedLabel } from '../../ownMap/labels';
@@ -277,6 +278,23 @@ export class LabelLayer {
     }
     return null;
   }
+  /**
+   * The places Free Ride has a marker pill on screen for (game/freeRideRuntime.ts): their map POI labels are not
+   * drawn, so a place is named once (feedback 3d41abb5 Sexmuseum, a06617a3 The Movies; labels/labelDedupe.ts
+   * markerDuplicatePoiIds). Recomputed only when the marked set changes.
+   */
+  setMarked(places: readonly MarkedPlace[]): void {
+    const key = places.map(m => `${m.id}@${m.lng?.toFixed(5)},${m.lat?.toFixed(5)}`).sort().join('|');
+    if (key === this.markedKey && this.markedPois === this.pois) return;
+    this.markedKey = key; this.markedPois = this.pois;
+    const next = places.length ? markerDuplicatePoiIds(this.pois, places) : new Set<string>();
+    if (next.size === this.markedOut.size && [...next].every(id => this.markedOut.has(id))) return;
+    this.markedOut = next; this.rev++;
+  }
+  private markedKey = '';
+  private markedPois: PointLabel[] | null = null;
+  /** Map POI ids a Free Ride marker names (setMarked). */
+  markedOut: ReadonlySet<string> = new Set();
   /** Game point labels by group (answered street name, ferry landings). */
   setPoints(group: string, points: PointLabel[]): void { this.extra.set(group, points); this.rev++; }
 
@@ -415,6 +433,7 @@ export class LabelLayer {
           const c = e.c;
           if (!((c.minZoom ?? 0) <= zoom && zoom < (c.maxZoom ?? 99))) continue;
           if (this._aerialPoisOnly && c.kind === 'poi' && !this.aerialPoiIds.has(c.id)) continue;
+          if (c.kind === 'poi' && this.markedOut.has(c.id)) continue;
           if (e.test) { if (e.rev !== this.policyRev) { e.rev = this.policyRev; e.vis = e.test(this.policyCtx!); } if (!e.vis) continue; }
           seen.add(c);
         }
