@@ -18,5 +18,13 @@ test('a browser that refuses WebGL still opens the ride, with a notice', async (
   await expect.poll(() => page.evaluate(() => Boolean((window as unknown as { canalRecallGame?: unknown }).canalRecallGame))).toBe(true);
   await expect(page.locator('#canal-graphics-restarted')).toContainText('switched off 3D graphics');
   await expect(page.locator('#route-card')).toBeVisible();
+  // The game's own loop runs (the null view has no frame host): frames advance.
+  const frames = await page.evaluate(async () => {
+    const g = (window as any).canalRecallGame; let n = 0; const original = g._frame;
+    g._frame = function (this: unknown, dt: number) { n++; return original.call(this, dt); };
+    await new Promise(r => setTimeout(r, 1500));
+    return n;
+  });
+  expect(frames, 'game frames in 1.5 s on the null world view').toBeGreaterThan(10);
   expect(errors).toEqual([]);
 });

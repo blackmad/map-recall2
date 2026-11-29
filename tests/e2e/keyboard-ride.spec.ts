@@ -182,8 +182,17 @@ for (const bridge of legs) {
       const [width, height] = process.env.KEYBOARD_RIDE_VIEWPORT.split('x').map(Number);
       await page.setViewportSize({ width, height });
     }
-    if (NO_BASEMAP) await page.route(/unpkg\.com\/maplibre-gl/, route => route.abort());
-    await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: process.env.KEYBOARD_RIDE_QUERY || '' });
+    // Since MapLibre's removal (2026-11-27) the own engine is the only GL world; on a hosted runner it drew ~1 fps and
+    // every nightly ride failed the frame-rate check (run 46267096370). Refusing WebGL opens the ride on nullWorldView,
+    // the game's own no-3D path (webgl-refused.spec.ts): bike, road guard, routing, quiz and keys, without the GL world.
+    if (NO_BASEMAP) await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function getContext(this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+        if (/webgl/i.test(kind)) return null;
+        return (original as (...args: unknown[]) => unknown).call(this, kind, ...rest);
+      } as typeof HTMLCanvasElement.prototype.getContext;
+    });
+    await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: process.env.KEYBOARD_RIDE_QUERY || '', nullWorld: NO_BASEMAP });
     const fps = await frameRate(page);
     expect(fps, `the game runs at ${fps.toFixed(1)} fps here; under ${MIN_FPS} its clamped dt makes a ride measure the machine (KEYBOARD_RIDE_MIN_FPS)`).toBeGreaterThanOrEqual(MIN_FPS);
     const plan = await placeBefore(page, bridge);

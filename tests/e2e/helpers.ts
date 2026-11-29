@@ -18,6 +18,8 @@ export async function setHiddenSelect(page: Page, id: string, value: string): Pr
 }
 
 export type OpenRouteOptions = {
+  /** The page refuses WebGL on purpose: the ride runs on nullWorldView, so skip the own-engine check. */
+  nullWorld?: boolean;
   travelMode?: 'boat' | 'car' | 'transit';
   viewMode?: 'north' | 'heading' | 'chase';
   seedRandom?: boolean;
@@ -81,6 +83,7 @@ export async function openRoute(page: Page, options: OpenRouteOptions = {}): Pro
     seed: seedValue = 0x5eed1234,
     query = '',
     controlMode,
+    nullWorld = false,
   } = options;
 
   if (seedRandom) {
@@ -99,7 +102,7 @@ export async function openRoute(page: Page, options: OpenRouteOptions = {}): Pro
 
   await page.goto(`/canal-drive/${query}`);
   await expect.poll(() => page.evaluate(() => Boolean(window.canalRecallGame))).toBe(true);
-  expect(await page.evaluate(() => (window.canalRecallGame as any).vectorMap?.engine), 'the own engine is the world view').toBe('own');
+  if (!nullWorld) expect(await page.evaluate(() => (window.canalRecallGame as any).vectorMap?.engine), 'the own engine is the world view').toBe('own');
   await expect(page.locator('#route-card')).toBeVisible();
   await setHiddenSelect(page, 'travel-mode', travelMode);
   if (viewMode) await setHiddenSelect(page, 'view-mode', viewMode);

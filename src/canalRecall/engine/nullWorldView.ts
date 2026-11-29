@@ -38,6 +38,9 @@ function members(): Record<string | symbol, unknown> {
     _spoils: () => false,
     whenIdle: () => Promise.resolve(),
     onFrame: () => noop,
+    // No frame host: game.js runs its own requestAnimationFrame loop only when `setLoop` is not a function. As a no-op
+    // method the game handed its frame body to nothing and the ride never ticked (found by the nightly keyboard rides).
+    setLoop: undefined,
     // Promise-likes and iteration must not see a callable `then` / iterator.
     then: undefined,
     [Symbol.iterator]: undefined,

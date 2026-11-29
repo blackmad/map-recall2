@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## A frozen ride without WebGL, and the nightly keyboard rides (2026-11-29)
+
+- **Browsers that refuse WebGL got a frozen ride.** Since MapLibre's removal (2026-11-27), such a browser opens on `nullWorldView`. That view answered `setLoop` with its catch-all no-op method, so game.js handed its frame body to nothing and the ride never ticked. This hits the Sentry CANAL-RECALL-C case: Chrome blocking WebGL after context losses. The fix: `setLoop: undefined`, so the game runs its own requestAnimationFrame loop. `webgl-refused.spec.ts` now also asserts that frames advance.
+- **Nightly keyboard rides red since 11-28.** Their no-basemap mode blocked MapLibre's CDN, which no longer exists, so hosted runners drew the own engine in software at about 1 fps, and every ride failed the 15 fps check.
+  - The mode now refuses WebGL and rides on `nullWorldView` (`openRoute({ nullWorld })`). Locally all 8 core rides arrive at 120 fps.
+  - `nightly-driving.sh` now prints a failed step's errors to the job log; the full log lives only in the 2.4 GB artifact.
+- **Scheduled full e2e red since 11-26.** CI's Node 24 refuses a JSON import without `with { type: 'json' }`. The attribute was added to all 26 such imports in `src/` and `tests/`.
+- **Integrator tooling:** the bundle rebuild list now includes scripts that run `scripts/build-canal-*.mjs` (it had missed `build:canal-engine`).
+
 ## Shop looks round 4, r25-c (2026-11-29)
 
 - **13 looks for fronts whose trade is known but had no look (lane/r25-c-shop-looks-20261129, 76b18a1b3e; `?retailIndie3=0`).** Part of the shopfront coverage plan (`docs/handoffs/shopfront-coverage-plan-20261129.md`, steps 2–3).
