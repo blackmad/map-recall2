@@ -63,6 +63,7 @@ import { COVER_POLL_MS, isCoveredState } from '../labels/coveredState';
 import { AERIAL_POI_MAX, LabelLayer, type PointLabel } from './overlays/labelLayer';
 import { gameLabelContext, type LabelContext } from '../ownMap/labelPolicy';
 import { buildSpoilerIndex, type SpoilerIndex } from '../orientationPois';
+import type { MarkedPlace } from '../labels/labelDedupe';
 import { ownPoiFeatures, type OrientationPoiFile } from '../ownPois';
 import { cameraFrame } from '../ownMap/mapCamera';
 import { fromLocal, toLocal, ORIGIN as LOCAL_ORIGIN, KX as LOCAL_KX, KY as LOCAL_KY } from '../ownMap/frame';
@@ -1142,6 +1143,20 @@ export class OwnWorldView implements WorldViewOracles {
     return this.policyCache.ctx;
   }
 
+  /** The places a Free Ride marker pill names now (placed markers only: one whose pill lost the layout keeps its label). */
+  private freeRideMarked(): MarkedPlace[] {
+    const game = W().canalRecallGame, loader = game?.osmLoader;
+    if (!game?.freeRide || !game._freeRideMarkers?.length || !loader) return [];
+    const placed = new Set<string>(game._freeRideMarkers.map((m: { key: string }) => String(m.key)));
+    const out: MarkedPlace[] = [];
+    for (const place of game._freeRideNearby || []) {
+      if (!placed.has(String(place.key))) continue;
+      const [lng, lat] = worldToLngLat(place.x, place.y, loader);
+      out.push({ id: String(place.key), name: place.name, ...(Number.isFinite(lng) && Number.isFinite(lat) ? { lng, lat } : {}) });
+    }
+    return out;
+  }
+
   private drawLabels(): void {
     const cam = this.cameraMap.camera;
     const zoom = cam.zoom;
@@ -1183,6 +1198,7 @@ export class OwnWorldView implements WorldViewOracles {
         return blocked;
       });
     } else this._labels.setOcclusion(null);
+    this._labels.setMarked(this.freeRideMarked());
     const rec = hitchRecorder();
     if (rec) { rec.open(PH.labels); rec.begin(); }
     this._labels.draw(frame, [x0, y0, x1, y1], zoom, this.host.getPixelRatio(), p => { const [lng, lat] = fromLocal(p[0], p[1]); return cam.project([lng, lat]); }, [lx, ly, zoom, cam.bearing, cam.pitch]);

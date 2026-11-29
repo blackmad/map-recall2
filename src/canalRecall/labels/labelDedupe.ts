@@ -274,3 +274,43 @@ export function screenDuplicateIds(onScreen: readonly LabelCandidate[], marked: 
   }
   return out;
 }
+
+/** A map POI label under the own engine (engine/overlays/labelLayer.ts PointLabel): its id, name, other names and point. */
+export interface PoiLabelLike {
+  id: string;
+  text: string;
+  lngLat: readonly [number, number];
+  aliases?: readonly string[];
+}
+
+/**
+ * The own engine's map POI labels that a Free Ride marker already names (player feedback 3d41abb5 "double text -
+ * sexmuseum label twice" on Damrak, a06617a3 'double "the movies" label' on the Haarlemmerdijk, 2026-11-29): the
+ * marker pill (game/freeRideRuntime.ts, on the HUD canvas) and the engine's canvas label for the same landmark were
+ * drawn a few pixels apart, because the engine label layer never heard of the markers (labelOverlay.ts screened them
+ * under MapLibre with `screenDuplicateIds`). The same rules as there:
+ *  - the marker's landmark id (the extract landmark POIs share it: "Sexmuseum", "The Movies");
+ *  - a similar name within SIMILAR_NAME_NEAR_M (OSM "Park Plaza Victoria Hotel" beside the landmark "Park Plaza
+ *    Victoria Amsterdam", "Venustempel Sexmuseum" beside "Sexmuseum");
+ *  - a spelling variant within SAME_NAME_NEAR_M.
+ * Pure; the marker wins (it is the place's tap target and its look in Free Ride, #122).
+ */
+export function markerDuplicatePoiIds(pois: readonly PoiLabelLike[], marked: readonly MarkedPlace[]): Set<string> {
+  const out = new Set<string>();
+  if (!marked.length) return out;
+  const ids = new Set(marked.map(m => m.id));
+  const located = marked.filter(m => Number.isFinite(m.lng) && Number.isFinite(m.lat)) as Array<Required<MarkedPlace>>;
+  const reachLat = SAME_NAME_NEAR_M / 111320;
+  for (const p of pois) {
+    if (ids.has(p.id)) { out.add(p.id); continue; }
+    const [lng, lat] = p.lngLat;
+    for (const m of located) {
+      if (Math.abs(m.lat - lat) > reachLat) continue;
+      const d = Math.hypot((m.lng - lng) * metresPerLng(lat), (m.lat - lat) * 111320);
+      if (d > SAME_NAME_NEAR_M) continue;
+      const names = [p.text, ...(p.aliases ?? [])];
+      if (names.some(n => (d <= SIMILAR_NAME_NEAR_M && similarNames(m.name, n)) || spellingVariants(m.name, n))) { out.add(p.id); break; }
+    }
+  }
+  return out;
+}
