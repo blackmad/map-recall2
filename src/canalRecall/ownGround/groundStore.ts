@@ -473,6 +473,15 @@ export class GroundStore {
     return pierTopAt(piers, x, y, wet, (px, py) => this.waterZ(px, py));
   }
 
+  /** Is a game-frame point over resident water (the cell's water polygons)? Undefined where its cell's water is not resident. */
+  wetAt(x: number, y: number): boolean | undefined {
+    const geo = this.waterResident.get(this.cellAt(x, y));
+    if (!geo) return undefined;
+    let wet = this.wetTests.get(geo);
+    if (!wet) { wet = waterTest(geo.polygons, true); this.wetTests.set(geo, wet); }
+    return wet(x, y);
+  }
+
   /** elevation-v1 storage metres → game local metres. */
   toScene = (x: number, y: number): Vec2 => { const [lng, lat] = localToLngLat(this.elevation, x, y); return toLocal(lng, lat); };
 

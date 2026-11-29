@@ -39,7 +39,7 @@ import { clampToDrawLimit, currentDrawLimit } from '../engine/drawLimit';
 import { COVERED_GROUND_INSTALLS_PER_FRAME } from '../engine/startHold';
 import { HIGH_ANISOTROPY, pageTextureParams } from '../look/texturePolicy.js';
 import { farRailDrapeFlag, farRailFlag, installRailStripes, railMinPxFlag, railStripesFlag } from './railStripes.js';
-import { GroundStore, httpFetchBytes, toLocal, WATER_Z, type ReliefTileLoader, type Rect } from './groundStore.js';
+import { GroundStore, httpFetchBytes, toLocal, fromLocal, WATER_Z, type ReliefTileLoader, type Rect } from './groundStore.js';
 import { BuildRetries, groundEarlyWorkersFlag, groundFirstAloneFlag, groundParallelInitFlag, groundRequeueFlag, railRetryFlag } from './groundResidency.js';
 import { applyLocalToRdInto, readGroundTile } from './heightField.js';
 import { poolReliefLoader } from './reliefDecode.js';
@@ -52,6 +52,7 @@ import { GROUND_LAYERS, PARK_RANK, type BuiltCell, type CellDetail, type GroundL
 import { gpuMeshBytes, isCompact, type GpuMesh } from './compactMesh.js';
 import { groundParticipant, GROUND_ORDER, ndcOf } from './sharedFrameGround.js';
 import { footprintBase, frontBase, FRONT_OUT_M } from './placement.js';
+import { bridgeHouseSeat, bridgeHousesOn, pierMesh, ringArea, BRIDGE_HOUSE_MAX_AREA_M2, BRIDGE_HOUSE_BESIDE_M, type BridgeHouseSeat } from './bridgeHouses.js';
 import { cutMesh, disposeTiles, setTileReach } from '../rendererShared/tiledGeometry.js';
 import { cellTileGrid, type CellTile } from './cellTiles.js';
 import { inTouchRing, residentRadius, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewReachM } from '../engine/worldStreamer.js';
@@ -701,6 +702,7 @@ export class OwnGround {
   update(lngLat: LngLat, zoom: number, pitchDeg = 60, focus?: LngLat | null): void {
     // The first game update plans the whole ring (the hold asked only the first few, groundPrefetch.ts).
     if (!this.gameUpdated) { this.gameUpdated = true; this.stopPrefetch(); this.residencyAt = null; }
+    if (this.piersDirty) this.syncBridgePiers();
     this.place(lngLat, zoom, pitchDeg, focus);
   }
 
@@ -1524,6 +1526,8 @@ export class OwnGround {
    */
   footprintBase(ring: readonly LngLat[]): number | null | undefined {
     if (!this.ready || ring.length < 3) return undefined;
+    // Lane r24-c (note c361c847): a booth on or beside a bridge deck sits on the deck top (bridgeHouses.ts).
+    if (bridgeHousesOn()) { const seat = this.bridgeHouse(ring); if (seat) return seat.base; }
     if (!baseMemoOn()) return this.computeFootprintBase(ring, null);
     const store = this.store, fronts = groundFrontsOn(), field = store.field;
     const v0 = field.version, v1 = store.surface.cutVersion, v2 = store.surface.fallbackZ;
@@ -1543,6 +1547,74 @@ export class OwnGround {
     if (base !== undefined) this.baseMemo.set(ring, { field: v0, cuts: v1, fallback: v2, fronts, store, surface: store.surface, f: field, base, box });
     return base;
   }
+  /**
+   * A footprint's bridge-house seat (bridgeHouses.ts), or null. Remembered per ring once its water and relief are
+   * resident, against the number of decks placed (a deck placed later asks again). A 'pier' seat registers its pier
+   * (drawn by syncBridgePiers) and every seat its box, inside which the wall feet do not drape (footHeight).
+   */
+  private bridgeHouse(ring: readonly LngLat[]): BridgeHouseSeat | null {
+    const decks = this.store.surface.decks, hit = this.bridgeMemo.get(ring);
+    if (hit && hit.decks === decks.length && hit.store === this.store) return hit.seat;
+    const local = ring.map(p => toLocal(p[0], p[1]) as Vec2);
+    if (local.length > 1 && local[0][0] === local[local.length - 1][0] && local[0][1] === local[local.length - 1][1]) local.pop();
+    const remember = (seat: BridgeHouseSeat | null) => { this.bridgeMemo.set(ring, { decks: decks.length, store: this.store, seat }); return seat; };
+    if (local.length < 3 || Math.abs(ringArea(local)) > BRIDGE_HOUSE_MAX_AREA_M2) return remember(null);
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const [x, y] of local) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    const pad = BRIDGE_HOUSE_BESIDE_M + 1;
+    if (!this.store.surface.decksIn(x0 - pad, y0 - pad, x1 + pad, y1 + pad)) return remember(null);
+    // Not yet resident: the relief rule answers for now, and the next call asks again.
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    if (this.store.wetAt(cx, cy) === undefined || !local.every(p => this.store.hasRelief(p[0], p[1]))) return null;
+    const store = this.store;
+    const seat = bridgeHouseSeat(local, { wet: (x, y) => store.wetAt(x, y) === true, decks, waterZ: (x, y) => store.waterZ(x, y) }, frontBase(local, store.surface.ground).base);
+    if (seat) {
+      const key = `${cx.toFixed(1)},${cy.toFixed(1)}`;
+      if (!this.bridgeHouses.has(key)) {
+        this.bridgeHouses.set(key, { local, seat, box: [x0 - 0.3, y0 - 0.3, x1 + 0.3, y1 + 0.3] });
+        if (seat.kind === 'pier') this.piersDirty = true;
+      }
+    }
+    return remember(seat);
+  }
+  private bridgeMemo = new WeakMap<readonly LngLat[], { decks: number; store: GroundStore; seat: BridgeHouseSeat | null }>();
+  /** Bridge houses seen so far, by centroid (local metres): their seats, outlines and boxes (bridgeHouse). */
+  private readonly bridgeHouses = new Map<string, { local: Vec2[]; seat: BridgeHouseSeat; box: [number, number, number, number] }>();
+  private piersDirty = false;
+  private pierMeshObj: any = null;
+  /** Bridge houses seen so far, for diagnostics and the e2e (centroid lng/lat, seat). */
+  bridgeHouseList(): { at: LngLat; seat: BridgeHouseSeat }[] {
+    return [...this.bridgeHouses.values()].map(h => {
+      const cx = h.local.reduce((t, p) => t + p[0], 0) / h.local.length, cy = h.local.reduce((t, p) => t + p[1], 0) / h.local.length;
+      return { at: fromLocal(cx, cy) as LngLat, seat: h.seat };
+    });
+  }
+  /** The piers under the 'pier' bridge houses: one vertex-coloured mesh, rebuilt when a new one registers. */
+  private syncBridgePiers(): void {
+    if (!this.piersDirty || !this.THREE) return;
+    this.piersDirty = false;
+    const THREE = this.THREE;
+    if (this.pierMeshObj) { this.root.remove(this.pierMeshObj); this.pierMeshObj.geometry.dispose(); this.pierMeshObj = null; }
+    const m = emptyMesh(true);
+    for (const h of this.bridgeHouses.values()) if (h.seat.kind === 'pier') pierMesh(h.local, h.seat, m);
+    if (!m.indices.length) return;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(m.positions), 3));
+    // Vertex colours are authored in sRGB; three expects linear (as packedGeometry).
+    g.setAttribute('color', new THREE.BufferAttribute(Float32Array.from(m.colors!, c => Math.pow(c, 2.2)), 3));
+    g.setIndex(new THREE.BufferAttribute(Uint32Array.from(m.indices), 1));
+    g.computeVertexNormals();
+    g.computeBoundingSphere();
+    const material = this.base.deckBody ?? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 });
+    const mesh = new THREE.Mesh(g, material);
+    mesh.name = 'bridge-house-piers';
+    mesh.castShadow = true; mesh.receiveShadow = true;
+    mesh.matrixAutoUpdate = false;
+    this.root.add(mesh);
+    this.pierMeshObj = mesh;
+    this.frame?.invalidateShadows?.();
+  }
+
   private baseMemo = new WeakMap<readonly LngLat[], { field: number; cuts: number; fallback: number; fronts: boolean; store: GroundStore; surface: unknown; f: unknown; base: number | null; box: Float64Array }>();
   /** footprintBase memo hits and misses (diagnostics, the desktop-power probe). */
   readonly baseMemoStats = { hits: 0, misses: 0 };
@@ -1572,7 +1644,11 @@ export class OwnGround {
    */
   get footHeight(): HeightFn | null {
     if (!groundFrontsOn()) return null;
-    return this.footHeightFn ??= (x: number, y: number) => (this.store.hasRelief(x, y) ? this.store.surface.ground(x, y) : NaN);
+    return this.footHeightFn ??= (x: number, y: number) => {
+      // A bridge house's wall feet stay at its base: the deck or its pier is under them, not the relief (lane r24-c).
+      if (this.bridgeHouses.size && bridgeHousesOn()) for (const h of this.bridgeHouses.values()) { const b = h.box; if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) return NaN; }
+      return this.store.hasRelief(x, y) ? this.store.surface.ground(x, y) : NaN;
+    };
   }
   private footHeightFn: HeightFn | null = null;
 
