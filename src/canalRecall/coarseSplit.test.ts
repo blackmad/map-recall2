@@ -58,7 +58,7 @@ const a = box('bag:a', 4.8870, 52.3770), b = box('bag:b', 4.8876, 52.3772), c = 
 
 function streamer(split: boolean): any {
   const map = { getZoom: () => 17, triggerRepaint() {}, getCanvas: () => ({}) } as never;
-  const tb = new ThreeBuildings(map, {} as never, 'storybook', { detail: 'full' }) as any;
+  const tb = new ThreeBuildings(map, {} as never, 'photo', { detail: 'full' }) as any;
   tb.coarseSplit = split;
   return tb;
 }

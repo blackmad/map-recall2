@@ -38,7 +38,7 @@ const textures = (name: string) => ({ colour: { name, userData: { bytes: 1 } }, 
 const map = { getCanvas: () => ({ addEventListener() {} }), triggerRepaint() {}, getZoom: () => 18 };
 const ml = { MercatorCoordinate: { fromLngLat: () => ({ x: 0, y: 0, z: 0, meterInMercatorCoordinateUnits: () => 1 }) } };
 const initial = deferred(), photo = deferred();
-const t: any = new ThreeBuildings(map as any, ml as any, 'procedural');
+const t: any = new ThreeBuildings(map as any, ml as any, 'photo');
 t.pump = () => {}; // Run queued adapter jobs explicitly, keeping the production queue and worker handler.
 // Worker replies stage and install on later frames (6370811e7); drain the real staging queue as those frames would.
 t.scheduleStage = () => {};
@@ -46,11 +46,11 @@ t.scheduleStage = () => {};
 // Its replies reach the layer through the pool's own message handler.
 const poolWorker = (): WorkerStub => { assert.ok(stubs.length, 'chunk builds started the worker pool'); return stubs[0]; };
 const deliver = (message: any) => { poolWorker().reply(message); while (t.staged.length) t.drainStaged(); };
-t.texturesFor = (look: string) => look === 'procedural' ? initial.promise : photo.promise;
+t.texturesFor = (look: string) => photo.promise;
 // What the shared frame's onAttach does (the facades' own layer went with L1 step 6).
 t.THREE = THREE; t.setup(map, new THREE.WebGLRenderer(), new THREE.Camera(), new THREE.Scene());
 const firstSwitch = t.setLook('photo'); photo.resolve(textures('photo')); await firstSwitch;
-initial.resolve(textures('procedural')); await Promise.resolve();
+initial.resolve(textures('stale')); await Promise.resolve();
 assert.equal(t.getLook(), 'photo');
 assert.equal(t.material.uniforms.cells.value.name, 'photo', 'late initial atlas cannot overwrite a completed PHOTO switch');
 assert.equal(t.ready, true, 'newest mode can become ready without waiting for obsolete initialization');
@@ -59,28 +59,8 @@ t.setFeatures([f]); while (t.pending.length) t.pending.shift()();
 const worker: WorkerStub = poolWorker(), first = worker.messages.at(-1); deliver(first);
 const firstMesh = t.chunks.get(first.key).mesh;
 assert.equal(firstMesh.material.uniforms.cells.value.name, 'photo');
-// An old PHOTO job is in flight when STORYBOOK is requested.
-t.rebuild(first.key, [f]); const obsolete = worker.messages.at(-1);
-const storybook = deferred(); t.texturesFor = (look: string) => look === 'storybook' ? storybook.promise : Promise.resolve(textures(look));
-const pendingStorybook = t.setLook('storybook');
-deliver(obsolete);
-assert.equal(t.chunks.get(first.key).mesh, firstMesh, 'request synchronously invalidates old worker replies before textures resolve');
-assert.equal(firstMesh.material.uniforms.cells.value.name, 'photo', 'resident geometry retains its matching old atlas while a new one loads');
-storybook.resolve(textures('storybook')); await pendingStorybook;
-assert.equal(firstMesh.material.uniforms.cells.value.name, 'photo', 'activating STORYBOOK does not recolor old PHOTO geometry through a shared material');
-while (t.pending.length) t.pending.shift()(); const storybookJob = worker.messages.at(-1); deliver(storybookJob);
-const storybookMesh = t.chunks.get(first.key).mesh;
-assert.notEqual(storybookMesh, firstMesh);
-assert.equal(storybookMesh.material.uniforms.cells.value.name, 'storybook', 'new geometry and its palette/atlas install together');
-// Return to the original mode while a different texture request is still unresolved.
-const slowProcedural = deferred(); t.texturesFor = (look: string) => look === 'procedural' ? slowProcedural.promise : Promise.resolve(textures(look));
-const older = t.setLook('procedural'), latest = t.setLook('photo'); await latest;
-slowProcedural.resolve(textures('procedural')); await older;
-assert.equal(t.getLook(), 'photo'); assert.equal(t.material.uniforms.cells.value.name, 'photo', 'the most recent request wins even if old textures resolve last');
-deliver(storybookJob);
-assert.equal(t.chunks.get(first.key).mesh, storybookMesh, 'a previous mode cannot replace geometry after the next mode is ready');
-while (t.pending.length) t.pending.shift()(); deliver(worker.messages.at(-1));
-assert.equal(t.chunks.get(first.key).mesh.material.uniforms.cells.value.name, 'photo');
+// The look switches between Photo, Painted and Storybook were exercised here until the one-look ruling (2026-11-29,
+// #405); setLook('photo') survives as the texture bind and context-restore path checked above.
 // A cached older feature list must not overwrite a tile that changed while awaiting its reply.
 t.rebuild(first.key, [f]); const staleFeatureJob = worker.messages.at(-1);
 const updated = { ...f, properties: { ...f.properties, height: 17 } }; t.setFeatures([updated]);
@@ -101,4 +81,4 @@ assert.equal(t.inflightOptions.size, 1); t.setFeatures([]);
 assert.equal(t.inflightOptions.size, 0, 'evicted tiles release captured build inputs');
 deliver(evictedJob);
 assert.equal(t.chunks.size, 0, 'late evicted tile cannot reinstall geometry');
-console.log('Building mode transition regressions passed: delayed initialization, stale workers, atomic chunk materials, rapid cycles and newer tile sources.');
+console.log('Building texture-bind regressions passed: delayed initialization, stale workers and newer tile sources.');

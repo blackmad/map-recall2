@@ -73,14 +73,14 @@ const DOOR_ITEMS = ['stoop', 'double-stoop', 'gable-stone', 'door-pediment', 'do
   process.env.STRUCTURE_PRIOR = '0'; resetStructurePriorFlag();
   const feature = { type: 'Feature' as const, properties: { id: 'double-door-regression', height: 14, minHeight: 0, facade: 'c19-priorBrickRed', facadeStyle: 'c19', constructionYear: 1890, shopQuiet: true }, geometry: { type: 'Polygon', coordinates: [[ll(0, 0), ll(7, 0), ll(7, 12), ll(0, 12), ll(0, 0)]] } };
   try {
-    for (const look of ['photo', 'storybook', 'procedural'] as const) {
+    for (const look of ['photo'] as const) {
       const contexts: ExtraContext[] = [];
       extraUsage.record = c => { if (c.layout.doorBays.length) contexts.push(c); };
       buildFeatureChunk([feature], look, 'extras', new Float32Array([-20, -4, 20, -4]));
       assert.ok(contexts.length, `${look}: entrance context reached the extras builder`);
       for (const c of contexts) {
         assert.ok(c.openings, `${look}: exact texture openings supplied`);
-        const expected = look === 'procedural' ? 0.5 : 0.14 + 59 / 520;
+        const expected = 0.14 + 59 / 520;
         assert.ok(Math.abs(c.openings.door.axis - expected) < 1e-9, `${look}: entrance details align with the painted door`);
         const sink = new ExtraSink(9999), d = doorSpan(c)!;
         WALL_COMPONENTS.find(comp => comp.id === 'portiek')!.build(c, sink, 0.4);

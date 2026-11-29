@@ -1,11 +1,10 @@
-// A gallery of every custom building asset: facade cells for each look, shopfronts,
+// A gallery of every custom building asset: the photo look's facade cells, shopfronts,
 // roof and dormer textures, 3D roof and gable thumbnails, palettes, landmark kits.
 // Static page (`building-gallery.html`), not linked from the app. Cells are tinted
 // exactly as the game's shader does: colour x mix(1, wall, mask.r) x mix(1, accent, mask.g).
 
-import { CELL_KINDS, CELL_PX, CELL_VARIANTS, paintCell, STYLE_DIMS } from './facadeCells.js';
-import { FACADE_STYLES, mutedWallHex } from './genericFacades.js';
-import { CONTEXTUAL_BUILDING_COLOURS, FACADE_STYLE_COLOURS, PALETTES, PERIOD_WALLS, PHOTO_WALLS, ROOF_TONES, STORYBOOK_WALLS } from './look/palette.js';
+import { CELL_PX } from './facadeCells.js';
+import { PALETTES, PERIOD_WALLS, PHOTO_WALLS, ROOF_TONES } from './look/palette.js';
 import { BAY_ENTRIES, BAY_STYLES, bayVariant } from './bayLook.js';
 import { bayTextures, type Look } from './bayTextures.js';
 import { ROOF_CELL_KINDS, paintRoofCell } from './roofCells.js';
@@ -48,22 +47,12 @@ async function main() {
   const brick = new Image(); brick.src = new URL('materials/ambientcg/Bricks057/colour.jpg', document.baseURI).href;
   try { await brick.decode(); } catch { /* flat brick */ }
 
-  // 1. Painted (procedural) cells, tinted by the style's own palette.
-  const painted = section('Painted: procedural facade cells', 'The default three.js look. Each style has two variants (a) and (b) and five cell kinds: upper storey, ground floor, door, bare wall and shopfront. Tinted by the style\'s period wall colours.');
-  for (const style of FACADE_STYLES) for (let v = 0; v < CELL_VARIANTS; v++) {
-    const dims = STYLE_DIMS[style], wall = hex(mutedWallHex(CONTEXTUAL_BUILDING_COLOURS[FACADE_STYLE_COLOURS[style][v % FACADE_STYLE_COLOURS[style].length]]));
-    const row = el('div', { cls: 'cells' });
-    for (const kind of CELL_KINDS) { const px = paintCell(style, kind, v); row.append(tile(compose(opaque(px), maskFromAlpha(px), wall, [255, 255, 255], 120), kind)); }
-    painted.append(el('div', { cls: 'group' }, el('h3', {}, `${style} (${'ab'[v]})`, el('small', {}, ` bay ${dims.bay} m, storey ${dims.storey} m, ground ${dims.ground} m`)), row));
-  }
-
-  // 2. Bay looks.
-  const walls: Record<Look, readonly string[]> = { photo: PHOTO_WALLS, storybook: STORYBOOK_WALLS };
+  // 1. Bay drawings (the photo look, the game's only Building look since 2026-11-29, #405).
+  const walls: Record<Look, readonly string[]> = { photo: PHOTO_WALLS };
   const blurbs: Record<Look, string> = {
     photo: 'Real brick photograph under drawn sash windows, shutters, fanlit doors; brick softened and lifted as in the game.',
-    storybook: 'Softly painted, natural colours, thin outlines.',
   };
-  for (const look of ['photo', 'storybook'] as const) {
+  for (const look of ['photo'] as const) {
     const grid = section(`${look[0].toUpperCase()}${look.slice(1)}: bay drawings`, `${blurbs[look]} Every window style, shopfront type and bare wall for each period archetype (canal, school, modern).`);
     const palette = PALETTES[look];
     const cells = new Map<string, { colour: Uint8Array; mask: Uint8Array }>();
@@ -80,30 +69,30 @@ async function main() {
       calmBayLayers(colourArr, maskArr, 1, look);
       cells.set(`${entry.layer}`, { colour: colourArr, mask: maskArr });
       const arche = entry.archetype as 'canal' | 'c19' | 'school' | 'modern';
-      const wallHex = (look === 'storybook' ? walls[look] : PHOTO_WALLS)[(entry.layer * 3) % walls[look].length];
+      const wallHex = (PHOTO_WALLS)[(entry.layer * 3) % walls[look].length];
       const v = bayVariant(entry);
       const detail = `${v.windows}w ${v.shape}${v.shutters ? ' shutters' : ''}${v.paintedFrames ? ' painted' : ''}`;
       grid.append(tile(compose(colourArr, maskArr, hex(wallHex), hex(palette[arche].accents[(entry.layer * 5) % palette[arche].accents.length]), 150), `${entry.archetype} / ${entry.kind}`, entry.kind === 'upper' || entry.kind === 'ground' || entry.kind === 'groundDoor' ? detail : ''));
     }
   }
 
-  // 3. Roof and dormer textures.
+  // 2. Roof and dormer textures.
   const roofTex = section('Roof, dormer and flat-surface textures', 'One cell serves every roof colour.');
   for (const kind of ROOF_CELL_KINDS) {
     const px = paintRoofCell(kind), tint = hex(kind === 'tile' ? '#b5543a' : kind === 'slate' ? '#4a525d' : kind === 'dormer' ? '#a24d38' : '#d9b24c');
     roofTex.append(tile(compose(opaque(px), maskFromAlpha(px), tint, [255, 255, 255], 140), kind));
   }
 
-  // 4. Palettes.
+  // 3. Palettes.
   const pal = section('Palettes', 'Wall colours per look, and the roof tones. Photo reds dominate.');
-  pal.append(swatches(PHOTO_WALLS, 'Photo walls'), swatches(STORYBOOK_WALLS, 'Storybook walls'));
-  for (const look of ['photo', 'storybook'] as const) for (const [period, hexes] of Object.entries(PERIOD_WALLS[look])) if (hexes) pal.append(swatches([...hexes], `${look} walls, ${period}`));
-  for (const look of ['procedural', 'photo', 'storybook'] as const) pal.append(swatches([...ROOF_TONES[look].tile, ...ROOF_TONES[look].slate], `Roofs, ${look}`));
+  pal.append(swatches(PHOTO_WALLS, 'Photo walls'));
+  for (const look of ['photo'] as const) for (const [period, hexes] of Object.entries(PERIOD_WALLS[look])) if (hexes) pal.append(swatches([...hexes], `${look} walls, ${period}`));
+  for (const look of ['photo'] as const) pal.append(swatches([...ROOF_TONES[look].tile, ...ROOF_TONES[look].slate], `Roofs, ${look}`));
   pal.append(swatches(Object.values(MAT_HEX), `Landmark materials (${Object.keys(MAT_HEX).join(', ')})`));
-  for (const look of ['photo', 'storybook'] as const) for (const arche of ['canal', 'c19', 'school', 'modern'] as const) pal.append(swatches(PALETTES[look][arche].accents, `${look} accents, ${arche}`));
+  for (const look of ['photo'] as const) for (const arche of ['canal', 'c19', 'school', 'modern'] as const) pal.append(swatches(PALETTES[look][arche].accents, `${look} accents, ${arche}`));
   void BAY_STYLES;
 
-  // 5. Roof and gable 3D thumbnails.
+  // 4. Roof and gable 3D thumbnails.
   const roofs = section('Roofs and gables in 3D', 'Every roof kind and Amsterdam gable shape (roofMesh.ts), white accents on, on a 5.5 x 13 m footprint (wider kinds on 10 x 16 m).');
   const THREE = (window as any).CanalRecallThree?.THREE;
   if (THREE) {
@@ -137,7 +126,7 @@ async function main() {
     void gableProfile;
   }
 
-  // 6. Landmark kits and the generator playground: their own pages (one shared WebGL context, deep links).
+  // 5. Landmark kits and the generator playground: their own pages (one shared WebGL context, deep links).
   const kits = section('Landmark kits and the house playground (live 3D)', 'Two pages built from the game\'s own code. The landmark gallery shows every individually modelled kit over grey context (?kit=Westerkerk opens one). The house playground builds a house or terrace with the generic facade, roof and shopfront generators, or loads a real building.');
   for (const [href, title, blurb] of [['landmark-gallery.html', 'Landmark gallery', 'every individually modelled landmark, orbit and zoom, triangle counts'], ['house-playground.html', 'House playground', 'period, year, size, look, gable, roof, shopfront, seed; or a real building']] as const) {
     kits.append(el('a', { href, cls: 'tilelink' } as any, el('b', {}, title), ` ${blurb}`));

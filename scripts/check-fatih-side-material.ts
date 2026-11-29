@@ -16,7 +16,7 @@ assert.equal(bayLookFor(id,null,raw.properties.height,'photo').archetype,'modern
 const feature=decorateKitRoof(raw), b=meshBuildingFor(feature,'photo')!;
 assert.equal(b.plainLayer,FATIH_MASONRY_LAYER);
 assert.equal(b.wallHex,'#6a3a2e');
-for(const look of ['photo','procedural','untextured'] as const){
+for(const look of ['photo'] as const){
  const building=meshBuildingFor(feature,look)!;
  assert.equal(building.heightM,16,'material does not raise nave to tower height');
  if(look!=='photo')assert.notEqual(building.plainLayer,FATIH_MASONRY_LAYER);

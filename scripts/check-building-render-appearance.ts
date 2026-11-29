@@ -20,10 +20,6 @@ const sample = fixtures[0], explicit = { ...sample, properties: { ...sample.prop
 const tagged = decorateFacade(decorateBuildingFeature(explicit, new Map()));
 assert.equal(tagged.properties.facadeMappedColour, '#64594e');
 assert.equal(meshBuildingFor(tagged, 'photo')?.wallHex, '#64594e', 'trusted mapped wall survives PHOTO palette selection exactly');
-for (const look of ['storybook'] as const) {
-  const expected = bayLookFor(explicit.properties.id, explicit.properties.constructionYear, explicit.properties.height, look, 'quiet');
-  assert.equal(meshBuildingFor(tagged, look)?.wallHex, expected.wallHex, `${look} keeps its established palette`);
-}
 const material = decorateFacade(decorateBuildingFeature({ ...sample, properties: { ...sample.properties, material: 'concrete' } }, new Map()));
 assert.equal(material.properties.facadeMappedColour, undefined, 'a material hue is not labeled as a mapped wall color');
 assert.equal(material.properties.facadeMaterialColourPrior, '#b9b8b2');

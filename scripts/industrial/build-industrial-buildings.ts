@@ -155,7 +155,7 @@ if (!args.has('--no-draw')) {
     for (const r of await loadTile(tile, chain)) {
       const id = String(r.styled.properties.id ?? '');
       if (!want.has(id)) continue;
-      const b = meshBuildingFor(r.styled as any, 'storybook');
+      const b = meshBuildingFor(r.styled as any, 'photo');
       if (!b) continue;
       const ground = b.layers ? BAY_ENTRIES[b.layers.ground] : undefined;
       draws.set(id, { bare: !!b.bare, windows: !b.bare && !b.plainWalls, shop: !b.bare && !b.plainWalls && (!!b.shopfront || (!!ground && ground.kind !== 'ground' && ground.kind !== 'groundDoor')), largeTier: !!r.styled.properties.largeTier });

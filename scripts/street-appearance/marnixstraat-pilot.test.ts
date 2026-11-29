@@ -54,7 +54,7 @@ test('native merged wall chunk exposes both halves of every principal window; ro
 });
 
 test('source assembly survives coarse/detail and look switches; controls remain identical and malformed registrations reject',()=>{
- for(const look of ['photo','storybook','procedural'] as const)for(const mode of ['walls','coarse'] as const){
+ for(const look of ['photo'] as const)for(const mode of ['walls','coarse'] as const){
   const candidate=buildFeatureChunk(rowFeatures,look,mode,streets,profiles,contextFeatures);
   assert.equal(candidate.buildingCount,8);assert(candidate.indices.length/3>5000,'Source openings remain in wall chunk at coarse LOD');
  }

@@ -24,7 +24,7 @@ import {buildTransportedEnvelopeChunk,diagnosticEnvelopeTransport,EMPTY_ENVELOPE
 // per style instead of one per style x colour, and walls laid out in whole bays
 // and storeys so openings line up with the building.
 
-import { CELL_LAYER_COUNT, CELL_PX, STYLE_DIMS, cellLayer, CELL_KINDS, CELL_VARIANTS, paintCell, paintFatihMasonryCell } from './facadeCells.js';
+import { CELL_LAYER_COUNT, CELL_PX, STYLE_DIMS, cellLayer, CELL_KINDS, CELL_VARIANTS, paintFatihMasonryCell } from './facadeCells.js';
 import { ROOF_CELL_M, paintRoofLayers } from './roofCells.js';
 import { FACADE_TIER_GLSL, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, cellTapsEnabled, cellTapsOptions, cellTapsUniform, facadeTierAnisoEnabled, facadeTierAnisoUniform, facadeTierUniform, roofTierUniform } from './roofTier.js';
 import { pageCoarsePointer, pageTextureParams, pageTextureTier, texturePolicyFlag, type TextureParams } from './look/texturePolicy.js';
@@ -45,7 +45,7 @@ import { bayTextures, releaseBayTextures, type Look } from './bayTextures.js';
 import { KITS, KIT_HIDE_IDS, KIT_MODELLED_IDS, KIT_PART_IDS, decorateKitRoof, kitGeometry, kitMergeOn, type KitPartGeometry, type PartInput } from './landmarkKits.js';
 import { FRONT_LIST, FRONT_PART_IDS, decorateFront } from './landmarkFrontData.js';
 import { frontKitGeometry } from './landmarkFronts.js';
-import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN, lookHex } from './look/palette.js';
+import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN } from './look/palette.js';
 import { litFacadeWallGain } from './look/sunny.js';
 import { decorateShopfront, setShopfronts, setShopTemplates } from './shopfronts.js';
 import { retailGroundOn } from './retailTemplates.js';
@@ -56,7 +56,7 @@ import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
 import { FALLBACK_REACH_M, SegmentGrid, streetSegments } from './streetFronts.js';
 import { buildPrismGrid, buildPrismIndex, pickPrismGrid, type PrismEntry, type PrismGrid } from './prismPick.js';
 import { chunkKeyDistanceM } from './chunkKeyDistance.js';
-import { ORIGIN, asPolygons, cellSetOf, type BuildingLook, type Feature } from './threeBuildingFeatures.js';
+import { ORIGIN, asPolygons, type BuildingLook, type Feature } from './threeBuildingFeatures.js';
 export { ORIGIN, type BuildingLook };
 import { FACADE_STYLES, type FacadeStyle } from './genericFacades.js';
 import { validateStreetAppearanceCatalog, type StreetAppearanceCatalog, type StreetAppearanceProfile } from './streetAppearance.js';
@@ -180,8 +180,6 @@ precision highp float;
 precision highp sampler2DArray;
 uniform sampler2DArray cells;
 uniform sampler2DArray masks;
-// Untextured: the vertex colour alone, no brick, tile or grain from any cell.
-uniform float flatColour;
 uniform float cityFade;
 uniform float cityTone;
 uniform vec3 cityFlat;
@@ -206,7 +204,6 @@ void main() {
   cellTierSample(p, vDist, c, m);
   c = roofTierColour(c, vUv, vLayer, vDist);
   c *= mix(vec3(1.0), vTint, m.r) * mix(vec3(1.0), vAccent, m.g);
-  if (flatColour > 0.5) c = vTint;
   c = hlDesat(c, vHighlight);
   fragColor = vec4(c * vShade, 1.0);
   if (cityTone < 1.0) fragColor.rgb = mix(cityFlat, fragColor.rgb, cityTone);
@@ -355,7 +352,7 @@ export type ThreeBuildingStats = { kitVertices: number; chunks: number; building
  * appended after the bay cells; `slotBase` is where they start. Without it the arrays are
  * exactly the bay cells, as before. Painting is look/paintLookAtlas.ts `paintLookArrays`.
  */
-export async function buildLookTextures(THREE: any, look: 'procedural' | Look, maxAnisotropy: number, size = CELL_PX, options: { slotLayers?: boolean | { colour: Uint8Array; mask: Uint8Array }; sliceMs?: number | (() => number) } = {}): Promise<{ colour: any; mask: any; slotBase: number }> {
+export async function buildLookTextures(THREE: any, look: Look, maxAnisotropy: number, size = CELL_PX, options: { slotLayers?: boolean | { colour: Uint8Array; mask: Uint8Array }; sliceMs?: number | (() => number) } = {}): Promise<{ colour: any; mask: any; slotBase: number }> {
   return lookTexturesOf(THREE, await paintLookArrays(look, size, options), maxAnisotropy);
 }
 
@@ -522,7 +519,7 @@ export class ThreeBuildings {
   private readonly facadeTiles = facadeTilesFlag();
 
 
-  constructor(private readonly map: MapLike, private readonly maplibregl: MaplibreLike, look: BuildingLook = 'procedural', options: { detail?: FacadeDetail } = {}) {
+  constructor(private readonly map: MapLike, private readonly maplibregl: MaplibreLike, look: BuildingLook = 'photo', options: { detail?: FacadeDetail } = {}) {
     this.look = this.requestedLook = look;
     this.detail = options.detail ?? facadeDetailFlag();
     // Nearest-ahead chunk first (chunkRank); `?lookAhead=0` keeps request order.
@@ -621,7 +618,6 @@ export class ThreeBuildings {
     }
     material.uniforms.cells.value = set.colour;
     material.uniforms.masks.value = set.mask;
-    material.uniforms.flatColour.value = LOOK_VARIANTS[look].flatColour ? 1 : 0;
     // Lit facades take the sunny look's wall exposure (look/sunny.ts litFacadeWallGain), in the city look too since its re-level (2026-10-30).
     if (material.uniforms.wallGain) material.uniforms.wallGain.value = litFacadeWallGain(LOOK_VARIANTS[look].litWallGain);
     this.material = material;
@@ -630,7 +626,6 @@ export class ThreeBuildings {
       // Slot meshes (recipe houses, landmarks, building types) follow the look's shading rules, and in the
       // shared frame (one renderer) sample this very array: one texture for every building.
       const city = getCityLook(this.THREE);
-      city.uniforms.flatColour.value = LOOK_VARIANTS[look].flatColour ? 1 : 0;
       if (this.sharedFrame) city.bindAtlas(set);
     }
   }
@@ -708,7 +703,7 @@ export class ThreeBuildings {
     this.requestedLook = look;
     this.invalidateBuilds();
     if (!this.THREE) { this.look = look; return; } // onAdd picks up the latest request
-    const set = await this.texturesFor(cellSetOf(look));
+    const set = await this.texturesFor(look);
     if (token !== this.lookToken) return;
     // Tile arrivals during texture loading may have queued jobs for the former look. Jobs for this look (the first
     // load: the workers build the spawn's chunks while the atlas paints, #129 settle hold) are kept and install now.
@@ -729,13 +724,13 @@ export class ThreeBuildings {
   }
 
   /** Build (once) the colour and tint-mask texture arrays for a look. */
-  private texturesFor(look: 'procedural' | Look): Promise<{ colour: any; mask: any; slotBase: number }> {
+  private texturesFor(look: Look): Promise<{ colour: any; mask: any; slotBase: number }> {
     let set = this.textureSets.get(look);
     if (!set) { this.textureSets.set(look, set = this.buildTextures(look, this.restoring ? RESTORE_TEXTURE_SLICE_MS : undefined)); this.restoring = false; }
     return set;
   }
 
-  private async buildTextures(look: 'procedural' | Look, sliceMs?: number): Promise<{ colour: any; mask: any; slotBase: number }> {
+  private async buildTextures(look: Look, sliceMs?: number): Promise<{ colour: any; mask: any; slotBase: number }> {
     // Size and filtering from the one texture policy (look/texturePolicy.ts): desktop `high` 512 px cells at 16x,
     // everything else (and `?texturePolicy=0`) the 256 / 128 px cells at 16 / 4 they always were.
     const policy = this.texturePolicy();
@@ -764,7 +759,7 @@ export class ThreeBuildings {
    * the 222-layer desktop atlas) and then replace levels 1..N in the same storage (look/arrayMipUpload.ts), so the
    * facades sharpen a moment after they appear. `?cellMips=0` keeps GL's mips. `cellMipsInfo` records the cost.
    */
-  private withColourMips<T extends { colour: any; mask?: any }>(set: T, atlas: LookAtlasArrays, sliceMs?: number, look?: 'procedural' | Look): T {
+  private withColourMips<T extends { colour: any; mask?: any }>(set: T, atlas: LookAtlasArrays, sliceMs?: number, look?: Look): T {
     if (atlas.size & (atlas.size - 1)) return set;
     this.atlasAerialFor(set, atlas, look);
     if (!cellMipsEnabled()) return cellRolloffEnabled() ? this.withRolloffMips(set, atlas, sliceMs, look) : set;
@@ -792,7 +787,7 @@ export class ThreeBuildings {
    * Cache Storage for the restore); off with custom mips, the roll-off chain or footprint taps (they need level 0's
    * own chain or the tier scale they read).
    */
-  private atlasAerialFor(set: { colour: any; mask?: any }, atlas: LookAtlasArrays, look?: 'procedural' | Look): void {
+  private atlasAerialFor(set: { colour: any; mask?: any }, atlas: LookAtlasArrays, look?: Look): void {
     if (!atlasAerialEnabled() || !this.THREE) return;
     const disabled = atlasAerialMeasureOnly() ? 'measure only' : cellMipsEnabled() || cellRolloffEnabled() ? 'custom mips' : this.tapsFor() ? 'footprint taps' : null;
     const sw = new AtlasAerialSwitch({
@@ -857,7 +852,7 @@ export class ThreeBuildings {
    * cascade with each layer's window grid blurred away at the levels where its pitch nears two texels. `?cellRolloff=0`
    * keeps GL's chain; `cellRolloffInfo` records the cost; `?cellMipsKeep=1` keeps the CPU levels for in-page A/B.
    */
-  private withRolloffMips<T extends { colour: any; mask?: any }>(set: T, atlas: LookAtlasArrays, sliceMs?: number, look?: 'procedural' | Look): T {
+  private withRolloffMips<T extends { colour: any; mask?: any }>(set: T, atlas: LookAtlasArrays, sliceMs?: number, look?: Look): T {
     const texture = set.colour, maskTexture = set.mask ?? null, colour = atlas.colour, { size, total } = atlas;
     // The packed mask's bytes (R8, or RG with ?maskFormat=rg) before three's first upload releases them.
     const maskBytes: Uint8Array | null = maskTexture?.image?.data ?? null;
@@ -1241,8 +1236,7 @@ export class ThreeBuildings {
   private openingsFor(key: string, source: readonly Feature[], configs = this.hostWallOpenings): readonly ChunkHostOpeningConfig[] {
     if (key === KIT_KEY || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX)) return [];
     const ids = new Set(source.map(f => String(f.properties.id)));
-    // Reveals belong to this chunk's atlas. A declarative config cannot carry
-    // a photo-layer index into a procedural or untextured look.
+    // Reveals belong to this chunk's atlas: the layer comes from the kit layers, never from the declarative config.
     const revealLayer = this.kitLayers().flat;
     return configs.filter(c => ids.has(c.hostIdentity)).map(c => ({ ...c, revealLayer }))
       .sort((a, b) => a.hostIdentity.localeCompare(b.hostIdentity));
@@ -1671,8 +1665,8 @@ export class ThreeBuildings {
   }
 
   private kitLayers(look: BuildingLook = this.look) {
-    const cells = cellSetOf(look), roofBase = cells === 'procedural' ? CELL_LAYER_COUNT : BAY_LAYER_COUNT;
-    const plain = this.look === 'untextured' ? roofBase + 3 : cells === 'procedural' ? cellLayer('canal', 'plain', 0) : bayLayer('canal', 0, 'plain');
+    const cells = look, roofBase = BAY_LAYER_COUNT;
+    const plain = bayLayer('canal', 0, 'plain');
     return { plain, flat: roofBase + 3, slope: roofBase + 1, fatihMasonry: look === 'photo' ? FATIH_MASONRY_LAYER : undefined };
   }
 
@@ -2414,7 +2408,7 @@ export class ThreeBuildings {
     if (this.lit) this.depthMaterial = createFacadeDepthMaterial(THREE);
     this.materials.set(this.look, this.material);
     const initialLook = this.requestedLook, token = ++this.lookToken;
-    void this.texturesFor(cellSetOf(initialLook)).then(set => {
+    void this.texturesFor(initialLook).then(set => {
       // A newer mode can finish before the initial atlas. Never overwrite it.
       if (token !== this.lookToken) return;
       // The chunks of this look the workers built while the atlas painted (pump) are kept and install now (#129: the
@@ -2506,7 +2500,7 @@ export class ThreeBuildings {
   }
 
   /** The window table texture of a look's atlas (look/windowTable.ts), once per cell set; null when off or empty. */
-  private windowTableFor(cells: 'procedural' | Look): any {
+  private windowTableFor(cells: Look): any {
     if (!this.windowSdf) return null;
     if (!this.windowTables.has(cells)) {
       const data = windowTableData(cells);
@@ -2537,15 +2531,15 @@ export class ThreeBuildings {
   private newMaterial(): any {
     const THREE = this.THREE;
     // The pantile and slate cells (the planned roofs' slope layers) coarsen with distance; every other layer is left alone.
-    const roofBase = cellSetOf(this.look) === 'procedural' ? CELL_LAYER_COUNT : BAY_LAYER_COUNT;
-    const roofLayers = this.look === 'untextured' ? ROOF_LAYERS_OFF : [roofBase, roofBase + 2];
+    const roofBase = BAY_LAYER_COUNT;
+    const roofLayers = [roofBase, roofBase + 2];
     if (this.cityLook) {
       // One shader for every building mesh (look/cityLook.ts); chunks keep their own uniforms per look.
       const variant = LOOK_VARIANTS[this.look];
       const cellDebug = cellDebugMode();
       // Analytic windows (look/windowSdf.ts, lane R2-A #228): only for a look whose table has windows; the define,
       // the program key suffix and the table upload are all absent with `?windowSdf=0`.
-      const windowTable = this.windowTableFor(cellSetOf(this.look));
+      const windowTable = this.windowTableFor(this.look);
       const lodBias = this.lodBiasFor(!!windowTable), aniso = this.anisoFor();
       const anisoUniform = aniso != null ? facadeTierAnisoUniform(aniso) : null;
       const taps = this.tapsFor();
@@ -2555,21 +2549,20 @@ export class ThreeBuildings {
         ...(windowTable ? { windowTable: { value: windowTable } } : {}),
         ...(lodBias != null ? { cellLodBias: { value: lodBias } } : {}),
         ...(taps ? { cellTaps: { value: taps.cellTaps }, cellTapsSdf: { value: taps.cellTapsSdf } } : {}),
-        flatColour: { value: variant.flatColour ? 1 : 0 }, wallGain: { value: litFacadeWallGain(variant.litWallGain) },
+        wallGain: { value: litFacadeWallGain(variant.litWallGain) },
         roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() },
       }));
     }
     if (this.lit) {
-      const windowTable = this.windowTableFor(cellSetOf(this.look));
+      const windowTable = this.windowTableFor(this.look);
       const material = createLitFacadeMaterial(THREE, { cityFlat: { value: CITY_FLAT }, roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() } }, { ...(windowTable ? { windowTable } : {}), farWindows: this.farWindows, lodBias: this.lodBiasFor(!!windowTable), aniso: this.anisoFor(), taps: this.tapsFor() });
-      material.uniforms.flatColour.value = LOOK_VARIANTS[this.look].flatColour ? 1 : 0;
       if (material.uniforms.wallGain) material.uniforms.wallGain.value = litFacadeWallGain(LOOK_VARIANTS[this.look].litWallGain);
       return material;
     }
     const aniso = this.anisoFor(), anisoUniform = aniso != null ? facadeTierAnisoUniform(aniso) : null;
     return new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3, vertexShader: VERTEX, fragmentShader: FRAGMENT, defines: { ...highlightDefines(), ...(anisoUniform ? { CELL_TIER_ANISO: '' } : {}) },
-      uniforms: { cells: { value: null }, masks: { value: null }, flatColour: { value: LOOK_VARIANTS[this.look].flatColour ? 1 : 0 }, cityFade: { value: 1 }, cityTone: { value: 1 }, cityFlat: { value: CITY_FLAT }, roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() }, ...(anisoUniform ? { cellAniso: { value: anisoUniform.cellAniso }, cellAnisoRule: { value: anisoUniform.cellAnisoRule } } : {}) }, side: THREE.FrontSide,
+      uniforms: { cells: { value: null }, masks: { value: null }, cityFade: { value: 1 }, cityTone: { value: 1 }, cityFlat: { value: CITY_FLAT }, roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() }, ...(anisoUniform ? { cellAniso: { value: anisoUniform.cellAniso }, cellAnisoRule: { value: anisoUniform.cellAnisoRule } } : {}) }, side: THREE.FrontSide,
     });
   }
 

@@ -9,7 +9,6 @@ import { openRoute } from './helpers';
 // houses (Bilderdijkstraat) and generic streamed extrusions.
 //
 //   LOOK_SHOTS_OUT=artifacts/look/before PW_OFFLINE_MAP=1 PW_PORT=4424 npx playwright test look-consistency --project=desktop
-//   LOOK_SHOTS_LOOKS=photo,storybook picks the Building looks (default photo).
 //   LOOK_BUNDLES_DIR=<dir> serves any *.bundle.js found there instead of the
 //   committed one (A/B of a source change before the integrator rebuilds).
 // Compare two directories with `node scripts/compare-look-shots.mjs <a> <b>`.
@@ -17,7 +16,7 @@ import { openRoute } from './helpers';
 // shots are deterministic run to run (the basemap tiles are not ours).
 const OUT = process.env.LOOK_SHOTS_OUT || 'artifacts/look-consistency';
 const QUERY = process.env.LOOK_SHOTS_QUERY || '';
-const LOOKS = (process.env.LOOK_SHOTS_LOOKS || 'photo').split(',').map(s => s.trim()).filter(Boolean);
+const LOOKS = ['photo'];  // the one Building look since 2026-11-29 (#405)
 
 type View = { name: string; target: [number, number]; bearing: number; distM: number; altM: number; targetAltM: number };
 export const LOOK_VIEWS: View[] = [
@@ -27,7 +26,7 @@ export const LOOK_VIEWS: View[] = [
   { name: 'bilderdijk', target: [4.87195, 52.36720], bearing: 110, distM: 120, altM: 40, targetAltM: 8 },
   // De Pijp: Amsterdam School period walls (the 1915-1944 era).
   { name: 'pijp', target: [4.89350, 52.35350], bearing: 160, distM: 160, altM: 55, targetAltM: 8 },
-  // Dam: Royal Palace and the Bijenkorf front kits (lookHex per look).
+  // Dam: Royal Palace and the Bijenkorf front kits (photo look).
   { name: 'dam', target: [4.89260, 52.37300], bearing: 250, distM: 170, altM: 60, targetAltM: 12 },
 ];
 // LOOK_SHOTS_VIEWS=chunks (lane R4-C #245): street views of two installed street chunks, both sides of each street, for
@@ -124,8 +123,7 @@ test.describe('look consistency shots', () => {
     });
     await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: true, enterRacing: false, query: QUERY });
     await page.waitForFunction(() => (window as any).canalRecallGame.state === 4, null, { timeout: 120_000 });
-    await page.evaluate((l) => (window as any).canalRecallGame.vectorMap.setBuildingLookPreference(l), look);
-    await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap._buildings3dLook)).toBe(look);
+    await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.buildingLook())).toBe('photo');
     const meta: Record<string, unknown> = { query: QUERY, look, sharedFrame: await page.evaluate(() => !!(window as any).canalRecallGame.vectorMap._sharedFrame) };
     for (const view of LOOK_VIEWS) {
       const eye = ahead(view.target, view.bearing, view.distM);

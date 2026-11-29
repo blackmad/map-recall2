@@ -87,8 +87,6 @@ test('flag on: an unmeasured c19 pand among measured walls draws one of them, as
     assert.ok(w, 'measured neighbours here');
     assert.equal(b.profileWall, b.wallHex);
     assert.ok((TABLE as any).points.some((p: any) => p[2] === b.wallHex), 'a measured wall');
-    assert.equal(bayLookFor('NL.IMBAG.Pand.x-test', 1900, 14, 'storybook', 'quiet', undefined, undefined, null, undefined, undefined, at).wallHex,
-      bayLookFor('NL.IMBAG.Pand.x-test', 1900, 14, 'storybook', 'quiet', undefined, undefined, null).wallHex, 'photo look only');
   });
 });
 

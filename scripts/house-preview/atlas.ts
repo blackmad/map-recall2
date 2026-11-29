@@ -30,7 +30,7 @@ export async function painterHash(): Promise<string> {
 export type AtlasLoad = { atlas: LookAtlasArrays; file: string; painted: boolean; ms: number };
 
 /** The look's atlas at `size` px: from the cache when the painter hash matches, else painted (seconds) and cached. */
-export async function loadAtlas(look: 'procedural' | Look = 'photo', size = 256): Promise<AtlasLoad> {
+export async function loadAtlas(look: Look = 'photo', size = 256): Promise<AtlasLoad> {
   const t0 = performance.now();
   const hash = await painterHash();
   const { layers, total } = lookAtlasLayers(look, false);

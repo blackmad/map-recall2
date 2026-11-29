@@ -50,8 +50,6 @@ test('bayLookFor: a profile picks its measured walls and matching presets, photo
     assert.ok(b.variant.paleAccents, 'pale accent share 1');
     assert.ok(b.variant.lintel === 'arch' || b.variant.shape === 'segmental', 'arch share 1');
     assert.equal(b.variant.openingGroup, undefined);
-    const other = bayLookFor(`pand${i}`, 1890, 14, 'storybook', 'quiet', undefined, undefined, profile);
-    assert.deepEqual(other, bayLookFor(`pand${i}`, 1890, 14, 'storybook', 'quiet'));
   }
   // brickLift is off by default since 2026-11-12 (v1 draws the raw pair); under v2 a profile's dark brick takes the linear-light gain, its pale render does not.
   assert.deepEqual([...walls].sort(), ['#5a3a30', '#e8e2d4'].sort());

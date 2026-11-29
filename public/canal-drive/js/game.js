@@ -432,7 +432,6 @@ class Game {
     // landmark's Wikipedia page mid-ride and D toggled road-name labels
     // (issue #24). E is the article key, T the labels key.
     if (this.input.wasPressed('KeyT')) this.vectorMap.toggleLabels();
-    if (this.input.wasPressed('KeyB')) this._cycleBuildingLook();
     if (this.input.wasPressed('KeyE')) this._openLandmarkArticle();
     this._handleChoiceShortcut();
     if (this.input.wasPressed('Backquote')) this._toggleDebug();

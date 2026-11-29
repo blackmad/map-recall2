@@ -15,7 +15,7 @@ test('off by default: no contemporary look, no new layer, bayLookFor unchanged',
   assert.equal(BAY_LAYER_COUNT, 191);
   for (const id of ids) {
     assert.equal(contemporaryLookFor({ id, year: 2018, heightM: 20, use: 'housing', at: HOUTHAVEN }), null);
-    for (const look of ['photo', 'storybook'] as const)
+    for (const look of ['photo'] as const)
       assert.deepEqual(bayLookFor(id, 2018, 20, look, undefined, undefined, undefined, null, { footprintM2: 900, buildingType: null, at: HOUTHAVEN }), bayLookFor(id, 2018, 20, look, undefined, undefined, undefined, null, { footprintM2: 900, buildingType: null }));
   }
 });
@@ -23,7 +23,7 @@ test('off by default: no contemporary look, no new layer, bayLookFor unchanged',
 test('off: a marked building with no flag never splits, and a chunk ignores the at fact', () => {
   const ring = [[4.8770, 52.3930], [4.8780, 52.3930], [4.8780, 52.3936], [4.8770, 52.3936], [4.8770, 52.3930]];
   const f = { type: 'Feature' as const, properties: { id: ids[0], height: 20, minHeight: 0, constructionYear: 2018, facade: 'modern|x', facadeStyle: 'modern' }, geometry: { type: 'Polygon', coordinates: [ring] } };
-  const chunk = buildFeatureChunk([f], 'storybook');
+  const chunk = buildFeatureChunk([f], 'photo');
   assert.equal(chunk.buildingCount, 1);
 });
 
@@ -48,5 +48,5 @@ test('insetRing: a 68 x 67 m block steps in by 1.8 m on every side; a sliver ref
 
 test('withSetbackCrown: unmarked buildings pass through', () => {
   const b = { id: 'x', polygons: [[[[0, 0], [1, 0], [1, 1], [0, 0]]]], heightM: 20, minHeightM: 0, style: 'modern' as const, wallHex: '#aa5533', lid: { hex: '#888888', flatLayer: 1 }, layers: { upper: 1, ground: 2, door: 3 } };
-  assert.deepEqual(withSetbackCrown(b, 'storybook'), [b]);
+  assert.deepEqual(withSetbackCrown(b, 'photo'), [b]);
 });

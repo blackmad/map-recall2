@@ -36,8 +36,7 @@ test('period walls strip', async ({ page }, info) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: true, enterRacing: false, query: QUERY });
   await page.waitForFunction(() => (window as any).canalRecallGame.state === 4, null, { timeout: 120_000 });
-  await page.evaluate(() => (window as any).canalRecallGame.vectorMap.setBuildingLookPreference('photo'));
-  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap._buildings3dLook)).toBe('photo');
+  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.buildingLook())).toBe('photo');
   const meta: Record<string, unknown> = { query: QUERY };
   for (const place of WALL_PLACES.filter(p => !ONLY.length || ONLY.includes(p.name))) for (const [kind, cam] of Object.entries(CAMERAS(place))) {
     await page.evaluate(({ cam }) => {

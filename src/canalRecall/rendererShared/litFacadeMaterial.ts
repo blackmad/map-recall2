@@ -7,7 +7,6 @@
 //   drawn in the game's highlight yellow; suppressed walls also stay out of
 //   the shadow map, or a replaced building would still cast its old shadow;
 // - `cityFade`: the screen-door emergence after the overview;
-// - `flatColour`: the untextured look.
 // The baked per-wall shade (tint.a) is dropped: the sun and sky do it now.
 //
 // No normal attribute: chunk quads are flat, so `flatShading` derives the
@@ -22,7 +21,6 @@ import { FACADE_TIER_GLSL, FACADE_TIER_OFF, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, fac
 export type FacadeUniforms = {
   cells: { value: any };
   masks: { value: any };
-  flatColour: { value: number };
   cityFade: { value: number };
   /** The overview → city colour weight (overviewTransition/blend.ts): 1 = the city's own colour, 0 = `cityFlat`. */
   cityTone: { value: number };
@@ -72,7 +70,6 @@ export function createLitFacadeMaterial(THREE: any, uniforms?: Partial<FacadeUni
   const shared: FacadeUniforms = {
     cells: uniforms?.cells ?? { value: null },
     masks: uniforms?.masks ?? { value: null },
-    flatColour: uniforms?.flatColour ?? { value: 0 },
     cityFade: uniforms?.cityFade ?? { value: 1 },
     cityTone: uniforms?.cityTone ?? { value: 1 },
     cityFlat: uniforms?.cityFlat ?? { value: [0.5, 0.5, 0.5] },
@@ -97,7 +94,6 @@ export function createLitFacadeMaterial(THREE: any, uniforms?: Partial<FacadeUni
   material.onBeforeCompile = (shader: any) => {
     shader.uniforms.cells = shared.cells;
     shader.uniforms.masks = shared.masks;
-    shader.uniforms.flatColour = shared.flatColour;
     shader.uniforms.cityFade = shared.cityFade;
     shader.uniforms.cityTone = shared.cityTone;
     shader.uniforms.cityFlat = shared.cityFlat;
@@ -119,7 +115,6 @@ vFacDist = length(mvPosition.xyz);${VERTEX_HIDE}`);
 precision highp sampler2DArray;
 uniform sampler2DArray cells;
 uniform sampler2DArray masks;
-uniform float flatColour;
 uniform float cityFade;
 uniform float cityTone;
 uniform vec3 cityFlat;
@@ -148,7 +143,6 @@ windowSdf(vFacUv, vLayer, 1.0 - cellFar, fc, fm);
 fc = roofTierColour(fc, vFacUv, vLayer, vFacDist);
 fc *= mix(vec3(1.0), vTint, fm.r) * mix(vec3(1.0), vAccent, fm.g);
 fc *= mix(1.0, wallGain, fm.r);
-if (flatColour > 0.5) fc = vTint;
 diffuseColor.rgb *= HL_PAINT(vHighlight) ? vec3(${HIGHLIGHT_LINEAR.join(', ')}) : pow(hlDesat(fc, vHighlight), vec3(2.2));`)
       .replace('#include <dithering_fragment>', `#include <dithering_fragment>
 if (cityTone < 1.0) gl_FragColor.rgb = mix(cityFlat, gl_FragColor.rgb, cityTone);`)

@@ -42,8 +42,7 @@ import { coverRouteFlag, footprintContains, routeAheadPoints, type LngLat as Cov
 import { decodeOverviewBytes, fetchOverviewBytes, OverviewLayer, overviewTileGrid, OVERVIEW_TILE_MIN_TRIANGLES } from './overviewLayer';
 import { overviewFromPool } from '../ownMap/overviewPool';
 import { awaitWorkerPool } from './workerPool';
-import type { BuildingLookId, JumpOptions, ScreenPoint, WorldCamera, WorldViewOracles } from './worldViewApi';
-import { BUILDING_LOOK_IDS, urlBuildingLook } from './worldViewApi';
+import type { JumpOptions, ScreenPoint, WorldCamera, WorldViewOracles } from './worldViewApi';
 import { FlatLines, type LngLatLine } from './overlays/flatLines';
 import { FarShells, farCellOrigin, farShellsEnabled } from './farShells';
 import { BakedCoarse, bakedCoarseEnabled, bakedBytesEnabled, bakedReleaseM } from './bakedCoarse';
@@ -254,12 +253,9 @@ export class OwnWorldView implements WorldViewOracles {
   private extrasRebaseDue = false;
   private introLanding = false;
   private measuredColoursOnly = false;
-  /** The building look in force (worldViewApi BUILDING_LOOK_IDS); a URL/global look locks out the saved preference. */
-  private buildingLookNow: BuildingLookId = 'photo';
   private corridorPost: CorridorPost | null = null;
   /** `?smaa=1` (lane R3-A #230): SMAA 1x over the resolved frame. */
   private smaaPost: SmaaPost | null = null;
-  private buildingLookLocked = false;
   /** Overlays (engine/overlays): flat lines over the ground, labels on a 2D canvas, the landmark marker. */
   readonly _lines: Record<'cycle' | 'transit' | 'hoods', FlatLines>;
   readonly _labels: LabelLayer;
@@ -360,8 +356,6 @@ export class OwnWorldView implements WorldViewOracles {
   constructor(container: HTMLElement | null) {
     if (!container) throw new Error('OwnWorldView needs its container');
     this.container = container;
-    const urlLook = urlBuildingLook(W().__canalRecallBuildings3d !== undefined ? W().__canalRecallBuildings3d : new URLSearchParams(W().location?.search ?? '').get('buildings3d'));
-    if (urlLook) { this.buildingLookNow = urlLook; this.buildingLookLocked = true; }
     const corridor = corridorFocusFlag();
     const three = W().CanalRecallThree;
     if (!three?.THREE) throw new Error('OwnWorldView needs window.CanalRecallThree');
@@ -678,7 +672,7 @@ export class OwnWorldView implements WorldViewOracles {
     const runtime = W().CanalRecallBuildingTiles, api = W().CanalRecallThreeBuildings, Facades = this.facadesLib();
     if (!runtime?.BuildingTileStreamer || !api?.ThreeBuildings || !Facades) { this.fail('buildings', 'bundles missing'); return; }
     try {
-      this._threeBuildings = new api.ThreeBuildings(this.cameraMap, MERCATOR, this.drawnLook());
+      this._threeBuildings = new api.ThreeBuildings(this.cameraMap, MERCATOR, 'photo');
       this._threeBuildings.attachToSharedFrame(this._sharedFrame);
       // The facade tier follows the pixel ratio the governor or tier sets (lane R1-B #224); `?cellTierFollow=0` keeps
       // the ratio the materials were created with.
@@ -834,8 +828,7 @@ export class OwnWorldView implements WorldViewOracles {
         repaint: () => this.host.triggerRepaint(),
       }, { touch: coarse() });
     }
-    // The prisms carry the photo look's colours; another look (storybook, plain) draws no far tier.
-    this._farShells.setEnabled(this.drawnLook() === 'photo' && this._threeBuildings?.visible !== false);
+    this._farShells.setEnabled(this._threeBuildings?.visible !== false);
     this.updateBakedCoarse(subject);
     this._farShells.update(subject[0], subject[1], radiusM);
     this._farShells.frame();
@@ -887,10 +880,7 @@ export class OwnWorldView implements WorldViewOracles {
       host.setFrame(() => baked.frame());
     }
     const baked = this._bakedCoarse;
-    const photo = this.drawnLook() === 'photo';
-    if (!photo && baked.isEnabled) this.bakedCoarseOff = `look ${this.drawnLook()}`;
-    baked.setEnabled(photo);
-    if (!photo) return;
+    baked.setEnabled(true);
     const cam = this.cameraMap.camera;
     const street = !isAerialView(cam.zoom, cam.pitch, cam.lat);
     // View priority (viewPriority.ts): with the camera panned off the rider, the cells on screen are fetched first.
@@ -1910,23 +1900,11 @@ export class OwnWorldView implements WorldViewOracles {
   private readonly spoilerSourcesOn = flag('spoilerSources', '__canalRecallSpoilerSources', true);
   _spoils(name: string): boolean { return !!name && this.spoilerNames.includes(name); }
   setMeasuredColoursOnly(on: boolean): void { this.measuredColoursOnly = !!on; this.extras.syncEnabled(); }
-  /** The look the saved preference asks for, unless a URL look is in force (vector-map.js, same rule). */
-  setBuildingLookPreference(look: string): void { if (!this.buildingLookLocked) this.setBuildingLook(look); }
-  buildingLook(): string { return this.buildingLookNow; }
   /**
-   * Live switch between the three.js looks (the B key, Settings). 'default' names MapLibre's retired pattern layer,
-   * which the own engine does not have: it is reported as asked and the walls keep drawing in the photo look.
+   * The building look: always 'photo' since 2026-11-29 (#405, every player sees the same view). Feedback notes record
+   * it (feedback/browser.ts); there is no setter, no Settings row, no B key and no `?buildings3d=` look.
    */
-  setBuildingLook(look: string): void {
-    if (!(BUILDING_LOOK_IDS as readonly string[]).includes(look) || look === this.buildingLookNow) return;
-    this.buildingLookNow = look as BuildingLookId;
-    void this._threeBuildings?.setLook?.(this.drawnLook());
-    this.host.triggerRepaint();
-  }
-  /** Console alias (vector-map.js setBuildingsLook). */
-  setBuildingsLook(look: string): void { this.setBuildingLook(look); }
-  private drawnLook(): Exclude<BuildingLookId, 'default'> { return this.buildingLookNow === 'default' ? 'photo' : this.buildingLookNow; }
-  get _buildings3dLook(): string { return this.buildingLookNow; }
+  buildingLook(): 'photo' { return 'photo'; }
   /** The streamed buildings' features (context-restore compares them across a restore). */
   _tileFeatures: unknown[] = [];
   applyTheme(theme: string): void {

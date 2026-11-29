@@ -1,7 +1,7 @@
 // node --import tsx --test src/canalRecall/look/*.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BUILDING_LOOKS, CITY_ROOF, FLAT_ROOF_GREYS, LOOK_VARIANTS, PERIOD_FROM, PERIOD_PRIORS, PERIODS, PHOTO_WALL_CELL_MEAN, ROOF_TONES, cellSetOf, foliageDisplayHex, GROUND_TONES, hexToRgb, lookHex, periodForYear, rgbToHsl, roofTone, cityTint, cityWallTint, BRICK_CELL_MEAN, GLASS_TINT_CELL_H, GLASS_TINT_CELL_MEAN, GLASS_TINT_CELL_W, cityMeasuredGlassTint, glassTintCellValue, cityMeasuredStoneTint, cityStoneTint, isMeasuredTint, STONE_CELL_MEAN } from './palette.ts';
+import { BUILDING_LOOKS, CITY_ROOF, FLAT_ROOF_GREYS, LOOK_VARIANTS, PERIOD_FROM, PERIOD_PRIORS, PERIODS, PHOTO_WALL_CELL_MEAN, ROOF_TONES, foliageDisplayHex, GROUND_TONES, hexToRgb, periodForYear, rgbToHsl, roofTone, cityTint, cityWallTint, BRICK_CELL_MEAN, GLASS_TINT_CELL_H, GLASS_TINT_CELL_MEAN, GLASS_TINT_CELL_W, cityMeasuredGlassTint, glassTintCellValue, cityMeasuredStoneTint, cityStoneTint, isMeasuredTint, STONE_CELL_MEAN } from './palette.ts';
 import { PARITY_TOLERANCE, faceNormal, lumaSpread, meanLuma } from './lookParityMath.ts';
 
 test('one era scheme: 1860 / 1915 / 1945, a boundary belongs to the period it opens', () => {
@@ -10,26 +10,19 @@ test('one era scheme: 1860 / 1915 / 1945, a boundary belongs to the period it op
   assert.equal(new Set(PERIODS.map(p => PERIOD_PRIORS[p].wall)).size, PERIODS.length, 'each period paints its own colour');
 });
 
-test('lookHex is the identity for the natural looks and warms storybook', () => {
-  for (const look of ['photo', 'procedural', 'untextured'] as const) assert.equal(lookHex('#A4523B', look), '#A4523B');
-  // Values pinned from the pre-merge landmarkFronts.ts implementation.
-  assert.equal(lookHex('#a4523b', 'storybook'), '#b84a37');
-  assert.equal(lookHex('#808080', 'storybook'), '#888888');
-});
-
 test('roof tones: one table, photo is the city table, tone picks within range', () => {
   assert.deepEqual(CITY_ROOF.tile, ROOF_TONES.photo.tile);
   assert.equal(CITY_ROOF.flat, FLAT_ROOF_GREYS);
   assert.equal(roofTone('photo', 'tile', 0), ROOF_TONES.photo.tile[0]);
   assert.equal(roofTone('photo', 'tile', 1), ROOF_TONES.photo.tile.at(-1));
-  assert.equal(roofTone('storybook', 'slate', 0.5), ROOF_TONES.storybook.slate[1]);
+  assert.equal(roofTone('photo', 'slate', 0.5), ROOF_TONES.photo.slate[1]);
 });
 
-test('every look is a complete parameter set', () => {
+test('photo is the one look and a complete parameter set', () => {
+  assert.deepEqual([...BUILDING_LOOKS], ['photo']);
   for (const look of BUILDING_LOOKS) {
     const v = LOOK_VARIANTS[look];
-    assert.ok(v.cells && Number.isFinite(v.litWallGain), look);
-    assert.equal(cellSetOf(look), look === 'untextured' ? 'procedural' : look);
+    assert.ok(Number.isFinite(v.litWallGain), look);
   }
   assert.ok(Math.abs(LOOK_VARIANTS.photo.litWallGain * PHOTO_WALL_CELL_MEAN - 255) < 1e-9, 'lit photo walls show their tint');
 });

@@ -17,7 +17,7 @@ const context = (): ExtraContext => ({ id: 'raised-entry', style: 'c19', period:
   openings: recipeBayOpenings('raised-entry', recipe) });
 
 test('source-supported raised entrance shares painted leaf, threshold and paired ground glazing', () => {
-  for (const look of ['photo','storybook'] as const) {
+  for (const look of ['photo'] as const) {
     const choice = bayLookFor('raised-entry', 1890, 14, look, undefined, recipe);
     assert.equal(choice.variant.entranceAssembly, 'raised-pilaster');
     const openings = recipeBayOpenings('raised-entry', recipe, look);

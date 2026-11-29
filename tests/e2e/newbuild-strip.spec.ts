@@ -5,7 +5,7 @@ import { move } from './periodWallPlaces';
 
 // New-build lane strips (lane/newbuild-kit-20261110): a raised chase-like camera at each spot, beside the panorama
 // (scripts/look/generic-gap-panos.ts) for the sheet (scripts/newbuild/sheet.ts).
-//   NB_SPOTS=scripts/newbuild/spots.json NB_OUT=<dir> NB_QUERY='?engine=own&buildings3d=storybook' \
+//   NB_SPOTS=scripts/newbuild/spots.json NB_OUT=<dir> NB_QUERY='?engine=own' \
 //     PW_PORT=4759 npx playwright test newbuild-strip --project=desktop --workers=1
 // spots.json: [{ slug, lng, lat, bearing, distM?, eyeM?, targetM? }]: the camera stands distM behind (lng, lat) along
 // `bearing`, eyeM up, looking at (lng, lat) targetM up. Defaults 60 m, 14 m, 8 m (the user's chase frames).

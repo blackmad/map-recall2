@@ -120,10 +120,10 @@ const same = (a: ReturnType<typeof buildFeatureChunk>, b: ReturnType<typeof buil
 test('mesh: no stamp, or the flag off, is byte-identical to before', () => {
   try {
     g.__canalRecallIndustrialKit = true;
-    const plain = buildFeatureChunk([hall()], 'storybook', 'walls', streets);
+    const plain = buildFeatureChunk([hall()], 'photo', 'walls', streets);
     g.__canalRecallIndustrialKit = false;
-    assert.ok(same(buildFeatureChunk([hall({ industrial: 'shed' })], 'storybook', 'walls', streets), plain), 'flag off ignores the stamp');
-    assert.ok(same(buildFeatureChunk([hall()], 'storybook', 'walls', streets), plain), 'no stamp, flag on or off');
+    assert.ok(same(buildFeatureChunk([hall({ industrial: 'shed' })], 'photo', 'walls', streets), plain), 'flag off ignores the stamp');
+    assert.ok(same(buildFeatureChunk([hall()], 'photo', 'walls', streets), plain), 'no stamp, flag on or off');
   } finally { delete g.__canalRecallIndustrialKit; }
 });
 
@@ -131,7 +131,7 @@ test('mesh: a stamped building keeps its vertex range, so click picking (prismPi
   try {
     g.__canalRecallIndustrialKit = true;
     for (const kind of ['shed', 'works', 'tank', 'silo', 'office'] as const) {
-      const chunk = buildFeatureChunk([hall({ industrial: kind })], 'storybook', 'walls', streets);
+      const chunk = buildFeatureChunk([hall({ industrial: kind })], 'photo', 'walls', streets);
       const r = chunk.ranges.find(x => x.id === 'NL.IMBAG.Pand.0363100012202272');
       assert.ok(r && r.count > 0, `${kind} has a vertex range`);
     }
@@ -141,7 +141,7 @@ test('mesh: a stamped building keeps its vertex range, so click picking (prismPi
 test('mesh: a stamped shed has no window or shop cells; a tank no window cells; an office keeps windows but no shop', () => {
   try {
     g.__canalRecallIndustrialKit = true;
-    for (const look of ['photo', 'storybook'] as const) {
+    for (const look of ['photo'] as const) {
       const before = buildFeatureChunk([hall()], look, 'walls', streets);
       const usesBay = (c: ReturnType<typeof buildFeatureChunk>) => [...c.layers].some(l => l < BAY_ENTRIES.length && BAY_ENTRIES[l].kind !== 'plain');
       assert.ok(usesBay(before), `${look}: before draws window cells`);

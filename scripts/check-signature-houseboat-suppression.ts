@@ -16,7 +16,7 @@ const map = { triggerRepaint() { repaints++; }, getZoom: () => 18 };
 const adapter: any = new ThreeBuildings(map as any, {} as any, 'photo');
 adapter.THREE = THREE; adapter.scene = new THREE.Scene(); adapter.ready = true;
 adapter.material = new THREE.ShaderMaterial({ uniforms: {
-  cells: { value: null }, masks: { value: null }, bands: { value: 0 }, flatColour: { value: 0 },
+  cells: { value: null }, masks: { value: null }, bands: { value: 0 },
 } });
 adapter.worker = null;
 const flush = () => { while (adapter.pending.length) adapter.pending.shift()(); };
@@ -73,10 +73,8 @@ adapter.setFeatures(features);
 adapter.setHidden('signature', [target.id]);
 flush(); expectHidden(1);
 adapter.pump = flush;
-// Actual look transition, with textures supplied without canvas/GPU allocation.
-adapter.textureSets.set('procedural', Promise.resolve({ colour: { userData: { bytes: 0 } }, mask: { userData: { bytes: 0 } } }));
-await adapter.setLook('procedural'); expectHidden(1);
-assert.equal(entry().mesh.userData.installedLook, 'procedural');
+// The look is always photo since 2026-11-29 (#405): the install carries it.
+assert.equal(entry().mesh.userData.installedLook, 'photo');
 adapter.setFeatures([]);
 adapter.setHidden('signature', []);
 adapter.setFeatures(features); expectHidden(0);
@@ -84,4 +82,4 @@ adapter.setHidden('signature', [target.id]);
 adapter.setHouseboats(selected); expectHidden(1);
 adapter.setHidden('signature', []); expectHidden(0);
 console.log(JSON.stringify({ ok: true, target: target.id, retainedNativeBoatNeighbors: selected.length - 1,
-  checks: ['exact-identity', 'late-extract', 'late-install', 'unavailable-disabled-restoration', 'no-rebuild', 'same-ids-no-op', 'card-lookup', 'ordinary-duplicate-exclusion', 'multiple-hide-reasons', 'look-transition', 'stream-return'], gpu: false, nativePerformance: false }));
+  checks: ['exact-identity', 'late-extract', 'late-install', 'unavailable-disabled-restoration', 'no-rebuild', 'same-ids-no-op', 'card-lookup', 'ordinary-duplicate-exclusion', 'multiple-hide-reasons', 'stream-return'], gpu: false, nativePerformance: false }));

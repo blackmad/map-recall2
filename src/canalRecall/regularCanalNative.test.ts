@@ -8,7 +8,7 @@ import {PROCEDURAL_RECIPE_LAYER_OFFSET} from './streetFacadeRendering.js';
 import type {Chunk} from './threeBuildingMesh.js';
 import surveyed85 from './fixtures/regular85SurveyEnvelope.json';
 import {buildTransportedEnvelopeChunk} from './surveyedEnvelopeTransport.js';
-const looks=['photo','storybook','procedural'] as const;
+const looks=['photo'] as const;
 for(const {address,feature,front,plan,profile} of regularSamples){
 function firstHit(chunk:Chunk|Chunk[],along:number,z:number):{hit:any;layer:number|undefined}{
  if(Array.isArray(chunk))return chunk.map(c=>firstHit(c,along,z)).filter(r=>r.hit).sort((a,b)=>a.hit.distance-b.hit.distance)[0]??{hit:undefined,layer:undefined};
@@ -38,8 +38,8 @@ test(`${address} native regular panes and recessed door remain visible and textu
  for(const look of looks)for(const mode of ['walls','coarse'] as const){
   const wall=buildFeatureChunk([feature],look,mode,streets,[profile]);
   const chunk=mode==='walls'?[wall,buildFeatureChunk([feature],look,'extras',streets,[profile])]:wall;
-  const layers=bayLookFor(String(feature.properties.id),address===85?1746:null,Number(feature.properties.height),look==='procedural'?'photo':look,undefined,profile.recipes[0].recipe).layers;
-  const offset=look==='procedural'?PROCEDURAL_RECIPE_LAYER_OFFSET:0;
+  const layers=bayLookFor(String(feature.properties.id),address===85?1746:null,Number(feature.properties.height),look,undefined,profile.recipes[0].recipe).layers;
+  const offset=0;
   for(const w of plan.windows){const{hit,layer}=firstHit(chunk,w.left+w.width*.41,w.bottom+w.height*.39);assert.ok(hit,`${look}/${mode}/${w.part}`);assert.equal(layer,layers.upper+offset,`${look}/${mode}/${w.part}: buried glazing`);assert.ok(Math.abs(hit.distance-(3-w.out))<.003);}
   const{hit,layer}=firstHit(chunk,plan.access.axis,plan.access.bottom+.95);assert.ok(hit);assert.equal(layer,layers.door+offset,'source access has a textured door');assert.ok(Math.abs(hit.distance-(3-plan.access.out-(address===85?.020:.008)))<.003,'ordinary parent does not close raised access');
   const lower=firstHit(chunk,plan.lowerAccess.axis,plan.lowerAccess.bottom+.85);assert.equal(lower.layer,layers.door+offset);assert.ok(Math.abs(lower.hit!.distance-(3-plan.lowerAccess.out-(address===85?.020:.008)))<.003,'basement access remains open and textured');

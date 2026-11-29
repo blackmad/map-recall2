@@ -37,12 +37,6 @@ test('part overlap: chase frames', async ({ page }, info) => {
   test.skip(!views.length || info.project.name !== 'desktop', 'set PART_FRAMES=<views.json>');
   test.setTimeout(150_000 + views.length * 40_000);
   mkdirSync(OUT, { recursive: true });
-  await page.addInitScript((look) => {
-    try {
-      const prefs = JSON.parse(localStorage.getItem('canalRecall.preferences.v1') || '{}');
-      localStorage.setItem('canalRecall.preferences.v1', JSON.stringify({ ...prefs, buildingLook: look }));
-    } catch { /* private window */ }
-  }, process.env.PART_LOOK || 'storybook');
   if (DROP.size) await page.route(/\/(building|bag)-tiles\/14\/\d+\/\d+\.geojson\.gz/, async route => {
     const response = await route.fetch();
     const raw = await response.body();

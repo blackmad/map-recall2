@@ -12,7 +12,7 @@
  */
 import { BAY_STYLES, bayLayer } from './bayLook.js';
 import { bayVariantOpenings } from './facadeOpenings.js';
-import { cellSetOf, lookHex, type BuildingLook } from './look/palette.js';
+import { type BuildingLook } from './look/palette.js';
 import type { Look } from './bayTextures.js';
 import type { MeshBuilding } from './threeBuildingMesh.js';
 import type { GlazedMaterial } from './glazedMaterial.js';
@@ -32,15 +32,13 @@ const GLASS_PRIOR_HEX = '#5a81a0';
 /**
  * Turn a glazed part into a curtain wall: every storey (ground and door bays too) in the curtain cell, frame and
  * spandrel tints, no shop, door, plinth, parapet, cornice or facade extras. A colour the mapper tagged (anything but the
- * material prior) tints the spandrels, so a coloured glass part keeps its hue. Procedural looks and `untextured` have
- * no curtain cell; the part draws as before there.
+ * material prior) tints the spandrels, so a coloured glass part keeps its hue.
  */
 export function applyGlazing(building: MeshBuilding, material: GlazedMaterial, look: BuildingLook, taggedColour?: unknown,
   /** A read frame and spandrel (pavilionFronts.ts); absent, the material's own. */
   tints?: { frameHex: string; spandrelHex: string }): boolean {
-  const cells = cellSetOf(look);
-  if (cells === 'procedural' || look === 'untextured' || CURTAIN_STYLE < 0) return false;
-  const bayLook = cells as Look;
+  if (CURTAIN_STYLE < 0) return false;
+  const bayLook: Look = look;
   const curtain = bayLayer('modern', CURTAIN_STYLE, 'upper');
   const tagged = typeof taggedColour === 'string' && /^#[0-9a-f]{6}$/i.test(taggedColour) && taggedColour.toLowerCase() !== GLASS_PRIOR_HEX && taggedColour.toLowerCase() !== '#d2c9bc' ? taggedColour : undefined;
   building.bare = false;
@@ -49,8 +47,8 @@ export function applyGlazing(building: MeshBuilding, material: GlazedMaterial, l
   building.period = undefined;
   building.layers = { upper: curtain, ground: curtain, door: curtain };
   building.openings = bayVariantOpenings({ archetype: 'modern', kind: 'upper', ...BAY_STYLES.modern[CURTAIN_STYLE] }, bayLook);
-  building.wallHex = lookHex(tints?.frameHex ?? GLAZING_FRAME_HEX[material], bayLook);
-  building.accentHex = lookHex(tagged ?? tints?.spandrelHex ?? GLAZING_SPANDREL_HEX[material], bayLook);
+  building.wallHex = (tints?.frameHex ?? GLAZING_FRAME_HEX[material]);
+  building.accentHex = (tagged ?? tints?.spandrelHex ?? GLAZING_SPANDREL_HEX[material]);
   building.groundHex = undefined;
   building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined;
   // A shop run's quiet walls would take the quiet ground cell (sash windows) back off the curtain (threeBuildingMesh quietShopRun).

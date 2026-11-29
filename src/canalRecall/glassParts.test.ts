@@ -7,7 +7,6 @@ import test from 'node:test';
 import zlib from 'node:zlib';
 import { bayLayer } from './bayLook.ts';
 import { CURTAIN_STYLE, GLAZING_FRAME_HEX, applyGlazing, glazedMaterialOf, glazingOf } from './glassParts.ts';
-import { lookHex } from './look/palette.ts';
 import { meshBuildingFor, type Feature } from './threeBuildingFeatures.ts';
 import { glazedSourceIds, stampTileBody } from '../../scripts/building-tiles/stamp-glass-material.ts';
 
@@ -54,31 +53,28 @@ test('IJdok tile 8414/5383: the stamp names exactly its six glazed OSM parts, th
   assert.equal(byId.get('w1088847358')?.properties.material, undefined);
 });
 
-test('a glazed part draws as a curtain wall in the textured looks', () => {
+test('a glazed part draws as a curtain wall', () => {
   const curtain = bayLayer('modern', CURTAIN_STYLE, 'upper');
-  for (const look of ['photo', 'storybook'] as const) {
+  for (const look of ['photo'] as const) {
     const b = meshBuildingFor(bridge({ material: 'glass' }), look)!;
     assert.equal(b.bare, false, look);
     assert.deepEqual(b.layers, { upper: curtain, ground: curtain, door: curtain }, look);
-    assert.equal(b.wallHex, lookHex(GLAZING_FRAME_HEX.glass, look), look);
+    assert.equal(b.wallHex, GLAZING_FRAME_HEX.glass, look);
     assert.equal(b.extras, false); assert.equal(b.shop, false); assert.equal(b.shopfront, false);
     assert.equal(b.openings?.upper.axes.length, 1);
     assert.equal(b.heightM, 18); assert.equal(b.minHeightM, 14.5);
   }
   // A tagged glass colour (not the #5a81a0 prior) tints the spandrels.
-  assert.equal(meshBuildingFor(bridge({ material: 'glass', colour: '#c4f2e0' }), 'photo')!.accentHex, lookHex('#c4f2e0', 'photo'));
+  assert.equal(meshBuildingFor(bridge({ material: 'glass', colour: '#c4f2e0' }), 'photo')!.accentHex, '#c4f2e0');
 });
 
-test('byte-identical without the tag: no material, a non-glazing material, and the procedural looks draw as before', () => {
-  for (const look of ['photo', 'storybook', 'procedural', 'untextured'] as const) {
+test('byte-identical without the tag: no material and a non-glazing material draw as before', () => {
+  for (const look of ['photo'] as const) {
     const before = meshBuildingFor(bridge(), look);
     assert.equal(before!.bare, true, look);
     assert.deepEqual(meshBuildingFor(bridge({ material: 'brick' }), look), before, look);
     assert.deepEqual(meshBuildingFor(bridge({ material: '' }), look), before, look);
-    if (look === 'procedural' || look === 'untextured') assert.deepEqual(meshBuildingFor(bridge({ material: 'glass' }), look), before, look);
   }
-  const b = meshBuildingFor(bridge(), 'procedural')!;
-  assert.equal(applyGlazing(b, 'glass', 'procedural'), false);
 });
 
 test('IJdok tile: every feature the stamp does not touch builds the same mesh building', () => {

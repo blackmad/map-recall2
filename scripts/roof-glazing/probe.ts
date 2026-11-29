@@ -17,7 +17,7 @@ const facts = gz(`${EXTRACT}/building-facts/14/${key}.json.gz`).buildings as Rec
 for (const raw of gz(`${EXTRACT}/building-tiles/14/${key}.geojson.gz`).features as Feature[]) {
   const year = facts[shortBuildingId(String(raw.properties.id))]?.[0];
   const f = decorate({ ...raw, properties: { ...raw.properties, ...(year ? { constructionYear: year } : {}) } });
-  const b = meshBuildingFor(f, 'storybook');
+  const b = meshBuildingFor(f, 'photo');
   const ring = (f.geometry as any).coordinates?.[0]?.[0];
   if (!b) continue;
   const near = ring && Math.hypot((ring[0] - lng) * 68, (ring[1] - lat) * 111) < 0.5;

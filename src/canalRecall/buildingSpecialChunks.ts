@@ -2,7 +2,6 @@
 import { KITS, kitGeometry, kitMergeOn, type PartInput, type KitPartGeometry } from './landmarkKits.js';
 import { FRONT_LIST } from './landmarkFrontData.js';
 import { frontKitGeometry } from './landmarkFronts.js';
-import { lookHex } from './look/palette.js';
 import { houseboatGeometry, type Houseboat } from './houseboats.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
 import { ORIGIN, asPolygons, type Feature, type BuildingLook } from './threeBuildingFeatures.js';
@@ -19,7 +18,7 @@ export function buildSpecialKits(source: Feature[], look: BuildingLook, layers: 
   }
   // Kits and fronts are authored in natural colours; each look recolours them like its neighbours.
   const merge = kitMergeOn();
-  const geometry: KitPartGeometry[] = KITS.flatMap(kit => kitGeometry(kit, parts, merge)).map(g => ({ ...g, tris: g.tris.map(t => ({ ...t, hex: lookHex(t.hex, look) })) }));
+  const geometry: KitPartGeometry[] = KITS.flatMap(kit => kitGeometry(kit, parts, merge));
   for (const front of FRONT_LIST) {
     if (!front.ids.some(id => parts.has(id))) continue;
     const g = frontKitGeometry(front, ORIGIN, look), held = geometry.find(x => x.id === g.id);
@@ -31,6 +30,6 @@ export function buildSpecialKits(source: Feature[], look: BuildingLook, layers: 
 
 export function buildSpecialBoats(boats: readonly Houseboat[], look: BuildingLook, layers: KitLayers): Chunk {
   const geometry = boats.map(b => houseboatGeometry(b, ORIGIN)).filter((g): g is KitPartGeometry => !!g)
-    .map(g => ({ ...g, tris: g.tris.map(t => ({ ...t, hex: lookHex(t.hex, look) })) }));
+    ;
   return buildKitChunk(geometry, layers);
 }

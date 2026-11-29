@@ -3,7 +3,7 @@
 // Lane blank-walls-20261114 (notes 21dc1e32, 174d2455, 9aa8d03b).
 //   PW_PORT=4441 node scripts/feedback/pose-pick-shots.mjs <outdir> <tag> --pose name:lng,lat,bearingDeg,zoom[,ax,ay]
 //     [--pose ...] [--qs 'x=0'] [--mobile] [--settle s] [--pick x,y]   (extra picks, viewport fractions) [--dpr 2]
-//     [--prefs '{"cameraTilt":15,"buildingLook":"storybook"}']   (merged into the saved preferences: the note's tilt and look)
+//     [--prefs '{"cameraTilt":15}']   (merged into the saved preferences: the note's tilt)
 // A pose's lng,lat is the note's context.mapCenter (the chase camera's centre); bearing is degrees clockwise from north
 // (game angle = (bearing - 90)°); ax,ay the note's target.anchor (viewport fractions). Writes
 // <outdir>/<device>-<pose>-<tag>.jpg and prints the pick as JSON.

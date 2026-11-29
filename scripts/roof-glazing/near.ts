@@ -1,4 +1,4 @@
-// Diagnostic: the storybook mesh building of every pand within R m of a point (wall, layers, bare/plain, crown).
+// Diagnostic: the photo mesh building of every pand within R m of a point (wall, layers, bare/plain, crown).
 //   npx tsx scripts/roof-glazing/near.ts <lng> <lat> [R]
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -23,7 +23,7 @@ for (const raw of gz(`${EXTRACT}/building-tiles/14/${key}.geojson.gz`).features 
   if (d > R) continue;
   const year = facts[shortBuildingId(String(raw.properties.id))]?.[0];
   const f = decorate({ ...raw, properties: { ...raw.properties, ...(year ? { constructionYear: year } : {}) } });
-  const b = meshBuildingFor(f, 'storybook');
+  const b = meshBuildingFor(f, 'photo');
   const p = f.properties as Record<string, unknown>;
   console.log(Math.round(d), String(raw.properties.id).replace('NL.IMBAG.Pand.', ''), year, Math.round(Number(raw.properties.height)), b ? `${b.style} wall ${b.wallHex} layers ${JSON.stringify(b.layers)} bare ${!!b.bare} plain ${!!b.plainWalls} ind ${JSON.stringify(b.industrial ?? null)?.slice(0, 40)} crown ${!!b.setbackCrown} large ${p.largeTier ?? ''} kit ${p.kitWall ?? ''}` : 'null', `@${cx.toFixed(5)},${cy.toFixed(5)}`);
 }

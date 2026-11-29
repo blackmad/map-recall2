@@ -8,8 +8,8 @@ import crypto from 'node:crypto';
 import {chromium} from 'playwright';
 const option = (name, fallback) => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length+3) ?? fallback;
 const phase=option('phase','after'), base=option('base-url','http://127.0.0.1:5196');
-const looks=option('looks','photo,storybook,procedural').split(',');
-if(looks.some(l=>!['photo','storybook','procedural'].includes(l)))throw Error('Unsupported detailed look');
+const looks=option('looks','photo').split(',');
+if(looks.some(l=>!['photo'].includes(l)))throw Error('Unsupported detailed look');
 const append=process.argv.includes('--append'),emptyProfiles=process.argv.includes('--empty-profiles');
 if (!/^[a-z0-9-]+$/.test(phase)) throw Error('Invalid phase');
 const output=option('output',`artifacts/street-appearance/${phase}`);
@@ -63,8 +63,7 @@ try{
     const front=target.id.endsWith('-front');
     const camera={center:target.center,bearing:target.bearing,pitch:view==='street'?(front?80:75):(front?65:58),zoom:view==='street'?(front?20.5:19.8):(front?19:18.3)};
     await page.evaluate(async({camera,look})=>{
-     const v=window.canalRecallGame.vectorMap; v.setBuildingLook(look);
-     await v.setBuildingsLook(look); (v.map ?? v.cameraMap).jumpTo(camera);
+     const v=window.canalRecallGame.vectorMap;  (v.map ?? v.cameraMap).jumpTo(camera);
      v._threeBuildings?.setDetailCentre(...camera.center);v._completeCity?.followCamera();(v.map ?? v.cameraMap).triggerRepaint();
     },{camera,look});
     await page.waitForFunction(()=>{const v=window.canalRecallGame.vectorMap,t=v._threeBuildings,city=v._completeCity?.status?.();return t?.ready&&t.chunks?.size>0&&!t.pending?.length&&!t.inflight?.size&&!t.pumping&&!city?.inFlight&&!city?.queued;},null,{timeout:120000});
@@ -96,7 +95,7 @@ try{
   }
  }
  // Last-request-wins while tiles/geometry are queued, then return to the first target.
- await page.evaluate(async camera=>{const v=window.canalRecallGame.vectorMap;(v.map ?? v.cameraMap).jumpTo(camera);v._completeCity?.followCamera();v.setBuildingLook('storybook');v.setBuildingLook('photo');await v.setBuildingsLook('photo');return {look:v._threeBuildings.look,requested:v._threeBuildings.requestedLook};},{center:targets[0].center,zoom:19.8,pitch:75,bearing:targets[0].bearing});
+ await page.evaluate(async camera=>{const v=window.canalRecallGame.vectorMap;(v.map ?? v.cameraMap).jumpTo(camera);v._completeCity?.followCamera();return {look:v._threeBuildings.look,requested:v._threeBuildings.requestedLook};},{center:targets[0].center,zoom:19.8,pitch:75,bearing:targets[0].bearing});
  await page.waitForFunction(()=>{const t=window.canalRecallGame.vectorMap._threeBuildings;return t?.look==='photo'&&!t.pending.length&&!t.inflight.size&&!t.pumping;},null,{timeout:120000});
  const race=await page.evaluate(()=>{const t=window.canalRecallGame.vectorMap._threeBuildings;return {look:t.look,requested:t.requestedLook,appearanceRevision:t.appearanceRevision??null,mismatches:[...t.chunks.entries()].filter(([,c])=>c.mesh.userData.appearanceRevision!==undefined&&(c.mesh.userData.installedLook!==t.look||c.mesh.userData.appearanceRevision!==t.appearanceRevision)).map(([key,c])=>({key,...c.mesh.userData}))};});
  if(race.look!=='photo'||race.requested!=='photo'||race.mismatches.length)throw Error('Last-request-wins failed');

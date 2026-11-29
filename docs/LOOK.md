@@ -139,9 +139,10 @@ and the look-consistency lane (2026-10-13). Code owners: `src/canalRecall/look/p
   tint transfer (`tests/e2e/palette-level.spec.ts`, tint attribute overwritten on the live chunks; mean error 0.5 dE76) so the
   Node table (`scripts/look/palette-level-table.ts`) needs no render. A sun-facing generic wall draws its swatch x1.03-1.05
   (SUNNY_EXPOSURE by design); the shade side draws 0.55 of that in linear light, so the sun-side median is the level target.
-- Storybook = natural palette, hue −4°, saturation ×1.15, lightness +0.03
-  (`LOOK_VARIANTS[*].tone`). The Cartoon look and `?look=toon` were deleted
-  2026-11-28 (every viewer sees the player's look).
+- One Building look, Photo, for every player. The Cartoon look and `?look=toon`
+  were deleted 2026-11-28; Storybook, Painted (procedural) and Untextured, the
+  Settings row, the B key and `?buildings3d=` looks on 2026-11-29 (David, #405:
+  "The photo look only, and the B key goes"). A saved `buildingLook` is ignored.
 - Roofs: one table (`ROOF_TONES`, `FLAT_ROOF_TONES`); pantile reds and slate
   greys; flat roofs are **three kinds**, never one grey and never a wall
   colour: warm gravel `#9e9281`, pale membrane `#c3c1bb`, dark bitumen
@@ -301,8 +302,7 @@ before. The corrections live in `cityLookTint` (flag on only; `cityTint` and
 the legacy recipe look are unchanged); each fired for ≥ 6 models except the
 sourced years, so no builder material was re-tagged in this pass.
 
-Flag on, slot materials follow the Building look (untextured
-flat colour) and the active landmark highlights in the facade answer yellow.
+Flag on, slot materials follow the Building look and the active landmark highlights in the facade answer yellow.
 
 #### Re-level against the sunny frame (2026-10-30, lane citylook-relevel, #135)
 
@@ -455,9 +455,9 @@ touch keeps the 1024² map and needs its own iPhone 13 4× measurement first.
 
 ## Outlines
 
-- Photo, procedural, untextured: **no outlines**.
-- Storybook: ink `#3b2a2a` outlines in the painted cells, thin.
-- (Cartoon's bolder ink and 3 quantised shade bands went with the look, 2026-11-28.)
+- Photo: **no outlines**.
+- (Storybook's thin ink outlines and Cartoon's bolder ink and shade bands went
+  with those looks, 2026-11-29 and 2026-11-28.)
 
 ## What is textured at what distance
 
@@ -465,7 +465,6 @@ touch keeps the 1024² map and needs its own iPhone 13 4× measurement first.
   with planned shapes, dormers, extras.
 - Beyond: coarse footprint shells with courtyard lids, cell windows only.
 - Recipe houses and landmarks: full GLB near; landmarks swap to `lod1` far.
-- Untextured look: flat vertex colour everywhere, real shapes only.
 
 ## Driving corridor readability
 

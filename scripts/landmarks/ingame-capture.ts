@@ -3,7 +3,7 @@
  *
  *   node --import tsx scripts/landmarks/ingame-capture.ts --id=de-roos --port=4484 --views=vondelpark:337,pc-hooftstraat:157
  *   ... --views=user:125:4.8796:52.3573[:zoom[:pitch]]   (a view may name its own look-at point, zoom and pitch)
- *   ... --query='buildings3d=storybook'   (appended to the game URL: a Building look, a flag A/B)
+ *   ... --query='flag=1'   (appended to the game URL: a flag A/B)
  *   ... --anchor=4.8928,52.3642   (look-at point for an id outside manualCatalogue.json, e.g. an ordinary-<pand> install)
  *   ... --underlay   (also a shot of each view with the model hidden: what else draws on its footprint; it fails when that shot
  *                    equals the model shot, capture-diff.ts)

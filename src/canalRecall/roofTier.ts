@@ -291,7 +291,7 @@ void cellTierSample(vec3 p, float dist, out vec3 c, out vec2 m) {
 #endif
 #if defined( USE_FOG ) && ! defined( DEPTH_FADE_LIMIT_ONLY )
 #if defined( FAR_WINDOWS ) && ! defined( CITY_WINDOW_SDF )
-  // ?farWindows on a look with painted windows only (storybook, ?windowSdf=0): the cell keeps its windows until
+  // ?farWindows with painted windows only (?windowSdf=0): the cell keeps its windows until
   // the screen-footprint tier flattens them; faces with no UV footprint (far prisms, UV 0) still take the depth fade.
   float farWinUv = max(length(dFdx(p.xy)), length(dFdy(p.xy)));
   if (farWinUv <= 0.0) far = max(far, ${DEPTH_FADE_DETAIL_GLSL('dist')});

@@ -15,10 +15,10 @@ for(const device of ['desktop','touch']){
  await page.locator('#poi-destination').selectOption(poi.id);
  await page.locator('#route-card').evaluate(f=>f.requestSubmit());
  await page.waitForFunction(()=>canalRecallGame.state===4&&canalRecallGame.camera.introOverview===0,null,{timeout:180000});
- await page.evaluate(()=>canalRecallGame.vectorMap.setBuildingLook('photo'));
+ await page.evaluate(()=>undefined);
  await page.waitForFunction(()=>canalRecallGame.vectorMap._completeCity&&canalRecallGame.vectorMap._threeBuildings,null,{timeout:120000});
  await page.evaluate(()=>{const g=canalRecallGame,v=g.vectorMap;g.state=6;g._renderPaused=()=>{};g.player.vx=g.player.vy=g.player.speed=0;v.sync=()=>{};v._completeCity?.setSuspended(false);v.setActiveLandmark(null);});
- for(const [look,bearing] of [['photo',68],['photo',248],['untextured',68],['photo',68]]){
+ for(const [look,bearing] of [['photo',68],['photo',248]]){
   await page.evaluate(async({look,bearing})=>{const v=canalRecallGame.vectorMap;await v._threeBuildings.setLook(look);(v.map ?? v.cameraMap).jumpTo({center:[4.87849,52.37322],zoom:18.5,pitch:60,bearing});v._completeCity?.followCamera();},{look,bearing});
   await page.waitForTimeout(2500);
   await page.waitForFunction(()=>{const b=canalRecallGame.vectorMap._threeBuildings;return b.ready&&!b.pending.length&&!b.inflight.size&&b.lastFeatures.some(f=>f.properties.id==='NL.IMBAG.Pand.0363100012167944')},null,{timeout:120000});

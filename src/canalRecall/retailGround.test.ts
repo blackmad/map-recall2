@@ -233,8 +233,7 @@ test('logos: Commons provenance with a free licence for every atlas entry; rects
   }
   assert.ok(LOGOS.length <= LOGO_GRID.cols * LOGO_GRID.rows);
   assert.equal(logoFor('doner'), null);
-  assert.equal(retailLogoLayer('procedural'), null);
-  assert.ok(retailLogoLayer('photo')! <= 255);
+  assert.ok(retailLogoLayer() <= 255);
   const tris = retailFrontTris({ template: 'ah', seed: 'a', logo: { layer: 200, ...logoFor('ah')! } }, wall, 0, 8, 0, 3.4);
   const logo = tris.filter(t => t.layer === 200);
   assert.equal(logo.length, 2);

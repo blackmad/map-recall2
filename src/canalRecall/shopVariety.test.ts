@@ -42,7 +42,7 @@ test('layers: the fillers come after the chain logos, only with the flag, and th
   assert.equal(retailPageCount(true, false, false), VARIETY_BASE);
   assert.equal(retailPageCount(true, true, false), VARIETY_BASE + FILLER_LAYERS);
   assert.equal(retailPageCount(false, true), 2);
-  const first = retailLogoLayer('bay')!;
+  const first = retailLogoLayer()!;
   assert.ok(first + retailPageCount(true, true) - 1 < 256, `last layer ${first + retailPageCount(true, true) - 1}`);
   for (const c of FILLER_CELLS) assert.ok(fillerCell(c.family, c.filler).page < FILLER_LAYERS, `${c.family}/${c.filler}`);
 });

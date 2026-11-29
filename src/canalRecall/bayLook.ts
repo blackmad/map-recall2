@@ -1,11 +1,11 @@
-// Which bay textures the in-game layer uses for the `storybook` and `photo`
-// looks (the per-bay drawing lives in `bayTextures.ts`, from the standalone
+// Which bay textures the in-game layer uses for the `photo` look (the only
+// Building look since 2026-11-29, #405) (the per-bay drawing lives in `bayTextures.ts`, from the standalone
 // rendering spike). The spike builds one mesh per variant; here the variants
 // are a small fixed set so they fit one texture array and one draw per tile:
 // Bounded opening/trim presets plus one set of shopfronts per period.
 
 import { SHOP_KINDS, archetypeFor, paletteFor, type Archetype, type BayKind, type BayVariant, type Look, type ShopKind } from './bayTextures.js';
-import { GROUND_PAINTS, PERIOD_WALLS, lookHex } from './look/palette.js';
+import { GROUND_PAINTS, PERIOD_WALLS } from './look/palette.js';
 import { brickLiftOn, brickLiftV2ProfileWall, periodWallList } from './look/brickLift.js';
 import { measuredPoolDraw, measuredPoolDrawWide } from './look/measuredWallPool.js';
 import { realDoorSwatch, realLookOn } from './look/realLook.js';
@@ -404,17 +404,17 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   // measured shares of the HouseSpec door colours; a modern vocabulary's or a recipe's own accent still wins.
   if (look === 'photo' && !recipe && !contemporary && realLookOn('doors')) palette.accent = realDoorSwatch(h >>> 11);
   if (vocab) { palette.wall = vocab.wall; if (vocab.accent) palette.accent = vocab.accent; }
-  if (contemporary) palette.wall = lookHex(contemporary.wall, look);
+  if (contemporary) palette.wall = contemporary.wall;
   // A kit ribbon front takes a pale spandrel (modernFacades.ts SPANDREL_ACCENTS), never the period's red or teal accent.
   if (postwar) palette.wall = postwar.wall!;
   if (postwarRead) palette.accent = postwar!.style === 'ribbon' ? SPANDREL_ACCENTS[1] : paletteFor(id, archetype, look).accent;
   if (periodWall && look === 'photo') palette.wall = periodWall;
-  if (recipe?.wallHex) palette.wall = lookHex(recipe.wallHex, look);
+  if (recipe?.wallHex) palette.wall = recipe.wallHex;
   // A shop's ground floor is painted, and the paint is its own colour, not the brick's.
   const paints = GROUND_PAINTS[look];
   return {
-    archetype, style, ...(vocab && !postwarRead ? { modern: vocab } : {}), ...(postwarAll ? { postwar: postwarAll } : {}), ...(contemporary ? { contemporary } : {}), variant: { archetype, ...BAY_STYLES[archetype][style] }, ...((poolWall ?? traits?.wall) && !periodWall && !recipe?.wallHex ? { profileWall: (poolWall ?? traits!.wall)! } : {}), layout: ARCHETYPE_LAYOUT[archetype], wallHex: palette.wall, accentHex: recipe?.openingGroup ? lookHex(recipe.frameHex ?? '#f1ede2', look) : palette.accent,
-    groundHex: recipe?.groundWallHex ? lookHex(recipe.groundWallHex, look) : shop ? paints[(h >>> 21) % paints.length] : undefined,
+    archetype, style, ...(vocab && !postwarRead ? { modern: vocab } : {}), ...(postwarAll ? { postwar: postwarAll } : {}), ...(contemporary ? { contemporary } : {}), variant: { archetype, ...BAY_STYLES[archetype][style] }, ...((poolWall ?? traits?.wall) && !periodWall && !recipe?.wallHex ? { profileWall: (poolWall ?? traits!.wall)! } : {}), layout: ARCHETYPE_LAYOUT[archetype], wallHex: palette.wall, accentHex: recipe?.openingGroup ? (recipe.frameHex ?? '#f1ede2') : palette.accent,
+    groundHex: recipe?.groundWallHex ? recipe.groundWallHex : shop ? paints[(h >>> 21) % paints.length] : undefined,
     layers: painted
       ? { upper: painted.upper, ground: shop ? bayLayer(archetype, style, shopKind) : painted.ground, door: painted.groundDoor }
       : { upper: bayLayer(archetype, style, 'upper'), ground: bayLayer(archetype, style, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, style, 'groundDoor') },

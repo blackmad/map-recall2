@@ -328,7 +328,7 @@ async function loadLandmarks(): Promise<Set<string>> {
 
 async function loadBuildings(suppressed: Set<string>, ways: StreetWay[]): Promise<void> {
   const t0 = performance.now();
-  const [game, textures] = await Promise.all([loadGameData(EXTRACT), buildLookTextures(THREE, opts.look === 'untextured' || opts.look === 'procedural' ? 'procedural' : opts.look as any, renderer.capabilities.getMaxAnisotropy())]);
+  const [game, textures] = await Promise.all([loadGameData(EXTRACT), buildLookTextures(THREE, opts.look as any, renderer.capabilities.getMaxAnisotropy())]);
   setShopfronts(game.shopfronts);
   const decorate = gameDecorator({ gables: game.gables, landmarkIds: game.landmarkIds, listed: game.listed });
   const tiles = await Promise.all(tilesAround(cx, cy, opts.radius).map(k => loadTile(k, EXTRACT)));

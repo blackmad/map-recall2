@@ -12,7 +12,7 @@
 // reference only: no photo pixels reach the game, so there is no texture
 // licence to clear and nothing that clashes with the flat-shaded city.
 
-import { lookHex, type BuildingLook } from './look/palette.js';
+import { type BuildingLook } from './look/palette.js';
 
 export type FrontBox = {
   /** Along the wall from its start, metres. */ x0: number; x1: number;
@@ -167,7 +167,7 @@ export function frontKitGeometry(front: Front, origin: { lng: number; lat: numbe
     const l = Math.hypot(...n);
     if (l < 1e-9) return [];
     let hex = colours.get(t.hex);
-    if (!hex) colours.set(t.hex, hex = lookHex(t.hex, look));
+    if (!hex) colours.set(t.hex, hex = t.hex);
     return [{ p: [a, b, c] as [[number, number, number], [number, number, number], [number, number, number]], uv: [[0, 0], [1, 0], [1, 1]] as [[number, number], [number, number], [number, number]], layer: 'flat' as const, hex, n: [n[0] / l, n[1] / l, n[2] / l] as [number, number, number] }];
   });
   return { id: front.ids[0], tris };

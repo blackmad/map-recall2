@@ -15,14 +15,14 @@ export const LOOK_ATLAS_FORMAT = 1;
 export const LOOK_ATLAS_MANIFEST = 'manifest.json';
 
 /** One file per look × cell size × slot layers: the colour RGBA bytes of every layer, then the mask RG bytes. */
-export function lookAtlasFile(look: 'procedural' | Look, size: number, slots: boolean): string {
+export function lookAtlasFile(look: Look, size: number, slots: boolean): string {
   return `${look}-${size}${slots ? '-slots' : ''}.bin.gz`;
 }
 
 /** Exact byte length of a file holding `total` layers of `size`². */
 export const lookAtlasByteLength = (size: number, total: number): number => size * size * 6 * total;
 
-export type LookAtlasManifestEntry = { look: 'procedural' | Look; size: number; slots: boolean; layers: number; total: number; bytes: number; gzBytes: number; sha256: string };
+export type LookAtlasManifestEntry = { look: Look; size: number; slots: boolean; layers: number; total: number; bytes: number; gzBytes: number; sha256: string };
 export type LookAtlasManifest = { format: number; sourceHash: string; sourceFiles: string[]; files: Record<string, LookAtlasManifestEntry> };
 
 /** Split one file's bytes into the colour and mask views (no copy). */
@@ -68,7 +68,7 @@ export type LookAtlasLoad = { atlas: LookAtlasArrays | null; reason: 'loaded' | 
  * Fetch the pre-painted arrays for a look, or say why not (the caller paints instead). `layers`/`total` come from
  * paintLookAtlas.ts `lookAtlasLayers`, so a file built for another layer count is refused by length.
  */
-export async function loadLookAtlas(extractBase: string, look: 'procedural' | Look, size: number, slots: boolean, layers: number, total: number, fetcher: typeof fetch = fetch): Promise<LookAtlasLoad> {
+export async function loadLookAtlas(extractBase: string, look: Look, size: number, slots: boolean, layers: number, total: number, fetcher: typeof fetch = fetch): Promise<LookAtlasLoad> {
   const file = lookAtlasFile(look, size, slots), started = performance.now();
   const done = (atlas: LookAtlasArrays | null, reason: LookAtlasLoad['reason']): LookAtlasLoad => ({ atlas, reason, ms: performance.now() - started, file });
   if (!lookAtlasEnabled()) return done(null, 'disabled');
@@ -108,7 +108,7 @@ export function lookAtlasStamp(bundleSrc: string, search?: string): string | nul
 const cacheKey = (stamp: string, file: string) => `${new URL('/', (globalThis as any).location?.href ?? 'http://localhost/').href}__look-atlas/${encodeURIComponent(stamp)}/${file.replace(/\.gz$/, '')}`;
 
 /** Read this browser's stored atlas for a stamp, or null. */
-export async function readCachedLookAtlas(stamp: string | null, look: 'procedural' | Look, size: number, slots: boolean, layers: number, total: number): Promise<LookAtlasArrays | null> {
+export async function readCachedLookAtlas(stamp: string | null, look: Look, size: number, slots: boolean, layers: number, total: number): Promise<LookAtlasArrays | null> {
   if (!stamp || typeof caches === 'undefined') return null;
   try {
     const hit = await (await caches.open(CACHE_NAME)).match(cacheKey(stamp, lookAtlasFile(look, size, slots)));
@@ -120,7 +120,7 @@ export async function readCachedLookAtlas(stamp: string | null, look: 'procedura
  * Store a painted atlas under the stamp and drop other stamps' entries. The Blob copies the bytes at once, so the
  * caller may release the arrays (texture upload) as soon as this returns; the write itself is asynchronous.
  */
-export function storeCachedLookAtlas(stamp: string | null, atlas: LookAtlasArrays, look: 'procedural' | Look, slots: boolean): void {
+export function storeCachedLookAtlas(stamp: string | null, atlas: LookAtlasArrays, look: Look, slots: boolean): void {
   if (!stamp || typeof caches === 'undefined') return;
   let blob: Blob;
   try { blob = new Blob([atlas.colour as BlobPart, atlas.mask as BlobPart], { type: 'application/octet-stream' }); } catch { return; }

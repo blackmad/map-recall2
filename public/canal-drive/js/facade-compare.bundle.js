@@ -56,26 +56,13 @@
 
   // src/canalRecall/look/palette.ts
   var PHOTO_WALL_CELL_MEAN = 225;
-  var PHOTO_CALM = { wallPull: 0.7, glassLift: 0.5, liftBrick: true };
-  var DRAWN_CALM = { wallPull: 0.35, glassLift: 0.25, liftBrick: false };
   var LOOK_VARIANTS = {
-    photo: { cells: "photo", flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 255 / PHOTO_WALL_CELL_MEAN },
-    procedural: { cells: "procedural", flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 1 },
-    untextured: { cells: "procedural", flatColour: true, ...PHOTO_CALM, outline: false, litWallGain: 1 },
-    // Storybook warms and lifts the natural palette a little, as an illustrator would.
-    storybook: {
-      cells: "storybook",
-      flatColour: false,
-      ...DRAWN_CALM,
-      outline: true,
-      litWallGain: 1,
-      tone: { hueShift: -4, satMul: 1.15, satAdd: 0, keepDarkBelow: 0, lightMul: 1, lightAdd: 0.03, lightMax: 0.9 }
-    }
+    photo: { wallPull: 0.7, glassLift: 0.5, liftBrick: true, litWallGain: 255 / PHOTO_WALL_CELL_MEAN }
   };
   var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  function hexToRgb(hex2) {
-    const m = /^#?([0-9a-f]{6})$/i.exec(hex2.trim());
-    if (!m) throw Error(`Bad colour ${hex2}`);
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+    if (!m) throw Error(`Bad colour ${hex}`);
     const v = parseInt(m[1], 16);
     return [v >> 16 & 255, v >> 8 & 255, v & 255];
   }
@@ -98,10 +85,7 @@
   }
   var MEASURED_SLATE = ["#76808f", "#606b79", "#8c939c"];
   var ROOF_TONES = {
-    procedural: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
-    untextured: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
-    photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
-    storybook: { tile: ["#b9553a", "#a94a33", "#c46a45"], slate: ["#556070", "#4a5666", "#657282"] }
+    photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE }
   };
   var ROOF_SLOT_TONES = {
     "gravel": { hex: "#9e9281", luma: [112, 156], cell: "flat" },
@@ -126,12 +110,6 @@
       c19: ["#b05a40", "#b05a40", "#bd6a45", "#a24d38", "#c58b5e", "#d3b184", "#e2d5ba", "#e2d5ba", "#d9c5a4", "#9a5846"],
       school: ["#8c4a38", "#7a4535", "#9a5240", "#6e3d33", "#a85a3c", "#5e3a32", "#b0603f"],
       modern: ["#c9b79a", "#b9ad9a", "#a8a49c", "#d3c6ad", "#8f8a82", "#bfb3a0", "#9c7a62", "#b05a40"]
-    },
-    storybook: {
-      canal: ["#b9583f", "#9a4a38", "#7a4a3c", "#4a5048", "#3f4a5a", "#ead9b0", "#c8664a"],
-      c19: ["#c8664a", "#d98b5f", "#e0b36a", "#ead9b0", "#d9b995", "#c9a08c", "#c8664a"],
-      school: ["#a8553f", "#9a5a48", "#b87a5c", "#c8664a", "#8a4e40"],
-      modern: null
     }
   };
   var PERIOD_PRIORS = {
@@ -143,13 +121,13 @@
   var SLOT_TILE_M = { brick: 3.36, stucco: 2.4, accent: 3.36, stone: 1.28, frame: 1, door: 1, glass: 1, roofTile: 1.2, slate: 1.2, bitumen: 1.2, paint: 1 };
   var CITY_BRICK_LIGHTNESS = [0.3, 0.6];
   var CITY_STONE = "#cfc8b8";
-  function cityWallTint(hex2) {
-    const [h, s, l] = rgbToHsl(hexToRgb(hex2));
+  function cityWallTint(hex) {
+    const [h, s, l] = rgbToHsl(hexToRgb(hex));
     const lifted = clamp(0.12 + l * 0.9, CITY_BRICK_LIGHTNESS[0], CITY_BRICK_LIGHTNESS[1]);
     return rgbToHex(hslToRgb([h, clamp(s, 0.12, 0.5), lifted]));
   }
-  function cityStuccoTint(hex2) {
-    const [h, s, l] = rgbToHsl(hexToRgb(hex2));
+  function cityStuccoTint(hex) {
+    const [h, s, l] = rgbToHsl(hexToRgb(hex));
     return rgbToHex(hslToRgb([h, clamp(s, 0, 0.55), clamp(l * 1.06 + 0.03, 0.4, 0.97)]));
   }
   var BRICK_CELL_MEAN = PHOTO_WALL_CELL_MEAN / 255;
@@ -391,13 +369,13 @@
     return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
   };
   var linearToSrgb = (c) => 255 * (c <= 31308e-7 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055);
-  var hexRgb = (hex2) => {
-    const n = parseInt(hex2.replace("#", ""), 16);
+  var hexRgb = (hex) => {
+    const n = parseInt(hex.replace("#", ""), 16);
     return [n >> 16 & 255, n >> 8 & 255, n & 255];
   };
   var rgbHex = (c) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
   var Y = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-  var linY = (hex2) => Y(hexRgb(hex2).map(srgbToLinear));
+  var linY = (hex) => Y(hexRgb(hex).map(srgbToLinear));
   var SKY = { zenith: "#9ec3ed", horizon: "#a1c6e5" };
   function rigIrradiance(rig) {
     const el = rig.sunElevationDeg * Math.PI / 180, sun = linY(rig.sunColour) * rig.sunIntensity / Math.PI;
@@ -436,8 +414,8 @@
     groundColour: SUNNY_BASE.groundColour,
     skyIntensity: +(SUNNY_BASE.skyIntensity * SUNNY_EXPOSURE).toFixed(4)
   };
-  function scaleLinear(hex2, k) {
-    const lin3 = hexRgb(hex2).map((v) => srgbToLinear(v) * k), over = Math.max(1, ...lin3);
+  function scaleLinear(hex, k) {
+    const lin3 = hexRgb(hex).map((v) => srgbToLinear(v) * k), over = Math.max(1, ...lin3);
     return rgbHex(lin3.map((c) => linearToSrgb(c / over)));
   }
   var MEDIAN_MEASURED_WALL = (() => {
@@ -448,13 +426,13 @@
   // src/canalRecall/look/measuredWalls.ts
   var PERIOD_WALL_GAIN = 2;
   var PALE_L = 0.62;
-  function sunlitPeriodWall(hex2, gain = PERIOD_WALL_GAIN) {
-    const lit = scaleLinear(hex2, gain);
-    if (rgbToHsl(hexToRgb(hex2))[2] >= PALE_L) return lit;
+  function sunlitPeriodWall(hex, gain = PERIOD_WALL_GAIN) {
+    const lit = scaleLinear(hex, gain);
+    if (rgbToHsl(hexToRgb(hex))[2] >= PALE_L) return lit;
     const [h, s, l] = rgbToHsl(hexToRgb(lit));
     return l <= CITY_BRICK_LIGHTNESS[1] ? lit : rgbToHex(hslToRgb([h, s, CITY_BRICK_LIGHTNESS[1]]));
   }
-  var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex2) => sunlitPeriodWall(hex2)) : null]));
+  var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex) => sunlitPeriodWall(hex)) : null]));
   var SUNLIT_PERIOD_WALL_LISTS = sunlitLists(MEASURED_PERIOD_WALL_LISTS);
 
   // src/canalRecall/buildingFacts.ts
@@ -490,7 +468,7 @@
       return [p[0] * ux - p[1] * uy, p[0] * uy + p[1] * ux, p[2]];
     }
     /** One triangle from local points, wound so its normal agrees with `hint` (local). Degenerate ones are dropped. */
-    tri(a, b, c, ua, ub, uc, part, hint, hex2) {
+    tri(a, b, c, ua, ub, uc, part, hint, hex) {
       let n = cross2(sub2(b, a), sub2(c, a));
       const l = Math.hypot(n[0], n[1], n[2]);
       if (l < 1e-7) return;
@@ -504,12 +482,12 @@
       }
       const w = this.dir([n[0] / l, n[1] / l, n[2] / l]);
       const t = { p: [this.world(a), this.world(B), this.world(C)], uv: [ua, UB, UC], part, n: w };
-      if (hex2) t.hex = hex2;
+      if (hex) t.hex = hex;
       this.out.push(t);
     }
-    quad(a, b, c, d, ua, ub, uc, ud, part, hint, hex2) {
-      this.tri(a, b, c, ua, ub, uc, part, hint, hex2);
-      this.tri(a, c, d, ua, uc, ud, part, hint, hex2);
+    quad(a, b, c, d, ua, ub, uc, ud, part, hint, hex) {
+      this.tri(a, b, c, ua, ub, uc, part, hint, hex);
+      this.tri(a, c, d, ua, uc, ud, part, hint, hex);
     }
     /** Texture coordinates for a roof face: courses run level, one cell per `cellM` up the slope. */
     slopeUv(p, n) {
@@ -519,30 +497,30 @@
       return [(p[0] * ax + p[1] * ay) / cell, p[2] / h / cell];
     }
     /** A roof face triangle (tiles, slates) with automatic coordinates. */
-    slopeTri(a, b, c, hint, part = "slope", hex2) {
+    slopeTri(a, b, c, hint, part = "slope", hex) {
       let n = cross2(sub2(b, a), sub2(c, a));
       if (dot2(n, hint) < 0) n = [-n[0], -n[1], -n[2]];
       const l = Math.hypot(n[0], n[1], n[2]) || 1;
       n = [n[0] / l, n[1] / l, n[2] / l];
-      this.tri(a, b, c, this.slopeUv(a, n), this.slopeUv(b, n), this.slopeUv(c, n), part, hint, hex2);
+      this.tri(a, b, c, this.slopeUv(a, n), this.slopeUv(b, n), this.slopeUv(c, n), part, hint, hex);
     }
     /** A convex planar polygon as a fan of slope triangles. */
-    slopePoly(pts, hint, part = "slope", hex2) {
-      for (let i = 1; i < pts.length - 1; i++) this.slopeTri(pts[0], pts[i], pts[i + 1], hint, part, hex2);
+    slopePoly(pts, hint, part = "slope", hex) {
+      for (let i = 1; i < pts.length - 1; i++) this.slopeTri(pts[0], pts[i], pts[i + 1], hint, part, hex);
     }
     /** A wall-coloured face (plain layer): coordinates in bays along `along` and storeys up. */
     wallUv(along2, z) {
       return [along2 / this.dims.bayM, z / this.dims.storeyM];
     }
     /** A flat-colour polygon fan (trim, decal): no texture. */
-    flatPoly(pts, part, hint, hex2) {
-      for (let i = 1; i < pts.length - 1; i++) this.tri(pts[0], pts[i], pts[i + 1], [0, 0], [0, 0], [0, 0], part, hint, hex2);
+    flatPoly(pts, part, hint, hex) {
+      for (let i = 1; i < pts.length - 1; i++) this.tri(pts[0], pts[i], pts[i + 1], [0, 0], [0, 0], [0, 0], part, hint, hex);
     }
     /** An axis-aligned box in local coordinates, all six faces unless `open` names some (e.g. 'bottom'). */
-    box(u0, u1, v0, v1, z0, z1, part, hex2, open = []) {
+    box(u0, u1, v0, v1, z0, z1, part, hex, open = []) {
       const P2 = (u, v, z) => [u, v, z];
       const f4 = (name2, a, b, c, d, hint) => {
-        if (!open.includes(name2)) this.quad(a, b, c, d, [0, 0], [1, 0], [1, 1], [0, 1], part, hint, hex2);
+        if (!open.includes(name2)) this.quad(a, b, c, d, [0, 0], [1, 0], [1, 1], [0, 1], part, hint, hex);
       };
       f4("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
       f4("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
@@ -608,8 +586,8 @@
     if (f4.tube === "doors") for (const [d0, d1] of doors) b.box(d0 + L.tubeInsetM, d1 - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
     else b.box(a0 + L.tubeInsetM, end - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
   }
-  function curtainPanel(b, c0, c1, o, z0, z1, hex2) {
-    b.panel(c0, c1, o, z0, z1, hex2);
+  function curtainPanel(b, c0, c1, o, z0, z1, hex) {
+    b.panel(c0, c1, o, z0, z1, hex);
     for (let a = c0 + 0.1; a < c1 - 0.06; a += 0.16) b.panel(a, a + 0.04, o + 3e-3, z0, z1, RED_LIGHT_LOOK.foldHex);
   }
 
@@ -817,8 +795,8 @@
   function drawWindowFronts(s, kit, L, W2, e) {
     const q2 = frontQuad(s, L, e), z0 = kit.footZ ?? kit.z0 - 3, o = PLATE_O + WINDOW_FRONT_O;
     const sink = {
-      panel: (a0, a1, oo, z1, z2, hex2) => q2(a0, a1, z1, z2, oo, "trim", hex2),
-      box: (a0, a1, o0, o1, z1, z2, hex2) => frontBox(s, L, e, a0, a1, o0, o1, z1, z2, "trim", hex2)
+      panel: (a0, a1, oo, z1, z2, hex) => q2(a0, a1, z1, z2, oo, "trim", hex),
+      box: (a0, a1, o0, o1, z1, z2, hex) => frontBox(s, L, e, a0, a1, o0, o1, z1, z2, "trim", hex)
     };
     for (const w of kit.windowFronts ?? []) {
       const c0 = (w.a0 - 0.5) * W2, c1 = (w.a1 - 0.5) * W2;
@@ -871,20 +849,20 @@
   function drawRoundRaised(s, kit, L, e, r, c0, c1, out, foot) {
     const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
     const cc = (c0 + c1) / 2, rad = (c1 - c0) / 2, n = ROUND_RAISED_LOOK.segments, R = RAISED_LOOK, C = RAISED_CAP_LOOK;
-    const ring = (rr, z0, z1, part, hex2) => {
+    const ring = (rr, z0, z1, part, hex) => {
       for (let i = 0; i < n; i++) {
         const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n, m = (a + b) / 2;
         const ca = cc + rr * Math.cos(a), oa = out + rr * Math.sin(a), cb = cc + rr * Math.cos(b), ob = out + rr * Math.sin(b);
         const ua = rr * a, ub = rr * b, uv = (u, z) => part === "plate" ? s.wallUv(u, z) : [0, 0];
-        s.quad(P2(cb, ob, z0), P2(ca, oa, z0), P2(ca, oa, z1), P2(cb, ob, z1), uv(ub, z0), uv(ua, z0), uv(ua, z1), uv(ub, z1), part, [e * Math.sin(m), e * Math.cos(m), 0], hex2);
+        s.quad(P2(cb, ob, z0), P2(ca, oa, z0), P2(ca, oa, z1), P2(cb, ob, z1), uv(ub, z0), uv(ua, z0), uv(ua, z1), uv(ub, z1), part, [e * Math.sin(m), e * Math.cos(m), 0], hex);
       }
     };
-    const disc3 = (rr, z, part, up, hex2) => {
+    const disc3 = (rr, z, part, up, hex) => {
       for (let i = 0; i < n; i++) {
         const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n;
         const A = P2(cc + rr * Math.cos(a), out + rr * Math.sin(a), z), B = P2(cc + rr * Math.cos(b), out + rr * Math.sin(b), z), O = P2(cc, out, z);
-        if (up) s.tri(O, A, B, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex2);
-        else s.tri(O, B, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex2);
+        if (up) s.tri(O, A, B, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex);
+        else s.tri(O, B, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex);
       }
     };
     ring(rad, foot, r.riseM, "plate");
@@ -908,13 +886,13 @@
       }
     }
   }
-  function frontBox(s, L, e, c0, c1, o0, o1, z0, z1, part, hex2) {
+  function frontBox(s, L, e, c0, c1, o0, o1, z0, z1, part, hex) {
     const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
     const uv = (a, z) => part === "plate" ? s.wallUv(a, z) : [0, 0];
-    s.quad(P2(c0, o1, z0), P2(c1, o1, z0), P2(c1, o1, z1), P2(c0, o1, z1), uv(c0, z0), uv(c1, z0), uv(c1, z1), uv(c0, z1), part, [e, 0, 0], hex2);
-    s.quad(P2(c0, o0, z1), P2(c0, o1, z1), P2(c1, o1, z1), P2(c1, o0, z1), uv(c0, o0), uv(c0, o1), uv(c1, o1), uv(c1, o0), part, [0, 0, 1], hex2);
-    s.quad(P2(c0, o0, z0), P2(c1, o0, z0), P2(c1, o1, z0), P2(c0, o1, z0), uv(c0, o0), uv(c1, o0), uv(c1, o1), uv(c0, o1), part, [0, 0, -1], hex2);
-    for (const [c, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(c, o0, z0), P2(c, o1, z0), P2(c, o1, z1), P2(c, o0, z1), uv(o0, z0), uv(o1, z0), uv(o1, z1), uv(o0, z1), part, [0, e * sg, 0], hex2);
+    s.quad(P2(c0, o1, z0), P2(c1, o1, z0), P2(c1, o1, z1), P2(c0, o1, z1), uv(c0, z0), uv(c1, z0), uv(c1, z1), uv(c0, z1), part, [e, 0, 0], hex);
+    s.quad(P2(c0, o0, z1), P2(c0, o1, z1), P2(c1, o1, z1), P2(c1, o0, z1), uv(c0, o0), uv(c0, o1), uv(c1, o1), uv(c1, o0), part, [0, 0, 1], hex);
+    s.quad(P2(c0, o0, z0), P2(c1, o0, z0), P2(c1, o1, z0), P2(c0, o1, z0), uv(c0, o0), uv(c1, o0), uv(c1, o1), uv(c0, o1), part, [0, 0, -1], hex);
+    for (const [c, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(c, o0, z0), P2(c, o1, z0), P2(c, o1, z1), P2(c, o0, z1), uv(o0, z0), uv(o1, z0), uv(o1, z1), uv(o0, z1), part, [0, e * sg, 0], hex);
   }
   function drawEntries(s, kit, L, W2, e) {
     const E = ENTRY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e), gz = kit.groundZ ?? kit.z0 - 3;
@@ -1049,7 +1027,7 @@
     const B = BALCONY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s, L, e), top = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
     const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
     for (const b of kit.balconies ?? []) {
-      const c0 = (b.a0 - 0.5) * W2, c1 = (b.a1 - 0.5) * W2, d = PLATE_O + (b.depthM ?? B.depthM), hex2 = b.rail === "white" || b.rail === "solid" ? wh : B.dark;
+      const c0 = (b.a0 - 0.5) * W2, c1 = (b.a1 - 0.5) * W2, d = PLATE_O + (b.depthM ?? B.depthM), hex = b.rail === "white" || b.rail === "solid" ? wh : B.dark;
       const r0 = (b.from ?? 1) - 1, r1 = Math.min(kit.rows, b.storeys ? r0 + b.storeys : top);
       for (let r = r0; r < r1; r++) {
         const zf = kit.z0 + r * kit.storeyM, zr = zf + B.railM;
@@ -1058,20 +1036,20 @@
           frontBox(s, L, e, c0, c1, d - 0.12, d, zf, zr, "trim", wh);
           continue;
         }
-        frontBox(s, L, e, c0, c1, d - B.railBarM, d, zr - B.railBarM, zr, "trim", hex2);
-        q2(c0, c1, zf + 0.08, zf + 0.08 + B.railBarM, d - B.railBarM / 2, "trim", hex2);
+        frontBox(s, L, e, c0, c1, d - B.railBarM, d, zr - B.railBarM, zr, "trim", hex);
+        q2(c0, c1, zf + 0.08, zf + 0.08 + B.railBarM, d - B.railBarM / 2, "trim", hex);
         const n = Math.max(2, Math.round((c1 - c0) / B.barGapM));
         for (let i = 0; i <= n; i++) {
           const x = c0 + (c1 - c0) * i / n, h = B.barM / 2;
-          q2(Math.max(c0, x - h), Math.min(c1, x + h), zf, zr, d - B.railBarM / 2, "trim", hex2);
+          q2(Math.max(c0, x - h), Math.min(c1, x + h), zf, zr, d - B.railBarM / 2, "trim", hex);
         }
         const m = Math.max(2, Math.round((d - PLATE_O) / B.barGapM));
         for (const [c, sg] of [[c0, -1], [c1, 1]]) {
           const hint = [0, e * sg, 0];
-          s.quad(P2(c, PLATE_O, zr - B.railBarM), P2(c, d, zr - B.railBarM), P2(c, d, zr), P2(c, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex2);
+          s.quad(P2(c, PLATE_O, zr - B.railBarM), P2(c, d, zr - B.railBarM), P2(c, d, zr), P2(c, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
           for (let i = 0; i < m; i++) {
             const o = PLATE_O + (d - PLATE_O) * i / m, h = B.barM / 2;
-            s.quad(P2(c, o - h, zf), P2(c, o + h, zf), P2(c, o + h, zr), P2(c, o - h, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex2);
+            s.quad(P2(c, o - h, zf), P2(c, o + h, zf), P2(c, o + h, zr), P2(c, o - h, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
           }
         }
       }
@@ -1111,11 +1089,11 @@
   }
   function frontQuadAt(s, L, e, o) {
     const q2 = frontQuad(s, L, e);
-    return (c0, c1, z0, z1, oo, part, hex2) => q2(c0, c1, z0, z1, oo + o, part, hex2);
+    return (c0, c1, z0, z1, oo, part, hex) => q2(c0, c1, z0, z1, oo + o, part, hex);
   }
   function frontQuad(s, L, e) {
     const P2 = (c, o, z) => [e * (L / 2 + o), e * c, z];
-    return (c0, c1, z0, z1, o, part, hex2, hint = [e, 0, 0]) => s.quad(P2(c0, o, z0), P2(c1, o, z0), P2(c1, o, z1), P2(c0, o, z1), part === "plate" ? s.wallUv(c0, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z1) : [0, 0], part === "plate" ? s.wallUv(c0, z1) : [0, 0], part, hint, hex2);
+    return (c0, c1, z0, z1, o, part, hex, hint = [e, 0, 0]) => s.quad(P2(c0, o, z0), P2(c1, o, z0), P2(c1, o, z1), P2(c0, o, z1), part === "plate" ? s.wallUv(c0, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z0) : [0, 0], part === "plate" ? s.wallUv(c1, z1) : [0, 0], part === "plate" ? s.wallUv(c0, z1) : [0, 0], part, hint, hex);
   }
   function light(q2, c0, c1, za, zb, bar) {
     const f4 = ERKER_LOOK.frameM, wh = ERKER_LOOK.white, zt = zb - (zb - za) * RHYTHM_LOOK.transom;
@@ -1278,11 +1256,11 @@
     } else if (C.pattern === "chequer") {
       const rows = Math.min(C.rows ?? Infinity, Math.floor(h / cm + 1e-6)), cols = Math.floor(W2 / cm + 1e-6);
       for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) {
-        const hex2 = (i + r) % 2 === 0 ? C.lightHex : C.darkHex;
-        if (!hex2) continue;
+        const hex = (i + r) % 2 === 0 ? C.lightHex : C.darkHex;
+        if (!hex) continue;
         const c0 = -W2 / 2 + i * cm, c1 = c0 + cm;
         if (spans.some(([x0, x1]) => c1 > x0 + 1e-6 && c0 < x1 - 1e-6)) continue;
-        q2(c0, c1, h - (r + 1) * cm, h - r * cm, o, "trim", hex2);
+        q2(c0, c1, h - (r + 1) * cm, h - r * cm, o, "trim", hex);
       }
     }
     if (!kit.eaves) frontBox(s, L, e, -W2 / 2, W2 / 2, 0, PLATE_O + 0.04, h, h + K2.capM, "trim", wh);
@@ -1313,7 +1291,7 @@
     const hint = [e, 0, 0];
     const endOf = (side) => kit.sides?.[side] === "pier" ? PIER_LOOK.ribbonInsetM : kit.joins?.[side] ? 0 : Rl.endM;
     const cL = -W2 / 2 + endOf("left"), cR = W2 / 2 - endOf("right"), openL = endOf("left") === 0, openR = endOf("right") === 0;
-    const q2 = (c0, c1, z0q, z1q, o, part, hex2) => s.quad(P2(c0, o, z0q), P2(c1, o, z0q), P2(c1, o, z1q), P2(c0, o, z1q), part === "plate" ? s.wallUv(c0, z0q) : [0, 0], part === "plate" ? s.wallUv(c1, z0q) : [0, 0], part === "plate" ? s.wallUv(c1, z1q) : [0, 0], part === "plate" ? s.wallUv(c0, z1q) : [0, 0], part, hint, hex2);
+    const q2 = (c0, c1, z0q, z1q, o, part, hex) => s.quad(P2(c0, o, z0q), P2(c1, o, z0q), P2(c1, o, z1q), P2(c0, o, z1q), part === "plate" ? s.wallUv(c0, z0q) : [0, 0], part === "plate" ? s.wallUv(c1, z0q) : [0, 0], part === "plate" ? s.wallUv(c1, z1q) : [0, 0], part === "plate" ? s.wallUv(c0, z1q) : [0, 0], part, hint, hex);
     q2(-W2 / 2, W2 / 2, z0 + 0.05, -0.02, 0.09, "plate");
     if (cR - cL < 0.8) return;
     q2(cL, cR, za, zb, 0.1, "trim", ERKER_LOOK.glass);
@@ -1385,11 +1363,11 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function rectDecal(s, f4, e, v0, v1, z0, z1, hex2, proud = PROUD) {
+  function rectDecal(s, f4, e, v0, v1, z0, z1, hex, proud = PROUD) {
     const u = f4 + e * proud;
-    s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+    s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function outlineBand(s, prof, f4, e, bw, hex2, from = 0, to = Infinity) {
+  function outlineBand(s, prof, f4, e, bw, hex, from = 0, to = Infinity) {
     const u = f4 + e * PROUD;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
@@ -1399,12 +1377,12 @@
       if (l < 1e-4) continue;
       const nx = dy / l, ny = -dx / l;
       const a = [u, x0, y0], b = [u, x1, y1], c = [u, x1 + nx * bw, Math.max(0, y1 + ny * bw)], d = [u, x0 + nx * bw, Math.max(0, y0 + ny * bw)];
-      s.quad(a, b, c, d, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+      s.quad(a, b, c, d, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
-  function fanDecal(s, f4, e, centre, rim, hex2, proud = PROUD_HI) {
+  function fanDecal(s, f4, e, centre, rim, hex, proud = PROUD_HI) {
     const u = f4 + e * proud;
-    for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+    for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
   function gableAccents(s, g3) {
     const { shape, prof, f: f4, e, W: W2, trimHex } = g3, half = W2 / 2;
@@ -1449,17 +1427,17 @@
     }
     if (shape === "spout" && g3.shutters) spoutShutters(s, prof, f4, e, half, top, trimHex, g3.shutterHex);
   }
-  function crown(s, prof, f4, e, top, hex2, base) {
+  function crown(s, prof, f4, e, top, hex, base) {
     const rim = prof.filter((p) => p[1] >= base - 1e-6);
     if (rim.length < 3 || top - base < 0.15) return;
-    fanDecal(s, f4, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex2);
+    fanDecal(s, f4, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex);
   }
-  function speklagen(s, prof, f4, e, top, hex2, at) {
+  function speklagen(s, prof, f4, e, top, hex, at) {
     for (const t of at) {
       const y = top * t, a = profileSpan(prof, y), b = profileSpan(prof, y + 0.15);
       if (!a || !b) continue;
       const v0 = Math.max(a[0], b[0]) + 0.02, v1 = Math.min(a[1], b[1]) - 0.02;
-      if (v1 - v0 > 0.5) rectDecal(s, f4, e, v0, v1, y, y + 0.15, hex2);
+      if (v1 - v0 > 0.5) rectDecal(s, f4, e, v0, v1, y, y + 0.15, hex);
     }
   }
   function spoutShutters(s, prof, f4, e, half, top, trimHex, shutterHex) {
@@ -1478,8 +1456,8 @@
     rectDecal(s, f4, e, -W2 / 2, W2 / 2, top - h - 0.34, top - h - 0.06, trimHex);
     for (const side of [-1, 1]) rectDecal(s, f4, e, side < 0 ? -W2 / 2 : W2 / 2 - 0.3, side < 0 ? -W2 / 2 + 0.3 : W2 / 2, -1.6, top - h - 0.06, trimHex);
   }
-  function vergeBoards(s, f4, e, edges, hex2, bw = 0.22) {
-    for (const [a, b] of edges) outlineBand(s, [a, b], f4, e, bw, hex2);
+  function vergeBoards(s, f4, e, edges, hex, bw = 0.22) {
+    for (const [a, b] of edges) outlineBand(s, [a, b], f4, e, bw, hex);
   }
 
   // src/canalRecall/terraceRows.ts
@@ -1659,13 +1637,13 @@
   var CHIMNEY_CAP_HEX = "#d9d3c7";
   function chimneyStack(s, ch, f4, e, T, cap) {
     const hw = Math.max(0.2, ch.widthM / 2), uf = f4 - e * 0.12, ub = f4 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap - 0.4), z1 = ch.topM;
-    const box = (zb, zt, grow, hex2) => {
+    const box = (zb, zt, grow, hex) => {
       const a = uf + e * grow, b = ub - e * grow, w = hw + grow;
-      s.quad([a, -w, zb], [a, w, zb], [a, w, zt], [a, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex2);
-      s.quad([b, w, zb], [b, -w, zb], [b, -w, zt], [b, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [-e, 0, 0], hex2);
-      s.quad([b, -w, zb], [a, -w, zb], [a, -w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, -1, 0], hex2);
-      s.quad([a, w, zb], [b, w, zb], [b, w, zt], [a, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 1, 0], hex2);
-      s.quad([a, -w, zt], [a, w, zt], [b, w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex2);
+      s.quad([a, -w, zb], [a, w, zb], [a, w, zt], [a, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex);
+      s.quad([b, w, zb], [b, -w, zb], [b, -w, zt], [b, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [-e, 0, 0], hex);
+      s.quad([b, -w, zb], [a, -w, zb], [a, -w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, -1, 0], hex);
+      s.quad([a, w, zb], [b, w, zb], [b, w, zt], [a, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 1, 0], hex);
+      s.quad([a, -w, zt], [a, w, zt], [b, w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
     };
     box(z0, z1 - 0.12, 0, CHIMNEY_HEX);
     box(z1 - 0.12, z1, 0.06, CHIMNEY_CAP_HEX);
@@ -1767,15 +1745,15 @@
   var PROUD2 = 0.014;
   var PROUD_HI2 = 0.026;
   var GLASS = "#272c33";
-  function rect(s, f4, e, v0, v1, z0, z1, hex2, proud = PROUD2) {
+  function rect(s, f4, e, v0, v1, z0, z1, hex, proud = PROUD2) {
     const u = f4 + e * proud;
-    s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+    s.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function fan(s, f4, e, centre, rim, hex2) {
+  function fan(s, f4, e, centre, rim, hex) {
     const u = f4 + e * PROUD_HI2;
-    for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+    for (let i = 0; i < rim.length - 1; i++) s.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function edgeBand(s, prof, f4, e, bw, foot, hex2) {
+  function edgeBand(s, prof, f4, e, bw, foot, hex) {
     const u = f4 + e * PROUD2;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
@@ -1784,7 +1762,7 @@
       if (l < 1e-4) continue;
       const nx = dy / l, ny = -dx / l;
       const a = [u, x0, y0], b = [u, x1, y1], c = [u, x1 + nx * bw, Math.max(0, y1 + ny * bw)], dd = [u, x0 + nx * bw, Math.max(0, y0 + ny * bw)];
-      s.quad(a, b, c, dd, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+      s.quad(a, b, c, dd, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
   function spanAt(prof, y) {
@@ -1804,11 +1782,11 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function arch(s, f4, e, hw, rise, z, hex2, proud) {
+  function arch(s, f4, e, hw, rise, z, hex, proud) {
     const u = f4 + e * proud, n = 12;
     for (let i = 0; i < n; i++) {
       const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
-      s.tri([u, 0, z], [u, hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex2);
+      s.tri([u, 0, z], [u, hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
   var ROW_FINIAL = { w: 0.16, h: 0.38, capW: 0.26, capH: 0.16 };
@@ -1871,13 +1849,13 @@
     if (x.some((v) => !Number.isFinite(v)) || y.some((v) => !Number.isFinite(v))) return a;
     return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
   }
-  function shade(hex2, k) {
-    const n = parseInt(hex2.replace("#", "").slice(0, 6), 16);
-    if (!Number.isFinite(n)) return hex2;
+  function shade(hex, k) {
+    const n = parseInt(hex.replace("#", "").slice(0, 6), 16);
+    if (!Number.isFinite(n)) return hex;
     const ch = (sh) => Math.min(255, Math.round((n >> sh & 255) * k)).toString(16).padStart(2, "0");
     return `#${ch(16)}${ch(8)}${ch(0)}`;
   }
-  function prism(s, pts, f4, e, proud, back, hex2) {
+  function prism(s, pts, f4, e, proud, back, hex) {
     if (pts.length < 3) return;
     const uF = f4 + e * proud, uB = f4 - e * back;
     let cx2 = 0, cy = 0;
@@ -1887,7 +1865,7 @@
     }
     cx2 /= pts.length;
     cy /= pts.length;
-    s.flatPoly(pts.map(([x, y]) => [uF, x, y]), "trim", [e, 0, 0], hex2);
+    s.flatPoly(pts.map(([x, y]) => [uF, x, y]), "trim", [e, 0, 0], hex);
     for (let i = 0; i < pts.length; i++) {
       const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
       const l = Math.hypot(x1 - x0, y1 - y0);
@@ -1897,16 +1875,16 @@
         nx = -nx;
         ny = -ny;
       }
-      s.quad([uF, x0, y0], [uF, x1, y1], [uB, x1, y1], [uB, x0, y0], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, nx, ny], hex2);
+      s.quad([uF, x0, y0], [uF, x1, y1], [uB, x1, y1], [uB, x0, y0], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, nx, ny], hex);
     }
   }
   var ROW_STONE_HOOD = "#3f4a44";
   var STONE_SEG = 16;
   var disc = (cx2, cy, r, n = STONE_SEG) => Array.from({ length: n }, (_, i) => [cx2 + r * Math.cos(i / n * 2 * Math.PI), cy + r * Math.sin(i / n * 2 * Math.PI)]);
-  function volute(s, f4, e, cx2, cy, r, hex2, proud = ROW_STONE.volute) {
-    prism(s, disc(cx2, cy, r), f4, e, proud, 0.02, hex2);
-    prism(s, disc(cx2 + r * 0.12, cy + r * 0.08, r * 0.58), f4, e, proud + 0.012, 0, shade(hex2, 0.8));
-    prism(s, disc(cx2 + r * 0.2, cy + r * 0.12, r * 0.24, 10), f4, e, proud + 0.024, 0, hex2);
+  function volute(s, f4, e, cx2, cy, r, hex, proud = ROW_STONE.volute) {
+    prism(s, disc(cx2, cy, r), f4, e, proud, 0.02, hex);
+    prism(s, disc(cx2 + r * 0.12, cy + r * 0.08, r * 0.58), f4, e, proud + 0.012, 0, shade(hex, 0.8));
+    prism(s, disc(cx2 + r * 0.2, cy + r * 0.12, r * 0.24, 10), f4, e, proud + 0.024, 0, hex);
   }
   function copingRuns(prof, foot) {
     const runs = [];
@@ -1940,9 +1918,9 @@
       return [p[0] + m[0] * k, Math.max(0, p[1] + m[1] * k)];
     });
   }
-  function stoneBand(s, run, f4, e, out, bw, proud, back, hex2) {
+  function stoneBand(s, run, f4, e, out, bw, proud, back, hex) {
     const a = offsetRun(run, -out), b = offsetRun(run, bw);
-    for (let i = 0; i < run.length - 1; i++) prism(s, [a[i], a[i + 1], b[i + 1], b[i]], f4, e, proud, back, hex2);
+    for (let i = 0; i < run.length - 1; i++) prism(s, [a[i], a[i + 1], b[i + 1], b[i]], f4, e, proud, back, hex);
   }
   function edgeAt(prof, x) {
     let best = -Infinity;
@@ -2000,9 +1978,9 @@
       const capRim = prof.filter(([x, y]) => y >= tN - 1e-3 && Math.abs(x) <= neck + 1e-6);
       const lw = neck + S.capOver;
       if (st.hood) {
-        const hex2 = st.hood === "dark" ? ROW_STONE_HOOD : st.hood;
+        const hex = st.hood === "dark" ? ROW_STONE_HOOD : st.hood;
         const rim = offsetRun(capRim, -(S.overhang + 0.02));
-        if (rim.length >= 2) prism(s, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f4, e, S.ledge + 0.02, S.back, hex2);
+        if (rim.length >= 2) prism(s, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f4, e, S.ledge + 0.02, S.back, hex);
         prism(s, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f4, e, S.ledge + 0.04, S.back, tone2());
         prism(s, [[-lw + 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH], [-lw + 0.05, tN - S.ledgeH]], f4, e, S.ledge - 0.03, 0.02, tone2());
       } else {
@@ -2451,10 +2429,10 @@
   var ORNATE_STONE = "#e6e0d2";
   var HOIST_HEX = "#3b2f27";
   function rowDormerDress(s, d, P2, n, b0, b1, zb, zt, ph, trim) {
-    const f4 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex2 = trim) => {
-      s.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex2);
-      s.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex2);
-      for (const [c2, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(a0, c2, z0), P2(a1, c2, z0), P2(a1, c2, z1), P2(a0, c2, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex2);
+    const f4 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex = trim) => {
+      s.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex);
+      s.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
+      for (const [c2, sg] of [[c0, -1], [c1, 1]]) s.quad(P2(a0, c2, z0), P2(a1, c2, z0), P2(a1, c2, z1), P2(a0, c2, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex);
     };
     if (d.kind === "plain") {
       box(d.pf - 0.1, f4 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
@@ -2512,8 +2490,8 @@
     }
     s.quad([c[0][0], c[0][1], top], [c[1][0], c[1][1], top], [c[2][0], c[2][1], top], [c[3][0], c[3][1], top], [0, 0], [1, 0], [1, 1], [0, 1], "slope", [0, 0, 1]);
   }
-  function fascia(s, a, b, out, hex2, h = 0.16) {
-    s.quad(a, b, [b[0], b[1], b[2] - h], [a[0], a[1], a[2] - h], [0, 0], [0, 0], [0, 0], [0, 0], "decal", out, hex2);
+  function fascia(s, a, b, out, hex, h = 0.16) {
+    s.quad(a, b, [b[0], b[1], b[2] - h], [a[0], a[1], a[2] - h], [0, 0], [0, 0], [0, 0], [0, 0], "decal", out, hex);
   }
   function buildMansard(s, plan, L, W2, R) {
     const k = Math.min(1, W2 * 0.16), h1 = R * 0.88, trim = plan.trimHex ?? TRIM_WHITE;
@@ -2558,8 +2536,8 @@
     for (let i = 0; i < 4; i++) {
       if (sideOf(i) && open(sideOf(i))) continue;
       const j = (i + 1) % 4, out = [(ex[i][0] + ex[j][0]) / 2, (ex[i][1] + ex[j][1]) / 2, 0];
-      const part = plan.accents ? "trim" : "slope", hex2 = plan.accents ? trim : void 0;
-      s.quad([o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [ex[j][0], ex[j][1], lip], [ex[i][0], ex[i][1], lip], [0, 0], [1, 0], [1, 0.25], [0, 0.25], part, [out[0] * 0.05, out[1] * 0.05, 1], hex2);
+      const part = plan.accents ? "trim" : "slope", hex = plan.accents ? trim : void 0;
+      s.quad([o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [ex[j][0], ex[j][1], lip], [ex[i][0], ex[i][1], lip], [0, 0], [1, 0], [1, 0.25], [0, 0.25], part, [out[0] * 0.05, out[1] * 0.05, 1], hex);
       if (plan.accents) fascia(s, [ex[i][0], ex[i][1], lip], [ex[j][0], ex[j][1], lip], [out[0], out[1], 0], trim, 0.26);
     }
     if (plan.buurtKit && kitDrawsFront(plan.buurtKit)) {
@@ -2847,7 +2825,7 @@
   }
   var sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   var crossV = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  function tri(out, a, b, c, ua, ub, uc, layer, hex2, hint) {
+  function tri(out, a, b, c, ua, ub, uc, layer, hex, hint) {
     let n = crossV(sub3(b, a), sub3(c, a)), B = b, C = c, UB = ub, UC = uc;
     if (n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] < 0) {
       B = c;
@@ -2858,7 +2836,7 @@
     }
     const l = Math.hypot(n[0], n[1], n[2]);
     if (l < 1e-9) return;
-    out.push({ p: [a, B, C], uv: [ua, UB, UC], layer, hex: hex2, n: [n[0] / l, n[1] / l, n[2] / l] });
+    out.push({ p: [a, B, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
   }
   function formTriangles(form, ring, toLocal2) {
     let pts = cleanRing(ring);
@@ -4428,9 +4406,9 @@
   });
   var KIT_FACTS = new Map(PUBLIC_FACTS.map((e) => [e[0], schoolFacts(e)]));
   var PANORAMA_BRICK = { from: 50, keep: 0.4, maxL: 55, minC: 6 };
-  function panoramaBrickHue(hex2) {
-    const [L, a, b] = rgbToLab(hexToRgb(hex2)), C = Math.hypot(a, b), h = Math.atan2(b, a) * 180 / Math.PI;
-    if (L >= PANORAMA_BRICK.maxL || C < PANORAMA_BRICK.minC || h <= PANORAMA_BRICK.from || h > 120) return hex2;
+  function panoramaBrickHue(hex) {
+    const [L, a, b] = rgbToLab(hexToRgb(hex)), C = Math.hypot(a, b), h = Math.atan2(b, a) * 180 / Math.PI;
+    if (L >= PANORAMA_BRICK.maxL || C < PANORAMA_BRICK.minC || h <= PANORAMA_BRICK.from || h > 120) return hex;
     const h2 = (PANORAMA_BRICK.from + (h - PANORAMA_BRICK.from) * PANORAMA_BRICK.keep) * Math.PI / 180;
     return rgbToHex(labToRgb([L, C * Math.cos(h2), C * Math.sin(h2)]));
   }
@@ -4499,17 +4477,17 @@
   }
   var WORSHIP_PITCHED_MIN_EAVES_M = 3;
   function worshipKit([id, kind, mode, eavesM, riseM, era], facts = KIT_FACTS.get(id)) {
-    const name2 = `Generic ${KIND_NAME[kind]} ${id}`, hex2 = facts?.wallHex ? measuredWallDisplay(facts.wallHex) : WORSHIP_WALL[era];
+    const name2 = `Generic ${KIND_NAME[kind]} ${id}`, hex = facts?.wallHex ? measuredWallDisplay(facts.wallHex) : WORSHIP_WALL[era];
     const hip = mode !== "h" && facts?.roofFits !== false ? pitchedHip(facts, eavesM, WORSHIP_PITCHED_MIN_EAVES_M) : null;
     const eaves = hip?.eavesM ?? eavesM, rise = hip?.riseM ?? riseM;
     const rows = mode === "b" ? [] : worshipWindows(eaves);
     const measured2 = rows.length ? null : measuredOpenings(eaves, era, facts, "#3a434c");
     const windows = rows.length ? { rows, glassHex: "#3a434c" } : measured2 ?? void 0;
     const roofHex = facts?.roofHex && (hip || mode === "h") ? facts.roofHex : void 0;
-    if (!hip && (mode === "b" || mode === "w" && !rows.length) && !measured2) return { name: name2, wall: { plain: true, hex: hex2 }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
+    if (!hip && (mode === "b" || mode === "w" && !rows.length) && !measured2) return { name: name2, wall: { plain: true, hex }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
     return {
       name: name2,
-      wall: { plain: true, hex: hex2 },
+      wall: { plain: true, hex },
       tiers: [],
       stacks: [],
       roofs: [],
@@ -5226,14 +5204,14 @@
   }
   var SCHOOL_PITCHED_MIN_EAVES_M = 3;
   function cinemaKit(name2, id, eavesM, era, facts) {
-    const hex2 = facts?.wallHex ? measuredWallDisplay(facts.wallHex) : PUBLIC_WALL.c[era];
+    const hex = facts?.wallHex ? measuredWallDisplay(facts.wallHex) : PUBLIC_WALL.c[era];
     const hip = era !== "m" && facts?.roofFits !== false ? pitchedHip(facts, eavesM, 4) : null;
     const eaves = hip?.eavesM ?? eavesM, windows = measuredOpenings(eaves, era, facts, "#3a434c");
-    if (!hip && !windows) return { name: name2, wall: { plain: true, hex: hex2 }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
+    if (!hip && !windows) return { name: name2, wall: { plain: true, hex }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
     if (windows && era !== "m") windows.plinth = { z1: 0.6, hex: "#8c877d" };
     return {
       name: name2,
-      wall: { plain: true, hex: hex2 },
+      wall: { plain: true, hex },
       tiers: [],
       stacks: [],
       roofs: [],
@@ -5827,6 +5805,7 @@
   var KITS = [...HAND_KITS, ...[...GENERIC_WORSHIP_KITS, ...GENERIC_PUBLIC_KITS].filter((k) => kitIds(k).every((id) => !HAND_IDS.has(id)))];
   var KIT_PART_IDS = new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.roofs.map((r) => r.id), ...(k.halls ?? []).map((h) => h.id), ...k.hides ?? [], ...(k.forms ?? []).map((f4) => f4.on)]));
   var KIT_HIDE_IDS = [...new Set(KITS.flatMap((k) => [...k.tiers.map((t) => t.id), ...k.stacks.map((s) => s.onId), ...k.hides ?? []]))];
+  var KIT_HIDE_SET = new Set(KIT_HIDE_IDS);
   var KIT_MODELLED_IDS = /* @__PURE__ */ new Set([...KIT_PART_IDS, ...KITS.flatMap((k) => k.body ?? [])]);
   var KIT_ROOF = new Map(KITS.flatMap((k) => k.roofs.map((r) => [r.id, { roof: r, wall: k.wall }])));
   var KIT_HALLS = new Map(KITS.flatMap((k) => (k.halls ?? []).map((h) => [h.id, { halls: h, wall: k.wall }])));
@@ -5837,7 +5816,7 @@
   var layerFor = (mat) => mat === "brick" ? "plain" : "flat";
   var TriSink = class {
     out = [];
-    tri(a, b, c, ua, ub, uc, layer, hex2, hint) {
+    tri(a, b, c, ua, ub, uc, layer, hex, hint) {
       let n = cross3(sub4(b, a), sub4(c, a)), B = b, C = c, UB = ub, UC = uc;
       if (dot3(n, hint) < 0) {
         B = c;
@@ -5848,7 +5827,7 @@
       }
       const l = Math.hypot(n[0], n[1], n[2]);
       if (l < 1e-9) return;
-      this.out.push({ p: [a, B, C], uv: [ua, UB, UC], layer, hex: hex2, n: [n[0] / l, n[1] / l, n[2] / l] });
+      this.out.push({ p: [a, B, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
     }
   };
   function stage(sink, cx2, cy, ang, shape, w0, w1, z0, z1, mat, hexOverride) {
@@ -5860,7 +5839,7 @@
       return [cx2 + Math.cos(a) * radius(w), cy + Math.sin(a) * radius(w), z];
     });
     const bottom = ring(w0, z0), top = w1 > 0 ? ring(w1, z1) : null, apex = [cx2, cy, z1];
-    const layer = layerFor(mat), hex2 = hexOverride ?? MAT_HEX[mat];
+    const layer = layerFor(mat), hex = hexOverride ?? MAT_HEX[mat];
     let run = 0;
     for (let k = 0; k < n; k++) {
       const b0 = bottom[k], b1 = bottom[(k + 1) % n];
@@ -5870,11 +5849,11 @@
       const midA = ang + off + (k + 0.5) * 2 * Math.PI / n, hint = [Math.cos(midA), Math.sin(midA), 0.2];
       if (top) {
         const t0 = top[k], t1 = top[(k + 1) % n];
-        sink.tri(b0, b1, t1, [u0, z0 / 3.1], [u1, z0 / 3.1], [u1, z1 / 3.1], layer, hex2, hint);
-        sink.tri(b0, t1, t0, [u0, z0 / 3.1], [u1, z1 / 3.1], [u0, z1 / 3.1], layer, hex2, hint);
-      } else sink.tri(b0, b1, apex, [u0, z0 / 3.1], [u1, z0 / 3.1], [(u0 + u1) / 2, z1 / 3.1], layer, hex2, hint);
+        sink.tri(b0, b1, t1, [u0, z0 / 3.1], [u1, z0 / 3.1], [u1, z1 / 3.1], layer, hex, hint);
+        sink.tri(b0, t1, t0, [u0, z0 / 3.1], [u1, z1 / 3.1], [u0, z1 / 3.1], layer, hex, hint);
+      } else sink.tri(b0, b1, apex, [u0, z0 / 3.1], [u1, z0 / 3.1], [(u0 + u1) / 2, z1 / 3.1], layer, hex, hint);
     }
-    if (top) for (let k = 1; k < n - 1; k++) sink.tri(top[0], top[k], top[k + 1], [0, 0], [1, 0], [1, 1], "flat", hex2, [0, 0, 1]);
+    if (top) for (let k = 1; k < n - 1; k++) sink.tri(top[0], top[k], top[k + 1], [0, 0], [1, 0], [1, 1], "flat", hex, [0, 0, 1]);
   }
   function clocks(sink, cx2, cy, ang, width, zc) {
     const r = Math.min(width * 0.3, 2.3);
@@ -5898,7 +5877,7 @@
   }
   function slab(sink, cx2, cy, ang, w, l, z0, zLow, zHigh, high, mat, hexOverride) {
     const ax = Math.cos(ang), ay = Math.sin(ang), bx = -ay, by = ax, hx = Math.cos(high), hy = Math.sin(high);
-    const layer = layerFor(mat), hex2 = hexOverride ?? MAT_HEX[mat];
+    const layer = layerFor(mat), hex = hexOverride ?? MAT_HEX[mat];
     const pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx2 + ax * (i * w) / 2 + bx * (j * l) / 2, cy + ay * (i * w) / 2 + by * (j * l) / 2]);
     const reach = Math.abs(hx * ax + hy * ay) * (w / 2) + Math.abs(hx * bx + hy * by) * (l / 2);
     const zAt = (p) => zLow + (zHigh - zLow) * (((p[0] - cx2) * hx + (p[1] - cy) * hy) / reach + 1) / 2;
@@ -5909,11 +5888,11 @@
       const u0 = run / 5, u1 = (run + side) / 5;
       run += side;
       const mx = (pts[k][0] + pts[k1][0]) / 2 - cx2, my = (pts[k][1] + pts[k1][1]) / 2 - cy, hint = [mx, my, 0];
-      sink.tri(feet[k], feet[k1], tops[k1], [u0, z0 / 3.1], [u1, z0 / 3.1], [u1, tops[k1][2] / 3.1], layer, hex2, hint);
-      sink.tri(feet[k], tops[k1], tops[k], [u0, z0 / 3.1], [u1, tops[k1][2] / 3.1], [u0, tops[k][2] / 3.1], layer, hex2, hint);
+      sink.tri(feet[k], feet[k1], tops[k1], [u0, z0 / 3.1], [u1, z0 / 3.1], [u1, tops[k1][2] / 3.1], layer, hex, hint);
+      sink.tri(feet[k], tops[k1], tops[k], [u0, z0 / 3.1], [u1, tops[k1][2] / 3.1], [u0, tops[k][2] / 3.1], layer, hex, hint);
     }
-    sink.tri(tops[0], tops[1], tops[2], [0, 0], [1, 0], [1, 1], "flat", hex2, [0, 0, 1]);
-    sink.tri(tops[0], tops[2], tops[3], [0, 0], [1, 0], [1, 1], "flat", hex2, [0, 0, 1]);
+    sink.tri(tops[0], tops[1], tops[2], [0, 0], [1, 0], [1, 1], "flat", hex, [0, 0, 1]);
+    sink.tri(tops[0], tops[2], tops[3], [0, 0], [1, 0], [1, 1], "flat", hex, [0, 0, 1]);
   }
   var CAP_PROFILES = {
     // A hemisphere in four steps: radius cos and height sin of 0, 30, 55, 75, 90 degrees.
@@ -5923,12 +5902,12 @@
   };
   function towerParts(sink, t, [cx2, cy], ang, baseZ, gable) {
     const w = t.widthM, z0 = t.z0 ?? baseZ, shape = t.shape ?? "square", body = t.mat ?? "brick";
-    const hex2 = t.wallHex ?? (body === "brick" ? gable : void 0), capShape = t.capShape ?? "pyramid";
+    const hex = t.wallHex ?? (body === "brick" ? gable : void 0), capShape = t.capShape ?? "pyramid";
     if (capShape === "slant") {
-      slab(sink, cx2, cy, ang, w, t.lenM ?? w, z0, t.z1, t.z1 + t.capM, (t.highBearingDeg ?? 0) * Math.PI / 180, body, hex2);
+      slab(sink, cx2, cy, ang, w, t.lenM ?? w, z0, t.z1, t.z1 + t.capM, (t.highBearingDeg ?? 0) * Math.PI / 180, body, hex);
       return;
     }
-    stage(sink, cx2, cy, ang, shape, w, w, z0, t.z1, body, hex2);
+    stage(sink, cx2, cy, ang, shape, w, w, z0, t.z1, body, hex);
     if (shape === "square") stage(sink, cx2, cy, ang, "square", w + 0.8, w + 0.8, t.z1 - 0.6, t.z1, "stone");
     if (capShape === "pyramid") stage(sink, cx2, cy, ang, shape, t.capWidthM ?? w + 1.2, 0, t.z1, t.z1 + t.capM, t.cap, t.capHex);
     else {
@@ -5941,7 +5920,7 @@
     }
     if (t.finial !== false) stage(sink, cx2, cy, ang, "octagon", 0.35, 0, t.z1 + t.capM, t.z1 + t.capM + 1.6, "gold");
   }
-  function cloisterDome(sink, rect4, z0, rise, inset, hex2) {
+  function cloisterDome(sink, rect4, z0, rise, inset, hex) {
     const { cx: cx2, cy, ux, uy } = rect4, vx = -uy, vy = ux;
     const ring = (d, z) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx2 + ux * i * (rect4.len / 2 - d) + vx * j * (rect4.wid / 2 - d), cy + uy * i * (rect4.len / 2 - d) + vy * j * (rect4.wid / 2 - d), z]);
     const steps = [0, 22, 45, 67, 90].map((deg) => deg * Math.PI / 180);
@@ -5953,13 +5932,13 @@
         const hint = [mx, my, Math.hypot(mx, my) * 0.3];
         const side = Math.hypot(lower[k1][0] - lower[k][0], lower[k1][1] - lower[k][1]);
         const v0 = (s - 1) * 1.6, v1 = s * 1.6;
-        sink.tri(lower[k], lower[k1], upper[k1], [0, v0], [side / 5, v0], [side / 5, v1], "slope", hex2, hint);
-        sink.tri(lower[k], upper[k1], upper[k], [0, v0], [side / 5, v1], [0, v1], "slope", hex2, hint);
+        sink.tri(lower[k], lower[k1], upper[k1], [0, v0], [side / 5, v0], [side / 5, v1], "slope", hex, hint);
+        sink.tri(lower[k], upper[k1], upper[k], [0, v0], [side / 5, v1], [0, v1], "slope", hex, hint);
       }
       lower = upper;
     }
-    sink.tri(lower[0], lower[1], lower[2], [0, 0], [1, 0], [1, 1], "slope", hex2, [0, 0, 1]);
-    sink.tri(lower[0], lower[2], lower[3], [0, 0], [1, 1], [0, 1], "slope", hex2, [0, 0, 1]);
+    sink.tri(lower[0], lower[1], lower[2], [0, 0], [1, 0], [1, 1], "slope", hex, [0, 0, 1]);
+    sink.tri(lower[0], lower[2], lower[3], [0, 0], [1, 1], [0, 1], "slope", hex, [0, 0, 1]);
   }
   var GLASS_HEX = "#2c333b";
   var OFF = { plinth: 0.04, frame: 0.07, glass: 0.1, tracery: 0.13 };
@@ -5977,10 +5956,10 @@
     const zb = z1 - 0.8 * w, shoulder = zb + 0.5 * (z1 - zb);
     return [[s0, z0], [s1, z0], [s1, zb], [s1 - 0.12 * w, shoulder], [mid, z1], [s0 + 0.12 * w, shoulder], [s0, zb]];
   }
-  function wallPolygon(sink, o, t, n, off, pts, hex2) {
+  function wallPolygon(sink, o, t, n, off, pts, hex) {
     const at = ([s, z]) => [o[0] + t[0] * s + n[0] * off, o[1] + t[1] * s + n[1] * off, z];
     const hint = [n[0], n[1], 0];
-    for (let k = 1; k + 1 < pts.length; k++) sink.tri(at(pts[0]), at(pts[k]), at(pts[k + 1]), [0, 0], [1, 0], [1, 1], "flat", hex2, hint);
+    for (let k = 1; k + 1 < pts.length; k++) sink.tri(at(pts[0]), at(pts[k]), at(pts[k + 1]), [0, 0], [1, 0], [1, 1], "flat", hex, hint);
   }
   function opening(sink, o, t, n, s, row, glass, frame, sash) {
     const head = row.head ?? "round", w = row.widthM;
@@ -6006,7 +5985,7 @@
     }
   }
   function roseWindow(sink, o, t, n, s, rose, glass, stone) {
-    const disc3 = (r2, k = 12) => Array.from({ length: k }, (_, i) => [s + Math.cos(i * 2 * Math.PI / k) * r2, rose.z + Math.sin(i * 2 * Math.PI / k) * r2]);
+    const disc3 = (r4, k = 12) => Array.from({ length: k }, (_, i) => [s + Math.cos(i * 2 * Math.PI / k) * r4, rose.z + Math.sin(i * 2 * Math.PI / k) * r4]);
     const r = rose.radiusM;
     wallPolygon(sink, o, t, n, OFF.frame, disc3(r + 0.3), stone);
     wallPolygon(sink, o, t, n, OFF.glass, disc3(r), glass);
@@ -6030,8 +6009,8 @@
   var CLADDING_ROW_M = { panels: 0.9, curtain: 3.3 };
   var CLADDING_LINE = { ribs: 0.08, boards: 0.06, louvres: 0.15, panels: 0.04, curtain: 0.1 };
   var CURTAIN_FRAME_HEX = "#c9cdd0";
-  function shadeHex(hex2, k) {
-    const v = parseInt(hex2.slice(1), 16), c = (x) => Math.max(0, Math.min(255, Math.round(x * k))).toString(16).padStart(2, "0");
+  function shadeHex(hex, k) {
+    const v = parseInt(hex.slice(1), 16), c = (x) => Math.max(0, Math.min(255, Math.round(x * k))).toString(16).padStart(2, "0");
     return `#${c(v >> 16 & 255)}${c(v >> 8 & 255)}${c(v & 255)}`;
   }
   function claddingZones(z0, z1, gaps, pad = 0.15, min = 0.3) {
@@ -6044,7 +6023,7 @@
   }
   function claddingOnEdge(sink, e, z0, z1, c) {
     if (e.len < 1 || z1 - z0 < 0.3) return;
-    const rect4 = (s02, s12, a, b, off, hex2) => wallPolygon(sink, e.o, e.t, e.n, off, [[s02, a], [s12, a], [s12, b], [s02, b]], hex2);
+    const rect4 = (s02, s12, a, b, off, hex) => wallPolygon(sink, e.o, e.t, e.n, off, [[s02, a], [s12, a], [s12, b], [s02, b]], hex);
     const pitch = c.pitchM ?? CLADDING_PITCH[c.kind], w = CLADDING_LINE[c.kind], inset = 0.1, s0 = inset, s1 = e.len - inset;
     const line = c.lineHex ?? (c.kind === "curtain" ? CURTAIN_FRAME_HEX : c.kind === "louvres" ? shadeHex(c.hex, 0.45) : shadeHex(c.hex, 0.78));
     rect4(0, e.len, z0, z1, OFF.plinth, c.kind === "louvres" ? line : c.hex);
@@ -6055,8 +6034,8 @@
         rect4(s - w / 2, s + w / 2, z0, z1, OFF.frame, line);
       }
     };
-    const horizontal = (step, hex2, wd, from = z0) => {
-      for (let z = from + step; z < z1 - wd / 2; z += step) rect4(s0, s1, z - wd / 2, z + wd / 2, OFF.frame, hex2);
+    const horizontal = (step, hex, wd, from = z0) => {
+      for (let z = from + step; z < z1 - wd / 2; z += step) rect4(s0, s1, z - wd / 2, z + wd / 2, OFF.frame, hex);
     };
     switch (c.kind) {
       case "ribs":
@@ -6076,7 +6055,7 @@
         const row = c.rowM ?? CLADDING_ROW_M.curtain, band = Math.max(w, c.spandrelM ?? 0), bands = [[z0, z0 + w, line], [z1 - w, z1, line]];
         for (let z = z0 + row; z < z1 - band / 2 - w; z += row) bands.push([z - band / 2, z + band / 2, c.spandrelHex ?? line]);
         bands.sort((a, b) => a[0] - b[0]);
-        for (const [a, b, hex2] of bands) rect4(0, e.len, a, b, OFF.frame, hex2);
+        for (const [a, b, hex] of bands) rect4(0, e.len, a, b, OFF.frame, hex);
         const n = Math.max(1, Math.round((s1 - s0) / pitch));
         for (let i = 0; i + 1 < bands.length; i++) {
           const a = bands[i][1], b = bands[i + 1][0];
@@ -6183,7 +6162,16 @@
       }
     }
   }
-  function kitGeometry(kit, parts) {
+  function kitMergeOn() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallKitMerge === "boolean") return g3.__canalRecallKitMerge;
+    try {
+      return new URLSearchParams(g3.location?.search ?? "").get("kitMerge") !== "0";
+    } catch {
+      return true;
+    }
+  }
+  function kitGeometry(kit, parts, merge = kitMergeOn()) {
     const out = /* @__PURE__ */ new Map();
     const sinkFor = (id) => {
       let s = out.get(id);
@@ -6219,35 +6207,35 @@
       if (eaves < 4) continue;
       const plan = { kind: "pitched", gable: "plain", riseM: roof.riseM, dormers: false, material: "slate", tone: 0, seed: roof.id, chimney: false };
       const sink = sinkFor(roof.id);
-      const hex2 = MAT_HEX[roof.mat === "tile" ? "tile" : roof.mat === "lead" ? "lead" : "slate"];
+      const hex = MAT_HEX[roof.mat === "tile" ? "tile" : roof.mat === "lead" ? "lead" : "slate"];
       for (const t of roofTriangles(rect4, plan, eaves, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
         const slope = t.part === "slope";
-        sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex2 : MAT_HEX.stone, n: t.n });
+        sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex : MAT_HEX.stone, n: t.n });
       }
     }
     for (const spec of kit.halls ?? []) {
       const part = parts.get(spec.id);
       if (!part) continue;
-      const sink = sinkFor(spec.id), hex2 = spec.roofHex ?? MAT_HEX[spec.mat === "tile" ? "tile" : spec.mat === "lead" ? "lead" : "slate"], gable = kit.wall?.hex ?? MAT_HEX.brick;
+      const sink = sinkFor(spec.id), hex = spec.roofHex ?? MAT_HEX[spec.mat === "tile" ? "tile" : spec.mat === "lead" ? "lead" : "slate"], gable = kit.wall?.hex ?? MAT_HEX.brick;
       const plan = { kind: "pitched", gable: "plain", riseM: spec.riseM, dormers: false, material: "slate", tone: 0, seed: spec.id, chimney: false };
       for (const rect4 of hallRects(part.ring, spec.widthM, toLocal(spec.anchor))) {
         for (const t of roofTriangles(rect4, plan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
           const slope = t.part === "slope";
-          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex2 : gable, n: t.n });
+          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex : gable, n: t.n });
         }
       }
       if (spec.hip && spec.riseM > 0) {
         const tris = hipAround(part.ring, spec.eavesM, spec.riseM, spec.pitchDeg) ?? hipOverRect(part.ring, plan, spec.eavesM);
         for (const t of tris) {
           const slope = t.part === "slope";
-          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex2 : gable, n: t.n });
+          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex : gable, n: t.n });
         }
       } else if (spec.fit) {
         const rect4 = fitRect(part.ring, 200);
         if (rect4 && rect4.coverage >= FIT_COVERAGE && rect4.maxDev <= FIT_MAX_DEV_M && spec.riseM > 0) {
           for (const t of roofTriangles(rect4, plan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
             const slope = t.part === "slope";
-            sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex2 : gable, n: t.n });
+            sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex : gable, n: t.n });
           }
         }
       }
@@ -6255,13 +6243,13 @@
         const [cx2, cy] = toLocal(wing.at), b = wing.bearingDeg * Math.PI / 180;
         const rect4 = { cx: cx2, cy, ux: Math.cos(b), uy: Math.sin(b), len: wing.lenM, wid: wing.widM, coverage: 1, maxDev: 0 };
         if (wing.roof === "dome") {
-          cloisterDome(sink, rect4, spec.eavesM, wing.riseM, wing.insetM ?? Math.min(wing.lenM, wing.widM) * 0.35, hex2);
+          cloisterDome(sink, rect4, spec.eavesM, wing.riseM, wing.insetM ?? Math.min(wing.lenM, wing.widM) * 0.35, hex);
           continue;
         }
         const wingPlan = { ...plan, kind: wing.roof === "hipped" ? "hipped" : "pitched", riseM: wing.riseM };
         for (const t of roofTriangles(rect4, wingPlan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
           const slope = t.part === "slope";
-          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex2 : gable, n: t.n });
+          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex : gable, n: t.n });
         }
       }
       const axis = hallRects(part.ring, spec.widthM, toLocal(spec.anchor))[0], ang = axis ? Math.atan2(axis.uy, axis.ux) : 0;
@@ -6275,7 +6263,7 @@
     }
     if (kit.trim) for (const id of kit.body ?? []) {
       const part = parts.get(id);
-      if (part) bodyTrim(sinkFor(id), part, kit.trim);
+      if (part && !(merge && KIT_HIDE_SET.has(id))) bodyTrim(sinkFor(id), part, kit.trim);
     }
     return [...out].map(([id, sink]) => ({ id, tris: sink.out }));
   }
@@ -6803,15 +6791,6 @@
   var CELL_KINDS = ["upper", "ground", "door", "plain", "shop"];
   var CELL_VARIANTS = 2;
   var CELL_LAYER_COUNT = FACADE_STYLES.length * CELL_VARIANTS * CELL_KINDS.length;
-  var hex = (value) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
-  var GLASS_TOP = hex("#7d93a0");
-  var GLASS_BOTTOM = hex("#1f2a33");
-  var STONE = hex("#b8ad98");
-  var STONE_LIGHT = hex("#cfc6b4");
-  var WHITE = hex("#ece8dd");
-  var CREAM = hex("#e2d9c2");
-  var DOOR_COLOURS = [hex("#2c4a3d"), hex("#3a2a22"), hex("#1f3b57"), hex("#5a2a24")];
-  var SHUTTER_COLOURS = [hex("#2f4a3a"), hex("#7a2f27"), hex("#27384f")];
 
   // src/canalRecall/look/facadeRecord.ts
   var FACADE_RECORDS_PER_ROW = 64;
@@ -6907,13 +6886,74 @@
   ];
   var FIELD_BY_NAME = new Map(FACADE_FIELDS.map((x) => [x.name, x]));
 
+  // src/canalRecall/stoopDoorStep.ts
+  var STOOP_DOOR_DEFAULT = true;
+  function stoopDoorEnabled(search, env) {
+    const q2 = search ? /[?&]stoopDoor=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? STOOP_DOOR_DEFAULT : v === "1";
+  }
+  var cached;
+  function stoopDoorOn() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallStoopDoor === "boolean") return g3.__canalRecallStoopDoor;
+    return cached ??= stoopDoorEnabled(g3.location?.search ?? null, g3.process?.env?.STOOP_DOOR ?? null);
+  }
+  var DOOR_STEP = {
+    /** One riser at most this tall; a painted sill under it draws no step (the paint already has one). */
+    riseM: 0.18,
+    minM: 0.08,
+    /** The top tread's depth, and each lower tread's extra depth (m). */
+    topM: 0.42,
+    treadM: 0.28,
+    /** Past the door leaf on each side (m). */
+    sideM: 0.15,
+    stone: "#cfc6b4"
+  };
+  function doorStep(c, s) {
+    const d = doorSpan(c);
+    if (!d || !c.groundLevel || c.shopfront) return false;
+    const h = d.z0 - c.base;
+    if (h < DOOR_STEP.minM) return false;
+    const n = Math.max(1, Math.round(h / DOOR_STEP.riseM)), rise = h / n;
+    const a0 = Math.max(0, d.x - d.hw - DOOR_STEP.sideM), a1 = Math.min(c.f.len, d.x + d.hw + DOOR_STEP.sideM);
+    s.begin();
+    for (let k = 0; k < n; k++) s.box(c.f, a0, a1, 0, DOOR_STEP.topM + (n - 1 - k) * DOOR_STEP.treadM, c.base + k * rise, c.base + (k + 1) * rise, DOOR_STEP.stone);
+    return s.commit();
+  }
+  var RAISED_DOOR = {
+    /** The leaf and its frame stand this far proud of the wall, over the painted door (m). */
+    out: 0.04,
+    frameOut: 0.06,
+    frameM: 0.1,
+    /** Head room kept under the first floor (m). */
+    headroomM: 0.3,
+    minLeafM: 1.8,
+    leaf: "#3b2f27",
+    frame: "#f2efe6"
+  };
+  function raisedDoor(c, s, landingZ) {
+    const d = doorSpan(c);
+    if (!d) return false;
+    const top = Math.min(landingZ + (d.z1 - d.z0), c.base + c.layout.groundM - RAISED_DOOR.headroomM);
+    if (top - landingZ < RAISED_DOOR.minLeafM) return false;
+    const F = RAISED_DOOR.frameM, l = d.x - d.hw, r = d.x + d.hw;
+    s.begin();
+    s.strip(c.f, l, r, RAISED_DOOR.out, landingZ, top, RAISED_DOOR.leaf);
+    s.strip(c.f, l - F, l, RAISED_DOOR.frameOut, landingZ, top + F, RAISED_DOOR.frame);
+    s.strip(c.f, r, r + F, RAISED_DOOR.frameOut, landingZ, top + F, RAISED_DOOR.frame);
+    s.strip(c.f, l - F, r + F, RAISED_DOOR.frameOut, top, top + F, RAISED_DOOR.frame);
+    if (d.z1 > top + F + 0.02) s.strip(c.f, l - F, r + F, RAISED_DOOR.out, top + F, d.z1 + 0.05, c.wallHex);
+    return s.commit();
+  }
+
   // src/canalRecall/shopProps/flags.ts
   function flag(global, query, env) {
-    let cached3;
+    let cached7;
     return () => {
       const g3 = globalThis;
       if (typeof g3[global] === "boolean") return g3[global];
-      return cached3 ??= query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "1";
+      return cached7 ??= query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "1";
     };
   }
   var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
@@ -6938,6 +6978,91 @@
     sweet: ["tablesBright", "windowBar", "menuPoster"],
     warm: ["tablesWarm", "counterTill", "wallShelves", "lamps", "windowBar", "plinthDisplay", "plantGlass"],
     dark: ["lounge", "lamps", "counterTill", "promoPoster", "plinthDisplay"]
+  };
+
+  // src/canalRecall/retailR3.ts
+  function flag2(param2, envName, global) {
+    const re = new RegExp(`[?&]${param2}=([01])\\b`);
+    let cached7;
+    const enabled = (search, env) => {
+      const q2 = search ? re.exec(search)?.[1] : void 0;
+      const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+      return v === void 0 ? true : v === "1";
+    };
+    return {
+      enabled,
+      on() {
+        const g3 = globalThis;
+        if (typeof g3[global] === "boolean") return g3[global];
+        return cached7 ??= enabled(g3.location?.search ?? null, g3.process?.env?.[envName] ?? null);
+      }
+    };
+  }
+  var SALON3 = flag2("salon3", "SALON3", "__canalRecallSalon3");
+  var SHOP_BOARD = flag2("shopBoard", "SHOP_BOARD", "__canalRecallShopBoard");
+  var TPL_BLADE = flag2("tplBlade", "TPL_BLADE", "__canalRecallTplBlade");
+  var HB_MARK = flag2("hbMark", "HB_MARK", "__canalRecallHbMark");
+
+  // src/canalRecall/retailIndie2.ts
+  var RETAIL_INDIE2_DEFAULT = true;
+  function retailIndie2Enabled(search, env) {
+    const q2 = search ? /[?&]retailIndie2=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_INDIE2_DEFAULT : v === "1";
+  }
+  var cached2;
+  function retailIndie2On() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallRetailIndie2 === "boolean") return g3.__canalRecallRetailIndie2;
+    return cached2 ??= retailIndie2Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE2 ?? null);
+  }
+
+  // src/canalRecall/retailIndependents.ts
+  var INDIE_TEMPLATES = ["eatery", "takeaway", "boutique", "beautySalon", "minimarket", "coffeeBar", "jeweller", "furnishing", "laundry", "fishmonger"];
+  var RETAIL_INDIE_DEFAULT = true;
+  function retailIndieEnabled(search, env) {
+    const q2 = search ? /[?&]retailIndie=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_INDIE_DEFAULT : v === "1";
+  }
+  var cached3;
+  function retailIndieOn() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallRetailIndie === "boolean") return g3.__canalRecallRetailIndie;
+    return cached3 ??= retailIndieEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE ?? null);
+  }
+  var INDIE_ACCEPTED = /* @__PURE__ */ new Set(["takeaway", "boutique", "minimarket", "coffeeBar"]);
+  var INDIE_R2 = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
+  var INDIE_R2_ACCEPTED = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
+  var isIndieTemplate = (t) => INDIE_TEMPLATES.includes(t);
+  var indieDrawn = (t) => isIndieTemplate(t) && retailIndieOn() && (t === "beautySalon" && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
+  var SALON3_ACCEPTED = false;
+  var INDIE_LOOKS = {
+    eatery: { fascia: "#2b2724", letters: "#efe6d2", word: "name", content: "counter", lit: false, goods: "cafe", face: "serif" },
+    takeaway: { fascia: "#232323", letters: "#ffffff", word: "name", content: "counter", lit: true, goods: "fastfood", face: "condensed" },
+    boutique: { fascia: "#e9e6e0", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "clothing", face: "serif" },
+    beautySalon: { fascia: "#f1eeea", letters: "#4a3a40", word: "name", content: "salon", lit: true, goods: "hair", face: "script" },
+    minimarket: { fascia: "#f4f2ee", letters: "#c4161c", word: "name", content: "shelves", lit: true, goods: "aisles", face: "condensed" },
+    coffeeBar: { fascia: "#ece8df", letters: "#3a2e26", word: "name", content: "counter", lit: false, goods: "cafe", face: "script" },
+    // Lane retail-r2-20261129, read off 10-16 panorama cuts per category (artifacts/retail-r2/contact, CC BY 4.0):
+    //   jeweller    a dark board, gold serif letters (Wirin, Topkapi, Gotu Lobi), small lit vitrines on a dark wall.
+    //   furnishing  a near-black board or front (Moooi, Le Feu, Fabricati), cream letters, a warm lit showroom.
+    //   laundry     a blue board with white letters (Kinker Stomerij, Supervorm, Wassalon), machines and bagged garments.
+    //   fishmonger  a white board, navy letters (Molenaar, Vishandel 't Centrum), white tiles and an iced counter.
+    jeweller: { fascia: "#262022", letters: "#d9b56a", word: "name", content: "shelves", lit: true, goods: "jewels", face: "serif" },
+    furnishing: { fascia: "#2a2724", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif" },
+    laundry: { fascia: "#2756a0", letters: "#ffffff", word: "name", content: "shelves", lit: true, goods: "laundry", face: "condensed" },
+    fishmonger: { fascia: "#f2f0ea", letters: "#1f3f73", word: "name", content: "counter", lit: true, goods: "fish", face: "condensed" }
+  };
+  var INDIE_R2_LOOKS = {
+    // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
+    // wrong" (the panoramas letter the head board); the name goes on the dark board.
+    eatery: { fascia: "#2b2724", letters: "#d9b56a", goods: "dining", face: "serif", lit: false, board: "frame" },
+    beautySalon: { fascia: "#ece8e2", letters: "#5a4650", goods: "beauty", face: "script", lit: true, frame: "#ece8e2", board: "frame", glassWord: { ink: "#6a4a58", ground: "#dedad7", at: 0.5 } }
+  };
+  var SALON3_LETTER_M = 0.48;
+  var INDIE_R3_LOOKS = {
+    beautySalon: { fascia: "#262325", letters: "#ece4da", goods: "beautyDim", face: "serif", lit: false, frame: "#262325", board: "frame", glassWord: void 0, letterM: SALON3_LETTER_M }
   };
 
   // src/canalRecall/retailGoods.ts
@@ -7141,8 +7266,8 @@
   }
   var PRODUCT = ["#d8452f", "#f2b92e", "#3f8f4a", "#2f6fb0", "#e8e2d2", "#c0392b", "#7cb342", "#ee7f2c", "#6a3d8f", "#f4f1ea"];
   var PASTEL = ["#f4c6d6", "#bcd8f0", "#f6f0e4", "#d6eccf", "#f2b5c4", "#ffffff", "#c9b8e8", "#4a8fd6", "#e8457a"];
-  function shade2(hex2, k) {
-    const n = parseInt(hex2.slice(1), 16);
+  function shade2(hex, k) {
+    const n = parseInt(hex.slice(1), 16);
     return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)))).map((v) => v.toString(16).padStart(2, "0")).join("");
   }
   function glassOver(p, lit) {
@@ -7176,11 +7301,11 @@
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_REAL_DEFAULT : v === "1";
   }
-  var cached;
+  var cached4;
   function retailRealOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailReal === "boolean") return g3.__canalRecallRetailReal;
-    return cached ??= retailRealEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_REAL ?? null);
+    return cached4 ??= retailRealEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_REAL ?? null);
   }
   var GOODS_BASE = 2;
   var TYPE_BASE = GOODS_BASE + GOODS_LAYERS;
@@ -7188,8 +7313,71 @@
   var VARIETY_BASE = CHAIN_LOGO_BASE + CHAIN_LOGO_PAGES;
 
   // src/canalRecall/retailTemplates.ts
+  var RETAIL_TEMPLATES = [
+    "ah",
+    "jumbo",
+    "dirk",
+    "etos",
+    "hema",
+    "action",
+    "febo",
+    "stach",
+    "sla",
+    "bruna",
+    "bestseller",
+    "duck",
+    "moneyTransfer",
+    "gallgall",
+    "mcdonalds",
+    "kruidvat",
+    "coffeeshop",
+    "smartshop",
+    "brownBar",
+    "bike",
+    "redLight",
+    "doner",
+    "toko",
+    "butcher",
+    "greengrocer",
+    "florist",
+    "apotheek",
+    "hairdresser",
+    "turkishBakery",
+    "bakery",
+    "nuts",
+    "frites",
+    "cheese",
+    "waffle",
+    "pancake",
+    "souvenir",
+    "books",
+    "tobacco",
+    "phone",
+    "gelato",
+    "exchange",
+    // Lane retail-real: the shop types other chains draw under their own board (retailChains.ts); only a chain is given
+    // one, and only with retailReal on.
+    "supermarket",
+    "chemist",
+    "fastFood",
+    "pizza",
+    "restaurant",
+    "cafe",
+    "clothes",
+    "shoes",
+    "optician",
+    "telecom",
+    "cosmetics",
+    "liquor",
+    "variety",
+    // Lane retail-real (coordinator 2026-11-15, De Wallen): tattoo studios and snack bars, by type; only with retailReal on.
+    "tattoo",
+    "snackbar",
+    // Lane retail-categories-20261128 (retailIndependents.ts): independents' type fronts; only with retailReal and retailIndie on.
+    ...INDIE_TEMPLATES
+  ];
   var CHAIN_TYPE_TEMPLATES = ["supermarket", "chemist", "fastFood", "pizza", "restaurant", "cafe", "clothes", "shoes", "optician", "telecom", "cosmetics", "liquor", "variety"];
-  var REAL_ONLY_TEMPLATES = [...CHAIN_TYPE_TEMPLATES, "tattoo", "snackbar"];
+  var REAL_ONLY_TEMPLATES = [...CHAIN_TYPE_TEMPLATES, "tattoo", "snackbar", ...INDIE_TEMPLATES];
   var LOOKS_N = {
     // Lane chain-logos-20261116 (David's note and Arnhem photo; round-7 readers on two Amsterdam fronts, retailBrandStyles.gen.ts):
     // light-blue 'Albert Heijn' with its mark on a dark grey band (was the AH blue board). Bruna: its red logo on a white
@@ -7269,7 +7457,8 @@
     liquor: { fascia: "#282221", letters: "#ffffff", content: "shelves", lit: true },
     variety: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
     tattoo: { fascia: "#1d1d1b", letters: "#e8dcc0", word: "name", content: "neon", lit: false },
-    snackbar: { fascia: "#1d1d1b", letters: "#f2d16b", word: "name", content: "counter", lit: true }
+    snackbar: { fascia: "#1d1d1b", letters: "#f2d16b", word: "name", content: "counter", lit: true },
+    ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, { goods: _g, face: _f, ...v }]) => [k, v]))
   };
   var TEMPLATE_REAL = {
     ah: { goods: "aisles" },
@@ -7327,7 +7516,8 @@
     liquor: { goods: "liquor" },
     variety: { goods: "aisles" },
     tattoo: { goods: "tattoo", face: "serif" },
-    snackbar: { goods: "frites", face: "condensed" }
+    snackbar: { goods: "frites", face: "condensed" },
+    ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, v]) => [k, { goods: v.goods, face: v.face }]))
   };
   var REAL_ACCEPTED = /* @__PURE__ */ new Set([
     "redLight",
@@ -7360,9 +7550,17 @@
     // window drew rows of flat yellow chips): Duck Store shows its goods cell, the rubber ducks on shelves. Not blind-judged.
     "duck"
   ]);
-  var realAccepted = (t) => REAL_ACCEPTED.has(t);
+  var realAccepted = (t) => REAL_ACCEPTED.has(t) || indieDrawn(t);
   var LOOKS_REAL = Object.fromEntries(Object.entries(LOOKS_N).map(([k, v]) => [k, { ...v, ...TEMPLATE_REAL[k] }]));
-  var TEMPLATE_LOOKS = new Proxy(LOOKS_N, { get: (_, k) => (retailRealOn() && realAccepted(k) ? LOOKS_REAL : LOOKS_N)[k] });
+  var r2 = (looks, real, over = INDIE_R2_LOOKS) => ({ ...looks, ...Object.fromEntries(Object.entries(over).map(([k, { goods, face, ...v }]) => [k, { ...looks[k], ...v, ...real ? { goods, face } : {} }])) });
+  var LOOKS_N_R2 = r2(LOOKS_N, false);
+  var LOOKS_REAL_R2 = r2(LOOKS_REAL, true);
+  var LOOKS_N_R3 = r2(LOOKS_N_R2, false, INDIE_R3_LOOKS);
+  var LOOKS_REAL_R3 = r2(LOOKS_REAL_R2, true, INDIE_R3_LOOKS);
+  var TEMPLATE_LOOKS = new Proxy(LOOKS_N, { get: (_, k) => {
+    const r32 = retailIndie2On() && SALON3.on();
+    return (retailRealOn() && realAccepted(k) ? r32 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL : r32 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N)[k];
+  } });
 
   // src/canalRecall/bayTextures.ts
   var BAY_PX = 520;
@@ -7417,7 +7615,7 @@
     ["#1f2b45", 1],
     ["#d4b04a", 1]
   ];
-  var REAL_DOOR_SWATCHES = DOOR_BINS.flatMap(([hex2, n]) => Array.from({ length: n }, () => hex2));
+  var REAL_DOOR_SWATCHES = DOOR_BINS.flatMap(([hex, n]) => Array.from({ length: n }, () => hex));
 
   // src/canalRecall/buurtProfiles/modern-pand-walls.json
   var modern_pand_walls_default = { schemaVersion: 1, revision: "9d237f1b8d12c75f", licence: "measured from Gemeente Amsterdam panoramas, CC BY 4.0", walls: { "0363100012061174": "b593731", "0363100012061183": "b9a7765", "0363100012061191": "b926e5f", "0363100012061194": "b98827b", "0363100012061340": "pa09391", "0363100012061351": "p8a8b8b", "0363100012061397": "b302017", "0363100012061406": "b4f3427", "0363100012061421": "b70534f", "0363100012061423": "b613c37", "0363100012061425": "b795c58", "0363100012061426": "pb3acb5", "0363100012061476": "b2f201c", "0363100012061511": "pa49d9c", "0363100012061512": "b51312d", "0363100012061516": "p79797c", "0363100012061526": "b372722", "0363100012061572": "b573530", "0363100012061594": "b413531", "0363100012061601": "b402c27", "0363100012061662": "p8a8f91", "0363100012061674": "ba78471", "0363100012061693": "b433733", "0363100012061753": "bad817b", "0363100012061764": "b7f5751", "0363100012061766": "pe9e8e2", "0363100012061779": "b875e58", "0363100012061785": "b6d5650", "0363100012061789": "b58372e", "0363100012061817": "p928d8b", "0363100012061826": "p6f6f71", "0363100012061829": "b75635e", "0363100012061846": "b6b4e4a", "0363100012061854": "p777777", "0363100012061861": "b4e312d", "0363100012061868": "p808d90", "0363100012061873": "pe7e8e8", "0363100012061919": "b5f413d", "0363100012061941": "b6c5e59", "0363100012062013": "b472c25", "0363100012062024": "b644335", "0363100012062029": "pceccc5", "0363100012062065": "b856053", "0363100012062096": "b423532", "0363100012062103": "p989491", "0363100012062134": "p8e8f8e", "0363100012062137": "b4b3731", "0363100012062214": "b402723", "0363100012062237": "pe1d4d3", "0363100012062244": "b5e3e3a", "0363100012062268": "pdad8d8", "0363100012062299": "b6c5e5a", "0363100012062371": "b543929", "0363100012062421": "b8d655c", "0363100012062428": "pe1e4e3", "0363100012062465": "b68514a", "0363100012062493": "b2d221e", "0363100012062525": "p71706f", "0363100012062588": "pe7e8eb", "0363100012062590": "b9f8d88", "0363100012062733": "b452b23", "0363100012062781": "b9d7b68", "0363100012062783": "b6a463c", "0363100012062788": "b493c38", "0363100012062792": "b413431", "0363100012062814": "pe8e8e8", "0363100012062828": "pe1eaec", "0363100012062829": "p616467", "0363100012062904": "p7f8081", "0363100012062920": "b493224", "0363100012062921": "pe8d4cf", "0363100012062922": "b89605a", "0363100012062929": "pddd7d6", "0363100012062953": "pede7e1", "0363100012062954": "b745b54", "0363100012062969": "ba67e71", "0363100012063085": "p636568", "0363100012063090": "ba0786d", "0363100012063098": "b594b47", "0363100012063104": "b654736", "0363100012063223": "p797b7f", "0363100012063229": "pdddbd7", "0363100012063325": "b846e67", "0363100012063386": "pe8e8e7", "0363100012063392": "b795648", "0363100012063394": "pdedad6", "0363100012063418": "b7f5b4e", "0363100012063513": "b463935", "0363100012063521": "b2d211e", "0363100012063593": "p919191", "0363100012063604": "b865f56", "0363100012063608": "b5f524e", "0363100012063613": "pe8d8ce", "0363100012063619": "pe7d5d0", "0363100012063632": "b4c3933", "0363100012063637": "p898d90", "0363100012063640": "pe9e8e5", "0363100012063651": "b402a20", "0363100012063664": "b30201b", "0363100012063680": "b4e413d", "0363100012063682": "b463936", "0363100012063684": "b36241a", "0363100012063722": "b7b6c68", "0363100012063737": "p747475", "0363100012063924": "peee2cd", "0363100012063948": "b685752", "0363100012064015": "b714a45", "0363100012064029": "pe9e8e3", "0363100012064033": "pdfeaed", "0363100012064098": "p64666a", "0363100012064133": "b654736", "0363100012064146": "b886655", "0363100012064147": "bac8976", "0363100012064157": "baf8878", "0363100012064311": "pd3e1df", "0363100012064318": "bb1877d", "0363100012064332": "b6d5750", "0363100012064352": "b493c39", "0363100012064353": "b6c5852", "0363100012064374": "b623c37", "0363100012064385": "b715d57", "0363100012064491": "b856452", "0363100012064533": "p67686b", "0363100012064557": "b714e41", "0363100012064587": "p777878", "0363100012064595": "b9c8071", "0363100012064597": "pb08981", "0363100012064686": "b372622", "0363100012064713": "b4a2d29", "0363100012064740": "b997565", "0363100012064744": "b7e6659", "0363100012064793": "b453024", "0363100012064806": "b705b55", "0363100012064859": "b4b3e3b", "0363100012064888": "b886356", "0363100012064889": "b80706c", "0363100012064891": "b695955", "0363100012064915": "b835e51", "0363100012064954": "ba77c76", "0363100012064956": "ba67e79", "0363100012064959": "pe6d5d0", "0363100012064961": "b654e44", "0363100012064978": "pe4e9ec", "0363100012064987": "bac8976", "0363100012065080": "b5f514d", "0363100012065091": "b785947", "0363100012065096": "b4d3128", "0363100012065097": "b392c29", "0363100012065203": "pe0e0d7", "0363100012065216": "b4c3f3b", "0363100012065234": "p8a9496", "0363100012065271": "pe1dbd4", "0363100012065274": "b704a44", "0363100012065289": "b382c29", "0363100012065298": "pab8e83", "0363100012065310": "pdeeaee", "0363100012065315": "pe1dbd4", "0363100012065317": "b513b35", "0363100012065323": "p9e9ca4", "0363100012065332": "p717573", "0363100012065339": "b5c4944", "0363100012065340": "b40312c", "0363100012065343": "p7c7c7a", "0363100012065350": "b655854", "0363100012065352": "b765645", "0363100012065355": "b625450", "0363100012065358": "p908f8c", "0363100012065438": "pe7e8ea", "0363100012065462": "p9b989c", "0363100012065527": "p818486", "0363100012065550": "b754d48", "0363100012065571": "b685a56", "0363100012065625": "b3b2721", "0363100012065640": "b302017", "0363100012065661": "pece8df", "0363100012065727": "pe2e1d4", "0363100012065731": "b82624f", "0363100012065734": "pc9bdb0", "0363100012065775": "b331e1c", "0363100012065786": "b382c29", "0363100012065795": "b6e5751", "0363100012065800": "b836b64", "0363100012065811": "b714f41", "0363100012065841": "b694a39", "0363100012065847": "b473022", "0363100012065862": "b655550", "0363100012065900": "b553b38", "0363100012066021": "p66686d", "0363100012066022": "b574540", "0363100012066055": "b8b625c", "0363100012066070": "p5e6266", "0363100012066071": "b37251b", "0363100012066077": "b5a3d2c", "0363100012066079": "b3a2924", "0363100012066087": "p716f6a", "0363100012066095": "b6a5853", "0363100012066104": "b584a47", "0363100012066132": "p6c6f73", "0363100012066167": "b321f19", "0363100012066185": "bb1877d", "0363100012066304": "pebcdc2", "0363100012066306": "p757779", "0363100012066314": "b432b22", "0363100012066329": "b433633", "0363100012066364": "b735e58", "0363100012066381": "b3d291e", "0363100012066383": "p656b6b", "0363100012066396": "b5c4740", "0363100012066417": "pa99da1", "0363100012066465": "b473022", "0363100012066485": "b412c20", "0363100012066600": "pd9d9d9", "0363100012066605": "pe7e8ea", "0363100012066609": "p8b8b8a", "0363100012066619": "b624333", "0363100012066630": "b2d211e", "0363100012066649": "b6d493f", "0363100012066691": "b8a736c", "0363100012066702": "b55443e", "0363100012066704": "b6c5e5a", "0363100012066712": "b63423e", "0363100012066721": "b372b27", "0363100012066729": "b423632", "0363100012066770": "b463732", "0363100012066775": "b634339", "0363100012066779": "b523e38", "0363100012066804": "b402b1f", "0363100012066818": "pe6e8eb", "0363100012066835": "p7c7e82", "0363100012066873": "b3d2522", "0363100012066914": "b5a4640", "0363100012066962": "b685a56", "0363100012067063": "p939c9f", "0363100012067155": "b78504b", "0363100012067203": "b6a5448", "0363100012067285": "b4d403c", "0363100012067300": "pe0ddd4", "0363100012067304": "b2d211d", "0363100012067309": "b775846", "0363100012067317": "pa2a7ab", "0363100012067326": "b5b4944", "0363100012067359": "pecd7cc", "0363100012067448": "pece6ef", "0363100012067449": "b332723", "0363100012067455": "p8e8e8d", "0363100012067464": "p797c7e", "0363100012067480": "pe6e8ec", "0363100012067482": "p808083", "0363100012067490": "p939391", "0363100012067508": "b886059", "0363100012067550": "b79514b", "0363100012067558": "pe9dfdc", "0363100012067579": "b3a2d2a", "0363100012067621": "b7b5d59", "0363100012067629": "b452b24", "0363100012067630": "b2d211d", "0363100012067633": "b674538", "0363100012067639": "b6a4d41", "0363100012067677": "pede8df", "0363100012067683": "b473022", "0363100012067794": "b524541", "0363100012067862": "b4e413d", "0363100012067925": "b321f1a", "0363100012067960": "pe7e8e7", "0363100012068119": "b70534f", "0363100012068146": "p78797a", "0363100012068278": "p888889", "0363100012068320": "pdfd7d5", "0363100012068353": "pac8a7f", "0363100012068394": "b4a3d3a", "0363100012068412": "peee3df", "0363100012068417": "p67686b", "0363100012068418": "p696c6e", "0363100012068419": "pe0dbd4", "0363100012068421": "p7d7d7f", "0363100012068422": "b2f201c", "0363100012068423": "p727275", "0363100012068424": "b675854", "0363100012068425": "b7b6c68", "0363100012068432": "pe9e1d9", "0363100012068437": "p787879", "0363100012068439": "p6e6f71", "0363100012068442": "p83817f", "0363100012068444": "b967461", "0363100012068484": "pede2d0", "0363100012068494": "ba37a6f", "0363100012068505": "b875e58", "0363100012068548": "b795947", "0363100012068567": "b5c403c", "0363100012068606": "pe5e8ec", "0363100012068608": "p6c6e6d", "0363100012068644": "pdcdad6", "0363100012068649": "b6d4742", "0363100012068691": "pe9e8e9", "0363100012068830": "b402d28", "0363100012068832": "b6a5a56", "0363100012068868": "b3d312d", "0363100012068892": "b2d211e", "0363100012068934": "b3a2320", "0363100012068956": "b463935", "0363100012069004": "b7f6556", "0363100012069120": "b493c38", "0363100012069124": "b6b5d59", "0363100012069139": "pa59783", "0363100012069148": "b7b544e", "0363100012069229": "b7d554e", "0363100012069230": "b745c4f", "0363100012069232": "pe2dbd3", "0363100012069245": "bac8976", "0363100012069248": "b865e58", "0363100012069259": "p6c6d6d", "0363100012069280": "b635551", "0363100012069282": "b877772", "0363100012069294": "pebe7eb", "0363100012069299": "b766763", "0363100012069322": "b6a453c", "0363100012069353": "pe8e8e7", "0363100012069366": "b492c28", "0363100012069422": "pe0e1e2", "0363100012069452": "b55342f", "0363100012069453": "b392d29", "0363100012069469": "p676768", "0363100012069493": "b3c2721", "0363100012069501": "b432b22", "0363100012069502": "b2e221f", "0363100012069508": "pe4ded2", "0363100012069513": "b4a3630", "0363100012069519": "p646668", "0363100012069532": "b7d5550", "0363100012069536": "b5c3932", "0363100012069606": "b836656", "0363100012069652": "b6e5f5b", "0363100012069670": "b927a6d", "0363100012069743": "b806d68", "0363100012069760": "p858585", "0363100012069870": "b362a26", "0363100012069872": "b614c46", "0363100012069879": "b534642", "0363100012069883": "b6a433e", "0363100012069886": "b724e43", "0363100012069974": "b926b5f", "0363100012070075": "pebe0de", "0363100012070124": "pefd7b9", "0363100012070186": "b564844", "0363100012070208": "b514440", "0363100012070217": "b372823", "0363100012070271": "bac8976", "0363100012070325": "pe0dcd4", "0363100012070358": "b846351", "0363100012070530": "b766560", "0363100012070535": "p747474", "0363100012070537": "b3a2722", "0363100012070543": "p707274", "0363100012070544": "pe9e9dc", "0363100012070545": "pe7d3cf", "0363100012070546": "ba4826e", "0363100012070551": "b402f2a", "0363100012070557": "pb6b4b2", "0363100012070563": "b826250", "0363100012070566": "pe9e8e7", "0363100012070569": "b513b2e", "0363100012070670": "p858787", "0363100012070674": "p898b8a", "0363100012070726": "p9d9797", "0363100012070857": "b7e5c57", "0363100012070880": "pe6e8ea", "0363100012070884": "b423632", "0363100012070931": "b6f4a41", "0363100012070937": "b56342f", "0363100012070970": "b805c4f", "0363100012071008": "b865f55", "0363100012071041": "b5e3b37", "0363100012071161": "p9c969d", "0363100012071188": "b4e3f3a", "0363100012071226": "p6f7172", "0363100012071240": "b3f332f", "0363100012071280": "b3b2f2b", "0363100012071326": "b896756", "0363100012071366": "ba4826e", "0363100012071375": "pb2bbbe", "0363100012071392": "p818185", "0363100012071406": "pe0eaed", "0363100012071432": "p7d7d7d", "0363100012071487": "b34211c", "0363100012071534": "b805a51", "0363100012071632": "p676766", "0363100012071681": "pe7e8ea", "0363100012071682": "b785249", "0363100012071762": "b705342", "0363100012071780": "b4a3732", "0363100012071783": "b80675d", "0363100012071793": "pf2e6ca", "0363100012071794": "b433733", "0363100012071797": "b473a36", "0363100012071872": "b745f5a", "0363100012071883": "b5d402f", "0363100012071922": "b3b2e2b", "0363100012072014": "pefe1cb", "0363100012072076": "b402c27", "0363100012072094": "b574742", "0363100012072100": "pe7e8e9", "0363100012072104": "p6b6b6e", "0363100012072106": "pe8d5cf", "0363100012072124": "b331e1c", "0363100012072125": "b69554f", "0363100012072145": "p686a69", "0363100012072163": "p6b6c6f", "0363100012072169": "b7a534c", "0363100012072172": "b625551", "0363100012072211": "b72605b", "0363100012072300": "p777879", "0363100012072369": "p81807e", "0363100012072376": "b38241e", "0363100012072477": "b734f43", "0363100012072531": "ba37872", "0363100012072573": "p7c7e82", "0363100012072577": "b736460", "0363100012072628": "pdfeaed", "0363100012072634": "p838488", "0363100012072635": "p75787c", "0363100012072638": "b4a2f27", "0363100012072655": "b483b38", "0363100012072659": "b39251f", "0363100012072691": "b2d211e", "0363100012072698": "p7c7d80", "0363100012072705": "pf2e5d9", "0363100012072706": "pdcdcd7", "0363100012072718": "p6a6c6f", "0363100012072719": "b564641", "0363100012072755": "pe6e8ec", "0363100012072790": "b7a5b48", "0363100012072791": "b654039", "0363100012072793": "pa29c98", "0363100012072799": "pe6e3db", "0363100012072828": "pb9b9b9", "0363100012072838": "b947b73", "0363100012072844": "b805f4e", "0363100012072889": "b51312d", "0363100012072892": "b4e3e39", "0363100012072914": "pe6e8ec", "0363100012072941": "p87898b", "0363100012072985": "b594a45", "0363100012073014": "b79524b", "0363100012073031": "b453733", "0363100012073063": "p9b9ea0", "0363100012073078": "b745543", "0363100012073079": "b302017", "0363100012073108": "b7d5d4b", "0363100012073212": "b3e312e", "0363100012073248": "b7d5c4b", "0363100012073298": "b38211f", "0363100012073303": "b724e43", "0363100012073335": "b67413c", "0363100012073348": "pe9e8e2", "0363100012073352": "b643f38", "0363100012073353": "b524541", "0363100012073373": "p666767", "0363100012073448": "p78797a", "0363100012073479": "b6c5e5a", "0363100012073507": "bae8779", "0363100012073514": "b6b4e3d", "0363100012073515": "b856552", "0363100012073518": "b7c574b", "0363100012073519": "p696b6f", "0363100012073589": "p767675", "0363100012073607": "b312522", "0363100012073608": "b997365", "0363100012073612": "b7a5954", "0363100012073653": "b6c4641", "0363100012073712": "b483123", "0363100012073817": "b331e1c", "0363100012073869": "b786059", "0363100012073871": "bac8976", "0363100012073905": "b433633", "0363100012073997": "pf1dbbf", "0363100012074089": "b523e39", "0363100012074151": "b7b6153", "0363100012074177": "b704d41", "0363100012074341": "pa6a6ab", "0363100012074360": "b382b27", "0363100012074363": "b53322e", "0363100012074366": "b806b65", "0363100012074371": "pdfd9d5", "0363100012074393": "b3f322e", "0363100012074425": "pb6b6b5", "0363100012074433": "b6d4641", "0363100012074501": "p998d8a", "0363100012074535": "b7a544a", "0363100012074588": "p7f8386", "0363100012074590": "b4c3f3b", "0363100012074592": "b45322c", "0363100012074649": "b5a3833", "0363100012074665": "pe9e8e2", "0363100012074667": "b4e2f2b", "0363100012074672": "b573530", "0363100012074732": "pece7e9", "0363100012074774": "b39261b", "0363100012074800": "b473023", "0363100012074852": "b8b7468", "0363100012074972": "p5e6163", "0363100012075000": "pedddd0", "0363100012075012": "b987765", "0363100012075022": "b5e3b31", "0363100012075056": "pe9e8e2", "0363100012075106": "p878d90", "0363100012075108": "b5d4d49", "0363100012075109": "pe6e8eb", "0363100012075183": "pa49e9e", "0363100012075218": "pc2b3ac", "0363100012075219": "pd1dde0", "0363100012075229": "b4a3d3a", "0363100012075239": "b443834", "0363100012075315": "b342824", "0363100012075336": "b6f594d", "0363100012075340": "pd8ecef", "0363100012075398": "b836859", "0363100012075401": "pdfeaed", "0363100012075415": "b7e6861", "0363100012075418": "b3e312d", "0363100012075430": "b7c5f5b", "0363100012075441": "b4b3325", "0363100012075554": "bae827c", "0363100012075567": "pd5d1cc", "0363100012075608": "b704b42", "0363100012075717": "b4f423e", "0363100012075723": "b483b37", "0363100012075800": "pebe8e3", "0363100012075801": "p7e7d7e", "0363100012075806": "pa5a2a3", "0363100012075819": "b6f615d", "0363100012075864": "b81726e", "0363100012075897": "b4e3129", "0363100012075924": "pe9d6ce", "0363100012075946": "b755644", "0363100012075953": "p6d7073", "0363100012075967": "peae8e1", "0363100012075973": "b765f53", "0363100012075992": "pe7e8ea", "0363100012075996": "b3b2c28", "0363100012076109": "b684641", "0363100012076191": "p767576", "0363100012076200": "b8e6d5a", "0363100012076204": "p76787a", "0363100012076260": "b6e534f", "0363100012076275": "b614332", "0363100012076347": "b5f4130", "0363100012076365": "b403430", "0363100012076385": "b755344", "0363100012076484": "b574945", "0363100012076526": "p868584", "0363100012076535": "b413430", "0363100012076537": "b534541", "0363100012076561": "pa0a19f", "0363100012076564": "b865d58", "0363100012076582": "p6f6f70", "0363100012076623": "b7d594b", "0363100012076645": "b644736", "0363100012076773": "b5a4c49", "0363100012076780": "b5a4c48", "0363100012076789": "b4a2f26", "0363100012076885": "bb2867f", "0363100012076900": "b4d403c", "0363100012076903": "b80604d", "0363100012076908": "pdfddd5", "0363100012076914": "p88898a", "0363100012076916": "p7e7e7f", "0363100012076920": "pe6dbd0", "0363100012076963": "pe7ded4", "0363100012077055": "b32201b", "0363100012077068": "b7d645c", "0363100012077069": "b6b4a3b", "0363100012077074": "b6d5b56", "0363100012077078": "b6a443f", "0363100012077111": "b6d5954", "0363100012077120": "b8d645e", "0363100012077174": "bab8984", "0363100012077177": "pdbdad8", "0363100012077178": "b704944", "0363100012077199": "pe3e2da", "0363100012077229": "b675853", "0363100012077234": "pe0eaed", "0363100012077277": "b3b2b27", "0363100012077315": "p828587", "0363100012077318": "b5d4e4a", "0363100012077370": "b624b45", "0363100012077426": "b321f19", "0363100012077428": "pada5a1", "0363100012077514": "pdfdad5", "0363100012077535": "b503a30", "0363100012077570": "pddd8d6", "0363100012077581": "ba88172", "0363100012077582": "b5b453f", "0363100012077619": "pe6d8d0", "0363100012077623": "b866e67", "0363100012077638": "b6b4a3c", "0363100012077647": "b38251f", "0363100012077652": "baf8879", "0363100012077654": "pa7998d", "0363100012077691": "b3c302d", "0363100012077697": "b835a55", "0363100012077698": "b603b36", "0363100012077700": "b35241f", "0363100012077717": "pf3e2c8", "0363100012077732": "b422b21", "0363100012077989": "b69433d", "0363100012078005": "b3f332f", "0363100012078041": "b4c3f3b", "0363100012078061": "p868789", "0363100012078075": "p717579", "0363100012078077": "b2f201c", "0363100012078099": "b786155", "0363100012078103": "bb1877e", "0363100012078158": "p6f6f70", "0363100012078175": "pe9d7ce", "0363100012078218": "pe9e8e7", "0363100012078232": "b54443f", "0363100012078282": "p5c6063", "0363100012078322": "pe8dbcf", "0363100012078337": "bac8976", "0363100012078456": "b825d50", "0363100012078542": "b533d30", "0363100012078592": "b684e40", "0363100012078594": "p737575", "0363100012078614": "b5c3e2d", "0363100012078631": "pd0dfe1", "0363100012078693": "p6a6f71", "0363100012078714": "pe9e9e0", "0363100012078715": "b4d2f2b", "0363100012078729": "p797878", "0363100012078732": "b5b4437", "0363100012078736": "b6b4c3b", "0363100012078773": "b8e7263", "0363100012078790": "b392c28", "0363100012078863": "b372723", "0363100012078877": "peed5c3", "0363100012078896": "p727474", "0363100012078931": "pe9e8e3", "0363100012078936": "p7b7d7d", "0363100012078939": "pd6d7db", "0363100012079019": "p6f6f73", "0363100012079079": "p9c9897", "0363100012079124": "b775247", "0363100012079148": "b5e3a35", "0363100012079210": "p918c8a", "0363100012079282": "p7d7d7e", "0363100012079489": "p818385", "0363100012079510": "b30201b", "0363100012079539": "b7a5949", "0363100012079571": "b634534", "0363100012079596": "p5d5e62", "0363100012079627": "b856153", "0363100012079636": "pd1dee0", "0363100012079687": "pe9e8e2", "0363100012079698": "b6e4742", "0363100012079700": "pe9e8e6", "0363100012079712": "b5d4a45", "0363100012079713": "b7a534a", "0363100012079729": "b644541", "0363100012079788": "b745144", "0363100012079797": "b6b443f", "0363100012079847": "b6b544a", "0363100012079918": "b6c4a3c", "0363100012080137": "b653f3a", "0363100012080202": "b4b3e3a", "0363100012080301": "b6a433e", "0363100012080322": "p66676b", "0363100012080328": "pbbbcbd", "0363100012080355": "b7b534e", "0363100012080363": "b352925", "0363100012080414": "b5d4f4c", "0363100012080430": "b6e554b", "0363100012080460": "b533f39", "0363100012080486": "b4a3a36", "0363100012080487": "p797979", "0363100012080570": "pdfdfd5", "0363100012080605": "b321f1a", "0363100012080620": "pd4d8dc", "0363100012080657": "b7e5651", "0363100012080660": "b472e2a", "0363100012080685": "pae8679", "0363100012080744": "b3b2e2b", "0363100012080815": "b946f61", "0363100012080820": "b7c6862", "0363100012080868": "b3a2722", "0363100012080873": "p898888", "0363100012080952": "p7f8385", "0363100012081040": "p737373", "0363100012081044": "b4c3933", "0363100012081065": "pa0918b", "0363100012081071": "b4a3d39", "0363100012081083": "b734c46", "0363100012081097": "p6e7578", "0363100012081138": "pdddbd7", "0363100012081151": "b453935", "0363100012081168": "b795947", "0363100012081169": "b3d302d", "0363100012081178": "peee6ec", "0363100012081184": "pddd9d6", "0363100012081186": "b413430", "0363100012081205": "b321f19", "0363100012081264": "b3b2f2b", "0363100012081266": "b79594e", "0363100012081273": "pe0d9d4", "0363100012081297": "b392d29", "0363100012081310": "p8a8a87", "0363100012081313": "b332119", "0363100012081319": "p97979e", "0363100012081428": "p959699", "0363100012081432": "pdbdad8", "0363100012081434": "b442e21", "0363100012081463": "pdbebee", "0363100012081520": "b5a4a45", "0363100012081612": "pe0eaed", "0363100012081616": "p646362", "0363100012081629": "b5d3934", "0363100012081687": "b44342f", "0363100012081749": "b3a2320", "0363100012081793": "pe0dbd5", "0363100012081808": "p757577", "0363100012081813": "b2d211e", "0363100012081817": "b726460", "0363100012081836": "b7f6251", "0363100012081875": "b916c5e", "0363100012081921": "pdcdbd7", "0363100012081927": "b443834", "0363100012081933": "b9b7966", "0363100012081936": "p7b7d80", "0363100012081938": "b422922", "0363100012081941": "b352926", "0363100012081948": "b825d51", "0363100012081953": "b4f3328", "0363100012082081": "b7e665f", "0363100012082082": "b4c3c37", "0363100012082093": "b5d3834", "0363100012082095": "b4a3d39", "0363100012082096": "b81614f", "0363100012082097": "pe5d9d1", "0363100012082141": "pebe2e2", "0363100012082143": "b5a4944", "0363100012082151": "b765a54", "0363100012082153": "b4a3d39", "0363100012082159": "b34221a", "0363100012082160": "bb0887a", "0363100012082161": "b43302b", "0363100012082167": "b42322e", "0363100012082171": "b4b3229", "0363100012082221": "pe4dbd1", "0363100012082242": "b50433f", "0363100012082246": "b9a706a", "0363100012082270": "b341f1c", "0363100012082324": "b805852", "0363100012082383": "b9e7b68", "0363100012082469": "b6e605c", "0363100012082489": "b4e312d", "0363100012082563": "b836350", "0363100012082622": "b604c47", "0363100012082680": "b62433f", "0363100012082684": "b977562", "0363100012082699": "b4b3326", "0363100012082706": "b43302b", "0363100012082724": "b3c2d28", "0363100012082730": "b785f58", "0363100012082831": "pddd8d6", "0363100012082843": "p797d80", "0363100012082894": "pe7e9e7", "0363100012083034": "bb0857c", "0363100012083055": "b846c5f", "0363100012083169": "p9e9591", "0363100012083219": "p93908a", "0363100012083222": "p7b7d7f", "0363100012083230": "b3f2622", "0363100012083237": "b2f221e", "0363100012083316": "pe1ded4", "0363100012083320": "b503c36", "0363100012083333": "pdbcad7", "0363100012083335": "b493c38", "0363100012083337": "b433733", "0363100012083341": "ba68370", "0363100012083364": "b524541", "0363100012083370": "p6d6f6e", "0363100012083381": "b6f4843", "0363100012083398": "p958f8f", "0363100012083407": "p828283", "0363100012083408": "p686869", "0363100012083426": "pebe6ee", "0363100012083428": "b704d40", "0363100012083461": "pe0dbd5", "0363100012083502": "b795947", "0363100012083510": "b865e58", "0363100012083540": "p858482", "0363100012083568": "peae3e0", "0363100012083576": "p9c9998", "0363100012083621": "bae8979", "0363100012083627": "b6b5447", "0363100012083640": "b7a635c", "0363100012083641": "pdfd8e2", "0363100012083675": "pe3d8d2", "0363100012083691": "pe9e8e7", "0363100012083722": "b755d56", "0363100012083820": "b714a44", "0363100012083841": "b684f48", "0363100012083857": "pefd7ca", "0363100012083899": "pdedcd6", "0363100012083950": "p737575", "0363100012083975": "pe7e8e8", "0363100012084008": "p636669", "0363100012084065": "b2e211d", "0363100012084086": "b977d76", "0363100012084087": "p6c6b6b", "0363100012084088": "b735748", "0363100012084090": "b5b473b", "0363100012084091": "pe9d9ce", "0363100012084093": "b68433b", "0363100012084100": "b5a4030", "0363100012084111": "pe7e8eb", "0363100012084115": "b5b3832", "0363100012084133": "b98827b", "0363100012084136": "pdbdcd8", "0363100012084137": "b816758", "0363100012084167": "pe1e1d4", "0363100012084191": "b423632", "0363100012084197": "pe8e8e5", "0363100012084229": "b4d403c", "0363100012084235": "pe8e8e7", "0363100012084237": "p6b6d6f", "0363100012084248": "ba27d6d", "0363100012084293": "b633d38", "0363100012084305": "b331e1c", "0363100012084323": "b634135", "0363100012084381": "b53332c", "0363100012084392": "b2f201c", "0363100012084424": "b5c3a34", "0363100012084458": "b4c3c37", "0363100012084479": "pddddd7", "0363100012084523": "b574843", "0363100012084551": "p7a7b7e", "0363100012084581": "b3e2f2a", "0363100012084598": "pb0b7b9", "0363100012084787": "p848787", "0363100012084844": "b4d403c", "0363100012084886": "b544643", "0363100012084893": "p6f7476", "0363100012084896": "b554844", "0363100012084943": "b433632", "0363100012084945": "b3d312d", "0363100012084986": "pe0dad4", "0363100012085005": "p5c6164", "0363100012085021": "b704944", "0363100012085057": "pdfd9d5", "0363100012085096": "pdeddd6", "0363100012085145": "p616163", "0363100012085191": "b6e4f3d", "0363100012085245": "pada49f", "0363100012085279": "p777877", "0363100012085285": "b805d4e", "0363100012085294": "b352319", "0363100012085383": "b4c3f3b", "0363100012085397": "pe9e8e4", "0363100012085405": "pe1d5d3", "0363100012085440": "b4e413d", "0363100012085454": "b79615a", "0363100012085466": "b7a5d59", "0363100012085475": "b4d372a", "0363100012085480": "b553e30", "0363100012085503": "pb0bbbc", "0363100012085508": "b6c5047", "0363100012085509": "b4e3832", "0363100012085518": "p6e7476", "0363100012085552": "pe6e6e0", "0363100012085588": "p888989", "0363100012085591": "pe9e9de", "0363100012085619": "pe8e8e7", "0363100012085662": "b654837", "0363100012085726": "p6f706f", "0363100012085746": "b855f53", "0363100012085775": "pe7e8e7", "0363100012085783": "b93796a", "0363100012085794": "b5b4e4a", "0363100012085840": "p7b7b7c", "0363100012085883": "p5e6264", "0363100012085928": "b6a493b", "0363100012086015": "p75767a", "0363100012086021": "b4b3e3a", "0363100012086038": "pe6dad9", "0363100012086049": "peae8dc", "0363100012086073": "b786965", "0363100012086075": "b5f4340", "0363100012086090": "b675651", "0363100012086096": "pe6e8eb", "0363100012086113": "pd9d7d5", "0363100012086124": "b603b36", "0363100012086134": "p7d7d7e", "0363100012086161": "b5d3b37", "0363100012086173": "p848a8c", "0363100012086196": "p878787", "0363100012086323": "p707171", "0363100012086351": "pe8d4e8", "0363100012086358": "b855d57", "0363100012086384": "b4e413d", "0363100012086398": "pe2d8d3", "0363100012086460": "b3a2d29", "0363100012086476": "b714d42", "0363100012086497": "p626363", "0363100012086577": "b93715e", "0363100012086629": "b3d312d", "0363100012086661": "pa1a09f", "0363100012086705": "p848485", "0363100012086718": "p7a7979", "0363100012086773": "pe8dbcf", "0363100012086778": "b6c4b3d", "0363100012086812": "b473833", "0363100012086835": "p9b9d9b", "0363100012086843": "bab8a77", "0363100012086844": "b482d2a", "0363100012086854": "b573530", "0363100012086899": "b93725f", "0363100012086918": "b655753", "0363100012086924": "b68544f", "0363100012086926": "b332119", "0363100012086964": "b5d4f4b", "0363100012086976": "b473a36", "0363100012086985": "pdbebee", "0363100012086999": "bac8976", "0363100012087004": "b70615c", "0363100012087100": "bb1877d", "0363100012087123": "pe6e8ec", "0363100012087131": "b493c38", "0363100012087132": "b856452", "0363100012087133": "b906e5c", "0363100012087142": "b6c4640", "0363100012087146": "p939291", "0363100012087147": "b8d7a75", "0363100012087150": "pf1e7d8", "0363100012087205": "pece7e2", "0363100012087230": "b69453c", "0363100012087251": "b936963", "0363100012087266": "b6a5347", "0363100012087309": "b6d4b3d", "0363100012087332": "b422c20", "0363100012087338": "b473733", "0363100012087349": "pe3e9ec", "0363100012087358": "b533829", "0363100012087364": "pf4e3c2", "0363100012087369": "pe3dcd2", "0363100012087453": "b654b3d", "0363100012087472": "p686a6c", "0363100012087478": "b825a52", "0363100012087538": "p9b9b9a", "0363100012087545": "b4d2e2a", "0363100012087600": "p6e7074", "0363100012087653": "b423632", "0363100012087683": "pe9d6ce", "0363100012087733": "b806353", "0363100012087769": "pe8e9e2", "0363100012087884": "b7d6f6b", "0363100012087909": "b473a36", "0363100012087918": "pe7e8e8", "0363100012087921": "b685a56", "0363100012087967": "pe5d7d1", "0363100012087971": "b715d57", "0363100012088011": "b655652", "0363100012088083": "b7b534e", "0363100012088115": "b50433f", "0363100012088162": "pcac1c0", "0363100012088200": "pe6e8ec", "0363100012088312": "p7b7b7b", "0363100012088342": "b3a271c", "0363100012088365": "b4c3c38", "0363100012088440": "pede7e0", "0363100012088442": "b52332f", "0363100012088502": "b4e3526", "0363100012088525": "b564945", "0363100012088529": "b3c2f2c", "0363100012088555": "pe8e8ec", "0363100012088592": "b906660", "0363100012088605": "p646667", "0363100012088609": "b9a7565", "0363100012088742": "b30201b", "0363100012088744": "b3c271e", "0363100012088764": "pe7e8ea", "0363100012088780": "b382c28", "0363100012088844": "b3e2f2a", "0363100012088851": "pd8d9da", "0363100012088924": "b82625d", "0363100012088940": "p8b8a88", "0363100012088983": "b463834", "0363100012089012": "p5f6063", "0363100012089044": "b896357", "0363100012089062": "p818a8c", "0363100012089070": "b3b2c27", "0363100012089079": "b8a6558", "0363100012089149": "b63423d", "0363100012089150": "b725341", "0363100012089162": "b967461", "0363100012089166": "p888d90", "0363100012089167": "ba77c76", "0363100012089186": "b675853", "0363100012089232": "b5e4130", "0363100012089241": "b7e594e", "0363100012089244": "b321f1a", "0363100012089250": "ba98673", "0363100012089254": "bad827b", "0363100012089255": "b876c5e", "0363100012089258": "p767776", "0363100012089264": "b514440", "0363100012089278": "p878b8e", "0363100012089288": "b5d4335", "0363100012089289": "b514340", "0363100012089345": "b443834", "0363100012089363": "p767679", "0363100012089407": "b573531", "0363100012089515": "p626465", "0363100012089516": "pe7e8eb", "0363100012089547": "p707277", "0363100012089741": "pece7e4", "0363100012089765": "b33241f", "0363100012089770": "p6f797a", "0363100012089816": "b896661", "0363100012089848": "b472b27", "0363100012089903": "p7f8184", "0363100012089935": "pece7e0", "0363100012089994": "b805d4e", "0363100012090012": "b302421", "0363100012090018": "p878a8d", "0363100012090019": "b6b443f", "0363100012090048": "p6d6c6d", "0363100012090061": "pe6dcd1", "0363100012090062": "b7f5e4c", "0363100012090070": "b73605a", "0363100012090072": "p9a9899", "0363100012090077": "pe2e3e0", "0363100012090083": "pded7d5", "0363100012090151": "b6e4b3e", "0363100012090190": "b72514c", "0363100012090221": "b594b47", "0363100012090225": "b7a6761", "0363100012090247": "b6b4540", "0363100012090286": "p696b6c", "0363100012090297": "b7a5a48", "0363100012090312": "p787878", "0363100012090383": "pa09b96", "0363100012090384": "bac8976", "0363100012090393": "p939391", "0363100012090411": "b3b2b26", "0363100012090496": "b79514b", "0363100012090563": "p898a8a", "0363100012090568": "pdedad5", "0363100012090569": "p8d8e89", "0363100012090873": "pe8e9e0", "0363100012090900": "b513529", "0363100012090902": "b764f49", "0363100012090922": "b443430", "0363100012090923": "b785348", "0363100012090926": "b7b6258", "0363100012090929": "p767b79", "0363100012090952": "b704b41", "0363100012090957": "b785846", "0363100012090981": "pd6d8db", "0363100012090983": "b52433e", "0363100012090998": "b554541", "0363100012091015": "b997365", "0363100012091071": "b49302a", "0363100012091077": "b865e58", "0363100012091093": "ba47a73", "0363100012091135": "b4a3326", "0363100012091167": "b362a26", "0363100012091192": "b634036", "0363100012091237": "b39261b", "0363100012091240": "p767676", "0363100012091356": "b4f413d", "0363100012091393": "b63514c", "0363100012091397": "b32231f", "0363100012091445": "b856253", "0363100012091476": "pe6e8eb", "0363100012091500": "ba57a74", "0363100012091502": "p74797b", "0363100012091504": "p6c6c6d", "0363100012091506": "b2f201c", "0363100012091566": "b4c2e2a", "0363100012091569": "p757574", "0363100012091574": "b5b4741", "0363100012091584": "pc0ad9f", "0363100012091595": "p74787a", "0363100012091615": "b7d5d4b", "0363100012091622": "p747476", "0363100012091663": "b38261b", "0363100012091669": "b34211c", "0363100012091682": "p818487", "0363100012091699": "b524541", "0363100012091704": "b66403b", "0363100012091743": "b433633", "0363100012091764": "pece7e4", "0363100012091811": "b574a46", "0363100012091856": "b30201b", "0363100012091870": "ba68370", "0363100012091916": "pddebed", "0363100012091926": "b2d211e", "0363100012091928": "b906660", "0363100012091934": "b4c3833", "0363100012091943": "p737374", "0363100012092129": "b926961", "0363100012092141": "b6c534d", "0363100012092181": "b9e736d", "0363100012092190": "b331e1c", "0363100012092212": "b60514d", "0363100012092249": "pb29a89", "0363100012092274": "b634036", "0363100012092292": "b6d4a3e", "0363100012092336": "pe6d8d0", "0363100012092346": "p8b8c8b", "0363100012092347": "b755146", "0363100012092387": "b7a6b67", "0363100012092452": "b4f3e39", "0363100012092456": "b6e4841", "0363100012092459": "b302017", "0363100012092463": "pdfdcd5", "0363100012092464": "pdfdbd5", "0363100012092466": "p767675", "0363100012092468": "b493529", "0363100012092469": "ba4816e", "0363100012092479": "pe5e8ec", "0363100012092492": "b926961", "0363100012092508": "pdddad0", "0363100012092540": "ba37e6e", "0363100012092542": "b593632", "0363100012092586": "b4b2e2a", "0363100012092592": "b775b55", "0363100012092595": "b806556", "0363100012092758": "b685954", "0363100012092762": "pe8e8e3", "0363100012092785": "pa9a2a1", "0363100012092817": "b8b6757", "0363100012092840": "p737575", "0363100012092853": "p8e8c8b", "0363100012092886": "pe2dfda", "0363100012093087": "pcacac4", "0363100012093129": "p898887", "0363100012093144": "b7d564e", "0363100012093205": "paeaca8", "0363100012093267": "p978e82", "0363100012093273": "p77797c", "0363100012093323": "pe7e8eb", "0363100012093333": "b352925", "0363100012093334": "b443733", "0363100012093356": "b815c51", "0363100012093363": "b745544", "0363100012093394": "pbc898f", "0363100012093418": "pece7e9", "0363100012093428": "b2e201c", "0363100012093432": "b674b3b", "0363100012093458": "b907b75", "0363100012093534": "b56433e", "0363100012093535": "pdfd8d5", "0363100012093544": "b3c302c", "0363100012093576": "b584b47", "0363100012093587": "peedbcb", "0363100012093612": "b4b3a35", "0363100012093652": "b7b5b49", "0363100012093660": "pe5e9eb", "0363100012093680": "b4c362a", "0363100012093688": "b2d211d", "0363100012093696": "p777877", "0363100012093828": "ba07b6b", "0363100012093853": "p6d6d6d", "0363100012093892": "b3c291e", "0363100012093901": "b3a2823", "0363100012093931": "b6f503f", "0363100012093932": "pd0cdc8", "0363100012093937": "pd6d7db", "0363100012094001": "pe7e8ec", "0363100012094168": "p6e7272", "0363100012094217": "bac8976", "0363100012094236": "p616568", "0363100012094258": "b6f615d", "0363100012094263": "b906f5c", "0363100012094273": "p6b6f71", "0363100012094274": "pe4e2db", "0363100012094275": "bb2867f", "0363100012094277": "bb0877b", "0363100012094301": "b805c4e", "0363100012094401": "ba98673", "0363100012094409": "p7c7c7c", "0363100012094427": "pa7a7ad", "0363100012094436": "pebe7ef", "0363100012094438": "b422824", "0363100012094441": "b9e7c69", "0363100012094442": "b906c67", "0363100012094447": "pe8e8e6", "0363100012094454": "b50302c", "0363100012094483": "b403430", "0363100012094491": "b947e77", "0363100012094494": "p7b7a7b", "0363100012094498": "b331e1c", "0363100012094544": "b382b27", "0363100012094557": "pe1d9d4", "0363100012094562": "p878887", "0363100012094603": "p696a6c", "0363100012094683": "b6b453e", "0363100012094717": "b5e3a33", "0363100012094741": "pe8e8e7", "0363100012094753": "b5b3733", "0363100012094781": "b92715e", "0363100012094801": "pd1dde0", "0363100012094912": "b644236", "0363100012094931": "p818382", "0363100012095109": "bb28680", "0363100012095114": "b84625b", "0363100012095135": "p9c8c8c", "0363100012095154": "b77504b", "0363100012095172": "p5d6263", "0363100012095174": "b54352c", "0363100012095236": "b2f201c", "0363100012095279": "b815f4f", "0363100012095309": "b826050", "0363100012095355": "b937666", "0363100012095427": "b31201b", "0363100012095661": "p88888a", "0363100012095680": "bb2877e", "0363100012095694": "b7a5649", "0363100012095718": "p707170", "0363100012095727": "pdfddd5", "0363100012095775": "p8c8c8e", "0363100012095791": "b846c5f", "0363100012095800": "b846859", "0363100012095871": "b382c28", "0363100012095885": "pefdbcb", "0363100012095888": "pefe6e3", "0363100012095891": "b52322e", "0363100012095892": "b5d3934", "0363100012095893": "pddd9d6", "0363100012095911": "pefe8d7", "0363100012095935": "b3d302c", "0363100012095955": "bac8976", "0363100012096009": "b342825", "0363100012096014": "p767675", "0363100012096039": "p757b7d", "0363100012096044": "pe2e2dc", "0363100012096045": "pe8e8e8", "0363100012096077": "b554642", "0363100012096113": "p79797b", "0363100012096121": "pb0bbbd", "0363100012096169": "b7b564a", "0363100012096184": "b926c5f", "0363100012096198": "b443834", "0363100012096217": "b8a6b63", "0363100012096256": "b5f4e49", "0363100012096316": "b573530", "0363100012096352": "b46312b", "0363100012096361": "b6e4d3e", "0363100012096362": "b765545", "0363100012096427": "b6c4b3d", "0363100012096437": "b836b64", "0363100012096440": "b6f5851", "0363100012096510": "pebe8dc", "0363100012096610": "pdfdad5", "0363100012096654": "b2d211e", "0363100012096674": "b4e3427", "0363100012096708": "b8c6b58", "0363100012096712": "ba08d87", "0363100012096799": "pe0ddd4", "0363100012096802": "p8e8d8d", "0363100012096861": "b523935", "0363100012096871": "b7d6e6a", "0363100012096873": "b584a46", "0363100012096874": "pe6d8d0", "0363100012096880": "pbdbebf", "0363100012096971": "b765147", "0363100012097063": "pe8e8e8", "0363100012097075": "b665550", "0363100012097110": "pe5dad7", "0363100012097170": "b8d6c59", "0363100012097191": "b563c2c", "0363100012097247": "b785249", "0363100012097259": "pe8d6cf", "0363100012097356": "p707170", "0363100012097411": "p6a6c6f", "0363100012097419": "b524541", "0363100012097443": "bb1877d", "0363100012097445": "b3d2a1f", "0363100012097448": "pc3bbb2", "0363100012097452": "b583531", "0363100012097458": "pdcc7da", "0363100012097461": "b6d5f5b", "0363100012097468": "pdddbd6", "0363100012097470": "p848383", "0363100012097499": "p969594", "0363100012097506": "b5e3935", "0363100012097565": "b704e49", "0363100012097589": "b3b2b26", "0363100012097595": "b7a6b67", "0363100012097600": "b6e605c", "0363100012097623": "ba5826f", "0363100012097759": "b43322c", "0363100012097809": "b967461", "0363100012097812": "b694939", "0363100012097817": "p6b7073", "0363100012097818": "b674539", "0363100012097851": "b654736", "0363100012097865": "baa8474", "0363100012097872": "b745145", "0363100012097932": "b926862", "0363100012097943": "b754f46", "0363100012098018": "b432c21", "0363100012098051": "pd0dde0", "0363100012098078": "b493935", "0363100012098127": "p7c7c7b", "0363100012098143": "p8e9091", "0363100012098212": "b6d5d58", "0363100012098240": "b4d372a", "0363100012098250": "b3f2f2a", "0363100012098267": "bac8976", "0363100012098286": "b795548", "0363100012098287": "pa78d86", "0363100012098291": "paba49e", "0363100012098293": "b312522", "0363100012098294": "b73615c", "0363100012098315": "b4a3c38", "0363100012098401": "p7c7c7a", "0363100012098424": "b614a43", "0363100012098488": "b36231a", "0363100012098508": "b835f51", "0363100012098510": "b64504a", "0363100012098521": "b986e68", "0363100012098526": "pd6e3dd", "0363100012098529": "b3d312d", "0363100012098601": "b403330", "0363100012098602": "b342723", "0363100012098605": "b6e524e", "0363100012098639": "b574a46", "0363100012098672": "b866553", "0363100012098736": "b6d5f5b", "0363100012098738": "peee7df", "0363100012098763": "pe8d6cf", "0363100012098805": "bae837a", "0363100012098858": "p77797b", "0363100012098861": "b35211c", "0363100012098864": "b926963", "0363100012098903": "b9a7765", "0363100012098907": "p737578", "0363100012098912": "p6f6f71", "0363100012098917": "b453531", "0363100012098937": "p717275", "0363100012098941": "p878887", "0363100012098962": "b866e67", "0363100012098968": "b3d2f2b", "0363100012099136": "p626364", "0363100012099153": "b765146", "0363100012099154": "b5d4d48", "0363100012099206": "b70625e", "0363100012099207": "p918f8d", "0363100012099209": "b635551", "0363100012099264": "b331e1b", "0363100012099304": "pd3dcde", "0363100012099321": "b433632", "0363100012099330": "b513a2e", "0363100012099405": "p9a9b9c", "0363100012099413": "b423632", "0363100012099471": "b4d403c", "0363100012099476": "b574742", "0363100012099521": "b715240", "0363100012099552": "pe2e1d3", "0363100012099553": "b744d47", "0363100012099591": "pebddcd", "0363100012099619": "b54443f", "0363100012099680": "bae8978", "0363100012099682": "b62524e", "0363100012099683": "b7f6c66", "0363100012099686": "b4a3d3a", "0363100012099691": "p878787", "0363100012099711": "b463935", "0363100012099717": "b5c4e4a", "0363100012099730": "pe1d9d4", "0363100012099741": "b473a37", "0363100012099743": "b8d7060", "0363100012099755": "b3b2a25", "0363100012099767": "p818588", "0363100012099770": "b764f4a", "0363100012099815": "ba77c76", "0363100012099850": "b503a2e", "0363100012099852": "p5d6266", "0363100012099865": "b645652", "0363100012099876": "b6d5954", "0363100012099884": "b533c32", "0363100012099887": "peae7ed", "0363100012099909": "b7b5c57", "0363100012099958": "p626566", "0363100012099959": "b977562", "0363100012099966": "pe7e8eb", "0363100012100041": "b613b36", "0363100012100049": "p908e8c", "0363100012100103": "p888a8b", "0363100012100117": "p727372", "0363100012100258": "b8d635e", "0363100012100322": "p606669", "0363100012100342": "b533c35", "0363100012100354": "b766763", "0363100012100386": "b493935", "0363100012100406": "b73605a", "0363100012100415": "b604a43", "0363100012100418": "pb2a8a2", "0363100012100460": "pe7e8e8", "0363100012100468": "b443733", "0363100012100522": "b9c7f76", "0363100012100525": "b483934", "0363100012100527": "p8c8d8c", "0363100012100534": "pe7e8ea", "0363100012100554": "b815c50", "0363100012100610": "b4a3a36", "0363100012100613": "b3b2823", "0363100012100616": "b886157", "0363100012100635": "b724d43", "0363100012100677": "b362a27", "0363100012100680": "b554844", "0363100012100709": "b735043", "0363100012100853": "b785349", "0363100012100866": "b70524e", "0363100012100890": "bab877a", "0363100012100903": "b866055", "0363100012100957": "p979391", "0363100012100973": "b655753", "0363100012100994": "b836051", "0363100012101053": "b796059", "0363100012101096": "b7e5650", "0363100012101117": "pe6dcd3", "0363100012101141": "pd8d3d9", "0363100012101151": "b594b47", "0363100012101170": "b976d67", "0363100012101175": "b493c38", "0363100012101184": "p868788", "0363100012101185": "b493c38", "0363100012101188": "b6a524b", "0363100012101198": "p6f7375", "0363100012101208": "p636464", "0363100012101263": "b5a4c49", "0363100012101264": "b584a47", "0363100012101281": "pa0908a", "0363100012101289": "pdedbd6", "0363100012101301": "b3d2a1f", "0363100012101315": "pebe6ef", "0363100012101350": "b3c291e", "0363100012101376": "p757a7c", "0363100012101422": "b50413c", "0363100012101532": "b815953", "0363100012101656": "b6a443f", "0363100012101684": "b60504c", "0363100012101736": "b685a56", "0363100012101743": "p7d8285", "0363100012101750": "bab807a", "0363100012101754": "p747578", "0363100012101755": "p6b6d70", "0363100012101867": "p636465", "0363100012101949": "b947060", "0363100012101986": "b2f2320", "0363100012102028": "b725c55", "0363100012102046": "pe6dcd5", "0363100012102051": "b987663", "0363100012102052": "p606162", "0363100012102082": "b321f19", "0363100012102084": "b37241e", "0363100012102155": "bb28680", "0363100012102211": "p727474", "0363100012102238": "b896558", "0363100012102256": "p9a9593", "0363100012102283": "b331e1c", "0363100012102311": "pe1d8d3", "0363100012102314": "b92746f", "0363100012102317": "pd0dee1", "0363100012102321": "pe3eae6", "0363100012102371": "b42322e", "0363100012102380": "b412c20", "0363100012102381": "pb4b6b9", "0363100012102384": "b523731", "0363100012102410": "b553f33", "0363100012102442": "pe8e8e8", "0363100012102465": "b987663", "0363100012102476": "b3c2c28", "0363100012102518": "b4a3d3a", "0363100012102529": "b524541", "0363100012102565": "b3e312e", "0363100012102711": "bb28680", "0363100012102765": "b321f19", "0363100012102795": "b372723", "0363100012102904": "b695144", "0363100012102922": "b5d3834", "0363100012102929": "b634f4a", "0363100012102935": "b483124", "0363100012103004": "b2d211e", "0363100012103017": "b856a5b", "0363100012103094": "b594b48", "0363100012103124": "peed5c9", "0363100012103140": "pe9e8e3", "0363100012103144": "pe5dbd1", "0363100012103183": "b8a6957", "0363100012103197": "pe5e8ec", "0363100012103210": "b69433e", "0363100012103211": "b736460", "0363100012103219": "p78797c", "0363100012103269": "p606161", "0363100012103270": "p98a6a8", "0363100012103275": "pe5e8ec", "0363100012103289": "b755d56", "0363100012103292": "b9e7c68", "0363100012103297": "b4c2e2a", "0363100012103311": "b2f2320", "0363100012103313": "p67686b", "0363100012103361": "p6e6d6e", "0363100012103377": "pdeeaed", "0363100012103397": "b534642", "0363100012103414": "b685a56", "0363100012103436": "ba08983", "0363100012103513": "b936e5f", "0363100012103517": "b4c3f3c", "0363100012103520": "p65686b", "0363100012103521": "p92918b", "0363100012103537": "b6d5e5a", "0363100012103538": "bb28680", "0363100012103541": "b766864", "0363100012103545": "pf0ddca", "0363100012103546": "b402d23", "0363100012103610": "b413430", "0363100012103615": "b62433c", "0363100012103634": "p939494", "0363100012103636": "pc0ada0", "0363100012103638": "b413531", "0363100012103648": "b4e413d", "0363100012103666": "b50302c", "0363100012103695": "pbcbcbb", "0363100012103951": "b4c2e2a", "0363100012104031": "b7e5d4c", "0363100012104039": "p989493", "0363100012104183": "b463732", "0363100012104190": "pefd8c9", "0363100012104229": "p787977", "0363100012104236": "pedd6cb", "0363100012104288": "b643e39", "0363100012104332": "b766763", "0363100012104378": "b2d211e", "0363100012104394": "b4d403c", "0363100012104453": "b635551", "0363100012104459": "pb39383", "0363100012104472": "b665854", "0363100012104502": "b36241a", "0363100012104503": "b2f201c", "0363100012104519": "p8c8c8a", "0363100012104666": "b563f38", "0363100012104678": "b5b3c38", "0363100012104705": "pe6e8ea", "0363100012104715": "b65514c", "0363100012104716": "b7a6b67", "0363100012104725": "pe8e8e4", "0363100012104763": "p939393", "0363100012104765": "b594c48", "0363100012104767": "pe6dad0", "0363100012104781": "b6f5a54", "0363100012104798": "b423532", "0363100012104846": "pebe4dd", "0363100012104848": "b493935", "0363100012104853": "b93705f", "0363100012104870": "p8a898a", "0363100012104937": "p686a69", "0363100012104966": "b846762", "0363100012104980": "p76787a", "0363100012104986": "pe7e8e8", "0363100012105012": "b3c2924", "0363100012105016": "b623d38", "0363100012105017": "b493935", "0363100012105071": "b5c3834", "0363100012105094": "b423531", "0363100012105132": "b84726d", "0363100012105154": "pe9d5ce", "0363100012105200": "b493c38", "0363100012105201": "b563a2b", "0363100012105271": "p6e6f71", "0363100012105390": "b4d2f2b", "0363100012105495": "b896855", "0363100012105528": "b7b5e4e", "0363100012105615": "p96999d", "0363100012105617": "b4a322e", "0363100012105631": "b351f1d", "0363100012105635": "p767576", "0363100012105671": "b3a271c", "0363100012105703": "b745c4f", "0363100012105722": "b9b8b87", "0363100012105793": "b452a26", "0363100012105797": "p9b8c87", "0363100012105799": "b998073", "0363100012105826": "paeabae", "0363100012105890": "b5b3931", "0363100012105914": "b714a44", "0363100012106022": "p7e7f80", "0363100012106103": "b68433b", "0363100012106148": "b997564", "0363100012106159": "pe6e8ec", "0363100012106162": "b876155", "0363100012106174": "b846c5f", "0363100012106222": "p6c6f6f", "0363100012106284": "pdbdad8", "0363100012106327": "b58372f", "0363100012106412": "p797979", "0363100012106465": "b7c554d", "0363100012106467": "b342420", "0363100012106495": "b675753", "0363100012106512": "b413531", "0363100012106522": "b8e655f", "0363100012106553": "b6f4c40", "0363100012106582": "b7b6964", "0363100012106587": "p8b8f92", "0363100012106592": "b684641", "0363100012106596": "pe1dad3", "0363100012106633": "p5f6263", "0363100012106733": "b8a6956", "0363100012106759": "pb3ada6", "0363100012106780": "ba07d6a", "0363100012107021": "b7e665f", "0363100012107035": "b643f39", "0363100012107041": "p707171", "0363100012107131": "b634736", "0363100012107192": "b462c24", "0363100012107241": "pebcec5", "0363100012107275": "pb1a8a5", "0363100012107299": "b3e322e", "0363100012107316": "b43332f", "0363100012107349": "b442d21", "0363100012107360": "b4f302c", "0363100012107361": "b442925", "0363100012107362": "b6a443f", "0363100012107367": "b4a372c", "0363100012107370": "b302017", "0363100012107373": "b4e3729", "0363100012107421": "pede7e5", "0363100012107480": "b926962", "0363100012107488": "b875f58", "0363100012107503": "b664f48", "0363100012107511": "b825b52", "0363100012107517": "b52413c", "0363100012107518": "bac8976", "0363100012107572": "b684d41", "0363100012107589": "p7a7d82", "0363100012107592": "p797e80", "0363100012107597": "b573531", "0363100012107716": "pa3a4a8", "0363100012107783": "b916862", "0363100012107923": "p686767", "0363100012107926": "b705e59", "0363100012108017": "pb1b2b3", "0363100012108062": "p848486", "0363100012108071": "b4c372b", "0363100012108150": "pb98981", "0363100012108151": "b3a231e", "0363100012108216": "b4e2f2b", "0363100012108232": "b45322d", "0363100012108255": "b825b53", "0363100012108261": "b916761", "0363100012108294": "b8c6b59", "0363100012108321": "pe8e3dc", "0363100012108340": "p888888", "0363100012108345": "b443733", "0363100012108347": "b3a2e2a", "0363100012108359": "b2e201c", "0363100012108375": "p87898b", "0363100012108381": "b81604e", "0363100012108406": "p6c6b6c", "0363100012108411": "b2e211d", "0363100012108428": "b2d211e", "0363100012108473": "peae8e3", "0363100012108480": "p939699", "0363100012108514": "ba2806d", "0363100012108520": "p838280", "0363100012108522": "b604942", "0363100012108526": "b483024", "0363100012108536": "pd7d4d0", "0363100012108541": "b5a3b34", "0363100012108561": "b423532", "0363100012108568": "b856352", "0363100012108590": "p979696", "0363100012108861": "b70615d", "0363100012108928": "p858a8d", "0363100012108961": "pe3e2d3", "0363100012108979": "pefe7df", "0363100012109017": "b7e5650", "0363100012109057": "b796660", "0363100012109078": "p898888", "0363100012109100": "b734c46", "0363100012109101": "b704f3f", "0363100012109103": "b6e524c", "0363100012109105": "p5e6265", "0363100012109107": "b684839", "0363100012109109": "b352319", "0363100012109110": "b6f5b55", "0363100012109113": "ba37872", "0363100012109124": "b423632", "0363100012109145": "p969a9e", "0363100012109150": "p969697", "0363100012109153": "p6b6b6d", "0363100012109157": "bac8976", "0363100012109184": "b926f69", "0363100012109189": "p6b6c6e", "0363100012109246": "b997764", "0363100012109249": "b4b3630", "0363100012109265": "b483b37", "0363100012109300": "b976d66", "0363100012109308": "bac8976", "0363100012109315": "pefe7de", "0363100012109318": "b6a5852", "0363100012109360": "b645652", "0363100012109373": "p717172", "0363100012109513": "pc6bab6", "0363100012109528": "p676b6d", "0363100012109548": "b50433f", "0363100012109607": "b52332f", "0363100012109611": "ba58c7e", "0363100012109681": "b6f4c3f", "0363100012109737": "p838486", "0363100012109771": "p8b8a89", "0363100012109860": "p6c6c6d", "0363100012109866": "b846655", "0363100012109867": "b5a4d49", "0363100012109878": "b54332f", "0363100012109902": "b62493f", "0363100012109915": "b8f7871", "0363100012109917": "b997764", "0363100012109922": "b6e4e3d", "0363100012109924": "b523e38", "0363100012109932": "b493d39", "0363100012109933": "p87888b", "0363100012109935": "b7f5b4e", "0363100012109980": "b8e695b", "0363100012109985": "b2d211e", "0363100012109988": "p82817f", "0363100012110005": "b2e211d", "0363100012110024": "b2d211e", "0363100012110033": "pa7a2a0", "0363100012110056": "pd9d9d9", "0363100012110120": "b3a2e2a", "0363100012110173": "b432b21", "0363100012110202": "pe6e8e9", "0363100012110207": "p707478", "0363100012110224": "pe7d8d0", "0363100012110233": "b6b473d", "0363100012110237": "p6b6b6d", "0363100012110257": "b6b483c", "0363100012110259": "b61534f", "0363100012110353": "p727475", "0363100012110360": "b776763", "0363100012110380": "b443734", "0363100012110384": "p606366", "0363100012110403": "pa29e9a", "0363100012110453": "b463632", "0363100012110459": "p616264", "0363100012110502": "pe8e8eb", "0363100012110551": "b887165", "0363100012110565": "b4a3d39", "0363100012110593": "bad8977", "0363100012110623": "p6d7171", "0363100012110724": "b8f6660", "0363100012110789": "b2d211e", "0363100012110833": "b43302b", "0363100012110899": "pa89b94", "0363100012111003": "b3b2f2b", "0363100012111028": "p898a89", "0363100012111030": "p868686", "0363100012111081": "b493c38", "0363100012111092": "b6f4c3f", "0363100012111106": "b483b37", "0363100012111132": "b514340", "0363100012111165": "b7c594a", "0363100012111172": "b755245", "0363100012111177": "b533f39", "0363100012111188": "b7c544f", "0363100012111221": "b69463a", "0363100012111242": "p727374", "0363100012111290": "b362622", "0363100012111348": "b754e48", "0363100012111368": "pe2dad3", "0363100012111414": "pdfdad5", "0363100012111430": "b665854", "0363100012111453": "p676867", "0363100012111672": "b9e736d", "0363100012111773": "b4a3630", "0363100012111888": "pece6ef", "0363100012111896": "b443530", "0363100012111897": "b554744", "0363100012111978": "b4f423e", "0363100012112022": "b3a271c", "0363100012112064": "p77787c", "0363100012112067": "b754e48", "0363100012112091": "pe8e8e8", "0363100012112093": "p6e7073", "0363100012112102": "ba4816e", "0363100012112141": "b5b4742", "0363100012112143": "b392621", "0363100012112154": "b574a46", "0363100012112203": "b6e4f3d", "0363100012112224": "pe2dbd3", "0363100012112234": "b3f322f", "0363100012112238": "p8e9698", "0363100012112278": "pe3dbd7", "0363100012112292": "p7e8082", "0363100012112322": "b6b4c3a", "0363100012112391": "b51403b", "0363100012112452": "b896457", "0363100012112458": "pa1a5a8", "0363100012112487": "b4b3e3a", "0363100012112520": "b7f6252", "0363100012112532": "b53352a", "0363100012112588": "b3a271c", "0363100012112631": "p7c7c7e", "0363100012112638": "pe6e8eb", "0363100012112666": "b5e3a35", "0363100012112667": "p898a8c", "0363100012112709": "b685a56", "0363100012112767": "b583531", "0363100012112771": "b44302a", "0363100012112772": "b3d302d", "0363100012112776": "b926f5e", "0363100012112777": "b43332e", "0363100012112831": "pe7e8eb", "0363100012112936": "b6f4a41", "0363100012112943": "b745543", "0363100012113141": "b855c56", "0363100012113143": "b79534b", "0363100012113148": "pa1a1a0", "0363100012113190": "b845b55", "0363100012113222": "b302521", "0363100012113233": "b50433f", "0363100012113236": "b492f26", "0363100012113342": "pe0dad4", "0363100012113349": "p656668", "0363100012113358": "bac8976", "0363100012113391": "b483c38", "0363100012113405": "p858688", "0363100012113464": "b462f22", "0363100012113467": "b7b564a", "0363100012113505": "b835e52", "0363100012113525": "b9c7a67", "0363100012113535": "b352926", "0363100012113550": "pe8e9e3", "0363100012113584": "bb28680", "0363100012113603": "b584b47", "0363100012113604": "b482b28", "0363100012113605": "pe6e8eb", "0363100012113619": "b3e322e", "0363100012113676": "b604c47", "0363100012113733": "b6b443f", "0363100012113870": "p787875", "0363100012113901": "b483b37", "0363100012113917": "b352419", "0363100012113923": "pdfd8d5", "0363100012113953": "b4b3e3b", "0363100012113955": "b57403a", "0363100012113965": "p737679", "0363100012113972": "b876f62", "0363100012113984": "b4f423e", "0363100012114065": "pbab7b3", "0363100012114104": "b856d66", "0363100012114209": "b745044", "0363100012114234": "b5c453f", "0363100012114321": "p676c70", "0363100012114371": "b9e736d", "0363100012114399": "b312117", "0363100012114402": "b452a26", "0363100012114408": "bac8976", "0363100012114422": "b2d221e", "0363100012114427": "b79514c", "0363100012114434": "b593c38", "0363100012114437": "pe3e9ec", "0363100012114470": "p666866", "0363100012114472": "b523729", "0363100012114480": "p64666a", "0363100012114486": "p797a7b", "0363100012114493": "b6f584b", "0363100012114499": "b69473a", "0363100012114515": "b46312a", "0363100012114538": "b6e4842", "0363100012114546": "peae9dd", "0363100012114573": "b644d46", "0363100012114613": "p7a7b7a", "0363100012114716": "p606466", "0363100012114741": "b302017", "0363100012114742": "pe1e1db", "0363100012114782": "b443530", "0363100012114785": "b9a7865", "0363100012114787": "b79524c", "0363100012114791": "p8c8f92", "0363100012114813": "b403330", "0363100012114884": "p787978", "0363100012114895": "b331e1c", "0363100012114925": "b685a56", "0363100012114936": "b594842", "0363100012114996": "p6c7174", "0363100012115007": "b7a625b", "0363100012115061": "b5e3c32", "0363100012115101": "b997365", "0363100012115156": "pedd4c5", "0363100012115205": "b573530", "0363100012115215": "p5f6165", "0363100012115219": "b4a3b36", "0363100012115273": "b735551", "0363100012115275": "b4a3b36", "0363100012115305": "b3e2a1f", "0363100012115411": "b594b48", "0363100012115456": "b524541", "0363100012115471": "bb1877e", "0363100012115542": "b50433f", "0363100012115555": "b321f1a", "0363100012115574": "p636868", "0363100012115578": "pdddbd7", "0363100012115684": "p9ba1a4", "0363100012115728": "b826453", "0363100012115734": "b523629", "0363100012115756": "pe1d9d4", "0363100012115779": "pe2ded3", "0363100012115783": "b3d2a1e", "0363100012115820": "pe7d7cf", "0363100012115822": "b644a3b", "0363100012115838": "b72625e", "0363100012116067": "b6c5349", "0363100012116142": "b31221e", "0363100012116190": "b331e1c", "0363100012116200": "bb1877d", "0363100012116223": "pe7e8e8", "0363100012116372": "b644f43", "0363100012116382": "p7b7a7d", "0363100012116412": "pdeded6", "0363100012116501": "ba68171", "0363100012116531": "peddacc", "0363100012116533": "pe7d9cf", "0363100012116535": "baf8879", "0363100012116554": "p86898b", "0363100012116565": "p6b6e73", "0363100012116595": "b655753", "0363100012116611": "pe3ded2", "0363100012116631": "b6b443f", "0363100012116637": "bac8976", "0363100012116640": "bb2867f", "0363100012116641": "b48332d", "0363100012116648": "paeaaa6", "0363100012116649": "b9d7d78", "0363100012116707": "b957c75", "0363100012116714": "pebe2d9", "0363100012116728": "b665550", "0363100012116780": "pa09790", "0363100012116907": "b482c28", "0363100012116937": "b2d211d", "0363100012116974": "b302017", "0363100012117040": "b564641", "0363100012117080": "b473a36", "0363100012117081": "b493c38", "0363100012117085": "b58443e", "0363100012117100": "p6d6f71", "0363100012117102": "pe7e9e5", "0363100012117151": "p9a9895", "0363100012117152": "pe0e2e2", "0363100012117166": "b73615c", "0363100012117175": "b76504b", "0363100012117176": "pe5e9ea", "0363100012117346": "p7d7e7f", "0363100012117388": "p737476", "0363100012117450": "b352319", "0363100012117464": "p7c7e81", "0363100012117479": "b31221e", "0363100012117566": "b67413c", "0363100012117573": "p686b6d", "0363100012117588": "b51342a", "0363100012117622": "b6d5d59", "0363100012117629": "pe6e8ec", "0363100012117640": "b4f312a", "0363100012117677": "pded9d6", "0363100012117773": "b574945", "0363100012117864": "b9c726c", "0363100012117871": "p707173", "0363100012117894": "b674837", "0363100012118031": "pdfdcd5", "0363100012118038": "pe0dad4", "0363100012118039": "b735143", "0363100012118049": "b745045", "0363100012118059": "p7e8080", "0363100012118178": "b977363", "0363100012118181": "b63534f", "0363100012118226": "pe8e8e6", "0363100012118320": "b2d211d", "0363100012118351": "p605f5f", "0363100012118359": "b342825", "0363100012118370": "peee6e8", "0363100012118375": "b4d403c", "0363100012118389": "pa29189", "0363100012118445": "p616568", "0363100012118498": "p767677", "0363100012118512": "pe7e8e9", "0363100012118526": "p787879", "0363100012118652": "b9f8d87", "0363100012118654": "b73594a", "0363100012118677": "p7c7c7b", "0363100012118761": "p878887", "0363100012118773": "pe5dbd1", "0363100012118821": "b62403b", "0363100012118848": "pe0d9d4", "0363100012118855": "pe0dad4", "0363100012118933": "b493c39", "0363100012118980": "b4a3d39", "0363100012118994": "p636468", "0363100012119068": "p5b6062", "0363100012119074": "b6a4b3a", "0363100012119082": "p888a8d", "0363100012119099": "b3f322f", "0363100012119104": "b5c4f4b", "0363100012119116": "b634e48", "0363100012119117": "b9d726c", "0363100012119118": "b623e36", "0363100012119128": "b473a36", "0363100012119200": "b623f35", "0363100012119203": "b6a453e", "0363100012119219": "pf3e8bf", "0363100012119250": "pe6e8eb", "0363100012119261": "p968f8b", "0363100012119265": "b70625e", "0363100012119270": "p6e7375", "0363100012119271": "pe8e8e8", "0363100012119275": "b88605a", "0363100012119278": "p777877", "0363100012119330": "p5d6265", "0363100012119333": "b81695c", "0363100012119345": "p6d7375", "0363100012119366": "b725341", "0363100012119371": "b967462", "0363100012119376": "b66524d", "0363100012119378": "b403430", "0363100012119422": "b574743", "0363100012119428": "p7c7c7f", "0363100012119491": "b6b483b", "0363100012119523": "b49352f", "0363100012119526": "b2f2320", "0363100012119527": "p747476", "0363100012119554": "b583631", "0363100012119582": "b7f615c", "0363100012119593": "pb2a8a1", "0363100012119595": "p76797c", "0363100012119606": "p6e6e71", "0363100012119674": "b483b38", "0363100012119764": "b6d5548", "0363100012119791": "b7b5b49", "0363100012119826": "b6b4c3b", "0363100012119842": "b826e68", "0363100012119844": "p707070", "0363100012119883": "bb28680", "0363100012119893": "b382824", "0363100012119910": "b754e48", "0363100012119931": "b4f302a", "0363100012119975": "b966c66", "0363100012120016": "b5f504b", "0363100012120021": "b2f221e", "0363100012120061": "p737476", "0363100012120062": "p7c7d7e", "0363100012120075": "b473833", "0363100012120137": "b492c29", "0363100012120166": "pe1d6d3", "0363100012120192": "p929799", "0363100012120239": "p838486", "0363100012120246": "b70615c", "0363100012120247": "b7a6a65", "0363100012120281": "p848586", "0363100012120307": "p808c8e", "0363100012120328": "b59433d", "0363100012120345": "pebd3cc", "0363100012120348": "peedfd8", "0363100012120354": "pdfdfd6", "0363100012120377": "pe7e8e9", "0363100012120379": "pebe7ee", "0363100012120385": "pe0ded4", "0363100012120388": "pd0dee0", "0363100012120395": "p626262", "0363100012120398": "bae847a", "0363100012120429": "b8a6359", "0363100012120464": "p7e7f7e", "0363100012120471": "b56362d", "0363100012120509": "b85706a", "0363100012120518": "pe4d8d2", "0363100012120618": "b866353", "0363100012120646": "pe0eaed", "0363100012120653": "b6c4b3c", "0363100012120765": "b5a4c49", "0363100012120772": "p65686b", "0363100012120781": "b6f615d", "0363100012120789": "b2f201c", "0363100012120876": "b6c544d", "0363100012120899": "b3e312e", "0363100012120941": "b433632", "0363100012120987": "p717373", "0363100012120997": "p7b7b7a", "0363100012121019": "b7c564c", "0363100012121025": "b38231c", "0363100012121031": "p63676a", "0363100012121039": "pe6e8eb", "0363100012121043": "b8d6f5e", "0363100012121118": "b9f7a6a", "0363100012121203": "pd5c7c0", "0363100012121217": "b6a443f", "0363100012121271": "pd7dddb", "0363100012121307": "b6e554e", "0363100012121340": "b362a27", "0363100012121342": "b5f3f32", "0363100012121348": "b583631", "0363100012121365": "b7f5751", "0363100012121372": "b533829", "0363100012121403": "b6a4d49", "0363100012121435": "b5e514d", "0363100012121615": "b362723", "0363100012121646": "p6c6d6e", "0363100012121669": "b998079", "0363100012121693": "b675955", "0363100012121715": "b453227", "0363100012121733": "pa1a0a0", "0363100012121743": "b38251f", "0363100012121796": "peedfcb", "0363100012121807": "pebe8e2", "0363100012121817": "b916d5d", "0363100012121849": "pa9aeb0", "0363100012121911": "b623d37", "0363100012121968": "b9d7968", "0363100012122118": "b665752", "0363100012122168": "pdbd9d8", "0363100012122174": "b614332", "0363100012122189": "b462e23", "0363100012122198": "bac8976", "0363100012122202": "b82624f", "0363100012122214": "p73797b", "0363100012122258": "b513a2d", "0363100012122268": "b44312b", "0363100012122273": "b463732", "0363100012122277": "p7e7e81", "0363100012122295": "b382b27", "0363100012122303": "b5f524e", "0363100012122308": "b8a7b77", "0363100012122315": "b6d4e47", "0363100012122316": "b4d3e39", "0363100012122322": "pe6e8ec", "0363100012122335": "b413430", "0363100012122349": "b684839", "0363100012122368": "b3e312e", "0363100012122372": "b6d4641", "0363100012122426": "b392d2a", "0363100012122451": "b66413a", "0363100012122576": "b6f4a40", "0363100012122588": "b4b3e3a", "0363100012122664": "b875f58", "0363100012122692": "b70625e", "0363100012122707": "b583630", "0363100012122710": "b7f615d", "0363100012122771": "b866e67", "0363100012122775": "p979897", "0363100012122776": "ba08c87", "0363100012122779": "p6a6b6b", "0363100012122808": "b755145", "0363100012122816": "b352319", "0363100012122825": "pe3dad2", "0363100012122846": "b2d211e", "0363100012122870": "b513d38", "0363100012122895": "pe7e8e8", "0363100012122897": "b6f5d57", "0363100012122931": "p787878", "0363100012122939": "b564642", "0363100012122966": "pe3e9ec", "0363100012122979": "b654735", "0363100012122990": "b625450", "0363100012123027": "peae7ee", "0363100012123146": "p868787", "0363100012123204": "pe1eaec", "0363100012123219": "b5c4c47", "0363100012123299": "p7d7c7b", "0363100012123315": "b7b574a", "0363100012123324": "pdadadb", "0363100012123331": "b5b4a45", "0363100012123342": "p9b9fa2", "0363100012123346": "b846d66", "0363100012123412": "b674538", "0363100012123434": "b442b22", "0363100012123441": "b664437", "0363100012123442": "b6d5f5b", "0363100012123477": "pd7c7be", "0363100012123478": "b3a2721", "0363100012123499": "b3b2f2b", "0363100012123575": "peed9cb", "0363100012123577": "b835b55", "0363100012123592": "b583631", "0363100012123594": "b38261b", "0363100012123597": "pe7e8ec", "0363100012123680": "pa59a96", "0363100012123682": "b654f43", "0363100012123703": "b453834", "0363100012123756": "pe6e8eb", "0363100012123784": "b736561", "0363100012123847": "pe7dacf", "0363100012123853": "b734d44", "0363100012123871": "b362a27", "0363100012123872": "b896b5a", "0363100012124008": "b412d28", "0363100012124030": "pe8e8e8", "0363100012124035": "p7f807f", "0363100012124063": "pe9e8e9", "0363100012124083": "p6f7275", "0363100012124159": "pdedcd5", "0363100012124161": "b5f3e32", "0363100012124216": "pa6a5a3", "0363100012124271": "pe7e3d8", "0363100012124475": "b5f4231", "0363100012124484": "p8f9090", "0363100012124485": "b7a6357", "0363100012124535": "pa49ba1", "0363100012124607": "pe1d9d3", "0363100012124627": "b4e413d", "0363100012124643": "b69433e", "0363100012124670": "b7d6457", "0363100012124681": "b745443", "0363100012124697": "b563430", "0363100012124744": "p8a8886", "0363100012124747": "pe5d8d1", "0363100012124753": "b90695f", "0363100012124764": "b312117", "0363100012124768": "b67554f", "0363100012124769": "pecd4cc", "0363100012124796": "b624433", "0363100012124834": "p66686a", "0363100012124844": "b533f3a", "0363100012124851": "p6e7072", "0363100012124880": "b5e4a45", "0363100012124954": "b2f221e", "0363100012124963": "pede7de", "0363100012124993": "ba78471", "0363100012125215": "p696a6a", "0363100012125226": "b5b443d", "0363100012125243": "b6c5e5a", "0363100012125277": "b73514a", "0363100012125306": "b302017", "0363100012125314": "b40332f", "0363100012125336": "b654736", "0363100012125391": "b3c2e2a", "0363100012125394": "p5d5f5e", "0363100012125397": "ba48b84", "0363100012125402": "b302521", "0363100012125471": "b9b8c88", "0363100012125493": "peee7e4", "0363100012125607": "pe0d9d4", "0363100012125641": "b604942", "0363100012125657": "b5d3933", "0363100012125662": "p8f8d8a", "0363100012125669": "b563a2a", "0363100012125714": "b623d36", "0363100012125742": "b382c28", "0363100012125748": "b7a5851", "0363100012125749": "b674c46", "0363100012125758": "b2d211e", "0363100012125765": "pe1ddd4", "0363100012125774": "p838481", "0363100012125775": "pe5e8ec", "0363100012125777": "b775e57", "0363100012125779": "b584b47", "0363100012125780": "b584b47", "0363100012125783": "pe7e2e1", "0363100012125793": "pdfd7d5", "0363100012125832": "b7b5c49", "0363100012125838": "p707578", "0363100012125980": "pe2e9ed", "0363100012126035": "p696c70", "0363100012126039": "b5d4943", "0363100012126041": "b66534e", "0363100012126054": "b30201b", "0363100012126101": "b9e8273", "0363100012126110": "b3d2c27", "0363100012126112": "b52332b", "0363100012126113": "b534642", "0363100012126125": "b815e4f", "0363100012126136": "p636361", "0363100012126150": "b53403a", "0363100012126172": "p646869", "0363100012126175": "pede7e1", "0363100012126177": "b442e22", "0363100012126178": "b644a3a", "0363100012126188": "b906f5c", "0363100012126215": "pecd9dc", "0363100012126220": "b855d58", "0363100012126226": "pe7e9e7", "0363100012126247": "pcad8db", "0363100012126257": "b53332e", "0363100012126293": "b6c4540", "0363100012126364": "ba17f6c", "0363100012126384": "bac8976", "0363100012126552": "b321f1a", "0363100012126589": "pebd4cd", "0363100012126602": "b423430", "0363100012126608": "b4d403c", "0363100012126688": "b725d57", "0363100012126709": "b432c21", "0363100012126724": "pcabfc5", "0363100012126726": "b987663", "0363100012126730": "b40302c", "0363100012126866": "b302017", "0363100012126920": "pa0938c", "0363100012126929": "b8d645e", "0363100012126934": "p898f92", "0363100012126945": "pdedcd6", "0363100012126994": "bac8976", "0363100012127026": "b4c3b36", "0363100012127030": "bb28680", "0363100012127052": "b583c2b", "0363100012127076": "p8b8a87", "0363100012127087": "b6a4641", "0363100012127122": "pc6bcb4", "0363100012127138": "pe4dcd2", "0363100012127157": "b77625c", "0363100012127158": "p7e8082", "0363100012127192": "b9a7366", "0363100012127218": "b654237", "0363100012127233": "pe4e1d2", "0363100012127348": "pd0dee0", "0363100012127398": "b7d6963", "0363100012127405": "b643e39", "0363100012127406": "b453227", "0363100012127408": "b593731", "0363100012127413": "pebe5e2", "0363100012127414": "pe9d1ce", "0363100012127415": "b6f4843", "0363100012127429": "b534642", "0363100012127435": "b754d48", "0363100012127485": "pdeeaed", "0363100012127488": "b4a3d39", "0363100012127499": "b3f332f", "0363100012127529": "b65403b", "0363100012127543": "pebdbcd", "0363100012127591": "b745645", "0363100012127597": "b574a46", "0363100012127629": "b57382d", "0363100012127667": "bac8976", "0363100012127692": "b6b5751", "0363100012127697": "b654736", "0363100012127769": "paaa09e", "0363100012127780": "b926963", "0363100012127790": "b4f332f", "0363100012127887": "b5a3732", "0363100012128007": "pebded5", "0363100012128015": "p838483", "0363100012128060": "b816052", "0363100012128111": "b6d4b3e", "0363100012128127": "bb1877c", "0363100012128149": "b9a706a", "0363100012128196": "b67413c", "0363100012128198": "pabb2b1", "0363100012128218": "b8b615c", "0363100012128226": "b6c483f", "0363100012128235": "b4e413d", "0363100012128263": "pefe7de", "0363100012128280": "b3d2a1f", "0363100012128341": "b886058", "0363100012128348": "p6a6c6f", "0363100012128410": "p616365", "0363100012128412": "b5f3e32", "0363100012128445": "b5c4d48", "0363100012128488": "b38251b", "0363100012128509": "b9b7966", "0363100012128632": "b4b3e3a", "0363100012128651": "p9e928c", "0363100012128680": "b7b5b49", "0363100012128713": "b937971", "0363100012128745": "pe8e8e9", "0363100012128793": "pdfdbd5", "0363100012128795": "b453834", "0363100012128804": "p898b8b", "0363100012128864": "p868784", "0363100012128891": "b80604e", "0363100012128899": "b7f5850", "0363100012128960": "pdfdad5", "0363100012128968": "b5d3834", "0363100012128991": "p656a6c", "0363100012128992": "p8c8c8b", "0363100012129064": "b3b2923", "0363100012129069": "pd1dee0", "0363100012129085": "b836757", "0363100012129086": "pe4e9ec", "0363100012129107": "b46322c", "0363100012129137": "p777776", "0363100012129144": "b2e211d", "0363100012129157": "pc4d1d3", "0363100012129163": "pcfcbc4", "0363100012129200": "b816460", "0363100012129214": "pa49b98", "0363100012129239": "b68443b", "0363100012129312": "b896357", "0363100012129313": "b70625e", "0363100012129319": "p949c9e", "0363100012129320": "b6f4c3f", "0363100012129329": "p696b6a", "0363100012129331": "b584a46", "0363100012129335": "b70625e", "0363100012129336": "pe9e8e5", "0363100012129355": "b987663", "0363100012129364": "b805e4e", "0363100012129365": "b413430", "0363100012129559": "b745045", "0363100012129570": "b8c635d", "0363100012129661": "p656766", "0363100012129676": "b55392a", "0363100012129740": "b7c6e6a", "0363100012129808": "pe6e8ea", "0363100012129873": "p606060", "0363100012129882": "b9e7969", "0363100012129930": "b372b28", "0363100012129985": "p888784", "0363100012130018": "p626262", "0363100012130039": "b482b28", "0363100012130104": "b463a36", "0363100012130105": "pe9e8e4", "0363100012130120": "b746661", "0363100012130121": "b735c56", "0363100012130123": "b92705f", "0363100012130124": "b735546", "0363100012130127": "pece9cc", "0363100012130137": "p64676a", "0363100012130159": "baa7f79", "0363100012130184": "p70787a", "0363100012130185": "p5d6164", "0363100012130193": "b735043", "0363100012130196": "pd8d7da", "0363100012130217": "b6c5751", "0363100012130250": "b7f5e4d", "0363100012130306": "b5f514d", "0363100012130316": "b302017", "0363100012130365": "b715344", "0363100012130582": "b835c53", "0363100012130718": "b654736", "0363100012130732": "pe6d9d0", "0363100012130812": "peadbcd", "0363100012130876": "b53322e", "0363100012130878": "b403330", "0363100012130913": "b523d37", "0363100012130919": "b453835", "0363100012130945": "b392c29", "0363100012130961": "p757578", "0363100012130968": "b50423f", "0363100012130981": "b2f201c", "0363100012131006": "b9d726c", "0363100012131026": "p6d7174", "0363100012131039": "pe6e8eb", "0363100012131225": "pdeddd6", "0363100012131276": "b6f503e", "0363100012131282": "b423632", "0363100012131287": "b5c443d", "0363100012131288": "b5c4842", "0363100012131294": "b30201b", "0363100012131322": "p656a6d", "0363100012131324": "p7e7e7e", "0363100012131332": "b6b463e", "0363100012131333": "b3d2a24", "0363100012131345": "b8a6c5b", "0363100012131408": "p6f7477", "0363100012131451": "pe0eaed", "0363100012131467": "b322118", "0363100012131469": "b736561", "0363100012131521": "b4a3a36", "0363100012131526": "b623c37", "0363100012131533": "baa8674", "0363100012131535": "ba07e6b", "0363100012131539": "b321f19", "0363100012131541": "b3a2e2a", "0363100012131544": "p7b7a79", "0363100012131557": "b825954", "0363100012131558": "b574945", "0363100012131560": "b5a3c2d", "0363100012131561": "b7a524d", "0363100012131592": "b53342b", "0363100012131598": "pe1d4d3", "0363100012131633": "pdfd8d5", "0363100012131644": "p5f6465", "0363100012131647": "b563935", "0363100012131694": "pe8e8e8", "0363100012131737": "p868788", "0363100012131801": "b8a7a76", "0363100012131851": "pe7e8eb", "0363100012131886": "b9e736d", "0363100012132051": "b805951", "0363100012132052": "b5d3e3a", "0363100012132062": "pdcded7", "0363100012132073": "b876754", "0363100012132108": "b6a473b", "0363100012132138": "p6a6b6a", "0363100012132256": "b4a3731", "0363100012132264": "ba3806d", "0363100012132287": "p8b9093", "0363100012132306": "b6c483f", "0363100012132337": "b3d312d", "0363100012132403": "b665854", "0363100012132481": "b906761", "0363100012132487": "peee4e5", "0363100012132666": "pe9d6ce", "0363100012132673": "b6b5d59", "0363100012132729": "b4a3d3a", "0363100012132891": "b70524e", "0363100012132900": "b78625c", "0363100012132917": "b5b4d49", "0363100012132923": "pe7e8e9", "0363100012132944": "b846451", "0363100012132960": "p757b7d", "0363100012132967": "p9b9ea1", "0363100012132976": "pdbd8d7", "0363100012132977": "pe9e9dc", "0363100012133033": "p636b6e", "0363100012133175": "b593b2d", "0363100012133224": "b4d403c", "0363100012133225": "b645652", "0363100012133239": "b564642", "0363100012133246": "b5e4130", "0363100012133255": "b321f19", "0363100012133258": "b4c2e2a", "0363100012133347": "p808181", "0363100012133367": "pece0cd", "0363100012133418": "b2d211e", "0363100012133419": "bad8882", "0363100012133484": "b60514c", "0363100012133494": "b52352a", "0363100012133495": "pdcdcd7", "0363100012133505": "pddddd7", "0363100012133512": "b987563", "0363100012133516": "p727475", "0363100012133519": "b432825", "0363100012133527": "b352319", "0363100012133564": "peee5d9", "0363100012133664": "b866253", "0363100012133697": "pe5e9ec", "0363100012133750": "b785847", "0363100012133774": "p8c8b8a", "0363100012133782": "pe7e8eb", "0363100012133808": "b402b1f", "0363100012133812": "p787a7d", "0363100012133879": "b4d3425", "0363100012133903": "b7a524c", "0363100012133969": "p626363", "0363100012133996": "pe6dbd0", "0363100012134003": "b79534b", "0363100012134009": "p636464", "0363100012134033": "pece8e0", "0363100012134062": "pe9e8e8", "0363100012134065": "b50423f", "0363100012134066": "b55413b", "0363100012134069": "b4b2d29", "0363100012134088": "b896557", "0363100012134116": "b755955", "0363100012134131": "b926c5f", "0363100012134148": "p878685", "0363100012134250": "b5e3e34", "0363100012134263": "p797b7e", "0363100012134266": "p6c6e6d", "0363100012134277": "p898a89", "0363100012134278": "pe2ddd3", "0363100012134416": "b392d29", "0363100012134442": "b58443f", "0363100012134478": "b704e3f", "0363100012134485": "b3b2e2b", "0363100012134496": "b603f33", "0363100012134522": "b5f3a35", "0363100012134576": "pe3d5d3", "0363100012134702": "pa7a19c", "0363100012134707": "b43332f", "0363100012134722": "b382621", "0363100012134744": "b72635f", "0363100012134870": "b584a46", "0363100012134911": "b7f5d4d", "0363100012134912": "p7e7d7d", "0363100012134922": "b3b2c27", "0363100012134949": "b796661", "0363100012134955": "b7a534c", "0363100012134984": "bb0877b", "0363100012135088": "b44342f", "0363100012135194": "b50382b", "0363100012135252": "pe9c9c9", "0363100012135373": "b583630", "0363100012135433": "p98999d", "0363100012135450": "ba98672", "0363100012135485": "p868787", "0363100012135502": "b9e7a6d", "0363100012135513": "b45312b", "0363100012135519": "b584039", "0363100012135546": "p7a7978", "0363100012135566": "b6d5f5b", "0363100012135636": "ba98175", "0363100012135663": "pe8e8e8", "0363100012135681": "pdfdad5", "0363100012135688": "b775853", "0363100012135746": "p6e7275", "0363100012135846": "b6d554e", "0363100012135851": "b342521", "0363100012135856": "b69433e", "0363100012135903": "p8b8d8c", "0363100012135907": "p888887", "0363100012135991": "p6d7073", "0363100012136014": "b744d47", "0363100012136036": "b644943", "0363100012136056": "p999692", "0363100012136088": "p898987", "0363100012136141": "b5c3833", "0363100012136178": "p938d8a", "0363100012136201": "b31221e", "0363100012136206": "p848482", "0363100012136207": "pe1ded4", "0363100012136209": "b544743", "0363100012136224": "b524441", "0363100012136229": "b5e4130", "0363100012136233": "p988b85", "0363100012136235": "b724b45", "0363100012136238": "p919293", "0363100012136250": "pd1dee0", "0363100012136259": "b5b3833", "0363100012136270": "b44322c", "0363100012136284": "p686a6e", "0363100012136294": "b3b2f2c", "0363100012136295": "bb2867f", "0363100012136298": "pe7e8eb", "0363100012136306": "b473a36", "0363100012136319": "b7b544e", "0363100012136326": "p949596", "0363100012136392": "b3e2f2a", "0363100012136425": "b896855", "0363100012136447": "b664f48", "0363100012136494": "b7f5f4c", "0363100012136518": "p74767a", "0363100012136587": "pe6e8eb", "0363100012136588": "pe2dcd7", "0363100012136599": "pe8e8ea", "0363100012136603": "b633e38", "0363100012136606": "b9c8d88", "0363100012136690": "pe1d9d3", "0363100012136785": "pe4e9ec", "0363100012136796": "b3c2f2c", "0363100012136826": "p6d6d6d", "0363100012136858": "b60524e", "0363100012136891": "p727275", "0363100012136893": "p838384", "0363100012137016": "b6a493a", "0363100012137078": "p7c7d7e", "0363100012137115": "b3e322e", "0363100012137193": "b593833", "0363100012137197": "pb0a39d", "0363100012137280": "pb38988", "0363100012137357": "b57433d", "0363100012137358": "b7c6d69", "0363100012137368": "b5a392f", "0363100012137458": "pe8e8e4", "0363100012137509": "b875e59", "0363100012137555": "b342824", "0363100012137623": "p818184", "0363100012137625": "p8e8b8a", "0363100012137630": "pe9e8e2", "0363100012137651": "b7a645d", "0363100012137701": "b94837e", "0363100012137764": "paaa4a5", "0363100012137768": "b3b2b26", "0363100012137778": "b665854", "0363100012137779": "b8d645e", "0363100012137793": "b72625d", "0363100012137817": "b78524a", "0363100012137857": "pcee0e3", "0363100012137861": "p78787a", "0363100012137893": "p686a6d", "0363100012137921": "pa1adae", "0363100012137944": "b5d3934", "0363100012137970": "b5c3833", "0363100012137972": "bb0887b", "0363100012137993": "b9f766d", "0363100012138003": "b3f2622", "0363100012138012": "b825a54", "0363100012138099": "b655753", "0363100012138111": "b604c46", "0363100012138116": "p858684", "0363100012138139": "b68423d", "0363100012138166": "b6c4640", "0363100012138176": "b302017", "0363100012138181": "p797979", "0363100012138184": "pe6e8eb", "0363100012138197": "b644037", "0363100012138248": "b714e41", "0363100012138271": "pebe8e3", "0363100012138274": "b3a2d29", "0363100012138280": "b3b281d", "0363100012138304": "b50433f", "0363100012138345": "pede7e1", "0363100012138370": "b3b2b27", "0363100012138384": "p7c8284", "0363100012138431": "b9a7865", "0363100012138528": "ba18c86", "0363100012138648": "b503d38", "0363100012138688": "p6a6b6a", "0363100012138735": "b594b47", "0363100012138740": "b6f5a54", "0363100012138741": "b8e7871", "0363100012138744": "b643e39", "0363100012138747": "b655651", "0363100012138757": "p616366", "0363100012138758": "p908c8c", "0363100012138796": "p6f6f71", "0363100012138881": "b624034", "0363100012138887": "b3f322f", "0363100012138912": "pdfdad5", "0363100012138952": "p5d5f5f", "0363100012138967": "b5e4130", "0363100012138971": "b4c3629", "0363100012139028": "pe2e1e4", "0363100012139038": "b754e49", "0363100012139124": "p8a8b8c", "0363100012139204": "b88726b", "0363100012139228": "p74797b", "0363100012139268": "b6f5f5b", "0363100012139336": "p7b7c7b", "0363100012139340": "b835f51", "0363100012139345": "b362a26", "0363100012139373": "ba97e78", "0363100012139385": "b846a5d", "0363100012139402": "ba97f77", "0363100012139532": "b897164", "0363100012139536": "b6f503f", "0363100012139547": "b624333", "0363100012139598": "peae8e0", "0363100012139609": "p757575", "0363100012139613": "b998079", "0363100012139614": "b40332f", "0363100012139639": "pe6d8d0", "0363100012139646": "b7c6e69", "0363100012139666": "b543d30", "0363100012139686": "b9f7a6a", "0363100012139687": "b3a2d2a", "0363100012139717": "pe7e8ea", "0363100012139750": "p807f7f", "0363100012139825": "bac8976", "0363100012139855": "b775546", "0363100012139878": "b392823", "0363100012139957": "p8f8d85", "0363100012139963": "p9b8c86", "0363100012140008": "b4e413d", "0363100012140014": "b5b3a2e", "0363100012140019": "b5b3833", "0363100012140042": "b603b36", "0363100012140053": "p818386", "0363100012140067": "b6a493b", "0363100012140070": "p6a6c70", "0363100012140137": "p848587", "0363100012140139": "p9d9c97", "0363100012140144": "b7c6e6a", "0363100012140160": "b2d211e", "0363100012140258": "p7a7b7b", "0363100012140352": "p9ea9ab", "0363100012140474": "b4b3e3b", "0363100012140532": "p636468", "0363100012140540": "ba18c86", "0363100012140597": "b705140", "0363100012140609": "b6a5650", "0363100012140621": "b654a44", "0363100012140627": "pdfded5", "0363100012140657": "b81614f", "0363100012140787": "pe7e4e3", "0363100012140788": "b694e48", "0363100012140887": "b523b34", "0363100012140898": "b5d3f2e", "0363100012140956": "b4d403c", "0363100012141017": "b302017", "0363100012141053": "p81817f", "0363100012141107": "b5c4842", "0363100012141114": "pe1d6d3", "0363100012141189": "b493833", "0363100012141246": "b724e43", "0363100012141247": "b52392b", "0363100012141254": "b584b47", "0363100012141342": "b634945", "0363100012141347": "b815953", "0363100012141388": "ba67d72", "0363100012141429": "ba47973", "0363100012141489": "b6e584c", "0363100012141533": "pd7d7da", "0363100012141652": "b463834", "0363100012141655": "b6a5853", "0363100012141657": "p6e7275", "0363100012141734": "pe0dbd4", "0363100012141748": "b5c4437", "0363100012141767": "b362a27", "0363100012141772": "p5e5f5e", "0363100012141784": "p636260", "0363100012141794": "b68524c", "0363100012141796": "b613c37", "0363100012141797": "b5f3a35", "0363100012141802": "b5c3833", "0363100012141816": "b6e4b3f", "0363100012141832": "p676a6e", "0363100012141834": "b4c3f3b", "0363100012141837": "b3c2421", "0363100012141873": "b2d211e", "0363100012141874": "b5a4c48", "0363100012141878": "p85888b", "0363100012141898": "b5e504c", "0363100012141903": "b2d211e", "0363100012141922": "b936f5f", "0363100012141936": "b422f2a", "0363100012141967": "b8c7a75", "0363100012141998": "b53332e", "0363100012142035": "pe0eaed", "0363100012142046": "b49352f", "0363100012142089": "pa7a19c", "0363100012142120": "b735442", "0363100012142157": "b885f59", "0363100012142173": "b5a3732", "0363100012142208": "pe8e8ea", "0363100012142228": "bab8a78", "0363100012142254": "b483b38", "0363100012142315": "b43302b", "0363100012142390": "p696e71", "0363100012142400": "b442f29", "0363100012142402": "b6b4540", "0363100012142403": "b70513f", "0363100012142415": "b413431", "0363100012142416": "pdfdbd5", "0363100012142438": "b604d48", "0363100012142440": "b5b463a", "0363100012142448": "bb1867d", "0363100012142463": "pab9f98", "0363100012142549": "p9c8d86", "0363100012142560": "p757576", "0363100012142602": "pe3d7d2", "0363100012142630": "b50433f", "0363100012142672": "b3f2f2b", "0363100012142690": "p6b6b6b", "0363100012142721": "b7e574f", "0363100012142728": "b7b584a", "0363100012142737": "pece8e0", "0363100012142738": "b55352d", "0363100012142743": "p868585", "0363100012142773": "b3d312d", "0363100012142781": "ba47c6f", "0363100012142854": "b786a66", "0363100012142887": "b493327", "0363100012142908": "b967562", "0363100012142917": "b473a36", "0363100012142935": "bb28680", "0363100012142957": "pe6e8eb", "0363100012142959": "b9f766c", "0363100012142993": "b64544f", "0363100012143040": "b8d6c59", "0363100012143065": "b6b5954", "0363100012143079": "b322521", "0363100012143210": "b6b4e42", "0363100012143211": "b645551", "0363100012143232": "b5b4e4a", "0363100012143242": "b846451", "0363100012143244": "p828180", "0363100012143269": "b2d211e", "0363100012143286": "pe4e9ec", "0363100012143296": "p7c7d7f", "0363100012143324": "b81614e", "0363100012143369": "b9c7966", "0363100012143413": "b574a46", "0363100012143422": "b5d4f4b", "0363100012143428": "b4f302c", "0363100012143430": "pdbdbd8", "0363100012143431": "b5f4e49", "0363100012143440": "b6a443f", "0363100012143442": "b4c3f3b", "0363100012143521": "b453531", "0363100012143526": "pe0d9d4", "0363100012143561": "b61534f", "0363100012143587": "b5c3834", "0363100012143641": "pede6e9", "0363100012143664": "pe0eaed", "0363100012143669": "b946b63", "0363100012143700": "b6f615d", "0363100012143701": "pe6dbd0", "0363100012143703": "pe4e9ec", "0363100012143932": "b916f5d", "0363100012143935": "p787978", "0363100012143951": "b8a675d", "0363100012143957": "b362a27", "0363100012143992": "b5e3d30", "0363100012143995": "p797a7d", "0363100012144048": "b3a2e2a", "0363100012144166": "p6a6c6f", "0363100012144180": "b8b6a57", "0363100012144214": "b39261b", "0363100012144250": "p7a7a78", "0363100012144297": "b342825", "0363100012144300": "b7d6b66", "0363100012144307": "b574033", "0363100012144453": "b60514c", "0363100012144459": "b715240", "0363100012144571": "b766864", "0363100012144573": "p878a8a", "0363100012144645": "b8f685d", "0363100012144648": "p707376", "0363100012144674": "b3a2722", "0363100012144707": "b9c736b", "0363100012144746": "b6e605c", "0363100012144748": "p6c6d6e", "0363100012144749": "p6e6e70", "0363100012144759": "b755e57", "0363100012144761": "p596164", "0363100012144779": "b3d312d", "0363100012144835": "b2d211e", "0363100012144842": "b3d312d", "0363100012144845": "pccbebc", "0363100012144846": "b6a5550", "0363100012144854": "bac8976", "0363100012144855": "b92715e", "0363100012144863": "b70513f", "0363100012144869": "pe6ddd1", "0363100012144902": "b846655", "0363100012144903": "p727275", "0363100012144953": "pe8d3cf", "0363100012145050": "b3e2d28", "0363100012145067": "b3b291e", "0363100012145068": "p79797d", "0363100012145074": "b855c56", "0363100012145088": "b503627", "0363100012145089": "b5d3d30", "0363100012145094": "b2f201c", "0363100012145099": "p68686a", "0363100012145112": "pe5e8ec", "0363100012145238": "p757575", "0363100012145273": "b644736", "0363100012145298": "p6f7475", "0363100012145299": "b887975", "0363100012145339": "pdddbd6", "0363100012145348": "pe0eaed", "0363100012145350": "b856e67", "0363100012145351": "b382b28", "0363100012145524": "b936f5f", "0363100012145543": "b30231f", "0363100012145615": "b6e574d", "0363100012145624": "b2d211e", "0363100012145647": "b6d493e", "0363100012145654": "b54332f", "0363100012145681": "b6a5c58", "0363100012145735": "pe6e8e9", "0363100012145745": "p979794", "0363100012145763": "pe5e9eb", "0363100012145782": "b433632", "0363100012145804": "b916c5e", "0363100012145855": "ba27c77", "0363100012145921": "p6e7071", "0363100012145951": "b8b6958", "0363100012146025": "bac8976", "0363100012146034": "b69493a", "0363100012146061": "b715240", "0363100012146097": "pe9e8e3", "0363100012146117": "pcacac7", "0363100012146153": "b443530", "0363100012146169": "b583631", "0363100012146180": "b533c35", "0363100012146203": "b58382e", "0363100012146213": "p7f8082", "0363100012146248": "b796255", "0363100012146261": "bad8976", "0363100012146263": "b3e312d", "0363100012146268": "b635551", "0363100012146273": "b725341", "0363100012146276": "b736561", "0363100012146321": "b2f2420", "0363100012146328": "p696b6c", "0363100012146338": "b312522", "0363100012146342": "p78797a", "0363100012146344": "b41322d", "0363100012146346": "b715c57", "0363100012146350": "p64686b", "0363100012146357": "b7f5f4d", "0363100012146366": "b9c716b", "0363100012146367": "b4c362c", "0363100012146379": "pe6e8ec", "0363100012146381": "peee7de", "0363100012146384": "b603b36", "0363100012146386": "b523d31", "0363100012146404": "b776965", "0363100012146424": "b4f3c37", "0363100012146465": "b856053", "0363100012146520": "b4a3d39", "0363100012146523": "pe6e8eb", "0363100012146553": "b463935", "0363100012146598": "b6e605c", "0363100012146611": "peae8dd", "0363100012146632": "b8d6f5e", "0363100012146776": "p616363", "0363100012146786": "pe8e8e7", "0363100012146885": "p6b6b6c", "0363100012146920": "p939394", "0363100012146957": "b493327", "0363100012146995": "p78797c", "0363100012146999": "bab8376", "0363100012147018": "pdcd9d9", "0363100012147023": "b755644", "0363100012147044": "pb1988b", "0363100012147093": "b7b554c", "0363100012147096": "bac8976", "0363100012147109": "p81807e", "0363100012147202": "p787a7a", "0363100012147206": "pe9e8e5", "0363100012147327": "p898987", "0363100012147328": "bac8976", "0363100012147347": "p9d9e9b", "0363100012147348": "b39261b", "0363100012147350": "p9d9f9d", "0363100012147364": "pe7e8eb", "0363100012147398": "p5d5f62", "0363100012147496": "p7f8286", "0363100012147513": "b654642", "0363100012147556": "b422823", "0363100012147656": "b6b4d3b", "0363100012147701": "p63676b", "0363100012147717": "pb0b4b7", "0363100012147767": "pe7e8eb", "0363100012147787": "b825b51", "0363100012147800": "b6e4742", "0363100012147880": "pece9d5", "0363100012147902": "pb9b1aa", "0363100012147911": "b4a3d39", "0363100012147935": "b68423d", "0363100012147950": "b5e4842", "0363100012147963": "pdbd9d7", "0363100012148026": "b675752", "0363100012148089": "bac8976", "0363100012148099": "b9d7968", "0363100012148103": "b3f2c27", "0363100012148152": "b6f4c3f", "0363100012148158": "ba2796f", "0363100012148179": "b564845", "0363100012148192": "p7c7d81", "0363100012148211": "b795548", "0363100012148222": "p818080", "0363100012148224": "b3e322e", "0363100012148251": "pebe8e2", "0363100012148253": "pb8b2b3", "0363100012148261": "b735442", "0363100012148296": "p808688", "0363100012148298": "b725e59", "0363100012148353": "p8f8f8e", "0363100012148387": "p7f8789", "0363100012148388": "b6f514d", "0363100012148431": "b715e59", "0363100012148469": "b2d211e", "0363100012148558": "pb38e92", "0363100012148629": "p787879", "0363100012148680": "b412e23", "0363100012148690": "pe0d9d4", "0363100012148692": "b79625b", "0363100012148784": "b4f302c", "0363100012148824": "pe8c6c8", "0363100012148828": "b9e746e", "0363100012148831": "b493c38", "0363100012148888": "p8f8d87", "0363100012148898": "p999291", "0363100012148899": "pe4ded2", "0363100012148900": "b6a493a", "0363100012148930": "pdad8d8", "0363100012148978": "p666867", "0363100012149032": "b926963", "0363100012149042": "p77787a", "0363100012149070": "b2e211d", "0363100012149101": "p696a6a", "0363100012149175": "pece7ea", "0363100012149179": "pe6e8eb", "0363100012149250": "ba5836f", "0363100012149261": "b997067", "0363100012149268": "pe8e8e4", "0363100012149278": "b563430", "0363100012149378": "pead7cd", "0363100012149379": "p868686", "0363100012149380": "b432d20", "0363100012149381": "b665854", "0363100012149388": "pdcdbd7", "0363100012149389": "p636569", "0363100012149393": "b5c4b46", "0363100012149396": "pe7d7cf", "0363100012149397": "b534642", "0363100012149417": "pe6e8ec", "0363100012149422": "p7c7e81", "0363100012149425": "b5a4c48", "0363100012149428": "pe1d7d3", "0363100012149432": "b4f403b", "0363100012149451": "b926863", "0363100012149556": "b665550", "0363100012149577": "b685a56", "0363100012149580": "bb28680", "0363100012149601": "p686a6c", "0363100012149676": "b7b5e5a", "0363100012149807": "b3e2a1f", "0363100012149812": "pe2e9ec", "0363100012149918": "b634642", "0363100012149986": "b5e4f4a", "0363100012149987": "b7b544e", "0363100012149994": "b7b6660", "0363100012150082": "p848485", "0363100012150105": "b654f48", "0363100012150114": "ba98773", "0363100012150227": "b7a534c", "0363100012150238": "pddd8d6", "0363100012150279": "pdaebee", "0363100012150293": "bb1877e", "0363100012150298": "p7b7a79", "0363100012150400": "b674642", "0363100012150403": "b3e322e", "0363100012150463": "pe6ddd3", "0363100012150533": "pdee0d6", "0363100012150567": "p848484", "0363100012150649": "b6c4a45", "0363100012150650": "b67413c", "0363100012150692": "peddfdd", "0363100012150747": "b342825", "0363100012150754": "b8e665d", "0363100012150763": "b744d47", "0363100012150771": "bae837b", "0363100012150815": "b845c55", "0363100012150838": "pe6e8ec", "0363100012150865": "b967265", "0363100012150869": "pd8d3dd", "0363100012150870": "b4b3e3a", "0363100012150871": "b826e68", "0363100012150872": "b4d3933", "0363100012150876": "p696868", "0363100012150877": "p7a7c7b", "0363100012150885": "b88756f", "0363100012150893": "b5b3930", "0363100012150900": "b80685b", "0363100012150909": "b4a3d39", "0363100012150954": "b432a23", "0363100012150957": "p81807f", "0363100012150961": "b312117", "0363100012150966": "b4f3527", "0363100012150968": "b83716c", "0363100012150978": "b6a443f", "0363100012151017": "b896258", "0363100012151018": "ba0786c", "0363100012151043": "b87625d", "0363100012151114": "peed4c0", "0363100012151121": "pdcdbd7", "0363100012151137": "bac8976", "0363100012151187": "pe2d9d3", "0363100012151208": "p9c9899", "0363100012151222": "b977664", "0363100012151393": "pe1ded6", "0363100012151404": "p727476", "0363100012151406": "b554541", "0363100012151409": "pe6dad1", "0363100012151478": "pe8e8e7", "0363100012151534": "p82817f", "0363100012151588": "p74767a", "0363100012151605": "b514440", "0363100012151615": "p77787b", "0363100012151619": "p656669", "0363100012151668": "b493c39", "0363100012151674": "b785547", "0363100012151677": "b4b3e3b", "0363100012151718": "pf1e6e2", "0363100012151730": "p676e71", "0363100012151739": "pdfdbd5", "0363100012151769": "b423532", "0363100012151856": "p606466", "0363100012151861": "p6d6d6c", "0363100012151862": "p727272", "0363100012151873": "pdeddd6", "0363100012151875": "b84746f", "0363100012151877": "pece8dd", "0363100012151879": "b3c302c", "0363100012151906": "b372b28", "0363100012151910": "b382c28", "0363100012151935": "b91786b", "0363100012151941": "b5f3f3a", "0363100012151964": "bad8776", "0363100012151983": "b9c7a67", "0363100012152060": "b38251b", "0363100012152088": "pece4de", "0363100012152098": "b4a3a36", "0363100012152113": "b3f2a1e", "0363100012152158": "p8c8b8a", "0363100012152246": "pe9c9cb", "0363100012152277": "b755d56", "0363100012152283": "b4a3d39", "0363100012152309": "b987165", "0363100012152566": "b5a3f2f", "0363100012152611": "b3f302b", "0363100012152626": "pe0eaed", "0363100012152631": "b3d2923", "0363100012152658": "b4c382c", "0363100012152739": "peae9d9", "0363100012152771": "b6f4943", "0363100012152825": "p7c7c80", "0363100012152844": "p979394", "0363100012152868": "b866453", "0363100012152975": "b432f29", "0363100012153031": "p8e9093", "0363100012153044": "bac8976", "0363100012153207": "b675955", "0363100012153400": "b734e44", "0363100012153595": "pe6e8ec", "0363100012153667": "b966e64", "0363100012153726": "b734c47", "0363100012153791": "b574945", "0363100012153867": "p67686b", "0363100012153868": "b896855", "0363100012153870": "b534642", "0363100012153873": "pd7d8db", "0363100012153879": "b66403b", "0363100012153982": "p777675", "0363100012154012": "pe6e8ec", "0363100012154013": "pece6ef", "0363100012154025": "b846252", "0363100012154069": "b8b6a57", "0363100012154074": "b764e49", "0363100012154277": "b6d554e", "0363100012154305": "p78787a", "0363100012154314": "b5f4b46", "0363100012154335": "b604c47", "0363100012154449": "pc4c5c2", "0363100012154472": "p78787a", "0363100012154482": "pe9e8e3", "0363100012154486": "pa7aaad", "0363100012154501": "b433633", "0363100012154511": "b6e4f3e", "0363100012154515": "b866155", "0363100012154519": "b7c5c4a", "0363100012154574": "b574945", "0363100012154588": "b7f6150", "0363100012154589": "b473a36", "0363100012154604": "p596063", "0363100012154625": "b70625e", "0363100012154705": "pf0dac4", "0363100012154846": "pe8e8e7", "0363100012154854": "b645653", "0363100012154860": "pdddcd7", "0363100012154881": "b43332e", "0363100012154909": "b3b281d", "0363100012154913": "b9d7b68", "0363100012154919": "p777c7e", "0363100012155001": "pd8d9da", "0363100012155014": "p7c7c7f", "0363100012155019": "b412c1f", "0363100012155115": "p717272", "0363100012155169": "b342825", "0363100012155171": "b362723", "0363100012155172": "b5a4b46", "0363100012155189": "b7b534e", "0363100012155190": "pecdacc", "0363100012155215": "pe7e8eb", "0363100012155220": "b7a544b", "0363100012155228": "b493c38", "0363100012155235": "b492e26", "0363100012155245": "p818282", "0363100012155300": "pe8e8ea", "0363100012155422": "b483b38", "0363100012155452": "b674c48", "0363100012155473": "p787879", "0363100012155492": "b564742", "0363100012155572": "b5f4231", "0363100012155637": "p757777", "0363100012155701": "p929191", "0363100012155765": "b866b5d", "0363100012155879": "b665854", "0363100012156027": "b62504a", "0363100012156047": "p82817d", "0363100012156342": "p888889", "0363100012156481": "b70615c", "0363100012156487": "b5b3832", "0363100012156715": "pede7e3", "0363100012156742": "b412c20", "0363100012156745": "p7e8184", "0363100012156758": "b2d211e", "0363100012156783": "b978580", "0363100012156843": "pe8e8e8", "0363100012157006": "p959597", "0363100012157007": "p97999c", "0363100012157338": "b543f33", "0363100012157402": "b4c3b36", "0363100012157515": "b423532", "0363100012157516": "p6e7070", "0363100012157546": "b8e6f5d", "0363100012157549": "b987764", "0363100012157738": "pead4cd", "0363100012157794": "p606063", "0363100012157905": "b977064", "0363100012157935": "b6b493c", "0363100012158018": "p858487", "0363100012158217": "p797878", "0363100012158292": "b543d37", "0363100012158297": "pe9e8eb", "0363100012158365": "b9e736d", "0363100012158398": "b70514d", "0363100012158480": "b785646", "0363100012158511": "p757675", "0363100012158558": "pf2e0c9", "0363100012158599": "pe7e8eb", "0363100012158615": "b816962", "0363100012158660": "b6a4e3d", "0363100012158690": "b815c51", "0363100012158733": "b835b55", "0363100012158774": "pa79995", "0363100012158856": "p9b9694", "0363100012159057": "b452e21", "0363100012159128": "b433633", "0363100012159253": "b67433e", "0363100012159262": "b2f2420", "0363100012159265": "b5e4b46", "0363100012159266": "b524541", "0363100012159299": "b584a46", "0363100012159367": "b5e4a44", "0363100012159372": "bb0877c", "0363100012159388": "p818181", "0363100012159397": "b674540", "0363100012159427": "b8d7467", "0363100012159438": "pcbeff1", "0363100012159495": "b7d5d4b", "0363100012159519": "pe2e9ec", "0363100012159825": "b8a7062", "0363100012159830": "b7e665f", "0363100012159847": "ba57b73", "0363100012159859": "ba78b7c", "0363100012159892": "b9e7969", "0363100012159993": "b9e766b", "0363100012160026": "b79564c", "0363100012160104": "b5b4742", "0363100012160130": "b473a37", "0363100012160331": "b7a5948", "0363100012160355": "b3f332f", "0363100012160360": "b6e4f3d", "0363100012160391": "p89898a", "0363100012160418": "b493c38", "0363100012160577": "b38211e", "0363100012160658": "p9b9895", "0363100012160713": "pe1dad4", "0363100012160876": "p7d7e80", "0363100012160926": "b7d574e", "0363100012160952": "b8e7568", "0363100012160958": "ba48b84", "0363100012161007": "b493c38", "0363100012161159": "b866254", "0363100012161185": "ba38c85", "0363100012161266": "bac8976", "0363100012161362": "pe4dedc", "0363100012161413": "b53433f", "0363100012161473": "bac8976", "0363100012161507": "b5e3b33", "0363100012161723": "paaa8ab", "0363100012161755": "b9f7c6a", "0363100012161810": "p808184", "0363100012161843": "b6d4641", "0363100012161938": "b59433d", "0363100012162006": "p969091", "0363100012162062": "b44322d", "0363100012162075": "p828789", "0363100012162164": "p7f8386", "0363100012162590": "b6a483b", "0363100012162605": "b302421", "0363100012162677": "b8c635d", "0363100012162691": "pe7e8ec", "0363100012162724": "bab8a77", "0363100012162742": "b6b443f", "0363100012162804": "p6f7070", "0363100012162852": "b403330", "0363100012162990": "b9f7a6a", "0363100012163001": "b31211d", "0363100012163004": "p747776", "0363100012163114": "b615450", "0363100012163361": "p6f7170", "0363100012163441": "b5a3b34", "0363100012163483": "p948c89", "0363100012163490": "b3b2f2b", "0363100012163548": "b4f3b30", "0363100012163574": "b4d403c", "0363100012163668": "p858687", "0363100012163674": "p7a7f82", "0363100012163760": "b9e776b", "0363100012163791": "b644c3f", "0363100012164006": "pe7e8eb", "0363100012164036": "pe6e8eb", "0363100012164275": "b322118", "0363100012164405": "b633f3a", "0363100012164550": "p5d5f63", "0363100012164560": "pa6948f", "0363100012164574": "pa89692", "0363100012164611": "pe6e8eb", "0363100012164740": "p707173", "0363100012164931": "b5c3f2e", "0363100012164946": "bac8976", "0363100012164972": "b8c6659", "0363100012164987": "b422a22", "0363100012165057": "p98938d", "0363100012165069": "ba98673", "0363100012165098": "b5f4230", "0363100012165104": "p7e7e7f", "0363100012165106": "pd7d8db", "0363100012165126": "b5d3d2f", "0363100012165210": "b665651", "0363100012165224": "pe5e8ec", "0363100012165377": "pb6acb2", "0363100012165437": "pa19291", "0363100012165452": "ba68b7f", "0363100012165458": "pe0d6d4", "0363100012165467": "baa8a7f", "0363100012165468": "p96928f", "0363100012165558": "b422d20", "0363100012165560": "p727272", "0363100012165561": "b997068", "0363100012165615": "b856152", "0363100012165622": "b3b2f2b", "0363100012165650": "p636366", "0363100012165663": "b675a56", "0363100012165687": "b635551", "0363100012165696": "b422922", "0363100012165725": "pe7e8e8", "0363100012165735": "pe6dfdc", "0363100012165812": "b714a45", "0363100012165835": "p717375", "0363100012165841": "p7b7d80", "0363100012165845": "b39261b", "0363100012165913": "b3a2b26", "0363100012166200": "b4e403d", "0363100012166229": "b806a63", "0363100012166296": "p727171", "0363100012166332": "b704c40", "0363100012166463": "b987663", "0363100012166543": "peae6e2", "0363100012166698": "b806c66", "0363100012166783": "b665854", "0363100012166828": "b70513f", "0363100012166834": "b5a3830", "0363100012166913": "p979492", "0363100012166916": "p757678", "0363100012166920": "b967262", "0363100012166926": "b776661", "0363100012166927": "b9c8d89", "0363100012166943": "peae8e5", "0363100012166981": "b473b37", "0363100012166995": "p797a7b", "0363100012167021": "b524541", "0363100012167049": "pe4ded9", "0363100012167113": "b655753", "0363100012167115": "b4a3d3a", "0363100012167159": "b2d211d", "0363100012167197": "b433633", "0363100012167224": "pe6d9d0", "0363100012167296": "b52332c", "0363100012167413": "b856756", "0363100012167539": "p5d6366", "0363100012167564": "pe4e0da", "0363100012167565": "pe9e8e5", "0363100012167566": "pe6e2dc", "0363100012167569": "b8d726b", "0363100012167755": "b90736e", "0363100012167757": "b8b6d69", "0363100012167824": "b473a37", "0363100012167832": "b4c3f3c", "0363100012167837": "p7b7d80", "0363100012167850": "b58433d", "0363100012167854": "padacac", "0363100012167855": "p9d9c99", "0363100012167891": "pe1dbd5", "0363100012167975": "p79797a", "0363100012168032": "pdcdad7", "0363100012168081": "p7c7e81", "0363100012168082": "b6a514b", "0363100012168100": "p7c7c7f", "0363100012168101": "baf8782", "0363100012168121": "b422825", "0363100012168139": "pebe8e3", "0363100012168160": "b836350", "0363100012168183": "b705546", "0363100012168193": "p939198", "0363100012168217": "pe4e2dc", "0363100012168219": "pd7d7da", "0363100012168222": "pd8d7d9", "0363100012168225": "b825f4f", "0363100012168258": "b5a3831", "0363100012168304": "b7c544f", "0363100012168341": "pa2968f", "0363100012168446": "b3e322e", "0363100012168492": "pebe8e2", "0363100012168530": "b2f201c", "0363100012168544": "b856352", "0363100012168594": "pdfdad5", "0363100012168599": "p7d8184", "0363100012168615": "bac8976", "0363100012168620": "p717174", "0363100012168718": "b68423d", "0363100012168722": "b433733", "0363100012168724": "b473a36", "0363100012168725": "b4c3f3b", "0363100012168741": "peae8e3", "0363100012168777": "b312521", "0363100012168778": "pe5e3df", "0363100012168827": "pece4e0", "0363100012168830": "b5f4f4a", "0363100012168834": "pe7e8eb", "0363100012168836": "b896457", "0363100012168837": "b544643", "0363100012168865": "b6c483f", "0363100012168896": "p818184", "0363100012169029": "b382c28", "0363100012169080": "b5e3934", "0363100012169163": "b8e705f", "0363100012169215": "b674439", "0363100012169245": "pe8e8e9", "0363100012169272": "p676d6f", "0363100012169301": "pdedcd5", "0363100012169312": "b4d403c", "0363100012169332": "pdee3e4", "0363100012169342": "b402c26", "0363100012169352": "p8e8e8f", "0363100012169362": "b423632", "0363100012169393": "pe5d4d0", "0363100012169398": "b513834", "0363100012169399": "p9c98a1", "0363100012169412": "peae8e1", "0363100012169558": "b331e1c", "0363100012169573": "p737477", "0363100012169599": "b776965", "0363100012169616": "b482c28", "0363100012169632": "b867773", "0363100012169637": "b95796a", "0363100012169641": "p808286", "0363100012169653": "b331e1c", "0363100012169714": "b46332d", "0363100012169717": "b754e48", "0363100012169731": "b805853", "0363100012169733": "p8f9297", "0363100012169734": "b6e605c", "0363100012169735": "b7b5651", "0363100012169736": "b331e1b", "0363100012169761": "pf3e2c8", "0363100012169764": "p787878", "0363100012169778": "b5c423f", "0363100012169780": "b574945", "0363100012169798": "b2d211e", "0363100012169853": "b463732", "0363100012169909": "b78514b", "0363100012169937": "b3e2a24", "0363100012169994": "b805f4e", "0363100012170003": "pe0dad4", "0363100012170026": "b71635f", "0363100012170032": "b756763", "0363100012170042": "b835b55", "0363100012170049": "b655550", "0363100012170053": "pe7e8e7", "0363100012170091": "pe6e8eb", "0363100012170273": "pe0ded5", "0363100012170297": "p787978", "0363100012170309": "b674538", "0363100012170322": "peae8e0", "0363100012170332": "b765745", "0363100012170339": "b795548", "0363100012170342": "p9b9894", "0363100012170348": "b4d403c", "0363100012170376": "p6f7678", "0363100012170390": "b543929", "0363100012170392": "b57362e", "0363100012170407": "p74767a", "0363100012170465": "b382a26", "0363100012170551": "b452a26", "0363100012170554": "p989592", "0363100012170559": "b715a4d", "0363100012170562": "pe1eaed", "0363100012170563": "b7b6c68", "0363100012170576": "b775745", "0363100012170595": "pc6b7a3", "0363100012170617": "p8b8a89", "0363100012170619": "b61534f", "0363100012170623": "b302017", "0363100012170628": "p7f8082", "0363100012170643": "b69493a", "0363100012170644": "b4e3129", "0363100012170645": "b634534", "0363100012170656": "b4f3529", "0363100012170675": "p646566", "0363100012170679": "p616363", "0363100012170732": "pe9e8e2", "0363100012170745": "b7c554d", "0363100012170748": "p616364", "0363100012170774": "b613d35", "0363100012170809": "p858889", "0363100012170819": "pe1d9d3", "0363100012170873": "b634234", "0363100012170900": "b643f3a", "0363100012170915": "b623d38", "0363100012170928": "b2f2320", "0363100012170941": "b30201b", "0363100012170950": "b604032", "0363100012171002": "b725747", "0363100012171015": "peee7d9", "0363100012171019": "pdcdbd7", "0363100012171031": "b302017", "0363100012171135": "pddebed", "0363100012171141": "b69433e", "0363100012171156": "p938b88", "0363100012171162": "b766864", "0363100012171185": "b3a2320", "0363100012171220": "pe2d5d3", "0363100012171223": "pe7e8e8", "0363100012171341": "b4a3d39", "0363100012171370": "b7d6456", "0363100012171372": "pdfeaed", "0363100012171374": "pf1dbbe", "0363100012171452": "b55362c", "0363100012171521": "b3f322f", "0363100012171538": "b6b5751", "0363100012171543": "b6b544d", "0363100012171545": "b80604d", "0363100012171549": "b321f19", "0363100012171607": "p898d91", "0363100012171612": "pe3e9ec", "0363100012171613": "b311f1a", "0363100012171626": "b574742", "0363100012171627": "p6a6f72", "0363100012171656": "b734f44", "0363100012171657": "b755145", "0363100012171759": "b3d2521", "0363100012171781": "b634c45", "0363100012171793": "b8c6b58", "0363100012171794": "pe6dbd0", "0363100012171823": "p9fa0a0", "0363100012171833": "b2e221f", "0363100012171834": "pdcdbd7", "0363100012171835": "p9c9d9e", "0363100012171839": "b9e7b68", "0363100012171841": "b8e675c", "0363100012171912": "b2d211e", "0363100012171951": "pebddd4", "0363100012171991": "b7b5c57", "0363100012172011": "b432c21", "0363100012172054": "b514440", "0363100012172064": "ba07a71", "0363100012172065": "b856c65", "0363100012172082": "p686a6c", "0363100012172105": "p908e8b", "0363100012172106": "b704f3f", "0363100012172107": "b302017", "0363100012172253": "b694540", "0363100012172265": "b8e7f7b", "0363100012172268": "ba28881", "0363100012172385": "b443834", "0363100012172398": "b734c46", "0363100012172459": "pe3e1dd", "0363100012172516": "pefd7c2", "0363100012172521": "pd8e8eb", "0363100012172522": "pdcebee", "0363100012172570": "p5d5f62", "0363100012172597": "b392c28", "0363100012172598": "b40322e", "0363100012172600": "b524541", "0363100012172633": "b523e33", "0363100012172642": "b5b413e", "0363100012172650": "pe1eaec", "0363100012172655": "b37211e", "0363100012172659": "b755345", "0363100012172694": "b452926", "0363100012172698": "b714f41", "0363100012172740": "b513629", "0363100012172742": "b8f675f", "0363100012172830": "b846351", "0363100012172926": "p8a8b8f", "0363100012172931": "peddacc", "0363100012172935": "p9a8d81", "0363100012172939": "b6c4d3c", "0363100012172946": "b947b73", "0363100012172948": "b81726e", "0363100012173001": "pe3e9ec", "0363100012173002": "pe3dfd2", "0363100012173019": "b402e29", "0363100012173147": "pe6e8eb", "0363100012173172": "b50302c", "0363100012173178": "p99959d", "0363100012173183": "p7f8183", "0363100012173194": "pd7dcdb", "0363100012173196": "b6b544e", "0363100012173231": "baf8779", "0363100012173278": "b80726d", "0363100012173372": "b84635e", "0363100012173373": "b513c36", "0363100012173503": "b654743", "0363100012173566": "b321f19", "0363100012173615": "pe4e9ec", "0363100012173622": "b6a5c58", "0363100012173711": "p99938f", "0363100012173712": "pe3d9d2", "0363100012173713": "b674239", "0363100012173725": "p6b6d6f", "0363100012173728": "b5b463f", "0363100012173729": "b574844", "0363100012173745": "b3f2d22", "0363100012173765": "ba38574", "0363100012173772": "p989699", "0363100012173773": "bac8976", "0363100012173786": "pf2e5c9", "0363100012173794": "pede5dc", "0363100012173813": "b413431", "0363100012173825": "b81604e", "0363100012173828": "b7a5a48", "0363100012173834": "pece7e8", "0363100012173860": "pa7a7a7", "0363100012173891": "b603d33", "0363100012173904": "b8b6758", "0363100012173969": "b604643", "0363100012174087": "pd6d8db", "0363100012174304": "pd8d7da", "0363100012174305": "b331e1b", "0363100012174308": "b33241f", "0363100012174393": "b3e2b26", "0363100012174478": "b2d221e", "0363100012174500": "p978d8b", "0363100012174506": "b584b47", "0363100012174507": "b544643", "0363100012174516": "b896158", "0363100012174532": "b312117", "0363100012174604": "pe2e9ec", "0363100012174606": "b31201c", "0363100012174659": "b624c46", "0363100012174801": "pa49a8d", "0363100012174810": "b734c46", "0363100012174823": "p7a7c7e", "0363100012174830": "b5e3e34", "0363100012174924": "b5a4c48", "0363100012174934": "b665854", "0363100012175005": "b64493d", "0363100012175025": "b482b28", "0363100012175072": "p5f6062", "0363100012175083": "ba17770", "0363100012175085": "b331f1c", "0363100012175087": "b8a7671", "0363100012175093": "pdfd8d5", "0363100012175095": "ba67b75", "0363100012175096": "pe9e8e0", "0363100012175212": "b311f1a", "0363100012175221": "b331e1c", "0363100012175392": "p9f9288", "0363100012175442": "b33211c", "0363100012175468": "b482e25", "0363100012175495": "b735142", "0363100012175553": "b342622", "0363100012175677": "b7e5651", "0363100012175895": "p65676b", "0363100012175910": "bb0877c", "0363100012175911": "b8a6c68", "0363100012175914": "pe8e9e2", "0363100012176041": "b433633", "0363100012176105": "b564641", "0363100012176106": "b412724", "0363100012176107": "b412724", "0363100012176109": "b765f58", "0363100012176110": "b745d56", "0363100012176115": "b785349", "0363100012176165": "b4e3526", "0363100012176169": "b331e1c", "0363100012176177": "b3d2b26", "0363100012176189": "b4b3c37", "0363100012176649": "p717172", "0363100012176655": "b734c47", "0363100012176743": "b8b625d", "0363100012176870": "b603b36", "0363100012176877": "b704c42", "0363100012176879": "b775745", "0363100012176880": "b3e2b26", "0363100012176940": "b3d302d", "0363100012176989": "b3e2e2a", "0363100012177068": "b4a3d3a", "0363100012177070": "b392d29", "0363100012177106": "pdeeaed", "0363100012177172": "b422c20", "0363100012177238": "b866154", "0363100012177244": "b765644", "0363100012177274": "b36211e", "0363100012177314": "b4c3f3b", "0363100012177362": "b331e1c", "0363100012177474": "b574337", "0363100012177572": "p676769", "0363100012177573": "pe4e9ec", "0363100012177578": "pdaebee", "0363100012177685": "b483b38", "0363100012177698": "b8f807c", "0363100012177782": "b584137", "0363100012177821": "p6d7074", "0363100012177871": "b331e1c", "0363100012177940": "b2e211d", "0363100012177968": "pd8d7da", "0363100012177998": "b7b584a", "0363100012178067": "peadace", "0363100012178089": "pf3e3c9", "0363100012178093": "p898888", "0363100012178097": "pf4e2c4", "0363100012178152": "b392721", "0363100012178154": "b987564", "0363100012178188": "b7a534c", "0363100012178208": "b7c584a", "0363100012178209": "b80604e", "0363100012178273": "p908c85", "0363100012178310": "pdcdbd7", "0363100012178326": "b4e3526", "0363100012178336": "b7f5950", "0363100012178391": "b827470", "0363100012178408": "pf0e0ca", "0363100012178442": "b4c2e2a", "0363100012178456": "pdbdbd7", "0363100012178464": "b6d4742", "0363100012178510": "pece7e2", "0363100012178517": "b6f4941", "0363100012178526": "pe7e8e9", "0363100012178557": "b705a53", "0363100012178617": "b8e7f7a", "0363100012178619": "p9e857d", "0363100012178697": "b9d8d89", "0363100012178702": "b704944", "0363100012178709": "peae8e3", "0363100012178710": "b8e6d68", "0363100012178811": "pecdacd", "0363100012178813": "pe9dcce", "0363100012178814": "pebdfcd", "0363100012178862": "pe8e8ea", "0363100012178898": "b5c3b30", "0363100012179046": "pd0dde1", "0363100012179047": "b847571", "0363100012179121": "pe0eaeb", "0363100012179127": "b36201d", "0363100012179384": "b3e2a24", "0363100012179424": "b6c5e5a", "0363100012179485": "b513a2c", "0363100012179488": "b77504a", "0363100012179492": "p949b9d", "0363100012179557": "pe6e8ea", "0363100012179562": "pe9e8e6", "0363100012179579": "p6c6d70", "0363100012179583": "pdadad9", "0363100012179612": "b8a615b", "0363100012179711": "b533c32", "0363100012179756": "b4f302c", "0363100012179858": "p92989b", "0363100012179967": "b3d2e29", "0363100012180327": "b8a7b77", "0363100012180360": "b6b4540", "0363100012180393": "b5d3e2f", "0363100012180411": "b432c21", "0363100012180473": "b321f19", "0363100012180558": "ba78471", "0363100012180561": "b9f7d69", "0363100012180572": "b775846", "0363100012180573": "b82614f", "0363100012180579": "b573b2b", "0363100012180581": "b332218", "0363100012180583": "pe7ddd0", "0363100012180584": "b5b3e2d", "0363100012180585": "b5a3d2c", "0363100012180587": "b3a271c", "0363100012180588": "b3c271e", "0363100012180589": "b604231", "0363100012180590": "b432d21", "0363100012180591": "b67493a", "0363100012180592": "b6d4e3c", "0363100012180626": "p898a87", "0363100012180630": "b4b3d39", "0363100012180694": "pb2aea8", "0363100012180698": "baa8774", "0363100012180722": "p7f7e7e", "0363100012180728": "p8e8e8d", "0363100012180729": "p7a7979", "0363100012180733": "p7b7a7a", "0363100012180734": "p7c7d7d", "0363100012180741": "p817f7c", "0363100012180748": "p606161", "0363100012180791": "b856352", "0363100012180793": "p8d989a", "0363100012180794": "pa19b97", "0363100012180795": "b5d3f2e", "0363100012180798": "ba78471", "0363100012180813": "b745b51", "0363100012180832": "b694839", "0363100012180833": "b886a59", "0363100012180836": "b664537", "0363100012180954": "p7a7f83", "0363100012180957": "b412e29", "0363100012181020": "b533c35", "0363100012181059": "pdcdbd7", "0363100012181081": "p7d7c7e", "0363100012181127": "b654735", "0363100012181175": "p7b7c7d", "0363100012181177": "p818182", "0363100012181208": "b775646", "0363100012181214": "b413431", "0363100012181216": "b6f5f5a", "0363100012181230": "b876554", "0363100012181248": "b311f1b", "0363100012181303": "b9d8d89", "0363100012181307": "b352319", "0363100012181329": "b523629", "0363100012181337": "b3b2320", "0363100012181379": "p71716e", "0363100012181380": "pe6e8eb", "0363100012181381": "b3a2d2a", "0363100012181422": "pdbcfde", "0363100012181520": "baa8176", "0363100012181523": "p717170", "0363100012181528": "p7c7b7b", "0363100012181531": "b584641", "0363100012181579": "p9e9c9b", "0363100012181607": "baa827c", "0363100012181624": "p8e8f92", "0363100012181640": "b69473a", "0363100012181713": "ba2796f", "0363100012181714": "p6e7074", "0363100012181805": "b705c57", "0363100012181871": "p868887", "0363100012181893": "pebe9d0", "0363100012181965": "b32221e", "0363100012181984": "b3b2620", "0363100012182040": "b3f2b1f", "0363100012182045": "b6e4b3e", "0363100012182046": "b6e4b3e", "0363100012182208": "b55392a", "0363100012182209": "pdadad9", "0363100012182210": "b967062", "0363100012182217": "b796b67", "0363100012182219": "p6d6e71", "0363100012182274": "b937260", "0363100012182279": "pae9e9c", "0363100012182318": "b9f8476", "0363100012182327": "p8a8b8e", "0363100012182329": "b3a2320", "0363100012182341": "pdcebee", "0363100012182345": "pede0cc", "0363100012182348": "b997764", "0363100012182354": "p838386", "0363100012182451": "pb2b3b7", "0363100012182455": "b655550", "0363100012182475": "b72625d", "0363100012182486": "pbdad9e", "0363100012182512": "b3d291d", "0363100012182515": "pd0c4c8", "0363100012182518": "b311f18", "0363100012182535": "b81614e", "0363100012182538": "b3f332f", "0363100012182541": "pe8dccf", "0363100012182578": "b39261b", "0363100012182620": "pe1d9d4", "0363100012182639": "b2d211e", "0363100012182647": "b574946", "0363100012182671": "b906661", "0363100012182709": "b4a342e", "0363100012182783": "b7f584f", "0363100012182796": "b4b372c", "0363100012182798": "b4c3027", "0363100012182799": "b442c21", "0363100012182913": "b32221e", "0363100012182921": "b352319", "0363100012183006": "pdbd5d7", "0363100012183007": "pd9d2d3", "0363100012183009": "b78514b", "0363100012183010": "b613c37", "0363100012183051": "b533829", "0363100012183053": "b452e22", "0363100012183056": "b6e4a3f", "0363100012183061": "pa9a6a2", "0363100012183102": "pdddcd7", "0363100012184744": "b352824", "0363100012184936": "b4f302c", "0363100012185388": "b3e2e2a", "0363100012185408": "baf8879", "0363100012185409": "b785348", "0363100012185487": "b907770", "0363100012185488": "ba37b6e", "0363100012185490": "b9c7568", "0363100012185491": "pa69e9e", "0363100012185492": "b9d7771", "0363100012185493": "b725952", "0363100012185501": "pe9d3ce", "0363100012185505": "b503729", "0363100012185594": "b5e402f", "0363100012185682": "b866553", "0363100012185774": "b413430", "0363100012185775": "b4c3f3b", "0363100012185776": "b4b3e3a", "0363100012185777": "b4e413d", "0363100012185844": "b533e38", "0363100012185921": "b35221d", "0363100012185922": "b4d403c", "0363100012186002": "b79514c", "0363100012186194": "b321f19", "0363100012186293": "b7f6a64", "0363100012186295": "pefe5d0", "0363100012187451": "b332723", "0363100012189306": "p7c7c7c", "0363100012190009": "p646465", "0363100012191524": "b6c554e", "0363100012191915": "b865d57", "0363100012193820": "b3e2522", "0363100012194130": "b2e211d", "0363100012195130": "b9e756c", "0363100012195326": "b4d3731", "0363100012198469": "peee4e1", "0363100012199086": "b3f332f", "0363100012201311": "b311f1a", "0363100012201595": "b5a4c49", "0363100012201628": "p666665", "0363100012201672": "pe6e8ea", "0363100012201848": "b594238", "0363100012201849": "pe8e8ed", "0363100012201906": "p707070", "0363100012202597": "b573530", "0363100012202598": "p727374", "0363100012202894": "pcee1e3", "0363100012202927": "pe2e9ec", "0363100012204466": "b4b3224", "0363100012204884": "p948f90", "0363100012205436": "b483b37", "0363100012205769": "b614636", "0363100012206529": "b756763", "0363100012207223": "b3c281d", "0363100012207383": "b7c594a", "0363100012207503": "p898a8b", "0363100012207608": "b79655f", "0363100012207830": "pe6e8ec", "0363100012208029": "b6e605c", "0363100012208083": "b342825", "0363100012208306": "b423632", "0363100012211328": "b75615b", "0363100012213454": "b54332f", "0363100012213742": "p5f5f62", "0363100012213743": "b83665d", "0363100012214711": "b4e413d", "0363100012214712": "b564742", "0363100012214713": "b413531", "0363100012216988": "b6a5651", "0363100012217017": "b866661", "0363100012217018": "b3b2f2b", "0363100012217213": "pe3e9ec", "0363100012217960": "b47302a", "0363100012220839": "b6b4d3b", "0363100012221008": "pe4e9ec", "0363100012223982": "b38261b", "0363100012229139": "ba48b84", "0363100012230945": "b574338", "0363100012233413": "b2d211e", "0363100012233469": "p989695", "0363100012233470": "ba97e78", "0363100012233474": "b9d8d89", "0363100012233478": "bac8976", "0363100012233632": "b2d211e", "0363100012233635": "pafb8bb", "0363100012235000": "peae7ea", "0363100012235415": "pe0eaed", "0363100012236172": "bb2867f", "0363100012236723": "pa5acaf", "0363100012236811": "b473732", "0363100012236859": "b886f62", "0363100012236871": "p81888a", "0363100012237078": "pdbd6d7", "0363100012237116": "p626367", "0363100012237127": "b302421", "0363100012237143": "b2d211e", "0363100012237174": "bb2867e", "0363100012237197": "pa5acae", "0363100012237582": "b483b38", "0363100012237702": "pe1eaed", "0363100012237706": "pa2a1a1", "0363100012237707": "b65423d", "0363100012237719": "b563a2a", "0363100012237787": "b39221f", "0363100012237788": "pab898f", "0363100012237848": "pe3e9ec", "0363100012238016": "pe6e1d7", "0363100012238017": "pe4ded4", "0363100012238067": "b331e1c", "0363100012238220": "pe8e8e9", "0363100012238251": "b48352f", "0363100012238259": "pe8e8e5", "0363100012238303": "b382c28", "0363100012238305": "b412d28", "0363100012238306": "b41312c", "0363100012238308": "b41302b", "0363100012238309": "p696c6f", "0363100012238323": "b3f2f2b", "0363100012238324": "b70625e", "0363100012238326": "pebe9d5", "0363100012238347": "p616264", "0363100012238351": "pe9e8e7", "0363100012238361": "b372b27", "0363100012238362": "b382b28", "0363100012238363": "b382b28", "0363100012238371": "b624f49", "0363100012238383": "p737476", "0363100012238386": "b32201b", "0363100012238387": "pe1d7d3", "0363100012238391": "b30221e", "0363100012238392": "b2f211d", "0363100012238393": "b321f19", "0363100012238396": "b6b4d49", "0363100012238397": "b78514c", "0363100012238398": "b6b4a45", "0363100012238399": "b684b47", "0363100012238475": "b5f3a35", "0363100012238487": "pf2e1c9", "0363100012238517": "b4d2e2a", "0363100012238518": "b60514d", "0363100012238519": "b936963", "0363100012238646": "pe3d4d2", "0363100012238648": "b78524d", "0363100012238649": "b71524d", "0363100012238733": "p908d88", "0363100012238744": "b4f3d38", "0363100012238751": "p727274", "0363100012238752": "b5a4c48", "0363100012238755": "b413430", "0363100012238756": "b594b47", "0363100012238758": "p767a7b", "0363100012238760": "p797a7c", "0363100012238763": "p808081", "0363100012238764": "p7f8080", "0363100012238770": "b774f4a", "0363100012238780": "b623f36", "0363100012238781": "b583531", "0363100012238782": "b402822", "0363100012238783": "b442a23", "0363100012238784": "b613e34", "0363100012238785": "b5e3d31", "0363100012238786": "b674339", "0363100012238787": "b68443a", "0363100012238788": "b664238", "0363100012238789": "b472c26", "0363100012238790": "b56352e", "0363100012238791": "b54342d", "0363100012238792": "b57362f", "0363100012238793": "b593730", "0363100012238840": "pe0dcd4", "0363100012238842": "b362621", "0363100012238940": "pdcdbd7", "0363100012238943": "b554135", "0363100012239000": "b744d47", "0363100012239038": "b6f4d43", "0363100012239088": "b331e1c", "0363100012239089": "pe9e8ea", "0363100012239093": "pe8e8ea", "0363100012239099": "b473a36", "0363100012239172": "b765645", "0363100012239173": "pe0eaed", "0363100012239175": "b775745", "0363100012239177": "p5f6567", "0363100012239179": "b4b3731", "0363100012239228": "pe4e9ec", "0363100012239229": "b584944", "0363100012239237": "b503c36", "0363100012239269": "b392925", "0363100012239271": "b5e514d", "0363100012239295": "b302017", "0363100012239324": "b754f47", "0363100012239340": "b623d38", "0363100012239361": "b69443b", "0363100012239363": "b634d46", "0363100012239365": "b5c443d", "0363100012239367": "b533e38", "0363100012239410": "b30201b", "0363100012239411": "p73787b", "0363100012239414": "b463632", "0363100012239418": "b2d211e", "0363100012239419": "b2e211d", "0363100012239420": "b352723", "0363100012239421": "b311f1a", "0363100012239422": "b2d211e", "0363100012239423": "b322218", "0363100012239424": "b3c2f2b", "0363100012239462": "b3e312e", "0363100012239476": "b402d28", "0363100012239503": "b43342f", "0363100012239613": "b513e38", "0363100012239614": "b685043", "0363100012239628": "p767a7d", "0363100012239630": "b53443f", "0363100012239679": "b735a53", "0363100012239833": "b714a45", "0363100012239848": "pabacaf", "0363100012239849": "p9e9692", "0363100012240018": "b5c4e4a", "0363100012240019": "b5a4c48", "0363100012240262": "p6d6e71", "0363100012240274": "b664637", "0363100012240312": "b7b534d", "0363100012240319": "b6f4843", "0363100012240345": "b8f6660", "0363100012240397": "pbfc1c2", "0363100012240405": "b625450", "0363100012240427": "b362926", "0363100012240445": "b695144", "0363100012240446": "b52342b", "0363100012240607": "bb0887a", "0363100012240608": "bae8778", "0363100012240695": "b58392d", "0363100012240696": "b442925", "0363100012240697": "b382c29", "0363100012240899": "b4b342e", "0363100012240914": "b39221f", "0363100012240921": "b9e786f", "0363100012240951": "b987764", "0363100012240953": "pc7b0a1", "0363100012240954": "b735442", "0363100012240955": "b765644", "0363100012240956": "ba27e6d", "0363100012240957": "bac8976", "0363100012240958": "p99897d", "0363100012240994": "b382c29", "0363100012240996": "b302421", "0363100012240999": "b2d211e", "0363100012241000": "b3d312d", "0363100012241004": "b987464", "0363100012241010": "p949695", "0363100012241221": "pdfdad9", "0363100012241313": "b644635", "0363100012241314": "b36241a", "0363100012241365": "b7e5650", "0363100012241373": "b5d4f4b", "0363100012241376": "b5d3934", "0363100012241498": "b49352f", "0363100012241553": "p999897", "0363100012241620": "b5d4f4b", "0363100012241621": "bb2867e", "0363100012241631": "pe9e8e4", "0363100012241662": "b403430", "0363100012241679": "b4d403d", "0363100012241920": "p6a6c6e", "0363100012241921": "b70625e", "0363100012241922": "p686a6e", "0363100012241991": "b331e1c", "0363100012242008": "p686969", "0363100012242096": "b473a36", "0363100012242142": "b2e211d", "0363100012242144": "b33241f", "0363100012242206": "b70513f", "0363100012242209": "b70513f", "0363100012242260": "p65676b", "0363100012242261": "b50433f", "0363100012242262": "p5f6064", "0363100012242265": "p6b6c6e", "0363100012242270": "pe2e1d3", "0363100012242465": "b5b3833", "0363100012242758": "b5d3f2f", "0363100012242805": "b3d2a25", "0363100012242826": "b463935", "0363100012242866": "b3e291e", "0363100012242926": "b875f59", "0363100012242927": "b6b4d3b", "0363100012242965": "b4b3934", "0363100012243031": "b4b3a35", "0363100012243112": "b593a33", "0363100012243113": "b764f4a", "0363100012243134": "b321f19", "0363100012243137": "b645652", "0363100012243142": "b6a463c", "0363100012243146": "p626366", "0363100012243198": "b776965", "0363100012243261": "b867773", "0363100012243265": "b7d574d", "0363100012243272": "b786863", "0363100012243279": "b2d211d", "0363100012243292": "pe8e7e5", "0363100012243320": "b654736", "0363100012243322": "b6a4b3a", "0363100012243323": "b684a38", "0363100012243324": "b775745", "0363100012243325": "b654636", "0363100012243330": "pc8d0d2", "0363100012243334": "pb8c3c5", "0363100012243498": "b5c3f2e", "0363100012243512": "b593d39", "0363100012243694": "b3e312e", "0363100012243697": "b885f59", "0363100012243741": "bae847a", "0363100012243786": "b2f201c", "0363100012243819": "b4d372a", "0363100012243825": "p8c8c90", "0363100012243826": "p999695", "0363100012244096": "paeaeae", "0363100012244183": "bae8977", "0363100012244330": "b5f3a35", "0363100012244336": "pa18d7b", "0363100012244350": "p79797c", "0363100012244416": "b402d28", "0363100012244514": "pe9e3cf", "0363100012244598": "b533f39", "0363100012244607": "p989392", "0363100012244652": "pe5e9eb", "0363100012244680": "b594b48", "0363100012244682": "b5b4c48", "0363100012244683": "b5a4d49", "0363100012244684": "b5d423c", "0363100012244685": "bad8976", "0363100012244686": "b6c483d", "0363100012244687": "b6c493d", "0363100012244688": "b6d4a3e", "0363100012244689": "b6c483e", "0363100012244721": "b8a615b", "0363100012244800": "b48322c", "0363100012244801": "b483c38", "0363100012244802": "b4b3e3a", "0363100012244818": "pc5b5a3", "0363100012244819": "b9d7b68", "0363100012244820": "pc5b4a0", "0363100012244826": "pe8e8ea", "0363100012244847": "b483b38", "0363100012244861": "b4b3427", "0363100012244865": "b533d31", "0363100012244872": "p7b8080", "0363100012244873": "bac8976", "0363100012244874": "p8e8b89", "0363100012244875": "p8e8b8a", "0363100012244876": "p908e8d", "0363100012244877": "p949291", "0363100012244888": "b6e5e5a", "0363100012244889": "b6b5d59", "0363100012244930": "pe8e8e6", "0363100012244937": "b614b44", "0363100012244941": "b594b48", "0363100012245311": "p747576", "0363100012245312": "p868584", "0363100012245320": "b3c302c", "0363100012245325": "pdcd8d7", "0363100012245488": "b5d423e", "0363100012245490": "b55403a", "0363100012245491": "b493c38", "0363100012245492": "b332622", "0363100012245493": "b3f302b", "0363100012245506": "b4e3a2f", "0363100012245507": "b2d211e", "0363100012245607": "b66423a", "0363100012245608": "b3f322e", "0363100012245612": "b473833", "0363100012245614": "b4b3d39", "0363100012245616": "b4a3c38", "0363100012245618": "b433632", "0363100012245673": "b55352e", "0363100012245676": "b3d312d", "0363100012245678": "b392620", "0363100012245739": "b4c3731", "0363100012245740": "b43312c", "0363100012245741": "b4e3431", "0363100012245742": "b886755", "0363100012245770": "b5a3e35", "0363100012245775": "b7f706c", "0363100012245787": "b3c281d", "0363100012245788": "b463530", "0363100012245789": "b3d2a24", "0363100012245805": "b321f19", "0363100012246036": "b756763", "0363100012246037": "b583935", "0363100012246038": "b352824", "0363100012246040": "b443733", "0363100012246118": "b2f2320", "0363100012246127": "b41332f", "0363100012246161": "b8b7a75", "0363100012246190": "pd5cfcc", "0363100012246241": "b483b37", "0363100012246242": "b473a37", "0363100012246252": "b73635e", "0363100012246257": "b987364", "0363100012246287": "b322019", "0363100012246329": "peddacc", "0363100012246413": "b81604e", "0363100012246414": "b795a48", "0363100012246415": "b453531", "0363100012246416": "b413531", "0363100012246417": "b403430", "0363100012246448": "b7d5e4c", "0363100012246466": "b4b3833", "0363100012246473": "p5f605e", "0363100012246474": "b2d211e", "0363100012246476": "pd8ecef", "0363100012246477": "pd8ecef", "0363100012246503": "pe9e4d6", "0363100012246504": "pe9e9df", "0363100012246608": "b554744", "0363100012246609": "b624035", "0363100012246610": "b50433f", "0363100012246612": "b564642", "0363100012246613": "b56433e", "0363100012246614": "b554641", "0363100012246615": "b574945", "0363100012246632": "pe6e8ed", "0363100012246829": "b604e48", "0363100012246839": "bb0877c", "0363100012246848": "b35201d", "0363100012246869": "pb9abaa", "0363100012246878": "b534542", "0363100012246886": "pede8df", "0363100012246887": "b4a3224", "0363100012246905": "b573a2b", "0363100012246906": "pc3b9b1", "0363100012246907": "b785846", "0363100012246977": "pe8e8e7", "0363100012246981": "p5e5f62", "0363100012246982": "b473a36", "0363100012246987": "b463936", "0363100012247000": "b875e59", "0363100012247011": "b89605b", "0363100012247023": "pb8c4c6", "0363100012247024": "pdfeaed", "0363100012247030": "b321f1a", "0363100012247031": "pe6e8ec", "0363100012247032": "b382824", "0363100012247038": "bb1867f", "0363100012247115": "pe2dfd3", "0363100012247116": "pe2ded3", "0363100012247189": "p9b9ea0", "0363100012247193": "b7e605c", "0363100012247474": "b2d211e", "0363100012247491": "pe0deda", "0363100012247578": "pefe4cb", "0363100012247590": "p656567", "0363100012247591": "b534642", "0363100012247592": "p636468", "0363100012247596": "b372a26", "0363100012247598": "pe4e9ec", "0363100012247611": "b61483e", "0363100012247660": "b3f2623", "0363100012247661": "b412724", "0363100012247662": "b3d2521", "0363100012247663": "b432825", "0363100012247664": "b3c2421", "0363100012247672": "b4c2e2a", "0363100012247719": "b6f5852", "0363100012247745": "b5d423f", "0363100012247746": "b574a46", "0363100012247780": "pe5e9eb", "0363100012247781": "pe6e8ec", "0363100012247783": "pe6e8ec", "0363100012247785": "p6e6f70", "0363100012247796": "b5b4d49", "0363100012247797": "b5f514d", "0363100012247798": "b5b4a46", "0363100012247877": "bac8976", "0363100012247880": "b574945", "0363100012247942": "b5f514d", "0363100012248025": "pe9e6de", "0363100012248028": "pd7d8db", "0363100012248037": "b2d211d", "0363100012248039": "b533c35", "0363100012248057": "b3b271c", "0363100012248206": "b462f22", "0363100012248207": "b442e21", "0363100012248208": "b452f22", "0363100012248209": "p626462", "0363100012248217": "b997764", "0363100012248404": "b44342f", "0363100012248405": "p666667", "0363100012248460": "b50433f", "0363100012248461": "b473a36", "0363100012248462": "b4c3832", "0363100012248470": "b47322b", "0363100012248471": "b49362b", "0363100012248472": "b4a352e", "0363100012248473": "b433531", "0363100012248474": "b443632", "0363100012248475": "b46332e", "0363100012248532": "b86605b", "0363100012248680": "pefd7c4", "0363100012248681": "pbaaaa1", "0363100012248682": "pafa49b", "0363100012248684": "pb1a39a", "0363100012248685": "b503329", "0363100012248714": "b856452", "0363100012248742": "b775745", "0363100012248744": "b755543", "0363100012248761": "pe5e9eb", "0363100012248762": "pe8e8ea", "0363100012248763": "pe6e8ea", "0363100012248767": "b66403b", "0363100012248785": "pe5e8ec", "0363100012248786": "b3f312d", "0363100012248804": "b3b2b27", "0363100012248820": "b45342f", "0363100012248824": "b75554e", "0363100012248825": "b79534a", "0363100012248865": "b5a403c", "0363100012248866": "b5d403c", "0363100012248869": "b5e413d", "0363100012248870": "b5d3e39", "0363100012248902": "b5e413d", "0363100012248903": "b614440", "0363100012248965": "b5b413d", "0363100012248966": "b5e3f3b", "0363100012248967": "b57413b", "0363100012249002": "b39261b", "0363100012249042": "b31201b", "0363100012249118": "b483c38", "0363100012249119": "b422f2a", "0363100012249123": "pcfdfe2", "0363100012249130": "b432825", "0363100012249139": "pe2e9ec", "0363100012249140": "pe0eaed", "0363100012249191": "b3c302c", "0363100012249362": "b594b48", "0363100012249370": "pbcbfc4", "0363100012249414": "b331e1c", "0363100012249439": "b40302b", "0363100012249482": "b3c302c", "0363100012249488": "pe4e2e3", "0363100012249489": "pdcd8d7", "0363100012249500": "pd7d7d4", "0363100012249502": "pbebfbf", "0363100012249504": "pe6e6e6", "0363100012249505": "pe8e8e8", "0363100012249506": "pb0b0b1", "0363100012249509": "p5f6363", "0363100012249510": "p868688", "0363100012249520": "b2d211d", "0363100012249529": "b68423d", "0363100012249531": "b7e584e", "0363100012249546": "b2e211d", "0363100012249552": "b3c251f", "0363100012249558": "b50312d", "0363100012249612": "p626468", "0363100012249614": "b4e413d", "0363100012249642": "pf0e8cb", "0363100012249658": "b2d211d", "0363100012249661": "b412b25", "0363100012249680": "b7d554f", "0363100012249713": "b8a615b", "0363100012249720": "b8f6660", "0363100012249731": "b655753", "0363100012249760": "b534642", "0363100012249763": "b503b35", "0363100012249770": "p7d8285", "0363100012249778": "b764f49", "0363100012249782": "b4a3529", "0363100012249797": "pdfd6d5", "0363100012249798": "pe7e8e8", "0363100012249932": "peae8e6", "0363100012249960": "b7c554c", "0363100012249963": "b7c5f4f", "0363100012250003": "ba17670", "0363100012250004": "pe2ddd3", "0363100012250005": "p6d6e6c", "0363100012250007": "b452e21", "0363100012250009": "pe1ddd4", "0363100012250011": "p828483", "0363100012250017": "b312420", "0363100012250018": "pe3ded2", "0363100012250019": "b332219", "0363100012250042": "b33211b", "0363100012250153": "b2d211e", "0363100012250200": "pe6ddd0", "0363100012250203": "b998a85", "0363100012250222": "pdcdcd7", "0363100012250228": "b4b3e3a", "0363100012250230": "b452b24", "0363100012250237": "b53322e", "0363100012250239": "b594b47", "0363100012250247": "pebe9d7", "0363100012250249": "b5a3d2c", "0363100012250250": "b5f3a35", "0363100012250251": "pb9bab9", "0363100012250378": "pd8dada", "0363100012250379": "pd8dada", "0363100012250383": "pddded9", "0363100012250388": "p8e8f8e", "0363100012250392": "pe0e0d4", "0363100012250399": "pd3d4cf", "0363100012250605": "b423632", "0363100012250609": "b644541", "0363100012250628": "b2d211e", "0363100012250630": "b2d211e", "0363100012250702": "peae8e7", "0363100012250703": "peae8e7", "0363100012250704": "peae7e7", "0363100012250705": "peae8e4", "0363100012250706": "peae7df", "0363100012250707": "pebe8e2", "0363100012250759": "pe5dddc", "0363100012250801": "p8c898b", "0363100012250902": "pceb8ac", "0363100012250903": "b936c61", "0363100012250905": "bb0867b", "0363100012250919": "p838284", "0363100012250998": "pe5d4d1", "0363100012250999": "pe4d4d1", "0363100012251223": "pe0eaec", "0363100012251237": "b442e28", "0363100012251287": "b514440", "0363100012251303": "b8b6a57", "0363100012251336": "b5d3c37", "0363100012251424": "b593632", "0363100012251425": "b533b35", "0363100012251427": "b503c36", "0363100012251428": "p656767", "0363100012251429": "b4d3d38", "0363100012251430": "b54403a", "0363100012251431": "p646667", "0363100012251433": "pede7e0", "0363100012251434": "pebe5da", "0363100012251437": "pefe6dd", "0363100012251459": "b8c6b59", "0363100012251487": "pe1dad3", "0363100012251532": "pdcd9d7", "0363100012251546": "pcfc9c6", "0363100012251554": "p5f6165", "0363100012251556": "b563c2c", "0363100012251630": "b2d211e", "0363100012251648": "p9e978c", "0363100012251649": "b5e4130", "0363100012251787": "b34211c", "0363100012251802": "b33201a", "0363100012251908": "b482c28", "0363100012251909": "b7a524d", "0363100012251910": "b724b45", "0363100012251911": "b734b46", "0363100012251937": "b442926", "0363100012251938": "b432825", "0363100012251939": "b452a27", "0363100012251982": "pc0b4a6", "0363100012252112": "b7b6152", "0363100012252114": "b674538", "0363100012252163": "b402c26", "0363100012252207": "b5d3934", "0363100012252212": "pd8cfca", "0363100012252221": "pe9e8e8", "0363100012252229": "pc6c4c1", "0363100012252248": "b825a54", "0363100012252249": "b805852", "0363100012252250": "b89615b", "0363100012252260": "b937163", "0363100012252264": "b825f5a", "0363100012252266": "pbac5c8", "0363100012252286": "p989899", "0363100012252320": "b8d7369", "0363100012252329": "p808284", "0363100012252330": "p787b7e", "0363100012252331": "b785e57", "0363100012252332": "b968783", "0363100012252333": "b90786b", "0363100012252340": "b805a55", "0363100012252351": "b613c36", "0363100012252471": "b311f1a", "0363100012252472": "b4e3327", "0363100012252496": "p616162", "0363100012252516": "b584236", "0363100012252528": "b40332f", "0363100012252529": "b52322e", "0363100012252530": "b433633", "0363100012252548": "b61453c", "0363100012252692": "b302017", "0363100012252706": "b554743", "0363100012252764": "b3d2e29", "0363100012252765": "p686a69", "0363100012252767": "b4e3b35", "0363100012252768": "b7b5b49", "0363100012252772": "b331e1c", "0363100012252776": "b765345", "0363100012252781": "p787e80", "0363100012252782": "b856452", "0363100012252783": "b402b1f", "0363100012252784": "b6a493b", "0363100012252800": "b382823", "0363100012252823": "b302017", "0363100012252825": "b483123", "0363100012252827": "b584a46", "0363100012252834": "b321f1a", "0363100012252835": "b9c726c", "0363100012252849": "pd4d0c9", "0363100012252854": "b322018", "0363100012252855": "b34201a", "0363100012252857": "b664836", "0363100012252863": "ba57b72", "0363100012252864": "ba57c73", "0363100012252865": "b69433e", "0363100012252866": "bab8178", "0363100012252867": "bad8379", "0363100012252872": "bb1867f", "0363100012252873": "pd7d7db", "0363100012252981": "b2d211e", "0363100012252988": "b675955", "0363100012252997": "b331e1c", "0363100012253060": "b2d211e", "0363100012253315": "b726460", "0363100012253344": "b43302b", "0363100012253353": "b473023", "0363100012253418": "b69463a", "0363100012253432": "b946a65", "0363100012253499": "pd8dcda", "0363100012253520": "b3e2621", "0363100012253521": "b57382c", "0363100012253522": "b765e51", "0363100012253532": "p717375", "0363100012253538": "b3b261d", "0363100012253547": "b786058", "0363100012253551": "b9e7670", "0363100012253580": "pd9ecee", "0363100012253603": "b74645f", "0363100012253628": "b3e2e29", "0363100012253654": "p8d8b88", "0363100012253656": "pdfded9", "0363100012253698": "b79524c", "0363100012253700": "b473b37", "0363100012253701": "b4e3832", "0363100012253703": "b573c2c", "0363100012253707": "b392925", "0363100012253715": "b5c4c47", "0363100012253733": "b604541", "0363100012253766": "p919290", "0363100012253789": "b936c61", "0363100012253790": "b2d211e", "0363100012253816": "p838383", "0363100012254030": "p5d6264", "0363100012254032": "b35201d", "0363100012254038": "b2d211e", "0363100012254041": "b372824", "0363100012254080": "b503d38", "0363100012254088": "b4f403b", "0363100012254101": "pe2d9d3", "0363100012254103": "pe2d9d3", "0363100012254106": "pe2d8d3", "0363100012254107": "pe2d8d3", "0363100012254114": "p948e8c", "0363100012254115": "p98918e", "0363100012254117": "p97918e", "0363100012254332": "b594c48", "0363100012254336": "pe6e8ea", "0363100012254387": "pe1e0d4", "0363100012254391": "b5e504c", "0363100012254406": "pe3e9ed", "0363100012254409": "b524541", "0363100012254411": "p8a8b8f", "0363100012254419": "b453531", "0363100012254431": "b6d4b41", "0363100012254472": "b311f18", "0363100012254519": "b362a26", "0363100012254521": "b594944", "0363100012254525": "b786053", "0363100012254542": "b302017", "0363100012254552": "b7e5b4c", "0363100012254583": "b866453", "0363100012254592": "pe8e9e0", "0363100012254600": "b5e504c", "0363100012254671": "b40322e", "0363100012254674": "b423632", "0363100012254675": "b3f332f", "0363100012254677": "b40322e", "0363100012254787": "b2d211e", "0363100012254922": "p9c9695", "0363100012254971": "b66524c", "0363100012255037": "b7c544f", "0363100012255052": "b493d39", "0363100012255064": "b2d211e", "0363100012255065": "b331e1c", "0363100012255066": "b331e1c", "0363100012255067": "b331e1c", "0363100012255068": "b896756", "0363100012570103": "b866e61", "0363100012570133": "pdfeaed", "0363100012570345": "p686969", "0363100012570570": "bad897b", "0363100012571426": "b3c2822", "0363100012571562": "b302017", "0363100012571586": "b40302c", "0363100012571642": "b653f3a", "0363100012571651": "p7e8385", "0363100012571669": "pebe7e2", "0363100012571670": "b432c21", "0363100012572083": "b8e655e", "0363100012572085": "b76524d", "0363100012572086": "b764f4a", "0363100012572087": "b6e514d", "0363100012572088": "b694b47", "0363100012572325": "b6f503e", "0363100100091787": "p838382", "0457100000026393": "ba78572", "0457100000026691": "pb6b5b3", "0457100000026789": "b61534f", "0457100000054100": "p868687", "0457100000054101": "p868688", "0457100000054102": "p808081", "0457100000054108": "p89898a", "0457100000054140": "b412e29", "0457100000054154": "b69554f", "0457100000054155": "p7a7a7a", "0457100000054202": "p6b6b6c", "0457100000054209": "p757474", "0457100000054214": "b725a53", "0457100000054215": "b665854", "0457100000054267": "pe9e8e7", "0457100000054359": "pc1bfbc", "0457100000054523": "b927463", "0457100000054525": "b765e57", "0457100000054527": "p838384", "0457100000054536": "b876654", "0457100000054547": "b927463", "0457100000054554": "p7d7c7d", "0457100000054555": "b988073", "0457100000054556": "p7f7f7f", "0457100000054557": "b977f78", "0457100000054561": "b957b6c", "0457100000054568": "b906f5c", "0457100000054661": "b84695a", "0457100000054662": "b80685b", "0457100000054675": "b816657", "0457100000054677": "b8a6f60", "0457100000054681": "b8c7467", "0457100000054685": "p686767", "0457100000054686": "b876f62", "0457100000054687": "b8d7568", "0457100000054695": "b5d4d48", "0457100000054698": "p6c6c6c", "0457100000055091": "b64514c", "0457100000055264": "b42322e", "0457100000055308": "p818181", "0457100000055338": "pdbd5d7", "0457100000055507": "b493b37", "0457100000055590": "pe0ded5", "0457100000055594": "pdfded5", "0457100000055609": "p6d7074", "0457100000055654": "pd0dfe1", "0457100000055661": "b8b6a57", "0457100000056284": "b4d3426", "0457100000056291": "b543b2c", "0457100000056319": "p727273", "0457100000056320": "p6e6f70", "0457100000056321": "p797b7a", "0457100000056443": "b6f5750", "0457100000056445": "b644038", "0457100000056447": "b845c56", "0457100000056448": "b433633", "0457100000056449": "b402a24", "0457100000056461": "b8c635d", "0457100000056475": "b483428", "0457100000056489": "pdcebee", "0457100000056502": "b4e3526", "0457100000056604": "b4d3426", "0457100000056630": "b4e3a34", "0457100000056635": "pb6afb1", "0457100000056650": "pe8e9dc", "0457100000056881": "b613c37", "0457100000056895": "pf3e5c9", "0457100000057001": "b66514b", "0457100000057002": "b5c3f2e", "0457100000057004": "pe8e8ea", "0457100000057009": "bac8976", "0457100000057054": "b6c5549", "0457100000057055": "b785a4b", "0457100000057071": "b72625d", "0457100000057073": "b785947", "0457100000057079": "b795c4c", "0457100000057087": "b74605a", "0457100000057478": "pe7e8ec", "0457100000057636": "p868686", "0457100000057653": "b926962", "0457100000057690": "p969798", "0457100000057747": "p878b8e", "0457100000057749": "b43332f", "0457100000057803": "p757578", "0457100000057804": "p66676a", "0457100000057805": "b443733", "0457100000057806": "p5f6063", "0457100000057808": "b4f423e", "0457100000057958": "pe8e1db", "0457100000058190": "b6e605c", "0457100000058193": "p777879", "0457100000058195": "p7a7d7f", "0457100000058196": "p8b8d90", "0457100000058198": "p939699", "0457100000058212": "b3d312d", "0457100000058214": "b463632", "0457100000058396": "b5e4130", "0457100000058650": "pdcd8d7", "0457100000058707": "pe5dad1", "0457100000058751": "p65676a", "0457100000058983": "b4f3229", "0457100000058996": "pe7e8eb", "0457100000059045": "pe9e8e7", "0457100000059103": "b2e201c", "0457100000059110": "p9b8f8c", "0457100000059112": "pdddad6", "0457100000059162": "p6b6b6f", "0457100000059163": "p898783", "0457100000059170": "p7d7e81", "0457100000059384": "b634d46", "0457100000059409": "b5f524e", "0457100000059438": "b6e605c", "0457100000059609": "p666667", "0457100000059610": "b6d5d58", "0457100000059611": "p6f6f6f", "0457100000059618": "b6f5b56", "0457100000059619": "p676768", "0457100000059620": "b78615a", "0457100000059621": "b776059", "0457100000059622": "p646363", "0457100000059623": "b7a635c", "0457100000059628": "p686768", "0457100000059712": "b735c55", "0457100000059713": "p7e7d7d", "0457100000059717": "p747474", "0457100000059724": "b654f43", "0457100000059726": "b685145", "0457100000059790": "b6c564f", "0457100000059796": "p7a7c7e", "0457100000060231": "p68686a", "0457100000060235": "p626365", "0457100000060236": "p656567", "0457100000060245": "p656667", "0457100000060247": "p717273", "0457100000060297": "p98948f", "0457100000060298": "p93908b", "0457100000060299": "p938e8b", "0457100000060300": "p928e8b", "0457100000060509": "b6e4f3e", "0457100000061138": "b7b6d69", "0457100000061139": "b81726e", "0457100000061675": "ba27b6e", "0457100000061686": "bac807a", "0457100000061688": "b926961", "0457100000061691": "b966e63", "0457100000061693": "b846862", "0457100000061695": "p78797b", "0457100000061696": "b523935", "0457100000061711": "p69696a", "0457100000061712": "p7b7c7c", "0457100000061715": "p666668", "0457100000061716": "pa0a0a3", "0457100000061717": "p97999c", "0457100000061871": "b2d211e", "0457100000061887": "b4d3934", "0457100000061967": "p908e8c", "0457100000062018": "b3d302c", "0457100000062025": "b9c8376", "0457100000062026": "pdbdcd8", "0457100000062027": "ba58c7e", "0457100000062070": "b50433f", "0457100000062071": "b5a433c", "0457100000062072": "b514340", "0457100000062121": "b736561", "0457100000062123": "p8f9396", "0457100000062124": "b4b3d39", "0457100000062126": "p9d9695", "0457100000062141": "b625450", "0457100000062144": "pb2b2b2", "0457100000062146": "b53443f", "0457100000062152": "pdeddd6", "0457100000062155": "b483b37", "0457100000062381": "b4e403d", "0457100000062385": "b3c2a25", "0457100000062386": "p616466", "0457100000062397": "ba68674", "0457100000062398": "bac8976", "0457100000062438": "b564945", "0457100000062440": "b584944", "0457100000062442": "b554844", "0457100000062457": "p606366", "0457100000062458": "b50433f", "0457100000062500": "pdfdcd5", "0457100000062508": "pe0dcd5", "0457100000062509": "pdfdcd5", "0457100000062511": "pdfdcd5", "0457100000062512": "pe0dcd5", "0457100000062513": "pdedbd6", "0457100000062514": "pdfdcd5", "0457100000062528": "pe7e8e9", "0457100000062530": "b584844", "0457100000062537": "b594843", "0457100000062538": "b564743", "0457100000062600": "b331e1c", "0457100000062601": "b2f201c", "0457100000062611": "b3b2320", "0457100000062619": "b2d211e", "0457100000062622": "pbabec0", "0457100000062650": "b4e413d", "0457100000062651": "b533e38", "0457100000062652": "b554844", "0457100000062653": "p76777b", "0457100000062657": "b4b3e3b", "0457100000062722": "p959492", "0457100000062730": "b3b2f2c", "0457100000062731": "b3e322e", "0457100000062736": "pece4e2", "0457100000062737": "peae7ea", "0457100000062742": "b483b37", "0457100000062743": "b4c3f3b", "0457100000062756": "b45312b", "0457100000062757": "p636566", "0457100000062759": "pe7e8e9", "0457100000062770": "p616365", "0457100000062779": "b2f201c", "0457100000062788": "b2e201d", "0457100000062801": "p89898a", "0457100000062803": "p888886", "0457100000062850": "b766763", "0457100000062868": "b7b6761", "0457100000063582": "b403330", "0457100000063812": "pd8d8da", "0457100000063822": "b644a47", "0457100000064147": "b7b574b", "0457100000064150": "b886058", "0457100000064151": "b855e56", "0457100000064153": "b7c5e4f", "0457100000064179": "b7a534c", "0457100000064262": "b714c43", "0457100000064685": "p676769", "0457100000064822": "b6b5651", "0457100000064836": "b5b4843", "0457100000064892": "b4c3f3c", "0457100000064896": "p6b6b6d", "0457100000065223": "b714a44", "0457100000065225": "b6b4642", "0457100000065227": "b7e5651", "0457100000065231": "b68423d", "0457100000065239": "b744c47", "0457100000065253": "b744d48", "0457100000065255": "b5a4a46", "0457100000065257": "b5e4c47", "0457100000065259": "b744d48", "0457100000065273": "b553d36", "0457100000065275": "b5f3a35", "0457100000065277": "b584641", "0457100000065283": "b714a44", "0457100000065425": "b714a44", "0457100000065427": "b5b453f", "0457100000065429": "b5d4741", "0457100000065435": "b5f4b45", "0457100000065455": "b866055", "0457100000065457": "b7e584d", "0457100000065459": "b805b4f", "0457100000065465": "p9e9491", "0457100000065467": "b856054", "0457100000065469": "b845d53", "0457100000065475": "b7a554a", "0457100000065488": "b7f594f", "0457100000065496": "b7f594e", "0457100000065497": "b785349", "0457100000065503": "b815c50", "0457100000065526": "b805752", "0457100000065575": "b78504b", "0457100000065577": "b734c47", "0457100000065784": "b5d4c47", "0457100000066020": "b5b4d49", "0457100000066022": "b956d67", "0457100000066023": "b594944", "0457100000066035": "b403330", "0457100000066040": "p959088", "0457100000066041": "p939088", "0457100000066044": "b9b8073", "0457100000066128": "pe6e0d1", "0457100000066129": "pe5dfd1", "0457100000066131": "pe6d9d0", "0457100000066712": "b2d211e", "0457100000067320": "p666768", "0457100000067322": "p6d6d6d", "0457100000067327": "p767676", "0457100000067328": "p6f6f6f", "0457100000067500": "b4e3a35", "0457100000067502": "bb28680", "0457100000067503": "bae837b", "0457100000067515": "p9b8f8a", "0457100000067518": "peae2d9", "0457100000067519": "pe2dbd3", "0457100000067644": "b3f332f", "0457100000067645": "b46302a", "0457100000067646": "b916f5d", "0457100000067647": "p767a7d", "0457100000067649": "b51312d", "0457100000067650": "p938a86", "0457100000067651": "p978d88", "0457100000067653": "pe6d8d0", "0457100000067685": "b654945", "0457100000067686": "b6d4e49", "0457100000067687": "b4b3e3a", "0457100000067688": "b584a47", "0457100000067689": "b4d403c", "0457100000067690": "b524541", "0457100000067828": "b443834", "0457100000068319": "b50403c", "0457100000068349": "b805a4f", "0457100000068350": "b403330", "0457100000068351": "b7a534c", "0457100000068352": "b785349", "0457100000068353": "b735147", "0457100000068354": "b775149", "0457100000068355": "b7a544a", "0457100000068356": "b785348", "0457100000068358": "b795349", "0457100000068394": "p696b69", "0457100000068396": "b4c3d38", "0457100000068397": "b4a3d3a", "0457100000068398": "b463936", "0457100000068399": "b4d403c", "0457100000068423": "b79625c", "0457100000068424": "b725f59" } };
@@ -11112,8 +11310,8 @@
     const sash = recipe.sash ?? (recipe.family === "punched" ? "plain" : "transom"), trim = recipe.trimDensity ?? "restrained";
     const material = recipe.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick");
     const key = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
-    const cached3 = recipeStyles.get(key);
-    if (cached3) return cached3[(h >>> 4) % cached3.length];
+    const cached7 = recipeStyles.get(key);
+    if (cached7) return cached7[(h >>> 4) % cached7.length];
     const scored = styles.map((v, i) => ({ i, score: (v.shape === "segmental" === (recipe.windowHead === "segmental") ? 8e3 : 0) + ((v.openingGroup ?? "none") === (recipe.openingGroup ?? "none") ? 4e3 : 0) + ((v.groundAssembly ?? "none") === (recipe.groundAssembly ?? "none") ? 2e3 : 0) + ((v.entranceAssembly ?? "none") === (recipe.entranceAssembly ?? "none") ? 1e3 : 0) + ((v.facadeAssembly ?? "none") === (recipe.facadeAssembly ?? "none") ? 1e3 : 0) + ((v.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")) === material ? 25 : 0) + ((v.sash ?? "six-over-six") === sash ? 50 : 0) + (v.trimDensity === trim ? 40 : 0) + ((v.family ?? "masonry") === recipe.family ? 100 : 0) + ((v.proportions ?? "tall") === proportion ? 8 : 0) + (!!v.paleAccents === pale ? 12 : 0) + (v.frameTone === "dark" === dark ? 10 : 0) + ((v.lintel ?? "flat") === lintel ? 6 : 0) }));
     const max = Math.max(...scored.map((v) => v.score)), ties = scored.filter((v) => v.score === max);
     const indices = ties.map((v) => v.i);
@@ -11229,19 +11427,19 @@
     const q2 = search ? /[?&]pilasterTone=(\w+)/.exec(search)?.[1] : void 0, v = q2 ?? env;
     return v === "0" || v === "off" || v === "false" ? false : v === "1" || v === "on" || v === "true" ? true : PILASTER_TONE_DEFAULT_ON;
   }
-  var cached2;
+  var cached5;
   function pilasterToneOn() {
-    if (cached2 !== void 0) return cached2;
+    if (cached5 !== void 0) return cached5;
     const g3 = globalThis;
-    return cached2 = pilasterToneEnabled(g3.location?.search ?? null, g3.process?.env?.PILASTER_TONE ?? null);
+    return cached5 = pilasterToneEnabled(g3.location?.search ?? null, g3.process?.env?.PILASTER_TONE ?? null);
   }
   var PILASTER_ID = "corner-pilasters";
   function pilasterStated(c) {
     return !!(c.registerForce?.includes(PILASTER_ID) || c.statedFirst?.includes(PILASTER_ID) || c.recipe?.paleAccents === true);
   }
-  function darker(hex2, k) {
-    const v = [1, 3, 5].map((i) => parseInt(hex2.slice(i, i + 2), 16));
-    if (!/^#[0-9a-fA-F]{6}$/.test(hex2) || v.some((n) => !Number.isFinite(n))) return hex2;
+  function darker(hex, k) {
+    const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex) || v.some((n) => !Number.isFinite(n))) return hex;
     return "#" + v.map((n) => Math.max(0, Math.min(255, Math.round(n * k))).toString(16).padStart(2, "0")).join("");
   }
   function pilasterHex(c, pale, on = pilasterToneOn()) {
@@ -11480,18 +11678,18 @@
   }
 
   // src/canalRecall/facadeOrnaments.ts
-  var WHITE2 = "#efece4";
-  var CREAM2 = "#e4d9bf";
-  var STONE2 = "#cfc6b4";
+  var WHITE = "#efece4";
+  var CREAM = "#e4d9bf";
+  var STONE = "#cfc6b4";
   var SANDSTONE = "#cdbb98";
   var BLUESTONE = "#5b6066";
   var GLAZED_TILE = ["#3d5a4c", "#2f3f52", "#6b3f2e"];
-  var SCHOOL_FRAMES = [WHITE2, WHITE2, "#d9772e", "#e8e0c8"];
+  var SCHOOL_FRAMES = [WHITE, WHITE, "#d9772e", "#e8e0c8"];
   var IRON = "#1f2124";
   var LUIKEN = ["#2c4f33", "#7a1f2b", "#1f2a2a", "#2c4f33"];
   var pickOf = (list, r) => list[Math.floor(r * list.length) % list.length];
-  function shadeHex2(hex2, k) {
-    const v = [1, 3, 5].map((i) => parseInt(hex2.slice(i, i + 2), 16));
+  function shadeHex2(hex, k) {
+    const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
     const out = v.map((c) => Math.max(0, Math.min(255, Math.round(k <= 1 ? c * k : c + (255 - c) * (k - 1)))));
     return `#${out.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
   }
@@ -11514,9 +11712,12 @@
   }
   var ROW_FRAME_M = 0.07;
   function doorSpan(c) {
-    if (!c.layout.doorBays.length || !c.groundLevel) return null;
+    return doorSpans(c)[0] ?? null;
+  }
+  function doorSpans(c) {
+    if (!c.layout.doorBays.length || !c.groundLevel) return [];
     const d = openingsOf(c).door, bw = c.layout.bayWidthM, g3 = c.layout.groundM;
-    return { x: (c.layout.doorBays[0] + d.axis) * bw, hw: d.width * bw / 2, z0: c.base + d.bottom * g3, z1: c.base + d.top * g3 };
+    return c.layout.doorBays.map((b) => ({ x: (b + d.axis) * bw, hw: d.width * bw / 2, z0: c.base + d.bottom * g3, z1: c.base + d.top * g3 }));
   }
   function pierXs(c) {
     const xs = windowSpans(c, 0).map((w) => w.x).sort((a, b) => a - b), out = [Math.min(0.2, c.f.len / 4)];
@@ -11542,7 +11743,7 @@
   function restrainedDoorSurround(c, s, r) {
     const d = doorSpan(c);
     if (!d || c.shopfront || !c.recipe || c.recipe.family !== "masonry" || c.recipe.windowHead === "segmental") return;
-    const pale = c.recipe.frameHex ?? WHITE2;
+    const pale = c.recipe.frameHex ?? WHITE;
     const l = d.x - d.hw, right = d.x + d.hw, top = d.z1 + 0.025;
     const cap = Math.min(c.base + c.layout.groundM - 0.04, top + 0.1);
     if (l < 0.12 || right > c.f.len - 0.12 || cap <= top) return;
@@ -11591,7 +11792,7 @@
     return top;
   }
   function blockCourse(c, s, row) {
-    const B = ROW_DRESS.block, z = Math.max(...row.map((w) => w.z1)), white = c.accentHex && c.accentHex !== "#ffffff" ? WHITE2 : WHITE2;
+    const B = ROW_DRESS.block, z = Math.max(...row.map((w) => w.z1)), white = c.accentHex && c.accentHex !== "#ffffff" ? WHITE : WHITE;
     const xs = row.map((w) => [w.x0, w.x1]).sort((p, q2) => p[0] - q2[0]);
     for (const [x0, x1] of xs) {
       const n = Math.max(2, Math.round((x1 - x0 + 0.2) / (B.w + B.gap))), step = (x1 - x0 + 0.2) / n;
@@ -11647,8 +11848,8 @@
     const w = x1 - x0, h = z1 - z0, F = Math.min(g3.frameM, w * 0.2, h * 0.12), B = g3.barM;
     if (w < 0.3 || h < 0.4) return [];
     const gx0 = x0 + F, gx1 = x1 - F, gz0 = z0 + F, gz1 = z1 - F, out = [];
-    const glass = (a, b, hex2) => out.push({ x0: gx0, x1: gx1, z0: a, z1: b, out: ROW_SASH_OUT.glass, hex: hex2 });
-    const piece = (a0, a1, b0, b1) => out.push({ x0: a0, x1: a1, z0: b0, z1: b1, out: ROW_SASH_OUT.frame, hex: WHITE2 });
+    const glass = (a, b, hex) => out.push({ x0: gx0, x1: gx1, z0: a, z1: b, out: ROW_SASH_OUT.glass, hex });
+    const piece = (a0, a1, b0, b1) => out.push({ x0: a0, x1: a1, z0: b0, z1: b1, out: ROW_SASH_OUT.frame, hex: WHITE });
     const vbar = (x, b0, b1) => piece(x - B / 2, x + B / 2, b0, b1);
     const hbar = (z, wide = 1) => piece(gx0, gx1, z - B * wide / 2, z + B * wide / 2);
     const split = gz1 - (gz1 - gz0) * 0.29;
@@ -11690,14 +11891,14 @@
       if (w.z1 + headRise(g3, w.x1 - w.x0) > room3 && g3.relieving) g3 = { ...g3, relieving: false };
       if (w.z1 + headRise(g3, w.x1 - w.x0) > room3) {
         const T = HEAD.tablet, z0 = Math.max(w.z1 + 0.06, room3 - T.h), m = (w.x0 + w.x1) / 2;
-        if (room3 - z0 >= T.minH) s.wallQuad(c.f, [[m - T.w / 2, z0], [m + T.w / 2, z0], [m + T.w / 2, room3], [m - T.w / 2, room3]], T.out, WHITE2);
+        if (room3 - z0 >= T.minH) s.wallQuad(c.f, [[m - T.w / 2, z0], [m + T.w / 2, z0], [m + T.w / 2, room3], [m - T.w / 2, room3]], T.out, WHITE);
         return;
       }
     }
     const z = headLine(c, w, headRise(g3, w.x1 - w.x0));
     if (z === null) return;
-    const hex2 = { white: WHITE2, brick: shadeHex2(c.wallHex, 0.78), stone: shadeHex2(c.wallHex, 0.6), glass: ARCH_GLASS };
-    for (const p of headPieces(g3, w.x0, w.x1, z, w.z0)) s.wallQuad(c.f, p.pts, p.out, hex2[p.tone]);
+    const hex = { white: WHITE, brick: shadeHex2(c.wallHex, 0.78), stone: shadeHex2(c.wallHex, 0.6), glass: ARCH_GLASS };
+    for (const p of headPieces(g3, w.x0, w.x1, z, w.z0)) s.wallQuad(c.f, p.pts, p.out, hex[p.tone]);
   }
   var ROW_BASEMENT = { under: 0.05, out: 0.03, course: 0.32, joint: 0.025, ledge: 0.12, ledgeOut: 0.08, doorW: 1, doorH: 2.3, ring: 0.2, recess: "#202326" };
   var ROW_ERKER = {
@@ -11748,20 +11949,20 @@
     const E = ROW_ERKER, f4 = c.f, { xa, xb, fa, fb, d, zb, zt } = p;
     const P2 = (x, o, z) => [f4.x0 + f4.ux * x + f4.nx * o, f4.y0 + f4.uy * x + f4.ny * o, z];
     const faces = [[[xa, 0], [fa, d]], [[fa, d], [fb, d]], [[fb, d], [xb, 0]]];
-    const quadOn = (q2, u0, u1, out, z0, z1, hex2) => {
+    const quadOn = (q2, u0, u1, out, z0, z1, hex) => {
       const [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
       const nx = -dy / l, no = dx / l;
       const X = (u) => a[0] + dx * u + nx * out, O = (u) => a[1] + dy * u + no * out;
       const n = [f4.ux * nx + f4.nx * no, f4.uy * nx + f4.ny * no, 0];
-      s.quad(P2(X(u0), O(u0), z0), P2(X(u1), O(u1), z0), P2(X(u1), O(u1), z1), P2(X(u0), O(u0), z1), n, hex2);
+      s.quad(P2(X(u0), O(u0), z0), P2(X(u1), O(u1), z0), P2(X(u1), O(u1), z1), P2(X(u0), O(u0), z1), n, hex);
     };
-    for (const q2 of faces) if (Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]) > 0.05) quadOn(q2, 0, 1, 0, zb, zt, WHITE2);
-    s.box(f4, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE2, true);
-    s.box(f4, xa - E.capOut, xb + E.capOut, 0, d + E.capOut, zt, zt + E.cap, WHITE2, true);
+    for (const q2 of faces) if (Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]) > 0.05) quadOn(q2, 0, 1, 0, zb, zt, WHITE);
+    s.box(f4, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE, true);
+    s.box(f4, xa - E.capOut, xb + E.capOut, 0, d + E.capOut, zt, zt + E.cap, WHITE, true);
     for (const x of [xa + E.console.inset, xb - E.console.inset]) {
       const C = E.console, z = zb - E.slab;
-      s.box(f4, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.arm, z, WHITE2, true);
-      s.slope(f4, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.drop, z - C.arm, WHITE2);
+      s.box(f4, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.arm, z, WHITE, true);
+      s.slope(f4, x - C.w / 2, x + C.w / 2, 0, d - 0.05, z - C.drop, z - C.arm, WHITE);
     }
     for (const k of p.rows) {
       const zf = storeyZ(c, k - 1), za = zf + E.foot, zh = Math.min(zf + c.layout.storeyM - E.head, zt - 0.12);
@@ -11772,12 +11973,12 @@
         if (l < 0.2) continue;
         const pu = E.post / l;
         quadOn(q2, pu, 1 - pu, E.glassOut, za, zh, E.glass);
-        quadOn(q2, 0, 1, E.glassOut * 2, zm - E.rail / 2, zm + E.rail / 2, WHITE2);
-        quadOn(q2, 0, 1, E.glassOut * 2, za - 0.04, za + E.rail / 2, WHITE2);
+        quadOn(q2, 0, 1, E.glassOut * 2, zm - E.rail / 2, zm + E.rail / 2, WHITE);
+        quadOn(q2, 0, 1, E.glassOut * 2, za - 0.04, za + E.rail / 2, WHITE);
         const n = Math.max(1, Math.round(l / E.pane));
         for (let i = 1; i < n; i++) {
           const u = i / n, bu = E.bar / l / 2;
-          quadOn(q2, u - bu, u + bu, E.glassOut * 2, za, zh, WHITE2);
+          quadOn(q2, u - bu, u + bu, E.glassOut * 2, za, zh, WHITE);
         }
       }
     }
@@ -11887,12 +12088,12 @@
     plinthTop: 0.5
   };
   function rowGroundSurround(c, s, d, dc, z0) {
-    const K2 = ROW_DOORCASE, hex2 = dc.material === "stone" ? K2.stone : WHITE2, L = c.f.len;
+    const K2 = ROW_DOORCASE, hex = dc.material === "stone" ? K2.stone : WHITE, L = c.f.len;
     const wins = windowSpans(c, -1);
     const opens = [[d.x - d.hw, d.x + d.hw, d.z1], ...wins.map((w) => [w.x - w.hw, w.x + w.hw, w.z1])].sort((p, q2) => p[0] - q2[0]);
     const zt = Math.max(...opens.map((o) => o[2])) + 0.08, P2 = K2.pilaster + 0.06, zf = zt + K2.frieze + 0.08, zc = zf + K2.cornice;
     const xs = [0, L - P2, ...[d.x - d.hw - 0.06 - P2, d.x + d.hw + 0.06].filter((a) => a > P2 + 0.1 && a + P2 < L - P2 - 0.1)];
-    const shadow = shadeHex2(hex2, 0.5);
+    const shadow = shadeHex2(hex, 0.5);
     for (const a of xs) for (const [p, q2] of [[a - 0.07, a], [a + P2, a + P2 + 0.07]]) if (p >= 0 && q2 <= L) s.strip(c.f, p, q2, 0.045, z0, zt, shadow);
     s.strip(c.f, 0, L, 0.045, zt - 0.09, zt, shadow);
     if (wins.length) {
@@ -11901,59 +12102,59 @@
         if (b - a < 0.9) continue;
         const g0 = z0 + 0.45, g1 = zt - 0.1, F = 0.07, bar = 0.06, tz = g0 + (g1 - g0) * 0.74;
         s.strip(c.f, a, b, 0.05, g0, g1, K2.glass);
-        for (const [p, q2, r, u] of [[a, b, g0 - F, g0], [a, b, g1, g1 + F], [a - F, a, g0 - F, g1 + F], [b, b + F, g0 - F, g1 + F]]) s.strip(c.f, p, q2, 0.06, r, u, hex2);
+        for (const [p, q2, r, u] of [[a, b, g0 - F, g0], [a, b, g1, g1 + F], [a - F, a, g0 - F, g1 + F], [b, b + F, g0 - F, g1 + F]]) s.strip(c.f, p, q2, 0.06, r, u, hex);
         for (const k of [1, 2]) {
           const x = a + (b - a) * k / 3;
-          s.strip(c.f, x - bar / 2, x + bar / 2, 0.062, g0, g1, hex2);
+          s.strip(c.f, x - bar / 2, x + bar / 2, 0.062, g0, g1, hex);
         }
-        s.strip(c.f, a, b, 0.062, tz - bar / 2, tz + bar / 2, hex2);
-        s.strip(c.f, a, b, 0.055, z0, g0 - F, shadeHex2(hex2, 0.92));
+        s.strip(c.f, a, b, 0.062, tz - bar / 2, tz + bar / 2, hex);
+        s.strip(c.f, a, b, 0.055, z0, g0 - F, shadeHex2(hex, 0.92));
       }
     }
     for (const a of xs) {
-      s.box(c.f, a, a + P2, 0, K2.out, z0, zt, hex2);
-      s.box(c.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex2);
-      s.box(c.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, zt - 0.12, zt, hex2);
+      s.box(c.f, a, a + P2, 0, K2.out, z0, zt, hex);
+      s.box(c.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex);
+      s.box(c.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, zt - 0.12, zt, hex);
     }
-    s.box(c.f, 0, L, 0, K2.out, zt, zf, hex2);
+    s.box(c.f, 0, L, 0, K2.out, zt, zf, hex);
     s.strip(c.f, 0, L, K2.out + 5e-3, zf - 0.05, zf, shadow);
-    s.box(c.f, 0, L, 0, K2.corniceOut, zf, zc, hex2);
+    s.box(c.f, 0, L, 0, K2.corniceOut, zf, zc, hex);
   }
   var ROW_GROUND_FRAME = { post: 0.15, rail: 0.12, beam: 0.18, out: 0.09, corniceOut: 0.16, cornice: 0.08, sill: 0.3, bar: 0.05, entresol: 0.58, tiers: 0.5, under: 0.3 };
   function rowGroundFrame(c, s, d, dc, z0) {
-    const K2 = ROW_GROUND_FRAME, hex2 = dc.material === "stone" ? ROW_DOORCASE.stone : WHITE2, L = c.f.len, P2 = K2.post;
+    const K2 = ROW_GROUND_FRAME, hex = dc.material === "stone" ? ROW_DOORCASE.stone : WHITE, L = c.f.len, P2 = K2.post;
     const wins = windowSpans(c, -1);
     const opens = [{ a: d.x - d.hw, b: d.x + d.hw, z1: d.z1, door: true }, ...wins.map((w) => ({ a: w.x - w.hw, b: w.x + w.hw, z1: w.z1, door: false }))].sort((p, q2) => p.a - q2.a);
     const next = Array.from({ length: c.layout.storeys + 1 }, (_, k) => storeyZ(c, k)).find((z) => z > z0 + 1.5);
     const two = dc.tiers === 2 && next !== void 0, top = Math.max(...opens.map((o) => o.z1)) + 0.08;
     const zt = two ? Math.max(top, next - K2.under - K2.beam - K2.cornice) : top, ze = z0 + (zt - z0) * Math.min(0.8, Math.max(0.4, dc.entresol ?? (two ? K2.tiers : K2.entresol)));
     const cuts = [0, ...opens.slice(1).map((o, i) => (opens[i].b + o.a) / 2), L];
-    const shadow = shadeHex2(hex2, 0.5), leaf = dc.door === "black" ? ROW_DOORCASE.black : dc.door ?? STOOP2.door;
+    const shadow = shadeHex2(hex, 0.5), leaf = dc.door === "black" ? ROW_DOORCASE.black : dc.door ?? STOOP2.door;
     for (let i = 0; i < opens.length; i++) {
       const a = cuts[i] + (i ? P2 / 2 : P2), b = cuts[i + 1] - (i + 1 < opens.length ? P2 / 2 : P2);
       if (b - a < 0.3) continue;
       const mid = (a + b) / 2, g0 = opens[i].door ? d.z0 : z0 + K2.sill;
       s.strip(c.f, a, b, 0.05, ze + K2.rail / 2, zt, ROW_DOORCASE.glass);
-      s.strip(c.f, mid - K2.bar / 2, mid + K2.bar / 2, 0.06, ze, zt, hex2);
+      s.strip(c.f, mid - K2.bar / 2, mid + K2.bar / 2, 0.06, ze, zt, hex);
       if (opens[i].door) {
         s.strip(c.f, a, b, 0.05, g0, ze, leaf);
         for (const [p, q2] of [[g0 + 0.15, g0 + (ze - g0) * 0.42], [g0 + (ze - g0) * 0.5, ze - 0.15]]) s.strip(c.f, a + 0.1, b - 0.1, 0.06, p, q2, shadeHex2(leaf, dc.door === "black" ? 1.1 : 1.12));
       } else {
         s.strip(c.f, a, b, 0.05, g0, ze - K2.rail / 2, ROW_DOORCASE.glass);
-        s.strip(c.f, mid - K2.bar / 2, mid + K2.bar / 2, 0.06, g0, ze, hex2);
-        s.strip(c.f, a, b, 0.06, g0 + (ze - g0) * 0.72 - K2.bar / 2, g0 + (ze - g0) * 0.72 + K2.bar / 2, hex2);
-        s.strip(c.f, a, b, 0.055, z0, g0, shadeHex2(hex2, 0.92));
+        s.strip(c.f, mid - K2.bar / 2, mid + K2.bar / 2, 0.06, g0, ze, hex);
+        s.strip(c.f, a, b, 0.06, g0 + (ze - g0) * 0.72 - K2.bar / 2, g0 + (ze - g0) * 0.72 + K2.bar / 2, hex);
+        s.strip(c.f, a, b, 0.055, z0, g0, shadeHex2(hex, 0.92));
       }
     }
     for (let i = 0; i < cuts.length; i++) {
       const a = i === 0 ? 0 : i === cuts.length - 1 ? L - P2 : cuts[i] - P2 / 2;
       for (const [p, q2] of [[a - 0.06, a], [a + P2, a + P2 + 0.06]]) if (p >= 0 && q2 <= L) s.strip(c.f, p, q2, 0.045, z0, zt, shadow);
-      s.box(c.f, a, a + P2, 0, K2.out, z0, zt, hex2);
+      s.box(c.f, a, a + P2, 0, K2.out, z0, zt, hex);
     }
-    s.box(c.f, 0, L, 0, K2.out - 0.02, ze - K2.rail / 2, ze + K2.rail / 2, hex2);
+    s.box(c.f, 0, L, 0, K2.out - 0.02, ze - K2.rail / 2, ze + K2.rail / 2, hex);
     s.strip(c.f, 0, L, 0.045, zt - 0.06, zt, shadow);
-    s.box(c.f, 0, L, 0, K2.out, zt, zt + K2.beam, hex2);
-    s.box(c.f, 0, L, 0, K2.corniceOut, zt + K2.beam, zt + K2.beam + K2.cornice, hex2);
+    s.box(c.f, 0, L, 0, K2.out, zt, zt + K2.beam, hex);
+    s.box(c.f, 0, L, 0, K2.corniceOut, zt + K2.beam, zt + K2.beam + K2.cornice, hex);
   }
   var ROW_TIMBER_CORNICE = {
     corona: 0.2,
@@ -11970,11 +12171,11 @@
     light: { maxW: 1.4, h: 0.42, frame: 0.07 },
     pediment: { slope: 0.3, band: 0.16 },
     balustrade: { h: 0.72, baluster: 0.09, pitch: 0.24 },
-    paints: { white: WHITE2, cream: CREAM2, grey: "#8f918c" }
+    paints: { white: WHITE, cream: CREAM, grey: "#8f918c" }
   };
   function rowTimberCornice(c, s, dr) {
     const K2 = ROW_TIMBER_CORNICE, t = c.top, L = c.f.len;
-    const P2 = dr.paint ? K2.paints[dr.paint] ?? dr.paint : WHITE2;
+    const P2 = dr.paint ? K2.paints[dr.paint] ?? dr.paint : WHITE;
     const zc = t - K2.corona, zb = zc - K2.bed;
     const ws = rowWindowsOf(c), topZ1 = ws.length ? Math.max(...ws.map((w) => w.z1)) : zb - K2.frieze.plain;
     const top = ws.filter((w) => w.z1 > topZ1 - 0.3);
@@ -11988,7 +12189,7 @@
         const lh = Math.min(K2.light.h, fr - 0.16), lz0 = fz0 + (fr - lh) / 2;
         if (lh >= 0.18) for (const w of top) {
           const xm = (w.x0 + w.x1) / 2, hw = Math.min(K2.light.maxW, (w.x1 - w.x0) * 0.95) / 2, F = K2.light.frame;
-          const R = 0.035, Wf = WHITE2, bar = 0.03, sh = shadeHex2(P2, 0.62);
+          const R = 0.035, Wf = WHITE, bar = 0.03, sh = shadeHex2(P2, 0.62);
           s.strip(c.f, xm - hw - R, xm + hw + R, 0.035, lz0 - R, lz0 + lh + R, sh);
           s.strip(c.f, xm - hw, xm + hw, 0.04, lz0, lz0 + lh, ROW_DOORCASE.glass);
           s.strip(c.f, xm - hw, xm + hw, 0.05, lz0, lz0 + F * 0.6, Wf);
@@ -12073,70 +12274,70 @@
       s.box(c.f, a, b, 0.02, out, t + Bq.h - 0.12, t + Bq.h, P2);
     }
   }
-  function wallDisc(c, s, x, z, r, out, hex2, n = 12) {
+  function wallDisc(c, s, x, z, r, out, hex, n = 12) {
     for (let i = 0; i < n; i++) {
       const a0 = 2 * Math.PI * i / n, a1 = 2 * Math.PI * (i + 1) / n;
-      s.wallQuad(c.f, [[x, z], [x + r * Math.cos(a0), z + r * Math.sin(a0)], [x + r * Math.cos(a1), z + r * Math.sin(a1)], [x, z]], out, hex2);
+      s.wallQuad(c.f, [[x, z], [x + r * Math.cos(a0), z + r * Math.sin(a0)], [x + r * Math.cos(a1), z + r * Math.sin(a1)], [x, z]], out, hex);
     }
   }
-  function wallBar(c, s, p, q2, w, out, hex2) {
+  function wallBar(c, s, p, q2, w, out, hex) {
     const dx = q2[0] - p[0], dz = q2[1] - p[1], L = Math.hypot(dx, dz) || 1, nx = -dz / L * w / 2, nz = dx / L * w / 2;
-    s.wallQuad(c.f, [[p[0] + nx, p[1] + nz], [q2[0] + nx, q2[1] + nz], [q2[0] - nx, q2[1] - nz], [p[0] - nx, p[1] - nz]], out, hex2);
+    s.wallQuad(c.f, [[p[0] + nx, p[1] + nz], [q2[0] + nx, q2[1] + nz], [q2[0] - nx, q2[1] - nz], [p[0] - nx, p[1] - nz]], out, hex);
   }
   function rowDoorcase(c, s, d, dc, z0 = d.z0, own = true) {
-    const K2 = ROW_DOORCASE, hex2 = dc.material === "stone" ? K2.stone : WHITE2, x0 = d.x - d.hw, x1 = d.x + d.hw;
+    const K2 = ROW_DOORCASE, hex = dc.material === "stone" ? K2.stone : WHITE, x0 = d.x - d.hw, x1 = d.x + d.hw;
     const leaf = dc.door === "black" ? K2.black : dc.door ?? STOOP2.door;
     const fan2 = dc.fanlight === false ? 0 : Math.min(K2.fan, (d.z1 - d.z0) * 0.25), zf = d.z1 - fan2;
     s.strip(c.f, x0, x1, 0.03, d.z0, zf, leaf);
     for (const [a2, b2] of [[d.z0 + 0.15, d.z0 + (zf - d.z0) * 0.42], [d.z0 + (zf - d.z0) * 0.5, zf - 0.15]]) s.strip(c.f, x0 + 0.1, x1 - 0.1, 0.045, a2, b2, shadeHex2(leaf, 1.1));
     if (fan2 > 0) {
       s.strip(c.f, x0, x1, 0.03, zf, d.z1, K2.glass);
-      s.strip(c.f, x0, x1, 0.05, zf, zf + K2.bar * 1.5, hex2);
+      s.strip(c.f, x0, x1, 0.05, zf, zf + K2.bar * 1.5, hex);
       if (dc.fanlight === "oval" || dc.fanlight === "oval-spoked") {
         const xm = (x0 + x1) / 2, zm = (zf + d.z1) / 2, hx = (x1 - x0) / 2 - 0.03, hz = (d.z1 - zf) / 2 - 0.03, n = 18;
         for (let i = 0; i < n; i++) {
           const a0 = 2 * Math.PI * i / n, a1 = 2 * Math.PI * (i + 1) / n;
-          wallBar(c, s, [xm + hx * Math.cos(a0), zm + hz * Math.sin(a0)], [xm + hx * Math.cos(a1), zm + hz * Math.sin(a1)], K2.bar, 0.05, hex2);
+          wallBar(c, s, [xm + hx * Math.cos(a0), zm + hz * Math.sin(a0)], [xm + hx * Math.cos(a1), zm + hz * Math.sin(a1)], K2.bar, 0.05, hex);
         }
         if (dc.fanlight === "oval-spoked") {
-          for (const [p, q2] of [[[xm - hx, zm], [x0, zm]], [[xm + hx, zm], [x1, zm]], [[xm, zm + hz], [xm, d.z1]], [[xm, zm - hz], [xm, zf]]]) wallBar(c, s, p, q2, K2.bar, 0.05, hex2);
+          for (const [p, q2] of [[[xm - hx, zm], [x0, zm]], [[xm + hx, zm], [x1, zm]], [[xm, zm + hz], [xm, d.z1]], [[xm, zm - hz], [xm, zf]]]) wallBar(c, s, p, q2, K2.bar, 0.05, hex);
         } else {
           const pts = [[xm - hx * 0.4, zm], [xm, zm + hz * 0.45], [xm + hx * 0.4, zm], [xm, zm - hz * 0.45]];
-          for (let i = 0; i < 4; i++) wallBar(c, s, pts[i], pts[(i + 1) % 4], K2.bar, 0.05, hex2);
+          for (let i = 0; i < 4; i++) wallBar(c, s, pts[i], pts[(i + 1) % 4], K2.bar, 0.05, hex);
         }
       } else if (dc.fanlight === "diamond") {
         const xm = (x0 + x1) / 2, zm = (zf + d.z1) / 2, hx = (x1 - x0) / 2, hz = (d.z1 - zf) / 2;
         for (const k of [1, 0.5]) {
           const pts = [[xm - hx * k, zm], [xm, zm + hz * k], [xm + hx * k, zm], [xm, zm - hz * k]];
-          for (let i = 0; i < 4; i++) wallBar(c, s, pts[i], pts[(i + 1) % 4], K2.bar, 0.05, hex2);
+          for (let i = 0; i < 4; i++) wallBar(c, s, pts[i], pts[(i + 1) % 4], K2.bar, 0.05, hex);
         }
       } else for (let i = 1; i < 4; i++) {
         const x = x0 + (x1 - x0) * i / 4;
-        s.strip(c.f, x - K2.bar / 2, x + K2.bar / 2, 0.05, zf, d.z1, hex2);
+        s.strip(c.f, x - K2.bar / 2, x + K2.bar / 2, 0.05, zf, d.z1, hex);
       }
     }
-    s.strip(c.f, x0 - 0.06, x0, 0.06, z0, d.z1, hex2);
-    s.strip(c.f, x1, x1 + 0.06, 0.06, z0, d.z1, hex2);
+    s.strip(c.f, x0 - 0.06, x0, 0.06, z0, d.z1, hex);
+    s.strip(c.f, x1, x1 + 0.06, 0.06, z0, d.z1, hex);
     if (!own) return;
     const pl0 = x0 - K2.gap - K2.pilaster, pr1 = x1 + K2.gap + K2.pilaster;
     for (const [a2, b2] of [[pl0, x0 - K2.gap], [x1 + K2.gap, pr1]]) {
-      s.box(c.f, a2, b2, 0, K2.out, z0, d.z1 + 0.05, hex2);
-      s.box(c.f, a2 - 0.03, b2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex2);
-      s.box(c.f, a2 - 0.03, b2 + 0.03, 0, K2.out + 0.03, d.z1 - 0.12, d.z1 + 0.05, hex2);
+      s.box(c.f, a2, b2, 0, K2.out, z0, d.z1 + 0.05, hex);
+      s.box(c.f, a2 - 0.03, b2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex);
+      s.box(c.f, a2 - 0.03, b2 + 0.03, 0, K2.out + 0.03, d.z1 - 0.12, d.z1 + 0.05, hex);
     }
     const zt = d.z1 + 0.05, zc = zt + K2.frieze;
-    s.box(c.f, pl0, pr1, 0, K2.out, zt, zc, hex2);
-    s.box(c.f, pl0 - K2.over, pr1 + K2.over, 0, K2.corniceOut, zc, zc + K2.cornice, hex2);
+    s.box(c.f, pl0, pr1, 0, K2.out, zt, zc, hex);
+    s.box(c.f, pl0 - K2.over, pr1 + K2.over, 0, K2.corniceOut, zc, zc + K2.cornice, hex);
     const top = zc + K2.cornice, a = pl0 - K2.over, b = pr1 + K2.over, mid = (a + b) / 2, rise = Math.min(K2.rise, (b - a) * 0.22);
     if (dc.top === "pediment") {
-      s.wallQuad(c.f, [[a, top], [b, top], [mid, top + rise], [mid, top + rise]], K2.corniceOut - 0.04, hex2);
-      s.wallQuad(c.f, [[a - 0.04, top], [mid, top + rise + 0.06], [mid, top + rise - 0.04], [a + 0.12, top]], K2.corniceOut, shadeHex2(hex2, 1.04));
-      s.wallQuad(c.f, [[b + 0.04, top], [mid, top + rise + 0.06], [mid, top + rise - 0.04], [b - 0.12, top]], K2.corniceOut, shadeHex2(hex2, 1.04));
+      s.wallQuad(c.f, [[a, top], [b, top], [mid, top + rise], [mid, top + rise]], K2.corniceOut - 0.04, hex);
+      s.wallQuad(c.f, [[a - 0.04, top], [mid, top + rise + 0.06], [mid, top + rise - 0.04], [a + 0.12, top]], K2.corniceOut, shadeHex2(hex, 1.04));
+      s.wallQuad(c.f, [[b + 0.04, top], [mid, top + rise + 0.06], [mid, top + rise - 0.04], [b - 0.12, top]], K2.corniceOut, shadeHex2(hex, 1.04));
     } else if (dc.top === "segmental") {
       const n = 10;
       for (let i = 0; i < n; i++) {
         const t0 = i / n, t1 = (i + 1) / n, h = (t) => rise * Math.sin(Math.PI * t);
-        s.wallQuad(c.f, [[a + (b - a) * t0, top], [a + (b - a) * t1, top], [a + (b - a) * t1, top + h(t1)], [a + (b - a) * t0, top + h(t0)]], K2.corniceOut - 0.04, hex2);
+        s.wallQuad(c.f, [[a + (b - a) * t0, top], [a + (b - a) * t1, top], [a + (b - a) * t1, top + h(t1)], [a + (b - a) * t0, top + h(t0)]], K2.corniceOut - 0.04, hex);
       }
     }
   }
@@ -12168,15 +12369,15 @@
     for (const d of [doorSpan(c), stoopDoor(c)]) if (d) holes.push([d.x - d.hw - 0.3, d.x + d.hw + 0.3, d.z0 - m, d.z1 + 1]);
     return holes;
   }
-  function rowBand(c, s, holes, z0, z1, out, hex2) {
+  function rowBand(c, s, holes, z0, z1, out, hex) {
     const cut = holes.filter((h) => h[2] < z1 && h[3] > z0).sort((a, b) => a[0] - b[0]);
     let x = 0;
     for (const h of [...cut, [c.f.len, c.f.len, 0, 0]]) {
-      if (Math.min(c.f.len, h[0]) - x > 0.12) s.strip(c.f, x, Math.min(c.f.len, h[0]), out, z0, z1, hex2);
+      if (Math.min(c.f.len, h[0]) - x > 0.12) s.strip(c.f, x, Math.min(c.f.len, h[0]), out, z0, z1, hex);
       x = Math.max(x, h[1]);
     }
   }
-  function rowBands(c, s, kind, hex2) {
+  function rowBands(c, s, kind, hex) {
     if (!c.rowDress) return false;
     const holes = rowBandHoles(c), l = c.layout, o = openingsOf(c), top = c.top - (c.rowDress.cornice ? 0.95 : 0.3);
     if (kind === "speklagen") {
@@ -12187,7 +12388,7 @@
         const z0 = med(ws.map((w) => w.z0)), z1 = med(ws.map((w) => w.z1));
         for (const f4 of ROW_BANDS.spekLines) {
           const a = z0 + (z1 - z0) * f4 - ROW_BANDS.spek / 2;
-          if (a + ROW_BANDS.spek <= top) rowBand(c, s, holes, a, a + ROW_BANDS.spek, ROW_BANDS.spekOut, CREAM2);
+          if (a + ROW_BANDS.spek <= top) rowBand(c, s, holes, a, a + ROW_BANDS.spek, ROW_BANDS.spekOut, CREAM);
         }
       }
       return true;
@@ -12195,8 +12396,8 @@
     for (let k = 0; k < Math.min(6, l.storeys); k++) {
       const z = kind === "floor-cornices" ? storeyZ(c, k) - 0.06 : storeyZ(c, k) + o.upper.sill * l.storeyM - ROW_BANDS.course - 0.02;
       if (z + ROW_BANDS.course > top) continue;
-      if (kind === "floor-cornices") rowBand(c, s, [], z, z + ROW_BANDS.floor, ROW_BANDS.floorOut, hex2);
-      else rowBand(c, s, holes, z, z + ROW_BANDS.course, ROW_BANDS.courseOut, hex2);
+      if (kind === "floor-cornices") rowBand(c, s, [], z, z + ROW_BANDS.floor, ROW_BANDS.floorOut, hex);
+      else rowBand(c, s, holes, z, z + ROW_BANDS.course, ROW_BANDS.courseOut, hex);
     }
     return true;
   }
@@ -12233,15 +12434,15 @@
       if (!ws.length) return;
       const mid = c.f.len / 2, w = ws.reduce((a, b) => Math.abs((b.x0 + b.x1) / 2 - mid) < Math.abs((a.x0 + a.x1) / 2 - mid) ? b : a);
       const x0 = w.x0 - BALCONY.side, x1 = w.x1 + BALCONY.side, z = w.z0 - 0.05;
-      s.box(c.f, x0, x1, 0, BALCONY.depth, z - BALCONY.slab, z, STONE2, true);
-      s.box(c.f, x0 + 0.1, x1 - 0.1, 0, 0.12, z - BALCONY.slab - 0.22, z - BALCONY.slab, STONE2, true);
+      s.box(c.f, x0, x1, 0, BALCONY.depth, z - BALCONY.slab, z, STONE, true);
+      s.box(c.f, x0 + 0.1, x1 - 0.1, 0, 0.12, z - BALCONY.slab - 0.22, z - BALCONY.slab, STONE, true);
       const top = z + BALCONY.height, n = Math.max(3, Math.round((x1 - x0) / BALCONY.pitch));
       for (let i = 0; i <= n; i++) {
         const x = x0 + 0.04 + (x1 - x0 - 0.08) * i / n;
-        s.box(c.f, x - BALCONY.post / 2, x + BALCONY.post / 2, BALCONY.depth - 0.1, BALCONY.depth - 0.03, z, top - BALCONY.rail, WHITE2);
+        s.box(c.f, x - BALCONY.post / 2, x + BALCONY.post / 2, BALCONY.depth - 0.1, BALCONY.depth - 0.03, z, top - BALCONY.rail, WHITE);
       }
-      s.box(c.f, x0, x1, BALCONY.depth - 0.13, BALCONY.depth, top - BALCONY.rail, top, WHITE2);
-      for (const xe of [x0, x1 - 0.12]) s.box(c.f, xe, xe + 0.12, 0, BALCONY.depth, z, top, WHITE2);
+      s.box(c.f, x0, x1, BALCONY.depth - 0.13, BALCONY.depth, top - BALCONY.rail, top, WHITE);
+      for (const xe of [x0, x1 - 0.12]) s.box(c.f, xe, xe + 0.12, 0, BALCONY.depth, z, top, WHITE);
     } },
     { id: "row-erker", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-erker", build: (c, s) => {
       rowErker(c, s);
@@ -12250,11 +12451,11 @@
       const d = stoopDoor(c) ?? doorSpan(c);
       if (!d || !c.groundLevel) return;
       const l = d.x - d.hw - PORCH.pier, r = d.x + d.hw + PORCH.pier, zt = Math.min(c.top - 0.6, d.z1 + 0.12);
-      for (const x of [l, r - PORCH.pier]) s.box(c.f, x, x + PORCH.pier, 0, PORCH.out, d.z0, zt, WHITE2);
-      s.box(c.f, l - 0.06, r + 0.06, 0, PORCH.out + 0.04, zt, zt + PORCH.beam, WHITE2, true);
+      for (const x of [l, r - PORCH.pier]) s.box(c.f, x, x + PORCH.pier, 0, PORCH.out, d.z0, zt, WHITE);
+      s.box(c.f, l - 0.06, r + 0.06, 0, PORCH.out + 0.04, zt, zt + PORCH.beam, WHITE, true);
       const zb = zt + PORCH.beam, apex = zb + PORCH.rise;
-      s.wallQuad(c.f, [[l - 0.06, zb], [r + 0.06, zb], [d.x + 1e-3, apex], [d.x, apex]], PORCH.out + 0.02, WHITE2);
-      s.wallQuad(c.f, [[l + 0.12, zb + 0.06], [r - 0.12, zb + 0.06], [d.x + 1e-3, apex - 0.14], [d.x, apex - 0.14]], PORCH.out + 0.035, STONE2);
+      s.wallQuad(c.f, [[l - 0.06, zb], [r + 0.06, zb], [d.x + 1e-3, apex], [d.x, apex]], PORCH.out + 0.02, WHITE);
+      s.wallQuad(c.f, [[l + 0.12, zb + 0.06], [r - 0.12, zb + 0.06], [d.x + 1e-3, apex - 0.14], [d.x, apex - 0.14]], PORCH.out + 0.035, STONE);
     } },
     { id: "row-glazing", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "glazing", build: (c, s) => {
       if (!c.rowDress?.windowShare) return;
@@ -12263,14 +12464,14 @@
         s.wallQuad(c.f, [[l, zt], [r, zt], [r, w.z1], [l, w.z1]], 0.012, ROW_TYPE_GLASS.light);
         s.wallQuad(c.f, [[l, w.z0], [r, w.z0], [r, zt], [l, zt]], 0.012, ROW_TYPE_GLASS.pane);
         const fo = F - ROW_FRAME_M;
-        s.strip(c.f, l - ROW_FRAME_M, l + fo, ROW_TYPE_GLASS.frameOut, w.z0, w.z1 + ROW_FRAME_M, WHITE2);
-        s.strip(c.f, r - fo, r + ROW_FRAME_M, ROW_TYPE_GLASS.frameOut, w.z0, w.z1 + ROW_FRAME_M, WHITE2);
-        s.strip(c.f, l - ROW_FRAME_M, r + ROW_FRAME_M, ROW_TYPE_GLASS.frameOut, w.z1 - fo, w.z1 + ROW_FRAME_M, WHITE2);
-        s.strip(c.f, l - ROW_FRAME_M, r + ROW_FRAME_M, ROW_TYPE_GLASS.frameOut, w.z0 - ROW_FRAME_M, w.z0 + fo, WHITE2);
-        s.strip(c.f, l, r, 0.02, zt - 0.03, zt + 0.03, WHITE2);
+        s.strip(c.f, l - ROW_FRAME_M, l + fo, ROW_TYPE_GLASS.frameOut, w.z0, w.z1 + ROW_FRAME_M, WHITE);
+        s.strip(c.f, r - fo, r + ROW_FRAME_M, ROW_TYPE_GLASS.frameOut, w.z0, w.z1 + ROW_FRAME_M, WHITE);
+        s.strip(c.f, l - ROW_FRAME_M, r + ROW_FRAME_M, ROW_TYPE_GLASS.frameOut, w.z1 - fo, w.z1 + ROW_FRAME_M, WHITE);
+        s.strip(c.f, l - ROW_FRAME_M, r + ROW_FRAME_M, ROW_TYPE_GLASS.frameOut, w.z0 - ROW_FRAME_M, w.z0 + fo, WHITE);
+        s.strip(c.f, l, r, 0.02, zt - 0.03, zt + 0.03, WHITE);
         const mh = c.rowDress.mullionShare ? (r - l) * c.rowDress.mullionShare / 2 : 0;
-        if (mh) s.strip(c.f, w.x - mh, w.x + mh, 0.025, w.z0, w.z1, WHITE2);
-        else s.strip(c.f, w.x - 0.025, w.x + 0.025, 0.02, w.z0, zt - 0.03, WHITE2);
+        if (mh) s.strip(c.f, w.x - mh, w.x + mh, 0.025, w.z0, w.z1, WHITE);
+        else s.strip(c.f, w.x - 0.025, w.x + 0.025, 0.02, w.z0, zt - 0.03, WHITE);
       }
     } },
     { id: "row-floors", styles: ["canal", "c19", "school"], p: 0, wide: true, street: true, group: "row-floors", build: (c, s) => {
@@ -12376,9 +12577,9 @@
       else if (dcase) rowDoorcase(c, s, d, dcase);
       else {
         s.strip(c.f, d.x - d.hw, d.x + d.hw, 0.03, d.z0, d.z1, STOOP2.door);
-        s.strip(c.f, d.x - d.hw - 0.1, d.x - d.hw, 0.05, d.z0, d.z1 + 0.1, WHITE2);
-        s.strip(c.f, d.x + d.hw, d.x + d.hw + 0.1, 0.05, d.z0, d.z1 + 0.1, WHITE2);
-        s.strip(c.f, d.x - d.hw - 0.1, d.x + d.hw + 0.1, 0.05, d.z1, d.z1 + 0.1, WHITE2);
+        s.strip(c.f, d.x - d.hw - 0.1, d.x - d.hw, 0.05, d.z0, d.z1 + 0.1, WHITE);
+        s.strip(c.f, d.x + d.hw, d.x + d.hw + 0.1, 0.05, d.z0, d.z1 + 0.1, WHITE);
+        s.strip(c.f, d.x - d.hw - 0.1, d.x + d.hw + 0.1, 0.05, d.z1, d.z1 + 0.1, WHITE);
       }
       if (c.rowDress?.stoop?.steps === false) return;
       if (along2 && parallelStoop(c, s, d, nA, h / nA, form, rail3)) return;
@@ -12420,30 +12621,30 @@
         const n = Math.max(4, Math.round(c.f.len / D.pitch));
         for (let i = 0; i < n; i++) {
           const x = (i + 0.5) * c.f.len / n;
-          s.box(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.02, 0.12, t - 0.2 - D.h, t - 0.2, WHITE2);
+          s.box(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.02, 0.12, t - 0.2 - D.h, t - 0.2, WHITE);
         }
-        s.box(c.f, 0, c.f.len, 0, 0.22, t - 0.2, t, WHITE2, true);
+        s.box(c.f, 0, c.f.len, 0, 0.22, t - 0.2, t, WHITE, true);
         return;
       }
       if (!simple) {
         const z0 = Math.max(t - C.h, rowHeadsTop(c) + 0.04, Math.max(-Infinity, ...rowWindowsOf(c).map((w) => w.z1)) + 0.12), frieze = Math.min(C.frieze, t - 0.4 - z0);
-        if (frieze > 0.12 && kind !== "bracketed") s.strip(c.f, 0, c.f.len, 0.03, z0, z0 + frieze, CREAM2);
+        if (frieze > 0.12 && kind !== "bracketed") s.strip(c.f, 0, c.f.len, 0.03, z0, z0 + frieze, CREAM);
         const n = Math.max(2, Math.round(c.f.len / C.pitch));
         const c0 = Math.min(z0 + 0.1, t - 0.4 - CONSOLE_MIN);
         for (let i = 0; i < n; i++) {
           const x = (i + 0.5) * c.f.len / n;
-          s.box(c.f, Math.max(0, x - C.console / 2), Math.min(c.f.len, x + C.console / 2), 0.03, 0.3, c0, t - 0.4, WHITE2);
+          s.box(c.f, Math.max(0, x - C.console / 2), Math.min(c.f.len, x + C.console / 2), 0.03, 0.3, c0, t - 0.4, WHITE);
         }
         if (kind === "bracketed") {
           const D = ROW_DENTILS, m = Math.max(4, Math.round(c.f.len / D.pitch));
           for (let i = 0; i < m; i++) {
             const x = (i + 0.5) * c.f.len / m;
-            s.strip(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.1, t - 0.4 - D.h, t - 0.4, WHITE2);
+            s.strip(c.f, Math.max(0, x - D.w / 2), Math.min(c.f.len, x + D.w / 2), 0.1, t - 0.4 - D.h, t - 0.4, WHITE);
           }
         }
       }
-      s.box(c.f, 0, c.f.len, 0, 0.3, t - 0.4, t - 0.2, WHITE2, true);
-      s.box(c.f, 0, c.f.len, 0, simple ? 0.3 : C.out, t - 0.2, t, WHITE2, true);
+      s.box(c.f, 0, c.f.len, 0, 0.3, t - 0.4, t - 0.2, WHITE, true);
+      s.box(c.f, 0, c.f.len, 0, simple ? 0.3 : C.out, t - 0.2, t, WHITE, true);
     } },
     { id: "row-heads", styles: ["canal", "c19", "school"], p: 0, wide: true, group: "window-head", build: (c, s) => {
       const ws = rowWindowsOf(c);
@@ -12467,27 +12668,27 @@
     ...ROW_COMPONENTS,
     { id: "kroonlijst", styles: CANAL, p: { canal: 0.6, c19: 0.15 }, wide: true, street: true, group: "crown", build: (c, s, r) => {
       if (c.roofKind === "gable") return;
-      const t = c.top, hex2 = r < 0.75 ? WHITE2 : CREAM2;
-      s.box(c.f, 0, c.f.len, 0, 0.16, t - 0.4, t - 0.28, hex2, true);
-      s.box(c.f, 0, c.f.len, 0, 0.3, t - 0.28, t - 0.1, hex2, true);
-      s.box(c.f, 0, c.f.len, 0, 0.4, t - 0.1, t, hex2, true);
-      for (const x of pierXs(c).slice(0, 6)) s.box(c.f, Math.max(0, x - 0.09), Math.min(c.f.len, x + 0.09), 0.04, 0.26, t - 0.7, t - 0.4, hex2);
+      const t = c.top, hex = r < 0.75 ? WHITE : CREAM;
+      s.box(c.f, 0, c.f.len, 0, 0.16, t - 0.4, t - 0.28, hex, true);
+      s.box(c.f, 0, c.f.len, 0, 0.3, t - 0.28, t - 0.1, hex, true);
+      s.box(c.f, 0, c.f.len, 0, 0.4, t - 0.1, t, hex, true);
+      for (const x of pierXs(c).slice(0, 6)) s.box(c.f, Math.max(0, x - 0.09), Math.min(c.f.len, x + 0.09), 0.04, 0.26, t - 0.7, t - 0.4, hex);
     } },
     { id: "console-cornice", styles: ["c19", "canal"], p: { c19: 0.4, canal: 0.12 }, wide: true, street: true, group: "crown", build: (c, s) => {
       if (c.roofKind === "gable") return;
       const t = c.top;
-      s.strip(c.f, 0, c.f.len, 0.04, t - 0.52, t - 0.26, CREAM2);
-      s.box(c.f, 0, c.f.len, 0, 0.28, t - 0.26, t - 0.1, CREAM2, true);
-      s.box(c.f, 0, c.f.len, 0, 0.38, t - 0.1, t, WHITE2, true);
+      s.strip(c.f, 0, c.f.len, 0.04, t - 0.52, t - 0.26, CREAM);
+      s.box(c.f, 0, c.f.len, 0, 0.28, t - 0.26, t - 0.1, CREAM, true);
+      s.box(c.f, 0, c.f.len, 0, 0.38, t - 0.1, t, WHITE, true);
       const piers = pierXs(c), ends = piers.length > 2 ? [piers[0], piers[Math.floor(piers.length / 2)], piers[piers.length - 1]] : piers;
-      for (const x of ends) for (const dx of [-0.14, 0.07]) s.box(c.f, Math.max(0, x + dx), Math.min(c.f.len, x + dx + 0.07), 0.04, 0.26, t - 0.52, t - 0.26, CREAM2);
+      for (const x of ends) for (const dx of [-0.14, 0.07]) s.box(c.f, Math.max(0, x + dx), Math.min(c.f.len, x + dx + 0.07), 0.04, 0.26, t - 0.52, t - 0.26, CREAM);
     } },
     { id: "corbel-roofline", styles: ["school"], p: 0.45, wide: true, street: true, group: "crown", build: (c, s) => {
       const t = c.top, brick = shadeHex2(c.wallHex, 0.82);
       s.box(c.f, 0, c.f.len, 0, 0.08, t - 0.62, t - 0.46, brick, true);
       s.box(c.f, 0, c.f.len, 0, 0.17, t - 0.46, t - 0.3, brick, true);
       s.box(c.f, 0, c.f.len, 0, 0.27, t - 0.3, t - 0.06, brick, true);
-      s.box(c.f, 0, c.f.len, 0, 0.33, t - 0.06, t + 0.06, CREAM2, true);
+      s.box(c.f, 0, c.f.len, 0, 0.33, t - 0.06, t + 0.06, CREAM, true);
     } },
     { id: "stepped-parapet", styles: ["school"], p: 0.2, wide: true, street: true, group: "crown", rise: 1.25, build: (c, s) => {
       if (c.f.len < 6) return;
@@ -12496,12 +12697,12 @@
       let z = t;
       for (const [a0, a1, h] of steps) {
         s.box(c.f, a0, a1, 0, 0.3, z, t + h, brick, false, true);
-        s.box(c.f, a0 - 0.04, a1 + 0.04, -0.02, 0.36, t + h, t + h + 0.08, CREAM2, true, true);
+        s.box(c.f, a0 - 0.04, a1 + 0.04, -0.02, 0.36, t + h, t + h + 0.08, CREAM, true, true);
         z = t + h;
       }
     } },
     { id: "white-fascia", styles: ["postwar", "modern", "tower"], p: { postwar: 0.5, modern: 0.35, tower: 0.25 }, wide: true, group: "crown", build: (c, s) => {
-      s.box(c.f, 0, c.f.len, 0, 0.22, c.top - 0.42, c.top, WHITE2, true);
+      s.box(c.f, 0, c.f.len, 0, 0.22, c.top - 0.42, c.top, WHITE, true);
     } },
     // --- Doors ------------------------------------------------------------------------------------
     { id: "door-surround", styles: CANAL, p: { canal: 0.5, c19: 0.4 }, street: true, group: "door-frame", build: (c, s, r) => {
@@ -12512,25 +12713,30 @@
       const d = doorSpan(c);
       if (!d) return;
       const l = d.x - d.hw, rr = d.x + d.hw, top = d.z1 + 0.04;
-      s.box(c.f, l - 0.2, l, 0, 0.1, d.z0, top, WHITE2);
-      s.box(c.f, rr, rr + 0.2, 0, 0.1, d.z0, top, WHITE2);
-      s.box(c.f, l - 0.3, rr + 0.3, 0, 0.2, top, top + 0.22, WHITE2, true);
-      if (r < 0.5) s.box(c.f, l - 0.36, rr + 0.36, 0, 0.26, top + 0.22, top + 0.3, WHITE2, true);
+      s.box(c.f, l - 0.2, l, 0, 0.1, d.z0, top, WHITE);
+      s.box(c.f, rr, rr + 0.2, 0, 0.1, d.z0, top, WHITE);
+      s.box(c.f, l - 0.3, rr + 0.3, 0, 0.2, top, top + 0.22, WHITE, true);
+      if (r < 0.5) s.box(c.f, l - 0.36, rr + 0.36, 0, 0.26, top + 0.22, top + 0.3, WHITE, true);
       if (openingsOf(c).door.fanlight) {
         const fz0 = d.z1 - (d.z1 - d.z0) * 0.28;
-        s.strip(c.f, l, rr, 0.05, fz0 - 0.04, fz0, WHITE2);
-        for (const k of [-0.5, 0, 0.5]) s.strip(c.f, d.x + k * d.hw * 0.7 - 0.02, d.x + k * d.hw * 0.7 + 0.02, 0.05, fz0, d.z1 - 0.04, WHITE2);
+        s.strip(c.f, l, rr, 0.05, fz0 - 0.04, fz0, WHITE);
+        for (const k of [-0.5, 0, 0.5]) s.strip(c.f, d.x + k * d.hw * 0.7 - 0.02, d.x + k * d.hw * 0.7 + 0.02, 0.05, fz0, d.z1 - 0.04, WHITE);
       }
     } },
     { id: "portiek", styles: CANAL, p: { c19: 0.35, canal: 0.06 }, street: true, group: "door-frame", build: (c, s) => {
       const d = doorSpan(c);
       if (!d || !c.groundLevel) return;
       const l = d.x - d.hw - 0.05, rr = d.x + d.hw + 0.05, top = d.z1 + 0.3;
-      s.box(c.f, l - 0.22, l, 0, 0.14, c.base, top, STONE2);
-      s.box(c.f, rr, rr + 0.22, 0, 0.14, c.base, top, STONE2);
-      s.box(c.f, l - 0.26, rr + 0.26, 0, 0.18, top - 0.3, top + 0.12, STONE2, true);
-      s.box(c.f, d.x - 0.12, d.x + 0.12, 0, 0.22, top - 0.32, top + 0.16, WHITE2, true);
-      for (let k = 0; k < 4; k++) s.box(c.f, l + 0.02, rr - 0.02, 0, 0.75 - k * 0.18, c.base + k * 0.2, c.base + (k + 1) * 0.2, STONE2);
+      s.box(c.f, l - 0.22, l, 0, 0.14, c.base, top, STONE);
+      s.box(c.f, rr, rr + 0.22, 0, 0.14, c.base, top, STONE);
+      s.box(c.f, l - 0.26, rr + 0.26, 0, 0.18, top - 0.3, top + 0.12, STONE, true);
+      s.box(c.f, d.x - 0.12, d.x + 0.12, 0, 0.22, top - 0.32, top + 0.16, WHITE, true);
+      if (stoopDoorOn()) {
+        const h = d.z0 - c.base, n = h >= DOOR_STEP.minM ? Math.max(1, Math.round(h / DOOR_STEP.riseM)) : 0;
+        for (let k = 0; k < n; k++) s.box(c.f, l + 0.02, rr - 0.02, 0, DOOR_STEP.topM + (n - 1 - k) * DOOR_STEP.treadM, c.base + k * h / n, c.base + (k + 1) * h / n, STONE);
+        return;
+      }
+      for (let k = 0; k < 4; k++) s.box(c.f, l + 0.02, rr - 0.02, 0, 0.75 - k * 0.18, c.base + k * 0.2, c.base + (k + 1) * 0.2, STONE);
     } },
     { id: "brick-door-arch", styles: ["school"], p: 0.4, street: true, group: "door-frame", build: (c, s) => {
       const d = doorSpan(c);
@@ -12550,8 +12756,8 @@
       const n = all ? 1 : Math.max(1, Math.min(3, c.layout.storeys, Math.floor(s.room() / Math.max(1, spans(0).length * 44))));
       for (let k = 0; k < n; k++) for (const w of spans(k)) {
         const a0 = w.x - w.hw - 0.12, a1 = w.x + w.hw + 0.12, z = w.z0 - 0.02;
-        s.box(c.f, a0, a1, 0, 0.42, z - 0.1, z, STONE2, true);
-        for (const x of [a0 + 0.14, a1 - 0.14]) s.strip(c.f, x - 0.07, x + 0.07, 0.3, z - 0.32, z - 0.1, STONE2);
+        s.box(c.f, a0, a1, 0, 0.42, z - 0.1, z, STONE, true);
+        for (const x of [a0 + 0.14, a1 - 0.14]) s.strip(c.f, x - 0.07, x + 0.07, 0.3, z - 0.32, z - 0.1, STONE);
         s.strip(c.f, a0, a1, 0.4, z + 0.86, z + 0.92, IRON, 0.04);
         s.strip(c.f, a0, a1, 0.4, z + 0.1, z + 0.14, IRON, 0.03);
         for (let i = 0; i < 4; i++) {
@@ -12562,8 +12768,8 @@
     } },
     // --- Windows ---------------------------------------------------------------------------------
     { id: "window-sills", styles: ["canal", "c19", "school"], p: { canal: 0.6, c19: 0.5, school: 0.35 }, wide: true, build: (c, s, r) => {
-      const hex2 = c.style === "school" || r < 0.25 ? STONE2 : WHITE2, n = storeysThatFit(c, s, 4, 6);
-      for (let k = -1; k < n; k++) for (const w of windowSpans(c, k)) s.strip(c.f, w.x - w.hw - 0.07, w.x + w.hw + 0.07, 0.11, w.z0 - 0.08, w.z0, hex2);
+      const hex = c.style === "school" || r < 0.25 ? STONE : WHITE, n = storeysThatFit(c, s, 4, 6);
+      for (let k = -1; k < n; k++) for (const w of windowSpans(c, k)) s.strip(c.f, w.x - w.hw - 0.07, w.x + w.hw + 0.07, 0.11, w.z0 - 0.08, w.z0, hex);
     } },
     { id: "white-lintels", styles: CANAL, p: { canal: 0.4, c19: 0.12 }, wide: true, group: "window-head", build: (c, s, r) => {
       const o = openingsOf(c);
@@ -12572,21 +12778,21 @@
       const key = !restrained && r < 0.55, n = storeysThatFit(c, s, key ? 8 : 4, 5);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
         if (o.upper.arch) {
-          s.strip(c.f, w.x - 0.1, w.x + 0.1, 0.07, w.z1 + 0.02, w.z1 + 0.26, WHITE2);
+          s.strip(c.f, w.x - 0.1, w.x + 0.1, 0.07, w.z1 + 0.02, w.z1 + 0.26, WHITE);
           continue;
         }
-        s.strip(c.f, w.x - w.hw - (restrained ? 0.03 : 0.1), w.x + w.hw + (restrained ? 0.03 : 0.1), restrained ? 0.025 : 0.05, w.z1 + 0.02, w.z1 + (restrained ? 0.07 : 0.2), WHITE2);
-        if (key) s.strip(c.f, w.x - 0.09, w.x + 0.09, 0.09, w.z1 + 0.01, w.z1 + 0.27, WHITE2);
+        s.strip(c.f, w.x - w.hw - (restrained ? 0.03 : 0.1), w.x + w.hw + (restrained ? 0.03 : 0.1), restrained ? 0.025 : 0.05, w.z1 + 0.02, w.z1 + (restrained ? 0.07 : 0.2), WHITE);
+        if (key) s.strip(c.f, w.x - 0.09, w.x + 0.09, 0.09, w.z1 + 0.01, w.z1 + 0.27, WHITE);
       }
     } },
     { id: "stucco-hoods", styles: CANAL, p: { c19: 0.5, canal: 0.12 }, wide: true, group: "window-head", build: (c, s, r) => {
       if (openingsOf(c).ribbon || c.recipe?.windowHead === "segmental") return;
       const restrained = !!c.recipe && c.recipe.trimDensity !== "ornate";
-      const hex2 = r < 0.6 ? WHITE2 : CREAM2, n = storeysThatFit(c, s, 6, 5);
+      const hex = r < 0.6 ? WHITE : CREAM, n = storeysThatFit(c, s, 6, 5);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
         const a0 = w.x - w.hw - (restrained ? 0.04 : 0.14), a1 = w.x + w.hw + (restrained ? 0.04 : 0.14);
-        s.strip(c.f, a0, a1, restrained ? 0.04 : 0.14, w.z1 + 0.03, w.z1 + (restrained ? 0.09 : 0.2), hex2);
-        s.slope(c.f, a0, a1, 0, restrained ? 0.04 : 0.14, w.z1 + (restrained ? 0.12 : 0.3), w.z1 + (restrained ? 0.09 : 0.2), hex2);
+        s.strip(c.f, a0, a1, restrained ? 0.04 : 0.14, w.z1 + 0.03, w.z1 + (restrained ? 0.09 : 0.2), hex);
+        s.slope(c.f, a0, a1, 0, restrained ? 0.04 : 0.14, w.z1 + (restrained ? 0.12 : 0.3), w.z1 + (restrained ? 0.09 : 0.2), hex);
       }
     } },
     { id: "white-window-frames", styles: CANAL, p: { canal: 0.3, c19: 0.35 }, wide: true, build: (c, s) => {
@@ -12595,7 +12801,7 @@
       const groundCost = windowSpans(c, -1).length * 12;
       const n = Math.max(0, Math.min(5, c.layout.storeys, Math.floor((s.room() - groundCost) / Math.max(12, windowSpans(c, 0).length * 12))));
       for (let k = -1; k < n; k++) for (const w of windowSpans(c, k)) {
-        const colour = c.recipe?.frameHex ?? WHITE2;
+        const colour = c.recipe?.frameHex ?? WHITE;
         const restrained = !!c.recipe && c.recipe.trimDensity !== "ornate", frame = restrained ? 0.025 : 0.07, out = restrained ? 0.025 : 0.05;
         s.strip(c.f, Math.max(0, w.x - w.hw - frame), w.x - w.hw + 0.01, out, w.z0, Math.min(c.top, w.z1 + 0.04), colour);
         s.strip(c.f, w.x + w.hw - 0.01, Math.min(c.f.len, w.x + w.hw + frame), out, w.z0, Math.min(c.top, w.z1 + 0.04), colour);
@@ -12605,7 +12811,7 @@
     { id: "eared-surrounds", styles: CANAL, p: 0, wide: true, group: "window-head", build: (c, s) => {
       const o = openingsOf(c);
       if (o.ribbon || o.upper.arch || c.recipe?.windowHead === "segmental") return;
-      const S = EARED_SURROUND, colour = c.recipe?.frameHex ?? WHITE2, n = storeysThatFit(c, s, 20, 5);
+      const S = EARED_SURROUND, colour = c.recipe?.frameHex ?? WHITE, n = storeysThatFit(c, s, 20, 5);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
         const l = w.x - w.hw, r = w.x + w.hw, head = Math.min(c.top, w.z1 + S.t);
         if (l - S.t - S.ear < 0 || r + S.t + S.ear > c.f.len || head <= w.z1) continue;
@@ -12617,24 +12823,24 @@
       }
     } },
     { id: "school-window-bars", styles: ["school"], p: 0.4, wide: true, build: (c, s, r) => {
-      const hex2 = pickOf(SCHOOL_FRAMES, r), n = storeysThatFit(c, s, 12, 4);
+      const hex = pickOf(SCHOOL_FRAMES, r), n = storeysThatFit(c, s, 12, 4);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
         const zt = w.z1 - (w.z1 - w.z0) * 0.3;
-        s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.04, zt - 0.03, zt + 0.03, hex2);
-        for (const f4 of [-1 / 3, 1 / 3]) s.strip(c.f, w.x + f4 * w.hw * 2 - 0.025, w.x + f4 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex2);
+        s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.04, zt - 0.03, zt + 0.03, hex);
+        for (const f4 of [-1 / 3, 1 / 3]) s.strip(c.f, w.x + f4 * w.hw * 2 - 0.025, w.x + f4 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex);
       }
     } },
     // --- Bands and courses ---------------------------------------------------------------------
     { id: "floor-cornices", styles: CANAL, p: { canal: 0.3, c19: 0.2 }, wide: true, build: (c, s, r) => {
-      const hex2 = r < 0.7 ? WHITE2 : STONE2;
+      const hex = r < 0.7 ? WHITE : STONE;
       if (rowBands(c, s, "floor-cornices", ROW_BANDS.floorHex)) return;
       for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
         const z = storeyZ(c, k);
-        s.strip(c.f, 0, c.f.len, 0.08, c.bandM ? z - c.bandM / 2 : z - 0.03, c.bandM ? z + c.bandM / 2 : z + 0.04, hex2);
+        s.strip(c.f, 0, c.f.len, 0.08, c.bandM ? z - c.bandM / 2 : z - 0.03, c.bandM ? z + c.bandM / 2 : z + 0.04, hex);
       }
     } },
     { id: "speklagen", styles: CANAL, p: 0, wide: true, build: (c, s) => {
-      if (rowBands(c, s, "speklagen", CREAM2)) return;
+      if (rowBands(c, s, "speklagen", CREAM)) return;
       const o = openingsOf(c), l = c.layout, n = Math.min(6, l.storeys);
       const zones = [[c.base + (o.ground?.head ?? o.door.top) * l.groundM, storeyZ(c, 0) + o.upper.sill * l.storeyM]];
       for (let k = 0; k < n - 1; k++) zones.push([storeyZ(c, k) + o.upper.head * l.storeyM, storeyZ(c, k + 1) + o.upper.sill * l.storeyM]);
@@ -12644,42 +12850,42 @@
         const gap = (Math.min(z1, c.top) - z0 - count * SPEKLAAG.h) / (count + 1);
         for (let i = 0; i < count; i++) {
           const a = z0 + gap * (i + 1) + SPEKLAAG.h * i;
-          s.strip(c.f, 0, c.f.len, SPEKLAAG.out, a, a + SPEKLAAG.h, CREAM2);
+          s.strip(c.f, 0, c.f.len, SPEKLAAG.out, a, a + SPEKLAAG.h, CREAM);
         }
       }
     } },
     { id: "string-courses", styles: CANAL, p: { c19: 0.45, canal: 0.1 }, wide: true, build: (c, s) => {
-      if (rowBands(c, s, "string-courses", CREAM2)) return;
+      if (rowBands(c, s, "string-courses", CREAM)) return;
       const o = openingsOf(c);
       for (let k = 0; k < Math.min(6, c.layout.storeys); k++) {
         const z = storeyZ(c, k) + o.upper.sill * c.layout.storeyM;
-        s.strip(c.f, 0, c.f.len, 0.06, c.bandM ? z - 0.04 - c.bandM : z - 0.1, z - 0.04, CREAM2);
+        s.strip(c.f, 0, c.f.len, 0.06, c.bandM ? z - 0.04 - c.bandM : z - 0.1, z - 0.04, CREAM);
       }
     } },
     { id: "ribbon-bands", styles: ["school"], p: 0.35, wide: true, build: (c, s, r) => {
-      const hex2 = r < 0.6 ? CREAM2 : WHITE2;
+      const hex = r < 0.6 ? CREAM : WHITE;
       for (let k = 0; k < Math.min(5, c.layout.storeys); k++) {
         const w = windowSpans(c, k)[0];
         if (!w) continue;
-        s.strip(c.f, 0, c.f.len, 0.06, w.z0 - 0.14, w.z0 - 0.02, hex2);
-        s.strip(c.f, 0, c.f.len, 0.06, w.z1 + 0.04, w.z1 + 0.14, hex2);
+        s.strip(c.f, 0, c.f.len, 0.06, w.z0 - 0.14, w.z0 - 0.02, hex);
+        s.strip(c.f, 0, c.f.len, 0.06, w.z1 + 0.04, w.z1 + 0.14, hex);
       }
     } },
     { id: "floor-slab-edges", styles: ["postwar", "modern", "tower"], p: { postwar: 0.4, modern: 0.25, tower: 0.3 }, wide: true, build: (c, s) => {
       for (let k = 0; k < Math.min(10, c.layout.storeys); k++) {
         const z = storeyZ(c, k);
-        s.strip(c.f, 0, c.f.len, 0.1, z - 0.12, z + 0.1, WHITE2);
+        s.strip(c.f, 0, c.f.len, 0.1, z - 0.12, z + 0.1, WHITE);
       }
     } },
     // --- Piers, pilasters, fins ------------------------------------------------------------------
     { id: "corner-pilasters", styles: CANAL, p: { canal: 0.22, c19: 0.3 }, wide: true, street: true, build: (c, s, r) => {
       if (c.layout.storeys < 1) return;
-      const hex2 = pilasterHex(c, r < 0.6 ? WHITE2 : STONE2), z0 = storeyZ(c, 0) - 0.15, z1 = c.top - 0.45;
+      const hex = pilasterHex(c, r < 0.6 ? WHITE : STONE), z0 = storeyZ(c, 0) - 0.15, z1 = c.top - 0.45;
       const xs = c.f.len >= 9 && r < 0.3 ? pierXs(c) : [0, c.f.len];
       for (const x of xs.slice(0, 6)) {
         const a0 = Math.max(0, Math.min(c.f.len - 0.42, x - 0.21)), a1 = a0 + 0.42;
-        s.box(c.f, a0, a1, 0, 0.1, z0, z1, hex2, true);
-        s.box(c.f, a0 - 0.05, a1 + 0.05, 0, 0.16, z1, z1 + 0.18, hex2, true);
+        s.box(c.f, a0, a1, 0, 0.1, z0, z1, hex, true);
+        s.box(c.f, a0 - 0.05, a1 + 0.05, 0, 0.16, z1, z1 + 0.18, hex, true);
       }
     } },
     { id: "brick-fins", styles: ["school"], p: 0.35, wide: true, street: true, build: (c, s) => {
@@ -12693,46 +12899,46 @@
       const fit = fitProjectionFor(c.id, "oriel", c.f.len * (r < 0.5 ? 0.5 : 0.3), 1.38, [0, 1].filter((k2) => k2 < Math.min(2, c.layout.storeys - 1)).flatMap((k2) => windowSpans(c, k2)), c.f.len);
       if (!fit) return;
       const x = fit.x, k = fit.scale, z0 = storeyZ(c, 0) + 0.1, z1 = storeyZ(c, Math.min(2, c.layout.storeys - 1)) - 0.1;
-      const glassZ0 = z0 + 0.7, glassZ1 = z1 - 0.35, frame = c.style === "school" ? pickOf(SCHOOL_FRAMES, r) : WHITE2;
+      const glassZ0 = z0 + 0.7, glassZ1 = z1 - 0.35, frame = c.style === "school" ? pickOf(SCHOOL_FRAMES, r) : WHITE;
       s.box(c.f, x - 0.75 * k, x + 0.75 * k, 0, 0.4, z0 - 0.4, z0, SANDSTONE, true);
       const body = shadeHex2(c.wallHex, 0.88);
       for (const [hw, o] of [[1.3, 0.2], [1.05, 0.38], [0.7, 0.5]]) s.box(c.f, x - hw * k, x + hw * k, 0, o, z0, z1, body, true);
       for (const [a0, a1, o] of [[-1.22, -1.1, 0.2], [-0.95, -0.8, 0.38], [-0.62, 0.62, 0.5], [0.8, 0.95, 0.38], [1.1, 1.22, 0.2]]) s.strip(c.f, x + a0 * k, x + a1 * k, o + 0.01, glassZ0, glassZ1, "#8ea6b4", 0.01);
       s.strip(c.f, x - 0.6 * k, x + 0.6 * k, 0.53, glassZ0 + (glassZ1 - glassZ0) * 0.68, glassZ0 + (glassZ1 - glassZ0) * 0.72, frame, 0.03);
-      s.box(c.f, x - 1.38 * k, x + 1.38 * k, 0, 0.56, z1, z1 + 0.14, c.style === "school" ? "#4f7a6a" : STONE2, true);
+      s.box(c.f, x - 1.38 * k, x + 1.38 * k, 0, 0.56, z1, z1 + 0.14, c.style === "school" ? "#4f7a6a" : STONE, true);
     } },
     // --- Ground floor -------------------------------------------------------------------------
     { id: "rusticated-plinth", styles: CANAL, p: { c19: 0.4, canal: 0.12 }, wide: true, street: true, group: "plinth", build: (c, s) => {
       if (!c.groundLevel || c.shopfront) return;
       const top = Math.min(c.base + 1.15, (windowSpans(c, -1)[0]?.z0 ?? c.base + 1.2) - 0.05);
-      for (let z = c.base; z < top - 0.12; z += 0.27) for (const [a0, a1] of aroundDoor(c, 0, c.f.len)) s.strip(c.f, a0, a1, 0.05, z, Math.min(top, z + 0.22), CREAM2);
-      for (const [a0, a1] of aroundDoor(c, 0, c.f.len, 0.05)) s.strip(c.f, a0, a1, 0.08, top, top + 0.08, WHITE2);
+      for (let z = c.base; z < top - 0.12; z += 0.27) for (const [a0, a1] of aroundDoor(c, 0, c.f.len)) s.strip(c.f, a0, a1, 0.05, z, Math.min(top, z + 0.22), CREAM);
+      for (const [a0, a1] of aroundDoor(c, 0, c.f.len, 0.05)) s.strip(c.f, a0, a1, 0.08, top, top + 0.08, WHITE);
     } },
     { id: "stone-plinth-band", styles: ["school"], p: 0.45, wide: true, group: "plinth", build: (c, s, r) => {
       if (!c.groundLevel) return;
-      const hex2 = r < 0.5 ? BLUESTONE : pickOf(GLAZED_TILE, r * 2);
+      const hex = r < 0.5 ? BLUESTONE : pickOf(GLAZED_TILE, r * 2);
       for (const [a0, a1] of aroundDoor(c, 0, c.f.len, 0.02)) {
-        s.strip(c.f, a0, a1, 0.05, c.base, c.base + 0.85, hex2);
-        s.strip(c.f, a0, a1, 0.08, c.base + 0.85, c.base + 0.95, CREAM2);
+        s.strip(c.f, a0, a1, 0.05, c.base, c.base + 0.85, hex);
+        s.strip(c.f, a0, a1, 0.08, c.base + 0.85, c.base + 0.95, CREAM);
       }
     } },
     // --- Canal-house specials -----------------------------------------------------------------
     { id: "warehouse-shutters", styles: ["canal"], p: 0.1, wide: true, street: true, group: "axis", build: (c, s, r) => {
       if (c.layout.storeys < 2 || c.f.len < 4.5) return;
-      const x = c.f.len / 2, hex2 = pickOf(LUIKEN, r), hw = Math.min(0.62, c.layout.bayWidthM * 0.13);
+      const x = c.f.len / 2, hex = pickOf(LUIKEN, r), hw = Math.min(0.62, c.layout.bayWidthM * 0.13);
       for (let k = 0; k < Math.min(4, c.layout.storeys); k++) {
         const z0 = storeyZ(c, k) + 0.25, z1 = storeyZ(c, k) + c.layout.storeyM * 0.82;
-        s.strip(c.f, x - hw - 0.08, x + hw + 0.08, 0.03, z0 - 0.08, z1 + 0.08, WHITE2);
-        s.box(c.f, x - hw, x + hw, 0, 0.08, z0, z1, hex2);
+        s.strip(c.f, x - hw - 0.08, x + hw + 0.08, 0.03, z0 - 0.08, z1 + 0.08, WHITE);
+        s.box(c.f, x - hw, x + hw, 0, 0.08, z0, z1, hex);
       }
     } },
     { id: "cornice-vases", styles: CANAL, p: { canal: 0.25, c19: 0.1 }, wide: true, street: true, atomic: true, rise: 1, build: (c, s) => {
       if (c.roofKind === "gable" || c.roofKind === "mansard") return;
       const xs = c.f.len >= 7 ? [0.3, c.f.len / 2, c.f.len - 0.3] : [0.3, c.f.len - 0.3];
       for (const x of xs) {
-        s.box(c.f, x - 0.17, x + 0.17, 0.12, 0.46, c.top, c.top + 0.22, WHITE2);
-        s.box(c.f, x - 0.12, x + 0.12, 0.17, 0.41, c.top + 0.22, c.top + 0.62, STONE2);
-        s.box(c.f, x - 0.05, x + 0.05, 0.24, 0.34, c.top + 0.62, c.top + 0.78, STONE2);
+        s.box(c.f, x - 0.17, x + 0.17, 0.12, 0.46, c.top, c.top + 0.22, WHITE);
+        s.box(c.f, x - 0.12, x + 0.12, 0.17, 0.41, c.top + 0.22, c.top + 0.62, STONE);
+        s.box(c.f, x - 0.05, x + 0.05, 0.24, 0.34, c.top + 0.62, c.top + 0.78, STONE);
       }
     } },
     // --- Amsterdam School specials ------------------------------------------------------------
@@ -12749,7 +12955,7 @@
       if (c.f.len < 8 || c.layout.storeys < 2) return;
       const L = c.f.len, w = 1.6, a0 = r < 0.5 ? 0 : L - w, brick = shadeHex2(c.wallHex, 0.86);
       s.box(c.f, a0, a0 + w, 0, 0.4, storeyZ(c, 0), c.top + 2, brick, true, true);
-      s.box(c.f, a0 - 0.05, a0 + w + 0.05, -0.05, 0.48, c.top + 2, c.top + 2.15, CREAM2, true, true);
+      s.box(c.f, a0 - 0.05, a0 + w + 0.05, -0.05, 0.48, c.top + 2, c.top + 2.15, CREAM, true, true);
       s.strip(c.f, a0 + w / 2 - 0.2, a0 + w / 2 + 0.2, 0.42, storeyZ(c, 1), c.top + 1.6, "#4d5f6b", 0.02);
     } }
   ];
@@ -12783,17 +12989,17 @@
     }
     return null;
   }
-  function wallSink(c, s, hex2) {
+  function wallSink(c, s, hex) {
     const f4 = c.f, base = c.base;
     const P2 = (p) => [f4.x0 + f4.ux * p[0] + f4.nx * p[2], f4.y0 + f4.uy * p[0] + f4.ny * p[2], base + p[1]];
     const N = (n) => [f4.ux * n[0] + f4.nx * n[2], f4.uy * n[0] + f4.ny * n[2], n[1]];
     return {
       // ExtraSink boxes leave out the back (against the wall) and the bottom unless asked: a stoop never needs either.
       box: (x0, x1, y0, y1, z0, z1) => {
-        s.box(f4, x0, x1, z0, z1, base + y0, base + y1, hex2);
+        s.box(f4, x0, x1, z0, z1, base + y0, base + y1, hex);
       },
       quad: (a, b, cc, d, n) => {
-        s.quad(P2(a), P2(b), P2(cc), P2(d), N(n), hex2);
+        s.quad(P2(a), P2(b), P2(cc), P2(d), N(n), hex);
       }
     };
   }
@@ -13313,7 +13519,7 @@ void cellTierSample(vec3 p, float dist, out vec3 c, out vec2 m) {
 #endif
 #if defined( USE_FOG ) && ! defined( DEPTH_FADE_LIMIT_ONLY )
 #if defined( FAR_WINDOWS ) && ! defined( CITY_WINDOW_SDF )
-  // ?farWindows on a look with painted windows only (storybook, ?windowSdf=0): the cell keeps its windows until
+  // ?farWindows with painted windows only (?windowSdf=0): the cell keeps its windows until
   // the screen-footprint tier flattens them; faces with no UV footprint (far prisms, UV 0) still take the depth fade.
   float farWinUv = max(length(dFdx(p.xy)), length(dFdy(p.xy)));
   if (farWinUv <= 0.0) far = max(far, ${DEPTH_FADE_DETAIL_GLSL("dist")});
@@ -13404,7 +13610,7 @@ vec3 cellDebugColour(float layer) {
   var WINDOW_SDF_FOOTPRINT = 1.25;
   var WINDOW_SDF_FADE_PX = [2.5, 5];
   var GLASS_STOPS = ["#6f8796", "#2f4350", "#1d2a33"];
-  var hexV3 = (hex2) => v32([parseInt(hex2.slice(1, 3), 16), parseInt(hex2.slice(3, 5), 16), parseInt(hex2.slice(5, 7), 16)]);
+  var hexV3 = (hex) => v32([parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
   var WINDOW_SDF_GLSL = (
     /* glsl */
     `
@@ -13541,7 +13747,7 @@ void windowSdf(vec2 uv, float layer, float weight, inout vec3 c, inout vec2 m) {
 
   // src/canalRecall/look/facadeShader.ts
   var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
-  var hexV32 = (hex2) => `vec3(${[1, 3, 5].map((i) => (parseInt(hex2.slice(i, i + 2), 16) / 255).toFixed(5)).join(", ")})`;
+  var hexV32 = (hex) => `vec3(${[1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(5)).join(", ")})`;
   function fieldAccessors() {
     const byte = (b) => `((frT${b >> 4}[${b >> 2 & 3}] >> ${(b & 3) * 8}u) & 255u)`;
     return FACADE_FIELDS.map((x) => {
@@ -13865,7 +14071,7 @@ vec3 facadeRecordColour(out vec2 m) {
     const s = v / 255;
     return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
   };
-  var linHex = (hex2) => [1, 3, 5].map((i) => lin2(parseInt(hex2.slice(i, i + 2), 16)));
+  var linHex = (hex) => [1, 3, 5].map((i) => lin2(parseInt(hex.slice(i, i + 2), 16)));
   var GLASS_ENV_LINEAR = {
     zenith: linHex(GLASS_ENV_COLOURS.zenith),
     horizon: linHex(GLASS_ENV_COLOURS.horizon),
@@ -14054,7 +14260,6 @@ if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`
 precision highp sampler2DArray;
 uniform sampler2DArray cells;
 uniform sampler2DArray masks;
-uniform float flatColour;
 uniform float cityFade;
 uniform float wallGain;
 ${ROOF_TIER_GLSL}
@@ -14146,10 +14351,9 @@ ${FRAGMENT_FADE2}
 ${FRAGMENT_CELL}
   if (HL_PAINT(vHighlight)) {
     float hlShade = clamp(1.0 - (1.0 - vShade) * ${glslFloat2(HIGHLIGHT_SHADE_GAIN)}, 0.6, 1.0);
-    gl_FragColor = vec4(${HIGHLIGHT_SRGB} * (flatColour > 0.5 ? 1.0 : cityG) * hlShade, 1.0);
+    gl_FragColor = vec4(${HIGHLIGHT_SRGB} * cityG * hlShade, 1.0);
     return;
   }
-  if (flatColour > 0.5) cityC = vTint;
   cityC = hlDesat(cityC, vHighlight);
   gl_FragColor = vec4(cityC * vShade, 1.0);
 #ifdef CELL_DEBUG_RHO
@@ -14184,7 +14388,6 @@ ${FACADE_RECORD_VERTEX_BODY}`
   var RECORD_FRAGMENT_DECLS = (
     /* glsl */
     `
-uniform float flatColour;
 uniform float cityFade;
 uniform float wallGain;
 ${FACADE_RECORD_GLSL}
@@ -14899,6 +15102,52 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/retailFit/historicPui.ts
   var STAGED_PUIS = historic_puis_default.puis ?? {};
 
+  // src/canalRecall/wallDressFit.ts
+  var DRESS_FIT_DEFAULT = true;
+  function dressFitEnabled(search, env) {
+    const q2 = search ? /[?&]dressFit=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? DRESS_FIT_DEFAULT : v === "1";
+  }
+  var cached6;
+  function dressFitOn() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallDressFit === "boolean") return g3.__canalRecallDressFit;
+    return cached6 ??= dressFitEnabled(g3.location?.search ?? null, g3.process?.env?.DRESS_FIT ?? null);
+  }
+  function anchorXs(c) {
+    return [c.runStart !== false ? 0.5 : null, c.runEnd !== false ? c.f.len - 0.5 : null].filter((x) => x !== null);
+  }
+  var SHUTTER = {
+    /** Gap between the window's edge and its shutter, and the shutter's widest leaf (m). */
+    gapM: 0.03,
+    maxM: 0.6,
+    minM: 0.25,
+    /** Proud of the wall (m). */
+    out: 0.06,
+    /** Windows dressed per facet, as before. */
+    perWall: 3
+  };
+  function groundShutters(c, s, hex) {
+    if (!c.groundLevel || c.shopfront) return false;
+    const doors = doorSpans(c);
+    const spans = windowSpans(c, -1).filter((w) => !doors.some((d) => Math.abs(w.x - d.x) <= 1e-6 && Math.abs(w.hw - d.hw) <= 1e-6));
+    const blockers = [...spans, ...doors];
+    const free = (a, b, own) => a >= 0 && b <= c.f.len && blockers.every((o) => o === own || b <= o.x - o.hw || a >= o.x + o.hw);
+    let drawn = 0;
+    for (const w of spans) {
+      if (drawn >= SHUTTER.perWall) break;
+      const leaf = Math.min(SHUTTER.maxM, w.hw);
+      if (leaf < SHUTTER.minM || w.z1 - w.z0 < 0.6) continue;
+      const l = [w.x - w.hw - SHUTTER.gapM - leaf, w.x - w.hw - SHUTTER.gapM];
+      const r = [w.x + w.hw + SHUTTER.gapM, w.x + w.hw + SHUTTER.gapM + leaf];
+      if (!free(l[0], l[1], w) || !free(r[0], r[1], w)) continue;
+      for (const [a, b] of [l, r]) s.box(c.f, a, b, 0, SHUTTER.out, w.z0, w.z1, hex);
+      drawn++;
+    }
+    return drawn > 0;
+  }
+
   // src/canalRecall/postwarKit/components.ts
   var STYLES = ["postwar", "modern", "tower"];
   var BAND = { depth: 1.3, slab: 0.18, rail: 1, inset: 0.3, maxStoreys: 8 };
@@ -14919,33 +15168,33 @@ ${HIGHLIGHT_GLSL}`
   var axes = (c) => windowSpans(c, 0).map((w) => w.x).sort((a, b) => Math.abs(a - c.f.len / 2) - Math.abs(b - c.f.len / 2) || a - b);
   function balconyBand(c, s) {
     if (!onReadFace(c)) return;
-    const hex2 = c.postwarKit?.balconyHex;
-    if (!hex2 || c.f.len < 3 && !c.postwarKit?.curved) return;
+    const hex = c.postwarKit?.balconyHex;
+    if (!hex || c.f.len < 3 && !c.postwarKit?.curved) return;
     const a0 = c.postwarKit?.joinStart ? 0 : BAND.inset, a1 = c.f.len - (c.postwarKit?.joinEnd ? 0 : BAND.inset);
     for (let k = 0; k < upperStoreys(c, BAND.maxStoreys); k++) {
       const z = storeyZ(c, k);
       if (z + BAND.rail > c.top - 0.2) break;
       s.box(c.f, a0, a1, 0, BAND.depth, z - BAND.slab, z, "#d8d5ce", true);
-      s.strip(c.f, a0, a1, BAND.depth, z, z + BAND.rail, hex2, 0.06);
+      s.strip(c.f, a0, a1, BAND.depth, z, z + BAND.rail, hex, 0.06);
     }
   }
   function roundBalconies(c, s) {
     if (!onReadFace(c)) return;
-    const hex2 = c.postwarKit?.balconyHex;
-    if (!hex2 || c.f.len < 4) return;
+    const hex = c.postwarKit?.balconyHex;
+    if (!hex || c.f.len < 4) return;
     const xs = axes(c).filter((x) => x - ROUND.steps[0][0] > 0.1 && x + ROUND.steps[0][0] < c.f.len - 0.1);
     if (!xs.length) return;
     const picks = c.f.len < 14 ? [xs[0]] : [xs.reduce((a, b) => b < a ? b : a), xs.reduce((a, b) => b > a ? b : a)];
     for (let k = 0; k < upperStoreys(c, ROUND.maxStoreys); k++) {
       const z = storeyZ(c, k);
       if (z + ROUND.rail > c.top - 0.2) break;
-      for (const x of picks) for (const [hw, d] of ROUND.steps) s.box(c.f, x - hw, x + hw, 0, d, z - ROUND.slab, z + ROUND.rail, hex2, true);
+      for (const x of picks) for (const [hw, d] of ROUND.steps) s.box(c.f, x - hw, x + hw, 0, d, z - ROUND.slab, z + ROUND.rail, hex, true);
     }
   }
   function projectingBalconies(c, s) {
     if (!onReadFace(c)) return;
-    const hex2 = c.postwarKit?.balconyHex;
-    if (!hex2) return;
+    const hex = c.postwarKit?.balconyHex;
+    if (!hex) return;
     const xs = axes(c).filter((x) => x - PROJECT.halfW > 0.05 && x + PROJECT.halfW < c.f.len - 0.05).sort((a, b) => a - b);
     const every = xs.filter((_, i) => i % 2 === 0).slice(0, PROJECT.perStorey);
     for (let k = 0; k < upperStoreys(c, PROJECT.maxStoreys); k++) {
@@ -14953,7 +15202,7 @@ ${HIGHLIGHT_GLSL}`
       if (z + PROJECT.rail > c.top - 0.2) break;
       for (const x of every) {
         s.box(c.f, x - PROJECT.halfW, x + PROJECT.halfW, 0, PROJECT.depth, z - PROJECT.slab, z, "#d8d5ce", true);
-        s.strip(c.f, x - PROJECT.halfW, x + PROJECT.halfW, PROJECT.depth, z, z + PROJECT.rail, hex2, 0.06);
+        s.strip(c.f, x - PROJECT.halfW, x + PROJECT.halfW, PROJECT.depth, z, z + PROJECT.rail, hex, 0.06);
       }
     }
   }
@@ -15008,13 +15257,13 @@ ${HIGHLIGHT_GLSL}`
     const xa = x - halfW, xb = x + halfW, inset = plan === "box" ? 0 : depth * BAY.cant / 0.7;
     return [[[xa, 0], [xa + inset, depth]], [[xa + inset, depth], [xb - inset, depth]], [[xb - inset, depth], [xb, 0]]];
   }
-  function bayQuad(c, s, q2, u0, u1, out, z0, z1, hex2) {
+  function bayQuad(c, s, q2, u0, u1, out, z0, z1, hex) {
     const f4 = c.f, [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, no = dx / l;
     const P2 = (u, z) => {
       const X = a[0] + dx * u + nx * out, O = a[1] + dy * u + no * out;
       return [f4.x0 + f4.ux * X + f4.nx * O, f4.y0 + f4.uy * X + f4.ny * O, z];
     };
-    s.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f4.ux * nx + f4.nx * no, f4.uy * nx + f4.ny * no, 0], hex2);
+    s.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f4.ux * nx + f4.nx * no, f4.uy * nx + f4.ny * no, 0], hex);
   }
   function bayStack(c, s, x, body, frame, glass) {
     const n = upperStoreys(c, ERKER.maxStoreys), z0 = storeyZ(c, 0) - 0.1, z1 = Math.min(c.top - 0.3, storeyZ(c, n));
@@ -15120,7 +15369,7 @@ ${HIGHLIGHT_GLSL}`
     const a0 = target.x - width / 2, a1 = target.x + width / 2;
     depth = Math.max(0.4, Math.min(1.2, depth));
     const divided = historic || c.recipe?.sash === "paired-transom";
-    const railHex = joint ? c.recipe?.frameHex ?? WHITE3 : IRON2;
+    const railHex = joint ? c.recipe?.frameHex ?? WHITE2 : IRON2;
     const sideBands = joint && a0 >= 0.11 && a1 <= c.f.len - 0.11;
     const levels = Math.min(historic ? 3 : 8, c.layout.storeys, Math.floor((s.room() - (sideBands ? 8 : 0)) / (divided ? 56 : 52)));
     if (levels < 1) return;
@@ -15137,7 +15386,7 @@ ${HIGHLIGHT_GLSL}`
       s.box(c.f, a0, a1, 0, depth, deck - 0.08, deck, CONCRETE, true);
       const glass = Math.min(opening2.z0 + 8e-3, opening2.z1 - 0.04);
       if (glass > deck + 0.05) {
-        const l = opening2.x - opening2.hw, right = opening2.x + opening2.hw, frame = c.recipe?.frameHex ?? WHITE3;
+        const l = opening2.x - opening2.hw, right = opening2.x + opening2.hw, frame = c.recipe?.frameHex ?? WHITE2;
         s.strip(c.f, l + 0.015, right - 0.015, 0.012, deck + 0.035, glass, GLASS3, 6e-3);
         s.strip(c.f, l - 0.015, l + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
         s.strip(c.f, right - 0.015, right + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
@@ -15155,10 +15404,10 @@ ${HIGHLIGHT_GLSL}`
       s.commit();
     }
   }
-  var STONE3 = "#cfc6b4";
+  var STONE2 = "#cfc6b4";
   var IRON2 = "#26282b";
   var WOOD = "#5a4030";
-  var WHITE3 = "#efece4";
+  var WHITE2 = "#efece4";
   var GREEN = "#3f7a3a";
   var DARKGREEN = "#2c4f33";
   var CONCRETE = "#b9b5ac";
@@ -15174,9 +15423,9 @@ ${HIGHLIGHT_GLSL}`
   var doorX = (c) => c.layout.doorBays.length ? (c.layout.doorBays[0] + openingsOf(c).door.axis) * c.layout.bayWidthM : null;
   var storeyZ2 = (c, s) => c.base + c.layout.groundM + s * c.layout.storeyM;
   var ALL = ["canal", "c19", "school", "postwar", "modern", "tower"];
-  function roofBox(c, s, u0, u1, v0, v1, z0, z1, hex2) {
+  function roofBox(c, s, u0, u1, v0, v1, z0, z1, hex) {
     const { cx: cx2, cy, ux, uy } = c.rect, vx = -uy, vy = ux;
-    return s.box({ x0: cx2 + vx * v0, y0: cy + vy * v0, ux, uy, nx: vx, ny: vy, len: 0 }, u0, u1, 0, v1 - v0, z0, z1, hex2, false);
+    return s.box({ x0: cx2 + vx * v0, y0: cy + vy * v0, ux, uy, nx: vx, ny: vy, len: 0 }, u0, u1, 0, v1 - v0, z0, z1, hex, false);
   }
   var STREET_FURNITURE = [
     // --- Canal houses --------------------------------------------------------------
@@ -15191,10 +15440,20 @@ ${HIGHLIGHT_GLSL}`
       s.slope(c.f, x - 0.35, x + 0.35, 0, 1.1, c.top - 0.05, c.top - 0.4, WOOD);
     } },
     { id: "stoop", group: "stoop", styles: ["canal"], p: 0.5, build: (c, s) => {
-      if (c.stoop && specStoopExtra(c, s)) return;
+      if (c.stoop && specStoopExtra(c, s)) {
+        if (stoopDoorOn()) {
+          const g3 = genericStoopPlan(c);
+          if (g3) raisedDoor(c, s, c.base + g3.plan.landing.top);
+        }
+        return;
+      }
       const x = doorX(c);
       if (x == null || !c.groundLevel) return;
-      for (let k = 0; k < 3; k++) s.box(c.f, x - 0.75, x + 0.75, 0, 1.2 - k * 0.35, c.base + k * 0.18, c.base + (k + 1) * 0.18, STONE3);
+      if (stoopDoorOn()) {
+        doorStep(c, s);
+        return;
+      }
+      for (let k = 0; k < 3; k++) s.box(c.f, x - 0.75, x + 0.75, 0, 1.2 - k * 0.35, c.base + k * 0.18, c.base + (k + 1) * 0.18, STONE2);
       if (hash012(`${c.id}:rail`) < 0.6) for (const dx of [-0.75, 0.72]) {
         s.box(c.f, x + dx, x + dx + 0.03, 0.1, 1.2, c.base + 0.75, c.base + 0.79, IRON2);
         s.box(c.f, x + dx, x + dx + 0.03, 1.12, 1.16, c.base, c.base + 0.79, IRON2);
@@ -15203,8 +15462,12 @@ ${HIGHLIGHT_GLSL}`
     { id: "double-stoop", group: "stoop", styles: ["canal"], p: 0.08, build: (c, s) => {
       const x = doorX(c);
       if (x == null || !c.groundLevel) return;
-      s.box(c.f, x - 0.7, x + 0.7, 0, 1, c.base, c.base + 0.75, STONE3);
-      for (const side of [-1, 1]) for (let k = 0; k < 3; k++) s.box(c.f, x + side * (0.7 + k * 0.3) - (side > 0 ? 0 : 0.3), x + side * (0.7 + k * 0.3) + (side > 0 ? 0.3 : 0), 0.1, 0.95, c.base, c.base + 0.75 - k * 0.25, STONE3);
+      if (stoopDoorOn()) {
+        doorStep(c, s);
+        return;
+      }
+      s.box(c.f, x - 0.7, x + 0.7, 0, 1, c.base, c.base + 0.75, STONE2);
+      for (const side of [-1, 1]) for (let k = 0; k < 3; k++) s.box(c.f, x + side * (0.7 + k * 0.3) - (side > 0 ? 0 : 0.3), x + side * (0.7 + k * 0.3) + (side > 0 ? 0.3 : 0), 0.1, 0.95, c.base, c.base + 0.75 - k * 0.25, STONE2);
     } },
     { id: "basement-well", styles: ["canal", "c19"], p: 0.25, build: (c, s) => {
       if (!c.groundLevel || c.shopfront) return;
@@ -15214,7 +15477,7 @@ ${HIGHLIGHT_GLSL}`
       for (const dx of [-0.6, -0.3, 0, 0.3, 0.6]) s.strip(c.f, x + dx - 0.015, x + dx + 0.015, 0.62, c.base, c.base + 0.74, IRON2, 0.03);
     } },
     { id: "wall-anchors", styles: ["canal"], p: 0.5, build: (c, s) => {
-      for (let k = 0; k < Math.min(3, c.layout.storeys); k++) for (const x of [0.5, c.f.len - 0.5]) {
+      for (let k = 0; k < Math.min(3, c.layout.storeys); k++) for (const x of dressFitOn() ? anchorXs(c) : [0.5, c.f.len - 0.5]) {
         const z = storeyZ2(c, k) - 0.1;
         s.box(c.f, x - 0.25, x + 0.25, 0, 0.05, z - 0.03, z + 0.03, IRON2);
         s.box(c.f, x - 0.03, x + 0.03, 0, 0.05, z - 0.25, z + 0.25, IRON2);
@@ -15224,19 +15487,24 @@ ${HIGHLIGHT_GLSL}`
       const x = doorX(c);
       if (x == null) return;
       const z = c.base + c.layout.groundM + 0.25;
-      s.box(c.f, x - 0.35, x + 0.35, 0, 0.06, z, z + 0.5, STONE3);
+      s.box(c.f, x - 0.35, x + 0.35, 0, 0.06, z, z + 0.5, STONE2);
       s.box(c.f, x - 0.25, x + 0.25, 0.06, 0.08, z + 0.08, z + 0.42, pickOf2(["#3f6f8a", "#a8442c", "#c9a227"], hash012(c.id)));
     } },
     { id: "door-pediment", group: "door-frame", styles: ["canal"], p: 0.3, build: (c, s) => {
       const x = doorX(c);
       if (x == null) return;
       const z = c.base + Math.min(2.7, c.layout.groundM - 0.2);
-      s.box(c.f, x - 0.65, x + 0.65, 0, 0.18, z, z + 0.14, STONE3, true);
-      s.slope(c.f, x - 0.6, x + 0.6, 0, 0.16, z + 0.45, z + 0.14, STONE3);
+      s.box(c.f, x - 0.65, x + 0.65, 0, 0.18, z, z + 0.14, STONE2, true);
+      s.slope(c.f, x - 0.6, x + 0.6, 0, 0.16, z + 0.45, z + 0.14, STONE2);
     } },
     { id: "shutters-3d", styles: ["canal"], p: 0.3, build: (c, s, r) => {
-      const hex2 = pickOf2(SHUTTERS, r), z0 = c.base + 0.9, z1 = z0 + 1.5;
-      for (const x of windowXs(c).slice(0, 3)) for (const side of [-1, 1]) s.box(c.f, x + side * 0.62 - 0.22, x + side * 0.62 + 0.22, 0, 0.06, z0, z1, hex2);
+      const hex = pickOf2(SHUTTERS, r);
+      if (dressFitOn()) {
+        groundShutters(c, s, hex);
+        return;
+      }
+      const z0 = c.base + 0.9, z1 = z0 + 1.5;
+      for (const x of windowXs(c).slice(0, 3)) for (const side of [-1, 1]) s.box(c.f, x + side * 0.62 - 0.22, x + side * 0.62 + 0.22, 0, 0.06, z0, z1, hex);
     } },
     // --- Flowers and green --------------------------------------------------------
     { id: "flower-boxes", styles: ALL, p: 0.25, build: (c, s, r) => {
@@ -15279,7 +15547,7 @@ ${HIGHLIGHT_GLSL}`
       if (c.layout.storeys < 2) return;
       const z = storeyZ2(c, 1) + 0.05;
       for (const x of windowXs(c).slice(0, 4)) {
-        s.box(c.f, x - 0.6, x + 0.6, 0, 0.35, z, z + 0.06, STONE3, true);
+        s.box(c.f, x - 0.6, x + 0.6, 0, 0.35, z, z + 0.06, STONE2, true);
         s.strip(c.f, x - 0.6, x + 0.6, 0.34, z + 0.88, z + 0.94, IRON2, 0.04);
         s.strip(c.f, x - 0.6, x + 0.6, 0.34, z + 0.14, z + 0.18, IRON2, 0.03);
         for (const dx of [-0.5, -0.17, 0.17, 0.5]) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON2, 0.03);
@@ -15294,12 +15562,12 @@ ${HIGHLIGHT_GLSL}`
       void z1;
       s.box(c.f, x - 1.1 * k, x + 1.1 * k, 0, 0.45, z0 + 0.15, zz1, c.wallHex, true);
       for (const [a, b] of [[-0.95, -0.35], [-0.3, 0.3], [0.35, 0.95]]) s.box(c.f, x + a * k, x + b * k, 0.45, 0.47, z0 + 0.6, zz1 - 0.35, "#9fb6c4");
-      s.box(c.f, x - 1.18 * k, x + 1.18 * k, 0, 0.52, zz1, zz1 + 0.12, WHITE3, true);
+      s.box(c.f, x - 1.18 * k, x + 1.18 * k, 0, 0.52, zz1, zz1 + 0.12, WHITE2, true);
     } },
     { id: "cornice-brackets", group: "crown", styles: ["c19", "canal"], p: 0.35, build: (c, s) => {
       const z = c.top - 0.15;
-      s.box(c.f, 0, c.f.len, 0, 0.3, z - 0.1, z + 0.1, STONE3, true);
-      for (let x = 0.4; x < c.f.len - 0.2; x += 1.1) s.box(c.f, x - 0.06, x + 0.06, 0, 0.24, z - 0.42, z - 0.1, STONE3);
+      s.box(c.f, 0, c.f.len, 0, 0.3, z - 0.1, z + 0.1, STONE2, true);
+      for (let x = 0.4; x < c.f.len - 0.2; x += 1.1) s.box(c.f, x - 0.06, x + 0.06, 0, 0.24, z - 0.42, z - 0.1, STONE2);
     } },
     { id: "door-canopy", group: "door-frame", styles: ["c19", "school", "postwar"], p: 0.25, build: (c, s) => {
       const x = doorX(c);
@@ -15395,7 +15663,7 @@ ${HIGHLIGHT_GLSL}`
       const z = storeyZ2(c, 0) + 0.5;
       s.box(c.f, 0.5, 0.54, 0, 1.6, z, z + 0.04, "#d9d4c7");
       const colours = r < 0.4 ? ["#ae1c28", "#ffffff", "#21468b"] : r < 0.7 ? ["#ec0000", "#000000", "#ec0000"] : ["#e40303", "#ff8c00", "#008026"];
-      colours.forEach((hex2, i) => s.box(c.f, 0.52, 0.55, 0.6, 1.55, z - 0.15 - i * 0.2, z - i * 0.2, hex2));
+      colours.forEach((hex, i) => s.box(c.f, 0.52, 0.55, 0.6, 1.55, z - 0.15 - i * 0.2, z - i * 0.2, hex));
     } },
     { id: "scaffolding", styles: ALL, p: 0.025, build: (c, s) => {
       const h = c.top - c.base, L = Math.min(c.f.len, 10);
@@ -15496,15 +15764,16 @@ ${HIGHLIGHT_GLSL}`
   var DECK_HEX = ROOF_SLOT_TONES.terrace.hex;
 
   // src/canalRecall/threeBuildingMesh.ts
-  var parseHex = (hex2) => {
-    const m = /^#?([0-9a-f]{6})$/i.exec(hex2);
+  var parseHex = (hex) => {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex);
     if (!m) return [200, 190, 175];
     const v = parseInt(m[1], 16);
     return [v >> 16 & 255, v >> 8 & 255, v & 255];
   };
   var RUN_TURN_DEG = 25;
   var COS_RUN = Math.cos(RUN_TURN_DEG * Math.PI / 180);
-  function buildKitChunk(parts, layers) {
+  function buildKitChunk(input, layers, merge = true) {
+    const parts = merge ? mergeKitParts(input) : input;
     let tris = 0;
     for (const part of parts) tris += part.tris.length;
     const vertexCount = tris * 3;
@@ -15538,6 +15807,15 @@ ${HIGHLIGHT_GLSL}`
     }
     return { positions, uvs, layers: layerArr, tints, accents, indices, ranges, vertexCount, quadCount: Math.ceil(tris / 2), wallCount: 0, buildingCount: ranges.length, kinds: { kit: tris } };
   }
+  function mergeKitParts(parts) {
+    const byId = /* @__PURE__ */ new Map();
+    for (const part of parts) {
+      const held = byId.get(part.id);
+      if (held) held.tris.push(...part.tris);
+      else byId.set(part.id, { ...part, tris: [...part.tris] });
+    }
+    return [...byId.values()];
+  }
 
   // src/canalRecall/landmarkFronts.ts
   function arch2(x0, x1, z, rise, segments = 8) {
@@ -15550,28 +15828,28 @@ ${HIGHLIGHT_GLSL}`
   }
   function frontTriangles(front2, toWorld) {
     const tris = [];
-    const quad = (a, b, c, d2, hex2, hint) => {
+    const quad = (a, b, c, d2, hex, hint) => {
       const [pa, pb, pc, pd] = [a, b, c, d2].map(([x, z, y]) => toWorld(x, z, y));
-      tris.push({ p: [pa, pb, pc], hex: hex2, hint }, { p: [pa, pc, pd], hex: hex2, hint });
+      tris.push({ p: [pa, pb, pc], hex, hint }, { p: [pa, pc, pd], hex, hint });
     };
-    const box = ({ x0, x1, z0, z1, out0 = 0, out1, hex: hex2, face }) => {
-      quad([x0, z0, out1], [x1, z0, out1], [x1, z1, out1], [x0, z1, out1], hex2, [0, 0, 1]);
+    const box = ({ x0, x1, z0, z1, out0 = 0, out1, hex, face }) => {
+      quad([x0, z0, out1], [x1, z0, out1], [x1, z1, out1], [x0, z1, out1], hex, [0, 0, 1]);
       if (face) return;
-      quad([x0, z0, out0], [x0, z0, out1], [x0, z1, out1], [x0, z1, out0], hex2, [-1, 0, 0]);
-      quad([x1, z0, out1], [x1, z0, out0], [x1, z1, out0], [x1, z1, out1], hex2, [1, 0, 0]);
-      quad([x0, z1, out1], [x1, z1, out1], [x1, z1, out0], [x0, z1, out0], hex2, [0, 1, 0]);
-      quad([x0, z0, out0], [x1, z0, out0], [x1, z0, out1], [x0, z0, out1], hex2, [0, -1, 0]);
+      quad([x0, z0, out0], [x0, z0, out1], [x0, z1, out1], [x0, z1, out0], hex, [-1, 0, 0]);
+      quad([x1, z0, out1], [x1, z0, out0], [x1, z1, out0], [x1, z1, out1], hex, [1, 0, 0]);
+      quad([x0, z1, out1], [x1, z1, out1], [x1, z1, out0], [x0, z1, out0], hex, [0, 1, 0]);
+      quad([x0, z0, out0], [x1, z0, out0], [x1, z0, out1], [x0, z0, out1], hex, [0, -1, 0]);
     };
-    const slab2 = (o, o0, o1, hex2) => {
+    const slab2 = (o, o0, o1, hex) => {
       for (let i = 1; i < o.length; i++) {
         const [xa, za] = o[i - 1], [xb, zb] = o[i];
         if (xb <= xa) continue;
-        quad([xa, 0, o1], [xb, 0, o1], [xb, zb, o1], [xa, za, o1], hex2, [0, 0, 1]);
-        quad([xa, za, o1], [xb, zb, o1], [xb, zb, o0], [xa, za, o0], hex2, [-(zb - za), xb - xa, 0]);
+        quad([xa, 0, o1], [xb, 0, o1], [xb, zb, o1], [xa, za, o1], hex, [0, 0, 1]);
+        quad([xa, za, o1], [xb, zb, o1], [xb, zb, o0], [xa, za, o0], hex, [-(zb - za), xb - xa, 0]);
       }
       const [xs, zs] = o[0], [xe, ze] = o[o.length - 1];
-      quad([xs, 0, o0], [xs, 0, o1], [xs, zs, o1], [xs, zs, o0], hex2, [-1, 0, 0]);
-      quad([xe, 0, o1], [xe, 0, o0], [xe, ze, o0], [xe, ze, o1], hex2, [1, 0, 0]);
+      quad([xs, 0, o0], [xs, 0, o1], [xs, zs, o1], [xs, zs, o0], hex, [-1, 0, 0]);
+      quad([xe, 0, o1], [xe, 0, o0], [xe, ze, o0], [xe, ze, o1], hex, [1, 0, 0]);
     };
     const d = front2.depthM;
     slab2(front2.outline, 0, d, front2.hex);
@@ -15601,9 +15879,9 @@ ${HIGHLIGHT_GLSL}`
     }
     return tris;
   }
-  function lettering(x0, x1, z0, z1, out, hex2, n) {
+  function lettering(x0, x1, z0, z1, out, hex, n) {
     const step = (x1 - x0) / n;
-    return Array.from({ length: n }, (_, i) => ({ x0: x0 + i * step + step * 0.12, x1: x0 + (i + 1) * step - step * 0.12, z0, z1, out0: out, out1: out + 0.04, hex: hex2 }));
+    return Array.from({ length: n }, (_, i) => ({ x0: x0 + i * step + step * 0.12, x1: x0 + (i + 1) * step - step * 0.12, z0, z1, out0: out, out1: out + 0.04, hex }));
   }
   function stripedAwning(x0, x1, z, depth, a, b, stripeM = 0.45) {
     const out = [];
@@ -15697,16 +15975,16 @@ ${HIGHLIGHT_GLSL}`
 
   // src/canalRecall/storefronts.ts
   var mixHex2 = (a, b, t) => "#" + [0, 2, 4].map((i) => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - t) + parseInt(b.slice(1 + i, 3 + i), 16) * t).toString(16).padStart(2, "0")).join("");
-  var luma = (hex2) => {
-    const n = parseInt(hex2.slice(1), 16);
+  var luma = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
     return 0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255);
   };
   var DARK_GLASS = "#3c4854";
-  var WHITE4 = "#f2f0ea";
+  var WHITE3 = "#f2f0ea";
   var INK = "#1d1d1f";
   var CHAIR = "#6b5444";
   var LAMP = "#f3d58a";
-  var contrast = (hex2) => luma(hex2) < 120 ? WHITE4 : INK;
+  var contrast = (hex) => luma(hex) < 120 ? WHITE3 : INK;
   var BAY_W2 = { D: 1.05, C: 1.8, d: 1, P: 0.35 };
   function layoutBays(tokens, x0, x1) {
     const parsed = tokens.map((t) => {
@@ -15722,7 +16000,7 @@ ${HIGHLIGHT_GLSL}`
       return b;
     });
   }
-  var disc2 = (cx2, cz, r, out, hex2, n = 14) => ({ points: Array.from({ length: n }, (_, i) => [cx2 + r * Math.cos(2 * Math.PI * i / n), cz + r * Math.sin(2 * Math.PI * i / n)]), out, hex: hex2 });
+  var disc2 = (cx2, cz, r, out, hex, n = 14) => ({ points: Array.from({ length: n }, (_, i) => [cx2 + r * Math.cos(2 * Math.PI * i / n), cz + r * Math.sin(2 * Math.PI * i / n)]), out, hex });
   function compileStorefront(_slug, spec, wall) {
     const GLASS4 = spec.glass ?? DARK_GLASS;
     const L = wall.lengthM, h = spec.heightM ?? 3.6;
@@ -15732,7 +16010,7 @@ ${HIGHLIGHT_GLSL}`
     const x0 = Math.max(0, px0) < SNAP ? 0 : Math.max(0, px0), x1 = L - Math.min(L, px1) < SNAP ? L : Math.min(L, px1);
     const frame = spec.frame, wallHex = spec.wall ?? frame, plinth = spec.plinth ?? frame;
     const boxes = [], extrusions = [], faces = [];
-    const text = (s, a, b, z0, z1, out, hex2, align) => boxes.push(...textRects(s, a, b, z0, z1, align).map((r) => ({ ...r, out0: out, out1: out + 0.015, hex: hex2, face: true })));
+    const text = (s, a, b, z0, z1, out, hex, align) => boxes.push(...textRects(s, a, b, z0, z1, align).map((r) => ({ ...r, out0: out, out1: out + 0.015, hex, face: true })));
     const WALL = 0.06, OUT = 0.12;
     boxes.push({ x0, x1, z0: 0, z1: h, out1: WALL, hex: wallHex });
     const fasciaH = spec.fasciaH ?? (spec.text2 ? 0.85 : 0.7), fz0 = h - fasciaH - 0.05;
@@ -15757,7 +16035,7 @@ ${HIGHLIGHT_GLSL}`
     }
     if (spec.logo) {
       const cx2 = logoAt === "left" ? tx0 + pad + logoR : tx1 - pad - logoR, cz = (fz0 + h - 0.05) / 2;
-      faces.push(disc2(cx2, cz, logoR, signOut + 0.01, spec.logo.ring ?? WHITE4), disc2(cx2, cz, logoR * 0.78, signOut + 0.02, spec.logo.hex));
+      faces.push(disc2(cx2, cz, logoR, signOut + 0.01, spec.logo.ring ?? WHITE3), disc2(cx2, cz, logoR * 0.78, signOut + 0.02, spec.logo.hex));
     }
     let openTop = fz0 - 0.08;
     if (spec.banner) {
@@ -15908,7 +16186,7 @@ ${HIGHLIGHT_GLSL}`
           if (label) boxes.push(...textRects(label, ax0 + 0.25, ax1 - 0.25, aZ + 0.02, aZ + 0.23).map((r) => ({ ...r, out0: 1, out1: 1.015, hex: aLetters, face: true })));
           break;
         case "striped":
-          boxes.push(...stripedAwning(ax0, ax1, aZ, 1.4, aHex, spec.awningHex2 ?? WHITE4).map((b) => ({ ...b, out0: OUT })));
+          boxes.push(...stripedAwning(ax0, ax1, aZ, 1.4, aHex, spec.awningHex2 ?? WHITE3).map((b) => ({ ...b, out0: OUT })));
           break;
         case "scalloped": {
           extrusions.push({ x0: ax0, x1: ax1, profile: [[OUT, aZ], [1.3, aZ - 0.35]], hex: aHex });

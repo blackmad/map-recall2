@@ -23,7 +23,7 @@
  */
 import earcut from 'earcut';
 import { hash01, type FlatTri, type V3 } from './facadeExtraCore.js';
-import { GARDEN_ROOM_TONES, cellSetOf, hexToRgb, lookHex, rgbToHex, type BuildingLook } from './look/palette.js';
+import { GARDEN_ROOM_TONES, hexToRgb, rgbToHex, type BuildingLook } from './look/palette.js';
 import type { SegmentGrid } from './streetFronts.js';
 
 export const GARDEN_ROOM_FROM_YEAR = 2005;
@@ -92,16 +92,10 @@ export function gardenRoomDesign(id: string, year: number | null): GardenRoomDes
   return { family: 'black', horizontal: false, wallHex, jointHex: T.blackJoint, accent: hash01(`${id}:black-accent`) < 0.5 ? { wallHex: ochre, jointHex: scaleHex(ochre, T.slatJointMul) } : null };
 }
 
-/** The design's colours as a look draws them (storybook tone; photo and procedural keep the prior). */
-export function designInLook(d: GardenRoomDesign, look: BuildingLook): GardenRoomDesign {
-  if (cellSetOf(look) === 'procedural') return d;
-  return { ...d, wallHex: lookHex(d.wallHex, look), jointHex: lookHex(d.jointHex, look), accent: d.accent && { wallHex: lookHex(d.accent.wallHex, look), jointHex: lookHex(d.accent.jointHex, look) } };
-}
-
 /** The lid: the measured roof (its hex, already in the look) when the slot was read; dark EPDM otherwise. */
 export function gardenRoomLidHex(p: Record<string, unknown>, measuredHex: string | null, look: BuildingLook): string {
   if (measuredHex) return measuredHex;
-  return cellSetOf(look) === 'procedural' ? GARDEN_ROOM_TONES.lidEpdm : lookHex(GARDEN_ROOM_TONES.lidEpdm, look);
+  return GARDEN_ROOM_TONES.lidEpdm;
 }
 
 // ---------------------------------------------------------------------------

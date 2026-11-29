@@ -237,7 +237,7 @@ test('view residency pads the view and widens for big footprints', () => {
 
 test('lit facade materials expose game-compatible uniforms', () => {
   const m = createLitFacadeMaterial(THREE);
-  for (const key of ['cells', 'masks', 'flatColour', 'cityFade']) assert.ok(key in m.uniforms, key);
+  for (const key of ['cells', 'masks', 'cityFade']) assert.ok(key in m.uniforms, key);
   assert.equal(m.flatShading, true);
   const shader = { uniforms: {} as any, vertexShader: THREE.ShaderLib.standard.vertexShader, fragmentShader: THREE.ShaderLib.standard.fragmentShader };
   m.onBeforeCompile(shader, null);

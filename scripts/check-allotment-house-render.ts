@@ -33,7 +33,7 @@ for (const f of features) {
   assert.ok(Math.abs(roofArea-expectedArea)<.0001, 'native roof covers footprint exactly, without a padded box');
   triangles+=full.length;maximum=Math.max(maximum,full.length);
 }
-for (const look of ['photo','storybook','procedural','untextured'] as const) {
+for (const look of ['photo'] as const) {
   const chunk=buildFeatureChunk(features,look);
   assert.equal(chunk.buildingCount,376);assert.equal(chunk.ranges.filter(r=>!r.id.startsWith('allotment-garden:')).length,376);
   assert.ok(chunk.ranges.every(r=>r.start+r.count<=chunk.vertexCount));
@@ -43,4 +43,4 @@ for (const look of ['photo','storybook','procedural','untextured'] as const) {
 // Unsupported courtyard shapes use the ordinary renderer instead of vanishing.
 const unsupported={...features[0],geometry:{type:'Polygon',coordinates:[[[4.9,52.37],[4.9001,52.37],[4.9001,52.3701],[4.9,52.3701],[4.9,52.37]],[[4.90003,52.37003],[4.90006,52.37003],[4.90006,52.37006],[4.90003,52.37006],[4.90003,52.37003]]]}};
 assert.ok(!isAllotmentHouse(unsupported));assert.equal(buildFeatureChunk([unsupported],'photo').buildingCount,1);
-console.log(JSON.stringify({houses:features.length,triangles,maxTrianglesPerHouse:maximum,geometryChecksAndFiveLooksMs:Math.round(performance.now()-start)}));
+console.log(JSON.stringify({houses:features.length,triangles,maxTrianglesPerHouse:maximum,geometryChecksMs:Math.round(performance.now()-start)}));

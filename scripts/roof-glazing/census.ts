@@ -24,7 +24,7 @@ for (const x of fs.readdirSync(`${EXTRACT}/building-tiles/14`)) for (const file 
     if (!year || year < 2005 || Number(raw.properties.height) < 14) continue;
     candidates++;
     const f = decorate({ ...raw, properties: { ...raw.properties, constructionYear: year } });
-    const b = meshBuildingFor(f, 'storybook');
+    const b = meshBuildingFor(f, 'photo');
     if (!b?.setbackCrown) continue;
     const eaves = bag.get(String(raw.properties.id))?.eaves;
     const ring = (raw.geometry as { coordinates: number[][][] }).coordinates[0];

@@ -19,7 +19,6 @@ import { buildFeatureChunk, ORIGIN, type BuildingLook, type Feature } from './th
 import { KITS, KIT_HIDE_IDS, kitGeometry, type KitPartGeometry, type PartInput } from './landmarkKits.js';
 import { FRONT_LIST } from './landmarkFrontData.js';
 import { frontKitGeometry } from './landmarkFronts.js';
-import { lookHex } from './look/palette.js';
 import { kitLayersFor } from './galleryLayers.js';
 import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
 import { fromLocal, gameDecorator, outerRing, ringsFrame, type Vec2 } from './galleryPipeline.js';
@@ -141,7 +140,7 @@ export type PlaygroundChunks = { walls: Chunk; extras: Chunk | null; /** Landmar
 /** The chunk worker's two calls: walls (with roofs and lids) and, near the camera, facade extras. */
 export function buildTerraceChunks(t: Terrace, look: BuildingLook, extras: boolean): PlaygroundChunks {
   const walls = buildFeatureChunk(t.features, look, 'walls', t.streets);
-  const ex = extras && look !== 'untextured' ? buildFeatureChunk(t.features, look, 'extras', t.streets) : null;
+  const ex = extras ? buildFeatureChunk(t.features, look, 'extras', t.streets) : null;
   return { walls, extras: ex?.vertexCount ? ex : null, triangles: walls.indices.length / 3 + (ex ? ex.indices.length / 3 : 0) };
 }
 
@@ -177,7 +176,7 @@ export function buildRealScene(features: readonly Feature[], centre: Vec2, radiu
   // The game skips the footprints a kit replaces (tiers, stacks, hides) and draws the kits as their own chunk.
   const drawn = near.filter(f => !KIT_HIDE_SET.has(String(f.properties.id)));
   const walls = buildFeatureChunk(drawn, look, 'walls');
-  const ex = extras && look !== 'untextured' ? buildFeatureChunk(drawn, look, 'extras') : null;
+  const ex = extras ? buildFeatureChunk(drawn, look, 'extras') : null;
   const kit = kitChunkFor(features.filter(f => buildings.some(b => b.id === String(f.properties.id))), look);
   return { features: near, buildings, chunks: { walls, extras: ex?.vertexCount ? ex : null, kit, triangles: walls.indices.length / 3 + (ex ? ex.indices.length / 3 : 0) + (kit ? kit.indices.length / 3 : 0) } };
 }
@@ -189,7 +188,7 @@ function kitChunkFor(features: readonly Feature[], look: BuildingLook): Chunk | 
     const ring = outerRing(f);
     if (ring) parts.set(String(f.properties.id), { id: String(f.properties.id), ring, minHeightM: Number(f.properties.minHeight) || 0, heightM: Number(f.properties.height) });
   }
-  const geometry: KitPartGeometry[] = KITS.flatMap(k => kitGeometry(k, parts)).map(g => ({ ...g, tris: g.tris.map(t => ({ ...t, hex: lookHex(t.hex, look) })) }));
+  const geometry: KitPartGeometry[] = KITS.flatMap(k => kitGeometry(k, parts));
   for (const front of FRONT_LIST) {
     if (!front.ids.some(id => parts.has(id))) continue;
     const g = frontKitGeometry(front, ORIGIN, look), held = geometry.find(x => x.id === g.id);

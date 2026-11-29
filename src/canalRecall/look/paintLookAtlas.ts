@@ -2,7 +2,7 @@
 // RGBA and tint-mask RG layers of the building texture arrays. Moved out of threeBuildingsBrowser.ts (#129 atlas
 // extract) so its import closure is exactly what the pre-painted atlas (look/lookAtlas.ts,
 // scripts/look-atlas/build-look-atlas.ts) depends on: the extract's source fingerprint hashes this file's closure.
-import { CELL_LAYER_COUNT, CELL_PX, cellLayer, CELL_KINDS, CELL_VARIANTS, paintCell, paintFatihMasonryCell } from '../facadeCells.js';
+import { CELL_LAYER_COUNT, CELL_PX, cellLayer, CELL_KINDS, CELL_VARIANTS, paintFatihMasonryCell } from '../facadeCells.js';
 import { paintRoofLayers } from '../roofCells.js';
 import { BAY_ENTRIES, BAY_LAYER_COUNT, bayVariant } from '../bayLook.js';
 import { paintGlassBlockCell } from '../glassBlockTexture.js';
@@ -33,14 +33,14 @@ export const TEXTURE_SLICE_MS = 6;
 export const RESTORE_TEXTURE_SLICE_MS = 32;
 
 /** Layer counts of a look's arrays: `layers` bay/roof/glass cells, then (city look) the slot layers from `slotBase`. */
-export function lookAtlasLayers(look: 'procedural' | Look, slots: boolean): { layers: number; total: number } {
-  const layers = (look === 'procedural' ? PROCEDURAL_RECIPE_LAYER_OFFSET + BAY_LAYER_COUNT : BAY_LAYER_COUNT + ROOF_LAYER_COUNT) + 1;
+export function lookAtlasLayers(look: Look, slots: boolean): { layers: number; total: number } {
+  const layers = (BAY_LAYER_COUNT + ROOF_LAYER_COUNT) + 1;
   // The flat-roof surface (lane R5-E, roofs/flatRoofSurface.ts) after the slot layers, at a fixed ordinal with or without them.
-  const surface = flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer(look) : null;
+  const surface = flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
   const total = surface !== null ? surface + 1 : layers + (slots ? SLOT_LAYER_COUNT : 0);
   // Lane retail-ground (`?retailGround=1`): the chain-logo layers at their fixed ordinals (retailLogos.ts) after the rest:
   // the first page and (round 6) the second.
-  const logo = retailGroundOn() ? retailLogoLayer(look) : null;
+  const logo = retailGroundOn() ? retailLogoLayer() : null;
   return { layers, total: logo !== null ? Math.max(total, logo + retailPageCount()) : total };
 }
 
@@ -94,7 +94,7 @@ export function calmBayLayers(colour: Uint8Array, mask: Uint8Array, layers: numb
  * pass them already painted instead (`true` paints them here). `sliceMs` may be a function, read at every yield (the
  * settle hold lengthens the slices while it waits). Byte for byte what buildLookTextures always uploaded.
  */
-export async function paintLookArrays(look: 'procedural' | Look, size = CELL_PX, options: { slotLayers?: boolean | { colour: Uint8Array; mask: Uint8Array }; sliceMs?: number | (() => number) } = {}): Promise<LookAtlasArrays> {
+export async function paintLookArrays(look: Look, size = CELL_PX, options: { slotLayers?: boolean | { colour: Uint8Array; mask: Uint8Array }; sliceMs?: number | (() => number) } = {}): Promise<LookAtlasArrays> {
   // 512 px: the desktop-high texture policy (look/texturePolicy.ts); the bay drawings are 520 x 310 px of their own.
   if (size !== CELL_PX && size !== CELL_PX / 2 && !(size > CELL_PX && size <= CELL_PX * 2)) throw new Error('Unsupported building texture size');
   const slotLayers = options.slotLayers === true ? paintSlotLayers(document, await loadCityBrick(document), size) : options.slotLayers || undefined;
@@ -140,18 +140,12 @@ export async function paintLookArrays(look: 'procedural' | Look, size = CELL_PX,
       colour[out * 4 + 3] = 255; mask[out * 2] = Math.round(lerp(3));
     }
   };
-  if (look === 'procedural') {
-    for (const style of FACADE_STYLES) for (let variant = 0; variant < CELL_VARIANTS; variant++) for (const kind of CELL_KINDS) {
-      copyCell(paintCell(style, kind, variant), cellLayer(style, kind, variant));
-      await yieldBudget();
-    }
-  }
-  const roofBase = look === 'procedural' ? CELL_LAYER_COUNT : BAY_LAYER_COUNT;
+  const roofBase = BAY_LAYER_COUNT;
   copyCell(paintGlassBlockCell(),layers - 1);
-  const surfaceLayer = flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer(look) : null;
+  const surfaceLayer = flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
   if (surfaceLayer !== null) copyCell(paintFlatRoofSurfaceCell(), surfaceLayer);
   for (const [i, cell] of paintRoofLayers().entries()) { copyCell(cell, roofBase + i); await yieldBudget(); }
-  const logoLayer = retailGroundOn() ? retailLogoLayer(look) : null;
+  const logoLayer = retailGroundOn() ? retailLogoLayer() : null;
   if (logoLayer !== null) { await paintLogoLayer(colour, mask, logoLayer, size); await paintLogoLayer(colour, mask, logoLayer + 1, size, LOGO_ATLAS_2_PATH); }
   if (logoLayer !== null && retailRealOn()) {
     // Lane retail-real: the window-goods layers (painted here from retailGoods.ts), the lettering faces and the chain
@@ -173,13 +167,13 @@ export async function paintLookArrays(look: 'procedural' | Look, size = CELL_PX,
   const ctx = scratch.getContext('2d', { willReadFrequently: true })!;
   for (const entry of BAY_ENTRIES) {
     if (entry.originalMasonry) {
-      copyCell(paintFatihMasonryCell(), look === 'procedural' ? PROCEDURAL_RECIPE_LAYER_OFFSET + entry.layer : entry.layer);
+      copyCell(paintFatihMasonryCell(), entry.layer);
       await yieldBudget();
       continue;
     }
-    const bayLook = look === 'procedural' ? 'photo' : look;
+    const bayLook = look;
     const painted = bayTextures(bayVariant(entry), brick, bayLook);
-    const layer = look === 'procedural' ? PROCEDURAL_RECIPE_LAYER_OFFSET + entry.layer : entry.layer;
+    const layer = entry.layer;
     for (const [source, isMask] of [[painted.colour, false], [painted.mask, true]] as const) {
       ctx.clearRect(0, 0, size, size); ctx.drawImage(source, 0, 0, size, size);
       const pixels = ctx.getImageData(0, 0, size, size).data;
@@ -192,7 +186,7 @@ export async function paintLookArrays(look: 'procedural' | Look, size = CELL_PX,
     // Lane retail-ground (`?retailGround=1`): the measured shopfront's glass is meant dark and warm (bayTextures.ts puiAt);
     // the grey lift would undo it, so shop cells keep their glass. Flag off: the lift as before.
     const shopGlass = retailGroundOn() && (SHOP_KINDS as readonly string[]).includes(entry.kind) ? 0 : undefined;
-    if (look !== 'procedural') calmBayLayers(colour.subarray(layer * px * 4, (layer + 1) * px * 4), mask.subarray(layer * px * 2, (layer + 1) * px * 2), 1, bayLook, size, shopGlass);
+    calmBayLayers(colour.subarray(layer * px * 4, (layer + 1) * px * 4), mask.subarray(layer * px * 2, (layer + 1) * px * 2), 1, bayLook, size, shopGlass);
     await yieldBudget();
   }
   // The canvases' pixels now live in `colour`/`mask`; the cache would keep them for the session.

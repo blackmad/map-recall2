@@ -1,9 +1,9 @@
 // Where a building's painted windows and front door sit inside one bay, so 3D dressing (sills,
 // hoods, frames, door surrounds) lands on the openings the texture already shows.
 //
-// Two sources draw the walls: the bay looks (photo, storybook; bayTextures.ts, one
-// 520 x 310 px storey and 520 x 340 px ground floor per bay) and the procedural cells
-// (facadeCells.ts, painted in metres). The numbers below are read off those painters; keep
+// The photo look's bay cells draw the walls (bayTextures.ts, one 520 x 310 px storey and
+// 520 x 340 px ground floor per bay); the procedural presets below are the fallback for a
+// wall without a bay look. The numbers below are read off the painters; keep
 // them in step when a painter moves a window (scripts/check-facade-extras.ts pins a few).
 // Everything is a fraction: across a bay for axes and widths, up a storey (or the ground
 // floor) for sills and heads, measured from the bottom.

@@ -2,7 +2,7 @@
 //   npx tsx scripts/check-three-buildings.ts
 import assert from 'node:assert/strict';
 import { createExpression } from '@maplibre/maplibre-gl-style-spec';
-import { CELL_KINDS, CELL_LAYER_COUNT, CELL_VARIANTS, CELL_PX, STYLE_DIMS, cellLayer, paintCell } from '../src/canalRecall/facadeCells.ts';
+import { CELL_KINDS, CELL_LAYER_COUNT, CELL_VARIANTS, CELL_PX, STYLE_DIMS, cellLayer } from '../src/canalRecall/facadeCells.ts';
 import { groundRuns, layoutWall } from '../src/canalRecall/facadeLayout.ts';
 import { buildChunk, facadeTopM, wallRuns, wallTopHeightM, type MeshBuilding } from '../src/canalRecall/threeBuildingMesh.ts';
 import { edgeGroundPieces, layoutRun } from '../src/canalRecall/facadeLayout.ts';
@@ -34,48 +34,12 @@ assert.ok(layoutWall('postwar', 36, 12, 0.3)!.doorBays.length > 1, 'a long slab 
 assert.equal(layoutWall('c19', 0.9, 12, 0.3), null, 'a chamfer gets no facade');
 assert.equal(layoutWall('c19', 8, 2.3, 0.3), null, 'a shed gets no facade');
 
-// --- Cells: every pixel painted, deterministic, tint mask sensible ----------
+// --- Cells: the layer index arithmetic the photo atlas offsets still use ----
+// (the procedural Painted look's cell painter was deleted 2026-11-29, #405; its layer count stays the offset)
 assert.equal(CELL_LAYER_COUNT, FACADE_STYLES.length * CELL_VARIANTS * CELL_KINDS.length);
 const seen = new Set<number>();
 for (const style of FACADE_STYLES) for (let variant = 0; variant < CELL_VARIANTS; variant++) for (const kind of CELL_KINDS) {
   const layer = cellLayer(style, kind, variant); assert.ok(!seen.has(layer)); seen.add(layer);
-  const px = paintCell(style, kind, variant);
-  assert.equal(px.length, CELL_PX * CELL_PX * 4);
-  let unpainted = 0, tinted = 0;
-  for (let i = 0; i < px.length; i += 4) { if (px[i] + px[i + 1] + px[i + 2] + px[i + 3] === 0) unpainted++; if (px[i + 3] > 128) tinted++; }
-  assert.equal(unpainted, 0, `${style}/${kind}: ${unpainted} unpainted pixels`);
-  const share = tinted / (CELL_PX * CELL_PX);
-  assert.ok(share > (kind === 'shop' ? 0.05 : 0.15) && (kind === 'plain' ? share > 0.7 : share < 0.98), `${style}/${kind}: tintable wall share ${share.toFixed(2)}`);
-  assert.deepEqual(Array.from(paintCell(style, kind, variant).slice(0, 4096)), Array.from(px.slice(0, 4096)), 'deterministic');
-}
-// A canal door cell has a door that the plain ground cell lacks: dark pixels in the door column.
-{
-  const door = paintCell('canal', 'door'), plain = paintCell('canal', 'ground');
-  let differing = 0;
-  for (let i = 0; i < door.length; i += 4) if (Math.abs(door[i] - plain[i]) > 40) differing++;
-  assert.ok(differing > 2000, 'door cell differs from the plain ground cell');
-}
-// The canal door stands under a window column: the door leaf's centre falls inside a window of the storey above.
-for (const variant of [0, 1]) {
-  const upper = paintCell('canal', 'upper', variant), door = paintCell('canal', 'door', variant);
-  const darkCols = (px: Uint8ClampedArray, y0: number, y1: number) => {
-    const cols: number[] = [];
-    for (let x = 0; x < CELL_PX; x++) { let n = 0; for (let y = y0; y < y1; y++) if (px[(y * CELL_PX + x) * 4] < 90) n++; if (n > (y1 - y0) * 0.5) cols.push(x); }
-    return cols;
-  };
-  const windows = darkCols(upper, 90, 150);   // mid-glass rows of the upper cell
-  const leaf = darkCols(door, 40, 80);        // door leaf rows (below the fanlight)
-  assert.ok(windows.length > 20 && leaf.length > 10, 'found glass and door');
-  const centre = leaf[Math.floor(leaf.length / 2)];
-  assert.ok(windows.some(x => Math.abs(x - centre) < 8), `variant ${variant}: door centre ${centre} is under a window column`);
-}
-
-// Cells tile: brick luminance at the left and right columns agrees row by row (the bond wraps).
-for (const style of ['canal', 'school'] as const) {
-  const px = paintCell(style, 'upper');
-  let worst = 0;
-  for (let y = 0; y < CELL_PX; y++) worst = Math.max(worst, Math.abs(px[(y * CELL_PX) * 4] - px[(y * CELL_PX + CELL_PX - 1) * 4]));
-  assert.ok(worst < 255, 'columns exist'); // seam continuity is by construction (modulo bond); keep as smoke test
 }
 
 // --- Mesh: a two-house terrace -----------------------------------------------
@@ -1074,8 +1038,6 @@ for (const c of [0.64, 1.4]) {
     assert.ok(scene.frame.top > 70 && scene.frame.top < 95, `Westerkerk tower ~87 m, framed ${scene.frame.top.toFixed(1)}`);
     const [lng, lat] = fromLocal(scene.frame.cx, scene.frame.cy);
     assert.ok(Math.abs(lng - 4.8836) < 0.002 && Math.abs(lat - 52.3744) < 0.002, `Westerkerk centred at ${lng.toFixed(5)}, ${lat.toFixed(5)}`);
-    const flat = buildKitScene(kit, feats, 'untextured', decorate)!;
-    assert.equal(flat.tris.kit, scene.tris.kit, 'a look recolours a kit, it never changes its triangles');
   }
   assert.ok(tilesAround(0, 0, 40).includes(tileKeyAt(...fromLocal(0, 0))), 'tilesAround includes the centre tile');
   assert.ok(Math.abs(toLocal(...fromLocal(120, -45))[0] - 120) < 1e-6);
@@ -1115,11 +1077,10 @@ for (const c of [0.64, 1.4]) {
     const chain = model.buildTerrace({ ...P, chain: 'ah', shopsOn: 'first' });
     assert.equal((chain.features[0].properties.shopChain as string[])[0], 'ah');
     assert.equal(chain.features[1].properties.shopQuiet, true, 'houses without a shop stay quiet');
-    for (const look of ['photo', 'storybook', 'procedural', 'untextured'] as const) {
+    for (const look of ['photo'] as const) {
       const c = model.buildTerraceChunks(model.buildTerrace({ ...P, look, shop: 'shopBar' }), look, true);
-      assert.ok(c.walls.vertexCount > 300 && c.triangles > (look === 'untextured' ? 200 : 500), `${look}: terrace meshes (${c.triangles} tris)`);
+      assert.ok(c.walls.vertexCount > 300 && c.triangles > (500), `${look}: terrace meshes (${c.triangles} tris)`);
     }
-    assert.equal(model.buildTerraceChunks(model.buildTerrace(P), 'untextured', true).extras, null, 'untextured is totally flat: no extras');
     assert.equal(model.storeysForHeight('canal', model.heightForStoreys('canal', 5)), 5, 'storeys and height round-trip');
     setShopfronts(null);
   }

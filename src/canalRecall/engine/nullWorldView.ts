@@ -34,7 +34,7 @@ function members(): Record<string | symbol, unknown> {
     zoomOffsetForViewMode: () => 0,
     projectWorld: () => ({ x: 0, y: 0 }),
     toggleLabels: () => false,
-    buildingLook: () => 'default',
+    buildingLook: () => 'photo',
     _spoils: () => false,
     whenIdle: () => Promise.resolve(),
     onFrame: () => noop,
