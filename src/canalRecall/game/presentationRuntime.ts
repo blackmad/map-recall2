@@ -1151,7 +1151,10 @@ export class GamePresentationRuntime {
   _plaqueNotes(): { feedback: string; restrictionNote: string } {
     let restrictionNote = '';
     const player = this.player;
-    if (isCar(this.travelMode) && player) {
+    if (isCar(this.travelMode) && player && (player as unknown as { walkingBike?: boolean }).walkingBike) {
+      // On a walk-the-bike footbridge (walkBridges.ts): the bike is at walking pace, and the plaque says why.
+      restrictionNote = tr('ride.walkBike');
+    } else if (isCar(this.travelMode) && player) {
       const road = this.track.getNearestRoad(player.x, player.y, player.angle);
       const segment = road && this.track.segments?.[road.segIdx];
       if (segment?.bicycleRestricted) {

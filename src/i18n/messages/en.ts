@@ -735,6 +735,7 @@ export const en = {
   'shareCard.runEarlier': '+{count} earlier',
   'ride.startExploring': 'Start exploring',
   'ride.noCycling': 'No cycling in real life',
+  'ride.walkBike': 'Footbridge: walk your bike',
   'ride.wikipediaLink': 'Wikipedia ↗',
   'ride.landmarkQuestion.heading': 'Which building is this?',
   'ride.landmarkQuestion.ahead': 'Ahead',

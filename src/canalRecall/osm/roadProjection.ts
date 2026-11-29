@@ -58,6 +58,8 @@ export interface RoadSegment {
   bicycleRestricted?: boolean;
   /** OSM `bicycle=*` when restricted (no / dismount / private / …). */
   bicycle?: string;
+  /** A walk-the-bike footbridge link (walkBridges.ts): walking pace, a HUD notice, 3x route cost. */
+  walkBike?: boolean;
 }
 
 /** World units per metre. One unit is 1/3 m. */
@@ -222,6 +224,7 @@ function* roadSegmentStages(
       bicycle: isBicycleRestricted(way.tags) || way.tags.bicycleRestricted === 'yes'
         ? (way.tags.bicycle || 'no')
         : undefined,
+      ...(way.tags.walkBike === 'yes' ? { walkBike: true } : {}),
     });
   }
 

@@ -20,6 +20,10 @@ import { finishBatchedBuild, type BuildScheduling } from '../buildScheduling.ts'
 // Open squares are part of the rideable surface (road-network.js getGuardRoad).
 export { buildPlazaIndex, plazaAt, plazaGuardContact, plazaSurface } from './pedestrianAreas.ts';
 export { BGT_PLAZAS_EXTRACT, bgtPlazasEnabled, bgtPlazasDefault } from './bgtPlazas.ts';
+export {
+  WALK_BRIDGES_EXTRACT, WALK_BIKE_NOTICE, WALK_LINK_COST_SCALE, WALK_SPEED_FRACTION, walkBridgesEnabled, walkLinkWays,
+  walkSpeedCap, initialWalkState, updateWalkState, capToWalkingPace, walkLinkUnderfoot,
+} from './walkBridges.ts';
 
 export interface RoadPoint { x: number; y: number }
 

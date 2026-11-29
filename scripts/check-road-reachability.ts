@@ -11,6 +11,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { isMotorOnlyHighway, motorOnlyNames } from '../src/canalRecall/routing/bikeAccess.ts';
 import { loadRoutingFeatures, routingDirectory, routingSource } from './lib/routingFeatures.ts';
+import { deadEndNodes } from '../src/canalRecall/routing/deadEnds.ts';
+import { WALK_BRIDGES_EXTRACT, type WalkBridgeExtract } from '../src/canalRecall/routing/walkBridges.ts';
 
 const PIXELS_PER_METER = 3;
 const SIMPLIFICATION_TOLERANCE = 0.00003; // degrees, as constants.js
@@ -22,14 +24,28 @@ type Point = { x: number; y: number };
 type Segment = { name: string; wayId: string; points: Point[] };
 
 const directory = path.resolve(routingDirectory());
-const features: Feature[] = await loadRoutingFeatures<Feature>(directory);
+const streetFeatures: Feature[] = await loadRoutingFeatures<Feature>(directory);
+// Walk-the-bike footbridges (walkBridges.ts, #405 q3) load after the streets, as osm-loader.js appends them.
+// WALK_BRIDGES=0 measures the graph without them (the game's `?walkBridges=0`).
+const walkExtract = JSON.parse(await readFile(path.join('public/data/extracts/amsterdam', WALK_BRIDGES_EXTRACT), 'utf8')) as WalkBridgeExtract;
+const walkFeatures: Feature[] = walkExtract.links.flatMap((link) => link.paths.map((p, i) => ({ id: `${link.id}:${i}`, name: '', highway: 'footway', path: p })));
+const features: Feature[] = process.env.WALK_BRIDGES === '0' ? streetFeatures : [...streetFeatures, ...walkFeatures];
 
 // ---- osm-loader.js: fetchRoads (car) ----
 type Way = { id: string; name: string; nodes: LatLon[] };
 const ways: Way[] = [];
 let closedRings = 0;
 let motorOnly = 0;
-const motorNames = motorOnlyNames(features as Parameters<typeof motorOnlyNames>[0]);
+const motorNames = motorOnlyNames(streetFeatures as Parameters<typeof motorOnlyNames>[0]);
+const waysOf = (list: Feature[]) => list.flatMap((feature) => {
+  if (isMotorOnlyHighway(feature.highway) || (feature.name !== undefined && motorNames.has(feature.name))) return [];
+  return (feature.paths || (feature.path ? [feature.path] : [])).flatMap((line, index) => {
+    if (!line || line.length < 2) return [];
+    const first = line[0], last = line[line.length - 1];
+    if (line.length > 3 && first[0] === last[0] && first[1] === last[1]) return [];
+    return [{ id: `${feature.id}:${index}`, name: feature.name || '', nodes: line }];
+  });
+});
 for (const feature of features) {
   // Street mode is cycling: the loader drops motorways, trunk autowegen and
   // names that are mostly motor road.
@@ -77,7 +93,7 @@ function simplify(points: Point[], tolerance: number, depth = 0): Point[] {
 }
 
 const tolerancePx = SIMPLIFICATION_TOLERANCE * metersPerDegreeLat * PIXELS_PER_METER;
-const buildSegments = (simplifyGeometry: boolean): Segment[] => ways.flatMap((way) => {
+const buildSegments = (simplifyGeometry: boolean, list: Way[] = ways): Segment[] => list.flatMap((way) => {
   const points = way.nodes.map(project);
   const geometry = simplifyGeometry ? simplify(points, tolerancePx) : points;
   return geometry.length >= 2 ? [{ name: way.name, wayId: way.id, points: geometry }] : [];
@@ -312,4 +328,50 @@ console.log(`\nunsimplified reference: ${unsimplified.groups.length} components`
     if (component !== centre || tooFar) failed = true;
   }
   if (failed) { console.error('Some named places are cut off from the centre.'); process.exitCode = 1; }
+}
+
+// Walk-the-bike footbridges (walkBridges.ts, #405 q3): the live graph with and without them, and named links
+// (feedback bdbf1bf2's Kleine Jan Wilsbrug and two joining bridges) that must ride on the Dam's component, with the
+// nearest graph node on the deck only when the links are loaded.
+{
+  const withoutWays = waysOf(streetFeatures), withWays = waysOf([...streetFeatures, ...walkFeatures]);
+  const measure = (list: Way[]) => {
+    const { nodes } = stitch(buildSegments(true, list), 10);
+    const groups = components(nodes);
+    return { nodes, groups, largest: groups[0]?.length || 0 };
+  };
+  const before = measure(withoutWays), after = measure(withWays);
+  const deadBefore = deadEndNodes(streetFeatures as Parameters<typeof deadEndNodes>[0]).length;
+  const deadAfter = deadEndNodes([...streetFeatures, ...walkFeatures] as Parameters<typeof deadEndNodes>[0]).length;
+  console.log(`\nwalk-the-bike footbridges: ${walkExtract.links.length} links (${walkExtract.links.filter((l) => l.kind === 'join').length} join, ${walkExtract.links.filter((l) => l.kind === 'island').length} island)`);
+  console.log(`  without: ${before.groups.length} components, largest ${(100 * before.largest / before.nodes.size).toFixed(1)}%, ${deadBefore} dead ends`);
+  console.log(`  with:    ${after.groups.length} components, largest ${(100 * after.largest / after.nodes.size).toFixed(1)}%, ${deadAfter} dead ends`);
+  const nearestIn = (graph: ReturnType<typeof measure>, lat: number, lon: number) => {
+    const target = project([lat, lon]);
+    let best: Node | null = null, bestDistance = Infinity;
+    for (const node of graph.nodes.values()) {
+      const distance = Math.hypot(node.x - target.x, node.y - target.y);
+      if (distance < bestDistance) { best = node; bestDistance = distance; }
+    }
+    return { node: best!, meters: bestDistance / PIXELS_PER_METER };
+  };
+  const componentOf = new Map<Node, number>();
+  after.groups.forEach((group, index) => { for (const node of group) componentOf.set(node, index); });
+  const dam = componentOf.get(nearestIn(after, 52.37310, 4.89260).node);
+  const pins: Array<[string, string]> = [['Kleine Jan Wilsbrug (bdbf1bf2)', 'walk_27302446'], ['Zebrabrug', 'walk_27687894'], ['Pier de Boerbrug', 'walk_39403370']];
+  let failed = false;
+  for (const [label, id] of pins) {
+    const link = walkExtract.links.find((l) => l.id === id);
+    if (!link) { console.error(`  ${label}: walk link ${id} missing`); failed = true; continue; }
+    // Every graph node of the link's bridge chain is on the Dam's component, and both landings are graph nodes.
+    const way = `${link.id}:0:0`; // feature `<link>:<path>`, way `:<line>`
+    const chainNodes = [...after.nodes.values()].filter((node) => node.segments.has(way));
+    const onDam = chainNodes.filter((node) => componentOf.get(node) === dam).length;
+    const chain = link.paths[0];
+    const landings = [chain[0], chain[chain.length - 1]].map(([lat, lon]) => nearestIn(after, lat, lon).meters);
+    const ok = chainNodes.length >= 2 && onDam === chainNodes.length && landings.every((m) => m < 3);
+    console.log(`  ${label} (${id}, ${link.kind}${link.detourMetres !== null ? `, saves ${link.detourMetres} m` : ''}): ${onDam}/${chainNodes.length} chain nodes on the Dam's component, landings ${landings.map((m) => m.toFixed(1)).join('/')} m${ok ? '' : '  <-- not a crossable walk link on the Dam component'}`);
+    if (!ok) failed = true;
+  }
+  if (failed) { console.error('A named walk link is not crossable.'); process.exitCode = 1; }
 }

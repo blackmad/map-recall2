@@ -32,11 +32,16 @@ var CanalRecallRoadSurface = (() => {
     NAME_WIDTH_SLACK: () => NAME_WIDTH_SLACK,
     ROAD_GRID_CELL: () => ROAD_GRID_CELL,
     RoadQueryScratch: () => RoadQueryScratch,
+    WALK_BIKE_NOTICE: () => WALK_BIKE_NOTICE,
+    WALK_BRIDGES_EXTRACT: () => WALK_BRIDGES_EXTRACT,
+    WALK_LINK_COST_SCALE: () => WALK_LINK_COST_SCALE,
+    WALK_SPEED_FRACTION: () => WALK_SPEED_FRACTION,
     bgtPlazasDefault: () => bgtPlazasDefault,
     bgtPlazasEnabled: () => bgtPlazasEnabled,
     buildPlazaIndex: () => buildPlazaIndex,
     buildRoadSpatialIndex: () => buildRoadSpatialIndex,
     buildRoadSpatialIndexAsync: () => buildRoadSpatialIndexAsync,
+    capToWalkingPace: () => capToWalkingPace,
     classifySurface: () => classifySurface,
     connectedNamedSegments: () => connectedNamedSegments,
     contactsAt: () => contactsAt,
@@ -44,6 +49,7 @@ var CanalRecallRoadSurface = (() => {
     copyContact: () => copyContact,
     filletedExcess: () => filletedExcess,
     headingDifference: () => headingDifference,
+    initialWalkState: () => initialWalkState,
     nearbyContacts: () => nearbyContacts,
     pickGuardContact: () => pickGuardContact,
     pickNearestRoadContactForName: () => pickNearestRoadContactForName,
@@ -55,7 +61,12 @@ var CanalRecallRoadSurface = (() => {
     roadNameAt: () => roadNameAt,
     roadQueryMemoOn: () => roadQueryMemoOn,
     roadsNear: () => roadsNear,
-    roadsNearInto: () => roadsNearInto
+    roadsNearInto: () => roadsNearInto,
+    updateWalkState: () => updateWalkState,
+    walkBridgesEnabled: () => walkBridgesEnabled,
+    walkLinkUnderfoot: () => walkLinkUnderfoot,
+    walkLinkWays: () => walkLinkWays,
+    walkSpeedCap: () => walkSpeedCap
   });
 
   // src/canalRecall/hypot2.ts
@@ -253,6 +264,68 @@ var CanalRecallRoadSurface = (() => {
   function plazaGuardContact(contact, index, x, y) {
     if (!contact || contact.dist <= contact.width) return contact;
     return plazaAt(index, x, y) ? { ...contact, dist: 0 } : contact;
+  }
+
+  // src/canalRecall/routing/walkBridges.ts
+  var WALK_BRIDGES_EXTRACT = "walk-bridges-v1.json";
+  var WALK_BRIDGES_FLAG = "walkBridges";
+  function walkBridgesEnabled(search) {
+    const match = new RegExp(`[?&]${WALK_BRIDGES_FLAG}=([^&#]*)`).exec(search || "");
+    if (!match) return true;
+    return !["0", "false", "off"].includes(match[1].toLowerCase());
+  }
+  var WALK_LINK_COST_SCALE = 3;
+  var WALK_SPEED_FRACTION = 0.08;
+  function walkSpeedCap(maxSpeed) {
+    return Math.max(0, maxSpeed) * WALK_SPEED_FRACTION;
+  }
+  var WALK_LINK_HIGHWAY = "footway";
+  function walkLinkWays(extract) {
+    const ways = [];
+    for (const link of extract?.links ?? []) {
+      link.paths.forEach((path, index) => {
+        if (!path || path.length < 2) return;
+        ways.push({
+          id: `${link.id}:${index}`,
+          nodes: path.map(([lat, lon]) => ({ lat, lon })),
+          tags: { name: "", highway: WALK_LINK_HIGHWAY, walkBike: "yes" },
+          highway: WALK_LINK_HIGHWAY
+        });
+      });
+    }
+    return ways;
+  }
+  var WALK_BIKE_NOTICE = "Footbridge: walk your bike";
+  function initialWalkState() {
+    return { on: false, offFrames: 0 };
+  }
+  function updateWalkState(state, onWalkLink, releaseFrames = 6) {
+    if (onWalkLink) {
+      state.on = true;
+      state.offFrames = 0;
+      return true;
+    }
+    if (state.on && ++state.offFrames < releaseFrames) return true;
+    state.on = false;
+    state.offFrames = 0;
+    return false;
+  }
+  function capToWalkingPace(vehicle, cap) {
+    if (Math.abs(vehicle.speed) <= cap) return false;
+    const scale = cap / Math.abs(vehicle.speed);
+    vehicle.speed = Math.sign(vehicle.speed) * cap;
+    vehicle.vx *= scale;
+    vehicle.vy *= scale;
+    return true;
+  }
+  function walkLinkUnderfoot(contacts, segments) {
+    let walk = false;
+    for (const contact of contacts) {
+      if (contact.dist > contact.width) continue;
+      if (segments[contact.segIdx]?.walkBike) walk = true;
+      else return false;
+    }
+    return walk;
   }
 
   // src/canalRecall/routing/roadSurface.ts

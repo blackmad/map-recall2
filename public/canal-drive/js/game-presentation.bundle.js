@@ -915,6 +915,7 @@
     "shareCard.runEarlier": "+{count} earlier",
     "ride.startExploring": "Start exploring",
     "ride.noCycling": "No cycling in real life",
+    "ride.walkBike": "Footbridge: walk your bike",
     "ride.wikipediaLink": "Wikipedia \u2197",
     "ride.landmarkQuestion.heading": "Which building is this?",
     "ride.landmarkQuestion.ahead": "Ahead",
@@ -1709,6 +1710,7 @@
     "shareCard.runEarlier": "+{count} eerder",
     "ride.startExploring": "Begin met verkennen",
     "ride.noCycling": "Geen fietsen in het echt",
+    "ride.walkBike": "Voetbrug: fiets aan de hand",
     "ride.wikipediaLink": "Wikipedia \u2197",
     "ride.landmarkQuestion.heading": "Welk gebouw is dit?",
     "ride.landmarkQuestion.ahead": "Recht vooruit",
@@ -11772,7 +11774,9 @@
     _plaqueNotes() {
       let restrictionNote = "";
       const player = this.player;
-      if (isCar(this.travelMode) && player) {
+      if (isCar(this.travelMode) && player && player.walkingBike) {
+        restrictionNote = t("ride.walkBike");
+      } else if (isCar(this.travelMode) && player) {
         const road = this.track.getNearestRoad(player.x, player.y, player.angle);
         const segment = road && this.track.segments?.[road.segIdx];
         if (segment?.bicycleRestricted) {

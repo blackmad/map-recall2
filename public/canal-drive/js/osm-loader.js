@@ -80,6 +80,14 @@ class OSMLoader {
         ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.BGT_PLAZAS_EXTRACT}`, window.location.href))
           .then(response => (response.ok ? response.json() : null)))
         : null;
+      // Foot-only bridges as walk-the-bike links (walkBridges.ts, #405 q3): on unless `?walkBridges=0`.
+      // Missing data or a stale bundle only loses the links.
+      const walkBridgesOn = travelMode === 'car' && city.id === 'amsterdam' && SURFACE
+        && typeof SURFACE.walkBridgesEnabled === 'function' && SURFACE.walkBridgesEnabled(window.location.search);
+      const walkBridgesLoad = walkBridgesOn
+        ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.WALK_BRIDGES_EXTRACT}`, window.location.href))
+          .then(response => (response.ok ? response.json() : null)))
+        : null;
       const ferryLoad = travelMode === 'car' && city.id === 'amsterdam'
         ? settle(fetch(new URL(`${city.extractPath}/transit-network.json`, window.location.href))
           .then(response => {
@@ -157,6 +165,12 @@ class OSMLoader {
             highway
           });
         }
+      }
+      // Walk links go last, so every street keeps its way index; they carry no name (never a quiz street).
+      if (walkBridgesLoad) {
+        const walk = await walkBridgesLoad;
+        if (walk.error) console.warn('Walk-the-bike footbridges unavailable; foot-only bridges stay closed.', walk.error);
+        else if (walk.value) ways.push(...SURFACE.walkLinkWays(walk.value));
       }
       // Open squares are rideable paving (pedestrianAreas.ts); the guard
       // reads them after projection. Missing data only loses the squares.
