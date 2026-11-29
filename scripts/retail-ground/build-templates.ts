@@ -32,6 +32,10 @@ import { bikeShopClass, bikeCode } from '../../src/canalRecall/retailBikes.ts';
 import { closedByOverture, sameName, MATCH_M } from '../../src/canalRecall/retailSources.ts';
 import { READ_PUBLISH_FLOOR, correctionFor, type SignRead } from '../../src/canalRecall/retailSignReads.ts';
 import { addressPand, atOnStreetWall, matchAddress, type Vbo } from '../../src/canalRecall/retailAddress.ts';
+import { addressVerdict, indexUnits, parseAddress, unitsAt, unitsOf, SHOP_USE, CENSUS_STREETS, type AddressVerdict, type BagUnit, type BagUnitsExtract } from '../../src/canalRecall/bagUnits.ts';
+import { fillTemplate, spanOf, type SpanCandidate } from '../../src/canalRecall/shopSpan.ts';
+import { bagAllowsShop } from '../../src/canalRecall/shopGate.ts';
+import { segDist } from '../../src/canalRecall/retailHosting.ts';
 
 import { CACHE, nodes, LAT0, KX, KY, local, grid, streets, walls, facing, open, near, bagUses, bagKey, namedSegs, lngLatOf, type Building, type Node } from './city.ts';
 import { foldBoards } from './fold-boards.ts';
@@ -75,7 +79,17 @@ const known = new Set(osmNodes.map(n => n.id));
 const healthNodes: Node[] = fs.existsSync(BROAD) ? (JSON.parse(fs.readFileSync(BROAD, 'utf8')).elements as Array<{ type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }>)
   .filter(e => e.tags?.healthcare && !e.tags.shop && !e.tags.amenity && !(e.type === 'node' && known.has(e.id)) && (e.lat ?? e.center?.lat) !== undefined)
   .map((e, i) => ({ id: HEALTH_ID0 + i, lat: (e.lat ?? e.center!.lat), lon: (e.lon ?? e.center!.lon), tags: { ...e.tags!, 'source:retail': `osm-${e.type}/${e.id}` } })) : [];
-const allNodes0 = [...osmNodes, ...sourceAdds, ...fsqNodes, ...healthNodes];
+// Lane r25-d-shop-hosting-20261129 (join failures): the other OSM businesses the census counts (craft, office, leisure,
+// tourism, the amenities outside the shop cache's list, and shop/amenity ways and areas as their centres) were never
+// placed, so a trade round 4 classifies (famServices, famHoreca, gallery, ...) or a mapped way (Ice Bakery,
+// w266639539) stayed generic: the census's (c). From the same broad cache, their own id range, after every other node
+// (they never displace a node the shop cache holds). BROAD_JOIN=0 stages without them.
+const BROAD_ID0 = 8_000_000_000_000;
+const broadNodes: Node[] = process.env.BROAD_JOIN !== '0' && fs.existsSync(BROAD) ? (JSON.parse(fs.readFileSync(BROAD, 'utf8')).elements as Array<{ type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }>)
+  .filter(e => e.tags && !(e.type === 'node' && known.has(e.id)) && (e.lat ?? e.center?.lat) !== undefined && !(e.tags.healthcare && !e.tags.shop && !e.tags.amenity)
+    && !(e.tags.building && !e.tags.shop && !e.tags.amenity) && (e.tags.shop || e.tags.amenity || e.tags.craft || e.tags.office || e.tags.leisure || e.tags.tourism))
+  .map((e, i) => ({ id: BROAD_ID0 + i, lat: (e.lat ?? e.center!.lat), lon: (e.lon ?? e.center!.lon), tags: { ...e.tags!, 'source:retail': `osm-${e.type}/${e.id}` } })) : [];
+const allNodes0 = [...osmNodes, ...sourceAdds, ...fsqNodes, ...healthNodes, ...broadNodes];
 // Lane r25-c-shop-looks-20261129: a node only round 4 classifies (`?retailIndie3=0` gives it no template, or another one)
 // is placed after every other node, never displaces a row and stays out of the spill test's `occupied`, so with the flag
 // off every other row is exactly as before (the round-4 rows are then undrawn: the plain pui they had).
@@ -87,11 +101,62 @@ const r4Only = (tags: Record<string, string>): boolean => {
   return off !== templateForTags(tags);
 };
 const allNodes = [...allNodes0.filter(n => !r4Only(n.tags ?? {})), ...allNodes0.filter(n => r4Only(n.tags ?? {}))];
+const isBroad = (n: Node) => n.id >= BROAD_ID0 && n.id < HEALTH_ID0;
 let addressed = 0;
-const byAddress = (n: Node) => {
-  const a = addressHosts.get(String(n.id)) ?? addressHostsFsq.get(String(n.id)); if (!a) return null;
-  const [x, y] = local(a.at[0], a.at[1]), pand = near(x, y).find(c => bagKey(c.id) === a.pand);
+// Lane r25-d-shop-hosting-20261129: an OSM business's own address is settled on the BAG units in use
+// (src/canalRecall/bagUnits.ts addressVerdict, data/retail-ground/bag-units.json), not on round 7's VBO points: the
+// geometric host is kept when it holds one of the address's units (any letter of a bare number: Warung Celebes 131 in
+// 131A's pand), the business moves to the unit's pand when the address names a shop unit elsewhere (Abyssinia 190), and
+// an address that names no unit in use says nothing (Arzu's withdrawn 112). Round 7's address hosts are superseded for
+// a node with an address; a second source's move still applies when the node's address says nothing. BAG_UNITS=0
+// stages as before.
+const UNITS = 'data/retail-ground/bag-units.json';
+const unitList = process.env.BAG_UNITS !== '0' && fs.existsSync(UNITS) ? unitsOf(JSON.parse(fs.readFileSync(UNITS, 'utf8')) as BagUnitsExtract) : null;
+const unitIdx = unitList ? indexUnits(unitList) : null;
+/** pand -> its biggest shop or horeca unit in use (for the multi-pand unit test of a span). */
+const bigUnit = new Map<string, BagUnit>();
+for (const u of unitList ?? []) if (SHOP_USE.test(u.use)) for (const k of u.pands) if (!bigUnit.has(k) || bigUnit.get(k)!.m2 < u.m2) bigUnit.set(k, u);
+const verdicts = new Map<number, { v: AddressVerdict; geom: string | null }>();
+const hostOn = (pandKey: string, at: [number, number]) => {
+  const [x, y] = local(at[0], at[1]), pand = near(x, y).find(c => bagKey(c.id) === pandKey);
   return pand ? hostOnFront([pand], x, y, id => bagUses[bagKey(id)], facing, open) : null;
+};
+// The pand each template business's own point lies in and stays in (OSM, sources, health; not FSQ or the broad join), for byAddress.
+let pointsInCache: Map<string, Set<number>> | null = null;
+const pointsIn = () => {
+  if (pointsInCache) return pointsInCache;
+  pointsInCache = new Map();
+  for (const n of allNodes) {
+    if (isFsq(n) || isBroad(n) || Number(n.tags?.level) > 0 || !templateForTags(n.tags ?? {})) continue;
+    const [x, y] = local(n.lon, n.lat), c = near(x, y).find(c => insideRingOf(c.ring, x, y)); if (!c) continue;
+    const k = bagKey(c.id), t = n.tags ?? {};
+    // A point whose own address moves it on (Body & Beauty's node in 152's pand, its address 150) does not take the pand.
+    if (unitIdx && t['addr:street'] && t['addr:housenumber'] && addressVerdict(t['addr:street'], t['addr:housenumber'], k, unitIdx).kind === 'move') continue;
+    (pointsInCache.get(k) ?? pointsInCache.set(k, new Set()).get(k)!).add(n.id);
+  }
+  return pointsInCache;
+};
+const byAddress = (n: Node) => {
+  const tags = n.tags ?? {}, src = sourceHosts.hosts[String(n.id)];
+  if (unitIdx && !isFsq(n) && tags['addr:street'] && tags['addr:housenumber']) {
+    const [x, y] = local(n.lon, n.lat), geom = hostOnFront(near(x, y), x, y, id => bagUses[bagKey(id)], facing, open);
+    const v = addressVerdict(tags['addr:street'], tags['addr:housenumber'], geom ? bagKey(geom.id) : null, unitIdx);
+    verdicts.set(n.id, { v, geom: geom ? bagKey(geom.id) : null });
+    if (v.kind === 'keep') return geom;
+    if (v.kind === 'move') {
+      // The address's shop unit lies in another pand. A target whose footprint holds another business's point is taken
+      // (Pearle on Specsavers' 209, Frango on Pekelhaaring's 129, the Kinkerstraat 231-263 block on Zeeman's 241): try
+      // the address's other shop pands (Specsavers' 207), then stay on the point's own pand when nothing else is in it.
+      const others = (k: string) => [...(pointsIn().get(k) ?? [])].some(id => id !== n.id);
+      const free = [v.pand, ...v.pands.filter(k => k !== v.pand)].find(k => !others(k));
+      if (free) { const u = free === v.pand ? v.at : unitList!.find(u => SHOP_USE.test(u.use) && u.pands.includes(free))?.at ?? v.at; return hostOn(free, u) ?? geom; }
+      if (geom && !others(bagKey(geom.id))) return geom;
+      return hostOn(v.pand, v.at) ?? geom;
+    }
+    return src ? hostOn(src.pand, src.at) : null;
+  }
+  const a = (unitIdx && !isFsq(n) ? src : addressHosts.get(String(n.id))) ?? addressHostsFsq.get(String(n.id)); if (!a) return null;
+  return hostOn(a.pand, a.at);
 };
 // Lane retail-real round 5 (`--r5`, off): drop a POI Overture lists only as permanently closed (retailSources.ts
 // closedByOverture; the pand falls to the next POI hosted on it, else plain) and host by PARTY (retailHosting.ts).
@@ -117,7 +182,7 @@ const isClosed = (n: Node): boolean => {
 const occupied = new Set<string>();
 for (const n of allNodes) {
   const tags = n.tags ?? {};
-  if (Number(tags.level) > 0 || !templateForTags(tags) || isClosed(n) || isFsq(n) || r4Only(tags)) continue;
+  if (Number(tags.level) > 0 || !templateForTags(tags) || isClosed(n) || isFsq(n) || isBroad(n) || r4Only(tags)) continue;
   const [x, y] = local(n.lon, n.lat), h = byAddress(n) ?? hostOnFront(near(x, y), x, y, id => bagUses[bagKey(id)], facing, open);
   if (h) occupied.add(h.id);
 }
@@ -150,7 +215,7 @@ for (const n of allNodes) {
   if (!hit) { unhosted[t] = (unhosted[t] ?? 0) + 1; continue; }
   // A chain outranks a type on one pand (an AH with a bar upstairs mapped at street level stays the AH).
   const held = placed.get(hit.id);
-  if (held && (isFsq(n) || r4Only(tags) || RETAIL_TEMPLATES.indexOf(held.t) <= RETAIL_TEMPLATES.indexOf(t))) continue;
+  if (held && (isFsq(n) || isBroad(n) || r4Only(tags) || RETAIL_TEMPLATES.indexOf(held.t) <= RETAIL_TEMPLATES.indexOf(t))) continue;
   const ring = Math.hypot((n.lon - DAM[0]) * KX, (n.lat - DAM[1]) * KY) / 1000 <= RING_KM;
   // Round 8: on a corner pand, the front goes on the wall facing the node's addr:street (retailAddress.ts atOnStreetWall).
   let at: [number, number] = [n.lon, n.lat];
@@ -219,8 +284,126 @@ if (!process.argv.includes('--no-reads') && fs.existsSync(READS)) {
   }
   console.log(`sign reads (${READS}): ${JSON.stringify(readCount)}; ${neutral.length} neutral fronts, ${quiet.length} quiet pands`);
 }
+// Lane r25-d-shop-hosting-20261129 (step 5, src/canalRecall/shopSpan.ts): a business over several buildings. Every
+// template row's neighbours named by its address range, its multi-pand BAG unit, a second source's same-name host or
+// its own point (node in one shop pand, address in the next) join it when they touch the chain, face its street line
+// and hold no other business; each joined pand without a row takes the host's row at its own front. SHOP_SPAN_BUILD=0
+// stages without spans.
+const spans: Record<string, [number, number, number, number]> = {}, spanAdded: string[] = [], spanLog: Array<{ host: string; name: string; t: string; members: string[]; why: string[] }> = [];
+if (unitIdx && process.env.SHOP_SPAN_BUILD !== '0') {
+  const byId = new Map<string, Building>(); for (const list of grid.values()) for (const b of list) byId.set(b.id, b);
+  const fid = (k: string) => k.startsWith('NL.') ? k : `NL.IMBAG.Pand.${k}`;
+  const cand = (id: string): SpanCandidate | null => { const b = byId.get(id); return b ? { id, ring: b.ring, fronts: ringEdges(b.ring).filter(e => facing(b, e)) } : null; };
+  const nodeOf = new Map(allNodes.map(n => [n.id, n]));
+  const quietSet = new Set([...quiet, ...neutral]), claimed = new Set<string>();
+  // Bigger businesses first, so a multi-bay supermarket claims its bays before a neighbour's row is copied in.
+  const hosts = [...placed].sort((a, b) => (bagUses[bagKey(b[0])]?.area.winkelfunctie ?? 0) - (bagUses[bagKey(a[0])]?.area.winkelfunctie ?? 0) || (a[0] < b[0] ? -1 : 1));
+  for (const [hid, p] of hosts) {
+    if (claimed.has(hid) || p.t === 'redLight') continue;
+    const n = nodeOf.get(p.node), tags = n?.tags ?? {}, wanted = new Map<string, string>(), H = bagKey(hid);
+    const want = (k: string, why: string) => { if (k !== H && !wanted.has(k)) wanted.set(k, why); };
+    const v = n ? verdicts.get(n.id) : undefined;
+    if (v && v.v.kind !== 'none') {
+      const q = parseAddress(tags['addr:housenumber']), units = unitsAt(tags['addr:street'], tags['addr:housenumber'], unitIdx);
+      if (q && q.nrs.length > 1) for (const u of units) for (const k of u.pands) want(k, 'range');
+      // Its point in a shop pand next door, its address here (or the reverse): the business has both.
+      if (v.geom && v.geom !== H && bagAllowsShop(bagUses[v.geom])) want(v.geom, 'point');
+      const src = sourceHosts.hosts[String(p.node)] as { pand: string; name?: string } | undefined;
+      if (src && src.pand !== H && sameName(src.name ?? '', p.name)) want(src.pand, 'source');
+    }
+    // The host's own biggest shop unit lies in several panden (a multi-bay supermarket: AH at JPH 142-H, seven).
+    const big = bigUnit.get(H);
+    if (big && big.pands.length > 1) for (const k of big.pands) want(k, 'unit');
+    if (!wanted.size) continue;
+    const host = cand(hid); if (!host?.fronts.length) continue;
+    const [px, py] = local(p.at[0], p.at[1]);
+    const hostFront = [...host.fronts].sort((e, f) => segDist(e.x0, e.y0, e.x1, e.y1, px, py) - segDist(f.x0, f.y0, f.x1, f.y1, px, py))[0];
+    const free = (id: string) => !claimed.has(id) && !quietSet.has(id) && (!placed.has(id) || sameName(placed.get(id)!.name, p.name));
+    const sp = spanOf(host, hostFront, [...wanted.keys()].map(k => cand(fid(k))).filter((c): c is SpanCandidate => !!c), free);
+    if (!sp) continue;
+    const ends = [...lngLatOf(sp.from[0], sp.from[1]), ...lngLatOf(sp.to[0], sp.to[1])].map(v => Math.round(v * 1e7) / 1e7) as [number, number, number, number];
+    for (const m of sp.members) {
+      claimed.add(m); spans[m] = ends;
+      if (placed.has(m)) continue;
+      const f = sp.fronts[m], at = lngLatOf((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2);
+      placed.set(m, { ...p, at: [Math.round(at[0] * 1e6) / 1e6, Math.round(at[1] * 1e6) / 1e6], front: 'street' });
+      spanAdded.push(m);
+    }
+    spanLog.push({ host: H, name: p.name, t: p.t, members: sp.members.map(bagKey), why: sp.members.filter(m => m !== hid).map(m => wanted.get(bagKey(m)) ?? '?') });
+  }
+  console.log(`shop spans (shopSpan.ts): ${spanLog.length} businesses over ${Object.keys(spans).length} pands, ${spanAdded.length} rows added`);
+  fs.writeFileSync('data/retail-ground/shop-spans.json', JSON.stringify({ rule: 'src/canalRecall/shopSpan.ts; build-templates.ts', spans: spanLog }, null, 1));
+}
+// Lane r25-d-shop-hosting-20261129 (plan steps 4 and 6, shopSpan.ts fillTemplate; `?shopFill=0` drops these rows).
+// A shop front no source gives a trade: an OSM vacant unit (shop=vacant, disused:*) draws the vacant look; a pand with
+// no business at all draws by its BAG function (winkel: the goods family, bijeenkomst: the horeca family). Fronts are
+// the generic shop cells (shopfronts.json) and the quiet BAG shop pands whose shop unit stands on a street front under
+// its own street's name. A front some business stands on (a trade no template covers) is left to the trade families;
+// a sign read's quiet or neutral pand is left as read. SHOP_FILL_BUILD=0 stages without the fill.
+const fill: string[] = [], fillCount: Record<string, number> = {};
+if (unitIdx && process.env.SHOP_FILL_BUILD !== '0') {
+  const shopfronts = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shopfronts.json', 'utf8')) as { buildings: Record<string, number> };
+  const readSet = new Set([...quiet, ...neutral]);
+  const censusStreet = new Set(CENSUS_STREETS.map(s => s.toLowerCase()));
+  // Every OSM business the census counts (high-street-census.ts: ground floor, not an outline tagged with a use, not
+  // street furniture), and whether it is a vacant unit.
+  const SKIP = /^(bench|waste_basket|bicycle_parking|parking|parking_entrance|vending_machine|post_box|telephone|recycling|drinking_water|toilets|atm|charging_station|clock|fountain|motorcycle_parking|parcel_locker|grit_bin|shelter|loading_dock|bicycle_repair_station|letter_box|taxi|car_sharing|waste_disposal|public_bookcase|compressed_air|water_point|bbq|picnic_table|playground|pitch|garden|park|outdoor_seating|hunting_stand|street_lamp)$/;
+  const biz: Array<{ x: number; y: number; vacant: boolean }> = [];
+  for (const e of fs.existsSync(BROAD) ? JSON.parse(fs.readFileSync(BROAD, 'utf8')).elements as Array<{ lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> }> : []) {
+    const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon, t = e.tags; if (lat == null || lon == null || !t) continue;
+    if (t.building && !t.shop && !t.amenity) continue;
+    if (Number(String(t.level ?? '0').split(';')[0]) > 0 || SKIP.test(t.amenity ?? t.leisure ?? '')) continue;
+    const vacant = t.shop === 'vacant' || !!t['disused:shop'] || !!t['disused:amenity'];
+    if (!vacant && !(t.shop || t.amenity || t.office || t.craft || t.healthcare || t.tourism || t.leisure)) continue;
+    const [x, y] = local(lon, lat); biz.push({ x, y, vacant });
+  }
+  const BIZ_CELL = 30, bizGrid = new Map<string, typeof biz>();
+  for (const b of biz) { const k = `${Math.floor(b.x / BIZ_CELL)},${Math.floor(b.y / BIZ_CELL)}`; (bizGrid.get(k) ?? bizGrid.set(k, []).get(k)!).push(b); }
+  const ringD = (r: [number, number][], x: number, y: number) => { if (insideRingOf(r, x, y)) return 0; let d = Infinity; for (let i = 1; i < r.length; i++) d = Math.min(d, segDist(r[i - 1][0], r[i - 1][1], r[i][0], r[i][1], x, y)); return d; };
+  // The census's host test: inside the pand, or within 6 m and nearer it than any other footprint.
+  const bizOn = (b: Building) => {
+    const out: typeof biz = [], gx = Math.floor(b.cx / BIZ_CELL), gy = Math.floor(b.cy / BIZ_CELL);
+    for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) for (const p of bizGrid.get(`${gx + dx},${gy + dy}`) ?? []) {
+      const d = ringD(b.ring, p.x, p.y); if (d > 6) continue;
+      if (d > 0 && near(p.x, p.y).some(o => o.id !== b.id && ringD(o.ring, p.x, p.y) < d)) continue;
+      out.push(p);
+    }
+    return out;
+  };
+  const streetNear = (x: number, y: number) => { let best = '', bd = 25; for (const s of namedSegs) { if (Math.abs(s.x0 - x) > 120 || Math.abs(s.y0 - y) > 120) continue; const d = segDist(s.x0, s.y0, s.x1, s.y1, x, y); if (d < bd) { bd = d; best = s.name; } } return best; };
+  for (const list of grid.values()) for (const b of list) {
+    if (placed.has(b.id) || readSet.has(b.id)) continue;
+    const k = bagKey(b.id), uses = bagUses[k];
+    if (!bagAllowsShop(uses)) continue;
+    const generic = shopfronts.buildings[b.id] !== undefined, unit = bigUnit.get(k);
+    const fronts = ringEdges(b.ring).filter(e => facing(b, e));
+    if (!fronts.length) continue;
+    // The front: the street wall nearest the pand's shop unit (else its longest street wall).
+    const [ux, uy] = unit ? local(unit.at[0], unit.at[1]) : [b.cx, b.cy];
+    const wall = unit ? [...fronts].sort((e, f) => segDist(e.x0, e.y0, e.x1, e.y1, ux, uy) - segDist(f.x0, f.y0, f.x1, f.y1, ux, uy))[0] : [...fronts].sort((e, f) => f.len - e.len)[0];
+    if (!generic) {
+      // A quiet BAG shop pand: only when its unit stands within 6 m of a street wall facing the unit's own street.
+      // Plan step 6 is the census streets' quiet shop pands; elsewhere a quiet BAG shop is often an office or a back room.
+      if (!unit || !censusStreet.has(unit.street.toLowerCase()) || segDist(wall.x0, wall.y0, wall.x1, wall.y1, ux, uy) > 6 || wall.len < 2.5) continue;
+      const st = streetNear((wall.x0 + wall.x1) / 2, (wall.y0 + wall.y1) / 2);
+      if (!st || st.toLowerCase() !== unit.street.toLowerCase()) continue;
+    }
+    const on = bizOn(b), vacant = on.some(p => p.vacant);
+    if (on.some(p => !p.vacant)) continue;
+    const t = fillTemplate(vacant, uses?.area.winkelfunctie ?? 0, uses?.area.bijeenkomstfunctie ?? 0);
+    if (!t) continue;
+    const tt = segDist(wall.x0, wall.y0, wall.x1, wall.y1, ux, uy) <= 12 ? Math.max(0.15, Math.min(0.85, ((ux - wall.x0) * (wall.x1 - wall.x0) + (uy - wall.y0) * (wall.y1 - wall.y0)) / (wall.len * wall.len))) : 0.5;
+    const at = lngLatOf(wall.x0 + (wall.x1 - wall.x0) * tt, wall.y0 + (wall.y1 - wall.y0) * tt);
+    placed.set(b.id, { node: 0, t, at: [Math.round(at[0] * 1e6) / 1e6, Math.round(at[1] * 1e6) / 1e6], front: 'street', name: '', tags: `fill=${generic ? 'generic' : 'quiet'} bag=${t}`, centre: insideCentre(at[0], at[1]), ring: false });
+    fill.push(b.id);
+    fillCount[`${generic ? 'generic' : 'quiet'} ${t}`] = (fillCount[`${generic ? 'generic' : 'quiet'} ${t}`] ?? 0) + 1;
+  }
+  console.log(`shop fill (shopSpan.ts fillTemplate): ${fill.length} fronts ${JSON.stringify(fillCount)}`);
+}
 const out = { version: 1, source: '© OpenStreetMap contributors (ODbL), Overpass ' + new Date(fs.statSync(CACHE).mtime).toISOString().slice(0, 10), templates: [...RETAIL_TEMPLATES], buildings: Object.fromEntries([...placed].sort().map(([id, p]) => [id, [RETAIL_TEMPLATES.indexOf(p.t), p.at[0], p.at[1], ...(p.chain ? [`@${p.chain}`] : TEMPLATE_LOOKS[p.t].word === 'name' && signWord(p.name) ? [signWord(p.name)] : p.front === 'nearest' ? [''] : []), ...(p.front === 'nearest' ? [1] : [])]])) };
 if (neutral.length) Object.assign(out, { neutral: neutral.sort() });
+if (Object.keys(spans).length) Object.assign(out, { spans: Object.fromEntries(Object.entries(spans).sort((a, b) => a[0] < b[0] ? -1 : 1)), spanAdded: spanAdded.sort() });
+if (fill.length) Object.assign(out, { fill: fill.sort() });
 const fsqRows = [...placed].filter(([, p]) => p.node <= FSQ_ID0).map(([id]) => id).sort();
 if (fsqRows.length) Object.assign(out, { fsq: fsqRows });
 console.log(`fsq (Foursquare OS Places, lowest precedence): ${fsqAdds.length} adds, ${fsqRows.length} pands filled`);

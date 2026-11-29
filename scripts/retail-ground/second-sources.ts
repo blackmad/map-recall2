@@ -18,6 +18,7 @@ import { rdToLngLat } from '../../src/canalRecall/rdCoordinates.ts';
 import { nodes, local, near, facing, open, bagUses, bagKey, type Node } from './city.ts';
 import { vbosNear } from './bag-vbo.ts';
 import { addressPand, matchAddress, parseHouseNumber } from '../../src/canalRecall/retailAddress.ts';
+import { addressVerdict, indexUnits, unitsOf, type BagUnitsExtract } from '../../src/canalRecall/bagUnits.ts';
 import { fsqTags, fsqFresh, FSQ_FRESH_FROM } from '../../src/canalRecall/retailFsq.ts';
 import { templateForTags } from '../../src/canalRecall/retailTemplates.ts';
 import { segDist } from '../../src/canalRecall/retailHosting.ts';
@@ -38,10 +39,20 @@ const dist = (a: [number, number], b: [number, number]) => { const p = local(a[0
 
 // The address hosts build-templates.ts applies, so the OSM side is hosted as the game hosts it.
 const addressHosts = new Map<string, string>(fs.existsSync('data/retail-ground/address-hosts.json') ? Object.entries((JSON.parse(fs.readFileSync('data/retail-ground/address-hosts.json', 'utf8')) as { hosts: Record<string, { pand: string }> }).hosts).map(([k, v]) => [k, v.pand]) : []);
+// Lane r25-d-shop-hosting-20261129: the BAG units in use (bagUnits.ts) settle an address, as build-templates.ts does.
+const UNITS = 'data/retail-ground/bag-units.json';
+const unitIdx = process.env.BAG_UNITS !== '0' && fs.existsSync(UNITS) ? indexUnits(unitsOf(JSON.parse(fs.readFileSync(UNITS, 'utf8')) as BagUnitsExtract)) : null;
 function osmHost(n: Node): string | null {
-  const a = addressHosts.get(String(n.id)); if (a) return a;
-  const [x, y] = local(n.lon, n.lat), h = hostOnFront(near(x, y), x, y, id => bagUses[bagKey(id)], facing, open, true);
-  return h ? bagKey(h.id) : null;
+  const [x, y] = local(n.lon, n.lat), geom = () => { const h = hostOnFront(near(x, y), x, y, id => bagUses[bagKey(id)], facing, open, true); return h ? bagKey(h.id) : null; };
+  const t = n.tags ?? {};
+  if (unitIdx && t['addr:street'] && t['addr:housenumber']) {
+    const plain = hostOnFront(near(x, y), x, y, id => bagUses[bagKey(id)], facing, open), v = addressVerdict(t['addr:street'], t['addr:housenumber'], plain ? bagKey(plain.id) : null, unitIdx);
+    if (v.kind === 'keep') return plain ? bagKey(plain.id) : null;
+    if (v.kind === 'move') return v.pand;
+    return geom();
+  }
+  const a = unitIdx ? null : addressHosts.get(String(n.id)); if (a) return a;
+  return geom();
 }
 
 async function horeca(): Promise<{ src: Rec[]; kind: (n: Node) => boolean; provenance: string }> {
@@ -163,9 +174,19 @@ function onPand(pand: string, x: number, y: number): boolean {
 /** FSQ's pand: its own address's BAG unit when the address parses (null when it names no unit near the point: the
  *  address outranks the point, which on the census's (b) fronts named another unit 2 times in 3); else the pand its
  *  point lies in. Measured in docs/reports/retail-fsq-20261129.md. */
-async function fsqPand(r: Rec): Promise<{ pand: string; at: [number, number] } | null> {
+async function fsqPand(r: Rec, held?: ReadonlySet<string>): Promise<{ pand: string; at: [number, number] } | null> {
   const street = r.tags['addr:street'], nr = r.tags['addr:housenumber'], [x, y] = local(r.at[0], r.at[1]);
   if (!street || !nr) return r.inside && r.pand ? { pand: r.pand, at: r.at } : null;
+  // Lane r25-d: the units in use (bagUnits.ts). The point's pand when it holds the address, else the address's unit
+  // (the gate below drops it when an OSM business holds that pand: My Broodje's 98-H shares its pand with the
+  // coffeeshop at 96-H, and FSQ's point lies in the shop next door, OBJET at 100, panorama 2025-06). An address that
+  // names no unit in use (withdrawn, or a typo) falls back to a free shop pand the point lies in.
+  if (unitIdx) {
+    const v = addressVerdict(street, nr, r.inside ? r.pand : null, unitIdx);
+    if (v.kind === 'keep') return { pand: r.pand!, at: r.at };
+    if (v.kind === 'move') return { pand: v.pand, at: v.at };
+    return r.inside && r.pand && shopSpace(r.pand) > 0 && !held?.has(r.pand) ? { pand: r.pand, at: r.at } : null;
+  }
   const vbos = await vbosNear(r.id, r.at[0], r.at[1]); if (!vbos) return null;
   const hits = matchAddress(street, nr, vbos); if (!hits.length) return null;
   const p = addressPand(hits.map(v => ({ ...v, at: local(v.at[0], v.at[1]) })), near(x, y), insideRing);
@@ -195,7 +216,7 @@ if (SOURCE === 'fsq') {
     const r = v.source as Rec, [x, y] = local(r.at[0], r.at[1]);
     if (!cand(x, y).length) { r.pand = null; continue; }
     fetched++;
-    const p = await fsqPand(r);
+    const p = await fsqPand(r, held);
     r.pand = p?.pand ?? null; r.inside = !!p; if (p) r.meta.hostAt = p.at;
   }
   console.log(`fsq: ${fetched} adds near an open shop pand looked up by address`);
