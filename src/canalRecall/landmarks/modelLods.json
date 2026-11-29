@@ -7505,5 +7505,29 @@
    "bytes": 17948,
    "triangles": 635
   }
+ },
+ "amstel-179": {
+  "sourceHash": "cf80a625ffe92a04",
+  "buildVersion": 2,
+  "bytes": 46552,
+  "triangles": 1977,
+  "lod2": {
+   "sourceHash": "cf80a625ffe92a04",
+   "buildVersion": 6,
+   "bytes": 7228,
+   "triangles": 102
+  }
+ },
+ "herengracht-179": {
+  "sourceHash": "fb006a39ec2c82db",
+  "buildVersion": 2,
+  "bytes": 61832,
+  "triangles": 2524,
+  "lod2": {
+   "sourceHash": "fb006a39ec2c82db",
+   "buildVersion": 6,
+   "bytes": 11448,
+   "triangles": 334
+  }
  }
 }
