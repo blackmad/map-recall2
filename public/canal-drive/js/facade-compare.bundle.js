@@ -7076,7 +7076,7 @@
   var isIndieTemplate = (t) => INDIE_TEMPLATES.includes(t);
   var indieDrawn = (t) => isIndieTemplate(t) && retailIndieOn() && (INDIE_R4.has(t) ? retailIndie2On() && retailIndie3On() && INDIE_R4_ACCEPTED.has(t) : t === "beautySalon" && retailIndie2On() && retailIndie3On() && SALON4_ACCEPTED ? true : t === "beautySalon" && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED : retailIndie2On() && INDIE_R2.has(t) ? INDIE_R2_ACCEPTED.has(t) : INDIE_ACCEPTED.has(t));
   var INDIE_R4 = /* @__PURE__ */ new Set(["sportsShop", "drugstore", "opticien", "electronics", "wineShop", "gallery", "famFood", "famGoods", "famServices", "famHealth", "famHoreca", "homeShop", "secondHand"]);
-  var INDIE_R4_ACCEPTED = /* @__PURE__ */ new Set(["sportsShop", "opticien", "electronics", "famFood", "famGoods", "famServices", "famHoreca", "homeShop", "secondHand"]);
+  var INDIE_R4_ACCEPTED = /* @__PURE__ */ new Set(["sportsShop", "opticien", "electronics", "famFood", "famGoods", "famServices", "famHoreca", "homeShop", "secondHand", "drugstore", "wineShop", "gallery", "famHealth"]);
   var SALON4_ACCEPTED = true;
   var SALON3_ACCEPTED = false;
   var INDIE_LOOKS = {
@@ -7107,10 +7107,14 @@
     //   Tickets, King's Tailor: posters and blinds, not a display); famHealth a pale board, blue-grey letters, its own glass;
     //   famHoreca a dark board, cream serif letters, a dim room.
     sportsShop: { fascia: "#1e1f22", letters: "#ffffff", word: "name", content: "shelves", lit: true, goods: "sports", face: "condensed" },
-    drugstore: { fascia: "#2c4a3c", letters: "#f2ede0", word: "name", content: "shelves", lit: true, goods: "drugstore", face: "serif" },
+    // Round 4b (the first green board lost 1-2: Pink Gellac and Parfumerie Omnia are dark fronts, Froccella red letters on
+    // black, Skins and Zamalia dark wood): a near-black board, warm light serif letters, lit shelves of cosmetics.
+    drugstore: { fascia: "#231f22", letters: "#f2e6e0", word: "name", content: "shelves", lit: true, goods: "cosmetics", face: "serif" },
     opticien: { fascia: "#f3f2ee", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "optician", face: "serif" },
     electronics: { fascia: "#f2f2ef", letters: "#1f4fa0", word: "name", content: "shelves", lit: true, goods: "phones", face: "condensed" },
-    wineShop: { fascia: "#282221", letters: "#e6dcc4", word: "name", content: "shelves", lit: false, goods: "liquor", face: "serif" },
+    // Round 4b (the board lost 0-1: Under the Grapevine and Chabrol are board-less dark painted fronts): no board, the
+    // pui's head band in a dark frame colour with the name small on it, dim shelves of bottles.
+    wineShop: { fascia: "#2a2321", letters: "#d9c9a0", word: "name", content: "shelves", lit: false, goods: "liquor", face: "serif", frame: "#2a2321", board: "frame", letterM: 0.4 },
     gallery: { fascia: "#ebe8e2", letters: "#2a2a2a", word: "name", content: "shelves", lit: true, goods: "gallery", face: "serif" },
     famFood: { fascia: "#efe7d6", letters: "#5a2e1e", word: "name", content: "counter", lit: true, goods: "deli", face: "serif" },
     famGoods: { fascia: "#2c2b2d", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "goodsMixed", face: "serif" },

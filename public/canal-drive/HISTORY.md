@@ -10,6 +10,7 @@
   - Blind A/B over 32 sheets: with 16, today 8, same 8; only wins and ties accepted.
   - Census: 15 streets generic 427 → 277; inner city 2,222 → 1,344. Jan Pieter Heijestraat 19 → 13 (the 4 salons, Fight Fans, Speijers Platen).
   - Report: `docs/reports/retail-r4-20261129.md`. The JPH sheets cover all 50 fronts as photo | before | after.
+  - **Round 4b (399b506a37):** the four held looks all won a second blind (with 12, today 3, same 8; the judge flagged 7 unreadable photos). drugstore: near-black board, light serif. wineShop: no board, name small on a dark head band. gallery: unchanged, judged on fresh poses. famHealth: `healthcare=*` read from the census's broad Overpass cache, its own id range, placed last. 15 streets generic 277 → 257; inner city 1,344 → 1,201; JPH 13 → 11 (Body & Beauty, J&B).
 
 ## CI frame counts match the Mac, r25-b (2026-11-29)
 
