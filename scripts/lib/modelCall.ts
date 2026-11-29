@@ -185,6 +185,8 @@ export async function modelCall<T = unknown>(req: ModelCallRequest): Promise<Mod
     if (spent >= cap) return record({ok: false, raw: '', error: `face ${req.face} is at ${spent} tokens, cap ${cap}: stopped, not retried`, usage: ZERO, ms: 0, cached: false, key});
   }
   const out = req.backend === 'claude' ? await callClaude(req) : await callOllama(req);
+  // A schema call that came back as prose (the model refused or could not read an image) is a failure, never cached.
+  if (req.schema && !out.error && (out.value === null || typeof out.value !== 'object')) out.error = `no structured answer: ${String(out.raw).slice(0, 200)}`;
   const res: ModelCallResult<T> = {ok: !out.error, value: out.value as T, raw: out.raw, error: out.error, usage: out.usage, ms: Date.now() - t0, cached: false, key};
   if (res.ok) {
     fs.mkdirSync(CACHE, {recursive: true});
