@@ -63,20 +63,31 @@ export class CellSource {
   /** Per cell: its trees (indices into src) and, per group index, the instances of those trees in group order. */
   readonly cells = new Map<number, CellEntry>();
   /** Per group: each instance's bounding sphere with no ground lift (x, y, z, r). */
-  readonly spheres: Float32Array[];
+  readonly spheres!: Float32Array[];
   constructor(readonly id: number, readonly src: TreeInstanceSource, sphereOf: (key: string) => BaseSphere, readonly liftOffset: number, cellM = TREE_CELL_M) {
-    const treeCell = new Float64Array(src.trees);
+    const it = this.bin(sphereOf, cellM, Infinity);
+    while (!it.next().done) { /* whole */ }
+    this.spheres = this.binned!;
+  }
+  private binned: Float32Array[] | null = null;
+  /** The binning, yielding every `step` instances (compileCellSource slices it; the constructor runs it whole). */
+  *bin(sphereOf: (key: string) => BaseSphere, cellM: number, step: number): Generator<void, void> {
+    const src = this.src, treeCell = new Float64Array(src.trees);
     const byCell = new Map<number, { trees: number[]; groups: Map<number, number[]> }>();
+    let done = 0;
     for (let t = 0; t < src.trees; t++) {
+      if (++done % step === 0) yield;
       const [i, j] = cellOf(src.lng[t], src.lat[t], cellM), k = cellKey(i, j);
       treeCell[t] = k;
       let c = byCell.get(k);
       if (!c) byCell.set(k, c = { trees: [], groups: new Map() });
       c.trees.push(t);
     }
-    this.spheres = src.groups.map((g, gi) => {
-      const s = sphereOf(g.key), out = new Float32Array(4 * g.count), m = g.matrices;
+    const spheres: Float32Array[] = [];
+    for (let gi = 0; gi < src.groups.length; gi++) {
+      const g = src.groups[gi], s = sphereOf(g.key), out = new Float32Array(4 * g.count), m = g.matrices;
       for (let k = 0; k < g.count; k++) {
+        if (++done % step === 0) yield;
         const o = 16 * k, x = s.cx, y = s.cy, z = s.cz;
         out[4 * k] = m[o] * x + m[o + 4] * y + m[o + 8] * z + m[o + 12];
         out[4 * k + 1] = m[o + 1] * x + m[o + 5] * y + m[o + 9] * z + m[o + 13];
@@ -88,12 +99,14 @@ export class CellSource {
         if (!list) c.groups.set(gi, list = []);
         list.push(k);
       }
-      return out;
-    });
+      spheres.push(out);
+    }
+    this.binned = spheres;
     for (const [k, c] of byCell) {
+      if (++done % step === 0) yield;
       const box = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
       for (const [gi, ks] of c.groups) for (const q of ks) {
-        const sp = this.spheres[gi], o = 4 * q, r = sp[o + 3];
+        const sp = spheres[gi], o = 4 * q, r = sp[o + 3];
         for (let a = 0; a < 3; a++) { box[a] = Math.min(box[a], sp[o + a] - r); box[a + 3] = Math.max(box[a + 3], sp[o + a] + r); }
       }
       const sphere = box[0] <= box[3]
@@ -102,13 +115,21 @@ export class CellSource {
       this.cells.set(k, { trees: Uint32Array.from(c.trees), groups: [...c.groups].map(([g, ks]) => ({ g, k: Uint32Array.from(ks) })), sphere });
     }
   }
+  /** A source binned in slices (compileCellSource). */
+  static *sliced(id: number, src: TreeInstanceSource, sphereOf: (key: string) => BaseSphere, liftOffset: number, step: number, cellM = TREE_CELL_M): Generator<void, CellSource> {
+    const s = Object.create(CellSource.prototype) as CellSource;
+    Object.assign(s, { id, src, liftOffset, cells: new Map(), binned: null });
+    yield* s.bin(sphereOf, cellM, step);
+    (s as { spheres: Float32Array[] }).spheres = s.binned!;
+    return s;
+  }
 }
 
 /** compileTreeSourceSliced, then the cell binning: one step per yield, for idle slices. */
 export function* compileCellSource<T extends TreeRecord>(id: number, trees: readonly T[], emit: TreeEmit<T>, sphereOf: (key: string) => BaseSphere, liftOffset: number, step = 256): Generator<void, CellSource> {
   const src: TreeInstanceSource = yield* compileTreeSourceSliced(trees, emit, step);
   yield;
-  return new CellSource(id, src, sphereOf, liftOffset);
+  return yield* CellSource.sliced(id, src, sphereOf, liftOffset, step * 8);
 }
 
 /** One instance group's full arrays (every placed cell's instances, in placement order), grown by doubling. */

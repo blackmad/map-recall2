@@ -131,6 +131,7 @@ export class InventoryTrees {
   }
   /** Leave the frame and free every geometry and material (what the legacy layer's onRemove did). */
   remove() {
+    if(this.cellIdleHandle){try{(typeof cancelIdleCallback==='function'?cancelIdleCallback:clearTimeout)(this.cellIdleHandle);}catch(_){}this.cellIdleHandle=0;}
     this._unregister?.();this._unregister=null;
     this.generation++;this.enabled=false;this.ready=false;
     this.clear();this.flushFades();this.map.off('moveend',this.move);
@@ -456,6 +457,8 @@ export class InventoryTrees {
       for(const c of this.cellCulls.values())this.removeCellMeshes(c,[c.mesh,c.shadow]);
       this.cellCulls.clear();this.cellQueue=[];this.cellJob=null;this.cellRelift=-1;
       this.cellSet=new TreeCellSet(this.fadeOn);this.cellKey=key;this.cellSig=null;this.debugCells.resets++;
+      // The trees a reset puts back stand where they stood: no dissolve for them (only later arrivals fade in).
+      this.cellResetAt=performance.now();
       for(const [k,trees] of this.tiles)this.queueCellSource(trees,'tile',k);
       if(this.allotmentCanopyEnabled)this.queueCellSource(allotmentCanopyTrees,'canopy');
       if(this.camera.zoom()>=ROSE_MIN_ZOOM)this.queueCellSource(this.roseRecords(),'rose');
@@ -477,7 +480,7 @@ export class InventoryTrees {
     hitchBegin();
     try {
       if(!this.cellNeed){const view=crownBounds(this.camera);this.cellNeed=growBox(view,PLACE_PAD_M);this.cellKeepBox=growBox(view,DROP_PAD_M);}
-      const now=performance.now(),fade=this.fadeOn?fadeClock(now):null;
+      const now=performance.now(),fade=this.fadeOn&&!(now-(this.cellResetAt??-1e9)<50)?fadeClock(now):null;
       if(this.cellSet.leaving)this.cellSet.sweepLeaving(now);
       // Placing runs every changed frame; the eviction pass (every placed cell) every eighth.
       const evict=(this.cellFrames=(this.cellFrames??0)+1)%8===0;
@@ -497,7 +500,7 @@ export class InventoryTrees {
     if(!this.tilesOn||!this.enabled||!this.ready)return;
     const set=this.cellsActive?this.cellSet:null;
     // About a millisecond; three while nothing is placed yet (a first landing: no drawn trees to protect).
-    const t0=performance.now(),cap=set&&set.instances>0?1:3,budget=Math.min(cap,Math.max(.3,(deadline?.timeRemaining?.()??cap)-.5)),left=()=>performance.now()-t0<budget;
+    const t0=performance.now(),cap=set&&set.instances>0?.8:3,budget=Math.min(cap,Math.max(.3,(deadline?.timeRemaining?.()??cap)-.5)),left=()=>performance.now()-t0<budget;
     this.debugCells.idleSlices++;
     hitchBegin();let changed=false;
     try {
@@ -509,7 +512,7 @@ export class InventoryTrees {
           this.cellQueue.sort((a,b)=>d(a)-d(b));
           const q=this.cellQueue.shift();if(q.variant!==this.cellVariant())continue;
           const isRose=q.kind==='rose';
-          this.cellJob={...q,it:compileCellSource(++this.cellIds,q.trees,isRose?this.roseEmit:this.cellEmit,k=>this.baseSphere(k),isRose?0:-.05,32)};
+          this.cellJob={...q,it:compileCellSource(++this.cellIds,q.trees,isRose?this.roseEmit:this.cellEmit,k=>this.baseSphere(k),isRose?0:-.05,8)};
         }
         const r=this.cellJob.it.next();this.debugCells.compileSlices++;
         if(r.done){
