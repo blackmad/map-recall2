@@ -19,8 +19,9 @@ import {FACES, LEAN_OUT, STAGING} from '../facts.ts';
 
 export const PILOT_DIR = 'review-data/lean-pilot', SNAP_DIR = 'artifacts/lean-pilot';
 export const MANIFEST = path.join(PILOT_DIR, 'pilot.json');
-/** Round 2's model-call budget: 4 M tokens over the ledger's total when the round began. */
-const ROUND_BASE = 4_090_340, ROUND_TOKENS = 4_000_000;
+/** Round 3's model-call budget: 5 M tokens over the ledger's total when the round began (round 3 ran on a fresh ledger in
+ *  its own worktree, so the base is 0; round 2's base was 4,090,340 of a 4 M budget). */
+const ROUND_BASE = Number(process.env.LEAN_ROUND_BASE ?? 0), ROUND_TOKENS = Number(process.env.LEAN_ROUND_TOKENS ?? 5_000_000);
 
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const readJson = (f: string) => JSON.parse(fs.readFileSync(f, 'utf8'));

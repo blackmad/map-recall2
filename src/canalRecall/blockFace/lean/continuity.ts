@@ -31,7 +31,8 @@ export function leanContinuity(ff: FaceFacts, partition: Partition, rowEaves: Se
   const measuredEaves: NonNullable<BlockFaceIntent['continuity']['measuredEaves']> = [];
   const corniceGroups: BlockFaceIntent['continuity']['corniceGroups'] = [];
   for (const run of runs) {
-    const ps = run.map(id => ff.plots.find(p => p.pandId === id)!), sky = ps.filter(p => p.eaves.skylineM !== null && p.eaves.useM === p.eaves.skylineM);
+    // Plots whose eaves were read off the strip: the round-3 front read (the cornice by eye), else the skyline.
+    const ps = run.map(id => ff.plots.find(p => p.pandId === id)!), sky = ps.filter(p => p.eaves.readM !== undefined ? p.eaves.useM === p.eaves.readM : p.eaves.skylineM !== null && p.eaves.useM === p.eaves.skylineM);
     // Plots of the run whose 3DBAG eaves sit more than 0.3 m off the run's skyline cornice line are measured at that
     // line; the rest of the run is one cornice group. Never both: the validator refuses a pand in both lists.
     const line = sky.length >= Math.ceil(run.length / 2) ? lineOf(sky.map(p => p.eaves.useM)) : null;
@@ -39,7 +40,7 @@ export function leanContinuity(ff: FaceFacts, partition: Partition, rowEaves: Se
     for (const p of atRow) measuredEaves.push({pand: p.pandId, stripRow: Math.round(H - rowLine * ppm), evidence: `lean pipeline: the author reads this front's body ending at the row's cornice line ${rowLine} m (median of the face; skyline ${p.eaves.skylineM} m and 3DBAG ${p.eaves.bagM} m read the gable's shoulders)`});
     const off = new Set(line === null ? [] : ps.filter(p => !rowEaves.has(p.pandId) && Math.abs(line - p.eaves.bagM) > 0.3).map(p => p.pandId));
     for (const p of atRow) off.add(p.pandId);
-    for (const p of ps) if (off.has(p.pandId) && !rowEaves.has(p.pandId)) measuredEaves.push({pand: p.pandId, stripRow: Math.round(H - line! * ppm), evidence: `lean pipeline: strip skyline cornice line ${line} m (median of ${sky.length} plots of this run; 3DBAG ${p.eaves.bagM} m)`});
+    for (const p of ps) if (off.has(p.pandId) && !rowEaves.has(p.pandId)) measuredEaves.push({pand: p.pandId, stripRow: Math.round(H - line! * ppm), evidence: `lean pipeline: strip ${sky.some(x => x.eaves.readM !== undefined) ? 'cornice line read on a height ruler' : 'skyline cornice line'} ${line} m (median of ${sky.length} plots of this run; 3DBAG ${p.eaves.bagM} m)`});
     const rest = run.filter(id => !off.has(id));
     if (rest.length > 1) corniceGroups.push({pands: rest, evidence: `lean pipeline: one design, one cornice line on strip.jpg ${ff.stripDate}`});
   }

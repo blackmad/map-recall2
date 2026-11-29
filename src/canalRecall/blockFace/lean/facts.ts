@@ -14,7 +14,7 @@ export interface PlotFacts {
   widthM: number;
   /** Strip pixel columns of the plot. */
   px: [number, number];
-  eaves: {bagM: number; skylineM: number | null; useM: number; why: string};
+  eaves: {bagM: number; skylineM: number | null; useM: number; why: string; readM?: number};
   crown: {widthM: number; riseM: number} | null;
   storeys: {bag: number | null; strip: number};
   /** Window columns and storey lines read off the strip (measureFace); null when unread. */
@@ -26,7 +26,10 @@ export interface PlotFacts {
   upperWindowRows: number | null;
   glazing: number | null;
   /** Measured colours: the wall by wallFit (foliage dropped, dominant cluster), the rest by stripPalette medians. */
-  wall: {hex: string; pick: string; brickSplit: boolean; neutralised: boolean; pixels: number} | null;
+  wall: {hex: string; pick: string; brickSplit: boolean; neutralised: boolean; pixels: number; family?: {name: string; how: string; measured: string}} | null;
+  /** Round 3 front read (frontRead.ts): the wall family by eye, and whether a gable rises over the whole width. */
+  family?: import('./frontRead.ts').WallFamily;
+  gableOverFullWidth?: boolean;
   palette: PandMeasure['palette'];
   bandRunsM: [number, number][];
   /** Strip structure (balcony stack, bay, open axes). */
@@ -87,7 +90,7 @@ export function measuredDraft(p: PlotFacts): Record<string, unknown> {
     eavesM: p.eaves.useM, widthM: p.widthM,
     ...(p.crown ? {crownOverEaves: p.crown} : {}),
     ...(prof ? {sillM: prof.sillM, headM: prof.headM} : {}),
-    wallMeasured: p.wall?.hex ?? null, stucco: p.palette.stucco, accentMeasured: p.palette.accent, frameMeasured: p.palette.frame,
+    wallMeasured: p.wall?.hex ?? null, ...(p.family ? {wallFamily: p.family} : {}), ...(p.gableOverFullWidth ? {gableOverFullWidth: true} : {}), stucco: p.palette.stucco, accentMeasured: p.palette.accent, frameMeasured: p.palette.frame,
     ...(p.structure ? {balconyStackSeen: p.structure.balconies, baySeenM: p.structure.bayWidthM} : {}),
     ...(p.register?.gable ? {registerGable: p.register.gable} : {}),
     roof3dbag: p.roofType, builtYear: p.builtYear,

@@ -25,8 +25,9 @@ fs.mkdirSync(path.join(out, 'zoom'), {recursive: true});
 
 const label = (address: string, n: number) => /(\d+[A-Za-z-]*)\s*$/.exec(address)?.[1] ?? String(n);
 const labels = f.plots.map(p => label(p.address, p.n));
-const x0 = Math.min(...f.plots.map(p => p.px[0])), x1 = Math.max(...f.plots.map(p => p.px[1]));
 const meta = await sharp(f.images.photo).metadata(), H = meta.height!, HEAD = 40;
+// A span may end a pixel past the strip (ruysch-307-393: 2432 on 2431).
+const x0 = Math.max(0, Math.min(...f.plots.map(p => p.px[0]))), x1 = Math.min(meta.width!, Math.max(...f.plots.map(p => p.px[1])));
 const header = (w: number) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${HEAD}"><rect width="100%" height="100%" fill="#fff"/>${f.plots.map((p, i) => `<text x="${(p.px[0] + p.px[1]) / 2 - x0}" y="28" font-family="Helvetica" font-size="22" font-weight="bold" text-anchor="middle">${labels[i]}</text><line x1="${p.px[0] - x0}" y1="0" x2="${p.px[0] - x0}" y2="${HEAD}" stroke="#999"/>`).join('')}</svg>`);
 async function strip(file: string, to: string) {
   const body = await sharp(file).resize({width: meta.width, height: H, fit: 'fill'}).extract({left: x0, top: 0, width: x1 - x0, height: H}).toBuffer();
@@ -35,7 +36,7 @@ async function strip(file: string, to: string) {
 await strip(f.images.photo, path.join(out, 'photo.jpg'));
 await strip(drawnFile, path.join(out, 'drawn.jpg'));
 for (const [i, p] of f.plots.entries()) {
-  const w = p.px[1] - p.px[0];
+  const w = Math.min(meta.width!, p.px[1]) - p.px[0];
   const cut = async (file: string) => sharp(await sharp(file).resize({width: meta.width, height: H, fit: 'fill'}).extract({left: p.px[0], top: 0, width: w, height: H}).toBuffer()).resize({width: w * 3}).toBuffer();
   await sharp({create: {width: w * 6 + 20, height: H * 3, channels: 3, background: '#fff'}}).composite([{input: await cut(f.images.photo), left: 0, top: 0}, {input: await cut(drawnFile), left: w * 3 + 20, top: 0}]).jpeg({quality: 88}).toFile(path.join(out, 'zoom', `${labels[i]}.jpg`));
 }
