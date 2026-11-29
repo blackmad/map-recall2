@@ -16,7 +16,8 @@ import { cutMesh, growTileSpheres } from '../../rendererShared/tiledGeometry';
 import type { FrameParticipant } from '../../rendererShared/sharedFrame';
 
 export type LngLatLine = readonly (readonly [number, number])[];
-export interface LineStyleSpec { color: string; width: Stops; casing?: { color: string; extraPx: number }; minZoom?: number; opacity?: number; z?: number }
+/** `maxZoom`: the lines hide at and above it (a street-level view, where the own ground draws the surface itself). */
+export interface LineStyleSpec { color: string; width: Stops; casing?: { color: string; extraPx: number }; minZoom?: number; maxZoom?: number; opacity?: number; z?: number }
 
 /** Lines as one geometry per colour; `set` replaces them. */
 export class FlatLines implements FrameParticipant {
@@ -78,7 +79,7 @@ export class FlatLines implements FrameParticipant {
     const mpp = metresPerPixel(zoom, c.lat);
     let any = false;
     for (const m of this.meshes) {
-      const on = zoom >= (m.style.minZoom ?? 0);
+      const on = zoom >= (m.style.minZoom ?? 0) && zoom < (m.style.maxZoom ?? Infinity);
       m.fill.visible = on; if (m.casing) m.casing.visible = on;
       if (!on) continue;
       any = true;

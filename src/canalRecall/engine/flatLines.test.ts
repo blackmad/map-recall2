@@ -44,3 +44,17 @@ test('flat lines: a chase view draws only the span on screen; the casing shares 
   casing.onBeforeRender(null as any, null as any, camera, casing.geometry, casing.material as THREE.Material, null as any);
   assert.deepEqual([casing.geometry.drawRange.start, casing.geometry.drawRange.count], [start, count]);
 });
+
+test('flat lines: maxZoom hides them at street level (feedback b18e9fc8), minZoom below; absent, every zoom draws', () => {
+  let zoom = 20.4;
+  const l = new FlatLines('cycle-tracks', { center: () => ({ lng: ORIGIN.lng, lat: ORIGIN.lat }), zoom: () => zoom });
+  l.set([{ lines: regionLines(), style: { color: '#c0392b', width: [[12, 1], [18, 5]], minZoom: 12, maxZoom: 19 } }]);
+  assert.equal(l.beforeRender(), false, 'chase view (20.4): nothing drawn');
+  zoom = 18.9;
+  assert.equal(l.beforeRender(), true, 'below maxZoom: drawn');
+  zoom = 11;
+  assert.equal(l.beforeRender(), false, 'below minZoom: hidden');
+  const always = new FlatLines('cycle-tracks', { center: () => ({ lng: ORIGIN.lng, lat: ORIGIN.lat }), zoom: () => 20.4 });
+  always.set([{ lines: regionLines(), style: { color: '#c0392b', width: [[12, 1], [18, 5]], minZoom: 12 } }]);
+  assert.equal(always.beforeRender(), true, 'no maxZoom: drawn at 20.4 as before');
+});

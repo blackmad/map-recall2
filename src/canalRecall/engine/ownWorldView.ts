@@ -94,6 +94,11 @@ const VIEW_PRIORITY_MS = 150;
 export const LABEL_PLACE_BUDGET_MS = 4;
 /** From the air while the camera moves: full label placements at most this often (with the budget), ms. */
 const AERIAL_LABEL_CADENCE_MS = 800;
+/**
+ * The cycle-track map lines (flat OSM centrelines, engine-cycle) hide from this zoom up: the chase view sits at ~20.4
+ * (both 2026-11-28 notes: 20.377-20.378); the aerial and overview poses stay below it and keep the cycle network map.
+ */
+export const CYCLE_LINES_MAX_ZOOM = 19;
 const flag = (param: string, global: string, fallback: boolean): boolean => {
   const g = W();
   if (typeof g[global] === 'boolean') return g[global];
@@ -263,6 +268,8 @@ export class OwnWorldView implements WorldViewOracles {
   readonly labelOcclusion = new LabelOcclusion();
   /** `?labelOcclusion=0` (or flipping it at run time: specs compare on and off at one pose). */
   private _labelOcclusionOn = flag('labelOcclusion', '__canalRecallLabelOcclusion', true);
+  /** `?cycleLinesNear=1`: the cycle-track map lines at street level too (before feedback b18e9fc8). */
+  private readonly cycleLinesNear = flag('cycleLinesNear', '__canalRecallCycleLinesNear', false);
   /** From the air (rendererShared/aerialView.ts): no occlusion rounds, candidates capped (lane R2-B #229; `?labelAerialCap=0`). */
   private labelAerialCapOn = flag('labelAerialCap', '__canalRecallLabelAerialCap', true);
   /** `?labelSticky=0` off: from the air the last winners keep their places across full placements (labelLayer sticky). */
@@ -2004,7 +2011,12 @@ export class OwnWorldView implements WorldViewOracles {
     const lib = W().CanalRecallOrientationPois;
     const fc = lib?.cycleTrackFeatures ? lib.cycleTrackFeatures(ways || []) : null;
     const lines: LngLatLine[] = (fc?.features ?? []).filter((f: any) => f.geometry?.type === 'LineString').map((f: any) => f.geometry.coordinates);
-    this._lines.cycle.set([{ lines, style: { color: lib?.CYCLE_TRACK_COLOUR || '#c0392b', width: [[12, 1], [15, 2], [18, 5]], minZoom: 12, opacity: typeof lib?.CYCLE_TRACK_OPACITY === 'number' ? lib.CYCLE_TRACK_OPACITY : 0.85 } }]);
+    // Street level: the own ground draws every cycle path as red surface (BGT fietspad), and this map line is a flat
+    // OSM centreline drawn at a fixed 0.15 m over relief it does not follow, so it read as a thin "floating red line"
+    // across kerbs and lawns (feedback b18e9fc8, Concertgebouwplein, chase view at zoom 20.4). `?cycleLinesNear=1`
+    // keeps it at every zoom, as before.
+    const maxZoom = this.cycleLinesNear ? undefined : CYCLE_LINES_MAX_ZOOM;
+    this._lines.cycle.set([{ lines, style: { color: lib?.CYCLE_TRACK_COLOUR || '#c0392b', width: [[12, 1], [15, 2], [18, 5]], minZoom: 12, maxZoom, opacity: typeof lib?.CYCLE_TRACK_OPACITY === 'number' ? lib.CYCLE_TRACK_OPACITY : 0.85 } }]);
   }
 
   setTransitNetwork(load: any, visible: boolean): void {

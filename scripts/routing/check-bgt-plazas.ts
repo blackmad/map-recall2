@@ -27,7 +27,10 @@ assert.ok(isRideablePlazaSurface(at({ functie: 'woonerf' })), 'a woonerf');
 assert.ok(isRideablePlazaSurface(at({ functie: 'voetpad' })), 'a voetpad (the build keeps only its parts at least 8 m across)');
 assert.ok(!isRideablePlazaSurface(at({ collection: 'onbegroeidterreindeel', functie: '' })), 'paved terrain outside the road partition is not (terminal aprons, courtyards)');
 assert.ok(!isRideablePlazaSurface(at({ collection: 'onbegroeidterreindeel', functie: '', fv: 'erf' })), 'erf (a private yard) is not');
-assert.ok(!isRideablePlazaSurface(at({ fv: 'half verhard' })), 'half paved is not');
+assert.ok(isRideablePlazaSurface(at({ fv: 'half verhard' })), 'a gravel voetgangersgebied is the square (the Museumplein north, feedback 4fa81157)');
+assert.ok(isRideablePlazaSurface(at({ functie: 'plein', fv: 'half verhard' })), 'a gravel plein too');
+assert.ok(!isRideablePlazaSurface(at({ functie: 'voetpad', fv: 'half verhard' })), 'a half paved footpath is not (park paths)');
+assert.ok(!isRideablePlazaSurface(at({ functie: 'woonerf', fv: 'half verhard' })), 'nor a half paved woonerf');
 assert.ok(!isRideablePlazaSurface(at({ fv: 'onverhard' })), 'unpaved is not');
 for (const functie of ['parkeervlak', 'inrit', 'spoorbaan', 'OV-baan', 'rijbaan lokale weg']) {
   assert.ok(!isRideablePlazaSurface(at({ functie })), `${functie} is not plaza`);
