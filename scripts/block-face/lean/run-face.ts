@@ -3,11 +3,14 @@
  *
  *   node --import tsx scripts/block-face/lean/run-face.ts --face=<id> [--author-model=claude-sonnet-5-5] [--judge-model=claude-sonnet-5-5]
  *        [--partition-model=claude-haiku-5-5] [--no-judge] [--patch-rounds=2] [--retail=allow|hold] [--ledger-face=<face>#2 (a rerun's own cap account)]
+ *        [--no-front-read] [--read-model=claude-sonnet-5-5] [--compare-rounds=2] [--compare-model=claude-sonnet-5-5]
+ *   Round 3 adds stage 1b (front read: cornice line and wall family by eye, front-read.ts) and stage 5b (the compare
+ *   loop, compare.ts, only on a face the judge holds). The cap is env FACE_CAP_TOKENS (250000 for round 3), else 150k.
  *
  * State: scripts/block-face/faces/<face>/lean.json (facts summary, partition, designs, checks, judge, tokens, status).
  * Images and rounds: artifacts/lean-faces/<face>/{plots/, r0/, r1/, ...}; the staged result is
  * artifacts/lean-faces/<face>/{intent.json, chunk.glb, manifest-entry.json, report.json, review/}.
- * A face stops at the 150k-token cap (modelCall refuses further calls; logged, never retried automatically). A face that
+ * A face stops at the per-face token cap (modelCall refuses further calls; logged, never retried automatically). A face that
  * carries a retail-template shopfront on an un-authored face is held as `retail-conflict` before any model call (design
  * correction 4), except ceintuurbaan-157-191, which the pilot shows both ways (`--retail=allow`).
  */
@@ -18,7 +21,10 @@ import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import type {Partition} from '../../../src/canalRecall/blockFace/lean/partition.ts';
 import {scaleWall, SELF_CHECK, wallTowardPhoto} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
-import {FACE_CAP_TOKENS, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
+import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
+import {keepInFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
+import {applyFrontRead, frontRead} from './front-read.ts';
+import {compareRound} from './compare.ts';
 import {faceFacts, FACES, LEAN_OUT} from './facts.ts';
 import {partitionFace} from './partition.ts';
 import {authorFace} from './author.ts';
@@ -30,7 +36,9 @@ export {leanContinuity};
 
 export const RETAIL_BOTH_WAYS = new Set(['ceintuurbaan-157-191']);
 
-export interface RunOptions { authorModel?: string; authorBackend?: Backend; judgeModel?: string; partitionModel?: string; judge?: boolean; patchRounds?: number; retail?: 'hold' | 'allow'; ledgerFace?: string }
+export interface RunOptions { authorModel?: string; authorBackend?: Backend; judgeModel?: string; partitionModel?: string; judge?: boolean; patchRounds?: number; retail?: 'hold' | 'allow'; ledgerFace?: string;
+  /** Round 3: the front read (cornice line and wall family by eye; default on) and the compare loop (default 2 rounds, only on a face the judge holds). */
+  frontRead?: boolean; readModel?: string; compareRounds?: number; compareModel?: string }
 
 export type LeanStatus = 'staged' | 'held:retail-conflict' | 'held:author-invalid' | 'held:judge' | 'held:self-check' | 'stopped:cap' | 'failed';
 
@@ -57,6 +65,15 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const ff = await faceFacts(face);
   state.stages.facts = {plots: ff.plots.map(p => ({pandId: p.pandId, address: p.address, year: p.builtYear, widthM: p.widthM, eaves: p.eaves, storeys: p.storeys, cols: p.windowCols, rows: p.upperWindowRows, wall: p.wall?.hex ?? null, ground: p.ground.use, retailTemplate: p.retailTemplate}))};
   const retail = ff.plots.filter(p => p.retailTemplate).map(p => p.pandId);
+  // 1b. Front read (round 3): the cornice line and the wall family by eye, one call; the wall re-fitted inside the family.
+  if (o.frontRead !== false && !(retail.length && !laneAuthored(face) && o.retail !== 'allow' && !(o.retail === undefined && RETAIL_BOTH_WAYS.has(face)))) {
+    const fr = await frontRead(ff, {model: o.readModel, ledgerFace});
+    if (fr.answer) {
+      const changes = await applyFrontRead(ff, fr.answer);
+      state.stages.frontRead = {plots: changes, notes: fr.answer.plots.map(p => `${p.n}: ${p.note}`)};
+      console.log(`${face}: front read ${changes.map(c => `${c.n} ${c.family} eaves ${c.eaves[0]}->${c.eaves[1]} wall ${c.wall[0]}->${c.wall[1]}`).join('; ')}`);
+    } else state.stages.frontRead = {error: fr.error};
+  }
   if (retail.length && !laneAuthored(face) && o.retail !== 'allow' && !(o.retail === undefined && RETAIL_BOTH_WAYS.has(face))) return stop('held:retail-conflict', `${retail.length} plot(s) carry a retail-template shopfront the chunk would replace: ${retail.map(p => p.slice(-6)).join(', ')}`);
 
   // 2. Partition.
@@ -67,13 +84,13 @@ export async function runFace(face: string, o: RunOptions = {}) {
 
   // 3. Design: ONE author call for every design of the face (+ at most one repair call), then the code settlement.
   const designs: LeanDesign[] = [], plots: LeanPlot[] = [], schemaLimits: {component: string; what: string}[] = [], authorLog: any[] = [];
-  if (tokens() >= FACE_CAP_TOKENS) return stop('stopped:cap', 'cap reached before authoring');
+  if (tokens() >= faceCapTokens()) return stop('stopped:cap', 'cap reached before authoring');
   const fa = await authorFace(ff, partition.designs, {model: o.authorModel, backend: o.authorBackend, ledgerFace});
   state.stages.authorCalls = fa.calls;
   for (const d of partition.designs) {
     const r = fa.byDesign.get(d.id);
     authorLog.push({design: d.id, plots: d.plots.map(number), firstErrors: r?.firstErrors, errors: r?.errors, settled: r?.settled ?? []});
-    if (!r?.design) { state.stages.author = authorLog; return stop(tokens() >= FACE_CAP_TOKENS ? 'stopped:cap' : 'held:author-invalid', fa.errors.slice(0, 3).join('; ') || `${d.id}: no design`); }
+    if (!r?.design) { state.stages.author = authorLog; return stop(tokens() >= faceCapTokens() ? 'stopped:cap' : 'held:author-invalid', fa.errors.slice(0, 3).join('; ') || `${d.id}: no design`); }
     designs.push(r.design); plots.push(...r.plots!);
     for (const l of r.answer?.schemaLimits ?? []) schemaLimits.push({component: l.component, what: `${l.what} (plots ${d.plots.map(number).join(', ')})`});
   }
@@ -87,6 +104,16 @@ export async function runFace(face: string, o: RunOptions = {}) {
     continuity: leanContinuity(ff, partition, rowEaves),
     authoring: {author: `lean-faces pipeline (author ${state.models.author})`, passes: 1, startedAt: state.startedAt, note: 'scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge'}};
   const designOf = new Map(partition.designs.flatMap(d => d.plots.map(p => [p, d.id] as const)));
+  // The wall family a palette keeps (front read): a plot's own, a design's most common among its plots.
+  const familyOfPlot = (pandId: string) => ff.plots.find(p => p.pandId === pandId)?.family as WallFamily | undefined;
+  const familyOfDesign = (id: string) => { const c = new Map<string, number>(); for (const p of fd.plots.filter(x => x.design === id)) { const f = familyOfPlot(p.pandId); if (f) c.set(f, (c.get(f) ?? 0) + 1); } return [...c].sort((a, b) => b[1] - a[1])[0]?.[0] as WallFamily | undefined; };
+  const keepFamilies = () => {
+    for (const d of fd.designs) {
+      const pal = d.type ? Object.values(d.type.palettes)[0] : d.design?.palette, fam = familyOfDesign(d.id);
+      if (pal?.brick && fam && pal.wallMaterial !== 'stucco') pal.brick = keepInFamily(pal.brick, fam);
+    }
+    for (const p of fd.plots) { const po = p.placement?.paletteOverrides; if (po?.brick) po.brick = keepInFamily(po.brick, familyOfPlot(p.pandId)); }
+  };
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
   const rounds: SelfCheckRun[] = [];
@@ -120,6 +147,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
         if (!base) continue;
         lp.placement = {...(lp.placement ?? {}), paletteOverrides: {...(lp.placement?.paletteOverrides ?? {}), brick: wallTowardPhoto(base, w!.photo, w!.model), wallTint: 'measured'}} as any;
       }
+      keepFamilies();
       intent = expandToIntent(fd);
       console.log(`${face}: wall patch toward the photo on plots ${off.map(x => number(x.p.pandId)).join(', ')}`);
       continue;
@@ -131,6 +159,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
       if (pal?.brick) pal.brick = scaleWall(pal.brick, ratio);
     }
     for (const p of fd.plots) if (p.placement?.paletteOverrides?.brick) p.placement.paletteOverrides.brick = scaleWall(p.placement.paletteOverrides.brick, ratio);
+    keepFamilies();
     intent = expandToIntent(fd);
     console.log(`${face}: colour patch x${ratio.toFixed(3)} (bar ${lo}-${hi})`);
   }
@@ -140,20 +169,57 @@ export async function runFace(face: string, o: RunOptions = {}) {
   // 6. Judge.
   let judged: any = null;
   if (o.judge !== false) {
-    if (tokens() >= FACE_CAP_TOKENS) return stop('stopped:cap', 'cap reached before the judge');
+    if (tokens() >= faceCapTokens()) return stop('stopped:cap', 'cap reached before the judge');
     judged = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: last.modelOrtho, spans: ff.plots.map(p => p.px), outDir: last.dir}, {model: o.judgeModel, ledgerFace});
     state.stages.judge = {verdict: judged.verdict, tags: judged.tags, holds: judged.holds, note: judged.answer?.note, identicalPlots: judged.answer?.identicalPlots, plots: judged.answer?.plots, error: judged.error};
   }
 
+  // 5b. Compare loop (round 3): only on a face the judge holds. Per round one call sees photo | render | overlay and the
+  // designs and returns typed patches; the validator-accepted ones are applied and the face recompiled. At most
+  // `compareRounds` rounds, stopping early on an empty patch; then the judge once more.
+  let final = last;
+  if (judged && judged.verdict === 'hold' && (o.compareRounds ?? 2) > 0) {
+    const compare: any[] = [];
+    let judgeNote = `plots ${judged.holds.join(', ')} held for ${judged.tags.join(', ')}${judged.answer?.note ? `: ${judged.answer.note}` : ''}`;
+    for (let k = 1; k <= (o.compareRounds ?? 2); k++) {
+      if (tokens() >= faceCapTokens()) { compare.push({round: k, stopped: 'cap'}); break; }
+      const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: final.modelOrtho, overlay: final.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(final.dir, 'compare'), round: k, judge: judgeNote},
+        {model: o.compareModel, ledgerFace});
+      const applied = cr.outcomes.filter(x => x.applied).map(x => x.patch), refused = cr.outcomes.filter(x => !x.applied);
+      compare.push({round: k, tokens: cr.usage.total, error: cr.error, note: cr.answer?.note, applied, refused: refused.map(x => ({patch: x.patch, why: x.why}))});
+      console.log(`${face} compare r${k}: ${applied.length} applied, ${refused.length} refused${cr.error ? ` (${cr.error})` : ''}; ${cr.answer?.note ?? ''}`);
+      if (!applied.length) break;
+      fd.designs = cr.fd.designs; fd.plots = cr.fd.plots;
+      keepFamilies();
+      intent = expandToIntent(fd);
+      try { final = await selfCheck(ff, intent, designOf, `c${k}`, rowEaves); }
+      catch (e) { compare.push({round: k, compileError: (e as Error).message.split('\n')[0]}); break; }
+      rounds.push(final);
+      judgeNote = `after compare round ${k}; the previous round changed ${applied.map(p => p.op === 'split' ? `split plot ${p.plot}` : `${p.plot ? `plot ${p.plot}` : p.design} ${p.field}`).join(', ')}`;
+    }
+    state.stages.compare = compare;
+    if (final !== last) {
+      state.stages.selfCheck = rounds.map(r => ({dir: path.relative(process.cwd(), r.dir), checks: r.checks.map(c => ({id: c.id, pass: c.pass, detail: c.detail, ...(c.design ? {design: c.design} : {})})), triangles: r.report.triangles?.chunk, instancing: {groups: r.instancing.groups.map((g: any) => g.members.map((m: string) => number(m))), savedPercent: r.instancing.savedPercent}}));
+      state.stages.judgeBeforeCompare = state.stages.judge;
+      if (tokens() < faceCapTokens()) {
+        judged = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: final.modelOrtho, spans: ff.plots.map(p => p.px), outDir: final.dir}, {model: o.judgeModel, ledgerFace, stage: 'judge-after-compare'});
+        state.stages.judge = {verdict: judged.verdict, tags: judged.tags, holds: judged.holds, note: judged.answer?.note, identicalPlots: judged.answer?.identicalPlots, plots: judged.answer?.plots, error: judged.error};
+      } else state.stages.judge = {...state.stages.judge, note: `${state.stages.judge.note ?? ''} (before the compare loop; the cap left no tokens to judge again)`};
+    }
+  }
+  const lastRun = final;
+
   // 7. Stage: copy the last round's outputs to the face's staging folder (never installs).
-  for (const f of ['intent.json', 'chunk.glb', 'manifest-entry.json', 'report.json']) fs.copyFileSync(path.join(last.dir, f), path.join(outDir, f));
-  fs.cpSync(path.join(last.dir, 'review'), path.join(outDir, 'review'), {recursive: true});
+  for (const f of ['intent.json', 'chunk.glb', 'manifest-entry.json', 'report.json']) fs.copyFileSync(path.join(lastRun.dir, f), path.join(outDir, f));
+  fs.rmSync(path.join(outDir, 'review'), {recursive: true, force: true});
+  fs.cpSync(path.join(lastRun.dir, 'review'), path.join(outDir, 'review'), {recursive: true});
   state.designs = fd.designs.map(d => ({id: d.id, kind: d.type ? 'shared' : 'own', plots: fd.plots.filter(p => p.design === d.id).map(p => number(p.pandId))}));
   state.schemaLimits = schemaLimits;
   state.staged = {intent: path.relative(process.cwd(), path.join(outDir, 'intent.json')), manifestEntry: path.relative(process.cwd(), path.join(outDir, 'manifest-entry.json')), sheet: path.relative(process.cwd(), path.join(outDir, 'review', 'strip-sheet.png'))};
-  const numericOk = last.checks.every(c => c.pass);
+  const numericOk = lastRun.checks.every(c => c.pass);
+  state.tokensByStage = Object.fromEntries(readLedger().filter(r => r.face === ledgerFace && !r.cached).reduce((m, r) => m.set(r.stage, (m.get(r.stage) ?? 0) + r.usage.total), new Map<string, number>()));
   if (judged && judged.verdict === 'hold') return stop('held:judge', `judge holds plots ${judged.holds.join(', ')}: ${judged.tags.join(', ')}${numericOk ? '' : '; self-check fails too'}`);
-  if (!numericOk) return stop('held:self-check', last.checks.filter(c => !c.pass).map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`).join('; '));
+  if (!numericOk) return stop('held:self-check', lastRun.checks.filter(c => !c.pass).map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`).join('; '));
   return stop('staged', 'self-check and judge pass; manifest entry staged, not installed');
 }
 
@@ -162,5 +228,5 @@ if (process.argv[1]?.endsWith('lean/run-face.ts')) {
   const face = arg('face');
   if (!face) throw Error('Use --face=<id>');
   await runFace(face, {authorModel: arg('author-model'), judgeModel: arg('judge-model'), partitionModel: arg('partition-model'), judge: !process.argv.includes('--no-judge'),
-    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face')});
+    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, frontRead: !process.argv.includes('--no-front-read'), compareRounds: arg('compare-rounds') ? +arg('compare-rounds')! : undefined, compareModel: arg('compare-model'), readModel: arg('read-model'), retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face')});
 }

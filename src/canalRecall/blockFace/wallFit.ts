@@ -29,6 +29,7 @@
  */
 import {combineBrickTones, labToRgb, otsu01, rgbToLab, type Rgb} from '../look/brickTone.ts';
 import {toHex} from './wallColour.ts';
+import {clampToFamily, inFamily, type WallFamily} from './lean/frontRead.ts';
 
 export const PALER_MIN_SHARE = 0.6;
 export const FOLIAGE = {minHue: 95, maxHue: 200, minChroma: 8} as const;
@@ -49,6 +50,12 @@ export interface WallFitOptions {
   leaf?: (r: number, g: number, b: number) => boolean;
   /** Measure the colour on the balanced pixels too (a cast day whose white paint is a known neutral). Default false. */
   colourOnBalanced?: boolean;
+  /**
+   * The wall family read by eye (lean front read, frontRead.ts; David 2026-11-14 wall colour by judgement). When given
+   * (and not `painted`), the colour is measured on the balanced pixels, the cluster inside the family wins (the chosen
+   * one, else the other), and with neither inside, the chosen cluster is clamped into the family box. Absent: unchanged.
+   */
+  family?: WallFamily;
 }
 
 export interface WallFit {
@@ -62,6 +69,8 @@ export interface WallFit {
   /** A brick/joint split was found and the brick class taken (never on a painted wall). */
   brickSplit: boolean;
   pixels: number;
+  /** Only with `opts.family`: how the family kept the colour (the chosen cluster, the other cluster, or a clamp). */
+  family?: {name: WallFamily; how: 'chosen' | 'other-cluster' | 'clamped'; measured: string};
 }
 
 const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
@@ -73,6 +82,8 @@ export function isFoliage(p: Rgb, lab = rgbToLab(p)): boolean {
 
 /** Fit the wall colour of `pixels` (sRGB). Null when fewer than MIN_PIXELS survive the foliage drop. */
 export function fitWallColour(pixels: readonly Rgb[], opts: WallFitOptions = {}): WallFit | null {
+  const fam = opts.family && opts.family !== 'painted' ? opts.family : undefined;
+  if (fam) opts = {...opts, colourOnBalanced: true};
   const labs: Rgb[] = [], g = opts.gains ?? [1, 1, 1];
   let nLeaf = 0, nTrim = 0;
   for (const p of pixels) {
@@ -107,19 +118,32 @@ export function fitWallColour(pixels: readonly Rgb[], opts: WallFitOptions = {})
   if (!nDark || !nPale) { pick = 'single'; chosen = labs; }
   else if (shares.paler >= PALER_MIN_SHARE) { pick = 'paler'; chosen = labs.filter((_, i) => assign[i] !== darkerK); }
   else { pick = 'dominant'; chosen = labs.filter((_, i) => assign[i] === darkerK); }
-  let split = false;
-  if (!opts.painted && chosen.length >= MIN_PIXELS) {
-    const c = chosen.map(l => Math.hypot(l[1], l[2])), t = otsu01(c.map(v => Math.min(1, v / BRICK_SPLIT.scale))) * BRICK_SPLIT.scale;
-    const hi = chosen.filter((_, i) => c[i] >= t), lo = chosen.filter((_, i) => c[i] < t);
+  const brick = (set: Rgb[]): {set: Rgb[]; split: boolean} => {
+    if (opts.painted || set.length < MIN_PIXELS) return {set, split: false};
+    const c = set.map(l => Math.hypot(l[1], l[2])), t = otsu01(c.map(v => Math.min(1, v / BRICK_SPLIT.scale))) * BRICK_SPLIT.scale;
+    const hi = set.filter((_, i) => c[i] >= t), lo = set.filter((_, i) => c[i] < t);
     const mean = (xs: Rgb[]) => xs.reduce((s, l) => s + Math.hypot(l[1], l[2]), 0) / Math.max(1, xs.length);
-    if (hi.length >= chosen.length * BRICK_SPLIT.minHighShare && lo.length && mean(hi) - mean(lo) >= BRICK_SPLIT.minGap) { chosen = hi; split = true; }
+    return hi.length >= set.length * BRICK_SPLIT.minHighShare && lo.length && mean(hi) - mean(lo) >= BRICK_SPLIT.minGap ? {set: hi, split: true} : {set, split: false};
+  };
+  const med = (set: Rgb[]): Rgb => [median(set.map(l => l[0])), median(set.map(l => l[1])), median(set.map(l => l[2]))];
+  const first = brick(chosen);
+  let split = first.split;
+  chosen = first.set;
+  let lab: Rgb = med(chosen);
+  let family: WallFit['family'];
+  if (fam) {
+    const measured = toHex(labToRgb(lab));
+    const other = pick === 'single' ? [] : labs.filter((_, i) => (assign[i] === darkerK) !== (pick === 'dominant'));
+    const o = other.length >= MIN_PIXELS ? brick(other) : null, oLab = o ? med(o.set) : null;
+    if (inFamily(lab, fam)) family = {name: fam, how: 'chosen', measured};
+    else if (oLab && inFamily(oLab, fam)) { lab = oLab; split = o!.split; family = {name: fam, how: 'other-cluster', measured}; }
+    else { lab = clampToFamily(lab, fam); family = {name: fam, how: 'clamped', measured}; }
   }
-  let lab: Rgb = [median(chosen.map(l => l[0])), median(chosen.map(l => l[1])), median(chosen.map(l => l[2]))];
   let neutralised = false;
   if (opts.painted && lab[0] <= DARK_PAINT.maxL) { lab = [lab[0], 0, 0]; neutralised = true; }
   else if (opts.liftL !== undefined && lab[0] < opts.liftL) lab = liftWithChroma(lab, opts.liftL);
   const rgb = labToRgb(lab);
-  return {hex: toHex(rgb), lab: lab.map(v => +v.toFixed(2)) as Rgb, pick, shares, foliage, trim, neutralised, brickSplit: split, pixels: labs.length};
+  return {hex: toHex(rgb), lab: lab.map(v => +v.toFixed(2)) as Rgb, pick, shares, foliage, trim, neutralised, brickSplit: split, pixels: labs.length, ...(family ? {family} : {})};
 }
 
 /** Raise L* to `toL`, scaling chroma by the same ratio (hue unchanged): "chroma travels with any lift". */

@@ -11,7 +11,7 @@
  *   - `jev`: typed yes/no facts stay on scripts/jev/run.mjs within its caps; this module does not call Jev itself.
  *
  * Every call is cached by its full input (backend, model, system, prompt, schema, image bytes) and appended to a usage
- * ledger (`artifacts/model-calls/ledger.jsonl`) with tokens, stage and face, so the per-face cap (150k tokens) can be
+ * ledger (`artifacts/model-calls/ledger.jsonl`) with tokens, stage and face, so the per-face cap (150k tokens by default; env FACE_CAP_TOKENS) can be
  * enforced before a call and the pilot's tokens per face are measured, not guessed.
  */
 import {spawn} from 'node:child_process';
@@ -64,7 +64,16 @@ export interface ModelCallResult<T = unknown> {
   key: string;
 }
 
+/** The default per-face cap. */
 export const FACE_CAP_TOKENS = 150_000;
+/**
+ * The cap in force: env FACE_CAP_TOKENS when set (round 3 of the lean pilot runs at 250000, approved by David on
+ * 2026-11-29 for that round), else the 150k default. A request's own `faceCapTokens` wins over both.
+ */
+export function faceCapTokens(env: NodeJS.ProcessEnv = process.env): number {
+  const v = Number(env.FACE_CAP_TOKENS);
+  return Number.isFinite(v) && v > 0 ? v : FACE_CAP_TOKENS;
+}
 const ROOT = process.env.MODEL_CALL_DIR ?? path.resolve('artifacts/model-calls');
 export const LEDGER = path.join(ROOT, 'ledger.jsonl');
 const CACHE = path.join(ROOT, 'cache');
@@ -183,7 +192,7 @@ export async function modelCall<T = unknown>(req: ModelCallRequest): Promise<Mod
     return record({ok: true, value: c.value, raw: c.raw, usage: c.usage, ms: Date.now() - t0, cached: true, key});
   }
   if (req.face) {
-    const cap = req.faceCapTokens ?? FACE_CAP_TOKENS, spent = faceTokens(req.face);
+    const cap = req.faceCapTokens ?? faceCapTokens(), spent = faceTokens(req.face);
     if (spent >= cap) return record({ok: false, raw: '', error: `face ${req.face} is at ${spent} tokens, cap ${cap}: stopped, not retried`, usage: ZERO, ms: 0, cached: false, key});
   }
   const out = req.backend === 'claude' ? await callClaude(req) : await callOllama(req);

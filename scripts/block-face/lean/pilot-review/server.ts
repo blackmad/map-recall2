@@ -1,7 +1,11 @@
 /**
  * The lean pilot review page, a local tool (memory: review tools, not issues; modelled on the belt review server):
  *
- *   node --import tsx scripts/block-face/lean/pilot-review/server.ts [--port=4475]
+ *   node --import tsx scripts/block-face/lean/pilot-review/server.ts [--port=4475] [--images-root=<checkout>]
+ *
+ * The page data (review-data/lean-pilot/pilot.json) is tracked; the images it names (artifacts/lean-pilot/<key>/...) are
+ * not. `--images-root` (or env LEAN_PILOT_IMAGES) is the checkout whose artifacts/ holds them, so the page runs from any
+ * worktree; default the current checkout.
  *   open http://localhost:4475/
  *
  *   GET  /                    the page (page.html beside this file)
@@ -25,6 +29,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MARKS = path.join(PILOT_DIR, 'marks.json');
 const port = Number(process.argv.find(a => a.startsWith('--port='))?.slice(7) ?? process.env.PORT ?? 4475);
 const token = randomUUID();
+const imagesRoot = path.resolve(process.argv.find(a => a.startsWith('--images-root='))?.slice(14) ?? process.env.LEAN_PILOT_IMAGES ?? '.');
 
 const readMarks = (): MarksDoc => fs.existsSync(MARKS) ? JSON.parse(fs.readFileSync(MARKS, 'utf8')) : {revision: 0, faces: {}};
 const app = express();
@@ -36,7 +41,7 @@ app.get('/api/pilot', (_req, res) => {
   res.json({manifest: readManifest(), marks: readMarks(), token});
 });
 app.get('/img', (req, res) => {
-  const rel = String(req.query.path ?? ''), root = path.resolve(SNAP_DIR), abs = path.resolve(rel);
+  const rel = String(req.query.path ?? ''), root = path.resolve(imagesRoot, SNAP_DIR), abs = path.resolve(imagesRoot, rel);
   if (!abs.startsWith(root + path.sep) || !fs.existsSync(abs)) { res.status(404).end(); return; }
   res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(abs);
@@ -59,4 +64,4 @@ app.post('/api/marks/:face', (req, res) => {
   }
 });
 
-app.listen(port, '127.0.0.1', () => console.log(`lean pilot review at http://localhost:${port}/`));
+app.listen(port, '127.0.0.1', () => console.log(`lean pilot review at http://localhost:${port}/ (images from ${path.join(imagesRoot, SNAP_DIR)})`));
