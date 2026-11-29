@@ -67,3 +67,18 @@ export function scaleWall(hex: string, linearRatio: number): string {
   const toS = (l: number) => { const v = l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055; return Math.round(Math.max(0, Math.min(1, v)) * 255); };
   return '#' + lin.map(toS).map(v => v.toString(16).padStart(2, '0')).join('');
 }
+
+/**
+ * Per-plot wall patch from the render (round 2): where facade-compare finds a plot's drawn wall off the photo in hue,
+ * chroma or lightness, scale the plot's brick channel by channel in linear light by photo over render on the same wall
+ * pixels (each ratio clamped to 0.6..1.6). nassau-145-152 plot 5: the wall fit read the warm red-brown brick as olive
+ * (#797053) and the shared design palette drew it grey-olive; the render-measured ratio brings it back.
+ */
+export function wallTowardPhoto(hex: string, photo: number[], model: number[]): string {
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const toS = (l: number) => { const v = l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055; return Math.round(Math.max(0, Math.min(1, v)) * 255); };
+  return '#' + c.map((v, k) => {
+    const r = Math.max(0.6, Math.min(1.6, srgbToLinear(photo[k]) / Math.max(1e-4, srgbToLinear(model[k]))));
+    return toS(srgbToLinear(v) * r);
+  }).map(v => v.toString(16).padStart(2, '0')).join('');
+}

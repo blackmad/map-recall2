@@ -1,0 +1,271 @@
+{
+ "face": "commelin-2-250",
+ "startedAt": "2026-11-29T20:16:09.167Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-sonnet-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012233668",
+     "address": "Commelinstraat 112",
+     "year": 1881,
+     "widthM": 12.55,
+     "eaves": {
+      "bagM": 15.23,
+      "skylineM": 19.43,
+      "useM": 15.23,
+      "why": "3DBAG (skyline 19.43 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 7,
+     "rows": 3,
+     "wall": "#625148",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012078517",
+     "address": "Commelinstraat 102",
+     "year": 1881,
+     "widthM": 6.11,
+     "eaves": {
+      "bagM": 15.25,
+      "skylineM": 16.23,
+      "useM": 16.23,
+      "why": "strip skyline 16.23 m (3DBAG 15.25)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#63524a",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012141437",
+     "address": "Commelinstraat 76",
+     "year": 1992,
+     "widthM": 18.86,
+     "eaves": {
+      "bagM": 13.63,
+      "skylineM": 15.82,
+      "useM": 15.82,
+      "why": "strip skyline 15.82 m (3DBAG 13.63)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#868782",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012095429",
+     "address": "Commelinstraat 38",
+     "year": 1994,
+     "widthM": 11.91,
+     "eaves": {
+      "bagM": 16.49,
+      "skylineM": 16.3,
+      "useM": 16.3,
+      "why": "strip skyline 16.3 m (3DBAG 16.49)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#484743",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012094602",
+     "address": "Commelinstraat 16",
+     "year": 1880,
+     "widthM": 5.87,
+     "eaves": {
+      "bagM": 16.06,
+      "skylineM": 18.3,
+      "useM": 18.3,
+      "why": "strip skyline 18.3 m (3DBAG 16.06)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": 4,
+     "wall": "#69584e",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012112407",
+     "address": "Commelinstraat 14",
+     "year": 1880,
+     "widthM": 6.19,
+     "eaves": {
+      "bagM": 17.26,
+      "skylineM": 16.75,
+      "useM": 16.75,
+      "why": "strip skyline 16.75 m (3DBAG 17.26)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": null,
+     "rows": 2,
+     "wall": "#858175",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012074254",
+     "address": "Commelinstraat 12",
+     "year": 1880,
+     "widthM": 5.96,
+     "eaves": {
+      "bagM": 16.22,
+      "skylineM": 17.6,
+      "useM": 17.6,
+      "why": "strip skyline 17.6 m (3DBAG 16.22)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 4,
+     "rows": 3,
+     "wall": "#5c544a",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012156075",
+     "address": "Commelinstraat 10",
+     "year": 1880,
+     "widthM": 5.96,
+     "eaves": {
+      "bagM": 18.17,
+      "skylineM": 16.88,
+      "useM": 16.88,
+      "why": "strip skyline 16.88 m (3DBAG 18.17)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#5a514a",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163419",
+     "address": "Commelinstraat 8",
+     "year": 1880,
+     "widthM": 6.04,
+     "eaves": {
+      "bagM": 15.85,
+      "skylineM": 16.7,
+      "useM": 16.7,
+      "why": "strip skyline 16.7 m (3DBAG 15.85)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": null,
+     "rows": 3,
+     "wall": "#878377",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012158379",
+     "address": "Commelinstraat 6",
+     "year": 1880,
+     "widthM": 5.98,
+     "eaves": {
+      "bagM": 15.78,
+      "skylineM": 16.8,
+      "useM": 16.8,
+      "why": "strip skyline 16.8 m (3DBAG 15.78)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": 4,
+     "wall": "#61574f",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012153380",
+     "address": "Commelinstraat 4",
+     "year": 1882,
+     "widthM": 5.98,
+     "eaves": {
+      "bagM": 17.03,
+      "skylineM": 18.65,
+      "useM": 18.65,
+      "why": "strip skyline 18.65 m (3DBAG 17.03)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#6a5a50",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012236918",
+     "address": "Commelinstraat 2",
+     "year": 1882,
+     "widthM": 12.46,
+     "eaves": {
+      "bagM": 19.01,
+      "skylineM": 19.02,
+      "useM": 19.02,
+      "why": "strip skyline 19.02 m (3DBAG 19.01)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 0
+     },
+     "cols": 5,
+     "rows": null,
+     "wall": "#5e5149",
+     "ground": "other",
+     "retailTemplate": true
+    }
+   ]
+  }
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 236918",
+ "tokens": 0,
+ "seconds": 84
+}

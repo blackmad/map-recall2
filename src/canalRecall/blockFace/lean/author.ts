@@ -263,10 +263,15 @@ export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPan
  * by more than 30 %. A `shouldered` gable scales its shoulder and rise together. Returns the corrected crown and a note.
  */
 export const CROWN_RISE_TOL = 0.3;
+/**
+ * A skyline crown reading the kit can believe: no taller than 4.5 m, nor than 1.25 x its width + 0.6 m. Branches over
+ * the sky stretch the reading (schuyt-18-34 plots 2 and 5: step gables read 6.8 m tall over 2-2.6 m, drawn as spires).
+ */
+export const plausibleCrown = (c: {widthM: number; riseM: number}) => c.riseM <= Math.min(4.5, 1.25 * c.widthM + 0.6);
 export function measuredCrown(crown: Record<string, unknown>, plots: PlotFacts[], lineM: number, topStoreyM: number): {crown: Record<string, unknown>; note?: string} {
   const gable = crown.gable as string | undefined;
   if (!gable || gable === 'cornice' || gable === 'flat' || !(topStoreyM > 0)) return {crown};
-  const over = plots.filter(p => p.crown && p.eaves.skylineM !== null).map(p => p.eaves.skylineM! + p.crown!.riseM - lineM).filter(v => v > 0.4).sort((a, b) => a - b);
+  const over = plots.filter(p => p.crown && p.eaves.skylineM !== null && plausibleCrown(p.crown)).map(p => p.eaves.skylineM! + p.crown!.riseM - lineM).filter(v => v > 0.4).sort((a, b) => a - b);
   if (!over.length) return {crown};
   const m = over[over.length >> 1];
   if (gable === 'shouldered' && crown.shouldered) {
@@ -277,7 +282,7 @@ export function measuredCrown(crown: Record<string, unknown>, plots: PlotFacts[]
   }
   const want = +(m / topStoreyM).toFixed(2), had = crown.crownRise as number | undefined;
   if (had !== undefined && Math.abs(had - want) / want <= CROWN_RISE_TOL) return {crown};
-  return {crown: {...crown, crownRise: Math.max(0.2, Math.min(2.5, want))}, note: `crownRise ${had ?? 'default'} -> measured ${want} (top ${m.toFixed(2)} m over the cornice line)`};
+  return {crown: {...crown, crownRise: Math.max(0.3, Math.min(2.5, want))}, note: `crownRise ${had ?? 'default'} -> measured ${want} (top ${m.toFixed(2)} m over the cornice line)`};
 }
 
 export function assembleDesign(a: {face: string; street: string; stripDate: string; d: PartitionDesign; plots: PlotFacts[]; answer: AuthorAnswer; number: (pandId: string) => number; /** the face's row cornice line (median eaves of every plot) */ rowLineM?: number}): {design: LeanDesign; plots: LeanPlot[]} {

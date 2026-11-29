@@ -1,0 +1,355 @@
+{
+ "face": "verhulst-64-104",
+ "startedAt": "2026-11-29T20:07:39.009Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-sonnet-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012162555",
+     "address": "Johannes Verhulststraat 92",
+     "year": 1903,
+     "widthM": 6.56,
+     "eaves": {
+      "bagM": 14.54,
+      "skylineM": 14.05,
+      "useM": 14.05,
+      "why": "strip skyline 14.05 m (3DBAG 14.54)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": 3,
+     "wall": "#82684a",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012162414",
+     "address": "Johannes Verhulststraat 90",
+     "year": 1905,
+     "widthM": 6.9,
+     "eaves": {
+      "bagM": 13.88,
+      "skylineM": 15.03,
+      "useM": 15.03,
+      "why": "strip skyline 15.03 m (3DBAG 13.88)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#8c6c4d",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160916",
+     "address": "Johannes Verhulststraat 88",
+     "year": 1903,
+     "widthM": 7.43,
+     "eaves": {
+      "bagM": 13.93,
+      "skylineM": 18.5,
+      "useM": 13.93,
+      "why": "3DBAG (skyline 18.5 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#896b4d",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157810",
+     "address": "Johannes Verhulststraat 86",
+     "year": 1902,
+     "widthM": 7.02,
+     "eaves": {
+      "bagM": 12.93,
+      "skylineM": 13.88,
+      "useM": 13.88,
+      "why": "strip skyline 13.88 m (3DBAG 12.93)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#9a7759",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012154225",
+     "address": "Johannes Verhulststraat 84",
+     "year": 1902,
+     "widthM": 6.85,
+     "eaves": {
+      "bagM": 12.58,
+      "skylineM": 13.88,
+      "useM": 13.88,
+      "why": "strip skyline 13.88 m (3DBAG 12.58)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#ad8662",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161439",
+     "address": "Johannes Verhulststraat 82",
+     "year": 1902,
+     "widthM": 7.14,
+     "eaves": {
+      "bagM": 12.75,
+      "skylineM": 12.9,
+      "useM": 12.9,
+      "why": "strip skyline 12.9 m (3DBAG 12.75)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#f2c397",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157695",
+     "address": "Johannes Verhulststraat 80",
+     "year": 1902,
+     "widthM": 6.71,
+     "eaves": {
+      "bagM": 12.68,
+      "skylineM": 13.65,
+      "useM": 13.65,
+      "why": "strip skyline 13.65 m (3DBAG 12.68)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#dcb789",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012162982",
+     "address": "Johannes Verhulststraat 78",
+     "year": 1902,
+     "widthM": 7.06,
+     "eaves": {
+      "bagM": 15.5,
+      "skylineM": 11.35,
+      "useM": 15.5,
+      "why": "3DBAG (skyline 11.35 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#8d7d46",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012154361",
+     "address": "Johannes Verhulststraat 76",
+     "year": 1902,
+     "widthM": 7.21,
+     "eaves": {
+      "bagM": 12.67,
+      "skylineM": 12.75,
+      "useM": 12.75,
+      "why": "strip skyline 12.75 m (3DBAG 12.67)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#f7daab",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159158",
+     "address": "Johannes Verhulststraat 74",
+     "year": 1902,
+     "widthM": 7.08,
+     "eaves": {
+      "bagM": 12.74,
+      "skylineM": 12.68,
+      "useM": 12.68,
+      "why": "strip skyline 12.68 m (3DBAG 12.74)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#80724c",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012153472",
+     "address": "Johannes Verhulststraat 72",
+     "year": 1902,
+     "widthM": 6.88,
+     "eaves": {
+      "bagM": 12.59,
+      "skylineM": 12.55,
+      "useM": 12.55,
+      "why": "strip skyline 12.55 m (3DBAG 12.59)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#7c714d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157368",
+     "address": "Johannes Verhulststraat 70A",
+     "year": 1906,
+     "widthM": 3.9,
+     "eaves": {
+      "bagM": 12.56,
+      "skylineM": 16.85,
+      "useM": 12.56,
+      "why": "3DBAG (skyline 16.85 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#796b4b",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163183",
+     "address": "Johannes Verhulststraat 70",
+     "year": 1906,
+     "widthM": 4.06,
+     "eaves": {
+      "bagM": 16.97,
+      "skylineM": null,
+      "useM": 16.97,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#685c3f",
+     "ground": "shop",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161588",
+     "address": "Johannes Verhulststraat 68",
+     "year": 1904,
+     "widthM": 6.61,
+     "eaves": {
+      "bagM": 17.31,
+      "skylineM": null,
+      "useM": 17.31,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#716240",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012154264",
+     "address": "Johannes Verhulststraat 66",
+     "year": 1904,
+     "widthM": 6.85,
+     "eaves": {
+      "bagM": 16.41,
+      "skylineM": null,
+      "useM": 16.41,
+      "why": "3DBAG (skyline unread)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#655d41",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160721",
+     "address": "Johannes Verhulststraat 64",
+     "year": 1904,
+     "widthM": 5.44,
+     "eaves": {
+      "bagM": 11.64,
+      "skylineM": 13.55,
+      "useM": 13.55,
+      "why": "strip skyline 13.55 m (3DBAG 11.64)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#a27d5d",
+     "ground": "other",
+     "retailTemplate": true
+    }
+   ]
+  }
+ },
+ "status": "held:retail-conflict",
+ "why": "1 plot(s) carry a retail-template shopfront the chunk would replace: 160721",
+ "tokens": 0,
+ "seconds": 94
+}

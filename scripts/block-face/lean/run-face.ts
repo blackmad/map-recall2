@@ -16,7 +16,7 @@ import path from 'node:path';
 import {expandToIntent, type FaceDesigns, type LeanDesign, type LeanPlot} from '../../../src/canalRecall/blockFace/lean/designs.ts';
 import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import type {Partition} from '../../../src/canalRecall/blockFace/lean/partition.ts';
-import {scaleWall, SELF_CHECK} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
+import {scaleWall, SELF_CHECK, wallTowardPhoto} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
 import type {BlockFaceIntent} from '../../../src/canalRecall/blockFace/intent.ts';
 import {FACE_CAP_TOKENS, faceTokens, readLedger, type Backend} from '../../lib/modelCall.ts';
 import {faceFacts, FACES, LEAN_OUT} from './facts.ts';
@@ -92,12 +92,38 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const rounds: SelfCheckRun[] = [];
   let intent = expandToIntent(fd);
   for (let k = 0; k <= (o.patchRounds ?? 2); k++) {
-    const run = await selfCheck(ff, intent, designOf, `r${k}`, rowEaves);
+    let run: SelfCheckRun;
+    // A compile the kit refuses (ceintuurbaan-157-191: pand 163860's BAG front is no straight wall) ends the run as
+    // `failed` with the reason, after the tokens are spent; the page shows it rather than a stack trace.
+    try { run = await selfCheck(ff, intent, designOf, `r${k}`, rowEaves); }
+    catch (e) { state.stages.author = authorLog; return stop('failed', `compile: ${(e as Error).message.split('\n')[0]}`); }
     rounds.push(run);
     console.log(`${face} r${k}: ${run.checks.map(c => `${c.pass ? 'ok' : 'FAIL'} ${c.id}${c.design ? '/' + c.design : ''}`).join(' | ')}`);
     const col = run.colour;
     const [lo, hi] = SELF_CHECK.overDrawn;
-    if (col.pass || !Number.isFinite(col.median)) break;
+    if (k === (o.patchRounds ?? 2)) break;
+    if (col.pass || !Number.isFinite(col.median)) {
+      // Per-plot wall patch (wallTowardPhoto): plots facade-compare reads off the photo get their own brick.
+      const off = ff.plots.map((p, i) => ({p, w: run.walls[i]})).filter(x => x.w && !x.w.pass);
+      if (!off.length) break;
+      for (const {p, w} of off) {
+        const lp = fd.plots.find(x => x.pandId === p.pandId)!, d = fd.designs.find(x => x.id === lp.design)!;
+        // A coursed wall (`bands: courses`) shows its band colour over much of the wall (bilder-236022-167243 plot 1
+        // drew a dark brick front yellow): the band moves with the brick.
+        if (d.design) {
+          const pal = d.design.palette as any, coursed = (d.design.fronts?.[0] as any)?.bands === 'courses';
+          if (pal?.brick) pal.brick = wallTowardPhoto(pal.brick, w!.photo, w!.model);
+          if (coursed && pal?.band) pal.band = wallTowardPhoto(pal.band, w!.photo, w!.model);
+          continue;
+        }
+        const base = lp.placement?.paletteOverrides?.brick ?? (d.type ? Object.values(d.type.palettes)[0]?.brick : undefined);
+        if (!base) continue;
+        lp.placement = {...(lp.placement ?? {}), paletteOverrides: {...(lp.placement?.paletteOverrides ?? {}), brick: wallTowardPhoto(base, w!.photo, w!.model), wallTint: 'measured'}} as any;
+      }
+      intent = expandToIntent(fd);
+      console.log(`${face}: wall patch toward the photo on plots ${off.map(x => number(x.p.pandId)).join(', ')}`);
+      continue;
+    }
     // Colour patch: scale every measured wall by the face's strip-over-drawn ratio (clamped into the bar's middle).
     const ratio = Math.max(0.5, Math.min(2, col.median));
     for (const d of fd.designs) {

@@ -184,3 +184,22 @@ test('settle: a residential plot on its design\'s shop ground gets a plain house
   assert.equal(a.plots.find((p: any) => p.n === 1).ground, 'main');
   assert.equal(limits[0].component, 'shopfront');
 });
+
+test('measuredCrown ignores implausible skyline crowns (branches over the sky)', async () => {
+  const {measuredCrown, plausibleCrown} = await import('./author.ts');
+  assert.equal(plausibleCrown({widthM: 2.02, riseM: 6.8}), false);
+  assert.equal(plausibleCrown({widthM: 5, riseM: 2.5}), true);
+  const plot: any = {eaves: {useM: 12, skylineM: 12, bagM: 12}, crown: {widthM: 2.02, riseM: 6.8}};
+  const r = measuredCrown({gable: 'step', crownRise: 0.6}, [plot], 12, 3.2);
+  assert.equal(r.note, undefined);
+  assert.equal(r.crown.crownRise, 0.6);
+});
+
+test('wallTowardPhoto moves a drawn olive wall toward the photographed red-brown, channel by channel, clamped', async () => {
+  const {wallTowardPhoto} = await import('./selfCheck.ts');
+  const out = wallTowardPhoto('#797053', [0x7f, 0x62, 0x45], [0x80, 0x77, 0x58]);
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(out.slice(i, i + 2), 16));
+  assert.ok(r > g + 15 && g > b, `warmer than the input: ${out}`);
+  assert.equal(wallTowardPhoto('#808080', [128, 128, 128], [128, 128, 128]), '#808080');
+  assert.equal(wallTowardPhoto('#404040', [255, 255, 255], [10, 10, 10]), wallTowardPhoto('#404040', [255, 255, 255], [20, 20, 20]), 'ratio clamped');
+});

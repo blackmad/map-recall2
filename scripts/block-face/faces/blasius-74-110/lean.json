@@ -1,0 +1,1308 @@
+{
+ "face": "blasius-74-110",
+ "startedAt": "2026-11-29T20:28:59.526Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-sonnet-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012159767",
+     "address": "Blasiusstraat 110",
+     "year": 1899,
+     "widthM": 4.03,
+     "eaves": {
+      "bagM": 12.34,
+      "skylineM": 13.25,
+      "useM": 13.25,
+      "why": "strip skyline 13.25 m (3DBAG 12.34)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#555455",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012155712",
+     "address": "Blasiusstraat 108",
+     "year": 1899,
+     "widthM": 4.31,
+     "eaves": {
+      "bagM": 12.34,
+      "skylineM": 12.78,
+      "useM": 12.78,
+      "why": "strip skyline 12.78 m (3DBAG 12.34)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#55514e",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012165397",
+     "address": "Blasiusstraat 106A",
+     "year": 1899,
+     "widthM": 4.12,
+     "eaves": {
+      "bagM": 12.17,
+      "skylineM": 10.28,
+      "useM": 10.28,
+      "why": "strip skyline 10.28 m (3DBAG 12.17)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#4d4d4f",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012155620",
+     "address": "Blasiusstraat 104B",
+     "year": 1899,
+     "widthM": 4.28,
+     "eaves": {
+      "bagM": 12.24,
+      "skylineM": 10.35,
+      "useM": 10.35,
+      "why": "strip skyline 10.35 m (3DBAG 12.24)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#515153",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163439",
+     "address": "Blasiusstraat 102A",
+     "year": 1899,
+     "widthM": 4.14,
+     "eaves": {
+      "bagM": 12.13,
+      "skylineM": 12.5,
+      "useM": 12.5,
+      "why": "strip skyline 12.5 m (3DBAG 12.13)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#504f51",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012158619",
+     "address": "Blasiusstraat 100A",
+     "year": 1899,
+     "widthM": 4.27,
+     "eaves": {
+      "bagM": 12.15,
+      "skylineM": 12.53,
+      "useM": 12.53,
+      "why": "strip skyline 12.53 m (3DBAG 12.15)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#4f4d4d",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159877",
+     "address": "Blasiusstraat 98A",
+     "year": 1899,
+     "widthM": 5.15,
+     "eaves": {
+      "bagM": 14.27,
+      "skylineM": 13.85,
+      "useM": 13.85,
+      "why": "strip skyline 13.85 m (3DBAG 14.27)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#5a5250",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012251301",
+     "address": "Blasiusstraat 96B",
+     "year": 1900,
+     "widthM": 4.66,
+     "eaves": {
+      "bagM": 15.78,
+      "skylineM": 14.13,
+      "useM": 14.13,
+      "why": "strip skyline 14.13 m (3DBAG 15.78)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#53514c",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012166289",
+     "address": "Blasiusstraat 94",
+     "year": 1900,
+     "widthM": 4.28,
+     "eaves": {
+      "bagM": 15.64,
+      "skylineM": 14.18,
+      "useM": 14.18,
+      "why": "strip skyline 14.18 m (3DBAG 15.64)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#4f4d48",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012101460",
+     "address": "Blasiusstraat 92A",
+     "year": 1953,
+     "widthM": 5.93,
+     "eaves": {
+      "bagM": 15.63,
+      "skylineM": 14.68,
+      "useM": 14.68,
+      "why": "strip skyline 14.68 m (3DBAG 15.63)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#494a4a",
+     "ground": "office",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012235931",
+     "address": "Blasiusstraat 88",
+     "year": 1902,
+     "widthM": 7.9,
+     "eaves": {
+      "bagM": 15.64,
+      "skylineM": 14.68,
+      "useM": 14.68,
+      "why": "strip skyline 14.68 m (3DBAG 15.64)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#414242",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012165732",
+     "address": "Blasiusstraat 86",
+     "year": 1902,
+     "widthM": 5.42,
+     "eaves": {
+      "bagM": 15.63,
+      "skylineM": 15.07,
+      "useM": 15.07,
+      "why": "strip skyline 15.07 m (3DBAG 15.63)"
+     },
+     "storeys": {
+      "bag": 0,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#464543",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012106512",
+     "address": "Blasiusstraat 82",
+     "year": 1955,
+     "widthM": 8.9,
+     "eaves": {
+      "bagM": 15.64,
+      "skylineM": 15.68,
+      "useM": 15.68,
+      "why": "strip skyline 15.68 m (3DBAG 15.64)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#393d3e",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012113169",
+     "address": "Blasiusstraat 80",
+     "year": 1911,
+     "widthM": 5.14,
+     "eaves": {
+      "bagM": 12.81,
+      "skylineM": 14.6,
+      "useM": 14.6,
+      "why": "strip skyline 14.6 m (3DBAG 12.81)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#373838",
+     "ground": "other",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012065804",
+     "address": "Blasiusstraat 78",
+     "year": 1911,
+     "widthM": 5.09,
+     "eaves": {
+      "bagM": 12.72,
+      "skylineM": 14.53,
+      "useM": 14.53,
+      "why": "strip skyline 14.53 m (3DBAG 12.72)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#363636",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012095110",
+     "address": "Blasiusstraat 76",
+     "year": 1911,
+     "widthM": 5.12,
+     "eaves": {
+      "bagM": 12.89,
+      "skylineM": 14.43,
+      "useM": 14.43,
+      "why": "strip skyline 14.43 m (3DBAG 12.89)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#353536",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012143521",
+     "address": "Blasiusstraat 74P",
+     "year": 1991,
+     "widthM": 19.77,
+     "eaves": {
+      "bagM": 12.91,
+      "skylineM": 14.72,
+      "useM": 14.72,
+      "why": "strip skyline 14.72 m (3DBAG 12.91)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 6,
+     "rows": 3,
+     "wall": "#373d3d",
+     "ground": "shop",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012159767",
+      "0363100012155712",
+      "0363100012165397",
+      "0363100012155620",
+      "0363100012163439",
+      "0363100012158619"
+     ],
+     "crowns": [
+      [
+       "0363100012159767",
+       "0363100012155712",
+       "0363100012165397",
+       "0363100012155620",
+       "0363100012163439",
+       "0363100012158619"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012159877"
+     ],
+     "crowns": [
+      [
+       "0363100012159877"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d3",
+     "plots": [
+      "0363100012251301",
+      "0363100012166289"
+     ],
+     "crowns": [
+      [
+       "0363100012251301",
+       "0363100012166289"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d4",
+     "plots": [
+      "0363100012101460"
+     ],
+     "crowns": [
+      [
+       "0363100012101460"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d5",
+     "plots": [
+      "0363100012235931"
+     ],
+     "crowns": [
+      [
+       "0363100012235931"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d6",
+     "plots": [
+      "0363100012165732"
+     ],
+     "crowns": [
+      [
+       "0363100012165732"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d7",
+     "plots": [
+      "0363100012106512"
+     ],
+     "crowns": [
+      [
+       "0363100012106512"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d8",
+     "plots": [
+      "0363100012113169",
+      "0363100012065804",
+      "0363100012095110"
+     ],
+     "crowns": [
+      [
+       "0363100012113169",
+       "0363100012065804",
+       "0363100012095110"
+      ]
+     ],
+     "mirrored": [
+      "0363100012065804"
+     ]
+    },
+    {
+     "id": "d9",
+     "plots": [
+      "0363100012143521"
+     ],
+     "crowns": [
+      [
+       "0363100012143521"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 34581,
+     "cacheRead": 21088,
+     "output": 11731,
+     "total": 67404
+    },
+    "ms": 0,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 11678,
+     "cacheRead": 1537,
+     "output": 1989,
+     "total": 15206
+    },
+    "ms": 0,
+    "repair": true
+   }
+  ],
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     7
+    ],
+    "firstErrors": [
+     "Invalid block face blasius-74-110-d2:",
+     "Invalid intent blasius-159877:",
+     "front front0.bands: courses are laid in the band brick; give palette.band"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d3",
+    "plots": [
+     8,
+     9
+    ],
+    "firstErrors": [
+     "Invalid block face blasius-74-110-d3:",
+     "Invalid intent blasius-251301:",
+     "front front0.bandLines: only with bands \"painted\""
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d4",
+    "plots": [
+     10
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d5",
+    "plots": [
+     11
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d6",
+    "plots": [
+     12
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d7",
+    "plots": [
+     13
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d8",
+    "plots": [
+     14,
+     15,
+     16
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d9",
+    "plots": [
+     17
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/blasius-74-110/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (75 % of 6 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (60 %) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 1 (100 %) vs model 2",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "design": "d6"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "design": "d6"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d7"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "design": "d7"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (67 % of 3 plots) vs model 3",
+      "design": "d8"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "design": "d8"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d9"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 6 (100 %) vs model 6",
+      "design": "d9"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.971 (17 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "159767 ok; 155712 ok; 165397 ok; 155620 too grey (-0.68), too dark (-0.43); 163439 ok; 158619 ok; 159877 ok; 251301 ok; 166289 ok; 101460 ok; 235931 ok; 165732 ok; 106512 ok; 113169 ok; 065804 ok; 095110 ok; 143521 ok"
+     }
+    ],
+    "triangles": 27981,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       3,
+       4
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "savedPercent": 14.3
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/blasius-74-110/r1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (75 % of 6 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (60 %) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 1 (100 %) vs model 2",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "design": "d6"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "design": "d6"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d7"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "design": "d7"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (67 % of 3 plots) vs model 3",
+      "design": "d8"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "design": "d8"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d9"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 6 (100 %) vs model 6",
+      "design": "d9"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.971 (17 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "159767 ok; 155712 ok; 165397 ok; 155620 too grey (-0.75), too dark (-0.35); 163439 ok; 158619 ok; 159877 ok; 251301 ok; 166289 ok; 101460 ok; 235931 ok; 165732 ok; 106512 ok; 113169 ok; 065804 ok; 095110 ok; 143521 ok"
+     }
+    ],
+    "triangles": 27981,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "savedPercent": 9.3
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/blasius-74-110/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (75 % of 6 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (60 %) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 1 (100 %) vs model 2",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "design": "d6"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "design": "d6"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d7"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "design": "d7"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (67 % of 3 plots) vs model 3",
+      "design": "d8"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "design": "d8"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 4",
+      "design": "d9"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 6 (100 %) vs model 6",
+      "design": "d9"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.971 (17 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "159767 ok; 155712 ok; 165397 ok; 155620 too grey (-0.75), too dark (-0.24); 163439 ok; 158619 ok; 159877 ok; 251301 ok; 166289 ok; 101460 ok; 235931 ok; 165732 ok; 106512 ok; 113169 ok; 065804 ok; 095110 ok; 143521 ok"
+     }
+    ],
+    "triangles": 27981,
+    "instancing": {
+     "groups": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "savedPercent": 9.3
+    }
+   }
+  ],
+  "judge": {
+   "verdict": "hold",
+   "tags": [
+    "window-count",
+    "identical-plots-differ",
+    "house-count",
+    "roofline"
+   ],
+   "holds": [
+    2,
+    4,
+    5,
+    6,
+    11
+   ],
+   "note": "The worst miss is plot 11: the photo shows two house fronts there (a plain brick one with a lower cornice, and one with white trim and a dormer), but the model draws one front under a single tall roof. Plots 1–6 are one row design, but the model gives 2, 4 and 6 two windows instead of three and puts a tall slate roof on 4–5 instead of the cornice and dormer; plot 5's dormer is missing, and plot 17's glass shop front stands in for an ordinary entrance.",
+   "identicalPlots": "drawn-different",
+   "plots": [
+    {
+     "n": 1,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 2,
+     "verdict": "hold",
+     "tags": [
+      "window-count"
+     ]
+    },
+    {
+     "n": 3,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 4,
+     "verdict": "hold",
+     "tags": [
+      "window-count",
+      "identical-plots-differ"
+     ]
+    },
+    {
+     "n": 5,
+     "verdict": "hold",
+     "tags": [
+      "identical-plots-differ"
+     ]
+    },
+    {
+     "n": 6,
+     "verdict": "hold",
+     "tags": [
+      "window-count"
+     ]
+    },
+    {
+     "n": 7,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 8,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 9,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 10,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 11,
+     "verdict": "hold",
+     "tags": [
+      "house-count",
+      "roofline"
+     ]
+    },
+    {
+     "n": 12,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 13,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 14,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 15,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 16,
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 17,
+     "verdict": "pass",
+     "tags": []
+    }
+   ]
+  }
+ },
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "shared",
+   "plots": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "d2",
+   "kind": "own",
+   "plots": [
+    7
+   ]
+  },
+  {
+   "id": "d3",
+   "kind": "shared",
+   "plots": [
+    8,
+    9
+   ]
+  },
+  {
+   "id": "d4",
+   "kind": "own",
+   "plots": [
+    10
+   ]
+  },
+  {
+   "id": "d5",
+   "kind": "own",
+   "plots": [
+    11
+   ]
+  },
+  {
+   "id": "d6",
+   "kind": "own",
+   "plots": [
+    12
+   ]
+  },
+  {
+   "id": "d7",
+   "kind": "own",
+   "plots": [
+    13
+   ]
+  },
+  {
+   "id": "d8",
+   "kind": "shared",
+   "plots": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "d9",
+   "kind": "own",
+   "plots": [
+    17
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "bays per plot",
+   "what": "plots 2, 3, 4 and 6 have 3 window axes per storey while plots 1 and 5 have 2; one design cannot vary the axis count (plots 1, 2, 3, 4, 5, 6)"
+  },
+  {
+   "component": "gable barge board",
+   "what": "wide white overhanging timber eaves and barge boards follow the pointed gable, plot 7 (plots 7)"
+  },
+  {
+   "component": "ground opening span",
+   "what": "the wide double door spans two window axes, plots 8 and 9 (plots 8, 9)"
+  },
+  {
+   "component": "set-back top storey",
+   "what": "a fifth storey set back behind a projecting concrete slab with a full-width iron railing, plot 10 (plots 10)"
+  },
+  {
+   "component": "second front",
+   "what": "plot 11 holds two different facades (88 plain 1950s-style brick, 90 neo-Renaissance with stone blocks) at different cornice lines (plots 11)"
+  },
+  {
+   "component": "ground openings",
+   "what": "four ground openings (red door, double door, double door, red door) under two upper axes, plot 13 (plots 13)"
+  },
+  {
+   "component": "split front",
+   "what": "left block has its storey lines offset from the right block and a lived-in ground storey, plot 17 (plots 17)"
+  },
+  {
+   "component": "entrance canopy",
+   "what": "concrete canopy on a column over the entrance, plot 17 (plots 17)"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/blasius-74-110/intent.json",
+  "manifestEntry": "artifacts/lean-faces/blasius-74-110/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/blasius-74-110/review/strip-sheet.png"
+ },
+ "status": "held:judge",
+ "why": "judge holds plots 2, 4, 5, 6, 11: window-count, identical-plots-differ, house-count, roofline; self-check fails too",
+ "tokens": 118752,
+ "seconds": 61
+}
