@@ -20,7 +20,8 @@
 //  - a frame over MISS_FACTOR periods that would be within it without `excusedMs` (arrival marks charged to the
 //    interval, unnamed entry lag, non-submit phase time above its running median; governorExcuse.ts measures them) is
 //    not judged: it leaves the window's judged frames and its missed frames, and `stats.excused` counts it;
-//  - frames within UPLOAD_QUIET_MS after a declared upload of UPLOAD_QUIET_BYTES or more are not judged either;
+//  - a frame carrying a declared upload of UPLOAD_QUIET_BYTES or more, and the frames that start within
+//    UPLOAD_QUIET_PERIODS target periods after it, are not judged either;
 //  - a window with under half its frames judged gives no verdict (`stats.noVerdict`): it neither advances the slow run
 //    nor adds clean time, so a stuttering stream reads neither slow nor clean.
 // Submit time and idle waits are never excused. Both arguments at 0 (`?governorExcuse=0`) keep the old rule exactly.
@@ -45,10 +46,18 @@ export const SETTLE_MS = 12_000;
 export const GAP_MS = 1000;
 /** After a notch change, the feed-forward waits this long (the 600 ms dissolves, the rebuilds) before a census counts. */
 export const FEED_SETTLE_MS = 1500;
-/** Frames this long (summed intervals) after a large declared upload are not judged (cp1 §4). */
-export const UPLOAD_QUIET_MS = 250;
-/** A declared upload this large in one frame's interval starts the quiet period (4 MiB). */
-export const UPLOAD_QUIET_BYTES = 4 * 1024 * 1024;
+/**
+ * After a large declared upload, frames whose interval starts within this many target periods of the upload frame's
+ * end are not judged (with the upload's own frame). cp1 §4 proposed a flat 250 ms; on the pijp-kinker ride that left
+ * 43 % of frames unjudged and `?gpuBurn=1500` short of today's end state, so the coordinator narrowed it (2026-11-29).
+ */
+export const UPLOAD_QUIET_PERIODS = 2;
+/**
+ * A declared upload this large in one frame's interval starts the quiet period (16 MiB). cp1 §4 said 4 MiB, but chunk,
+ * ground and baked installs declare ~8 MB each (1.4 GB in a 1.9 min ride), so 4 MiB caught nearly every install; in
+ * an open-loop replay of a `?gpuBurn=1500` ride, 4 MiB reached the end state two windows late, 16 MiB one window late.
+ */
+export const UPLOAD_QUIET_BYTES = 16 * 1024 * 1024;
 /** A window with under this share of its frames judged gives no verdict. */
 export const MIN_JUDGED_SHARE = 0.5;
 /** Refresh periods the learned cadence snaps to (Hz). */
@@ -178,9 +187,9 @@ export class DetailGovernor {
     const target = this.targetMs();
     if (target == null) return null;
     this.winMs += intervalMs; this.winAll++;
-    // The upload quiet period: this frame and those within UPLOAD_QUIET_MS after it are not judged.
+    // The upload quiet period: this frame and those starting within UPLOAD_QUIET_PERIODS periods after it.
     const quiet = this.quietLeft > 0 || uploadBytes >= UPLOAD_QUIET_BYTES;
-    this.quietLeft = uploadBytes >= UPLOAD_QUIET_BYTES ? UPLOAD_QUIET_MS : Math.max(0, this.quietLeft - intervalMs);
+    this.quietLeft = uploadBytes >= UPLOAD_QUIET_BYTES ? UPLOAD_QUIET_PERIODS * target : Math.max(0, this.quietLeft - intervalMs);
     const limit = MISS_FACTOR * target;
     if (quiet) this.stats.quiet++;
     else if (intervalMs > limit && excusedMs > 0 && intervalMs - excusedMs <= limit) this.stats.excused++;

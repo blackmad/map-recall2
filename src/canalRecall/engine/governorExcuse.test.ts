@@ -64,22 +64,24 @@ test('a steadily slow GPU still steps down whatever is excused elsewhere', () =>
   assert.ok(steps.some(s => s.kind === 'notch' && s.to > s.from));
 });
 
-test('frames within 250 ms after a 4 MiB upload are not judged', () => {
-  const g = new DetailGovernor({ capFps: () => null });
-  // A 4 MiB upload every 60 frames, followed by 15 frames of 40 ms (the GPU stall a lever cannot touch: 600 ms, of
-  // which the first ~250 ms are quiet). Without the quiet period every window is slow.
-  const pattern = (upload: number) => (i: number): [number, number, number] => {
-    const k = i % 60;
-    return k === 0 ? [P, 0, upload] : k <= 6 ? [40, 0, 0] : [P, 0, 0];
+test('a 16 MiB upload: its frame and frames starting within two periods after it are not judged, no further', () => {
+  // A large upload every 10th frame, then a 2-period stall frame (starts inside the quiet period: not judged). Without
+  // the quiet period 10 % of frames miss and every window is slow.
+  const pattern = (upload: number, stalls: number) => (i: number): [number, number, number] => {
+    const k = i % 10;
+    return k === 0 ? [P, 0, upload] : k <= stalls ? [2 * P, 0, 0] : [P, 0, 0];
   };
-  const base = new DetailGovernor({ capFps: () => null });
-  assert.ok(ride(base, 1800, pattern(0)).length >= 1);
-  assert.deepEqual(ride(g, 1800, pattern(UPLOAD_QUIET_BYTES)), []);
+  assert.ok(ride(new DetailGovernor({ capFps: () => null }), 1800, pattern(0, 1)).length >= 1);
+  const g = new DetailGovernor({ capFps: () => null });
+  assert.deepEqual(ride(g, 1800, pattern(UPLOAD_QUIET_BYTES, 1)), []);
   assert.equal(g.stats.missed, 0);
-  assert.ok(g.stats.quiet >= 6 * 30);
+  assert.equal(g.stats.quiet, 2 * 180);
+  // A second stall frame starts two periods after the upload frame: judged, so the windows are slow again.
+  const longer = new DetailGovernor({ capFps: () => null });
+  assert.ok(ride(longer, 1800, pattern(UPLOAD_QUIET_BYTES, 2)).length >= 1);
+  assert.equal(longer.stats.missed, 180);
   // A smaller upload starts no quiet period.
-  const small = new DetailGovernor({ capFps: () => null });
-  assert.ok(ride(small, 1800, pattern(UPLOAD_QUIET_BYTES - 1)).length >= 1);
+  assert.ok(ride(new DetailGovernor({ capFps: () => null }), 1800, pattern(UPLOAD_QUIET_BYTES - 1, 1)).length >= 1);
 });
 
 /** Mostly-excused stutter: about 70 % of the window's frames are excused 3-period hitches (none crosses a window). */
