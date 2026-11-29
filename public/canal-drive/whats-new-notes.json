@@ -3,6 +3,29 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "Readable shop boards, and pins only for what you can see",
+      "text": "A white cornice strip on low kiosks no longer covers the top half of their board: the souvenir kiosk on the Paulus Potterstraat reads SOUVENIRS again. In first person, Free Ride pins are now drawn only for places you can actually see, so the Concertgebouw no longer appears on a shopfront on the Van Baerlestraat. Barber-shop mirrors no longer flicker, at street level or from the air.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-souvenir-kiosk.jpg",
+          "alt": "Souvenir kiosk on the Paulus Potterstraat: before, a white band covers the top of the lettering; after, SOUVENIRS reads in full on the red board",
+          "caption": "Souvenir kiosk, Paulus Potterstraat: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.42,
+              0.33,
+              0.2,
+              0.09
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Rijksmuseum passage and the Museumplein pavilions",
       "text": "The Rijksmuseum's passage block, seen from the Stadhouderskade, now has its front: arcade, pointed tracery window, pinnacles and gable, and the jagged crack that ran across it is gone. On Museumplein, the glass stair pavilion by the Zigeunermonument and the Museumshop on the Paulus Potterstraat are glass on every side instead of drawing house doors and sash windows. Window shutters also no longer open inside a second front door.",
       "images": [

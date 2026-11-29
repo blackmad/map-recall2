@@ -74,7 +74,7 @@
     },
     {
       "file": "src/canalRecall/threeBuildingMesh.ts",
-      "sha256": "9ff3e870cd3ed6b5b73fda9967d197202fba266ee0b8160b171fc3d8ba7d8b44"
+      "sha256": "2da75018a14c7f0d3c643643cfcf41b0694baed97c18abce67745818ae137481"
     },
     {
       "file": "src/canalRecall/genericFacades.ts",
@@ -106,7 +106,7 @@
     },
     {
       "file": "src/canalRecall/facadeExtras.ts",
-      "sha256": "310d66ca55b93e4edcca5f053626ccd4b51a6acff4563700d60fd5b5e673a970"
+      "sha256": "a0bb8423a46ea1b290222ef8a6331f695074db25a8ff9d47a5a9245412543c75"
     },
     {
       "file": "src/canalRecall/facadeOpenings.ts",
