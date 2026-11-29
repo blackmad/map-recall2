@@ -56,6 +56,19 @@ const GLASS = '#2a3a42';
 
 const GABLE_TYPE: Record<GableIntent, GableType> = {spout: 'tuit', neck: 'hals', 'raised-neck': 'verhoogde-hals', bell: 'klok', step: 'trap', point: 'punt', cornice: 'lijst', flat: 'lijst', shouldered: 'punt'};
 type WindowBars = Pick<CanalhouseOpening, 'verticalBars' | 'horizontalBars' | 'horizontalBarWidthsM' | 'mullionWidthM' | 'diagonalBars'>;
+/**
+ * Lean faces round 4 (Ruyschstraat 371): an attic light in a low neck gable is too small for its window kind's bars, and
+ * the opening builder refused the whole face ("Opening bar escapes pane"). The bars that would leave the pane are left
+ * out (the light stays); when every bar fits, the same object comes back (byte-identical).
+ */
+export function barsThatFit(bars: WindowBars, widthM: number, heightM: number, trimM: number): WindowBars {
+  const bw = bars.mullionWidthM ?? trimM;
+  const v = (bars.verticalBars ?? []).filter(f => { const x = widthM * f - bw / 2; return x >= trimM && x + bw <= widthM - trimM; });
+  const hk = (bars.horizontalBars ?? []).map((f, i) => ({f, w: bars.horizontalBarWidthsM?.[i] ?? bw})).filter(({f, w}) => { const y = heightM * f - w / 2; return y >= trimM && y + w <= heightM - trimM; });
+  if (v.length === (bars.verticalBars ?? []).length && hk.length === (bars.horizontalBars ?? []).length) return bars;
+  const {verticalBars: _v, horizontalBars: _h, horizontalBarWidthsM: _w, ...rest} = bars;
+  return {...rest, ...(v.length ? {verticalBars: v} : {}), ...(hk.length ? {horizontalBars: hk.map(x => x.f), ...(bars.horizontalBarWidthsM ? {horizontalBarWidthsM: hk.map(x => x.w)} : {})} : {})};
+}
 /** Canal-belt pane layouts (survey 2026-10-14): thin glazing bars, a heavier meeting rail/transom where the photo shows one. */
 const SASH_RAILS = {horizontalBars: [.25, .5, .75], horizontalBarWidthsM: [.03, .06, .03], mullionWidthM: .03};
 const WINDOW_BARS: Record<FrontIntent['windows'], WindowBars> = {
@@ -1086,7 +1099,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
         if (!g.profile || attic < 1 || rise <= 1.2) continue;
         const w = clamp(cw * 0.2, 0.5, 0.9), h = clamp(rise * 0.4, 0.6, 1.4), gap = w * 0.5, total = attic * w + (attic - 1) * gap, centre = (g.span[0] + g.span[1]) / 2;
         const lights = fitGableLights(g.profile, Array.from({length: attic}, (_, k) => ({left: centre - total / 2 + k * (w + gap), width: w, bottom: eaves + 0.25, height: h})), warnings, front.id);
-        for (let m = 0; m < count; m++) lights.forEach((l, k) => elevation.openings.value.push({id: `${pieces.length > 1 ? front.id + '-' : ''}attic-${groupCrowns.indexOf(g)}-${k}${count > 1 ? `-m${m}` : ''}`, kind: 'window', leftM: flipX(place(m, l.left, l.width), l.width), bottomM: l.bottom, widthM: l.width, heightM: l.height, trimWidthM: 0.06, ...WINDOW_BARS[front.windows === 'shop' ? 'sash' : front.windows], frameSurface: 'trim', barSurface: 'trim'}));
+        for (let m = 0; m < count; m++) lights.forEach((l, k) => elevation.openings.value.push({id: `${pieces.length > 1 ? front.id + '-' : ''}attic-${groupCrowns.indexOf(g)}-${k}${count > 1 ? `-m${m}` : ''}`, kind: 'window', leftM: flipX(place(m, l.left, l.width), l.width), bottomM: l.bottom, widthM: l.width, heightM: l.height, trimWidthM: 0.06, ...barsThatFit(WINDOW_BARS[front.windows === 'shop' ? 'sash' : front.windows], l.width, l.height, 0.06), frameSurface: 'trim', barSurface: 'trim'}));
       }
     }
     if (profile) {
@@ -1133,7 +1146,7 @@ export function fitIntent(intent: CanalHouseIntent, surveyFacts: BuildingFacts):
           const lights = stack || !moduleProfile ? planned : fitGableLights(moduleProfile, planned, warnings, front.id);
           // `atticShape: arched`: each light ends in a semicircular head (rise half its width), as the round-headed storeys do.
           const arch = (w: number) => front.atticShape === 'arched' ? {head: 'segmental' as const, headRiseM: Math.floor(w / 2 * 1000) / 1000, headSegments: 6} : {};
-          for (let m = 0; m < count; m++) lights.forEach((l, k) => elevation.openings.value.push({id: `${pieces.length > 1 ? front.id + "-" : ""}attic-${k}${count > 1 ? `-m${m}` : ''}`, kind: 'window', leftM: flipX(place(m, l.left, l.width), l.width), bottomM: l.bottom, widthM: l.width, heightM: l.height, trimWidthM: 0.06, ...WINDOW_BARS[front.windows === 'shop' ? 'sash' : front.windows], ...arch(l.width), frameSurface: 'trim', barSurface: 'trim'}));
+          for (let m = 0; m < count; m++) lights.forEach((l, k) => elevation.openings.value.push({id: `${pieces.length > 1 ? front.id + "-" : ""}attic-${k}${count > 1 ? `-m${m}` : ''}`, kind: 'window', leftM: flipX(place(m, l.left, l.width), l.width), bottomM: l.bottom, widthM: l.width, heightM: l.height, trimWidthM: 0.06, ...barsThatFit(WINDOW_BARS[front.windows === 'shop' ? 'sash' : front.windows], l.width, l.height, 0.06), ...arch(l.width), frameSurface: 'trim', barSurface: 'trim'}));
         }
       }
     }

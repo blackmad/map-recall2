@@ -146,3 +146,12 @@ test('expanded lean houses keep resolving (houseIntents) with a variant window h
   const f = face('hooft-13-27');
   assert.ok(houseIntents(f).length > 0);
 });
+
+test('attic light too small for its bars: the bars that would escape are left out, the light stays; a roomy light is unchanged', async () => {
+  const {barsThatFit} = await import('../../buildingRecipe/fit.ts');
+  const toplight = {verticalBars: [.5], horizontalBars: [.8], horizontalBarWidthsM: [.05], mullionWidthM: .05};
+  assert.equal(barsThatFit(toplight, 0.9, 1.4, 0.06), toplight);
+  // Ruyschstraat 371's neck light: 0.35 m tall, the 0.8 transom leaves the pane.
+  assert.deepEqual(barsThatFit(toplight, 0.5, 0.35, 0.06), {mullionWidthM: .05, verticalBars: [.5]});
+  assert.deepEqual(barsThatFit(toplight, 0.12, 0.35, 0.06), {mullionWidthM: .05});
+});
