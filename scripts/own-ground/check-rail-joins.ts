@@ -12,11 +12,16 @@
 //   npx tsx scripts/own-ground/check-rail-joins.ts --print         (counts and the worst 20, never fails)
 //   npx tsx scripts/own-ground/check-rail-joins.ts --at=lng,lat,halfM   (the cells around a spot only)
 //   npx tsx scripts/own-ground/check-rail-joins.ts --json=out.json --shard=i/n --write-allow
+//   npx tsx scripts/own-ground/check-rail-joins.ts --jobs=4        (the whole run as 4 shard processes, merged and judged
+//                                                                    as one: pins and the ratchet both ways; check:canal)
 //
 // The allow-list (scripts/own-ground/rail-joins-allow.json) is a ratchet: failures it lists pass, entries that pass
 // must be removed (the check fails until they are), and nothing new may be added except with an ortho verdict.
 // Named pins (RAIL_JOIN_PINS) must be found at their spot; they guard the check's liveness.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { GroundStore, toLocal, fromLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell, type GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { RAIL_SECTION, type RailWay } from '../../src/canalRecall/ownGround/railTracks.ts';
@@ -142,7 +147,11 @@ async function main(): Promise<void> {
     for (let dx = -half; dx <= half; dx += 25) for (let dy = -half; dy <= half; dy += 25) set.add(store.cellAt(x + dx, y + dy));
     keys = [...set].filter(k => store.railCells.has(k) && store.covers(k)).sort();
   }
-  const tr = arg('trace')?.split(',').map(Number), flags = Object.fromEntries((arg('flags') ?? '').split(',').filter(Boolean).map(f => f.split('=')).map(([k, v]) => [k, v === '1' || v === 'true' ? true : v === '0' || v === 'false' ? false : Number(v)])), r = await run({ store: flags, keys, shard, log: s => console.error(s), ...(tr ? { trace: toLocal(tr[0], tr[1]) } : {}) });
+  const tr = arg('trace')?.split(',').map(Number), flags = Object.fromEntries((arg('flags') ?? '').split(',').filter(Boolean).map(f => f.split('=')).map(([k, v]) => [k, v === '1' || v === 'true' ? true : v === '0' || v === 'false' ? false : Number(v)]));
+  const jobs = Math.max(1, Number(arg('jobs') ?? 1) || 1);
+  const r = jobs > 1 && !keys && !shard && !tr
+    ? await runSharded(jobs)
+    : await run({ store: flags, keys, shard, log: s => console.error(s), ...(tr ? { trace: toLocal(tr[0], tr[1]) } : {}) });
   const byCls = (c: string) => r.failures.filter(f => f.cls === c).length;
   console.log(`rail joins: ${r.cells} cells, ${r.sites.join} joins, ${r.sites.free} free ends, ${r.sites.crossing} road/rail crossings; failures ${r.failures.length} (join ${byCls('join')}, free ${byCls('free')}, crossing ${byCls('crossing')}) in ${((performance.now() - t0) / 1000).toFixed(0)} s`);
   const byKind: Record<string, number> = {};
@@ -179,4 +188,33 @@ async function main(): Promise<void> {
   }
   if (failed && !print) process.exit(1);
 }
+/**
+ * The whole run as `jobs` shard processes (check:canal, 2026-11-29: 425 s in one process was the gate's long pole).
+ * Cells are judged independently, so the shards' failures together are the whole run's; the caller then judges the
+ * pins and the ratchet on the union exactly as a whole run does. Flags other than --jobs are passed to every shard.
+ */
+async function runSharded(jobs: number): Promise<RunResult> {
+  const dir = mkdtempSync(join(tmpdir(), 'rail-joins-'));
+  const pass = process.argv.slice(2).filter(a => !/^--(jobs|json|shard|write-allow|print)(=|$)/.test(a));
+  try {
+    const parts = await Promise.all(Array.from({ length: jobs }, (_, i) => new Promise<RunResult>((resolve, reject) => {
+      const out = join(dir, `${i}.json`);
+      const child = spawn(process.execPath, [...process.execArgv, process.argv[1], ...pass, `--shard=${i}/${jobs}`, `--json=${out}`, '--print'], { stdio: ['ignore', 'ignore', 'pipe'] });
+      const err: Buffer[] = [];
+      child.stderr.on('data', (b: Buffer) => err.push(b));
+      child.on('close', code => {
+        if (code === 0 && existsSync(out)) resolve(JSON.parse(readFileSync(out, 'utf8')) as RunResult);
+        else reject(new Error(`rail-joins shard ${i}/${jobs} exited ${code}:\n${Buffer.concat(err).toString('utf8').slice(-4000)}`));
+      });
+    })));
+    const failures = parts.flatMap(p => p.failures).sort((a, b) => b.score - a.score);
+    const sites = { join: 0, free: 0, crossing: 0 };
+    for (const p of parts) for (const k of Object.keys(sites) as (keyof typeof sites)[]) sites[k] += p.sites[k];
+    console.error(`rail joins: ${jobs} shards merged`);
+    return { cells: parts.reduce((n, p) => n + p.cells, 0), sites, failures };
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 if (process.argv[1]?.endsWith('check-rail-joins.ts')) main().catch(e => { console.error(e); process.exit(1); });

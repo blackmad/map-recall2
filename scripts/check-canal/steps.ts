@@ -1,0 +1,261 @@
+/**
+ * The steps of the pre-integration gate (`npm run check:canal`), run by scripts/check-canal.ts.
+ *
+ * Four parts, the same four CI runs as separate jobs (`check:canal:core|rail|rest|joins`):
+ *
+ *   core   lint and the builds (in order, fail-fast), then the typed checks and the Storybook build;
+ *   rail   the bridge-gap and rail-street ground regressions;
+ *   rest   the house, landmark, look, engine and content checks (a 75-step `&&` chain in package.json until
+ *          2026-11-29);
+ *   joins  the city-wide rail join check.
+ *
+ * Until 2026-11-29 `check:canal` ran the four one after another (~30 min on the Mac); now one runner takes every
+ * step of every part, several at a time, the long poles split into shards. Nothing was dropped:
+ * scripts/check-canal/coverage.ts compares the leaf commands with the old chain's (`npm run test:check-canal`).
+ */
+export type Part = 'core' | 'rail' | 'rest' | 'joins';
+export const PARTS: readonly Part[] = ['core', 'rail', 'rest', 'joins'];
+
+export interface Step {
+  /** Label in the progress lines and the summary; unique. */
+  name: string;
+  /** The npm script it runs. */
+  script: string;
+  /** Arguments passed after `--` (a shard, a flag). */
+  args?: string[];
+  part: Part;
+  /** A Playwright spec: run one at a time, on a private PW_PORT/PORT, through the machine's browser queue. */
+  browser?: boolean;
+  /** Processes it runs itself (check:rail-joins --jobs): it takes this many of the runner's slots. */
+  slots?: number;
+  /** Reads only typed sources and the extracts, never a generated bundle: may start while the builds run. */
+  early?: boolean;
+}
+
+/** Generated bundles and published CSS, after lint. Order is kept from the old chain. Part core only. */
+export const BUILDS = [
+  'build:facade-registration-browser',
+  'publish:enamel-css',
+  'build:canal-orientation-pois',
+  'build:canal-road-graph',
+  'build:canal-ferry',
+  'build:canal-road-projection',
+  'build:canal-road-surface',
+  'build:canal-ui',
+  'build:canal-building-tiles',
+  'build:canal-cards',
+  'build:canal-answer-path',
+  'build:canal-route-selection',
+  'build:canal-boat-corridor',
+  'build:canal-city-overview',
+  'build:canal-preferences',
+  'build:canal-transit',
+  'build:canal-overlay',
+  'build:canal-game-landmarks',
+  'build:canal-game-recall',
+  'build:canal-game-presentation',
+  'build:canal-buildings',
+  // Game bundles the old chain never rebuilt, so a stale one could pass the
+  // gate (the signature-landmark bundle did, 2026-09-30).
+  'build:canal-car',
+  'build:canal-three',
+  'build:canal-3d',
+  'build:canal-neighborhoods',
+  'build:canal-bridges',
+  'build:canal-recall-store',
+];
+
+/** Typed checks and named geographic regressions (part core). Independent of each other. */
+export const CORE_CHECKS = [
+  'check:facade-rebuild',
+  'check:enamel-css',
+  'test:orientation-pois',
+  'test:cycle-tracks',
+  'test:own-pois',
+  'test:building-facts',
+  'test:street-articles',
+  'test:street-art',
+  'test:building-recipes', 'test:canal-elevation', 'test:large-tier', 'test:glb-quality', 'test:facade-compare', 'test:block-kit-installed', 'test:own-ground', 'test:block-face', 'test:own-map', 'test:building-taxonomy', 'test:landmark-cards', 'test:finish-blurb', 'check:bag-gaps', 'check:signature-bundle', 'test:bridge-street-name', 'test:landmark-shading', 'test:rose-gardens', 'test:prism-pick', 'audit:landmark-filler', 'test:geometry-audit',
+  'test:canalhouse-recipes',
+  'test:bridge-register',
+  'test:canal-preferences',
+  'test:transit-extract',
+  'test:transit-routing',
+  'test:canal-cities',
+  'test:canal-overlay',
+  'test:landmark-data',
+  'check:landmark-lods',
+  'test:landmark-lod',
+  'test:landmark-notice',
+  'test:drive-by-trigger',
+  'test:postcard-pacing',
+  'test:landmark-buildings',
+  'test:three-buildings',
+  'test:coplanar-surfaces',
+  'test:landmark-fronts',
+  'test:houseboats',
+  'test:facade-extras',
+  'test:shopfronts',
+  'test:new-build-gaps',
+  'test:poi-renames',
+  'test:roof-shapes',
+  'test:teaching-surface',
+  'test:recall-rules',
+  'test:boat-navigability',
+  'test:city-overview',
+  'test:route-selection',
+  'test:start-heading',
+  'test:route-ribbon',
+  'test:play-delight',
+  'test:canal-game-structure',
+  'test:canal-car',
+  'test:street-follow',
+  'test:canal-buildings',
+  'test:canal-streets',
+  'test:neighborhoods',
+  'test:map-recall-trivia',
+  'test:postcard-images',
+  'test:locate-hints',
+  'test:generic-facades',
+  'test:bridge-crossings',
+  'test:bridge-distractors',
+  'test:bridge-railways',
+  'test:building-tile-source',
+  'test:slippy-tiles',
+  'test:building-ladder',
+  'test:building-composition',
+  'test:pyramidal-roof',
+  'test:building-paint-inherit',
+  'test:rd-coordinates',
+  'test:srs',
+  'test:road-graph',
+  'test:ferry',
+  'test:route-mastery',
+  'test:road-projection',
+  'test:bike-access',
+  'test:cycle-track',
+  'test:road-surface',
+  'test:road-name-heading',
+  'test:bottom-hud',
+  'test:mobile-hud',
+  'test:notice-cards',
+  'test:large-letter-postcard',
+  'test:large-letter-craft',
+  'test:translation',
+  'test:street-name-origins',
+  'test:municipality',
+  'test:canal-answer-path',
+  'test:reachability',
+  'test:facade-coordinates',
+  'test:facade-boundary',
+  'test:facade-record',
+  'test:facade-calibration',
+  'test:facade-openings',
+  'test:facade-rooflines',
+  'test:facade-appearance',
+  'test:facade-build-record',
+  'test:facade-heritage-text',
+  'test:compass',
+  'test:intro-flight',
+  'test:trackpad-twist',
+  'test:recall-clear',
+  'test:recall-practice',
+  'test:recall-forget',
+  'test:canal-clear-all',
+  'test:facts',
+  'test:map-recall-facts',
+  'check:extract-english',
+  'check:encyclopedia-disambiguation',
+  'test:street-wikipedia',
+  'test:osm-buildings',
+  'test:building-colors',
+  'test:facade-grammar',
+  'test:facade-target',
+  'test:facade-point-cloud',
+  'test:point-cloud-geometry',
+  'test:facade-mesh-compiler',
+  'test:rgb-city-demo',
+  'test:wall-colour-publication',
+  'test:lod1-semantic-tags',
+];
+
+/** Part rest, in the old chain's order. `script -- args` where the chain passed arguments. */
+export const REST_CHECKS = [
+  'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
+  'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
+  'check:pilaster-tone', 'test:markets', 'test:terraces', 'check:tunnels', 'check:ground-spots', 'test:map-guard',
+  'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
+  'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images',
+  'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'test:bag-tiles',
+  'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:building-passages',
+  'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'test:building-types',
+  'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'test:landmark-abutters',
+  'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:landmark-lods',
+  'test:landmark-lod', 'test:explorer', 'test:open-deck-stack', 'build:explorer-looks -- --check', 'test:look-e2e',
+  'test:baked-fabric', 'test:landmark-triage', 'test:steer-model', 'test:engine', 'test:stamps', 'check:site-imports',
+  'test:perf-gate', 'test:bundle-sizes', 'test:click-poi-placeholders', 'test:canal-i18n', 'test:trees',
+  'test:house-spec', 'test:house-publish', 'test:shopfront-gate', 'test:glb-raster', 'test:coverage',
+  'test:street-appearance', 'test:building-nesting', 'test:bgt-plazas', 'test:glass-parts', 'test:world-format',
+  'test:frame-budget', 'test:walk-bridges',
+  // Added with the runner (2026-11-29): the gate's own coverage proof against the last chain.
+  'test:check-canal',
+];
+
+/** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
+export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric']);
+
+/** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run.
+ *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
+export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:rail-joins', 'check:ground-spots', 'check:tunnels', 'test:own-ground']);
+
+export interface StepOptions {
+  /** Runner slots: shard counts never exceed it. */
+  jobs: number;
+  /** Shards of check:bridge-gaps (default min(6, jobs)). */
+  bridgeShards?: number;
+  /** Shard processes of check:rail-joins (default min(4, jobs)). */
+  railJoinJobs?: number;
+  /** The production Storybook build (part core; default on). */
+  storybook?: boolean;
+}
+
+const parse = (entry: string): { script: string; args?: string[] } => {
+  const [script, rest] = entry.split(' -- ');
+  return rest ? { script, args: rest.split(' ') } : { script };
+};
+
+/** Every step of the given parts, in priority order within each part (callers reorder by measured durations). */
+export function steps(parts: readonly Part[], options: StepOptions): Step[] {
+  const out: Step[] = [];
+  const seen = new Set<string>();
+  const add = (part: Part, entry: string, extra: Partial<Step> = {}) => {
+    const { script, args } = parse(entry);
+    // Four scripts were in both core and rest (test:glb-quality, test:building-taxonomy, check:landmark-lods,
+    // test:landmark-lod): one run covers both parts when they run together.
+    const key = [script, ...(extra.args ?? args ?? [])].join(' ');
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ name: entry, script, ...(args ? { args } : {}), part, ...(BROWSER.has(script) ? { browser: true } : {}), ...(EARLY.has(script) ? { early: true } : {}), ...extra });
+  };
+  const bridgeShards = Math.max(1, Math.min(options.bridgeShards ?? 6, options.jobs));
+  const railJoinJobs = Math.max(1, Math.min(options.railJoinJobs ?? 4, options.jobs));
+  for (const part of parts) {
+    if (part === 'core') {
+      for (const name of CORE_CHECKS) add('core', name);
+      if (options.storybook !== false) add('core', 'build-storybook');
+    }
+    if (part === 'rail') {
+      // 15 regressions of uneven cost, ~820 s in one process on CI: every n-th one per shard (4 shards ran 148–468 s).
+      for (let i = 0; i < bridgeShards; i++) {
+        add('rail', 'check:bridge-gaps', bridgeShards > 1 ? { name: `check:bridge-gaps [${i + 1}/${bridgeShards}]`, args: [`--shard=${i}/${bridgeShards}`] } : {});
+      }
+      add('rail', 'check:rail-street');
+    }
+    if (part === 'rest') for (const entry of REST_CHECKS) add('rest', entry);
+    if (part === 'joins') {
+      // Shards inside one process tree, merged before the pins and the ratchet are judged (check-rail-joins.ts).
+      add('joins', 'check:rail-joins', railJoinJobs > 1 ? { name: `check:rail-joins [${railJoinJobs} shards]`, args: [`--jobs=${railJoinJobs}`], slots: railJoinJobs } : {});
+    }
+  }
+  return out;
+}
