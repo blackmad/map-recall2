@@ -5,7 +5,10 @@
 //   pitched camera centre + zoom + bearing + pitch;
 //   eye     an eye (lng, lat, metres over the ground) looking `bearing` at `pitch` (s3-slab-user's fitted pose).
 // `rider` is where the ride spawns (`#race=`): the detail rings follow the rider, so it is part of the pose. The aerial
-// poses keep the rider at the Free Ride start, as in the user's shots (abSpots.ts AERIAL_USER_SPOTS).
+// poses keep the rider at the Free Ride start, as in the user's shots (abSpots.ts AERIAL_USER_SPOTS). `face` is the
+// race's finish (the `#race=` hash's third point): the game spawns no rider when the finish is the start or a few
+// metres from it (measured 2026-11-28: belt and aerial-marineterrein never spawned), so those poses name a real
+// destination instead (the belt route's Westerkerk; the Waag for the Free Ride start).
 import { AB_SPOTS, AERIAL_USER_SPOTS, SWAP_SPOTS } from '../world/abSpots';
 
 export type LngLat = readonly [number, number];
@@ -24,6 +27,8 @@ const aerial = (n: string) => AERIAL_USER_SPOTS.find(s => s.name === n)! as { na
 const FREE_RIDE_START: LngLat = [4.9105, 52.3722];
 /** world-v1-ab.spec.ts FIXED_ZOOM: the AB spots' held zoom. */
 const AB_ZOOM = 17.5;
+/** Race finishes for poses whose camera sits on the rider: the belt route's destination, and the Waag. */
+const WESTERKERK: LngLat = [4.8843, 52.3746], WAAG: LngLat = [4.9000, 52.3719];
 
 /**
  * The belt ride's chase camera at 216 / 324 / 432 m of rails from the Waag towards the Westerkerk, read from the game
@@ -48,11 +53,12 @@ function abPose(n: 'bloemgracht-80' | 'ijburg-edge'): FramePose {
 }
 function aerialPose(n: string): FramePose {
   const s = aerial(n);
-  return { name: n, kind: 'pitched', rider: FREE_RIDE_START, face: s.centre, center: s.centre, zoom: s.zoom, bearing: s.bearing, pitch: s.pitch };
+  const far = Math.hypot((s.centre[0] - FREE_RIDE_START[0]) * 68_000, (s.centre[1] - FREE_RIDE_START[1]) * 111_000) > 300;
+  return { name: n, kind: 'pitched', rider: FREE_RIDE_START, face: far ? s.centre : WAAG, center: s.centre, zoom: s.zoom, bearing: s.bearing, pitch: s.pitch };
 }
 function beltPose(n: string): FramePose {
   const b = BELT[n];
-  return { name: n, kind: 'pitched', rider: b.rider, face: b.center, center: b.center, zoom: b.zoom, bearing: b.bearing, pitch: b.pitch };
+  return { name: n, kind: 'pitched', rider: b.rider, face: WESTERKERK, center: b.center, zoom: b.zoom, bearing: b.bearing, pitch: b.pitch };
 }
 
 export const FRAME_POSES: readonly FramePose[] = [
