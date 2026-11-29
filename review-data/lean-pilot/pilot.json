@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-11-29T20:36:03.941Z",
+ "generatedAt": "2026-11-29T22:06:53.000Z",
  "budget": {
-  "roundTokens": 4000000,
-  "spent": 1266323
+  "roundTokens": 5000000,
+  "spent": 873167
  },
  "faces": [
   {
@@ -908,7 +908,7 @@
      6,
      11
     ],
-    "note": "The worst miss is plot 11: the photo shows two house fronts there (a plain brick one with a lower cornice, and one with white trim and a dormer), but the model draws one front under a single tall roof. Plots 1–6 are one row design, but the model gives 2, 4 and 6 two windows instead of three and puts a tall slate roof on 4–5 instead of the cornice and dormer; plot 5's dormer is missing, and plot 17's glass shop front stands in for an ordinary entrance."
+    "note": "The worst miss is plot 11: the photo shows two house fronts there (a plain brick one with a lower cornice, and one with white trim and a dormer), but the model draws one front under a single tall roof. Plots 1\u20136 are one row design, but the model gives 2, 4 and 6 two windows instead of three and puts a tall slate roof on 4\u20135 instead of the cornice and dormer; plot 5's dormer is missing, and plot 17's glass shop front stands in for an ordinary entrance."
    },
    "read": "Picked because blasius-93-175 holds on a retail template. Row lengths, storeys and the modern block on the right read right. Misses: the red-brown brick of plots 1-8 is drawn grey; plots 2-3 carry a tall slate block instead of the cornice and dormers; plot 11 is two fronts drawn as one; the dormer on 163439 was dropped by the kit (it left the surveyed footprint).",
    "plots": [
@@ -1187,126 +1187,6 @@
    "stripWidth": 2369
   },
   {
-   "key": "schuyt-18-34",
-   "face": "schuyt-18-34",
-   "street": "Cornelis Schuytstraat",
-   "status": "held:judge",
-   "why": "judge holds plots 1, 2: house-count, roofline, ground-floor; self-check fails too",
-   "tokens": 133359,
-   "roundTokens": 133359,
-   "accounts": [
-    "schuyt-18-34#r2"
-   ],
-   "stages": [
-    {
-     "stage": "partition",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 11009
-    },
-    {
-     "stage": "author",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 46339
-    },
-    {
-     "stage": "author-repair",
-     "model": "claude-sonnet-5-5",
-     "calls": 2,
-     "tokens": 35688
-    },
-    {
-     "stage": "judge",
-     "model": "claude-sonnet-5-5",
-     "calls": 2,
-     "tokens": 40323
-    }
-   ],
-   "judge": {
-    "verdict": "hold",
-    "holds": [
-     1,
-     2
-    ],
-    "note": "Plot 1 is the worst miss: the photo shows several separate house fronts, each with its own cornice and dormer top, but the model draws one continuous front with a plain block tower and a neck gable. Plot 2 also holds because its ground-floor shop is drawn as plain house windows."
-   },
-   "read": "Lean vs lane, blind rubric (fresh opus, rows/blind-review-prompt.md): lean FAIL (16 PASS / 34 FAIL), lane PASS (40 / 10). Lean gets the stepped-gable rhythm of 2 and 5 right now, but plot 1 (several fronts and a bay) is merged into one front with a tower, the white transom bands are missing on 2-7, plots 5 and 7 change colour family, and the slate roofs stand too tall. Plot 2's shop became house windows because BAG calls it residential. The lane face is better.",
-   "plots": [
-    {
-     "n": 1,
-     "pandId": "0363100012237370",
-     "address": "",
-     "px": [
-      0,
-      673
-     ]
-    },
-    {
-     "n": 2,
-     "pandId": "0363100012157345",
-     "address": "",
-     "px": [
-      673,
-      890
-     ]
-    },
-    {
-     "n": 3,
-     "pandId": "0363100012160258",
-     "address": "",
-     "px": [
-      891,
-      1124
-     ]
-    },
-    {
-     "n": 4,
-     "pandId": "0363100012235947",
-     "address": "",
-     "px": [
-      1124,
-      1337
-     ]
-    },
-    {
-     "n": 5,
-     "pandId": "0363100012166878",
-     "address": "",
-     "px": [
-      1338,
-      1560
-     ]
-    },
-    {
-     "n": 6,
-     "pandId": "0363100012158893",
-     "address": "",
-     "px": [
-      1560,
-      1791
-     ]
-    },
-    {
-     "n": 7,
-     "pandId": "0363100012236596",
-     "address": "",
-     "px": [
-      1791,
-      1971
-     ]
-    }
-   ],
-   "images": {
-    "photo": "artifacts/lean-pilot/schuyt-18-34/photo.jpg",
-    "render": "artifacts/lean-pilot/schuyt-18-34/render.png",
-    "overlay": "artifacts/lean-pilot/schuyt-18-34/overlay.png",
-    "lane": "artifacts/lean-pilot/schuyt-18-34/lane.png"
-   },
-   "stripDate": "2022-03-21",
-   "stripWidth": 1971
-  },
-  {
    "key": "nassau-145-152",
    "face": "nassau-145-152",
    "street": "Nassaukade",
@@ -1562,6 +1442,127 @@
    },
    "stripDate": "2020-04-29",
    "stripWidth": 2431
+  },
+  {
+   "key": "schuyt-18-34",
+   "face": "schuyt-18-34",
+   "street": "Cornelis Schuytstraat",
+   "status": "held:judge",
+   "why": "judge holds plots 1: house-count, roofline; self-check fails too",
+   "tokens": 138884,
+   "roundTokens": 574356,
+   "accounts": [
+    "schuyt-18-34#r3c",
+    "schuyt-18-34#r3",
+    "schuyt-18-34#r3b"
+   ],
+   "stages": [
+    {
+     "stage": "judge",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 19893
+    },
+    {
+     "stage": "compare-r1",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 48478
+    },
+    {
+     "stage": "compare-r2",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 50724
+    },
+    {
+     "stage": "judge-after-compare",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 19789
+    }
+   ],
+   "judge": {
+    "verdict": "hold",
+    "holds": [
+     1
+    ],
+    "note": "Plot 1 shows several separate house fronts with different roof heights, including a taller left corner house with a bay and its own top, but the model draws them as one uniform wide front with a single bell gable."
+   },
+   "read": "Lean vs lane, blind rubric (fresh opus, rows/blind-review-prompt.md): lean FAIL (16 PASS / 34 FAIL), lane PASS (40 / 10). Lean gets the stepped-gable rhythm of 2 and 5 right now, but plot 1 (several fronts and a bay) is merged into one front with a tower, the white transom bands are missing on 2-7, plots 5 and 7 change colour family, and the slate roofs stand too tall. Plot 2's shop became house windows because BAG calls it residential. The lane face is better.",
+   "plots": [
+    {
+     "n": 1,
+     "pandId": "0363100012237370",
+     "address": "",
+     "px": [
+      0,
+      673
+     ]
+    },
+    {
+     "n": 2,
+     "pandId": "0363100012157345",
+     "address": "",
+     "px": [
+      673,
+      890
+     ]
+    },
+    {
+     "n": 3,
+     "pandId": "0363100012160258",
+     "address": "",
+     "px": [
+      891,
+      1124
+     ]
+    },
+    {
+     "n": 4,
+     "pandId": "0363100012235947",
+     "address": "",
+     "px": [
+      1124,
+      1337
+     ]
+    },
+    {
+     "n": 5,
+     "pandId": "0363100012166878",
+     "address": "",
+     "px": [
+      1338,
+      1560
+     ]
+    },
+    {
+     "n": 6,
+     "pandId": "0363100012158893",
+     "address": "",
+     "px": [
+      1560,
+      1791
+     ]
+    },
+    {
+     "n": 7,
+     "pandId": "0363100012236596",
+     "address": "",
+     "px": [
+      1791,
+      1971
+     ]
+    }
+   ],
+   "images": {
+    "photo": "artifacts/lean-pilot/schuyt-18-34/photo.jpg",
+    "render": "artifacts/lean-pilot/schuyt-18-34/render.png",
+    "overlay": "artifacts/lean-pilot/schuyt-18-34/overlay.png",
+    "lane": "artifacts/lean-pilot/schuyt-18-34/lane.png"
+   },
+   "stripDate": "2022-03-21",
+   "stripWidth": 1971
   }
  ]
 }
