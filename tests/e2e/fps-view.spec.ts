@@ -94,6 +94,15 @@ const learnNames = (page: Page) => page.evaluate(() => {
   return { names: g._mapLabelNames.size, on: v._labelsVisible };
 });
 
+/** The own ground is drawn at the rider (a frame without it shows the flat basemap). */
+async function groundReady(page: Page): Promise<void> {
+  await expect.poll(() => page.evaluate(() => {
+    const v = (window as any).canalRecallGame.vectorMap, g = v._ownGround;
+    return !!g?.ready && !!v._lastFps;
+  }), { timeout: 60_000, intervals: [500] }).toBe(true);
+  await settleWorld(page, 'ground', 30_000);
+}
+
 async function openFps(page: Page, query = ''): Promise<void> {
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: true, query: `?engine=own${query}` });
   await page.evaluate(() => (window as any).canalRecallGame.vectorMap.setFpsCamera(true));
@@ -183,7 +192,9 @@ const paintedNames = (page: Page) => page.evaluate(() => {
 
 // Named regression (David 2026-11-28 at Valkenburgerstraat: "the street names in the distance are super distracting":
 // "Nieuwe Foeliestraat" floating at the far end, drawn by the canvas street-name pass, road-network.js drawLabels).
-for (const [tag, q] of [['off', '&fpsLabels=0'], ['on', '']] as const) {
+// Measured 2026-11-29: that name's anchor is 164 m ahead, past the FPS far plane, so the off-view rule (offView.ts)
+// already drops it; the reported state needs both switches off (`fpsLabels=0&offViewPins=0`).
+for (const [tag, q] of [['off', '&fpsLabels=0&offViewPins=0'], ['on', '']] as const) {
   test(`at eye level on Valkenburgerstraat street names stay near and POIs few (fpsLabels ${tag})`, async ({ page }) => {
     test.setTimeout(150_000);
     await openFps(page, q);
@@ -246,7 +257,7 @@ test('free ride pins behind the rider are not drawn in first person', async ({ p
   expect(behindSeen.length, 'some nearby place was behind the rider (the test means something)').toBeGreaterThan(0);
 });
 
-test('frames: eye x fov grid and label / puff before-after', async ({ page }, info) => {
+test('frames: eye x fov grid and label / puff before-after', async ({ page, browser }, info) => {
   test.skip(!process.env.FPS_FRAMES, 'set FPS_FRAMES=1');
   test.setTimeout(1_500_000);
   mkdirSync(OUT, { recursive: true });
@@ -262,31 +273,39 @@ test('frames: eye x fov grid and label / puff before-after', async ({ page }, in
     }
   }
   // Labels before (?fpsLabels=0) / after at David's pose, labels on (T).
-  for (const [tag, q] of [['before', '&fpsLabels=0'], ['after', '']] as const) {
-    await openFps(page, q);
-    await expect.poll(() => page.evaluate(() => !!(window as any).canalRecallGame.vectorMap._labels.data), { timeout: 30_000 }).toBe(true);
-    await learnNames(page);
-    meta[`labels-${tag}`] = await goTo(page, POSES[0], `labels ${tag}`);
-    await page.waitForTimeout(1200);
-    meta[`labels-${tag}-drawn`] = await drawnLabels(page);
-    await page.screenshot({ path: `${OUT}/labels-${tag}-valkenburgerstraat-${info.project.name}.png` });
+  // Each before/after frame on a fresh context (same seed, no route history or stored state carried over), the own
+  // ground settled before the shot.
+  for (const [tag, q] of [['before', '&fpsLabels=0&offViewPins=0'], ['after', '']] as const) {
+    const ctx = await browser.newContext({ viewport: page.viewportSize() ?? undefined }); const fresh = await ctx.newPage();
+    await openFps(fresh, q);
+    await expect.poll(() => fresh.evaluate(() => !!(window as any).canalRecallGame.vectorMap._labels.data), { timeout: 30_000 }).toBe(true);
+    await learnNames(fresh);
+    meta[`labels-${tag}`] = await goTo(fresh, POSES[0], `labels ${tag}`);
+    await groundReady(fresh);
+    await fresh.waitForTimeout(1200);
+    meta[`labels-${tag}-drawn`] = { engine: await drawnLabels(fresh), canvas: await paintedNames(fresh) };
+    await fresh.screenshot({ path: `${OUT}/labels-${tag}-valkenburgerstraat-${info.project.name}.png` });
+    await ctx.close();
   }
   // Puffs before (?fpsRiderFx=0) / after: riding forward so the game emits its own exhaust.
   for (const [tag, q] of [['before', '&fpsRiderFx=0'], ['after', '']] as const) {
-    await openFps(page, q);
-    await goTo(page, POSES[1], `puffs ${tag}`);
-    await page.evaluate(() => {
+    const ctx = await browser.newContext({ viewport: page.viewportSize() ?? undefined }); const fresh = await ctx.newPage();
+    await openFps(fresh, q);
+    meta[`puffs-${tag}`] = await goTo(fresh, POSES[1], `puffs ${tag}`);
+    await groundReady(fresh);
+    await fresh.evaluate(() => {
       const g = (window as any).canalRecallGame, p = g.player;
       const cos = Math.cos(p.angle), sin = Math.sin(p.angle);
       (window as any).__puffTimer = setInterval(() => { for (let k = 0; k < 3; k++) g.particles.emit(p.x - cos * 15, p.y - sin * 15, -cos * 15 + (Math.random() - .5) * 5, -sin * 15, 'exhaust'); }, 30);
     });
-    await page.waitForTimeout(500);
-    await page.screenshot({ path: `${OUT}/puffs-${tag}-prinsengracht-${info.project.name}.png` });
-    await page.evaluate(() => clearInterval((window as any).__puffTimer));
+    await fresh.waitForTimeout(500);
+    await fresh.screenshot({ path: `${OUT}/puffs-${tag}-prinsengracht-${info.project.name}.png` });
+    await fresh.evaluate(() => clearInterval((window as any).__puffTimer));
+    await ctx.close();
   }
   // Pins before (?offViewPins=0) / after at Van Baerlestraat, facing away from the Museumplein (David's 6297869b).
   for (const [tag, q] of [['before', '&offViewPins=0'], ['after', '']] as const) {
-    const fresh = await page.context().newPage();
+    const ctx = await browser.newContext({ viewport: page.viewportSize() ?? undefined }); const fresh = await ctx.newPage();
     await startFreeRideFps(fresh, q);
     for (const bearing of [90, 270]) {
       await teleport(fresh, 4.8790, 52.3570, bearing);
@@ -294,9 +313,11 @@ test('frames: eye x fov grid and label / puff before-after', async ({ page }, in
       await teleport(fresh, 4.8790, 52.3570, bearing);
       await fresh.waitForTimeout(1500);
       await settleWorld(fresh, `pins ${tag} ${bearing}`, 20_000);
+      await groundReady(fresh);
       await fresh.screenshot({ path: `${OUT}/pins-${tag}-vanbaerlestraat-b${bearing}-${info.project.name}.png` });
     }
-    await fresh.close();
+    await ctx.close();
   }
   writeFileSync(`${OUT}/meta-${info.project.name}.json`, JSON.stringify(meta, null, 2));
 });
+
