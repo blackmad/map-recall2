@@ -570,9 +570,9 @@ test('the own overview takes the colours MapLibre\'s patched basemap draws under
 
 test('a URL building look (?buildings3d= or the global) parses to one look id', async () => {
   const { urlBuildingLook } = await import('./worldViewApi');
-  for (const [raw, look] of [['cartoon', 'cartoon'], ['photo', 'photo'], ['storybook', 'storybook'], ['untextured', 'untextured'],
+  for (const [raw, look] of [['photo', 'photo'], ['storybook', 'storybook'], ['untextured', 'untextured'],
     ['1', 'procedural'], [true, 'procedural'], ['on', 'procedural'], ['procedural', 'procedural'], ['off', 'default'], ['default', 'default'],
-    [null, null], [undefined, null], ['banana', null]] as const) assert.equal(urlBuildingLook(raw), look, String(raw));
+    [null, null], [undefined, null], ['banana', null], ['cartoon', null]] as const) assert.equal(urlBuildingLook(raw), look, String(raw));
 });
 
 test('overview footprints: MapLibre\'s zoom range and fade, one tile built per frame, only when they can show', async () => {

@@ -4,7 +4,7 @@ import { PERF_HUD_ID, PERF_HUD_NARROW_STYLE, PERF_HUD_STYLE, perfHudLine } from 
 import { describeBuilding } from '../../src/canalRecall/buildingFacts';
 import { landmarkLede, splitDetail } from '../../src/canalRecall/game/landmarkData';
 
-type Scenario = 'default' | 'bike-home' | 'bike-here' | 'transit' | 'advanced' | 'advanced-cartoon' | 'advanced-questions-off' | 'advanced-haze-off' | 'advanced-perf-hud' | 'hud' | 'neighborhood' | 'neighborhood-fallback'
+type Scenario = 'default' | 'bike-home' | 'bike-here' | 'transit' | 'advanced' | 'advanced-questions-off' | 'advanced-haze-off' | 'advanced-perf-hud' | 'hud' | 'neighborhood' | 'neighborhood-fallback'
   | 'stacked-notices' | 'finish' | 'finish-calm' | 'finish-calm-bare' | 'finish-bike' | 'finish-transit'
   | 'landmark-card' | 'landmark-card-bare' | 'landmark-card-touch' | 'landmark-panel' | 'landmark-panel-dutch'
   | 'landmark-card-folded' | 'landmark-card-folded-touch'
@@ -131,7 +131,7 @@ function CanalDriveFrame({ scenario = 'default', perfHud = false }: { scenario?:
     // Storybook viewport addon resizes the iframe after load.
     if (win && scenario.includes('touch')) win.canalRecallForceTouch = true;
     const setupStories = new Set([
-      'default', 'bike-home', 'bike-here', 'transit', 'advanced', 'advanced-cartoon', 'advanced-questions-off', 'advanced-haze-off', 'advanced-perf-hud', 'knowledge',
+      'default', 'bike-home', 'bike-here', 'transit', 'advanced', 'advanced-questions-off', 'advanced-haze-off', 'advanced-perf-hud', 'knowledge',
       'touch-setup', 'touch-setup-transit', 'touch-setup-here', 'touch-knowledge', 'touch-setup-home', 'advanced-tours', 'touch-advanced-tours',
       ...Object.keys(ONBOARDING_STEP),
     ]);
@@ -182,7 +182,6 @@ function CanalDriveFrame({ scenario = 'default', perfHud = false }: { scenario?:
       overlay.store.setSettingsOpen?.(true);
       if (!overlay.store.setSettingsOpen) doc.getElementById('open-settings')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     }
-    if (scenario === 'advanced-cartoon' && overlay) { patchPrefs({ buildingLook: 'cartoon' }); overlay.store.setAdvancedOpen(true); }
     // The rider's questions-per-minute setting, set to Off, with its row scrolled into view.
     if (scenario === 'advanced-questions-off' && overlay) {
       patchPrefs({ maxAsksPerMinute: 0 });
@@ -731,11 +730,6 @@ export const AdvancedOptions: Story = { args: { scenario: 'advanced' } };
 export const AdvancedOptionsPhone: Story = {
   args: { scenario: 'advanced' },
   globals: phone,
-};
-export const AdvancedOptionsCartoonLook: Story = { args: { scenario: 'advanced-cartoon' } };
-export const AdvancedOptionsCartoonLookPhone: Story = {
-  args: { scenario: 'advanced-cartoon' },
-  parameters: { viewport: { defaultViewport: 'mobile1' } },
 };
 export const AdvancedOptionsQuestionsOff: Story = { args: { scenario: 'advanced-questions-off' } };
 export const AdvancedOptionsQuestionsOffPhone: Story = {

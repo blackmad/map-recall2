@@ -4,7 +4,7 @@
  * David, 2026-11-14: "are we going to make the default look less cartoony to work better with the new canal house work?"
  * The measured houses (HouseSpecs, the W1/W2 wall pool, row fronts) now draw near photo colours, and the generic default
  * around them still draws authored display priors. Each lever replaces one authored prior with a measured one, for the
- * photo look only (the default); Cartoon, Storybook and `?look=legacy` are never touched, and a reviewed wall, a spec's
+ * photo look only (the default); Storybook and `?look=legacy` are never touched, and a reviewed wall, a spec's
  * stated colour or a recipe always wins over anything here (each lever only replaces the unmeasured fallback).
  *
  *  - `walls`: an unmeasured pre-1945 pand with fewer than six measured neighbours inside the pool's 600 m used to take its

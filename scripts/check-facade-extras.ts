@@ -73,7 +73,7 @@ const DOOR_ITEMS = ['stoop', 'double-stoop', 'gable-stone', 'door-pediment', 'do
   process.env.STRUCTURE_PRIOR = '0'; resetStructurePriorFlag();
   const feature = { type: 'Feature' as const, properties: { id: 'double-door-regression', height: 14, minHeight: 0, facade: 'c19-priorBrickRed', facadeStyle: 'c19', constructionYear: 1890, shopQuiet: true }, geometry: { type: 'Polygon', coordinates: [[ll(0, 0), ll(7, 0), ll(7, 12), ll(0, 12), ll(0, 0)]] } };
   try {
-    for (const look of ['photo', 'storybook', 'cartoon', 'procedural'] as const) {
+    for (const look of ['photo', 'storybook', 'procedural'] as const) {
       const contexts: ExtraContext[] = [];
       extraUsage.record = c => { if (c.layout.doorBays.length) contexts.push(c); };
       buildFeatureChunk([feature], look, 'extras', new Float32Array([-20, -4, 20, -4]));

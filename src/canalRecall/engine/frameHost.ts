@@ -39,7 +39,7 @@ export interface FrameHostHooks {
    * are kept, so the first uncovered frame draws at once.
    */
   coveredFrameMs?(): number | null;
-  /** After `render`, before the frame is shown: a full-frame pass over the drawn buffer (the toon look, #161). */
+  /** After `render`, before the frame is shown: a full-frame pass over the drawn buffer (SMAA, corridor focus). */
   post?(renderer: any, width: number, height: number): void;
 }
 

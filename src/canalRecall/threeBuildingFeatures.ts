@@ -113,11 +113,11 @@ function applyFlatRoof(building: MeshBuilding, p: Record<string, unknown>, look:
     let hex = building.lid.hex;
     if (!measured && !mapped) hex = priorHex;
     else if (!measured && mapped) hex = mappedTowardPrior(hex, priorHex);
-    // The lid's render gain (1.135 at U1) is a look-cells figure; procedural and cartoon lids keep their tint.
-    if (cells !== 'procedural' && !LOOK_VARIANTS[look].cartoonRoofCells) hex = scaleHex(hex, FLAT_LID_EXPOSURE);
+    // The lid's render gain (1.135 at U1) is a look-cells figure; procedural lids keep their tint.
+    if (cells !== 'procedural') hex = scaleHex(hex, FLAT_LID_EXPOSURE);
     building.lid = { ...building.lid, hex };
   }
-  if (!flatRoofSurfaceEnabled() || LOOK_VARIANTS[look].cartoonRoofCells) return;
+  if (!flatRoofSurfaceEnabled()) return;
   const surfaceLayer = flatRoofSurfaceLayer(cells);
   if (surfaceLayer !== null) building.lid = { ...building.lid, surfaceLayer };
   // A design-unit member's flat top sits behind its cornice with nothing wall-coloured over the eaves line (no lip, no box).

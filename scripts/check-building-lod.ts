@@ -14,7 +14,7 @@ const f: Feature = { type: 'Feature', properties: { id: 'court', height: 18, roo
 const coarse = buildFeatureChunk([f], 'photo', 'coarse');
 assert.equal(coarse.ranges[0].id, 'court', 'coarse shell retains inspection identity');
 assert.ok(coarse.vertexCount <= buildFeatureChunk([f], 'photo').vertexCount, 'an already simple courtyard shell does not grow');
-for (const look of ['photo', 'storybook', 'cartoon'] as const) {
+for (const look of ['photo', 'storybook'] as const) {
   const shell = buildFeatureChunk([f], look, 'coarse');
   const appearance = meshBuildingFor(f, look, true)!;
   assert.ok(shell.layers.includes(appearance.layers!.upper), `${look}: distant walls retain their window atlas`);

@@ -36,7 +36,7 @@ const GRASWEG = tileFeatures(tileKeyAt(4.8985, 52.3935));
 for (const [name, id] of [['Grasweg 116-124 (grasweg-116.glb)', 'NL.IMBAG.Pand.0363100012252853'], ['Grasweg 2025 block, orange (OSM w1443650337)', 'w1443650337'], ['Grasweg 2018 block (BAG 0363100012250965)', 'NL.IMBAG.Pand.0363100012250965']] as const) {
   const f = GRASWEG.find(x => x.properties.id === id);
   assert.ok(f, `${name}: in its tile`);
-  for (const look of ['storybook', 'photo', 'cartoon'] as const) assert.ok(!meshBuildingFor(f, look)?.setbackCrown, `${name}: no set-back crown (${look})`);
+  for (const look of ['storybook', 'photo'] as const) assert.ok(!meshBuildingFor(f, look)?.setbackCrown, `${name}: no set-back crown (${look})`);
   const chunk = buildFeatureChunk([f], 'storybook');
   assert.deepEqual(chunk.ranges.map(r => r.id), [id], `${name}: one range, the pand's own`);
   console.log(`ok ${name}: no crown, one range`);

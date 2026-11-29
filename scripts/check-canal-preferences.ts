@@ -219,6 +219,10 @@ const memory = () => {
   assert.ok(!(BUILDING_LOOKS as readonly string[]).includes('default'));
   assert.equal(parsePreferences({ buildingLook: 'default' }, zoom).buildingLook, 'photo');
   assert.equal(parsePreferences({}, zoom).buildingLook, 'photo');
+  // Cartoon was deleted 2026-11-28 (David: "always seeing the same view ... as any other players"): a saved one reads as Photo.
+  assert.ok(!(BUILDING_LOOKS as readonly string[]).includes('cartoon'));
+  assert.equal(parsePreferences({ buildingLook: 'cartoon' }, zoom).buildingLook, 'photo');
+  assert.equal(nextBuildingLook('storybook'), 'untextured', 'B goes from Storybook straight to Untextured');
   for (const look of BUILDING_LOOKS) assert.ok(BUILDING_LOOK_LABELS[look], `${look} has a label`);
 }
 

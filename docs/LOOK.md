@@ -139,9 +139,9 @@ and the look-consistency lane (2026-10-13). Code owners: `src/canalRecall/look/p
   tint transfer (`tests/e2e/palette-level.spec.ts`, tint attribute overwritten on the live chunks; mean error 0.5 dE76) so the
   Node table (`scripts/look/palette-level-table.ts`) needs no render. A sun-facing generic wall draws its swatch x1.03-1.05
   (SUNNY_EXPOSURE by design); the shade side draws 0.55 of that in linear light, so the sun-side median is the level target.
-- Storybook = natural palette, hue −4°, saturation ×1.15, lightness +0.03.
-  Cartoon = saturation ×1.7 + 0.08, lightness ×1.08 above L 0.35; darks (glass,
-  iron) never lift, so windows read (`LOOK_VARIANTS[*].tone`).
+- Storybook = natural palette, hue −4°, saturation ×1.15, lightness +0.03
+  (`LOOK_VARIANTS[*].tone`). The Cartoon look and `?look=toon` were deleted
+  2026-11-28 (every viewer sees the player's look).
 - Roofs: one table (`ROOF_TONES`, `FLAT_ROOF_TONES`); pantile reds and slate
   greys; flat roofs are **three kinds**, never one grey and never a wall
   colour: warm gravel `#9e9281`, pale membrane `#c3c1bb`, dark bitumen
@@ -301,7 +301,7 @@ before. The corrections live in `cityLookTint` (flag on only; `cityTint` and
 the legacy recipe look are unchanged); each fired for ≥ 6 models except the
 sourced years, so no builder material was re-tagged in this pass.
 
-Flag on, slot materials follow the Building look (cartoon bands, untextured
+Flag on, slot materials follow the Building look (untextured
 flat colour) and the active landmark highlights in the facade answer yellow.
 
 #### Re-level against the sunny frame (2026-10-30, lane citylook-relevel, #135)
@@ -457,8 +457,7 @@ touch keeps the 1024² map and needs its own iPhone 13 4× measurement first.
 
 - Photo, procedural, untextured: **no outlines**.
 - Storybook: ink `#3b2a2a` outlines in the painted cells, thin.
-- Cartoon: the same ink, bolder, plus **3 quantised shade bands** in the
-  unlit facade shader (the lit shader ignores bands: no lit cartoon yet).
+- (Cartoon's bolder ink and 3 quantised shade bands went with the look, 2026-11-28.)
 
 ## What is textured at what distance
 

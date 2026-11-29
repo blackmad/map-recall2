@@ -9,7 +9,7 @@ import { openRoute } from './helpers';
 // houses (Bilderdijkstraat) and generic streamed extrusions.
 //
 //   LOOK_SHOTS_OUT=artifacts/look/before PW_OFFLINE_MAP=1 PW_PORT=4424 npx playwright test look-consistency --project=desktop
-//   LOOK_SHOTS_LOOKS=photo,cartoon picks the Building looks (default photo).
+//   LOOK_SHOTS_LOOKS=photo,storybook picks the Building looks (default photo).
 //   LOOK_BUNDLES_DIR=<dir> serves any *.bundle.js found there instead of the
 //   committed one (A/B of a source change before the integrator rebuilds).
 // Compare two directories with `node scripts/compare-look-shots.mjs <a> <b>`.

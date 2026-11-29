@@ -43,7 +43,7 @@ test('bayLookFor is byte-identical before 1945, without facts, and off the photo
   }
   for (const id of ids.slice(0, 300)) {
     const facts = { footprintM2: 900 };
-    assert.deepEqual(bayLookFor(id, 1985, 15, 'cartoon', undefined, undefined, undefined, null, facts), bayLookFor(id, 1985, 15, 'cartoon'));
+    assert.deepEqual(bayLookFor(id, 1985, 15, 'storybook', undefined, undefined, undefined, null, facts), bayLookFor(id, 1985, 15, 'storybook'));
   }
 });
 

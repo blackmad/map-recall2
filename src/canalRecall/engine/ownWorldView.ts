@@ -52,7 +52,6 @@ import { AERIAL_EYE_MIN_M, eyeHeightM, isAerialView } from '../rendererShared/ae
 import { AerialPower, aerialLeversFromQuery } from './aerialPower';
 import { fpsCap, fpsCapFromQuery } from './frameCap';
 import { BASE_REFRESH_BUDGET_MS } from '../rendererShared/baseRefreshBudget';
-import { ToonPost, toonLookFlag } from './toonLook';
 import { CorridorPost, corridorFocusFlag } from './corridorFocus';
 import { SmaaPost, smaaFlag } from './postAA';
 import { COVER_POLL_MS, isCoveredState } from '../labels/coveredState';
@@ -252,10 +251,8 @@ export class OwnWorldView implements WorldViewOracles {
   private measuredColoursOnly = false;
   /** The building look in force (worldViewApi BUILDING_LOOK_IDS); a URL/global look locks out the saved preference. */
   private buildingLookNow: BuildingLookId = 'photo';
-  /** The toon look's palette pass (`?look=toon`, #161); null otherwise. */
-  private toonPost: ToonPost | null = null;
   private corridorPost: CorridorPost | null = null;
-  /** `?smaa=1` (lane R3-A #230): SMAA 1x over the resolved frame, before the toon remap. */
+  /** `?smaa=1` (lane R3-A #230): SMAA 1x over the resolved frame. */
   private smaaPost: SmaaPost | null = null;
   private buildingLookLocked = false;
   /** Overlays (engine/overlays): flat lines over the ground, labels on a 2D canvas, the landmark marker. */
@@ -358,10 +355,7 @@ export class OwnWorldView implements WorldViewOracles {
     this.container = container;
     const urlLook = urlBuildingLook(W().__canalRecallBuildings3d !== undefined ? W().__canalRecallBuildings3d : new URLSearchParams(W().location?.search ?? '').get('buildings3d'));
     if (urlLook) { this.buildingLookNow = urlLook; this.buildingLookLocked = true; }
-    // The toon look (#161) starts from the Cartoon buildings look; an explicit ?buildings3d= still wins.
-    const toon = toonLookFlag();
     const corridor = corridorFocusFlag();
-    if (toon && !urlLook) { this.buildingLookNow = 'cartoon'; this.buildingLookLocked = true; }
     const three = W().CanalRecallThree;
     if (!three?.THREE) throw new Error('OwnWorldView needs window.CanalRecallThree');
     const THREE = three.THREE;
@@ -386,11 +380,9 @@ export class OwnWorldView implements WorldViewOracles {
       coveredFrameMs: () => (this._startPose || this._startShellsBusy) && W().canalRecallGame?.state === LOADING_STATE
         ? startSettleCoveredFrameMs(isTouchPointer(W()))
         : coveredFrameMs({ loading: W().canalRecallGame?.state === LOADING_STATE, waiting: !!this.cameraMap?.idleWaiting, touch: isTouchPointer(W()), framesOn: this.startHoldFramesOn, idleMs: COVERED_FRAME_MS }),
-      ...(toon || smaa || corridor ? { post: (renderer: any, width: number, height: number) => {
+      ...(smaa || corridor ? { post: (renderer: any, width: number, height: number) => {
         if (smaa) (this.smaaPost ??= new SmaaPost(THREE)).apply(renderer, width, height);
-        // Corridor emphasis first: the toon palette then remaps what it leaves.
         if (corridor) (this.corridorPost ??= new CorridorPost(THREE)).apply(renderer, width, height);
-        if (toon) (this.toonPost ??= new ToonPost(THREE)).apply(renderer, width, height);
       } } : {}),
     }, { antialias, pixelRatio: Math.min(dpr, cap), clearColor: clear, renderOnChange: flag('renderOnChange', '__canalRecallRenderOnChange', true), clearGuard: flag('skyClear', '__canalRecallSkyClear', true), maxFps: fpsCap(fpsCapFromQuery(W().location?.search ?? ''), W().__canalRecallFpsCap) });
     // GL work counters (engine/glCounters.ts, the P4 counters gate): opt-in, on window.__canalPerf.gl.
@@ -835,7 +827,7 @@ export class OwnWorldView implements WorldViewOracles {
         repaint: () => this.host.triggerRepaint(),
       }, { touch: coarse() });
     }
-    // The prisms carry the photo look's colours; another look (cartoon, plain) draws no far tier.
+    // The prisms carry the photo look's colours; another look (storybook, plain) draws no far tier.
     this._farShells.setEnabled(this.drawnLook() === 'photo' && this._threeBuildings?.visible !== false);
     this.updateBakedCoarse(subject);
     this._farShells.update(subject[0], subject[1], radiusM);

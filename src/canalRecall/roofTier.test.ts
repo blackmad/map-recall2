@@ -10,13 +10,11 @@ const stats = (data: Uint8ClampedArray) => {
   return { mean: mean / 255, sd: Math.sqrt(s2 / n - mean * mean) / 255 };
 };
 
-test('pantile and slate cells sit inside the roof band; the mean is unchanged and cartoon cells keep their ink', () => {
+test('pantile and slate cells sit inside the roof band; the mean is unchanged', () => {
   for (const kind of ['tile', 'slate'] as const) {
-    const { sd, mean } = stats(paintRoofCell(kind, false));
+    const { sd, mean } = stats(paintRoofCell(kind));
     assert.ok(sd <= ROOF_CELL_SD_MAX, `${kind} sd ${sd.toFixed(3)} <= ${ROOF_CELL_SD_MAX}`);
     assert.ok(mean > 0.78 && mean < 0.84, `${kind} mean ${mean.toFixed(3)} stays where the palette was tuned`);
-    const toon = paintRoofCell(kind, true);
-    assert.ok(Array.from({ length: toon.length / 4 }, (_, i) => toon[i * 4]).some(v => v < 0.35 * 255), `${kind} toon keeps its dark ink lines`);
   }
 });
 

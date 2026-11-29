@@ -1,7 +1,7 @@
 /**
  * The contemporary family (lane newbuild-kit-20261110; user feedback 1c694c0d "houthavens houses look AWFUL").
  *
- * Every dated post-1945 generic pand in the illustrated looks (storybook, cartoon) drew a hash pick of the modern
+ * Every dated post-1945 generic pand in the illustrated looks (storybook) drew a hash pick of the modern
  * archetype palette: white, pale grey, cream, blue-grey or peach render under a balanced or wide grid of windows
  * (census: 80 % of the 2000+ generic pands at L* >= 80 in storybook, 0.2 % dark). The photo look had the #117
  * vocabulary, but it never measured the new-build districts. The panoramas of 94 pands built 2005 on in Houthaven,

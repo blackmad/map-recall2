@@ -15,7 +15,7 @@ const levelGenericWall = (hex: string, recipe: { wallHex?: string }): string => 
 export const PROCEDURAL_RECIPE_LAYER_OFFSET = CELL_LAYER_COUNT + 4;
 export type StreetFacadeContext = {
   profiles: readonly StreetAppearanceProfile[];
-  look: 'photo' | 'storybook' | 'cartoon' | 'procedural';
+  look: 'photo' | 'storybook' | 'procedural';
   year: number | null;
   /** Native total height, separate from the roof-adjusted wall top. */
   sourceHeightM?: number;

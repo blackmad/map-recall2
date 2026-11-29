@@ -288,7 +288,6 @@ const buildingLookChoices = (t: Translate): Choice<CanalPreferences['buildingLoo
   { value: 'photo', title: t('setup.look.photo'), hint: t('setup.look.photoHint') },
   { value: 'procedural', title: t('setup.look.procedural'), hint: t('setup.look.proceduralHint') },
   { value: 'storybook', title: t('setup.look.storybook'), hint: t('setup.look.storybookHint') },
-  { value: 'cartoon', title: t('setup.look.cartoon'), hint: t('setup.look.cartoonHint') },
   { value: 'untextured', title: t('setup.look.untextured'), hint: t('setup.look.untexturedHint') },
 ];
 

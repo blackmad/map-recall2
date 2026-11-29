@@ -3,7 +3,7 @@ import test from 'node:test';
 import { BROWN_CAFE, GROUND_PX, bayTextures, type BayVariant } from './bayTextures.js';
 
 /** Every canvas call of one cell's colour and mask passes, with fill styles and rects (retailGround.test.ts's recorder). */
-function paint(v: BayVariant, look: 'photo' | 'cartoon' = 'photo') {
+function paint(v: BayVariant, look: 'photo' | 'storybook' = 'photo') {
   const calls: string[] = [], fills: Array<{ style: string; rect: number[] }> = [];
   let style = '';
   const grad = () => ({ addColorStop: (...a: unknown[]) => calls.push(`stop${JSON.stringify(a)}`) });
@@ -24,7 +24,7 @@ function paint(v: BayVariant, look: 'photo' | 'cartoon' = 'photo') {
 // pub, so a shopBar cell. With retailGround off it drew vertical timber planks from 1.7 m down and two small panes
 // washed 30 % amber that read as opaque beige panels, plus a painted hanging disc.
 test('a brown café cell is glazed: big panes over a low riser, no planks, no amber wash, no painted disc', () => {
-  for (const archetype of ['c19', 'canal', 'modern'] as const) for (const look of ['photo', 'cartoon'] as const) {
+  for (const archetype of ['c19', 'canal', 'modern'] as const) for (const look of ['photo', 'storybook'] as const) {
     const { calls, fills } = paint({ archetype, kind: 'shopBar', windows: 2, shape: 'rect', shutters: false, paintedFrames: false }, look);
     assert.ok(!calls.some(c => c.startsWith('arc(') || c.startsWith('arc[')), `${archetype}/${look}: no hanging disc`);
     assert.ok(!calls.some(c => /rgba\(255,180,90,0\.30?\)|rgba\(255,200,120,0\.45\)/.test(c)), `${archetype}/${look}: no amber wash over the glass`);

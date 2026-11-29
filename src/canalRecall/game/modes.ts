@@ -29,13 +29,14 @@ export function isPitchedView(view: string | null | undefined): boolean {
 }
 
 // Photo is the default; Untextured is the plain, cheapest look. The old MapLibre pattern layer
-// ('default') is no longer offered (user request 2026-10-02); a saved 'default' reads as Photo.
-export const BUILDING_LOOKS = ['photo', 'procedural', 'storybook', 'cartoon', 'untextured'] as const;
+// ('default') is no longer offered (user request 2026-10-02); a saved 'default' reads as Photo. Cartoon was deleted
+// 2026-11-28 (David: every viewer should see the player's look); a saved 'cartoon' reads as Photo too.
+export const BUILDING_LOOKS = ['photo', 'procedural', 'storybook', 'untextured'] as const;
 export type BuildingLookMode = typeof BUILDING_LOOKS[number];
 
 /** Names as the settings panel shows them. */
 export const BUILDING_LOOK_LABELS: Record<BuildingLookMode, string> = {
-  photo: 'Photo', procedural: 'Painted', storybook: 'Storybook', cartoon: 'Cartoon', untextured: 'Untextured',
+  photo: 'Photo', procedural: 'Painted', storybook: 'Storybook', untextured: 'Untextured',
 };
 
 /** The look after `current` in settings order, wrapping round; anything unknown starts again at Photo. */

@@ -16045,8 +16045,8 @@
     function update(attribute, bufferType) {
       if (attribute.isInterleavedBufferAttribute) attribute = attribute.data;
       if (attribute.isGLBufferAttribute) {
-        const cached = buffers.get(attribute);
-        if (!cached || cached.version < attribute.version) {
+        const cached3 = buffers.get(attribute);
+        if (!cached3 || cached3.version < attribute.version) {
           buffers.set(attribute, {
             buffer: attribute.buffer,
             type: attribute.type,
@@ -27425,50 +27425,527 @@ void main() {
     return { bays, bayWidthM: lengthM / bays, storeys, storeyHeightM, groundHeightM, doorBays, plain };
   }
 
+  // src/canalRecall/shopProps/flags.ts
+  function flag(global, query, env) {
+    let cached3;
+    return () => {
+      const g = globalThis;
+      if (typeof g[global] === "boolean") return g[global];
+      return cached3 ??= query.test(g.location?.search ?? "") || g.process?.env?.[env] === "1";
+    };
+  }
+  var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
+  var shopInteriorsOn = flag("__canalRecallShopInteriors", /[?&]shopInteriors=(1|all)\b/, "SHOP_INTERIORS");
+  var shopInteriorsAllOn = flag("__canalRecallShopInteriorsAll", /[?&]shopInteriors=all\b/, "SHOP_INTERIORS_ALL");
+
+  // src/canalRecall/retailRoomTone.ts
+  var ROOM_FAMILIES = ["shop", "takeaway", "sweet", "warm", "dark"];
+  var FAMILY_FILLERS = {
+    shop: ["promoPoster", "counterTill", "plinthDisplay", "drinksFridge", "blind"],
+    takeaway: ["tablesBright", "drinksFridge", "menuPoster", "windowBar"],
+    sweet: ["tablesBright", "windowBar", "menuPoster"],
+    warm: ["tablesWarm", "counterTill", "wallShelves", "lamps", "windowBar", "plinthDisplay", "plantGlass"],
+    dark: ["lounge", "lamps", "counterTill", "promoPoster", "plinthDisplay"]
+  };
+
+  // src/canalRecall/retailGoods.ts
+  var GOODS_W = 150;
+  var GOODS_H = 250;
+  var GOODS_KINDS = [
+    "aisles",
+    "drugstore",
+    "bread",
+    "butcher",
+    "cheese",
+    "produce",
+    "flowers",
+    "books",
+    "phones",
+    "gelato",
+    "waffles",
+    "doner",
+    "souvenirs",
+    "tobacco",
+    "exchange",
+    "bikes",
+    "coffeeshop",
+    "smartshop",
+    "clothing",
+    "magazines",
+    "ducks",
+    "deli",
+    "bowls",
+    "automatiek",
+    "fastfood",
+    "bainMarie",
+    "jars",
+    "liquor",
+    "hair",
+    "pharmacy",
+    "frites",
+    "cafe",
+    "optician",
+    "shoes",
+    "cosmetics",
+    "pancakes",
+    "brownBar",
+    "pizza",
+    "redWindow",
+    "tattoo",
+    // Lane shopfront-feedback-20261123: kinds a chain takes in place of its template's (retailChains.ts RetailChain.goods).
+    "sports",
+    "outdoor",
+    "luggage",
+    "lingerie"
+  ];
+  var GOODS_GRID = 2;
+  var GOODS_PER_LAYER = GOODS_GRID * GOODS_GRID;
+  var GOODS_LAYERS = Math.ceil(GOODS_KINDS.length / GOODS_PER_LAYER);
+  function stream(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = a + 1831565813 >>> 0;
+      let t = a;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var pick = (r, list) => list[Math.floor(r() * list.length) % list.length];
+  var W = GOODS_W;
+  var H = GOODS_H;
+  function rect(p, x, y, w, h, fill) {
+    p.c.fillStyle = fill;
+    p.c.fillRect(x, y, w, h);
+  }
+  function round(p, x, y, w, h, rad, fill) {
+    const c = p.c, q2 = Math.min(rad, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + q2, y);
+    c.lineTo(x + w - q2, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + q2);
+    c.lineTo(x + w, y + h - q2);
+    c.quadraticCurveTo(x + w, y + h, x + w - q2, y + h);
+    c.lineTo(x + q2, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - q2);
+    c.lineTo(x, y + q2);
+    c.quadraticCurveTo(x, y, x + q2, y);
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill();
+  }
+  function oval(p, x, y, rx, ry, fill) {
+    p.c.beginPath();
+    p.c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    p.c.fillStyle = fill;
+    p.c.fill();
+  }
+  function poly(p, pts, fill) {
+    const c = p.c;
+    c.beginPath();
+    c.moveTo(pts[0][0], pts[0][1]);
+    for (const [x, y] of pts.slice(1)) c.lineTo(x, y);
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill();
+  }
+  function vgrad(p, x, y, w, h, stops) {
+    const g = p.c.createLinearGradient(0, y, 0, y + h);
+    for (const [o, s] of stops) g.addColorStop(o, s);
+    p.c.fillStyle = g;
+    p.c.fillRect(x, y, w, h);
+  }
+  function glow(p, x, y, rad, rgb, a) {
+    const g = p.c.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, `rgba(${rgb},${a})`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    p.c.fillStyle = g;
+    p.c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  var DADO_Y = 168;
+  function room(p, wall2, floor, ceilingLight = "255,236,200", lights = 3) {
+    const o = p.room;
+    if (o) {
+      wall2 = o.wall;
+      floor = o.floor;
+      ceilingLight = o.light;
+      lights = o.lights;
+    }
+    rect(p, 0, 0, W, H, wall2);
+    vgrad(p, 0, 0, W, 40, [[0, "rgba(0,0,0,0.35)"], [1, "rgba(0,0,0,0)"]]);
+    if (o) {
+      rect(p, 0, DADO_Y, W, H - 26 - DADO_Y, o.dado);
+      rect(p, 0, DADO_Y - 3, W, 3, shade(o.dado, 0.8));
+    }
+    rect(p, 0, H - 26, W, 26, floor);
+    vgrad(p, 0, H - 26, W, 26, [[0, "rgba(0,0,0,0.25)"], [1, "rgba(0,0,0,0)"]]);
+    for (let k = 0; k < lights; k++) {
+      const x = W * (k + 0.5) / lights;
+      rect(p, x - 9, 6, 18, 3, `rgb(${ceilingLight})`);
+      glow(p, x, 10, 34, ceilingLight, 0.28);
+    }
+  }
+  function shelves(p, ys, edge, x0 = 0, x1 = W) {
+    for (const y of ys) {
+      rect(p, x0, y, x1 - x0, 4, edge);
+      rect(p, x0, y + 4, x1 - x0, 2, "rgba(0,0,0,0.25)");
+    }
+  }
+  function packets(p, x0, x1, y, hMin, hMax, colours, wMin = 5, wMax = 11) {
+    for (let x = x0 + 1; x < x1 - 3; ) {
+      const w = wMin + p.r() * (wMax - wMin), h = hMin + p.r() * (hMax - hMin), col = pick(p.r, colours);
+      rect(p, x, y - h, Math.min(w, x1 - x), h, col);
+      rect(p, x, y - h, Math.min(w, x1 - x), Math.max(1.5, h * 0.18), "rgba(255,255,255,0.22)");
+      x += w + 0.8;
+    }
+  }
+  function mannequin(p, x, y, s, cloth, skin = "#e8dccb") {
+    oval(p, x, y - 150 * s, 9 * s, 11 * s, skin);
+    rect(p, x - 3 * s, y - 140 * s, 6 * s, 8 * s, skin);
+    poly(p, [[x - 17 * s, y - 132 * s], [x + 17 * s, y - 132 * s], [x + 13 * s, y - 92 * s], [x + 24 * s, y - 40 * s], [x - 24 * s, y - 40 * s], [x - 13 * s, y - 92 * s]], cloth);
+    poly(p, [[x - 17 * s, y - 132 * s], [x - 23 * s, y - 128 * s], [x - 26 * s, y - 80 * s], [x - 19 * s, y - 80 * s]], cloth);
+    poly(p, [[x + 17 * s, y - 132 * s], [x + 23 * s, y - 128 * s], [x + 26 * s, y - 80 * s], [x + 19 * s, y - 80 * s]], cloth);
+    rect(p, x - 9 * s, y - 40 * s, 5 * s, 34 * s, skin);
+    rect(p, x + 4 * s, y - 40 * s, 5 * s, 34 * s, skin);
+    rect(p, x - 1.5 * s, y - 6 * s, 3 * s, 6 * s, "#555");
+    rect(p, x - 14 * s, y - 2 * s, 28 * s, 2 * s, "#444");
+  }
+  function rail(p, x0, x1, y, colours, len = 60) {
+    rect(p, x0, y, x1 - x0, 3, "#8a8a88");
+    for (let x = x0 + 3; x < x1 - 6; x += 6 + p.r() * 3) {
+      const col = pick(p.r, colours), l = len * (0.7 + 0.4 * p.r());
+      poly(p, [[x, y + 3], [x + 9, y + 3], [x + 10, y + 3 + l], [x - 1, y + 3 + l]], col);
+      rect(p, x, y + 3, 1.5, l, "rgba(0,0,0,0.25)");
+    }
+  }
+  function loaf(p, x, y, w, h, crust) {
+    oval(p, x, y, w / 2, h / 2, crust);
+    oval(p, x - w * 0.08, y - h * 0.18, w * 0.32, h * 0.2, "rgba(255,230,180,0.35)");
+    for (let k = -1; k <= 1; k++) rect(p, x + k * w * 0.22 - 1, y - h * 0.35, 2, h * 0.45, "rgba(90,50,20,0.45)");
+  }
+  function bottle(p, x, y, h, glass, label) {
+    const w = h * 0.28;
+    round(p, x - w / 2, y - h * 0.72, w, h * 0.72, w * 0.25, glass);
+    rect(p, x - w * 0.18, y - h, w * 0.36, h * 0.3, glass);
+    rect(p, x - w / 2, y - h * 0.5, w, h * 0.22, label);
+    rect(p, x - w / 2 + 1, y - h * 0.7, 1.4, h * 0.6, "rgba(255,255,255,0.3)");
+  }
+  function menuBoard(p, x, y, w, h, bg, ink, photos = 0, photoCols = ["#c8782f", "#e0b04a", "#a8422a"]) {
+    rect(p, x - 2, y - 2, w + 4, h + 4, "#141414");
+    rect(p, x, y, w, h, bg);
+    let yy = y + 5;
+    if (photos) {
+      const pw = (w - 6 - (photos - 1) * 3) / photos;
+      for (let k = 0; k < photos; k++) {
+        round(p, x + 3 + k * (pw + 3), yy, pw, h * 0.38, 2, pick(p.r, photoCols));
+        oval(p, x + 3 + k * (pw + 3) + pw / 2, yy + h * 0.2, pw * 0.3, h * 0.1, "rgba(255,240,200,0.35)");
+      }
+      yy += h * 0.38 + 4;
+    }
+    for (; yy < y + h - 4; yy += 6) {
+      rect(p, x + 4, yy, (w - 8) * (0.45 + 0.35 * p.r()), 2.2, ink);
+      rect(p, x + w - 14, yy, 10, 2.2, ink);
+    }
+  }
+  var PRODUCT = ["#d8452f", "#f2b92e", "#3f8f4a", "#2f6fb0", "#e8e2d2", "#c0392b", "#7cb342", "#ee7f2c", "#6a3d8f", "#f4f1ea"];
+  var PASTEL = ["#f4c6d6", "#bcd8f0", "#f6f0e4", "#d6eccf", "#f2b5c4", "#ffffff", "#c9b8e8", "#4a8fd6", "#e8457a"];
+  function shade(hex, k) {
+    const n = parseInt(hex.slice(1), 16);
+    return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)))).map((v) => v.toString(16).padStart(2, "0")).join("");
+  }
+  function glassOver(p, lit) {
+    const c = p.c;
+    c.fillStyle = `rgba(22,18,14,${(0.5 - 0.3 * lit).toFixed(3)})`;
+    c.fillRect(0, 0, W, H);
+    vgrad(p, 0, 0, W, H * 0.4, [[0, "rgba(150,164,174,0.55)"], [0.5, "rgba(140,154,164,0.25)"], [1, "rgba(150,164,174,0)"]]);
+    poly(p, [[W * 0.58, 0], [W * 0.78, 0], [W * 0.38, H], [W * 0.18, H]], "rgba(214,222,228,0.08)");
+    vgrad(p, 0, 0, W, 10, [[0, "rgba(0,0,0,0.45)"], [1, "rgba(0,0,0,0)"]]);
+  }
+  var goodsPaint = { stream, pick, rect, round, oval, poly, vgrad, glow, room, shelves, packets, mannequin, rail, loaf, bottle, menuBoard, glassOver, PRODUCT, PASTEL };
+
+  // src/canalRecall/retailTypeFaces.ts
+  var TYPE_FACES = ["serif", "condensed", "script"];
+
+  // src/canalRecall/retailChainLogos.gen.ts
+  var CHAIN_LOGO_PACK = { "size": 512, "pages": 19, "logos": { "leen-bakker": [0, 3, 3, 99, 140], "keurslager": [0, 309, 3, 105, 133], "da": [0, 251, 279, 118, 118], "kik": [0, 375, 279, 118, 118], "karwei": [1, 263, 3, 135, 104], "leonidas": [1, 146, 124, 137, 102], "loetje": [1, 313, 338, 152, 92], "america-today": [2, 3, 3, 152, 92], "wok-to-go": [2, 161, 3, 160, 87], "c-and-a": [2, 327, 3, 164, 85], "lidl": [14, 3, 3, 167, 84], "the-body-shop": [2, 3, 101, 168, 83], "levi-s": [2, 177, 101, 168, 83], "we": [2, 3, 190, 171, 82], "vomar": [2, 180, 190, 173, 81], "eye-wish": [2, 3, 278, 173, 81], "wibra": [2, 182, 278, 175, 80], "jysk": [2, 3, 365, 178, 78], "dekamarkt": [2, 187, 365, 179, 78], "lush": [3, 3, 3, 179, 78], "kpn": [3, 188, 3, 183, 77], "zara": [3, 3, 87, 182, 77], "normal": [3, 3, 170, 184, 76], "brainwash": [3, 193, 170, 190, 74], "service-apotheek": [3, 200, 252, 191, 73], "trekpleister": [3, 3, 331, 192, 73], "episode": [3, 3, 410, 197, 71], "bloem": [4, 209, 3, 202, 69], "kiko-milano": [4, 3, 79, 202, 69], "eazie": [4, 211, 79, 204, 69], "jd-sports": [4, 3, 154, 207, 68], "jamin": [4, 216, 154, 210, 67], "cotton-club": [4, 3, 228, 210, 67], "amazing-oriental": [12, 219, 3, 215, 65], "lucardi": [4, 229, 372, 220, 64], "new-york-pizza": [14, 176, 3, 222, 63], "de-pizzabakkers": [14, 3, 93, 221, 63], "aldi": [14, 230, 93, 221, 63], "praxis": [4, 230, 442, 227, 62], "salsa-shop": [5, 3, 3, 226, 62], "bruna": [12, 3, 76, 226, 62], "wagamama": [5, 3, 71, 228, 61], "kiehl-s": [5, 3, 138, 229, 61], "odido": [14, 3, 162, 233, 60], "spar-express": [5, 3, 205, 235, 60], "pearle": [14, 242, 162, 236, 59], "benu": [5, 3, 271, 238, 59], "sissy-boy": [5, 3, 336, 243, 58], "xenos": [5, 252, 336, 248, 57], "kwalitaria": [5, 3, 400, 248, 57], "kwantum": [5, 257, 400, 244, 57], "smullers": [6, 3, 3, 245, 57], "decathlon": [6, 254, 3, 244, 57], "gallgall-wordmark": [12, 235, 76, 247, 57], "tk-maxx": [6, 3, 66, 251, 56], "bever": [6, 3, 128, 253, 55], "primera": [6, 3, 189, 259, 54], "domino-s": [14, 3, 228, 259, 54], "toolstation": [6, 3, 309, 260, 54], "pandora": [6, 3, 369, 259, 54], "ijscuypje": [7, 3, 3, 265, 53], "subway": [14, 3, 288, 265, 53], "wakuli": [12, 3, 144, 266, 53], "blokker": [7, 3, 121, 265, 53], "plus": [7, 3, 180, 265, 53], "jumbo-wordmark": [12, 3, 203, 264, 53], "cigo": [14, 3, 347, 269, 52], "douglas": [7, 3, 239, 274, 51], "bbrood": [7, 3, 296, 273, 51], "timberland": [7, 3, 353, 277, 51], "ah-wordmark": [12, 3, 262, 276, 51], "starbucks": [12, 3, 319, 278, 50], "nelson-schoenen": [7, 3, 410, 278, 50], "guess": [8, 3, 3, 281, 50], "hermes": [8, 3, 59, 282, 50], "coffee-company": [8, 3, 115, 284, 49], "the-bulldog": [14, 3, 405, 288, 49], "bagels-and-beans": [14, 3, 460, 381, 48], "zeeman": [8, 3, 170, 290, 48], "spar-city": [8, 3, 224, 292, 48], "grapedistrict": [15, 3, 3, 290, 48], "gamma": [15, 3, 57, 292, 48], "ace-and-tate": [8, 3, 332, 291, 48], "wok-to-walk": [8, 3, 386, 291, 48], "simon-meijssen": [15, 3, 111, 411, 48], "mango": [8, 3, 440, 289, 48], "vlaamsch-broodhuys": [12, 3, 375, 295, 48], "vlaamsch-broodhuis": [12, 3, 429, 295, 48], "birkenstock": [9, 3, 3, 294, 48], "dirk-wordmark": [13, 3, 3, 395, 48], "samsonite": [9, 3, 57, 299, 47], "grandoptical": [9, 3, 110, 302, 46], "g-star-raw": [9, 3, 162, 304, 46], "hunkemoller": [9, 3, 214, 312, 45], "foot-locker": [9, 3, 265, 312, 45], "beter-horen": [9, 3, 316, 316, 44], "swarovski": [9, 3, 366, 322, 44], "claudia-strater": [9, 3, 416, 316, 44], "vitaminstore": [9, 3, 466, 328, 43], "mediamarkt": [10, 3, 3, 323, 43], "burberry": [10, 3, 52, 323, 43], "ici-paris-xl": [10, 3, 101, 334, 42], "hugo-boss": [10, 3, 149, 341, 41], "de-lekkere-dingen-bakker": [10, 3, 196, 353, 40], "holland-and-barrett": [10, 3, 242, 355, 39], "mac-cosmetics": [10, 3, 287, 356, 39], "hans-anders": [10, 3, 376, 382, 37], "le-pain-quotidien": [13, 3, 104, 502, 35], "victoria-s-secret": [10, 3, 419, 412, 34], "cafecito": [10, 3, 459, 451, 31], "het-zwarte-fietsenplan": [11, 3, 3, 502, 26], "h-and-m": [16, 3, 3, 146, 96], "alexanderhoeve": [16, 155, 3, 175, 80], "pipoos": [16, 3, 105, 205, 68], "kfc": [16, 214, 105, 217, 64], "intertoys": [16, 3, 179, 234, 60], "papa-john-s": [16, 243, 179, 244, 57], "beter-bed": [16, 3, 245, 249, 56], "nespresso": [16, 258, 245, 248, 56], "simon-levelt": [16, 3, 307, 254, 55], "taco-mundo": [16, 3, 368, 263, 53], "anne-and-max": [16, 3, 427, 263, 53], "pets-place": [17, 3, 3, 271, 52], "uniqlo": [17, 3, 61, 269, 52], "praxis-city": [17, 3, 119, 272, 51], "rituals": [17, 3, 176, 282, 50], "dunkin": [17, 3, 232, 279, 50], "flying-tiger-copenhagen": [17, 3, 288, 280, 50], "burger-king": [17, 3, 344, 376, 48], "ekoplaza": [17, 3, 398, 294, 48], "specsavers": [17, 3, 452, 292, 48], "gwk-travelex": [18, 3, 3, 414, 48], "vodafone": [18, 3, 57, 302, 48], "ekoplaza-foodmarqt": [18, 3, 111, 476, 48], "dille-and-kamille": [18, 3, 165, 409, 48], "massimo-gelato": [18, 3, 219, 497, 48], "de-bakkerszonen": [18, 3, 273, 440, 48], "bakkerij-kara-firin": [18, 3, 327, 502, 28], "halal-fried-chicken": [18, 3, 361, 502, 23] } };
+
+  // src/canalRecall/retailChainLogos.ts
+  var CHAIN_LOGO_PAGES = CHAIN_LOGO_PACK.pages;
+
+  // src/canalRecall/retailPaneFillers.ts
+  var FILLER_CELLS = ROOM_FAMILIES.flatMap((family) => FAMILY_FILLERS[family].map((filler) => ({ family, filler })));
+  var FILLER_LAYERS = Math.ceil(FILLER_CELLS.length / GOODS_PER_LAYER);
+  var { rect: rect2, round: round2, oval: oval2, poly: poly2, glow: glow2, room: room2, shelves: shelves2, packets: packets2, pick: pick2, PRODUCT: PRODUCT2 } = goodsPaint;
+
+  // src/canalRecall/retailPages.ts
+  var RETAIL_REAL_DEFAULT = true;
+  function retailRealEnabled(search, env) {
+    const q2 = search ? /[?&]retailReal=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_REAL_DEFAULT : v === "1";
+  }
+  var cached;
+  function retailRealOn() {
+    const g = globalThis;
+    if (typeof g.__canalRecallRetailReal === "boolean") return g.__canalRecallRetailReal;
+    return cached ??= retailRealEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_REAL ?? null);
+  }
+  var GOODS_BASE = 2;
+  var TYPE_BASE = GOODS_BASE + GOODS_LAYERS;
+  var CHAIN_LOGO_BASE = TYPE_BASE + TYPE_FACES.length;
+  var VARIETY_BASE = CHAIN_LOGO_BASE + CHAIN_LOGO_PAGES;
+
+  // src/canalRecall/retailTemplates.ts
+  var RETAIL_GROUND_DEFAULT = true;
+  function retailGroundEnabled(search, env) {
+    const q2 = search ? /[?&]retailGround=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_GROUND_DEFAULT : v === "1";
+  }
+  var RETAIL_HELD_KINDS = ["shopBar"];
+  var cached2;
+  function retailGroundOn() {
+    const g = globalThis;
+    if (typeof g.__canalRecallRetailGround === "boolean") return g.__canalRecallRetailGround;
+    return cached2 ??= retailGroundEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_GROUND ?? null);
+  }
+  var PUI = {
+    /** Glass share of the cell's width (Haarlemmerdijk median 0.63 of the whole front, door and posts included; a cell is
+     *  one bay of it, and the bay's glass runs nearly post to post: round 3 raised it from 0.74, whose painted surrounds
+     *  between the panes read as a pale wall with windows in it). */
+    glassShare: 0.9,
+    /** Stall riser: the glass's sill over the pavement, as a share of the storey (0.45-0.6 m of 3.3-4 m). */
+    riser: 0.15,
+    /** The fascia band: its top and bottom as shares of the storey from the top. */
+    fasciaTop: 0.06,
+    fasciaBottom: 0.2,
+    /** The glass head: just under the fascia, with a transom bar on some. */
+    glassTop: 0.24,
+    /** Frame width in px at 520 px a bay. */
+    framePx: 9
+  };
+  var CHAIN_TYPE_TEMPLATES = ["supermarket", "chemist", "fastFood", "pizza", "restaurant", "cafe", "clothes", "shoes", "optician", "telecom", "cosmetics", "liquor", "variety"];
+  var REAL_ONLY_TEMPLATES = [...CHAIN_TYPE_TEMPLATES, "tattoo", "snackbar"];
+  var LOOKS_N = {
+    // Lane chain-logos-20261116 (David's note and Arnhem photo; round-7 readers on two Amsterdam fronts, retailBrandStyles.gen.ts):
+    // light-blue 'Albert Heijn' with its mark on a dark grey band (was the AH blue board). Bruna: its red logo on a white
+    // board (the readers' white fascia with red lowercase letters; David: "white/blue colormatch is off").
+    ah: { fascia: "#3e434a", letters: "#3aa0e0", word: "ALBERT HEIJN", content: "shelves", lit: true },
+    jumbo: { fascia: "#ffcc00", letters: "#1d1d1b", word: "JUMBO", content: "shelves", lit: true },
+    dirk: { fascia: "#e30613", letters: "#ffffff", word: "DIRK", content: "shelves", lit: true },
+    etos: { fascia: "#f4f4f4", letters: "#0b4f9c", word: "ETOS", content: "shelves", lit: true },
+    hema: { fascia: "#e2001a", letters: "#ffffff", word: "HEMA", content: "shelves", lit: true },
+    action: { fascia: "#f4f4f4", letters: "#0a58a8", word: "ACTION", content: "shelves", lit: true },
+    febo: { fascia: "#f6d300", letters: "#d0101b", word: "FEBO", content: "automatiek", lit: true },
+    stach: { fascia: "#f3efe6", letters: "#1d1d1b", word: "STACH", content: "deli", lit: true },
+    sla: { fascia: "#ffffff", letters: "#2f7d32", word: "SLA", content: "bowls", lit: true },
+    bruna: { fascia: "#ffffff", letters: "#f00000", word: "BRUNA", content: "magazines", lit: true },
+    bestseller: { fascia: "#1d1d1b", letters: "#ffffff", word: "BESTSELLER", content: "magazines", lit: true, pavement: "racks" },
+    duck: { fascia: "#ffd400", letters: "#1d1d1b", word: "DUCK STORE", content: "ducks", lit: true },
+    moneyTransfer: { fascia: "#ffdd00", letters: "#1d1d1b", word: "MONEY TRANSFER", content: "stickers", lit: true },
+    // Round 6, measured on open panoramas (data/retail-ground/template-samples.json chains): Gall & Gall, Utrechtsestraat
+    // and three more: a near-black board (#282221) and front (#140e0f) with off-white letters (#d6d4c8); one historic
+    // branch is cream (held as the exception). McDonald's: charcoal or dark burgundy bands with white letters (Damrak
+    // McCafe, Leidsestraat, Ferdinand Bolstraat); its golden M wants the second logo layer (not drawn yet).
+    // Round 6b: both draw their Commons logo from the second logo page (retailLogos.ts LOGOS_2); the glyph cell has & and '.
+    gallgall: { fascia: "#282221", letters: "#e6e3d6", word: "GALL & GALL", content: "shelves", lit: true, frame: "#2a2321" },
+    mcdonalds: { fascia: "#2b2422", letters: "#ffffff", word: "McDONALD'S", content: "counter", lit: true, frame: "#3a3533" },
+    // Round 6b, from the fixed sampler's cuts (Ferdinand Bolstraat, Overtoom area, Javastraat, Bos en Lommerweg): red
+    // window frames (measured #95090d and #852629, drawn #a4201c by retailPuiPaint.ts drawnPaint), red decals, a red
+    // logo box over the door and red product racks out front. The board takes the brand red of its Commons logo
+    // (#e3061f, David 2026-11-15: a chain's sign colour may come from its logo; frames stay measured).
+    kruidvat: { fascia: "#e3061f", letters: "#ffffff", word: "KRUIDVAT", content: "shelves", lit: true, frame: "#a4201c", pavement: "promo", rack: "#c8102e" },
+    coffeeshop: { fascia: "#1f5a2e", letters: "#e8f0d8", word: "name", content: "frosted", lit: false },
+    smartshop: { fascia: "#2a1640", letters: "#ff4fd8", word: "name", content: "neon", lit: true },
+    brownBar: { fascia: "#24160e", letters: "#e2c48a", word: "name", content: "barGlow", lit: false, blade: "#7a1f12", frame: "#2a1a10", surround: "#2e1c12", paneM: 1.3 },
+    bike: { fascia: "#22313a", letters: "#ffffff", word: "name", content: "bikes", lit: false, pavement: "bikes" },
+    redLight: { fascia: "#2a0a12", letters: "#2a0a12", content: "redGlow", lit: true, tube: "#ff2a3a" },
+    doner: { fascia: "#d42a1e", letters: "#ffffff", word: "name", content: "menu", lit: true },
+    toko: { fascia: "#f3e7c9", letters: "#7a1f12", word: "name", content: "bainMarie", lit: true },
+    butcher: { fascia: "#b3121b", letters: "#ffffff", word: "SLAGERIJ", content: "meat", lit: true },
+    greengrocer: { fascia: "#2f6b2a", letters: "#ffffff", word: "name", content: "produce", lit: false, awning: "#2f6b2a", pavement: "crates" },
+    // Round 6, from open panoramas (scripts/retail-ground/front-photos.ts, data/retail-ground/template-samples.json):
+    // Het Groene Paradijs (green awnings, plant tables), Hugo's (green awnings, plant racks), Sevgi bloemhuis (green and
+    // white awning, white board, green letters, buckets out front), Arjan bloemen (dark grey awnings, a plant table and
+    // potted olives), Fleurmonde (dark board, white script). The pavement display is the signature; the awning green.
+    // Round 6b, from the fixed sampler's cuts (data/retail-ground/template-samples.json): De Ruyter Apotheek (white board,
+    // blue-grey 'apotheek', a green cross; board #909697 in shade, letters #4f5b68, cross #325649, drawn by
+    // retailPuiPaint.ts drawnPaint), Ferdinand Bol Apotheek (white board, blue letters, red doors), Transvaal Alphega
+    // (green signs, white frames). The cross hangs as a blade.
+    apotheek: { fascia: "#dfe6e7", letters: "#5c6875", word: "APOTHEEK", content: "shelves", lit: true, frame: "#dfe6e7", blade: "#3e6254" },
+    // Barbershop (black front, off-white letters: band #2b2825, letters #a0a59d), Hofman Kappers (black awnings, white
+    // letters), a barber's grey glass band with white letters: a dark band, pale letters; frames vary (left to the cell).
+    hairdresser: { fascia: "#403c39", letters: "#e1e6de", word: "name", content: "salon", lit: false },
+    florist: { fascia: "#24382c", letters: "#f4f1ea", word: "name", content: "produce", lit: false, awning: "#2f5d3f", pavement: "flowers" },
+    turkishBakery: { fascia: "#f2b01e", letters: "#7a1f12", word: "name", content: "bread", lit: true },
+    bakery: { fascia: "#f3e7c9", letters: "#6b3a1e", word: "name", content: "bread", lit: true },
+    nuts: { fascia: "#f2b01e", letters: "#1d1d1b", word: "name", content: "jars", lit: true },
+    frites: { fascia: "#f7c600", letters: "#c4161c", word: "FRITES", content: "counter", lit: true },
+    cheese: { fascia: "#f2c230", letters: "#3b2a12", word: "KAAS", content: "cheese", lit: true },
+    waffle: { fascia: "#ff6fa8", letters: "#ffffff", word: "name", content: "waffles", lit: true },
+    pancake: { fascia: "#7a1f12", letters: "#f3e7c9", word: "name", content: "curtains", lit: true, blade: "#c9a227", paneM: 1.2 },
+    souvenir: { fascia: "#c4161c", letters: "#ffffff", word: "SOUVENIRS", content: "souvenirs", lit: true, pavement: "racks" },
+    books: { fascia: "#1f2a24", letters: "#d9b765", word: "name", content: "books", lit: true, pavement: "boards" },
+    tobacco: { fascia: "#6e1216", letters: "#ffd200", word: "TABAK LOTTO", content: "placards", lit: true, blade: "#1a3a8f", doorM: 0.8, frame: "#2a2420" },
+    phone: { fascia: "#1d1d1b", letters: "#ffdd00", word: "PHONE", content: "stickers", lit: true },
+    gelato: { fascia: "#f6b6c8", letters: "#5a2340", word: "GELATO", content: "counter", lit: true },
+    exchange: { fascia: "#0a3d91", letters: "#ffffff", word: "EXCHANGE", content: "stickers", lit: true },
+    // Lane retail-real chain types: the chain's own colours replace fascia and letters (retailFront.ts input.chain).
+    supermarket: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    chemist: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    fastFood: { fascia: "#2b2422", letters: "#ffffff", content: "counter", lit: true },
+    pizza: { fascia: "#c4161c", letters: "#ffffff", content: "counter", lit: true },
+    restaurant: { fascia: "#2b2422", letters: "#ffffff", content: "counter", lit: false },
+    cafe: { fascia: "#2b2422", letters: "#ffffff", content: "counter", lit: false },
+    clothes: { fascia: "#1d1d1b", letters: "#ffffff", content: "shelves", lit: true },
+    shoes: { fascia: "#1d1d1b", letters: "#ffffff", content: "shelves", lit: true },
+    optician: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    telecom: { fascia: "#1d1d1b", letters: "#ffffff", content: "stickers", lit: true },
+    cosmetics: { fascia: "#1d1d1b", letters: "#ffffff", content: "shelves", lit: true },
+    liquor: { fascia: "#282221", letters: "#ffffff", content: "shelves", lit: true },
+    variety: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    tattoo: { fascia: "#1d1d1b", letters: "#e8dcc0", word: "name", content: "neon", lit: false },
+    snackbar: { fascia: "#1d1d1b", letters: "#f2d16b", word: "name", content: "counter", lit: true }
+  };
+  var TEMPLATE_REAL = {
+    ah: { goods: "aisles" },
+    jumbo: { goods: "aisles" },
+    dirk: { goods: "aisles" },
+    etos: { goods: "drugstore" },
+    hema: { goods: "drugstore" },
+    action: { goods: "aisles" },
+    febo: { goods: "automatiek" },
+    stach: { goods: "deli" },
+    sla: { goods: "bowls" },
+    bruna: { goods: "magazines" },
+    bestseller: { goods: "magazines" },
+    duck: { goods: "ducks" },
+    moneyTransfer: { goods: "exchange", face: "condensed" },
+    gallgall: { goods: "liquor" },
+    mcdonalds: { goods: "fastfood" },
+    kruidvat: { goods: "drugstore" },
+    coffeeshop: { goods: "coffeeshop", face: "script" },
+    smartshop: { goods: "smartshop", face: "condensed" },
+    brownBar: { goods: "brownBar", face: "serif" },
+    bike: { goods: "bikes", face: "condensed" },
+    redLight: { goods: "redWindow" },
+    doner: { goods: "doner", face: "condensed" },
+    toko: { goods: "bainMarie", face: "condensed" },
+    butcher: { goods: "butcher", face: "serif" },
+    greengrocer: { goods: "produce", face: "condensed" },
+    florist: { goods: "flowers", face: "script" },
+    apotheek: { goods: "pharmacy" },
+    hairdresser: { goods: "hair", face: "serif", lit: true },
+    turkishBakery: { goods: "bread", face: "condensed" },
+    bakery: { goods: "bread", face: "script" },
+    nuts: { goods: "jars", face: "script" },
+    frites: { goods: "frites", face: "condensed" },
+    cheese: { goods: "cheese", face: "serif" },
+    waffle: { goods: "waffles", face: "script" },
+    pancake: { goods: "pancakes", face: "serif" },
+    souvenir: { goods: "souvenirs", face: "condensed" },
+    books: { goods: "books", face: "serif" },
+    tobacco: { goods: "tobacco", face: "serif" },
+    phone: { goods: "phones", face: "condensed" },
+    gelato: { goods: "gelato", face: "script" },
+    exchange: { goods: "exchange", face: "condensed" },
+    supermarket: { goods: "aisles" },
+    chemist: { goods: "drugstore" },
+    fastFood: { goods: "fastfood" },
+    pizza: { goods: "pizza" },
+    restaurant: { goods: "cafe" },
+    cafe: { goods: "cafe" },
+    clothes: { goods: "clothing" },
+    shoes: { goods: "shoes" },
+    optician: { goods: "optician" },
+    telecom: { goods: "phones" },
+    cosmetics: { goods: "cosmetics" },
+    liquor: { goods: "liquor" },
+    variety: { goods: "aisles" },
+    tattoo: { goods: "tattoo", face: "serif" },
+    snackbar: { goods: "frites", face: "condensed" }
+  };
+  var REAL_ACCEPTED = /* @__PURE__ */ new Set([
+    "redLight",
+    // 3-0-3, and lane R's part (2-0 in its own review)
+    "brownBar",
+    // 5-0-2 with Hendrix (feedback 7be6c55a) a win
+    "coffeeshop",
+    "souvenir",
+    "cheese",
+    "smartshop",
+    "tobacco",
+    "doner",
+    "bakery",
+    "books",
+    "phone",
+    "gelato",
+    // each a net win, no loss
+    "snackbar",
+    // 0-2-0 with the red board, 2-0-1 with the dark one
+    "tattoo",
+    // 2-1-2
+    "shoes",
+    "supermarket",
+    "clothes",
+    "cafe",
+    "chemist",
+    "cosmetics",
+    // chain types, each a net win
+    // Lane shopfront-feedback-20261123: David's Shopfronts note 7fb182c1 ("can we see some ducks in the window?"; round n's
+    // window drew rows of flat yellow chips): Duck Store shows its goods cell, the rubber ducks on shelves. Not blind-judged.
+    "duck"
+  ]);
+  var realAccepted = (t) => REAL_ACCEPTED.has(t);
+  var LOOKS_REAL = Object.fromEntries(Object.entries(LOOKS_N).map(([k, v]) => [k, { ...v, ...TEMPLATE_REAL[k] }]));
+  var TEMPLATE_LOOKS = new Proxy(LOOKS_N, { get: (_, k) => (retailRealOn() && realAccepted(k) ? LOOKS_REAL : LOOKS_N)[k] });
+
   // src/canalRecall/look/palette.ts
   var PHOTO_WALL_CELL_MEAN = 225;
   var OUTLINE_INK = "#3b2a2a";
   var PHOTO_CALM = { wallPull: 0.7, glassLift: 0.5, liftBrick: true };
   var DRAWN_CALM = { wallPull: 0.35, glassLift: 0.25, liftBrick: false };
   var LOOK_VARIANTS = {
-    photo: { cells: "photo", shadeBands: 0, flatColour: false, ...PHOTO_CALM, cartoonRoofCells: false, outline: false, litWallGain: 255 / PHOTO_WALL_CELL_MEAN },
-    procedural: { cells: "procedural", shadeBands: 0, flatColour: false, ...PHOTO_CALM, cartoonRoofCells: false, outline: false, litWallGain: 1 },
-    untextured: { cells: "procedural", shadeBands: 0, flatColour: true, ...PHOTO_CALM, cartoonRoofCells: false, outline: false, litWallGain: 1 },
+    photo: { cells: "photo", flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 255 / PHOTO_WALL_CELL_MEAN },
+    procedural: { cells: "procedural", flatColour: false, ...PHOTO_CALM, outline: false, litWallGain: 1 },
+    untextured: { cells: "procedural", flatColour: true, ...PHOTO_CALM, outline: false, litWallGain: 1 },
     // Storybook warms and lifts the natural palette a little, as an illustrator would.
     storybook: {
       cells: "storybook",
-      shadeBands: 0,
       flatColour: false,
       ...DRAWN_CALM,
-      cartoonRoofCells: false,
       outline: true,
       litWallGain: 1,
       tone: { hueShift: -4, satMul: 1.15, satAdd: 0, keepDarkBelow: 0, lightMul: 1, lightAdd: 0.03, lightMax: 0.9 }
-    },
-    // Cartoon: punchy but not neon; darks (glass, iron) stay dark so windows still read.
-    cartoon: {
-      cells: "cartoon",
-      shadeBands: 3,
-      flatColour: false,
-      ...DRAWN_CALM,
-      cartoonRoofCells: true,
-      outline: true,
-      litWallGain: 1,
-      tone: { hueShift: 0, satMul: 1.7, satAdd: 0.08, keepDarkBelow: 0.35, lightMul: 1.08, lightAdd: 0, lightMax: 0.85 }
     }
   };
   var PERIOD_FROM = { canal: -Infinity, c19: 1860, school: 1915, modern: 1945 };
   function periodForYear(year) {
     return year < PERIOD_FROM.c19 ? "canal" : year < PERIOD_FROM.school ? "c19" : year < PERIOD_FROM.modern ? "school" : "modern";
   }
+  var MEASURED_SLATE = ["#76808f", "#606b79", "#8c939c"];
   var ROOF_TONES = {
-    procedural: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: ["#4b525c", "#3f464f", "#5a6068"] },
-    untextured: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: ["#4b525c", "#3f464f", "#5a6068"] },
-    photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: ["#4b525c", "#3f464f", "#5a6068"] },
-    storybook: { tile: ["#b9553a", "#a94a33", "#c46a45"], slate: ["#556070", "#4a5666", "#657282"] },
-    cartoon: { tile: ["#e85a3c", "#f08a2b", "#d94a3a"], slate: ["#3f5f8f", "#2f4a78", "#4f7bb0"] }
+    procedural: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
+    untextured: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
+    photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE },
+    storybook: { tile: ["#b9553a", "#a94a33", "#c46a45"], slate: ["#556070", "#4a5666", "#657282"] }
   };
-  var FLAT_ROOF_GREYS = ["#8f8a83", "#9a958c", "#85817c", "#a09789"];
+  var ROOF_SLOT_TONES = {
+    "gravel": { hex: "#9e9281", luma: [112, 156], cell: "flat" },
+    "bitumen-dark": { hex: "#56585e", luma: [62, 96], cell: "flat" },
+    "bitumen-light": { hex: "#a99b84", luma: [150, 182], cell: "flat" },
+    "white-membrane": { hex: "#d9d9d3", luma: [196, 228], cell: "flat" },
+    "pantile-red": { hex: "#b5543a", luma: [84, 124], cell: "tile" },
+    "pantile-dark": { hex: "#6a5248", luma: [64, 98], cell: "tile" },
+    "slate": { hex: "#76808f", luma: [62, 140], cell: "slate" },
+    "zinc": { hex: "#9aa1a6", luma: [138, 176], cell: "slate" },
+    "sedum": { hex: "#7a8350", luma: [96, 132], cell: "flat" },
+    "solar": { hex: "#2e3a52", luma: [44, 70], cell: "flat" },
+    "terrace": { hex: "#a38d74", luma: [124, 162], cell: "flat" },
+    "glass": { hex: "#8fa3ad", luma: [130, 170], cell: "flat" }
+  };
+  var FLAT_ROOF_TONES = { gravel: ROOF_SLOT_TONES.gravel.hex, membrane: ROOF_SLOT_TONES["white-membrane"].hex, bitumen: ROOF_SLOT_TONES["bitumen-dark"].hex, pebble: ROOF_SLOT_TONES["bitumen-light"].hex };
+  var FLAT_ROOF_GREYS = [FLAT_ROOF_TONES.gravel, FLAT_ROOF_TONES.membrane, FLAT_ROOF_TONES.bitumen, FLAT_ROOF_TONES.pebble];
   var CITY_ROOF = { tile: ROOF_TONES.photo.tile, slate: ROOF_TONES.photo.slate, flat: FLAT_ROOF_GREYS };
   var ILLUSTRATED_WALLS = ["#d9674a", "#e58a5c", "#eab85f", "#f0dfb8", "#e5a396", "#9dbb9b", "#7ea3c2", "#c9714a", "#f2c14e", "#b9a1c9"];
   var ILLUSTRATED_ACCENTS = ["#2a8c8c", "#e0a526", "#d9453d", "#2c4a7c", "#7a3b6e", "#2f6b45", "#4aa3d9"];
@@ -27481,7 +27958,6 @@ void main() {
   var PHOTO_PASTEL = ["#ffffff", "#f2d9c8", "#d9b9a4", "#e6c9b0", "#c9a38c", "#f0e4d2", "#ffd9b0", "#e8c0b0", "#d0c8c0"];
   var PHOTO_DARK_ACCENTS = ["#243a2f", "#1f2a3a", "#3a1f1c", "#222222", "#2f4a3c", "#6b2b2b", "#2c3e50"];
   var PALETTES = {
-    cartoon: ILLUSTRATED,
     storybook: ILLUSTRATED,
     photo: {
       canal: { walls: PHOTO_PASTEL, accents: PHOTO_DARK_ACCENTS },
@@ -27502,12 +27978,6 @@ void main() {
       c19: ["#c8664a", "#d98b5f", "#e0b36a", "#ead9b0", "#d9b995", "#c9a08c", "#c8664a"],
       school: ["#a8553f", "#9a5a48", "#b87a5c", "#c8664a", "#8a4e40"],
       modern: null
-    },
-    cartoon: {
-      canal: ["#d9453d", "#a8433a", "#3b3b4a", "#2a9d8f", "#4672b0", "#fffaf0", "#e8573d"],
-      c19: ["#e8573d", "#ee7f2c", "#f2b92e", "#f3e6c8", "#d96a4d", "#f2b92e"],
-      school: ["#d96a4d", "#e8573d", "#b9583f", "#ee7f2c"],
-      modern: null
     }
   };
   var PERIOD_PRIORS = {
@@ -27516,13 +27986,32 @@ void main() {
     school: { label: "Amsterdamse School (1915-1944)", wall: PERIOD_WALLS.photo.school[0], roof: ROOF_TONES.photo.slate[0] },
     modern: { label: "post-war and contemporary (1945+)", wall: PERIOD_WALLS.photo.modern[0], roof: FLAT_ROOF_GREYS[0] }
   };
+  var BRICK_CELL_MEAN = PHOTO_WALL_CELL_MEAN / 255;
+  var GLASS_TINT_CELL_W = 32;
+  var GLASS_TINT_CELL_H = 64;
+  var PANE_LUMA = [157.19, 92.83, 69.17];
+  var STREAK_LUMA = 240.95;
+  var STREAK_ALPHA = 0.16;
+  var PANE_SCALE = 255 / (PANE_LUMA[0] + (STREAK_LUMA - PANE_LUMA[0]) * STREAK_ALPHA);
+  function glassTintCellValue(x, y) {
+    const t = y / (GLASS_TINT_CELL_H - 1);
+    const base = t < 0.5 ? PANE_LUMA[0] + (PANE_LUMA[1] - PANE_LUMA[0]) * (t / 0.5) : PANE_LUMA[1] + (PANE_LUMA[2] - PANE_LUMA[1]) * ((t - 0.5) / 0.5);
+    const left = 5 - 15 * y / 35, right = 17 - 15 * y / 35, streak = y < 35 && x + 0.5 >= left && x + 0.5 < right;
+    return Math.min(255, Math.round((streak ? base + (STREAK_LUMA - base) * STREAK_ALPHA : base) * PANE_SCALE));
+  }
+  var GLASS_TINT_CELL_MEAN = (() => {
+    let sum = 0;
+    for (let y = 0; y < GLASS_TINT_CELL_H; y++) for (let x = 0; x < GLASS_TINT_CELL_W; x++) sum += glassTintCellValue(x, y);
+    return sum / (GLASS_TINT_CELL_W * GLASS_TINT_CELL_H);
+  })();
+  var STONE_CELL_MEAN = 228 / 255;
 
   // src/canalRecall/bayTextures.ts
   var BAY_PX = 520;
   var STOREY_PX = 310;
   var GROUND_PX = 340;
   var SHOP_KINDS = ["groundShop", "shopCafe", "shopWindow", "shopBar", "shopDeli", "shopFlorist", "shopBike"];
-  var variantKey = (v, look2) => `${look2}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}`;
+  var variantKey = (v, look2) => `${look2}|${v.archetype}|${v.kind}|${v.windows}|${v.shape}|${v.shutters}|${v.paintedFrames}|${v.family ?? "masonry"}|${v.proportions ?? "tall"}|${v.frameTone ?? "pale"}|${v.lintel ?? "flat"}|${!!v.paleAccents}|${v.openingOccupancy ?? "legacy"}|${v.openingHeight ?? "legacy"}|${v.sash ?? "legacy"}|${v.trimDensity ?? "legacy"}|${v.wallMaterial ?? "legacy"}|${v.facadeAssembly ?? "none"}|${v.entranceAssembly ?? "none"}|${v.openingGroup ?? "none"}|${v.groundAssembly ?? "none"}${v.mullionShare ? `|m${v.mullionShare}` : ""}${v.door ? `|${v.door}` : ""}`;
   function buildingStyle(seed, archetype) {
     const h = hashSeed(seed);
     const windows = archetype === "modern" ? 1 : [2, 2, 3, 1][h % 4];
@@ -27554,21 +28043,18 @@ void main() {
       this.pass = pass;
       this.look = look2;
     }
-    /** Both illustrated looks draw outlined, flat-filled shapes; `toon` is the bolder of the two. */
-    get cartoon() {
+    /** The illustrated look (storybook) draws outlined, flat-filled shapes. */
+    get drawn() {
       return LOOK_VARIANTS[this.look].outline;
     }
-    get toon() {
-      return this.look === "cartoon";
-    }
     get lineW() {
-      return this.toon ? 9 : 3.5;
+      return 3.5;
     }
     get glass() {
-      return this.toon ? ["#a9e0f7", "#5aa8d8"] : ["#a3bccb", "#6a8799"];
+      return ["#a3bccb", "#6a8799"];
     }
     get stone() {
-      return this.toon ? "#fff1cf" : "#e6dbc3";
+      return "#e6dbc3";
     }
     /** Fill with a role-aware colour: `wall`/`accent` become mask channels; `ink` is untinted. */
     fill(role, colour) {
@@ -27593,6 +28079,10 @@ void main() {
       c.closePath();
     }
   };
+  function isDrawable(source) {
+    if (typeof HTMLImageElement !== "undefined" && source instanceof HTMLImageElement) return source.complete && source.naturalWidth > 0;
+    return true;
+  }
   function wall(p, w, h, brick, archetype, material) {
     const { ctx } = p;
     if (p.pass === "mask") {
@@ -27601,10 +28091,9 @@ void main() {
       return;
     }
     const smooth = material === "smooth" || archetype === "modern" && material !== "brick";
-    if (p.cartoon || smooth) {
+    if (p.drawn || smooth || !isDrawable(brick)) {
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, w, h);
-      if (p.toon && !smooth) return;
       ctx.strokeStyle = smooth ? "rgba(0,0,0,0.05)" : "rgba(60,30,20,0.16)";
       ctx.lineWidth = 2;
       if (smooth) {
@@ -27659,11 +28148,11 @@ void main() {
     ctx.closePath();
   }
   function windowAt(p, x, y, w, h, v) {
-    const { ctx } = p, cartoon = p.cartoon, line = cartoon ? p.lineW : 0;
+    const { ctx } = p, drawn = p.drawn, line = drawn ? p.lineW : 0;
     const shape = v.shape, headRise = Math.min(w * 0.1, h * 0.07);
     const topR = shape === "arch" ? w / 2 : shape === "round" ? 18 : 6;
     const outline = () => {
-      if (cartoon) {
+      if (drawn) {
         p.stroke(OUTLINE, line);
         ctx.lineJoin = "round";
         ctx.stroke();
@@ -27694,20 +28183,20 @@ void main() {
       ctx.fill();
     } else ctx.fillRect(x - 4, y - 4, w + 8, h + 8);
     const restrained = v.trimDensity === "restrained";
-    const stone = cartoon ? p.stone : "#cfc8b8";
+    const stone = drawn ? p.stone : "#cfc8b8";
     if (v.lintel !== "none" && v.family !== "punched" && v.archetype !== "modern") {
       p.fill("ink", stone);
       if (v.lintel === "arch" || v.lintel === void 0 && shape === "arch") {
         ctx.beginPath();
         ctx.ellipse(x + w / 2, y + 2, w / 2 + (restrained ? 5 : 12), restrained ? 12 : 30, 0, Math.PI, 0);
         ctx.fill();
-        if (cartoon) outline();
+        if (drawn) outline();
       } else {
-        p.rr(x - (restrained ? 4 : 12), y - (restrained ? 12 : 32), w + (restrained ? 8 : 24), restrained ? 8 : 26, cartoon ? 4 : 1);
+        p.rr(x - (restrained ? 4 : 12), y - (restrained ? 12 : 32), w + (restrained ? 8 : 24), restrained ? 8 : 26, drawn ? 4 : 1);
         ctx.fill();
         outline();
         p.shade(() => {
-          if (!cartoon && !restrained) {
+          if (!drawn && !restrained) {
             ctx.strokeStyle = "rgba(80,58,44,0.7)";
             ctx.lineWidth = 2;
             for (let bx = x - 10; bx < x + w + 12; bx += 10) {
@@ -27720,12 +28209,12 @@ void main() {
         });
       }
       p.fill("ink", stone);
-      p.rr(x - (restrained ? 4 : 10), y + h + 2, w + (restrained ? 8 : 20), restrained ? 5 : 12, cartoon ? 3 : 1);
+      p.rr(x - (restrained ? 4 : 10), y + h + 2, w + (restrained ? 8 : 20), restrained ? 5 : 12, drawn ? 3 : 1);
       ctx.fill();
       outline();
     }
     if (v.paleAccents && !v.entranceAssembly) {
-      p.fill("ink", p.cartoon ? "#fffaf0" : "#eee9de");
+      p.fill("ink", p.drawn ? "#fffaf0" : "#eee9de");
       for (let by = y + 8; by < y + h; by += restrained ? 70 : 42) {
         ctx.fillRect(x - (restrained ? 10 : 18), by, restrained ? 10 : 18, restrained ? 12 : 18);
         ctx.fillRect(x + w, by, restrained ? 10 : 18, restrained ? 12 : 18);
@@ -27738,7 +28227,7 @@ void main() {
         ctx.fill();
       } else ctx.fillRect(x - 11, y - 11, w + 22, h + 22);
     }
-    const frameColour = v.openingGroup || v.frameTone === "dark" ? "#2c302f" : v.paintedFrames ? "#ffffff" : cartoon ? "#fffaf0" : "#f1ede2";
+    const frameColour = v.openingGroup || v.frameTone === "dark" ? "#2c302f" : v.paintedFrames ? "#ffffff" : drawn ? "#fffaf0" : "#f1ede2";
     p.fill(v.paintedFrames ? "accent" : "ink", frameColour);
     if (shape === "segmental") segmentalPath(ctx, x, y, w, h, headRise);
     else if (shape === "arch") {
@@ -27753,10 +28242,10 @@ void main() {
     } else p.rr(x, y, w, h, topR);
     ctx.fill();
     outline();
-    const m = restrained ? p.toon ? 8 : 5 : v.paleAccents ? cartoon ? 16 : 13 : cartoon ? 12 : 9;
+    const m = restrained ? 5 : v.paleAccents ? drawn ? 16 : 13 : drawn ? 12 : 9;
     p.shade(() => {
       const g = ctx.createLinearGradient(0, y, 0, y + h);
-      if (cartoon) {
+      if (drawn) {
         g.addColorStop(0, p.glass[0]);
         g.addColorStop(1, p.glass[1]);
       } else {
@@ -27790,13 +28279,14 @@ void main() {
     }
     p.fill(v.paintedFrames ? "accent" : "ink", frameColour);
     if (v.sash === "paired-transom") {
-      const bar = p.toon ? 5 : 4;
+      const bar = 4;
       ctx.fillRect(x + m, y + h * 0.27 - bar / 2, w - 2 * m, bar);
-      ctx.fillRect(x + w / 2 - bar / 2, y + m, bar, h - 2 * m);
+      const mb = v.mullionShare ? Math.round(w * v.mullionShare) : bar;
+      ctx.fillRect(x + w / 2 - mb / 2, v.mullionShare ? y : y + m, mb, v.mullionShare ? h : h - 2 * m);
     } else if (v.sash === "transom") {
-      ctx.fillRect(x + m, y + h * 0.29 - 2, w - 2 * m, p.toon ? 5 : 4);
+      ctx.fillRect(x + m, y + h * 0.29 - 2, w - 2 * m, 4);
     } else if (v.sash === "plain") {
-    } else if (p.toon || v.family === "punched") {
+    } else if (v.family === "punched") {
       ctx.fillRect(x + w / 2 - 4, y + m, 8, h - 2 * m);
       ctx.fillRect(x + m, y + h * 0.42, w - 2 * m, 8);
     } else {
@@ -27805,7 +28295,7 @@ void main() {
       for (const half of [0, 1]) ctx.fillRect(x + m, y + h / 4 + half * (h / 2) - 1.5, w - 2 * m, 3);
     }
     p.shade(() => {
-      if (cartoon) {
+      if (drawn) {
         ctx.fillStyle = "rgba(255,255,255,0.75)";
         ctx.beginPath();
         ctx.moveTo(x + 20, y + h * 0.1 + 14);
@@ -27822,6 +28312,7 @@ void main() {
   }
   function bayDoorGeometry(v) {
     const quiet = v.trimDensity === "restrained";
+    if (v.door === "portiek-pair") return { x: 30, width: 200, height: 236, bottom: 24, fanlight: false };
     if (v.groundAssembly) {
       const row = canalGroundGeometry(v);
       return { x: BAY_PX * (row.doorAxis - row.width / 2), width: BAY_PX * row.width, height: GROUND_PX * (row.head - row.sill), bottom: GROUND_PX * row.sill, fanlight: false };
@@ -27845,7 +28336,11 @@ void main() {
   }
   function quietDoorAt(p, v, groundY) {
     const { ctx } = p, g = bayDoorGeometry(v), y = GROUND_PX - g.bottom - g.height;
-    p.fill("ink", p.cartoon ? "#e8e3d8" : "#c9c7be");
+    if (v.door === "portiek-pair") {
+      portiekPair(p, g.x, y, g.width, g.height);
+      return;
+    }
+    p.fill("ink", p.drawn ? "#e8e3d8" : "#c9c7be");
     ctx.fillRect(g.x - 5, y - 5, g.width + 10, g.height + 5);
     p.fill(v.entranceAssembly === "raised-plain" ? "ink" : "accent", v.entranceAssembly === "raised-plain" ? "#30342f" : "#ffffff");
     ctx.fillRect(g.x, y, g.width, g.height);
@@ -27864,10 +28359,34 @@ void main() {
       ctx.fillRect(g.x + g.width - 17, y + g.height * 0.6, 4, 13);
     }
   }
+  function portiekPair(p, x, y, w, h) {
+    const { ctx } = p, white = p.drawn ? "#f4f1ea" : "#e9e7e0", fw = 9, th = Math.round(h * 0.2);
+    p.fill("ink", white);
+    ctx.fillRect(x - fw, y - fw, w + 2 * fw, h + fw);
+    glassRect(p, x, y, w, th - fw, 1);
+    p.fill("ink", white);
+    ctx.fillRect(x, y + th - fw, w, fw);
+    const lw = (w - fw) / 2;
+    for (const lx of [x, x + lw + fw]) {
+      p.fill("accent", "#ffffff");
+      ctx.fillRect(lx, y + th, lw, h - th);
+      glassRect(p, lx + 12, y + th + 12, lw - 24, (h - th) * 0.5, 1);
+      p.shade(() => {
+        ctx.strokeStyle = "rgba(0,0,0,.18)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(lx + 14, y + th + (h - th) * 0.62, lw - 28, (h - th) * 0.3);
+      });
+    }
+    p.fill("ink", white);
+    ctx.fillRect(x + lw, y + th, fw, h - th);
+    p.fill("ink", "#b3aea0");
+    ctx.fillRect(x + lw - 14, y + th + (h - th) * 0.55, 4, 13);
+    ctx.fillRect(x + lw + fw + 10, y + th + (h - th) * 0.55, 4, 13);
+  }
   function doorAt(p, x, groundY, v) {
-    const { ctx } = p, cartoon = p.cartoon, w = 118, h = 226, top = groundY - h;
+    const { ctx } = p, drawn = p.drawn, w = 118, h = 226, top = groundY - h;
     const line = () => {
-      if (cartoon) {
+      if (drawn) {
         p.stroke(OUTLINE, p.lineW);
         ctx.lineJoin = "round";
         ctx.stroke();
@@ -27875,15 +28394,15 @@ void main() {
     };
     p.fill("ink", "rgba(20,14,10,0.55)");
     ctx.fillRect(x - 5, top - 5, w + 10, h + 5);
-    p.fill("ink", cartoon ? "#fff1cf" : "#d9d4c7");
-    p.rr(x - 14, top - 40, w + 28, h + 40, cartoon ? 14 : 3);
+    p.fill("ink", drawn ? "#fff1cf" : "#d9d4c7");
+    p.rr(x - 14, top - 40, w + 28, h + 40, drawn ? 14 : 3);
     ctx.fill();
     line();
     p.fill("accent", "#ffffff");
-    p.rr(x, top, w, h, cartoon ? 12 : 2);
+    p.rr(x, top, w, h, drawn ? 12 : 2);
     ctx.fill();
     line();
-    p.fill("ink", cartoon ? "#a9e0f7" : "#1d2a33");
+    p.fill("ink", drawn ? "#a9e0f7" : "#1d2a33");
     ctx.beginPath();
     ctx.arc(x + w / 2, top + 52, 38, Math.PI, 0);
     ctx.lineTo(x + w / 2 + 38, top + 66);
@@ -27891,7 +28410,7 @@ void main() {
     ctx.closePath();
     ctx.fill();
     line();
-    p.stroke(cartoon ? OUTLINE : "#f1ede2", 3);
+    p.stroke(drawn ? OUTLINE : "#f1ede2", 3);
     if (p.pass === "colour") for (let i = 1; i < 4; i++) {
       ctx.beginPath();
       ctx.moveTo(x + w / 2, top + 66);
@@ -27910,8 +28429,8 @@ void main() {
       ctx.arc(x + w - 22, top + h * 0.55, 7, 0, Math.PI * 2);
       ctx.fill();
     });
-    p.fill("ink", cartoon ? "#fff1cf" : "#bdb8ab");
-    p.rr(x - 26, groundY - 16, w + 52, 16, cartoon ? 6 : 1);
+    p.fill("ink", drawn ? "#fff1cf" : "#bdb8ab");
+    p.rr(x - 26, groundY - 16, w + 52, 16, drawn ? 6 : 1);
     ctx.fill();
     line();
     void v;
@@ -27921,9 +28440,9 @@ void main() {
     p.ctx.fillRect(0, 0, w, h);
   }
   function shopAt(p, w, groundY) {
-    const { ctx } = p, cartoon = p.cartoon, x = 36, top = 74, sw = w - 72, sh = groundY - top - 8;
+    const { ctx } = p, drawn = p.drawn, x = 36, top = 74, sw = w - 72, sh = groundY - top - 8;
     const line = () => {
-      if (cartoon) {
+      if (drawn) {
         p.stroke(OUTLINE, p.lineW);
         ctx.lineJoin = "round";
         ctx.stroke();
@@ -27931,13 +28450,13 @@ void main() {
     };
     p.fill("ink", "rgba(20,14,10,0.5)");
     ctx.fillRect(x - 6, top - 6, sw + 12, sh + 6);
-    p.fill("wall", cartoon ? "#fffaf0" : "#e4dfd2");
-    p.rr(x, top, sw, sh, cartoon ? 10 : 2);
+    p.fill("wall", drawn ? "#fffaf0" : "#e4dfd2");
+    p.rr(x, top, sw, sh, drawn ? 10 : 2);
     ctx.fill();
     line();
     p.shade(() => {
       const g = ctx.createLinearGradient(0, top, 0, top + sh);
-      if (cartoon) {
+      if (drawn) {
         g.addColorStop(0, "#bdeaff");
         g.addColorStop(1, "#7ec0e6");
       } else {
@@ -27952,7 +28471,7 @@ void main() {
       ctx.fillStyle = "#000";
       ctx.fillRect(x + 12, top + 12, sw - 24, sh - 24);
     }
-    p.fill("wall", cartoon ? "#fffaf0" : "#e4dfd2");
+    p.fill("wall", drawn ? "#fffaf0" : "#e4dfd2");
     for (const mx of [x + sw * 0.36, x + sw * 0.7]) ctx.fillRect(mx - 4, top + 12, 8, sh - 24);
     p.fill("accent", "#ffffff");
     p.rr(x - 10, top - 44, sw + 20, 40, 6);
@@ -27967,7 +28486,7 @@ void main() {
     const { ctx } = p;
     p.shade(() => {
       const g = ctx.createLinearGradient(0, y, 0, y + h);
-      if (p.cartoon) {
+      if (p.drawn) {
         g.addColorStop(0, p.glass[0]);
         g.addColorStop(1, p.glass[1]);
       } else {
@@ -27987,13 +28506,13 @@ void main() {
   function fascia(p, x, y, w, h) {
     const { ctx } = p;
     p.fill("accent", "#ffffff");
-    p.rr(x, y, w, h, p.cartoon ? 8 : 2);
+    p.rr(x, y, w, h, p.drawn ? 8 : 2);
     ctx.fill();
-    if (p.cartoon) {
+    if (p.drawn) {
       p.stroke(OUTLINE, p.lineW);
       ctx.stroke();
     }
-    p.fill("ink", p.cartoon ? "#fffaf0" : "#e8e2d2");
+    p.fill("ink", p.drawn ? "#fffaf0" : "#e8e2d2");
     const letters = 7;
     for (let i = 0; i < letters; i++) ctx.fillRect(x + w * 0.16 + i * w * 0.68 / letters, y + h * 0.3, w * 0.68 / letters - 6, h * 0.4);
   }
@@ -28013,11 +28532,54 @@ void main() {
       ctx.fillRect(x, 66, width, 10);
     }
   }
+  var BROWN_CAFE = { fasciaTop: 20, fasciaH: 46, glassTop: 90, riser: 72, side: 30, mullions: 3, transom: 0.26 };
+  function brownCafeAt(p, w, groundY) {
+    const { ctx } = p, drawn = p.drawn, B = BROWN_CAFE;
+    const timber = drawn ? "#5a3b2c" : "#2e1c12", panel = drawn ? "#6d4a37" : "#3b261a";
+    const x0 = B.side, x1 = w - B.side, y0 = B.glassTop, y1 = groundY - B.riser, gw = x1 - x0, gh = y1 - y0;
+    p.fill("ink", timber);
+    ctx.fillRect(0, 10, w, groundY - 10);
+    fascia(p, 14, B.fasciaTop, w - 28, B.fasciaH);
+    const panes = B.mullions + 1, pw = gw / panes;
+    p.fill("ink", panel);
+    for (let k = 0; k < panes; k++) ctx.fillRect(x0 + k * pw + 10, y1 + 14, pw - 20, B.riser - 30);
+    glassRect(p, x0, y0, gw, gh, 1);
+    p.shade(() => {
+      for (let k = 0; k < panes; k++) {
+        const cx = x0 + pw * (k + 0.5), cy = y0 + gh * (0.55 + 0.06 * (k % 2)), r = pw * 0.32;
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        g.addColorStop(0, "rgba(255,186,110,0.35)");
+        g.addColorStop(1, "rgba(255,186,110,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+      }
+      ctx.fillStyle = "rgba(230,236,240,0.10)";
+      ctx.beginPath();
+      ctx.moveTo(x0 + gw * 0.58, y0);
+      ctx.lineTo(x0 + gw * 0.7, y0);
+      ctx.lineTo(x0 + gw * 0.46, y1);
+      ctx.lineTo(x0 + gw * 0.34, y1);
+      ctx.closePath();
+      ctx.fill();
+    });
+    p.fill("ink", timber);
+    for (let k = 1; k < panes; k++) ctx.fillRect(x0 + Math.round(k * pw) - 4, y0, 8, gh);
+    ctx.fillRect(x0, y0 + Math.round(gh * B.transom), gw, 6);
+    if (drawn) {
+      p.stroke(OUTLINE, p.lineW * 0.6);
+      ctx.strokeRect(x0, y0, gw, gh);
+    }
+    p.shade(() => {
+      ctx.fillStyle = "rgba(0,0,0,0.40)";
+      ctx.fillRect(x0, y0, gw, 7);
+      ctx.fillRect(x0, y0, 6, gh);
+    });
+  }
   function shopVariantAt(p, w, groundY, kind) {
-    const { ctx } = p, cartoon = p.cartoon;
-    const frame = cartoon ? "#fffaf0" : "#e4dfd2";
+    const { ctx } = p, drawn = p.drawn;
+    const frame = drawn ? "#fffaf0" : "#e4dfd2";
     const outline = () => {
-      if (cartoon) {
+      if (drawn) {
         p.stroke(OUTLINE, p.lineW);
         ctx.lineJoin = "round";
         ctx.stroke();
@@ -28026,7 +28588,7 @@ void main() {
     if (kind === "shopCafe") {
       fascia(p, 24, 16, w - 48, 44);
       p.fill("wall", frame);
-      p.rr(24, 100, w - 48, groundY - 108, cartoon ? 8 : 2);
+      p.rr(24, 100, w - 48, groundY - 108, drawn ? 8 : 2);
       ctx.fill();
       outline();
       glassRect(p, 36, 112, w - 72, groundY - 196, 6);
@@ -28043,14 +28605,14 @@ void main() {
         for (let sx = 10; sx < w - 10; sx += 80) ctx.fillRect(sx, 66, 40, 34);
       });
       for (let cx = 60; cx < w - 40; cx += 110) {
-        p.fill("ink", cartoon ? "#3a2a20" : "#2c2a28");
+        p.fill("ink", drawn ? "#3a2a20" : "#2c2a28");
         ctx.fillRect(cx - 3, groundY - 52, 6, 44);
         p.fill("accent", "#ffffff");
         ctx.beginPath();
         ctx.ellipse(cx, groundY - 54, 28, 8, 0, 0, Math.PI * 2);
         ctx.fill();
         outline();
-        p.fill("ink", cartoon ? "#3a2a20" : "#2c2a28");
+        p.fill("ink", drawn ? "#3a2a20" : "#2c2a28");
         for (const dx of [-38, 30]) {
           ctx.fillRect(cx + dx, groundY - 40, 8, 32);
           ctx.fillRect(cx + dx - 4, groundY - 42, 16, 6);
@@ -28059,7 +28621,7 @@ void main() {
     } else if (kind === "shopWindow") {
       fascia(p, 18, 24, w - 36, 62);
       p.fill("wall", frame);
-      p.rr(24, 102, w - 48, groundY - 110, cartoon ? 8 : 2);
+      p.rr(24, 102, w - 48, groundY - 110, drawn ? 8 : 2);
       ctx.fill();
       outline();
       glassRect(p, 36, 114, w - 72, groundY - 134, 6);
@@ -28068,7 +28630,7 @@ void main() {
     } else if (kind === "shopDeli") {
       fascia(p, 24, 18, w - 48, 44);
       p.fill("wall", frame);
-      p.rr(24, 104, w - 48, groundY - 112, cartoon ? 8 : 2);
+      p.rr(24, 104, w - 48, groundY - 112, drawn ? 8 : 2);
       ctx.fill();
       outline();
       glassRect(p, 36, 116, w - 72, groundY - 196, 6);
@@ -28095,7 +28657,7 @@ void main() {
       });
       const produce = ["#e85a3c", "#f2b92e", "#7cb342", "#ee7f2c", "#c0392b", "#9ccc65"];
       for (let i = 0, cx = 40; cx < w - 60; cx += 62, i++) {
-        p.fill("ink", cartoon ? "#a0703f" : "#7a5a3a");
+        p.fill("ink", drawn ? "#a0703f" : "#7a5a3a");
         ctx.fillRect(cx, groundY - 70, 52, 54);
         p.shade(() => {
           ctx.fillStyle = produce[i % produce.length];
@@ -28109,17 +28671,17 @@ void main() {
     } else if (kind === "shopFlorist") {
       fascia(p, 24, 22, w - 48, 52);
       p.fill("wall", frame);
-      p.rr(24, 92, w - 48, groundY - 100, cartoon ? 8 : 2);
+      p.rr(24, 92, w - 48, groundY - 100, drawn ? 8 : 2);
       ctx.fill();
       outline();
       glassRect(p, 36, 104, w - 72, groundY - 124, 6);
       const blooms = ["#e84a7f", "#f2b92e", "#ffffff", "#c04fd0", "#ff7a45", "#e8573d"];
       for (let row = 0; row < 3; row++) for (let i = 0, cx = 30 + row * 14; cx < w - 40; cx += 44, i++) {
         const by = groundY - 14 - row * 34;
-        p.fill("ink", cartoon ? "#3f6f5a" : "#33473d");
+        p.fill("ink", drawn ? "#3f6f5a" : "#33473d");
         ctx.fillRect(cx, by - 26, 30, 26);
         p.shade(() => {
-          ctx.fillStyle = cartoon ? "#4caf50" : "#3f7d3a";
+          ctx.fillStyle = drawn ? "#4caf50" : "#3f7d3a";
           ctx.beginPath();
           ctx.arc(cx + 15, by - 30, 17, 0, Math.PI * 2);
           ctx.fill();
@@ -28134,7 +28696,7 @@ void main() {
     } else if (kind === "shopBike") {
       fascia(p, 18, 24, w - 36, 56);
       p.fill("wall", frame);
-      p.rr(24, 96, w - 48, groundY - 104, cartoon ? 8 : 2);
+      p.rr(24, 96, w - 48, groundY - 104, drawn ? 8 : 2);
       ctx.fill();
       outline();
       glassRect(p, 36, 108, w - 72, groundY - 128, 6);
@@ -28153,49 +28715,196 @@ void main() {
         ctx.lineTo(bx + 40 * s, by - 26 * s);
         ctx.stroke();
       };
-      p.stroke(cartoon ? OUTLINE : "#1c1c1c", 5);
+      p.stroke(drawn ? OUTLINE : "#1c1c1c", 5);
       for (let bx = 60; bx < w - 90; bx += 92) bike(bx, groundY - 70, 1);
-      p.stroke(cartoon ? "#2a9d8f" : "#2f3a40", 6);
+      p.stroke(drawn ? "#2a9d8f" : "#2f3a40", 6);
       for (let bx = 30; bx < w - 70; bx += 70) bike(bx, groundY - 18, 0.9);
     } else {
-      p.fill("ink", cartoon ? "#5a3b2c" : "#3d2a20");
-      ctx.fillRect(16, 168, w - 32, groundY - 176);
-      p.fill("ink", cartoon ? "#6d4a37" : "#4b3326");
-      for (let x = 30; x < w - 30; x += 70) ctx.fillRect(x, 182, 54, groundY - 200);
-      for (const cx of [w * 0.28, w * 0.66]) {
-        p.fill("wall", frame);
-        p.rr(cx - 62, 84, 124, 78, cartoon ? 8 : 2);
-        ctx.fill();
-        outline();
-        glassRect(p, cx - 52, 94, 104, 58, 4);
-        p.shade(() => {
-          ctx.fillStyle = cartoon ? "rgba(255,200,120,0.45)" : "rgba(255,180,90,0.30)";
-          ctx.fillRect(cx - 52, 94, 104, 58);
-        });
+      brownCafeAt(p, w, groundY);
+    }
+  }
+  function puiAt(p, w, h, kind) {
+    const { ctx } = p;
+    const x0 = Math.round(w * (1 - PUI.glassShare) / 2), x1 = w - x0, y0 = Math.round(h * PUI.glassTop), y1 = Math.round(h * (1 - PUI.riser));
+    const fT = Math.round(h * PUI.fasciaTop), fB = Math.round(h * PUI.fasciaBottom), f = PUI.framePx, gw = x1 - x0, gh = y1 - y0;
+    const bar = kind === "shopBar";
+    const frame = bar ? "#2a1a10" : p.drawn ? "#fffaf0" : "#2e2b28";
+    if (bar && !p.drawn) {
+      p.fill("ink", "#2e1c12");
+      ctx.fillRect(0, fB, w, h - fB);
+      p.shade(() => {
+        ctx.fillStyle = "rgba(255,220,170,0.06)";
+        for (let x = 6; x < w; x += 23) ctx.fillRect(x, fB, 2, h - fB);
+      });
+    }
+    if (!p.drawn && !bar) p.shade(() => {
+      ctx.fillStyle = "rgba(20,18,16,0.16)";
+      ctx.fillRect(0, fB, w, h - fB);
+    });
+    p.fill("accent", "#ffffff");
+    ctx.fillRect(0, fT, w, fB - fT);
+    p.fill("ink", "rgba(0,0,0,0.35)");
+    ctx.fillRect(0, fB, w, 4);
+    if (!p.drawn) p.shade(() => {
+      ctx.fillStyle = "rgba(0,0,0,0.38)";
+      ctx.fillRect(0, fT, w, 9);
+      ctx.fillStyle = "rgba(255,255,255,0.22)";
+      ctx.fillRect(0, fT, w, 2);
+      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      ctx.fillRect(0, fB - 6, w, 6);
+    });
+    p.shade(() => {
+      ctx.fillStyle = "rgba(0,0,0,0.30)";
+      ctx.fillRect(x0, y1, gw, h - y1 - 6);
+      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      ctx.fillRect(x0 + 12, y1 + 16, gw - 24, h - y1 - 34);
+      ctx.fillStyle = "rgba(255,255,255,0.12)";
+      ctx.fillRect(x0 + 12, h - 20, gw - 24, 2);
+    });
+    if (p.drawn || bar) {
+      p.fill("ink", frame);
+      ctx.fillRect(x0 - f, y0 - f, gw + 2 * f, gh + 2 * f);
+    }
+    p.shade(() => {
+      if (p.drawn) {
+        const g2 = ctx.createLinearGradient(0, y0, 0, y1);
+        g2.addColorStop(0, p.glass[0]);
+        g2.addColorStop(1, p.glass[1]);
+        ctx.fillStyle = g2;
+        ctx.fillRect(x0, y0, gw, gh);
+        return;
       }
-      p.stroke(OUTLINE, 5);
+      const g = ctx.createLinearGradient(0, y0, 0, y1);
+      if (bar) {
+        g.addColorStop(0, "#2a1a12");
+        g.addColorStop(1, "#170e09");
+      } else {
+        g.addColorStop(0, "#3a332c");
+        g.addColorStop(0.3, "#272320");
+        g.addColorStop(1, "#1b1815");
+      }
+      ctx.fillStyle = g;
+      ctx.fillRect(x0, y0, gw, gh);
+      if (bar) {
+        for (let k = 0; k < 5; k++) {
+          const cx = x0 + gw * (k + 0.5) / 5, cy = y0 + gh * (0.3 + 0.08 * (k % 2)), r = gw / 14;
+          const rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+          rg.addColorStop(0, "rgba(255,176,92,0.55)");
+          rg.addColorStop(1, "rgba(255,176,92,0)");
+          ctx.fillStyle = rg;
+          ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+        }
+        return;
+      }
+      const warm = kind === "shopDeli" || kind === "shopFlorist" || kind === "shopCafe" || kind === "groundShop" ? "255,196,128" : "236,214,180";
+      if (shopPassOn()) {
+        for (const [cx, cy, rr, a] of [[0.3, 0.5, 0.34, 0.16], [0.72, 0.56, 0.28, 0.12]]) {
+          const X = x0 + gw * cx, Y = y0 + gh * cy, R = gw * rr, rg = ctx.createRadialGradient(X, Y, 0, X, Y, R);
+          rg.addColorStop(0, `rgba(${warm},${a})`);
+          rg.addColorStop(1, `rgba(${warm},0)`);
+          ctx.fillStyle = rg;
+          ctx.fillRect(X - R, Y - R, 2 * R, 2 * R);
+        }
+        for (let x = x0 + gw / 8; x < x1; x += gw / 4) {
+          ctx.fillStyle = "rgba(255,228,184,0.45)";
+          ctx.fillRect(x - 4, y0 + gh * 0.33, 8, 3);
+        }
+        const sky2 = ctx.createLinearGradient(0, y0, 0, y0 + gh * 0.5);
+        sky2.addColorStop(0, "rgba(150,164,174,0.40)");
+        sky2.addColorStop(0.6, "rgba(130,144,154,0.16)");
+        sky2.addColorStop(1, "rgba(140,154,164,0)");
+        ctx.fillStyle = sky2;
+        ctx.fillRect(x0, y0, gw, gh * 0.5);
+        ctx.fillStyle = "rgba(214,222,228,0.08)";
+        ctx.beginPath();
+        ctx.moveTo(x0 + gw * 0.55, y0);
+        ctx.lineTo(x0 + gw * 0.72, y0);
+        ctx.lineTo(x0 + gw * 0.42, y1);
+        ctx.lineTo(x0 + gw * 0.25, y1);
+        ctx.closePath();
+        ctx.fill();
+        return;
+      }
+      const band = ctx.createLinearGradient(0, y0 + gh * 0.22, 0, y0 + gh * 0.72);
+      band.addColorStop(0, `rgba(${warm},0)`);
+      band.addColorStop(0.45, `rgba(${warm},0.20)`);
+      band.addColorStop(1, `rgba(${warm},0)`);
+      ctx.fillStyle = band;
+      ctx.fillRect(x0, y0 + gh * 0.22, gw, gh * 0.5);
+      for (const t of [0.34, 0.5, 0.66]) {
+        ctx.fillStyle = `rgba(${warm},0.16)`;
+        ctx.fillRect(x0 + 6, y0 + gh * t, gw - 12, 2);
+      }
+      const GOODS = ["86,74,62", "104,88,70", "70,72,74", "112,96,78", "92,70,58"];
+      for (let r = 0; r < 2; r++) for (let x = x0 + 10, k = 0; x < x1 - 22; x += 13 + (k * 7 + r * 5) % 11, k++) {
+        ctx.fillStyle = `rgba(${GOODS[(k * 3 + r) % GOODS.length]},0.38)`;
+        const hh = gh * (0.07 + 0.05 * ((k * 5 + r) % 4 / 3));
+        ctx.fillRect(x, y0 + gh * (0.48 + r * 0.16) - hh, 8 + k * 3 % 7, hh);
+      }
+      for (let x = x0 + gw / 10; x < x1; x += gw / 5) {
+        ctx.fillStyle = "rgba(255,226,180,0.35)";
+        ctx.fillRect(x - 5, y0 + 6, 10, 3);
+      }
+      const sky = ctx.createLinearGradient(0, y0, 0, y0 + gh * 0.42);
+      sky.addColorStop(0, "rgba(160,174,184,0.42)");
+      sky.addColorStop(0.55, "rgba(140,154,164,0.20)");
+      sky.addColorStop(1, "rgba(150,164,174,0)");
+      ctx.fillStyle = sky;
+      ctx.fillRect(x0, y0, gw, gh * 0.42);
+      ctx.fillStyle = "rgba(214,222,228,0.10)";
       ctx.beginPath();
-      ctx.moveTo(w - 30, 58);
-      ctx.lineTo(w - 96, 58);
-      ctx.stroke();
-      p.fill("accent", "#ffffff");
-      ctx.beginPath();
-      ctx.arc(w - 84, 92, 28, 0, Math.PI * 2);
+      ctx.moveTo(x0 + gw * 0.55, y0);
+      ctx.lineTo(x0 + gw * 0.72, y0);
+      ctx.lineTo(x0 + gw * 0.42, y1);
+      ctx.lineTo(x0 + gw * 0.25, y1);
+      ctx.closePath();
       ctx.fill();
-      outline();
+    });
+    if (p.pass === "mask") {
+      ctx.fillStyle = "#000";
+      ctx.fillRect(x0, y0, gw, gh);
+    }
+    if (!p.drawn && !bar) {
+      p.fill("wall", "#f6f3ec");
+      const tz = y0 + Math.round(gh * 0.27);
+      ctx.fillRect(x0, tz, gw, 8);
+      ctx.fillRect(x0 - f, y1, gw + 2 * f, 9);
+      p.shade(() => {
+        ctx.fillStyle = "rgba(0,0,0,0.45)";
+        ctx.fillRect(x0, tz + 8, gw, 4);
+        ctx.fillRect(x0 - f, y1 + 9, gw + 2 * f, 5);
+        ctx.fillRect(x0, y0, gw, 6);
+        ctx.fillRect(x0, y0, 5, gh);
+      });
+    }
+    p.fill("ink", frame);
+    if (p.drawn && (kind === "shopDeli" || kind === "shopFlorist" || kind === "shopCafe")) ctx.fillRect(x0, y0 + Math.round(gh * 0.22), gw, 6);
+    if (kind === "shopCafe") {
+      p.fill("ink", p.drawn ? "#ece6da" : "#5e564c");
+      ctx.fillRect(x0, y0 + Math.round(gh * 0.62), gw, Math.round(gh * 0.38));
+    }
+    if (bar) {
+      p.fill("ink", frame);
+      for (let k = 1; k < 5; k++) ctx.fillRect(x0 + Math.round(gw * k / 5) - 3, y0, 6, gh);
+      for (const t of [0.27, 0.62]) ctx.fillRect(x0, y0 + Math.round(gh * t), gw, 5);
+      p.shade(() => {
+        ctx.fillStyle = "rgba(0,0,0,0.45)";
+        ctx.fillRect(x0, y0, gw, 8);
+        ctx.fillRect(x0, y0, 7, gh);
+      });
     }
   }
   function ribbon(p, w, y, h) {
-    const { ctx } = p, cartoon = p.cartoon;
-    p.fill("ink", cartoon ? "#fffaf0" : "#cfd3d4");
+    const { ctx } = p, drawn = p.drawn;
+    p.fill("ink", drawn ? "#fffaf0" : "#cfd3d4");
     ctx.fillRect(14, y - 8, w - 28, h + 16);
-    if (cartoon) {
+    if (drawn) {
       p.stroke(OUTLINE, 6);
       ctx.strokeRect(14, y - 8, w - 28, h + 16);
     }
     p.shade(() => {
       const g = ctx.createLinearGradient(0, y, 0, y + h);
-      if (cartoon) {
+      if (drawn) {
         g.addColorStop(0, "#a9e0f7");
         g.addColorStop(1, "#5aa8d8");
       } else {
@@ -28209,13 +28918,13 @@ void main() {
       ctx.fillStyle = "#000";
       ctx.fillRect(24, y, w - 48, h);
     }
-    p.fill("ink", cartoon ? "#fffaf0" : "#cfd3d4");
+    p.fill("ink", drawn ? "#fffaf0" : "#cfd3d4");
     for (let mx = 24 + (w - 48) / 4; mx < w - 30; mx += (w - 48) / 4) ctx.fillRect(mx - 3, y, 6, h);
     p.fill("accent", "#ffffff");
     ctx.fillRect(14, y + h + 10, w - 28, 44);
   }
   function bayWindowGeometry(v, y, h, look2) {
-    const width = v.openingOccupancy !== void 0 ? BAY_PX * v.openingOccupancy / v.windows : (v.windows === 1 ? 150 : v.windows === 2 ? 112 : 82) * (v.proportions === "wide" ? 1.35 : v.proportions === "balanced" ? 1.12 : 1) * (look2 === "cartoon" ? 1.12 : 1);
+    const width = v.openingOccupancy !== void 0 ? BAY_PX * v.openingOccupancy / v.windows : (v.windows === 1 ? 150 : v.windows === 2 ? 112 : 82) * (v.proportions === "wide" ? 1.35 : v.proportions === "balanced" ? 1.12 : 1);
     const height = v.openingHeight !== void 0 ? Math.min((y === 70 || y === 76 ? GROUND_PX : STOREY_PX) * v.openingHeight, h * 1.18) : h * (v.proportions === "wide" ? 0.76 : v.proportions === "balanced" ? 0.88 : 1);
     return { width, y: y + (h - height) / 2, height };
   }
@@ -28239,6 +28948,28 @@ void main() {
       return;
     }
     for (let i = 0; i < v.windows; i++) windowAt(p, (i + 0.5) / v.windows * w - ww / 2, y, ww, h, v);
+    if (v.facadeAssembly === "french-balcony") frenchBalconyRails(p, v, w, ww, y, h);
+    if (v.facadeAssembly === "balcony-band" && (v.kind === "upper" || v.kind === "upperTall")) balconyBand(p, w);
+  }
+  var BALCONY_BAND_TOP_PX = STOREY_PX - 112;
+  function balconyBand(p, w) {
+    const { ctx } = p, top = BALCONY_BAND_TOP_PX;
+    p.fill("ink", p.drawn ? "#f2efe6" : "#c9c8c2");
+    ctx.fillRect(0, top, w, STOREY_PX - top);
+    p.fill("ink", p.drawn ? "#2a2d2e" : "#6d6e6b");
+    ctx.fillRect(0, top, w, 5);
+    p.fill("ink", p.drawn ? "#2a2d2e" : "#9c9b96");
+    ctx.fillRect(0, STOREY_PX - 8, w, 8);
+  }
+  function frenchBalconyRails(p, v, w, ww, y, h) {
+    const { ctx } = p, top = y + h * 0.64, bottom = y + h - 2, ink = p.drawn ? "#1f2224" : "#2a2d2e";
+    p.fill("ink", ink);
+    for (let i = 0; i < v.windows; i++) {
+      const x0 = (i + 0.5) / v.windows * w - ww / 2 - 4, width = ww + 8;
+      ctx.fillRect(x0, top, width, 5);
+      ctx.fillRect(x0, bottom - 3, width, 3);
+      for (let x = x0 + 9; x < x0 + width - 4; x += 11) ctx.fillRect(x, top + 5, 2, bottom - top - 8);
+    }
   }
   var isBareBay = (kind) => kind === "plain";
   function draw(p, v, w, h, brick) {
@@ -28263,7 +28994,7 @@ void main() {
       });
     }
     if (v.entranceAssembly === "raised-pilaster" && !isBareBay(v.kind)) {
-      p.fill("ink", p.cartoon ? "#fffaf0" : "#eee9de");
+      p.fill("ink", p.drawn ? "#fffaf0" : "#eee9de");
       for (const fraction of [0.26, 0.56, 0.84]) ctx.fillRect(0, h * fraction, w, 9);
     }
     const isShop = SHOP_KINDS.includes(v.kind);
@@ -28273,7 +29004,8 @@ void main() {
       if (!ground) ribbon(p, w, v.family === "curtain" ? 8 : v.kind === "attic" ? 120 : 70, v.family === "curtain" ? h - 24 : v.kind === "attic" ? 90 : 140);
       else if (isShop) {
         paintedGround(p, w, h);
-        if (v.trimDensity === "restrained") quietShopAt(p, w, h, v.kind);
+        if (retailGroundOn() && !RETAIL_HELD_KINDS.includes(v.kind)) puiAt(p, w, h, v.kind);
+        else if (v.trimDensity === "restrained") quietShopAt(p, w, h, v.kind);
         else if (v.kind === "groundShop") shopAt(p, w, h);
         else shopVariantAt(p, w, h, v.kind);
       } else {
@@ -28307,7 +29039,8 @@ void main() {
         if (v.kind === "groundDoor") quietDoorAt(p, v, h - 24);
       } else if (isShop) {
         paintedGround(p, w, h);
-        if (v.trimDensity === "restrained") quietShopAt(p, w, h, v.kind);
+        if (retailGroundOn() && !RETAIL_HELD_KINDS.includes(v.kind)) puiAt(p, w, h, v.kind);
+        else if (v.trimDensity === "restrained") quietShopAt(p, w, h, v.kind);
         else if (v.kind === "groundShop") shopAt(p, w, h);
         else shopVariantAt(p, w, h, v.kind);
       } else if (v.entranceAssembly === "raised-plain") {
@@ -28336,7 +29069,7 @@ void main() {
         windowAt(p, w * g.axis - g.width / 2, g.y, g.width, g.height, v);
       } else layoutWindows(p, v, w, 70, 150);
       if (v.archetype === "school") {
-        p.fill("ink", p.cartoon ? "#fff1cf" : "#c9c1ae");
+        p.fill("ink", p.drawn ? "#fff1cf" : "#c9c1ae");
         ctx.fillRect(0, h - 70, w, 8);
       }
       if (v.archetype === "c19") {
@@ -28346,7 +29079,7 @@ void main() {
     } else {
       const [y, wh] = v.kind === "upperTall" ? [26, 250] : v.kind === "attic" ? [96, 118] : [62, 188];
       if (v.archetype === "school" && !v.proportions) {
-        p.fill("ink", p.cartoon ? "#fff1cf" : "#c9c1ae");
+        p.fill("ink", p.drawn ? "#fff1cf" : "#c9c1ae");
         ctx.fillRect(0, 0, w, 16);
         ctx.fillRect(0, h - 10, w, 10);
         for (const cx of [0.3, 0.7]) {
@@ -28357,7 +29090,7 @@ void main() {
         p.fill("ink", p.stone);
         ctx.fillRect(0, h - (v.entranceAssembly === "raised-pilaster" ? 12 : v.trimDensity === "restrained" ? 4 : 12), w, v.entranceAssembly === "raised-pilaster" ? 12 : v.trimDensity === "restrained" ? 4 : 12);
         if (v.trimDensity !== "restrained") ctx.fillRect(0, y + wh + 4, w, 7);
-        if (p.cartoon) {
+        if (p.drawn) {
           p.stroke(OUTLINE, p.lineW * 0.5);
           ctx.strokeRect(0, h - 12, w, 12);
         }
@@ -28366,20 +29099,20 @@ void main() {
         ctx.fillRect(0, h - 7, w, 7);
       }
       if (v.kind === "upperTall" && v.archetype === "canal") {
-        p.fill("ink", p.cartoon ? "#fffaf0" : "#2b2b2b");
+        p.fill("ink", p.drawn ? "#fffaf0" : "#2b2b2b");
         ctx.fillRect(w * 0.1, y + wh - 40, w * 0.8, 6);
         for (let bx = w * 0.1; bx < w * 0.9; bx += 18) ctx.fillRect(bx, y + wh - 40, 4, 38);
       }
     }
     if (ground && !isShop && v.entranceAssembly !== "raised-plain") {
       p.shade(() => {
-        ctx.fillStyle = p.cartoon ? "rgba(40,24,24,0.30)" : "rgba(40,36,34,0.78)";
+        ctx.fillStyle = p.drawn ? "rgba(40,24,24,0.30)" : "rgba(40,36,34,0.78)";
         ctx.fillRect(0, h - 24, w, 24);
       });
     }
   }
   function bayTextures(v, brick, look2) {
-    const key = variantKey(v, look2), hit = cache.get(key);
+    const key = variantKey(v, look2) + (retailGroundOn() && SHOP_KINDS.includes(v.kind) && !RETAIL_HELD_KINDS.includes(v.kind) ? "|pui" : ""), hit = cache.get(key);
     if (hit) return hit;
     const w = BAY_PX, h = v.kind === "upper" || v.kind === "upperTall" || v.kind === "attic" || v.kind === "plain" ? STOREY_PX : GROUND_PX;
     const make = (pass) => {
@@ -28401,13 +29134,12 @@ void main() {
   var lat0 = embed?.lat ?? num("lat", 52.3742);
   var lng0 = embed?.lng ?? num("lng", 4.8817);
   var radius = num("radius", 160);
-  var look = q.get("look") === "photo" ? "photo" : "cartoon";
+  var look = q.get("look") === "storybook" ? "storybook" : "photo";
   var mode = q.get("mode") === "repeat" ? "repeat" : "aligned";
   var kx = 111320 * Math.cos(lat0 * Math.PI / 180);
   var ky = 110540;
   var local = ([lng, lat]) => [(lng - lng0) * kx, (lat - lat0) * ky];
   var ROOFS = {
-    cartoon: ["#b5574a", "#7f93a3", "#6b7785", "#a8786a", "#8a6f9c"],
     storybook: ["#b5574a", "#7f93a3", "#6b7785", "#a8786a"],
     photo: ["#8d5a48", "#7c8080", "#9a8f80", "#6e6a68"]
   };
@@ -28603,9 +29335,9 @@ void main() {
           o.geometry?.dispose();
         });
       }
-      scene.background = new Color(look === "cartoon" ? "#bfe3f5" : "#d9e6ee");
-      ground.material.color.set(look === "cartoon" ? "#f6efe0" : "#efeadf");
-      hemi.intensity = look === "cartoon" ? 2.2 : 1.5;
+      scene.background = new Color(look === "storybook" ? "#bfe3f5" : "#d9e6ee");
+      ground.material.color.set(look === "storybook" ? "#f6efe0" : "#efeadf");
+      hemi.intensity = look === "storybook" ? 2.2 : 1.5;
       world = buildWorld(features, brick, renderer);
       scene.add(world.group);
       const doorIndex = q.get("door");
@@ -28632,7 +29364,7 @@ void main() {
         modeButton.textContent = `Windows: ${mode === "aligned" ? "fitted to walls" : "repeating (today)"}`;
       };
       const lookButton = button("", () => {
-        look = look === "cartoon" ? "photo" : "cartoon";
+        look = look === "storybook" ? "photo" : "storybook";
         refresh();
         rebuild();
       });

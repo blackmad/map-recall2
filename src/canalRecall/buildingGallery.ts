@@ -5,7 +5,7 @@
 
 import { CELL_KINDS, CELL_PX, CELL_VARIANTS, paintCell, STYLE_DIMS } from './facadeCells.js';
 import { FACADE_STYLES, mutedWallHex } from './genericFacades.js';
-import { CARTOON_WALLS, CONTEXTUAL_BUILDING_COLOURS, FACADE_STYLE_COLOURS, PALETTES, PERIOD_WALLS, PHOTO_WALLS, ROOF_TONES, STORYBOOK_WALLS } from './look/palette.js';
+import { CONTEXTUAL_BUILDING_COLOURS, FACADE_STYLE_COLOURS, PALETTES, PERIOD_WALLS, PHOTO_WALLS, ROOF_TONES, STORYBOOK_WALLS } from './look/palette.js';
 import { BAY_ENTRIES, BAY_STYLES, bayVariant } from './bayLook.js';
 import { bayTextures, type Look } from './bayTextures.js';
 import { ROOF_CELL_KINDS, paintRoofCell } from './roofCells.js';
@@ -58,13 +58,12 @@ async function main() {
   }
 
   // 2. Bay looks.
-  const walls: Record<Look, readonly string[]> = { photo: PHOTO_WALLS, storybook: STORYBOOK_WALLS, cartoon: CARTOON_WALLS };
+  const walls: Record<Look, readonly string[]> = { photo: PHOTO_WALLS, storybook: STORYBOOK_WALLS };
   const blurbs: Record<Look, string> = {
     photo: 'Real brick photograph under drawn sash windows, shutters, fanlit doors; brick softened and lifted as in the game.',
     storybook: 'Softly painted, natural colours, thin outlines.',
-    cartoon: 'Flat bold colour, thick outlines, bigger windows; the game adds three-band cel shading.',
   };
-  for (const look of ['photo', 'storybook', 'cartoon'] as const) {
+  for (const look of ['photo', 'storybook'] as const) {
     const grid = section(`${look[0].toUpperCase()}${look.slice(1)}: bay drawings`, `${blurbs[look]} Every window style, shopfront type and bare wall for each period archetype (canal, school, modern).`);
     const palette = PALETTES[look];
     const cells = new Map<string, { colour: Uint8Array; mask: Uint8Array }>();
@@ -81,7 +80,7 @@ async function main() {
       calmBayLayers(colourArr, maskArr, 1, look);
       cells.set(`${entry.layer}`, { colour: colourArr, mask: maskArr });
       const arche = entry.archetype as 'canal' | 'c19' | 'school' | 'modern';
-      const wallHex = (look === 'cartoon' || look === 'storybook' ? walls[look] : PHOTO_WALLS)[(entry.layer * 3) % walls[look].length];
+      const wallHex = (look === 'storybook' ? walls[look] : PHOTO_WALLS)[(entry.layer * 3) % walls[look].length];
       const v = bayVariant(entry);
       const detail = `${v.windows}w ${v.shape}${v.shutters ? ' shutters' : ''}${v.paintedFrames ? ' painted' : ''}`;
       grid.append(tile(compose(colourArr, maskArr, hex(wallHex), hex(palette[arche].accents[(entry.layer * 5) % palette[arche].accents.length]), 150), `${entry.archetype} / ${entry.kind}`, entry.kind === 'upper' || entry.kind === 'ground' || entry.kind === 'groundDoor' ? detail : ''));
@@ -89,19 +88,19 @@ async function main() {
   }
 
   // 3. Roof and dormer textures.
-  const roofTex = section('Roof, dormer and flat-surface textures', 'One cell serves every roof colour. Each has a realistic and a toon (cartoon) version.');
-  for (const toon of [false, true]) for (const kind of ROOF_CELL_KINDS) {
-    const px = paintRoofCell(kind, toon), tint = hex(kind === 'tile' ? '#b5543a' : kind === 'slate' ? '#4a525d' : kind === 'dormer' ? '#a24d38' : '#d9b24c');
-    roofTex.append(tile(compose(opaque(px), maskFromAlpha(px), tint, [255, 255, 255], 140), `${kind}${toon ? ' (toon)' : ''}`));
+  const roofTex = section('Roof, dormer and flat-surface textures', 'One cell serves every roof colour.');
+  for (const kind of ROOF_CELL_KINDS) {
+    const px = paintRoofCell(kind), tint = hex(kind === 'tile' ? '#b5543a' : kind === 'slate' ? '#4a525d' : kind === 'dormer' ? '#a24d38' : '#d9b24c');
+    roofTex.append(tile(compose(opaque(px), maskFromAlpha(px), tint, [255, 255, 255], 140), kind));
   }
 
   // 4. Palettes.
-  const pal = section('Palettes', 'Wall colours per look, and the roof tones. Photo reds dominate; cartoon is a short sticker palette.');
-  pal.append(swatches(PHOTO_WALLS, 'Photo walls'), swatches(STORYBOOK_WALLS, 'Storybook walls'), swatches(CARTOON_WALLS, 'Cartoon walls'));
-  for (const look of ['photo', 'storybook', 'cartoon'] as const) for (const [period, hexes] of Object.entries(PERIOD_WALLS[look])) if (hexes) pal.append(swatches([...hexes], `${look} walls, ${period}`));
-  for (const look of ['procedural', 'photo', 'storybook', 'cartoon'] as const) pal.append(swatches([...ROOF_TONES[look].tile, ...ROOF_TONES[look].slate], `Roofs, ${look}`));
+  const pal = section('Palettes', 'Wall colours per look, and the roof tones. Photo reds dominate.');
+  pal.append(swatches(PHOTO_WALLS, 'Photo walls'), swatches(STORYBOOK_WALLS, 'Storybook walls'));
+  for (const look of ['photo', 'storybook'] as const) for (const [period, hexes] of Object.entries(PERIOD_WALLS[look])) if (hexes) pal.append(swatches([...hexes], `${look} walls, ${period}`));
+  for (const look of ['procedural', 'photo', 'storybook'] as const) pal.append(swatches([...ROOF_TONES[look].tile, ...ROOF_TONES[look].slate], `Roofs, ${look}`));
   pal.append(swatches(Object.values(MAT_HEX), `Landmark materials (${Object.keys(MAT_HEX).join(', ')})`));
-  for (const look of ['photo', 'storybook', 'cartoon'] as const) for (const arche of ['canal', 'c19', 'school', 'modern'] as const) pal.append(swatches(PALETTES[look][arche].accents, `${look} accents, ${arche}`));
+  for (const look of ['photo', 'storybook'] as const) for (const arche of ['canal', 'c19', 'school', 'modern'] as const) pal.append(swatches(PALETTES[look][arche].accents, `${look} accents, ${arche}`));
   void BAY_STYLES;
 
   // 5. Roof and gable 3D thumbnails.

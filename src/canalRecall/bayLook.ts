@@ -1,4 +1,4 @@
-// Which bay textures the in-game layer uses for the `cartoon` and `photo`
+// Which bay textures the in-game layer uses for the `storybook` and `photo`
 // looks (the per-bay drawing lives in `bayTextures.ts`, from the standalone
 // rendering spike). The spike builds one mesh per variant; here the variants
 // are a small fixed set so they fit one texture array and one draw per tile:

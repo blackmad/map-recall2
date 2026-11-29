@@ -98,7 +98,7 @@ try{
     const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);document.body.append(renderer.domElement);
     const scene=new THREE.Scene();scene.background=new THREE.Color('#bfd9e6');
     const set=await buildLookTextures(THREE,look,renderer.capabilities.getMaxAnisotropy());
-    const material=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:VERTEX,fragmentShader:FRAGMENT,uniforms:{cells:{value:set.colour},masks:{value:set.mask},bands:{value:look==='cartoon'?3:0},flatColour:{value:0},cityFade:{value:1}},side:THREE.FrontSide});
+    const material=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,vertexShader:VERTEX,fragmentShader:FRAGMENT,uniforms:{cells:{value:set.colour},masks:{value:set.mask},flatColour:{value:0},cityFade:{value:1}},side:THREE.FrontSide});
     const architectureStreets=catalog.streetFrontPaths?.length ? window.StreetStage.streetSegments(catalog.streetFrontPaths,ORIGIN) : [];
     const allStreets=Float32Array.from([...input.streets,...architectureStreets]);
     const geometries=[],stats=[];

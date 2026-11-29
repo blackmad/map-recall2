@@ -138,7 +138,7 @@ export const WINDOW_SDF_TOUCH_DEFAULT = false;
  * tier (roofTier.ts cellTier, texels per device pixel, the rule that already keeps sub-4 px windows from stippling).
  * - Looks with analytic windows (photo, procedural; `windowSdf` on): the depth fade still flattens the painted cell
  *   (brick, trim) under them; only the box-filtered frames and glass outlast it (they also have their own size fade).
- * - Looks with painted windows only (storybook, cartoon: drawn looks have no window table): the cell keeps its detail
+ * - Looks with painted windows only (storybook: the drawn look has no window table): the cell keeps its detail
  *   until the footprint tier flattens it.
  * The haze and desaturation of the depth fade are unchanged. No geometry, texture or uniform: one define (FAR_WINDOWS)
  * on the facade chunk programs. Faces with degenerate UVs (the far tier's SHL1 prisms, UV 0) keep the depth-fade blend,

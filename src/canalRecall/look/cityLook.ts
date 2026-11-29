@@ -613,7 +613,6 @@ const FRAGMENT_DECLS = /* glsl */ `
 precision highp sampler2DArray;
 uniform sampler2DArray cells;
 uniform sampler2DArray masks;
-uniform float bands;
 uniform float flatColour;
 uniform float cityFade;
 uniform float wallGain;
@@ -704,8 +703,7 @@ ${FRAGMENT_CELL}
   }
   if (flatColour > 0.5) cityC = vTint;
   cityC = hlDesat(cityC, vHighlight);
-  float shade = bands > 0.5 ? floor(vShade * bands + 0.5) / bands : vShade;
-  gl_FragColor = vec4(cityC * shade, 1.0);
+  gl_FragColor = vec4(cityC * vShade, 1.0);
 #ifdef CELL_DEBUG_RHO
   gl_FragColor = vec4(cellDebugColour(vLayer), 1.0);
 #endif
@@ -733,7 +731,6 @@ if (cityForce > 0.5) vHighlight = cityForce;
 #endif
 ${FACADE_RECORD_VERTEX_BODY}`;
 const RECORD_FRAGMENT_DECLS = /* glsl */ `
-uniform float bands;
 uniform float flatColour;
 uniform float cityFade;
 uniform float wallGain;
@@ -759,7 +756,6 @@ export type CityLookUniforms = {
   masks: { value: any };
   slotBase: { value: number };
   slotParams: { value: any[] };
-  bands: { value: number };
   flatColour: { value: number };
   cityFade: { value: number };
   /** Lit chunks: gain on wall-masked bay texels (look/palette.ts `litWallGain`). */
@@ -799,7 +795,6 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     masks: init.masks ?? { value: null },
     slotBase: init.slotBase ?? { value: 0 },
     slotParams: init.slotParams ?? { value: slotParams().map(p => new THREE.Vector4(...p)) },
-    bands: init.bands ?? { value: 0 },
     flatColour: init.flatColour ?? { value: 0 },
     cityFade: init.cityFade ?? { value: 1 },
     wallGain: init.wallGain ?? { value: 1 },

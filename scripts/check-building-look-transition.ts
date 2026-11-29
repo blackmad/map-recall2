@@ -59,27 +59,26 @@ t.setFeatures([f]); while (t.pending.length) t.pending.shift()();
 const worker: WorkerStub = poolWorker(), first = worker.messages.at(-1); deliver(first);
 const firstMesh = t.chunks.get(first.key).mesh;
 assert.equal(firstMesh.material.uniforms.cells.value.name, 'photo');
-// An old PHOTO job is in flight when CARTOON is requested.
+// An old PHOTO job is in flight when STORYBOOK is requested.
 t.rebuild(first.key, [f]); const obsolete = worker.messages.at(-1);
-const cartoon = deferred(); t.texturesFor = (look: string) => look === 'cartoon' ? cartoon.promise : Promise.resolve(textures(look));
-const pendingCartoon = t.setLook('cartoon');
+const storybook = deferred(); t.texturesFor = (look: string) => look === 'storybook' ? storybook.promise : Promise.resolve(textures(look));
+const pendingStorybook = t.setLook('storybook');
 deliver(obsolete);
 assert.equal(t.chunks.get(first.key).mesh, firstMesh, 'request synchronously invalidates old worker replies before textures resolve');
 assert.equal(firstMesh.material.uniforms.cells.value.name, 'photo', 'resident geometry retains its matching old atlas while a new one loads');
-cartoon.resolve(textures('cartoon')); await pendingCartoon;
-assert.equal(firstMesh.material.uniforms.cells.value.name, 'photo', 'activating CARTOON does not recolor old PHOTO geometry through a shared material');
-while (t.pending.length) t.pending.shift()(); const cartoonJob = worker.messages.at(-1); deliver(cartoonJob);
-const cartoonMesh = t.chunks.get(first.key).mesh;
-assert.notEqual(cartoonMesh, firstMesh);
-assert.equal(cartoonMesh.material.uniforms.cells.value.name, 'cartoon', 'new geometry and its palette/atlas install together');
-assert.equal(cartoonMesh.material.uniforms.bands.value, 3);
+storybook.resolve(textures('storybook')); await pendingStorybook;
+assert.equal(firstMesh.material.uniforms.cells.value.name, 'photo', 'activating STORYBOOK does not recolor old PHOTO geometry through a shared material');
+while (t.pending.length) t.pending.shift()(); const storybookJob = worker.messages.at(-1); deliver(storybookJob);
+const storybookMesh = t.chunks.get(first.key).mesh;
+assert.notEqual(storybookMesh, firstMesh);
+assert.equal(storybookMesh.material.uniforms.cells.value.name, 'storybook', 'new geometry and its palette/atlas install together');
 // Return to the original mode while a different texture request is still unresolved.
 const slowProcedural = deferred(); t.texturesFor = (look: string) => look === 'procedural' ? slowProcedural.promise : Promise.resolve(textures(look));
 const older = t.setLook('procedural'), latest = t.setLook('photo'); await latest;
 slowProcedural.resolve(textures('procedural')); await older;
 assert.equal(t.getLook(), 'photo'); assert.equal(t.material.uniforms.cells.value.name, 'photo', 'the most recent request wins even if old textures resolve last');
-deliver(cartoonJob);
-assert.equal(t.chunks.get(first.key).mesh, cartoonMesh, 'a previous mode cannot replace geometry after the next mode is ready');
+deliver(storybookJob);
+assert.equal(t.chunks.get(first.key).mesh, storybookMesh, 'a previous mode cannot replace geometry after the next mode is ready');
 while (t.pending.length) t.pending.shift()(); deliver(worker.messages.at(-1));
 assert.equal(t.chunks.get(first.key).mesh.material.uniforms.cells.value.name, 'photo');
 // A cached older feature list must not overwrite a tile that changed while awaiting its reply.
