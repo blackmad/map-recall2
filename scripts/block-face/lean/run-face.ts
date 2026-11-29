@@ -25,6 +25,7 @@ import {faceCapTokens, faceTokens, readLedger, type Backend} from '../../lib/mod
 import {keepInFamily, type WallFamily} from '../../../src/canalRecall/blockFace/lean/frontRead.ts';
 import {applyFrontRead, frontRead} from './front-read.ts';
 import {compareRound} from './compare.ts';
+import {applyPatches} from '../../../src/canalRecall/blockFace/lean/comparePatch.ts';
 import {faceFacts, FACES, LEAN_OUT} from './facts.ts';
 import {partitionFace} from './partition.ts';
 import {authorFace} from './author.ts';
@@ -189,11 +190,30 @@ export async function runFace(face: string, o: RunOptions = {}) {
       compare.push({round: k, tokens: cr.usage.total, error: cr.error, note: cr.answer?.note, applied, refused: refused.map(x => ({patch: x.patch, why: x.why}))});
       console.log(`${face} compare r${k}: ${applied.length} applied, ${refused.length} refused${cr.error ? ` (${cr.error})` : ''}; ${cr.answer?.note ?? ''}`);
       if (!applied.length) break;
+      const before = JSON.parse(JSON.stringify({designs: fd.designs, plots: fd.plots}));
       fd.designs = cr.fd.designs; fd.plots = cr.fd.plots;
       keepFamilies();
       intent = expandToIntent(fd);
-      try { final = await selfCheck(ff, intent, designOf, `c${k}`, rowEaves); }
-      catch (e) { compare.push({round: k, compileError: (e as Error).message.split('\n')[0]}); break; }
+      // A patch the validator passed can still be refused by the compiler (schuyt-18-34: "Unsupported projecting balcony
+      // platform"): the round's patches on that plot (and on its design) are rolled back and the rest recompiled, twice at most.
+      let compiled: SelfCheckRun | null = null, kept = applied;
+      for (let t = 0; t < 3 && !compiled; t++) {
+        try { compiled = await selfCheck(ff, intent, designOf, `c${k}`, rowEaves); }
+        catch (e) {
+          const msg = (e as Error).message.split('\n')[0], m = /^(\d{16})/.exec(msg), bad = m ? number(m[1]) : 0;
+          const badDesign = bad ? before.plots[bad - 1]?.design : undefined;
+          const keep = kept.filter(p => !(p.op === 'split' ? p.plot === bad : (p.plot ?? null) === bad || (p.plot == null && p.design === badDesign)));
+          compare.push({round: k, compileError: msg, rolledBack: kept.length - keep.length});
+          if (!bad || keep.length === kept.length) break;
+          kept = keep;
+          const redo = applyPatches({...fd, designs: JSON.parse(JSON.stringify(before.designs)), plots: JSON.parse(JSON.stringify(before.plots))}, kept);
+          fd.designs = redo.fd.designs; fd.plots = redo.fd.plots;
+          keepFamilies();
+          intent = expandToIntent(fd);
+        }
+      }
+      if (!compiled) { fd.designs = before.designs; fd.plots = before.plots; intent = expandToIntent(fd); break; }
+      final = compiled;
       rounds.push(final);
       judgeNote = `after compare round ${k}; the previous round changed ${applied.map(p => p.op === 'split' ? `split plot ${p.plot}` : `${p.plot ? `plot ${p.plot}` : p.design} ${p.field}`).join(', ')}`;
     }

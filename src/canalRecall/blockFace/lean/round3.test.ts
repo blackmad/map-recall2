@@ -108,3 +108,22 @@ test('a shop restored with its ground use, in one unit (a shop ground without a 
   assert.deepEqual(back.outcomes.map(o => o.applied), [true, true]);
   assert.equal(back.fd.plots[1].groundFloor.use, 'shop');
 });
+
+test('patches the model writes without front/plot keys, coupled fields kept consistent, split shares the axes', () => {
+  const fd = designsFromIntent(schuyt());
+  const loose = (o: Record<string, unknown>) => o as unknown as Patch;
+  const patches: Patch[] = [
+    loose({op: 'set', plot: 3, scope: 'front', field: 'balconies', valueJson: JSON.stringify({storeys: [1, 2], bays: [1], style: 'guard', projecting: true}), why: 'a'}),
+    loose({op: 'set', plot: 3, scope: 'front', field: 'balconies.style', valueJson: '"stone-console"', why: 'consoles'}),
+    loose({op: 'split', plot: 4, houses: 2, why: 'two houses'}),
+    loose({op: 'set', plot: 5, scope: 'front', field: 'storeys', valueJson: '5', why: 'one storey more'}),
+  ];
+  const {fd: out, outcomes} = applyPatches(fd, patches);
+  assert.deepEqual(outcomes.map(o => o.applied), [true, true, true, true], JSON.stringify(outcomes.filter(o => !o.applied)));
+  const intent = expandToIntent(out);
+  assert.equal(intent.houses[2].design!.fronts[0].balconies?.style, 'stone-console');
+  assert.equal((intent.houses[2].design!.fronts[0].balconies as any).projecting, undefined);
+  const before = fd.designs.find(d => d.id === fd.plots[3].design)!.design!.fronts[0].bays as number;
+  assert.equal(intent.houses[3].design!.fronts[0].bays, Math.max(1, Math.round(before / 2)));
+  assert.equal(intent.houses[4].design!.fronts[0].storeys, 5);
+});

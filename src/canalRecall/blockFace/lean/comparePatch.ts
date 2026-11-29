@@ -14,7 +14,7 @@
  */
 import type {BlockFaceIntent, GroundFloorUse, HouseDesign} from '../intent.ts';
 import {GROUND_USES, validateBlockFace} from '../intent.ts';
-import {CROWN_BODY_KEYS, CROWN_KEYS, GROUND_KEYS, resolvePlacement, type HouseTypeIntent} from '../houseType.ts';
+import {CROWN_BODY_KEYS, CROWN_KEYS, GROUND_KEYS, resizePerStorey, resolvePlacement, type HouseTypeIntent} from '../houseType.ts';
 import {expandToIntent, type FaceDesigns, type LeanDesign, type LeanPlot} from './designs.ts';
 
 export type PatchScope = 'front' | 'roof' | 'palette';
@@ -127,23 +127,57 @@ function detach(fd: FaceDesigns, i: number): string {
 }
 const designRhythm = (d: LeanDesign) => d.type?.rhythm;
 
+/** Crown fields that only stand with a gable over the cornice (a front set to a plain top drops them). */
+const GABLE_ONLY = (CROWN_KEYS as readonly string[]).filter(k => k !== 'gable');
+
+/**
+ * Sets one front field with the kit's coupled fields kept consistent, so a patch that is right on its own is not refused
+ * for a field it did not touch (schuyt-18-34 round 3: a stone-console balcony refused for the old `projecting`, a cornice
+ * top refused for the old `crownAt`, four storeys refused for three `storeyHeights`).
+ */
 function applyToFront(front: Record<string, unknown>, field: string, value: unknown) {
+  const top = field.split('.')[0];
   // A shop and a ground front exclude each other, and a ground front stands on the street.
-  if (value !== null && field.split('.')[0] === 'shopfront') delete front.groundFront;
-  if (value !== null && field.split('.')[0] === 'groundFront') { delete front.shopfront; front.basement = 'none'; }
+  if (value !== null && top === 'shopfront') delete front.groundFront;
+  if (value !== null && top === 'groundFront') { delete front.shopfront; front.basement = 'none'; }
+  if (top === 'storeys' && typeof value === 'number' && typeof front.storeys === 'number' && value !== front.storeys) {
+    Object.assign(front, resizePerStorey(front as never, front.storeys, value));
+  }
+  if (top === 'storeyHeights' && Array.isArray(value) && typeof front.storeys === 'number' && value.length !== front.storeys && value.length !== front.storeys + 1) {
+    Object.assign(front, resizePerStorey(front as never, front.storeys, value.length));
+    front.storeys = value.length;
+  }
+  if (top === 'gable' && (value === 'cornice' || value === 'flat')) for (const k of GABLE_ONLY) delete front[k];
   setPath(front, field, value);
+  const bal = front.balconies as Record<string, unknown> | undefined;
+  if (bal && (top === 'balconies') && bal.style === 'stone-console') delete bal.projecting;
+  if (bal && (top === 'balconies') && bal.rail !== undefined && bal.style !== 'timber-bracketed' && bal.style !== 'stone-console') delete bal.rail;
 }
 
+/** A model leaves optional keys out where the schema says null: plot/design/front absent means null. */
+export function normalisePatch(p: Patch): Patch {
+  if (p.op !== 'set') return p;
+  return {...p, plot: p.plot ?? null, design: p.design ?? null, front: p.front ?? null, scope: p.scope ?? 'front', valueJson: p.valueJson ?? 'null'};
+}
+
+/** Placement fields of a plot on a shared type (a named crown or ground variant, the mirror). */
+const PLACEMENT_FIELDS = new Set(['crown', 'ground', 'mirror']);
+
 /** Applies one patch to the designs in place. Throws with the reason when it cannot apply. */
-export function applyPatch(fd: FaceDesigns, patch: Patch): void {
-  const n = fd.plots.length;
+export function applyPatch(fd: FaceDesigns, raw: Patch): void {
+  const patch = normalisePatch(raw), n = fd.plots.length;
   if (patch.op === 'split') {
     const i = patch.plot - 1;
     if (!(i >= 0 && i < n)) throw Error(`no plot ${patch.plot}`);
     const id = detach(fd, i), d = fd.designs.find(x => x.id === id)!.design!;
     if (d.fronts.length > 1) throw Error(`plot ${patch.plot} already draws ${d.fronts.length} fronts`);
     const f0 = d.fronts[0], k = Math.max(2, Math.min(4, patch.houses));
-    d.fronts = Array.from({length: k}, (_, j) => ({...clone(f0), id: `h${j}`, share: +(1 / k).toFixed(4)})) as HouseDesign['fronts'];
+    // Each house takes its share of the window axes; per-axis widths and the axis grid no longer apply.
+    const part = clone(f0) as unknown as Record<string, unknown>;
+    if (typeof part.bays === 'number') part.bays = Math.max(1, Math.round(part.bays / k));
+    else if (Array.isArray(part.bays)) part.bays = (part.bays as number[]).map(b => Math.max(1, Math.round(b / k)));
+    for (const key of ['bayWidths', 'axisGrid', 'storeyAxes', 'axisWindows', 'gridAt']) delete part[key];
+    d.fronts = Array.from({length: k}, (_, j) => ({...clone(part), id: `h${j}`, share: +(1 / k).toFixed(4)})) as unknown as HouseDesign['fronts'];
     return;
   }
   let value: unknown;
@@ -167,6 +201,14 @@ export function applyPatch(fd: FaceDesigns, patch: Patch): void {
   if (shared) { patchType(shared, patch, value); return; }
   for (const i of targets) {
     const d = fd.designs.find(x => x.id === fd.plots[i].design)!;
+    if (d.type && patch.scope === 'front' && PLACEMENT_FIELDS.has(patch.field)) {
+      if (patch.field === 'crown' && !(typeof value === 'string' && d.type.crowns[value])) throw Error(`design ${d.id} has no crown variant ${String(value)} (has ${Object.keys(d.type.crowns).join(', ')})`);
+      if (patch.field === 'ground' && typeof value === 'string' && !d.type.grounds?.[value]) throw Error(`design ${d.id} has no ground variant ${value} (has ${Object.keys(d.type.grounds ?? {}).join(', ') || 'none'})`);
+      const p = fd.plots[i], placement = {...(p.placement ?? {})} as Record<string, unknown>;
+      if (value === null) delete placement[patch.field]; else placement[patch.field] = value;
+      fd.plots[i] = {...p, placement: placement as LeanPlot['placement']};
+      continue;
+    }
     // One plot of a shared type, a body field: a placement override; a crown/ground/roof/palette field: its own design.
     if (d.type && patch.scope === 'front' && !isCrown(top) && !isGround(top) && !patch.field.includes('.') && patch.front === null) {
       const p = fd.plots[i];
@@ -193,7 +235,7 @@ function patchType(t: HouseTypeIntent, patch: FieldPatch, value: unknown) {
     for (const g of Object.values(t.grounds)) applyToFront(g as Record<string, unknown>, patch.field, value);
     return;
   }
-  setPath(t.body as unknown as Record<string, unknown>, patch.field, value);
+  applyToFront(t.body as unknown as Record<string, unknown>, patch.field, value);
 }
 
 export interface PatchOutcome { patch: Patch; applied: boolean; why?: string }
@@ -213,17 +255,21 @@ export function applyPatches(fd: FaceDesigns, patches: Patch[], validate: (i: Bl
   for (const p of patches) if (p.op === 'split') { units.push([p]); used.add(p); }
   for (const p of patches) if (isUse(p) && p.plot !== null) { const u = [p, ...patches.filter(shopOf(p.plot))]; u.forEach(x => used.add(x)); units.push(u); }
   for (const p of patches) if (!used.has(p)) units.push([p]);
-  for (const unit of units) {
+  const tryUnit = (unit: Patch[]): string | null => {
     const next = clone(cur);
-    try {
-      for (const patch of unit) applyPatch(next, patch);
-      validate(expandToIntent(next));
-      cur = next;
-      for (const patch of unit) outcomes.push({patch, applied: true});
-    } catch (e) {
-      const why = String((e as Error).message).split('\n').slice(0, 3).join(' | ').slice(0, 300);
-      for (const patch of unit) outcomes.push({patch, applied: false, why});
-    }
+    try { for (const patch of unit) applyPatch(next, patch); validate(expandToIntent(next)); cur = next; return null; }
+    catch (e) { return String((e as Error).message).split('\n').slice(0, 3).join(' | ').slice(0, 300); }
+  };
+  const refused: {unit: Patch[]; why: string}[] = [];
+  for (const unit of units) { const why = tryUnit(unit); if (why) refused.push({unit, why}); else for (const patch of unit) outcomes.push({patch, applied: true}); }
+  // Second pass: patches refused alone that touch the same plot front together (storeys with storeyHeights, bays with
+  // bayWidths) are tried as one unit.
+  const key = (p: Patch) => { const q = normalisePatch(p); return q.op === 'set' ? `${q.plot}|${q.design}|${q.front}` : `split|${q.plot}`; };
+  const groups = new Map<string, {unit: Patch[]; why: string}[]>();
+  for (const r of refused) groups.set(key(r.unit[0]), [...(groups.get(key(r.unit[0])) ?? []), r]);
+  for (const g of groups.values()) {
+    const all = g.flatMap(r => r.unit), why = g.length > 1 ? tryUnit(all) : g[0].why;
+    for (const r of g) for (const patch of r.unit) outcomes.push(why ? {patch, applied: false, why: g.length > 1 ? r.why : why} : {patch, applied: true});
   }
   return {fd: cur, outcomes};
 }
