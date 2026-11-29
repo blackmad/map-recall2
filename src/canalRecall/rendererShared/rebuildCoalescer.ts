@@ -30,25 +30,32 @@ export interface RebuildCoalescerDeps {
   after(ms: number, cb: () => void): () => void;
 }
 
+/** Why a rebuild was asked for (smoothness lane trees-street, cp3 §3): the hitch mark's id, so a dump says what triggered it. */
+export type RebuildReason = 'view' | 'tile' | 'tile-drop' | 'ground' | 'thin' | 'setting' | 'other';
+
 export class RebuildCoalescer {
   /** Rebuilds requested and rebuilds run (diagnostics: requests - runs were coalesced away). */
   readonly stats = { requests: 0, runs: 0 };
+  /** Rebuilds run, by reason id (the reasons requested since the previous run, sorted and joined with '+'). */
+  readonly byReason: Record<string, number> = Object.create(null);
   private dirty = false;
+  private readonly reasons = new Set<string>();
   private cancelPending: (() => void) | null = null;
   private lastRun = -Infinity;
 
   /**
-   * `run` does the rebuild; it is called only while dirty. `sync`: every request runs at once (the flag's off state).
+   * `run` does the rebuild; it is called only while dirty, with the reason id. `sync`: every request runs at once (the flag's off state).
    */
   /** `minGapMs` may be a function read at each schedule (`?arrivalPace=trees`: a longer gap from the air, engine/arrivalPace.ts). */
-  constructor(private readonly run: () => void, private readonly deps: RebuildCoalescerDeps = browserDeps(), readonly sync = false, readonly minGapMs: number | (() => number) = REBUILD_MIN_GAP_MS) {}
+  constructor(private readonly run: (reason: string) => void, private readonly deps: RebuildCoalescerDeps = browserDeps(), readonly sync = false, readonly minGapMs: number | (() => number) = REBUILD_MIN_GAP_MS) {}
 
   /** Is a rebuild waiting? */
   get pending(): boolean { return this.dirty; }
 
-  request(): void {
+  request(reason: RebuildReason = 'other'): void {
     this.stats.requests++;
-    if (this.sync) { this.stats.runs++; this.run(); return; }
+    if (this.sync) { this.stats.runs++; this.byReason[reason] = (this.byReason[reason] ?? 0) + 1; this.run(reason); return; }
+    this.reasons.add(reason);
     this.dirty = true;
     if (!this.cancelPending) this.schedule();
   }
@@ -64,6 +71,7 @@ export class RebuildCoalescer {
   /** Drop a waiting rebuild. */
   cancel(): void {
     this.dirty = false;
+    this.reasons.clear();
     this.cancelPending?.();
     this.cancelPending = null;
   }
@@ -82,7 +90,10 @@ export class RebuildCoalescer {
     this.dirty = false;
     this.lastRun = this.deps.now();
     this.stats.runs++;
-    this.run();
+    const reason = this.reasons.size === 1 ? this.reasons.values().next().value as string : [...this.reasons].sort().join('+') || 'other';
+    this.reasons.clear();
+    this.byReason[reason] = (this.byReason[reason] ?? 0) + 1;
+    this.run(reason);
   }
 }
 
