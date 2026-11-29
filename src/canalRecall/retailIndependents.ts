@@ -52,9 +52,9 @@ export function retailIndieOn(): boolean {
  *      staged and undrawn; a later look (no board unless the photo has one) can re-run the A/B. */
 export const INDIE_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['takeaway', 'boutique', 'minimarket', 'coffeeBar']);
 /** Lane retail-r2-20261129: the templates round 2 adds or re-looks (`?retailIndie2=0` off). */
-export const INDIE_R2: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['eatery', 'beautySalon', 'jeweller', 'furnishing', 'laundry', 'fishmonger']);
+export const INDIE_R2: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['eatery', 'jeweller', 'furnishing', 'laundry', 'fishmonger']);
 /** Round 2's that won their blind A/B (INDIE_R2_VERDICTS); drawn only with `retailIndie2` on. */
-export const INDIE_R2_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['eatery', 'beautySalon', 'jeweller', 'furnishing', 'laundry', 'fishmonger']);
+export const INDIE_R2_ACCEPTED: ReadonlySet<IndieTemplate> = new Set<IndieTemplate>(['eatery', 'jeweller', 'furnishing', 'laundry', 'fishmonger']);
 export const isIndieTemplate = (t: string): t is IndieTemplate => (INDIE_TEMPLATES as readonly string[]).includes(t);
 /** An indie template draws: the flag is on and it won its A/B (round 2's: with `retailIndie2` on, round 1's: not re-looked). */
 export const indieDrawn = (t: string): boolean => isIndieTemplate(t) && retailIndieOn()
@@ -113,6 +113,8 @@ export const INDIE_LOOKS: Record<IndieTemplate, IndieLook> = {
  * (a treatment chair and a nail table: goods `beauty`) behind white frames.
  */
 export const INDIE_R2_LOOKS: Partial<Record<IndieTemplate, Partial<IndieLook>>> = {
-  eatery: { fascia: '#2b2724', letters: '#d9b56a', goods: 'dining', face: 'serif', lit: false, board: 'frame', glassWord: { ink: '#d9b56a', ground: '#241b15', at: 0.5 } },
+  // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
+  // wrong" (the panoramas letter the head board); the name goes on the dark board.
+  eatery: { fascia: '#2b2724', letters: '#d9b56a', goods: 'dining', face: 'serif', lit: false, board: 'frame' },
   beautySalon: { fascia: '#ece8e2', letters: '#5a4650', goods: 'beauty', face: 'script', lit: true, frame: '#ece8e2', board: 'frame', glassWord: { ink: '#6a4a58', ground: '#dedad7', at: 0.5 } },
 };

@@ -787,7 +787,7 @@ const LIT: Partial<Record<GoodsKind, number>> = {
   automatiek: 1, fastfood: 0.7, bowls: 0.75, optician: 0.85, bread: 0.7, butcher: 0.8, frites: 0.75, bainMarie: 0.7, doner: 0.7,
   coffeeshop: 0.2, smartshop: 0.35, redWindow: 1, tattoo: 0.3, brownBar: 0.25, liquor: 0.45, cosmetics: 0.5, hair: 0.8, books: 0.55, cheese: 0.6, pancakes: 0.55,
   sports: 0.85, outdoor: 0.6, luggage: 0.85, lingerie: 0.4,
-  dining: 0.15, jewels: 0.35, furnishing: 0.45, laundry: 0.8, fish: 0.8, beauty: 0.75,
+  dining: 0.15, jewels: 0.35, furnishing: 0.45, laundry: 0.55, fish: 0.6, beauty: 0.75,
 };
 
 /**

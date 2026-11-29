@@ -1,0 +1,128 @@
+{
+ "front-01": {
+  "A": "with",
+  "B": "today",
+  "category": "eatery",
+  "name": "Zondag",
+  "street": "Javastraat"
+ },
+ "front-02": {
+  "A": "with",
+  "B": "today",
+  "category": "eatery",
+  "name": "Sushi Only",
+  "street": "Van Woustraat"
+ },
+ "front-03": {
+  "A": "today",
+  "B": "with",
+  "category": "eatery",
+  "name": "Il Boccalino",
+  "street": "Utrechtsestraat"
+ },
+ "front-04": {
+  "A": "with",
+  "B": "today",
+  "category": "eatery",
+  "name": "De Japanner",
+  "street": "Albert Cuypstraat"
+ },
+ "front-05": {
+  "A": "today",
+  "B": "with",
+  "category": "laundry",
+  "name": "KINKER",
+  "street": ""
+ },
+ "front-06": {
+  "A": "today",
+  "B": "with",
+  "category": "laundry",
+  "name": "SUPERVORM",
+  "street": ""
+ },
+ "front-07": {
+  "A": "today",
+  "B": "with",
+  "category": "laundry",
+  "name": "WASSALON",
+  "street": ""
+ },
+ "front-08": {
+  "A": "with",
+  "B": "today",
+  "category": "laundry",
+  "name": "CLEAN CENTER",
+  "street": ""
+ },
+ "front-09": {
+  "A": "with",
+  "B": "today",
+  "category": "fishmonger",
+  "name": "MOLENAAR",
+  "street": ""
+ },
+ "front-10": {
+  "A": "today",
+  "B": "with",
+  "category": "fishmonger",
+  "name": "VOLENDAMMER",
+  "street": ""
+ },
+ "front-11": {
+  "A": "with",
+  "B": "today",
+  "category": "fishmonger",
+  "name": "T CENTRUM",
+  "street": ""
+ },
+ "front-12": {
+  "A": "with",
+  "B": "today",
+  "category": "fishmonger",
+  "name": "CAPE L EAU",
+  "street": ""
+ },
+ "front-13": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": "Warung Celebes",
+  "street": "Jan Pieter Heijestraat"
+ },
+ "front-14": {
+  "A": "today",
+  "B": "with",
+  "category": "blade",
+  "name": "Praxis City",
+  "street": "Kinkerstraat"
+ },
+ "front-15": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": "Cafe Amoi",
+  "street": "Kinkerstraat"
+ },
+ "front-16": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": "Blokker",
+  "street": "Haarlemmerdijk"
+ },
+ "front-17": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": "New York Pizza",
+  "street": "Leidsestraat"
+ },
+ "front-18": {
+  "A": "today",
+  "B": "with",
+  "category": "blade",
+  "name": "Leen Bakker",
+  "street": "Ferdinand Bolstraat"
+ }
+}

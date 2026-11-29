@@ -17,7 +17,8 @@
  *
  *   node --max-old-space-size=8192 --import tsx scripts/retail-ground/high-street-census.ts [--routes=600] [--json=out.json] [--md=out.md]
  *
- * Inputs: building tiles, streets-routing.json, shopfronts.json, shop-templates.json, chunks.json, kit-pands.json,
+ * --templates=<shop-templates.json> reads another extract (a before/after census of one change; RETAIL_INDIE2=0 for round 2's
+ * before). Inputs: building tiles, streets-routing.json, shopfronts.json, shop-templates.json, chunks.json, kit-pands.json,
  * .cache/industrial/bag-uses.json, .cache/retail-ground/overpass-broad-20261129.json (nwr shop/amenity/office/craft/
  * tourism/leisure/healthcare over the inner city, out center), .cache/retail-ground/overpass-named-ways-20261129.json
  * (way[highway][name], out geom, same box), data/retail-ground/horeca-licences-*.json.
@@ -37,7 +38,7 @@ const BRIEF = ['Kinkerstraat', 'Haarlemmerdijk', 'Haarlemmerstraat', 'Utrechtses
 
 // ---- what the game draws
 const shopfronts = JSON.parse(fs.readFileSync(`${EX}/shopfronts.json`, 'utf8')) as { kinds: string[]; buildings: Record<string, number>; chains?: Record<string, unknown> };
-const templates = JSON.parse(fs.readFileSync(`${EX}/shop-templates.json`, 'utf8')) as { templates: string[]; buildings: Record<string, [number, ...unknown[]]>; neutral?: string[]; quiet?: string[] };
+const templates = JSON.parse(fs.readFileSync(arg('templates') ?? `${EX}/shop-templates.json`, 'utf8')) as { templates: string[]; buildings: Record<string, [number, ...unknown[]]>; neutral?: string[]; quiet?: string[] };
 const neutral = new Set(templates.neutral ?? []), quiet = new Set(templates.quiet ?? []);
 const bespoke = new Set<string>();
 for (const c of JSON.parse(fs.readFileSync('public/canal-drive/ordinary-buildings-data/chunks.json', 'utf8')).chunks) for (const id of c.suppress ?? []) bespoke.add(String(id));

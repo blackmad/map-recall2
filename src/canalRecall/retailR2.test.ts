@@ -60,7 +60,9 @@ test('looks: eatery and salon re-looked only with retailIndie2 on (no board, nam
   try {
     withR2(false, () => { assert.equal(TEMPLATE_LOOKS.eatery.board, undefined); assert.equal(TEMPLATE_LOOKS.eatery.glassWord, undefined); });
     withR2(true, () => {
-      for (const t of ['eatery', 'beautySalon'] as const) { assert.equal(TEMPLATE_LOOKS[t].board, 'frame', t); assert.ok(TEMPLATE_LOOKS[t].glassWord, t); }
+      for (const t of ['eatery', 'beautySalon'] as const) assert.equal(TEMPLATE_LOOKS[t].board, 'frame', t);
+      assert.equal(TEMPLATE_LOOKS.eatery.glassWord, undefined, 'eatery: the name on the board (blind)');
+      assert.ok(TEMPLATE_LOOKS.beautySalon.glassWord, 'salon: the name on the glass (held)');
       if (INDIE_R2_ACCEPTED.has('eatery')) assert.equal(TEMPLATE_LOOKS.eatery.goods, 'dining');
     });
   } finally { delete g.__canalRecallRetailReal; }
@@ -78,7 +80,7 @@ test('pages: the second block sits after the fillers (every earlier layer keeps 
   assert.ok(first + retailPageCount(true, true, true) - 1 < 256, `last layer ${first + retailPageCount(true, true, true) - 1}`);
 });
 
-test('the eatery front: the head band in the frame colour with nothing lettered on it; the name on the glass', () => {
+test('the eatery front: a dark head board in the frame colour with the name lettered on it', () => {
   g.__canalRecallRetailReal = true;
   try {
     withR2(true, () => {
@@ -87,7 +89,7 @@ test('the eatery front: the head band in the frame colour with nothing lettered 
       const top = Math.min(Math.max(2.8, 3.6), 4.6) - FRONT.fasciaGapM, bottom = top - FRONT.fasciaM;
       const letters = tris.filter(t => (t.layer ?? 0) >= 500);
       assert.ok(letters.length > 0, 'the name is lettered');
-      for (const t of letters) for (const p of t.p) assert.ok(p[2] < bottom - 0.3, `letter at ${p[2].toFixed(2)} m, board from ${bottom.toFixed(2)}`);
+      for (const t of letters) for (const p of t.p) assert.ok(p[2] > bottom - 0.05 && p[2] < top + 0.05, `letter at ${p[2].toFixed(2)} m, board ${bottom.toFixed(2)}-${top.toFixed(2)}`);
       assert.ok(tris.some(t => t.layer === 400), 'dining goods drawn from the second block');
     });
   } finally { delete g.__canalRecallRetailReal; }
