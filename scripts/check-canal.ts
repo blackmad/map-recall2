@@ -17,7 +17,7 @@
  *
  * Usage: npm run check:canal [-- --part=rail,joins] [-- --jobs=8] [-- --only=road] [-- --skip=a,b] [-- --no-storybook]
  *        [-- --list]   (print the steps in run order, run nothing)
- * Env:   CHECK_CANAL_JOBS (slots; default 60 % of the cores, at least 2), PW_PORT (else a free port is picked).
+ * Env:   CHECK_CANAL_JOBS (slots; default 75 % of the cores, at least 2), PW_PORT (else a free port is picked).
  */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -29,7 +29,7 @@ import { BUILDS, PARTS, steps, type Part, type Step } from './check-canal/steps.
 const argument = (name: string) => process.argv.find(value => value.startsWith(`--${name}=`))?.slice(name.length + 3);
 const parts = (argument('part')?.split(',') ?? PARTS) as Part[];
 for (const part of parts) if (!PARTS.includes(part)) throw new Error(`--part=${part}: one of ${PARTS.join(', ')}`);
-const jobs = Math.max(1, Number(argument('jobs') || process.env.CHECK_CANAL_JOBS || Math.max(2, Math.round(availableParallelism() * 0.6))));
+const jobs = Math.max(1, Number(argument('jobs') || process.env.CHECK_CANAL_JOBS || Math.max(2, Math.round(availableParallelism() * 0.75))));
 const only = argument('only');
 const skip = new Set((argument('skip') || '').split(',').filter(Boolean));
 const selected = (name: string) => !skip.has(name) && (!only || name.includes(only));
@@ -43,7 +43,9 @@ const TIMES = '.cache/check-canal-times.json';
 const readTimes = (): Record<string, number> => { try { return JSON.parse(readFileSync(TIMES, 'utf8')) as Record<string, number>; } catch { return {}; } };
 const times = readTimes();
 const estimate = (step: Step) => times[step.name] ?? (step.early ? 300 : 0);
-const queue = all.map((step, index) => ({ step, index })).sort((a, b) => estimate(b.step) - estimate(a.step) || a.index - b.index).map(entry => entry.step);
+// A step that takes several slots goes first: it starts at once instead of waiting for that many to come free.
+const queue = all.map((step, index) => ({ step, index }))
+  .sort((a, b) => (b.step.slots ?? 1) - (a.step.slots ?? 1) || estimate(b.step) - estimate(a.step) || a.index - b.index).map(entry => entry.step);
 
 if (process.argv.includes('--list')) {
   if (withBuilds) process.stdout.write(['lint', ...BUILDS].filter(selected).map(name => `build  ${name}\n`).join(''));
@@ -144,7 +146,7 @@ function start(step: Step) {
   });
 }
 
-/** Start whatever fits, in queue order; a step too wide for the free slots waits without holding back narrower ones. */
+/** Start whatever may start, in queue order, until the next runnable step is wider than the free slots. */
 function pump() {
   for (let i = 0; i < pending.length && free > 0;) {
     const step = pending[i];
@@ -153,7 +155,10 @@ function pump() {
       report({ name: step.name, ok: false, skipped: true, seconds: 0, output: 'skipped: a build failed' });
       continue;
     }
-    if ((!step.early && buildState !== 'ok') || (step.browser && browserBusy) || width(step) > free) { i++; continue; }
+    if ((!step.early && buildState !== 'ok') || (step.browser && browserBusy)) { i++; continue; }
+    // A wide step next in line keeps the slots that free up: narrower ones behind it would starve it (first timed
+    // run, 2026-11-29: check:rail-joins waited 7 min while one-slot steps took every freed slot).
+    if (width(step) > free) break;
     pending.splice(i, 1);
     start(step);
   }

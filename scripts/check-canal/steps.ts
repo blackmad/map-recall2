@@ -204,13 +204,14 @@ export const REST_CHECKS = [
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
 export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric']);
 
-/** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run. */
-export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:rail-joins', 'check:ground-spots', 'check:tunnels']);
+/** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run.
+ *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
+export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:rail-joins', 'check:ground-spots', 'check:tunnels', 'test:own-ground']);
 
 export interface StepOptions {
   /** Runner slots: shard counts never exceed it. */
   jobs: number;
-  /** Shards of check:bridge-gaps (default min(4, jobs)). */
+  /** Shards of check:bridge-gaps (default min(6, jobs)). */
   bridgeShards?: number;
   /** Shard processes of check:rail-joins (default min(4, jobs)). */
   railJoinJobs?: number;
@@ -236,7 +237,7 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
     seen.add(key);
     out.push({ name: entry, script, ...(args ? { args } : {}), part, ...(BROWSER.has(script) ? { browser: true } : {}), ...(EARLY.has(script) ? { early: true } : {}), ...extra });
   };
-  const bridgeShards = Math.max(1, Math.min(options.bridgeShards ?? 4, options.jobs));
+  const bridgeShards = Math.max(1, Math.min(options.bridgeShards ?? 6, options.jobs));
   const railJoinJobs = Math.max(1, Math.min(options.railJoinJobs ?? 4, options.jobs));
   for (const part of parts) {
     if (part === 'core') {
@@ -244,7 +245,7 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
       if (options.storybook !== false) add('core', 'build-storybook');
     }
     if (part === 'rail') {
-      // 15 regressions, ~820 s in one process on CI: every n-th one per shard.
+      // 15 regressions of uneven cost, ~820 s in one process on CI: every n-th one per shard (4 shards ran 148–468 s).
       for (let i = 0; i < bridgeShards; i++) {
         add('rail', 'check:bridge-gaps', bridgeShards > 1 ? { name: `check:bridge-gaps [${i + 1}/${bridgeShards}]`, args: [`--shard=${i}/${bridgeShards}`] } : {});
       }

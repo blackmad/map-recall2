@@ -28,7 +28,7 @@ test('steps name real scripts, once each, and every part has some', () => {
   for (const step of all) assert.ok(scripts[step.script] !== undefined, `${step.script}: no such script`);
   assert.equal(new Set(all.map(step => step.name)).size, all.length);
   for (const part of PARTS) assert.ok(steps([part], { jobs: 8 }).length > 0, part);
-  assert.equal(steps(['rail'], { jobs: 8 }).filter(step => step.script === 'check:bridge-gaps').length, 4);
+  assert.equal(steps(['rail'], { jobs: 8 }).filter(step => step.script === 'check:bridge-gaps').length, 6);
   assert.equal(steps(['joins'], { jobs: 1 })[0].args, undefined, 'one slot: rail-joins unsharded');
 });
 
