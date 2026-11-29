@@ -1,0 +1,241 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "retief-194-268-r1",
+ "chunks": [
+  {
+   "seq": 103,
+   "entry": {
+    "id": "chunk-face-retief-194-268-r1",
+    "category": "street-survey",
+    "name": "face-retief-194-268-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-retief-194-268-r1.glb?asset=8451bd9ecdd94cd3",
+    "sha256": "8451bd9ecdd94cd33b1a5c01aee39144b0ed55eac54eb4cf1102c776ef602dba",
+    "bytes": 53688,
+    "triangles": 1702,
+    "primitives": 9,
+    "instance": {
+     "anchor": [
+      4.921055941590769,
+      52.355269398103054
+     ],
+     "northOffsetDegrees": 332.5986,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -6.159,
+      0,
+      -8.48
+     ],
+     "max": [
+      6.177,
+      13.077,
+      0.45
+     ]
+    },
+    "height": 13.077,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012137027",
+     "NL.IMBAG.Pand.0363100012096769"
+    ],
+    "replaces": [
+     "ordinary-0363100012137027",
+     "ordinary-0363100012096769"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9209989,
+         52.3553367
+        ],
+        [
+         4.9209187,
+         52.3553114
+        ],
+        [
+         4.9209756,
+         52.355244
+        ],
+        [
+         4.9210558,
+         52.3552694
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9210835,
+         52.3553576
+        ],
+        [
+         4.9210625,
+         52.3553509
+        ],
+        [
+         4.9210583,
+         52.3553555
+        ],
+        [
+         4.9209989,
+         52.3553367
+        ],
+        [
+         4.9210558,
+         52.3552694
+        ],
+        [
+         4.9211365,
+         52.3552949
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "retief-137027",
+      "pandId": "0363100012137027",
+      "buildingId": "NL.IMBAG.Pand.0363100012137027",
+      "address": "Retiefstraat 252A",
+      "frontage": {
+       "x0": -6.159,
+       "x1": -0.008,
+       "widthM": 6.151
+      },
+      "bounds": {
+       "min": [
+        -6.159,
+        0,
+        -8.48
+       ],
+       "max": [
+        -0.008,
+        13.077,
+        0.45
+       ]
+      },
+      "triangles": 865,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 23
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 672
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "retief-096769",
+      "pandId": "0363100012096769",
+      "buildingId": "NL.IMBAG.Pand.0363100012096769",
+      "address": "Retiefstraat 246",
+      "frontage": {
+       "x0": -0.008,
+       "x1": 6.176,
+       "widthM": 6.184
+      },
+      "bounds": {
+       "min": [
+        -0.008,
+        0,
+        -8.479
+       ],
+       "max": [
+        6.177,
+        13.075,
+        0.45
+       ]
+      },
+      "triangles": 837,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 33
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 672,
+        "triangleCount": 640
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 120,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 4,
+        "triangleCount": 6
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "8451bd9ecdd94cd3",
+     "buildVersion": 4,
+     "bytes": 33964,
+     "triangles": 1499
+    }
+   }
+  }
+ ]
+}

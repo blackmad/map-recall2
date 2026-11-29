@@ -1,0 +1,376 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "helmers-23-57-r1",
+ "chunks": [
+  {
+   "seq": 60,
+   "entry": {
+    "id": "chunk-face-helmers-23-57-r1",
+    "category": "street-survey",
+    "name": "face-helmers-23-57-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helmers-23-57-r1.glb?asset=8e1f3ab281487b34",
+    "sha256": "8e1f3ab281487b34b5cf566278c626b9b5f0bd0f4ce6caf46bd8ceecb3ef4622",
+    "bytes": 180736,
+    "triangles": 7027,
+    "primitives": 15,
+    "instance": {
+     "anchor": [
+      4.876195019144647,
+      52.363688172995296
+     ],
+     "northOffsetDegrees": 157.2168,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -9.044,
+      0,
+      -11.746
+     ],
+     "max": [
+      9.089,
+      16.78,
+      0.808
+     ]
+    },
+    "height": 16.78,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012161340",
+     "NL.IMBAG.Pand.0363100012163575",
+     "NL.IMBAG.Pand.0363100012154302"
+    ],
+    "replaces": [
+     "ordinary-0363100012161340",
+     "ordinary-0363100012163575",
+     "ordinary-0363100012154302"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8763157,
+         52.3637207
+        ],
+        [
+         4.8762377,
+         52.3637
+        ],
+        [
+         4.876305,
+         52.3636026
+        ],
+        [
+         4.8763835,
+         52.3636231
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8762377,
+         52.3637
+        ],
+        [
+         4.8762295,
+         52.3636978
+        ],
+        [
+         4.8762299,
+         52.3636973
+        ],
+        [
+         4.8761527,
+         52.3636771
+        ],
+        [
+         4.8762195,
+         52.3635803
+        ],
+        [
+         4.876305,
+         52.3636026
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8761527,
+         52.3636771
+        ],
+        [
+         4.8760723,
+         52.3636561
+        ],
+        [
+         4.8761388,
+         52.3635593
+        ],
+        [
+         4.8762195,
+         52.3635803
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "helmers-161340",
+      "pandId": "0363100012161340",
+      "buildingId": "NL.IMBAG.Pand.0363100012161340",
+      "address": "Eerste Helmersstraat 33",
+      "frontage": {
+       "x0": -8.982,
+       "x1": -3.189,
+       "widthM": 5.793
+      },
+      "bounds": {
+       "min": [
+        -9.044,
+        0,
+        -11.709
+       ],
+       "max": [
+        -3.187,
+        16.78,
+        0.786
+       ]
+      },
+      "triangles": 2415,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 316
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 748
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "helmers-163575",
+      "pandId": "0363100012163575",
+      "buildingId": "NL.IMBAG.Pand.0363100012163575",
+      "address": "Eerste Helmersstraat 35",
+      "frontage": {
+       "x0": -3.19,
+       "x1": 3.136,
+       "widthM": 6.327
+      },
+      "bounds": {
+       "min": [
+        -3.23,
+        0,
+        -11.723
+       ],
+       "max": [
+        3.136,
+        16.78,
+        0.808
+       ]
+      },
+      "triangles": 2448,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 141
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 396,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 316,
+        "triangleCount": 316
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 748,
+        "triangleCount": 684
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 444,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 180,
+        "triangleCount": 164
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 14,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 9,
+        "triangleCount": 15
+       }
+      ]
+     },
+     {
+      "recipeId": "helmers-154302",
+      "pandId": "0363100012154302",
+      "buildingId": "NL.IMBAG.Pand.0363100012154302",
+      "address": "Eerste Helmersstraat 37",
+      "frontage": {
+       "x0": 3.136,
+       "x1": 9.088,
+       "widthM": 5.952
+      },
+      "bounds": {
+       "min": [
+        3.099,
+        0,
+        -11.746
+       ],
+       "max": [
+        9.089,
+        16.77,
+        0.613
+       ]
+      },
+      "triangles": 2164,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 53
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 792,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 632,
+        "triangleCount": 316
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1432,
+        "triangleCount": 764
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 888,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 344,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 42,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 24,
+        "triangleCount": 10
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "8e1f3ab281487b34",
+     "buildVersion": 4,
+     "bytes": 41536,
+     "triangles": 1481
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helmers-23-57-r1.kr.glb?asset=be2d810bec973a98",
+     "sha256": "be2d810bec973a98591b87952a2c04ff244d919eebea51dc5436afc8526bdae9",
+     "bytes": 183248,
+     "triangles": 7073,
+     "asOf": "2026-11-14"
+    }
+   }
+  }
+ ]
+}

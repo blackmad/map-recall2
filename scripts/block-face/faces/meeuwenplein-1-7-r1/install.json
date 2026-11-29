@@ -1,0 +1,360 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "meeuwenplein-1-7-r1",
+ "chunks": [
+  {
+   "seq": 146,
+   "entry": {
+    "id": "chunk-face-meeuwenplein-1-7-r1",
+    "category": "street-survey",
+    "name": "face-meeuwenplein-1-7-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-meeuwenplein-1-7-r1.glb?asset=3044dd8223e84bfe",
+    "sha256": "3044dd8223e84bfe9486393096a56db782fd99f35b74197b8a51c80900805c02",
+    "bytes": 135832,
+    "triangles": 1899,
+    "primitives": 10,
+    "instance": {
+     "anchor": [
+      4.921513319773644,
+      52.389053978522334
+     ],
+     "northOffsetDegrees": 32.2661,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -9.503,
+      0,
+      -10.173
+     ],
+     "max": [
+      9.63,
+      9.28,
+      0.175
+     ]
+    },
+    "height": 9.28,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012082803",
+     "NL.IMBAG.Pand.0363100012084066",
+     "NL.IMBAG.Pand.0363100012065418"
+    ],
+    "replaces": [
+     "ordinary-0363100012082803",
+     "ordinary-0363100012084066",
+     "ordinary-0363100012065418"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9215403,
+         52.3891382
+        ],
+        [
+         4.9215127,
+         52.3891488
+        ],
+        [
+         4.9215223,
+         52.3891581
+        ],
+        [
+         4.9214745,
+         52.3891765
+        ],
+        [
+         4.9213952,
+         52.3890995
+        ],
+        [
+         4.9214706,
+         52.3890704
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9216251,
+         52.3891055
+        ],
+        [
+         4.9215689,
+         52.3891272
+        ],
+        [
+         4.9215785,
+         52.3891365
+        ],
+        [
+         4.9215499,
+         52.3891475
+        ],
+        [
+         4.9214706,
+         52.3890704
+        ],
+        [
+         4.9215552,
+         52.3890378
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9217123,
+         52.3890849
+        ],
+        [
+         4.9216909,
+         52.3890932
+        ],
+        [
+         4.9216813,
+         52.3890839
+        ],
+        [
+         4.9216251,
+         52.3891055
+        ],
+        [
+         4.9215552,
+         52.3890378
+        ],
+        [
+         4.921633,
+         52.3890079
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "meeuwenplein-082803",
+      "pandId": "0363100012082803",
+      "buildingId": "NL.IMBAG.Pand.0363100012082803",
+      "address": "Meeuwenplein 3",
+      "frontage": {
+       "x0": -9.502,
+       "x1": -3.436,
+       "widthM": 6.066
+      },
+      "bounds": {
+       "min": [
+        -9.503,
+        0,
+        -10.173
+       ],
+       "max": [
+        -3.436,
+        9.28,
+        0.175
+       ]
+      },
+      "triangles": 642,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 38
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 388
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 18
+       }
+      ]
+     },
+     {
+      "recipeId": "meeuwenplein-084066",
+      "pandId": "0363100012084066",
+      "buildingId": "NL.IMBAG.Pand.0363100012084066",
+      "address": "Meeuwenplein 5",
+      "frontage": {
+       "x0": -3.436,
+       "x1": 3.372,
+       "widthM": 6.808
+      },
+      "bounds": {
+       "min": [
+        -3.436,
+        0,
+        -10.173
+       ],
+       "max": [
+        3.383,
+        9.28,
+        0.175
+       ]
+      },
+      "triangles": 635,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 31
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 96,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 388,
+        "triangleCount": 388
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 72,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 18,
+        "triangleCount": 20
+       }
+      ]
+     },
+     {
+      "recipeId": "meeuwenplein-065418",
+      "pandId": "0363100012065418",
+      "buildingId": "NL.IMBAG.Pand.0363100012065418",
+      "address": "Meeuwenplein 7",
+      "frontage": {
+       "x0": 3.372,
+       "x1": 9.63,
+       "widthM": 6.258
+      },
+      "bounds": {
+       "min": [
+        3.372,
+        0,
+        -10.134
+       ],
+       "max": [
+        9.63,
+        9.28,
+        0.175
+       ]
+      },
+      "triangles": 622,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 38,
+        "triangleCount": 38
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 192,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 776,
+        "triangleCount": 372
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 144,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 6,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 38,
+        "triangleCount": 19
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "3044dd8223e84bfe",
+     "buildVersion": 4,
+     "bytes": 33576,
+     "triangles": 1479
+    }
+   }
+  }
+ ]
+}

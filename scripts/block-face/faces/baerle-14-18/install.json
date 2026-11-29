@@ -1,0 +1,373 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "baerle-14-18",
+ "chunks": [
+  {
+   "seq": 209,
+   "entry": {
+    "id": "chunk-face-baerle-14-18",
+    "category": "street-survey",
+    "name": "face-baerle-14-18",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-14-18.glb?asset=416773d0b18792e1",
+    "sha256": "416773d0b18792e17d15b9a00baf2ed73695ca9d16215f8a47dd750ada42eee4",
+    "bytes": 158136,
+    "triangles": 5968,
+    "primitives": 21,
+    "instance": {
+     "anchor": [
+      4.877376101429412,
+      52.35955569461415
+     ],
+     "northOffsetDegrees": 246.606,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -11.77,
+      0,
+      -13.973
+     ],
+     "max": [
+      11.397,
+      20.822,
+      0.688
+     ]
+    },
+    "height": 20.822,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012155878",
+     "NL.IMBAG.Pand.0363100012076244",
+     "NL.IMBAG.Pand.0363100012158964"
+    ],
+    "replaces": [
+     "ordinary-0363100012155878",
+     "ordinary-0363100012076244",
+     "ordinary-0363100012158964"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8774474,
+         52.3594594
+        ],
+        [
+         4.8773992,
+         52.3595252
+        ],
+        [
+         4.877211,
+         52.3594744
+        ],
+        [
+         4.8772574,
+         52.3594098
+        ],
+        [
+         4.8773795,
+         52.3594423
+        ],
+        [
+         4.8773801,
+         52.3594415
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.877353,
+         52.3595881
+        ],
+        [
+         4.8771887,
+         52.3595439
+        ],
+        [
+         4.8772109,
+         52.3595123
+        ],
+        [
+         4.8771881,
+         52.3595063
+        ],
+        [
+         4.877211,
+         52.3594744
+        ],
+        [
+         4.8773983,
+         52.3595249
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8773089,
+         52.3596495
+        ],
+        [
+         4.8771453,
+         52.3596055
+        ],
+        [
+         4.8771887,
+         52.3595439
+        ],
+        [
+         4.877353,
+         52.3595881
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "hface-155878",
+      "pandId": "0363100012155878",
+      "buildingId": "NL.IMBAG.Pand.0363100012155878",
+      "address": "Van Baerlestraat 18",
+      "frontage": {
+       "x0": -11.767,
+       "x1": -3.744,
+       "widthM": 8.023
+      },
+      "bounds": {
+       "min": [
+        -11.77,
+        0,
+        -13.955
+       ],
+       "max": [
+        -3.744,
+        20.822,
+        0.688
+       ]
+      },
+      "triangles": 2074,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 125
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 1108
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 208
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 336
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 16
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-076244",
+      "pandId": "0363100012076244",
+      "buildingId": "NL.IMBAG.Pand.0363100012076244",
+      "address": "Van Baerlestraat 16",
+      "frontage": {
+       "x0": -3.744,
+       "x1": 3.929,
+       "widthM": 7.673
+      },
+      "bounds": {
+       "min": [
+        -3.819,
+        0,
+        -13.973
+       ],
+       "max": [
+        3.932,
+        20.762,
+        0.458
+       ]
+      },
+      "triangles": 1985,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 76
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 100,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 148,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1108,
+        "triangleCount": 1032
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 54
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 336,
+        "triangleCount": 336
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 9,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 16,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-158964",
+      "pandId": "0363100012158964",
+      "buildingId": "NL.IMBAG.Pand.0363100012158964",
+      "address": "Van Baerlestraat 14",
+      "frontage": {
+       "x0": 3.929,
+       "x1": 11.395,
+       "widthM": 7.466
+      },
+      "bounds": {
+       "min": [
+        3.874,
+        0,
+        -12.275
+       ],
+       "max": [
+        11.397,
+        20.592,
+        0.389
+       ]
+      },
+      "triangles": 1909,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 55
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 2140,
+        "triangleCount": 1032
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 84
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 672,
+        "triangleCount": 336
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 22,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 26,
+        "triangleCount": 8
+       }
+      ]
+     }
+    ],
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-14-18.kr.glb?asset=c9358e071e1abc6b",
+     "sha256": "c9358e071e1abc6b2df693fb381da445fcbfbdda059ba8356f27f3ec4058d619",
+     "bytes": 158580,
+     "triangles": 5984,
+     "asOf": "2026-11-14"
+    }
+   }
+  }
+ ]
+}

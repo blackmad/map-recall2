@@ -1,0 +1,366 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "vogel-2-16-122155-r1",
+ "chunks": [
+  {
+   "seq": 177,
+   "entry": {
+    "id": "chunk-face-vogel-2-16-122155-r1",
+    "category": "street-survey",
+    "name": "face-vogel-2-16-122155-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-vogel-2-16-122155-r1.glb?asset=5d3d7509dba942bf",
+    "sha256": "5d3d7509dba942bf0c6387776f7bb35ea97d1daa81f0626349505350399d917b",
+    "bytes": 56780,
+    "triangles": 1477,
+    "primitives": 13,
+    "instance": {
+     "anchor": [
+      4.926617734152301,
+      52.387716139496824
+     ],
+     "northOffsetDegrees": 212.1764,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -7.501,
+      0,
+      -6.041
+     ],
+     "max": [
+      7.501,
+      6.265,
+      0.3
+     ]
+    },
+    "height": 6.265,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012065836",
+     "NL.IMBAG.Pand.0363100012091400",
+     "NL.IMBAG.Pand.0363100012138008"
+    ],
+    "replaces": [
+     "ordinary-0363100012065836",
+     "ordinary-0363100012091400",
+     "ordinary-0363100012138008"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.926711,
+         52.3876803
+        ],
+        [
+         4.9266488,
+         52.3877042
+        ],
+        [
+         4.926602,
+         52.3876585
+        ],
+        [
+         4.9266642,
+         52.3876346
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9266488,
+         52.3877042
+        ],
+        [
+         4.9265866,
+         52.3877281
+        ],
+        [
+         4.9265398,
+         52.3876824
+        ],
+        [
+         4.926602,
+         52.3876585
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9265866,
+         52.3877281
+        ],
+        [
+         4.9265244,
+         52.387752
+        ],
+        [
+         4.9264776,
+         52.3877063
+        ],
+        [
+         4.9265398,
+         52.3876824
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "vogel-065836",
+      "pandId": "0363100012065836",
+      "buildingId": "NL.IMBAG.Pand.0363100012065836",
+      "address": "Lange Vogelstraat 16",
+      "frontage": {
+       "x0": -7.499,
+       "x1": -2.5,
+       "widthM": 4.999
+      },
+      "bounds": {
+       "min": [
+        -7.501,
+        0,
+        -6.041
+       ],
+       "max": [
+        -2.5,
+        6.252,
+        0.3
+       ]
+      },
+      "triangles": 487,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 18
+       }
+      ]
+     },
+     {
+      "recipeId": "vogel-091400",
+      "pandId": "0363100012091400",
+      "buildingId": "NL.IMBAG.Pand.0363100012091400",
+      "address": "Lange Vogelstraat 14",
+      "frontage": {
+       "x0": -2.5,
+       "x1": 2.499,
+       "widthM": 5
+      },
+      "bounds": {
+       "min": [
+        -2.5,
+        0,
+        -6.04
+       ],
+       "max": [
+        2.5,
+        6.265,
+        0.3
+       ]
+      },
+      "triangles": 495,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 36,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 96,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 244,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 40,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 1,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 18,
+        "triangleCount": 18
+       }
+      ]
+     },
+     {
+      "recipeId": "vogel-138008",
+      "pandId": "0363100012138008",
+      "buildingId": "NL.IMBAG.Pand.0363100012138008",
+      "address": "Lange Vogelstraat 12",
+      "frontage": {
+       "x0": 2.5,
+       "x1": 7.5,
+       "widthM": 5.001
+      },
+      "bounds": {
+       "min": [
+        2.498,
+        0,
+        -6.038
+       ],
+       "max": [
+        7.501,
+        6.199,
+        0.3
+       ]
+      },
+      "triangles": 495,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 34
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 72,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 192,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 488,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 80,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 4,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 2,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 36,
+        "triangleCount": 16
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "5d3d7509dba942bf",
+     "buildVersion": 4,
+     "bytes": 34016,
+     "triangles": 1477
+    }
+   }
+  }
+ ]
+}

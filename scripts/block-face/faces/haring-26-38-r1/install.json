@@ -1,0 +1,389 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "haring-26-38-r1",
+ "chunks": [
+  {
+   "seq": 154,
+   "entry": {
+    "id": "chunk-face-haring-26-38-r1",
+    "category": "street-survey",
+    "name": "face-haring-26-38-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haring-26-38-r1.glb?asset=d80991677e813a5b",
+    "sha256": "d80991677e813a5b7bc4028ddb37459f810466854de173f251721f93cd696f8f",
+    "bytes": 299928,
+    "triangles": 4347,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.861031721837166,
+      52.376878891855014
+     ],
+     "northOffsetDegrees": 77.1544,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -9.341,
+      0,
+      -10.547
+     ],
+     "max": [
+      9.211,
+      14.999,
+      0.39
+     ]
+    },
+    "height": 14.999,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012068528",
+     "NL.IMBAG.Pand.0363100012072687",
+     "NL.IMBAG.Pand.0363100012071938"
+    ],
+    "replaces": [
+     "ordinary-0363100012068528",
+     "ordinary-0363100012072687",
+     "ordinary-0363100012071938"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8611539,
+         52.3769754
+        ],
+        [
+         4.8611403,
+         52.3769801
+        ],
+        [
+         4.8610008,
+         52.3769607
+        ],
+        [
+         4.8610217,
+         52.3769047
+        ],
+        [
+         4.8611725,
+         52.3769257
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8611725,
+         52.3769257
+        ],
+        [
+         4.8610217,
+         52.3769047
+        ],
+        [
+         4.8610413,
+         52.3768523
+        ],
+        [
+         4.8611921,
+         52.3768733
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8611921,
+         52.3768733
+        ],
+        [
+         4.8610413,
+         52.3768523
+        ],
+        [
+         4.8610615,
+         52.3767983
+        ],
+        [
+         4.8611989,
+         52.3768174
+        ],
+        [
+         4.8612091,
+         52.3768278
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "haring-068528",
+      "pandId": "0363100012068528",
+      "buildingId": "NL.IMBAG.Pand.0363100012068528",
+      "address": "Jan Haringstraat 34",
+      "frontage": {
+       "x0": -9.341,
+       "x1": -2.955,
+       "widthM": 6.385
+      },
+      "bounds": {
+       "min": [
+        -9.341,
+        0,
+        -10.545
+       ],
+       "max": [
+        -2.944,
+        14.985,
+        0.327
+       ]
+      },
+      "triangles": 1410,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 86
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 860
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "haring-072687",
+      "pandId": "0363100012072687",
+      "buildingId": "NL.IMBAG.Pand.0363100012072687",
+      "address": "Jan Haringstraat 32",
+      "frontage": {
+       "x0": -2.955,
+       "x1": 3.029,
+       "widthM": 5.985
+      },
+      "bounds": {
+       "min": [
+        -2.957,
+        0,
+        -10.545
+       ],
+       "max": [
+        3.043,
+        14.948,
+        0.39
+       ]
+      },
+      "triangles": 1471,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 30,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 86,
+        "triangleCount": 135
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 144,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 860,
+        "triangleCount": 860
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 180,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 56,
+        "triangleCount": 61
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 3,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 5,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "haring-071938",
+      "pandId": "0363100012071938",
+      "buildingId": "NL.IMBAG.Pand.0363100012071938",
+      "address": "Jan Haringstraat 30",
+      "frontage": {
+       "x0": 3.029,
+       "x1": 9.193,
+       "widthM": 6.163
+      },
+      "bounds": {
+       "min": [
+        3.029,
+        0,
+        -10.547
+       ],
+       "max": [
+        9.211,
+        14.999,
+        0.373
+       ]
+      },
+      "triangles": 1466,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 60,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 221,
+        "triangleCount": 169
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 288,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1720,
+        "triangleCount": 828
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 360,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 117,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 9,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 14,
+        "triangleCount": 9
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "d80991677e813a5b",
+     "buildVersion": 4,
+     "bytes": 39916,
+     "triangles": 1500
+    }
+   }
+  }
+ ]
+}

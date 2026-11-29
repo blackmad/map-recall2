@@ -1,0 +1,360 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "pelikaan-16-22-r1",
+ "chunks": [
+  {
+   "seq": 178,
+   "entry": {
+    "id": "chunk-face-pelikaan-16-22-r1",
+    "category": "street-survey",
+    "name": "face-pelikaan-16-22-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-pelikaan-16-22-r1.glb?asset=874c712b04c176d6",
+    "sha256": "874c712b04c176d620883a66d2b7c10de965b89649b4ef90db65b97948ff533a",
+    "bytes": 66280,
+    "triangles": 2012,
+    "primitives": 11,
+    "instance": {
+     "anchor": [
+      4.923074129130387,
+      52.389544725821445
+     ],
+     "northOffsetDegrees": 143.8292,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -9.702,
+      0,
+      -10.127
+     ],
+     "max": [
+      9.664,
+      9.82,
+      0.246
+     ]
+    },
+    "height": 9.82,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012097975",
+     "NL.IMBAG.Pand.0363100012111816",
+     "NL.IMBAG.Pand.0363100012128530"
+    ],
+    "replaces": [
+     "ordinary-0363100012097975",
+     "ordinary-0363100012111816",
+     "ordinary-0363100012128530"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9231883,
+         52.3895963
+        ],
+        [
+         4.9231117,
+         52.3895619
+        ],
+        [
+         4.9231882,
+         52.3894982
+        ],
+        [
+         4.923236,
+         52.3895197
+        ],
+        [
+         4.9232473,
+         52.3895103
+        ],
+        [
+         4.9232761,
+         52.3895232
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9231117,
+         52.3895619
+        ],
+        [
+         4.9230361,
+         52.3895279
+        ],
+        [
+         4.9231239,
+         52.3894548
+        ],
+        [
+         4.9231517,
+         52.3894673
+        ],
+        [
+         4.9231404,
+         52.3894767
+        ],
+        [
+         4.9231882,
+         52.3894982
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9230361,
+         52.3895279
+        ],
+        [
+         4.9229595,
+         52.3894935
+        ],
+        [
+         4.923036,
+         52.3894298
+        ],
+        [
+         4.9230848,
+         52.3894517
+        ],
+        [
+         4.9230961,
+         52.3894423
+        ],
+        [
+         4.9231239,
+         52.3894548
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "pelikaan-097975",
+      "pandId": "0363100012097975",
+      "buildingId": "NL.IMBAG.Pand.0363100012097975",
+      "address": "Pelikaanstraat 22",
+      "frontage": {
+       "x0": -9.666,
+       "x1": -3.194,
+       "widthM": 6.472
+      },
+      "bounds": {
+       "min": [
+        -9.702,
+        0,
+        -10.081
+       ],
+       "max": [
+        -3.194,
+        9.259,
+        0.246
+       ]
+      },
+      "triangles": 654,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 45
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 388
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 23
+       }
+      ]
+     },
+     {
+      "recipeId": "pelikaan-111816",
+      "pandId": "0363100012111816",
+      "buildingId": "NL.IMBAG.Pand.0363100012111816",
+      "address": "Pelikaanstraat 20",
+      "frontage": {
+       "x0": -3.194,
+       "x1": 3.194,
+       "widthM": 6.388
+      },
+      "bounds": {
+       "min": [
+        -3.226,
+        0,
+        -10.119
+       ],
+       "max": [
+        3.195,
+        9.82,
+        0.246
+       ]
+      },
+      "triangles": 690,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 76
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 96,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 388,
+        "triangleCount": 388
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 72,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 3,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 3,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 23,
+        "triangleCount": 22
+       }
+      ]
+     },
+     {
+      "recipeId": "pelikaan-128530",
+      "pandId": "0363100012128530",
+      "buildingId": "NL.IMBAG.Pand.0363100012128530",
+      "address": "Pelikaanstraat 18",
+      "frontage": {
+       "x0": 3.194,
+       "x1": 9.664,
+       "widthM": 6.47
+      },
+      "bounds": {
+       "min": [
+        3.159,
+        0,
+        -10.127
+       ],
+       "max": [
+        9.664,
+        9.812,
+        0.234
+       ]
+      },
+      "triangles": 668,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 62
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 192,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 776,
+        "triangleCount": 388
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 144,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 8,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 10,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 45,
+        "triangleCount": 21
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "874c712b04c176d6",
+     "buildVersion": 4,
+     "bytes": 34492,
+     "triangles": 1462
+    }
+   }
+  }
+ ]
+}

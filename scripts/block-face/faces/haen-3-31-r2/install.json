@@ -1,0 +1,305 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "haen-3-31-r2",
+ "chunks": [
+  {
+   "seq": 163,
+   "entry": {
+    "id": "chunk-face-haen-3-31-r2",
+    "category": "street-survey",
+    "name": "face-haen-3-31-r2",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haen-3-31-r2.glb?asset=b180231ec33bc062",
+    "sha256": "b180231ec33bc06200b46143abb7aed3a2a21f6ce23ddffbbeab2b6014be7487",
+    "bytes": 353608,
+    "triangles": 5371,
+    "primitives": 15,
+    "instance": {
+     "anchor": [
+      4.861127021107907,
+      52.378317103983726
+     ],
+     "northOffsetDegrees": 257.2224,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -12.81,
+      0,
+      -9.571
+     ],
+     "max": [
+      12.804,
+      11.72,
+      0.821
+     ]
+    },
+    "height": 11.72,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012140644",
+     "NL.IMBAG.Pand.0363100012114763"
+    ],
+    "replaces": [
+     "ordinary-0363100012140644",
+     "ordinary-0363100012114763"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.861127,
+         52.3783171
+        ],
+        [
+         4.8609905,
+         52.3782981
+        ],
+        [
+         4.8610323,
+         52.3781859
+        ],
+        [
+         4.8611687,
+         52.3782048
+        ],
+        [
+         4.8611553,
+         52.3782411
+        ],
+        [
+         4.8611584,
+         52.3782416
+        ],
+        [
+         4.8611436,
+         52.3782813
+        ],
+        [
+         4.8611405,
+         52.3782808
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8610853,
+         52.3784293
+        ],
+        [
+         4.8609488,
+         52.3784103
+        ],
+        [
+         4.8609906,
+         52.3782981
+        ],
+        [
+         4.861127,
+         52.3783171
+        ],
+        [
+         4.8611135,
+         52.3783534
+        ],
+        [
+         4.8611167,
+         52.3783539
+        ],
+        [
+         4.861102,
+         52.3783934
+        ],
+        [
+         4.8610988,
+         52.378393
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "haen-140644",
+      "pandId": "0363100012140644",
+      "buildingId": "NL.IMBAG.Pand.0363100012140644",
+      "address": "Jan den Haenstraat 15",
+      "frontage": {
+       "x0": -12.81,
+       "x1": 0.003,
+       "widthM": 12.814
+      },
+      "bounds": {
+       "min": [
+        -12.81,
+        0,
+        -9.569
+       ],
+       "max": [
+        0.003,
+        11.609,
+        0.821
+       ]
+      },
+      "triangles": 2707,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 364
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 1348
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 246
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 15
+       }
+      ]
+     },
+     {
+      "recipeId": "haen-114763",
+      "pandId": "0363100012114763",
+      "buildingId": "NL.IMBAG.Pand.0363100012114763",
+      "address": "Jan den Haenstraat 19",
+      "frontage": {
+       "x0": 0.003,
+       "x1": 12.804,
+       "widthM": 12.8
+      },
+      "bounds": {
+       "min": [
+        0.003,
+        0,
+        -9.571
+       ],
+       "max": [
+        12.804,
+        11.72,
+        0.82
+       ]
+      },
+      "triangles": 2664,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 326
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 28,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 252,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 168,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 1348,
+        "triangleCount": 1348
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 10,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 48,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 246,
+        "triangleCount": 246
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 15,
+        "triangleCount": 10
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "b180231ec33bc062",
+     "buildVersion": 4,
+     "bytes": 40044,
+     "triangles": 1497
+    }
+   }
+  }
+ ]
+}

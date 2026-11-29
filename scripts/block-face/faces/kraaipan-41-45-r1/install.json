@@ -1,0 +1,299 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "kraaipan-41-45-r1",
+ "chunks": [
+  {
+   "seq": 106,
+   "entry": {
+    "id": "chunk-face-kraaipan-41-45-r1",
+    "category": "street-survey",
+    "name": "face-kraaipan-41-45-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kraaipan-41-45-r1.glb?asset=6dcaf0a41cda05a9",
+    "sha256": "6dcaf0a41cda05a977de44347bd90b134b21eb7ac2293650da127c7eb5e86352",
+    "bytes": 68380,
+    "triangles": 2185,
+    "primitives": 10,
+    "instance": {
+     "anchor": [
+      4.91975567843231,
+      52.352203650561194
+     ],
+     "northOffsetDegrees": 233.9061,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -6.027,
+      0,
+      -9.07
+     ],
+     "max": [
+      8.377,
+      10.995,
+      0.881
+     ]
+    },
+    "height": 10.995,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012133518",
+     "NL.IMBAG.Pand.0363100012061600"
+    ],
+    "replaces": [
+     "ordinary-0363100012133518",
+     "ordinary-0363100012061600"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9198079,
+         52.3521599
+        ],
+        [
+         4.9197932,
+         52.3521722
+        ],
+        [
+         4.9197922,
+         52.3521781
+        ],
+        [
+         4.9197787,
+         52.3521894
+        ],
+        [
+         4.9197702,
+         52.3521915
+        ],
+        [
+         4.9197559,
+         52.3522035
+        ],
+        [
+         4.9196489,
+         52.3521556
+        ],
+        [
+         4.9197009,
+         52.352112
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9196567,
+         52.3522526
+        ],
+        [
+         4.9196062,
+         52.3522297
+        ],
+        [
+         4.9196075,
+         52.3522286
+        ],
+        [
+         4.9195796,
+         52.3522159
+        ],
+        [
+         4.9196003,
+         52.3521986
+        ],
+        [
+         4.9195985,
+         52.3521978
+        ],
+        [
+         4.9196489,
+         52.3521556
+        ],
+        [
+         4.9197559,
+         52.3522035
+        ],
+        [
+         4.919733,
+         52.3522227
+        ],
+        [
+         4.9197321,
+         52.3522285
+        ],
+        [
+         4.9197187,
+         52.3522397
+        ],
+        [
+         4.9197096,
+         52.3522423
+        ],
+        [
+         4.919703,
+         52.3522478
+        ],
+        [
+         4.9196771,
+         52.3522359
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "kraaipan-133518",
+      "pandId": "0363100012133518",
+      "buildingId": "NL.IMBAG.Pand.0363100012133518",
+      "address": "Kraaipanstraat 43A",
+      "frontage": {
+       "x0": -6.027,
+       "x1": -0.027,
+       "widthM": 5.999
+      },
+      "bounds": {
+       "min": [
+        -6.027,
+        0,
+        -9.07
+       ],
+       "max": [
+        -0.027,
+        10.995,
+        0.881
+       ]
+      },
+      "triangles": 1075,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 110
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 792
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "kraaipan-061600",
+      "pandId": "0363100012061600",
+      "buildingId": "NL.IMBAG.Pand.0363100012061600",
+      "address": "Kraaipanstraat 45",
+      "frontage": {
+       "x0": -0.027,
+       "x1": 6.082,
+       "widthM": 6.109
+      },
+      "bounds": {
+       "min": [
+        -0.028,
+        0,
+        -9.07
+       ],
+       "max": [
+        8.377,
+        10.315,
+        0.881
+       ]
+      },
+      "triangles": 1110,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 792,
+        "triangleCount": 808
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 108,
+        "triangleCount": 112
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 8,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 11,
+        "triangleCount": 13
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "6dcaf0a41cda05a9",
+     "buildVersion": 4,
+     "bytes": 34436,
+     "triangles": 1496
+    }
+   }
+  }
+ ]
+}

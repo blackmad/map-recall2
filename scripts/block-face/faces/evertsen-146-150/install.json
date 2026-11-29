@@ -1,0 +1,382 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "evertsen-146-150",
+ "chunks": [
+  {
+   "seq": 30,
+   "entry": {
+    "id": "chunk-face-evertsen-146-150",
+    "category": "street-survey",
+    "name": "face-evertsen-146-150",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-146-150.glb?asset=db10c40598326404",
+    "sha256": "db10c40598326404267189bf584c307140bedf70392d47a0518b58c387a0ba8b",
+    "bytes": 146848,
+    "triangles": 5836,
+    "primitives": 13,
+    "instance": {
+     "anchor": [
+      4.8495911947215635,
+      52.37005408843976
+     ],
+     "northOffsetDegrees": 343.9882,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -14.576,
+      0,
+      -9.489
+     ],
+     "max": [
+      9.971,
+      16.97,
+      1.393
+     ]
+    },
+    "height": 16.97,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012148979",
+     "NL.IMBAG.Pand.0363100012093776",
+     "NL.IMBAG.Pand.0363100012106073"
+    ],
+    "replaces": [
+     "ordinary-0363100012148979",
+     "ordinary-0363100012093776",
+     "ordinary-0363100012106073"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8495074,
+         52.3701277
+        ],
+        [
+         4.8494909,
+         52.3701248
+        ],
+        [
+         4.8494941,
+         52.3701186
+        ],
+        [
+         4.8493514,
+         52.3700907
+        ],
+        [
+         4.8493871,
+         52.3700225
+        ],
+        [
+         4.8495438,
+         52.37005
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8496006,
+         52.3701441
+        ],
+        [
+         4.8495074,
+         52.3701277
+        ],
+        [
+         4.8495438,
+         52.37005
+        ],
+        [
+         4.849637,
+         52.3700663
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8496925,
+         52.3701602
+        ],
+        [
+         4.8496006,
+         52.3701441
+        ],
+        [
+         4.849637,
+         52.3700663
+        ],
+        [
+         4.8496945,
+         52.3700764
+        ],
+        [
+         4.8496999,
+         52.3700648
+        ],
+        [
+         4.8497356,
+         52.370071
+        ],
+        [
+         4.8497209,
+         52.3701024
+        ],
+        [
+         4.8497196,
+         52.3701022
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "evertsen-148979",
+      "pandId": "0363100012148979",
+      "buildingId": "NL.IMBAG.Pand.0363100012148979",
+      "address": "Jan Evertsenstraat 150",
+      "frontage": {
+       "x0": -14.331,
+       "x1": -3.229,
+       "widthM": 11.101
+      },
+      "bounds": {
+       "min": [
+        -14.576,
+        0,
+        -9.447
+       ],
+       "max": [
+        -3.229,
+        16.97,
+        0.054
+       ]
+      },
+      "triangles": 2663,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 62
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 324
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 1192
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 540
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 92
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 260
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 16
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "evertsen-093776",
+      "pandId": "0363100012093776",
+      "buildingId": "NL.IMBAG.Pand.0363100012093776",
+      "address": "Jan Evertsenstraat 148",
+      "frontage": {
+       "x0": -3.229,
+       "x1": 3.372,
+       "widthM": 6.601
+      },
+      "bounds": {
+       "min": [
+        -3.231,
+        0,
+        -9.487
+       ],
+       "max": [
+        3.372,
+        15.471,
+        0.054
+       ]
+      },
+      "triangles": 2423,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 37
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 132,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 324,
+        "triangleCount": 348
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1192,
+        "triangleCount": 968
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 540,
+        "triangleCount": 672
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 260,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 9,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "evertsen-106073",
+      "pandId": "0363100012106073",
+      "buildingId": "NL.IMBAG.Pand.0363100012106073",
+      "address": "Jan Evertsenstraat 146",
+      "frontage": {
+       "x0": 7.447,
+       "x1": 9.971,
+       "widthM": 2.524
+      },
+      "bounds": {
+       "min": [
+        3.37,
+        0,
+        -9.489
+       ],
+       "max": [
+        9.971,
+        15.471,
+        1.393
+       ]
+      },
+      "triangles": 750,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 102
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 288,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 672,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 2160,
+        "triangleCount": 364
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 1212,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 464,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 24,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 15,
+        "triangleCount": 12
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "db10c40598326404",
+     "buildVersion": 4,
+     "bytes": 37836,
+     "triangles": 1499
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-146-150.kr.glb?asset=bc348c5285e076e4",
+     "sha256": "bc348c5285e076e4938d41729499872f34c3ad2ec85a1616a97e6739b8fc1f9b",
+     "bytes": 151848,
+     "triangles": 6000,
+     "asOf": "2026-11-14"
+    }
+   }
+  }
+ ]
+}

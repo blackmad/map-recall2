@@ -1,0 +1,605 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "luthuli-6-20",
+ "chunks": [
+  {
+   "seq": 137,
+   "entry": {
+    "id": "chunk-face-luthuli-6-20",
+    "category": "street-survey",
+    "name": "face-luthuli-6-20",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-luthuli-6-20.glb?asset=5f66b3091bf6729c",
+    "sha256": "5f66b3091bf6729c6211ce72603afba6760dde9fb8c5eeaca2c3a88899928db8",
+    "bytes": 227700,
+    "triangles": 10652,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.919610495330769,
+      52.35312291398182
+     ],
+     "northOffsetDegrees": 298.2857,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -29.407,
+      0,
+      -14.043
+     ],
+     "max": [
+      27.085,
+      17.565,
+      1.002
+     ]
+    },
+    "height": 17.565,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012092667",
+     "NL.IMBAG.Pand.0363100012087850",
+     "NL.IMBAG.Pand.0363100012073273",
+     "NL.IMBAG.Pand.0363100012097026"
+    ],
+    "replaces": [
+     "ordinary-0363100012092667",
+     "ordinary-0363100012087850",
+     "ordinary-0363100012073273",
+     "ordinary-0363100012097026"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9195208,
+         52.3530211
+        ],
+        [
+         4.9194046,
+         52.3530595
+        ],
+        [
+         4.9193891,
+         52.353042
+        ],
+        [
+         4.9193761,
+         52.3530463
+        ],
+        [
+         4.919307,
+         52.3529676
+        ],
+        [
+         4.9193198,
+         52.3529633
+        ],
+        [
+         4.919304,
+         52.3529454
+        ],
+        [
+         4.9194056,
+         52.3528903
+        ],
+        [
+         4.9194543,
+         52.3529456
+        ],
+        [
+         4.9194607,
+         52.3529435
+        ],
+        [
+         4.9194938,
+         52.3529812
+        ],
+        [
+         4.9194875,
+         52.3529832
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9196097,
+         52.353122
+        ],
+        [
+         4.9194934,
+         52.3531604
+        ],
+        [
+         4.919478,
+         52.3531429
+        ],
+        [
+         4.9194651,
+         52.3531472
+        ],
+        [
+         4.9194361,
+         52.3531143
+        ],
+        [
+         4.919407,
+         52.3530813
+        ],
+        [
+         4.9194199,
+         52.353077
+        ],
+        [
+         4.9194046,
+         52.3530595
+        ],
+        [
+         4.9195208,
+         52.3530211
+        ],
+        [
+         4.9195542,
+         52.353059
+        ],
+        [
+         4.9195584,
+         52.3530576
+        ],
+        [
+         4.9195807,
+         52.3530828
+        ],
+        [
+         4.9195764,
+         52.3530842
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9197091,
+         52.3532348
+        ],
+        [
+         4.9195928,
+         52.3532732
+        ],
+        [
+         4.9195774,
+         52.3532558
+        ],
+        [
+         4.9195645,
+         52.35326
+        ],
+        [
+         4.9194959,
+         52.3531821
+        ],
+        [
+         4.9195088,
+         52.3531779
+        ],
+        [
+         4.9194934,
+         52.3531604
+        ],
+        [
+         4.9196097,
+         52.353122
+        ],
+        [
+         4.919643,
+         52.3531597
+        ],
+        [
+         4.9196494,
+         52.3531576
+        ],
+        [
+         4.9196824,
+         52.353195
+        ],
+        [
+         4.9196759,
+         52.3531972
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9197992,
+         52.3533371
+        ],
+        [
+         4.919683,
+         52.3533756
+        ],
+        [
+         4.9196676,
+         52.3533581
+        ],
+        [
+         4.9196547,
+         52.3533623
+        ],
+        [
+         4.9196242,
+         52.3533278
+        ],
+        [
+         4.9195724,
+         52.3533447
+        ],
+        [
+         4.9195281,
+         52.3532944
+        ],
+        [
+         4.9195928,
+         52.3532732
+        ],
+        [
+         4.9197091,
+         52.3532348
+        ],
+        [
+         4.9197423,
+         52.3532725
+        ],
+        [
+         4.9197466,
+         52.3532711
+        ],
+        [
+         4.9197687,
+         52.3532963
+        ],
+        [
+         4.9197645,
+         52.3532977
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "luthuli-092667",
+      "pandId": "0363100012092667",
+      "buildingId": "NL.IMBAG.Pand.0363100012092667",
+      "address": "Albert Luthulistraat 18A",
+      "frontage": {
+       "x0": -29.407,
+       "x1": -12.87,
+       "widthM": 16.537
+      },
+      "bounds": {
+       "min": [
+        -29.407,
+        0,
+        -10.046
+       ],
+       "max": [
+        -12.869,
+        17.565,
+        0.997
+       ]
+      },
+      "triangles": 2636,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 167
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 1916
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 408
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "luthuli-087850",
+      "pandId": "0363100012087850",
+      "buildingId": "NL.IMBAG.Pand.0363100012087850",
+      "address": "Albert Luthulistraat 14A",
+      "frontage": {
+       "x0": -12.87,
+       "x1": -0.12,
+       "widthM": 12.75
+      },
+      "bounds": {
+       "min": [
+        -12.87,
+        0,
+        -10.04
+       ],
+       "max": [
+        -0.12,
+        14.29,
+        0.467
+       ]
+      },
+      "triangles": 2714,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 30,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 167,
+        "triangleCount": 156
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 36,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1916,
+        "triangleCount": 1900
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 408,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 10,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 11,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "luthuli-073273",
+      "pandId": "0363100012073273",
+      "buildingId": "NL.IMBAG.Pand.0363100012073273",
+      "address": "Albert Luthulistraat 10A",
+      "frontage": {
+       "x0": -0.12,
+       "x1": 14.151,
+       "widthM": 14.27
+      },
+      "bounds": {
+       "min": [
+        -0.12,
+        0,
+        -10.04
+       ],
+       "max": [
+        14.151,
+        17.565,
+        1.002
+       ]
+      },
+      "triangles": 2568,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 60,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 323,
+        "triangleCount": 166
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 72,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 10,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 3816,
+        "triangleCount": 1860
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 792,
+        "triangleCount": 396
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 13,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 24,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "luthuli-097026",
+      "pandId": "0363100012097026",
+      "buildingId": "NL.IMBAG.Pand.0363100012097026",
+      "address": "Albert Luthulistraat 6A",
+      "frontage": {
+       "x0": 14.151,
+       "x1": 27.084,
+       "widthM": 12.933
+      },
+      "bounds": {
+       "min": [
+        14.129,
+        0,
+        -14.043
+       ],
+       "max": [
+        27.085,
+        14.29,
+        0.466
+       ]
+      },
+      "triangles": 2734,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 90,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 489,
+        "triangleCount": 171
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 144,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 108,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 5676,
+        "triangleCount": 1900
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 1188,
+        "triangleCount": 384
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 25,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 34,
+        "triangleCount": 18
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "5f66b3091bf6729c",
+     "buildVersion": 4,
+     "bytes": 35208,
+     "triangles": 1481
+    }
+   }
+  }
+ ]
+}

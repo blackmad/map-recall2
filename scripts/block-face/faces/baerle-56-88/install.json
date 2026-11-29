@@ -1,0 +1,1510 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "baerle-56-88",
+ "chunks": [
+  {
+   "seq": 210,
+   "entry": {
+    "id": "chunk-face-baerle-56-88",
+    "category": "street-survey",
+    "name": "face-baerle-56-88",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-56-88.glb?asset=7e26c5e19de3bdc4",
+    "sha256": "7e26c5e19de3bdc4bc6671daf0092cf1486aba9a8328b10cf16649c1eb1037af",
+    "bytes": 599208,
+    "triangles": 23847,
+    "primitives": 82,
+    "instance": {
+     "anchor": [
+      4.878895519683824,
+      52.35733808809294
+     ],
+     "northOffsetDegrees": 246.4835,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -41.615,
+      0,
+      -31.4
+     ],
+     "max": [
+      61.13,
+      18.881,
+      0.807
+     ]
+    },
+    "height": 18.881,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012152420",
+     "NL.IMBAG.Pand.0363100012152419",
+     "NL.IMBAG.Pand.0363100012158337",
+     "NL.IMBAG.Pand.0363100012158336",
+     "NL.IMBAG.Pand.0363100012158647",
+     "NL.IMBAG.Pand.0363100012155817",
+     "NL.IMBAG.Pand.0363100012166099",
+     "NL.IMBAG.Pand.0363100012158807",
+     "NL.IMBAG.Pand.0363100012165890",
+     "NL.IMBAG.Pand.0363100012143018",
+     "NL.IMBAG.Pand.0363100012167167",
+     "NL.IMBAG.Pand.0363100012236923",
+     "NL.IMBAG.Pand.0363100012236083"
+    ],
+    "replaces": [
+     "ordinary-0363100012152420",
+     "ordinary-0363100012152419",
+     "ordinary-0363100012158337",
+     "ordinary-0363100012158336",
+     "ordinary-0363100012158647",
+     "ordinary-0363100012155817",
+     "ordinary-0363100012166099",
+     "ordinary-0363100012158807",
+     "ordinary-0363100012165890",
+     "ordinary-0363100012143018",
+     "ordinary-0363100012167167",
+     "ordinary-0363100012236923",
+     "ordinary-0363100012236083"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8791113,
+         52.3570404
+        ],
+        [
+         4.8789531,
+         52.3569968
+        ],
+        [
+         4.8789842,
+         52.3569537
+        ],
+        [
+         4.8791428,
+         52.3569969
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8791113,
+         52.3570404
+        ],
+        [
+         4.8790755,
+         52.3570897
+        ],
+        [
+         4.8788775,
+         52.3570358
+        ],
+        [
+         4.8788396,
+         52.3570261
+        ],
+        [
+         4.8788743,
+         52.3569759
+        ],
+        [
+         4.8789531,
+         52.3569968
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8790427,
+         52.3571349
+        ],
+        [
+         4.8788875,
+         52.3570927
+        ],
+        [
+         4.8789198,
+         52.3570473
+        ],
+        [
+         4.8790755,
+         52.3570897
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8790427,
+         52.3571349
+        ],
+        [
+         4.8790138,
+         52.3571748
+        ],
+        [
+         4.8788222,
+         52.3571224
+        ],
+        [
+         4.878834,
+         52.3571064
+        ],
+        [
+         4.8788355,
+         52.357105
+        ],
+        [
+         4.8788372,
+         52.3571038
+        ],
+        [
+         4.8788393,
+         52.3571028
+        ],
+        [
+         4.8788429,
+         52.3571018
+        ],
+        [
+         4.8788455,
+         52.3571015
+        ],
+        [
+         4.8788495,
+         52.3571015
+        ],
+        [
+         4.8788533,
+         52.3571021
+        ],
+        [
+         4.8788661,
+         52.3571055
+        ],
+        [
+         4.8788773,
+         52.35709
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8790138,
+         52.3571748
+        ],
+        [
+         4.8789776,
+         52.3572246
+        ],
+        [
+         4.8787406,
+         52.3571602
+        ],
+        [
+         4.8787499,
+         52.3571476
+        ],
+        [
+         4.8787575,
+         52.3571497
+        ],
+        [
+         4.87876,
+         52.3571462
+        ],
+        [
+         4.8787731,
+         52.3571497
+        ],
+        [
+         4.8787932,
+         52.3571475
+        ],
+        [
+         4.8788128,
+         52.3571198
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8789776,
+         52.3572246
+        ],
+        [
+         4.8789365,
+         52.3572814
+        ],
+        [
+         4.8787599,
+         52.3572333
+        ],
+        [
+         4.8787763,
+         52.3572106
+        ],
+        [
+         4.8787158,
+         52.3571939
+        ],
+        [
+         4.8787406,
+         52.3571602
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8789365,
+         52.3572814
+        ],
+        [
+         4.8788962,
+         52.3573369
+        ],
+        [
+         4.878604,
+         52.357257
+        ],
+        [
+         4.878644,
+         52.3572019
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8788579,
+         52.3573898
+        ],
+        [
+         4.8786778,
+         52.3573413
+        ],
+        [
+         4.8785976,
+         52.3573191
+        ],
+        [
+         4.8786116,
+         52.3572998
+        ],
+        [
+         4.8786142,
+         52.3573005
+        ],
+        [
+         4.8786389,
+         52.3572665
+        ],
+        [
+         4.8788962,
+         52.3573369
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8788162,
+         52.3574473
+        ],
+        [
+         4.8786368,
+         52.3573989
+        ],
+        [
+         4.8786778,
+         52.3573413
+        ],
+        [
+         4.8788579,
+         52.3573898
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8788164,
+         52.3574477
+        ],
+        [
+         4.8787746,
+         52.3575079
+        ],
+        [
+         4.878604,
+         52.3574613
+        ],
+        [
+         4.8784724,
+         52.3574258
+        ],
+        [
+         4.8785152,
+         52.3573663
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8787325,
+         52.3575652
+        ],
+        [
+         4.878559,
+         52.3575194
+        ],
+        [
+         4.878583,
+         52.3574856
+        ],
+        [
+         4.8785514,
+         52.3574769
+        ],
+        [
+         4.8785697,
+         52.3574516
+        ],
+        [
+         4.8787745,
+         52.3575074
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8781567,
+         52.3576728
+        ],
+        [
+         4.8781813,
+         52.3576353
+        ],
+        [
+         4.8781867,
+         52.3576361
+        ],
+        [
+         4.8782696,
+         52.3575146
+        ],
+        [
+         4.8783155,
+         52.3575272
+        ],
+        [
+         4.878338,
+         52.3574964
+        ],
+        [
+         4.8783606,
+         52.3574664
+        ],
+        [
+         4.8783916,
+         52.3574744
+        ],
+        [
+         4.878559,
+         52.3575194
+        ],
+        [
+         4.8787325,
+         52.3575652
+        ],
+        [
+         4.878573,
+         52.3577846
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8785329,
+         52.3578406
+        ],
+        [
+         4.8783793,
+         52.3577994
+        ],
+        [
+         4.8783086,
+         52.3577802
+        ],
+        [
+         4.8783489,
+         52.3577245
+        ],
+        [
+         4.878573,
+         52.3577846
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "hface-152420",
+      "pandId": "0363100012152420",
+      "buildingId": "NL.IMBAG.Pand.0363100012152420",
+      "address": "Van Baerlestraat 88",
+      "frontage": {
+       "x0": -41.537,
+       "x1": -36.237,
+       "widthM": 5.3
+      },
+      "bounds": {
+       "min": [
+        -41.615,
+        0,
+        -11.626
+       ],
+       "max": [
+        -36.237,
+        14.741,
+        0.405
+       ]
+      },
+      "triangles": 1805,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 0,
+        "triangleCount": 1068
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 52,
+        "firstTriangle": 0,
+        "triangleCount": 76
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 0,
+        "triangleCount": 312
+       },
+       {
+        "primitive": 71,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-152419",
+      "pandId": "0363100012152419",
+      "buildingId": "NL.IMBAG.Pand.0363100012152419",
+      "address": "Van Baerlestraat 86",
+      "frontage": {
+       "x0": -36.237,
+       "x1": -30.24,
+       "widthM": 5.997
+      },
+      "bounds": {
+       "min": [
+        -36.37,
+        0,
+        -17.475
+       ],
+       "max": [
+        -30.237,
+        13.682,
+        0.807
+       ]
+      },
+      "triangles": 1409,
+      "ranges": [
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 124
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 1068,
+        "triangleCount": 592
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 0,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 54,
+        "firstTriangle": 0,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 312,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 70,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 7,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 8,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-158337",
+      "pandId": "0363100012158337",
+      "buildingId": "NL.IMBAG.Pand.0363100012158337",
+      "address": "Van Baerlestraat 84",
+      "frontage": {
+       "x0": -30.24,
+       "x1": -24.73,
+       "widthM": 5.51
+      },
+      "bounds": {
+       "min": [
+        -30.316,
+        0,
+        -11.464
+       ],
+       "max": [
+        -24.729,
+        14.872,
+        0.322
+       ]
+      },
+      "triangles": 2031,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 104
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 36,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 1660,
+        "triangleCount": 1080
+       },
+       {
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 38,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 120,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 47,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 60,
+        "firstTriangle": 0,
+        "triangleCount": 52
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 438,
+        "triangleCount": 276
+       },
+       {
+        "primitive": 62,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 68,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 27,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 15,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-158336",
+      "pandId": "0363100012158336",
+      "buildingId": "NL.IMBAG.Pand.0363100012158336",
+      "address": "Van Baerlestraat 82",
+      "frontage": {
+       "x0": -24.73,
+       "x1": -19.879,
+       "widthM": 4.851
+      },
+      "bounds": {
+       "min": [
+        -24.805,
+        0,
+        -14.172
+       ],
+       "max": [
+        -19.876,
+        13.647,
+        0.552
+       ]
+      },
+      "triangles": 1176,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 74
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 2740,
+        "triangleCount": 296
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 360,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 57,
+        "firstTriangle": 0,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 714,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 69,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 34,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 19,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-158647",
+      "pandId": "0363100012158647",
+      "buildingId": "NL.IMBAG.Pand.0363100012158647",
+      "address": "Van Baerlestraat 80",
+      "frontage": {
+       "x0": -19.879,
+       "x1": -13.805,
+       "widthM": 6.074
+      },
+      "bounds": {
+       "min": [
+        -20.005,
+        0,
+        -17.584
+       ],
+       "max": [
+        -13.805,
+        16.78,
+        0.262
+       ]
+      },
+      "triangles": 1392,
+      "ranges": [
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 3036,
+        "triangleCount": 588
+       },
+       {
+        "primitive": 39,
+        "firstTriangle": 0,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 600,
+        "triangleCount": 360
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 786,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 77,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 58,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 25,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-155817",
+      "pandId": "0363100012155817",
+      "buildingId": "NL.IMBAG.Pand.0363100012155817",
+      "address": "Van Baerlestraat 78",
+      "frontage": {
+       "x0": -13.805,
+       "x1": -6.897,
+       "widthM": 6.908
+      },
+      "bounds": {
+       "min": [
+        -13.917,
+        0,
+        -17.646
+       ],
+       "max": [
+        -6.894,
+        16.76,
+        0.668
+       ]
+      },
+      "triangles": 1785,
+      "ranges": [
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 88
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 3624,
+        "triangleCount": 584
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 960,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 46,
+        "firstTriangle": 0,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 56,
+        "firstTriangle": 0,
+        "triangleCount": 250
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 882,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 75,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 65,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 34,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-166099",
+      "pandId": "0363100012166099",
+      "buildingId": "NL.IMBAG.Pand.0363100012166099",
+      "address": "Van Baerlestraat 76",
+      "frontage": {
+       "x0": -6.897,
+       "x1": -0.136,
+       "widthM": 6.761
+      },
+      "bounds": {
+       "min": [
+        -7.041,
+        0,
+        -21.846
+       ],
+       "max": [
+        -0.135,
+        18.881,
+        0.211
+       ]
+      },
+      "triangles": 976,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 91
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 4208,
+        "triangleCount": 400
+       },
+       {
+        "primitive": 41,
+        "firstTriangle": 0,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 43,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 50,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 59,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 1030,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 65,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 73,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 85,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 45,
+        "triangleCount": 43
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-158807",
+      "pandId": "0363100012158807",
+      "buildingId": "NL.IMBAG.Pand.0363100012158807",
+      "address": "Van Baerlestraat 74",
+      "frontage": {
+       "x0": -0.136,
+       "x1": 6.3,
+       "widthM": 6.436
+      },
+      "bounds": {
+       "min": [
+        -0.308,
+        0,
+        -19.486
+       ],
+       "max": [
+        6.3,
+        12.84,
+        0.165
+       ]
+      },
+      "triangles": 614,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 57
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 4608,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 42,
+        "firstTriangle": 0,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 1156,
+        "triangleCount": 90
+       },
+       {
+        "primitive": 66,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 88,
+        "triangleCount": 19
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-165890",
+      "pandId": "0363100012165890",
+      "buildingId": "NL.IMBAG.Pand.0363100012165890",
+      "address": "Van Baerlestraat 72A",
+      "frontage": {
+       "x0": 6.3,
+       "x1": 13.296,
+       "widthM": 6.996
+      },
+      "bounds": {
+       "min": [
+        6.262,
+        0,
+        -13.492
+       ],
+       "max": [
+        13.298,
+        18.788,
+        0.377
+       ]
+      },
+      "triangles": 1888,
+      "ranges": [
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 58
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 148
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 4836,
+        "triangleCount": 796
+       },
+       {
+        "primitive": 48,
+        "firstTriangle": 0,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 58,
+        "firstTriangle": 0,
+        "triangleCount": 136
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 1246,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 72,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 93,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 107,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-143018",
+      "pandId": "0363100012143018",
+      "buildingId": "NL.IMBAG.Pand.0363100012143018",
+      "address": "Van Baerlestraat 70",
+      "frontage": {
+       "x0": 13.332,
+       "x1": 20.587,
+       "widthM": 7.256
+      },
+      "bounds": {
+       "min": [
+        13.243,
+        0,
+        -22.56
+       ],
+       "max": [
+        20.595,
+        16.38,
+        0.629
+       ]
+      },
+      "triangles": 1035,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 121
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 5632,
+        "triangleCount": 432
+       },
+       {
+        "primitive": 36,
+        "firstTriangle": 0,
+        "triangleCount": 204
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 1486,
+        "triangleCount": 102
+       },
+       {
+        "primitive": 64,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 78,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 79,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-167167",
+      "pandId": "0363100012167167",
+      "buildingId": "NL.IMBAG.Pand.0363100012167167",
+      "address": "Van Baerlestraat 66",
+      "frontage": {
+       "x0": 20.587,
+       "x1": 27.604,
+       "widthM": 7.017
+      },
+      "bounds": {
+       "min": [
+        20.457,
+        0,
+        -15.349
+       ],
+       "max": [
+        27.658,
+        14.125,
+        0.558
+       ]
+      },
+      "triangles": 1814,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 105
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 88,
+        "triangleCount": 328
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 148,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 6064,
+        "triangleCount": 664
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 1080,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 44,
+        "firstTriangle": 0,
+        "triangleCount": 76
+       },
+       {
+        "primitive": 55,
+        "firstTriangle": 0,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 1588,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 67,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 101,
+        "triangleCount": 17
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 117,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-236923",
+      "pandId": "0363100012236923",
+      "buildingId": "NL.IMBAG.Pand.0363100012236923",
+      "address": "Van Baerlestraat 58-64",
+      "frontage": {
+       "x0": 27.604,
+       "x1": 54.323,
+       "widthM": 26.719
+      },
+      "bounds": {
+       "min": [
+        27.604,
+        0,
+        -31.4
+       ],
+       "max": [
+        54.323,
+        18.348,
+        0.5
+       ]
+      },
+      "triangles": 5261,
+      "ranges": [
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 552
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 432
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 380
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 6728,
+        "triangleCount": 2508
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 1200,
+        "triangleCount": 288
+       },
+       {
+        "primitive": 45,
+        "firstTriangle": 0,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 0,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 1732,
+        "triangleCount": 528
+       },
+       {
+        "primitive": 74,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 76,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 118,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 121,
+        "triangleCount": 115
+       }
+      ]
+     },
+     {
+      "recipeId": "hface-236083",
+      "pandId": "0363100012236083",
+      "buildingId": "NL.IMBAG.Pand.0363100012236083",
+      "address": "Van Baerlestraat 56",
+      "frontage": {
+       "x0": 54.323,
+       "x1": 61.129,
+       "widthM": 6.806
+      },
+      "bounds": {
+       "min": [
+        54.295,
+        0,
+        -17.018
+       ],
+       "max": [
+        61.13,
+        18.329,
+        0.131
+       ]
+      },
+      "triangles": 2661,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 78
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 88,
+        "triangleCount": 988
+       },
+       {
+        "primitive": 33,
+        "firstTriangle": 9236,
+        "triangleCount": 600
+       },
+       {
+        "primitive": 34,
+        "firstTriangle": 184,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 40,
+        "firstTriangle": 1488,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 49,
+        "firstTriangle": 0,
+        "triangleCount": 192
+       },
+       {
+        "primitive": 51,
+        "firstTriangle": 0,
+        "triangleCount": 170
+       },
+       {
+        "primitive": 55,
+        "firstTriangle": 160,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 61,
+        "firstTriangle": 2260,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 63,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 80,
+        "firstTriangle": 136,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 81,
+        "firstTriangle": 236,
+        "triangleCount": 7
+       }
+      ]
+     }
+    ],
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-56-88.kr.glb?asset=eba8e3322f7615b5",
+     "sha256": "eba8e3322f7615b56bfc3c5ec780783d2a135efe913784c271dbb46c8c4822fd",
+     "bytes": 600744,
+     "triangles": 23931,
+     "asOf": "2026-11-14"
+    }
+   }
+  }
+ ]
+}

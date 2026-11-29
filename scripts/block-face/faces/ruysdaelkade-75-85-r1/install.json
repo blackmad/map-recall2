@@ -1,0 +1,336 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "ruysdaelkade-75-85-r1",
+ "chunks": [
+  {
+   "seq": 86,
+   "entry": {
+    "id": "chunk-face-ruysdaelkade-75-85-r1",
+    "category": "street-survey",
+    "name": "face-ruysdaelkade-75-85-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-ruysdaelkade-75-85-r1.glb?asset=504fda70a21be7ba",
+    "sha256": "504fda70a21be7ba07b5bff57f21ba5f9f4cee9057bc7b246428e16b0992dca4",
+    "bytes": 110220,
+    "triangles": 4224,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.887067034041148,
+      52.35603487883359
+     ],
+     "northOffsetDegrees": 93.039,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -9.214,
+      0,
+      -14.39
+     ],
+     "max": [
+      9.084,
+      15.659,
+      0.508
+     ]
+    },
+    "height": 15.659,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012166549",
+     "NL.IMBAG.Pand.0363100012157446",
+     "NL.IMBAG.Pand.0363100012162885"
+    ],
+    "replaces": [
+     "ordinary-0363100012166549",
+     "ordinary-0363100012157446",
+     "ordinary-0363100012162885"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8872547,
+         52.3561102
+        ],
+        [
+         4.8870742,
+         52.3561176
+        ],
+        [
+         4.8870692,
+         52.35606
+        ],
+        [
+         4.8872486,
+         52.3560542
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8870692,
+         52.35606
+        ],
+        [
+         4.8870648,
+         52.3560087
+        ],
+        [
+         4.8872751,
+         52.3560014
+        ],
+        [
+         4.8872796,
+         52.3560532
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8872429,
+         52.3560025
+        ],
+        [
+         4.8870648,
+         52.3560087
+        ],
+        [
+         4.88706,
+         52.3559544
+        ],
+        [
+         4.8872368,
+         52.3559476
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "ruysdaelkade-166549",
+      "pandId": "0363100012166549",
+      "buildingId": "NL.IMBAG.Pand.0363100012166549",
+      "address": "Ruysdaelkade 81",
+      "frontage": {
+       "x0": -9.214,
+       "x1": -2.801,
+       "widthM": 6.413
+      },
+      "bounds": {
+       "min": [
+        -9.214,
+        0,
+        -12.343
+       ],
+       "max": [
+        -2.801,
+        15.238,
+        0.508
+       ]
+      },
+      "triangles": 2017,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 1188
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 352
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 13
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysdaelkade-157446",
+      "pandId": "0363100012157446",
+      "buildingId": "NL.IMBAG.Pand.0363100012157446",
+      "address": "Ruysdaelkade 83",
+      "frontage": {
+       "x0": -2.801,
+       "x1": 2.922,
+       "widthM": 5.723
+      },
+      "bounds": {
+       "min": [
+        -2.803,
+        0,
+        -14.39
+       ],
+       "max": [
+        2.966,
+        15.659,
+        0.507
+       ]
+      },
+      "triangles": 1099,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 75
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 220,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 1188,
+        "triangleCount": 636
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 40,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 352,
+        "triangleCount": 130
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 13,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 11,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "ruysdaelkade-162885",
+      "pandId": "0363100012162885",
+      "buildingId": "NL.IMBAG.Pand.0363100012162885",
+      "address": "Ruysdaelkade 85",
+      "frontage": {
+       "x0": 2.922,
+       "x1": 8.972,
+       "widthM": 6.05
+      },
+      "bounds": {
+       "min": [
+        2.922,
+        0,
+        -12.19
+       ],
+       "max": [
+        9.084,
+        14.99,
+        0.508
+       ]
+      },
+      "triangles": 1108,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 404,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 1824,
+        "triangleCount": 668
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 80,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 482,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 25,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 5,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 21,
+        "triangleCount": 5
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "504fda70a21be7ba",
+     "buildVersion": 4,
+     "bytes": 36612,
+     "triangles": 1498
+    }
+   }
+  }
+ ]
+}

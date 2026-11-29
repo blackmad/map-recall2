@@ -1,0 +1,261 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "campen-27-59-r1",
+ "chunks": [
+  {
+   "seq": 84,
+   "entry": {
+    "id": "chunk-face-campen-27-59-r1",
+    "category": "street-survey",
+    "name": "face-campen-27-59-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-campen-27-59-r1.glb?asset=8b2cc979d269ecbb",
+    "sha256": "8b2cc979d269ecbbd08a54e82dc015b20174c394e76fe24cdcd0f70ac5912d68",
+    "bytes": 70196,
+    "triangles": 2274,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.889545370222106,
+      52.357507298176095
+     ],
+     "northOffsetDegrees": 5.35,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -5.774,
+      0,
+      -15.72
+     ],
+     "max": [
+      5.725,
+      13.228,
+      0.508
+     ]
+    },
+    "height": 13.228,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012152710",
+     "NL.IMBAG.Pand.0363100012161104"
+    ],
+    "replaces": [
+     "ordinary-0363100012152710",
+     "ordinary-0363100012161104"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8895615,
+         52.3576109
+        ],
+        [
+         4.8895078,
+         52.3576139
+        ],
+        [
+         4.8895135,
+         52.357651
+        ],
+        [
+         4.8894825,
+         52.3576528
+        ],
+        [
+         4.889461,
+         52.3575121
+        ],
+        [
+         4.8895457,
+         52.3575073
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8896448,
+         52.3576061
+        ],
+        [
+         4.8895615,
+         52.3576109
+        ],
+        [
+         4.8895457,
+         52.3575073
+        ],
+        [
+         4.889629,
+         52.3575025
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "campen-152710",
+      "pandId": "0363100012152710",
+      "buildingId": "NL.IMBAG.Pand.0363100012152710",
+      "address": "Eerste Jacob van Campenstraat 37",
+      "frontage": {
+       "x0": -5.774,
+       "x1": 0.024,
+       "widthM": 5.798
+      },
+      "bounds": {
+       "min": [
+        -5.774,
+        0,
+        -15.72
+       ],
+       "max": [
+        0.026,
+        12.949,
+        0.507
+       ]
+      },
+      "triangles": 1082,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 52
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 644
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "campen-161104",
+      "pandId": "0363100012161104",
+      "buildingId": "NL.IMBAG.Pand.0363100012161104",
+      "address": "Eerste Jacob van Campenstraat 39",
+      "frontage": {
+       "x0": 0.024,
+       "x1": 5.725,
+       "widthM": 5.701
+      },
+      "bounds": {
+       "min": [
+        0.024,
+        0,
+        -11.615
+       ],
+       "max": [
+        5.725,
+        13.228,
+        0.508
+       ]
+      },
+      "triangles": 1192,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 38
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 184,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 644,
+        "triangleCount": 532
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 40,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 132,
+        "triangleCount": 132
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 8,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 3,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 7,
+        "triangleCount": 5
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "8b2cc979d269ecbb",
+     "buildVersion": 4,
+     "bytes": 34520,
+     "triangles": 1500
+    }
+   }
+  }
+ ]
+}

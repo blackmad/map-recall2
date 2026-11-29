@@ -1,0 +1,310 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "andringa-4-32-r1",
+ "chunks": [
+  {
+   "seq": 158,
+   "entry": {
+    "id": "chunk-face-andringa-4-32-r1",
+    "category": "street-survey",
+    "name": "face-andringa-4-32-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-andringa-4-32-r1.glb?asset=237f5fa7da39e814",
+    "sha256": "237f5fa7da39e8145e27f83b038f7a60c5f28d20306436674dfc633cfce94714",
+    "bytes": 354688,
+    "triangles": 5373,
+    "primitives": 15,
+    "instance": {
+     "anchor": [
+      4.860635709020928,
+      52.377953362269814
+     ],
+     "northOffsetDegrees": 77.2315,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -12.812,
+      0,
+      -9.571
+     ],
+     "max": [
+      12.807,
+      12.2,
+      0.822
+     ]
+    },
+    "height": 12.2,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012124713",
+     "NL.IMBAG.Pand.0363100012103458"
+    ],
+    "replaces": [
+     "ordinary-0363100012124713",
+     "ordinary-0363100012103458"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8607305,
+         52.3780846
+        ],
+        [
+         4.860594,
+         52.3780657
+        ],
+        [
+         4.8606075,
+         52.3780294
+        ],
+        [
+         4.8606043,
+         52.3780289
+        ],
+        [
+         4.860619,
+         52.3779893
+        ],
+        [
+         4.8606222,
+         52.3779897
+        ],
+        [
+         4.8606357,
+         52.3779533
+        ],
+        [
+         4.8607722,
+         52.3779723
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8607722,
+         52.3779723
+        ],
+        [
+         4.8606357,
+         52.3779533
+        ],
+        [
+         4.8606492,
+         52.377917
+        ],
+        [
+         4.8606461,
+         52.3779165
+        ],
+        [
+         4.8606608,
+         52.3778769
+        ],
+        [
+         4.8606639,
+         52.3778773
+        ],
+        [
+         4.8606774,
+         52.3778411
+        ],
+        [
+         4.8608138,
+         52.3778601
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "andringa-124713",
+      "pandId": "0363100012124713",
+      "buildingId": "NL.IMBAG.Pand.0363100012124713",
+      "address": "Joris van Andringastraat 10",
+      "frontage": {
+       "x0": -12.812,
+       "x1": 0.003,
+       "widthM": 12.815
+      },
+      "bounds": {
+       "min": [
+        -12.812,
+        0,
+        -9.571
+       ],
+       "max": [
+        0.004,
+        11.848,
+        0.822
+       ]
+      },
+      "triangles": 2664,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 323
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 1348
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 246
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "andringa-103458",
+      "pandId": "0363100012103458",
+      "buildingId": "NL.IMBAG.Pand.0363100012103458",
+      "address": "Joris van Andringastraat 6",
+      "frontage": {
+       "x0": 0.003,
+       "x1": 12.807,
+       "widthM": 12.804
+      },
+      "bounds": {
+       "min": [
+        0.003,
+        0,
+        -9.571
+       ],
+       "max": [
+        12.807,
+        12.2,
+        0.822
+       ]
+      },
+      "triangles": 2709,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 96,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 348
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 28,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 252,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 168,
+        "triangleCount": 168
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 1348,
+        "triangleCount": 1348
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 10,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 48,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 246,
+        "triangleCount": 246
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 13,
+        "triangleCount": 15
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 18
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "237f5fa7da39e814",
+     "buildVersion": 4,
+     "bytes": 39548,
+     "triangles": 1499
+    }
+   }
+  }
+ ]
+}

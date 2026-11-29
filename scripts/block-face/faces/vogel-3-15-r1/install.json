@@ -1,0 +1,301 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "vogel-3-15-r1",
+ "chunks": [
+  {
+   "seq": 173,
+   "entry": {
+    "id": "chunk-face-vogel-3-15-r1",
+    "category": "street-survey",
+    "name": "face-vogel-3-15-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-vogel-3-15-r1.glb?asset=bee29ac68a777a2b",
+    "sha256": "bee29ac68a777a2b7ec86d7d900ec9162eb1227d23c8b961fe5c8ef3b2b3dc6f",
+    "bytes": 35084,
+    "triangles": 629,
+    "primitives": 11,
+    "instance": {
+     "anchor": [
+      4.926164576061903,
+      52.38762138364684
+     ],
+     "northOffsetDegrees": 302.0566,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -4.565,
+      0,
+      -9.461
+     ],
+     "max": [
+      5.446,
+      5.386,
+      0.35
+     ]
+    },
+    "height": 5.386,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012101772",
+     "NL.IMBAG.Pand.0363100012132959"
+    ],
+    "replaces": [
+     "ordinary-0363100012101772",
+     "ordinary-0363100012132959"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9260831,
+         52.3876688
+        ],
+        [
+         4.9260594,
+         52.3876456
+        ],
+        [
+         4.926035,
+         52.387655
+        ],
+        [
+         4.9260189,
+         52.3876393
+        ],
+        [
+         4.9260432,
+         52.38763
+        ],
+        [
+         4.9260356,
+         52.3876225
+        ],
+        [
+         4.9261289,
+         52.3875866
+        ],
+        [
+         4.9261611,
+         52.387618
+        ],
+        [
+         4.9261227,
+         52.3876329
+        ],
+        [
+         4.926138,
+         52.3876477
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9262071,
+         52.3876628
+        ],
+        [
+         4.9261138,
+         52.3876987
+        ],
+        [
+         4.9261061,
+         52.3876912
+        ],
+        [
+         4.9260818,
+         52.3877006
+        ],
+        [
+         4.9260657,
+         52.3876849
+        ],
+        [
+         4.9260901,
+         52.3876755
+        ],
+        [
+         4.9260831,
+         52.3876688
+        ],
+        [
+         4.9261379,
+         52.3876477
+        ],
+        [
+         4.9261227,
+         52.3876328
+        ],
+        [
+         4.9261611,
+         52.387618
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "vogel-101772",
+      "pandId": "0363100012101772",
+      "buildingId": "NL.IMBAG.Pand.0363100012101772",
+      "address": "Eerste Vogelstraat 9",
+      "frontage": {
+       "x0": -4.565,
+       "x1": -0.439,
+       "widthM": 4.127
+      },
+      "bounds": {
+       "min": [
+        -4.565,
+        0,
+        -9.461
+       ],
+       "max": [
+        1.52,
+        5.386,
+        0.35
+       ]
+      },
+      "triangles": 294,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 140
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 26
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "vogel-132959",
+      "pandId": "0363100012132959",
+      "buildingId": "NL.IMBAG.Pand.0363100012132959",
+      "address": "Eerste Vogelstraat 11",
+      "frontage": {
+       "x0": -0.44,
+       "x1": 5.443,
+       "widthM": 5.883
+      },
+      "bounds": {
+       "min": [
+        -0.44,
+        0,
+        -9.461
+       ],
+       "max": [
+        5.446,
+        5.355,
+        0.35
+       ]
+      },
+      "triangles": 335,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 59
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 140,
+        "triangleCount": 176
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 26,
+        "triangleCount": 36
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 4,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 2,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 12,
+        "triangleCount": 13
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "bee29ac68a777a2b",
+     "buildVersion": 4,
+     "bytes": 18420,
+     "triangles": 629
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,663 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "helmers-23-57-r2",
+ "chunks": [
+  {
+   "seq": 61,
+   "entry": {
+    "id": "chunk-face-helmers-23-57-r2",
+    "category": "street-survey",
+    "name": "face-helmers-23-57-r2",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helmers-23-57-r2.glb?asset=98e41d4cfac79929",
+    "sha256": "98e41d4cfac79929bf27b6e7cb4c7d0f0894e5872ddee3d2fd8f74da8d6a7949",
+    "bytes": 313804,
+    "triangles": 13880,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.875754816964472,
+      52.363571740623236
+     ],
+     "northOffsetDegrees": 156.4463,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -17.671,
+      0,
+      -15.021
+     ],
+     "max": [
+      17.723,
+      18.804,
+      0.68
+     ]
+    },
+    "height": 18.804,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012126668",
+     "NL.IMBAG.Pand.0363100012079858",
+     "NL.IMBAG.Pand.0363100012082256",
+     "NL.IMBAG.Pand.0363100012131767",
+     "NL.IMBAG.Pand.0363100012066688",
+     "NL.IMBAG.Pand.0363100012101791"
+    ],
+    "replaces": [
+     "ordinary-0363100012126668",
+     "ordinary-0363100012079858",
+     "ordinary-0363100012082256",
+     "ordinary-0363100012131767",
+     "ordinary-0363100012066688",
+     "ordinary-0363100012101791"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8759925,
+         52.3636353
+        ],
+        [
+         4.8759864,
+         52.3636338
+        ],
+        [
+         4.8759868,
+         52.3636332
+        ],
+        [
+         4.8759128,
+         52.3636135
+        ],
+        [
+         4.8759793,
+         52.3635177
+        ],
+        [
+         4.8760589,
+         52.3635385
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8759128,
+         52.3636135
+        ],
+        [
+         4.875833,
+         52.3635924
+        ],
+        [
+         4.8759199,
+         52.3634695
+        ],
+        [
+         4.8759626,
+         52.3634812
+        ],
+        [
+         4.8759436,
+         52.3635084
+        ],
+        [
+         4.8759793,
+         52.3635177
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.875833,
+         52.3635924
+        ],
+        [
+         4.8757554,
+         52.3635717
+        ],
+        [
+         4.8758226,
+         52.3634761
+        ],
+        [
+         4.8758633,
+         52.3634866
+        ],
+        [
+         4.8758824,
+         52.3634593
+        ],
+        [
+         4.8759199,
+         52.3634695
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8757554,
+         52.3635717
+        ],
+        [
+         4.8756763,
+         52.3635508
+        ],
+        [
+         4.8757632,
+         52.3634272
+        ],
+        [
+         4.8758073,
+         52.363439
+        ],
+        [
+         4.875788,
+         52.3634671
+        ],
+        [
+         4.8758226,
+         52.3634761
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8756763,
+         52.3635508
+        ],
+        [
+         4.8755966,
+         52.3635298
+        ],
+        [
+         4.8756624,
+         52.3634342
+        ],
+        [
+         4.8757027,
+         52.3634449
+        ],
+        [
+         4.8757234,
+         52.3634165
+        ],
+        [
+         4.8757632,
+         52.3634272
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8755966,
+         52.3635298
+        ],
+        [
+         4.8755171,
+         52.3635089
+        ],
+        [
+         4.8756036,
+         52.3633851
+        ],
+        [
+         4.8756437,
+         52.3633955
+        ],
+        [
+         4.8756234,
+         52.3634237
+        ],
+        [
+         4.8756624,
+         52.3634342
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "helmers-126668",
+      "pandId": "0363100012126668",
+      "buildingId": "NL.IMBAG.Pand.0363100012126668",
+      "address": "Eerste Helmersstraat 41",
+      "frontage": {
+       "x0": -17.671,
+       "x1": -11.722,
+       "widthM": 5.949
+      },
+      "bounds": {
+       "min": [
+        -17.671,
+        0,
+        -11.694
+       ],
+       "max": [
+        -11.624,
+        18.804,
+        0.665
+       ]
+      },
+      "triangles": 2365,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 103
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 1336
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 180
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 21
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "helmers-079858",
+      "pandId": "0363100012079858",
+      "buildingId": "NL.IMBAG.Pand.0363100012079858",
+      "address": "Eerste Helmersstraat 43",
+      "frontage": {
+       "x0": -11.722,
+       "x1": -5.799,
+       "widthM": 5.923
+      },
+      "bounds": {
+       "min": [
+        -11.722,
+        0,
+        -14.912
+       ],
+       "max": [
+        -5.776,
+        17.953,
+        0.625
+       ]
+      },
+      "triangles": 2324,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 98
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 264,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1336,
+        "triangleCount": 1304
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 444,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 180,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 21,
+        "triangleCount": 21
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 3,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 2,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "helmers-082256",
+      "pandId": "0363100012082256",
+      "buildingId": "NL.IMBAG.Pand.0363100012082256",
+      "address": "Eerste Helmersstraat 45",
+      "frontage": {
+       "x0": -5.799,
+       "x1": -0.039,
+       "widthM": 5.76
+      },
+      "bounds": {
+       "min": [
+        -5.799,
+        0,
+        -14.97
+       ],
+       "max": [
+        0.005,
+        18.281,
+        0.628
+       ]
+      },
+      "triangles": 2353,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 98,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 528,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 2640,
+        "triangleCount": 1280
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 888,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 352,
+        "triangleCount": 166
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 42,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 8,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 6,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "helmers-131767",
+      "pandId": "0363100012131767",
+      "buildingId": "NL.IMBAG.Pand.0363100012131767",
+      "address": "Eerste Helmersstraat 47",
+      "frontage": {
+       "x0": -0.039,
+       "x1": 5.834,
+       "widthM": 5.873
+      },
+      "bounds": {
+       "min": [
+        -0.039,
+        0,
+        -14.976
+       ],
+       "max": [
+        5.889,
+        18.285,
+        0.639
+       ]
+      },
+      "triangles": 2265,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 236,
+        "triangleCount": 82
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 792,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 3920,
+        "triangleCount": 1272
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1332,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 518,
+        "triangleCount": 164
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 72,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 17,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 16,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "helmers-066688",
+      "pandId": "0363100012066688",
+      "buildingId": "NL.IMBAG.Pand.0363100012066688",
+      "address": "Eerste Helmersstraat 49",
+      "frontage": {
+       "x0": 5.834,
+       "x1": 11.744,
+       "widthM": 5.909
+      },
+      "bounds": {
+       "min": [
+        5.834,
+        0,
+        -15.021
+       ],
+       "max": [
+        11.876,
+        18.01,
+        0.659
+       ]
+      },
+      "triangles": 2294,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 75
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 1056,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 5192,
+        "triangleCount": 1304
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 1776,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 682,
+        "triangleCount": 172
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 92,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 19,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 21,
+        "triangleCount": 2
+       }
+      ]
+     },
+     {
+      "recipeId": "helmers-101791",
+      "pandId": "0363100012101791",
+      "buildingId": "NL.IMBAG.Pand.0363100012101791",
+      "address": "Eerste Helmersstraat 51",
+      "frontage": {
+       "x0": 11.744,
+       "x1": 17.635,
+       "widthM": 5.891
+      },
+      "bounds": {
+       "min": [
+        11.743,
+        0,
+        -14.992
+       ],
+       "max": [
+        17.723,
+        17.856,
+        0.68
+       ]
+      },
+      "triangles": 2279,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 87
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 1320,
+        "triangleCount": 264
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 6496,
+        "triangleCount": 1280
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 2220,
+        "triangleCount": 444
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 854,
+        "triangleCount": 166
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 110,
+        "triangleCount": 21
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 22,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 23,
+        "triangleCount": 4
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "98e41d4cfac79929",
+     "buildVersion": 4,
+     "bytes": 30040,
+     "triangles": 1055
+    }
+   }
+  }
+ ]
+}

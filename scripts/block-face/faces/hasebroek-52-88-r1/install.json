@@ -1,0 +1,916 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "hasebroek-52-88-r1",
+ "chunks": [
+  {
+   "seq": 14,
+   "entry": {
+    "id": "chunk-face-hasebroek-52-88-r1",
+    "category": "street-survey",
+    "name": "face-hasebroek-52-88-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hasebroek-52-88-r1.glb?asset=40d029a4470d3e4b",
+    "sha256": "40d029a4470d3e4b496ffe773ada7cf84dffd75bc5df4906e1e187e08b85f2f0",
+    "bytes": 402784,
+    "triangles": 17234,
+    "primitives": 19,
+    "instance": {
+     "anchor": [
+      4.864268059268411,
+      52.36585219939158
+     ],
+     "northOffsetDegrees": 338.4381,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -25.965,
+      0,
+      -9.992
+     ],
+     "max": [
+      25.96,
+      14.984,
+      0.606
+     ]
+    },
+    "height": 14.984,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012132372",
+     "NL.IMBAG.Pand.0363100012086016",
+     "NL.IMBAG.Pand.0363100012148175",
+     "NL.IMBAG.Pand.0363100012144253",
+     "NL.IMBAG.Pand.0363100012088024",
+     "NL.IMBAG.Pand.0363100012080701",
+     "NL.IMBAG.Pand.0363100012110654",
+     "NL.IMBAG.Pand.0363100012099290"
+    ],
+    "replaces": [
+     "ordinary-0363100012132372",
+     "ordinary-0363100012086016",
+     "ordinary-0363100012148175",
+     "ordinary-0363100012144253",
+     "ordinary-0363100012088024",
+     "ordinary-0363100012080701",
+     "ordinary-0363100012110654",
+     "ordinary-0363100012099290"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8639499,
+         52.3658714
+        ],
+        [
+         4.8638599,
+         52.3658497
+        ],
+        [
+         4.8639134,
+         52.3657667
+        ],
+        [
+         4.8640034,
+         52.3657882
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8640381,
+         52.3658927
+        ],
+        [
+         4.8639499,
+         52.3658714
+        ],
+        [
+         4.8640034,
+         52.3657882
+        ],
+        [
+         4.8640916,
+         52.3658095
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8641263,
+         52.365914
+        ],
+        [
+         4.8640381,
+         52.3658927
+        ],
+        [
+         4.8640916,
+         52.3658095
+        ],
+        [
+         4.8641799,
+         52.3658308
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8642145,
+         52.3659354
+        ],
+        [
+         4.8641263,
+         52.365914
+        ],
+        [
+         4.8641799,
+         52.3658308
+        ],
+        [
+         4.8642681,
+         52.3658521
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8643027,
+         52.3659566
+        ],
+        [
+         4.8642145,
+         52.3659354
+        ],
+        [
+         4.8642681,
+         52.3658521
+        ],
+        [
+         4.8643563,
+         52.3658735
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.864391,
+         52.365978
+        ],
+        [
+         4.8643027,
+         52.3659566
+        ],
+        [
+         4.8643563,
+         52.3658735
+        ],
+        [
+         4.8644445,
+         52.3658948
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8644792,
+         52.3659993
+        ],
+        [
+         4.864391,
+         52.365978
+        ],
+        [
+         4.8644445,
+         52.3658948
+        ],
+        [
+         4.8645328,
+         52.3659161
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.864569,
+         52.366021
+        ],
+        [
+         4.8644792,
+         52.3659993
+        ],
+        [
+         4.8645328,
+         52.3659161
+        ],
+        [
+         4.8646226,
+         52.3659378
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "hasebroek-132372",
+      "pandId": "0363100012132372",
+      "buildingId": "NL.IMBAG.Pand.0363100012132372",
+      "address": "Hasebroekstraat 70",
+      "frontage": {
+       "x0": -25.961,
+       "x1": -19.38,
+       "widthM": 6.582
+      },
+      "bounds": {
+       "min": [
+        -25.965,
+        0,
+        -9.977
+       ],
+       "max": [
+        -19.38,
+        14.97,
+        0.573
+       ]
+      },
+      "triangles": 2130,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 258
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 1400
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "hasebroek-086016",
+      "pandId": "0363100012086016",
+      "buildingId": "NL.IMBAG.Pand.0363100012086016",
+      "address": "Hasebroekstraat 68",
+      "frontage": {
+       "x0": -19.38,
+       "x1": -12.92,
+       "widthM": 6.46
+      },
+      "bounds": {
+       "min": [
+        -19.38,
+        0,
+        -9.98
+       ],
+       "max": [
+        -12.919,
+        14.966,
+        0.606
+       ]
+      },
+      "triangles": 2188,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 80,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 298
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 100,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 1400,
+        "triangleCount": 1400
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 216,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 4,
+        "triangleCount": 11
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 1,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 11,
+        "triangleCount": 19
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "hasebroek-148175",
+      "pandId": "0363100012148175",
+      "buildingId": "NL.IMBAG.Pand.0363100012148175",
+      "address": "Hasebroekstraat 66",
+      "frontage": {
+       "x0": -12.92,
+       "x1": -6.459,
+       "widthM": 6.461
+      },
+      "bounds": {
+       "min": [
+        -12.92,
+        0,
+        -9.983
+       ],
+       "max": [
+        -6.458,
+        14.957,
+        0.602
+       ]
+      },
+      "triangles": 2150,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 160,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 265
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 200,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 2800,
+        "triangleCount": 1400
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 432,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 15,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 5,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 30,
+        "triangleCount": 16
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "hasebroek-144253",
+      "pandId": "0363100012144253",
+      "buildingId": "NL.IMBAG.Pand.0363100012144253",
+      "address": "Hasebroekstraat 64",
+      "frontage": {
+       "x0": -6.459,
+       "x1": -0.001,
+       "widthM": 6.459
+      },
+      "bounds": {
+       "min": [
+        -6.459,
+        0,
+        -9.985
+       ],
+       "max": [
+        0.001,
+        14.984,
+        0.583
+       ]
+      },
+      "triangles": 2143,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 240,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 267
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 300,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 4200,
+        "triangleCount": 1400
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 648,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 24,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 46,
+        "triangleCount": 14
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "hasebroek-088024",
+      "pandId": "0363100012088024",
+      "buildingId": "NL.IMBAG.Pand.0363100012088024",
+      "address": "Hasebroekstraat 62",
+      "frontage": {
+       "x0": -0.001,
+       "x1": 6.46,
+       "widthM": 6.461
+      },
+      "bounds": {
+       "min": [
+        -0.001,
+        0,
+        -9.986
+       ],
+       "max": [
+        6.46,
+        14.983,
+        0.581
+       ]
+      },
+      "triangles": 2160,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 320,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 272
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 400,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 96,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 5600,
+        "triangleCount": 1400
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 864,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 30,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 9,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 60,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "hasebroek-080701",
+      "pandId": "0363100012080701",
+      "buildingId": "NL.IMBAG.Pand.0363100012080701",
+      "address": "Hasebroekstraat 60",
+      "frontage": {
+       "x0": 6.46,
+       "x1": 12.92,
+       "widthM": 6.46
+      },
+      "bounds": {
+       "min": [
+        6.46,
+        0,
+        -9.988
+       ],
+       "max": [
+        12.92,
+        14.962,
+        0.578
+       ]
+      },
+      "triangles": 2153,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 400,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 267
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 500,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 120,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 7000,
+        "triangleCount": 1400
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 1080,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 37,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 14,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 80,
+        "triangleCount": 20
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "hasebroek-110654",
+      "pandId": "0363100012110654",
+      "buildingId": "NL.IMBAG.Pand.0363100012110654",
+      "address": "Hasebroekstraat 58",
+      "frontage": {
+       "x0": 12.92,
+       "x1": 19.38,
+       "widthM": 6.46
+      },
+      "bounds": {
+       "min": [
+        12.919,
+        0,
+        -9.989
+       ],
+       "max": [
+        19.381,
+        14.957,
+        0.577
+       ]
+      },
+      "triangles": 2146,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 480,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 261
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 600,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 144,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 8400,
+        "triangleCount": 1400
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 1296,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 43,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 18,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 100,
+        "triangleCount": 17
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "hasebroek-099290",
+      "pandId": "0363100012099290",
+      "buildingId": "NL.IMBAG.Pand.0363100012099290",
+      "address": "Hasebroekstraat 56",
+      "frontage": {
+       "x0": 19.38,
+       "x1": 25.96,
+       "widthM": 6.58
+      },
+      "bounds": {
+       "min": [
+        19.38,
+        0,
+        -9.992
+       ],
+       "max": [
+        25.96,
+        14.98,
+        0.574
+       ]
+      },
+      "triangles": 2164,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 560,
+        "triangleCount": 80
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 279
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 700,
+        "triangleCount": 100
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 168,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 84,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 9800,
+        "triangleCount": 1400
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 84,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 1512,
+        "triangleCount": 216
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 50,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 23,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 117,
+        "triangleCount": 22
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 84,
+        "triangleCount": 12
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "40d029a4470d3e4b",
+     "buildVersion": 4,
+     "bytes": 39576,
+     "triangles": 1475
+    }
+   }
+  }
+ ]
+}

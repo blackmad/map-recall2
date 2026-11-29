@@ -1,0 +1,367 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "steen-84-140-r2",
+ "chunks": [
+  {
+   "seq": 82,
+   "entry": {
+    "id": "chunk-face-steen-84-140-r2",
+    "category": "street-survey",
+    "name": "face-steen-84-140-r2",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-steen-84-140-r2.glb?asset=e0dff9e09877e262",
+    "sha256": "e0dff9e09877e262c43596d2c347c9b35358d449de6b32aba73783d9104bcfcd",
+    "bytes": 153292,
+    "triangles": 6514,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.891381254560621,
+      52.35409692163774
+     ],
+     "northOffsetDegrees": 165.9628,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -9.021,
+      0,
+      -27.862
+     ],
+     "max": [
+      8.932,
+      16.487,
+      0.414
+     ]
+    },
+    "height": 16.487,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012235888",
+     "NL.IMBAG.Pand.0363100012153648",
+     "NL.IMBAG.Pand.0363100012166394"
+    ],
+    "replaces": [
+     "ordinary-0363100012235888",
+     "ordinary-0363100012153648",
+     "ordinary-0363100012166394"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8915073,
+         52.3541161
+        ],
+        [
+         4.8914256,
+         52.3541038
+        ],
+        [
+         4.891475,
+         52.3539863
+        ],
+        [
+         4.8915577,
+         52.3539987
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8914256,
+         52.3541038
+        ],
+        [
+         4.8913375,
+         52.3540902
+        ],
+        [
+         4.8913867,
+         52.3539727
+        ],
+        [
+         4.891475,
+         52.3539863
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8913375,
+         52.3540902
+        ],
+        [
+         4.8913041,
+         52.3540851
+        ],
+        [
+         4.8913048,
+         52.3540834
+        ],
+        [
+         4.8912622,
+         52.3540766
+        ],
+        [
+         4.8912613,
+         52.3540785
+        ],
+        [
+         4.8912541,
+         52.3540774
+        ],
+        [
+         4.8913561,
+         52.3538359
+        ],
+        [
+         4.8914387,
+         52.3538479
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "steen-235888",
+      "pandId": "0363100012235888",
+      "buildingId": "NL.IMBAG.Pand.0363100012235888",
+      "address": "Eerste Jan Steenstraat 94",
+      "frontage": {
+       "x0": -8.847,
+       "x1": -3.116,
+       "widthM": 5.731
+      },
+      "bounds": {
+       "min": [
+        -9.021,
+        0,
+        -13.545
+       ],
+       "max": [
+        -3.116,
+        16.487,
+        0.412
+       ]
+      },
+      "triangles": 2125,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 1188
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 352
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "steen-153648",
+      "pandId": "0363100012153648",
+      "buildingId": "NL.IMBAG.Pand.0363100012153648",
+      "address": "Eerste Jan Steenstraat 92",
+      "frontage": {
+       "x0": -3.116,
+       "x1": 3.074,
+       "widthM": 6.191
+      },
+      "bounds": {
+       "min": [
+        -3.218,
+        0,
+        -13.537
+       ],
+       "max": [
+        3.075,
+        16.48,
+        0.414
+       ]
+      },
+      "triangles": 2169,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 56
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 252,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 220,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 28,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1188,
+        "triangleCount": 1220
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 352,
+        "triangleCount": 360
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 18,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 1,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 6,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "steen-166394",
+      "pandId": "0363100012166394",
+      "buildingId": "NL.IMBAG.Pand.0363100012166394",
+      "address": "Eerste Jan Steenstraat 90",
+      "frontage": {
+       "x0": 3.074,
+       "x1": 8.931,
+       "widthM": 5.857
+      },
+      "bounds": {
+       "min": [
+        2.909,
+        0,
+        -27.862
+       ],
+       "max": [
+        8.932,
+        16.464,
+        0.401
+       ]
+      },
+      "triangles": 2220,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 162
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 504,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 440,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 56,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 2408,
+        "triangleCount": 1148
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 712,
+        "triangleCount": 342
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 28,
+        "triangleCount": 35
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 3,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 15,
+        "triangleCount": 18
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "e0dff9e09877e262",
+     "buildVersion": 4,
+     "bytes": 37760,
+     "triangles": 1462
+    }
+   }
+  }
+ ]
+}

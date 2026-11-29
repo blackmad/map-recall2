@@ -1,0 +1,825 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "coppelstock-25-55-r1",
+ "chunks": [
+  {
+   "seq": 153,
+   "entry": {
+    "id": "chunk-face-coppelstock-25-55-r1",
+    "category": "street-survey",
+    "name": "face-coppelstock-25-55-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-coppelstock-25-55-r1.glb?asset=3685b21e7ac4f2a1",
+    "sha256": "3685b21e7ac4f2a1f90baff5c7691ca1e84e4a718e21d9935870738f5bd4d58a",
+    "bytes": 504024,
+    "triangles": 7415,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.860458795666293,
+      52.376199832808425
+     ],
+     "northOffsetDegrees": 169.2481,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -21.598,
+      0,
+      -11.018
+     ],
+     "max": [
+      21.369,
+      13.16,
+      0.301
+     ]
+    },
+    "height": 13.16,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012149193",
+     "NL.IMBAG.Pand.0363100012066272",
+     "NL.IMBAG.Pand.0363100012104481",
+     "NL.IMBAG.Pand.0363100012104480",
+     "NL.IMBAG.Pand.0363100012122456",
+     "NL.IMBAG.Pand.0363100012100119",
+     "NL.IMBAG.Pand.0363100012089839"
+    ],
+    "replaces": [
+     "ordinary-0363100012149193",
+     "ordinary-0363100012066272",
+     "ordinary-0363100012104481",
+     "ordinary-0363100012104480",
+     "ordinary-0363100012122456",
+     "ordinary-0363100012100119",
+     "ordinary-0363100012089839"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8607704,
+         52.376236
+        ],
+        [
+         4.8606786,
+         52.3762253
+        ],
+        [
+         4.8607068,
+         52.3761342
+        ],
+        [
+         4.8607575,
+         52.3761401
+        ],
+        [
+         4.8607701,
+         52.3761514
+        ],
+        [
+         4.8607681,
+         52.3761579
+        ],
+        [
+         4.8607936,
+         52.3761609
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8606786,
+         52.3762253
+        ],
+        [
+         4.8605905,
+         52.3762151
+        ],
+        [
+         4.8606188,
+         52.376124
+        ],
+        [
+         4.8607068,
+         52.3761342
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8605025,
+         52.3762049
+        ],
+        [
+         4.8605307,
+         52.3761138
+        ],
+        [
+         4.8606188,
+         52.376124
+        ],
+        [
+         4.8605905,
+         52.3762151
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8605025,
+         52.3762049
+        ],
+        [
+         4.8604145,
+         52.3761947
+        ],
+        [
+         4.8604427,
+         52.3761036
+        ],
+        [
+         4.8605307,
+         52.3761138
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8604145,
+         52.3761947
+        ],
+        [
+         4.8603265,
+         52.3761845
+        ],
+        [
+         4.8603547,
+         52.3760934
+        ],
+        [
+         4.8604427,
+         52.3761036
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8602385,
+         52.3761743
+        ],
+        [
+         4.8602735,
+         52.3760611
+        ],
+        [
+         4.8603616,
+         52.3760713
+        ],
+        [
+         4.8603265,
+         52.3761845
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8602385,
+         52.3761743
+        ],
+        [
+         4.8601505,
+         52.3761641
+        ],
+        [
+         4.8601787,
+         52.376073
+        ],
+        [
+         4.8602667,
+         52.3760832
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "coppelstock-149193",
+      "pandId": "0363100012149193",
+      "buildingId": "NL.IMBAG.Pand.0363100012149193",
+      "address": "Coppelstockstraat 29",
+      "frontage": {
+       "x0": -21.597,
+       "x1": -15.231,
+       "widthM": 6.366
+      },
+      "bounds": {
+       "min": [
+        -21.598,
+        0,
+        -10.36
+       ],
+       "max": [
+        -15.231,
+        13.15,
+        0.301
+       ]
+      },
+      "triangles": 1063,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 102
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 588
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 120
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 57
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "coppelstock-066272",
+      "pandId": "0363100012066272",
+      "buildingId": "NL.IMBAG.Pand.0363100012066272",
+      "address": "Coppelstockstraat 31",
+      "frontage": {
+       "x0": -15.231,
+       "x1": -9.131,
+       "widthM": 6.101
+      },
+      "bounds": {
+       "min": [
+        -15.232,
+        0,
+        -10.36
+       ],
+       "max": [
+        -9.131,
+        13.09,
+        0.301
+       ]
+      },
+      "triangles": 1048,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 30,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 102,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 108,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 588,
+        "triangleCount": 612
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 120,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 57,
+        "triangleCount": 53
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 5,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 7,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "coppelstock-104481",
+      "pandId": "0363100012104481",
+      "buildingId": "NL.IMBAG.Pand.0363100012104481",
+      "address": "Coppelstockstraat 33",
+      "frontage": {
+       "x0": -9.131,
+       "x1": -3.031,
+       "widthM": 6.099
+      },
+      "bounds": {
+       "min": [
+        -9.132,
+        0,
+        -10.36
+       ],
+       "max": [
+        -3.031,
+        13.1,
+        0.3
+       ]
+      },
+      "triangles": 1063,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 60,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 166,
+        "triangleCount": 75
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 216,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1200,
+        "triangleCount": 612
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 246,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 110,
+        "triangleCount": 58
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 8,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 13,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "coppelstock-104480",
+      "pandId": "0363100012104480",
+      "buildingId": "NL.IMBAG.Pand.0363100012104480",
+      "address": "Coppelstockstraat 35",
+      "frontage": {
+       "x0": -3.031,
+       "x1": 3.069,
+       "widthM": 6.1
+      },
+      "bounds": {
+       "min": [
+        -3.032,
+        0,
+        -10.36
+       ],
+       "max": [
+        3.069,
+        13.14,
+        0.301
+       ]
+      },
+      "triangles": 1062,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 90,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 241,
+        "triangleCount": 74
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 324,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 24,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1812,
+        "triangleCount": 612
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 372,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 168,
+        "triangleCount": 59
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 10,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 19,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "coppelstock-122456",
+      "pandId": "0363100012122456",
+      "buildingId": "NL.IMBAG.Pand.0363100012122456",
+      "address": "Coppelstockstraat 37",
+      "frontage": {
+       "x0": 3.069,
+       "x1": 9.17,
+       "widthM": 6.101
+      },
+      "bounds": {
+       "min": [
+        3.069,
+        0,
+        -10.36
+       ],
+       "max": [
+        9.17,
+        13.16,
+        0.301
+       ]
+      },
+      "triangles": 1060,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 120,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 96,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 315,
+        "triangleCount": 78
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 432,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 8,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 32,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 2424,
+        "triangleCount": 612
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 498,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 227,
+        "triangleCount": 54
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 11,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 25,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "coppelstock-100119",
+      "pandId": "0363100012100119",
+      "buildingId": "NL.IMBAG.Pand.0363100012100119",
+      "address": "Coppelstockstraat 39",
+      "frontage": {
+       "x0": 9.17,
+       "x1": 15.269,
+       "widthM": 6.1
+      },
+      "bounds": {
+       "min": [
+        9.168,
+        0,
+        -11.018
+       ],
+       "max": [
+        15.269,
+        13.14,
+        0.3
+       ]
+      },
+      "triangles": 1060,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 150,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 120,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 393,
+        "triangleCount": 73
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 540,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 10,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 40,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 3036,
+        "triangleCount": 612
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 624,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 281,
+        "triangleCount": 58
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 13,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 29,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "coppelstock-089839",
+      "pandId": "0363100012089839",
+      "buildingId": "NL.IMBAG.Pand.0363100012089839",
+      "address": "Coppelstockstraat 41",
+      "frontage": {
+       "x0": 15.269,
+       "x1": 21.369,
+       "widthM": 6.099
+      },
+      "bounds": {
+       "min": [
+        15.268,
+        0,
+        -10.359
+       ],
+       "max": [
+        21.369,
+        13.14,
+        0.3
+       ]
+      },
+      "triangles": 1059,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 180,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 144,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 466,
+        "triangleCount": 74
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 648,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 12,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 48,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 3648,
+        "triangleCount": 612
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 750,
+        "triangleCount": 126
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 339,
+        "triangleCount": 53
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 14,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 35,
+        "triangleCount": 7
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "3685b21e7ac4f2a1",
+     "buildVersion": 4,
+     "bytes": 38536,
+     "triangles": 1452
+    }
+   }
+  }
+ ]
+}

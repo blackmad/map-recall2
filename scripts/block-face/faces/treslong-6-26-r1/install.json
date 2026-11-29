@@ -1,0 +1,361 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "treslong-6-26-r1",
+ "chunks": [
+  {
+   "seq": 150,
+   "entry": {
+    "id": "chunk-face-treslong-6-26-r1",
+    "category": "street-survey",
+    "name": "face-treslong-6-26-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-treslong-6-26-r1.glb?asset=831cbea25da0feb9",
+    "sha256": "831cbea25da0feb923ecff16e8b469608dd9679c107bfb7d592c273c13a66f23",
+    "bytes": 242132,
+    "triangles": 3349,
+    "primitives": 17,
+    "instance": {
+     "anchor": [
+      4.862061319048711,
+      52.37592838231056
+     ],
+     "northOffsetDegrees": 349.2355,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -9.152,
+      0,
+      -10.541
+     ],
+     "max": [
+      9.158,
+      15.581,
+      0.3
+     ]
+    },
+    "height": 15.581,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012066487",
+     "NL.IMBAG.Pand.0363100012103630",
+     "NL.IMBAG.Pand.0363100012124502"
+    ],
+    "replaces": [
+     "ordinary-0363100012066487",
+     "ordinary-0363100012103630",
+     "ordinary-0363100012124502"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8619886,
+         52.376016
+        ],
+        [
+         4.8619005,
+         52.3760058
+        ],
+        [
+         4.8619293,
+         52.3759131
+        ],
+        [
+         4.8620173,
+         52.3759233
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8620766,
+         52.3760262
+        ],
+        [
+         4.8619886,
+         52.376016
+        ],
+        [
+         4.8620173,
+         52.3759233
+        ],
+        [
+         4.8621053,
+         52.3759335
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8621647,
+         52.3760364
+        ],
+        [
+         4.8620766,
+         52.3760262
+        ],
+        [
+         4.8621053,
+         52.3759335
+        ],
+        [
+         4.8621934,
+         52.3759437
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "treslong-066487",
+      "pandId": "0363100012066487",
+      "buildingId": "NL.IMBAG.Pand.0363100012066487",
+      "address": "Bloys van Treslongstraat 14",
+      "frontage": {
+       "x0": -9.152,
+       "x1": -3.052,
+       "widthM": 6.1
+      },
+      "bounds": {
+       "min": [
+        -9.152,
+        0,
+        -10.541
+       ],
+       "max": [
+        -3.051,
+        15.302,
+        0.3
+       ]
+      },
+      "triangles": 1117,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 64
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 712
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "treslong-103630",
+      "pandId": "0363100012103630",
+      "buildingId": "NL.IMBAG.Pand.0363100012103630",
+      "address": "Bloys van Treslongstraat 12",
+      "frontage": {
+       "x0": -3.052,
+       "x1": 3.049,
+       "widthM": 6.101
+      },
+      "bounds": {
+       "min": [
+        -3.052,
+        0,
+        -10.541
+       ],
+       "max": [
+        3.049,
+        15.581,
+        0.3
+       ]
+      },
+      "triangles": 1121,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 108,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 712,
+        "triangleCount": 712
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 150,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 3,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 4,
+        "triangleCount": 4
+       }
+      ]
+     },
+     {
+      "recipeId": "treslong-124502",
+      "pandId": "0363100012124502",
+      "buildingId": "NL.IMBAG.Pand.0363100012124502",
+      "address": "Bloys van Treslongstraat 10",
+      "frontage": {
+       "x0": 3.049,
+       "x1": 9.158,
+       "widthM": 6.109
+      },
+      "bounds": {
+       "min": [
+        3.047,
+        0,
+        -10.541
+       ],
+       "max": [
+        9.158,
+        15.556,
+        0.3
+       ]
+      },
+      "triangles": 1111,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 61
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 216,
+        "triangleCount": 108
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 1424,
+        "triangleCount": 712
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 300,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 8,
+        "triangleCount": 4
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "831cbea25da0feb9",
+     "buildVersion": 4,
+     "bytes": 38980,
+     "triangles": 1500
+    }
+   }
+  }
+ ]
+}

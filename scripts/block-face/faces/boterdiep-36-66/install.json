@@ -1,0 +1,1569 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "boterdiep-36-66",
+ "chunks": [
+  {
+   "seq": 42,
+   "entry": {
+    "id": "chunk-face-boterdiep-36-66",
+    "category": "street-survey",
+    "name": "face-boterdiep-36-66",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-boterdiep-36-66.glb?asset=1bc01e04aab3b1a1",
+    "sha256": "1bc01e04aab3b1a16b059f0e38b2a51777655599b6fd4e4b784c4a1b7f44c75e",
+    "bytes": 461364,
+    "triangles": 20414,
+    "primitives": 23,
+    "instance": {
+     "anchor": [
+      4.9097755988755925,
+      52.34171705931869
+     ],
+     "northOffsetDegrees": 257.121,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -48.849,
+      0,
+      -15.039
+     ],
+     "max": [
+      48.795,
+      12.759,
+      0.776
+     ]
+    },
+    "height": 12.759,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012093554",
+     "NL.IMBAG.Pand.0363100012097792",
+     "NL.IMBAG.Pand.0363100012126062",
+     "NL.IMBAG.Pand.0363100012063519",
+     "NL.IMBAG.Pand.0363100012109092",
+     "NL.IMBAG.Pand.0363100012095439",
+     "NL.IMBAG.Pand.0363100012080585",
+     "NL.IMBAG.Pand.0363100012145095",
+     "NL.IMBAG.Pand.0363100012086703",
+     "NL.IMBAG.Pand.0363100012067390",
+     "NL.IMBAG.Pand.0363100012065337",
+     "NL.IMBAG.Pand.0363100012100933",
+     "NL.IMBAG.Pand.0363100012139791",
+     "NL.IMBAG.Pand.0363100012142115",
+     "NL.IMBAG.Pand.0363100012096263",
+     "NL.IMBAG.Pand.0363100012149435"
+    ],
+    "replaces": [
+     "ordinary-0363100012093554",
+     "ordinary-0363100012097792",
+     "ordinary-0363100012126062",
+     "ordinary-0363100012063519",
+     "ordinary-0363100012109092",
+     "ordinary-0363100012095439",
+     "ordinary-0363100012080585",
+     "ordinary-0363100012145095",
+     "ordinary-0363100012086703",
+     "ordinary-0363100012067390",
+     "ordinary-0363100012065337",
+     "ordinary-0363100012100933",
+     "ordinary-0363100012139791",
+     "ordinary-0363100012142115",
+     "ordinary-0363100012096263",
+     "ordinary-0363100012149435"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9099264,
+         52.341314
+        ],
+        [
+         4.9099174,
+         52.3413381
+        ],
+        [
+         4.9099156,
+         52.341343
+        ],
+        [
+         4.9097583,
+         52.3413209
+        ],
+        [
+         4.9097784,
+         52.341267
+        ],
+        [
+         4.9098012,
+         52.3412702
+        ],
+        [
+         4.909801,
+         52.3412707
+        ],
+        [
+         4.9099356,
+         52.3412896
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.909914,
+         52.3413473
+        ],
+        [
+         4.9099049,
+         52.3413715
+        ],
+        [
+         4.9098956,
+         52.3413964
+        ],
+        [
+         4.9097383,
+         52.3413744
+        ],
+        [
+         4.9097583,
+         52.3413209
+        ],
+        [
+         4.9099156,
+         52.341343
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9098756,
+         52.3414499
+        ],
+        [
+         4.9096611,
+         52.3414198
+        ],
+        [
+         4.9096811,
+         52.3413663
+        ],
+        [
+         4.9098956,
+         52.3413964
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9096339,
+         52.3414722
+        ],
+        [
+         4.9096539,
+         52.3414188
+        ],
+        [
+         4.9098756,
+         52.3414499
+        ],
+        [
+         4.9098556,
+         52.3415033
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9098464,
+         52.3415279
+        ],
+        [
+         4.9098373,
+         52.3415521
+        ],
+        [
+         4.9098356,
+         52.3415568
+        ],
+        [
+         4.9096783,
+         52.3415347
+        ],
+        [
+         4.9096983,
+         52.3414812
+        ],
+        [
+         4.9098556,
+         52.3415033
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9098339,
+         52.3415612
+        ],
+        [
+         4.9098249,
+         52.3415853
+        ],
+        [
+         4.9098156,
+         52.3416102
+        ],
+        [
+         4.9096583,
+         52.3415881
+        ],
+        [
+         4.9096783,
+         52.3415347
+        ],
+        [
+         4.9098356,
+         52.3415568
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9097956,
+         52.3416636
+        ],
+        [
+         4.9096025,
+         52.3416365
+        ],
+        [
+         4.9096225,
+         52.3415831
+        ],
+        [
+         4.9098156,
+         52.3416102
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9097756,
+         52.3417171
+        ],
+        [
+         4.9095825,
+         52.34169
+        ],
+        [
+         4.9096025,
+         52.3416365
+        ],
+        [
+         4.9097956,
+         52.3416636
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9095625,
+         52.3417434
+        ],
+        [
+         4.9095825,
+         52.34169
+        ],
+        [
+         4.9097756,
+         52.3417171
+        ],
+        [
+         4.9097556,
+         52.3417705
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9097538,
+         52.3417753
+        ],
+        [
+         4.9097449,
+         52.341799
+        ],
+        [
+         4.9097356,
+         52.3418239
+        ],
+        [
+         4.9095783,
+         52.3418019
+        ],
+        [
+         4.9095983,
+         52.3417484
+        ],
+        [
+         4.9097556,
+         52.3417705
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9095225,
+         52.3418503
+        ],
+        [
+         4.9095425,
+         52.3417968
+        ],
+        [
+         4.9097356,
+         52.3418239
+        ],
+        [
+         4.9097156,
+         52.3418774
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9095025,
+         52.3419037
+        ],
+        [
+         4.9095225,
+         52.3418503
+        ],
+        [
+         4.9097156,
+         52.3418774
+        ],
+        [
+         4.9096956,
+         52.3419308
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9096864,
+         52.3419555
+        ],
+        [
+         4.9096775,
+         52.3419793
+        ],
+        [
+         4.9096756,
+         52.3419843
+        ],
+        [
+         4.9095183,
+         52.3419622
+        ],
+        [
+         4.9095383,
+         52.3419087
+        ],
+        [
+         4.9096956,
+         52.3419308
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9096739,
+         52.3419889
+        ],
+        [
+         4.909665,
+         52.3420126
+        ],
+        [
+         4.9096556,
+         52.3420376
+        ],
+        [
+         4.9094983,
+         52.3420156
+        ],
+        [
+         4.9095183,
+         52.3419621
+        ],
+        [
+         4.9096756,
+         52.3419842
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9096356,
+         52.3420911
+        ],
+        [
+         4.9094783,
+         52.342069
+        ],
+        [
+         4.9094983,
+         52.3420156
+        ],
+        [
+         4.9096556,
+         52.3420376
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9096156,
+         52.3421445
+        ],
+        [
+         4.9094583,
+         52.3421224
+        ],
+        [
+         4.9094783,
+         52.342069
+        ],
+        [
+         4.9096356,
+         52.3420911
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "boterdiep-093554",
+      "pandId": "0363100012093554",
+      "buildingId": "NL.IMBAG.Pand.0363100012093554",
+      "address": "Boterdiepstraat 66",
+      "frontage": {
+       "x0": -48.8,
+       "x1": -42.698,
+       "widthM": 6.101
+      },
+      "bounds": {
+       "min": [
+        -48.849,
+        0,
+        -11.04
+       ],
+       "max": [
+        -42.698,
+        12.467,
+        0.775
+       ]
+      },
+      "triangles": 1612,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 343
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-097792",
+      "pandId": "0363100012097792",
+      "buildingId": "NL.IMBAG.Pand.0363100012097792",
+      "address": "Boterdiepstraat 64",
+      "frontage": {
+       "x0": -42.698,
+       "x1": -36.598,
+       "widthM": 6.101
+      },
+      "bounds": {
+       "min": [
+        -42.7,
+        0,
+        -11.039
+       ],
+       "max": [
+        -36.598,
+        12.42,
+        0.775
+       ]
+      },
+      "triangles": 1592,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 325
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 18,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 1008,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 186,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 10,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 9,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-126062",
+      "pandId": "0363100012126062",
+      "buildingId": "NL.IMBAG.Pand.0363100012126062",
+      "address": "Boterdiepstraat 62",
+      "frontage": {
+       "x0": -36.598,
+       "x1": -30.499,
+       "widthM": 6.099
+      },
+      "bounds": {
+       "min": [
+        -36.599,
+        0,
+        -15.039
+       ],
+       "max": [
+        -30.499,
+        12.479,
+        0.75
+       ]
+      },
+      "triangles": 930,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 36,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 2016,
+        "triangleCount": 672
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 24,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 372,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 16,
+        "triangleCount": 10
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-063519",
+      "pandId": "0363100012063519",
+      "buildingId": "NL.IMBAG.Pand.0363100012063519",
+      "address": "Boterdiepstraat 60",
+      "frontage": {
+       "x0": -30.499,
+       "x1": -24.398,
+       "widthM": 6.1
+      },
+      "bounds": {
+       "min": [
+        -30.499,
+        0,
+        -11.959
+       ],
+       "max": [
+        -24.398,
+        12.413,
+        0.75
+       ]
+      },
+      "triangles": 984,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 35
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 72,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 64,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 2688,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 36,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 510,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 20,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 26,
+        "triangleCount": 9
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-109092",
+      "pandId": "0363100012109092",
+      "buildingId": "NL.IMBAG.Pand.0363100012109092",
+      "address": "Boterdiepstraat 58",
+      "frontage": {
+       "x0": -24.398,
+       "x1": -18.299,
+       "widthM": 6.099
+      },
+      "bounds": {
+       "min": [
+        -24.4,
+        0,
+        -11.039
+       ],
+       "max": [
+        -18.298,
+        12.478,
+        0.776
+       ]
+      },
+      "triangles": 1577,
+      "ranges": [
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 320
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 96,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 8,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 92,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 3408,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 48,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 660,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 35,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-095439",
+      "pandId": "0363100012095439",
+      "buildingId": "NL.IMBAG.Pand.0363100012095439",
+      "address": "Boterdiepstraat 56",
+      "frontage": {
+       "x0": -18.299,
+       "x1": -12.198,
+       "widthM": 6.101
+      },
+      "bounds": {
+       "min": [
+        -18.299,
+        0,
+        -11.039
+       ],
+       "max": [
+        -12.198,
+        12.501,
+        0.776
+       ]
+      },
+      "triangles": 1594,
+      "ranges": [
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 327
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 120,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 10,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 110,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 4416,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 60,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 846,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 24,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 42,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-080585",
+      "pandId": "0363100012080585",
+      "buildingId": "NL.IMBAG.Pand.0363100012080585",
+      "address": "Boterdiepstraat 54",
+      "frontage": {
+       "x0": -12.198,
+       "x1": -6.098,
+       "widthM": 6.1
+      },
+      "bounds": {
+       "min": [
+        -12.199,
+        0,
+        -13.539
+       ],
+       "max": [
+        -6.098,
+        12.504,
+        0.75
+       ]
+      },
+      "triangles": 931,
+      "ranges": [
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 42
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 144,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 12,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 128,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 5424,
+        "triangleCount": 672
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 72,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1032,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 49,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-145095",
+      "pandId": "0363100012145095",
+      "buildingId": "NL.IMBAG.Pand.0363100012145095",
+      "address": "Boterdiepstraat 52",
+      "frontage": {
+       "x0": -6.098,
+       "x1": 0.001,
+       "widthM": 6.099
+      },
+      "bounds": {
+       "min": [
+        -6.099,
+        0,
+        -13.538
+       ],
+       "max": [
+        0.002,
+        12.759,
+        0.751
+       ]
+      },
+      "triangles": 942,
+      "ranges": [
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 49
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 168,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 14,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 156,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 6096,
+        "triangleCount": 672
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 84,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1170,
+        "triangleCount": 138
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 62,
+        "triangleCount": 17
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-086703",
+      "pandId": "0363100012086703",
+      "buildingId": "NL.IMBAG.Pand.0363100012086703",
+      "address": "Boterdiepstraat 50",
+      "frontage": {
+       "x0": 0.001,
+       "x1": 6.102,
+       "widthM": 6.101
+      },
+      "bounds": {
+       "min": [
+        0.001,
+        0,
+        -12.078
+       ],
+       "max": [
+        6.102,
+        12.443,
+        0.775
+       ]
+      },
+      "triangles": 1579,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 323
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 192,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 16,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 184,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 6768,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 96,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1308,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 79,
+        "triangleCount": 6
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-067390",
+      "pandId": "0363100012067390",
+      "buildingId": "NL.IMBAG.Pand.0363100012067390",
+      "address": "Boterdiepstraat 48",
+      "frontage": {
+       "x0": 6.102,
+       "x1": 12.201,
+       "widthM": 6.099
+      },
+      "bounds": {
+       "min": [
+        6.1,
+        0,
+        -11.039
+       ],
+       "max": [
+        12.202,
+        12.445,
+        0.776
+       ]
+      },
+      "triangles": 1583,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 326
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 216,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 18,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 202,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 7776,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 108,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1494,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 85,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-065337",
+      "pandId": "0363100012065337",
+      "buildingId": "NL.IMBAG.Pand.0363100012065337",
+      "address": "Boterdiepstraat 46",
+      "frontage": {
+       "x0": 12.201,
+       "x1": 18.301,
+       "widthM": 6.1
+      },
+      "bounds": {
+       "min": [
+        12.201,
+        0,
+        -13.499
+       ],
+       "max": [
+        18.302,
+        12.507,
+        0.75
+       ]
+      },
+      "triangles": 986,
+      "ranges": [
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 41
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 240,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 20,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 220,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 8784,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 120,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1680,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 34,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 92,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-100933",
+      "pandId": "0363100012100933",
+      "buildingId": "NL.IMBAG.Pand.0363100012100933",
+      "address": "Boterdiepstraat 44",
+      "frontage": {
+       "x0": 18.301,
+       "x1": 24.4,
+       "widthM": 6.099
+      },
+      "bounds": {
+       "min": [
+        18.301,
+        0,
+        -11.783
+       ],
+       "max": [
+        24.401,
+        12.493,
+        0.751
+       ]
+      },
+      "triangles": 975,
+      "ranges": [
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 264,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 22,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 248,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 9504,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 132,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1830,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 36,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 99,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-139791",
+      "pandId": "0363100012139791",
+      "buildingId": "NL.IMBAG.Pand.0363100012139791",
+      "address": "Boterdiepstraat 42",
+      "frontage": {
+       "x0": 24.4,
+       "x1": 30.498,
+       "widthM": 6.097
+      },
+      "bounds": {
+       "min": [
+        24.4,
+        0,
+        -11.04
+       ],
+       "max": [
+        30.501,
+        12.493,
+        0.776
+       ]
+      },
+      "triangles": 1595,
+      "ranges": [
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 328
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 288,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 24,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 276,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 10224,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 144,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 1980,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 40,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 104,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-142115",
+      "pandId": "0363100012142115",
+      "buildingId": "NL.IMBAG.Pand.0363100012142115",
+      "address": "Boterdiepstraat 40",
+      "frontage": {
+       "x0": 30.498,
+       "x1": 36.594,
+       "widthM": 6.096
+      },
+      "bounds": {
+       "min": [
+        30.494,
+        0,
+        -11.04
+       ],
+       "max": [
+        36.595,
+        12.619,
+        0.775
+       ]
+      },
+      "triangles": 1595,
+      "ranges": [
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 329
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 312,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 26,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 294,
+        "triangleCount": 18
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 11232,
+        "triangleCount": 1008
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 156,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 2166,
+        "triangleCount": 186
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 50,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 111,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-096263",
+      "pandId": "0363100012096263",
+      "buildingId": "NL.IMBAG.Pand.0363100012096263",
+      "address": "Boterdiepstraat 38",
+      "frontage": {
+       "x0": 36.594,
+       "x1": 42.694,
+       "widthM": 6.1
+      },
+      "bounds": {
+       "min": [
+        36.594,
+        0,
+        -11.039
+       ],
+       "max": [
+        42.694,
+        12.485,
+        0.75
+       ]
+      },
+      "triangles": 968,
+      "ranges": [
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 27
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 336,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 28,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 312,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 12240,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 168,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 2352,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 118,
+        "triangleCount": 5
+       }
+      ]
+     },
+     {
+      "recipeId": "boterdiep-149435",
+      "pandId": "0363100012149435",
+      "buildingId": "NL.IMBAG.Pand.0363100012149435",
+      "address": "Boterdiepstraat 36",
+      "frontage": {
+       "x0": 42.694,
+       "x1": 48.795,
+       "widthM": 6.101
+      },
+      "bounds": {
+       "min": [
+        42.693,
+        0,
+        -11.04
+       ],
+       "max": [
+        48.795,
+        12.462,
+        0.75
+       ]
+      },
+      "triangles": 971,
+      "ranges": [
+       {
+        "primitive": 13,
+        "firstTriangle": 27,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 360,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 30,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 340,
+        "triangleCount": 28
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 12960,
+        "triangleCount": 720
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 180,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 2502,
+        "triangleCount": 150
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 123,
+        "triangleCount": 5
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "1bc01e04aab3b1a1",
+     "buildVersion": 4,
+     "bytes": 38824,
+     "triangles": 1495
+    }
+   }
+  }
+ ]
+}

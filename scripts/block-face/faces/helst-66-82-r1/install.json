@@ -1,0 +1,299 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "helst-66-82-r1",
+ "chunks": [
+  {
+   "seq": 83,
+   "entry": {
+    "id": "chunk-face-helst-66-82-r1",
+    "category": "street-survey",
+    "name": "face-helst-66-82-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-66-82-r1.glb?asset=602e4bab9c9e9cbe",
+    "sha256": "602e4bab9c9e9cbee2c00d5ff6a6d66c022aee9b5db46b86ba96f362f9ddcc3a",
+    "bytes": 98660,
+    "triangles": 3476,
+    "primitives": 13,
+    "instance": {
+     "anchor": [
+      4.893283827990421,
+      52.354898679765945
+     ],
+     "northOffsetDegrees": 247.7397,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -5.08,
+      0,
+      -15.88
+     ],
+     "max": [
+      6.245,
+      17.021,
+      0.408
+     ]
+    },
+    "height": 17.021,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012163924",
+     "NL.IMBAG.Pand.0363100012157290"
+    ],
+    "replaces": [
+     "ordinary-0363100012163924",
+     "ordinary-0363100012157290"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.8932838,
+         52.3548989
+        ],
+        [
+         4.8931209,
+         52.3548688
+        ],
+        [
+         4.8930672,
+         52.3548582
+        ],
+        [
+         4.8930768,
+         52.3548388
+        ],
+        [
+         4.8930876,
+         52.3548156
+        ],
+        [
+         4.8931372,
+         52.3548247
+        ],
+        [
+         4.893312,
+         52.3548564
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.8932556,
+         52.3549406
+        ],
+        [
+         4.8930994,
+         52.3549111
+        ],
+        [
+         4.893073,
+         52.3549064
+        ],
+        [
+         4.8930947,
+         52.3548636
+        ],
+        [
+         4.8931209,
+         52.3548688
+        ],
+        [
+         4.8932838,
+         52.3548989
+        ],
+        [
+         4.8932617,
+         52.3549316
+        ],
+        [
+         4.8932608,
+         52.3549313
+        ],
+        [
+         4.8932555,
+         52.3549393
+        ],
+        [
+         4.8932563,
+         52.3549395
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "helst-163924",
+      "pandId": "0363100012163924",
+      "buildingId": "NL.IMBAG.Pand.0363100012163924",
+      "address": "Eerste Van der Helststraat 68",
+      "frontage": {
+       "x0": -5.079,
+       "x1": 0.019,
+       "widthM": 5.097
+      },
+      "bounds": {
+       "min": [
+        -5.08,
+        0,
+        -15.88
+       ],
+       "max": [
+        1.432,
+        17.021,
+        0.407
+       ]
+      },
+      "triangles": 1686,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 79
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 668
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 13
+       }
+      ]
+     },
+     {
+      "recipeId": "helst-157290",
+      "pandId": "0363100012157290",
+      "buildingId": "NL.IMBAG.Pand.0363100012157290",
+      "address": "Eerste Van der Helststraat 66",
+      "frontage": {
+       "x0": 0.018,
+       "x1": 5.042,
+       "widthM": 5.023
+      },
+      "bounds": {
+       "min": [
+        0.018,
+        0,
+        -13.406
+       ],
+       "max": [
+        6.245,
+        16.955,
+        0.408
+       ]
+      },
+      "triangles": 1790,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 152
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 220,
+        "triangleCount": 220
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 668,
+        "triangleCount": 668
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 40,
+        "triangleCount": 40
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 252,
+        "triangleCount": 252
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 228
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 160,
+        "triangleCount": 160
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 10,
+        "triangleCount": 31
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 4,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 13,
+        "triangleCount": 18
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "602e4bab9c9e9cbe",
+     "buildVersion": 4,
+     "bytes": 38588,
+     "triangles": 1487
+    }
+   }
+  }
+ ]
+}

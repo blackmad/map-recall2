@@ -1,0 +1,381 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "soenda-2-36-r2",
+ "chunks": [
+  {
+   "seq": 144,
+   "entry": {
+    "id": "chunk-face-soenda-2-36-r2",
+    "category": "street-survey",
+    "name": "face-soenda-2-36-r2",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-soenda-2-36-r2.glb?asset=d704493c1b5737ef",
+    "sha256": "d704493c1b5737ef4b8f85603aeaaf3459cb6f503d01adbca9f58c6874049708",
+    "bytes": 321224,
+    "triangles": 4844,
+    "primitives": 12,
+    "instance": {
+     "anchor": [
+      4.93861305369486,
+      52.3652569651936
+     ],
+     "northOffsetDegrees": 269.0414,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -8.4,
+      0,
+      -10.039
+     ],
+     "max": [
+      8.701,
+      15.709,
+      0.45
+     ]
+    },
+    "height": 15.709,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012136122",
+     "NL.IMBAG.Pand.0363100012068591",
+     "NL.IMBAG.Pand.0363100012092864"
+    ],
+    "replaces": [
+     "ordinary-0363100012136122",
+     "ordinary-0363100012068591",
+     "ordinary-0363100012092864"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9386138,
+         52.3652314
+        ],
+        [
+         4.938467,
+         52.3652299
+        ],
+        [
+         4.9384683,
+         52.36518
+        ],
+        [
+         4.9386151,
+         52.3651815
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9386124,
+         52.3652812
+        ],
+        [
+         4.9384656,
+         52.3652797
+        ],
+        [
+         4.938467,
+         52.3652299
+        ],
+        [
+         4.9386138,
+         52.3652314
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9386109,
+         52.3653351
+        ],
+        [
+         4.9384641,
+         52.3653336
+        ],
+        [
+         4.9384656,
+         52.3652797
+        ],
+        [
+         4.9386124,
+         52.3652812
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "soenda-136122",
+      "pandId": "0363100012136122",
+      "buildingId": "NL.IMBAG.Pand.0363100012136122",
+      "address": "Soendastraat 14",
+      "frontage": {
+       "x0": -8.4,
+       "x1": -2.85,
+       "widthM": 5.549
+      },
+      "bounds": {
+       "min": [
+        -8.4,
+        0,
+        -10.039
+       ],
+       "max": [
+        -2.849,
+        15.709,
+        0.45
+       ]
+      },
+      "triangles": 1631,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 187
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 936
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 1
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "soenda-068591",
+      "pandId": "0363100012068591",
+      "buildingId": "NL.IMBAG.Pand.0363100012068591",
+      "address": "Soendastraat 12",
+      "frontage": {
+       "x0": -2.85,
+       "x1": 2.7,
+       "widthM": 5.55
+      },
+      "bounds": {
+       "min": [
+        -2.85,
+        0,
+        -10.039
+       ],
+       "max": [
+        2.7,
+        15.697,
+        0.45
+       ]
+      },
+      "triangles": 1586,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 30,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 24,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 187,
+        "triangleCount": 178
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 144,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 936,
+        "triangleCount": 904
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 44,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 240,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 4,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 1,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 11,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "soenda-092864",
+      "pandId": "0363100012092864",
+      "buildingId": "NL.IMBAG.Pand.0363100012092864",
+      "address": "Soendastraat 10",
+      "frontage": {
+       "x0": 2.7,
+       "x1": 8.7,
+       "widthM": 6
+      },
+      "bounds": {
+       "min": [
+        2.7,
+        0,
+        -10.039
+       ],
+       "max": [
+        8.701,
+        15.69,
+        0.45
+       ]
+      },
+      "triangles": 1627,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 60,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 48,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 365,
+        "triangleCount": 183
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 288,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 1840,
+        "triangleCount": 936
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 88,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 472,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 8,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 5,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 11,
+        "firstTriangle": 23,
+        "triangleCount": 8
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "d704493c1b5737ef",
+     "buildVersion": 4,
+     "bytes": 39724,
+     "triangles": 1500
+    }
+   }
+  }
+ ]
+}

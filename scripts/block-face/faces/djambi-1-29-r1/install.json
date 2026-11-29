@@ -1,0 +1,813 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "djambi-1-29-r1",
+ "chunks": [
+  {
+   "seq": 140,
+   "entry": {
+    "id": "chunk-face-djambi-1-29-r1",
+    "category": "street-survey",
+    "name": "face-djambi-1-29-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-djambi-1-29-r1.glb?asset=05d129c20badeec2",
+    "sha256": "05d129c20badeec272ca7c5913658cea9ef24a2295f522cc642d647331d1fd09",
+    "bytes": 757128,
+    "triangles": 11460,
+    "primitives": 30,
+    "instance": {
+     "anchor": [
+      4.93810515329118,
+      52.36515100242788
+     ],
+     "northOffsetDegrees": 89.6233,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -19.814,
+      0,
+      -10.2
+     ],
+     "max": [
+      19.291,
+      15.495,
+      0.675
+     ]
+    },
+    "height": 15.495,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012131961",
+     "NL.IMBAG.Pand.0363100012100535",
+     "NL.IMBAG.Pand.0363100012110582",
+     "NL.IMBAG.Pand.0363100012099261",
+     "NL.IMBAG.Pand.0363100012129720",
+     "NL.IMBAG.Pand.0363100012077761",
+     "NL.IMBAG.Pand.0363100012072833"
+    ],
+    "replaces": [
+     "ordinary-0363100012131961",
+     "ordinary-0363100012100535",
+     "ordinary-0363100012110582",
+     "ordinary-0363100012099261",
+     "ordinary-0363100012129720",
+     "ordinary-0363100012077761",
+     "ordinary-0363100012072833"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9382467,
+         52.3653297
+        ],
+        [
+         4.9380999,
+         52.3653282
+        ],
+        [
+         4.9381014,
+         52.3652742
+        ],
+        [
+         4.9382482,
+         52.3652757
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9382482,
+         52.3652757
+        ],
+        [
+         4.9381014,
+         52.3652742
+        ],
+        [
+         4.9381027,
+         52.3652248
+        ],
+        [
+         4.9382495,
+         52.3652263
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9382495,
+         52.3652263
+        ],
+        [
+         4.9381027,
+         52.3652248
+        ],
+        [
+         4.9381041,
+         52.3651754
+        ],
+        [
+         4.9382509,
+         52.3651769
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9382509,
+         52.3651769
+        ],
+        [
+         4.9381041,
+         52.3651754
+        ],
+        [
+         4.9381054,
+         52.365126
+        ],
+        [
+         4.9382522,
+         52.3651275
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9382522,
+         52.3651275
+        ],
+        [
+         4.9381054,
+         52.365126
+        ],
+        [
+         4.9381068,
+         52.3650765
+        ],
+        [
+         4.9382536,
+         52.365078
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9382536,
+         52.365078
+        ],
+        [
+         4.9381068,
+         52.3650765
+        ],
+        [
+         4.9381081,
+         52.3650271
+        ],
+        [
+         4.9382549,
+         52.3650286
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9382549,
+         52.3650286
+        ],
+        [
+         4.9381081,
+         52.3650271
+        ],
+        [
+         4.9381094,
+         52.3649777
+        ],
+        [
+         4.9382562,
+         52.3649792
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "djambi-131961",
+      "pandId": "0363100012131961",
+      "buildingId": "NL.IMBAG.Pand.0363100012131961",
+      "address": "Djambistraat 9",
+      "frontage": {
+       "x0": -19.712,
+       "x1": -13.712,
+       "widthM": 6
+      },
+      "bounds": {
+       "min": [
+        -19.814,
+        0,
+        -9.87
+       ],
+       "max": [
+        -13.708,
+        15.474,
+        0.675
+       ]
+      },
+      "triangles": 1703,
+      "ranges": [
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 17,
+        "firstTriangle": 0,
+        "triangleCount": 244
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 0,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 0,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 0,
+        "triangleCount": 936
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 0,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 0,
+        "triangleCount": 240
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 0,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 17
+       }
+      ]
+     },
+     {
+      "recipeId": "djambi-100535",
+      "pandId": "0363100012100535",
+      "buildingId": "NL.IMBAG.Pand.0363100012100535",
+      "address": "Djambistraat 11",
+      "frontage": {
+       "x0": -13.712,
+       "x1": -8.213,
+       "widthM": 5.499
+      },
+      "bounds": {
+       "min": [
+        -13.813,
+        0,
+        -9.925
+       ],
+       "max": [
+        -8.209,
+        15.482,
+        0.616
+       ]
+      },
+      "triangles": 1592,
+      "ranges": [
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 10,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 18,
+        "firstTriangle": 0,
+        "triangleCount": 185
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 144,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 2,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 8,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 936,
+        "triangleCount": 904
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 44,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 240,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 10,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 4,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 17,
+        "triangleCount": 12
+       }
+      ]
+     },
+     {
+      "recipeId": "djambi-110582",
+      "pandId": "0363100012110582",
+      "buildingId": "NL.IMBAG.Pand.0363100012110582",
+      "address": "Djambistraat 13",
+      "frontage": {
+       "x0": -8.213,
+       "x1": -2.713,
+       "widthM": 5.5
+      },
+      "bounds": {
+       "min": [
+        -8.314,
+        0,
+        -9.982
+       ],
+       "max": [
+        -2.709,
+        15.487,
+        0.561
+       ]
+      },
+      "triangles": 1656,
+      "ranges": [
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 16,
+        "firstTriangle": 0,
+        "triangleCount": 248
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 288,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 4,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 16,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 1840,
+        "triangleCount": 904
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 88,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 472,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 14,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 7,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 29,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "djambi-099261",
+      "pandId": "0363100012099261",
+      "buildingId": "NL.IMBAG.Pand.0363100012099261",
+      "address": "Djambistraat 15",
+      "frontage": {
+       "x0": -2.713,
+       "x1": 2.786,
+       "widthM": 5.499
+      },
+      "bounds": {
+       "min": [
+        -2.814,
+        0,
+        -10.037
+       ],
+       "max": [
+        2.79,
+        15.495,
+        0.504
+       ]
+      },
+      "triangles": 1584,
+      "ranges": [
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 176
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 432,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 24,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 2744,
+        "triangleCount": 904
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 132,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 704,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 22,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 11,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 37,
+        "triangleCount": 11
+       }
+      ]
+     },
+     {
+      "recipeId": "djambi-129720",
+      "pandId": "0363100012129720",
+      "buildingId": "NL.IMBAG.Pand.0363100012129720",
+      "address": "Djambistraat 17",
+      "frontage": {
+       "x0": 2.786,
+       "x1": 8.285,
+       "widthM": 5.499
+      },
+      "bounds": {
+       "min": [
+        2.685,
+        0,
+        -10.091
+       ],
+       "max": [
+        8.289,
+        15.492,
+        0.45
+       ]
+      },
+      "triangles": 1591,
+      "ranges": [
+       {
+        "primitive": 11,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 13,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 576,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 8,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 32,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 3648,
+        "triangleCount": 904
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 176,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 936,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 26,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 16,
+        "triangleCount": 5
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 48,
+        "triangleCount": 7
+       }
+      ]
+     },
+     {
+      "recipeId": "djambi-077761",
+      "pandId": "0363100012077761",
+      "buildingId": "NL.IMBAG.Pand.0363100012077761",
+      "address": "Djambistraat 19",
+      "frontage": {
+       "x0": 8.284,
+       "x1": 13.785,
+       "widthM": 5.501
+      },
+      "bounds": {
+       "min": [
+        8.186,
+        0,
+        -10.146
+       ],
+       "max": [
+        13.791,
+        15.449,
+        0.497
+       ]
+      },
+      "triangles": 1639,
+      "ranges": [
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 12,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 233
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 720,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 10,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 40,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 4552,
+        "triangleCount": 904
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 220,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 1168,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 33,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 21,
+        "triangleCount": 4
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 55,
+        "triangleCount": 8
+       }
+      ]
+     },
+     {
+      "recipeId": "djambi-072833",
+      "pandId": "0363100012072833",
+      "buildingId": "NL.IMBAG.Pand.0363100012072833",
+      "address": "Djambistraat 21",
+      "frontage": {
+       "x0": 13.782,
+       "x1": 19.285,
+       "widthM": 5.503
+      },
+      "bounds": {
+       "min": [
+        13.684,
+        0,
+        -10.2
+       ],
+       "max": [
+        19.291,
+        15.43,
+        0.499
+       ]
+      },
+      "triangles": 1695,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 30
+       },
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 24
+       },
+       {
+        "primitive": 14,
+        "firstTriangle": 0,
+        "triangleCount": 267
+       },
+       {
+        "primitive": 21,
+        "firstTriangle": 864,
+        "triangleCount": 144
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 12,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 23,
+        "firstTriangle": 48,
+        "triangleCount": 8
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 5456,
+        "triangleCount": 904
+       },
+       {
+        "primitive": 25,
+        "firstTriangle": 264,
+        "triangleCount": 44
+       },
+       {
+        "primitive": 26,
+        "firstTriangle": 1400,
+        "triangleCount": 232
+       },
+       {
+        "primitive": 27,
+        "firstTriangle": 39,
+        "triangleCount": 10
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 25,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 63,
+        "triangleCount": 24
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "05d129c20badeec2",
+     "buildVersion": 4,
+     "bytes": 41208,
+     "triangles": 1363
+    }
+   }
+  }
+ ]
+}

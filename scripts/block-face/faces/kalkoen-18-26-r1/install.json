@@ -1,0 +1,259 @@
+{
+ "schema": "block-face-install-v1",
+ "face": "kalkoen-18-26-r1",
+ "chunks": [
+  {
+   "seq": 176,
+   "entry": {
+    "id": "chunk-face-kalkoen-18-26-r1",
+    "category": "street-survey",
+    "name": "face-kalkoen-18-26-r1",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kalkoen-18-26-r1.glb?asset=1db72f02222ac7b0",
+    "sha256": "1db72f02222ac7b0e16b0894213bc9a72ded8665b9837768072c41dc371e9388",
+    "bytes": 48596,
+    "triangles": 1317,
+    "primitives": 10,
+    "instance": {
+     "anchor": [
+      4.923399016666274,
+      52.3889083988353
+     ],
+     "northOffsetDegrees": 210.2527,
+     "mirror": false
+    },
+    "bounds": {
+     "min": [
+      -6.487,
+      0,
+      -10.227
+     ],
+     "max": [
+      6.557,
+      9.819,
+      0.294
+     ]
+    },
+    "height": 9.819,
+    "suppress": [
+     "NL.IMBAG.Pand.0363100012123527",
+     "NL.IMBAG.Pand.0363100012086436"
+    ],
+    "replaces": [
+     "ordinary-0363100012123527",
+     "ordinary-0363100012086436"
+    ],
+    "footprint": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         4.9234808,
+         52.3888801
+        ],
+        [
+         4.9234002,
+         52.3889082
+        ],
+        [
+         4.923336,
+         52.3888393
+        ],
+        [
+         4.9233893,
+         52.3888207
+        ],
+        [
+         4.9233796,
+         52.3888103
+        ],
+        [
+         4.9234069,
+         52.3888008
+        ]
+       ]
+      ],
+      [
+       [
+        [
+         4.9234002,
+         52.3889082
+        ],
+        [
+         4.9233156,
+         52.3889378
+        ],
+        [
+         4.9232416,
+         52.3888584
+        ],
+        [
+         4.9232729,
+         52.3888475
+        ],
+        [
+         4.9232826,
+         52.3888579
+        ],
+        [
+         4.923336,
+         52.3888393
+        ]
+       ]
+      ]
+     ]
+    },
+    "pands": [
+     {
+      "recipeId": "kalkoen-123527",
+      "pandId": "0363100012123527",
+      "buildingId": "NL.IMBAG.Pand.0363100012123527",
+      "address": "Kalkoenstraat 20",
+      "frontage": {
+       "x0": -6.399,
+       "x1": -0.078,
+       "widthM": 6.321
+      },
+      "bounds": {
+       "min": [
+        -6.487,
+        0,
+        -10.099
+       ],
+       "max": [
+        -0.078,
+        9.238,
+        0.294
+       ]
+      },
+      "triangles": 665,
+      "ranges": [
+       {
+        "primitive": 0,
+        "firstTriangle": 0,
+        "triangleCount": 76
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 0,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 0,
+        "triangleCount": 372
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 0,
+        "triangleCount": 68
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 0,
+        "triangleCount": 6
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 0,
+        "triangleCount": 20
+       }
+      ]
+     },
+     {
+      "recipeId": "kalkoen-086436",
+      "pandId": "0363100012086436",
+      "buildingId": "NL.IMBAG.Pand.0363100012086436",
+      "address": "Kalkoenstraat 18",
+      "frontage": {
+       "x0": -0.078,
+       "x1": 6.556,
+       "widthM": 6.634
+      },
+      "bounds": {
+       "min": [
+        -0.156,
+        0,
+        -10.227
+       ],
+       "max": [
+        6.557,
+        9.819,
+        0.201
+       ]
+      },
+      "triangles": 652,
+      "ranges": [
+       {
+        "primitive": 1,
+        "firstTriangle": 0,
+        "triangleCount": 45
+       },
+       {
+        "primitive": 2,
+        "firstTriangle": 96,
+        "triangleCount": 96
+       },
+       {
+        "primitive": 3,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 4,
+        "firstTriangle": 372,
+        "triangleCount": 388
+       },
+       {
+        "primitive": 5,
+        "firstTriangle": 12,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 6,
+        "firstTriangle": 68,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 7,
+        "firstTriangle": 6,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 8,
+        "firstTriangle": 3,
+        "triangleCount": 2
+       },
+       {
+        "primitive": 9,
+        "firstTriangle": 20,
+        "triangleCount": 23
+       }
+      ]
+     }
+    ],
+    "lod2": {
+     "sourceHash": "1db72f02222ac7b0",
+     "buildVersion": 4,
+     "bytes": 29248,
+     "triangles": 1317
+    }
+   }
+  }
+ ]
+}
