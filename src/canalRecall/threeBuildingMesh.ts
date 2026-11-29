@@ -48,6 +48,7 @@ import type { RetailTemplate } from './retailTemplates.js';
 import type { GoodsKind } from './retailGoods.js';
 import { retailFrontTris, retailDoor, retailWindowBays, doorHead, groundFloorFrontTris, FRONT as RETAIL_FRONT } from './retailFront.js';
 import { historicPuiInput } from './retailFit/historicPui.js';
+import { CORNICE_DROP_M, CORNICE_TOP_GAP_M, corniceOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { shopInteriorsOn } from './shopProps/flags.js';
 import { roomTemplate } from './shopProps/interiors.js';
 import type { GroundFloorDraw } from './groundFloor/types.js';
@@ -1183,8 +1184,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         const s = layout.edgeStartM[k];
         if (extraSink && !b.plainWalls && !e.hole && ((b.recipe?.openingGroup ? k === 0 && layout.lengthM >= 2.5 : e.len >= 2.5) || canopyRuns.has(k) || (curved && e.len >= 0.5))) wallExtraContexts.push({ id: b.id, style: b.style, wallKey: edgeKey(e.x0, e.y0), f: { x0: e.x0, y0: e.y0, ux: (e.x1 - e.x0) / e.len, uy: (e.y1 - e.y0) / e.len, nx: e.nx, ny: e.ny, len: b.recipe?.openingGroup ? layout.lengthM : e.len }, base, top, layout: b.recipe?.openingGroup ? layout : edgeLayout(layout, k, e.len), wallHex: b.wallHex, accentHex: b.accentHex ?? '#ffffff', groundLevel: base < 0.5, period: b.period, ...(b.registerForce ? { registerForce: b.registerForce } : {}), ...(b.postwarKit ? { postwarKit: curved ? { ...b.postwarKit, curved: true, joinStart: !!curvedK![k - 1], joinEnd: !!curvedK![k + 1] } : b.postwarKit } : {}), ...(curved && e.len < 2.5 ? { onlyExtras: CURVE_EXTRAS } : {}), ...(b.specBandM ? { bandM: b.specBandM } : {}), ...(b.specFieldsForce?.length ? { statedFirst: b.specFieldsForce } : {}), ...(b.onlyExtras ? { onlyExtras: b.onlyExtras } : {}), ...(b.rowSeries ? { seriesId: b.rowSeries } : b.seed ? { seriesId: b.seed } : {}), ...(b.designSlice && streetRun ? { designMember: true as const } : {}), ...(b.rowDress && streetRun ? { rowDress: rowDressOnEdge(b, layout.lengthM, layout.edgeStartM[k], e.len, seenLeftToRight(first), base, traceRun, !b.rowDress.stoop || run === rowStoopRun) } : {}), ...stoopFor(e), recipe: b.recipe, runStart: k === 0, runEnd: k === run.length - 1, assemblyOwner: b.recipe?.facadeAssembly ? k === assemblyOwnerEdge : undefined, canopyOwner: b.recipe?.shopCanopy ? canopyRuns.has(k) : undefined, canopyFrames: canopyRuns.get(k), groundFrontageActive:!!(compound||regular||terrace), openings: b.recipe ? recipeBayOpenings(b.id, b.recipe, b.streetAppearance?.look === 'procedural' ? 'photo' : b.streetAppearance?.look ?? 'photo') : units ? units.openings : b.openings, streetSide: canopyRuns.has(k) || (b.recipe?.openingGroup ? run.some(r=>doorAllowed.has(r.e)) : doorAllowed.has(e)), shopfront: !!(b.shopfront || b.shop || b.retailFront), roofKind: b.roof ? b.roof.plan.kind : 'flat' });
         // A projecting cornice under the flat lid: one sloped strip that catches the light and throws a shadow line.
-        if (!b.surveyedEnvelope && !b.roof && b.plainLayer !== undefined && CORNICE_STYLES.has(b.style) && e.len >= 3.5 && !e.hole) {
-          const z = top - 0.05, out = 0.26, drop = 0.22, nx = e.nx * out, ny = e.ny * out;
+        // Not over a shop board (shopCornice.ts, feedback 78e22104: a one-storey kiosk's cornice hid the top of its name).
+        const overBoard = !!(b.retailFront || b.chain) && shopCorniceRuleOn() && corniceOverShopBoard(top, base, layout.groundM);
+        if (!b.surveyedEnvelope && !b.roof && b.plainLayer !== undefined && CORNICE_STYLES.has(b.style) && e.len >= 3.5 && !e.hole && !overBoard) {
+          const z = top - CORNICE_TOP_GAP_M, out = 0.26, drop = CORNICE_DROP_M, nx = e.nx * out, ny = e.ny * out;
           const A: [number, number, number] = [e.x0, e.y0, z], B: [number, number, number] = [e.x1, e.y1, z];
           const C: [number, number, number] = [e.x1 + nx, e.y1 + ny, z - drop], D: [number, number, number] = [e.x0 + nx, e.y0 + ny, z - drop];
           const n: [number, number, number] = [e.nx * drop, e.ny * drop, out], l = Math.hypot(...n);

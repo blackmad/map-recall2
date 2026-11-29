@@ -20,3 +20,15 @@ export const shopInteriorsOn = flag('__canalRecallShopInteriors', /[?&]shopInter
 /** `?shopInteriors=all` (SHOP_INTERIORS_ALL=1): rooms on every INTERIOR_TEMPLATES type, for review; `=1` salons only
  *  (coordinator 2026-11-19: rooms stay on salons until they win a blind elsewhere). */
 export const shopInteriorsAllOn = flag('__canalRecallShopInteriorsAll', /[?&]shopInteriors=all\b/, 'SHOP_INTERIORS_ALL');
+
+/** Feedback 91f17bb1 / 586ae05c (lane r23-a 2026-11-29, Ferdinand Bolstraat's barber from the air: "texture fighting in
+ *  barber shop window", "mirrors acting weird?"): the barber station's mirror frame is four bars round its glass, as the
+ *  styling station's is, never a panel behind it. In the window relief (retailFront.ts INSIDE.squash 0.012) the old
+ *  panel sat 0.12 mm behind the glass and the two z-fought from the air. Default on; `?barberMirror=0`
+ *  (BARBER_MIRROR=0, `__canalRecallBarberMirror = false`) draws the panel as before. */
+export function barberMirrorBarsOn(): boolean {
+  const g = globalThis as G;
+  if (typeof g.__canalRecallBarberMirror === 'boolean') return g.__canalRecallBarberMirror as boolean;
+  return (barberCached ??= !/[?&]barberMirror=0\b/.test(g.location?.search ?? '') && g.process?.env?.BARBER_MIRROR !== '0');
+}
+let barberCached: boolean | undefined;

@@ -3644,6 +3644,47 @@
     return counters[name];
   }
 
+  // src/canalRecall/game/fpsPinCull.ts
+  var PIN_SIGHT_TTL_MS = 250;
+  var cached2 = null;
+  function fpsPinCullOn(search) {
+    if (search !== void 0) return new URLSearchParams(search).get("fpsPinCull") !== "0";
+    if (cached2 === null) {
+      try {
+        cached2 = new URLSearchParams(globalThis.location?.search ?? "").get("fpsPinCull") !== "0";
+      } catch {
+        cached2 = true;
+      }
+    }
+    return cached2;
+  }
+  var PinSightCache = class {
+    constructor(ttlMs = PIN_SIGHT_TTL_MS) {
+      this.ttlMs = ttlMs;
+    }
+    verdicts = /* @__PURE__ */ new Map();
+    /** Whether the pin at (x, y) is hidden behind a building, asking `test` at most once a TTL per key. */
+    hidden(key, x, y, now, test) {
+      const v = this.verdicts.get(key);
+      if (v && now - v.at < this.ttlMs && v.x === x && v.y === y) return v.hidden;
+      const hidden = test(key, x, y);
+      if (hidden === null) {
+        this.verdicts.delete(key);
+        return false;
+      }
+      this.verdicts.set(key, { hidden, at: now, x, y });
+      return hidden;
+    }
+    /** Leaving first person: the next entry tests afresh. */
+    clear() {
+      this.verdicts.clear();
+    }
+  };
+  function fpsPinShown(opts) {
+    if (!opts.fps || !opts.on || !opts.test) return true;
+    return !opts.cache.hidden(opts.key, opts.x, opts.y, opts.now, opts.test);
+  }
+
   // src/canalRecall/game/freeRideRuntime.ts
   var WAY_TAP_SLOP_PX = 15;
   var BRIDGE_COLOUR = "#2f6f9f";
@@ -3910,11 +3951,18 @@
       ctx.save();
       ctx.font = font;
       const requests = [];
+      const map = this.vectorMap, loader = this.osmLoader;
+      const fps = !!map?.fpsActive?.();
+      const sight = this._freeRidePinSight ||= new PinSightCache();
+      if (!fps) sight.clear();
+      const sightTest = fps && map?.pinSightBlocked && loader ? (key, x, y) => map.pinSightBlocked(key, x, y, loader) : null;
+      const now = performance.now();
       for (const place of nearby || []) {
         if (this.quizPromptName && (place.name === this.quizPromptName || this.quizWithheldNames?.includes(place.name))) continue;
         if (this.landmarkApproachWithheld?.includes(place.name)) continue;
         const at = this.camera.worldToScreen(place.x, place.y);
         if (hidesOffView(at)) continue;
+        if (!fpsPinShown({ fps, on: fpsPinCullOn(), key: place.key, x: place.inside?.x ?? place.x, y: place.inside?.y ?? place.y, now, cache: sight, test: sightTest })) continue;
         const label = markerLabel(place.name, void 0, (text) => ctx.measureText(text).width);
         const width = Math.ceil(ctx.measureText(label).width) + height + 8;
         requests.push({ key: place.key, kind: place.kind, label, anchorX: at.x, anchorY: at.y, width, height });
@@ -4087,7 +4135,7 @@
         const at = bridge ? bridgeMarkerAnchor(bridge.lines, place, this.player, isWater) : landAnchor(place, isWater);
         if (!at) continue;
         const final = ownPoint && inFootprint ? facadeNudge(at, isWater, inFootprint).point : at;
-        out.push(final.x === placed.x && final.y === placed.y ? placed : { ...place, x: final.x, y: final.y });
+        out.push(final.x === placed.x && final.y === placed.y ? placed : { ...place, x: final.x, y: final.y, ...final !== at ? { inside: { x: at.x, y: at.y } } : {} });
       }
       return out;
     }
@@ -11853,19 +11901,19 @@
       this._radarAt = now;
       this._radarRadiusM = this._radarRadiusM == null ? target : this._radarRadiusM + (target - this._radarRadiusM) * Math.min(1, dt * 1.5);
       const source = this._liveRoutePath || this.routePath;
-      let cached2 = this._radarRoute;
-      if (source && (!cached2 || cached2.source !== source || cached2.offsetX !== loader._lastOffsetX || cached2.offsetY !== loader._lastOffsetY)) {
+      let cached3 = this._radarRoute;
+      if (source && (!cached3 || cached3.source !== source || cached3.offsetX !== loader._lastOffsetX || cached3.offsetY !== loader._lastOffsetY)) {
         const flat = new Float32Array(source.length * 2);
         source.forEach((p, i) => {
           const [x, y] = local(p.x, p.y);
           flat[i * 2] = x;
           flat[i * 2 + 1] = y;
         });
-        cached2 = this._radarRoute = { source, offsetX: loader._lastOffsetX, offsetY: loader._lastOffsetY, local: flat };
+        cached3 = this._radarRoute = { source, offsetX: loader._lastOffsetX, offsetY: loader._lastOffsetY, local: flat };
         this._radarRouteIndex = 0;
       }
       const at = local(player.x, player.y);
-      const route = this.routeOptions?.line !== false && source && cached2 ? cached2.local : null;
+      const route = this.routeOptions?.line !== false && source && cached3 ? cached3.local : null;
       if (route) this._radarRouteIndex = nearestRouteIndex(route, at, this._radarRouteIndex ?? 0);
       const finish = this.track.finishPoint;
       radar.draw(this.ctx, layout.minimap, {
@@ -12622,8 +12670,8 @@
     /** The ARRIVED card's text for this arrival (finishBlurb.ts): chosen once per route, since the card redraws every
      *  frame, and the chosen fact committed then so the next card tells another. */
     _finishBlurbText(landmark) {
-      const cached2 = this._finishBlurb;
-      if (cached2 && cached2.route === this.routeTo && cached2.id === landmark.id) return cached2.text;
+      const cached3 = this._finishBlurb;
+      if (cached3 && cached3.route === this.routeTo && cached3.id === landmark.id) return cached3.text;
       const chosen = finishBlurb(landmark, this._facts, this._factRotation, `A place to remember on your ${this._cityDisplayName()} map.`);
       if (chosen.choice) this._factRotation = commitShownFact(typeof localStorage === "undefined" ? null : localStorage, this._factRotation, chosen.choice);
       this._finishBlurb = { route: this.routeTo, id: landmark.id, text: chosen.text };

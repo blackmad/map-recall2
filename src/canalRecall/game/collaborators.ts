@@ -312,6 +312,8 @@ export interface VectorMap {
   isWater(x: number, y: number, loader: OsmLoader): boolean;
   /** A world point inside a resident building footprint (own engine only). */
   isFootprint?(x: number, y: number, loader: OsmLoader): boolean;
+  /** A nearer building hides this pin's place from the eye (own engine; game/fpsPinCull.ts). Null: not known yet. */
+  pinSightBlocked?(key: string, x: number, y: number, loader: OsmLoader): boolean | null;
   inspectBuilding(cssX: number, cssY: number, canvasRect: DOMRect): BuildingHit | null;
   setActiveLandmark(landmark: LandmarkNotice | null): void;
   setPlaces(landmarks: unknown, boundaries: unknown): void;

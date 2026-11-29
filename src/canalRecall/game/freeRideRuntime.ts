@@ -74,6 +74,7 @@ import { readPassport, savePassport } from './neighborhoodPassport';
 import { buurtAt, PLACE_AT_MAX_M, placeReach, type PlaceAnchor } from './placeBuurt';
 import { bumpSessionCounter } from './sessionCounters';
 import { hidesOffView, type ScreenPointMaybeOff } from './offView';
+import { fpsPinCullOn, fpsPinShown, PinSightCache, type PinSightTest } from './fpsPinCull';
 
 /** A tap within this many world px of a way's edge names it (~5 m). */
 const WAY_TAP_SLOP_PX = 15;
@@ -94,6 +95,8 @@ export interface FreeRideHost extends LandmarkHost {
   _freeRideMarkers?: PlacedMarker[];
   /** Marker fade (labels/labelFade.ts) and where each faded marker last stood. */
   _freeRideMarkerFade?: LabelFade<string>;
+  /** First-person sightline verdicts per pin (game/fpsPinCull.ts). */
+  _freeRidePinSight?: PinSightCache;
   _freeRideMarkerLast?: Map<string, { x: number; y: number; label: string; kind: FreeRideNearby['kind']; width: number; height: number }>;
   _freeRideOpened?: Set<string>;
   _freeRideRestore?: { labels: boolean } | null;
@@ -429,6 +432,13 @@ export class GameFreeRideRuntime {
     ctx.save();
     ctx.font = font;
     const requests: Array<MarkerRequest & { label: string; kind: FreeRideNearby['kind'] }> = [];
+    // First person: no pin for a place behind a nearer building (game/fpsPinCull.ts, feedback 6297869b; `?fpsPinCull=0`).
+    const map = this.vectorMap, loader = this.osmLoader;
+    const fps = !!map?.fpsActive?.();
+    const sight = (this._freeRidePinSight ||= new PinSightCache());
+    if (!fps) sight.clear();
+    const sightTest: PinSightTest | null = fps && map?.pinSightBlocked && loader ? (key, x, y) => map.pinSightBlocked!(key, x, y, loader) : null;
+    const now = performance.now();
     for (const place of nearby || []) {
       // No choice of a "Which building is this?" question is named while it is open (G3).
       if (this.quizPromptName && (place.name === this.quizPromptName || this.quizWithheldNames?.includes(place.name))) continue;
@@ -437,6 +447,7 @@ export class GameFreeRideRuntime {
       // Behind the eye (first person: the place is behind the rider) the projection mirrors into the view; no pin
       // (feedback 6297869b "in fps mode, it's showing pins for things behind me"). `?offViewPins=0`: as before.
       if (hidesOffView(at)) continue;
+      if (!fpsPinShown({ fps, on: fpsPinCullOn(), key: place.key, x: place.inside?.x ?? place.x, y: place.inside?.y ?? place.y, now, cache: sight, test: sightTest })) continue;
       const label = markerLabel(place.name, undefined, text => ctx.measureText(text).width);
       const width = Math.ceil(ctx.measureText(label).width) + height + 8;
       requests.push({ key: place.key, kind: place.kind, label, anchorX: at.x, anchorY: at.y, width, height });
@@ -608,7 +619,7 @@ export class GameFreeRideRuntime {
       if (!at) continue;
       // A landmark pin that stands inside a footprint moves to open ground within 15 m (S5, #333).
       const final = ownPoint && inFootprint ? facadeNudge(at, isWater, inFootprint).point : at;
-      out.push(final.x === placed.x && final.y === placed.y ? placed : { ...place, x: final.x, y: final.y });
+      out.push(final.x === placed.x && final.y === placed.y ? placed : { ...place, x: final.x, y: final.y, ...(final !== at ? { inside: { x: at.x, y: at.y } } : {}) });
     }
     return out;
   }

@@ -137,8 +137,13 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
     return null;
   }
 
-  /** Whether a nearer building hides the place `id` at `anchor` from the camera eye. Updates the hysteresis state. */
-  occluded(id: string, anchor: LngLat, eye: { lng: number; lat: number; altitudeM: number }): boolean {
+  /**
+   * Whether a nearer building hides the place `id` at `anchor` from the camera eye. Updates the hysteresis state.
+   * `anyFrontage` (a first-person pin for a whole building, game/fpsPinCull.ts): every open wall of the host that faces
+   * the eye is a frontage, not only the walls nearest the anchor, so a landmark seen from its side keeps its pin (the
+   * Concertgebouw from Concertgebouwplein, whose anchor's nearest wall faces away). The `front` map is not written.
+   */
+  occluded(id: string, anchor: LngLat, eye: { lng: number; lat: number; altitudeM: number }, anyFrontage = false): boolean {
     this.stats.tests++;
     const host = this.at(anchor);
     const wasHidden = this.hidden.has(id);
@@ -161,7 +166,11 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
           if (len < 0.5) continue;
           const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (len * len)));
           const px = ax + dx * t, py = ay + dy * t;
-          edges.push({ d: Math.hypot(px, py), px, py, nx: sign * dy / len, ny: -sign * dx / len });
+          if (anyFrontage) {
+            // The wall's point nearest the eye and its middle: a long facade seen past a corner.
+            const te = Math.max(0, Math.min(1, ((ex - ax) * dx + (ey - ay) * dy) / (len * len)));
+            for (const tt of [te, 0.5]) edges.push({ d: 0, px: ax + dx * tt, py: ay + dy * tt, nx: sign * dy / len, ny: -sign * dx / len });
+          } else edges.push({ d: Math.hypot(px, py), px, py, nx: sign * dy / len, ny: -sign * dx / len });
         }
       }
       // A party wall is no frontage: just outside it stands the neighbour (Westerkerk, 2026-10-31: names drawn
@@ -188,6 +197,7 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
     }) ?? null;
     const blocked = !clear;
     if (blocked) this.hidden.add(id); else this.hidden.delete(id);
+    if (anyFrontage) return blocked;
     if (!blocked && host && clear) this.front.set(id, [anchor[0] + clear[0] / mLng, anchor[1] + clear[1] / mLat]);
     else this.front.delete(id);
     return blocked;

@@ -12,6 +12,7 @@
 import type { FacadeStyle } from './genericFacades.js';
 import type { WallLayout } from './facadeLayout.js';
 import { ExtraSink, chanceFor, hash01, type ExtraContext, type RoofComponent, type RoofContext, type WallComponent } from './facadeExtraCore.js';
+import { crownOverShopBoard, shopCorniceRuleOn } from './shopCornice.js';
 import { continuousShopCanopy } from './shopCanopies.js';
 import { genericStoopPlan, specStoopExtra } from './stoopExtra.js';
 import { doorStep, raisedDoor, stoopDoorOn } from './stoopDoorStep.js';
@@ -455,10 +456,17 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (comp.id === 'wall-anchors' && c.recipe && c.recipe.trimDensity !== 'ornate') chance *= .15;
     if (c.registerForce?.includes(comp.id)) chance = 1;
     if (roll >= chance) continue;
-    const before = sink.tris.length, atomic = comp.atomic ?? ATOMIC.has(comp.id);
+    const before = sink.tris.length, boxesBefore = sink.boxes, atomic = comp.atomic ?? ATOMIC.has(comp.id);
     if (atomic) sink.begin();
     comp.build(c, sink, hash01(`${seed}:${comp.id}:v`));
     if (atomic && !sink.commit()) continue;
+    // A crown that comes down over a shop's board is left out (shopCornice.ts, feedback 78e22104: the white fascia of a
+    // 3.12 m souvenir kiosk hid the top half of SOUVENIRS). `?shopCornice=0` keeps it.
+    if (comp.group === 'crown' && c.shopfront && sink.tris.length > before && shopCorniceRuleOn()
+      && crownOverShopBoard(sink.tris.slice(before).map(t => Math.min(t.p[0][2], t.p[1][2], t.p[2][2])), c.base, c.layout.groundM)) {
+      sink.tris.length = before; sink.boxes = boxesBefore;
+      continue;
+    }
     if (sink.tris.length > before) { used.push(comp.id); if (comp.group) groups.add(comp.group); }
   }
   sink.budget = outer;

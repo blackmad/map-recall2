@@ -1735,6 +1735,21 @@ export class OwnWorldView implements WorldViewOracles {
     return this._overview.isWater(lng, lat);
   }
 
+  /**
+   * Whether a nearer building hides a screen pin's place from the eye (game/fpsPinCull.ts, feedback 6297869b): the
+   * POI labels' sightline walk (engine/labelOcclusion.ts) from the place's frontage to the eye, under its own key.
+   * Null before the footprints are up.
+   */
+  pinSightBlocked(key: string, worldX: number, worldY: number, loader: LoaderFrame): boolean | null {
+    const city = this._completeCity;
+    if (!city?.residentFeatures || !loader || loader._lastCenterLat == null) return null;
+    const features = city.residentFeatures();
+    if (!features?.length) return null;
+    const eye = this.cameraMap.camera.eye();
+    this.indexLabelOcclusion(features, [eye.lng, eye.lat]);
+    return this.labelOcclusion.occluded(`pin:${key}`, worldToLngLat(worldX, worldY, loader) as [number, number], eye, true);
+  }
+
   /** Whether a world point stands inside a resident building footprint (Free Ride pins keep off facades, S5 #333);
    *  false before the footprints are up. */
   isFootprint(worldX: number, worldY: number, loader: LoaderFrame): boolean {
