@@ -45,7 +45,7 @@ test('goods tiles: about one per 1.15 m of pane, alternate tiles mirrored; a goo
     for (const t of RETAIL_TEMPLATES) {
       // Lane shop-goods: the hairdresser's salon props are budgeted with the other props (retailGround.test.ts).
       if (['bike', 'greengrocer', 'florist', 'hairdresser', 'tobacco', 'febo', 'smartshop', 'brownBar', 'redLight'].includes(t)) continue;
-      const tris = retailFrontTris({ template: t, seed: 'x', word: 'VERHAGEN', letters: 99, interior: { layer: 7, rect }, goods: 300 }, e, 0.3, 6.3, 0, 3.6);
+      const tris = retailFrontTris({ template: t, seed: 'x', word: 'VERHAGEN', letters: 99, interior: { layer: 7, rect }, goods: 300, goods2: 300 }, e, 0.3, 6.3, 0, 3.6);
       // Round t: postcard stands (racks) are props, default since their blind: within 220.
       assert.ok(tris.length <= (TEMPLATE_LOOKS[t].pavement === 'racks' ? 160 + 2 * PROP_COST.postcardSpinner : TEMPLATE_LOOKS[t].pavement === 'promo' ? 220 : 160), `${t}: ${tris.length} tris`);
       if (TEMPLATE_LOOKS[t].goods) assert.ok(tris.some(tri => (tri.layer ?? 0) >= 300), `${t}: goods tiles drawn`);

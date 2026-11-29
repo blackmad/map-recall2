@@ -1,0 +1,268 @@
+{
+ "front-01": {
+  "A": "today",
+  "B": "with",
+  "category": "eatery",
+  "name": "Zondag",
+  "street": "Javastraat"
+ },
+ "front-02": {
+  "A": "today",
+  "B": "with",
+  "category": "eatery",
+  "name": "Sushi Only",
+  "street": "Van Woustraat"
+ },
+ "front-03": {
+  "A": "today",
+  "B": "with",
+  "category": "eatery",
+  "name": "Il Boccalino",
+  "street": "Utrechtsestraat"
+ },
+ "front-04": {
+  "A": "today",
+  "B": "with",
+  "category": "eatery",
+  "name": "De Japanner",
+  "street": "Albert Cuypstraat"
+ },
+ "front-05": {
+  "A": "with",
+  "B": "today",
+  "category": "beautySalon",
+  "name": "&Brows",
+  "street": "Javastraat"
+ },
+ "front-06": {
+  "A": "with",
+  "B": "today",
+  "category": "beautySalon",
+  "name": "Veranda Wellness & Spa",
+  "street": "Van Woustraat"
+ },
+ "front-07": {
+  "A": "with",
+  "B": "today",
+  "category": "beautySalon",
+  "name": "De Japanse Headspa",
+  "street": "Albert Cuypstraat"
+ },
+ "front-08": {
+  "A": "today",
+  "B": "with",
+  "category": "beautySalon",
+  "name": "Massage Ying Ying",
+  "street": "Ferdinand Bolstraat"
+ },
+ "front-09": {
+  "A": "today",
+  "B": "with",
+  "category": "jeweller",
+  "name": "WIRIN",
+  "street": ""
+ },
+ "front-10": {
+  "A": "today",
+  "B": "with",
+  "category": "jeweller",
+  "name": "TOPKAPI",
+  "street": ""
+ },
+ "front-11": {
+  "A": "today",
+  "B": "with",
+  "category": "jeweller",
+  "name": "GOTU LOBI",
+  "street": ""
+ },
+ "front-12": {
+  "A": "with",
+  "B": "today",
+  "category": "jeweller",
+  "name": "KENNETH",
+  "street": ""
+ },
+ "front-13": {
+  "A": "today",
+  "B": "with",
+  "category": "furnishing",
+  "name": "MOOOI",
+  "street": ""
+ },
+ "front-14": {
+  "A": "today",
+  "B": "with",
+  "category": "furnishing",
+  "name": "LE FEU",
+  "street": ""
+ },
+ "front-15": {
+  "A": "with",
+  "B": "today",
+  "category": "furnishing",
+  "name": "FABRICATI",
+  "street": ""
+ },
+ "front-16": {
+  "A": "today",
+  "B": "with",
+  "category": "furnishing",
+  "name": "CONTEMPERA",
+  "street": ""
+ },
+ "front-17": {
+  "A": "with",
+  "B": "today",
+  "category": "laundry",
+  "name": "KINKER",
+  "street": ""
+ },
+ "front-18": {
+  "A": "today",
+  "B": "with",
+  "category": "laundry",
+  "name": "SUPERVORM",
+  "street": ""
+ },
+ "front-19": {
+  "A": "with",
+  "B": "today",
+  "category": "laundry",
+  "name": "WASSALON",
+  "street": ""
+ },
+ "front-20": {
+  "A": "with",
+  "B": "today",
+  "category": "laundry",
+  "name": "CLEAN CENTER",
+  "street": ""
+ },
+ "front-21": {
+  "A": "with",
+  "B": "today",
+  "category": "fishmonger",
+  "name": "MOLENAAR",
+  "street": ""
+ },
+ "front-22": {
+  "A": "with",
+  "B": "today",
+  "category": "fishmonger",
+  "name": "VOLENDAMMER",
+  "street": ""
+ },
+ "front-23": {
+  "A": "with",
+  "B": "today",
+  "category": "fishmonger",
+  "name": "T CENTRUM",
+  "street": ""
+ },
+ "front-24": {
+  "A": "today",
+  "B": "with",
+  "category": "fishmonger",
+  "name": "CAPE L EAU",
+  "street": ""
+ },
+ "front-25": {
+  "A": "today",
+  "B": "with",
+  "category": "blade",
+  "name": null,
+  "street": ""
+ },
+ "front-26": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": null,
+  "street": ""
+ },
+ "front-27": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": null,
+  "street": ""
+ },
+ "front-28": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": null,
+  "street": ""
+ },
+ "front-29": {
+  "A": "today",
+  "B": "with",
+  "category": "blade",
+  "name": null,
+  "street": ""
+ },
+ "front-30": {
+  "A": "with",
+  "B": "today",
+  "category": "blade",
+  "name": null,
+  "street": ""
+ },
+ "front-31": {
+  "A": "with",
+  "B": "today",
+  "category": "chain",
+  "name": "@holland-and-barrett",
+  "street": ""
+ },
+ "front-32": {
+  "A": "today",
+  "B": "with",
+  "category": "chain",
+  "name": "@holland-and-barrett",
+  "street": ""
+ },
+ "front-33": {
+  "A": "with",
+  "B": "today",
+  "category": "chain",
+  "name": "@holland-and-barrett",
+  "street": ""
+ },
+ "front-34": {
+  "A": "today",
+  "B": "with",
+  "category": "chain",
+  "name": "@vomar",
+  "street": ""
+ },
+ "front-35": {
+  "A": "with",
+  "B": "today",
+  "category": "chain",
+  "name": "@vomar",
+  "street": ""
+ },
+ "front-36": {
+  "A": "today",
+  "B": "with",
+  "category": "chain",
+  "name": "@primera",
+  "street": ""
+ },
+ "front-37": {
+  "A": "today",
+  "B": "with",
+  "category": "chain",
+  "name": "@primera",
+  "street": ""
+ },
+ "front-38": {
+  "A": "today",
+  "B": "with",
+  "category": "chain",
+  "name": "@primera",
+  "street": ""
+ }
+}

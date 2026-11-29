@@ -10,10 +10,11 @@ import { SHOP_KINDS, bayTextures, releaseBayTextures, type Look } from '../bayTe
 import { retailGroundOn } from '../retailTemplates.js';
 import { glyphCellBox, LOGO_ATLAS_PATH, LOGO_ATLAS_2_PATH, retailLogoLayer } from '../retailLogos.js';
 import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN } from './palette.js';
-import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, retailPageCount, retailRealOn } from '../retailPages.js';
+import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, goods2Base, retailPageCount, retailRealOn } from '../retailPages.js';
+import { retailIndie2On } from '../retailIndie2.js';
 import { FILLER_LAYERS, paintFillerLayer } from '../retailPaneFillers.js';
 import { shopVarietyOn } from '../shopVariety.js';
-import { GOODS_LAYERS, paintGoodsLayer, type Ctx2D } from '../retailGoods.js';
+import { GOODS_LAYERS, GOODS2_LAYERS, paintGoods2Layer, paintGoodsLayer, type Ctx2D } from '../retailGoods.js';
 import { TYPE_FACES } from '../retailTypeFaces.js';
 import { CHAIN_LOGO_PAGES, chainLogoPath } from '../retailChainLogos.js';
 import { FACADE_STYLES } from '../genericFacades.js';
@@ -160,6 +161,8 @@ export async function paintLookArrays(look: 'procedural' | Look, size = CELL_PX,
     for (let k = 0; k < CHAIN_LOGO_PAGES; k++) await paintLogoLayer(colour, mask, logoLayer + CHAIN_LOGO_BASE + k, size, chainLogoPath(k));
     // Lane shop-variety (default on; `?shopVariety=0` off): the pane-filler layers after the chain logos (retailPaneFillers.ts).
     if (shopVarietyOn()) for (let k = 0; k < FILLER_LAYERS; k++) { paintGoodsPage(colour, mask, logoLayer + VARIETY_BASE + k, size, k, paintFillerLayer); await yieldBudget(); }
+    // Lane retail-r2-20261129 (`?retailIndie2=0` off): the second goods block after the fillers (retailPages.ts goods2Base).
+    if (retailIndie2On()) for (let k = 0; k < GOODS2_LAYERS; k++) { paintGoodsPage(colour, mask, logoLayer + goods2Base() + k, size, k, paintGoods2Layer); await yieldBudget(); }
   }
   let brick: CanvasImageSource = document.createElement('canvas');
   if (look === 'photo') {

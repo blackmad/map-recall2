@@ -4,7 +4,7 @@
 // layer is spent: the atlas has two free layers. Pure (no DOM): runs in the mesh worker and in Node tests.
 import { historicPuiFront, type HistoricPuiHost } from './retailFit/historicPuiFront.js';
 import { glyphLayout } from './retailLogos.js';
-import { goodsCell, goodsTiles, type GoodsKind } from './retailGoods.js';
+import { goodsCell, goodsTiles, isGoods2, type GoodsKind } from './retailGoods.js';
 import { fillerCell } from './retailPaneFillers.js';
 import { ROOM_FAMILY_OF } from './retailRoomTone.js';
 import { planPanes, shopVarietyOn } from './shopVariety.js';
@@ -490,6 +490,9 @@ export type RetailFrontInput = {
   /** Lane retail-real: the first window-goods layer (retailPages.ts GOODS_BASE from the logo layer); with it a template
    *  with `goods` shows its goods cell in every pane tile. Absent: round n's interior. */
   goods?: number;
+  /** Lane retail-r2-20261129: the second goods block's layer (retailPages.ts goods2Base); a template whose goods kind is
+   *  on it (retailGoods.ts GOODS_KINDS_2) shows it only with this. */
+  goods2?: number;
   /** Lane shop-variety (default on; `?shopVariety=0` off): the first pane-filler layer (retailPages.ts VARIETY_BASE); with it and
    *  `goods` the signature goods show in the window they belong in and the other panes take the kind's pane set
    *  (shopVariety.ts). Absent: the goods cell in every pane tile. */
@@ -649,9 +652,10 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
     // Round 7: dark reflective plate glass, the sky's light in its upper part.
     b.panel(c0, c1, FRONT.contentOutM, zr, head, '#20272c');
     b.panel(c0, c1, FRONT.contentOutM + 0.003, head - (head - zr) * 0.32, head, '#46525a');
-  } else if (look.goods && input.goods !== undefined) {
+  } else if (look.goods && input.goods !== undefined && (!isGoods2(look.goods) || input.goods2 !== undefined)) {
     // Lane retail-real: the pane cut into tiles of the template's goods cell (alternate tiles mirrored).
-    const cell = goodsCell(look.goods), layer = input.goods + cell.page, [u0, v0, u1, v1] = cell.rect;
+    // Lane retail-r2: a second-block kind on its own layer (input.goods2).
+    const cell = goodsCell(look.goods), layer = (cell.block === 2 ? input.goods2! : input.goods) + cell.page, [u0, v0, u1, v1] = cell.rect;
     // Lane shop-goods: each tile a seeded stretch of the cell, mirrored or not, per bay (goodsTileRect).
     for (let k = 0; k < panes; k++) for (const [ti, t] of goodsTiles(c0 + k * pw, c0 + (k + 1) * pw).entries()) {
       const first = b.out.length, rect = goodsTileRect([u0, v0, u1, v1], input.seed, bay, k * 16 + ti);
@@ -668,6 +672,22 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
       for (const t of b.out.slice(first)) delete t.lit;
     }
   } else glass(b, look, c0, c1, zr, head, seed, passProps ? PASS_REFLECT_SHARE : FRONT.reflectShare);
+}
+
+/** Lane retail-r2-20261129: the name lettered on the glass of the front's widest window bay, `look.glassWord.at` up the glass,
+ *  standing just proud of the glass's reflection and behind the mullions; its quad at most GLASS_LETTER_H tall (a face's
+ *  quad is its whole row: caps about 0.27 m, the bold sans's at MIN_LETTER_H), else (a name no pane holds at the
+ *  minimum) not lettered. */
+export const GLASS_LETTER_H = 0.5;
+function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): void {
+  const g = look.glassWord!;
+  // The widest bay: gilt or film lettering runs across a window's panes, behind its mullions.
+  let best: [number, number] | null = null;
+  for (const [c0, c1] of segs) if (c1 - c0 >= 0.4 && (!best || c1 - c0 > best[1] - best[0])) best = [c0, c1];
+  if (!best) return;
+  const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
+  const text = face?.face === 'script' ? titleCase(word) : word;
+  b.word(text, best[0] + 0.15, best[1] - 0.15, zr + (head - zr) * g.at, FRONT.contentOutM + 0.03, GLASS_LETTER_H, g.ink, g.ground, false, input.letters, face);
 }
 
 /**
@@ -706,7 +726,9 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
   // Fascia board, a cornice cap over it (a step darker, standing further out) and a bead under it.
   // Round 3c (cost): each member draws the faces a rider sees (Builder.slab): the board and cap their front, underside
   // and the board's ends, the cap and bead their front and underside.
-  const board = input.paint && !input.logo ? input.paint : look.fascia, cap = input.paint && !input.logo ? shadeHex(input.paint, 0.85) : look.cap ?? shadeHex(look.fascia, 0.72);
+  // Lane retail-r2 (`board: 'frame'`): no lettered board; the head band in the pui's frame colour.
+  const plainHead = look.board === 'frame';
+  const board = plainHead ? frame : input.paint && !input.logo ? input.paint : look.fascia, cap = plainHead ? shadeHex(frame, 0.85) : input.paint && !input.logo ? shadeHex(input.paint, 0.85) : look.cap ?? shadeHex(look.fascia, 0.72);
   const ink = input.paint && !input.logo ? (hexLuma(input.paint) > 0.35 ? '#2b2724' : '#f4f1ea') : look.letters;
   const onWall = look.mount === 'wall', wallHex = input.wallHex ?? '#cfc6b4';
   if (onWall) {
@@ -733,7 +755,7 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
     const wM = Math.min(s1 - s0 - 0.4, hM * input.logo.aspect), mid = (s0 + s1) / 2;
     const z0 = chainBox ? bottom + 0.02 : box ? (top + bottom) / 2 - wM / input.logo.aspect / 2 : input.chain ? bottom + 0.03 + (hM - wM / input.logo.aspect) / 2 : bottom + 0.05;
     b.textured(mid - wM / 2, mid + wM / 2, FRONT.fasciaOutM + FRONT.letterOutM + (box ? 0.03 : 0), z0, z0 + (wM / input.logo.aspect), input.logo.layer, input.logo.rect);
-  } else if (word) {
+  } else if (word && !look.glassWord) {
     const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
     // A face's quad spans its row, so it may fill the board (less a margin); the bold sans keeps MAX_LETTER_H.
     b.word(face?.face === 'script' && look.word === 'name' ? titleCase(word) : word, s0 + 0.2, s1 - 0.2, (top + bottom) / 2, FRONT.fasciaOutM + FRONT.letterOutM, face ? FRONT.fasciaM - 0.04 : MAX_LETTER_H, ink, board, look.lit, input.letters, face);
@@ -796,6 +818,8 @@ export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: numbe
     if (hasLights && look.paneM) for (let k = 0; k < panes; k++) for (const t of [1 / 3, 2 / 3]) { const a = c0 + (k + t) * pw; b.panel(a - 0.02, a + 0.02, 0.055, head + FRONT.transomM, puiTop, frame); }
   }
   if (recs && look.goods) varyPanes(recs, door ? [[door.a0, door.a1]] : [], look.goods, input);
+  // Lane retail-r2: the name on the glass of the widest pane (a restaurant's gilt letters, a salon's frosted film).
+  if (look.glassWord && word && !input.logo && !windows) glassName(b, look, input, word, segs, zr, head);
   const awning = input.awning ?? look.awning;
   if (awning) b.slope(s0, s1, 1.1, bottom - 0.05, bottom - 0.55, awning);
   if (look.blade) {

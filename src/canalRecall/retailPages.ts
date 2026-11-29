@@ -9,11 +9,12 @@
 //
 // `?retailReal=0` (RETAIL_REAL=0 in Node) draws round n's look: two logo pages, the building's shop cell in the panes,
 // the bold sans on every name, the ten round-6 chain logos. Default on in this lane.
-import { GOODS_LAYERS } from './retailGoods.js';
+import { GOODS_LAYERS, GOODS2_LAYERS } from './retailGoods.js';
 import { TYPE_FACES } from './retailTypeFaces.js';
 import { CHAIN_LOGO_PAGES } from './retailChainLogos.js';
 import { FILLER_LAYERS } from './retailPaneFillers.js';
 import { shopVarietyOn } from './shopVariety.js';
+import { retailIndie2On } from './retailIndie2.js';
 
 export const RETAIL_REAL_DEFAULT = true;
 export function retailRealEnabled(search?: string | null, env?: string | null): boolean {
@@ -36,9 +37,12 @@ export const CHAIN_LOGO_BASE = TYPE_BASE + TYPE_FACES.length;
 /** Lane shop-variety-20261120: the pane-filler layers (retailPaneFillers.ts) after the chain-logo pages (default on;
  *  not with `?shopVariety=0`), so every layer before them keeps its index with the flag off or on. */
 export const VARIETY_BASE = CHAIN_LOGO_BASE + CHAIN_LOGO_PAGES;
+/** Lane retail-r2-20261129: the second goods block (retailGoods.ts GOODS_KINDS_2) after the pane fillers, so every layer
+ *  before it keeps its index; with `?retailIndie2=0` it is not allocated. */
+export function goods2Base(variety = shopVarietyOn()): number { return VARIETY_BASE + (variety ? FILLER_LAYERS : 0); }
 /** Layers the retail look takes from the first logo layer: 2 without retailReal. */
-export function retailPageCount(real = retailRealOn(), variety = shopVarietyOn()): number {
-  return real ? VARIETY_BASE + (variety ? FILLER_LAYERS : 0) : 2;
+export function retailPageCount(real = retailRealOn(), variety = shopVarietyOn(), indie2 = retailIndie2On()): number {
+  return real ? goods2Base(variety) + (indie2 ? GOODS2_LAYERS : 0) : 2;
 }
 
 let cachedBrand: boolean | undefined;

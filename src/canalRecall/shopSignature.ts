@@ -36,6 +36,33 @@ export const AWNING = {
   headBelowGroundTopM: 0.1, minHeadM: 2.9, maxHeadM: 3.6,
 } as const;
 
+/**
+ * Lane retail-r2-20261129 (round 1's blind judge, 5 of 23 sheets: "the generic front's blade sign hangs across the
+ * first-floor window"): the blade stood 0.25-1.1 m over the awning's head, its bracket at up to 1.2 m, which on a 3.2 m
+ * ground storey reached 4.4 m, past the first-floor sills (about 0.8 m over the storey line on the census streets'
+ * panoramas). Now the board hangs from just over the awning's head and its bracket stays within BLADE.overStoreyM of the
+ * storey line; a board squeezed under BLADE.minM keeps that height and moves down. `?signBlade=0` (SIGN_BLADE=0): before.
+ */
+export const BLADE = { boardM: 0.85, minM: 0.5, overAwningM: 0.05, overStoreyM: 0.45, bracketM: 0.08 } as const;
+export function signBladeEnabled(search?: string | null, env?: string | null): boolean {
+  const q = search ? /[?&]signBlade=([01])\b/.exec(search)?.[1] : undefined;
+  const v = q ?? (env === '0' || env === '1' ? env : undefined);
+  return v === undefined ? true : v === '1';
+}
+let bladeCached: boolean | undefined;
+export function signBladeOn(): boolean {
+  const g = globalThis as { __canalRecallSignBlade?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallSignBlade === 'boolean') return g.__canalRecallSignBlade;
+  return (bladeCached ??= signBladeEnabled(g.location?.search ?? null, g.process?.env?.SIGN_BLADE ?? null));
+}
+/** The blade board's [bottom, top] (m, absolute) for a ground storey `groundM` over `base` and an awning head at `zt`. */
+export function bladeBand(base: number, groundM: number, zt: number, on = signBladeOn()): [number, number] {
+  if (!on) return [zt + 0.25, zt + 0.25 + BLADE.boardM];
+  const top = Math.min(zt + BLADE.overAwningM + BLADE.boardM, base + groundM + BLADE.overStoreyM - BLADE.bracketM);
+  const bottom = Math.min(zt + BLADE.overAwningM, top - BLADE.minM);
+  return [bottom, top];
+}
+
 const near = (ax: number, ay: number, bx: number, by: number) => Math.hypot(ax - bx, ay - by) < 1e-3;
 /** Edges shorter than this (survey jitter, a 0.1 m jog at a chamfer) are walked past to the wall beyond. */
 const JOG_M = 0.5;
@@ -127,9 +154,9 @@ export function signatureQuads(px: number, py: number, wall: SignatureWall, wall
   // Blade sign near the end of the frontage closest to the point, above the awning: iron bracket and a 0.9 m board.
   const along = Math.max(0.6, Math.min(L - 0.6, (px - wall.x0) * ux + (py - wall.y0) * uy));
   const at = Math.max(a0 + 0.1, Math.min(a1 - 0.1, along < L / 2 ? 0.6 : L - 0.6));
-  const sb = zt + 0.25;
-  box(P, N, at - 0.04, at + 0.04, 0.05, 1.2, sb + 0.85, sb + 0.93, '#2a2a2a', out);
-  box(P, N, at - 0.07, at + 0.07, 0.25, 1.15, sb, sb + 0.85, hex, out);
+  const [sb, st] = bladeBand(base, groundM, zt);
+  box(P, N, at - 0.04, at + 0.04, 0.05, 1.2, st, st + 0.08, '#2a2a2a', out);
+  box(P, N, at - 0.07, at + 0.07, 0.25, 1.15, sb, st, hex, out);
   return out;
 }
 

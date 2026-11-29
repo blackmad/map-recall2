@@ -1,0 +1,47 @@
+{
+ "street-01": {
+  "key": "kinker-laundry",
+  "A": "today",
+  "B": "with"
+ },
+ "street-02": {
+  "key": "kinker-vishandel",
+  "A": "today",
+  "B": "with"
+ },
+ "street-03": {
+  "key": "kinker-camino",
+  "A": "with",
+  "B": "today"
+ },
+ "street-04": {
+  "key": "fbol-hb-front",
+  "A": "with",
+  "B": "today"
+ },
+ "street-05": {
+  "key": "fbol-wirin",
+  "A": "with",
+  "B": "today"
+ },
+ "street-06": {
+  "key": "fbol-cleancenter",
+  "A": "with",
+  "B": "today"
+ },
+ "street-07": {
+  "key": "hdijk-vishandel",
+  "A": "today",
+  "B": "with"
+ },
+ "street-08": {
+  "key": "hdijk-diva",
+  "A": "with",
+  "B": "today"
+ },
+ "street-09": {
+  "key": "hdijk-labrasa",
+  "A": "today",
+  "B": "with"
+ }
+}

@@ -38,8 +38,9 @@ test('pane sets: every goods kind has one but the exempt automatiek and redWindo
 
 test('layers: the fillers come after the chain logos, only with the flag, and the last stays under 256', () => {
   assert.equal(VARIETY_BASE, CHAIN_LOGO_BASE + CHAIN_LOGO_PAGES);
-  assert.equal(retailPageCount(true, false), VARIETY_BASE);
-  assert.equal(retailPageCount(true, true), VARIETY_BASE + FILLER_LAYERS);
+  // Lane retail-r2: the second goods block comes after the fillers (retailR2.test.ts); without it, as before.
+  assert.equal(retailPageCount(true, false, false), VARIETY_BASE);
+  assert.equal(retailPageCount(true, true, false), VARIETY_BASE + FILLER_LAYERS);
   assert.equal(retailPageCount(false, true), 2);
   const first = retailLogoLayer('bay')!;
   assert.ok(first + retailPageCount(true, true) - 1 < 256, `last layer ${first + retailPageCount(true, true) - 1}`);
