@@ -505,15 +505,15 @@
   }
  },
  "rijksmuseum": {
-  "sourceHash": "4522b3dbb1ecf576",
+  "sourceHash": "0adaa9325bb55a51",
   "buildVersion": 2,
-  "bytes": 123992,
-  "triangles": 6909,
+  "bytes": 99932,
+  "triangles": 5545,
   "lod2": {
-   "sourceHash": "4522b3dbb1ecf576",
+   "sourceHash": "0adaa9325bb55a51",
    "buildVersion": 6,
-   "bytes": 101676,
-   "triangles": 6049
+   "bytes": 75180,
+   "triangles": 4545
   }
  },
  "spinoza-standbeeld": {
@@ -1101,15 +1101,15 @@
   }
  },
  "national-holocaust-museum": {
-  "sourceHash": "439fb139097329a9",
+  "sourceHash": "f5192d9393f5dd48",
   "buildVersion": 2,
-  "bytes": 47316,
-  "triangles": 2358,
+  "bytes": 46280,
+  "triangles": 2291,
   "lod2": {
-   "sourceHash": "439fb139097329a9",
+   "sourceHash": "f5192d9393f5dd48",
    "buildVersion": 6,
-   "bytes": 8656,
-   "triangles": 277
+   "bytes": 8172,
+   "triangles": 268
   }
  },
  "hollandsche-schouwburg": {
@@ -3275,15 +3275,15 @@
   }
  },
  "willem-de-zwijgerkerk": {
-  "sourceHash": "39d98979ac9edafd",
+  "sourceHash": "66d6b4778da5288d",
   "buildVersion": 2,
-  "bytes": 29348,
-  "triangles": 917,
+  "bytes": 30012,
+  "triangles": 960,
   "lod2": {
-   "sourceHash": "39d98979ac9edafd",
+   "sourceHash": "66d6b4778da5288d",
    "buildVersion": 6,
-   "bytes": 6732,
-   "triangles": 115
+   "bytes": 6476,
+   "triangles": 117
   }
  },
  "vrijburg": {
@@ -5651,12 +5651,12 @@
   }
  },
  "amsterdams-lyceum": {
-  "sourceHash": "5ad480c0ef68051c",
+  "sourceHash": "8fe5dc825485f631",
   "buildVersion": 2,
-  "bytes": 93180,
-  "triangles": 5756,
+  "bytes": 92836,
+  "triangles": 5744,
   "lod2": {
-   "sourceHash": "5ad480c0ef68051c",
+   "sourceHash": "8fe5dc825485f631",
    "buildVersion": 6,
    "bytes": 13908,
    "triangles": 628
@@ -7528,6 +7528,34 @@
    "buildVersion": 6,
    "bytes": 11448,
    "triangles": 334
+  }
+ },
+ "de-zonne-wijzer": {
+  "lod2": {
+   "sourceHash": "1068ad5ba2b178dd",
+   "buildVersion": 6,
+   "bytes": 3820,
+   "triangles": 42
+  }
+ },
+ "monument-indie-nederland": {
+  "lod2": {
+   "sourceHash": "a1c477a3d9cf44f3",
+   "buildVersion": 6,
+   "bytes": 10844,
+   "triangles": 342
+  }
+ },
+ "weesperplein-4": {
+  "sourceHash": "8a0f45aeaf4a761e",
+  "buildVersion": 2,
+  "bytes": 125872,
+  "triangles": 5912,
+  "lod2": {
+   "sourceHash": "8a0f45aeaf4a761e",
+   "buildVersion": 6,
+   "bytes": 21612,
+   "triangles": 718
   }
  }
 }

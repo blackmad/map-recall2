@@ -8346,6 +8346,11 @@
       "version": "dac7744d41db0b8e",
       "dateSource": "asset-update"
     },
+    "weesperplein-4": {
+      "updatedAt": "2026-11-29T00:31:28.373Z",
+      "version": "8a0f45aeaf4a761e",
+      "dateSource": "asset-update"
+    },
     "welgelegen": {
       "updatedAt": "2026-11-23T07:53:15.575Z",
       "version": "5894dda4be49c5c3",
@@ -8904,11 +8909,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-11-16T04:16:49.812Z",
       "version": "b159bc3f84538b1b",
-      "dateSource": "asset-update"
-    },
-    "weesperplein-4": {
-      "updatedAt": "2026-11-29T00:31:28.373Z",
-      "version": "8a0f45aeaf4a761e",
       "dateSource": "asset-update"
     }
   }

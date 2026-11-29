@@ -536,7 +536,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 80,
+  "buildings": 82,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -753,7 +753,7 @@
  },
  {
   "slug": "stadionbuurt",
-  "buildings": 7,
+  "buildings": 8,
   "kits": 0,
   "facts": 36,
   "origins": 59,
@@ -883,7 +883,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 25,
+  "buildings": 26,
   "kits": 0,
   "facts": 63,
   "origins": 42,
@@ -925,7 +925,7 @@
  },
  {
   "slug": "willemspark",
-  "buildings": 6,
+  "buildings": 7,
   "kits": 0,
   "facts": 8,
   "origins": 30,

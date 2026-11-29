@@ -4,7 +4,7 @@
   "generator": "scripts/landing/content-stats.ts",
   "display": {
     "buildingsModelled": "950+",
-    "landmarkModels": "560+",
+    "landmarkModels": "570+",
     "kitBuildings": "13,000+",
     "buildings3d": "350,000+",
     "placesToVisit": "430+",
@@ -21,15 +21,15 @@
   },
   "stats": {
     "buildingsModelled": {
-      "count": 953,
-      "note": "Buildings with their own individually modelled 3D model in the ride: 568 landmark models plus 385 individually modelled ordinary buildings and blocks (the game's draw list, manual + ordinary catalogues).",
+      "count": 956,
+      "note": "Buildings with their own individually modelled 3D model in the ride: 571 landmark models plus 385 individually modelled ordinary buildings and blocks (the game's draw list, manual + ordinary catalogues).",
       "sources": [
         "src/canalRecall/landmarks/manualCatalogue.json",
         "public/canal-drive/ordinary-buildings-data/catalogue.json"
       ]
     },
     "landmarkModels": {
-      "count": 568,
+      "count": 571,
       "note": "Of the individually modelled buildings, the ones in the landmark category (museums, churches, stations, monuments…).",
       "sources": [
         "src/canalRecall/landmarks/manualCatalogue.json"
@@ -43,7 +43,7 @@
       ]
     },
     "buildings3d": {
-      "count": 350964,
+      "count": 350963,
       "note": "Every building in the 3D city: BAG footprints with 3DBAG heights, including the modelled ones.",
       "sources": [
         "public/data/extracts/amsterdam/building-tiles/index-z14.json"

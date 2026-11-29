@@ -2765,6 +2765,17 @@
    "name": "Stadionbuurt",
    "shots": [
     {
+     "label": "Monument Indië-Nederland",
+     "lat": 52.35014006,
+     "lng": 4.86568636,
+     "view": "chase",
+     "at": [
+      4.865002,
+      52.351032,
+      155
+     ]
+    },
+    {
      "label": "Olympisch Stadion",
      "lat": 52.34345,
      "lng": 4.8541112,
@@ -2784,17 +2795,6 @@
       4.862175,
       52.349595,
       92
-     ]
-    },
-    {
-     "label": "Beta Boulders",
-     "lat": 52.344404391103,
-     "lng": 4.85597144276366,
-     "view": "chase",
-     "at": [
-      4.854488,
-      52.344635,
-      104
      ]
     },
     {
@@ -3349,25 +3349,25 @@
      ]
     },
     {
-     "label": "Het Amsterdams Lyceum, Valeriusplein 15",
-     "lat": 52.35112393,
-     "lng": 4.86499401,
+     "label": "De Zonne-Wijzer, Valeriusplein 13",
+     "lat": 52.35164385,
+     "lng": 4.86497837,
      "view": "chase",
      "at": [
-      4.865577,
-      52.351925,
-      204
+      4.865269,
+      52.351952,
+      210
      ]
     },
     {
-     "label": "Valerius, Valeriusplein 9 / Lassusstraat (on the site of the former Valeriuskliniek)",
-     "lat": 52.35256988,
-     "lng": 4.86487401,
+     "label": "Emmalaan 4A-6 / Koningslaan 35, Amsterdam-Zuid (1912 brick block at the Emmalaan, south of the Vondelpark; BAG pand 0363100012236822)",
+     "lat": 52.3550876,
+     "lng": 4.8618301,
      "view": "chase",
      "at": [
-      4.86414,
-      52.351688,
-      27
+      4.861294,
+      52.355006,
+      76
      ]
     },
     {

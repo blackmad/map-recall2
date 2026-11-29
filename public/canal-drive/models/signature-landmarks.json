@@ -1282,16 +1282,16 @@
       "bytes": 382248,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4522b3dbb1ecf576",
+        "sourceHash": "0adaa9325bb55a51",
         "buildVersion": 2,
-        "bytes": 123992,
-        "triangles": 6909
+        "bytes": 99932,
+        "triangles": 5545
       },
       "lod2": {
-        "sourceHash": "4522b3dbb1ecf576",
+        "sourceHash": "0adaa9325bb55a51",
         "buildVersion": 6,
-        "bytes": 101676,
-        "triangles": 6049
+        "bytes": 75180,
+        "triangles": 4545
       }
     },
     "spinoza-standbeeld": {
@@ -6206,16 +6206,16 @@
       "bytes": 162432,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "439fb139097329a9",
+        "sourceHash": "f5192d9393f5dd48",
         "buildVersion": 2,
-        "bytes": 47316,
-        "triangles": 2358
+        "bytes": 46280,
+        "triangles": 2291
       },
       "lod2": {
-        "sourceHash": "439fb139097329a9",
+        "sourceHash": "f5192d9393f5dd48",
         "buildVersion": 6,
-        "bytes": 8656,
-        "triangles": 277
+        "bytes": 8172,
+        "triangles": 268
       }
     },
     "hollandsche-schouwburg": {
@@ -28748,16 +28748,16 @@
       "bytes": 85520,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "39d98979ac9edafd",
+        "sourceHash": "66d6b4778da5288d",
         "buildVersion": 2,
-        "bytes": 29348,
-        "triangles": 917
+        "bytes": 30012,
+        "triangles": 960
       },
       "lod2": {
-        "sourceHash": "39d98979ac9edafd",
+        "sourceHash": "66d6b4778da5288d",
         "buildVersion": 6,
-        "bytes": 6732,
-        "triangles": 115
+        "bytes": 6476,
+        "triangles": 117
       }
     },
     "vrijburg": {
@@ -91808,13 +91808,13 @@
       "bytes": 409176,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "5ad480c0ef68051c",
+        "sourceHash": "8fe5dc825485f631",
         "buildVersion": 2,
-        "bytes": 93180,
-        "triangles": 5756
+        "bytes": 92836,
+        "triangles": 5744
       },
       "lod2": {
-        "sourceHash": "5ad480c0ef68051c",
+        "sourceHash": "8fe5dc825485f631",
         "buildVersion": 6,
         "bytes": 13908,
         "triangles": 628
@@ -141868,7 +141868,13 @@
       },
       "triangles": 2007,
       "bytes": 41696,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "1068ad5ba2b178dd",
+        "buildVersion": 6,
+        "bytes": 3820,
+        "triangles": 42
+      }
     },
     "monument-indie-nederland": {
       "id": "monument-indie-nederland",
@@ -142130,7 +142136,13 @@
       },
       "triangles": 2528,
       "bytes": 43392,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "a1c477a3d9cf44f3",
+        "buildVersion": 6,
+        "bytes": 10844,
+        "triangles": 342
+      }
     },
     "weesperplein-4": {
       "id": "weesperplein-4",
@@ -142334,7 +142346,19 @@
       },
       "triangles": 36693,
       "bytes": 490684,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "8a0f45aeaf4a761e",
+        "buildVersion": 2,
+        "bytes": 125872,
+        "triangles": 5912
+      },
+      "lod2": {
+        "sourceHash": "8a0f45aeaf4a761e",
+        "buildVersion": 6,
+        "bytes": 21612,
+        "triangles": 718
+      }
     }
   }
 }
