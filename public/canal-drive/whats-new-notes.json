@@ -3,6 +3,75 @@
   "notes": [
     {
       "date": "2026-11-29",
+      "title": "Weesperplein 4 and three more",
+      "text": "The red-brick office block on the Weesperplein, now with its clock dome on the corner tower, a stepped-gable wing down the side street, and a calm glazed roof storey set back on top. Also new: the Willem de Zwijgerkerk with its name plate and entrance, De Zonne-Wijzer school with its white overhanging eave, and the Monument Indië-Nederland with its brick column, arcade, pond and quay pavilions.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-weesperplein-4.jpg",
+          "alt": "Weesperplein 4 from above: before, a plain grey block; after, a red-brick office block with a clock-dome tower, ornate fronts and a set-back glazed roof storey",
+          "caption": "Weesperplein 4: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.25,
+              0.1,
+              0.5,
+              0.55
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "More shops have names and windows",
+      "text": "Independent coffee bars, takeaways, boutiques and minimarkets on the high streets now get lettered fronts and goods in the window instead of a plain dark shopfront. Across fifteen high streets, about 270 more fronts are now dressed.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-kinkerstraat-shops.jpg",
+          "alt": "Shops on the Kinkerstraat: before, several plain dark shopfronts; after, lettered fronts with clothes and goods in the windows",
+          "caption": "Kinkerstraat: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.0,
+              0.45,
+              1.0,
+              0.55
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Fixes from your notes",
+      "text": "Stone steps no longer stand in front of front doors, iron wall anchors and shutters sit where they belong, the long wall across the Lyceumbrug junction at the Olympiaplein is gone, the Holocaust Museum front no longer flickers, the Rijksmuseum lost its windows through the roof, the gravel square on the Museumplein is now rideable, and the red cycle-path lines no longer float in front of you at street level.",
+      "images": [
+        {
+          "src": "whats-new/2026-11-29-olympiaplein-wall.jpg",
+          "alt": "The Olympiaplein from above: before, a long thin brown wall runs across the junction; after, the junction is clear",
+          "caption": "Olympiaplein: before, after",
+          "guard": {
+            "kind": "pair",
+            "panels": 2,
+            "gutter": 6,
+            "target": [
+              0.0,
+              0.3,
+              1.0,
+              0.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
       "title": "Two more famous fronts",
       "text": "On the corner of the Amstel and the Sarphatistraat, the 1872 house with its 1927 cafe, Bar Lempicka: a dark-brick corner tower with a dormer and white trim beside a cream wing over the cafe's long run of windows and awnings. And on the Herengracht, numbers 179 to 189: the cream stone Cassa bank with its arched windows, gables and slate roof, next to its red-brick office block.",
       "images": [
