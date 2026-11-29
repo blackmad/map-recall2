@@ -37,6 +37,8 @@ self.onmessage = (event: MessageEvent<Job | WorldRequest | ReliefRequest | Stand
   if ((job as { roofEdge?: boolean }).roofEdge === true) (globalThis as { __canalRecallRoofEdge?: boolean }).__canalRecallRoofEdge = true;
   // `?stoopDoor=0` (stoopDoorStep.ts): the page's off switch rides on the job; absent, the worker's default (on).
   if ((job as { stoopDoor?: boolean }).stoopDoor === false) (globalThis as { __canalRecallStoopDoor?: boolean }).__canalRecallStoopDoor = false;
+  // `?dressFit=0` (wallDressFit.ts), likewise.
+  if ((job as { dressFit?: boolean }).dressFit === false) (globalThis as { __canalRecallDressFit?: boolean }).__canalRecallDressFit = false;
   if (job.facadeRecord && !job.special) {
     // The resolved specs first (fetched once per tile and kept); a failed read packs priors, as for an unspec'd pand.
     const t0 = performance.now(), base = job.facadeRecord.specBase;
