@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## The Mac goes quiet by itself when David rides (2026-11-30)
+
+- **Why:** lanes spoiled rides 5 and 6. Their Playwright perf rides and screenshot runs shared the Mac with David's browser. The manual hold (`touch /tmp/canal-ride-hold`) came too late, or was forgotten.
+- **What:** `scripts/ride-watch/` is a local watcher, run as a plain nohup process (David: no LaunchAgent "not yet").
+  - Every 4 s it checks whether real Google Chrome is the front app (not automation Chrome) and whether there has been input in the last 10 minutes. Only then does it make one osascript call for the front window's active tab.
+  - The address is matched inside the AppleScript, which returns only a token. No URL or title reaches the process or any log.
+  - While `rideamsterdam.nl/ride` is that tab, it keeps `/tmp/canal-ride-hold` fresh. It releases the hold 60 s after he stops, and logs only start and end times to `/tmp/canal-ride-hold.log`.
+  - Started with `RIDE_WATCH_LOCAL=0`, because lane-driven Chrome windows sit on local ports.
+- **The queue now honours the hold:**
+  - It waits on a fresh hold and ignores one older than 45 minutes.
+  - A timed run in flight when the hold appears is killed and exits 75 (`DISTURBED`), so it is re-run, not averaged in.
+  - Shared jobs (gates, specs) are left alone.
+- **Other lanes:** `wait-for-ride.sh` lets non-queue work wait between steps.
+- **Dumps:** `decode-hitch-dump --ride-hold` says whether each dump's window was covered by a hold.
+- **Ride 7, the first ride with the lanes paused:** 24–36 frames ≥ 34 ms a minute on the quiet presses, against 86–158 before.
+
 ## Building bases stop re-lifting the whole city (2026-11-30)
 
 David's fourth ride ranked `bases-baked` as the largest steady arrival: about 19 calls a second at 2.2 ms each.
