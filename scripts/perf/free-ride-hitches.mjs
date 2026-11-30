@@ -402,6 +402,15 @@ log.loadAtRide = la();
 recorder.armed = true;
 log.machineAtRide = await machineLoad();
 await pollRecorder();
+// Placed trees by eye distance band (lane tree-reach): the median of the per-second samples while riding, per band.
+function treeReachSummary(samples) {
+  const rs = samples.map(x => x.reach).filter(Boolean);
+  if (!rs.length) return null;
+  const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  const n = rs[0].trees.length, out = { bands: rs[0].bands, eyeZ: med(rs.map(r => r.eyeZ)), cells: [], trees: [], instances: [] };
+  for (let b = 0; b < n; b++) for (const k of ['cells', 'trees', 'instances']) out[k].push(med(rs.map(r => r[k][b])));
+  return out;
+}
 const recorderTimer = setInterval(() => { void pollRecorder(); }, 15000);
 if (has('profile')) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 250 }); await cdp.send('Profiler.start'); }
 const tRide = Date.now();
@@ -425,7 +434,7 @@ for (;;) {
     } catch { ground = null; }
     // The trees layer each second (lane hitch-street-trees): resident tiles, placed trees and instances, the camera.
     let trees = null;
-    try { const t = v?.extras?.trees; if (t) { const cam = t.camera; trees = { tiles: t.tiles.size, pending: t.pending.size, queued: t.cellQueue.length + (t.cellJob ? 1 : 0), placed: t.debugTrees ?? 0, instances: t.cellSet?.instances ?? 0, zoom: +cam.zoom().toFixed(2), pitch: +cam.pitch().toFixed(1), cells: !!t.cellsActive, camZoom: +(window.canalRecallGame.camera.zoom ?? 0).toFixed(3) }; try { const c = v.cameraMap.camera, e = c.frame().eye; trees.eyeM = Math.round(Math.hypot(e[0], e[1])); trees.eyeH = Math.round(c.eye().altitudeM); } catch { /* no frame */ } } } catch { trees = null; }
+    try { const t = v?.extras?.trees; if (t) { const cam = t.camera; trees = { tiles: t.tiles.size, pending: t.pending.size, queued: t.cellQueue.length + (t.cellJob ? 1 : 0), placed: t.debugTrees ?? 0, instances: t.cellSet?.instances ?? 0, zoom: +cam.zoom().toFixed(2), pitch: +cam.pitch().toFixed(1), cells: !!t.cellsActive, camZoom: +(window.canalRecallGame.camera.zoom ?? 0).toFixed(3) }; try { const c = v.cameraMap.camera, e = c.frame().eye; trees.eyeM = Math.round(Math.hypot(e[0], e[1])); trees.eyeH = Math.round(c.eye().altitudeM); } catch { /* no frame */ } try { const r = t.debugReach?.(); if (r) trees.reach = r; } catch { /* no reach */ } } } catch { trees = null; }
     return { done: window.__hz.done, ridden: window.__hz.ridden, t: performance.now(), buildings: tb?.lastFeatures?.length ?? 0, tiles: city?.cache?.size ?? 0, ground, trees };
   });
   if (st.ground) groundSamples.push({ t: st.t, ...st.ground });
@@ -454,7 +463,7 @@ const raw = await page.evaluate(() => {
     // The inventory trees at the end: rebuilds by reason (rebuildCoalescer.ts), trees and instances built, the street grid reach.
     trees: (() => { const t = canalRecallGame.vectorMap.extras?.trees; if (!t) return null; return { byReason: { ...(t.rebuilds?.byReason ?? {}) }, stats: { ...(t.rebuilds?.stats ?? {}) }, trees: t.debugTrees, tiles: t.debugTiles, instances: (t.meshes ?? []).reduce((n, m) => n + (m.userData?.leaving ? 0 : (t.culls?.find(c => c.mesh === m)?.stats?.instances ?? m.count)), 0), kept: (t.culls ?? []).reduce((n, c) => n + (c.stats?.kept ?? 0), 0), gridReachM: t.debugGridReach ?? null, grid: !!t.gridOn, liftSkips: t.debugLiftSkips ?? null, tileSkips: t.debugTileSkips ?? null, incremental: t.incremental,
       // The layer's per-frame beforeRender hook over the ride (rendererShared/treeHook.ts, lane hitch-street-trees).
-      hook: t.debugHook?.stats?.(R.t0, (performance.now() - R.t0) / 60000) ?? null, hookFromLoad: t.debugHook?.stats?.(0, performance.now() / 60000) ?? null, hookMarks: (t.debugHookMarks ?? []).slice(-200), cells: t.debugCells ? { ...t.debugCells } : null }; })() };
+      hook: t.debugHook?.stats?.(R.t0, (performance.now() - R.t0) / 60000) ?? null, hookSync: t.debugHookSync?.stats?.(R.t0, (performance.now() - R.t0) / 60000) ?? null, hookCull: t.debugHookCull?.stats?.(R.t0, (performance.now() - R.t0) / 60000) ?? null, hookFromLoad: t.debugHook?.stats?.(0, performance.now() / 60000) ?? null, hookMarks: (t.debugHookMarks ?? []).slice(-200), cells: t.debugCells ? { ...t.debugCells } : null, cullUploads: (t.culls ?? []).reduce((n, c) => n + (c.stats?.uploads ?? 0), 0) }; })() };
 });
 log.wallS = (Date.now() - tRide) / 1000;
 if (has('profile')) { const { profile } = await cdp.send('Profiler.stop'); fs.writeFileSync(out.replace(/\.json$/, '.cpuprofile'), JSON.stringify(profile)); }
@@ -549,5 +558,5 @@ if (has('stale')) {
 }
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
 if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
-console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeHook: log.trees?.hook ?? null, treeHookFromLoad: log.trees?.hookFromLoad ? { ...log.trees.hookFromLoad, top: log.trees.hookFromLoad.top.slice(0, 6) } : null, treeVanishes: log.trees?.vanishCount ?? null, treeFromLoad: log.treeFromLoad ?? null, treeRide: log.treeRide ?? null, treeTop: log.treeTop?.slice(0, 6) ?? null, treeResident: log.treeResident, treeZoomCrossings: log.treeZoomCrossings, treeCells: log.trees?.cells ?? null, treeProbe: log.treeProbe ?? null, spawn: log.spawn ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
+console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeHook: log.trees?.hook ?? null, treeHookSync: log.trees?.hookSync ? { ...log.trees.hookSync, top: log.trees.hookSync.top.slice(0, 4) } : null, treeHookCull: log.trees?.hookCull ? { ...log.trees.hookCull, top: log.trees.hookCull.top.slice(0, 4) } : null, treeReach: treeReachSummary(log.treeSamples ?? []), treeHookFromLoad: log.trees?.hookFromLoad ? { ...log.trees.hookFromLoad, top: log.trees.hookFromLoad.top.slice(0, 6) } : null, treeVanishes: log.trees?.vanishCount ?? null, treeFromLoad: log.treeFromLoad ?? null, treeRide: log.treeRide ?? null, treeTop: log.treeTop?.slice(0, 6) ?? null, treeResident: log.treeResident, treeZoomCrossings: log.treeZoomCrossings, treeCells: log.trees?.cells ?? null, treeCullUploads: log.trees?.cullUploads ?? null, treeProbe: log.treeProbe ?? null, spawn: log.spawn ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
 await browser.close();
