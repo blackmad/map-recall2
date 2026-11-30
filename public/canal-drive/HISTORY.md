@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Hitch lanes from David's second ride: labels and building-tile publish (2026-11-30)
+
+Ranked in `docs/handoffs/hitch-ranking-ride2-20261130.md`.
+- **Labels** (`lane/hitch-labels-20261130`): each full placement had re-run `placeLabels` about 1.85 times after dropping occluded POIs, about 1,400 re-placements a minute. Occlusion is now asked once per winning POI inside the pass (`admit` in `ownMap/labels.ts`; `?labelOcclusionInline=0` turns it off). The labels are identical (a 40-seed unit test and a still-pose triple). label-place p90 fell 1.5 → 1.1 ms at 1x and 4.8 → 3.9–4.3 ms at 4x. A sliced occlusion re-index was tried and dropped because it showed no recorder change.
+- **Building-tile publish** (`lane/hitch-tiles-publish-20261130`): the streamer's own work is marked as `tiles-publish` (style/flush/deliver; kind bit 31, the last free bit of the u32 mask). Deliver (the overview footprints and pyramidal roofs) was 4–6 ms per flush and had been unmarked. The segmented-grouping fix (`-fix` branch, bd9f5fe1c8) is held: at the harness's ~3 k resident buildings, publishing is about 2 % of long-frame time on either path, so the recorder cannot show it. It is being re-measured at David's 20–36 k.
+
 ## Eyeball benchmark pins re-picked recency-first (2026-11-30)
 
 David approved re-picking the 16 eyeball pins that the panorama recency census flagged as stale

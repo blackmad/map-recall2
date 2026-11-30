@@ -34,7 +34,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     3. `bases-baked` slices: 5.3 %, tied with one 267 ms GC.
   - Lanes running:
     - `lane/hitch-tiles-publish-20261130` (port 4481). The `tiles-publish` marks (style/flush/deliver) are merged (a4e0fc4d1a), using bit 31, the last free bit of the kind mask; the next kind needs a wider mask. The proportional-publish fix (`-fix` branch, bd9f5fe1c8, `?tilesPublish=0`) showed no recorder gain at the harness's ~3 k resident buildings, so it is held. It is being re-measured at David's 20–36 k;
-    - `lane/hitch-labels-20261130` (port 4482).
+    - `lane/hitch-labels-20261130`, merged: POI occlusion is now tested in the placement pass (`?labelOcclusionInline=0` restores the old rounds), with identical labels. label-place p90 fell 10–27 % and label ms a minute fell 7–17 % over 4 interleaved pairs at 1x and 4x CPU. Frames ≥34 ms did not move measurably at the harness share. Inline runs read larger single maxima (41–101 ms against 19 ms at 4x), unattributed and probably GC in the label slot: **watch label-place max on David's next dump**. Left: in-frame occlusion re-index spikes of 10–18 ms at 4x (slicing them showed nothing, so it was dropped), and caching sightlines while the eye moves only a few metres. `free-ride-hitches --cpu N` matches David's label costs at 4x.
     - Each is to be proven on `perf:free-ride-hitches` with an off switch, or reverted.
   - Next ride: press H at least 3 minutes after a load.
 - **Night of 2026-11-29 (executor):**
