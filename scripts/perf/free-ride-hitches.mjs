@@ -17,7 +17,7 @@
 // Each hitch gets one cause (the first that fits): pixel-ratio step, notch step, shader compile, GC, worker install
 // <kind>, phase <name>, script <fn>, gpu <task>, else unattributed; the summary counts hitches per minute and ms by cause.
 //
-//   PORT=4831 node scripts/perf/free-ride-hitches.mjs <out.json> [--route pijp|kinker|pijp-kinker] [--speed max|<px/s>]
+//   PORT=4831 node scripts/perf/free-ride-hitches.mjs <out.json> [--route pijp|kinker|pijp-kinker|centre] [--speed max|<px/s>]
 //     [--dpr 2] [--w 1512] [--h 900] [--hz 120] [--hitch 25] [--settle 60] [--max 240] [--qs 'a=1'] [--no-gl] [--trace] [--calls] [--raw] [--profile (CPU profile of the ride, <out>.cpuprofile)]
 // ORIGIN=https://rideamsterdam.nl GAME_PATH=/ride measures the deployed game. BUNDLES_DIR=<dir> serves *.bundle.js from a
 // scratch build. Timing numbers: run it in the exclusive slot (CANAL_PW_TIMING=1 /tmp/canal-pw.sh node ...).
@@ -25,7 +25,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { summariseHitches } from './freeRideHitches.ts';
+import { markStats, residentSummary, summariseHitches } from './freeRideHitches.ts';
 import { classifyHitches } from '../../src/canalRecall/engine/hitchClassify.ts';
 
 const argv = process.argv.slice(2);
@@ -49,6 +49,10 @@ const ROUTES = {
   kinker: [[52.368422, 4.876731], [52.366, 4.869], [52.364575, 4.860126]],
 };
 ROUTES['pijp-kinker'] = [...ROUTES.pijp, ...ROUTES.kinker];
+// centre (lane hitch-tiles-publish 2026-11-30): David's dumps ride from the default Free Ride spawn in the centre and hold
+// ~20-36 k resident buildings; the cold routes above hold ~3 k. Dam, Westermarkt, Leidseplein, Rembrandtplein,
+// Waterlooplein, Nieuwmarkt, Centraal, Dam: the canal belt and the old centre, crossing the z14 tiles the centre spans.
+ROUTES.centre = [[52.37306, 4.89263], [52.37466, 4.88382], [52.36413, 4.88262], [52.36626, 4.89660], [52.36752, 4.90250], [52.37272, 4.90032], [52.37791, 4.89950], [52.37306, 4.89263]];
 const routeName = opt('route', 'pijp-kinker'), WAYPOINTS = ROUTES[routeName];
 if (!WAYPOINTS) { console.error(`unknown route ${routeName}`); process.exit(2); }
 const qsExtra = opt('qs', '');
@@ -282,9 +286,15 @@ const recorderTimer = setInterval(() => { void pollRecorder(); }, 15000);
 if (has('profile')) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 250 }); await cdp.send('Profiler.start'); }
 const tRide = Date.now();
 let lastSay = 0;
+// The resident building set each second (the facade layer's list): the publish costs scale with it (log.resident).
+const residentSamples = [];
 for (;;) {
   await page.waitForTimeout(1000);
-  const st = await page.evaluate(() => ({ done: window.__hz.done, ridden: window.__hz.ridden }));
+  const st = await page.evaluate(() => {
+    const v = window.canalRecallGame?.vectorMap, tb = v?._threeBuildings, city = v?._completeCity;
+    return { done: window.__hz.done, ridden: window.__hz.ridden, t: performance.now(), buildings: tb?.lastFeatures?.length ?? 0, tiles: city?.cache?.size ?? 0 };
+  });
+  residentSamples.push({ t: st.t, buildings: st.buildings, tiles: st.tiles });
   const s = (Date.now() - tRide) / 1000;
   if (s - lastSay >= 15) { lastSay = s; say(`riding ${s.toFixed(0)} s, ${Math.round(st.ridden / 3)} m`); }
   if (st.done || s > MAX) break;
@@ -325,10 +335,15 @@ if (recorder.rafs.length) {
   const ev = { t0: raw.t0, period: HZ > 0 ? 1000 / HZ : recorder.period, rafs, marks: recorder.marks.filter(m => m.t >= raw.t0 - 1000).sort((a, b) => a.t - b.t), loaf: recorder.loaf, canary: recorder.canary, trace: raw.trace ?? null };
   const rs = classifyHitches(ev, { hitchMs: HITCH });
   log.recorder = { ...rs, hitchList: rs.hitchList.slice(0, 40) };
+  // Mark statistics (p50/p90/max per kind, tiles-publish by step) and the building-tile publish's share of long-frame ms.
+  log.markStats = markStats(ev.marks, raw.t0, rs.minutes);
+  const pub = ['features-set', 'detail-regroup', 'tiles-publish'].reduce((a, k) => a + (rs.byKindLong[k] ?? 0), 0);
+  log.publishLong = { ms: Math.round(pub), perMin: rs.minutes > 0 ? Math.round(pub / rs.minutes) : 0, share: rs.longMs > 0 ? +(pub / rs.longMs).toFixed(4) : 0 };
   const h = log.summary, r = rs;
   log.agreement = { harness: { minutes: h.minutes, perMin: h.perMin, counts: h.counts, longestMs: h.longestMs, cadenceBreaks: h.cadenceBreaks }, recorder: { minutes: r.minutes, perMin: r.perMin, counts: r.counts, longestMs: r.longestMs, cadenceBreaks: r.cadenceBreaks, slotOverruns: r.slotOverruns, byClass: r.byClass.slice(0, 6) } };
   if (has('raw')) raw.recorder = ev;
 }
+log.resident = residentSummary(residentSamples);
 log.machineAtEnd = await machineLoad();
 log.hitches = log.summary.hitchList;
 delete log.summary.hitchList;
@@ -336,5 +351,5 @@ log.errors = errors.slice(0, 5);
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
 if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
-console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
+console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, publishLong: log.publishLong ?? null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
 await browser.close();

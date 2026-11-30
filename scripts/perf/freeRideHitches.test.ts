@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evidenceFromCapture, kindOfCall, summariseHitches, type HitchCapture } from './freeRideHitches.ts';
+import { evidenceFromCapture, kindOfCall, markStats, residentSummary, summariseHitches, type HitchCapture } from './freeRideHitches.ts';
 
 const steady = (n: number, from = 0, ms = 8.3): [number, number][] => Array.from({ length: n }, (_, i) => [from + (i + 1) * ms, ms] as [number, number]);
 
@@ -44,4 +44,23 @@ test('the harness hooks map onto the recorder kinds; nested calls are charged on
   const ev = evidenceFromCapture({ t0: 0, frames: steady(10), calls: [{ t: 10, ms: 30, name: 'buildings.setDetailCentre' }, { t: 12, ms: 25, name: 'buildings.setFeatures' }] });
   assert.deepEqual(ev.marks.map(m => m.kind), ['detail-regroup']);
   assert.ok(Math.abs(ev.period! - 1000 / 120) < 1e-9, String(ev.period)); // 8.3 ms steps snap to 120 Hz
+});
+
+test('residentSummary: min, median, max, final and the most tiles held', () => {
+  assert.equal(residentSummary([]), null);
+  const s = residentSummary([{ t: 0, buildings: 3000, tiles: 1 }, { t: 1, buildings: 21000, tiles: 6 }, { t: 2, buildings: 18000, tiles: 5 }])!;
+  assert.deepEqual(s, { samples: 3, min: 3000, p50: 18000, max: 21000, final: 18000, tilesMax: 6 });
+});
+
+test('markStats: per kind from the start, tiles-publish split by its step', () => {
+  const marks = [
+    { t: -5, ms: 50, kind: 'features-set' },
+    { t: 1, ms: 2, kind: 'features-set' }, { t: 2, ms: 4, kind: 'features-set' }, { t: 3, ms: 10, kind: 'features-set' },
+    { t: 4, ms: 5, kind: 'tiles-publish', id: 'deliver' }, { t: 5, ms: 1, kind: 'tiles-publish', id: 'style' },
+  ];
+  const s = markStats(marks, 0, 0.5);
+  assert.deepEqual(s['features-set'], { n: 3, perMin: 6, p50: 4, p90: 10, max: 10, sum: 16 });
+  assert.equal(s['tiles-publish:deliver'].n, 1);
+  assert.equal(s['tiles-publish:style'].max, 1);
+  assert.equal(s['tiles-publish'], undefined);
 });

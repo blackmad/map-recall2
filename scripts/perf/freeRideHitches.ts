@@ -92,3 +92,33 @@ export function evidenceFromCapture(c: HitchCapture, period: number | null = nul
 export function summariseHitches(c: HitchCapture, { hitchMs = 25, period = null }: { hitchMs?: number; period?: number | null } = {}): HitchSummary {
   return classifyHitches(evidenceFromCapture(c, period), { hitchMs });
 }
+
+/** One sample of the resident building set (the facade layer's list), taken while riding. */
+export interface ResidentSample { t: number; buildings: number; tiles: number }
+/** The resident set over a ride: David's recorded rides held ~20-36 k buildings, a cold harness route ~3 k. */
+export interface ResidentSummary { samples: number; min: number; p50: number; max: number; final: number; tilesMax: number }
+export function residentSummary(samples: readonly ResidentSample[]): ResidentSummary | null {
+  if (!samples.length) return null;
+  const n = samples.map(s => s.buildings).sort((a, b) => a - b);
+  return { samples: n.length, min: n[0], p50: n[Math.floor(n.length / 2)], max: n[n.length - 1], final: samples[samples.length - 1].buildings, tilesMax: Math.max(...samples.map(s => s.tiles)) };
+}
+
+/** Per-kind statistics of recorder marks (kinds with step ids, e.g. `tiles-publish`, split as `kind:id`). */
+export interface MarkStat { n: number; perMin: number; p50: number; p90: number; max: number; sum: number }
+const SPLIT_BY_ID: ReadonlySet<string> = new Set(['tiles-publish']);
+export function markStats(marks: readonly { t: number; ms: number; kind: string; id?: string | null }[], since: number, minutes: number): Record<string, MarkStat> {
+  const by: Record<string, number[]> = {};
+  for (const m of marks) {
+    if (m.t < since) continue;
+    const k = SPLIT_BY_ID.has(m.kind) && m.id ? `${m.kind}:${m.id}` : m.kind;
+    (by[k] ??= []).push(m.ms);
+  }
+  const q = (s: number[], p: number) => s[Math.min(s.length - 1, Math.floor(p * s.length))];
+  const r1 = (x: number) => Math.round(x * 10) / 10;
+  const out: Record<string, MarkStat> = {};
+  for (const [k, a] of Object.entries(by)) {
+    const s = [...a].sort((x, y) => x - y);
+    out[k] = { n: s.length, perMin: minutes > 0 ? r1(s.length / minutes) : 0, p50: r1(q(s, 0.5)), p90: r1(q(s, 0.9)), max: r1(s[s.length - 1]), sum: r1(s.reduce((x, y) => x + y, 0)) };
+  }
+  return out;
+}
