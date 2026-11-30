@@ -106,11 +106,11 @@ export function residentSummary(samples: readonly ResidentSample[]): ResidentSum
 /** Per-kind statistics of recorder marks (kinds with step ids, e.g. `tiles-publish`, split as `kind:id`). */
 export interface MarkStat { n: number; perMin: number; p50: number; p90: number; max: number; sum: number }
 const SPLIT_BY_ID: ReadonlySet<string> = new Set(['tiles-publish', 'ground-slice']);
-export function markStats(marks: readonly { t: number; ms: number; kind: string; id?: string | null }[], since: number, minutes: number): Record<string, MarkStat> {
+export function markStats(marks: readonly { t: number; ms: number; kind: string; id?: string | null }[], since: number, minutes: number, split: ReadonlySet<string> = SPLIT_BY_ID): Record<string, MarkStat> {
   const by: Record<string, number[]> = {};
   for (const m of marks) {
     if (m.t < since) continue;
-    const k = SPLIT_BY_ID.has(m.kind) && m.id ? `${m.kind}:${m.id}` : m.kind;
+    const k = split.has(m.kind) && m.id ? `${m.kind}:${m.id}` : m.kind;
     (by[k] ??= []).push(m.ms);
   }
   const q = (s: number[], p: number) => s[Math.min(s.length - 1, Math.floor(p * s.length))];
@@ -163,7 +163,7 @@ export function groundArrivalSummary(samples: readonly GroundSample[], cells: re
 }
 
 /** Share of recorder rows drawn from the air (hitchRecorder.ts HR_FLAG.aerial = 64). */
-export function aerialShare(rafs: readonly { flags?: number }[]): number {
+export function aerialShareRows(rafs: readonly { flags?: number }[]): number {
   const n = rafs.filter(r => r.flags != null).length;
   return n ? +(rafs.filter(r => r.flags != null && (r.flags & 64) !== 0).length / n).toFixed(3) : 0;
 }
@@ -188,3 +188,28 @@ export function groundStartSummary(c: GroundStartCapture | null): GroundStartSum
     }),
   };
 }
+
+/** One frame's inventory-tree reading: when, crown instances drawn (leaving meshes apart), crown instances dissolving out, from the air. */
+export type TreeFrame = readonly [t: number, drawn: number, leaving: number, aerial: 0 | 1];
+/** A run of frames where the drawn crowns fell below `frac` of the frame before it (from at least `minBefore`). */
+export interface TreeVanish { t: number; before: number; min: number; frames: number; ms: number; aerialSwap: boolean }
+/**
+ * "All the trees sometimes disappear at once" (David, ride 3): episodes where the drawn crown instances drop to under
+ * `frac` of the previous frame's count and stay there (leaving meshes count as drawn: they are still on screen,
+ * dissolving). `aerialSwap`: the aerial flag changed within a frame of the drop.
+ */
+export function treeVanishes(frames: readonly TreeFrame[], { minBefore = 100, frac = 0.02 } = {}): TreeVanish[] {
+  const out: TreeVanish[] = [];
+  for (let i = 1; i < frames.length; i++) {
+    const prev = frames[i - 1], before = prev[1] + prev[2];
+    if (before < minBefore || frames[i][1] + frames[i][2] >= frac * before) continue;
+    let j = i, min = Infinity;
+    while (j < frames.length && frames[j][1] + frames[j][2] < frac * before) { min = Math.min(min, frames[j][1] + frames[j][2]); j++; }
+    const swap = frames[i][3] !== prev[3] || (i >= 2 && frames[i - 1][3] !== frames[i - 2][3]);
+    out.push({ t: frames[i][0], before, min, frames: j - i, ms: Math.round((j < frames.length ? frames[j][0] : frames[j - 1][0]) - frames[i][0]), aerialSwap: swap });
+    i = j;
+  }
+  return out;
+}
+/** Share of frames read from the air (aerialView.ts), 0..1. */
+export const aerialShare = (frames: readonly TreeFrame[]): number => frames.length ? +(frames.filter(f => f[3]).length / frames.length).toFixed(3) : 0;

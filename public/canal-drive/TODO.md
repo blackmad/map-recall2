@@ -21,6 +21,18 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 
 - **Retired by this plan:** the design-units Ring route and its gate #399 (David will not be asked block by block); route A spec wiring, shader facades, the D1 describer, the design-units drawing path and belt-review field reads. Their data become seeds for the face pipeline. #402 can be closed unreviewed. `?designUnits=1` stays on main, default off, until the face pipeline replaces it. Perf end-game lanes 3–5 and further triangle or governor work are stopped until the recorder shows GPU-bound frames on a quiet machine.
 - **Smoothness P-A (recorder built 2026-11-29, push pending the gate):** Fable checkpoint 1 answer `docs/handoffs/fable-cp1-hitch-recorder-answer-20261129.md`. `engine/hitchRecorder.ts` + `hitchClassify.ts` (twelve classes, snapped holds, ms ranking), arrival marks at the install sites (step 0, measurement only, `?hitchRecorder=0`), hitch key `H` (files the last 10 s through `CanalFeedback.saveMany`; signed out it queues to ride end; on localhost also `POST /api/hitch-dump` → `artifacts/perf/hitch-dumps/`), `npm run perf:decode-hitch-dump`, the r25-f harness on the same classifier. Open: the analytics `perf` hitch fields are held (the analytics function rejects unknown fields and CI does not deploy functions; redeploy the function, then restore the `hitch` option in analytics/browser.ts); motion evenness/step error not computed yet; ground-slice timing approximate; GLTFLoader's internal parse not inside landmark-parse; no worker-message marks; a quiet-machine on/off overhead A/B (only the allocation test shows it is free so far; loaded runs were ±30 % noise). Then: the headed gate, and David's three-minute instrumented ride (P-B).
+- **David's third H ride (2026-11-30 late morning, 50c7a04329; "recorded some hitches"):** ranking in `docs/handoffs/hitch-ranking-ride3-20261130.md`.
+  - Nine dumps, one load, no press past 3 minutes.
+  - The ride was 95 % aerial, so it does not test the ride-2 street fixes.
+  - From the air: 95 frames ≥33 ms a minute, and 4.8 s of long frames a minute.
+  - Leading causes:
+    1. Trees: 16 % marked, about 28 % with the unmarked `inventory-trees` idle callbacks. The trees-by-cell change covers street level only.
+    2. Ground slices: 14 %, p90 7 ms, max 118 ms.
+  - Trees from the air by cell: merged (`lane/hitch-aerial-trees-20261130`, `?treesAerialCells=0`). This fixes David's "all the trees disappear at once": the street/air path swap dropped the old set for 2 frames at every aerial crossing. It was new since 51810456f0, the trees-tiles merge. Any whole replacement is now handed off until the new set draws.
+    - Harness (centre, tilt 20, 3 interleaved pairs): tree-rebuild p90 4.1–4.9 → 1.2–1.3 ms, max 51–193 → 10–14 ms, tree share 5.8–6.4 % → 1.2–1.6 %, frames ≥34 ms a minute 266–295 → 242–244.
+    - **Confirm on David's next aerial dumps.** A cells reset (rose zoom, canopy switch, notch-3 thinning) still re-places up to 1,500 trees in one frame (`cells` max 9–14 ms).
+  - Lane running: `lane/hitch-aerial-ground-20261130` (port 4485), which also owns "roads pop in late, water first".
+  - Next ride: street and air, with H past 3 minutes.
 - **David's second H ride (2026-11-30 morning; "does feel smoother but still tons of hitches"):**
   - Ranking: `docs/handoffs/hitch-ranking-ride2-20261130.md`. 5 dumps on 42c010b, which has both fixes. One load; every press is within 100 s of it, so steady riding is still not covered. No machine-load field exists in production dumps.
   - Against ride 1:

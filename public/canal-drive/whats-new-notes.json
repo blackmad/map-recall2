@@ -3,9 +3,18 @@
   "notes": [
     {
       "date": "2026-11-30",
+      "title": "Trees no longer blink out when the camera tilts up",
+      "text": "Tilting the chase camera up into the high view, or back down, made every tree vanish for a moment and fade back in. The trees are now drawn the same way at street level and from the air, so they stay put through the change. From the air, rebuilding the trees also no longer stalls the picture: the longest tree stall on the test ride fell from up to 190 ms to about 14 ms.",
+      "images": []
+    },
+    {
+      "date": "2026-11-30",
       "title": "Kerb posts back on the ground, and a footbridge that reaches the quay",
       "text": "Along the Korte Prinsengracht beside the Haarlemmer Houttuinen bridge, a row of kerb and Amsterdammertje posts used to hang about 4 m in the air, because it took its height from the bridge deck. Each post now takes the bridge's height only on the bridge itself. The little footbridge where Javakade crosses the mouth of the Lamonggracht ended in the water on its east side; it now reaches both quays.",
-      "where": [4.8888, 52.3818],
+      "where": [
+        4.8888,
+        52.3818
+      ],
       "images": [
         {
           "src": "whats-new/2026-11-30-kerb-posts.jpg",
@@ -18,7 +27,10 @@
       "date": "2026-11-30",
       "title": "Windows on the Victoria Hotel's Damrak wing",
       "text": "The lower wing of Park Plaza Victoria, along Damrak beside the station, was a blank beige wall. It now has the same arched ground-floor windows, pedimented first-floor windows and cornice as the rest of the hotel.",
-      "where": [4.8983, 52.3765]
+      "where": [
+        4.8983,
+        52.3765
+      ]
     },
     {
       "date": "2026-11-30",
@@ -40,9 +52,9 @@
           "alt": "Jan Pieter Heijestraat, Wiel tot Wiel: the 2025 street photo above the game, where a white shopfront with blue letters now runs level across the houses with white front doors between the windows",
           "caption": "Wiel tot Wiel, Jan Pieter Heijestraat: the 2025 photo, the game now",
           "guard": {
-              "kind": "single",
-              "reason": "photo beside the game at the same pose, not a before/after"
-            }
+            "kind": "single",
+            "reason": "photo beside the game at the same pose, not a before/after"
+          }
         }
       ]
     },
@@ -61,9 +73,9 @@
           "alt": "Jan Pieter Heijestraat, Wiel tot Wiel: the 2025 street photo beside the game, where one dark fascia lettered WIEL TOT WIEL now runs across all its houses",
           "caption": "Wiel tot Wiel, Jan Pieter Heijestraat: the 2025 photo, the game now",
           "guard": {
-              "kind": "single",
-              "reason": "photo beside the game at the same pose, not a before/after"
-            }
+            "kind": "single",
+            "reason": "photo beside the game at the same pose, not a before/after"
+          }
         }
       ]
     },
@@ -81,7 +93,7 @@
             "panels": 2,
             "gutter": 6,
             "target": [
-              0.0,
+              0,
               0.4,
               0.42,
               0.22
@@ -213,7 +225,7 @@
             "gutter": 6,
             "target": [
               0.43,
-              0.0,
+              0,
               0.15,
               0.4
             ]
@@ -300,9 +312,9 @@
             "gutter": 6,
             "target": [
               0.02,
-              0.0,
+              0,
               0.96,
-              1.0
+              1
             ]
           }
         }
@@ -322,7 +334,7 @@
             "panels": 2,
             "gutter": 6,
             "target": [
-              0.0,
+              0,
               0.2,
               0.4,
               0.4
@@ -414,9 +426,9 @@
             "panels": 2,
             "gutter": 6,
             "target": [
-              0.0,
+              0,
               0.45,
-              1.0,
+              1,
               0.55
             ]
           }
@@ -437,9 +449,9 @@
             "panels": 2,
             "gutter": 6,
             "target": [
-              0.0,
+              0,
               0.3,
-              1.0,
+              1,
               0.5
             ]
           }
@@ -516,7 +528,7 @@
             "gutter": 6,
             "target": [
               0.44,
-              0.0,
+              0,
               0.12,
               0.1
             ]

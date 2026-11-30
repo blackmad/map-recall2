@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evidenceFromCapture, kindOfCall, markStats, residentSummary, summariseHitches, type HitchCapture } from './freeRideHitches.ts';
+import { aerialShare, evidenceFromCapture, kindOfCall, markStats, residentSummary, summariseHitches, treeVanishes, type HitchCapture, type TreeFrame } from './freeRideHitches.ts';
 
 const steady = (n: number, from = 0, ms = 8.3): [number, number][] => Array.from({ length: n }, (_, i) => [from + (i + 1) * ms, ms] as [number, number]);
 
@@ -89,9 +89,9 @@ test('ground arrival: rider gaps, block gaps and install latency over the ride o
 });
 
 test('aerial share counts rows with the aerial flag among rows with flags', async () => {
-  const { aerialShare } = await import('./freeRideHitches.ts');
-  assert.equal(aerialShare([{ flags: 64 | 1 }, { flags: 1 }, { flags: 65 }, {}]), 0.667);
-  assert.equal(aerialShare([]), 0);
+  const { aerialShareRows } = await import('./freeRideHitches.ts');
+  assert.equal(aerialShareRows([{ flags: 64 | 1 }, { flags: 1 }, { flags: 65 }, {}]), 0.667);
+  assert.equal(aerialShareRows([]), 0);
 });
 
 test('ground start: time to the rider cell and its 3x3 after the reveal and each teleport', async () => {
@@ -105,4 +105,20 @@ test('ground start: time to the rider cell and its 3x3 after the reveal and each
     { at: 3000, riderInMs: 1000, blockInMs: 1000, pendingAtStart: 6 },
   ]);
   assert.equal(groundStartSummary(null), null);
+});
+
+test('markStats: a split set of kinds names each id', () => {
+  const s = markStats([{ t: 1, ms: 3, kind: 'tree-rebuild', id: 'cells' }, { t: 2, ms: 5, kind: 'tree-rebuild', id: 'tile' }], 0, 1, new Set(['tree-rebuild']));
+  assert.deepEqual(Object.keys(s).sort(), ['tree-rebuild:cells', 'tree-rebuild:tile']);
+});
+
+test('treeVanishes: a drop to nothing is one episode, with its length and whether the aerial flag flipped', () => {
+  const f: TreeFrame[] = [[0, 900, 0, 0], [16, 900, 0, 0], [32, 0, 0, 1], [48, 0, 0, 1], [64, 5000, 0, 1], [80, 5000, 0, 1], [96, 600, 0, 0]];
+  const v = treeVanishes(f);
+  assert.equal(v.length, 1);
+  assert.deepEqual(v[0], { t: 32, before: 900, min: 0, frames: 2, ms: 32, aerialSwap: true });
+  // A smaller set (street after air) is not a vanish; leaving meshes still on screen are not either.
+  assert.equal(treeVanishes([[0, 5000, 0, 1], [16, 600, 0, 0]]).length, 0);
+  assert.equal(treeVanishes([[0, 5000, 0, 1], [16, 0, 4000, 1]]).length, 0);
+  assert.equal(aerialShare(f), 0.571);
 });
