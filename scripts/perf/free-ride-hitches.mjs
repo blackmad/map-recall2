@@ -243,9 +243,9 @@ await page.evaluate(({ callsOn, tilts, tiltPeriodMs }) => {
   if (sl?._add) { const add = sl._add; sl._add = function (spec, ...rest) { const t = performance.now(); try { return add.call(this, spec, ...rest); } finally { R.landmarks.push({ t, id: spec?.id, ms: +(performance.now() - t).toFixed(1) }); } }; }
   R.drawn = []; let lastR = 0; h.on('render', () => { const n = performance.now(); if (R.on && lastR) R.drawn.push([n, n - lastR]); lastR = n; });
   let last = performance.now();
-  // Drawn tree crowns this frame (trunks apart; leaving meshes, still dissolving on screen, apart) and the aerial flag.
+  // Drawn tree crowns this frame (trunks apart; a handed-off set still on screen counts; leaving meshes, dissolving, apart) and the aerial flag.
   R.treeFrames = [];
-  const treeRow = now => { const t = canalRecallGame.vectorMap.extras?.trees; if (!t) return; let drawn = 0, leaving = 0; for (const m of t.meshes ?? []) if (!m.userData?.wood && !m.userData?.leaving) drawn += m.count; for (const l of t.leaving ?? []) if (!l.mesh.userData?.wood) leaving += l.mesh.count; let air = 0; try { air = t.aerial() ? 1 : 0; } catch { air = 0; } R.treeFrames.push([Math.round(now), drawn, leaving, air]); };
+  const treeRow = now => { const t = canalRecallGame.vectorMap.extras?.trees; if (!t) return; let drawn = 0, leaving = 0; for (const m of t.meshes ?? []) if (!m.userData?.wood && !m.userData?.leaving) drawn += m.count; for (const l of t.leaving ?? []) if (!l.mesh.userData?.wood) leaving += l.mesh.count; for (const m of t.handoff?.meshes ?? []) if (!m.userData?.wood && m.layers?.isEnabled?.(0) && !m.userData?.shadowTwin) drawn += m.count; let air = 0; try { air = t.aerial() ? 1 : 0; } catch { air = 0; } R.treeFrames.push([Math.round(now), drawn, leaving, air]); };
   const tick = n => { const now = performance.now(); R.frames.push([now, now - last]); last = now; treeRow(now); if (R.on) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   // Method timing on the streaming participants (every method of their prototype chain, own instance wrappers): calls
