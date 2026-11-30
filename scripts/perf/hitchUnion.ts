@@ -114,8 +114,21 @@ export function addSummaries(parts: readonly { s: HitchSummary; offsetS: number 
   };
 }
 
-/** Group `inputs` by page load, merge each load's evidence, classify each window and add them up. */
-export function unionByLoad(inputs: readonly UnionInput[], tolerance = LOAD_TOLERANCE_MS): UnionLoad[] {
+/**
+ * `e` cut to stamps in [fromMs, toMs] (page time, ms since load): every row kind, steal included. Pressure keeps the
+ * last change before the range (the state in force at its start) and the changes inside it. Lane real-pose-ranking
+ * 2026-11-30: the load stretch (first 20 s) and steady riding are ranked apart.
+ */
+export function clipEvidence(e: HitchEvidence, fromMs: number, toMs: number): HitchEvidence {
+  const inR = (t: number) => t >= fromMs && t <= toMs;
+  const pressure = e.pressure ?? [], before = pressure.filter(p => p.t < fromMs).at(-1);
+  return { ...e, rafs: e.rafs.filter(r => inR(r.t)), marks: e.marks.filter(m => inR(m.t)), loaf: (e.loaf ?? []).filter(l => inR(l.t)),
+    canary: (e.canary ?? []).filter(inR), heap: (e.heap ?? []).filter(h => inR(h.t)), keys: (e.keys ?? []).filter(inR),
+    steal: (e.steal ?? []).filter(x => inR(x.t)), pressure: [...(before ? [{ ...before, t: fromMs }] : []), ...pressure.filter(p => inR(p.t))] };
+}
+
+/** Group `inputs` by page load, merge each load's evidence, classify each window and add them up; `range` (ms since load) clips each load first. */
+export function unionByLoad(inputs: readonly UnionInput[], tolerance = LOAD_TOLERANCE_MS, range: readonly [number, number] | null = null): UnionLoad[] {
   const withOrigin = inputs.map(x => ({ x, o: loadOriginOf(x) }));
   const known = withOrigin.filter(w => w.o != null).sort((a, b) => a.o! - b.o!);
   const groups: { o: number[]; xs: UnionInput[] }[] = [];
@@ -126,8 +139,9 @@ export function unionByLoad(inputs: readonly UnionInput[], tolerance = LOAD_TOLE
   // Without a wall time a dump cannot be placed: each stands alone.
   const loose = withOrigin.filter(w => w.o == null).map(w => ({ o: [] as number[], xs: [w.x] }));
   return [...groups, ...loose].map(g => {
-    const evidence = mergeEvidence(g.xs.map(x => x.evidence));
-    const wins = windowsOf(evidence);
+    const merged = mergeEvidence(g.xs.map(x => x.evidence));
+    const evidence = range ? clipEvidence(merged, range[0], range[1]) : merged;
+    const wins = evidence.rafs.length ? windowsOf(evidence) : [];
     const t0 = evidence.rafs[0]?.t ?? 0;
     const parts = wins.map(w => ({ s: classifyHitches(w), offsetS: (w.t0 - t0) / 1000 }));
     const sorted = [...g.o].sort((a, b) => a - b);

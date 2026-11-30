@@ -74,6 +74,12 @@ const STOPS = optR('stops', '45:5', null)?.split(':').map(Number) ?? null;
 const DPR = Number(opt('dpr', '2')), W = Number(optR('w', '1352', '1512')), H = Number(optR('h', '761', '900')), HZ = Number(opt('hz', '120'));
 const HITCH = Number(opt('hitch', '25')), SETTLE = Number(opt('settle', '60')), MAX = Number(optR('max', '330', '240'));
 const GL = !has('no-gl'), TRACE = has('trace'), CALLS = has('calls');
+// --threads (lane real-pose-ranking 2026-11-30, David's ride 7: the load stretch is the worst, steal p90 9.9 ms with
+// every lane paused): a CDP trace from before page load that keeps only each renderer/GPU thread's top-level task time
+// in 250 ms bins (log.threads: main, every DedicatedWorker, GPU), so worker busy time can be set against the recorder's
+// main-thread steal. Not with --trace (one trace per target).
+const THREADS = has('threads');
+if (THREADS && TRACE) { console.error('--threads and --trace cannot be combined'); process.exit(2); }
 const origin = process.env.ORIGIN || `http://127.0.0.1:${process.env.PORT || 4831}`;
 const T0 = Date.now(), say = m => console.error(`[${((Date.now() - T0) / 1000).toFixed(0)}s] ${m}`);
 setTimeout(() => { console.error('watchdog: giving up'); process.exit(3); }, Number(opt('watchdog', '900')) * 1000).unref();
@@ -152,7 +158,8 @@ await context.addInitScript(({ hz }) => {
     try { return fn.call(this, ev); } finally { const ms = performance.now() - t; if (ms > 2) R.worker.push({ t, ms, kind: kindOf(ev?.data), url: (this.__url || '').split('/').pop() }); }
   };
   const OrigWorker = window.Worker;
-  window.Worker = function (url, o) { const w = new OrigWorker(url, o); w.__url = String(url); return w; };
+  window.__workersMade = [];
+  window.Worker = function (url, o) { const w = new OrigWorker(url, o); w.__url = String(url); window.__workersMade.push({ t: performance.now(), url: String(url).split('/').pop().replace(/\?.*/, '') }); return w; };
   window.Worker.prototype = OrigWorker.prototype;
   const ael = OrigWorker.prototype.addEventListener;
   const wrapped = new WeakMap();
@@ -208,6 +215,23 @@ const pollRecorder = async () => {
   recorder.period = ev.period ?? recorder.period;
 };
 const qs = `?ride=free&travel=car&framePhases=1${GL ? '&glCounters=1' : ''}${qsExtra ? `&${qsExtra.replace(/^[?&]/, '')}` : ''}`;
+// --threads: per-thread top-level task ms in 250 ms bins from before load (see THREADS above).
+const threadBins = new Map(), threadNames = new Map(); let threadSync = null, threadsDone = null;
+if (THREADS) {
+  cdp.on('Tracing.dataCollected', e => {
+    for (const ev of e.value) {
+      if (ev.ph === 'M' && ev.name === 'thread_name') { threadNames.set(`${ev.pid}:${ev.tid}`, ev.args?.name); continue; }
+      if (ev.name === 'TimeStamp' && ev.args?.data?.message === 'hitch-sync') { threadSync = ev.ts / 1000; continue; }
+      if (ev.ph !== 'X' || ev.dur == null || !String(ev.cat).includes('toplevel')) continue;
+      const k = `${ev.pid}:${ev.tid}`; let bins = threadBins.get(k); if (!bins) threadBins.set(k, bins = new Map());
+      // Split the task over the 250 ms bins it spans.
+      let a = ev.ts / 1000; const b = a + ev.dur / 1000;
+      while (a < b) { const bin = Math.floor(a / 250), end = Math.min(b, (bin + 1) * 250); bins.set(bin, (bins.get(bin) ?? 0) + end - a); a = end; }
+    }
+  });
+  threadsDone = new Promise(r => cdp.once('Tracing.tracingComplete', r));
+  await cdp.send('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { includedCategories: ['toplevel', 'devtools.timeline'] } });
+}
 const tLoad = Date.now();
 await page.goto(`${origin}${process.env.GAME_PATH ?? '/canal-drive/'}${qs}`, { waitUntil: 'commit' });
 // --from-spawn: the recorder is read from page load (its rings hold ~68 s; read every 15 s), and the ride is armed as soon
@@ -569,6 +593,20 @@ if (recorder.marks.length && log.reachSamples?.length) {
     const perFrame = []; for (let i = 1; i < rs.length; i++) { const a = rs[i - 1], b = rs[i]; if (a.tris != null && b.tris != null && b.frames > a.frames) perFrame.push((b.tris - a.tris) / (b.frames - a.frames)); }
     Object.assign(log.reach, { modelsP50: med(rs.map(r => r.models)), modelsMax: Math.max(0, ...rs.map(r => r.models ?? 0)), gpuMBP50: med(rs.map(r => r.gpuMB)), gpuMBMax: Math.max(0, ...rs.map(r => r.gpuMB ?? 0)), trisPerFrameP50: perFrame.length ? Math.round(med(perFrame)) : null, lastPassTrisP50: med(rs.map(r => r.lastTris)) });
   }
+}
+if (THREADS) {
+  const sync = await page.evaluate(() => window.__hz.sync).catch(() => null);
+  await cdp.send('Tracing.end'); await threadsDone;
+  log.workersMade = await page.evaluate(() => window.__workersMade ?? []).catch(() => []);
+  // Trace ms -> page ms: the ride-start timeStamp ('hitch-sync') against R.sync.
+  const offset = threadSync != null && sync != null ? threadSync - sync : null;
+  const rows = [];
+  for (const [k, bins] of threadBins) {
+    const name = threadNames.get(k) ?? '?';
+    if (!/CrRendererMain|DedicatedWorker|CrGpuMain|VizCompositor|Compositor/.test(name)) continue;
+    rows.push({ thread: name, key: k, bins: [...bins].sort((a, b) => a[0] - b[0]).map(([bin, ms]) => [offset == null ? null : Math.round(bin * 250 - offset), +ms.toFixed(1)]) });
+  }
+  log.threads = { offset, binMs: 250, rows };
 }
 log.machineAtEnd = await machineLoad();
 log.hitches = log.summary.hitchList;

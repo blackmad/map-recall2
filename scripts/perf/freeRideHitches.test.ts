@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { causeTable, bandOf, eyeAt, placeDistanceM, placeOfMark, poseIsReal, reachSummary, aerialShare, crossings, durationStats, evidenceFromCapture, kindOfCall, markStats, residentSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes, type HitchCapture, type TreeFrame } from './freeRideHitches.ts';
+import { frameArrivals, causeTable, bandOf, eyeAt, placeDistanceM, placeOfMark, poseIsReal, reachSummary, aerialShare, crossings, durationStats, evidenceFromCapture, kindOfCall, markStats, residentSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes, type HitchCapture, type TreeFrame } from './freeRideHitches.ts';
+import { clipEvidence } from './hitchUnion.ts';
 
 const steady = (n: number, from = 0, ms = 8.3): [number, number][] => Array.from({ length: n }, (_, i) => [from + (i + 1) * ms, ms] as [number, number]);
 
@@ -234,4 +235,24 @@ test('causeTable: mark kinds by ms a minute, frame steps by name, late starts', 
   assert.equal(t.frames.find(f => f.what.startsWith('late'))?.n, 1);
   assert.equal(t.frames.find(f => f.what === 'class busy')?.msPerMin, 25);
   assert.equal(t.frames.some(f => f.what.includes('arrival')), false);
+});
+
+test('frameArrivals anchors each long frame on its rAF interval and lists the marks inside it', () => {
+  const rafs = [{ t: 1000 }, { t: 1008 }, { t: 1108 }, { t: 1116 }];
+  const h = { atS: 0.1, ms: 100, holdMs: 100, class: 'arrival', detail: 'chunk-install', cause: 'arrival chunk-install', parts: { arrival: {}, submit: 0, frame: 0, unnamed: 0, idle: 2 }, basis: 'proxy' } as any;
+  const marks = [{ t: 1020, ms: 60, kind: 'chunk-install', bytes: 22e6, id: 'near:1/2' }, { t: 1090, ms: 12, kind: 'features-set' }, { t: 1110, ms: 5, kind: 'tiles-publish', id: 'flush' }];
+  const [f] = frameArrivals([h], marks, rafs);
+  assert.equal(f.atLoadS, 1.1);
+  assert.deepEqual(f.marks.map(m => m.kind), ['chunk-install', 'features-set']);
+  assert.equal(f.marks[0].bytes, 22e6);
+  assert.equal(f.marksMs, 72);
+});
+
+test('clipEvidence keeps the range and the pressure state in force at its start', () => {
+  const e = { t0: 0, rafs: [{ t: 5 }, { t: 15 }, { t: 25 }], marks: [{ t: 14, ms: 1, kind: 'x' }], pressure: [{ t: 1, state: 'fair' }, { t: 12, state: 'critical' }, { t: 30, state: 'nominal' }], steal: [{ t: 9, med: 1, max: 2, n: 4 }, { t: 19, med: 3, max: 9, n: 4 }] } as any;
+  const c = clipEvidence(e, 10, 20);
+  assert.deepEqual(c.rafs.map((r: any) => r.t), [15]);
+  assert.equal(c.marks.length, 1);
+  assert.deepEqual(c.pressure, [{ t: 10, state: 'fair' }, { t: 12, state: 'critical' }]);
+  assert.deepEqual(c.steal?.map(x => x.t), [19]);
 });

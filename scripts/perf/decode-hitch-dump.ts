@@ -13,18 +13,23 @@
 // printed as `machine:` (older dumps print "machine: not recorded").
 // `--causes` (with --union) adds the cause table (freeRideHitches.ts causeTable): per mark kind calls and ms a minute,
 // p50/p90/max and long-frame share; the unmarked frame steps; late starts. `--json` carries it as `causes`.
+// `--range a-b` (seconds since page load; `20-` is open-ended) clips each load before classifying, so the load stretch
+// and steady riding rank apart. `--frames` lists every frame >= 34 ms with the marks inside it (ms, bytes, id).
 import fs from 'node:fs';
 import { decodeDump } from '../../src/canalRecall/engine/hitchRecorder.ts';
 import { classifyHitches, evidenceOf, type HitchSummary } from '../../src/canalRecall/engine/hitchClassify.ts';
 import { unionByLoad, type UnionInput } from './hitchUnion.ts';
-import { causeTable } from './freeRideHitches.ts';
+import { causeTable, frameArrivals } from './freeRideHitches.ts';
 
 const argv = process.argv.slice(2);
 const nAt = argv.indexOf('--hitches');
-const files = argv.filter((a, i) => !a.startsWith('--') && !(nAt >= 0 && i === nAt + 1));
+const files = argv.filter((a, i) => !a.startsWith('--') && !(nAt >= 0 && i === nAt + 1) && !(argv[i - 1] === '--range'));
 if (!files.length) { console.error('usage: decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union]'); process.exit(2); }
 const asJson = argv.includes('--json'), union = argv.includes('--union'), withCauses = argv.includes('--causes');
 const nHitches = Number(argv[nAt + 1]) || 12;
+const rAt = argv.indexOf('--range');
+const range: [number, number] | null = rAt >= 0 ? (() => { const [a, b] = argv[rAt + 1].split('-'); return [Number(a || 0) * 1000, b ? Number(b) * 1000 : Infinity]; })() : null;
+const withFrames = argv.includes('--frames');
 
 interface Found { label: string; dump: string; machine?: unknown; text?: string; wall?: number | null }
 const wallOf = (o: any): number | null => {
@@ -90,17 +95,22 @@ const results = [];
 if (union) {
   const inputs: UnionInput[] = [];
   for (const f of found) { const d = await decodeDump(f.dump); inputs.push({ label: f.label, header: d.header, evidence: evidenceOf(d), wall: f.wall ?? null }); }
-  for (const load of unionByLoad(inputs)) {
+  for (const load of unionByLoad(inputs, undefined, range)) {
     const s = load.summary;
     const at = load.origin != null ? new Date(load.origin).toISOString() : 'unknown (no wall time)';
     const label = `load at ${at}: ${load.labels.length} dumps, windows ${load.windows.map(w => `${w.fromS}-${w.toS} s`).join(', ')}`;
     const causes = withCauses ? causeTable(s, load.evidence.marks) : null;
-    results.push({ origin: load.origin, labels: load.labels, windows: load.windows, summary: { ...s, hitchList: [...s.hitchList].sort((a, b) => b.ms - a.ms).slice(0, nHitches) }, causes });
+    const frames = withFrames ? frameArrivals(s.hitchList, load.evidence.marks, load.evidence.rafs) : null;
+    results.push({ origin: load.origin, labels: load.labels, windows: load.windows, range, summary: { ...s, hitchList: [...s.hitchList].sort((a, b) => b.ms - a.ms).slice(0, nHitches) }, causes, frames });
     if (!asJson) print({ label, dump: '' }, { ...(inputs.find(x => x.label === load.labels[0])?.header ?? {}), keyTimes: undefined }, s);
     if (!asJson && causes) {
       console.log(`   causes over ${causes.minutes} min (${causes.longMsPerMin} long-frame ms a minute): kind  calls/min  ms/min  p50  p90  max  long ms/min  long share`);
       for (const r of causes.marks) console.log(`     ${r.kind.padEnd(16)} ${String(r.perMin).padStart(7)} ${String(r.msPerMin).padStart(7)} ${String(r.p50).padStart(5)} ${String(r.p90).padStart(5)} ${String(r.max).padStart(6)} ${String(r.longMsPerMin).padStart(7)} ${(r.longShare * 100).toFixed(1).padStart(6)} %`);
       for (const f of causes.frames) console.log(`     ${f.what.padEnd(34)} ${f.n} frames, ${f.perMin}/min, ${f.msPerMin} ms/min, max ${f.maxMs} ms, ${(f.share * 100).toFixed(1)} % of long-frame ms`);
+    }
+    if (!asJson && frames) {
+      console.log(`   frames >= 34 ms with what landed in them (s after load, ms, cause, idle, marks ms: kind ms [bytes] id):`);
+      for (const f of frames) console.log(`     ${String(f.atLoadS).padStart(6)} s ${String(f.ms).padStart(6)} ms  ${f.cause.slice(0, 40).padEnd(40)} idle ${f.idle}  marks ${f.marksMs}: ${f.marks.slice(0, 6).map(m => `${m.kind} ${m.ms}${m.bytes ? ` [${(m.bytes / 1e6).toFixed(1)} MB]` : ''}${m.id ? ` ${m.id}` : ''}`).join(', ')}`);
     }
   }
 } else for (const f of found) {

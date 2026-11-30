@@ -3,7 +3,7 @@
 // recorder's mark kinds; `summariseHitches` is `classifyHitches(evidenceFromCapture(c))`, so the harness and the in-game
 // dump classify the same way. Re-runnable over a saved `--raw` capture.
 
-import { classifyHitches, learnPeriod, type HitchEvidence, type HitchSummary, type Mark, type RafRow } from '../../src/canalRecall/engine/hitchClassify.ts';
+import { classifyHitches, learnPeriod, type Hitch, type HitchEvidence, type HitchSummary, type Mark, type RafRow } from '../../src/canalRecall/engine/hitchClassify.ts';
 import { HR_FLAG } from '../../src/canalRecall/engine/hitchRecorder.ts';
 import { coarseBoxOf, tileBoxOf } from '../../src/canalRecall/coarseSplit.ts';
 import { cellBounds, parseCellKey } from '../../src/canalRecall/world/cellGrid.ts';
@@ -429,4 +429,31 @@ export function causeTable(s: Pick<HitchSummary, 'minutes' | 'longMs' | 'byKindL
   }
   const frames = [...by].map(([what, t]) => ({ what, n: t.n, perMin: r1(t.n / min), msPerMin: r1(t.ms / min), maxMs: r1(t.max), share: share(t.ms) })).sort((a, b) => b.msPerMin - a.msPerMin);
   return { minutes: r1(min * 100) / 100, longMsPerMin: Math.round(s.longMs / min), marks: rows, frames };
+}
+
+/**
+ * What landed inside each long frame (decode-hitch-dump.ts --frames): every mark overlapping the frame, its ms, its bytes
+ * (chunk-install / far-install carry the chunk's bytes, baked-install its uploads) and id, largest first. `firstRafT` is
+ * the union evidence's first rAF stamp (a hitch's atS counts from it). For the load stretch: what a 22 MB chunk install,
+ * or tiles-publish + features-set together, cost the frame they landed in.
+ */
+export interface FrameArrivals { atLoadS: number; ms: number; cause: string; idle: number; marks: { kind: string; ms: number; bytes?: number; id?: string }[]; marksMs: number }
+export function frameArrivals(hitches: readonly Hitch[], marks: readonly Mark[], rafs: readonly { t: number }[], minMs = 34): FrameArrivals[] {
+  const r1 = (v: number) => Math.round(v * 10) / 10, firstRafT = rafs[0]?.t ?? 0;
+  // atS is rounded to 0.1 s: anchor on the rAF interval of the same length nearest the estimate.
+  const anchor = (h: Hitch): number => {
+    const est = firstRafT + h.atS * 1000;
+    let best = est, d = Infinity;
+    for (let i = 1; i < rafs.length; i++) {
+      const dt = rafs[i].t - rafs[i - 1].t, off = Math.abs(rafs[i].t - est);
+      if (Math.abs(dt - h.ms) <= 0.6 && off < d && off <= 200) { d = off; best = rafs[i].t; }
+    }
+    return best;
+  };
+  return hitches.filter(h => h.ms >= minMs).map(h => {
+    const end = anchor(h), start = end - h.ms;
+    const inside = marks.filter(m => m.t + m.ms > start && m.t < end && m.ms > 0).sort((a, b) => b.ms - a.ms)
+      .map(m => ({ kind: m.kind, ms: r1(m.ms), ...(m.bytes ? { bytes: m.bytes } : {}), ...(m.id ? { id: m.id } : {}) }));
+    return { atLoadS: r1(end / 1000), ms: r1(h.ms), cause: h.cause, idle: r1(Number(h.parts.idle ?? 0)), marks: inside, marksMs: r1(inside.reduce((a, m) => a + m.ms, 0)) };
+  }).sort((a, b) => a.atLoadS - b.atLoadS);
 }
