@@ -1252,6 +1252,14 @@ export interface RoofIntent {
    * `open-edges` gate counts as open (Haarlemmerdijk 131: 3 edges, 5.2 m). Absent = byte-identical.
    */
   stepWeld?: boolean;
+  /**
+   * `true` (an attic band of a `front` roof with dormers): the dormers are the evidence of a roof behind the cornice, so
+   * the band's top reaches the highest drawn dormer top + `DORMER_FLOOR_MARGIN_M` (blockFace/frontRoofSpecs.ts `floorM`)
+   * over the 3DBAG max, the p95 and the cornice group's line, which otherwise hold it under the dormers and leave them
+   * standing in the sky (hals-69-79, Frans Halsstraat 69-79, 1878: eaves 14.8 m at the cornice top, the row's lowest
+   * 3DBAG max 15.03 m, dormer tops 17.3 m; the photo's dormers stand 2.4 m over the cornice). Absent = byte-identical.
+   */
+  dormerFloor?: boolean;
   evidence?: string;
 }
 
@@ -2267,6 +2275,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
   if (intent?.roof?.form !== undefined) oneOf(intent.roof.form, ROOF_FORMS, 'roof.form');
   if (intent?.roof?.pitchDeg !== undefined && !(typeof intent.roof.pitchDeg === 'number' && intent.roof.pitchDeg >= 15 && intent.roof.pitchDeg <= 80)) problems.push('roof.pitchDeg: 15..80 degrees');
   if (intent?.roof?.rise !== undefined && !(typeof intent.roof.rise === 'number' && intent.roof.rise >= 0.2 && intent.roof.rise <= 2.5)) problems.push('roof.rise: 0.2..2.5 upper-storey heights');
+  if (intent?.roof?.dormerFloor !== undefined && intent.roof.dormerFloor !== true) problems.push('roof.dormerFloor: true or absent');
   if (intent?.roof?.rearPitchDeg !== undefined && !(typeof intent.roof.rearPitchDeg === 'number' && intent.roof.rearPitchDeg >= 15 && intent.roof.rearPitchDeg <= 80)) problems.push('roof.rearPitchDeg: 15..80 degrees');
   if (intent?.roof?.crossGables !== undefined && intent.roof.crossGables !== true) problems.push('roof.crossGables: true or absent');
   if (intent?.roof?.hip !== undefined) {
@@ -2277,7 +2286,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
   if (intent?.roof?.squareSaddle !== undefined && intent.roof.squareSaddle !== true) problems.push('roof.squareSaddle: true or absent');
   if (intent?.roof?.stepWeld !== undefined && intent.roof.stepWeld !== true) problems.push('roof.stepWeld: true or absent');
   if (intent?.roof?.evidence !== undefined && typeof intent.roof.evidence !== 'string') problems.push('roof.evidence: a string (what on the photo shows the roof form)');
-  if (intent?.roof && Object.keys(intent.roof).some(k => !['material', 'source', 'form', 'pitchDeg', 'rise', 'rearPitchDeg', 'crossGables', 'hip', 'rakeClear', 'squareSaddle', 'stepWeld', 'evidence'].includes(k))) problems.push(`roof: unknown field ${Object.keys(intent.roof).filter(k => !['material', 'source', 'form', 'pitchDeg', 'rise', 'rearPitchDeg', 'crossGables', 'hip', 'rakeClear', 'squareSaddle', 'stepWeld', 'evidence'].includes(k)).join(', ')}`);
+  if (intent?.roof && Object.keys(intent.roof).some(k => !['material', 'source', 'form', 'pitchDeg', 'rise', 'rearPitchDeg', 'crossGables', 'hip', 'rakeClear', 'squareSaddle', 'stepWeld', 'dormerFloor', 'evidence'].includes(k))) problems.push(`roof: unknown field ${Object.keys(intent.roof).filter(k => !['material', 'source', 'form', 'pitchDeg', 'rise', 'rearPitchDeg', 'crossGables', 'hip', 'rakeClear', 'squareSaddle', 'stepWeld', 'dormerFloor', 'evidence'].includes(k)).join(', ')}`);
   for (const k of ['brick', 'frame', 'door'] as const) colour(intent?.palette?.[k], `palette.${k}`);
   for (const k of ['shutters', 'stone', 'band', 'cornice', 'glassBlock', 'sash'] as const) if (intent?.palette?.[k] !== undefined) colour(intent.palette[k], `palette.${k}`);
   if (intent?.palette?.wallMaterial !== undefined) oneOf(intent.palette.wallMaterial, WALL_MATERIALS, 'palette.wallMaterial');

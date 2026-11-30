@@ -111,3 +111,15 @@ export function wallTowardPhoto(hex: string, photo: number[], model: number[]): 
     return toS(srgbToLinear(v) * r);
   }).map(v => v.toString(16).padStart(2, '0')).join('');
 }
+
+/**
+ * Round 6, dormers in the sky (hals-69-79): every pand's highest drawn dormer top against the roof top it stands on
+ * (compile perPand `dormers`: a front roof's crown line, else the 3DBAG max). A dormer over its roof's top stands in the
+ * air in the front view. Fails the face when any dormer stands more than `SELF_CHECK_DORMER_M` over its roof.
+ */
+export const SELF_CHECK_DORMER_M = 0.05;
+export function dormersOnRoofCheck(perPand: {pand: string; dormers?: {topM: number; roofTopM: number}}[]): CheckResult {
+  const withD = perPand.filter(p => p.dormers), bad = withD.filter(p => p.dormers!.topM > p.dormers!.roofTopM + SELF_CHECK_DORMER_M);
+  return {id: 'dormers-on-roof', pass: !bad.length, pands: bad.map(p => p.pand),
+    detail: !withD.length ? 'no dormers drawn' : bad.length ? `dormers over their roof: ${bad.map(p => `${p.pand.slice(-6)} dormer top ${p.dormers!.topM} m, roof ${p.dormers!.roofTopM} m`).join('; ')}` : `${withD.length} dormered pands, every dormer under its roof's top`};
+}

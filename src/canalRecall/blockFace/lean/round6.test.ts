@@ -2,7 +2,11 @@
  * Lean faces round 6: the misses that repeated across faces (nassau-145-152) fixed at the source, and the tighter judge.
  */
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
+import {recipeRoofFacts} from '../recipeRoof.ts';
+import {chordOverFrontStep, frontSteps} from '../bayOutline.ts';
+import {dormersOnRoofCheck} from './selfCheck.ts';
 import {fitWallColour} from '../wallFit.ts';
 import {rgbToLab, type Rgb} from '../../look/brickTone.ts';
 import {balanceAccent, balanceAccents, ACCENT_BALANCE, whiteBandToStone} from './white.ts';
@@ -75,4 +79,69 @@ test('a white band slot is stone, not band brick; a brick band stays', () => {
   assert.deepEqual(whiteBandToStone({band: '#fff3d7', stone: '#ffffff'}), {stone: '#ffffff'});
   assert.deepEqual(whiteBandToStone({band: '#5a3a30'}), {band: '#5a3a30'});
   assert.deepEqual(whiteBandToStone({band: 'cream'}), {band: 'cream'});
+});
+
+// Round 6, roofs: dormers in the sky (hals-69-79) and slabs over a parapet (nassau-139-144).
+const dormered = (rise: number | undefined) => ({id: 'd', design: {fronts: [{gable: 'cornice', cornice: 'bracketed', storeys: 4, storeyHeights: [4.7, 3, 2.9, 3.2], dormers: 1, dormerStyle: 'pediment', dormerSize: {sill: 0.4, rise: 1.6, setback: 0.5}}], roof: {material: 'slate', source: 'front', ...(rise !== undefined ? {rise} : {})}, palette: {}},
+  crowns: {boxDormer: {gable: 'cornice', dormers: 1, dormerStyle: 'flat', dormerSize: {sill: 0.4, rise: 1.8, setback: 0.5}}}, plots: [{n: 1}, {n: 2}]} as unknown as AuthorAnswer);
+// hals-69-79 plots: strip eaves 14.8 m, 3DBAG max 16.85 and 15.04 m.
+const halsPlots: ReadPlot[] = [{n: 1, use: 'residential', eavesM: 14.8, roofMaxM: 16.85}, {n: 2, use: 'residential', eavesM: 14.8, roofMaxM: 15.04}];
+
+test('dormers in the sky: a roof that cannot carry its dormers rises to them, dormerFloor set, with a receipt', () => {
+  const r = measuredFixes('d', dormered(0.7), halsPlots, () => []);
+  const roof = r.answer.design.roof as any;
+  assert.equal(roof.dormerFloor, true);
+  // The highest dormer: pediment 0.4 + 1.6 + 0.6 roof = 2.6 m (+ 0.15) over the eaves = 2.75 m = 0.86 of the 3.2 m top storey.
+  assert.ok(roof.rise * 3.2 >= 2.75 - 1e-9 && roof.rise <= 0.87, `rise ${roof.rise}`);
+  const rc = r.receipts.find(x => x.field === 'roof')!;
+  assert.equal(rc.how, 'code');
+  assert.match(rc.drawn, /roof\.rise 0\.7 \(2\.24 m\); 3DBAG max under the dormers on plots 1 \(2\.05 m\), 2 \(0\.24 m\)/);
+  // A roof that already carries them and a survey that clears them: untouched.
+  const ok = measuredFixes('d', dormered(1.2), [{n: 1, use: 'residential', eavesM: 13, roofMaxM: 16.5}], () => []);
+  assert.equal(ok.receipts.length, 0); assert.equal((ok.answer.design.roof as any).dormerFloor, undefined);
+});
+
+test('dormers rule never fires without dormers; the parapet rule draws a parapet front flat', () => {
+  // nassau-139-144 d3: flat parapet crowns, no dormers, no rise; 3DBAG rises 2.9 m behind (a set-back roof storey).
+  const parapet = {id: 'd3', design: {fronts: [{gable: 'flat', cornice: 'simple', storeys: 4, storeyHeights: [3.8, 3.5, 3.5, 3.8]}], roof: {material: 'slate', source: 'front'}, palette: {}}, plots: [{n: 2}]} as unknown as AuthorAnswer;
+  const r = measuredFixes('d3', parapet, [{n: 2, use: 'residential', eavesM: 14.73, roofMaxM: 17.6, read: {gable: 'none'} as any}], () => []);
+  assert.equal((r.answer.design.roof as any).form, 'flat');
+  assert.equal((r.answer.design.roof as any).dormerFloor, undefined);
+  assert.deepEqual(r.receipts.map(x => [x.field, x.how]), [['roof', 'code']]);
+  assert.match(r.receipts[0].drawn, /plots 2 \(2\.87 m\)/);
+  // A cornice front keeps the kit's attic; a parapet with a dormer is the dormer rule's, not flat.
+  const cornice = JSON.parse(JSON.stringify(parapet)); cornice.design.fronts[0].gable = 'cornice';
+  assert.equal(measuredFixes('d3', cornice, [{n: 2, use: 'residential', eavesM: 14.73, roofMaxM: 17.6}], () => []).receipts.length, 0);
+  const withDormer = JSON.parse(JSON.stringify(parapet)); Object.assign(withDormer.design.fronts[0], {dormers: 1, dormerStyle: 'flat'});
+  assert.equal((measuredFixes('d3', withDormer, [{n: 2, use: 'residential', eavesM: 14.73, roofMaxM: 17.6}], () => []).answer.design.roof as any).form, undefined);
+});
+
+test('dormers-on-roof self-check fails a pand whose dormer top stands over its roof', () => {
+  assert.equal(dormersOnRoofCheck([{pand: '0363100012164121', dormers: {topM: 17.32, roofTopM: 15.02}}, {pand: 'x'}]).pass, false);
+  assert.equal(dormersOnRoofCheck([{pand: '0363100012164121', dormers: {topM: 17.32, roofTopM: 17.47}}]).pass, true);
+  assert.equal(dormersOnRoofCheck([{pand: 'x'}]).detail, 'no dormers drawn');
+});
+
+test('kit: an attic band with floorM carries its dormers over the 3DBAG max and the group line', () => {
+  const f = JSON.parse(fs.readFileSync('scripts/block-face/faces/hals-69-79/pands/0363100012164121/facts.json', 'utf8'));
+  const input = {eavesM: 14.8, storeyHeightsM: [4.7, 3, 2.9, 3.2], street: f.fronts[0].street, frontId: 'front0', ridgeCapM: 15.0};
+  const base = recipeRoofFacts(f, {...input, forms: {front0: {form: 'attic', riseM: 2.24}}}).report;
+  assert.ok(base.ridgeM <= 15.04, `without the floor the 3DBAG max / group line hold it: ${base.ridgeM}`);
+  const lifted = recipeRoofFacts(f, {...input, forms: {front0: {form: 'attic', riseM: 2.24, floorM: 17.47}}}).report;
+  assert.equal(lifted.ridgeM, 17.47);
+  assert.ok(lifted.notes.some(n => /carries its dormers/.test(n)), lifted.notes.join('; '));
+});
+
+test('stepped front (hartplein-13-21 164462): the 1.86 m pier stretch 1.8 m back is filled to the front plane', () => {
+  const f = JSON.parse(fs.readFileSync('scripts/block-face/faces/hartplein-13-21/pands/0363100012164462/facts-front-step.json', 'utf8'));
+  assert.deepEqual(frontSteps(f).map(s => [s.side, s.depthM, s.widthM]), [['left', 1.8, 1.86]]);
+  const r = chordOverFrontStep(f)!;
+  assert.ok(Math.abs(r.fronts[0].widthM - 5.9) < 0.02, `width ${r.fronts[0].widthM}`);
+  // Every footprint vertex stays on or behind the new front plane; the old 4.03 m front end is gone from the ring.
+  const [a] = r.fronts[0].endpointsRD, n = r.fronts[0].outwardNormalRD;
+  for (const q of r.bagFootprintRD[0]) assert.ok((q[0] - a[0]) * n[0] + (q[1] - a[1]) * n[1] < 0.02);
+  assert.ok(!r.bagFootprintRD[0].some((q: number[]) => Math.hypot(q[0] - f.fronts[0].endpointsRD[0][0], q[1] - f.fronts[0].endpointsRD[0][1]) < 1e-3));
+  assert.equal(r.roofsRD.length, f.roofsRD.length + 1);
+  // A straight front has no step (159008, the neighbour).
+  assert.equal(chordOverFrontStep(JSON.parse(fs.readFileSync('scripts/block-face/faces/hartplein-13-21/pands/0363100012159008/facts.json', 'utf8'))), null);
 });
