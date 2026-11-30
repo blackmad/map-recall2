@@ -20,7 +20,7 @@ export const BUDGET_LADDER: Rung[] = [
   {id: 'no-band-floors', what: 'coursed band floors and brick stripes left out', apply: f => f.bandFloors || f.brickStripes ? {bandFloors: null, brickStripes: null} : null},
   // Round 5 (nassau-145-152 160273: 3025 of 3000 after the keystone rung, no further rung applied): the stone consoles
   // under the balcony slabs go last, the balconies stay on their storeys and bays.
-  {id: 'console-plain', what: 'stone-console balconies drawn without their consoles', apply: f => (f.balconies as any)?.style === 'stone-console' ? {balconies: (({style: _s, ...b}) => b)(f.balconies as any)} : null},
+  {id: 'console-plain', what: 'stone-console balconies drawn without their consoles', apply: f => (f.balconies as any)?.style === 'stone-console' ? {balconies: (({style: _s, rail: _r, ...b}) => b)(f.balconies as any)} : null},
   {id: 'no-basement-windows', what: 'basement windows left out', apply: f => f.basement === 'windows' || f.basement === 'stoop-and-windows' ? {basement: f.basement === 'windows' ? 'none' : 'stoop'} : null},
 ];
 

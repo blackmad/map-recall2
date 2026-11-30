@@ -15,6 +15,7 @@ import {applyReadFix, drawnOf, readMismatches, reconcileInCode, reconcileRepairP
 import {columnRange, openingChecks, type PlotReading} from './selfCheck.ts';
 import {compareRoundFits, judgeMayRun, JUDGE_RESERVE} from './tokenReserve.ts';
 import {nextRung} from './budget.ts';
+import {validateIntent} from '../../buildingRecipe/intent.ts';
 
 const read = (o: Partial<FrontReadFields> = {}): FrontReadFields => ({gable: 'none', stepCap: 'none', windowHead: 'relieving', ground: 'house', erker: 'none', cols: 3, wideCols: 0, colsSure: false, ...o});
 
@@ -157,7 +158,11 @@ test('token reserve: the compare loop stops to leave the final judge its reserve
 test('budget ladder: stone consoles go when nothing else applies (nassau 160273 at 3025 of 3000); fronts without them unchanged', () => {
   const f = {windowSurround: 'jack-blocks', balconies: {storeys: [2, 3], bays: [1], style: 'stone-console', rail: 'iron'}};
   assert.equal(nextRung(f, [])!.rung.id, 'surround-keystone');
-  assert.deepEqual(nextRung(f, ['surround-keystone']), {rung: nextRung(f, ['surround-keystone'])!.rung, changes: {balconies: {storeys: [2, 3], bays: [1], rail: 'iron'}}});
+  assert.deepEqual(nextRung(f, ['surround-keystone']), {rung: nextRung(f, ['surround-keystone'])!.rung, changes: {balconies: {storeys: [2, 3], bays: [1]}}});
   assert.equal(nextRung(f, ['surround-keystone'])!.rung.id, 'console-plain');
   assert.equal(nextRung({balconies: {storeys: [1], style: 'guard'}}, []), null);
+  // The plain balcony keeps no rail choice (the kit: only timber-bracketed and stone-console balconies take one).
+  const base = JSON.parse(fs.readFileSync('src/canalRecall/buildingRecipe/fixtures/fh-152966-intent.json', 'utf8'));
+  const front = {...base.fronts[0], balconies: {storeys: [1], bays: [1], style: 'stone-console', rail: 'iron'}};
+  assert.doesNotThrow(() => validateIntent({...base, fronts: [{...front, ...nextRung(front, ['surround-keystone', 'rail-iron', 'arch-solid', 'cornice-simple', 'no-band-floors'])!.changes}, ...base.fronts.slice(1)]}));
 });
