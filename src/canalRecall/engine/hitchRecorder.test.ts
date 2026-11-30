@@ -2,7 +2,7 @@
 // a decoded dump exactly as it reads the live rings.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { HitchRecorder, HR_FLAG, FRAME_SLOTS, decodeDump, hitchMark, hitchRecorder, resetHitchRecorderForTests, DUMP_MAX_CHARS, DUMP_VERSION, LABEL_SLOTS, LABEL_OTHER } from './hitchRecorder';
+import { HITCH_KINDS, isArrivalKind, HitchRecorder, HR_FLAG, FRAME_SLOTS, decodeDump, hitchMark, hitchRecorder, resetHitchRecorderForTests, DUMP_MAX_CHARS, DUMP_VERSION, LABEL_SLOTS, LABEL_OTHER } from './hitchRecorder';
 import { classifyHitches, evidenceOf } from './hitchClassify';
 
 type Heap = { total_allocated_bytes?: number };
@@ -134,6 +134,22 @@ test('the dump round-trips: "hr1:" + base64(deflate-raw), every column and label
   assert.equal(big.id, 'rijksmuseum'); assert.equal(big.bytes, 4 << 20); assert.ok(Math.abs(big.ms - 31.5) < 1e-4);
   assert.ok(Math.abs(ev.rafs[0].pr! - 1.5) < 1e-9 && ev.rafs[0].notch === 2);
   assert.deepEqual(classifyHitches(ev), classifyHitches(evidenceOf(live)));
+});
+
+test('the last kind slot (tiles-publish, bit 31) is an arrival, decodes with its step id and charges its frame', async () => {
+  assert.ok(HITCH_KINDS.length <= 32, 'a frame\'s kinds are one u32 mask');
+  assert.equal(HITCH_KINDS.indexOf('tiles-publish'), 31);
+  assert.ok(isArrivalKind('tiles-publish'));
+  const clock = { t: 1000 };
+  const rec = new HitchRecorder(() => clock.t);
+  drive(rec, 10, clock);
+  rec.mark('tiles-publish', clock.t - 2, 6.5, 0, 'deliver');
+  drive(rec, 2, clock);
+  const ev = evidenceOf(await decodeDump(await rec.dumpLast(10)));
+  const m = ev.marks.find(x => x.kind === 'tiles-publish')!;
+  assert.equal(m.id, 'deliver'); assert.ok(Math.abs(m.ms - 6.5) < 1e-4);
+  const row = Array.from(rec.arrMask).findIndex(mask => (mask & 0x80000000) !== 0);
+  assert.ok(row >= 0 && rec.arrMs[row] * 0.02 >= 6.4, 'its bit and ms are charged to a frame as arrival work');
 });
 
 test('?hitchRecorder=0 turns every mark into a no-op', () => {
