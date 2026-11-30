@@ -28,9 +28,10 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - Leading causes:
     1. Trees: 16 % marked, about 28 % with the unmarked `inventory-trees` idle callbacks. The trees-by-cell change covers street level only.
     2. Ground slices: 14 %, p90 7 ms, max 118 ms.
-  - Lanes running:
-    - `lane/hitch-aerial-trees-20261130` (port 4484);
-    - `lane/hitch-aerial-ground-20261130` (port 4485).
+  - Trees from the air by cell: merged (`lane/hitch-aerial-trees-20261130`, `?treesAerialCells=0`). This fixes David's "all the trees disappear at once": the street/air path swap dropped the old set for 2 frames at every aerial crossing. It was new since 51810456f0, the trees-tiles merge. Any whole replacement is now handed off until the new set draws.
+    - Harness (centre, tilt 20, 3 interleaved pairs): tree-rebuild p90 4.1–4.9 → 1.2–1.3 ms, max 51–193 → 10–14 ms, tree share 5.8–6.4 % → 1.2–1.6 %, frames ≥34 ms a minute 266–295 → 242–244.
+    - **Confirm on David's next aerial dumps.** A cells reset (rose zoom, canopy switch, notch-3 thinning) still re-places up to 1,500 trees in one frame (`cells` max 9–14 ms).
+  - Lane running: `lane/hitch-aerial-ground-20261130` (port 4485), which also owns "roads pop in late, water first".
   - Next ride: street and air, with H past 3 minutes.
 - **David's second H ride (2026-11-30 morning; "does feel smoother but still tons of hitches"):**
   - Ranking: `docs/handoffs/hitch-ranking-ride2-20261130.md`. 5 dumps on 42c010b, which has both fixes. One load; every press is within 100 s of it, so steady riding is still not covered. No machine-load field exists in production dumps.

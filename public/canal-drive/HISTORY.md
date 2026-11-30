@@ -1,5 +1,9 @@
 # Canal Recall — what is built
 
+## Trees no longer vanish at the aerial threshold (2026-11-30)
+
+David: "all the trees sometimes disappear at once". Lane `lane/hitch-aerial-trees-20261130` reproduced it by cycling the chase tilt across the aerial threshold (`free-ride-hitches --tilt 0,20 --tilt-period 4`, `log.trees.vanishes`): 4 vanishes in 60 s on 50c7a04329, each 2 frames with 0 crowns, and none with `?treesTiles=0`. The cause was the trees-tiles merge (51810456f0). Street level drew trees by cell, the air did a whole rebuild, and the swap disposed of the old set before the new one was placed. Tile drop, ground changes and eviction were ruled out. The fix: cells serve the air too (`?treesAerialCells=0` turns this off), and any whole replacement keeps the old set drawn until the new one has its instances (capped at 2.5 s). The z18 crown-detail crossing re-details meshes without a reset, and one sync places at most 1,500 trees, nearest first. The same change removed the aerial whole rebuilds of about 38 k instances that ride 3 ranked first (16 % marked, plus unmarked `inventory-trees` callback time, 71–75 % of which was inside those rebuilds).
+
 ## Hitch lanes from David's second ride: labels and building-tile publish (2026-11-30)
 
 Ranked in `docs/handoffs/hitch-ranking-ride2-20261130.md`.
