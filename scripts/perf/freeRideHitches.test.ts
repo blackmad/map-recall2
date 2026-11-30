@@ -122,3 +122,38 @@ test('treeVanishes: a drop to nothing is one episode, with its length and whethe
   assert.equal(treeVanishes([[0, 5000, 0, 1], [16, 0, 4000, 1]]).length, 0);
   assert.equal(aerialShare(f), 0.571);
 });
+
+test('roads summary: time to roads per start, roads ahead while riding, and the install split', async () => {
+  const { roadsSummary } = await import('./freeRideHitches.ts');
+  // [t, rider, block no full, block no roads, ahead full, ahead any, round, view full, view any, view far, aerial, speed, pending]
+  const rows = [
+    [900, -1],
+    [1100, 0, 9, 9, -1, -1, 0, 0, 0, 0.2, 0, 0, 9],
+    [1600, 2, 9, 4, -1, -1, 0, 0, 0.4, 0.2, 0, 0, 9],
+    [2400, 3, 3, 0, -1, -1, 0, 0.5, 0.92, 0, 0, 0, 4],
+    [3400, 3, 0, 0, -1, -1, 400, 0.95, 0.97, 0, 0, 0, 0],
+    // a teleport at 4000 (stamped before the move: the first 150 ms are ignored)
+    [4100, 3, 0, 0, -1, -1, 400, 0.95, 0.97, 0, 0, 0, 0],
+    [4300, 0, 9, 9, -1, -1, 0, 0, 0, 0, 0, 0, 9],
+    [5000, 2, 9, 0, -1, -1, 0, 0, 0.95, 0, 0, 0, 9],
+    [6500, 3, 0, 0, -1, -1, 300, 0.91, 0.95, 0, 0, 0, 0],
+    // riding from 7000
+    [7100, 3, 0, 0, 80, 300, 80, 0.9, 0.95, 0, 0, 8, 1],
+    [7200, 2, 1, 0, 0, 260, 0, 0.8, 0.95, 0, 1, 8, 2],
+    [7300, 3, 0, 0, 600, 600, 300, 0.95, 0.95, 0, 1, 8, 0],
+  ];
+  const s = roadsSummary({ rows, reveal: 1000, teleports: [4000], rideAt: 7000, cells: [
+    { key: 'a', installedAt: 2000, latencyMs: 1000, waitMs: 0, inputMs: 500, buildMs: 200, tileMs: 10, queuedMs: 20, installMs: 5 },
+    { key: 'b', installedAt: 7250, latencyMs: 3000, waitMs: 100, inputMs: 1500, buildMs: 900, tileMs: 10, queuedMs: 30, installMs: 6 },
+  ] });
+  assert.deepEqual(s.starts[0], { kind: 'reveal', at: 1000, riderRoadsMs: 600, riderFullMs: 1400, blockRoadsMs: 1400, blockFullMs: 2400, view90RoadsMs: 1400, view90FullMs: 2400 });
+  assert.deepEqual(s.starts[1], { kind: 'teleport', at: 4000, riderRoadsMs: 1000, riderFullMs: 2500, blockRoadsMs: 1000, blockFullMs: 2500, view90RoadsMs: 1000, view90FullMs: 2500 });
+  assert.equal(s.ride?.rows, 3);
+  assert.equal(s.ride?.riderNoFull, 0.333);
+  assert.equal(s.ride?.riderNoRoads, 0);
+  assert.deepEqual(s.ride?.aheadFull, { p10: 0, p50: 80, under100: 0.667, under200: 0.667 });
+  assert.equal(s.ride?.aerialShare, 0.667);
+  assert.equal(s.cells.start.n, 1);
+  assert.equal(s.cells.start.dispatchMs, 265);
+  assert.equal(s.cells.ride.inputMs, 1500);
+});

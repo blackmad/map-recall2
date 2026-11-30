@@ -1,0 +1,91 @@
+// Roads first (lane roads-first 2026-11-30): a stand-in per wanted cell not drawn yet, the far build of that one cell.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildFarBlock } from './farRing.ts';
+import { GroundBuildQueue } from './buildQueue.ts';
+import { buildRoadsStandIn, roadsFirstFlag, standInAsks, standInFate, standInWorker } from './roadsFirst.ts';
+import type { OsmGroundExtract, OsmWay } from './osmGround.ts';
+
+const osm = (ways: OsmWay[]): OsmGroundExtract => ({ version: 1, box: '', centre: [0, 0], fetched: '', attribution: '', ways, areas: [] });
+const street = (id: number, g: [number, number][], tags: Record<string, string> = {}): OsmWay => ({ id, tags: { highway: 'residential', ...tags }, g });
+const input = (ways: OsmWay[], ground: (x: number, y: number) => number = () => 1) => ({ key: '0_0', rect: [0, 0, 1000, 1000] as [number, number, number, number], ground, project: (p: [number, number]) => p, cells: [{ key: '0_0', rect: [0, 0, 1000, 1000] as [number, number, number, number], osm: osm(ways), water: null }] });
+
+test('roadsFirstFlag: on by default, ?roadsFirst=0 off', () => {
+  assert.equal(roadsFirstFlag(''), true);
+  assert.equal(roadsFirstFlag('?ride=free&roadsFirst=1'), true);
+  assert.equal(roadsFirstFlag('?roadsFirst=0'), false);
+  assert.equal(roadsFirstFlag('?ride=free&roadsFirst=0&x=1'), false);
+});
+
+test('the far ring with no options builds exactly as before (the stand-in options are opt-in)', () => {
+  const ways = [street(1, [[100, 100], [900, 120]]), street(2, [[500, 50], [520, 950]], { highway: 'primary' }), street(3, [[100, 500], [900, 500]], { bridge: 'yes' })];
+  const a = buildFarBlock(input(ways)), b = buildFarBlock(input(ways), undefined, {});
+  assert.deepEqual({ ...a.stats, buildMs: 0 }, { ...b.stats, buildMs: 0 });
+  assert.deepEqual(Array.from(a.parts[0].mesh.positions), Array.from(b.parts[0].mesh.positions));
+  assert.deepEqual(Array.from(a.parts[0].mesh.indices), Array.from(b.parts[0].mesh.indices));
+});
+
+test('a stand-in keeps every street tier the far budget would drop', () => {
+  // Enough residential streets to push a far block over its 20,000-triangle budget once draped.
+  const ways: OsmWay[] = [];
+  for (let i = 0; i < 390; i++) ways.push(street(10 + i, [[10, 10 + i * 2.5], [990, 12 + i * 2.5]]));
+  ways.push(street(1, [[500, 10], [500, 990]], { highway: 'primary' }));
+  const far = buildFarBlock(input(ways), undefined, { drapeStreets: true });
+  const stand = buildRoadsStandIn(input(ways));
+  assert.ok(far.stats.tiers < 4, `far dropped a tier (${far.stats.tiers})`);
+  assert.equal(stand.stats.tiers, 4);
+  assert.ok(stand.stats.byLayer.street > far.stats.byLayer.street);
+});
+
+test('a stand-in leaves bridge ways out: no flat band where the full cell draws a deck', () => {
+  const plain = [street(1, [[100, 300], [900, 300]])];
+  const withBridge = [...plain, street(2, [[100, 700], [900, 700]], { bridge: 'yes' })];
+  assert.equal(buildRoadsStandIn(input(withBridge)).stats.byLayer.street, buildRoadsStandIn(input(plain)).stats.byLayer.street);
+  // The far ring itself still draws it.
+  assert.ok(buildFarBlock(input(withBridge)).stats.byLayer.street > buildFarBlock(input(plain)).stats.byLayer.street);
+  // `bridge=no` is a street.
+  assert.ok(buildRoadsStandIn(input([...plain, street(3, [[100, 700], [900, 700]], { bridge: 'no' })])).stats.byLayer.street > buildRoadsStandIn(input(plain)).stats.byLayer.street);
+});
+
+test('a stand-in street is draped: never under the land mesh over a hump between its bends', () => {
+  const ground = (x: number) => Math.max(0, 4 - Math.abs(x - 500) * 0.02);
+  const b = buildRoadsStandIn(input([street(1, [[20, 512], [980, 512]])], ground));
+  const pos = b.parts[0].mesh.positions;
+  const zs: number[] = [];
+  for (let k = 0; k < pos.length; k += 3) if (Math.abs(pos[k + 1] - 512) < 4 && Math.abs(pos[k] - 500) < 30) zs.push(pos[k + 2]);
+  // Without the drape the band runs on one chord at the ends' height (0 + lift); draped it follows the 4 m hump.
+  assert.ok(zs.some(z => z > 3), `draped over the hump (${Math.max(...zs).toFixed(2)})`);
+});
+
+test('standInAsks: wanted cells not drawn, in rank order, up to the room left', () => {
+  const drawn = new Set(['b', 'd']);
+  assert.deepEqual(standInAsks(['a', 'b', 'c', 'd', 'e'], k => drawn.has(k)), ['a', 'c', 'e']);
+  assert.deepEqual(standInAsks(['a', 'b', 'c', 'd', 'e'], k => drawn.has(k), 2), ['a', 'c']);
+  assert.deepEqual(standInAsks(['a', 'b'], () => false, 0), []);
+});
+
+test('standInWorker: the least loaded worker, lowest index on a tie', () => {
+  assert.equal(standInWorker([0, 0, 0]), 0);
+  assert.equal(standInWorker([2, 1, 1]), 1);
+  assert.equal(standInWorker([1, 2, 0]), 2);
+});
+
+test('standInFate: kept until its cell has dissolved in, dropped when the ring leaves it', () => {
+  assert.equal(standInFate(true, false, false), 'keep');
+  assert.equal(standInFate(true, true, true), 'keep');
+  assert.equal(standInFate(true, true, false), 'drop');
+  assert.equal(standInFate(false, false, false), 'drop');
+});
+
+test('the build queue runs stand-ins before cells and far blocks, and drops unwanted ones with the order', () => {
+  const q = new GroundBuildQueue();
+  q.build('c1', 0, 1);
+  q.requestFar('f1', 1);
+  q.requestRoads('r1', 1);
+  q.requestRoads('r2', 1);
+  assert.equal(q.size, 4);
+  assert.deepEqual([q.next()?.key, q.next()?.key, q.next()?.key, q.next()?.key, q.next()], ['r1', 'r2', 'c1', 'f1', null]);
+  q.requestRoads('a', 1); q.requestRoads('b', 1); q.requestRoads('gone', 1);
+  q.order(['b', 'a']);
+  assert.deepEqual([q.next()?.key, q.next()?.key, q.next()], ['b', 'a', null]);
+});

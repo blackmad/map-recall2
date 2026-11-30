@@ -12,17 +12,25 @@ import type { CellDetail } from './groundCell.js';
 
 export type CellJob = { kind: 'cell'; key: string; lod: 0 | 1; gen: number; detail: CellDetail };
 export type FarJob = { kind: 'far'; key: string; gen: number };
-export type GroundJob = CellJob | FarJob;
+/** A roads-first stand-in (roadsFirst.ts): the far build of one cell, before any cell build. */
+export type RoadsJob = { kind: 'roads'; key: string; gen: number };
+export type GroundJob = CellJob | FarJob | RoadsJob;
 
 export class GroundBuildQueue {
   private readonly cells = new Map<string, CellJob>();
   private readonly far = new Map<string, FarJob>();
+  private readonly roads = new Map<string, RoadsJob>();
   private rank: Map<string, number> | null = null;
 
   /** Ask for a cell; replaces a queued request for the same cell (a newer LOD, detail level or generation). */
   build(key: string, lod: 0 | 1, gen: number, detail: CellDetail = 'full'): void {
     this.cells.delete(key); // re-inserted at the back: arrival order for unranked cells
     this.cells.set(key, { kind: 'cell', key, lod, gen, detail });
+  }
+
+  /** Ask for a cell's stand-in (roadsFirst.ts); built before any cell, best-ranked first. */
+  requestRoads(key: string, gen: number): void {
+    this.roads.set(key, { kind: 'roads', key, gen });
   }
 
   requestFar(key: string, gen: number): void {
@@ -36,6 +44,7 @@ export class GroundBuildQueue {
   order(keys: readonly string[]): void {
     this.rank = new Map(keys.map((k, i) => [k, i]));
     for (const key of [...this.cells.keys()]) if (!this.rank.has(key)) this.cells.delete(key);
+    for (const key of [...this.roads.keys()]) if (!this.rank.has(key)) this.roads.delete(key);
   }
 
   /** Drop far-block requests outside `keep`. */
@@ -43,10 +52,17 @@ export class GroundBuildQueue {
     for (const key of [...this.far.keys()]) if (!keep.has(key)) this.far.delete(key);
   }
 
-  get size(): number { return this.cells.size + this.far.size; }
+  get size(): number { return this.cells.size + this.far.size + this.roads.size; }
 
   /** The next job: the best-ranked cell (arrival order without a rank), then far blocks in arrival order. */
   next(): GroundJob | null {
+    // Stand-ins first (none without roads-first): each is a fraction of a cell build and draws the roads meanwhile.
+    if (this.roads.size) {
+      let road: RoadsJob | null = null, top = Infinity;
+      for (const job of this.roads.values()) { const r = this.rank?.get(job.key) ?? Infinity; if (!road || r < top) { road = job; top = r; } }
+      this.roads.delete(road!.key);
+      return road;
+    }
     let pick: CellJob | null = null, best = Infinity;
     for (const job of this.cells.values()) {
       const r = this.rank?.get(job.key) ?? Infinity;

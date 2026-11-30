@@ -8,12 +8,14 @@
 export interface FetchRecord { path: string; start: number; fetched: number; end: number; bytes: number; stallMs: number;
   /** Lane R5-A #260 step 3 (groundShare.ts): served by the share host without a new fetch; the host's fetch + gunzip it saved; the host's gunzip of a file it fetched for this worker. */
   shared?: boolean; savedMs?: number; hostGunzipMs?: number }
-export interface JobRecord { kind: 'cell' | 'far'; key: string; start: number; inputEnd: number; end: number }
+export interface JobRecord { kind: 'cell' | 'far' | 'roads'; key: string; start: number; inputEnd: number; end: number }
 
 export interface AheadSplit {
   /** Cells this worker ran (in part) while the cell waited, and the waited time each phase took. */
   cells: number; cellInputMs: number; cellBuildMs: number;
   far: number; farMs: number;
+  /** Roads-first stand-ins (roadsFirst.ts) that ran ahead, when any did. */
+  roads?: number; roadsMs?: number;
   /** Waited before the worker's store was ready (the `init` fetches). */
   initMs: number;
   /** Waited with the worker idle (should be 0: the queue runs as soon as a job is there). */
@@ -68,12 +70,14 @@ export class WorkerTrace {
       const total = overlap(asked, start, j.start, j.end);
       if (!total) continue;
       if (j.kind === 'far') { out.far++; out.farMs += total; continue; }
+      // A roads-first stand-in (roadsFirst.ts): its own fields, present only when one ran ahead.
+      if (j.kind === 'roads') { out.roads = (out.roads ?? 0) + 1; out.roadsMs = (out.roadsMs ?? 0) + total; continue; }
       out.cells++;
       out.cellInputMs += overlap(asked, start, j.start, j.inputEnd);
       out.cellBuildMs += overlap(asked, start, j.inputEnd, j.end);
     }
-    out.idleMs = Math.max(0, start - asked - out.initMs - out.farMs - out.cellInputMs - out.cellBuildMs);
-    for (const k of Object.keys(out) as (keyof AheadSplit)[]) out[k] = Math.round(out[k]);
+    out.idleMs = Math.max(0, start - asked - out.initMs - out.farMs - (out.roadsMs ?? 0) - out.cellInputMs - out.cellBuildMs);
+    for (const k of Object.keys(out) as (keyof AheadSplit)[]) out[k] = Math.round(out[k]!);
     return out;
   }
 
