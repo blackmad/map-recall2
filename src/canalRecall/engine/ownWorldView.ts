@@ -284,6 +284,8 @@ export class OwnWorldView implements WorldViewOracles {
   private readonly labelAerialPois: 'all' | number = parseAerialPois();
   /** `?labelClipTries=0` off: line labels try every centre along a run, also the ones projected far off screen. */
   private readonly labelClipTriesOn = flag('labelClipTries', '__canalRecallLabelClipTries', true);
+  /** POI occlusion tested inside the full placement's walk (labelLayer occlusionInline; `?labelOcclusionInline=0` off). */
+  private readonly labelOcclusionInlineOn = flag('labelOcclusionInline', '__canalRecallLabelOcclusionInline', true);
   /** `?labelBudget=0` off, `?labelBudget=N` N ms: the aerial full placement's per-frame budget (labelLayer placeBudgetMs). */
   private readonly labelBudgetMs: number | null = (() => {
     if (!flag('labelBudget', '__canalRecallLabelBudget', true)) return null;
@@ -1158,6 +1160,7 @@ export class OwnWorldView implements WorldViewOracles {
   }
 
   private drawLabels(): void {
+    const labelsT0 = performance.now();
     const cam = this.cameraMap.camera;
     const zoom = cam.zoom;
     if (zoom >= 16 && !this.poisLoading) { this.poisLoading = true; void this.loadPois(); }
@@ -1175,6 +1178,7 @@ export class OwnWorldView implements WorldViewOracles {
     // From the air only (no occlusion there): full placements in slices, and at most every 800 ms while panning.
     this._labels.placeBudgetMs = aerial ? this.labelBudgetMs : null;
     this._labels.clipTries = this.labelClipTriesOn;
+    this._labels.occlusionInline = this.labelOcclusionInlineOn;
     // At eye level: near street names and a few near POIs only (engine/fpsCamera.ts FPS_LABEL_CAPS, `?fpsLabels=0`).
     this._labels.fpsCaps = this.fpsDrawn ? this.fpsLabelCaps : null;
     // From the air only signature-landmark POIs keep their names (`?labelAerialPois=all`: every POI, as before).
@@ -1199,6 +1203,8 @@ export class OwnWorldView implements WorldViewOracles {
       });
     } else this._labels.setOcclusion(null);
     this._labels.setMarked(this.freeRideMarked());
+    const lp = framePhases();
+    if (lp) lp.add('labels: setup (outside draw)', performance.now() - labelsT0);
     const rec = hitchRecorder();
     if (rec) { rec.open(PH.labels); rec.begin(); }
     this._labels.draw(frame, [x0, y0, x1, y1], zoom, this.host.getPixelRatio(), p => { const [lng, lat] = fromLocal(p[0], p[1]); return cam.project([lng, lat]); }, [lx, ly, zoom, cam.bearing, cam.pitch]);

@@ -18,7 +18,7 @@
 // <kind>, phase <name>, script <fn>, gpu <task>, else unattributed; the summary counts hitches per minute and ms by cause.
 //
 //   PORT=4831 node scripts/perf/free-ride-hitches.mjs <out.json> [--route pijp|kinker|pijp-kinker] [--speed max|<px/s>]
-//     [--dpr 2] [--w 1512] [--h 900] [--hz 120] [--hitch 25] [--settle 60] [--max 240] [--qs 'a=1'] [--no-gl] [--trace] [--calls] [--raw] [--profile (CPU profile of the ride, <out>.cpuprofile)]
+//     [--dpr 2] [--w 1512] [--h 900] [--hz 120] [--hitch 25] [--settle 60] [--max 240] [--qs 'a=1'] [--cpu 4] [--no-gl] [--trace] [--calls] [--raw] [--profile (CPU profile of the ride, <out>.cpuprofile)]
 // ORIGIN=https://rideamsterdam.nl GAME_PATH=/ride measures the deployed game. BUNDLES_DIR=<dir> serves *.bundle.js from a
 // scratch build. Timing numbers: run it in the exclusive slot (CANAL_PW_TIMING=1 /tmp/canal-pw.sh node ...).
 import { chromium } from 'playwright';
@@ -212,11 +212,17 @@ if (TRACE) {
   await cdp.send('Tracing.start', { transferMode: 'ReportEvents', traceConfig: { includedCategories: ['toplevel', 'devtools.timeline', 'disabled-by-default-v8.gc', 'v8', 'gpu'] } });
 }
 
+// --cpu N: CDP CPU throttling for the ride only (after load and settle), to read the main thread as a loaded Mac or a
+// slower machine sees it (David's 11-29 ride read label-place ~4x this harness's unthrottled figures).
+const CPU = Number(opt('cpu', '1'));
+log.cpuThrottle = CPU;
+if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
 // Ride.
 await page.evaluate((callsOn) => {
   const R = window.__hz;
   R.callsOn = callsOn;
   R.frames = []; R.on = true; R.t0 = performance.now();
+  { const v = canalRecallGame.vectorMap; R.labels0 = JSON.parse(JSON.stringify({ occlusion: v.labelOcclusion?.stats ?? null, slicing: v.labelOcclusion?.slicing ?? null, layer: v._labels?.stats ?? null })); }
   console.timeStamp('hitch-sync'); R.sync = performance.now();
   if (window.__canalPerf?.gl?.markWarm) window.__canalPerf.gl.markWarm();
   const vm = canalRecallGame.vectorMap, h = vm.host;
@@ -298,6 +304,8 @@ const raw = await page.evaluate(() => {
   const seen = new Set(), gl = R.glEvents.filter(e => { const k = `${e.kind}|${e.at}|${e.fn}|${e.bytes}`; if (seen.has(k)) return false; seen.add(k); return true; });
   const perf = window.__canalPerf ?? {};
   return { t0: R.t0, sync: R.sync, frames: R.frames.slice(1), drawn: R.drawn, phases: R.phases, loaf: R.loaf, worker: R.worker, pr: R.pr, calls: R.calls, landmarks: R.landmarks, res: R.res, gl,
+    // Label placement and its occlusion grid over the ride (engine/overlays/labelLayer.ts, engine/labelOcclusion.ts): start and end counters.
+    labels: { start: R.labels0 ?? null, end: (() => { const v = canalRecallGame.vectorMap; return JSON.parse(JSON.stringify({ occlusion: v.labelOcclusion?.stats ?? null, slicing: v.labelOcclusion?.slicing ?? null, layer: v._labels?.stats ?? null })); })() },
     notches: (perf.notchHistory ?? []).filter(n => n.at >= R.t0), tiers: perf.tierHistory ?? [], tier: perf.tier ?? null, pixelRatio: canalRecallGame.vectorMap.host.getPixelRatio(),
     governor: (() => { const g = perf.detail?.governor?.(); return g ? { notch: g.notch, locked: g.locked, steps: g.steps, stats: g.stats } : null; })(),
     // Per-frame mean ms of each `beforeRender <participant>` phase over the ride (end totals minus start totals).
@@ -317,7 +325,7 @@ if (TRACE) {
   raw.trace = offset == null ? null : traceSlices.filter(s => s.sync == null && (s.k === mainKey || gpuKeys.has(s.k))).map(s => ({ t: s.ts - offset, ms: s.ms, name: s.name, data: s.data, where: s.k === mainKey ? 'main' : threads.get(s.k) }));
   log.traceSynced = offset != null;
 }
-Object.assign(log, { trees: raw.trees, beforeRender: raw.beforeRender, tier: raw.tier, pixelRatioEnd: raw.pixelRatio, governor: raw.governor, notches: raw.notches, tiers: raw.tiers, pixelRatioSteps: raw.pr });
+Object.assign(log, { labels: raw.labels, trees: raw.trees, beforeRender: raw.beforeRender, tier: raw.tier, pixelRatioEnd: raw.pixelRatio, governor: raw.governor, notches: raw.notches, tiers: raw.tiers, pixelRatioSteps: raw.pr });
 log.summary = summariseHitches(raw, { hitchMs: HITCH, period: HZ > 0 ? 1000 / HZ : null });
 // The recorder's reading of the same ride (riding rows only, from the measurement start), by the same classifier.
 if (recorder.rafs.length) {
