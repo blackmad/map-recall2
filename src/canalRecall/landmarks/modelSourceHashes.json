@@ -1,5 +1,5 @@
 {
-  "toolchain": "ba024f110e0c84e7a83a0abd5fe2212045e27d167e62be695069b68591d6e341",
+  "toolchain": "c8e6b9469e805c51672cd410eba83a96f74f35c49fe2ae0c1db4fd5c50974519",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -555,7 +555,7 @@
     "valley": "20fff197b101d7ea60a24e5a0e4d3c5e8f06ace72878f6e1564ff8806bf9d414",
     "van-gendt-hallen": "b9aaded5c5207b9ce7c2d44a958a6b956dc9b8619e833b11b25c80f2bd281d87",
     "van-gogh-museum": "ff81ed8f6cb93368d9ee13332a22a4c23e5e23c3ca5821b350767bdd9e0ef2bb",
-    "victoria-hotel": "a83e07639e10e64567e9e4cd6b50d17b396064954badda95c197e8fabca0b8a0",
+    "victoria-hotel": "387cbd27a72a405fe84d03f4dad348aef50857613c458dbd74068d80f9ac0ccf",
     "victoriabad": "38bfca96751f49bdccc9d8084f0d40c759e70d2927fd46584e44236e7f1fe57a",
     "vijzelbank": "0c08ad1bba1f0a5e8888756101ddd2d344a5a08111ec4044e2de63758da9a094",
     "vinoly": "8f50824060d3309dc212c28c3c63ed5afd2fc4a976fc9ddf8e28615bda1ecfad",

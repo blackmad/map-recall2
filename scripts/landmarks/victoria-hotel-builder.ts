@@ -81,19 +81,24 @@ export function buildVictoriaHotel(_w: number, _d: number, b: BuildingTools & {m
   b.add(new T.ConeGeometry(0.55, 1.0, 12).translate(tx, 29.3 + 0.35, tz), 'slate' as never);
   b.mark?.('shell');
 
-  // ---- street fronts: every tall wall facing NE (Prins Hendrikkade, 43-44 deg) or SE (Damrak, 129-133 deg) ----
-  const fronts = walls.filter(w => !towerIdx.has(w.index) && w.length >= 1.35 && w.poly.some(p => p[1] > EAVE + 1) && [[40, 47], [126, 136]].some(([a, c]) => bearingOf(w) >= a && bearingOf(w) <= c));
+  // ---- street fronts: every storeyed wall (top over 11 m; the lower Damrak wing tops out at 14.6-16 m, feedback fde8a55a) facing NE (Prins Hendrikkade, 43-44 deg) or SE (Damrak, 129-133 deg) ----
+  const fronts = walls.filter(w => !towerIdx.has(w.index) && w.length >= 1.35 && w.poly.some(p => p[1] > 11) && [[40, 47], [126, 136]].some(([a, c]) => bearingOf(w) >= a && bearingOf(w) <= c));
   const PITCH = 2.4;
   for (const w of fronts) {
     const f = frameOf(w), top = Math.max(...w.poly.map(p => p[1]));
-    const n = Math.max(1, Math.floor((w.length - 2.0) / PITCH) + 1), start = w.length / 2 - (n - 1) * PITCH / 2;
+    const n = Math.max(1, Math.floor((w.length - 2.0) / PITCH) + 1);
+    // the lower wing's corners carry 0.3 m pilaster returns: keep its bays 1.25 m clear of each end (the main fronts keep the 2.4 m pitch)
+    const pitch = top < EAVE && n > 1 ? Math.min(PITCH, (w.length - 2.5) / (n - 1)) : PITCH, start = w.length / 2 - (n - 1) * pitch / 2;
     const room = (t: number, y: number, h: number) => wallTop(w, t - 0.7) >= y + h + 0.2 && wallTop(w, t + 0.7) >= y + h + 0.2 && y >= w.base - 0.01;
     // storey bands and cornice
     for (const [y, h, d] of [[4.5, 0.5, 0.14], [9.5, 0.3, 0.12], [13.9, 0.3, 0.12]] as const) if (top > y + h + 1 && y >= w.base - 0.01) slab(b, f, w.length / 2, y, w.length, h, d, 'sandstone');
     if (top > EAVE + 0.5 && w.base < EAVE - 0.8) { slab(b, f, w.length / 2, EAVE - 0.7, w.length, 0.7, 0.42, 'sandstone'); slab(b, f, w.length / 2, EAVE - 0.05, w.length, 0.16, 0.5, 'sandstone'); }
     if (w.base < 1) slab(b, f, w.length / 2, 0, w.length, 4.5, 0.1, 'sandstone');       // rusticated ground storey
+    // the lower wing below the main eave: a plain cornice on its own flat top
+    const lowTop = Math.min(wallTop(w, 0.2), wallTop(w, w.length - 0.2));
+    if (top < EAVE - 1 && w.base < 1 && top - lowTop < 0.2) slab(b, f, w.length / 2, lowTop - 0.45, w.length, 0.45, 0.35, 'sandstone');
     for (let k = 0; k < n; k++) {
-      const t = start + k * PITCH;
+      const t = start + k * pitch;
       // ground storey: tall arched window or door
       if (room(t, 0.4, 3.2) && w.base < 1) { archSlab(b, f, t, 0.4, 1.3, 3.4, 0.1, 'white'); archSlab(b, f, t, 0.5, 1.05, 3.2, 0.14, 'glass'); }
       // bel-etage: tall window under a pediment, small balcony

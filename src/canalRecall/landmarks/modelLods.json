@@ -3607,15 +3607,15 @@
   }
  },
  "victoria-hotel": {
-  "sourceHash": "721d98704c685d7f",
+  "sourceHash": "b042ae725fb5ece8",
   "buildVersion": 2,
-  "bytes": 92648,
-  "triangles": 4939,
+  "bytes": 97192,
+  "triangles": 5171,
   "lod2": {
-   "sourceHash": "721d98704c685d7f",
+   "sourceHash": "b042ae725fb5ece8",
    "buildVersion": 6,
-   "bytes": 17292,
-   "triangles": 666
+   "bytes": 17864,
+   "triangles": 693
   }
  },
  "woongebouw-wladiwostok": {
