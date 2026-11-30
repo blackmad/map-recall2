@@ -13,6 +13,7 @@ import roseGardens from './rose-garden-data.js';
 // The view comes from the WorldCamera (engine/worldCameraOf.ts, P5 B6), not the CameraMap shim (#129: ~220 calls/s).
 import {worldCameraOf} from '../../../src/canalRecall/engine/worldCameraOf.ts';
 import {hitchBegin,hitchEnd} from '../../../src/canalRecall/engine/hitchRecorder.ts';
+import {HookRing,hookMark,hookMarks,treesRedetailSwapFlag,treesHandoffCapFlag} from '../../../src/canalRecall/rendererShared/treeHook.ts';
 import {InstanceCull} from '../../../src/canalRecall/rendererShared/instanceCull.ts';
 import {trunkGeometry} from '../../../src/canalRecall/rendererShared/trunkGeometry.ts';
 import {RebuildCoalescer,extrasRebuildSync} from '../../../src/canalRecall/rendererShared/rebuildCoalescer.ts';
@@ -115,6 +116,7 @@ export class InventoryTrees {
     this.cellEmit=(tree,push)=>{const shape=this.shapeOf(tree);if(!shape.t)return null;this.appendTree(shape,0,push);return {archetype:shape.t.archetype,authored:tree.source==='allotment-prior'};};
     this.roseEmit=(r,push)=>{const v=this.roseItem(r,false);v.color=new THREE.Color().set(v.color);push('rose-bush',v);return {archetype:'rose-bush',authored:false};};
     this.debugCells={syncs:0,placed:0,evicted:0,compiles:0,compileSlices:0,idleSlices:0,relifted:0,resets:0,capped:0,redetails:0};
+    this.debugHook=new HookRing();this.debugHookMarks=hookMarks;this.redetailSwap=treesRedetailSwapFlag();this.handoffCap=treesHandoffCapFlag();
     this.origin=maplibregl.MercatorCoordinate.fromLngLat([4.9,52.37],0);
     this.scale=this.origin.meterInMercatorCoordinateUnits();
     this.transform=new THREE.Matrix4().makeTranslation(this.origin.x,this.origin.y,this.origin.z).scale(new THREE.Vector3(this.scale,-this.scale,this.scale));
@@ -122,8 +124,12 @@ export class InventoryTrees {
       root:this.scene,
       mercatorFromLocal:()=>this.transform.elements,
       beforeRender:ctx=>{
-        if(this.fadeOn)this.stepFades();
-        if(this.handoff&&performance.now()>this.handoff.until)this.releaseHandoff();
+        // Each sub-step over HOOK_MARK_MS is marked `tree-rebuild` with a `hook-*` id (the recorder's bpTop names only
+        // the layer); every hook's ms goes to a ring the perf harness reads (debugHook).
+        const h0=performance.now();
+        if(this.fadeOn)this.stepFades(h0);
+        let h1=performance.now();hookMark('hook-fades',h0,h1);
+        if(this.handoff&&h1>this.handoff.until){this.releaseHandoff();const h2=performance.now();hookMark('hook-handoff',h1,h2);h1=h2;}
         const live=this.enabled&&this.ready&&ctx.zoom>=MIN_ZOOM;
         // Street cells are placed against this frame's frustum, before the culls read the batches.
         const cells=live&&this.cellsActive&&!!this.cellSet;
@@ -131,8 +137,10 @@ export class InventoryTrees {
           this.clipFromLocal.multiplyMatrices(ctx.clipFromWorld,ctx.worldFromMercator).multiply(this.transform);
           if(cells){this.cullFrustum.setFromProjectionMatrix(this.clipFromLocal);this.syncCells(this.cullFrustum.planes);}
           // Only the instances on screen are drawn (rendererShared/instanceCull.ts); the shadow twins keep every one.
-          for(const c of this.culls)c.update(this.clipFromLocal,this.cullFrustum);
+          let c0=performance.now();
+          for(const c of this.culls){c.update(this.clipFromLocal,this.cullFrustum);const c1=performance.now();if(c1-c0>4)hookMark(`hook-cull:${c.mesh?.userData?.groupKey??'?'}`,c0,c1);c0=c1;}
         }
+        this.debugHook.push(h0,performance.now()-h0);
         return live&&(this.meshes.length>0||this.leaving.length>0||!!this.handoff);
       },
     },{order:options.sharedOrder??30});
@@ -497,6 +505,19 @@ export class InventoryTrees {
   // (A reset here re-placed every cell; the chase camera's speed pull-back crosses z18 often.)
   redetailCells() {
     this.cellDetail=this.camera.zoom()>=DETAIL_ZOOM;this.debugCells.redetails++;
+    // Lane hitch-street-trees: only the crown batches change geometry, swapped on their meshes in place (BatchCull
+    // swapGeometry): no mesh at capacity re-made, no instance buffer re-uploaded (ride 5: 229 and 153 ms hooks, 11.7 MB
+    // uploaded). `?treesRedetailSwap=0`: every batch's meshes re-made, as before.
+    if(this.redetailSwap){
+      for(const [key,c] of this.cellCulls){
+        const d=this.groupDrawing(key);if(c.mesh.userData.geometryKey===d.geometryKey)continue;
+        const fade=c.mesh.geometry.attributes.treeFade;
+        const old=c.swapGeometry(fade?fadeGeometry(THREE,d.geometry,fade):d.geometry,d.geometry);
+        c.mesh.userData.geometryKey=d.geometryKey;
+        if(old?.userData?.treeFadeShared)releaseFadeGeometry(old,true);
+      }
+      this.map.triggerRepaint();return;
+    }
     for(const c of this.cellCulls.values()){
       const old=c.rebuildMeshes();
       for(const m of old){this.scene.remove(m);m.dispose?.();if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}
@@ -511,7 +532,7 @@ export class InventoryTrees {
   syncCells(planes=null) {
     if(!this.cellsActive)return;
     const key=this.cellBuildKey();if(key!==this.cellKey)this.resetCells(key);
-    else if((this.camera.zoom()>=DETAIL_ZOOM)!==this.cellDetail)this.redetailCells();
+    else if((this.camera.zoom()>=DETAIL_ZOOM)!==this.cellDetail){hitchBegin();try{this.redetailCells();}finally{hitchEnd('tree-rebuild',0,'cells-redetail');}}
     if(!planes){this.map.triggerRepaint();return;}
     const e=this.clipFromLocal.elements,last=this.cellClip??=new Float64Array(16);
     let same=this.cellSig===this.cellSourcesVersion&&!this.cellSet.leaving;
@@ -527,11 +548,14 @@ export class InventoryTrees {
       // Placing runs every changed frame; the eviction pass (every placed cell) every eighth.
       const evict=(this.cellFrames=(this.cellFrames??0)+1)%8===0;
       // At most PLACE_TREES_PER_SYNC trees a frame, nearest first (from the air a climb or a turn brings whole tiles into
-      // view); the rest on the next frames. Replacing a handed-off set, all at once.
-      const res=this.cellSet.sync(this.cellNeed,this.cellKeepBox,this.cellGround(),this.thinKeep(),fade,now,TREE_FADE_MS,{planes,margins:[FRUSTUM_PLACE_M,FRUSTUM_DROP_M]},evict,this.handoff?Infinity:PLACE_TREES_PER_SYNC);
+      // view); the rest on the next frames. Replacing a handed-off set too (lane hitch-street-trees: the handed-off set stays
+      // drawn until every cell is placed; ride 5's first landing placed all at once, 73 + 63 ms; `?treesHandoffCap=0`: all at once).
+      const s0=performance.now();
+      const res=this.cellSet.sync(this.cellNeed,this.cellKeepBox,this.cellGround(),this.thinKeep(),fade,now,TREE_FADE_MS,{planes,margins:[FRUSTUM_PLACE_M,FRUSTUM_DROP_M]},evict,this.handoff&&!this.handoffCap?Infinity:PLACE_TREES_PER_SYNC);
+      hookMark(evict?'cells-sync-evict':res.placed?'cells-sync-place':'cells-sync',s0,performance.now());
       this.debugCells.syncs++;this.debugCells.placed+=res.placed;this.debugCells.evicted+=res.evicted;
       if(res.more){this.cellSig=null;this.debugCells.capped++;this.map.triggerRepaint();}
-      if(res.placed||res.evicted){this.syncCellMeshes();if(this.fadeOn){this.fadeUntil=Math.max(this.fadeUntil,now+TREE_FADE_MS+50);this.scheduleCellIdle();}this.map.triggerRepaint();}
+      if(res.placed||res.evicted){const m0=performance.now();this.syncCellMeshes();hookMark('cells-meshes',m0,performance.now());if(this.fadeOn){this.fadeUntil=Math.max(this.fadeUntil,now+TREE_FADE_MS+50);this.scheduleCellIdle();}this.map.triggerRepaint();}
       // The handed-off set goes once the cells hold the trees (every queued compile done, or 300 ms of compiles with some placed).
       const h=this.handoff;
       if(h&&!res.more&&(!this.cellJob&&!this.cellQueue.length||(this.cellSet.instances>0&&now-h.at>300)))this.releaseHandoff();

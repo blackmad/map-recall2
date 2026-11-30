@@ -415,7 +415,7 @@ export class BatchCull {
   private shrinkAt = 0;
   private seenVersion = -1;
   private seenGeneration = -1;
-  constructor(private readonly THREE: any, readonly batch: GroupBatch, private readonly make: (cap: number, fades: Float32Array | null) => any, private readonly castShadow: boolean, private readonly shadowGeometry: any) {
+  constructor(private readonly THREE: any, readonly batch: GroupBatch, private readonly make: (cap: number, fades: Float32Array | null) => any, private readonly castShadow: boolean, private shadowGeometry: any) {
     this.mesh = null;
     this.rebuildMeshes();
   }
@@ -442,6 +442,19 @@ export class BatchCull {
       this.mesh.castShadow = false;
     }
     this.keptFlags = new Uint8Array(b.cap); this.keptCount = -1; this.seenVersion = -1; this.seenGeneration = b.generation;
+    return old;
+  }
+  /**
+   * The crown detail step (lane hitch-street-trees): the same instances drawn with other geometry. The meshes, their
+   * instance buffers and the cull's kept set stay as they are (nothing reallocated, nothing re-uploaded); `geometry`
+   * is the visible mesh's (a fade geometry carrying the old one's `treeFade` attribute), `shadowGeometry` the twin's.
+   * Returns the visible mesh's previous geometry, for the caller to release.
+   */
+  swapGeometry(geometry: any, shadowGeometry: any): any {
+    const old = this.mesh.geometry;
+    this.mesh.geometry = geometry;
+    this.shadowGeometry = shadowGeometry;
+    if (this.shadow) this.shadow.geometry = shadowGeometry;
     return old;
   }
   /** Meshes to swap in the scene when the batch grew since the last call (old, new), else null. */

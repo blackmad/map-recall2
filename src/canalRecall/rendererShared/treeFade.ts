@@ -198,24 +198,26 @@ export function patchTreeFadeMaterial<M extends Mat>(material: M, now: { value: 
  * A geometry sharing `shared`'s attributes and index (one GPU copy) with its own `treeFade` instanced attribute.
  * Free it with `releaseFadeGeometry`, never `dispose()` alone (that would free the shared buffers).
  */
-export function fadeGeometry(THREE: any, shared: any, fades: Float32Array): any {
+export function fadeGeometry(THREE: any, shared: any, fades: Float32Array | { isBufferAttribute: true }): any {
   const g = new THREE.BufferGeometry();
   for (const [name, attr] of Object.entries(shared.attributes)) g.setAttribute(name, attr);
   if (shared.index) g.setIndex(shared.index);
   g.boundingSphere = shared.boundingSphere; g.boundingBox = shared.boundingBox;
   if (!g.boundingSphere) { shared.computeBoundingSphere?.(); g.boundingSphere = shared.boundingSphere; }
   g.groups = shared.groups;
-  g.setAttribute('treeFade', new THREE.InstancedBufferAttribute(fades, 1));
+  // An attribute is shared as is (the crown detail swap keeps the mesh's fade buffer: no re-upload).
+  g.setAttribute('treeFade', (fades as { isBufferAttribute?: boolean }).isBufferAttribute ? fades : new THREE.InstancedBufferAttribute(fades, 1));
   g.userData.treeFadeShared = shared;
   return g;
 }
 
-/** Dispose only what `fadeGeometry` made: detach the shared attributes and index first. */
-export function releaseFadeGeometry(g: any): void {
+/** Dispose only what `fadeGeometry` made: detach the shared attributes and index first (and `keepFade`: its fade attribute, handed on). */
+export function releaseFadeGeometry(g: any, keepFade = false): void {
   const shared = g.userData?.treeFadeShared;
   if (shared) {
     for (const name of Object.keys(shared.attributes)) g.deleteAttribute(name);
     g.index = null;
   }
+  if (keepFade) g.deleteAttribute('treeFade');
   g.dispose();
 }
