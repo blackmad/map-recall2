@@ -1251,10 +1251,10 @@
      "triangles": 1495
     },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-1-29.kr.glb?asset=ab6eda878d9c6120",
-     "sha256": "ab6eda878d9c6120910666581616b45aaca1f1cfc40bae888ea17a16fb9bca1c",
-     "bytes": 561600,
-     "triangles": 25639,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-1-29.kr.glb?asset=faf58d2062b5aa3e",
+     "sha256": "faf58d2062b5aa3e0f0fd4d100c1f992c9340b91ec52b0e7061a449b213deb4a",
+     "bytes": 561416,
+     "triangles": 25635,
      "asOf": "2026-11-14"
     }
    }
