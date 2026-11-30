@@ -21,6 +21,22 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 
 - **Retired by this plan:** the design-units Ring route and its gate #399 (David will not be asked block by block); route A spec wiring, shader facades, the D1 describer, the design-units drawing path and belt-review field reads. Their data become seeds for the face pipeline. #402 can be closed unreviewed. `?designUnits=1` stays on main, default off, until the face pipeline replaces it. Perf end-game lanes 3–5 and further triangle or governor work are stopped until the recorder shows GPU-bound frames on a quiet machine.
 - **Smoothness P-A (recorder built 2026-11-29, push pending the gate):** Fable checkpoint 1 answer `docs/handoffs/fable-cp1-hitch-recorder-answer-20261129.md`. `engine/hitchRecorder.ts` + `hitchClassify.ts` (twelve classes, snapped holds, ms ranking), arrival marks at the install sites (step 0, measurement only, `?hitchRecorder=0`), hitch key `H` (files the last 10 s through `CanalFeedback.saveMany`; signed out it queues to ride end; on localhost also `POST /api/hitch-dump` → `artifacts/perf/hitch-dumps/`), `npm run perf:decode-hitch-dump`, the r25-f harness on the same classifier. Open: the analytics `perf` hitch fields are held (the analytics function rejects unknown fields and CI does not deploy functions; redeploy the function, then restore the `hitch` option in analytics/browser.ts); motion evenness/step error not computed yet; ground-slice timing approximate; GLTFLoader's internal parse not inside landmark-parse; no worker-message marks; a quiet-machine on/off overhead A/B (only the allocation test shows it is free so far; loaded runs were ±30 % noise). Then: the headed gate, and David's three-minute instrumented ride (P-B).
+- **David's second H ride (2026-11-30 morning; "does feel smoother but still tons of hitches"):**
+  - Ranking: `docs/handoffs/hitch-ranking-ride2-20261130.md`. 5 dumps on 42c010b, which has both fixes. One load; every press is within 100 s of it, so steady riding is still not covered. No machine-load field exists in production dumps.
+  - Against ride 1:
+    - frames ≥34 ms a minute: 250 → 122;
+    - long-frame ms a minute: 18.3 → 8.7 s;
+    - tree rebuilds' share: 21 % → 0.6 % (the trees change is confirmed);
+    - the governor held notch 0 and dpr 2 throughout.
+  - Now leading, as shares of long-frame time:
+    1. building-tile publish (`features-set` and `detail-regroup`, whole-set `setFeaturesNow`, plus the streamer's unmarked rAF flush and style): 16.5 % marked, about 30 % with the unmarked part;
+    2. `label-place`: 7.8 %;
+    3. `bases-baked` slices: 5.3 %, tied with one 267 ms GC.
+  - Lanes running:
+    - `lane/hitch-tiles-publish-20261130` (port 4481);
+    - `lane/hitch-labels-20261130` (port 4482).
+    - Each is to be proven on `perf:free-ride-hitches` with an off switch, or reverted.
+  - Next ride: press H at least 3 minutes after a load.
 - **Night of 2026-11-29 (executor):**
   - **Hitch causes ranked:** Fable checkpoint 3 (`docs/handoffs/fable-cp3-hitch-ranking-answer-20261129.md`) ranks the causes from David's 12 H dumps (89 s, two page loads). 1. Tree rebuilds: 154 a minute, in 75 % of frames ≥ 100 ms. 2. Feature delivery, base slices and single 18–53 MiB chunk uploads. 3. The governor excuse (sharpness only). GPU work is 0.8 % of long-frame ms.
   - **Merged 2026-11-30 (both measured on a loaded machine only):**
