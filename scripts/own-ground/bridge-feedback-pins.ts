@@ -84,6 +84,7 @@ export async function bridgeFeedbackRegressions(readExtract: Read, check: Check)
   await holeJunctionRegressions(readExtract, check);
   await bankDipRegressions(readExtract, check);
   await round396Regressions(readExtract, check);
+  await fbNight20261130Regressions(readExtract, check);
 }
 
 /**
@@ -531,3 +532,50 @@ export async function maxTopStep(readExtract: Read, opts: Record<string, boolean
 }
 /** De Clercqstraat over the Da Costagracht (BRU0108, 3b8ca68b): the note's ray across the seam, 3 m, east to west. */
 export const DECLERCQ_SEAM = { label: 'De Clercqstraat, the seam across the road at BRU0108 (3b8ca68b)', from: [4.8723308, 52.3713931] as [number, number], to: [4.8722881, 52.3713863] as [number, number], maxM: 0.03, pinMinM: 0.15 }; // measured 2026-11-20: 0.011 / 0.238
+
+/**
+ * Lane fb-night-20261130, feedback 434f9ae2 ("what's with the flying fence"): Korte Prinsengracht's east quay beside the
+ * Haarlemmer Houttuinen bridge (OSM way deck 7376117). One BGT kerb line runs from the bridge along the quay; classed a
+ * bridge kerb at its middle probe, the whole run was drawn on the deck's level, its Amsterdammertjes with it, a dotted
+ * fence 4 m over the street (roadSurfaces.ts kerbLevels). The pin: the highest kerb or bollard vertex over the riding
+ * surface within `half` m of the place stays under `maxM`; `kerbLevels: false` puts the fence back.
+ */
+export const FLYING_KERB = { label: 'Korte Prinsengracht east quay at the Haarlemmer Houttuinen (434f9ae2)', at: [4.88990, 52.38185] as [number, number], half: 14, maxM: 1.3, pinMinM: 3 }; // measured 2026-11-30: 1.05 / 4.88 (a bollard's 0.86 m on the 0.15 m kerb)
+export async function kerbFloat(readExtract: Read, opts: Record<string, boolean>, at: [number, number], half: number): Promise<number> {
+  const st = new GroundStore(readExtract, { roads: true, ...opts });
+  await st.init();
+  const [cx, cy] = toLocal(at[0], at[1]), key = st.cellAt(cx, cy);
+  const input = await st.cellInput(key, 0), cell = buildCell(input), h = input.surface.height;
+  let worst = 0;
+  for (const layer of ['kerb', 'bollard'] as const) {
+    const m = cell.layers[layer];
+    if (!m) continue;
+    for (let i = 0; i < m.positions.length; i += 3) {
+      const x = m.positions[i], y = m.positions[i + 1];
+      if (Math.abs(x - cx) > half || Math.abs(y - cy) > half) continue;
+      worst = Math.max(worst, m.positions[i + 2] - h(x, y));
+    }
+  }
+  return worst;
+}
+/**
+ * Lane fb-night-20261130, feedback 7c2b76a1 ("disconnected bridge"): the Javakade footbridge BRU1992 ("Word", 2 m wide)
+ * over the Lamonggracht's mouth. Its reach onto the east quay tested the approach's 2.5 m half-width, whose edges stayed
+ * over the skewed canal to the profile's end, so the deck hung short of the quay (decks.ts deckReach `deckWidth`). The
+ * pin: the cell reports no floating end for it; `reachDeckWidth: false` puts the floating east end back.
+ */
+export const LAMONG_BRIDGE = { id: 'BRU1992', label: 'Javakade footbridge over the Lamonggracht (7c2b76a1)', at: [4.92716, 52.37831] as [number, number] };
+export async function floatingDeckEnds(readExtract: Read, opts: Record<string, boolean>, at: [number, number], id: string): Promise<string[]> {
+  const st = new GroundStore(readExtract, { roads: true, ...opts });
+  await st.init();
+  const [cx, cy] = toLocal(at[0], at[1]);
+  return buildCell(await st.cellInput(st.cellAt(cx, cy), 0)).stats.bridges.floating.filter(f => f.startsWith(`${id}:`));
+}
+export async function fbNight20261130Regressions(readExtract: Read, check: Check): Promise<void> {
+  const k = FLYING_KERB, now = await kerbFloat(readExtract, {}, k.at, k.half), was = await kerbFloat(readExtract, { kerbLevels: false }, k.at, k.half);
+  check(now <= k.maxM, `${k.label}: highest kerb/bollard vertex ${now.toFixed(2)} m over the riding surface (<= ${k.maxM})`);
+  check(was >= k.pinMinM, `${k.label}: without kerbLevels ${was.toFixed(2)} m (>= ${k.pinMinM}, the pin is live)`);
+  const b = LAMONG_BRIDGE, ends = await floatingDeckEnds(readExtract, {}, b.at, b.id), before = await floatingDeckEnds(readExtract, { reachDeckWidth: false }, b.at, b.id);
+  check(ends.length === 0, `${b.id} (${b.label}): floating ends [${ends.join('; ')}] (none)`);
+  check(before.length > 0, `${b.id}: without reachDeckWidth ${before.length} floating end(s) (>= 1, the pin is live)`);
+}

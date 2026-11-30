@@ -3,6 +3,19 @@
   "notes": [
     {
       "date": "2026-11-30",
+      "title": "Kerb posts back on the ground, and a footbridge that reaches the quay",
+      "text": "Along the Korte Prinsengracht beside the Haarlemmer Houttuinen bridge, a row of kerb and Amsterdammertje posts used to hang about 4 m in the air, because it took its height from the bridge deck. Each post now takes the bridge's height only on the bridge itself. The little footbridge where Javakade crosses the mouth of the Lamonggracht ended in the water on its east side; it now reaches both quays.",
+      "where": [4.8888, 52.3818],
+      "images": [
+        {
+          "src": "whats-new/2026-11-30-kerb-posts.jpg",
+          "alt": "Korte Prinsengracht beside the Haarlemmer Houttuinen bridge: before, a raised kerb run with posts high above the quay; after, the posts stand on the street",
+          "caption": "Korte Prinsengracht: before left, after right"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
       "title": "Windows on the Victoria Hotel's Damrak wing",
       "text": "The lower wing of Park Plaza Victoria, along Damrak beside the station, was a blank beige wall. It now has the same arched ground-floor windows, pedimented first-floor windows and cornice as the rest of the hotel.",
       "where": [4.8983, 52.3765]
