@@ -213,3 +213,56 @@ export function treeVanishes(frames: readonly TreeFrame[], { minBefore = 100, fr
 }
 /** Share of frames read from the air (aerialView.ts), 0..1. */
 export const aerialShare = (frames: readonly TreeFrame[]): number => frames.length ? +(frames.filter(f => f[3]).length / frames.length).toFixed(3) : 0;
+
+/**
+ * Tree work from page load, the way David's dumps are read (lane harness-real-trees 2026-11-30): `tree-rebuild` marks
+ * (stored by the recorder at >= 0.5 ms) per `bucketMs` window from `from`, split by mark id (`cells`, `cells-idle`,
+ * `cells-redetail`, `hook-*` ...). `seconds` is the window's length inside [from, to), so a short last window is not
+ * read as a quiet one; per-minute rates are n / seconds * 60.
+ */
+export interface TreeWindow { fromS: number; seconds: number; n: number; ms: number; perMin: number; msPerMin: number; byId: Record<string, { n: number; ms: number }> }
+export function treeMarksByWindow(marks: readonly { t: number; ms: number; kind: string; id?: string | null }[], { from = 0, to, bucketMs = 60_000 }: { from?: number; to: number; bucketMs?: number }): TreeWindow[] {
+  const out: TreeWindow[] = [];
+  const r1 = (x: number) => Math.round(x * 10) / 10;
+  for (let a = from; a < to; a += bucketMs) {
+    const b = Math.min(to, a + bucketMs), seconds = (b - a) / 1000;
+    const w: TreeWindow = { fromS: r1((a - from) / 1000), seconds: r1(seconds), n: 0, ms: 0, perMin: 0, msPerMin: 0, byId: {} };
+    for (const m of marks) {
+      if (m.kind !== 'tree-rebuild' || m.t < a || m.t >= b) continue;
+      w.n++; w.ms += m.ms;
+      const e = (w.byId[m.id ?? '?'] ??= { n: 0, ms: 0 });
+      e.n++; e.ms += m.ms;
+    }
+    w.ms = r1(w.ms);
+    for (const e of Object.values(w.byId)) e.ms = r1(e.ms);
+    w.perMin = seconds > 0 ? Math.round(w.n / seconds * 60) : 0;
+    w.msPerMin = seconds > 0 ? Math.round(w.ms / seconds * 60) : 0;
+    out.push(w);
+  }
+  return out;
+}
+
+/** How often a per-second series crosses `at` (the trees' crown-detail step is camera zoom 18: `cells-redetail`). */
+export function crossings(values: readonly number[], at: number): number {
+  let n = 0;
+  for (let i = 1; i < values.length; i++) if ((values[i - 1] >= at) !== (values[i] >= at)) n++;
+  return n;
+}
+
+/** The resident tree set over a ride, from the harness's per-second trees samples: placed trees and cell instances. */
+export interface TreeResident { samples: number; placedP50: number; placedMax: number; instancesP50: number; instancesMax: number; zoomP50: number; pitchP50: number }
+export function treeResident(samples: readonly { placed: number; instances: number; zoom: number; pitch: number }[]): TreeResident | null {
+  if (!samples.length) return null;
+  const med = (k: 'placed' | 'instances' | 'zoom' | 'pitch') => { const s = samples.map(x => x[k]).sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
+  return { samples: samples.length, placedP50: med('placed'), placedMax: Math.max(...samples.map(s => s.placed)), instancesP50: med('instances'), instancesMax: Math.max(...samples.map(s => s.instances)), zoomP50: med('zoom'), pitchP50: med('pitch') };
+}
+
+/** Durations (ms) over a ride: calls a minute, quantiles, ms a minute, and how many reach the recorder's 0.5 ms store threshold. */
+export interface DurationStats { n: number; perMin: number; p50: number; p90: number; max: number; msPerMin: number; stored: number; storedPerMin: number }
+export function durationStats(values: readonly number[], minutes: number, storeMs = 0.5): DurationStats | null {
+  if (!values.length) return null;
+  const s = [...values].sort((a, b) => a - b), q = (p: number) => s[Math.min(s.length - 1, Math.floor(p * s.length))];
+  const r2 = (x: number) => Math.round(x * 100) / 100, per = (x: number) => (minutes > 0 ? Math.round(x / minutes) : 0);
+  const stored = s.filter(v => v >= storeMs).length;
+  return { n: s.length, perMin: per(s.length), p50: r2(q(0.5)), p90: r2(q(0.9)), max: r2(s[s.length - 1]), msPerMin: per(s.reduce((a, b) => a + b, 0)), stored, storedPerMin: per(stored) };
+}

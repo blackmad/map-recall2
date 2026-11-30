@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { aerialShare, evidenceFromCapture, kindOfCall, markStats, residentSummary, summariseHitches, treeVanishes, type HitchCapture, type TreeFrame } from './freeRideHitches.ts';
+import { aerialShare, crossings, durationStats, evidenceFromCapture, kindOfCall, markStats, residentSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes, type HitchCapture, type TreeFrame } from './freeRideHitches.ts';
 
 const steady = (n: number, from = 0, ms = 8.3): [number, number][] => Array.from({ length: n }, (_, i) => [from + (i + 1) * ms, ms] as [number, number]);
 
@@ -121,4 +121,37 @@ test('treeVanishes: a drop to nothing is one episode, with its length and whethe
   assert.equal(treeVanishes([[0, 5000, 0, 1], [16, 600, 0, 0]]).length, 0);
   assert.equal(treeVanishes([[0, 5000, 0, 1], [16, 0, 4000, 1]]).length, 0);
   assert.equal(aerialShare(f), 0.571);
+});
+
+test('treeMarksByWindow: tree-rebuild marks per window from load, by id, short last window rated by its length', () => {
+  const marks = [
+    { t: 1000, ms: 0.8, kind: 'tree-rebuild', id: 'cells' }, { t: 2000, ms: 0.6, kind: 'tree-rebuild', id: 'cells-idle' },
+    { t: 3000, ms: 5, kind: 'label-place', id: null }, { t: 61_000, ms: 1.2, kind: 'tree-rebuild', id: 'cells' },
+    { t: 70_000, ms: 70, kind: 'tree-rebuild', id: 'cells' }, { t: 95_000, ms: 1, kind: 'tree-rebuild', id: 'late' },
+  ];
+  const w = treeMarksByWindow(marks, { from: 0, to: 90_000 });
+  assert.equal(w.length, 2);
+  assert.deepEqual(w[0].byId, { cells: { n: 1, ms: 0.8 }, 'cells-idle': { n: 1, ms: 0.6 } });
+  assert.equal(w[0].perMin, 2);
+  assert.equal(w[1].seconds, 30);
+  assert.equal(w[1].n, 2);
+  assert.equal(w[1].perMin, 4);
+  assert.equal(w[1].msPerMin, 142);
+});
+
+test('crossings counts each pass over the threshold both ways', () => {
+  assert.equal(crossings([17.9, 18.1, 18.2, 17.5, 18], 18), 3);
+  assert.equal(crossings([], 18), 0);
+});
+
+test('treeResident: medians and maxima of the per-second trees samples', () => {
+  const r = treeResident([{ placed: 10, instances: 60, zoom: 17.5, pitch: 60 }, { placed: 30, instances: 200, zoom: 18.2, pitch: 62 }, { placed: 20, instances: 100, zoom: 18, pitch: 61 }]);
+  assert.deepEqual(r, { samples: 3, placedP50: 20, placedMax: 30, instancesP50: 100, instancesMax: 200, zoomP50: 18, pitchP50: 61 });
+  assert.equal(treeResident([]), null);
+});
+
+test('durationStats: rates per minute and the share the recorder would store', () => {
+  const d = durationStats([0.2, 0.3, 0.6, 1.0], 2)!;
+  assert.deepEqual(d, { n: 4, perMin: 2, p50: 0.6, p90: 1, max: 1, msPerMin: 1, stored: 2, storedPerMin: 1 });
+  assert.equal(durationStats([], 1), null);
 });
