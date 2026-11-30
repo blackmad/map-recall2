@@ -1,4 +1,5 @@
 import { drapeRange, FRONT_MAX_RAISE_M } from './ownGround/placement.js';
+import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled } from './segmentedGrouping.js';
 import type { HeightFn } from './ownGround/surface.js';
 import { kitFadeFlag } from './engine/popFade';
 import { BuildingContextIndex } from './buildingContextIndex.js';
@@ -1018,14 +1019,28 @@ export class ThreeBuildings {
       // The index is built only if some group's context must be recomputed (contextFor).
       this.contextIndex = undefined;
       this.contextFeatures = features;
-      this.contextChanges = this.changedBoxes(this.lastFeatures, features);
+      const changed = this.tilesPublish ? changedBySegments(this.lastFeatures, features) : null;
+      this.contextChanges = changed ? changed.map(f => this.boundsFor(f)) : this.changedBoxes(this.lastFeatures, features);
     } else this.contextChanges = [];
-    const groups = new Map<string, Feature[]>();
-    const kitParts: Feature[] = [];
-    this.groupCached(features, groups, kitParts);
-    if (kitParts.length) groups.set(KIT_KEY, kitParts);
-    // Houseboats ride along with the resident building tiles, one chunk per tile.
-    if (this.boatTiles.size) for (const feature of features) { const g = this.groupOf(feature); if (g.tile !== null && this.boatTiles.has(g.tile)) groups.set(BOAT_PREFIX + g.tile, NO_SOURCE); }
+    // `?tilesPublish` (segmentedGrouping.ts, default on): the streamer's list carries its tiles, each grouped once and
+    // reused until a detail tile, baked cell or houseboat id it reads changes. Same groups, same order, same lists.
+    const segments = this.tilesPublish ? segmentsOf(features) : null;
+    let groups: Map<string, Feature[]>;
+    if (segments) {
+      this.bakedSources = new Map();
+      const gate = this.bakedGate && this.look === 'photo' ? this.bakedGate : null;
+      const grouping = (this.grouper ??= new SegmentedGrouper<Feature>(f => this.groupOf(f), KIT_KEY, BOAT_PREFIX, NO_SOURCE))
+        .group(segments, { detailTiles: this.detailTiles, hidden: KIT_HIDE_SET, boatIds: this.boatIds, boatTiles: this.boatTiles, gate });
+      groups = grouping.groups;
+      this.bakedSources = grouping.bakedSources;
+    } else {
+      groups = new Map<string, Feature[]>();
+      const kitParts: Feature[] = [];
+      this.groupCached(features, groups, kitParts);
+      if (kitParts.length) groups.set(KIT_KEY, kitParts);
+      // Houseboats ride along with the resident building tiles, one chunk per tile.
+      if (this.boatTiles.size) for (const feature of features) { const g = this.groupOf(feature); if (g.tile !== null && this.boatTiles.has(g.tile)) groups.set(BOAT_PREFIX + g.tile, NO_SOURCE); }
+    }
     this.lastFeatures = features;
     this.sourceGroups = groups;
     this.coarseIndex.clear();
@@ -1065,6 +1080,9 @@ export class ThreeBuildings {
     for (const key of this.coarseIndex.keysOf(tile)) if (this.chunks.get(key)?.mesh && !(settled && this.fading.has(key))) return true;
     return !this.coarseSplit && !!this.chunks.get(`${COARSE_PREFIX}${tile}`)?.mesh && !(settled && this.fading.has(`${COARSE_PREFIX}${tile}`));
   }
+  /** `?tilesPublish=0` regroups the whole resident list on every call (segmentedGrouping.ts). */
+  private readonly tilesPublish = tilesPublishEnabled();
+  private grouper: SegmentedGrouper<Feature> | null = null;
   private readonly groupInfo = new WeakMap<Feature, FeatureGroupInfo>();
   private groupOf(feature: Feature): FeatureGroupInfo {
     const held = this.groupInfo.get(feature);
@@ -1693,7 +1711,7 @@ export class ThreeBuildings {
 
   private currentSource(key: string, source: readonly Feature[]): boolean {
     const latest = this.sourceGroups.get(key);
-    return !!latest && latest.length === source.length && latest.every((f, i) => f === source[i]);
+    return !!latest && (latest === source || latest.length === source.length && latest.every((f, i) => f === source[i]));
   }
 
   private readonly footprintBounds = new WeakMap<Feature, [number, number, number, number]>();
@@ -1724,7 +1742,7 @@ export class ThreeBuildings {
   private cachedContextFor(cacheKey: string, source: readonly Feature[]): Feature[] {
     const held = this.contextCache.get(cacheKey);
     const PAD = 1e-6;
-    if (held && held.boats === this.boatIds && held.source.length === source.length && held.source.every((f, i) => f === source[i])) {
+    if (held && held.boats === this.boatIds && (held.source === source || held.source.length === source.length && held.source.every((f, i) => f === source[i]))) {
       const [x0, y0, x1, y1] = held.box;
       if (!this.contextChanges.some(b => b[2] >= x0 - PAD && b[0] <= x1 + PAD && b[3] >= y0 - PAD && b[1] <= y1 + PAD)) return held.context;
     }
