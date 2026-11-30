@@ -50,7 +50,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - **Bench** (`scripts/perf/tree-hook-bench.ts`, 40 k trees): crossing 15–34 ms + 47 MB → 2.1 ms + 0 MB; first-fill worst frame 66.6 → 8.8 ms.
     - **Browser harness:** no difference, because it holds only about 500 trees.
     - **New marks:** `tree-rebuild` ids `cells-redetail`, `hook-*` and `cells-sync*` will name the step on his next ride.
-    - **`?treesAerialCells=0` A/B:** no street regression. The cells path is 3x cheaper across the aerial threshold.
+    - **`?treesAerialCells=0` A/B: inconclusive** in both directions. The harness holds about 500 trees and does not reproduce David's tree load. His dumps still show slices going 766 → 1,519 → 1,870 a minute across that change. Next: `lane/harness-real-trees-20261130` (port 4489) makes the harness ride like David, then re-runs this A/B and the two new switches.
     - **Open:**
       - the 1,000 `cells` + 1,000 `cells-idle` a minute in David's dumps (the harness can't reproduce them);
       - a harness that holds David's tree load (start flight, wider view, longer ride);
