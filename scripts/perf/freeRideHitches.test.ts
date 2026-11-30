@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { frameArrivals, causeTable, bandOf, eyeAt, placeDistanceM, placeOfMark, poseIsReal, reachSummary, aerialShare, crossings, durationStats, evidenceFromCapture, kindOfCall, markStats, residentSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes, type HitchCapture, type TreeFrame } from './freeRideHitches.ts';
 import { clipEvidence } from './hitchUnion.ts';
+import * as coarse from '../../src/canalRecall/coarseSplit.ts';
+import { coarseBoxOf as coarseBoxHere, tileBoxOf as tileBoxHere } from './freeRideHitches.ts';
 
 const steady = (n: number, from = 0, ms = 8.3): [number, number][] => Array.from({ length: n }, (_, i) => [from + (i + 1) * ms, ms] as [number, number]);
 
@@ -255,4 +257,10 @@ test('clipEvidence keeps the range and the pressure state in force at its start'
   assert.equal(c.marks.length, 1);
   assert.deepEqual(c.pressure, [{ t: 10, state: 'fair' }, { t: 12, state: 'critical' }]);
   assert.deepEqual(c.steal?.map(x => x.t), [19]);
+});
+
+test('the restated tile and coarse-key readers match coarseSplit.ts', () => {
+  for (const t of ['8415/5385', '8416/5384']) assert.deepEqual(tileBoxHere(t), coarse.tileBoxOf(t));
+  assert.deepEqual(tileBoxHere('33660/21541', 16), coarse.tileBoxOf('33660/21541', 16));
+  for (const k of ['coarse:8415/5385', 'coarse:8415/5385~0_0', 'coarse:8415/5385~-3_2', 'near:1/2']) assert.deepEqual(coarseBoxHere(k), coarse.coarseBoxOf(k));
 });

@@ -5,7 +5,6 @@
 
 import { classifyHitches, learnPeriod, type Hitch, type HitchEvidence, type HitchSummary, type Mark, type RafRow } from '../../src/canalRecall/engine/hitchClassify.ts';
 import { HR_FLAG } from '../../src/canalRecall/engine/hitchRecorder.ts';
-import { coarseBoxOf, tileBoxOf } from '../../src/canalRecall/coarseSplit.ts';
 import { cellBounds, parseCellKey } from '../../src/canalRecall/world/cellGrid.ts';
 
 export type { Hitch, HitchSummary } from '../../src/canalRecall/engine/hitchClassify.ts';
@@ -379,6 +378,27 @@ export function reachSummary(
   }
   for (const q of Object.values(out.requests)) q.perMin = r1(q.n / minutes);
   return out;
+}
+
+// The harness runs under plain node (type stripping, no tsx resolver), so coarseSplit.ts (its `./world/cellGrid.js`
+// import) cannot be loaded here: its two key readers are restated, tested against it in freeRideHitches.test.ts.
+/** [west, south, east, north] of tile `x/y` at `zoom` (coarseSplit.ts tileBoxOf). */
+export function tileBoxOf(tile: string, zoom = 14): Box | null {
+  const [x, y] = tile.split('/').map(Number);
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+  const n = 2 ** zoom, latOf = (t: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * t) / n))) * 180) / Math.PI;
+  return [(x / n) * 360 - 180, latOf(y + 1), ((x + 1) / n) * 360 - 180, latOf(y)];
+}
+/** The ground of a coarse key `coarse:x/y[~i_j]`: its z14 tile cut to its world cell (coarseSplit.ts coarseBoxOf). */
+export function coarseBoxOf(key: string): Box | null {
+  if (!key.startsWith('coarse:')) return null;
+  const rest = key.slice(7), at = rest.indexOf('~');
+  const box = tileBoxOf(at < 0 ? rest : rest.slice(0, at));
+  if (!box || at < 0) return box;
+  let c: Box;
+  try { const [i, j] = parseCellKey(rest.slice(at + 1)); c = cellBounds(i, j); } catch { return box; }
+  const out: Box = [Math.max(box[0], c[0]), Math.max(box[1], c[1]), Math.min(box[2], c[2]), Math.min(box[3], c[3])];
+  return out[0] <= out[2] && out[1] <= out[3] ? out : box;
 }
 
 /** Building-tile chunk keys (threeBuildingsBrowser.ts): `x/y` (z14), `near:` and `extras:` (z16 desktop), `boats:` (z14), `coarse:`. */
