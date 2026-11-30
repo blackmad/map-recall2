@@ -51,3 +51,40 @@ Each lane must prove its change on `perf:free-ride-hitches` with an aerial ride 
 ## For the next ride
 
 Ride at street level as well as from the air, and press H at least 3 minutes after a page load. The street presses are the ones that will show whether the ride-2 publish and label fixes landed on his machine.
+
+## David's three reports from this ride (2026-11-30, via the planner)
+
+He also wrote "the bike feels slower", "all the trees sometimes disappear at once" and "roads take a while to pop in and I see water first". No feedback notes are newer than these dumps, so the reports are about this ride.
+
+### 1. Bike slower: not in the simulation, measured from his own dumps
+
+Measured on his machine, from each dump's rider position and speed fields:
+
+- **Top speed:** `v` is 88.2 on all three rides.
+- **Ground covered per wall-clock second while moving, by dump:**
+  - ride 1 (5335bac): 32–88;
+  - ride 2 (42c010b): 58–84;
+  - ride 3 (50c7a04329): 66–101, and 79–91 at cruise.
+- **Time lost to the 50 ms dt clamp:** ride 1 up to 24 %; ride 2 up to 7 %; ride 3 up to 7.5 %, and ≤ 3 % at cruise.
+
+The bike now covers ground at least as fast as before.
+
+What differs is the eye:
+
+- **The camera was high.** Ride 3 is 64–100 % aerial (the eye ≥ 60 m and the reach ≥ 1.5 km; `aerialView.ts`). Rides 1 and 2 were 0 % aerial. The same speed reads slower from a high eye.
+- **First person since 11-29 (8018577cb2).** The first-person field of view is 65° instead of 72°. A narrower lens also reads slower. The off switch is `?fpsFov=72`, which David can compare.
+- **Trees.** Fewer roadside trees (the instance count fell about 55 % at street level) is a third, unmeasured motion cue.
+
+No speed constant, physics or walk-state change is implicated. The walk cap only applies on foot-only bridges, and the walk state would show in `v`, which it does not.
+
+### 2. Trees vanish at once: sent to lane hitch-aerial-trees, ahead of its hitch work
+
+- **Hypothesis:** at street level, trees are drawn by `treeCells.ts` (since 11-30). From the air they use the `'air'` incremental assembly. Crossing the aerial threshold swaps the whole set between the two paths.
+- **Evidence:** one window of the ride sits on the threshold (64 % aerial).
+- **What the lane does:** reproduce it, name the trigger, and either fix it or turn the `treesTiles` default off.
+
+### 3. Roads late, water first: sent to lane hitch-aerial-ground, ahead of its hitch work
+
+- **What the lane measures:** the time from a ground cell entering view to its roads being drawn, on 50c7a04329 against 0bf3db16fa, the build before last night.
+- **Idle-budget competition:** the lane checks whether trees or the building publish now compete with ground installs for the idle budget.
+- **Why this fits:** from the air, ground slices are 14 % of long-frame time.
