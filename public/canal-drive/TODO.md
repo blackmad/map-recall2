@@ -33,7 +33,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     2. `label-place`: 7.8 %;
     3. `bases-baked` slices: 5.3 %, tied with one 267 ms GC.
   - Lanes running:
-    - `lane/hitch-tiles-publish-20261130` (port 4481);
+    - `lane/hitch-tiles-publish-20261130` (port 4481). The `tiles-publish` marks (style/flush/deliver) are merged (a4e0fc4d1a), using bit 31, the last free bit of the kind mask; the next kind needs a wider mask. The proportional-publish fix (`-fix` branch, bd9f5fe1c8, `?tilesPublish=0`) showed no recorder gain at the harness's ~3 k resident buildings, so it is held. It is being re-measured at David's 20–36 k;
     - `lane/hitch-labels-20261130` (port 4482).
     - Each is to be proven on `perf:free-ride-hitches` with an off switch, or reverted.
   - Next ride: press H at least 3 minutes after a load.
