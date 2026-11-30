@@ -51,3 +51,21 @@ test('a gap in the stamps splits the load into windows, each classified alone (t
   assert.equal(l.summary.counts.h100, 0);
   assert.ok(l.summary.minutes > 0.15 && l.summary.minutes < 0.18, String(l.summary.minutes));
 });
+
+test('the union takes the machine reading once over the load\'s windows, pressure and steal de-duplicated by stamp', () => {
+  const a1 = rows(10_000, 20_000, null), a2 = rows(14_000, 24_000, null);
+  const load = 1_800_000_000_000;
+  const pressure = [{ t: 9_000, state: 'nominal' }, { t: 17_000, state: 'serious' }];
+  const steal = (a: number, b: number) => Array.from({ length: (b - a) / 1000 }, (_, i) => ({ t: a + 1000 * (i + 1), med: 2, max: 5, n: 4 }));
+  const info = { cores: 12, pressureStatus: 'observing' };
+  const loads = unionByLoad([
+    { label: 'a1', header: { loadWall: load, end: 20_000 }, evidence: { ...ev(a1), pressure, steal: steal(10_000, 20_000), machineInfo: info } },
+    { label: 'a2', header: { loadWall: load, end: 24_000 }, evidence: { ...ev(a2), pressure: pressure.slice(1), steal: steal(14_000, 24_000), machineInfo: info } },
+  ]);
+  assert.equal(loads.length, 1);
+  const m = loads[0].summary.machine!;
+  assert.equal(loads[0].evidence.pressure!.length, 2);
+  assert.equal(m.steal!.seconds, 14);
+  assert.equal(m.pressureWorst, 'serious');
+  assert.ok(Math.abs(m.pressure!.nominal - 0.5) < 0.01 && Math.abs(m.pressure!.serious - 0.5) < 0.01, JSON.stringify(m.pressure));
+});

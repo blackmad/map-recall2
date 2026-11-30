@@ -6,7 +6,10 @@
 //     row, declared upload, program and geometry/texture deltas, detail notch, pixel ratio, camera eye, bearing, speed;
 //   - one row per arrival mark of at least 0.5 ms or 64 kB (2,048 rows): `hitchMark(kind, t0, ms, bytes?, id?)`, which is
 //     also the arrival scheduler's future `spent()` (migration step 0: account only, no behaviour change);
-//   - long-animation-frame entries (64 rows), the 1 Hz FinalizationRegistry GC canary, and a 4 Hz heap sample.
+//   - long-animation-frame entries (64 rows), the 1 Hz FinalizationRegistry GC canary, and a 4 Hz heap sample;
+//   - machine pressure (dump v3): Compute Pressure 'cpu' state changes (256 rows, `pressure(t, state)`), and a per-second
+//     main-thread steal sample (512 rows): the median and max of ≤ 4 Hz MessageChannel round trips minus our own frame
+//     callbacks' ms meanwhile (`steal(ms)`, `stealSecond(t)`), i.e. how long the page waited for a thread it did not use.
 // `dumpLast(seconds)` encodes the last seconds as one string, `"hr1:" + base64(deflate-raw(binary))`, for a feedback
 // note's `context.hitch` (a Firestore map takes no typed arrays and indexes every array element); `decodeDump` reverses
 // it and `evidenceOf` turns it into hitchClassify.ts's neutral evidence, the one classifier the harness also uses.
@@ -61,6 +64,13 @@ export const FRAME_SLOTS = 8192;
 export const EVENT_SLOTS = 2048;
 export const LOAF_SLOTS = 64;
 export const HEAP_SLOTS = 512;
+export const PRESSURE_SLOTS = 256;
+export const STEAL_SLOTS = 512;
+/** Compute Pressure states; dumps store the index (0 = no reading). Append only. */
+export const PRESSURE_STATES = ['unknown', 'nominal', 'fair', 'serious', 'critical'] as const;
+export type PressureState = typeof PRESSURE_STATES[number];
+/** Steal samples kept per second (the probe runs at 4 Hz; spare room for timer catch-up). */
+const STEAL_SCRATCH = 16;
 /**
  * The label table's capacity. Labels are interned, never recycled while a ring row points at them (format v2): v1 reused
  * 256 slots as a ring while older LoAF and event rows still pointed at them, so 26-35 % of LoAF script ms in David's
@@ -70,8 +80,12 @@ export const HEAP_SLOTS = 512;
 export const LABEL_SLOTS = 4096;
 /** The overflow label's index (slot 1; 0 = none). */
 export const LABEL_OTHER = 1;
-/** The dump format: 2 = interned labels, bpTop as Uint16 (v1: a 256-slot ring, bpTop Uint8). Both decode alike. */
-export const DUMP_VERSION = 2;
+/**
+ * The dump format: 3 = v2 plus the `pressure` and `steal` groups (machine pressure); 2 = interned labels, bpTop as Uint16
+ * (v1: a 256-slot ring, bpTop Uint8). All decode alike: groups are appended after the v2 ones, so a v2 reader ignores
+ * them, and a v1/v2 dump decodes with both groups empty.
+ */
+export const DUMP_VERSION = 3;
 /** A mark is stored as an event from this many ms or bytes; smaller work still adds to its frame's ms and mask. */
 export const EVENT_MIN_MS = 0.5;
 export const EVENT_MIN_BYTES = 64 * 1024;
@@ -135,6 +149,21 @@ export class HitchRecorder {
   heaps = 0;
   private heapDistinct = 0;
   private lastHeap = -1;
+  // ---- machine pressure: Compute Pressure state changes, and the per-second main-thread steal ----
+  readonly pt = new Float64Array(PRESSURE_SLOTS);
+  readonly pstate = new Uint8Array(PRESSURE_SLOTS);
+  pressures = 0;
+  private lastPressure = -1;
+  /** What the page's Compute Pressure observer did: 'absent', 'starting', 'observing', 'rejected: <name>', 'off'. */
+  pressureStatus = 'off';
+  readonly st = new Float64Array(STEAL_SLOTS);
+  /** Median and max steal of the second, 0.02 ms units; samples taken. */
+  readonly smed = new Uint16Array(STEAL_SLOTS);
+  readonly smax = new Uint16Array(STEAL_SLOTS);
+  readonly sn = new Uint8Array(STEAL_SLOTS);
+  steals = 0;
+  private readonly stealBuf = new Float64Array(STEAL_SCRATCH);
+  private stealN = 0;
   // ---- labels: strings by reference; 0 = none ----
   readonly labels: (string | null)[] = [null, 'other'];
   private readonly labelIndex = new Map<string, number>([['other', LABEL_OTHER]]);
@@ -147,11 +176,11 @@ export class HitchRecorder {
   private row = 0;
   /**
    * Double scratch in a typed array, never boxed: [entry, pending arrival ms, pending upload kB, eye x, eye y, mark t0,
-   * mark ms, participant start, end of the last main-thread work the recorder saw]. Doubles passed to a call V8 did not inline are boxed by the caller (a HeapNumber each),
+   * mark ms, participant start, end of the last main-thread work the recorder saw, frame callback ms summed ever]. Doubles passed to a call V8 did not inline are boxed by the caller (a HeapNumber each),
    * so the frame-path API takes none: phases are `open`/`close(slot)`, marks `begin()`/`end(kind)`, motion is written
    * into `motion` and committed. `mark(kind, t0, ms)` and `setMotion` remain for after-the-fact and off-frame callers.
    */
-  private readonly d = new Float64Array(9);
+  private readonly d = new Float64Array(10);
   /** Phase slot start times, and an inner slot's value at open (openExcept). */
   private readonly ps = new Float64Array(8);
   private readonly psIn = new Uint16Array(8);
@@ -247,6 +276,7 @@ export class HitchRecorder {
     const end = this.now();
     this.cpu[i] = q02(end - this.d[0]);
     this.d[8] = end;
+    this.d[9] += end - this.d[0];
     let f = flags | this.sFlags;
     if (this.keyPending) { f |= HR_FLAG.hitchKey; this.keyPending = false; }
     this.flags[i] = f;
@@ -393,6 +423,34 @@ export class HitchRecorder {
   }
   /** Heap values that change between 4 Hz samples look precise (Chrome otherwise buckets and caches them). */
   heapPrecise(): boolean { return this.heapDistinct >= 3; }
+  /** Frame callback ms summed since the recorder began (the steal probe subtracts our own frames from its round trips). */
+  ownFrameMs(): number { return this.d[9]; }
+  /** A Compute Pressure 'cpu' reading; stored only when the state changes. */
+  pressure(t: number, state: string): void {
+    const k = PRESSURE_STATES.indexOf(state as PressureState);
+    const v = k < 0 ? 0 : k;
+    if (v === this.lastPressure) return;
+    this.lastPressure = v;
+    const i = this.pressures & (PRESSURE_SLOTS - 1);
+    this.pt[i] = t; this.pstate[i] = v;
+    this.pressures++;
+  }
+  /** One steal probe: scheduling delay (ms) the page did not spend in its own frames. */
+  steal(ms: number): void {
+    if (this.stealN < STEAL_SCRATCH) this.stealBuf[this.stealN++] = ms > 0 ? ms : 0;
+  }
+  /** Close the second at `t`: its median and max steal become one row (none when no probe landed). */
+  stealSecond(t: number): void {
+    const n = this.stealN;
+    if (!n) return;
+    const b = this.stealBuf;
+    // Insertion sort of ≤ 16 values, in place.
+    for (let a = 1; a < n; a++) { const x = b[a]; let c = a - 1; while (c >= 0 && b[c] > x) { b[c + 1] = b[c]; c--; } b[c + 1] = x; }
+    const i = this.steals & (STEAL_SLOTS - 1);
+    this.st[i] = t; this.smed[i] = q02(b[n >> 1]); this.smax[i] = q02(b[n - 1]); this.sn[i] = n;
+    this.steals++;
+    this.stealN = 0;
+  }
   /** The hitch key: the next row carries the flag, and the press is an event. */
   hitchKey(t: number): void {
     this.keyTimes.push(t);
@@ -424,12 +482,17 @@ export class HitchRecorder {
     ];
   }
   heapColumns(): Column[] { return [{ name: 't', a: this.ht, w: 1 }, { name: 'mb', a: this.hmb, w: 1 }]; }
+  pressureColumns(): Column[] { return [{ name: 't', a: this.pt, w: 1 }, { name: 'state', a: this.pstate, w: 1 }]; }
+  stealColumns(): Column[] {
+    return [{ name: 't', a: this.st, w: 1 }, { name: 'med', a: this.smed, w: 1 }, { name: 'max', a: this.smax, w: 1 }, { name: 'n', a: this.sn, w: 1 }];
+  }
 
-  /** Copy the rows of one ring whose stamp is at least `from`, oldest first. */
-  private static take(cols: Column[], tcol: Float64Array, written: number, size: number, from: number): Column[] {
+  /** Copy the rows of one ring whose stamp is at least `from`, oldest first; `carry` adds the last row before `from` (a state's value at the start). */
+  private static take(cols: Column[], tcol: Float64Array, written: number, size: number, from: number, carry = false): Column[] {
     let n = 0;
     const have = Math.min(written, size);
     while (n < have && tcol[(written - 1 - n) & (size - 1)] >= from) n++;
+    if (carry && n < have) n++;
     const first = written - n;
     return cols.map(c => {
       const Ctor = c.a.constructor as new (n: number) => Column['a'];
@@ -449,13 +512,17 @@ export class HitchRecorder {
       header: {
         v: DUMP_VERSION, from, end, period: this.period, origin: this.origin, keyTimes: this.keyTimes.filter(k => k >= from),
         heapPrecise: this.heapPrecise(), kinds: [...HITCH_KINDS], phaseSlots: [...PHASE_SLOTS], invokers: [...INVOKERS],
-        flags: { ...HR_FLAG }, units: { lag: 0.02, cpu: 0.02, ph: 0.02, bpMs: 0.02, arrMs: 0.02, upKB: 1, pr: 1 / 64, brg: 0.01, v: 0.01 },
+        flags: { ...HR_FLAG }, units: { lag: 0.02, cpu: 0.02, ph: 0.02, bpMs: 0.02, arrMs: 0.02, upKB: 1, pr: 1 / 64, brg: 0.01, v: 0.01, med: 0.02, max: 0.02 },
+        pressureStates: [...PRESSURE_STATES], pressureStatus: this.pressureStatus,
+        hardwareConcurrency: (globalThis as { navigator?: { hardwareConcurrency?: number } }).navigator?.hardwareConcurrency ?? null,
         ...header,
       },
       frames: HitchRecorder.take(this.frameColumns(), this.t, this.frames, FRAME_SLOTS, from),
       events: HitchRecorder.take(this.eventColumns(), this.et, this.events, EVENT_SLOTS, from),
       loaf: HitchRecorder.take(this.loafColumns(), this.lt, this.loafs, LOAF_SLOTS, from),
       heap: HitchRecorder.take(this.heapColumns(), this.ht, this.heaps, HEAP_SLOTS, from),
+      pressure: HitchRecorder.take(this.pressureColumns(), this.pt, this.pressures, PRESSURE_SLOTS, from, true),
+      steal: HitchRecorder.take(this.stealColumns(), this.st, this.steals, STEAL_SLOTS, from),
       labels: [...this.labels],
     };
   }
@@ -478,8 +545,12 @@ export class HitchRecorder {
 export interface HitchSnapshot {
   header: Record<string, unknown>;
   frames: Column[]; events: Column[]; loaf: Column[]; heap: Column[];
+  /** Dump v3; absent in a snapshot built by an older encoder (tests write v2 dumps this way). */
+  pressure?: Column[]; steal?: Column[];
   labels: (string | null)[];
 }
+/** Column groups in byte order: the v2 four, then v3's two (a v2 reader stops after `heap`). */
+const GROUPS = ['frames', 'events', 'loaf', 'heap', 'pressure', 'steal'] as const;
 
 // ---- binary ----
 const TYPES: Record<string, new (b: ArrayBuffer, o?: number, n?: number) => Column['a']> = {
@@ -488,7 +559,8 @@ const TYPES: Record<string, new (b: ArrayBuffer, o?: number, n?: number) => Colu
 
 /** The snapshot as one binary: u32 header length, header JSON, then every column's bytes in header order. */
 export function snapshotBytes(s: HitchSnapshot): Uint8Array {
-  const groups = { frames: s.frames, events: s.events, loaf: s.loaf, heap: s.heap } as Record<string, Column[]>;
+  const groups: Record<string, Column[]> = {};
+  for (const g of GROUPS) if (s[g]) groups[g] = s[g]!;
   const cols: Record<string, [string, string, number][]> = {};
   const counts: Record<string, number> = {};
   for (const [g, cs] of Object.entries(groups)) {
@@ -512,6 +584,9 @@ export interface DecodedDump {
   events: Record<string, Column['a']>;
   loaf: Record<string, Column['a']>;
   heap: Record<string, Column['a']>;
+  /** Empty (counts 0) for dumps before v3. */
+  pressure: Record<string, Column['a']>;
+  steal: Record<string, Column['a']>;
   labels: (string | null)[];
   counts: Record<string, number>;
 }
@@ -520,9 +595,10 @@ export interface DecodedDump {
 export function snapshotDecoded(s: HitchSnapshot): DecodedDump {
   const map = (cs: Column[]) => Object.fromEntries(cs.map(c => [c.name, c.a]));
   const count = (cs: Column[]) => (cs.length ? cs[0].a.length / cs[0].w : 0);
+  const p = s.pressure ?? [], st = s.steal ?? [];
   return {
-    header: s.header, frames: map(s.frames), events: map(s.events), loaf: map(s.loaf), heap: map(s.heap), labels: s.labels,
-    counts: { frames: count(s.frames), events: count(s.events), loaf: count(s.loaf), heap: count(s.heap) },
+    header: s.header, frames: map(s.frames), events: map(s.events), loaf: map(s.loaf), heap: map(s.heap), pressure: map(p), steal: map(st), labels: s.labels,
+    counts: { frames: count(s.frames), events: count(s.events), loaf: count(s.loaf), heap: count(s.heap), pressure: count(p), steal: count(st) },
   };
 }
 
@@ -531,8 +607,8 @@ export function bytesSnapshot(bin: Uint8Array): DecodedDump {
   const hl = dv.getUint32(0, true);
   const header = JSON.parse(new TextDecoder().decode(bin.subarray(4, 4 + hl)));
   let at = 4 + hl;
-  const out: Record<string, Record<string, Column['a']>> = { frames: {}, events: {}, loaf: {}, heap: {} };
-  for (const g of ['frames', 'events', 'loaf', 'heap']) {
+  const out: Record<string, Record<string, Column['a']>> = { frames: {}, events: {}, loaf: {}, heap: {}, pressure: {}, steal: {} };
+  for (const g of GROUPS) {
     const n = header.counts?.[g] ?? 0;
     for (const [name, type, w] of (header.cols?.[g] ?? []) as [string, string, number][]) {
       const Ctor = TYPES[type];
@@ -544,7 +620,10 @@ export function bytesSnapshot(bin: Uint8Array): DecodedDump {
     }
   }
   const { labels, cols: _c, counts, ...rest } = header;
-  return { header: rest, frames: out.frames, events: out.events, loaf: out.loaf, heap: out.heap, labels: labels ?? [], counts };
+  return {
+    header: rest, frames: out.frames, events: out.events, loaf: out.loaf, heap: out.heap, pressure: out.pressure, steal: out.steal,
+    labels: labels ?? [], counts: { pressure: 0, steal: 0, ...counts },
+  };
 }
 
 async function pipe(bytes: Uint8Array, stream: { readable: ReadableStream<Uint8Array>; writable: WritableStream<Uint8Array> }): Promise<Uint8Array> {
