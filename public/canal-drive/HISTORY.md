@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## Two decisions on photos and corner shops (2026-11-30)
+
+- **STALE means 2+ years.** David left it to the integrator. `stalePhotoNote` and `pickRecencyFirst().stale` (`src/canalRecall/panoramas/recency.ts`, `STALE_GAP_YEARS = 2`) flag a pick only when a usable capture is at least two years newer. A one-year gap is usually the foliage window choosing a leaf-off capture on purpose (Sportstraat: 2024 over 2025 summer). Flagging it put noise on every review sheet. The reach census already used a 2-year gap. This changes labels only, not which photo is picked.
+- **The 52 BAG-inferred corner shop faces stay drawn.** David also left this to the integrator. These are corner pands with a BAG shop unit whose street front is a shop (r25-g). They are kept because a shop on such a corner almost always wraps it, and a blank side wall under a shop corner is the more visible error. A photo read of the side-street panoramas is on the board to remove any that show a plain wall.
+
 ## Park Plaza Victoria's lower Damrak wing has windows (2026-11-30)
 
 - **Why.** David's note fde8a55a: a windowless beige slab between the brick row and Park Plaza Victoria on Prins Hendrikkade. The executor traced it to the hotel's own model (`victoria-hotel.glb`, pand 0363100012185508): `victoria-hotel-builder.ts` gave windows only to street walls rising above the 17.9 m eave + 1 m, and the lower south-west wing along Damrak tops out at 14.6-16 m.
