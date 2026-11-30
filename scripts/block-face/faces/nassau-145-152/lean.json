@@ -1,6 +1,6 @@
 {
  "face": "nassau-145-152",
- "startedAt": "2026-11-30T12:42:51.322Z",
+ "startedAt": "2026-11-30T13:48:03.200Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -317,12 +317,12 @@
      "output": 1543,
      "total": 16117
     },
-    "ms": 0,
+    "ms": 1,
     "repair": true
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 11992,
@@ -330,7 +330,7 @@
      "output": 1281,
      "total": 15303
     },
-    "ms": 8516,
+    "ms": 1,
     "repair": true
    }
   ],
@@ -677,13 +677,387 @@
      "groups": [],
      "savedPercent": 0
     }
+   },
+   {
+    "dir": "artifacts/lean-faces/nassau-145-152/c1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 164843 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 161422 read 2-3 vs model 3 (intent 2)",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null,4,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 157426 read 3 vs model 3; 160704 read 3 vs model 3; 159694 read 2-3 vs model 1 (intent 2)",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 160273 read 3 vs model 4 (intent 3)",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.006 (6 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "164843 too grey (-0.19); 161422 too grey (-0.12); 157426 hue -15 deg; 160273 too grey (-0.22); 160704 too saturated (+0.11); 159694 ok"
+     }
+    ],
+    "triangles": 13627,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/nassau-145-152/c2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 164843 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 161422 read 2-3 vs model 3 (intent 2)",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null,4,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 157426 read 3 vs model 3; 160704 read 3 vs model 3; 159694 read 2-3 vs model 1 (intent 2)",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 160273 read 3 vs model 4 (intent 3)",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.006 (6 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "164843 too grey (-0.19); 161422 too grey (-0.12); 157426 hue -15 deg; 160273 too grey (-0.23); 160704 too saturated (+0.11); 159694 ok"
+     }
+    ],
+    "triangles": 14303,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
    }
   ],
   "judge": {
    "verdict": "pass",
    "tags": [],
    "holds": [],
-   "note": "All six plots pass; the biggest misses are only partial: plot 3's brown brick is drawn red-orange, plot 5's single-storey bay window is left out, and the two-storey projecting balconies on plots 2, 4 and 6 are drawn as flat railings.",
+   "note": "All six plots match the photo in storeys, wall colour, top form and white detail; the worst miss is small: plot 3's brown brick is drawn a slightly redder brown, and plot 1's neck gable is simplified into steps.",
+   "identicalPlots": "drawn-identical",
+   "plots": [
+    {
+     "n": 1,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 2,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 3,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 4,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 5,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 6,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    }
+   ]
+  },
+  "compare": [
+   {
+    "round": 1,
+    "tokens": 45170,
+    "note": "I made five changes on plots 5 and 6: plot 6 gets a narrow and a wide double window per storey with white bracketed balconies on the first and second storeys, and plot 5 gets its white bay window on the first storey.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": 6,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "bays",
+      "valueJson": "2",
+      "why": "Plot 6 photo shows two window axes per storey, a narrow single window on the left and a wide double window on the right, not three equal windows."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "bayWidths",
+      "valueJson": "[0.35,0.65]",
+      "why": "In plot 6 the left window axis is narrow and the right one is a wide double window taking about two thirds of the front."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "axisWindows.1",
+      "valueJson": "\"casement-toplight-double\"",
+      "why": "Plot 6's right axis has a paired double window with toplights on every storey."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "balconies",
+      "valueJson": "{\"storeys\":[1,2],\"bays\":[1],\"style\":\"timber-bracketed\",\"rail\":\"turned\"}",
+      "why": "Plot 6 has white projecting balconies with turned balustrades on brackets in front of the wide window on the first and second storeys. The top storey has no balcony."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "bayWindows",
+      "valueJson": "{\"storeys\":[1],\"bays\":{\"from\":1,\"to\":2},\"cap\":\"flat\",\"finish\":\"painted\"}",
+      "why": "Plot 5 has a white, painted, flat-topped glazed bay window on the first storey across the middle and right axes."
+     }
+    ],
+    "refused": []
+   },
+   {
+    "round": 2,
+    "tokens": 47169,
+    "note": "Plot 4's bell gable becomes a broad convex shouldered roof front, and balconies change on plots 2, 3 and 4. Plot 1 gets its stoop.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": 4,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "balconies",
+      "valueJson": "{\"storeys\":[1,2,3],\"bays\":[1],\"storeyBays\":{\"1\":[0,1,2]},\"style\":\"guard\",\"projecting\":true}",
+      "why": "Photo plot 4: the first-floor iron balcony runs across all three bays. Above it, the middle bay has single balconies."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": "d3",
+      "front": null,
+      "scope": "front",
+      "field": "balconies",
+      "valueJson": "{\"storeys\":[1,3],\"bays\":[1],\"style\":\"guard\"}",
+      "why": "Photo plot 3: besides the iron balcony on the top storey, there is an iron balcony rail on the first floor at the middle bay."
+     },
+     {
+      "op": "set",
+      "plot": 2,
+      "design": "d2",
+      "front": 0,
+      "scope": "front",
+      "field": "balconies",
+      "valueJson": "{\"storeys\":[1,2],\"bays\":[1],\"style\":\"stone-console\",\"rail\":\"iron\"}",
+      "why": "Photo plot 2: the right-bay balconies are stone slabs on consoles with iron rails, not thin guards."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 0,
+      "scope": "front",
+      "field": "basement",
+      "valueJson": "\"stoop-and-windows\"",
+      "why": "Photo plot 1: stoop stairs climb to the arched door at the left, and there are basement windows in the stone base."
+     }
+    ],
+    "refused": [
+     {
+      "patch": {
+       "op": "set",
+       "plot": 4,
+       "design": "d4",
+       "front": 0,
+       "scope": "front",
+       "field": "gable",
+       "valueJson": "\"shouldered\"",
+       "why": "Photo plot 4: a broad dark roof front over the whole width. Its flanks bulge from the cornice straight up to a short flat top, with no plumb neck as in the bell render."
+      },
+      "why": "Invalid block face nassau-145-152: |  - Invalid intent nassau-160273: |  - front front0.crownNeckWidth: a neck/bell neck share in [0.2, 0.8] (gable shouldered, 0.4)"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 4,
+       "design": "d4",
+       "front": 0,
+       "scope": "front",
+       "field": "shouldered",
+       "valueJson": "{\"shoulder\":0.3,\"rise\":2.6,\"flatTop\":2.0,\"curve\":\"convex\"}",
+       "why": "Photo plot 4: the convex flanks rise about one storey to a flat top roughly a third of the front wide."
+      },
+      "why": "Invalid block face nassau-145-152: |  - Invalid intent nassau-160273: |  - front front0.shouldered: only with gable \"shouldered\" (gable bell)"
+     }
+    ]
+   }
+  ],
+  "judgeBeforeCompare": {
+   "verdict": "hold",
+   "tags": [
+    "window-count"
+   ],
+   "holds": [
+    6
+   ],
+   "note": "Plot 6 has a narrow window and a wide double window with projecting balconies on each storey in the photo, but the model draws three equal windows per storey; plot 5's single-storey bay window is also missing, though that alone does not hold the plot.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
@@ -730,7 +1104,7 @@
      "n": 5,
      "photoUpperRows": 3,
      "modelUpperRows": 3,
-     "photoWall": "red-orange-brick",
+     "photoWall": "red-brown-brick",
      "modelWall": "red-orange-brick",
      "whiteDetail": "white",
      "verdict": "pass",
@@ -740,11 +1114,13 @@
      "n": 6,
      "photoUpperRows": 3,
      "modelUpperRows": 3,
-     "photoWall": "red-orange-brick",
+     "photoWall": "red-brown-brick",
      "modelWall": "red-orange-brick",
      "whiteDetail": "white",
-     "verdict": "pass",
-     "tags": []
+     "verdict": "hold",
+     "tags": [
+      "window-count"
+     ]
     }
    ]
   }
@@ -768,9 +1144,7 @@
    "id": "d3",
    "kind": "shared",
    "plots": [
-    3,
-    5,
-    6
+    3
    ]
   },
   {
@@ -778,6 +1152,20 @@
    "kind": "own",
    "plots": [
     4
+   ]
+  },
+  {
+   "id": "own-159694",
+   "kind": "own",
+   "plots": [
+    6
+   ]
+  },
+  {
+   "id": "own-160704",
+   "kind": "own",
+   "plots": [
+    5
    ]
   }
  ],
@@ -821,13 +1209,13 @@
   "sheet": "artifacts/lean-faces/nassau-145-152/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "author": 51791,
-  "author-repair": 16117,
-  "author-reconcile": 15303,
-  "judge": 21365
+  "judge": 21496,
+  "compare-r1": 45170,
+  "compare-r2": 47169,
+  "judge-after-compare": 21153
  },
  "status": "staged",
  "why": "self-check and judge pass; manifest entry staged, not installed",
- "tokens": 104576,
- "seconds": 44
+ "tokens": 134988,
+ "seconds": 102
 }

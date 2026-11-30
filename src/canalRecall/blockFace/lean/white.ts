@@ -73,9 +73,31 @@ export function balanceAccent(hex: string, stripWhite: string): string {
   return toHex(c.map((v, i) => Math.min(255, v * Math.min(ACCENT_BALANCE.maxGain, d[i] / Math.max(1, w[i])))));
 }
 /** The palette's accent slots carried through the strip white balance (balanceAccent); a new object. */
+/**
+ * Cream swatches an author names for white detail (lennepkade-1-17 round 6: every frame `cream-painted`, #d9ccaa, so the
+ * white bands and frames drew tan): on a strip with a white point, the photo's palest paint is the frames as photographed,
+ * and "cream" is the cast. They draw the kit white.
+ */
+export const CREAM_SWATCHES = ['cream-painted', 'cream'] as const;
 export function balanceAccents<T extends Record<string, unknown>>(pal: T, stripWhite: string | undefined): T {
   if (!stripWhite) return pal;
   const out: Record<string, unknown> = {...pal};
-  for (const k of ACCENT_BALANCE.slots) if (typeof out[k] === 'string') out[k] = balanceAccent(out[k] as string, stripWhite);
+  for (const k of ACCENT_BALANCE.slots) if (typeof out[k] === 'string') out[k] = (CREAM_SWATCHES as readonly string[]).includes(out[k] as string) ? ACCENT_BALANCE.drawnWhite : balanceAccent(out[k] as string, stripWhite);
+  return out as T;
+}
+
+/**
+ * `palette.band` is the BAND BRICK in the kit (fit.ts `bandBrick`: storey/lintel bands drawn on the `accent` surface, which
+ * takes the measured wall's exposure and texture). lennepkade-1-17 round 6: the author wrote its white stone bands as
+ * `band: #fff3d7`, and they drew khaki-yellow strips. A band slot as light as WHITE_BAND.share of the drawn white is white
+ * stone, not brick: it is dropped, so the bands draw in the stone paint (given that colour when the palette has no stone).
+ */
+export const WHITE_BAND = {share: 0.8} as const;
+export function whiteBandToStone<T extends Record<string, unknown>>(pal: T): T {
+  const b = pal.band;
+  if (typeof b !== 'string' || !/^#[0-9a-f]{6}$/i.test(b) || lumaOf(hexToRgb(b)) < WHITE_BAND.share * lumaOf(hexToRgb(ACCENT_BALANCE.drawnWhite))) return pal;
+  const out: Record<string, unknown> = {...pal};
+  delete out.band;
+  if (out.stone === undefined) out.stone = b;
   return out as T;
 }

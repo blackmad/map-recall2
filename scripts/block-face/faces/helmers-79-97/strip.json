@@ -8,16 +8,16 @@
  "heightM": 22.92,
  "frame": {
   "midRD": [
-   120136.56864999999,
-   486363.6215
+   120136.56528125,
+   486363.62860000005
   ],
   "uRD": [
-   -0.9066523647898227,
-   -0.4218785244842668
+   -0.90666353113992,
+   -0.4218545262301821
   ],
   "nRD": [
-   -0.4218785244842668,
-   0.9066523647898227
+   -0.4218545262301821,
+   0.90666353113992
   ]
  },
  "x0M": -30.79,
@@ -96,7 +96,7 @@
   {
    "pandId": "0363100012153134",
    "x0M": -17.99,
-   "x1M": -11.95,
+   "x1M": -11.96,
    "px": [
     512,
     753
@@ -129,7 +129,7 @@
   },
   {
    "pandId": "0363100012152281",
-   "x0M": -11.95,
+   "x0M": -11.96,
    "x1M": -5.93,
    "px": [
     753,
@@ -148,7 +148,7 @@
     {
      "panoId": "b_20241129_0829_Track08_Sphere_00017",
      "timestamp": "2024-11-29T08:30:04Z",
-     "distanceM": 10.2,
+     "distanceM": 10.1,
      "obliquityDeg": 34,
      "missingFraction": 0
     },
@@ -156,7 +156,7 @@
      "panoId": "b_20241129_0829_Track08_Sphere_00014",
      "timestamp": "2024-11-29T08:29:56Z",
      "distanceM": 10.5,
-     "obliquityDeg": 38.4,
+     "obliquityDeg": 38.5,
      "missingFraction": 0
     }
    ]
@@ -190,7 +190,7 @@
      "panoId": "b_20241129_0829_Track08_Sphere_00016",
      "timestamp": "2024-11-29T08:30:02Z",
      "distanceM": 11.4,
-     "obliquityDeg": 42.9,
+     "obliquityDeg": 43,
      "missingFraction": 0
     }
    ]
@@ -243,15 +243,15 @@
     {
      "panoId": "b_20241129_0829_Track08_Sphere_00012",
      "timestamp": "2024-11-29T08:29:41Z",
-     "distanceM": 8.5,
-     "obliquityDeg": 4.5,
+     "distanceM": 8.4,
+     "obliquityDeg": 4.4,
      "missingFraction": 0
     },
     {
      "panoId": "b_20241129_0829_Track08_Sphere_00013",
      "timestamp": "2024-11-29T08:29:42Z",
-     "distanceM": 9.6,
-     "obliquityDeg": 28.5,
+     "distanceM": 9.5,
+     "obliquityDeg": 28.6,
      "missingFraction": 0
     },
     {
@@ -318,7 +318,7 @@
     {
      "panoId": "b_20241129_0829_Track08_Sphere_00009",
      "timestamp": "2024-11-29T08:29:36Z",
-     "distanceM": 9.4,
+     "distanceM": 9.3,
      "obliquityDeg": 25.8,
      "missingFraction": 0
     },

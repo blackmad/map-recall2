@@ -1,0 +1,1289 @@
+{
+ "face": "nassau-139-144",
+ "startedAt": "2026-11-30T13:24:15.131Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012159278",
+     "address": "Nassaukade 144",
+     "year": 1902,
+     "widthM": 6.22,
+     "eaves": {
+      "bagM": 14.08,
+      "skylineM": 14.68,
+      "useM": 14.68,
+      "why": "strip skyline 14.68 m (3DBAG 14.08)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": null,
+     "rows": null,
+     "wall": "#ce9465",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159538",
+     "address": "Nassaukade 143",
+     "year": 1902,
+     "widthM": 6.21,
+     "eaves": {
+      "bagM": 14.73,
+      "skylineM": 14.65,
+      "useM": 14.65,
+      "why": "strip skyline 14.65 m (3DBAG 14.73)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#5f4d33",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012162782",
+     "address": "Nassaukade 142",
+     "year": 1902,
+     "widthM": 6.1,
+     "eaves": {
+      "bagM": 14.29,
+      "skylineM": 14.5,
+      "useM": 14.5,
+      "why": "strip skyline 14.5 m (3DBAG 14.29)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#665236",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012157005",
+     "address": "Nassaukade 141",
+     "year": 1902,
+     "widthM": 5.99,
+     "eaves": {
+      "bagM": 14.45,
+      "skylineM": 14.63,
+      "useM": 14.63,
+      "why": "strip skyline 14.63 m (3DBAG 14.45)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 2,
+     "rows": 2,
+     "wall": "#584a31",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012158752",
+     "address": "Nassaukade 140",
+     "year": 1902,
+     "widthM": 6.22,
+     "eaves": {
+      "bagM": 14.33,
+      "skylineM": 13.72,
+      "useM": 13.72,
+      "why": "strip skyline 13.72 m (3DBAG 14.33)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#604d30",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012156901",
+     "address": "Nassaukade 139",
+     "year": 1902,
+     "widthM": 6.16,
+     "eaves": {
+      "bagM": 14.18,
+      "skylineM": 15.03,
+      "useM": 15.03,
+      "why": "strip skyline 15.03 m (3DBAG 14.18)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#d49665",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      14.68,
+      14.6
+     ],
+     "wall": [
+      "#ce9465",
+      "#b97853"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      14.65,
+      14.6
+     ],
+     "wall": [
+      "#5f4d33",
+      "#916044"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      14.5,
+      14.7
+     ],
+     "wall": [
+      "#665236",
+      "#916044"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      14.63,
+      14.7
+     ],
+     "wall": [
+      "#584a31",
+      "#916044"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      13.72,
+      13.72
+     ],
+     "wall": [
+      "#604d30",
+      "#916044"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    },
+    {
+     "n": 6,
+     "eaves": [
+      15.03,
+      15
+     ],
+     "wall": [
+      "#d49665",
+      "#bb7851"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: plain brick cornice/gutter line over full width",
+    "2: brick parapet cornice, slightly raised centre section ~14.8",
+    "3: dentilled brick parapet over the two right bays; left bay drops to a lower parapet ~12.9",
+    "4: brick parapet over left two bays; right bay lower parapet ~12.9",
+    "5: brick parapet over right two bays; left bay lower ~12.9 with roof terrace railing",
+    "6: brick parapet over left two bays; right bay lower ~13.0"
+   ]
+  },
+  "corniceBands": [
+   "#ac906b",
+   "#7e694d",
+   "#b08b60",
+   "#827253",
+   "#aa9572",
+   "#be966d"
+  ],
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012159278"
+     ],
+     "crowns": [
+      [
+       "0363100012159278"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012159538"
+     ],
+     "crowns": [
+      [
+       "0363100012159538"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d3",
+     "plots": [
+      "0363100012162782",
+      "0363100012157005"
+     ],
+     "crowns": [
+      [
+       "0363100012162782",
+       "0363100012157005"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d4",
+     "plots": [
+      "0363100012158752",
+      "0363100012156901"
+     ],
+     "crowns": [
+      [
+       "0363100012158752",
+       "0363100012156901"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 24779,
+     "cacheRead": 20353,
+     "output": 5190,
+     "total": 50326
+    },
+    "ms": 35100,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 14536,
+     "cacheRead": 2028,
+     "output": 2804,
+     "total": 19370
+    },
+    "ms": 15340,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 1's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 2's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d3",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 3's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d3",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 4's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d4",
+     "n": 5,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 5's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d4",
+     "n": 6,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 6's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d3",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d3",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d4",
+     "n": 5,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d4",
+     "n": 6,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    }
+   ]
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     2
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d3",
+    "plots": [
+     3,
+     4
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d4",
+    "plots": [
+     5,
+     6
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/nassau-139-144/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159278 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159538 read 3 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 162782 read 3 vs model 3; 157005 read 3 vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158752 read 3 vs model 3; 156901 read 3 vs model 3",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.102 (6 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "158752 model 15.01 vs strip 13.72"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "159278 too saturated (+0.13); 159538 ok; 162782 hue -12 deg; 157005 ok; 158752 too saturated (+0.14); 156901 too saturated (+0.12)"
+     }
+    ],
+    "triangles": 10711,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/nassau-139-144/r1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159278 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159538 read 3 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 162782 read 3 vs model 3; 157005 read 3 vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158752 read 3 vs model 3; 156901 read 3 vs model 3",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.047 (6 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "158752 model 15.01 vs strip 13.72"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "159278 ok; 159538 ok; 162782 hue -12 deg; 157005 ok; 158752 ok; 156901 ok"
+     }
+    ],
+    "triangles": 10711,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/nassau-139-144/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159278 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159538 read 3 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 162782 read 3 vs model 3; 157005 read 3 vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158752 read 3 vs model 3; 156901 read 3 vs model 3",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.028 (6 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "158752 model 15.01 vs strip 13.72"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "159278 ok; 159538 ok; 162782 hue -13 deg; 157005 ok; 158752 ok; 156901 ok"
+     }
+    ],
+    "triangles": 10711,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/nassau-139-144/c1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159278 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159538 read 3 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 162782 read 3 vs model 3; 157005 read 3 vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158752 read 3 vs model 3; 156901 read 3 vs model 3",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.028 (6 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "158752 model 15.01 vs strip 13.72"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "159278 ok; 159538 ok; 162782 hue -13 deg; 157005 ok; 158752 ok; 156901 ok"
+     }
+    ],
+    "triangles": 10711,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   }
+  ],
+  "judge": {
+   "verdict": "hold",
+   "tags": [
+    "roofline",
+    "identical-plots-differ"
+   ],
+   "holds": [
+    2,
+    5
+   ],
+   "note": "Plots 2 and 5 have a large slate pitched roof drawn above the cornice where the photo shows only a flat parapet and sky, which also makes plot 5 look different from its mirror twin, plot 6; plots 3–6 also lose the raised arched parapet with two top windows over a lower wing, which is drawn as a flat top with three windows.",
+   "identicalPlots": "drawn-different",
+   "plots": [
+    {
+     "n": 1,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 2,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "hold",
+     "tags": [
+      "roofline"
+     ]
+    },
+    {
+     "n": 3,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 4,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 5,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "hold",
+     "tags": [
+      "roofline",
+      "identical-plots-differ"
+     ]
+    },
+    {
+     "n": 6,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    }
+   ]
+  },
+  "compare": [
+   {
+    "round": 1,
+    "tokens": 45444,
+    "note": "Plots 2 and 5 get flat roofs instead of slate. On plots 3–6 the flat top becomes a raised two-window block over two bays beside a lower three-storey wing, mirrored on alternate plots.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "scope": "front",
+      "field": "storeys",
+      "valueJson": "3",
+      "why": "The side bay of plots 3 and 4 has three window rows under a low parapet with small arches. The fourth row is only the two arched windows in the raised block."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "scope": "front",
+      "field": "storeyHeights",
+      "valueJson": "[3.8,3.5,3.5]",
+      "why": "Three full storeys under the raised block (see storeys)."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "scope": "front",
+      "field": "crowns.main.gable",
+      "valueJson": "\"cornice\"",
+      "why": "Plots 3 and 4 have a raised rectangular block with a cornice over two bays, standing above a lower one-bay wing."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "scope": "front",
+      "field": "crowns.main.crownRise",
+      "valueJson": "1.0",
+      "why": "The raised block stands one full storey above the side wing's parapet."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "scope": "front",
+      "field": "crowns.main.atticWindows",
+      "valueJson": "2",
+      "why": "The raised block has two tall arched-head windows, not three."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "scope": "front",
+      "field": "storeys",
+      "valueJson": "3",
+      "why": "Plots 5 and 6 have the same pattern: a side bay of three storeys with a small-arched parapet, and a raised two-window block on top."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "scope": "front",
+      "field": "storeyHeights",
+      "valueJson": "[3.8,3.5,3.5]",
+      "why": "Three full storeys under the raised block."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "scope": "front",
+      "field": "crowns.main.gable",
+      "valueJson": "\"cornice\"",
+      "why": "A raised rectangular block with a cornice over two bays on plots 5 and 6."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "scope": "front",
+      "field": "crowns.main.crownRise",
+      "valueJson": "1.0",
+      "why": "The raised block is one storey above the side wing's parapet."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "scope": "front",
+      "field": "crowns.main.atticWindows",
+      "valueJson": "2",
+      "why": "There are two arched-head windows in the raised block."
+     }
+    ],
+    "refused": [
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d2",
+       "scope": "roof",
+       "field": "roof.form",
+       "valueJson": "\"flat\"",
+       "why": "Plot 2 photo shows only a flat brick parapet with sky above it; no slate roof face is visible."
+      },
+      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-159538: |  - roof: unknown field roof"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d4",
+       "scope": "roof",
+       "field": "roof.form",
+       "valueJson": "\"flat\"",
+       "why": "Plots 5 and 6 show a flat parapet against the sky, but plot 5 is drawn with a large slate roof."
+      },
+      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-158752: |  - roof: unknown field roof"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d4",
+       "scope": "front",
+       "field": "crowns.main.crownAt",
+       "valueJson": "{\"from\":0.33,\"to\":1}",
+       "why": "On plot 5 the raised block covers the right two bays; the left bay is a low wing with small arches."
+      },
+      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-158752: |  - front front0.crownAt/crownBays: the front has no crown to place (gable cornice needs a crownCap)"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d3",
+       "scope": "front",
+       "field": "crowns.main.crownAt",
+       "valueJson": "{\"from\":0.33,\"to\":1}",
+       "why": "On plot 3 the raised block covers the right two bays; the left bay ends lower with small arched parapet openings."
+      },
+      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-162782: |  - front front0.crownAt/crownBays: the front has no crown to place (gable cornice needs a crownCap)"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 4,
+       "design": "d3",
+       "front": 0,
+       "scope": "front",
+       "field": "crownAt",
+       "valueJson": "{\"from\":0,\"to\":0.67}",
+       "why": "Plot 4 mirrors plot 3: the raised block is over the left two bays and the low wing with small arches is on the right."
+      },
+      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-157005: |  - front front0.crownAt/crownBays: the front has no crown to place (gable cornice needs a crownCap)"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 6,
+       "design": "d4",
+       "front": 0,
+       "scope": "front",
+       "field": "crownAt",
+       "valueJson": "{\"from\":0,\"to\":0.67}",
+       "why": "Plot 6 mirrors plot 5: the raised block is over the left two bays and the low arched wing is on the right."
+      },
+      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-156901: |  - front front0.crownAt/crownBays: the front has no crown to place (gable cornice needs a crownCap)"
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "compileError": "0363100012162782: Opening escapes its wall",
+    "rolledBack": 5
+   },
+   {
+    "round": 1,
+    "compileError": "0363100012158752: Opening escapes its wall",
+    "rolledBack": 5
+   },
+   {
+    "round": 2,
+    "tokens": 44446,
+    "note": "On plots 3–6 the top storey has only two arched windows under a raised block, and the outer bay steps down to small arched openings, so each of those plots now gets two top-storey windows instead of three. The step-down itself can't be described with the fields available, so it still won't show in the drawing.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": 3,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "storeyAxes.3",
+      "valueJson": "[1,2]",
+      "why": "In the photo, plot 3's top storey has only two tall arched windows, over the right two bays under the raised parapet. The left bay steps down to small arched openings."
+     },
+     {
+      "op": "set",
+      "plot": 4,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "storeyAxes.3",
+      "valueJson": "[0,1]",
+      "why": "In the photo, plot 4's top storey has only two arched windows, over the left two bays under the raised parapet. The right bay steps down to small arched openings."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "storeyAxes.3",
+      "valueJson": "[1,2]",
+      "why": "In the photo, plot 5's top storey has two arched windows over the right two bays under the raised block. The left bay is lower, with small arches."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "storeyAxes.3",
+      "valueJson": "[0,1]",
+      "why": "In the photo, plot 6's top storey has two arched windows over the left two bays. The right bay steps down to small arched openings."
+     }
+    ],
+    "refused": []
+   },
+   {
+    "round": 2,
+    "compileError": "0363100012162782: Non-finite assembly dimension",
+    "rolledBack": 1
+   },
+   {
+    "round": 2,
+    "compileError": "0363100012157005: Non-finite assembly dimension",
+    "rolledBack": 1
+   },
+   {
+    "round": 2,
+    "compileError": "0363100012158752: Non-finite assembly dimension",
+    "rolledBack": 1
+   }
+  ],
+  "judgeBeforeCompare": {
+   "verdict": "hold",
+   "tags": [
+    "roofline",
+    "identical-plots-differ"
+   ],
+   "holds": [
+    2,
+    5
+   ],
+   "note": "Plots 2 and 5 have a large slate pitched roof drawn above the cornice where the photo shows only a flat parapet and sky, which also makes plot 5 look different from its mirror twin, plot 6; plots 3–6 also lose the raised arched parapet with two top windows over a lower wing, which is drawn as a flat top with three windows.",
+   "identicalPlots": "drawn-different",
+   "plots": [
+    {
+     "n": 1,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 2,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "hold",
+     "tags": [
+      "roofline"
+     ]
+    },
+    {
+     "n": 3,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 4,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 5,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "hold",
+     "tags": [
+      "roofline",
+      "identical-plots-differ"
+     ]
+    },
+    {
+     "n": 6,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    }
+   ]
+  }
+ },
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "own",
+   "plots": [
+    1
+   ]
+  },
+  {
+   "id": "d2",
+   "kind": "own",
+   "plots": [
+    2
+   ]
+  },
+  {
+   "id": "d3",
+   "kind": "shared",
+   "plots": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "d4",
+   "kind": "shared",
+   "plots": [
+    5,
+    6
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "balconies",
+   "what": "storey-2 balcony slab carried on large curved white console brackets (plot 1) (plots 1)"
+  },
+  {
+   "component": "parapet",
+   "what": "brick parapet stepped up over the centre axis (plot 2) (plots 2)"
+  },
+  {
+   "component": "windowHead",
+   "what": "top-storey centre window under a tall round relieving arch, sides segmental (plot 2) (plots 2)"
+  },
+  {
+   "component": "crown",
+   "what": "top storey stands over two axes only; the outer axis ends a storey lower with a parapet of two small blind arched niches (plot 3 left axis, plot 4 right axis) (plots 3, 4)"
+  },
+  {
+   "component": "windowHead",
+   "what": "top-storey windows under tall round relieving arches while lower storeys have segmental ones (plots 3, 4) (plots 3, 4)"
+  },
+  {
+   "component": "crown",
+   "what": "top storey stands over two axes only; the outer axis ends a storey lower with a parapet of two small blind arched niches (plot 5 left axis, plot 6 right axis) (plots 5, 6)"
+  },
+  {
+   "component": "windowHead",
+   "what": "top-storey windows under tall round relieving arches while lower storeys have segmental ones (plots 5, 6) (plots 5, 6)"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/nassau-139-144/intent.json",
+  "manifestEntry": "artifacts/lean-faces/nassau-139-144/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/nassau-139-144/review/strip-sheet.png"
+ },
+ "tokensByStage": {
+  "front-read": 18230,
+  "partition": 12305,
+  "author": 50326,
+  "author-reconcile": 19370,
+  "judge": 21309,
+  "compare-r1": 45444,
+  "compare-r2": 44446
+ },
+ "status": "held:judge",
+ "why": "judge holds plots 2, 5: roofline, identical-plots-differ; self-check fails too",
+ "tokens": 211430,
+ "seconds": 161
+}

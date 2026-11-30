@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {fitWallColour} from '../wallFit.ts';
 import {rgbToLab, type Rgb} from '../../look/brickTone.ts';
-import {balanceAccent, balanceAccents, ACCENT_BALANCE} from './white.ts';
+import {balanceAccent, balanceAccents, ACCENT_BALANCE, whiteBandToStone} from './white.ts';
 import {measuredFixes, type ReadPlot} from './reconcile.ts';
 import type {AuthorAnswer} from './author.ts';
 import {codeTags, faceVerdict, wallsAgree} from './judge.ts';
@@ -30,6 +30,8 @@ test('accent balance: the strip white lands on the drawn white; grey stays grey;
   assert.ok(chroma(grey) < chroma('#7a7660'), 'the cast leaves a grey band');
   assert.equal(balanceAccent('#2a2a28', '#2a2a28'.replace('2a2a28', 'b8b392')).startsWith('#'), true);
   assert.equal(balanceAccent('white', '#b8b392'), 'white');
+  assert.equal(balanceAccents({frame: 'cream-painted', band: 'cream'}, '#bbb399').frame, ACCENT_BALANCE.drawnWhite, 'a cream swatch on white detail is the cast');
+  assert.equal(balanceAccents({frame: 'cream-painted'}, undefined).frame, 'cream-painted');
   const pal = balanceAccents({frame: '#b8b392', door: '#2a2a28', band: '#b8b392', brick: '#444034'}, '#b8b392');
   assert.equal(pal.frame, ACCENT_BALANCE.drawnWhite); assert.equal(pal.band, ACCENT_BALANCE.drawnWhite);
   assert.equal(pal.door, '#2a2a28'); assert.equal(pal.brick, '#444034', 'the wall is not an accent');
@@ -66,4 +68,11 @@ test('judge: counts and names hold a plot in code even when the model passed it'
   assert.equal(v.verdict, 'hold'); assert.deepEqual(v.holds, [1]); assert.deepEqual(v.tags, ['window-rows']);
   // An answer from before round 6 (no counts) keeps the model's own verdict.
   assert.equal(faceVerdict({plots: [{n: 1, verdict: 'pass', tags: []}], identicalPlots: 'none-identical', verdict: 'pass', note: ''}).verdict, 'pass');
+});
+
+test('a white band slot is stone, not band brick; a brick band stays', () => {
+  assert.deepEqual(whiteBandToStone({band: '#fff3d7', frame: '#ece9e0'}), {frame: '#ece9e0', stone: '#fff3d7'});
+  assert.deepEqual(whiteBandToStone({band: '#fff3d7', stone: '#ffffff'}), {stone: '#ffffff'});
+  assert.deepEqual(whiteBandToStone({band: '#5a3a30'}), {band: '#5a3a30'});
+  assert.deepEqual(whiteBandToStone({band: 'cream'}), {band: 'cream'});
 });

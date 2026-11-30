@@ -2,7 +2,7 @@
  "street": "Tweede Helmersstraat",
  "sources": {
   "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
-  "osm": "OpenStreetMap via Overpass, fetched 2026-10-25T16:29:35.136Z (ODbL)"
+  "osm": "OpenStreetMap via local extract [out:json][timeout:120];(nwr[\"shop\"](52.35666444143907,4.857982549679671,52.37039783448413,4.885115576497091);nwr[\"amenity\"](52.35666444143907,4.857982549679671,52.37039783448413,4.885115576497091);nwr[\"craft\"](52.35666444143907,4.857982549679671,52.37039783448413,4.885115576497091);nwr[\"office\"](52.35666444143907,4.857982549679671,52.37039783448413,4.885115576497091);nwr[\"healthcare\"](52.35666444143907,4.857982549679671,52.37039783448413,4.885115576497091);nwr[\"tourism\"](52.35666444143907,4.857982549679671,52.37039783448413,4.885115576497091););out center tags;, fetched 2026-10-25T16:29:35.136Z (ODbL)"
  },
  "pands": [
   {
@@ -171,25 +171,19 @@
   {
    "pandId": "0363100012158996",
    "addresses": [
-    "Tweede Helmersstraat 95A",
-    "Tweede Helmersstraat 95B",
+    "Tweede Helmersstraat 95",
     "Tweede Helmersstraat 95C",
     "Tweede Helmersstraat 95D",
     "Tweede Helmersstraat 95E",
-    "Tweede Helmersstraat 95"
+    "Tweede Helmersstraat 95A",
+    "Tweede Helmersstraat 95B"
    ],
    "groundUnits": [
     {
-     "address": "Tweede Helmersstraat 95A",
+     "address": "Tweede Helmersstraat 95-H",
      "use": "woonfunctie",
-     "areaM2": 72,
-     "bagId": "0363010012574702"
-    },
-    {
-     "address": "Tweede Helmersstraat 95B",
-     "use": "woonfunctie",
-     "areaM2": 57,
-     "bagId": "0363010012574703"
+     "areaM2": 115,
+     "bagId": "0363010000550650"
     },
     {
      "address": "Tweede Helmersstraat 95C",
@@ -210,10 +204,16 @@
      "bagId": "0363010012576690"
     },
     {
-     "address": "Tweede Helmersstraat 95-H",
+     "address": "Tweede Helmersstraat 95A",
      "use": "woonfunctie",
-     "areaM2": 115,
-     "bagId": "0363010000550650"
+     "areaM2": 72,
+     "bagId": "0363010012574702"
+    },
+    {
+     "address": "Tweede Helmersstraat 95B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012574703"
     }
    ],
    "units": 7,

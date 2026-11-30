@@ -18,7 +18,7 @@ import type {PlotFacts} from './facts.ts';
 import {measuredDraft} from './facts.ts';
 import type {PartitionDesign} from './partition.ts';
 import {typeFromDesign, type LeanDesign, type LeanPlot} from './designs.ts';
-import {balanceAccents, corniceTone} from './white.ts';
+import {balanceAccents, corniceTone, whiteBandToStone} from './white.ts';
 
 export const PLOT_WALL_DE = 18;
 
@@ -160,7 +160,7 @@ export function measuredPalette(design: HouseDesign, plots: PlotFacts[]): HouseD
   const stripWhite = frames.length ? medianHex(frames) : undefined, whitePoint = !stucco ? stripWhite : undefined;
   // Round 6 (white.ts balanceAccent): the author's frame, stone, band and cornice hexes are read off the cast photo
   // (nassau-145-152's white lintels and bands drew tan, #b8b392); carried through the strip's white balance first.
-  const bal = balanceAccents(pal, stripWhite);
+  const bal = whiteBandToStone(balanceAccents(pal, stripWhite));
   // Round 4 (white.ts): the cornice paint from the strip's cornice band against the white frames, not the author's hex.
   const tone = corniceTone(plots.map(p => p.corniceBand).filter((h): h is string => !!h), whitePoint, typeof bal.frame === 'string' ? swatch(bal.frame) : undefined);
   if (tone) bal.cornice = tone.cornice;

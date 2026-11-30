@@ -12,7 +12,7 @@
  * What it may never do: write a wall colour (palette.brick, wallTint, whitePoint, measuredPalette), which stays
  * measured (front read + wall fit); such a patch is refused here, before the validator.
  */
-import {ACCENT_BALANCE, balanceAccent} from './white.ts';
+import {ACCENT_BALANCE, balanceAccent, whiteBandToStone} from './white.ts';
 import type {BlockFaceIntent, GroundFloorUse, HouseDesign} from '../intent.ts';
 import {GROUND_USES, validateBlockFace} from '../intent.ts';
 import {CROWN_BODY_KEYS, CROWN_KEYS, GROUND_KEYS, resizePerStorey, resolvePlacement, type HouseTypeIntent} from '../houseType.ts';
@@ -239,9 +239,12 @@ export function applyPatch(fd: FaceDesigns, raw: Patch): void {
  * Round 6 (white.ts balanceAccent): a frame, stone, band or sash hex the compare call reads off the photo is carried
  * through the palette's white point like the author's, or the white detail it fixes comes back tan.
  */
-function setPalette(pal: Record<string, unknown>, field: string, value: unknown) {
+function setPalette(pal: Record<string, unknown>, field0: string, value: unknown) {
+  // A palette-scope patch naming its field `palette.band` wrote a nested `palette` key the kit ignores (lennepkade-1-17).
+  const field = field0.replace(/^palette\./, '');
   const wp = typeof pal.whitePoint === 'string' ? pal.whitePoint : undefined;
   setPath(pal, field, typeof value === 'string' && wp && (ACCENT_BALANCE.slots as readonly string[]).includes(field) ? balanceAccent(value, wp) : value);
+  if (field === 'band') { const w = whiteBandToStone(pal); for (const k of Object.keys(pal)) if (!(k in w)) delete pal[k]; Object.assign(pal, w); }
 }
 
 function patchType(t: HouseTypeIntent, patch: FieldPatch, value: unknown) {
