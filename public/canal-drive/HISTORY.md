@@ -1,5 +1,9 @@
 # Canal Recall — what is built
 
+## Hitch dumps say how busy the Mac was (2026-11-30)
+
+David's fourth ride ran every frame phase 20–30 % slower than his second, uniformly, while other sessions' gates and Playwright runs shared the Mac (load 29). The dump could not show it. Dump v3 (`lane/hitch-pressure-20261130`) adds Chrome's Compute Pressure 'cpu' state changes and a main-thread steal probe: a posted message's wait minus our own frame time, sampled 4 times a second and stored as per-second median and max. Older dumps decode with `machine: null`.
+
 ## Corner shop faces read from photos (r25-l, 2026-11-30)
 
 - **Why.** r25-g drew 52 side-street shop faces (53 segments, 38 pand sides) on BAG evidence alone: a shop unit in a corner pand whose front is a shop. The integrator kept them pending a photo check.

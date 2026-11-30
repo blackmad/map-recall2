@@ -27,7 +27,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - Every frame phase was uniformly 20–30 % slower (median main thread 6.7 → 8.5 ms, submit included). The Mac was shared with gates and Playwright runs (load 29 at 14:00).
   - No cause is above 8 %.
   - David: "I want this to be responsive quickly". The first minutes after load are the bar, so we no longer ask for presses after 3 minutes.
-  - Running: `lane/hitch-pressure-20261130` (machine-load field: Compute Pressure plus a steal probe).
+  - Machine-load field: merged (`lane/hitch-pressure-20261130`, dump v3). The dump carries Compute Pressure 'cpu' states (nominal/fair/serious/critical, stored on change) and a main-thread steal probe: 4 samples a second, our own frame time subtracted, per-second median and max. It also records `hardwareConcurrency`. `decode-hitch-dump` prints a `machine:` line; v1/v2 dumps still decode.
   - Next: one ride with lanes and gates paused, then bases-baked cadence and the landmark-add (98 ms) and baked-install (136 ms) spikes.
 - **David's third H ride (2026-11-30 late morning, 50c7a04329; "recorded some hitches"):** ranking in `docs/handoffs/hitch-ranking-ride3-20261130.md`.
   - Nine dumps, one load, no press past 3 minutes.
