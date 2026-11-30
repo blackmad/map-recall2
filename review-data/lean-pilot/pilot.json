@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-11-30T13:49:52.011Z",
+ "generatedAt": "2026-11-30T15:41:09.939Z",
  "budget": {
   "roundTokens": 10600000,
-  "spent": 2712555
+  "spent": 3067575
  },
  "faces": [
   {
@@ -775,121 +775,6 @@
    "stripWidth": 1470
   },
   {
-   "key": "leliedwars-18-24",
-   "face": "leliedwars-18-24",
-   "street": "Tweede Leliedwarsstraat",
-   "status": "held:judge",
-   "why": "judge holds plots 4: white-detail, window-rows, wall-colour; self-check fails too",
-   "tokens": 206813,
-   "roundTokens": 206813,
-   "accounts": [
-    "leliedwars-18-24#r6"
-   ],
-   "stages": [
-    {
-     "stage": "front-read",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 16340
-    },
-    {
-     "stage": "partition",
-     "model": "claude-haiku-5-5",
-     "calls": 1,
-     "tokens": 10531
-    },
-    {
-     "stage": "author",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 45810
-    },
-    {
-     "stage": "author-reconcile",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 14406
-    },
-    {
-     "stage": "judge",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 19525
-    },
-    {
-     "stage": "compare-r1",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 40273
-    },
-    {
-     "stage": "compare-r2",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 40851
-    },
-    {
-     "stage": "judge-after-compare",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 19077
-    }
-   ],
-   "judge": {
-    "verdict": "hold",
-    "holds": [
-     4
-    ],
-    "note": "Plot 4's front is cream/white paint with white window frames and a white cornice band in the photo, but the model draws it as grey brick with a tan ground floor, so the white paint no longer reads; its upper storeys are mostly out of frame in the photo, so the row count is uncertain."
-   },
-   "read": "",
-   "plots": [
-    {
-     "n": 1,
-     "pandId": "0363100012170045",
-     "address": "",
-     "px": [
-      0,
-      378
-     ]
-    },
-    {
-     "n": 2,
-     "pandId": "0363100012169906",
-     "address": "",
-     "px": [
-      378,
-      616
-     ]
-    },
-    {
-     "n": 3,
-     "pandId": "0363100012169917",
-     "address": "",
-     "px": [
-      615,
-      875
-     ]
-    },
-    {
-     "n": 4,
-     "pandId": "0363100012169987",
-     "address": "",
-     "px": [
-      875,
-      1165
-     ]
-    }
-   ],
-   "images": {
-    "photo": "artifacts/lean-pilot/leliedwars-18-24/photo.jpg",
-    "render": "artifacts/lean-pilot/leliedwars-18-24/render.png",
-    "overlay": "artifacts/lean-pilot/leliedwars-18-24/overlay.png"
-   },
-   "stripDate": "2024-12-16",
-   "stripWidth": 1165
-  },
-  {
    "key": "helmers-79-97",
    "face": "helmers-79-97",
    "street": "Tweede Helmersstraat",
@@ -1049,122 +934,6 @@
    },
    "stripDate": "2024-11-29",
    "stripWidth": 2419
-  },
-  {
-   "key": "hals-69-79",
-   "face": "hals-69-79",
-   "street": "Frans Halsstraat",
-   "status": "held:self-check",
-   "why": "compile-gates: 159685/footprint-vs-bag",
-   "tokens": 94953,
-   "roundTokens": 94953,
-   "accounts": [
-    "hals-69-79#r6"
-   ],
-   "stages": [
-    {
-     "stage": "front-read",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 17384
-    },
-    {
-     "stage": "partition",
-     "model": "claude-haiku-5-5",
-     "calls": 1,
-     "tokens": 11432
-    },
-    {
-     "stage": "author",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 46423
-    },
-    {
-     "stage": "judge",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 19714
-    }
-   ],
-   "judge": {
-    "verdict": "pass",
-    "holds": [],
-    "note": "No plot holds; the biggest difference is that the cornices on plots 1-5 are drawn as plain cream bands, without the ornate dormers in the photo, and that is only a simplification."
-   },
-   "read": "",
-   "plots": [
-    {
-     "n": 1,
-     "pandId": "0363100012152922",
-     "address": "",
-     "px": [
-      0,
-      188
-     ]
-    },
-    {
-     "n": 2,
-     "pandId": "0363100012161600",
-     "address": "",
-     "px": [
-      188,
-      334
-     ]
-    },
-    {
-     "n": 3,
-     "pandId": "0363100012159685",
-     "address": "",
-     "px": [
-      334,
-      504
-     ]
-    },
-    {
-     "n": 4,
-     "pandId": "0363100012164316",
-     "address": "",
-     "px": [
-      504,
-      653
-     ]
-    },
-    {
-     "n": 5,
-     "pandId": "0363100012160676",
-     "address": "",
-     "px": [
-      652,
-      818
-     ]
-    },
-    {
-     "n": 6,
-     "pandId": "0363100012164121",
-     "address": "",
-     "px": [
-      819,
-      1001
-     ]
-    },
-    {
-     "n": 7,
-     "pandId": "0363100012166205",
-     "address": "",
-     "px": [
-      1001,
-      1200
-     ]
-    }
-   ],
-   "images": {
-    "photo": "artifacts/lean-pilot/hals-69-79/photo.jpg",
-    "render": "artifacts/lean-pilot/hals-69-79/render.png",
-    "overlay": "artifacts/lean-pilot/hals-69-79/overlay.png"
-   },
-   "stripDate": "2022-03-21",
-   "stripWidth": 1200
   },
   {
    "key": "hartplein-13-21",
@@ -1613,6 +1382,243 @@
    },
    "stripDate": "2024-11-21",
    "stripWidth": 2003
+  },
+  {
+   "key": "leliedwars-18-24",
+   "face": "leliedwars-18-24",
+   "street": "Tweede Leliedwarsstraat",
+   "status": "held:judge",
+   "why": "judge holds plots 3: roofline, window-rows; self-check fails too",
+   "tokens": 256152,
+   "roundTokens": 256152,
+   "accounts": [
+    "leliedwars-18-24#r6s"
+   ],
+   "stages": [
+    {
+     "stage": "front-read",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 15900
+    },
+    {
+     "stage": "partition",
+     "model": "claude-haiku-5-5",
+     "calls": 1,
+     "tokens": 13845
+    },
+    {
+     "stage": "author",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 46745
+    },
+    {
+     "stage": "author-repair",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 16060
+    },
+    {
+     "stage": "author-reconcile",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 16205
+    },
+    {
+     "stage": "judge",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 19945
+    },
+    {
+     "stage": "compare-r1",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 41450
+    },
+    {
+     "stage": "compare-r2",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 66754
+    },
+    {
+     "stage": "judge-after-compare",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 19248
+    }
+   ],
+   "judge": {
+    "verdict": "hold",
+    "holds": [
+     3
+    ],
+    "note": "Plot 3 is the tallest front in the photo, rising past the top of the frame with tall windows, but the model draws it as the lowest block, with four rows of short squat windows."
+   },
+   "read": "",
+   "plots": [
+    {
+     "n": 1,
+     "pandId": "0363100012170045",
+     "address": "",
+     "px": [
+      0,
+      378
+     ]
+    },
+    {
+     "n": 2,
+     "pandId": "0363100012169906",
+     "address": "",
+     "px": [
+      378,
+      616
+     ]
+    },
+    {
+     "n": 3,
+     "pandId": "0363100012169917",
+     "address": "",
+     "px": [
+      615,
+      875
+     ]
+    },
+    {
+     "n": 4,
+     "pandId": "0363100012169987",
+     "address": "",
+     "px": [
+      875,
+      1165
+     ]
+    }
+   ],
+   "images": {
+    "photo": "artifacts/lean-pilot/leliedwars-18-24/photo.jpg",
+    "render": "artifacts/lean-pilot/leliedwars-18-24/render.png",
+    "overlay": "artifacts/lean-pilot/leliedwars-18-24/overlay.png"
+   },
+   "stripDate": "2024-12-16",
+   "stripWidth": 1165
+  },
+  {
+   "key": "hals-69-79",
+   "face": "hals-69-79",
+   "street": "Frans Halsstraat",
+   "status": "held:self-check",
+   "why": "compile-gates: 161600/height-vs-3dbag, 159685/height-vs-3dbag, 159685/footprint-vs-bag, 164316/height-vs-3dbag, 160676/height-vs-3dbag, 164121/height-vs-3dbag, 166205/height-vs-3dbag; eaves: 164121 model 14.81 vs strip 13.8; 166205 model 14.8 vs strip 13.1",
+   "tokens": 98868,
+   "roundTokens": 98868,
+   "accounts": [
+    "hals-69-79#r6s"
+   ],
+   "stages": [
+    {
+     "stage": "front-read",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 17469
+    },
+    {
+     "stage": "author",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 44680
+    },
+    {
+     "stage": "author-reconcile",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 16828
+    },
+    {
+     "stage": "judge",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 19891
+    }
+   ],
+   "judge": {
+    "verdict": "pass",
+    "holds": [],
+    "note": "All plots match: three upper storeys, charcoal and brick walls, white cornices and dormers; the worst miss is that the ground floor of plot 1 is drawn as a full white shopfront, which is more uniform than the photo's mix of glazed door and windows, but this is a single-storey detail."
+   },
+   "read": "",
+   "plots": [
+    {
+     "n": 1,
+     "pandId": "0363100012152922",
+     "address": "",
+     "px": [
+      0,
+      188
+     ]
+    },
+    {
+     "n": 2,
+     "pandId": "0363100012161600",
+     "address": "",
+     "px": [
+      188,
+      334
+     ]
+    },
+    {
+     "n": 3,
+     "pandId": "0363100012159685",
+     "address": "",
+     "px": [
+      334,
+      504
+     ]
+    },
+    {
+     "n": 4,
+     "pandId": "0363100012164316",
+     "address": "",
+     "px": [
+      504,
+      653
+     ]
+    },
+    {
+     "n": 5,
+     "pandId": "0363100012160676",
+     "address": "",
+     "px": [
+      652,
+      818
+     ]
+    },
+    {
+     "n": 6,
+     "pandId": "0363100012164121",
+     "address": "",
+     "px": [
+      819,
+      1001
+     ]
+    },
+    {
+     "n": 7,
+     "pandId": "0363100012166205",
+     "address": "",
+     "px": [
+      1001,
+      1200
+     ]
+    }
+   ],
+   "images": {
+    "photo": "artifacts/lean-pilot/hals-69-79/photo.jpg",
+    "render": "artifacts/lean-pilot/hals-69-79/render.png",
+    "overlay": "artifacts/lean-pilot/hals-69-79/overlay.png"
+   },
+   "stripDate": "2022-03-21",
+   "stripWidth": 1200
   }
  ]
 }
