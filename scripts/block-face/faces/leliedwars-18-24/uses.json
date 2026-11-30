@@ -2,7 +2,7 @@
  "street": "Tweede Leliedwarsstraat",
  "sources": {
   "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
-  "osm": "OpenStreetMap via Overpass, fetched 2026-10-29T22:25:52.426Z (ODbL)"
+  "osm": "OpenStreetMap via Overpass (face cache), fetched 2026-10-29T22:25:52.426Z (ODbL)"
  },
  "pands": [
   {

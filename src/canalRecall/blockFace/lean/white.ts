@@ -56,3 +56,48 @@ export function corniceTone(bands: string[], whitePoint: string | undefined, fra
   const drawn = toHex(hexToRgb(band).map((v, c) => Math.min(fr[c], v * fr[c] / Math.max(1, wp[c]))));
   return {cornice: drawn, white: false, why: `cornice band ${band} is ${share.toFixed(2)} of the white frames ${whitePoint}: not white, drawn ${drawn}`};
 }
+
+/**
+ * Lean round 6: white detail drawn tan. nassau-145-152's lintel blocks, transom bands and frames are white paint that
+ * the golden-hour strip photographs as #b8b392; the author copies the measured frame hex "as seen" into frame, stone
+ * and band, and the kit draws those slots at their hex (only a measured WALL is carried to sunlit exposure), so every
+ * white detail came out tan. The fix carries each accent hex through the strip's white balance: per channel
+ * x DRAWN_WHITE / the strip's white frames (the gain capped at ACCENT_BALANCE.maxGain, so a dull grey stays grey and a
+ * dark band stays dark), never past 255. A white frame lands on the kit's `white` swatch; a cream or grey detail keeps
+ * its relation to the white. A swatch name is the author's classification and is left alone. Pure.
+ */
+export const ACCENT_BALANCE = {slots: ['frame', 'stone', 'band', 'sash', 'cornice'] as const, drawnWhite: '#ece9e0', maxGain: 1.6} as const;
+export function balanceAccent(hex: string, stripWhite: string): string {
+  if (!/^#[0-9a-f]{6}$/i.test(hex) || !/^#[0-9a-f]{6}$/i.test(stripWhite)) return hex;
+  const c = hexToRgb(hex), w = hexToRgb(stripWhite), d = hexToRgb(ACCENT_BALANCE.drawnWhite);
+  return toHex(c.map((v, i) => Math.min(255, v * Math.min(ACCENT_BALANCE.maxGain, d[i] / Math.max(1, w[i])))));
+}
+/** The palette's accent slots carried through the strip white balance (balanceAccent); a new object. */
+/**
+ * Cream swatches an author names for white detail (lennepkade-1-17 round 6: every frame `cream-painted`, #d9ccaa, so the
+ * white bands and frames drew tan): on a strip with a white point, the photo's palest paint is the frames as photographed,
+ * and "cream" is the cast. They draw the kit white.
+ */
+export const CREAM_SWATCHES = ['cream-painted', 'cream'] as const;
+export function balanceAccents<T extends Record<string, unknown>>(pal: T, stripWhite: string | undefined): T {
+  if (!stripWhite) return pal;
+  const out: Record<string, unknown> = {...pal};
+  for (const k of ACCENT_BALANCE.slots) if (typeof out[k] === 'string') out[k] = (CREAM_SWATCHES as readonly string[]).includes(out[k] as string) ? ACCENT_BALANCE.drawnWhite : balanceAccent(out[k] as string, stripWhite);
+  return out as T;
+}
+
+/**
+ * `palette.band` is the BAND BRICK in the kit (fit.ts `bandBrick`: storey/lintel bands drawn on the `accent` surface, which
+ * takes the measured wall's exposure and texture). lennepkade-1-17 round 6: the author wrote its white stone bands as
+ * `band: #fff3d7`, and they drew khaki-yellow strips. A band slot as light as WHITE_BAND.share of the drawn white is white
+ * stone, not brick: it is dropped, so the bands draw in the stone paint (given that colour when the palette has no stone).
+ */
+export const WHITE_BAND = {share: 0.8} as const;
+export function whiteBandToStone<T extends Record<string, unknown>>(pal: T): T {
+  const b = pal.band;
+  if (typeof b !== 'string' || !/^#[0-9a-f]{6}$/i.test(b) || lumaOf(hexToRgb(b)) < WHITE_BAND.share * lumaOf(hexToRgb(ACCENT_BALANCE.drawnWhite))) return pal;
+  const out: Record<string, unknown> = {...pal};
+  delete out.band;
+  if (out.stone === undefined) out.stone = b;
+  return out as T;
+}

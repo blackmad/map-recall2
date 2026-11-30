@@ -16,10 +16,12 @@
 import type {AuthorAnswer} from './author.ts';
 import type {FrontReadFields} from './frontRead.ts';
 
-export type ReadField = 'gable' | 'stepCap' | 'windowHead' | 'ground' | 'erker' | 'bays';
+export type ReadField = 'gable' | 'stepCap' | 'windowHead' | 'ground' | 'erker' | 'bays' | 'cornice' | 'storeys';
 export interface ReadMismatch { design: string; n: number; field: ReadField; read: string; drawn: string; fix: string }
 export interface ReadReceipt { design: string; n: number; field: ReadField; read: string; drawn: string; how: 'repair' | 'code' | 'not-drawn'; why?: string }
-export interface ReadPlot { n: number; read?: FrontReadFields; use: string; gableOverFullWidth?: boolean }
+export interface ReadPlot { n: number; read?: FrontReadFields; use: string; gableOverFullWidth?: boolean;
+  /** Round 6 (measuredFixes): the BAG build year and the storey counts BAG and the strip give. */
+  year?: number; storeys?: {bag: number | null; strip: number} }
 
 type Obj = Record<string, any>;
 const NO_GABLE = new Set(['cornice', 'flat', undefined, null, 'none']);
@@ -203,4 +205,39 @@ export function reconcileInCode(design: string, a0: AuthorAnswer, plots: ReadPlo
 export function reconcileRepairPrompt(items: {id: string; answer: unknown; mismatches: ReadMismatch[]}[], digest: string): string {
   return `KIT VOCABULARY (path: type [values]):\n${digest}\n\nA separate read of the photo, by eye, states these fields for the plots below, and your design draws something else. Change exactly these fields so each plot draws what was read (use crown or ground variants for plots that differ from their design's other plots; a one-plot design changes its front). Keep everything else as it was. Answer with {"designs": [...]} holding the full corrected JSON of each listed design (same shape, same id). If the kit cannot say a field, leave it and add a schemaLimits entry.\n\n` +
     items.map(i => `DESIGN ${i.id}\nFIELDS THE READ STATES:\n${i.mismatches.map(m => `- ${m.fix} (drawn now: ${m.drawn})`).join('\n')}\nPREVIOUS ANSWER:\n${JSON.stringify(i.answer)}`).join('\n\n');
+}
+
+/**
+ * Lean round 6: one measured correction code makes after the reconciliation, no call (nassau-145-152: "an oversized
+ * cornice band cuts off the top-floor windows"):
+ *   1. cornice `frieze` is the kit's 1.6 m plain attic frieze of 18th-century fronts (intent.ts CORNICES). On a design whose
+ *      plots were all built from MEASURED_FIXES.friezeBeforeYear on (the 1870-1910 rows), the author means the deep
+ *      moulded cornice: it becomes `heavy` (0.8 m), on the front and on every crown variant. The frieze took 1.6 m off the
+ *      storeys under it and drew a tan band where the photo's top windows stand.
+ *   (A storey rule from BAG and the strip was tried and dropped: on nassau both read 5 where the front has 4 window
+ *   storeys and an attic; BAG counts the attic, so it added a row the photo does not have.)
+ * Each change is kept only when `problems` stays empty; receipts like the reconciliation's (`how: code`).
+ */
+export const MEASURED_FIXES = {friezeBeforeYear: 1850} as const;
+export function measuredFixes(design: string, a0: AuthorAnswer, plots: ReadPlot[], problems: (a: AuthorAnswer) => string[]): {answer: AuthorAnswer; receipts: ReadReceipt[]} {
+  let a = a0;
+  const receipts: ReadReceipt[] = [], n0 = plots[0]?.n ?? 0;
+  const tryFix = (field: ReadField, read: string, drawn: string, change: (x: AuthorAnswer) => void) => {
+    const next: AuthorAnswer = JSON.parse(JSON.stringify(a));
+    change(next);
+    const errs = problems(next);
+    if (errs.length) { receipts.push({design, n: n0, field, read, drawn, how: 'not-drawn', why: `kit refused: ${errs[0]}`}); return; }
+    a = next;
+    receipts.push({design, n: n0, field, read, drawn, how: 'code'});
+  };
+  const years = plots.map(p => p.year).filter((y): y is number => typeof y === 'number' && y > 0);
+  const front = a.design.fronts[0] as unknown as Obj;
+  const friezes = [front.cornice, ...Object.values(a.crowns ?? {}).map(c => (c as Obj).cornice)].some(c => c === 'frieze');
+  if (friezes && years.length === plots.length && years.every(y => y >= MEASURED_FIXES.friezeBeforeYear))
+    tryFix('cornice', `built ${Math.min(...years)}-${Math.max(...years)}: a moulded cornice`, 'frieze (1.6 m attic frieze)', x => {
+      const f = x.design.fronts[0] as unknown as Obj;
+      if (f.cornice === 'frieze') f.cornice = 'heavy';
+      for (const c of Object.values(x.crowns ?? {})) if ((c as Obj).cornice === 'frieze') (c as Obj).cornice = 'heavy';
+    });
+  return {answer: a, receipts};
 }

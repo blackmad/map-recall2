@@ -1,0 +1,700 @@
+{
+ "face": "hals-69-79",
+ "startedAt": "2026-11-30T13:37:02.095Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012152922",
+     "address": "Frans Halsstraat 69",
+     "year": 1878,
+     "widthM": 4.7,
+     "eaves": {
+      "bagM": 13.58,
+      "skylineM": 15.13,
+      "useM": 15.13,
+      "why": "strip skyline 15.13 m (3DBAG 13.58)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#4a4a4a",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012161600",
+     "address": "Frans Halsstraat 71",
+     "year": 1878,
+     "widthM": 3.64,
+     "eaves": {
+      "bagM": 13.64,
+      "skylineM": 15.13,
+      "useM": 15.13,
+      "why": "strip skyline 15.13 m (3DBAG 13.64)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#41403f",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159685",
+     "address": "Frans Halsstraat 73",
+     "year": 1878,
+     "widthM": 4.25,
+     "eaves": {
+      "bagM": 13.84,
+      "skylineM": 16.15,
+      "useM": 16.15,
+      "why": "strip skyline 16.15 m (3DBAG 13.84)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#434341",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012164316",
+     "address": "Frans Halsstraat 75",
+     "year": 1878,
+     "widthM": 3.72,
+     "eaves": {
+      "bagM": 13.49,
+      "skylineM": 14.88,
+      "useM": 14.88,
+      "why": "strip skyline 14.88 m (3DBAG 13.49)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": 3,
+     "wall": "#404040",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012160676",
+     "address": "Frans Halsstraat 77",
+     "year": 1878,
+     "widthM": 4.16,
+     "eaves": {
+      "bagM": 13.77,
+      "skylineM": 14.82,
+      "useM": 14.82,
+      "why": "strip skyline 14.82 m (3DBAG 13.77)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": 3,
+     "wall": "#424040",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012164121",
+     "address": "Frans Halsstraat 77A",
+     "year": 1878,
+     "widthM": 4.55,
+     "eaves": {
+      "bagM": 12.74,
+      "skylineM": 13.9,
+      "useM": 13.9,
+      "why": "strip skyline 13.9 m (3DBAG 12.74)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#746258",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012166205",
+     "address": "Frans Halsstraat 79",
+     "year": 1877,
+     "widthM": 4.97,
+     "eaves": {
+      "bagM": 11.87,
+      "skylineM": 13.45,
+      "useM": 13.45,
+      "why": "strip skyline 13.45 m (3DBAG 11.87)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#6e5d54",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      15.13,
+      15.1
+     ],
+     "wall": [
+      "#4a4a4a",
+      "#3a3a3a"
+     ],
+     "family": "dark",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      15.13,
+      15
+     ],
+     "wall": [
+      "#41403f",
+      "#3f3f3f"
+     ],
+     "family": "dark",
+     "how": "chosen"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      16.15,
+      15
+     ],
+     "wall": [
+      "#434341",
+      "#414141"
+     ],
+     "family": "dark",
+     "how": "chosen"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      14.88,
+      15
+     ],
+     "wall": [
+      "#404040",
+      "#3f3f3f"
+     ],
+     "family": "dark",
+     "how": "chosen"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      14.82,
+      15
+     ],
+     "wall": [
+      "#424040",
+      "#3f3f3f"
+     ],
+     "family": "dark",
+     "how": "chosen"
+    },
+    {
+     "n": 6,
+     "eaves": [
+      13.9,
+      13.6
+     ],
+     "wall": [
+      "#746258",
+      "#7a554e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 7,
+     "eaves": [
+      13.45,
+      13.2
+     ],
+     "wall": [
+      "#6e5d54",
+      "#7a554e"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: ornate stucco cornice, dormer above ignored",
+    "2: stucco cornice shared with 3-5, branches in front",
+    "3: stucco cornice, dormer above",
+    "4: stucco cornice, dormer above",
+    "5: stucco cornice, dormer above",
+    "6: stucco cornice with frieze, dormer above",
+    "7: stucco cornice, small dormer above"
+   ]
+  },
+  "corniceBands": [
+   "#b0a995",
+   "#b0a892",
+   "#9c957c",
+   "#9b937e",
+   "#bdb19d",
+   "#847965",
+   "#9e8e75"
+  ],
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012152922",
+      "0363100012161600",
+      "0363100012159685",
+      "0363100012164316",
+      "0363100012160676"
+     ],
+     "crowns": [
+      [
+       "0363100012152922"
+      ],
+      [
+       "0363100012161600"
+      ],
+      [
+       "0363100012159685"
+      ],
+      [
+       "0363100012164316"
+      ],
+      [
+       "0363100012160676"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012164121",
+      "0363100012166205"
+     ],
+     "crowns": [
+      [
+       "0363100012164121"
+      ],
+      [
+       "0363100012166205"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 21932,
+     "cacheRead": 20682,
+     "output": 3805,
+     "total": 46423
+    },
+    "ms": 28563,
+    "repair": false
+   }
+  ],
+  "reconcile": {
+   "mismatches": [],
+   "receipts": []
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     6,
+     7
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/hals-69-79/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "159685/footprint-vs-bag"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 5 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 152922 read 2 vs model 2; 161600 read 2 vs model 2; 159685 read 2 vs model 2; 164316 read 2 vs model 2; 160676 read 2 vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([2,3]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 164121 read 2 vs model 2; 166205 read 2 vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.869 (7 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "152922 ok; 161600 ok; 159685 ok; 164316 ok; 160676 ok; 164121 hue -13 deg, too light (+0.11); 166205 hue -13 deg"
+     }
+    ],
+    "triangles": 10120,
+    "instancing": {
+     "groups": [
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "savedPercent": 22.2
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/hals-69-79/r1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "159685/footprint-vs-bag"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 5 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 152922 read 2 vs model 2; 161600 read 2 vs model 2; 159685 read 2 vs model 2; 164316 read 2 vs model 2; 160676 read 2 vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([2,3]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 164121 read 2 vs model 2; 166205 read 2 vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.929 (7 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "152922 ok; 161600 ok; 159685 ok; 164316 ok; 160676 ok; 164121 too saturated (+0.12); 166205 too saturated (+0.12)"
+     }
+    ],
+    "triangles": 10120,
+    "instancing": {
+     "groups": [
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "savedPercent": 22.2
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/hals-69-79/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "159685/footprint-vs-bag"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 5 plots) vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 152922 read 2 vs model 2; 161600 read 2 vs model 2; 159685 read 2 vs model 2; 164316 read 2 vs model 2; 160676 read 2 vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([2,3]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 164121 read 2 vs model 2; 166205 read 2 vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.929 (7 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "152922 ok; 161600 ok; 159685 ok; 164316 ok; 160676 ok; 164121 too saturated (+0.14); 166205 too saturated (+0.13)"
+     }
+    ],
+    "triangles": 10120,
+    "instancing": {
+     "groups": [
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "savedPercent": 22.2
+    }
+   }
+  ],
+  "judge": {
+   "verdict": "pass",
+   "tags": [],
+   "holds": [],
+   "note": "No plot holds; the biggest difference is that the cornices on plots 1-5 are drawn as plain cream bands, without the ornate dormers in the photo, and that is only a simplification.",
+   "identicalPlots": "drawn-identical",
+   "plots": [
+    {
+     "n": 1,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 2,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 3,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 4,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 5,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 6,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 7,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    }
+   ]
+  }
+ },
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "shared",
+   "plots": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "d2",
+   "kind": "shared",
+   "plots": [
+    6,
+    7
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "ground door",
+   "what": "paired double doors of two neighbouring houses side by side (plots 2/3 and 4/5) (plots 1, 2, 3, 4, 5)"
+  },
+  {
+   "component": "palette.door per plot",
+   "what": "plot 7 has red doors, plot 6 dark doors (plots 6, 7)"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/hals-69-79/intent.json",
+  "manifestEntry": "artifacts/lean-faces/hals-69-79/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/hals-69-79/review/strip-sheet.png"
+ },
+ "tokensByStage": {
+  "front-read": 17384,
+  "partition": 11432,
+  "author": 46423,
+  "judge": 19714
+ },
+ "status": "held:self-check",
+ "why": "compile-gates: 159685/footprint-vs-bag",
+ "tokens": 94953,
+ "seconds": 101
+}

@@ -1,0 +1,326 @@
+{
+ "face": "koninginneweg-5-13",
+ "startedAt": "2026-11-30T13:41:49.385Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012162397",
+     "address": "Koninginneweg 5",
+     "year": 1896,
+     "widthM": 10.04,
+     "eaves": {
+      "bagM": 9.41,
+      "skylineM": 16.2,
+      "useM": 9.41,
+      "why": "3DBAG (skyline 16.2 m disagrees by more than 2.5 m)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#685942",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012156316",
+     "address": "Koninginneweg 7",
+     "year": 1896,
+     "widthM": 6.07,
+     "eaves": {
+      "bagM": 10.77,
+      "skylineM": 11.75,
+      "useM": 11.75,
+      "why": "strip skyline 11.75 m (3DBAG 10.77)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#5f5943",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159961",
+     "address": "Koninginneweg 9",
+     "year": 1896,
+     "widthM": 6.24,
+     "eaves": {
+      "bagM": 13.34,
+      "skylineM": 12.15,
+      "useM": 12.15,
+      "why": "strip skyline 12.15 m (3DBAG 13.34)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#534f3b",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012163144",
+     "address": "Koninginneweg 11",
+     "year": 1896,
+     "widthM": 6.29,
+     "eaves": {
+      "bagM": 13.98,
+      "skylineM": 13.45,
+      "useM": 13.45,
+      "why": "strip skyline 13.45 m (3DBAG 13.98)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 3,
+     "rows": null,
+     "wall": "#5a4f3b",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012167359",
+     "address": "Koninginneweg 13",
+     "year": 1896,
+     "widthM": 6.33,
+     "eaves": {
+      "bagM": 13.73,
+      "skylineM": 14.03,
+      "useM": 14.03,
+      "why": "strip skyline 14.03 m (3DBAG 13.73)"
+     },
+     "storeys": {
+      "bag": 4,
+      "strip": 4
+     },
+     "cols": 1,
+     "rows": null,
+     "wall": "#544a38",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      9.41,
+      10.1
+     ],
+     "wall": [
+      "#685942",
+      "#705143"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      11.75,
+      10.1
+     ],
+     "wall": [
+      "#5f5943",
+      "#644538"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      12.15,
+      10.1
+     ],
+     "wall": [
+      "#534f3b",
+      "#604235"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      13.45,
+      13.3
+     ],
+     "wall": [
+      "#5a4f3b",
+      "#916044"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      14.03,
+      13.3
+     ],
+     "wall": [
+      "#544a38",
+      "#916044"
+     ],
+     "family": "red-orange",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Heavy stucco cornice under a mansard with dormers; trees partly hide the roof. The corner turret at the far left may be a neighbour.",
+    "2: Stucco cornice; a neck dormer-gable on curved shoulders stands over the middle part only.",
+    "3: Stucco cornice with a tall box dormer above; a tree hides much of the front.",
+    "4: Flat roof with a stucco cornice or parapet at the top.",
+    "5: Cornice continues from plot 4; branches partly hide the top."
+   ]
+  },
+  "corniceBands": [
+   "#6c6950",
+   "#7a7e65",
+   "#767456",
+   "#908f73",
+   "#908662"
+  ],
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012162397"
+     ],
+     "crowns": [
+      [
+       "0363100012162397"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012156316",
+      "0363100012159961"
+     ],
+     "crowns": [
+      [
+       "0363100012156316"
+      ],
+      [
+       "0363100012159961"
+      ]
+     ],
+     "mirrored": []
+    },
+    {
+     "id": "d3",
+     "plots": [
+      "0363100012163144",
+      "0363100012167359"
+     ],
+     "crowns": [
+      [
+       "0363100012163144",
+       "0363100012167359"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 23323,
+     "cacheRead": 19945,
+     "output": 6562,
+     "total": 49834
+    },
+    "ms": 49333,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 12758,
+     "cacheRead": 2028,
+     "output": 1958,
+     "total": 16746
+    },
+    "ms": 11974,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [],
+   "receipts": []
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1
+    ],
+    "firstErrors": [
+     "Invalid block face koninginneweg-5-13-d1:",
+     "Invalid intent koninginneweg-162397:",
+     "front front0.dormerSize: not on a mansard (its dormers stand on the roof face)"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     2,
+     3
+    ],
+    "firstErrors": [
+     "Invalid block face koninginneweg-5-13-d2:",
+     "Invalid intent koninginneweg-159961:",
+     "front front0.crownAt/crownBays: the front has no crown to place (gable flat)"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d3",
+    "plots": [
+     4,
+     5
+    ],
+    "firstErrors": [],
+    "errors": [],
+    "settled": []
+   }
+  ]
+ },
+ "status": "failed",
+ "why": "compile: 0363100012162397: Grouped frontage is not a straight surveyed wall",
+ "tokens": 94623,
+ "seconds": 106
+}

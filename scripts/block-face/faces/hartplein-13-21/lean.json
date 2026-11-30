@@ -1,0 +1,927 @@
+{
+ "face": "hartplein-13-21",
+ "startedAt": "2026-11-30T13:38:43.868Z",
+ "models": {
+  "author": "claude-sonnet-5-5",
+  "judge": "claude-sonnet-5-5",
+  "partition": "claude-haiku-5-5"
+ },
+ "stages": {
+  "facts": {
+   "plots": [
+    {
+     "pandId": "0363100012158280",
+     "address": "Roelof Hartplein 13",
+     "year": 1899,
+     "widthM": 6.25,
+     "eaves": {
+      "bagM": 17.48,
+      "skylineM": 15.45,
+      "useM": 15.45,
+      "why": "strip skyline 15.45 m (3DBAG 17.48)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 3
+     },
+     "cols": 3,
+     "rows": 2,
+     "wall": "#605339",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012159008",
+     "address": "Roelof Hartplein 15",
+     "year": 1899,
+     "widthM": 5.87,
+     "eaves": {
+      "bagM": 17.12,
+      "skylineM": 14.88,
+      "useM": 14.88,
+      "why": "strip skyline 14.88 m (3DBAG 17.12)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#a98e71",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012165388",
+     "address": "Roelof Hartplein 17",
+     "year": 1899,
+     "widthM": 3.96,
+     "eaves": {
+      "bagM": 17.11,
+      "skylineM": 15.28,
+      "useM": 15.28,
+      "why": "strip skyline 15.28 m (3DBAG 17.11)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 4
+     },
+     "cols": 2,
+     "rows": 3,
+     "wall": "#948369",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012164462",
+     "address": "Roelof Hartplein 19",
+     "year": 1899,
+     "widthM": 4.03,
+     "eaves": {
+      "bagM": 17.01,
+      "skylineM": 15.43,
+      "useM": 15.43,
+      "why": "strip skyline 15.43 m (3DBAG 17.01)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": null,
+     "wall": "#93836a",
+     "ground": "residential",
+     "retailTemplate": false
+    },
+    {
+     "pandId": "0363100012165285",
+     "address": "Roelof Hartplein 21",
+     "year": 1899,
+     "widthM": 4,
+     "eaves": {
+      "bagM": 17.04,
+      "skylineM": 15.43,
+      "useM": 15.43,
+      "why": "strip skyline 15.43 m (3DBAG 17.04)"
+     },
+     "storeys": {
+      "bag": 5,
+      "strip": 5
+     },
+     "cols": 2,
+     "rows": 4,
+     "wall": "#98836a",
+     "ground": "residential",
+     "retailTemplate": false
+    }
+   ]
+  },
+  "frontRead": {
+   "plots": [
+    {
+     "n": 1,
+     "eaves": [
+      15.45,
+      15.2
+     ],
+     "wall": [
+      "#605339",
+      "#684a3c"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 2,
+     "eaves": [
+      14.88,
+      15
+     ],
+     "wall": [
+      "#a98e71",
+      "#775749"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 3,
+     "eaves": [
+      15.28,
+      14.9
+     ],
+     "wall": [
+      "#948369",
+      "#775749"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 4,
+     "eaves": [
+      15.43,
+      14.9
+     ],
+     "wall": [
+      "#93836a",
+      "#775749"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    },
+    {
+     "n": 5,
+     "eaves": [
+      15.43,
+      14.9
+     ],
+     "wall": [
+      "#98836a",
+      "#775749"
+     ],
+     "family": "red-brown",
+     "how": "clamped"
+    }
+   ],
+   "notes": [
+    "1: Cornice band over the left balcony bay. The brick bay shared with plot 2 rises above it to about 17 m as a parapet over part of the front; I ignored that.",
+    "2: Brick cornice over the right balcony bay. The brick bay on the left rises higher; I ignored it. The vines make the read less certain.",
+    "3: White stucco cornice with a dormer above it.",
+    "4: White stucco cornice with a dormer above it.",
+    "5: White stucco cornice with a dormer above it."
+   ]
+  },
+  "corniceBands": [
+   "#a9a58c",
+   "#c6bfa3",
+   "#b8b89c",
+   "#c3bfa0",
+   "#cbc5a6"
+  ],
+  "partition": {
+   "method": "code+model",
+   "designs": [
+    {
+     "id": "d1",
+     "plots": [
+      "0363100012158280",
+      "0363100012159008"
+     ],
+     "crowns": [
+      [
+       "0363100012158280",
+       "0363100012159008"
+      ]
+     ],
+     "mirrored": [
+      "0363100012159008"
+     ]
+    },
+    {
+     "id": "d2",
+     "plots": [
+      "0363100012165388",
+      "0363100012164462",
+      "0363100012165285"
+     ],
+     "crowns": [
+      [
+       "0363100012165388",
+       "0363100012164462",
+       "0363100012165285"
+      ]
+     ],
+     "mirrored": []
+    }
+   ],
+   "unclear": []
+  },
+  "authorCalls": [
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 4,
+     "cacheCreation": 21533,
+     "cacheRead": 20004,
+     "output": 4301,
+     "total": 45842
+    },
+    "ms": 31096,
+    "repair": false
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 13204,
+     "cacheRead": 2028,
+     "output": 2216,
+     "total": 17450
+    },
+    "ms": 12957,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 12057,
+     "cacheRead": 2028,
+     "output": 862,
+     "total": 14949
+    },
+    "ms": 5871,
+    "repair": true
+   }
+  ],
+  "reconcile": {
+   "mismatches": [
+    {
+     "design": "d2",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 3's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 4's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d2",
+     "n": 5,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 5's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d2",
+     "n": 3,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 5,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    }
+   ]
+  },
+  "author": [
+   {
+    "design": "d1",
+    "plots": [
+     1,
+     2
+    ],
+    "firstErrors": [
+     "Invalid block face hartplein-13-21-d1:",
+     "Invalid intent hartplein-158280:",
+     "front front0.balconies.storeys: expected integer 1..2",
+     "front front0.balconies: stone-console already projects; drop projecting"
+    ],
+    "errors": [],
+    "settled": []
+   },
+   {
+    "design": "d2",
+    "plots": [
+     3,
+     4,
+     5
+    ],
+    "firstErrors": [
+     "Invalid block face hartplein-13-21-d2:",
+     "Invalid intent hartplein-165388:",
+     "front front0.balconies: stone-console already projects; drop projecting"
+    ],
+    "errors": [],
+    "settled": []
+   }
+  ],
+  "selfCheck": [
+   {
+    "dir": "artifacts/lean-faces/hartplein-13-21/r0",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 158280|159008, 159008|165388, 165388|164462, 164462|165285"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 158280 strip 3 vs model 2; 159008 strip-wide 2-3 vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,null,4]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 165388 read 1-2 vs model 1; 164462 read 1-2 vs model 1; 165285 read 1-2 vs model 1",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 1.492 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "158280 hue -26 deg; 159008 hue -27 deg, too saturated (+0.10); 165388 hue -21 deg; 164462 hue -21 deg; 165285 hue -18 deg"
+     }
+    ],
+    "triangles": 8310,
+    "instancing": {
+     "groups": [
+      [
+       3,
+       4,
+       5
+      ]
+     ],
+     "savedPercent": 33.6
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/hartplein-13-21/r1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 158280|159008, 159008|165388, 165388|164462, 164462|165285"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 158280 strip 3 vs model 2; 159008 strip-wide 2-3 vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,null,4]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 165388 read 1-2 vs model 1; 164462 read 1-2 vs model 1; 165285 read 1-2 vs model 1",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 1.493 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "158280 hue -26 deg; 159008 hue -27 deg, too saturated (+0.13); 165388 hue -21 deg, too saturated (+0.11); 164462 hue -22 deg, too saturated (+0.09); 165285 hue -19 deg, too saturated (+0.10)"
+     }
+    ],
+    "triangles": 8310,
+    "instancing": {
+     "groups": [
+      [
+       3,
+       4,
+       5
+      ]
+     ],
+     "savedPercent": 33.6
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/hartplein-13-21/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 158280|159008, 159008|165388, 165388|164462, 164462|165285"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 158280 strip 3 vs model 2; 159008 strip-wide 2-3 vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,null,4]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 165388 read 1-2 vs model 1; 164462 read 1-2 vs model 1; 165285 read 1-2 vs model 1",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 1.495 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "158280 hue -25 deg, too saturated (+0.10); 159008 hue -27 deg, too saturated (+0.17); 165388 hue -21 deg, too saturated (+0.14); 164462 hue -21 deg, too saturated (+0.12); 165285 hue -18 deg, too saturated (+0.13)"
+     }
+    ],
+    "triangles": 8310,
+    "instancing": {
+     "groups": [
+      [
+       3,
+       4,
+       5
+      ]
+     ],
+     "savedPercent": 33.6
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/hartplein-13-21/c1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": " | interference 158280|159008, 159008|165388, 165388|164462, 164462|165285"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 158280 strip 3 vs model 2; 159008 strip-wide 2-3 vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,null,4]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 165388 read 1-2 vs model 1; 164462 read 1-2 vs model 1; 165285 read 1-2 vs model 1",
+      "design": "d2"
+     },
+     {
+      "id": "colour",
+      "pass": false,
+      "detail": "strip over drawn (linear) median 1.354 (5 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "158280 hue -25 deg, too saturated (+0.10); 159008 hue -17 deg, too saturated (+0.11); 165388 hue -23 deg, too saturated (+0.13); 164462 hue -22 deg, too saturated (+0.11); 165285 hue -16 deg, too saturated (+0.11)"
+     }
+    ],
+    "triangles": 8502,
+    "instancing": {
+     "groups": [
+      [
+       3,
+       4,
+       5
+      ]
+     ],
+     "savedPercent": 34.4
+    }
+   }
+  ],
+  "judge": {
+   "verdict": "pass",
+   "tags": [],
+   "holds": [],
+   "note": "The worst miss is small: plots 1–2 leave out the balcony on the left house's lowest balcony storey and draw the arched entrance porch as plain doors, but the outline, brick colour, cornice, dormers and the matching design of plots 3–5 are all right.",
+   "identicalPlots": "drawn-identical",
+   "plots": [
+    {
+     "n": 1,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 2,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 3,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 4,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 5,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    }
+   ]
+  },
+  "compare": [
+   {
+    "round": 1,
+    "tokens": 42030,
+    "note": "Mirrored plot 2 so its tower bay is on the left and its balconies on the right, added the ground-floor balcony on d1, and gave d2 wider windows and a window on the ground floor in place of the door.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": 2,
+      "design": "d1",
+      "front": 0,
+      "scope": "front",
+      "field": "bayWidths",
+      "valueJson": "[0.32,0.68]",
+      "why": "Plot 2 photo: the narrow brick tower bay is on the left and the wide balconied bay on the right, the mirror of plot 1."
+     },
+     {
+      "op": "set",
+      "plot": 2,
+      "design": "d1",
+      "front": 0,
+      "scope": "front",
+      "field": "bayWindows.bays",
+      "valueJson": "{\"from\":0,\"to\":0}",
+      "why": "Plot 2 photo: the projecting brick tower bay with the paired windows is the left bay, next to plot 1's tower, not the right one."
+     },
+     {
+      "op": "set",
+      "plot": 2,
+      "design": "d1",
+      "front": 0,
+      "scope": "front",
+      "field": "balconies.bays",
+      "valueJson": "[1]",
+      "why": "Plot 2 photo: the stone-console balconies with iron rails stack in the right-hand wide bay; the left tower bay has none."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d2",
+      "front": 0,
+      "scope": "front",
+      "field": "windowShare",
+      "valueJson": "0.7",
+      "why": "Plots 3-5 photo: each storey's window and its balcony fill most of the narrow front's width, much wider than the narrow windows drawn."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d2",
+      "front": 0,
+      "scope": "front",
+      "field": "grounds.main.groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"window\"],\"evidence\":\"plots 3-5 show a wide window with a low railing at the bottom storey, not a door\"}",
+      "why": "Plots 3-5 photo: the lowest storey under the three balconies has a wide window behind a railing, not a narrow door."
+     }
+    ],
+    "refused": [
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d1",
+       "front": 0,
+       "scope": "front",
+       "field": "balconies.storeys",
+       "valueJson": "[0,1,2]",
+       "why": "Plots 1 and 2 photo: the wide bay has a balcony on the raised ground floor above the basement as well as on both upper storeys, three balconies stacked."
+      },
+      "why": "Invalid block face hartplein-13-21: |  - Invalid intent hartplein-158280: |  - front front0.balconies.storeys: expected integer 1..2"
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "tokens": 41931,
+    "note": "Plots 1 and 2 have balconies on three storeys in the photo, not two, so both now get one at the raised ground floor too; plots 3–5 already match on storeys, balconies, cornice and dormer.",
+    "applied": [],
+    "refused": [
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d1",
+       "front": null,
+       "scope": "front",
+       "field": "balconies.storeys",
+       "valueJson": "[0,1,2]",
+       "why": "Plot 1 photo shows an iron-railed balcony on consoles under the raised ground-floor window as well as on the two upper storeys; the render has none on the ground storey."
+      },
+      "why": "Invalid block face hartplein-13-21: |  - Invalid intent hartplein-158280: |  - front front0.balconies.storeys: expected integer 1..2"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 2,
+       "design": "own-159008",
+       "front": 0,
+       "scope": "front",
+       "field": "balconies.storeys",
+       "valueJson": "[0,1,2]",
+       "why": "Plot 2's right-hand bay in the photo has a balcony at the raised ground-floor window too (three balconies stacked), the render only two."
+      },
+      "why": "Invalid block face hartplein-13-21: |  - Invalid intent hartplein-159008: |  - front front0.balconies.storeys: expected integer 1..2"
+     }
+    ]
+   }
+  ],
+  "judgeBeforeCompare": {
+   "verdict": "hold",
+   "tags": [
+    "balconies",
+    "window-count"
+   ],
+   "holds": [
+    2
+   ],
+   "note": "In plot 2 the layout is swapped: the model puts the wide balconied windows where the photo shows the brick tower bay, and draws plain narrow windows with no balconies where the photo shows the house with balconies stacked over three storeys.",
+   "identicalPlots": "drawn-identical",
+   "plots": [
+    {
+     "n": 1,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 2,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "hold",
+     "tags": [
+      "balconies",
+      "window-count"
+     ]
+    },
+    {
+     "n": 3,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 4,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 5,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    }
+   ]
+  }
+ },
+ "designs": [
+  {
+   "id": "d1",
+   "kind": "shared",
+   "plots": [
+    1
+   ]
+  },
+  {
+   "id": "d2",
+   "kind": "shared",
+   "plots": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "own-159008",
+   "kind": "own",
+   "plots": [
+    2
+   ]
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "tower",
+   "what": "the two stair bays of plots 1-2 join into one projecting brick block that rises above the cornice with a moulded top; kit draws it per plot (plots 1, 2)"
+  },
+  {
+   "component": "groundFront",
+   "what": "arched open entrance porch with stone column at the top of the stoop, plots 1 and 2 (plots 1, 2)"
+  },
+  {
+   "component": "balconies",
+   "what": "stone-console balcony with iron rail on the raised ground storey (storey 0) in the wide axis, plots 1 and 2; kit only allows balcony storeys 1-2 (plots 1, 2)"
+  },
+  {
+   "component": "windowCanopies",
+   "what": "fabric sun awnings over the windows: orange on plot 4 storeys 1-2, green on plot 5 storey 1, blue on plot 3 (plots 3, 4, 5)"
+  }
+ ],
+ "staged": {
+  "intent": "artifacts/lean-faces/hartplein-13-21/intent.json",
+  "manifestEntry": "artifacts/lean-faces/hartplein-13-21/manifest-entry.json",
+  "sheet": "artifacts/lean-faces/hartplein-13-21/review/strip-sheet.png"
+ },
+ "tokensByStage": {
+  "front-read": 16956,
+  "partition": 10907,
+  "author": 45842,
+  "author-repair": 17450,
+  "author-reconcile": 14949,
+  "judge": 20256,
+  "compare-r1": 42030,
+  "compare-r2": 41931,
+  "judge-after-compare": 19495
+ },
+ "status": "held:self-check",
+ "why": "compile-gates:  | interference 158280|159008, 159008|165388, 165388|164462, 164462|165285; opening-cols/d1: window columns: 158280 strip 3 vs model 2; 159008 strip-wide 2-3 vs model 2; colour: strip over drawn (linear) median 1.354 (5 plots), bar 0.8-1.25",
+ "tokens": 229816,
+ "seconds": 185
+}

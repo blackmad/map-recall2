@@ -2,7 +2,7 @@
  "street": "Koninginneweg",
  "sources": {
   "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
-  "osm": "OpenStreetMap via Overpass, fetched 2026-11-01T13:56:23.707Z (ODbL)"
+  "osm": "OpenStreetMap via Overpass (face cache), fetched 2026-11-01T13:56:23.707Z (ODbL)"
  },
  "pands": [
   {
