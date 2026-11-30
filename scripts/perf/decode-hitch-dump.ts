@@ -16,7 +16,7 @@ import { unionByLoad, type UnionInput } from './hitchUnion.ts';
 
 const argv = process.argv.slice(2);
 const nAt = argv.indexOf('--hitches');
-const files = argv.filter((a, i) => !a.startsWith('--') && i !== nAt + 1);
+const files = argv.filter((a, i) => !a.startsWith('--') && !(nAt >= 0 && i === nAt + 1));
 if (!files.length) { console.error('usage: decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union]'); process.exit(2); }
 const asJson = argv.includes('--json'), union = argv.includes('--union');
 const nHitches = Number(argv[nAt + 1]) || 12;
