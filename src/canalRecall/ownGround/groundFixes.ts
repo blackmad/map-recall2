@@ -54,6 +54,10 @@ export const GROUND_FIXES = [
   'wetFaces',
   /** Lane fb-ground2-20261120: survey deck edges that narrow abruptly taper at DECK_EDGE_TAPER (bridgeGaps.ts taperDeckEdges): De Clercqstraat's ledge across the road (3b8ca68b). */
   'edgeTaper',
+  /** Lane fb-night-20261130: a survey kerb run classed as a bridge kerb takes the deck's level only where a deck polygon lies under or beside it, the street's elsewhere (roadSurfaces.ts kerbLevels): Korte Prinsengracht's quay kerb and its posts 4 m up beside the Haarlemmer Houttuinen (434f9ae2). */
+  'kerbLevels',
+  /** Lane fb-night-20261130: a measured deck's reach onto the banks tests the deck's own width for land, not the approach's (decks.ts deckReach `deckWidth`): the Javakade footbridge BRU1992 over the Lamonggracht ended short of the east quay (7c2b76a1). */
+  'reachDeckWidth',
 ] as const;
 export type GroundFix = (typeof GROUND_FIXES)[number];
 export type GroundFixFlags = Partial<Record<GroundFix, boolean>>;

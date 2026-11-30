@@ -54,6 +54,8 @@ export const KERB_FACE_BOTTOM = LIFT.carriageway - 0.01;
 export const KERB_LINE_M = 0.25;
 /** Either side of a kerb line the class is read this far off it. */
 export const KERB_PROBE_M = 0.2;
+/** kerbLevels: the point and four probes KERB_PROBE_M round it (a kerb lies on a polygon's edge). */
+const KERB_LEVEL_PROBES: readonly (readonly [number, number])[] = [[0, 0], [KERB_PROBE_M, 0], [-KERB_PROBE_M, 0], [0, KERB_PROBE_M], [0, -KERB_PROBE_M]];
 
 const isLow = (c: RoadClass | null) => c !== null && (KERB_LOW_CLASSES as readonly RoadClass[]).includes(c);
 /** The fast lookup raster's texel (metres): paint and rails end within a quarter metre of the kerb. */
@@ -551,6 +553,14 @@ export interface RoadBuildInput {
   /** Lane G1 item B: the min-area gate only for compact triangles (ROAD_STRIP_GATE_STEPS); default off here, buildCell passes it on (`?roadStrips=0` off). */
   roadStrips?: boolean;
   /**
+   * kerbLevels (lane fb-night-20261130, feedback 434f9ae2): a kerb run is classed bridge or ground once, at its middle
+   * probe, but a BGT kerb line can run on from a bridge along the quay (Korte Prinsengracht beside the Haarlemmer
+   * Houttuinen: 81 vertices, 3.4-4.1 m over the street for 30 m, its Amsterdammertjes with it). With it, a bridge run
+   * takes the deck's level only at points with a deck polygon (h ≥ 1) under them or within KERB_PROBE_M, the street's
+   * elsewhere. Default off here, buildCell passes it on (`?kerbLevels=0` off).
+   */
+  kerbLevels?: boolean;
+  /**
    * 'touch': a cell far from the rider on a touch device (gameGround.ts, CANAL-RECALL-7). The polygons, kerbs and lines
    * are all still drawn (the footprint is unchanged); the drape and the kerb stations are coarser, as the relief's
    * shape barely shows at that distance.
@@ -686,6 +696,8 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     return redBoxes.filter(r => r.h === h && r.box[0] < x1 && r.box[2] > x0 && r.box[1] < y1 && r.box[3] > y0).map(r => r.box);
   };
   /** Inside a low deck polygon by more than KERB_ON_DECK_EDGE_M from its rings (a ground kerb the deck covers). */
+  /** kerbLevels: `deck` where a deck polygon lies under the point or within KERB_PROBE_M of it, `street` elsewhere. */
+  const kerbLevel = (deck: HeightFn, street: HeightFn): HeightFn => (x, y) => (KERB_LEVEL_PROBES.some(([dx, dy]) => index.onDeck(x + dx, y + dy)) ? deck(x, y) : street(x, y));
   const insideLowDeck = (x: number, y: number) => lowDecks.length > 0 && index.findAll(x, y).some(j => lowDeckSet.has(j) && ringDistance(index.ringsOf(j), x, y) > KERB_ON_DECK_EDGE_M);
   for (let k = 0; k < index.own; k++) {
     const rec = index.records[k];
@@ -809,7 +821,11 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     if (isLow(left) && isLow(right)) continue;
     const lowLeft = isLow(left) && !isLow(right), lowRight = isLow(right) && !isLow(left);
     let height = streetHeight;
-    if (bridge) { const on = deckSurface([cx, cy]) ?? (carry && index.findAll(cx, cy).some(j => index.records[j].h >= 1 && decide(j).d.draw) ? deckHeight : null); if (!on) continue; height = on; }
+    if (bridge) {
+      const on = deckSurface([cx, cy]) ?? (carry && index.findAll(cx, cy).some(j => index.records[j].h >= 1 && decide(j).d.draw) ? deckHeight : null);
+      if (!on) continue;
+      height = input.kerbLevels ? kerbLevel(on, streetHeight) : on;
+    }
     // Decks hump within a span (DECK_DRAPE_MAX_EDGE_M); on land, no finer than the relief was measured.
     const line = bridge ? densifyOnRelief(run, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
       : densifyOnRelief(run, height, KERB_RELIEF_TOL_M * (touch ? TOUCH_KERB_RELIEF_SCALE : 1), Math.max(KERB_PROBE_STEP_M / 2, input.dataStep?.(cx, cy) ?? 0), DRAPE_MAX_EDGE_M);

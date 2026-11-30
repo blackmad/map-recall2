@@ -63,22 +63,30 @@ function axisAt(p: { x: Float64Array; y: Float64Array }, i: number): [number, nu
  * land, plus the abutment depth, at most DECK_REACH_MAX_M.
  */
 export const ABUTMENT_DEPTH_M = 1.0, DECK_END_TOL_M = 0.15, DECK_REACH_MAX_M = 12;
-const onLandAt = (p: DeckSurface['profile'], i: number, overWater: WaterTest): boolean => {
-  const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, hw = p.halfWidth[i];
+const onLandAt = (p: DeckSurface['profile'], i: number, overWater: WaterTest, maxHalf = Infinity): boolean => {
+  const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, hw = Math.min(p.halfWidth[i], maxHalf);
   return !overWater(p.x[i], p.y[i]) && !overWater(p.x[i] + nx * hw, p.y[i] + ny * hw) && !overWater(p.x[i] - nx * hw, p.y[i] - ny * hw);
 };
-/** The station range the deck is drawn over: the measured span, reaching on to the banks (see ABUTMENT_DEPTH_M). */
-export function deckReach(deck: DeckSurface, overWater: WaterTest): { reach: [number, number]; landed: [boolean, boolean] } {
+/**
+ * The station range the deck is drawn over: the measured span, reaching on to the banks (see ABUTMENT_DEPTH_M).
+ * `deckWidth` (lane fb-night-20261130, feedback 7c2b76a1; GroundStore `reachDeckWidth`, default on): a bank is found where
+ * the deck's own width is on land, not the approach's wider band past the span. A 2 m footbridge over a skewed canal
+ * mouth (BRU1992, Javakade over the Lamonggracht) took the 2.5 m approach half-width, whose edges stayed over the
+ * water to the profile's end, so its east end hung 0.5-1.5 m short of the quay with no reach at all.
+ */
+export function deckReach(deck: DeckSurface, overWater: WaterTest, deckWidth = false): { reach: [number, number]; landed: [boolean, boolean] } {
   const p = deck.profile, n = p.s.length, reach: [number, number] = [p.deck[0], p.deck[1]], landed: [boolean, boolean] = [true, true];
+  let half = Infinity;
+  if (deckWidth) for (let k = 0; k < n; k++) if (p.s[k] > p.deck[0] && p.s[k] < p.deck[1]) half = Math.min(half, p.halfWidth[k]);
   for (const end of [0, 1] as const) {
     const dir = end === 0 ? -1 : 1, limit = p.deck[end] + dir * DECK_REACH_MAX_M;
     // The station at the deck end, then outward.
     let i = end === 0 ? p.s.findIndex(v => v >= p.deck[0]) : n - 1 - [...p.s].reverse().findIndex(v => v <= p.deck[1]);
     if (i < 0 || i >= n) continue;
-    if (onLandAt(p, i, overWater)) continue;
+    if (onLandAt(p, i, overWater, half)) continue;
     landed[end] = false;
     for (i += dir; i >= 0 && i < n && (dir < 0 ? p.s[i] >= limit : p.s[i] <= limit); i += dir) {
-      if (!onLandAt(p, i, overWater)) continue;
+      if (!onLandAt(p, i, overWater, half)) continue;
       reach[end] = Math.max(p.s[0], Math.min(p.s[n - 1], p.s[i] + dir * ABUTMENT_DEPTH_M));
       landed[end] = true;
       break;
@@ -87,8 +95,8 @@ export function deckReach(deck: DeckSurface, overWater: WaterTest): { reach: [nu
   return { reach, landed };
 }
 /** Ends of a drawn deck that float: still over water at the reach, or more than DECK_END_TOL_M off the bank's relief there. */
-export function floatingEnds(deck: DeckSurface, overWater: WaterTest, height: HeightFn, ground: HeightFn): { end: 0 | 1; reason: string }[] {
-  const p = deck.profile, { reach, landed } = deckReach(deck, overWater), out: { end: 0 | 1; reason: string }[] = [];
+export function floatingEnds(deck: DeckSurface, overWater: WaterTest, height: HeightFn, ground: HeightFn, deckWidth = false): { end: 0 | 1; reason: string }[] {
+  const p = deck.profile, { reach, landed } = deckReach(deck, overWater, deckWidth), out: { end: 0 | 1; reason: string }[] = [];
   for (const end of [0, 1] as const) {
     if (!landed[end]) { out.push({ end, reason: `over water ${DECK_REACH_MAX_M} m past the deck` }); continue; }
     let i = 0; while (i < p.s.length - 1 && p.s[i] < reach[end]) i++;
