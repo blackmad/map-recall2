@@ -44,6 +44,17 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     3. the facade base memo, which is still invalidated by the global `cutVersion`;
     4. the `featureById` rebuild on every features publish.
   - **For the next judged ride,** put the hold in place before David starts.
+  - **Street-trees lane merged; not yet proven on the recorder** (`lane/hitch-street-trees-20261130`, 29bc71984f). David's next ride confirms or reverts it.
+    - **`?treesHandoffCap=0`:** the first switch into cell mode handed off with an uncapped sync, placing every cell in one frame. That was the 73.5, 62.7 and 31.1 ms `cells` marks at 15.5 s. The sync is now capped like any other.
+    - **`?treesRedetailSwap=0`:** the z18 crown-detail crossing re-made every batch mesh and shadow twin at full capacity. It now swaps geometry in place. This is the inferred cause of the unmarked 229 and 153 ms hooks.
+    - **Bench** (`scripts/perf/tree-hook-bench.ts`, 40 k trees): crossing 15–34 ms + 47 MB → 2.1 ms + 0 MB; first-fill worst frame 66.6 → 8.8 ms.
+    - **Browser harness:** no difference, because it holds only about 500 trees.
+    - **New marks:** `tree-rebuild` ids `cells-redetail`, `hook-*` and `cells-sync*` will name the step on his next ride.
+    - **`?treesAerialCells=0` A/B:** no street regression. The cells path is 3x cheaper across the aerial threshold.
+    - **Open:**
+      - the 1,000 `cells` + 1,000 `cells-idle` a minute in David's dumps (the harness can't reproduce them);
+      - a harness that holds David's tree load (start flight, wider view, longer ride);
+      - batch capacity never shrinks.
 - **David's fourth H ride (2026-11-30 12:56, 2676902702, street level, presses 52–153 s after load):** ranking in `docs/handoffs/hitch-ranking-ride4-20261130.md`.
   - **Not better than ride 2 at street level.** Frames ≥34 ms a minute 122 → 158; long-frame time 8.7 → 12.4 s a minute.
   - The fixed causes fell per call (publish share 12.9 → 7.6 %, features-set p50 10.6 → 3.8 ms, no tree rebuilds).
