@@ -164,6 +164,17 @@ trap cleanup EXIT
 trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
 
 MODE=shared; [ -n "${CANAL_PW_TIMING:-}" ] && MODE=timing
+# Ride hold (2026-11-30): while David rides on this Mac, no queued browser job starts. `touch /tmp/canal-ride-hold` sets
+# it; `rm` lifts it; a hold older than CANAL_PW_RIDE_HOLD_MAX (2700 s) is treated as forgotten and ignored. A job that is
+# already running finishes. His ride 6 overlapped a lane's timed screenshot runs because the timing lock only keeps lanes
+# apart from each other, not from his browser.
+RIDE_HOLD=${CANAL_PW_RIDE_HOLD:-/tmp/canal-ride-hold}
+RIDE_HOLD_MAX=${CANAL_PW_RIDE_HOLD_MAX:-2700}
+held_logged=0
+while [ -e "$RIDE_HOLD" ] && [ $(( $(now) - $(mtime "$RIDE_HOLD") )) -lt "$RIDE_HOLD_MAX" ]; do
+  [ $held_logged -eq 0 ] && { log "RIDE-HOLD wait pid=$$ cmd: $CMD"; held_logged=1; }
+  sleep "$POLL"
+done
 mkdir -p "$Q" 2>/dev/null
 TICKET_NAME=$(perl -MTime::HiRes=time -e 'printf "%017.6f", time').$$
 printf '%s\n%s\n%s\n%s\n' "$$" "$ME_START" "$MODE" "$CMD" > "$Q/.new.$$" && mv -f "$Q/.new.$$" "$Q/$TICKET_NAME"
