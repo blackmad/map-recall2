@@ -1,6 +1,6 @@
 {
  "face": "hals-69-79",
- "startedAt": "2026-11-30T15:39:48.373Z",
+ "startedAt": "2026-11-30T19:00:28.866Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -314,7 +314,7 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 4,
      "cacheCreation": 20855,
@@ -322,12 +322,12 @@
      "output": 3261,
      "total": 44680
     },
-    "ms": 24147,
+    "ms": 1,
     "repair": false
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 12762,
@@ -335,7 +335,7 @@
      "output": 2036,
      "total": 16828
     },
-    "ms": 12974,
+    "ms": 1,
     "repair": true
    }
   ],
@@ -454,6 +454,14 @@
      "read": "segmental",
      "drawn": "flat",
      "how": "code"
+    },
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "roof",
+     "read": "dormers stand 2.75 m over the eaves (sill + body + roof + 0.15 m); 3DBAG rises 1.41 m (median roof max - eaves): roof.rise 0.86 (2.75 m) and dormerFloor",
+     "drawn": "roof.rise 0.7 (2.25 m); 3DBAG max under the dormers on plots 1 (1.85 m), 2 (1.41 m), 3 (1.48 m), 4 (1.75 m), 5 (1.38 m), 6 (1.24 m), 7 (1.38 m)",
+     "how": "code"
     }
    ]
   },
@@ -481,7 +489,7 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "161600/height-vs-3dbag, 159685/height-vs-3dbag, 159685/footprint-vs-bag, 164316/height-vs-3dbag, 160676/height-vs-3dbag, 164121/height-vs-3dbag, 166205/height-vs-3dbag"
+      "detail": "159685/footprint-vs-bag"
      },
      {
       "id": "opening-rows",
@@ -506,6 +514,11 @@
       "detail": "164121 model 14.81 vs strip 13.8; 166205 model 14.8 vs strip 13.1"
      },
      {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "7 dormered pands, every dormer under its roof's top"
+     },
+     {
       "id": "plots-drawn",
       "pass": true,
       "detail": "every plot drawn (cover >= 60 %)"
@@ -516,7 +529,7 @@
       "detail": "152922 ok; 161600 ok; 159685 ok; 164316 ok; 160676 ok; 164121 hue -12 deg; 166205 too saturated (+0.09)"
      }
     ],
-    "triangles": 10121,
+    "triangles": 10120,
     "instancing": {
      "groups": [
       [
@@ -537,7 +550,7 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "161600/height-vs-3dbag, 159685/height-vs-3dbag, 159685/footprint-vs-bag, 164316/height-vs-3dbag, 160676/height-vs-3dbag, 164121/height-vs-3dbag, 166205/height-vs-3dbag"
+      "detail": "159685/footprint-vs-bag"
      },
      {
       "id": "opening-rows",
@@ -562,6 +575,11 @@
       "detail": "164121 model 14.81 vs strip 13.8; 166205 model 14.8 vs strip 13.1"
      },
      {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "7 dormered pands, every dormer under its roof's top"
+     },
+     {
       "id": "plots-drawn",
       "pass": true,
       "detail": "every plot drawn (cover >= 60 %)"
@@ -572,7 +590,7 @@
       "detail": "152922 ok; 161600 ok; 159685 ok; 164316 ok; 160676 ok; 164121 too saturated (+0.12); 166205 too saturated (+0.14)"
      }
     ],
-    "triangles": 10121,
+    "triangles": 10120,
     "instancing": {
      "groups": [
       [
@@ -593,7 +611,7 @@
      {
       "id": "compile-gates",
       "pass": false,
-      "detail": "161600/height-vs-3dbag, 159685/height-vs-3dbag, 159685/footprint-vs-bag, 164316/height-vs-3dbag, 160676/height-vs-3dbag, 164121/height-vs-3dbag, 166205/height-vs-3dbag"
+      "detail": "159685/footprint-vs-bag"
      },
      {
       "id": "opening-rows",
@@ -618,6 +636,11 @@
       "detail": "164121 model 14.81 vs strip 13.8; 166205 model 14.8 vs strip 13.1"
      },
      {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "7 dormered pands, every dormer under its roof's top"
+     },
+     {
       "id": "plots-drawn",
       "pass": true,
       "detail": "every plot drawn (cover >= 60 %)"
@@ -628,7 +651,7 @@
       "detail": "152922 ok; 161600 ok; 159685 ok; 164316 ok; 160676 ok; 164121 too saturated (+0.12); 166205 too saturated (+0.14)"
      }
     ],
-    "triangles": 10121,
+    "triangles": 10120,
     "instancing": {
      "groups": [
       [
@@ -648,7 +671,7 @@
    "verdict": "pass",
    "tags": [],
    "holds": [],
-   "note": "All plots match: three upper storeys, charcoal and brick walls, white cornices and dormers; the worst miss is that the ground floor of plot 1 is drawn as a full white shopfront, which is more uniform than the photo's mix of glazed door and windows, but this is a single-storey detail.",
+   "note": "The worst miss is minor: plot 1's ground floor is drawn as a white panelled shop front, but in the photo it is the dark brick wall with glazed openings; every other plot matches in storeys, wall colour, white detail and cornice.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
@@ -763,13 +786,10 @@
   "sheet": "artifacts/lean-faces/hals-69-79/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 17469,
-  "author": 44680,
-  "author-reconcile": 16828,
-  "judge": 19891
+  "judge": 19854
  },
  "status": "held:self-check",
- "why": "compile-gates: 161600/height-vs-3dbag, 159685/height-vs-3dbag, 159685/footprint-vs-bag, 164316/height-vs-3dbag, 160676/height-vs-3dbag, 164121/height-vs-3dbag, 166205/height-vs-3dbag; eaves: 164121 model 14.81 vs strip 13.8; 166205 model 14.8 vs strip 13.1",
- "tokens": 98868,
- "seconds": 81
+ "why": "compile-gates: 159685/footprint-vs-bag; eaves: 164121 model 14.81 vs strip 13.8; 166205 model 14.8 vs strip 13.1",
+ "tokens": 19854,
+ "seconds": 27
 }

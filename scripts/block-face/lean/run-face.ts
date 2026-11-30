@@ -110,6 +110,13 @@ export async function runFace(face: string, o: RunOptions = {}) {
     designs.push(r.design); plots.push(...r.plots!);
     for (const l of r.answer?.schemaLimits ?? []) schemaLimits.push({component: l.component, what: `${l.what} (plots ${d.plots.map(number).join(', ')})`});
   }
+  // A front rebuilt over a stepped street wall (bayOutline.ts chordOverFrontStep, hartplein-13-21): the kit draws one plane
+  // per front, so the recessed stretch stands flush with the front; said, not hidden.
+  for (const p of ff.plots) {
+    const fp = path.join(FACES, face, 'pands', p.pandId, 'facts.json');
+    const step = fs.existsSync(fp) ? (JSON.parse(fs.readFileSync(fp, 'utf8')).fronts?.[0]?.uncertainty as string[] | undefined)?.find(u => u.startsWith('Frontage rebuilt over a stepped street wall')) : undefined;
+    if (step) schemaLimits.push({component: 'front.step', what: `plot ${number(p.pandId)}: the street wall steps back (${/: (.*) \(was/.exec(step)?.[1] ?? 'a recessed stretch'}); the kit has one plane per front, so the recessed stretch is drawn flush with the front, read, not drawn as a recess`});
+  }
   state.stages.author = authorLog;
   plots.sort((a, b) => number(a.pandId) - number(b.pandId));
   const rowEaves = new Set(plots.filter(p => p.eavesAtRow).map(p => p.pandId));

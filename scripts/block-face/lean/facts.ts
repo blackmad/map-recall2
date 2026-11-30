@@ -99,7 +99,7 @@ export async function faceFacts(face: string): Promise<FaceFacts> {
     plots.push({
       pandId: s.pandId, slug: `${face.split('-')[0]}-${s.pandId.slice(-6)}`, address,
       builtYear: record.get(s.pandId)!.builtYear, widthM: +f.fronts[0].widthM.toFixed(2), px, eaves,
-      crown: m.crown, storeys: {bag: m.storeys3dbag, strip: m.storeys}, windowCols: m.windowCols, ...(m.windowColWidthsM ? {windowColWidthsM: m.windowColWidthsM} : {}), pitchColumns: m.pitchColumns, windowWidthM: m.windowWidthM,
+      crown: m.crown, roofMaxM: typeof f.heights?.roofMaxM === 'number' ? +f.heights.roofMaxM.toFixed(2) : null, storeys: {bag: m.storeys3dbag, strip: m.storeys}, windowCols: m.windowCols, ...(m.windowColWidthsM ? {windowColWidthsM: m.windowColWidthsM} : {}), pitchColumns: m.pitchColumns, windowWidthM: m.windowWidthM,
       storey: m.storey, upperWindowRows: m.storey ? m.storey.sillM.length : null, glazing: m.glazing,
       wall: wf ? {hex: wf.hex, pick: wf.pick, brickSplit: wf.brickSplit, neutralised: wf.neutralised, pixels: wf.pixels} : null,
       palette: m.palette, bandRunsM: m.bandRunsM,

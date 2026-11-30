@@ -16,6 +16,8 @@ export interface PlotFacts {
   px: [number, number];
   eaves: {bagM: number; skylineM: number | null; useM: number; why: string; readM?: number};
   crown: {widthM: number; riseM: number} | null;
+  /** 3DBAG roof max (m above the pand ground, `facts.heights.roofMaxM`): the dormer rule's survey rise (reconcile.ts). */
+  roofMaxM?: number | null;
   storeys: {bag: number | null; strip: number};
   /** Window columns and storey lines read off the strip (measureFace); null when unread. */
   windowCols: number | null;

@@ -15,13 +15,16 @@
  */
 import type {AuthorAnswer} from './author.ts';
 import type {FrontReadFields} from './frontRead.ts';
+import {DORMER_FLOOR_MARGIN_M} from '../recipeRoof.ts';
 
-export type ReadField = 'gable' | 'stepCap' | 'windowHead' | 'ground' | 'erker' | 'bays' | 'cornice' | 'storeys';
+export type ReadField = 'gable' | 'stepCap' | 'windowHead' | 'ground' | 'erker' | 'bays' | 'cornice' | 'storeys' | 'roof';
 export interface ReadMismatch { design: string; n: number; field: ReadField; read: string; drawn: string; fix: string }
 export interface ReadReceipt { design: string; n: number; field: ReadField; read: string; drawn: string; how: 'repair' | 'code' | 'not-drawn'; why?: string }
 export interface ReadPlot { n: number; read?: FrontReadFields; use: string; gableOverFullWidth?: boolean;
   /** Round 6 (measuredFixes): the BAG build year and the storey counts BAG and the strip give. */
-  year?: number; storeys?: {bag: number | null; strip: number} }
+  year?: number; storeys?: {bag: number | null; strip: number};
+  /** Round 6 (measuredFixes, dormer roof): the eaves the pipeline uses and the 3DBAG roof max, m above the pand ground. */
+  eavesM?: number; roofMaxM?: number }
 
 type Obj = Record<string, any>;
 const NO_GABLE = new Set(['cornice', 'flat', undefined, null, 'none']);
@@ -214,6 +217,7 @@ export function reconcileRepairPrompt(items: {id: string; answer: unknown; misma
  *      plots were all built from MEASURED_FIXES.friezeBeforeYear on (the 1870-1910 rows), the author means the deep
  *      moulded cornice: it becomes `heavy` (0.8 m), on the front and on every crown variant. The frieze took 1.6 m off the
  *      storeys under it and drew a tan band where the photo's top windows stand.
+ *   2. dormers in the sky (`dormerRoofNeed`) and 3. slabs over a parapet (`parapetFlat`): see below.
  *   (A storey rule from BAG and the strip was tried and dropped: on nassau both read 5 where the front has 4 window
  *   storeys and an attic; BAG counts the attic, so it added a row the photo does not have.)
  * Each change is kept only when `problems` stays empty; receipts like the reconciliation's (`how: code`).
@@ -239,5 +243,77 @@ export function measuredFixes(design: string, a0: AuthorAnswer, plots: ReadPlot[
       if (f.cornice === 'frieze') f.cornice = 'heavy';
       for (const c of Object.values(x.crowns ?? {})) if ((c as Obj).cornice === 'frieze') (c as Obj).cornice = 'heavy';
     });
+  // 2. Dormers need a roof to stand on (dormerRoofNeed).
+  const need = dormerRoofNeed(a, plots);
+  if (need) tryFix('roof', need.read, need.drawn, x => {
+    const roof = x.design.roof as unknown as Obj;
+    roof.rise = need.rise; roof.dormerFloor = true;
+  });
+  // 3. A parapet front draws no roof mass over it (parapetFlat).
+  const flat = parapetFlat(a, plots);
+  if (flat) tryFix('roof', flat.read, flat.drawn, x => { (x.design.roof as unknown as Obj).form = 'flat'; });
   return {answer: a, receipts};
+}
+
+/**
+ * Lean round 6, slabs over a parapet (nassau-139-144, Nassaukade 139-144: "where did the grey slabs on top come from?"):
+ * the author drew every crown `gable: flat` (a parapet line, no dormers, no rise) and the roof was left to the kit's
+ * 3DBAG-bounded attic, which stood a 70 degree slate face 2.6-2.9 m over the parapets of plots 2 and 5 (3DBAG p95 17.6 m:
+ * the set-back roof storeys behind them) with the neighbours' step walls as brick ends; the strip shows sky over every
+ * parapet. The photo decides the roof mass: a design whose every crown is a parapet (`flat`), with no dormers, no stated
+ * rise or form and no plot read with a gable, takes `roof.form: flat` (the band's top at its eaves). The dormer rule never
+ * meets it (no dormers), and a cornice front keeps the attic the kit gives it.
+ */
+export function parapetFlat(a: AuthorAnswer, plots: ReadPlot[]): {read: string; drawn: string} | null {
+  const front = a.design.fronts[0] as unknown as Obj, roof = (a.design.roof ?? {}) as unknown as Obj;
+  if (roof.form !== undefined || roof.hip || roof.rise !== undefined || roof.dormerFloor) return null;
+  const crowns: Obj[] = [front, ...Object.values(a.crowns ?? {}).map(c => ({gable: front.gable, ...(c as Obj)}))];
+  if (!crowns.every(c => c.gable === 'flat' && !((c.dormers ?? 0) > 0) && c.roofFront !== 'mansard')) return null;
+  if (plots.some(p => p.read && p.read.gable !== 'unsure' && gableClass(p.read.gable) !== 'none')) return null;
+  const over = plots.filter(p => typeof p.eavesM === 'number' && typeof p.roofMaxM === 'number' && p.roofMaxM - p.eavesM >= 0.5);
+  return {read: 'every crown a parapet (gable flat), no dormers: no roof mass over the parapet line',
+    drawn: over.length ? `the 3DBAG-bounded attic (3DBAG max over the eaves on plots ${over.map(p => `${p.n} (${(p.roofMaxM! - p.eavesM!).toFixed(2)} m)`).join(', ')})` : 'the 3DBAG-bounded attic'};
+}
+
+/** The kit's dormer heights (buildingRecipe/fit.ts `placeOnMansard` defaults and `shape` roof rises, upper bounds). */
+const DORMER_DEFAULT_RISE: Record<string, number> = {box: 0.75, flat: 1.8}, DORMER_CAP_RISE: Record<string, number> = {pediment: 0.6, pointed: 1.4, arched: 1, box: 0, flat: 0};
+/** How high a crown's dormers stand over the eaves as the kit draws them: sill + body + their own roof (m). */
+export function dormerHeightM(c: Obj): number {
+  const z = (c.dormerSize ?? {}) as {sill?: number; rise?: number}, style = String(c.dormerStyle ?? 'pitched');
+  return (z.sill ?? 0.05) + (z.rise ?? DORMER_DEFAULT_RISE[style] ?? 1.45) + (DORMER_CAP_RISE[style] ?? 0.45);
+}
+
+/**
+ * Lean round 6, dormers in the sky (hals-69-79, Frans Halsstraat 69-79, 1878): the author read "only a sliver of roof
+ * behind the cornice" (`roof.rise` 0.7) and drew a dormer on every plot; seen from the street a pitched roof behind a
+ * cornice is foreshortened, and the dormers are themselves the evidence of a roof behind them. The kit bounds the attic
+ * by the 3DBAG max and the cornice group's lowest top: with the strip eaves at the cornice top (14.8 m) and the row's
+ * lowest 3DBAG max at 15.03 m, every attic stood 0.2 m over the cornice and the dormers 2.5 m over it, in the sky.
+ * When a design draws dormers on a cornice/flat crown and either its rise or any plot's 3DBAG max over the eaves falls
+ * short of the dormers' height (sill + body + their roof + `DORMER_FLOOR_MARGIN_M`), the roof rises to the 3DBAG rise
+ * (median of roof max - eaves over the design's plots), at least to the dormers, and `roof.dormerFloor` lets the band's
+ * top carry the drawn dormers over the survey caps. Designs without dormers are untouched: the roof mass stays the
+ * front's ("roofs from the front, not 3DBAG").
+ */
+export function dormerRoofNeed(a: AuthorAnswer, plots: ReadPlot[]): {rise: number; read: string; drawn: string} | null {
+  const front = a.design.fronts[0] as unknown as Obj, roof = (a.design.roof ?? {}) as unknown as Obj;
+  // A `saddle` form on a cornice front has no crown outline to pitch under and draws the attic face (frontRoofSpecs.ts),
+  // so it is carried like the attic (bilder-236022-167243 plot 1, Bilderdijkstraat 135: saddle, rise 0.6, 2.3 m dormers).
+  if (roof.hip || roof.form === 'flat' || roof.dormerFloor) return null;
+  const crowns: Obj[] = [front, ...Object.values(a.crowns ?? {}).map(c => ({gable: front.gable, ...(c as Obj)}))];
+  const dormered = crowns.filter(c => (c.dormers ?? 0) > 0 && gableClass(c.gable) === 'none' && c.roofFront !== 'mansard');
+  if (!dormered.length) return null;
+  const top = (front.storeyHeights as number[] | undefined)?.at(-1) ?? 3, needM = +(Math.max(...dormered.map(dormerHeightM)) + DORMER_FLOOR_MARGIN_M).toFixed(2);
+  // The rise the kit draws: the author's, else the default assembleDesign gives a dormered cornice row (author.ts).
+  const z0 = (front.dormerSize ?? {}) as {sill?: number; rise?: number};
+  const rise = typeof roof.rise === 'number' ? roof.rise : Math.max(0.3, Math.min(1, ((z0.sill ?? 0.3) + (z0.rise ?? 1.5) + 0.25) / top));
+  const riseM = rise * top;
+  const survey = plots.filter(p => typeof p.eavesM === 'number' && typeof p.roofMaxM === 'number').map(p => ({n: p.n, over: p.roofMaxM! - p.eavesM!}));
+  const short = survey.filter(s => s.over < needM);
+  if (riseM >= needM && !short.length) return null;
+  const overs = survey.map(s => s.over).sort((x, y) => x - y), bagRise = overs.length ? overs[overs.length >> 1] : NaN;
+  const wantM = Math.max(needM, Number.isFinite(bagRise) ? bagRise : 0), next = Math.min(2.5, Math.max(0.2, Math.ceil(wantM / top * 100) / 100));
+  return {rise: next,
+    read: `dormers stand ${needM} m over the eaves (sill + body + roof + ${DORMER_FLOOR_MARGIN_M} m); 3DBAG rises ${Number.isFinite(bagRise) ? `${bagRise.toFixed(2)} m (median roof max - eaves)` : 'unknown'}: roof.rise ${next} (${(next * top).toFixed(2)} m) and dormerFloor`,
+    drawn: `roof.rise ${+rise.toFixed(2)} (${riseM.toFixed(2)} m)${short.length ? `; 3DBAG max under the dormers on plots ${short.map(s => `${s.n} (${s.over.toFixed(2)} m)`).join(', ')}` : ''}`};
 }

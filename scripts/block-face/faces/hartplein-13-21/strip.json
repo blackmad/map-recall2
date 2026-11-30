@@ -8,27 +8,27 @@
  "heightM": 22.25,
  "frame": {
   "midRD": [
-   120653.25494999997,
-   485145.3284
+   120653.08788683759,
+   485145.8604621716
   ],
   "uRD": [
-   0.2872993105745605,
-   -0.9578408563761426
+   0.2872993105746226,
+   -0.9578408563761239
   ],
   "nRD": [
-   -0.9578408563761426,
-   -0.2872993105745605
+   -0.9578408563761239,
+   -0.2872993105746226
   ]
  },
- "x0M": -15.53,
- "x1M": 14.1,
+ "x0M": -14.97,
+ "x1M": 14.66,
  "date": "2024-12-11",
  "coverage": 1,
  "spans": [
   {
    "pandId": "0363100012158280",
-   "x0M": -15.53,
-   "x1M": -9.28,
+   "x0M": -14.97,
+   "x1M": -8.73,
    "px": [
     0,
     250
@@ -41,6 +41,7 @@
      "timestamp": "2024-12-11T09:38:51Z",
      "distanceM": 7,
      "obliquityDeg": 7.1,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -48,6 +49,7 @@
      "timestamp": "2024-12-11T09:10:39Z",
      "distanceM": 27.6,
      "obliquityDeg": 23,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -55,14 +57,15 @@
      "timestamp": "2024-12-11T09:38:49Z",
      "distanceM": 7.6,
      "obliquityDeg": 23.2,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
   },
   {
    "pandId": "0363100012159008",
-   "x0M": -9.28,
-   "x1M": -3.42,
+   "x0M": -8.73,
+   "x1M": -2.86,
    "px": [
     250,
     485
@@ -75,6 +78,7 @@
      "timestamp": "2024-12-11T09:38:53Z",
      "distanceM": 6.8,
      "obliquityDeg": 10.3,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -82,6 +86,7 @@
      "timestamp": "2024-12-11T09:38:54Z",
      "distanceM": 7.6,
      "obliquityDeg": 28.1,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -89,50 +94,54 @@
      "timestamp": "2024-12-11T09:38:51Z",
      "distanceM": 8.5,
      "obliquityDeg": 37.5,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
   },
   {
    "pandId": "0363100012165388",
-   "x0M": -1.57,
-   "x1M": 2.39,
+   "x0M": -2.86,
+   "x1M": 2.95,
    "px": [
-    558,
+    484,
     717
    ],
    "date": "2024-12-11",
    "fallbackDate": false,
    "panoramas": [
     {
-     "panoId": "b_20241211_0838_Track25_Sphere_00006",
-     "timestamp": "2024-12-11T09:38:56Z",
-     "distanceM": 8.2,
-     "obliquityDeg": 13.2,
-     "missingFraction": 0
-    },
-    {
      "panoId": "b_20241211_0838_Track25_Sphere_00005",
      "timestamp": "2024-12-11T09:38:54Z",
-     "distanceM": 8.6,
-     "obliquityDeg": 22.1,
+     "distanceM": 8.3,
+     "obliquityDeg": 16.1,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
-     "panoId": "b_20241211_0838_Track25_Sphere_00007",
-     "timestamp": "2024-12-11T09:38:57Z",
-     "distanceM": 10.4,
-     "obliquityDeg": 41.9,
+     "panoId": "b_20241211_0838_Track25_Sphere_00006",
+     "timestamp": "2024-12-11T09:38:56Z",
+     "distanceM": 8.4,
+     "obliquityDeg": 19.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241211_0838_Track25_Sphere_00004",
+     "timestamp": "2024-12-11T09:38:53Z",
+     "distanceM": 10.6,
+     "obliquityDeg": 42,
+     "sightClear": 4,
      "missingFraction": 0
     }
    ]
   },
   {
    "pandId": "0363100012164462",
-   "x0M": 4.23,
-   "x1M": 8.26,
+   "x0M": 2.91,
+   "x1M": 8.82,
    "px": [
-    790,
+    715,
     951
    ],
    "date": "2024-12-11",
@@ -141,32 +150,35 @@
     {
      "panoId": "b_20241211_0838_Track25_Sphere_00007",
      "timestamp": "2024-12-11T09:38:57Z",
-     "distanceM": 9,
-     "obliquityDeg": 7.3,
+     "distanceM": 9.2,
+     "obliquityDeg": 13.1,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
      "panoId": "b_20241211_0838_Track25_Sphere_00006",
      "timestamp": "2024-12-11T09:38:56Z",
-     "distanceM": 10,
-     "obliquityDeg": 23.1,
+     "distanceM": 9.7,
+     "obliquityDeg": 18,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
      "panoId": "b_20241211_0838_Track25_Sphere_00008",
      "timestamp": "2024-12-11T09:38:58Z",
-     "distanceM": 10.4,
-     "obliquityDeg": 36.1,
+     "distanceM": 11,
+     "obliquityDeg": 40,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
   },
   {
    "pandId": "0363100012165285",
-   "x0M": 10.1,
-   "x1M": 14.1,
+   "x0M": 8.81,
+   "x1M": 14.66,
    "px": [
-    1025,
+    951,
     1185
    ],
    "date": "2024-12-11",
@@ -175,22 +187,25 @@
     {
      "panoId": "b_20241211_0838_Track25_Sphere_00008",
      "timestamp": "2024-12-11T09:38:58Z",
-     "distanceM": 9.7,
-     "obliquityDeg": 1.5,
+     "distanceM": 9.8,
+     "obliquityDeg": 6.9,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
      "panoId": "b_20241211_0838_Track25_Sphere_00007",
      "timestamp": "2024-12-11T09:38:57Z",
-     "distanceM": 11.3,
-     "obliquityDeg": 24.9,
+     "distanceM": 10.9,
+     "obliquityDeg": 20.5,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
      "panoId": "b_20241211_0838_Track25_Sphere_00009",
      "timestamp": "2024-12-11T09:39:00Z",
-     "distanceM": 10.4,
-     "obliquityDeg": 31.4,
+     "distanceM": 10.9,
+     "obliquityDeg": 35.6,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -200,20 +215,26 @@
   "2018-06-11": 5,
   "2022-01-11": 5,
   "2016-08-03": 5,
-  "2025-07-30": 5,
   "2019-05-02": 5,
-  "2022-03-21": 5,
   "2020-05-13": 5,
+  "2025-07-30": 5,
   "2021-04-26": 5,
+  "2022-03-21": 5,
   "2024-12-11": 5,
   "2019-12-06": 1,
   "2019-01-17": 0,
   "2019-05-03": 1,
-  "2018-07-29": 1,
-  "2020-01-29": 1,
+  "2018-07-29": 0,
+  "2020-01-29": 0,
   "2021-07-08": 0,
   "2020-08-27": 0,
   "2019-01-18": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
  },
  "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
  "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"

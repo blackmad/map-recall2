@@ -13,7 +13,7 @@ import {houseIntents, type BlockFaceIntent} from '../../../src/canalRecall/block
 import {measureStripPalette} from '../../../src/canalRecall/blockFace/stripPalette.ts';
 import {drawnWallLuma} from '../../../src/canalRecall/look/drawnWall.ts';
 import {swatch} from '../../../src/canalRecall/buildingRecipe/intent.ts';
-import {colourCheck, eavesChecks, openingChecks, type CheckResult, type PlotReading} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
+import {colourCheck, dormersOnRoofCheck, eavesChecks, openingChecks, type CheckResult, type PlotReading} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
 import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import {LEAN_OUT} from './facts.ts';
 import {BUDGET_LADDER, nextRung, overBudget, plotsDrawnCheck, spanCover} from '../../../src/canalRecall/blockFace/lean/budget.ts';
@@ -115,7 +115,7 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
   const gates = (report.gates ?? []).filter((g: any) => !g.pass), inter = (report.interference ?? []).filter((x: any) => !x.pass);
   const checks: CheckResult[] = [
     {id: 'compile-gates', pass: !gates.length && !inter.length, detail: gates.length || inter.length ? `${gates.map((g: any) => `${g.pand}/${g.id}`).join(', ')}${inter.length ? ` | interference ${inter.map((x: any) => `${x.left.slice(-6)}|${x.right.slice(-6)}`).join(', ')}` : ''}` : 'all compile gates and interference pass'},
-    ...openingChecks(readings), colour, ...eavesChecks(readings),
+    ...openingChecks(readings), colour, ...eavesChecks(readings), dormersOnRoofCheck(report.perPand ?? []),
     plotsDrawnCheck(ff.plots.map((p, i) => ({n: i + 1, pand: p.pandId, triangles: report.perPand.find((x: any) => x.pand === p.pandId)?.triangles ?? null, cover: covers[i]}))),
     ...(simplified.length ? [{id: 'budget-simplified', pass: true, detail: simplified.map(x => `${x.pand}: ${x.what}`).join('; ')}] : []),
     {id: 'wall-colour-photo', pass: true, detail: fc.map((f: any) => f.wallColour ? `${f.pand.slice(-6)} ${f.wallColour.pass ? 'ok' : f.wallColour.note}` : `${f.pand.slice(-6)} unread`).join('; ')},

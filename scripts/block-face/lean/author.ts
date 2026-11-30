@@ -148,7 +148,7 @@ export async function authorFace(ff: FaceFacts, designs: PartitionDesign[], o: A
   }
   // Round 5 (reconcile.ts): the design must carry what the front read states and the kit can say. One targeted repair
   // call for every design that disagrees, then code applies what still disagrees, field by field, with receipts.
-  const readPlots = (d: PartitionDesign): ReadPlot[] => plotsOf(d).map(p => ({n: number(p.pandId), read: p.read, use: p.ground.use, gableOverFullWidth: p.gableOverFullWidth, year: p.builtYear ?? undefined, storeys: p.storeys}));
+  const readPlots = (d: PartitionDesign): ReadPlot[] => plotsOf(d).map(p => ({n: number(p.pandId), read: p.read, use: p.ground.use, gableOverFullWidth: p.gableOverFullWidth, year: p.builtYear ?? undefined, storeys: p.storeys, eavesM: p.eaves.useM, roofMaxM: p.roofMaxM ?? undefined}));
   const receipts: ReadReceipt[] = [];
   const valid = (d: PartitionDesign) => { const st = state.get(d.id)!; return !!st.answer && !st.errors.length; };
   const off = designs.filter(valid).map(d => ({d, mismatches: readMismatches(d.id, state.get(d.id)!.answer!, readPlots(d))})).filter(x => x.mismatches.length);
@@ -177,7 +177,7 @@ export async function authorFace(ff: FaceFacts, designs: PartitionDesign[], o: A
     if (notDrawn.length) settledOf.set(x.d.id, [...settledOf.get(x.d.id)!, ...notDrawn.map(rc => ({component: `frontRead.${rc.field}`, what: `plot ${rc.n}: read ${rc.read}, drawn ${rc.drawn}; not drawn: ${rc.why}`}))]);
   }
   // Round 6 (reconcile.ts measuredFixes): the 1.6 m attic frieze on a post-1850 row becomes the heavy
-  // cornice, in code with receipts.
+  // cornice, and a roof that cannot carry the design's dormers rises to them (dormerFloor), in code with receipts.
   if (o.reconcile !== false) for (const d of designs.filter(valid)) {
     const st = state.get(d.id)!;
     const r = measuredFixes(d.id, st.answer!, readPlots(d), ans => check(d, ans).errors);

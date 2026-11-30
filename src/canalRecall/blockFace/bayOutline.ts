@@ -198,3 +198,72 @@ export function chordOverFrontBump(facts: BuildingFacts): BuildingFacts | null {
   const surveyFootprintPolygonsRD = next.surveyFootprintPolygonsRD.map(p => p.map(ring)), bagFootprintRD = next.bagFootprintRD.map(ring);
   return {...next, bagFootprintRD, surveyFootprintPolygonsRD, roofsRD: next.roofsRD.map(r => ({...r, vertices: ring(r.vertices), ringsRD: r.ringsRD.map(ring)}))};
 }
+
+/** A recessed stretch of street wall beside a discovered front (`frontStep`), within these bounds (m). */
+export const FRONT_STEP = {minDepthM: 0.35, maxDepthM: 2.5, minWidthM: 0.8, maxWidthM: 3, levelM: 0.3} as const;
+export interface FrontStep { side: 'left' | 'right'; depthM: number; widthM: number; corner: RD; inner: RD; far: RD; filled: RD }
+
+/**
+ * Stepped fronts (hartplein-13-21, Roelof Hartplein 15-21, 1899: "what's with the grey bars?"): each house's street wall
+ * is a 4.0 m stretch carrying the balcony stack and, beside it, a 1.85 m stretch of brick piers stepped 1.8 m back.
+ * Frontage discovery keeps the straight 4.0 m face (a jog over 1 m ends the front), so the strip never rectified the
+ * recessed stretch (grey columns between the spans) and the kit drew the pier strip as blank side wall. `frontStep` finds,
+ * at either end of the front, the ring path: front end -> step edge inward (FRONT_STEP depth, square to the front) ->
+ * a stretch parallel to the front (FRONT_STEP width, level within `levelM`) -> the party edge running inward.
+ */
+export function frontSteps(facts: Pick<BuildingFacts, 'bagFootprintRD' | 'fronts'>): FrontStep[] {
+  const f = facts.fronts[0], [fa, fb] = f.endpointsRD, ring0 = facts.bagFootprintRD[0];
+  const pts = dist(ring0[0], ring0.at(-1)!) < 1e-9 ? ring0.slice(0, -1) : ring0, n = pts.length;
+  const idx = (q: number[]) => pts.findIndex(v => dist(v, q) < 1e-3), ia = idx(fa), ib = idx(fb);
+  if (ia < 0 || ib < 0 || n < 5) return [];
+  const w = dist(fa, fb), u = [(fb[0] - fa[0]) / w, (fb[1] - fa[1]) / w], nn = f.outwardNormalRD;
+  const d = (q: number[]) => (q[0] - fa[0]) * nn[0] + (q[1] - fa[1]) * nn[1], t = (q: number[]) => (q[0] - fa[0]) * u[0] + (q[1] - fa[1]) * u[1];
+  // Walk away from the other endpoint: the ring neighbour of the end that is not on the front chain.
+  const away = (i: number, other: number) => ((i + 1) % n === other || f.chainRD.some(c => dist(c, pts[(i + 1) % n]) < 1e-3) ? -1 : 1);
+  const out: FrontStep[] = [];
+  for (const [side, i, other, sign] of [['left', ia, ib, -1], ['right', ib, ia, 1]] as const) {
+    const s = away(i, other), p = (k: number) => pts[((i + s * k) % n + n) % n];
+    const e = p(0), s1 = p(1), s2 = p(2), s3 = p(3), depth = -d(s1);
+    if (depth < FRONT_STEP.minDepthM || depth > FRONT_STEP.maxDepthM || Math.abs(t(s1) - t(e)) > 0.3) continue;
+    const width = sign * (t(s2) - t(s1));
+    if (width < FRONT_STEP.minWidthM || width > FRONT_STEP.maxWidthM || Math.abs(d(s2) - d(s1)) > FRONT_STEP.levelM) continue;
+    if (!(d(s3) < d(s2) - FRONT_STEP.levelM)) continue;
+    const filled: RD = [s2[0] - d(s2) * nn[0], s2[1] - d(s2) * nn[1]];
+    out.push({side, depthM: round(depth, 2), widthM: round(width, 2), corner: e as RD, inner: s1 as RD, far: s2 as RD, filled});
+  }
+  return out;
+}
+
+/**
+ * The front rebuilt over its steps (`frontSteps`): each recessed stretch is filled out to the front's plane (the far
+ * corner moves onto it, the step and the old end vertex go), in the BAG and survey footprints, a flat roof at the front
+ * eaves covers the fill, and the front runs over the whole street wall. The kit has one plane per front: the recess is
+ * drawn flush (lean intents say so in `schemaLimits`). Null when the front has no step.
+ */
+export function chordOverFrontStep(facts: BuildingFacts): BuildingFacts | null {
+  const steps = frontSteps(facts);
+  if (!steps.length) return null;
+  const old = facts.fronts[0];
+  const near = (a: number[], b: number[]) => dist(a, b) < 0.03;
+  const fix = <P extends number[]>(ring: P[]): P[] => {
+    const closed = ring.length > 1 && dist(ring[0], ring.at(-1)!) < 1e-9, pts = closed ? ring.slice(0, -1) : ring;
+    let o = pts.filter(v => !steps.some(st => near(v, st.inner) || near(v, st.corner)));
+    o = o.map(v => { const st = steps.find(x => near(v, x.far)); return st ? [st.filled[0], st.filled[1], ...v.slice(2)] as unknown as P : v; });
+    return closed ? [...o, o[0]] : o;
+  };
+  const bagFootprintRD = facts.bagFootprintRD.map(fix);
+  const surveyFootprintPolygonsRD = facts.surveyFootprintPolygonsRD.map(p => [fix(p[0]), ...p.slice(1)]);
+  const z = facts.heights.groundNAP + old.eavesM;
+  const fills = steps.map((st, k) => {
+    const quad: RD[] = [st.corner, st.inner, st.far, st.filled];
+    const ring = quad.map(q => [q[0], q[1], z]);
+    return {surfaceId: `${facts.pandId}:front-step:${st.side}:${k}`, vertices: ring, ringsRD: [ring], slopeDeg: 0, areaM2: round(st.depthM * st.widthM, 2)};
+  });
+  const roofsRD = [...facts.roofsRD, ...fills] as BuildingFacts['roofsRD'];
+  const a = steps.find(s => s.side === 'left')?.filled ?? old.endpointsRD[0], b = steps.find(s => s.side === 'right')?.filled ?? old.endpointsRD[1];
+  const chainRD = [...(steps.some(s => s.side === 'left') ? [a] : []), ...old.chainRD.filter(c => !steps.some(st => near(c, st.corner))), ...(steps.some(s => s.side === 'right') ? [b] : [])];
+  const w = dist(a, b), shift = steps.find(s => s.side === 'left')?.widthM ?? 0;
+  const front: FrontFacts = {...old, endpointsRD: [a, b], chainRD, widthM: w, topProfile: old.topProfile.map(p => ({...p, alongM: round(p.alongM + shift, 3)})),
+    uncertainty: [...old.uncertainty, `Frontage rebuilt over a stepped street wall: ${steps.map(s => `${s.side} ${s.widthM} m stretch ${s.depthM} m back filled to the front plane`).join('; ')} (was ${round(old.widthM, 2)} m; blockFace/bayOutline.ts chordOverFrontStep).`]};
+  return {...facts, bagFootprintRD, surveyFootprintPolygonsRD, roofsRD, fronts: [front, ...facts.fronts.slice(1)]};
+}
