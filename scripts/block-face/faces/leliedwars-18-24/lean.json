@@ -1,6 +1,6 @@
 {
  "face": "leliedwars-18-24",
- "startedAt": "2026-11-30T13:26:56.954Z",
+ "startedAt": "2026-11-30T15:37:17.168Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -16,17 +16,17 @@
      "widthM": 9.44,
      "eaves": {
       "bagM": 14.36,
-      "skylineM": null,
-      "useM": 14.36,
-      "why": "3DBAG (skyline unread)"
+      "skylineM": 14.22,
+      "useM": 14.22,
+      "why": "strip skyline 14.22 m (3DBAG 14.36)"
      },
      "storeys": {
       "bag": 4,
-      "strip": 3
+      "strip": 4
      },
-     "cols": 3,
-     "rows": 2,
-     "wall": "#e9af81",
+     "cols": 1,
+     "rows": 3,
+     "wall": "#4a362f",
      "ground": "residential",
      "retailTemplate": false
     },
@@ -37,17 +37,17 @@
      "widthM": 5.94,
      "eaves": {
       "bagM": 8.24,
-      "skylineM": 13.7,
-      "useM": 8.24,
-      "why": "3DBAG (skyline 13.7 m disagrees by more than 2.5 m)"
+      "skylineM": 10.68,
+      "useM": 10.68,
+      "why": "strip skyline 10.68 m (3DBAG 8.24)"
      },
      "storeys": {
       "bag": 4,
       "strip": 4
      },
-     "cols": 1,
+     "cols": 4,
      "rows": null,
-     "wall": "#988c64",
+     "wall": "#8a6965",
      "ground": "residential",
      "retailTemplate": false
     },
@@ -79,17 +79,17 @@
      "widthM": 7.25,
      "eaves": {
       "bagM": 8.56,
-      "skylineM": null,
+      "skylineM": 11.82,
       "useM": 8.56,
-      "why": "3DBAG (skyline unread)"
+      "why": "3DBAG (skyline 11.82 m disagrees by more than 2.5 m)"
      },
      "storeys": {
       "bag": 4,
-      "strip": 4
+      "strip": 3
      },
-     "cols": 2,
-     "rows": null,
-     "wall": "#45433e",
+     "cols": 3,
+     "rows": 2,
+     "wall": "#3c2d28",
      "ground": "residential",
      "retailTemplate": false
     }
@@ -100,12 +100,12 @@
     {
      "n": 1,
      "eaves": [
-      14.36,
-      15
+      14.22,
+      14.1
      ],
      "wall": [
-      "#e9af81",
-      "#785748"
+      "#4a362f",
+      "#5a3a30"
      ],
      "family": "red-brown",
      "how": "clamped"
@@ -113,15 +113,15 @@
     {
      "n": 2,
      "eaves": [
-      8.24,
-      8.24
+      10.68,
+      10.8
      ],
      "wall": [
-      "#988c64",
-      "#775749"
+      "#8a6965",
+      "#694b47"
      ],
      "family": "red-brown",
-     "how": "clamped"
+     "how": "other-cluster"
     },
     {
      "n": 3,
@@ -140,27 +140,28 @@
      "n": 4,
      "eaves": [
       8.56,
-      8.56
+      11.9
      ],
      "wall": [
-      "#45433e",
-      "#45433e"
+      "#3c2d28",
+      "#5b3933"
      ],
-     "family": "painted"
+     "family": "red-brown",
+     "how": "clamped"
     }
    ],
    "notes": [
-    "1: Very oblique, overexposed, blurred view; cornice not identifiable on the ruler, so the height is a rough guess",
-    "2: Oblique, blurred close-up covered by creeper; cornice not visible, so the height is a guess",
-    "3: Plain brick parapet top, above the ruler crop; height extrapolated from the window spacing",
-    "4: Close-up crop; the cornice is above the frame and not visible, so the height is a guess. Painted shopfront with a wooden pilaster"
+    "1: flat brick parapet top, modern infill",
+    "2: plain brick parapet top",
+    "3: top cropped above the ruler; cornice height estimated, uncertain; trees hide lower facade",
+    "4: brick parapet with thin coping"
    ]
   },
   "corniceBands": [
-   "#e9d4bd",
-   "#969467",
+   "#645350",
+   "#816a6d",
    "#242a29",
-   "#51554d"
+   "#e2c284"
   ],
   "partition": {
    "method": "code+model",
@@ -168,13 +169,11 @@
     {
      "id": "d1",
      "plots": [
-      "0363100012170045",
-      "0363100012169906"
+      "0363100012170045"
      ],
      "crowns": [
       [
-       "0363100012170045",
-       "0363100012169906"
+       "0363100012170045"
       ]
      ],
      "mirrored": []
@@ -182,11 +181,13 @@
     {
      "id": "d2",
      "plots": [
-      "0363100012169917"
+      "0363100012169906",
+      "0363100012169987"
      ],
      "crowns": [
       [
-       "0363100012169917"
+       "0363100012169906",
+       "0363100012169987"
       ]
      ],
      "mirrored": []
@@ -194,11 +195,11 @@
     {
      "id": "d3",
      "plots": [
-      "0363100012169987"
+      "0363100012169917"
      ],
      "crowns": [
       [
-       "0363100012169987"
+       "0363100012169917"
       ]
      ],
      "mirrored": []
@@ -212,12 +213,12 @@
     "cached": false,
     "usage": {
      "input": 4,
-     "cacheCreation": 23110,
-     "cacheRead": 19613,
-     "output": 3083,
-     "total": 45810
+     "cacheCreation": 25941,
+     "cacheRead": 16964,
+     "output": 3836,
+     "total": 46745
     },
-    "ms": 21660,
+    "ms": 28707,
     "repair": false
    },
    {
@@ -225,12 +226,25 @@
     "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 11751,
-     "cacheRead": 2028,
-     "output": 625,
-     "total": 14406
+     "cacheCreation": 14555,
+     "cacheRead": 0,
+     "output": 1503,
+     "total": 16060
     },
-    "ms": 6914,
+    "ms": 8995,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 12674,
+     "cacheRead": 2028,
+     "output": 1501,
+     "total": 16205
+    },
+    "ms": 9921,
     "repair": true
    }
   ],
@@ -238,6 +252,22 @@
    "mismatches": [
     {
      "design": "d2",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 2's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "fix": "plot 4's ground reads a house door and ordinary windows: the plain house ground (doorBay, no shopfront or pui)"
+    },
+    {
+     "design": "d3",
      "n": 3,
      "field": "ground",
      "read": "house",
@@ -248,6 +278,22 @@
    "receipts": [
     {
      "design": "d2",
+     "n": 2,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d2",
+     "n": 4,
+     "field": "ground",
+     "read": "house",
+     "drawn": "pui",
+     "how": "repair"
+    },
+    {
+     "design": "d3",
      "n": 3,
      "field": "ground",
      "read": "house",
@@ -260,8 +306,7 @@
    {
     "design": "d1",
     "plots": [
-     1,
-     2
+     1
     ],
     "firstErrors": [],
     "errors": [],
@@ -270,18 +315,27 @@
    {
     "design": "d2",
     "plots": [
-     3
+     2,
+     4
     ],
-    "firstErrors": [],
+    "firstErrors": [
+     "Invalid block face leliedwars-18-24-d2:",
+     "Invalid intent leliedwars-169906:",
+     "front front0.balconies.rail: only a timber-bracketed balcony has a rail choice (or a stone-console one)"
+    ],
     "errors": [],
     "settled": []
    },
    {
     "design": "d3",
     "plots": [
-     4
+     3
     ],
-    "firstErrors": [],
+    "firstErrors": [
+     "Invalid block face leliedwars-18-24-d3:",
+     "Invalid intent leliedwars-169917:",
+     "front front0.balconies.rail: only a timber-bracketed balcony has a rail choice (or a stone-console one)"
+    ],
     "errors": [],
     "settled": []
    }
@@ -292,31 +346,31 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": false,
-      "detail": "169917/storey-height"
+      "pass": true,
+      "detail": "all compile gates and interference pass"
      },
      {
       "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 3",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d1"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([3,1]); not gated",
+      "detail": "window columns: 170045 read 2 vs model 2",
       "design": "d1"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 2",
       "design": "d2"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 169917 read 3 vs model 3",
+      "detail": "window columns: 169906 read 4 vs model 4; 169987 read 4 vs model 4",
       "design": "d2"
      },
      {
@@ -328,18 +382,18 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 169987 strip-wide 2-5 vs model 2",
+      "detail": "window columns: 169917 strip-wide 2-3 vs model 3",
       "design": "d3"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 3.691 (4 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.633 (4 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
-      "pass": false,
-      "detail": "169906 model 15.03 vs strip 8.24"
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
       "id": "plots-drawn",
@@ -349,10 +403,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "170045 hue -15 deg, too grey (-0.26), too dark (-0.31); 169906 hue -28 deg, too grey (-0.17), too dark (-0.27); 169917 too saturated (+0.29), too light (+0.21); 169987 ok"
+      "detail": "170045 too saturated (+0.09); 169906 ok; 169917 too saturated (+0.29), too light (+0.20); 169987 too light (+0.18)"
      }
     ],
-    "triangles": 4248,
+    "triangles": 5544,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -363,31 +417,31 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": false,
-      "detail": "169917/storey-height"
+      "pass": true,
+      "detail": "all compile gates and interference pass"
      },
      {
       "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 3",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d1"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([3,1]); not gated",
+      "detail": "window columns: 170045 read 2 vs model 2",
       "design": "d1"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 2",
       "design": "d2"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 169917 read 3 vs model 3",
+      "detail": "window columns: 169906 read 4 vs model 4; 169987 read 4 vs model 4",
       "design": "d2"
      },
      {
@@ -399,18 +453,18 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 169987 strip-wide 2-5 vs model 2",
+      "detail": "window columns: 169917 strip-wide 2-3 vs model 3",
       "design": "d3"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 3.807 (4 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.621 (4 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
-      "pass": false,
-      "detail": "169906 model 15.03 vs strip 8.24"
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
       "id": "plots-drawn",
@@ -420,10 +474,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "170045 hue -15 deg, too grey (-0.21), too dark (-0.31); 169906 hue -28 deg, too grey (-0.11), too dark (-0.28); 169917 too saturated (+0.50), too light (+0.38); 169987 too light (+0.17)"
+      "detail": "170045 too saturated (+0.09); 169906 too saturated (+0.13), too dark (-0.14); 169917 too saturated (+0.29), too light (+0.20); 169987 too saturated (+0.16), too light (+0.11)"
      }
     ],
-    "triangles": 4248,
+    "triangles": 5544,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -434,31 +488,31 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": false,
-      "detail": "169917/storey-height"
+      "pass": true,
+      "detail": "all compile gates and interference pass"
      },
      {
       "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 3",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d1"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([3,1]); not gated",
+      "detail": "window columns: 170045 read 2 vs model 2",
       "design": "d1"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 2",
       "design": "d2"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 169917 read 3 vs model 3",
+      "detail": "window columns: 169906 read 4 vs model 4; 169987 read 4 vs model 4",
       "design": "d2"
      },
      {
@@ -470,18 +524,18 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 169987 strip-wide 2-5 vs model 2",
+      "detail": "window columns: 169917 strip-wide 2-3 vs model 3",
       "design": "d3"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 3.879 (4 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.623 (4 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
-      "pass": false,
-      "detail": "169906 model 15.03 vs strip 8.24"
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
       "id": "plots-drawn",
@@ -491,10 +545,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "170045 hue -15 deg, too grey (-0.14), too dark (-0.31); 169906 hue -28 deg, too dark (-0.28); 169917 too saturated (+0.42), too light (+0.31); 169987 too light (+0.34)"
+      "detail": "170045 too saturated (+0.10); 169906 too saturated (+0.13), too dark (-0.14); 169917 too saturated (+0.29), too light (+0.20); 169987 too saturated (+0.16), too light (+0.11)"
      }
     ],
-    "triangles": 4248,
+    "triangles": 5544,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -510,26 +564,26 @@
      },
      {
       "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 3",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d1"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([3,1]); not gated",
+      "detail": "window columns: 170045 read 2 vs model 2",
       "design": "d1"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 2",
       "design": "d2"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 169917 read 3 vs model 3",
+      "detail": "window columns: 169906 read 4 vs model 4; 169987 read 4 vs model 4",
       "design": "d2"
      },
      {
@@ -541,18 +595,18 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 169987 strip-wide 2-5 vs model 2",
+      "detail": "window columns: 169917 strip-wide 2-3 vs model 3",
       "design": "d3"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 3.879 (4 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.623 (4 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
-      "pass": false,
-      "detail": "169906 model 15.03 vs strip 8.24"
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
       "id": "plots-drawn",
@@ -562,10 +616,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "170045 hue -15 deg, too grey (-0.14), too dark (-0.31); 169906 hue -28 deg, too dark (-0.28); 169917 too saturated (+0.42), too light (+0.31); 169987 too light (+0.35)"
+      "detail": "170045 too saturated (+0.10); 169906 too saturated (+0.13), too dark (-0.14); 169917 too saturated (+0.29), too light (+0.21); 169987 too saturated (+0.16), too light (+0.11)"
      }
     ],
-    "triangles": 4272,
+    "triangles": 6404,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -581,26 +635,26 @@
      },
      {
       "id": "opening-rows",
-      "pass": false,
-      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 3",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
       "design": "d1"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([3,1]); not gated",
+      "detail": "window columns: 170045 read 2 vs model 2",
       "design": "d1"
      },
      {
       "id": "opening-rows",
       "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "detail": "upper window storeys: strip 2 (100 % of 2 plots) vs model 2",
       "design": "d2"
      },
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 169917 read 3 vs model 3",
+      "detail": "window columns: 169906 read 4 vs model 4; 169987 read 4 vs model 4",
       "design": "d2"
      },
      {
@@ -612,18 +666,18 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: 169987 strip-wide 2-5 vs model 2",
+      "detail": "window columns: 169917 strip-wide 2-3 vs model 3",
       "design": "d3"
      },
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 3.870 (4 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 0.623 (4 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
-      "pass": false,
-      "detail": "169906 model 15.03 vs strip 8.24"
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
       "id": "plots-drawn",
@@ -633,10 +687,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "170045 hue -16 deg, too grey (-0.13), too dark (-0.31); 169906 hue -30 deg, too dark (-0.28); 169917 too saturated (+0.42), too light (+0.31); 169987 too light (+0.35)"
+      "detail": "170045 too saturated (+0.10); 169906 too saturated (+0.13), too dark (-0.14); 169917 too saturated (+0.29), too light (+0.21); 169987 too saturated (+0.16), too light (+0.11)"
      }
     ],
-    "triangles": 4056,
+    "triangles": 6628,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -646,30 +700,29 @@
   "judge": {
    "verdict": "hold",
    "tags": [
-    "white-detail",
-    "window-rows",
-    "wall-colour"
+    "roofline",
+    "window-rows"
    ],
    "holds": [
-    4
+    3
    ],
-   "note": "Plot 4's front is cream/white paint with white window frames and a white cornice band in the photo, but the model draws it as grey brick with a tan ground floor, so the white paint no longer reads; its upper storeys are mostly out of frame in the photo, so the row count is uncertain.",
-   "identicalPlots": "none-identical",
+   "note": "Plot 3 is the tallest front in the photo, rising past the top of the frame with tall windows, but the model draws it as the lowest block, with four rows of short squat windows.",
+   "identicalPlots": "drawn-identical",
    "plots": [
     {
      "n": 1,
      "photoUpperRows": 3,
      "modelUpperRows": 3,
-     "photoWall": "red-brown-brick",
+     "photoWall": "brown-brick",
      "modelWall": "red-brown-brick",
-     "whiteDetail": "white",
+     "whiteDetail": "none-in-photo",
      "verdict": "pass",
      "tags": []
     },
     {
      "n": 2,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
      "photoWall": "red-brown-brick",
      "modelWall": "red-brown-brick",
      "whiteDetail": "white",
@@ -679,125 +732,183 @@
     {
      "n": 3,
      "photoUpperRows": 2,
-     "modelUpperRows": 2,
+     "modelUpperRows": 4,
      "photoWall": "red-orange-brick",
      "modelWall": "red-orange-brick",
      "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
+     "verdict": "hold",
+     "tags": [
+      "roofline",
+      "window-rows"
+     ]
     },
     {
      "n": 4,
-     "photoUpperRows": 1,
+     "photoUpperRows": 2,
      "modelUpperRows": 2,
-     "photoWall": "white-cream",
-     "modelWall": "grey",
-     "whiteDetail": "tan-or-grey",
-     "verdict": "hold",
-     "tags": [
-      "wall-colour",
-      "white-detail"
-     ]
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
     }
    ]
   },
   "compare": [
    {
     "round": 1,
-    "tokens": 40273,
-    "note": "Plot 4 changes from brick to painted stucco and gets the white moulded band above the ground floor; plots 1–3 are left alone because the blurred, ivy-covered photo shows no clear structural difference.",
+    "tokens": 41450,
+    "note": "Plot 3 is now drawn as a tall 5-storey house with a grey brick base and a wide window, and plot 1's upper windows are now a pair right of centre with blank brick to the left.",
     "applied": [
      {
       "op": "set",
-      "plot": 4,
+      "plot": 3,
       "design": "d3",
       "front": 0,
       "scope": "front",
-      "field": "bands",
-      "valueJson": "\"storey\"",
-      "why": "A deep white moulded band runs across plot 4 above the ground-floor window, below the first-floor windows."
+      "field": "storeys",
+      "valueJson": "5",
+      "why": "Photo: plot 3 rises above the top of the image, taller than plot 1. It has a grey base storey and at least four window rows above it, but it is drawn as the lowest 3-storey house."
      },
      {
       "op": "set",
-      "plot": 4,
+      "plot": 3,
       "design": "d3",
       "front": 0,
-      "scope": "palette",
-      "field": "band",
-      "valueJson": "\"#ece9e0\"",
-      "why": "The string course over plot 4's ground floor reads white or cream in the photo."
+      "scope": "front",
+      "field": "balconies.storeys",
+      "valueJson": "[1,2,3,4]",
+      "why": "Every upper window row in the photo has the same low rail at the sill, so the rails go on all the added storeys."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"blank\",\"window\",\"window\"],\"evidence\":\"grey brick base storey with a wide white-framed window, no visible door\"}",
+      "why": "The ground storey in the photo is a grey brick base with a wide window, not a door and two windows."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 0,
+      "scope": "front",
+      "field": "bays",
+      "valueJson": "4",
+      "why": "Photo: each upper storey of plot 1 has two narrow windows grouped right of centre, with blank brick to the left."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 0,
+      "scope": "front",
+      "field": "storeyAxes",
+      "valueJson": "{\"1\":[1,2],\"2\":[1,2],\"3\":[1,2]}",
+      "why": "Only the two right-hand bays have windows on storeys 1-3. The wide left bay is blank brick."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 0,
+      "scope": "front",
+      "field": "groundFront",
+      "valueJson": "{\"kind\":\"pui\",\"bays\":[\"window\",\"window\",\"window\",\"door\"],\"colour\":\"#3b3a33\"}",
+      "why": "The tall glazed dark-framed ground storey runs across the width with a door at the right. The bay list is updated to match the new 4-bay grid."
      }
     ],
     "refused": [
      {
       "patch": {
        "op": "set",
-       "plot": 4,
-       "design": "d3",
+       "plot": 1,
+       "design": "d1",
        "front": 0,
-       "scope": "palette",
-       "field": "wallMaterial",
-       "valueJson": "\"stucco\"",
-       "why": "Plot 4's photo shows a smooth, painted cream stucco front with plaster mouldings and no visible brick. The model draws grey brick."
+       "scope": "front",
+       "field": "bayWidths",
+       "valueJson": "[0.57,0.13,0.13,0.17]",
+       "why": "The window pair sits at about 60-83% of the width, with a wide blank wall on the left."
       },
-      "why": "Invalid block face leliedwars-18-24: |  - Invalid intent leliedwars-169987: |  - palette.wallTint: a measured brick tint; stucco keeps its own tint"
+      "why": "Invalid block face leliedwars-18-24: |  - Invalid intent leliedwars-170045: |  - front front0.bayWidths: 4 relative widths (one per axis), each 0.15..8"
      }
     ]
    },
    {
+    "round": 1,
+    "compileError": "0363100012170045: Non-finite assembly dimension",
+    "rolledBack": 3
+   },
+   {
     "round": 2,
-    "tokens": 40851,
-    "note": "Plots 1–2 get a brick ground storey with separate openings instead of the black pui, and plot 3's window frames turn white; the rest of the face matches the photo well enough.",
+    "tokens": 66754,
+    "note": "I matched the windows on plots 2 and 4 (the shared design) to the photo's shorter ones and changed both ground floors to separate doors and windows, matching the photo; I left the plot 1 window spacing and the plot 3 height unchanged.",
     "applied": [
      {
       "op": "set",
-      "plot": null,
-      "design": "d1",
+      "plot": 4,
+      "design": null,
+      "front": 0,
       "scope": "front",
-      "field": "grounds.main.groundFront.kind",
-      "valueJson": "\"wall\"",
-      "why": "In the photos of plots 1 and 2 the ground storey is brick wall with separate openings: a dark steel-gridded window on plot 1 and a white-framed tall opening on plot 2. It is not a continuous black pui."
+      "field": "groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"door\",\"door\",\"door\",\"window\"],\"evidence\":\"plot 4 photo: two dark doors with white frames and a third door at the left, one wide white-framed window at the right in the grey plinth\"}",
+      "why": "Plot 4 ground in photo shows three doors and one wide window; render shows one door and three tall windows"
      },
      {
       "op": "set",
-      "plot": 3,
-      "design": "d2",
-      "scope": "palette",
-      "field": "palette.frame",
-      "valueJson": "\"white\"",
-      "why": "The window frames of plot 3 read clearly white against the red brick in the photo, but the render draws them grey."
+      "plot": 2,
+      "design": null,
+      "front": 0,
+      "scope": "front",
+      "field": "groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"window\",\"door\",\"blank\",\"window\"],\"evidence\":\"plot 2 photo: white-framed light at left, dark door, ivy-covered pier, wide white-framed window at right\"}",
+      "why": "Plot 2 ground in photo shows a door between a small framed light and a wide window at the right, not four tall windows"
      }
     ],
-    "refused": []
+    "refused": [
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d2",
+       "scope": "front",
+       "field": "windowHeights",
+       "valueJson": "[2.0,1.5,1.5]",
+       "why": "Plots 2 and 4 photos: upper windows are short, nearly square openings with the rail at the sill, about half the storey height; render draws tall narrow windows"
+      },
+      "why": "Invalid block face leliedwars-18-24: |  - Invalid intent leliedwars-169906: |  - front front0.windowHeights: \"diminishing\" or one share 0.15..0.9 per storey (3)"
+     }
+    ]
    }
   ],
   "judgeBeforeCompare": {
    "verdict": "hold",
    "tags": [
-    "white-detail",
-    "window-rows",
-    "wall-colour"
+    "roofline"
    ],
    "holds": [
-    4
+    3
    ],
-   "note": "Plot 4's front is cream/white painted stucco with white cornice bands and frames, but the model draws grey brick above a tan ground floor (only one upper row is visible in the cropped photo, against two drawn); plots 1-2 are hard to judge in the blurred, ivy-covered photo, and plot 3's ground-floor door is a minor difference.",
-   "identicalPlots": "none-identical",
+   "note": "Plot 3 is drawn as the lowest house on the street, but in the photo it is much taller than plots 2 and 4, with its top near the top of the image; smaller misses are that plot 1's window pairs are spread out instead of grouped on the right, and plot 3's grey brick base with a wide window is drawn as a door and two windows.",
+   "identicalPlots": "drawn-identical",
    "plots": [
     {
      "n": 1,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
+     "photoUpperRows": 4,
+     "modelUpperRows": 4,
      "photoWall": "red-brown-brick",
      "modelWall": "red-brown-brick",
-     "whiteDetail": "white",
+     "whiteDetail": "none-in-photo",
      "verdict": "pass",
      "tags": []
     },
     {
      "n": 2,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
      "photoWall": "red-brown-brick",
      "modelWall": "red-brown-brick",
      "whiteDetail": "white",
@@ -810,23 +921,21 @@
      "modelUpperRows": 2,
      "photoWall": "red-orange-brick",
      "modelWall": "red-orange-brick",
-     "whiteDetail": "none-in-photo",
-     "verdict": "pass",
-     "tags": []
+     "whiteDetail": "white",
+     "verdict": "hold",
+     "tags": [
+      "roofline"
+     ]
     },
     {
      "n": 4,
-     "photoUpperRows": 1,
+     "photoUpperRows": 2,
      "modelUpperRows": 2,
-     "photoWall": "white-cream",
-     "modelWall": "grey",
-     "whiteDetail": "tan-or-grey",
-     "verdict": "hold",
-     "tags": [
-      "wall-colour",
-      "white-detail",
-      "window-rows"
-     ]
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
     }
    ]
   }
@@ -834,35 +943,70 @@
  "designs": [
   {
    "id": "d1",
-   "kind": "shared",
+   "kind": "own",
    "plots": [
-    1,
-    2
+    1
    ]
   },
   {
    "id": "d2",
+   "kind": "shared",
+   "plots": []
+  },
+  {
+   "id": "d3",
    "kind": "own",
    "plots": [
     3
    ]
   },
   {
-   "id": "d3",
+   "id": "own-169987",
    "kind": "own",
    "plots": [
     4
+   ]
+  },
+  {
+   "id": "own-169906",
+   "kind": "own",
+   "plots": [
+    2
    ]
   }
  ],
  "schemaLimits": [
   {
-   "component": "groundFront window glazing",
-   "what": "ground windows are black steel frames with a coarse glazing grid (industrial), plots 1 and 2 (plots 1, 2)"
+   "component": "bayWidths",
+   "what": "plot 1: upper windows clustered in the right third, large blank brick wall to the left (plots 1)"
   },
   {
-   "component": "bands/plinth",
-   "what": "ground storey faced in dark grey brick distinct from the red brick above, plot 3 (plots 3)"
+   "component": "groundFront",
+   "what": "plot 1: ground is a two-tier steel curtain grid with a mid-height transom beam and rails (plots 1)"
+  },
+  {
+   "component": "paintedStoreys",
+   "what": "plots 2,4: ground storey in dark grey brick against red-brown above (plots 2, 4)"
+  },
+  {
+   "component": "groundCanopy",
+   "what": "plot 4: small glass canopy over the third door only (plots 2, 4)"
+  },
+  {
+   "component": "balconies.rail",
+   "what": "plots 2,4: French-balcony guards are iron rails; a guard balcony has no rail choice (plots 2, 4)"
+  },
+  {
+   "component": "ground openings",
+   "what": "plots 2,4: house ground has several doors (a white door pair with toplights on plot 4) and one wide window; the plain house ground draws a single door (plots 2, 4)"
+  },
+  {
+   "component": "paintedStoreys",
+   "what": "plot 3: ground storey in dark grey brick against orange-red brick above (plots 3)"
+  },
+  {
+   "component": "balconies.rail",
+   "what": "plot 3: low guards are iron rails; a guard balcony has no rail choice (plots 3)"
   }
  ],
  "staged": {
@@ -871,17 +1015,18 @@
   "sheet": "artifacts/lean-faces/leliedwars-18-24/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 16340,
-  "partition": 10531,
-  "author": 45810,
-  "author-reconcile": 14406,
-  "judge": 19525,
-  "compare-r1": 40273,
-  "compare-r2": 40851,
-  "judge-after-compare": 19077
+  "front-read": 15900,
+  "partition": 13845,
+  "author": 46745,
+  "author-repair": 16060,
+  "author-reconcile": 16205,
+  "judge": 19945,
+  "compare-r1": 41450,
+  "compare-r2": 66754,
+  "judge-after-compare": 19248
  },
  "status": "held:judge",
- "why": "judge holds plots 4: white-detail, window-rows, wall-colour; self-check fails too",
- "tokens": 206813,
- "seconds": 139
+ "why": "judge holds plots 3: roofline, window-rows; self-check fails too",
+ "tokens": 256152,
+ "seconds": 150
 }

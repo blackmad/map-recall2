@@ -18,6 +18,7 @@
  * Raw API responses are cached under .cache/pand-reference (URL-keyed) and .cache/block-face/<face>/.
  */
 import fs from 'node:fs/promises';
+import fsSync from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 import {decodeThreeDBag, type CityJsonItem, type RD, type StreetPath} from '../../src/canalRecall/buildingRecipe/facts.ts';
@@ -27,7 +28,7 @@ import {chunkFrame} from '../../src/canalRecall/streetChunks/compileChunk.ts';
 import {discoverBlockFace} from '../../src/canalRecall/blockFace/discover.ts';
 import {chordOverBay, chordOverFrontBump, frontBump} from '../../src/canalRecall/blockFace/bayOutline.ts';
 import {sharedTerrain} from '../lib/terrainField.ts';
-import {medianFuse, planStrip, withoutDays, type FrontSpan, type PanoRecord} from '../../src/canalRecall/blockFace/strip.ts';
+import {footprintsOf, medianFuse, planStrip, sightClear, stripHold, withoutDays, type Footprint, type FrontSpan, type PanoRecord} from '../../src/canalRecall/blockFace/strip.ts';
 import {assignUses, type OsmBusiness, type BagUnit} from '../../src/canalRecall/blockFace/uses.ts';
 import {cachedJson} from '../pand-reference/core.ts';
 import {businessesFrom, cutExtract, poiQuery} from '../../src/canalRecall/blockFace/osmPoiExtract.ts';
@@ -166,8 +167,47 @@ export async function intake(o: {face: string; street: string; seed: string; fro
   for (const u of uses) console.log(`  ${u.pandId.slice(-6)} ${u.addresses.join(', ')} | ground: ${u.groundUnits.map(g => g.use).join('+') || '-'} | osm: ${u.osm.map(b => `${b.tags.name ?? '?'} (${b.tags.shop ?? b.tags.amenity ?? b.tags.craft ?? b.tags.office ?? ''})`).join('; ') || '-'}`);
   t = lap('usesS', tUses);
   if (o.strip === false) { timings.totalS = round((performance.now() - t0) / 1000, 1); console.log(JSON.stringify({face: o.face, timings, osm: osmVia})); return {found, timings}; }
+  // Occluders for the sight test: every pand already fetched for the area (the face's own members included).
+  const plan = await stripFace(o, found.pands, uses, footprintsOf(items));
+  lap('stripS', t);
+  timings.totalS = round((performance.now() - t0) / 1000, 1);
+  console.log(JSON.stringify({face: o.face, timings, osm: osmVia, strip: plan.size, date: plan.date, coverage: plan.coverage, ...(plan.hold ? {held: 'strip', why: plan.hold} : {})}));
+  return {found, timings};
+}
 
+/** The face's members in street order from its tracked records (discovery.json, pands/<id>/facts.json). */
+function trackedPands(face: string): {pandId: string; facts: any}[] {
+  const dir = path.join(FACES, face), disc = JSON.parse(fsSync.readFileSync(path.join(dir, 'discovery.json'), 'utf8'));
+  return disc.members.map((pandId: string) => ({pandId, facts: JSON.parse(fsSync.readFileSync(path.join(dir, 'pands', pandId, 'facts.json'), 'utf8'))}));
+}
+
+/** 3DBAG outlines around the face's fronts (+ margin: panoramas stand up to 30 m off a span midpoint). */
+async function footprintsAround(pands: {facts: any}[], marginM = 45): Promise<Footprint[]> {
+  const pts: RD[] = pands.flatMap(p => p.facts.fronts[0].endpointsRD);
+  return footprintsOf(await threeDBagBbox([Math.min(...pts.map(p => p[0])) - marginM, Math.min(...pts.map(p => p[1])) - marginM], [Math.max(...pts.map(p => p[0])) + marginM, Math.max(...pts.map(p => p[1])) + marginM]));
+}
+
+/**
+ * Re-strip a face from its tracked records only (discovery, facts and uses stay as committed; the recorded capture day
+ * unless --date): the sight test applied
+ * to an existing face. `audit`: plan only, print the recorded panoramas the test now rejects, write nothing.
+ */
+export async function restrip(o: {face: string; date?: string; spanDates?: Record<string, string>; ppm?: number; cameraHeight?: number; audit?: boolean}) {
+  const dir = path.join(FACES, o.face), pands = trackedPands(o.face);
+  const old = JSON.parse(fsSync.readFileSync(path.join(dir, 'strip.json'), 'utf8'));
+  const uses = fsSync.existsSync(path.join(dir, 'uses.json')) ? JSON.parse(fsSync.readFileSync(path.join(dir, 'uses.json'), 'utf8')).pands : [];
+  const footprints = await footprintsAround(pands);
+  return stripFace({face: o.face, date: o.date ?? old.date, spanDates: o.spanDates, ppm: o.ppm ?? old.pixelsPerMetre, cameraHeight: o.cameraHeight ?? old.cameraHeightM}, pands, uses, footprints, o.audit ? old : undefined);
+}
+
+/**
+ * Plan and render ONE rectified strip of the face (strip.json, staging strip.jpg and strip-labelled.png). With `audit`
+ * (the recorded strip.json), only plans and returns, per span, which recorded panoramas the sight test rejects.
+ */
+async function stripFace(o: {face: string; date?: string; spanDates?: Record<string, string>; ppm?: number; cameraHeight?: number}, pands: {pandId: string; facts: any}[], uses: {pandId: string; addresses: string[]}[], footprints: Footprint[], audit?: any) {
+  const dir = path.join(FACES, o.face);
   // Facade strip in the chunk frame: x along the face (left→right from the street), one ground line.
+  const found = {pands};
   const frame = chunkFrame(found.pands.map(p => ({id: p.pandId, intent: {} as any, facts: p.facts})));
   const xOf = (q: number[]) => (q[0] - frame.midRD[0]) * frame.uRD[0] + (q[1] - frame.midRD[1]) * frame.uRD[1];
   const spans: FrontSpan[] = found.pands.map(p => ({pandId: p.pandId, a: p.facts.fronts[0].endpointsRD[0], b: p.facts.fronts[0].endpointsRD[1], normal: p.facts.fronts[0].outwardNormalRD}));
@@ -182,7 +222,13 @@ export async function intake(o: {face: string; street: string; seed: string; fro
   const unpublished = await unpublishedDays(listed);
   if (unpublished.length) console.log(`  panorama days listed but not published (image 404), skipped: ${unpublished.join(', ')}`);
   const panos = withoutDays(listed, unpublished);
-  const plan = planStrip(spans, panos, {date: o.date, spanDates: o.spanDates});
+  const plan = planStrip(spans, panos, {date: o.date, spanDates: o.spanDates, footprints});
+  const hold = stripHold(plan.sight);
+  if (audit) {
+    const rd = new Map(panos.map(p => [p.panoId, p.rd]));
+    const recorded = (audit.spans as any[]).map((sp, i) => ({pandId: sp.pandId, panos: (sp.panoramas as any[]).map(p => { const c = rd.get(p.panoId); const r = c ? sightClear(c, spans[i], footprints) : null; return {panoId: p.panoId, date: p.timestamp?.slice(0, 10) ?? sp.date, clear: r?.clear ?? null, rays: r?.rays ?? null, ok: r?.ok ?? null}; })}));
+    return {date: plan.date, coverage: plan.coverage, size: '', hold, sight: plan.sight, recorded, planned: plan.spans};
+  }
   const x0 = Math.min(...spans.map(s => xOf(s.a))), x1 = Math.max(...spans.map(s => xOf(s.b)));
   const W = Math.round((x1 - x0) * ppm), H = Math.round(topM * ppm);
   const canvas = new Uint8ClampedArray(W * H * 4);
@@ -224,14 +270,13 @@ export async function intake(o: {face: string; street: string; seed: string; fro
   await sharp(Buffer.from(canvas), {raw: {width: W, height: H, channels: 4}}).removeAlpha().jpeg({quality: 88}).toFile(path.join(stage, 'strip.jpg'));
   const strip = {face: o.face, image: path.join(stage, 'strip.jpg'), pixelsPerMetre: ppm, width: W, height: H, groundNAP: round(groundNAP, 3), heightM: round(topM), frame: {midRD: frame.midRD, uRD: frame.uRD, nRD: frame.nRD}, x0M: round(x0), x1M: round(x1),
     date: plan.date, ...(o.cameraHeight !== undefined ? {cameraHeightM: o.cameraHeight} : {}), coverage: round(plan.coverage), spans: spanRecords, candidatesByDate: plan.candidatesByDate,
+    ...(plan.sight ? {sight: {...plan.sight, blocked: Object.fromEntries(plan.sight.blocked.filter(b => b.panos.length).map(b => [b.pandId, b.panos.map(p => `${p.panoId} ${p.timestamp.slice(0, 10)} ${p.clear}/${p.rays}`)]))}, ...(hold ? {held: {status: 'held:strip', why: hold}} : {})} : {}),
     description: 'Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.',
     attribution: 'Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)'};
   await fs.writeFile(path.join(dir, 'strip.json'), JSON.stringify(strip, null, 1) + '\n');
   await labelledStrip(strip, path.join(stage, 'strip-labelled.png'), uses);
-  lap('stripS', t);
-  timings.totalS = round((performance.now() - t0) / 1000, 1);
-  console.log(JSON.stringify({face: o.face, timings, osm: osmVia, strip: `${W}x${H}`, date: plan.date, coverage: plan.coverage}));
-  return {found, timings};
+  if (hold) console.log(`  held:strip ${hold}`);
+  return {date: plan.date, coverage: plan.coverage, size: `${W}x${H}`, hold, sight: plan.sight, recorded: null, planned: plan.spans};
 }
 
 /** The strip with pand boundaries, short ids, BAG addresses and a metre scale: what the intent author reads. */
@@ -244,7 +289,13 @@ export async function labelledStrip(strip: any, out: string, uses: {pandId: stri
   await sharp({create: {width: W, height: H + 48, channels: 3, background: '#1f2328'}}).composite([{input: img, left: 0, top: 0}, {input: Buffer.from(svg), left: 0, top: 0}]).png().toFile(out);
 }
 
-if (process.argv[1]?.endsWith('block-face/intake.ts')) {
+if (process.argv[1]?.endsWith('block-face/intake.ts') && (process.argv.includes('--restrip') || process.argv.includes('--sight-audit'))) {
+  // Re-strip (or audit) an existing face from its tracked records: --face=<id> [--date --span-date] [--sight-audit].
+  const face = arg('face');
+  if (!face) throw Error('Use --face [--restrip|--sight-audit] [--date --span-date]');
+  const r = await restrip({face, date: arg('date'), spanDates: arg('span-date') ? Object.fromEntries(arg('span-date')!.split(',').map(x => x.split(':'))) : undefined, audit: process.argv.includes('--sight-audit')});
+  console.log(JSON.stringify({face, date: r.date, coverage: r.coverage, seen: r.sight?.seen, unseen: r.sight?.unseen, hold: r.hold, recorded: r.recorded, planned: r.planned.map(p => ({pandId: p.pandId, date: p.date, panos: p.panos.map(x => x.panoId)}))}));
+} else if (process.argv[1]?.endsWith('block-face/intake.ts')) {
   const face = arg('face'), street = arg('street'), seed = arg('seed');
   if (!face || !street || !seed) throw Error('Use --face --street --seed [--from --to --date --ppm --no-strip]');
   await intake({face, street, seed: seed.length === 6 ? `0363100012${seed}` : seed, from: arg('from') && (arg('from')!.length === 6 ? `0363100012${arg('from')}` : arg('from')), to: arg('to') && (arg('to')!.length === 6 ? `0363100012${arg('to')}` : arg('to')), date: arg('date'), spanDates: arg('span-date') ? Object.fromEntries(arg('span-date')!.split(',').map(x => x.split(':'))) : undefined, ppm: Number(arg('ppm')) || undefined, strip: !process.argv.includes('--no-strip'), bayOutline: arg('bay-outline')?.split(','), cameraHeight: arg('camera-height') ? Number(arg('camera-height')) : undefined});
