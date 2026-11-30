@@ -135,7 +135,21 @@ export async function runFace(face: string, o: RunOptions = {}) {
     // A compile the kit refuses (ceintuurbaan-157-191: pand 163860's BAG front is no straight wall) ends the run as
     // `failed` with the reason, after the tokens are spent; the page shows it rather than a stack trace.
     try { run = await selfCheck(ff, intent, designOf, `r${k}`, rowEaves); }
-    catch (e) { state.stages.author = authorLog; return stop('failed', `compile: ${(e as Error).message.split('\n')[0]}`); }
+    catch (e) {
+      // Round 5 (bilder-236022-167243 162572): a projecting balcony platform the canal-house kit refuses ends the first
+      // compile; the plot's design drops `projecting` (a flush balcony on the same storeys and bays) and recompiles once,
+      // the refusal a schema limit ("read, not drawn").
+      const msg = (e as Error).message.split('\n')[0], m = /^(\d{16}): Unsupported projecting balcony platform/.exec(msg);
+      const lp = m && fd.plots.find(x => x.pandId === m[1]), d = lp && fd.designs.find(x => x.id === lp.design);
+      const holder: any = d && (d.design ? d.design.fronts[0] : d.type?.body);
+      if (!holder?.balconies?.projecting || state.stages.projectingDropped?.includes(d!.id)) { state.stages.author = authorLog; return stop('failed', `compile: ${msg}`); }
+      delete holder.balconies.projecting;
+      state.stages.projectingDropped = [...(state.stages.projectingDropped ?? []), d!.id];
+      schemaLimits.push({component: 'balconies.projecting', what: `read, not drawn: the kit refused the projecting balcony platform on ${d!.id} (plot ${number(m![1])}); drawn flush`});
+      intent = expandToIntent(fd);
+      console.log(`${face}: ${msg}; ${d!.id} balconies drawn flush, recompiling`);
+      k--; continue;
+    }
     rounds.push(run);
     console.log(`${face} r${k}: ${run.checks.map(c => `${c.pass ? 'ok' : 'FAIL'} ${c.id}${c.design ? '/' + c.design : ''}`).join(' | ')}`);
     const col = run.colour;
