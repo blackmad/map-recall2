@@ -21,6 +21,30 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 
 - **Retired by this plan:** the design-units Ring route and its gate #399 (David will not be asked block by block); route A spec wiring, shader facades, the D1 describer, the design-units drawing path and belt-review field reads. Their data become seeds for the face pipeline. #402 can be closed unreviewed. `?designUnits=1` stays on main, default off, until the face pipeline replaces it. Perf end-game lanes 3–5 and further triangle or governor work are stopped until the recorder shows GPU-bound frames on a quiet machine.
 - **Smoothness P-A (recorder built 2026-11-29, push pending the gate):** Fable checkpoint 1 answer `docs/handoffs/fable-cp1-hitch-recorder-answer-20261129.md`. `engine/hitchRecorder.ts` + `hitchClassify.ts` (twelve classes, snapped holds, ms ranking), arrival marks at the install sites (step 0, measurement only, `?hitchRecorder=0`), hitch key `H` (files the last 10 s through `CanalFeedback.saveMany`; signed out it queues to ride end; on localhost also `POST /api/hitch-dump` → `artifacts/perf/hitch-dumps/`), `npm run perf:decode-hitch-dump`, the r25-f harness on the same classifier. Open: the analytics `perf` hitch fields are held (the analytics function rejects unknown fields and CI does not deploy functions; redeploy the function, then restore the `hitch` option in analytics/browser.ts); motion evenness/step error not computed yet; ground-slice timing approximate; GLTFLoader's internal parse not inside landmark-parse; no worker-message marks; a quiet-machine on/off overhead A/B (only the allocation test shows it is free so far; loaded runs were ±30 % noise). Then: the headed gate, and David's three-minute instrumented ride (P-B).
+- **David's fifth H ride (2026-11-30 17:05 local, 0fa834e462, street level, presses 11–273 s after load):** ranking in `docs/handoffs/hitch-ranking-ride5-20261130.md`. This is the first dump with machine load.
+  - **The Mac was not quiet for presses 1–8.** The bases lane's Playwright rides ran until 17:07, before the ride hold took effect. Main-thread steal p90 was 14 ms (max 60 ms) and pressure reached serious or critical 29 % of the time.
+  - **Presses 9–12 were quieter** (steal p90 5.6 ms): 86 frames ≥34 ms a minute and 7.7 long-frame s a minute. That is the best street reading so far, though only 35 s. The whole ride came to 120 and 11.6, against ride 2's 122 and 8.7 and ride 4's 158 and 12.4.
+  - **Repeat cost ranking:**
+    1. tree-rebuild: about 1.9 s a minute, 31 slices a second;
+    2. label-place: about 1.6 s;
+    3. bases-baked: about 1.5 s, which the bases fix cuts about 80 %;
+    4. ground-slice: about 1.4 s.
+  - **Spikes:**
+    - 308 ms and 258 ms frames whose measured phases add up to only about 20 ms (the machine or the GPU process, during the lane's browser runs);
+    - idle-dominated frames of 125–200 ms;
+    - a 65 ms beforeRender;
+    - a 108 ms label frame, the second in two rides;
+    - a 73 ms tree-rebuild.
+  - **Bases fix merged** (`lane/hitch-bases-baked-20261130`, off switch `?basesIdleSkip=0`):
+    - Each own-ground revision used to re-queue all of the roughly 25,000 lifted buildings. Per-cell ground stamps and a restart scan now queue only those whose ground changed.
+    - Harness on/off runs: slices 1,001–1,077 → 177–230 a minute; share of long-frame ms 4.7–5.4 % → 1.6–1.9 %.
+    - `--stale` found 0 of about 26,000 bases stale.
+  - **Next lanes:**
+    1. tree-rebuild cadence at street level;
+    2. the label-place maximum;
+    3. the facade base memo, which is still invalidated by the global `cutVersion`;
+    4. the `featureById` rebuild on every features publish.
+  - **For the next judged ride,** put the hold in place before David starts.
 - **David's fourth H ride (2026-11-30 12:56, 2676902702, street level, presses 52–153 s after load):** ranking in `docs/handoffs/hitch-ranking-ride4-20261130.md`.
   - **Not better than ride 2 at street level.** Frames ≥34 ms a minute 122 → 158; long-frame time 8.7 → 12.4 s a minute.
   - The fixed causes fell per call (publish share 12.9 → 7.6 %, features-set p50 10.6 → 3.8 ms, no tree rebuilds).

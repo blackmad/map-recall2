@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Building bases stop re-lifting the whole city (2026-11-30)
+
+David's fourth ride ranked `bases-baked` as the largest steady arrival: about 19 calls a second at 2.2 ms each.
+
+**Cause:** every own-ground surface revision restarted `refreshShellBases`. That is about 22 restarts a minute, one per prepared ground cell. Each restart re-queued every building in every lifted cell, roughly 25,000 inside the 1.5 km lift radius. A full pass costs about 90 ms; in 2.2 ms slices it never finished before the next revision arrived. Each prepare also re-planned the tunnel cuts and bumped the global `cutVersion`. Only about 3 % of the bases asked for had actually moved.
+
+**Fix:**
+
+- Each lifted cell now keeps a ground stamp (`ownGround/baseStamp.ts`, with area-tagged cut, deck and water changes in `ownGround/changeLog.ts`).
+- A restart scans instead of re-queuing (`engine/liftRestart.ts`) and queues only the buildings whose ground changed.
+- Stamps are taken only after the facade ground hook exists. The first version took them earlier, and `--stale` caught 10,342 floating or sunk shells.
+- Off switch: `?basesIdleSkip=0`.
+
+**Measured** on interleaved off/on runs: 1,001–1,077 slices a minute fell to 177–230, and 0 of about 26,000 bases were stale.
+
 ## Facade strips check the camera can see the front (2026-11-30)
 
 David saw that leliedwars-18-24's pilot photo was "totally wrong". Strip planning accepted any panorama 5–30 m away and within 45° of square-on, with no line-of-sight test. On the 7 m-wide Tweede Leliedwarsstraat, it picked panoramas from the cross streets, whose view crosses the opposite block. Plots 1 and 2 came out as a skewed, washed-out front, and plot 4 as an unrelated shop pilaster.
