@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Trees: a cheaper visibility cull; far thinning kept opt-in (2026-11-30)
+
+- **Measured on `--real`:** at David's pose about 4.4k trees are placed (27.5k instances), and two thirds of them are beyond 800 m. The trees layer's per-frame hook cost 3.4–3.8 s a minute: about 1.3 s on the cells sync and 2.0–2.5 s on the instance culls.
+- **Segment-first cull (on; `?treesSegCull=0` turns it off):** each placement run carries a bounding sphere. Runs wholly outside the view are skipped and runs wholly inside are kept with one block copy. The kept set is identical (unit-tested), and the cull falls by about half.
+- **Reach thinning (opt-in, `?treesReach=1`):** trees beyond 500/800/1,200 m keep 1/2, 1/4 or 1/8 of themselves, with crowns widened to compensate. It halves the hook again, but the far canopy reads visibly blobbier at Plantage Middenlaan, and frames of 34 ms or more were neutral within noise. So it ships off until a ride shows a felt gain.
+- **Not fixed:** the sync is still about 1 s a minute (every unplaced candidate is frustum-tested out to the horizon), as are rare 129–337 ms stalls inside the hook in both arms.
+
 ## Pilot bugs: dormers sit on a roof, parapets stay flat, stepped fronts filled (2026-11-30)
 
 These are David's round-6 notes: "floating dormers" on hals, grey bars on hartplein, and "grey slabs on top" of nassau-139.
