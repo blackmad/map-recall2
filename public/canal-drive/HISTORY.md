@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## Storefront audit leftovers closed (2026-11-30)
+
+- **Five fronts that predated their specs** (Ladybird/KRULL, Golden Thali, Pizza Project, Naa Thai, Loulou): the shipped world's global hash matches the current `storefrontSpecs.ts` (the 1fe370872a recompile came after r25-i), and all five compile onto their BAG pands (`STOREFRONT_BY_SLUG`). Checked by hash and compile, not by eye at street level.
+- **Bar Karma** (NDSM-kade 6): no AH front draws on its wall. The AH row (node 6736289325) is anchored at ms. van Riemsdijkweg 188, 68 m away, on the same OSM way w717278156. The NDSM-kade face draws a red-brown canopy and plain glass, and the AH template's dark grey board and blue lettering are not there (ride frame 2026-11-30). The "Bar Karma" label is OSM's own POI and stays until OSM drops the closed bar.
+
 ## Two decisions on photos and corner shops (2026-11-30)
 
 - **STALE means 2+ years.** David left it to the integrator. `stalePhotoNote` and `pickRecencyFirst().stale` (`src/canalRecall/panoramas/recency.ts`, `STALE_GAP_YEARS = 2`) flag a pick only when a usable capture is at least two years newer. A one-year gap is usually the foliage window choosing a leaf-off capture on purpose (Sportstraat: 2024 over 2025 summer). Flagging it put noise on every review sheet. The reach census already used a 2-year gap. This changes labels only, not which photo is picked.
