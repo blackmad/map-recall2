@@ -44,7 +44,7 @@ export interface RunOptions { authorModel?: string; authorBackend?: Backend; jud
   /** Round 3: the front read (cornice line and wall family by eye; default on) and the compare loop (default 2 rounds, only on a face the judge holds). */
   frontRead?: boolean; readModel?: string; compareRounds?: number; compareModel?: string }
 
-export type LeanStatus = 'staged' | 'held:retail-conflict' | 'held:author-invalid' | 'held:judge' | 'held:self-check' | 'stopped:cap' | 'failed';
+export type LeanStatus = 'staged' | 'held:strip' | 'held:retail-conflict' | 'held:author-invalid' | 'held:judge' | 'held:self-check' | 'stopped:cap' | 'failed';
 
 const laneAuthored = (face: string) => {
   const f = path.join(FACES, face, 'intent.json');
@@ -65,6 +65,10 @@ export async function runFace(face: string, o: RunOptions = {}) {
   const state: Record<string, any> = {face, startedAt: new Date().toISOString(), models: {author: o.authorModel ?? 'claude-sonnet-5-5', judge: o.judgeModel ?? 'claude-sonnet-5-5', partition: o.partitionModel ?? 'claude-haiku-5-5'}, stages: {}};
   const stop = (status: LeanStatus, why: string) => { state.status = status; state.why = why; state.tokens = tokens(); state.seconds = Math.round((Date.now() - t0) / 1000); writeState(face, state); console.log(`${face}: ${status} (${why}); ${state.tokens} tokens`); return state; };
 
+  // 0. A strip planned with the sight test that leaves a plot without a clear panorama (strip.ts stripHold) is held before
+  // any model call: the author would read a grey plot, or another building through a blocked view.
+  const stripRecord = JSON.parse(fs.readFileSync(path.join(FACES, face, 'strip.json'), 'utf8'));
+  if (stripRecord.held?.status === 'held:strip') return stop('held:strip', stripRecord.held.why);
   // 1. Seed.
   const ff = await faceFacts(face);
   state.stages.facts = {plots: ff.plots.map(p => ({pandId: p.pandId, address: p.address, year: p.builtYear, widthM: p.widthM, eaves: p.eaves, storeys: p.storeys, cols: p.windowCols, rows: p.upperWindowRows, wall: p.wall?.hex ?? null, ground: p.ground.use, retailTemplate: p.retailTemplate}))};

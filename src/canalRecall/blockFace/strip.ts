@@ -8,13 +8,63 @@
  * months and recency break ties) and only falls back to another day for a pand
  * that day does not cover; each span records the date it actually shows.
  */
-import type {RD} from '../buildingRecipe/facts.ts';
+import {decodeThreeDBag, type CityJsonItem, type RD} from '../buildingRecipe/facts.ts';
 
 export interface PanoRecord { panoId: string; timestamp: string; rd: RD; record: unknown }
 export interface FrontSpan { pandId: string; a: RD; b: RD; normal: RD }
-export interface PanoChoice { panoId: string; timestamp: string; distanceM: number; obliquityDeg: number }
+export interface PanoChoice { panoId: string; timestamp: string; distanceM: number; obliquityDeg: number; /** Sight lines clear of 5 (only with footprints). */ sightClear?: number }
 export interface SpanPlan { pandId: string; date: string; fallback: boolean; panos: PanoChoice[] }
-export interface StripPlan { date: string; spans: SpanPlan[]; coverage: number; candidatesByDate: Record<string, number> }
+export interface StripPlan { date: string; spans: SpanPlan[]; coverage: number; candidatesByDate: Record<string, number>; sight?: StripSight }
+/** Another pand's BAG outline (outer ring and holes, RD), an occluder for the sight test. */
+export interface Footprint { pandId: string; rings: RD[][] }
+/** A candidate panorama the sight test rejected for one span: `clear` of `rays` sight lines reached the front. */
+export interface BlockedPano { panoId: string; timestamp: string; clear: number; rays: number }
+/** The sight test's record: per span the candidates it rejected; `unseen` = spans no clear panorama sees on any day. */
+export interface StripSight { minClearFraction: number; blocked: {pandId: string; panos: BlockedPano[]}[]; unseen: string[]; seen: number }
+
+/**
+ * Sight test parameters. Rays run from the camera to five points on the front (the ends inset END_INSET_M, the
+ * quarters and the middle), each lifted OFF_FACADE_M along the outward normal so a neighbour flush with the front
+ * does not graze it. A panorama counts when at least MIN_CLEAR_FRACTION of the rays cross no edge of another pand's
+ * outline: 4 of 5, so a neighbour's bay window or stepped front cutting one end ray does not reject a view, but a
+ * camera on a cross street behind the corner block does. Measured on the twelve lean pilot faces (2026-11-30): all 258
+ * in-street panoramas the strips used score 5/5; the seven cross-street ones score 0-2. A 3/5 view still shows the
+ * occluding corner block over a third of the plot, so 3 is not enough.
+ */
+export const SIGHT = {END_INSET_M: 0.5, OFF_FACADE_M: 0.15, MIN_CLEAR_FRACTION: 0.8} as const;
+
+/** Occluder footprints of 3DBAG items (the LoD0 BAG outline, outer ring and holes). */
+export function footprintsOf(items: CityJsonItem[]): Footprint[] {
+  return items.map(item => ({pandId: Object.entries(item.feature.CityObjects).find(([, c]) => c.type === 'Building')![0].replace('NL.IMBAG.Pand.', ''), rings: decodeThreeDBag(item).bag}));
+}
+
+/** Proper crossing of segments pq and rs (touching at an end point does not count). */
+function crosses(p: RD, q: RD, r: RD, s: RD): boolean {
+  const o = (a: RD, b: RD, c: RD) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const d1 = o(r, s, p), d2 = o(r, s, q), d3 = o(p, q, r), d4 = o(p, q, s);
+  return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+}
+
+/**
+ * Line of sight from a panorama camera to a frontage: how many of the sight lines (see SIGHT) cross no edge of any
+ * footprint other than the span's own pand. On a narrow street a panorama on a cross street passes the distance and
+ * obliquity window but looks through the block across the street (Tweede Leliedwarsstraat 18-24, 2026-11-30).
+ */
+export function sightClear(cam: RD, span: FrontSpan, footprints: Footprint[]): {clear: number; rays: number; ok: boolean} {
+  const dx = span.b[0] - span.a[0], dy = span.b[1] - span.a[1], len = Math.hypot(dx, dy) || 1;
+  const inset = Math.min(SIGHT.END_INSET_M, len / 4) / len, off = SIGHT.OFF_FACADE_M;
+  const ts = [inset, 0.25, 0.5, 0.75, 1 - inset];
+  const targets: RD[] = ts.map(t => [span.a[0] + dx * t + span.normal[0] * off, span.a[1] + dy * t + span.normal[1] * off]);
+  const lo = [Math.min(cam[0], ...targets.map(t => t[0])), Math.min(cam[1], ...targets.map(t => t[1]))];
+  const hi = [Math.max(cam[0], ...targets.map(t => t[0])), Math.max(cam[1], ...targets.map(t => t[1]))];
+  const near = footprints.filter(f => f.pandId !== span.pandId && f.rings.some(r => r.some(p => p[0] >= lo[0] - 60 && p[0] <= hi[0] + 60 && p[1] >= lo[1] - 60 && p[1] <= hi[1] + 60)));
+  let clear = 0;
+  for (const t of targets) {
+    const blocked = near.some(f => f.rings.some(r => r.some((p, k) => crosses(cam, t, p, r[(k + 1) % r.length]))));
+    if (!blocked) clear++;
+  }
+  return {clear, rays: targets.length, ok: clear / targets.length >= SIGHT.MIN_CLEAR_FRACTION};
+}
 
 const day = (t: string) => t.slice(0, 10);
 const leafOff = (t: string) => { const m = Number(t.slice(5, 7)); return m <= 4 || m >= 11; };
@@ -43,9 +93,24 @@ export function withoutDays(panos: PanoRecord[], days: string[]): PanoRecord[] {
   return days.length ? panos.filter(p => !days.includes(day(p.timestamp))) : panos;
 }
 
-export function planStrip(spans: FrontSpan[], panos: PanoRecord[], options: {perSpan?: number; date?: string; spanDates?: Record<string, string>} = {}): StripPlan {
+/**
+ * `footprints`: the other pands' outlines around the face. When given, a candidate panorama counts for a span only if
+ * sightClear passes; rejected ones are recorded in `sight`, and a span with no clear view on any day keeps no panorama
+ * (grey) instead of borrowing a blocked one. Absent, the plan is byte-identical to the plan without the test.
+ */
+export function planStrip(spans: FrontSpan[], panos: PanoRecord[], options: {perSpan?: number; date?: string; spanDates?: Record<string, string>; footprints?: Footprint[]} = {}): StripPlan {
   const perSpan = options.perSpan ?? 3;
-  const cands = spans.map(s => panoCandidates(s, panos));
+  const fps = options.footprints;
+  const blocked: {pandId: string; panos: BlockedPano[]}[] = [];
+  const cands = spans.map(s => {
+    const all = panoCandidates(s, panos);
+    if (!fps) return all;
+    const bad: BlockedPano[] = [];
+    const kept = all.flatMap(c => { const r = sightClear(c.rd, s, fps); if (!r.ok) bad.push({panoId: c.panoId, timestamp: c.timestamp, clear: r.clear, rays: r.rays}); return r.ok ? [{...c, sightClear: r.clear}] : []; });
+    blocked.push({pandId: s.pandId, panos: bad});
+    // Fully clear views first, then the straightest.
+    return kept.sort((x, y) => y.sightClear - x.sightClear || x.obliquityDeg - y.obliquityDeg);
+  });
   const dates = [...new Set(panos.map(p => day(p.timestamp)))];
   const covered = (date: string) => cands.filter(c => c.some(x => day(x.timestamp) === date && x.obliquityDeg <= 35)).length;
   const candidatesByDate = Object.fromEntries(dates.map(d => [d, covered(d)]));
@@ -60,7 +125,23 @@ export function planStrip(spans: FrontSpan[], panos: PanoRecord[], options: {per
     }
     return {pandId: s.pandId, date: used, fallback: used !== date, panos: picks};
   });
-  return {date, spans: plans, coverage: plans.filter(p => p.panos.length && !p.fallback).length / Math.max(1, plans.length), candidatesByDate};
+  const out: StripPlan = {date, spans: plans, coverage: plans.filter(p => p.panos.length && !p.fallback).length / Math.max(1, plans.length), candidatesByDate};
+  if (fps) {
+    const unseen = plans.filter(p => !p.panos.length).map(p => p.pandId);
+    out.sight = {minClearFraction: SIGHT.MIN_CLEAR_FRACTION, blocked, unseen, seen: (plans.length - unseen.length) / Math.max(1, plans.length)};
+  }
+  return out;
+}
+
+/**
+ * Whether a face's strip can carry the lean pipeline: every plot needs at least one clear panorama (any day). The lean
+ * author and judge read each plot from its strip crop, so a grey plot would be authored from nothing (dice), and a
+ * blocked view would be authored from the wrong building. STRIP_SEEN_MIN = 1: no plot may be unseen.
+ */
+export const STRIP_SEEN_MIN = 1;
+export function stripHold(sight: StripSight | undefined): string | null {
+  if (!sight || sight.seen >= STRIP_SEEN_MIN) return null;
+  return `${sight.unseen.length} plot(s) have no panorama with a clear sight line: ${sight.unseen.map(p => p.slice(-6)).join(', ')}`;
 }
 
 /** Per-channel median of RGBA crops (alpha 255 = valid sample); alpha 0 where no crop saw the pixel. */

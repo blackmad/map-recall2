@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Lean round 6: the twelve pilot faces, one after another, each on its own cap account (<face>#r6), then snapshotted into
-# the pilot page. Waits while a check:canal gate runs or the load is over 12 (the machine is the gate's), between faces.
+# the pilot page. Waits while a check:canal gate runs, the load is over 12 (the machine is the gate's) or
+# /tmp/canal-ride-hold exists (David is riding), between faces.
 #   nohup scripts/block-face/lean/r6/run-pilot.sh > artifacts/lean-faces/r6-pilot.log 2>&1 &
 cd "$(dirname "$0")/../../../.."
 export FACE_CAP_TOKENS=250000 LEAN_ROUND_BASE=${LEAN_ROUND_BASE:-5227922} LEAN_ROUND_TOKENS=${LEAN_ROUND_TOKENS:-10600000}
@@ -8,7 +9,8 @@ FACES=(${=PILOT_FACES:-nassau-145-152 ruysch-307-393 schuyt-18-34 bilder-236022-
 quiet() {
   while true; do
     local load=$(sysctl -n vm.loadavg | awk '{print $2}')
-    if ! pgrep -f "scripts/check-canal.ts" >/dev/null && (( ${load%.*} < 12 )); then return; fi
+    while [ -e /tmp/canal-ride-hold ]; do echo "$(date +%T) waiting: ride hold"; sleep 30; done
+    if ! pgrep -f "scripts/check-canal.ts" >/dev/null && (( ${load%.*} < 12 )) && [ ! -e /tmp/canal-ride-hold ]; then return; fi
     echo "$(date +%T) waiting: gate $(pgrep -f scripts/check-canal.ts | head -1) load $load"; sleep 120
   done
 }

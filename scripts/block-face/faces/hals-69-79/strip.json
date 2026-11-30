@@ -41,6 +41,7 @@
      "timestamp": "2022-03-21T08:41:10.886170Z",
      "distanceM": 6.6,
      "obliquityDeg": 17.2,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -48,13 +49,15 @@
      "timestamp": "2022-03-21T08:41:10.146170Z",
      "distanceM": 8,
      "obliquityDeg": 19.6,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
-     "panoId": "TMX7316010203-002455_pano_0001_000922",
-     "timestamp": "2022-03-21T08:35:38.978990Z",
-     "distanceM": 29.6,
-     "obliquityDeg": 37.6,
+     "panoId": "TMX7316010203-002455_pano_0001_001215",
+     "timestamp": "2022-03-21T08:41:09.411190Z",
+     "distanceM": 11.2,
+     "obliquityDeg": 41.6,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -75,6 +78,7 @@
      "timestamp": "2022-03-21T08:41:10.146170Z",
      "distanceM": 7.7,
      "obliquityDeg": 11.3,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -82,6 +86,7 @@
      "timestamp": "2022-03-21T08:41:09.411190Z",
      "distanceM": 9,
      "obliquityDeg": 21.1,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -89,6 +94,7 @@
      "timestamp": "2022-03-21T08:41:08.681240Z",
      "distanceM": 12,
      "obliquityDeg": 42.7,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -109,6 +115,7 @@
      "timestamp": "2022-03-21T08:41:09.411190Z",
      "distanceM": 8.4,
      "obliquityDeg": 4.7,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -116,6 +123,7 @@
      "timestamp": "2022-03-21T08:41:08.681240Z",
      "distanceM": 9.7,
      "obliquityDeg": 25.3,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -123,6 +131,7 @@
      "timestamp": "2022-03-21T08:41:10.146170Z",
      "distanceM": 9.3,
      "obliquityDeg": 35.9,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -143,6 +152,7 @@
      "timestamp": "2022-03-21T08:41:08.681240Z",
      "distanceM": 8.8,
      "obliquityDeg": 1.1,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -150,6 +160,7 @@
      "timestamp": "2022-03-21T08:41:09.411190Z",
      "distanceM": 9.6,
      "obliquityDeg": 29.1,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -157,6 +168,7 @@
      "timestamp": "2022-03-21T08:41:07.956170Z",
      "distanceM": 10.2,
      "obliquityDeg": 29.9,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -177,6 +189,7 @@
      "timestamp": "2022-03-21T08:41:07.956170Z",
      "distanceM": 8.9,
      "obliquityDeg": 7.3,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -184,6 +197,7 @@
      "timestamp": "2022-03-21T08:41:08.681240Z",
      "distanceM": 9.6,
      "obliquityDeg": 23.2,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -191,6 +205,7 @@
      "timestamp": "2022-03-21T08:41:07.231250Z",
      "distanceM": 10.7,
      "obliquityDeg": 34.7,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -211,6 +226,7 @@
      "timestamp": "2022-03-21T08:41:07.231250Z",
      "distanceM": 8.9,
      "obliquityDeg": 10,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -218,6 +234,7 @@
      "timestamp": "2022-03-21T08:41:07.956170Z",
      "distanceM": 9.4,
      "obliquityDeg": 21.2,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -225,6 +242,7 @@
      "timestamp": "2022-03-21T08:41:06.511210Z",
      "distanceM": 10.9,
      "obliquityDeg": 36.4,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -245,6 +263,7 @@
      "timestamp": "2022-03-21T08:41:06.511210Z",
      "distanceM": 8.8,
      "obliquityDeg": 12.1,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -252,6 +271,7 @@
      "timestamp": "2022-03-21T08:41:07.231250Z",
      "distanceM": 9.2,
      "obliquityDeg": 19.5,
+     "sightClear": 5,
      "missingFraction": 0
     },
     {
@@ -259,6 +279,7 @@
      "timestamp": "2022-03-21T08:41:05.806190Z",
      "distanceM": 10.8,
      "obliquityDeg": 38.7,
+     "sightClear": 5,
      "missingFraction": 0
     }
    ]
@@ -282,6 +303,24 @@
   "2022-01-11": 1,
   "2024-09-04": 0,
   "2019-01-30": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012152922": [
+    "TMX7316010203-001153_pano_0000_002253 2019-05-02 0/5",
+    "TMX7316010203-001075_pano_0001_000403 2019-01-30 0/5",
+    "TMX7316010203-000784_pano_0000_000287 2018-06-11 0/5",
+    "TMX7316010203-001533_pano_0000_000356 2020-01-06 0/5",
+    "TMX7316010203-002455_pano_0001_000922 2022-03-21 0/5",
+    "TMX7316010203-001075_pano_0001_000335 2019-01-30 0/5"
+   ],
+   "0363100012166205": [
+    "TMX7316010203-000784_pano_0000_000422 2018-06-11 2/5"
+   ]
+  },
+  "unseen": [],
+  "seen": 1
  },
  "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
  "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
