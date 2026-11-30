@@ -35,6 +35,7 @@ import { orderByDistance } from '../rendererShared/baseRefreshBudget.js';
 import { FrameAdmit } from './arrivalPace.js';
 import { hitchBegin, hitchEnd } from './hitchRecorder.js';
 import { HiddenRunSkip, cellSkipEnabled } from './cellSkip.js';
+import { basesIdleSkipFlag, buildingBoxes, stepScan, type LiftScan } from './liftRestart.js';
 
 /** A cell's SW corner in chunk metres (the baked meshes' position). */
 export function bakedCellOrigin(key: string): [number, number] { const [i, j] = parseCellKey(key); return shellOrigin(i, j); }
@@ -257,6 +258,12 @@ export interface BakedCoarseHost {
    * undefined: never skip a resident (lane LS 2026-11-13).
    */
   baseToken?(): unknown;
+  /**
+   * `?basesIdleSkip` (engine/liftRestart.ts): what every ground base reads, now (ownGround/baseStamp.ts), and whether a
+   * base within a box (own ground metres) may have changed since one. Absent: a restart queues every building again.
+   */
+  baseStamp?(): unknown;
+  baseChanged?(stamp: unknown, x0: number, y0: number, x1: number, y1: number): boolean;
   repaint(): void;
 }
 
@@ -267,7 +274,9 @@ type Resident = BakedEntry & { /** F1: the cell's own record material (drawn onc
   /** Street-level lift: the CPU positions kept while buildings wait for their base. */
   lift?: { positions: Float32Array | Int16Array; unit: number; pending: string[]; applied: Map<string, number>;
     /** The `baseToken` at which a full pass found no pending base known: skipped until the token or the ground changes. */
-    stalled?: unknown }; lifted: boolean; liftable: boolean;
+    stalled?: unknown;
+    /** `?basesIdleSkip`: the ground stamp every applied base is good at, the buildings' boxes, the restart scan. */
+    stamp?: unknown; boxes?: { ids: string[]; boxes: Float64Array; cell: [number, number, number, number] }; scan?: LiftScan }; lifted: boolean; liftable: boolean;
   /** `?cellSkip` (engine/cellSkip.ts): the CPU index permuted so hidden buildings sit past the draw range. */
   skip?: { runs: HiddenRunSkip; starts: Uint32Array; version: number } };
 
@@ -305,14 +314,18 @@ export class BakedCoarse {
   private released = new Set<string>();
   private lastWant: string[] = [];
   private releases = 0;
-  constructor(private readonly host: BakedCoarseHost, options: { touch?: boolean; budget?: { cells: number; triangles: number }; paceInstalls?: boolean; compact?: boolean; releaseM?: number | null; /** `?cellSkip` (default: the flag). */ cellSkip?: boolean; /** The clock the dissolve starts on (tests inject one; the frame's `now` is read on the same one). */ now?: () => number } = {}) {
+  constructor(private readonly host: BakedCoarseHost, options: { touch?: boolean; budget?: { cells: number; triangles: number }; paceInstalls?: boolean; compact?: boolean; releaseM?: number | null; /** `?cellSkip` (default: the flag). */ cellSkip?: boolean; /** `?basesIdleSkip` (default: the flag). */ basesIdleSkip?: boolean; /** The clock the dissolve starts on (tests inject one; the frame's `now` is read on the same one). */ now?: () => number } = {}) {
     this.now = options.now ?? (() => performance.now());
     this.budget = options.budget ?? bakedCoarseBudget(!!options.touch);
     this.compact = options.compact ?? false;
     this.releaseM = options.releaseM ?? null;
     this.admit = options.paceInstalls ? new FrameAdmit() : null;
     this.cellSkip = options.cellSkip ?? cellSkipEnabled();
+    this.idleSkip = options.basesIdleSkip ?? basesIdleSkipFlag();
   }
+
+  /** `?basesIdleSkip` (engine/liftRestart.ts): a ground restart queues only the buildings whose ground changed. */
+  private readonly idleSkip: boolean;
 
   /** `?cellSkip` (engine/cellSkip.ts): hidden buildings' triangles are not submitted. */
   private readonly cellSkip: boolean;
@@ -578,7 +591,7 @@ export class BakedCoarse {
       // A cell widened from the decimetre grid is drawn and lifted now, and fetched again exact (reliftNear).
       lifted: keepPositions, liftable: keepPositions && (data.positionUnit ?? 1) === 1,
       ...(clone ? { fade: { start: this.now(), clone, source: material } } : {}),
-      ...(keepPositions ? { lift: { positions, unit, pending: [...ranges.keys()], applied: new Map<string, number>() } } : {}),
+      ...(keepPositions ? { lift: { positions, unit, pending: [...ranges.keys()], applied: new Map<string, number>(), ...(this.idleSkip && this.host.baseChanged ? { stamp: this.host.baseStamp?.() ?? undefined } : {}) } } : {}),
       ...(runs ? { skip: { runs, starts: Uint32Array.from(data.ranges, x => x.start), version: -1 } } : {}) };
     if (r.skip) mesh.onBeforeRender = () => this.syncSkip(r);
     if (old) this.drop(data.key, true, !!own);
@@ -644,33 +657,81 @@ export class BakedCoarse {
    */
   refreshShellBases(budget: { ms: number; restart?: boolean; done?: boolean }): number {
     if (!this.enabled) { budget.done = true; return 0; }
-    const deadline = this.now() + budget.ms;
+    const t0 = this.now(), deadline = t0 + budget.ms;
     let lifted = 0, remaining = false;
     const token = this.host.baseToken?.();
+    const change = this.idleSkip ? this.host.baseChanged : undefined;
+    const stampNow = change && budget.restart ? this.host.baseStamp?.() ?? undefined : undefined;
     for (const r of this.liftOrder()) {
       const lift = r.lift;
       if (!lift) continue;
       const attribute = r.mesh.geometry.getAttribute('position');
       if (this.at && cellDistanceM(r.key, this.at[0], this.at[1]) > this.liftRadius() + BAKED_KEEP_M) { this.settle(r, attribute); continue; }
-      if (budget.restart) {
+      if (budget.restart && change && stampNow != null && lift.stamp != null) {
+        // `?basesIdleSkip`: scan for the buildings whose ground changed since the cell's stamp (a scan still running
+        // keeps its older stamp and starts over: a superset). Applied bases are good at `stampNow` once it ends.
+        lift.scan = { since: lift.scan?.since ?? lift.stamp, cursor: 0, queued: 0, changed: false, pending: new Set(lift.pending) };
+        lift.stamp = stampNow;
+        this.liftCount.scans++;
+      } else if (budget.restart) {
+        this.liftCount.requeued += r.ranges.size;
         // Every building again, into the same array.
         lift.pending.length = 0;
         for (const id of r.ranges.keys()) lift.pending.push(id);
         lift.stalled = undefined;
+        lift.scan = undefined;
+        if (change) lift.stamp = stampNow ?? this.host.baseStamp?.() ?? undefined;
+      }
+      if (lift.scan && change) {
+        if (this.now() > deadline) { remaining = true; continue; }
+        if (!this.stepLiftScan(r, change, deadline)) { remaining = true; continue; }
       }
       if (!lift.pending.length) continue;
       // Nothing it waits for is known yet, and nothing that could change that has: skip the pass.
-      if (token !== undefined && lift.stalled === token) { remaining = true; continue; }
+      if (token !== undefined && lift.stalled === token) { remaining = true; this.liftCount.stalledSkips++; continue; }
       if (this.now() > deadline) { remaining = true; continue; }
       const before = lift.pending.length;
       const out = liftRanges(lift.positions, r.ranges, lift.pending, lift.applied, id => this.host.groundBase(id), deadline, this.now, lift.unit, this.host.groundFoot?.() ?? null);
+      this.liftCount.scanned += out.done;
       if (out.lifted) { attribute.needsUpdate = true; lifted += out.lifted; }
       if (lift.pending.length) remaining = true;
       if (token !== undefined && out.done === before && lift.pending.length === before) lift.stalled = token;
     }
     budget.done = !remaining;
+    const c = this.liftCount;
+    c.calls++; if (budget.restart) c.restarts++; if (remaining) c.busy++; c.lifted += lifted; c.ms += this.now() - t0;
     if (lifted) this.host.repaint();
     return lifted;
+  }
+
+  /** Lift diagnostics (perf:free-ride-hitches `bakedLift`): calls, restarts, ids requeued and scanned, buildings moved. */
+  private readonly liftCount = { calls: 0, busy: 0, restarts: 0, requeued: 0, scanned: 0, lifted: 0, stalledSkips: 0, ms: 0, scans: 0, cellSkips: 0, boxChecks: 0 };
+  liftStats(): { calls: number; busy: number; restarts: number; requeued: number; scanned: number; lifted: number; stalledSkips: number; ms: number; scans: number; cellSkips: number; boxChecks: number; idleSkip: boolean } {
+    return { ...this.liftCount, ms: +this.liftCount.ms.toFixed(1), idleSkip: this.idleSkip && !!this.host.baseChanged };
+  }
+
+  /**
+   * One slice of a resident's restart scan (`?basesIdleSkip`); true when it ended. A cell whose box is unchanged ends at
+   * once; otherwise every building's box is asked. A scan that found a change lets a stalled cell be read again.
+   */
+  private stepLiftScan(r: Resident, changed: NonNullable<BakedCoarseHost['baseChanged']>, deadline: number): boolean {
+    const lift = r.lift!, scan = lift.scan!, since = scan.since;
+    const boxes = lift.boxes ??= buildingBoxes(lift.positions, r.ranges, lift.unit);
+    if (scan.cursor === 0) {
+      const c = boxes.cell;
+      if (!(c[0] <= c[2]) || !changed(since, c[0], c[1], c[2], c[3])) { this.liftCount.cellSkips++; return this.endLiftScan(lift); }
+    }
+    const before = scan.cursor;
+    const done = stepScan(scan, boxes.ids, boxes.boxes, (x0, y0, x1, y1) => changed(since, x0, y0, x1, y1), id => lift.pending.push(id), deadline, this.now);
+    this.liftCount.boxChecks += scan.cursor - before;
+    return done ? this.endLiftScan(lift) : false;
+  }
+  private endLiftScan(lift: NonNullable<Resident['lift']>): true {
+    const scan = lift.scan!;
+    if (scan.queued || scan.changed) lift.stalled = undefined;
+    this.liftCount.requeued += scan.queued;
+    lift.scan = undefined;
+    return true;
   }
 
   /** Bumped whenever a resident is installed or removed (the lift order's cache key). */

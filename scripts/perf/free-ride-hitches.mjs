@@ -256,6 +256,8 @@ await page.evaluate(({ callsOn, tilts, tiltPeriodMs }) => {
   const R = window.__hz;
   R.callsOn = callsOn;
   R.frames = []; R.on = true; R.t0 = performance.now();
+  // Baked shell lifts (bakedCoarse.ts liftStats) and the own ground's revision at the start: log.bakedLift is the ride's delta.
+  { const g = canalRecallGame.vectorMap._ownGround; R.lift0 = { lift: canalRecallGame.vectorMap._bakedCoarse?.liftStats?.() ?? null, revision: g?.surfaceRevision ?? null, memo: g?.baseMemoStats ? { ...g.baseMemoStats } : null, cuts: g?.store?.surface?.cutVersion ?? 0, field: g?.store?.field?.version ?? 0 }; }
   { const v = canalRecallGame.vectorMap; R.labels0 = JSON.parse(JSON.stringify({ occlusion: v.labelOcclusion?.stats ?? null, slicing: v.labelOcclusion?.slicing ?? null, layer: v._labels?.stats ?? null })); }
   console.timeStamp('hitch-sync'); R.sync = performance.now();
   if (window.__canalPerf?.gl?.markWarm) window.__canalPerf.gl.markWarm();
@@ -361,6 +363,7 @@ const raw = await page.evaluate(() => {
   const perf = window.__canalPerf ?? {};
   return { t0: R.t0, sync: R.sync, frames: R.frames.slice(1), treeFrames: R.treeFrames, drawn: R.drawn, phases: R.phases, loaf: R.loaf, worker: R.worker, pr: R.pr, calls: R.calls, landmarks: R.landmarks, res: R.res, gl,
     // Label placement and its occlusion grid over the ride (engine/overlays/labelLayer.ts, engine/labelOcclusion.ts): start and end counters.
+    bakedLift: (() => { const v = canalRecallGame.vectorMap, z = v._bakedCoarse?.liftStats?.(), a = R.lift0?.lift; if (!z) return null; const o = {}; for (const k of Object.keys(z)) o[k] = typeof z[k] === 'number' ? +(z[k] - (a?.[k] ?? 0)).toFixed(1) : z[k]; const g = v._ownGround; o.groundRevisions = (g?.surfaceRevision ?? 0) - (R.lift0?.revision ?? 0); o.cutVersions = (g?.store?.surface?.cutVersion ?? 0) - (R.lift0?.cuts ?? 0); o.fieldVersions = (g?.store?.field?.version ?? 0) - (R.lift0?.field ?? 0); if (g?.baseMemoStats) o.memo = { hits: g.baseMemoStats.hits - (R.lift0?.memo?.hits ?? 0), misses: g.baseMemoStats.misses - (R.lift0?.memo?.misses ?? 0) }; return o; })(),
     labels: { start: R.labels0 ?? null, end: (() => { const v = canalRecallGame.vectorMap; return JSON.parse(JSON.stringify({ occlusion: v.labelOcclusion?.stats ?? null, slicing: v.labelOcclusion?.slicing ?? null, layer: v._labels?.stats ?? null })); })() },
     notches: (perf.notchHistory ?? []).filter(n => n.at >= R.t0), tiers: perf.tierHistory ?? [], tier: perf.tier ?? null, pixelRatio: canalRecallGame.vectorMap.host.getPixelRatio(),
     governor: (() => { const g = perf.detail?.governor?.(); return g ? { notch: g.notch, locked: g.locked, steps: g.steps, stats: g.stats } : null; })(),
@@ -382,7 +385,7 @@ if (TRACE) {
   log.traceSynced = offset != null;
 }
 if (raw.trees) { const v = treeVanishes(raw.treeFrames ?? []); Object.assign(raw.trees, { aerialShare: aerialShare(raw.treeFrames ?? []), vanishCount: v.length, vanishFrames: v.reduce((a, x) => a + x.frames, 0), vanishes: v.slice(0, 20) }); }
-Object.assign(log, { labels: raw.labels, trees: raw.trees, beforeRender: raw.beforeRender, tier: raw.tier, pixelRatioEnd: raw.pixelRatio, governor: raw.governor, notches: raw.notches, tiers: raw.tiers, pixelRatioSteps: raw.pr });
+Object.assign(log, { bakedLift: raw.bakedLift, labels: raw.labels, trees: raw.trees, beforeRender: raw.beforeRender, tier: raw.tier, pixelRatioEnd: raw.pixelRatio, governor: raw.governor, notches: raw.notches, tiers: raw.tiers, pixelRatioSteps: raw.pr });
 log.summary = summariseHitches(raw, { hitchMs: HITCH, period: HZ > 0 ? 1000 / HZ : null });
 // The recorder's reading of the same ride (riding rows only, from the measurement start), by the same classifier.
 if (recorder.rafs.length) {
@@ -420,6 +423,32 @@ log.hitches = log.summary.hitchList;
 delete log.summary.hitchList;
 log.errors = errors.slice(0, 5);
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+// --stale (lane hitch-bases-baked 2026-11-30, `?basesIdleSkip`): after the ride, let the baked lifts finish, then compare
+// every applied shell base with what the ground says now (|diff| > 2 cm: a shell floating or sunk), and screenshot the pose.
+if (has('stale')) {
+  log.bakedStale = await page.evaluate(async () => {
+    const v = window.canalRecallGame?.vectorMap, b = v?._bakedCoarse;
+    if (!b) return null;
+    for (let i = 0; i < 400; i++) { const budget = { ms: 50 }; b.refreshShellBases(budget); if (budget.done) break; await new Promise(r => setTimeout(r, 0)); }
+    let checked = 0, stale = 0, pending = 0, worst = 0; const examples = [];
+    for (const r of b.residents.values()) {
+      if (!r.lift) continue;
+      pending += r.lift.pending.length;
+      const waiting = new Set(r.lift.pending);
+      for (const [id, z] of r.lift.applied) {
+        if (waiting.has(id)) continue;
+        const now = b.host.groundBase(id);
+        if (now === undefined) continue;
+        checked++;
+        const d = Math.abs((now ?? 0) - z);
+        if (d > 0.02) { stale++; worst = Math.max(worst, d); if (examples.length < 10) examples.push({ cell: r.key, id, applied: +z.toFixed(3), now: now == null ? now : +now.toFixed(3) }); }
+      }
+    }
+    return { checked, stale, pending, worstM: +worst.toFixed(3), examples, lift: b.liftStats?.() ?? null };
+  });
+  await page.screenshot({ path: out.replace(/\.json$/, '.end.png') });
+  say(`stale check: ${JSON.stringify(log.bakedStale && { checked: log.bakedStale.checked, stale: log.bakedStale.stale, worstM: log.bakedStale.worstM })}`);
+}
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
 if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
 console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeVanishes: log.trees?.vanishCount ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));

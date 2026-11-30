@@ -495,3 +495,57 @@ test('BakedCoarse.setRank (view priority, feedback 748b1a8f): queued cells are f
   b2.plan(new Set(Object.keys(view)));
   assert.equal(h2.fetched[0], '0_0', 'without a rank the cell nearest the rider goes first');
 });
+
+test('refreshShellBases ?basesIdleSkip: a ground restart asks only the buildings whose ground changed; off, every building', async () => {
+  const run = async (skip: boolean) => {
+    const h = harness(['0_0']);
+    h.bases.c = 5;
+    const asked: string[] = [];
+    const groundBase = h.host.groundBase;
+    h.host.groundBase = id => { asked.push(id); return groundBase(id); };
+    // A ground with a version: each change a box at that version (ownGround/baseStamp.ts in miniature).
+    let version = 0;
+    const dirty: { v: number; box: number[] }[] = [];
+    const hit = (b: number[], x0: number, y0: number, x1: number, y1: number) => b[0] <= x1 && b[2] >= x0 && b[1] <= y1 && b[3] >= y0;
+    h.host.baseStamp = () => version;
+    h.host.baseChanged = (stamp, x0, y0, x1, y1) => dirty.some(d => d.v > (stamp as number) && hit(d.box, x0, y0, x1, y1));
+    const baked = new BakedCoarse(h.host, { now: () => NOW, budget: { cells: 10, triangles: 1e6 }, basesIdleSkip: skip });
+    baked.update(centre[0], centre[1], true);
+    baked.plan(new Set(['0_0']));
+    await settle(); await settle();
+    const pos = h.added[0].geometry.getAttribute('position'), z0 = pos.array[3 * 3 + 2];
+    baked.refreshBases(4);
+    assert.deepEqual(asked.sort(), ['a', 'c'], "the install asks every building ('b' has no faces in this shell)");
+    assert.equal(baked.stats().liftPending, 0);
+    // 'c' (vertices 0..2) wraps 'a' in this shell: move it a kilometre east so the two have their own ground.
+    for (let v = 0; v < 3; v++) pos.array[v * 3] += 1000;
+    // The box of 'a' (vertices 3..5), as the lift sees it (absolute metres).
+    const box = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let v = 3; v < 6; v++) { const x = pos.array[v * 3], y = pos.array[v * 3 + 1]; box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); }
+    const restart = () => { asked.length = 0; const b = { ms: 4, restart: true, done: undefined as boolean | undefined }; baked.refreshShellBases(b); return b; };
+    // A ground revision that changed nothing under the cell.
+    version++; dirty.push({ v: version, box: [box[0] + 1e5, box[1], box[2] + 1e5, box[3]] });
+    const quiet = restart();
+    const quietAsked = [...asked].sort();
+    assert.equal(quiet.done, true);
+    // Relief under 'a' only, and its base moved.
+    version++; dirty.push({ v: version, box }); h.bases.a = 3;
+    restart();
+    const changedAsked = [...asked].sort();
+    assert.equal(pos.array[3 * 3 + 2], z0 + 3, "'a' follows its new base either way");
+    // Two restarts while the first scan is cut at its deadline keep the older stamp: the change is not lost.
+    version++; dirty.push({ v: version, box: [box[0] + 1000, box[1], box[2] + 1000, box[3]] }); h.bases.c = 6;
+    baked.refreshShellBases({ ms: -1, restart: true });
+    version++; dirty.push({ v: version, box: [box[0] + 1e5, box[1], box[2] + 1e5, box[3]] });
+    restart();
+    const carriedAsked = [...asked].sort();
+    return { quietAsked, changedAsked, carriedAsked, stats: baked.liftStats() };
+  };
+  const on = await run(true), off = await run(false);
+  assert.deepEqual(on.quietAsked, [], 'nothing changed under the cell: no base asked');
+  assert.deepEqual(on.changedAsked, ['a']);
+  assert.deepEqual(on.carriedAsked, ['c'], "'c' changed under the cut scan and is asked by the next");
+  assert.ok(on.stats.idleSkip && on.stats.cellSkips >= 1, `${JSON.stringify(on.stats)}`);
+  for (const a of [off.quietAsked, off.changedAsked, off.carriedAsked]) assert.deepEqual(a, ['a', 'c'], 'off: every building, as before');
+  assert.equal(off.stats.idleSkip, false);
+});
