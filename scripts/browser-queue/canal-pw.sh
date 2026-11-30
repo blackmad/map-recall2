@@ -17,6 +17,8 @@
 #
 # Environment (defaults): CANAL_PW_DIR (/tmp)  CANAL_PW_SLOTS (3)  CANAL_PW_POLL (2 s)  CANAL_PW_GRACE (30 s)
 #   CANAL_PW_MAX_HOLD (7200 s; a job may ask for more for itself, capped at 21600)  CANAL_PW_TIMING (unset)
+#   CANAL_PW_RIDE_HOLD (/tmp/canal-ride-hold)  CANAL_PW_RIDE_HOLD_MAX (2700 s)
+# Ride hold: no job starts while it is fresh; a timing job running when it appears is stopped and exits 75 (DISTURBED).
 # History: 2026-11-01 two slots + exclusive; 2026-11-10 three slots, only CANAL_PW_TIMING exclusive; 2026-11-12 nesting
 # guard + <slot>/pid; 2026-11-12 lane Q1 (#378): FIFO tickets, dead-holder reclaim, max hold, events log, --status.
 if [ -n "${CANAL_PW_HELD:-}" ]; then exec "$@"; fi
@@ -52,7 +54,7 @@ CMD=$(short "$*")
 ME_START=$(startof $$)
 
 usage() {
-  sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 status() {
@@ -152,7 +154,11 @@ scan_queue() {
 }
 
 HELD=""; TICKET=""; T0=$(now)
+CHILD=""; MON=""
 cleanup() {
+  # A timing job runs in its own process group: a signal to the wrapper must stop it too.
+  [ -n "$CHILD" ] && kill -0 "$CHILD" 2>/dev/null && kill -TERM -- "-$CHILD" 2>/dev/null
+  [ -n "$MON" ] && kill -TERM "$MON" 2>/dev/null
   [ -n "$TICKET" ] && rm -f "$TICKET"
   first "$HELD/pid"
   if [ -n "$HELD" ] && [ "$FIRST" = "$$" ]; then
@@ -165,16 +171,21 @@ trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
 
 MODE=shared; [ -n "${CANAL_PW_TIMING:-}" ] && MODE=timing
 # Ride hold (2026-11-30): while David rides on this Mac, no queued browser job starts. `touch /tmp/canal-ride-hold` sets
-# it; `rm` lifts it; a hold older than CANAL_PW_RIDE_HOLD_MAX (2700 s) is treated as forgotten and ignored. A job that is
-# already running finishes. His ride 6 overlapped a lane's timed screenshot runs because the timing lock only keeps lanes
+# it (scripts/ride-watch/ride-watch.sh does it for him); `rm` lifts it; a hold older than CANAL_PW_RIDE_HOLD_MAX (2700 s)
+# is treated as forgotten and ignored. A shared job that is already running finishes; a timing job is stopped (DISTURBED,
+# exit 75, see the end of this file) because its numbers would be wrong. His ride 6 overlapped a lane's timed screenshot runs because the timing lock only keeps lanes
 # apart from each other, not from his browser.
 RIDE_HOLD=${CANAL_PW_RIDE_HOLD:-/tmp/canal-ride-hold}
 RIDE_HOLD_MAX=${CANAL_PW_RIDE_HOLD_MAX:-2700}
-held_logged=0
-while [ -e "$RIDE_HOLD" ] && [ $(( $(now) - $(mtime "$RIDE_HOLD") )) -lt "$RIDE_HOLD_MAX" ]; do
-  [ $held_logged -eq 0 ] && { log "RIDE-HOLD wait pid=$$ cmd: $CMD"; held_logged=1; }
-  sleep "$POLL"
-done
+ride_held() { [ -e "$RIDE_HOLD" ] && [ $(( $(now) - $(mtime "$RIDE_HOLD") )) -lt "$RIDE_HOLD_MAX" ]; }
+ride_wait() {
+  local logged=0
+  while ride_held; do
+    [ $logged -eq 0 ] && { log "RIDE-HOLD wait pid=$$ $1cmd: $CMD"; logged=1; }
+    sleep "$POLL"
+  done
+}
+ride_wait ""
 mkdir -p "$Q" 2>/dev/null
 TICKET_NAME=$(perl -MTime::HiRes=time -e 'printf "%017.6f", time').$$
 printf '%s\n%s\n%s\n%s\n' "$$" "$ME_START" "$MODE" "$CMD" > "$Q/.new.$$" && mv -f "$Q/.new.$$" "$Q/$TICKET_NAME"
@@ -216,6 +227,48 @@ fi
 T1=$(now)
 log "ACQUIRE ${HELD##*/} pid=$$ mode=$MODE waited=$((T1 - T0))s cmd: $CMD"
 export CANAL_PW_HELD=$HELD
-"$@"
+if [ "$MODE" != timing ]; then
+  "$@"
+  RC=$?
+  exit $RC
+fi
+
+# Timing mode (2026-11-30): a ride hold that appears mid-run spoils both David's ride and this job's numbers. Wait for a
+# hold that came while we queued (keeping the gate), then run the job in its own process group with a monitor beside
+# it; when a fresh hold appears the monitor logs DISTURBED, sends the group SIGTERM (SIGKILL after 10 s) and the
+# wrapper exits 75 (EX_TEMPFAIL): re-run the job later, never average it in. Shared jobs are never stopped by a hold.
+ride_wait "(gate held) "
+DISTURBED=$D/canal-pw.disturbed.$$
+rm -f "$DISTURBED"
+exec 3<&0
+perl -e 'setpgrp(0, 0); exec @ARGV or die "exec $ARGV[0]: $!\n"' -- "$@" <&3 &
+CHILD=$!
+exec 3<&-
+(
+  trap - EXIT; trap 'exit 0' TERM
+  while kill -0 "$CHILD" 2>/dev/null; do
+    if ride_held; then
+      echo 1 > "$DISTURBED"
+      log "DISTURBED ${HELD##*/} pid=$$ (ride hold appeared after $(( $(now) - T1 ))s; job's process group $CHILD sent SIGTERM; exit 75) cmd: $CMD"
+      kill -TERM -- "-$CHILD" 2>/dev/null
+      n=0; while kill -0 -- "-$CHILD" 2>/dev/null && [ $n -lt 50 ]; do sleep 0.2; n=$((n + 1)); done
+      kill -KILL -- "-$CHILD" 2>/dev/null
+      exit 0
+    fi
+    sleep "$POLL"
+  done
+) &
+MON=$!
+wait "$CHILD"
 RC=$?
+if [ -s "$DISTURBED" ]; then
+  wait "$MON" 2>/dev/null
+  rm -f "$DISTURBED"
+  RC=75
+  echo "canal-pw: timing run stopped: David started riding (ride hold). Re-run it later; exit 75." >&2
+else
+  kill -TERM "$MON" 2>/dev/null
+  rm -f "$DISTURBED"
+fi
+CHILD=""
 exit $RC
