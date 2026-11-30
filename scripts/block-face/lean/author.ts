@@ -135,14 +135,6 @@ export async function authorFace(ff: FaceFacts, designs: PartitionDesign[], o: A
     }
   }
   const errors: string[] = [], settledOf = new Map<string, {component: string; what: string}[]>();
-  // Round 6 (reconcile.ts measuredFixes): the 1.6 m attic frieze on a post-1850 row and a storey count BAG and the strip
-  // agree on, corrected in code with receipts.
-  if (o.reconcile !== false) for (const d of designs.filter(valid)) {
-    const st = state.get(d.id)!;
-    const r = measuredFixes(d.id, st.answer!, readPlots(d), ans => check(d, ans).errors);
-    receipts.push(...r.receipts);
-    if (r.receipts.some(rc => rc.how === 'code')) Object.assign(st, {answer: r.answer, built: undefined}, check(d, r.answer));
-  }
   for (const d of designs) {
     const st = state.get(d.id)! as {answer?: AuthorAnswer; built?: ReturnType<typeof assembleDesign>; errors: string[]; first: string[]};
     let settled: {component: string; what: string}[] = [];
@@ -184,8 +176,8 @@ export async function authorFace(ff: FaceFacts, designs: PartitionDesign[], o: A
     const notDrawn = r.receipts.filter(rc => rc.how === 'not-drawn');
     if (notDrawn.length) settledOf.set(x.d.id, [...settledOf.get(x.d.id)!, ...notDrawn.map(rc => ({component: `frontRead.${rc.field}`, what: `plot ${rc.n}: read ${rc.read}, drawn ${rc.drawn}; not drawn: ${rc.why}`}))]);
   }
-  // Round 6 (reconcile.ts measuredFixes): the 1.6 m attic frieze on a post-1850 row and a storey count BAG and the strip
-  // agree on, corrected in code with receipts.
+  // Round 6 (reconcile.ts measuredFixes): the 1.6 m attic frieze on a post-1850 row becomes the heavy
+  // cornice, in code with receipts.
   if (o.reconcile !== false) for (const d of designs.filter(valid)) {
     const st = state.get(d.id)!;
     const r = measuredFixes(d.id, st.answer!, readPlots(d), ans => check(d, ans).errors);

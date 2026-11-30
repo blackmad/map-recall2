@@ -1,6 +1,6 @@
 {
  "face": "nassau-145-152",
- "startedAt": "2026-11-30T00:11:38.049Z",
+ "startedAt": "2026-11-30T12:42:51.322Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -147,7 +147,7 @@
      ],
      "wall": [
       "#4b452e",
-      "#444034"
+      "#3c3c3c"
      ],
      "family": "dark",
      "how": "chosen"
@@ -160,7 +160,7 @@
      ],
      "wall": [
       "#5c5744",
-      "#3f3a2d"
+      "#3a3a3a"
      ],
      "family": "dark",
      "how": "clamped"
@@ -186,7 +186,7 @@
      ],
      "wall": [
       "#4e4632",
-      "#3f3a2d"
+      "#3a3a3a"
      ],
      "family": "dark",
      "how": "clamped"
@@ -299,12 +299,12 @@
     "cached": true,
     "usage": {
      "input": 4,
-     "cacheCreation": 25656,
-     "cacheRead": 20310,
-     "output": 7902,
-     "total": 53872
+     "cacheCreation": 28406,
+     "cacheRead": 17728,
+     "output": 5653,
+     "total": 51791
     },
-    "ms": 0,
+    "ms": 1,
     "repair": false
    },
    {
@@ -312,25 +312,25 @@
     "cached": true,
     "usage": {
      "input": 2,
-     "cacheCreation": 12644,
-     "cacheRead": 1954,
-     "output": 1709,
-     "total": 16309
+     "cacheCreation": 14572,
+     "cacheRead": 0,
+     "output": 1543,
+     "total": 16117
     },
     "ms": 0,
     "repair": true
    },
    {
     "ok": true,
-    "cached": true,
+    "cached": false,
     "usage": {
      "input": 2,
-     "cacheCreation": 12098,
-     "cacheRead": 1954,
-     "output": 1447,
-     "total": 15501
+     "cacheCreation": 11992,
+     "cacheRead": 2028,
+     "output": 1281,
+     "total": 15303
     },
-    "ms": 0,
+    "ms": 8516,
     "repair": true
    }
   ],
@@ -470,8 +470,8 @@
      },
      {
       "id": "colour",
-      "pass": true,
-      "detail": "strip over drawn (linear) median 1.244 (6 plots), bar 0.8-1.25"
+      "pass": false,
+      "detail": "strip over drawn (linear) median 1.281 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -486,18 +486,24 @@
      {
       "id": "budget-simplified",
       "pass": true,
-      "detail": "160273: jack-block / eared / dentil window surrounds drawn as keystones; 160273: stone-console balconies drawn without their consoles"
+      "detail": "160273: jack-block / eared / dentil window surrounds drawn as keystones"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "164843 ok; 161422 ok; 157426 hue -16 deg, too light (+0.13); 160273 ok; 160704 ok; 159694 ok"
+      "detail": "164843 too grey (-0.19); 161422 too grey (-0.12); 157426 hue -16 deg, too light (+0.13); 160273 too grey (-0.22); 160704 ok; 159694 ok"
      }
     ],
-    "triangles": 14807,
+    "triangles": 13435,
     "instancing": {
-     "groups": [],
-     "savedPercent": 0
+     "groups": [
+      [
+       3,
+       5,
+       6
+      ]
+     ],
+     "savedPercent": 33.2
     }
    },
    {
@@ -559,7 +565,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.244 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.019 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -574,10 +580,99 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "164843 ok; 161422 ok; 157426 ok; 160273 ok; 160704 ok; 159694 ok"
+      "detail": "164843 too grey (-0.19); 161422 too grey (-0.12); 157426 hue -16 deg, too saturated (+0.18), too light (+0.19); 160273 too grey (-0.22); 160704 too saturated (+0.13); 159694 ok"
      }
     ],
-    "triangles": 14807,
+    "triangles": 13435,
+    "instancing": {
+     "groups": [
+      [
+       3,
+       5,
+       6
+      ]
+     ],
+     "savedPercent": 33.2
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/nassau-145-152/r2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 164843 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 161422 read 2-3 vs model 3 (intent 2)",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null,4,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 157426 read 3 vs model 3; 160704 read 3 vs model 3; 159694 read 2-3 vs model 1 (intent 3)",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 160273 read 3 vs model 4 (intent 3)",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.016 (6 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "164843 too grey (-0.19); 161422 too grey (-0.12); 157426 hue -15 deg; 160273 too grey (-0.22); 160704 too saturated (+0.12); 159694 ok"
+     }
+    ],
+    "triangles": 13435,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -588,36 +683,66 @@
    "verdict": "pass",
    "tags": [],
    "holds": [],
-   "note": "No plot holds. The worst miss is small: plot 6's two stacked projecting balconies, and plot 5's bay window, are drawn as flat railings, but that covers only two storeys, so it is below the hold threshold.",
+   "note": "All six plots pass; the biggest misses are only partial: plot 3's brown brick is drawn red-orange, plot 5's single-storey bay window is left out, and the two-storey projecting balconies on plots 2, 4 and 6 are drawn as flat railings.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
      "n": 1,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
      "verdict": "pass",
      "tags": []
     },
     {
      "n": 2,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
      "verdict": "pass",
      "tags": []
     },
     {
      "n": 3,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "brown-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
      "verdict": "pass",
      "tags": []
     },
     {
      "n": 4,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "black-charcoal",
+     "modelWall": "black-charcoal",
+     "whiteDetail": "white",
      "verdict": "pass",
      "tags": []
     },
     {
      "n": 5,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
      "verdict": "pass",
      "tags": []
     },
     {
      "n": 6,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
      "verdict": "pass",
      "tags": []
     }
@@ -658,32 +783,36 @@
  ],
  "schemaLimits": [
   {
-   "component": "ground door head",
-   "what": "the entrance at left is a round-arched open porch with stairs going up inside (plot 1) (plots 1)"
+   "component": "door",
+   "what": "round-arched open entry porch with stairs on the left of the ground storey (plot 1) (plots 1)"
+  },
+  {
+   "component": "balconies.rail",
+   "what": "white turned balustrade on large white curved consoles, cream-painted slab undersides (plot 1) (plots 1)"
   },
   {
    "component": "crownStepCap",
-   "what": "the stepped gable ends in a flat-topped neck, not a point; the kit only has a pointed cap for stepped gables (plot 1) (plots 1)"
+   "what": "stepped gable ends in a flat top, not a point (plot 1) (plots 1)"
   },
   {
-   "component": "gableOrnament",
-   "what": "white timber sunburst infill in the small pointed gable (plot 2) (plots 2)"
+   "component": "gable",
+   "what": "timber pointed dormer gable with white openwork tracery in the triangle (plot 2) (plots 2)"
   },
   {
    "component": "balconies per plot",
-   "what": "Plot 6 has white timber balconies across its right two axes on the 1st and 2nd storeys. Plot 5 has only the top-storey centre balconette. (plots 3, 5, 6)"
+   "what": "white timber balconies with turned rails on storeys 1-2 right axis (plot 6) and a projecting iron balcony on storey 1 centre (plot 3) (plots 3, 5, 6)"
   },
   {
    "component": "bays per plot",
-   "what": "Plot 6 has 2 axes, not 3: a narrow left one and a wide two-light right one. (plots 3, 5, 6)"
+   "what": "plot 6 has 2 axes, the right one a wide two-light window (plots 3, 5, 6)"
   },
   {
-   "component": "gableOrnament",
-   "what": "White timber sunburst infill in the small pointed gables (plots 3, 5, 6) (plots 3, 5, 6)"
+   "component": "gable",
+   "what": "timber pointed dormer gables with white openwork tracery (plots 3,5,6) (plots 3, 5, 6)"
   },
   {
-   "component": "balconies extent",
-   "what": "the 2nd-storey balcony slab spans the centre and right axes, not one axis (plot 4) (plots 4)"
+   "component": "balconies.storeyBays",
+   "what": "storey 1 balcony runs the full width with an iron rail on a slab (plot 4), storeys 2-3 only the centre axis (plots 4)"
   }
  ],
  "staged": {
@@ -692,14 +821,13 @@
   "sheet": "artifacts/lean-faces/nassau-145-152/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 18594,
-  "author": 53872,
-  "author-repair": 16309,
-  "author-reconcile": 15501,
-  "judge": 37550
+  "author": 51791,
+  "author-repair": 16117,
+  "author-reconcile": 15303,
+  "judge": 21365
  },
  "status": "staged",
  "why": "self-check and judge pass; manifest entry staged, not installed",
- "tokens": 141826,
- "seconds": 30
+ "tokens": 104576,
+ "seconds": 44
 }
