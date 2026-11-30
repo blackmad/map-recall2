@@ -19,13 +19,19 @@
 //
 //   PORT=4831 node scripts/perf/free-ride-hitches.mjs <out.json> [--route pijp|kinker|pijp-kinker|centre] [--speed max|<px/s>]
 //     [--dpr 2] [--w 1512] [--h 900] [--hz 120] [--hitch 25] [--settle 60] [--max 240] [--qs 'a=1'] [--cpu 4] [--no-gl] [--trace] [--calls] [--raw] [--profile (CPU profile of the ride, <out>.cpuprofile)]
+//     [--tilt 20 | --tilt 0,20 [--tilt-period 4]]
+// --tilt (lane hitch-aerial-trees 2026-11-30): the chase camera's tilt (vectorMap.setCameraTilt, degrees above the chase
+// pitch; the in-game tilt keys) for the ride. One value holds it (20: the chase eye at ~70 deg, from the air: David's
+// ride 3 was 96 % aerial); a list cycles through it every --tilt-period s (0,20 crosses the aerial threshold back and
+// forth). Every frame's drawn tree crowns and the aerial flag are logged: log.trees.vanishes lists the frames where the
+// drawn crowns fell under 2 % of the frame before (freeRideHitches.ts treeVanishes), log.trees.aerialShare the air.
 // ORIGIN=https://rideamsterdam.nl GAME_PATH=/ride measures the deployed game. BUNDLES_DIR=<dir> serves *.bundle.js from a
 // scratch build. Timing numbers: run it in the exclusive slot (CANAL_PW_TIMING=1 /tmp/canal-pw.sh node ...).
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { markStats, residentSummary, summariseHitches } from './freeRideHitches.ts';
+import { aerialShare, markStats, residentSummary, summariseHitches, treeVanishes } from './freeRideHitches.ts';
 import { classifyHitches } from '../../src/canalRecall/engine/hitchClassify.ts';
 
 const argv = process.argv.slice(2);
@@ -56,7 +62,8 @@ ROUTES.centre = [[52.37306, 4.89263], [52.37466, 4.88382], [52.36413, 4.88262], 
 const routeName = opt('route', 'pijp-kinker'), WAYPOINTS = ROUTES[routeName];
 if (!WAYPOINTS) { console.error(`unknown route ${routeName}`); process.exit(2); }
 const qsExtra = opt('qs', '');
-const log = { at: new Date().toISOString(), origin, gamePath: process.env.GAME_PATH ?? '/canal-drive/', route: routeName, dpr: DPR, viewport: [W, H], hz: HZ, hitchMs: HITCH, gl: GL, trace: TRACE, calls: CALLS, qs: qsExtra, bundles: process.env.BUNDLES_DIR ?? null, loadAtStart: la() };
+const TILTS = opt('tilt', null)?.split(',').map(Number) ?? null, TILT_PERIOD_S = Number(opt('tilt-period', '4'));
+const log = { at: new Date().toISOString(), tilt: TILTS, tiltPeriodS: TILTS && TILTS.length > 1 ? TILT_PERIOD_S : null, origin, gamePath: process.env.GAME_PATH ?? '/canal-drive/', route: routeName, dpr: DPR, viewport: [W, H], hz: HZ, hitchMs: HITCH, gl: GL, trace: TRACE, calls: CALLS, qs: qsExtra, bundles: process.env.BUNDLES_DIR ?? null, loadAtStart: la() };
 
 const args = ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu', '--enable-precise-memory-info'];
 if (HZ > 0) args.push('--disable-gpu-vsync', '--disable-frame-rate-limit');
@@ -222,7 +229,7 @@ const CPU = Number(opt('cpu', '1'));
 log.cpuThrottle = CPU;
 if (CPU > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: CPU });
 // Ride.
-await page.evaluate((callsOn) => {
+await page.evaluate(({ callsOn, tilts, tiltPeriodMs }) => {
   const R = window.__hz;
   R.callsOn = callsOn;
   R.frames = []; R.on = true; R.t0 = performance.now();
@@ -236,10 +243,14 @@ await page.evaluate((callsOn) => {
   if (sl?._add) { const add = sl._add; sl._add = function (spec, ...rest) { const t = performance.now(); try { return add.call(this, spec, ...rest); } finally { R.landmarks.push({ t, id: spec?.id, ms: +(performance.now() - t).toFixed(1) }); } }; }
   R.drawn = []; let lastR = 0; h.on('render', () => { const n = performance.now(); if (R.on && lastR) R.drawn.push([n, n - lastR]); lastR = n; });
   let last = performance.now();
-  const tick = n => { const now = performance.now(); R.frames.push([now, now - last]); last = now; if (R.on) requestAnimationFrame(tick); };
+  // Drawn tree crowns this frame (trunks apart; a handed-off set still on screen counts; leaving meshes, dissolving, apart) and the aerial flag.
+  R.treeFrames = [];
+  const treeRow = now => { const t = canalRecallGame.vectorMap.extras?.trees; if (!t) return; let drawn = 0, leaving = 0; for (const m of t.meshes ?? []) if (!m.userData?.wood && !m.userData?.leaving) drawn += m.count; for (const l of t.leaving ?? []) if (!l.mesh.userData?.wood) leaving += l.mesh.count; for (const m of t.handoff?.meshes ?? []) if (!m.userData?.wood && m.layers?.isEnabled?.(0) && !m.userData?.shadowTwin) drawn += m.count; let air = 0; try { air = t.aerial() ? 1 : 0; } catch { air = 0; } R.treeFrames.push([Math.round(now), drawn, leaving, air]); };
+  const tick = n => { const now = performance.now(); R.frames.push([now, now - last]); last = now; treeRow(now); if (R.on) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   // Method timing on the streaming participants (every method of their prototype chain, own instance wrappers): calls
   // over 1.5 ms, by participant.method, so a phase like `sync: far shells` says which of its slices took the frame.
+  if (tilts) { let k = 0; const v = canalRecallGame.vectorMap; v.setCameraTilt(tilts[0]); if (tilts.length > 1) R.tiltTimer = setInterval(() => { k = (k + 1) % tilts.length; v.setCameraTilt(tilts[k]); }, tiltPeriodMs); }
   R.calls = []; R.depth = 0;
   // Phase totals at the ride start (framePhases.ts, ?framePhases=1): the ride's per-frame means are the end minus these.
   R.phases0 = window.__canalRecallFramePhases?.() ?? null;
@@ -269,7 +280,7 @@ await page.evaluate((callsOn) => {
   if (R.callsOn) { R.wrapStreaming(); R.wrapTimer = setInterval(R.wrapStreaming, 2000); }
   R.glEvents = [];
   R.glPoll = setInterval(() => { const rep = window.__canalPerf?.gl?.report?.(); if (rep) for (const e of [...rep.programs, ...rep.largeUploads]) R.glEvents.push(e); }, 1000);
-}, has('calls'));
+}, { callsOn: has('calls'), tilts: TILTS, tiltPeriodMs: TILT_PERIOD_S * 1000 });
 log.loadAtRide = la();
 // The in-page flight recorder (engine/hitchRecorder.ts, P-A): its rings hold ~68 s, so it is read every 15 s and merged.
 const recorder = { rafs: [], marks: [], loaf: [], canary: [], heap: [], lastT: -Infinity, lastM: -Infinity, lastL: -Infinity, period: null, on: true };
@@ -309,11 +320,11 @@ await page.waitForTimeout(1500);
 clearInterval(recorderTimer);
 await pollRecorder();
 const raw = await page.evaluate(() => {
-  const R = window.__hz; R.on = false; clearInterval(R.glPoll); clearInterval(R.wrapTimer);
+  const R = window.__hz; R.on = false; clearInterval(R.glPoll); clearInterval(R.wrapTimer); clearInterval(R.tiltTimer);
   const rep = window.__canalPerf?.gl?.report?.(); if (rep) for (const e of [...rep.programs, ...rep.largeUploads]) R.glEvents.push(e);
   const seen = new Set(), gl = R.glEvents.filter(e => { const k = `${e.kind}|${e.at}|${e.fn}|${e.bytes}`; if (seen.has(k)) return false; seen.add(k); return true; });
   const perf = window.__canalPerf ?? {};
-  return { t0: R.t0, sync: R.sync, frames: R.frames.slice(1), drawn: R.drawn, phases: R.phases, loaf: R.loaf, worker: R.worker, pr: R.pr, calls: R.calls, landmarks: R.landmarks, res: R.res, gl,
+  return { t0: R.t0, sync: R.sync, frames: R.frames.slice(1), treeFrames: R.treeFrames, drawn: R.drawn, phases: R.phases, loaf: R.loaf, worker: R.worker, pr: R.pr, calls: R.calls, landmarks: R.landmarks, res: R.res, gl,
     // Label placement and its occlusion grid over the ride (engine/overlays/labelLayer.ts, engine/labelOcclusion.ts): start and end counters.
     labels: { start: R.labels0 ?? null, end: (() => { const v = canalRecallGame.vectorMap; return JSON.parse(JSON.stringify({ occlusion: v.labelOcclusion?.stats ?? null, slicing: v.labelOcclusion?.slicing ?? null, layer: v._labels?.stats ?? null })); })() },
     notches: (perf.notchHistory ?? []).filter(n => n.at >= R.t0), tiers: perf.tierHistory ?? [], tier: perf.tier ?? null, pixelRatio: canalRecallGame.vectorMap.host.getPixelRatio(),
@@ -335,6 +346,7 @@ if (TRACE) {
   raw.trace = offset == null ? null : traceSlices.filter(s => s.sync == null && (s.k === mainKey || gpuKeys.has(s.k))).map(s => ({ t: s.ts - offset, ms: s.ms, name: s.name, data: s.data, where: s.k === mainKey ? 'main' : threads.get(s.k) }));
   log.traceSynced = offset != null;
 }
+if (raw.trees) { const v = treeVanishes(raw.treeFrames ?? []); Object.assign(raw.trees, { aerialShare: aerialShare(raw.treeFrames ?? []), vanishCount: v.length, vanishFrames: v.reduce((a, x) => a + x.frames, 0), vanishes: v.slice(0, 20) }); }
 Object.assign(log, { labels: raw.labels, trees: raw.trees, beforeRender: raw.beforeRender, tier: raw.tier, pixelRatioEnd: raw.pixelRatio, governor: raw.governor, notches: raw.notches, tiers: raw.tiers, pixelRatioSteps: raw.pr });
 log.summary = summariseHitches(raw, { hitchMs: HITCH, period: HZ > 0 ? 1000 / HZ : null });
 // The recorder's reading of the same ride (riding rows only, from the measurement start), by the same classifier.
@@ -345,6 +357,15 @@ if (recorder.rafs.length) {
   log.recorder = { ...rs, hitchList: rs.hitchList.slice(0, 40) };
   // Mark statistics (p50/p90/max per kind, tiles-publish by step) and the building-tile publish's share of long-frame ms.
   log.markStats = markStats(ev.marks, raw.t0, rs.minutes);
+  // Tree work by reason id (inventory-trees-source.js: cells, cells-idle, cells-reset, view, tile, ground ...), its share of long-frame ms.
+  log.treeMarks = Object.fromEntries(Object.entries(markStats(ev.marks.filter(m => m.kind === 'tree-rebuild'), raw.t0, rs.minutes, new Set(['tree-rebuild']))).sort((a, b) => b[1].sum - a[1].sum));
+  const treeLong = rs.byKindLong['tree-rebuild'] ?? 0;
+  // Ride 3's "unmarked" tree work: long-animation-frame script time in inventory-trees.bundle.js in frames >= 50 ms,
+  // against the tree-rebuild marks inside those frames (equal: the script time is the marked work, not more of it).
+  { const lf = raw.loaf.filter(l => l.ms >= 50), tm = ev.marks.filter(m => m.kind === 'tree-rebuild'); let ms = 0, frames = 0, marked = 0;
+    for (const l of lf) { const s = l.scripts.filter(x => x.fn.includes('inventory-trees')); if (!s.length) continue; frames++; ms += s.reduce((a, x) => a + x.ms, 0); marked += tm.filter(m => m.t >= l.t && m.t < l.t + l.ms).reduce((a, m) => a + m.ms, 0); }
+    log.treeLoaf = { frames, scriptMs: Math.round(ms), markedMs: Math.round(marked) }; }
+  log.treeLong = { ms: Math.round(treeLong), perMin: rs.minutes > 0 ? Math.round(treeLong / rs.minutes) : 0, share: rs.longMs > 0 ? +(treeLong / rs.longMs).toFixed(4) : 0 };
   const pub = ['features-set', 'detail-regroup', 'tiles-publish'].reduce((a, k) => a + (rs.byKindLong[k] ?? 0), 0);
   log.publishLong = { ms: Math.round(pub), perMin: rs.minutes > 0 ? Math.round(pub / rs.minutes) : 0, share: rs.longMs > 0 ? +(pub / rs.longMs).toFixed(4) : 0 };
   const h = log.summary, r = rs;
@@ -359,5 +380,5 @@ log.errors = errors.slice(0, 5);
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
 if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
-console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, publishLong: log.publishLong ?? null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
+console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeVanishes: log.trees?.vanishCount ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
 await browser.close();

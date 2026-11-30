@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import { TreeInstanceCache, compileTreeSource, compileTreeSourceSliced, type TreeEmit, type TreeInstanceItem } from './treeInstances';
-import { BatchCull, CellSource, GroupBatch, TreeCellSet, cellOf, compileCellSource, growBox, treesTilesFlag, TREE_CELL_M } from './treeCells';
+import { BatchCull, CellSource, GroupBatch, TreeCellSet, cellOf, compileCellSource, growBox, treesAerialCellsFlag, treesTilesFlag, TREE_CELL_M } from './treeCells';
 
 type Tree = { lng: number; lat: number; kind: number };
 const emit: TreeEmit<Tree> = (tree, push) => {
@@ -204,4 +204,35 @@ test('with a frustum, only the cells it meets (within the margins) are placed, a
   const away = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)).planes;
   const b2 = set.sync(box, box, null, null, null, 0, 600, { planes: away, margins: [0, 20] });
   assert.ok(b2.evicted > a.placed / 2, `${b2.evicted} of ${a.placed}`);
+});
+
+test('a per-sync tree cap places the nearest cells first and the rest on later syncs, ending where an uncapped sync does', () => {
+  const trees = scatter(3000, 11);
+  const src = new CellSource(1, compileTreeSource(trees, emit), unit, 0);
+  const view = { west: 4.9, east: 4.909, south: 52.37, north: 52.3755 };
+  const whole = new TreeCellSet(false); whole.addSource(src);
+  const w = whole.sync(view, view, null, null, null, 0, 600);
+  assert.equal(w.more, false);
+  const capped = new TreeCellSet(false); capped.addSource(src);
+  const first = capped.sync(view, view, null, null, null, 0, 600, null, true, 200);
+  assert.equal(first.more, true);
+  const placedTrees = capped.counts(() => false).trees;
+  assert.ok(placedTrees >= 200 && placedTrees < 200 + 60, `${placedTrees} trees after one capped sync`);
+  // Nearest the view centre first: every placed instance is closer to the centre than the farthest of the whole set.
+  const cx = (view.west + view.east) / 2, cy = (view.south + view.north) / 2;
+  const [ci, cj] = cellOf(cx, cy);
+  const dist = (set: TreeCellSet) => { const d: number[] = []; for (const p of (set as any).placed.values()) for (const ck of p.keys()) { const i = Math.floor(ck / 2 ** 21) - 2 ** 20, j = (ck % 2 ** 21) - 2 ** 20; d.push(Math.hypot(i - ci, j - cj)); } return d; };
+  assert.ok(Math.max(...dist(capped)) < Math.max(...dist(whole)) * 0.6);
+  let r = first, syncs = 1;
+  while (r.more) { r = capped.sync(view, view, null, null, null, 0, 600, null, true, 200); syncs++; }
+  assert.ok(syncs > 5);
+  for (const [key, b] of whole.batches) assert.deepEqual(rowsOf(capped.batches.get(key)!.matrices, capped.batches.get(key)!.n), rowsOf(b.matrices, b.n), key);
+});
+
+test('treesAerialCellsFlag: default on, ?treesAerialCells=0 or the window switch turns it off', () => {
+  assert.equal(treesAerialCellsFlag('', {}), true);
+  assert.equal(treesAerialCellsFlag('?treesAerialCells=0', {}), false);
+  assert.equal(treesAerialCellsFlag('?a=1&treesAerialCells=off', {}), false);
+  assert.equal(treesAerialCellsFlag('', { __canalRecallTreesAerialCells: false }), false);
+  assert.equal(treesAerialCellsFlag('?treesAerialCells=1', { __canalRecallTreesAerialCells: false }), false);
 });
