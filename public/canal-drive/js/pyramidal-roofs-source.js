@@ -102,14 +102,43 @@ export class PyramidalRoofs {
     this.map.triggerRepaint();
   }
 
+  // Caps are kept per feature object between calls: the streamer hands over the whole resident set on every tile
+  // flush, and rebuilding (and re-uploading) every cap each time was ~3 ms of that flush's frame (lane
+  // hitch-tiles-publish 2026-11-30). A feature object's cap never changes, so a kept one is the one a rebuild makes.
   setFeatures(features) {
-    this._disposeEntries();
+    // `?tilesPublish=0` (src/canalRecall/segmentedGrouping.ts): rebuild every cap, as before.
+    this._keepCaps ??= (() => { try { return globalThis.__canalRecallTilesPublish !== false && !/[?&]tilesPublish=0\b/.test(globalThis.location?.search || ''); } catch { return true; } })();
+    if (!this._keepCaps || !this._capOf) this._capOf = new WeakMap();
+    const capOf = this._capOf;
+    const used = new Set();
     const entries = [];
     for (const feature of features || []) {
+      let entry = capOf.get(feature);
+      if (entry === undefined || entry?.disposed) capOf.set(feature, entry = this._buildEntry(feature));
+      if (!entry) continue;
+      // The same feature twice in one list draws twice, as before: the second gets a cap of its own (not remembered).
+      if (used.has(entry)) entry = this._buildEntry(feature);
+      used.add(entry);
+      entry.mesh.visible = !entry.ids.some(id => this._hiddenIds.has(id));
+      entries.push(entry);
+    }
+    for (const entry of this._entries) if (!used.has(entry)) this._disposeEntry(entry);
+    if (!this._keepCaps) this._capOf = null;
+    // Re-adding moves a kept holder to the end: the root's children end in the new list's order, as a rebuild left them.
+    for (const entry of entries) this._sharedRoot.add(entry.holder);
+    this._entries = entries;
+    this.debugCount = entries.length;
+    this.debugRadii = entries.map(entry => entry.mesh.geometry.boundingSphere?.radius ?? null);
+    this.map.triggerRepaint();
+  }
+
+  /** One feature's cap (mesh in its Mercator holder, not yet in the root), or null when it has none. */
+  _buildEntry(feature) {
+    {
       const props = feature.properties || {};
-      if (!wantsPyramidalRoof(props)) continue;
+      if (!wantsPyramidalRoof(props)) return null;
       const ring = outerRing(feature.geometry)?.map(point => [Number(point[0]), Number(point[1])]);
-      if (!ring || ring.length < 4) continue;
+      if (!ring || ring.length < 4) return null;
       // Skip clipped tile leftovers: a real turret is a few metres across.
       // A tile-boundary slice is a long sliver whose centroid fan looks like
       // a shard through the Waag.
@@ -121,7 +150,7 @@ export class PyramidalRoofs {
       }
       const widthM = (maxLng - minLng) * 111320 * Math.cos(minLat * Math.PI / 180);
       const heightM = (maxLat - minLat) * 111320;
-      if (!(widthM > 0.5) || !(heightM > 0.5) || widthM > 40 || heightM > 40) continue;
+      if (!(widthM > 0.5) || !(heightM > 0.5) || widthM > 40 || heightM > 40) return null;
       const height = Number(props.height);
       const roofHeight = effectiveRoofHeightM(props);
       const eaves = eavesHeightM(height, roofHeight);
@@ -131,14 +160,14 @@ export class PyramidalRoofs {
         eavesHeightM: eaves + 0.05,
         colour: props.roofColour || props.colour || '#708090',
       });
-      if (!meshData) continue;
+      if (!meshData) return null;
       const positions = localPositions(meshData.vertices, meshData.originLng, meshData.originLat);
       let maxRadius = 0;
       for (let i = 1; i < meshData.vertices.length; i++) {
         const o = i * 3;
         maxRadius = Math.max(maxRadius, Math.hypot(positions[o], positions[o + 1]));
       }
-      if (maxRadius < 0.4 || maxRadius > 25) continue;
+      if (maxRadius < 0.4 || maxRadius > 25) return null;
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute(
         'position',
@@ -159,20 +188,15 @@ export class PyramidalRoofs {
       holder.matrix.copy(transform);
       holder.add(mesh);
       this.sharedFrame?.constructor.setShadows(mesh, true, true);
-      this._sharedRoot.add(holder);
-      entries.push({
+      return {
         mesh,
         holder,
         transform,
         id: props.osmId || props.id || null,
         ids,
         maxRadius,
-      });
+      };
     }
-    this._entries = entries;
-    this.debugCount = entries.length;
-    this.debugRadii = entries.map(entry => entry.mesh.geometry.boundingSphere?.radius ?? null);
-    this.map.triggerRepaint();
   }
 
   // Every cap shares one program (the material differs only in colour). Each setFeatures disposes the old caps, and
@@ -191,12 +215,15 @@ export class PyramidalRoofs {
     this.sharedFrame.compileAsync(anchor);
   }
 
+  _disposeEntry(entry) {
+    entry.disposed = true;
+    entry.holder?.parent?.remove(entry.holder);
+    entry.mesh.geometry.dispose();
+    entry.mesh.material.dispose();
+  }
+
   _disposeEntries() {
-    for (const entry of this._entries) {
-      entry.holder?.parent?.remove(entry.holder);
-      entry.mesh.geometry.dispose();
-      entry.mesh.material.dispose();
-    }
+    for (const entry of this._entries) this._disposeEntry(entry);
     this._entries = [];
   }
 }

@@ -18,6 +18,7 @@
 
 import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
+import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
 
 const W = () => globalThis as any;
 
@@ -56,6 +57,17 @@ export class CityExtras {
   /** Café and restaurant terraces from the horeca permits (terraceLayer.ts); only under `?terraces=1` (TERRACES=0 kills it). */
   terraces: TerraceLayer | null = null;
   private roofFeatures: any[] = [];
+  /** KIT_HIDE_IDS as strings, built once per list (it was rebuilt on every tile flush). */
+  private kitIds: { of: readonly unknown[]; ids: Set<string> } | null = null;
+  private readonly tilesPublish = tilesPublishEnabled();
+  private readonly unkittedTiles = new WeakMap<readonly any[], { ids: Set<string>; list: any[] }>();
+  private unkitted(tile: readonly any[], ids: Set<string>, keep: (f: any) => boolean): any[] {
+    const held = this.unkittedTiles.get(tile);
+    if (held && held.ids === ids) return held.list;
+    const list = tile.filter(keep);
+    this.unkittedTiles.set(tile, { ids, list });
+    return list;
+  }
   private treesVisible = false;
   private detailedVisible = false;
   private bagCovers: unknown = null;
@@ -151,8 +163,13 @@ export class CityExtras {
       if (!this.roofs) this.roofs = new api.PyramidalRoofs(this.host.cameraMap, this.host.mercator, { sharedFrame: this.host.sharedFrame });
       this.roofFeatures = features || [];
       const kit = W().CanalRecallThreeBuildings?.KIT_HIDE_IDS;
-      const kitIds = kit ? new Set(kit.map(String)) : null;
-      this.roofs.setFeatures(kitIds ? this.roofFeatures.filter(f => !kitIds.has(String(f?.properties?.id))) : this.roofFeatures);
+      if (kit && this.kitIds?.of !== kit) this.kitIds = { of: kit, ids: new Set(kit.map(String)) };
+      const kitIds = kit ? this.kitIds!.ids : null;
+      const keep = (f: any) => !kitIds!.has(String(f?.properties?.id));
+      // `?tilesPublish` (segmentedGrouping.ts): filtered once per streamed tile, not once per resident building per flush.
+      const segments = kitIds && this.tilesPublish ? segmentsOf(this.roofFeatures) : null;
+      const roofs = !kitIds ? this.roofFeatures : segments ? ([] as any[]).concat(...segments.map(s => this.unkitted(s, kitIds, keep))) : this.roofFeatures.filter(keep);
+      this.roofs.setFeatures(roofs);
       this.roofs.setHidden(this.suppressedIds());
     } catch (error) { this.host.fail('pyramidal roofs', error); }
   }

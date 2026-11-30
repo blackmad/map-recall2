@@ -14,6 +14,7 @@ import { fillMaterial, polygonGeometry } from '../ownMap/layers';
 import { toLocal, type Vec2 } from '../ownMap/frame';
 import { BLEND_END_ZOOM } from '../overviewTransition/blend';
 import { FOOTPRINT_FADE_ZOOM, footprintTone } from '../overviewTransition/basemapOverview';
+import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
 
 /** MapLibre's footprint layer range (overviewBasemapPatches: minzoom 13, maxzoom BLEND_END + FOOTPRINT_FADE). */
 export const FOOTPRINT_MIN_ZOOM = 13;
@@ -85,8 +86,7 @@ export class OverviewFootprints {
     return key;
   }
 
-  /** The resident buildings (all of them, as the streamer hands them over). */
-  setFeatures(features: readonly FootprintFeatureLike[]): void {
+  private byTileOf(features: readonly FootprintFeatureLike[]): Map<string, FootprintFeatureLike[]> {
     const byTile = new Map<string, FootprintFeatureLike[]>();
     for (const f of features) {
       const key = this.tileKey(f);
@@ -95,6 +95,27 @@ export class OverviewFootprints {
       if (!list) byTile.set(key, list = []);
       list.push(f);
     }
+    return byTile;
+  }
+  /** `?tilesPublish` (segmentedGrouping.ts): each streamed tile split once; the same map `byTileOf` builds from the list. */
+  private readonly tilesPublish = tilesPublishEnabled();
+  private readonly segmentTiles = new WeakMap<readonly FootprintFeatureLike[], Map<string, FootprintFeatureLike[]>>();
+  private byTileOfSegments(segments: readonly (readonly FootprintFeatureLike[])[]): Map<string, FootprintFeatureLike[]> {
+    const parts = new Map<string, FootprintFeatureLike[][]>();
+    for (const s of segments) {
+      let own = this.segmentTiles.get(s);
+      if (!own) this.segmentTiles.set(s, own = this.byTileOf(s));
+      for (const [key, list] of own) { const p = parts.get(key); if (p) p.push(list); else parts.set(key, [list]); }
+    }
+    const byTile = new Map<string, FootprintFeatureLike[]>();
+    for (const [key, p] of parts) byTile.set(key, p.length === 1 ? p[0] : ([] as FootprintFeatureLike[]).concat(...p));
+    return byTile;
+  }
+
+  /** The resident buildings (all of them, as the streamer hands them over). */
+  setFeatures(features: readonly FootprintFeatureLike[]): void {
+    const segments = this.tilesPublish ? segmentsOf(features) : null;
+    const byTile = segments ? this.byTileOfSegments(segments) : this.byTileOf(features);
     for (const [key, t] of this.tiles) if (!byTile.has(key)) { this.drop(t); this.tiles.delete(key); }
     for (const [key, list] of byTile) {
       const sig = `${list.length}|${String(list[0].properties?.id)}|${String(list[list.length - 1].properties?.id)}`;
