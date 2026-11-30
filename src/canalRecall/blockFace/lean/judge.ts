@@ -78,19 +78,25 @@ For every plot give photoUpperRows, modelUpperRows, photoWall, modelWall and whi
 
 /** The face verdict: the model's plot verdicts decide (a hold anywhere holds the face); its own face verdict is a check. */
 export function faceVerdict(a: JudgeAnswer): {verdict: 'pass' | 'hold'; tags: JudgeTag[]; holds: number[]} {
-  // Round 6: what the judge counted and named holds a plot in code, whatever its own verdict (codeTags).
-  // Code is the authority on the counted and named tags (window-rows, wall-colour) when the counts are present: the model's
-  // own tag is dropped when its counts agree, added when they differ.
-  const plots = a.plots.map(p => {
-    if (!hasCounts(p)) return p;
-    const code = codeTags(p), kept = p.tags.filter(t => !CODE_DECIDED.includes(t)), tags = [...new Set([...kept, ...code])];
-    return {...p, tags, verdict: tags.length ? 'hold' as const : (p.verdict === 'hold' && p.tags.some(t => !CODE_DECIDED.includes(t)) ? 'hold' as const : 'pass' as const)};
-  });
+  const plots = codedPlots(a);
   const holds = plots.filter(p => p.verdict === 'hold').map(p => p.n);
   const tags = [...new Set(plots.flatMap(p => p.tags))];
   if (a.identicalPlots === 'drawn-different' && !tags.includes('identical-plots-differ')) tags.push('identical-plots-differ');
   const verdict = holds.length || a.identicalPlots === 'drawn-different' ? 'hold' : 'pass';
   return {verdict, tags, holds};
+}
+
+/**
+ * Round 6: what the judge counted and named holds a plot in code, whatever its own verdict (codeTags).
+ * Code is the authority on the counted and named tags (window-rows, wall-colour) when the counts are present: the model's
+ * own tag is dropped when its counts agree, added when they differ. The plots with their code-settled tags and verdicts.
+ */
+export function codedPlots(a: JudgeAnswer): JudgeAnswer['plots'] {
+  return a.plots.map(p => {
+    if (!hasCounts(p)) return p;
+    const code = codeTags(p), kept = p.tags.filter(t => !CODE_DECIDED.includes(t)), tags = [...new Set([...kept, ...code])];
+    return {...p, tags, verdict: tags.length ? 'hold' as const : (p.verdict === 'hold' && p.tags.some(t => !CODE_DECIDED.includes(t)) ? 'hold' as const : 'pass' as const)};
+  });
 }
 
 /** Tags code decides from the counts and names, whatever the model tagged. */
