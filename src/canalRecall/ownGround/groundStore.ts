@@ -33,7 +33,9 @@ import type { CellDetail, CellInput } from './groundCell.js';
 import { farBlockCells, type FarBlockInput } from './farRing.js';
 import { cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
 import { CROSSINGS, crossingIndex, type CrossingCutStats, type CrossingIndex } from './crossings.js';
-import { pageFrameBudget } from './frameBudget.js';
+import { groundSlicesOn, pageFrameBudget } from './frameBudget.js';
+import { nearRings } from './claimRings.js';
+import { crossersFinder } from './crossLines.js';
 import { retrying } from './groundResidency.js';
 
 /** Relief ensured (and scanned) this far around a cell with tunnel portals, metres: a ramp's reach from its portal. */
@@ -43,13 +45,15 @@ import { retrying } from './groundResidency.js';
  * microtask chain after its fetch, 50-90 ms on the main thread at 1x). On the page only; a worker has no frames to keep.
  * scheduler.yield where the browser has it (continues ahead of other tasks), else a zero-delay timeout.
  */
-export const yieldToFrame = (): Promise<void> => {
+export const yieldToFrame = (step?: string, fresh = false): Promise<void> => {
   const g = globalThis as { document?: unknown; scheduler?: { yield?: () => Promise<void> } };
   if (!g.document) return Promise.resolve();
   // One budget per frame across every slice in flight (frameBudget.ts, lane E2): `?groundFrameBudget=0` restores
   // the plain yield.
   const budget = pageFrameBudget();
-  if (budget) return budget.yield();
+  // `fresh`: this slice resumed from a fetch or a pool decode, not from a yield, so its start is now; the time since the
+  // last resume of any slice was idle or other work (lane hitch-aerial-ground: `parse-in` read p50 9 ms of no ground work).
+  if (budget) return budget.yield(fresh && groundSlicesOn() ? performance.now() : undefined, step);
   return g.scheduler?.yield ? g.scheduler.yield() : new Promise(resolve => setTimeout(resolve, 0));
 };
 
@@ -66,22 +70,25 @@ export const PACE_BUDGET_MS = 6;
  * the desktop cold start). `?groundParseYield=0` parses at once, as before.
  */
 let parseYieldOn: boolean | undefined;
-export const beforeParse = (): Promise<void> => {
+export const beforeParse = (step = 'parse-in'): Promise<void> => {
   if (parseYieldOn === undefined) {
     try { parseYieldOn = new URLSearchParams((globalThis as { location?: { search?: string } }).location?.search ?? '').get('groundParseYield') !== '0'; } catch { parseYieldOn = true; }
   }
-  return parseYieldOn ? yieldToFrame() : Promise.resolve();
+  return parseYieldOn ? yieldToFrame(step, true) : Promise.resolve();
 };
-export const pacer = (budgetMs = PACE_BUDGET_MS): (() => Promise<void>) => {
+export const pacer = (budgetMs = PACE_BUDGET_MS, step?: string): ((at?: string) => Promise<void>) => {
   let last = performance.now();
-  return async () => {
+  // `at`: the step that just ran, when one pacer serves several loops (the ground-slice mark's id).
+  return async (at?: string) => {
     if (performance.now() - last < budgetMs) return;
-    await yieldToFrame();
+    await yieldToFrame(at ?? step);
     last = performance.now();
   };
 };
 
 export const CUT_REACH_M = 600;
+/** Store phases that end a page slice as a step of their own (frameBudget.ts `close`, the ground-slice mark's id). */
+const CLOSING_PHASES: ReadonlySet<string> = new Set(['parse:osm', 'parse:parks', 'parse:roads', 'parse:marks', 'parse:rail', 'parse:courtyards', 'parse:openGround', 'parse:water', 'relief:insert', 'relief:synth', 'cuts:ways', 'decks:place']);
 import { deckReach, movableApproaches, pointInRing } from './decks.js';
 import { prepareWays, isBridgeWay } from './streets.js';
 import { OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput } from './wayDecks.js';
@@ -316,9 +323,10 @@ export class GroundStore {
   planTrace: ((kind: 'wayDeck' | 'deck' | 'cutScan' | 'cut', id: string, plan: string) => void) | null = null;
   private timed<T>(phase: string, key: string, fn: () => T): T {
     const hook = this.phaseHook;
-    if (!hook) return fn();
+    // A parse or a relief insert ends its slice on the page (frameBudget.ts close): what its awaiters run next is theirs.
+    if (!hook) { const out = fn(); if (CLOSING_PHASES.has(phase)) pageFrameBudget()?.close(phase); return out; }
     const t = performance.now();
-    try { return fn(); } finally { hook(phase, key, performance.now() - t); }
+    try { return fn(); } finally { hook(phase, key, performance.now() - t); if (CLOSING_PHASES.has(phase)) pageFrameBudget()?.close(phase); }
   }
   /** A phase's wall time from `t0`, less what it spent waiting (`waitMs`), told to the hook. */
   private told(phase: string, key: string, t0: number, waitMs = 0): void { this.phaseHook?.(phase, key, performance.now() - t0 - waitMs); }
@@ -584,7 +592,7 @@ export class GroundStore {
           ? this.options.reliefTile(path, this.relief, entry)
           : this.fetchBytes(path).then(bytes => ({ heights: this.timed('relief:decode', k, () => readGroundTile(this.relief, entry, bytes)), bytes: bytes.byteLength }));
         p = load.then(async ({ heights, bytes }) => {
-          await yieldToFrame(); // one relief tile's field insert per task, not every tile of the batch in one
+          await yieldToFrame('relief-in', true); // one relief tile's field insert per task, not every tile of the batch in one
           this.loadedBytes.relief += bytes;
           const [tx, ty] = k.split('_').map(Number);
           this.timed('relief:insert', k, () => this.field.addTile(tx, ty, heights, entry[3] ?? this.relief.stepM));
@@ -630,7 +638,7 @@ export class GroundStore {
   async prepareCell(key: string, alone = false): Promise<void> {
     const [x0, y0, x1, y1] = this.cellRect(key), pad = CELL_RELIEF_PAD_M;
     await this.ensureRelief([x0 - pad, y0 - pad, x1 + pad, y1 + pad]);
-    await yieldToFrame();
+    await yieldToFrame('relief');
     this.placeDecks(key);
     // A cell built alone (cellInput `alone`) reads nothing of its neighbours and plans nothing that is kept: way decks
     // and tunnel cuts are planned once per cell from the 3×3, so a plan made alone would stand for good.
@@ -641,13 +649,14 @@ export class GroundStore {
     // Deterministic: as far as cellInput reads them (its `near`, 200 m), so a fresh store holds every deck the cell draws.
     const m = this.det ? CELL_INPUT_PAD_M : 60;
     for (const n of GroundStore.neighbours(key)) if (n !== key) this.placeDecks(n, [x0 - m, y0 - m, x1 + m, y1 + m]);
-    await yieldToFrame();
+    await yieldToFrame('decks-place');
     // One width per deck side (bridgeGaps, issue #178): the measured decks around take the survey's deck-level edges
     // before anything here reads them (each deck once, from its owner cell's roads, so every store agrees).
     if (this.bridgeGapsOn) await Promise.all(GroundStore.neighbours(key).flatMap(n => this.decks(n).filter(d => !isWayDeckFamily(d.profile.family)).map(d => this.deckEdges(n, d))));
     if (this.options.wayDecks !== false) await this.placeWayDecks(key);
-    await yieldToFrame();
+    await yieldToFrame('prepare-waydecks');
     if (this.options.tunnels !== false) await Promise.all(GroundStore.neighbours(key).map(n => this.planCutsFor(n)));
+    pageFrameBudget()?.close('prepare-end');
   }
 
   /**
@@ -680,7 +689,7 @@ export class GroundStore {
   private readonly cutWayCells = new Map<string, Promise<CutWay[]>>();
   private cutWaysOf(k: string): Promise<CutWay[]> {
     let p = this.cutWayCells.get(k);
-    if (!p) { p = this.osmCell(k).then(async o => { await yieldToFrame(); return this.timed('cuts:ways', k, () => cutWays(o?.ways ?? [], q => toLocal(q[0], q[1]))); }); this.cutWayCells.set(k, p); } // a task per cell's conversion (#129)
+    if (!p) { p = this.osmCell(k).then(async o => { await yieldToFrame('cut-ways-in'); return this.timed('cuts:ways', k, () => cutWays(o?.ways ?? [], q => toLocal(q[0], q[1]))); }); this.cutWayCells.set(k, p); } // a task per cell's conversion (#129)
     return p;
   }
 
@@ -694,7 +703,7 @@ export class GroundStore {
         const [around] = await Promise.all([Promise.all(GroundStore.neighbours(n).map(k => this.cutWaysOf(k))), this.ensureRelief(box)]);
         await this.planning(async () => {
           const t0 = performance.now();
-          await yieldToFrame();
+          await yieldToFrame('cuts-in');
           // A way crossing a cell edge is in both cells' extracts: once each.
           const seen = new Set<number>(), ways = around.flat().filter(w => !seen.has(w.id) && !!seen.add(w.id));
           const inCell = (q: Vec2) => q[0] >= x0 && q[0] < x1 && q[1] >= y0 && q[1] < y1;
@@ -702,7 +711,7 @@ export class GroundStore {
           // Deterministic: each portal cell's plan scans with its own skip set (a pure function of the cell), and placeCuts
           // settles overlaps between plans by key; otherwise a way is scanned once, by the first plan to reach it.
           const skip = this.det ? new Set<number>() : this.cutScanned;
-          const steps = planCutsSteps(ways, this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false }), pace = pacer(this.options.paceMs);
+          const steps = planCutsSteps(ways, this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false }), pace = pacer(this.options.paceMs, 'cuts-plan');
           const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
           for (let r = steps.next(); ; r = steps.next()) {
             if (r.done) { const planned = this.crossings ? this.crossings.cuts(r.value, this.crossingCutStats) : r.value; if (this.det) this.placeCuts(n, planned); else for (const c of planned) { this.surface.addCut(c); this.planTrace?.('cut', c.id, n); } break; }
@@ -712,6 +721,7 @@ export class GroundStore {
           if (this.det) for (const id of skip) this.cutScanned.add(id);
           if (scannedBefore) for (const id of this.cutScanned) if (!scannedBefore.has(id)) this.planTrace?.('cutScan', String(id), n);
           this.told('cuts:plan', n, t0);
+          pageFrameBudget()?.close('cuts-end');
         });
       })();
       this.cutPlans.set(n, p);
@@ -745,12 +755,21 @@ export class GroundStore {
    * True where a measured deck (placed or not) or a flat footprint of these cells carries the point (within
    * WAY_DECK_CLEAR_M): a way deck or a way opening there would be a second bridge beside it.
    */
+  private readonly claimProfiles = new Map<string, ReturnType<typeof decodeProfile>>();
   private claimedBy(around: readonly string[], withFlats = true): (x: number, y: number) => boolean {
     const flats = withFlats ? around.flatMap(k => this.flatDecks(k)) : [];
     // Every measured bridge around, placed or not (a deck is placed only near the cell being prepared).
     const quant = this.elevation.quantization.xy;
-    const measuredProfiles = around.flatMap(k => this.measuredByCell.get(k) ?? []).map(b => decodeProfile(b, quant, this.toScene));
-    const nearRing = (ring: Vec2[], x: number, y: number) => pointInRing(ring, x, y) || ring.some((a, i) => { const b = ring[(i + 1) % ring.length], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1e-9))); return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y) < WAY_DECK_CLEAR_M; });
+    // Decoded once per register id (lane hitch-aerial-ground: ~120 ms of decodes per aerial ride, every plan of every cell
+    // decoding its 3x3's bridges again); read only here.
+    const cache = groundSlicesOn() ? this.claimProfiles : null;
+    const measuredProfiles = around.flatMap(k => this.measuredByCell.get(k) ?? []).map(b => {
+      let p = cache?.get(b.id);
+      if (!p) { p = decodeProfile(b, quant, this.toScene); cache?.set(b.id, p); }
+      return p;
+    });
+    // Each footprint tested only near its box (claimRings.ts, lane hitch-aerial-ground): the same answer, a fraction of the walk.
+    const nearFlat = nearRings(flats, WAY_DECK_CLEAR_M, groundSlicesOn());
     return (x: number, y: number) => measuredProfiles.some(p => {
       const [a0, b0, a1, b1] = p.bbox;
       if (x < a0 - 30 || x > a1 + 30 || y < b0 - 30 || y > b1 + 30) return false;
@@ -759,7 +778,7 @@ export class GroundStore {
       const half = Math.max(p.halfWidth[at], ...(p.sides ?? []));
       return p.s[at] >= p.deck[0] - 1 && p.s[at] <= p.deck[1] + 1 && best <= half + WAY_DECK_CLEAR_M;
     })
-      || flats.some(r => nearRing(r, x, y));
+      || nearFlat(x, y);
   }
 
   /** Water found beside each edge of an OSM bridge way's opening, by deck id (wayDecks.ts capDeckSides). */
@@ -806,14 +825,15 @@ export class GroundStore {
   }
   private async planWayDecksTimed(key: string, around: string[], osms: (OsmGroundExtract | null)[], waters: (WaterGeometry | null)[], wait: { ms: number }): Promise<void> {
     const [x0, y0, x1, y1] = this.cellRect(key), pad = CELL_RELIEF_PAD_M - 50;
-    await yieldToFrame(); // the cells' JSON decode above and the deck grouping below are separate tasks
+    await yieldToFrame('waydecks-in'); // the cells' JSON decode above and the deck grouping below are separate tasks
     // Each step below is short; a task ends every PACE_BUDGET_MS (the grouping, the road index and the edge search
     // ran as one 60-120 ms task while riding, #129). Same steps in the same order as one task.
-    const pace = pacer(this.options.paceMs);
+    const pace = pacer(this.options.paceMs, 'waydecks');
     // Each polygon with its box: a station tests only the polygons around it.
     const wet = waterTest(waters.flatMap(w => w?.polygons ?? []), this.options.planShare !== false);
     const claimed = this.claimedBy(around);
     const ways = this.det ? this.wayDeckComponents(osms, [x0 - pad, y0 - pad, x1 + pad, y1 + pad], [x0, y0, x1, y1]) : bridgeWayInputs(osms, id => this.wayDeckIds.has(id), [x0 - pad, y0 - pad, x1 + pad, y1 + pad]);
+    pageFrameBudget()?.close('waydecks-setup');
     // A component may reach past this cell's relief pad: its relief too, so the answer does not depend on what else is loaded.
     if (this.det && ways.length) {
       const r = WAY_DECK_LINK_M + ROAD_EDGE_REACH_MAX_M + 10;
@@ -821,13 +841,15 @@ export class GroundStore {
     }
     // Consecutive pieces of one bridge join first (wayDecks.ts joinChains).
     const joined = this.options.wayDeckChains === false ? { ways, members: new Map(ways.map(w => [w.id, [w.id]])) } : joinChains(ways), chained = joined.ways, ground = this.options.wayDeckHoles === false ? undefined : this.deckGround;
+    pageFrameBudget()?.close('waydecks-chains');
     await pace();
     const crossings: ReturnType<typeof wayDeckCrossing>[] = [];
     // wayEnds: holes from the way's end nodes; a claim by a flat footprint alone may take an overFlat deck (hard: the measured decks' claim).
     const wayEnds = this.options.wayEnds !== false, hard = wayEnds ? this.claimedBy(around, false) : undefined;
     const climb = this.options.bankClimb !== false ? { hole: this.options.holeClimb !== false, bank: true, ...(wayEnds ? { ends: true, hard } : {}) } : this.options.holeClimb !== false;
-    for (const w of chained) { crossings.push(wayDeckCrossing(w, wet, claimed, ground, climb)); await pace(); }
+    for (const w of chained) { crossings.push(wayDeckCrossing(w, wet, claimed, ground, climb)); pageFrameBudget()?.close('waydecks-crossing'); await pace(); }
     const { profiles, covered } = groupWayDecks(crossings, wet, ground, climb), dry = new Set<DeckProfile>();
+    pageFrameBudget()?.close('waydecks-group');
     // wayEnds: a deck under a flat footprint's sag lifts the surface at the footprint's width (wayDecks.ts WAY_END_DIP_M),
     // so the footprint's top and kit, drawn on that surface, stand level across it.
     if (profiles.some(p => p.overFlat)) {
@@ -852,7 +874,7 @@ export class GroundStore {
       if (rest.length) {
         const pad = Math.max(...rest.map(w => w.halfWidth)) + 12;
         const box: Rect = [Math.min(...rest.flatMap(w => w.points.map(q => q[0]))) - pad, Math.min(...rest.flatMap(w => w.points.map(q => q[1]))) - pad, Math.max(...rest.flatMap(w => w.points.map(q => q[0]))) + pad, Math.max(...rest.flatMap(w => w.points.map(q => q[1]))) + pad];
-        const idx = await RoadIndex.paced([null, ...await this.waited(Promise.all(around.map(k => this.roadCell(k))), wait)], box, pace);
+        const idx = await RoadIndex.paced([null, ...await this.waited(Promise.all(around.map(k => this.roadCell(k))), wait)], box, () => pace('waydecks-index'), groundSlicesOn());
         const roadBelow = (x: number, y: number) => idx.onGround(x, y, DRY_DECK_BLOCKERS);
         const dryAt = (x: number, y: number) => !wet(x, y) && idx.onDeck(x, y) && !roadBelow(x, y);
         // On another deck's carriageway (no clearance: a bus station's platform lanes run side by side on one structure).
@@ -867,7 +889,7 @@ export class GroundStore {
           const taken = (x: number, y: number) => claimed(x, y) || profiles.some(q => near(q, x, y));
           const p = dryWayDeckProfile(w, (x, y) => dryAt(x, y) && !taken(x, y), taken);
           if (p && dryDeckGrade(p, this.deckGround) <= DRY_DECK_MAX_GRADE) { if (railDry) runOverEndHoles(p, this.deckGround); profiles.push(p); dry.add(p); }
-          await pace();
+          await pace('waydecks-dry');
         }
         // Only now (the loop above reads the earlier decks' half-widths as their carriageways): the survey sets the width.
         for (const p of dry) narrowDryDeck(p);
@@ -877,7 +899,7 @@ export class GroundStore {
     // roads-v1: the parapets stand at the road surfaces' outer edges (carriageway, cycle path, footway), not the way's drawn half-width (wayDecks.ts roadEdgeSides).
     if (profiles.length && this.options.roads === true && this.options.wayDeckCarriage !== false) {
       const cells = await this.waited(Promise.all(around.map(k => this.roadCell(k))), wait);
-      await yieldToFrame();
+      await yieldToFrame('waydecks-roads-in');
       // Only the road polygons the edge search can reach (the profiles' boxes, padded by the widest reach): the full
       // 3×3 earcut was the largest main-thread task while riding (#129, 50-90 ms). A null first cell, because
       // SurfaceIndex keeps every polygon of its first cell.
@@ -886,13 +908,13 @@ export class GroundStore {
         Math.min(...profiles.map(p => p.bbox[0])) - reach, Math.min(...profiles.map(p => p.bbox[1])) - reach,
         Math.max(...profiles.map(p => p.bbox[2])) + reach, Math.max(...profiles.map(p => p.bbox[3])) + reach,
       ];
-      const index = await RoadIndex.paced([null, ...cells], within, pace);
-      await yieldToFrame();
+      const index = await RoadIndex.paced([null, ...cells], within, () => pace('waydecks-index'), groundSlicesOn());
+      await yieldToFrame('waydecks-road-index');
       const onRoad = (x: number, y: number) => index.classAt(x, y, true) !== null;
       for (const profile of profiles) {
         if (dry.has(profile) || profile.overFlat) continue; // the survey's deck polygon (a flat footprint) sets a dry (overFlat) deck's width, not the road surfaces beside it
         const sides = roadEdgeSides(profile, onRoad);
-        await pace();
+        await pace('waydecks-roadedges');
         if (!sides) continue;
         profile.sides = sides;
         const r = Math.max(0, Math.max(...sides) - Math.max(...profile.halfWidth));
@@ -918,27 +940,25 @@ export class GroundStore {
       if (!open) continue;
       // The survey's deck-level polygons outline the bridge (wayDecks.ts deckEdgeSides); the opening's water is the cap.
       if (this.options.roads === true) {
-        if (!deckIndex) { deckIndex = await RoadIndex.paced([null, ...await this.waited(Promise.all(around.map(k => this.roadCell(k))), wait)], deckWithin ?? undefined, pace); await yieldToFrame(); }
+        if (!deckIndex) { deckIndex = await RoadIndex.paced([null, ...await this.waited(Promise.all(around.map(k => this.roadCell(k))), wait)], deckWithin ?? undefined, () => pace('waydecks-index'), groundSlicesOn()); await yieldToFrame('waydecks-deck-index'); }
         const idx = deckIndex, e = deckEdgeSides(profile, (x, y) => idx.onDeck(x, y), Math.max(...profile.halfWidth, ...open) + ROAD_EDGE_REACH_MAX_M);
         if (e[0] !== undefined || e[1] !== undefined) setDeckSides(profile, [e[0] ?? open[0], e[1] ?? open[1]]);
         else capDeckSides(profile, open);
       } else capDeckSides(profile, open);
-      await pace();
+      await pace('waydecks-openings');
     }
     // One width per deck side (bridgeGaps): the way decks too reach the survey's deck-level edges.
     if (profiles.length && this.bridgeGapsOn) {
       const reach = Math.max(...profiles.map(p => Math.max(...p.halfWidth, ...(p.sides ?? []), dry.has(p) ? DRY_EDGE_M : 0))) + 4;
       const within: Rect = [Math.min(...profiles.map(p => p.bbox[0])) - reach, Math.min(...profiles.map(p => p.bbox[1])) - reach, Math.max(...profiles.map(p => p.bbox[2])) + reach, Math.max(...profiles.map(p => p.bbox[3])) + reach];
-      const idx = await RoadIndex.paced([null, ...await this.waited(Promise.all(around.map(k => this.roadCell(k))), wait)], within, pace);
+      const idx = await RoadIndex.paced([null, ...await this.waited(Promise.all(around.map(k => this.roadCell(k))), wait)], within, () => pace('waydecks-index'), groundSlicesOn());
       // holeCarry's crossers: the ground-level streets and tracks (not bridges) that may pass under a deck's hole range,
       // with their boxes; built only when a deck has a hole range.
-      let crossLines: { g: Vec2[]; box: [number, number, number, number] }[] | null = null;
-      const crossersIn = ([bx0, by0, bx1, by1]: readonly number[]): Vec2[][] => {
-        crossLines ??= osms.flatMap(o => o?.ways ?? []).filter(w => (w.tags.highway || w.tags.railway) && !(w.tags.bridge && w.tags.bridge !== 'no')).map(w => {
-          const g = w.g.map(q => toLocal(q[0], q[1]));
-          return { g, box: [Math.min(...g.map(q => q[0])), Math.min(...g.map(q => q[1])), Math.max(...g.map(q => q[0])), Math.max(...g.map(q => q[1]))] as [number, number, number, number] };
-        });
-        return crossLines.filter(({ box }) => box[0] <= bx1 && box[2] >= bx0 && box[1] <= by1 && box[3] >= by0).map(l => l.g);
+      // Converted only where a deck's box meets them (crossLines.ts, lane hitch-aerial-ground); the same lines in the same order.
+      let crossLines: ((box: readonly number[]) => Vec2[][]) | null = null;
+      const crossersIn = (box: readonly number[]): Vec2[][] => {
+        crossLines ??= crossersFinder(osms.flatMap(o => o?.ways ?? []).filter(w => (w.tags.highway || w.tags.railway) && !(w.tags.bridge && w.tags.bridge !== 'no')), toLocal, groundSlicesOn());
+        return crossLines(box);
       };
       for (const profile of profiles) {
         // A dry way deck's edge also stops halfway to the next dry way deck (the bus station's lanes share one structure:
@@ -956,7 +976,7 @@ export class GroundStore {
         // ground open beside the quays (Haarlemmer Houttuinen frames, lane dips-deck-ends).
         if (profile.wayEnds && !profile.overFlat) { const w = wayEndWindows(profile.wayEnds, holeCrossStations(profile, crossersIn(profile.bbox))); if (w.length) profile.under = [...(profile.under ?? []), ...w].sort((a, b) => a[0] - b[0]); }
         if (profile.under && this.options.holeCarried !== false) { const carry = holeCarry(profile, (x, y) => idx.onGround(x, y) && !idx.onDeck(x, y), crossersIn(profile.bbox)); if (carry) profile.underCarry = carry; }
-        await pace();
+        await pace('waydecks-survey');
       }
     }
     for (const profile of profiles) {
@@ -964,6 +984,7 @@ export class GroundStore {
       (this.decksByCell.get(owner) ?? this.decksByCell.set(owner, []).get(owner)!).push(this.surface.addDeck(profile, this.deckGround));
       this.planTrace?.('deck', profile.id, key);
     }
+    pageFrameBudget()?.close('waydecks-add');
   }
 
   /** bridgeGaps (issue #178): on by default with the road survey; `bridgeGaps: false` keeps the pre-fix decks (the A/B's before). */
@@ -983,7 +1004,7 @@ export class GroundStore {
         const t0 = performance.now();
         const p = deck.profile, reach = Math.max(...p.halfWidth, ...(p.sides ?? [])) + 4, [x0, y0, x1, y1] = p.bbox;
         // A null first cell: SurfaceIndex keeps every polygon of its first cell (only the deck's box is wanted).
-        const index = await RoadIndex.paced([null, ...cells], [x0 - reach, y0 - reach, x1 + reach, y1 + reach], pacer(this.options.paceMs));
+        const index = await RoadIndex.paced([null, ...cells], [x0 - reach, y0 - reach, x1 + reach, y1 + reach], pacer(this.options.paceMs, 'deck-edges-index'), groundSlicesOn());
         const edges = surveyDeckEdges(p, (x, y) => index.onDeck(x, y), (x, y) => index.onGround(x, y) && !index.onDeck(x, y), 0, this.options.medianEdges !== false);
         // edgeTaper (lane fb-ground2-20261120, 3b8ca68b): an edge that narrows abruptly tapers for the riding surface alone (rideEdges), so the lift ends at a slant.
         const ride = edges && this.options.edgeTaper !== false ? taperDeckEdges(p.s, edges) : null;
@@ -991,6 +1012,7 @@ export class GroundStore {
         // Sides the survey says stop well inside the half-width over open water: the kit and deck top stop there too.
         if (this.options.surveyCaps !== false) { const caps = surveyDeckCaps(p, (x, y) => index.onDeck(x, y), (x, y) => index.findAll(x, y).length > 0, this.options.capSmooth !== false); if (caps) p.caps = caps; }
         this.told('decks:edges', deck.profile.id, t0);
+        pageFrameBudget()?.close('deck-edges');
       })();
       this.edgePlans.set(deck.profile.id, plan);
     }
@@ -1049,7 +1071,7 @@ export class GroundStore {
       if (!this.elevation.cells.some(([cx, cy]) => cx === ex && cy === ey)) p = Promise.resolve(null);
       else p = this.fetchBytes(`${EXTRACTS.water}/cells/${key}.json`).then(async bytes => {
         this.loadedBytes.water += bytes.byteLength;
-        await beforeParse();
+        await beforeParse('water-in');
         const geo = this.timed('parse:water', key, () => {
           const cell = JSON.parse(new TextDecoder().decode(bytes)) as WaterCell;
           const quant = this.elevation.quantization.xy, ox = cell.cell[0] * this.elevation.cellSizeM, oy = cell.cell[1] * this.elevation.cellSizeM;
@@ -1089,12 +1111,12 @@ export class GroundStore {
       const around = GroundStore.neighbours(key), osms = await this.waited(Promise.all(around.map(k => this.osmCell(k))), wait);
       // The cell's decode, the bridge ways and the ground crossings are separate tasks (#129: one water cell's decode
       // chain was an 11+ ms task while riding at 1x). Same steps, same order.
-      await yieldToFrame();
+      await yieldToFrame('openings-in');
       const claimed = this.claimedBy(around), m = 30;
       const ways = bridgeWayInputs(osms, () => false, [rect[0] - m, rect[1] - m, rect[2] + m, rect[3] + m]);
       // A way with any station a measured deck or footprint carries is that bridge's (its end nodes can lie past the deck span).
       // Tested a way per step (#129 hand-back 16: the whole filter was one 18-32 ms task at 4x); same test, same order.
-      const unclaimed: typeof ways = [], paceWays = pacer(this.options.paceMs);
+      const unclaimed: typeof ways = [], paceWays = pacer(this.options.paceMs, 'openings-ways');
       for (const w of ways) {
         const d = wayOpeningDeck(w);
         let free = true;
@@ -1104,10 +1126,10 @@ export class GroundStore {
       }
       const free = bridgeWayBundles(unclaimed);
       if (free.length) {
-        await yieldToFrame();
+        await yieldToFrame('openings-bundles');
         // Paced like the planning (#129: groundCrossing alone was a 33-37 ms task at 4x); the same test either way.
-        const under = await groundCrossingPaced(osms, pacer(this.options.paceMs));
-        await yieldToFrame();
+        const under = await groundCrossingPaced(osms, pacer(this.options.paceMs, 'openings-crossing'));
+        await yieldToFrame('openings-crossed');
         const w = openUnderFootbridges(r.geo, free.map(wayOpeningDeck), rect, WATER_Z, { maxWidth: Infinity, reach: WAY_OPENING_REACH_M, under, splitShores: this.options.openingShores !== false });
         for (const [id, sd] of w.sides) this.wayOpeningSides.set(id, sd);
         r = { ...w, opened: [...r.opened, ...w.opened] };
@@ -1115,10 +1137,11 @@ export class GroundStore {
     }
     if (r.opened.length) this.openedDecks.set(key, r.opened);
     const boats = this.boatsByCell.get(key);
-    if (!boats?.length) return r.geo;
-    await yieldToFrame();
+    if (!boats?.length) { pageFrameBudget()?.close('openings-end'); return r.geo; }
+    await yieldToFrame('openings-boats');
     const m = openUnderHouseboats(r.geo, boats, rect, WATER_Z);
     if (m.opened.length) this.openedBerths.set(key, m.opened);
+    pageFrameBudget()?.close('openings-end');
     return m.geo;
   }
 

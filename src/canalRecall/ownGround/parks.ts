@@ -76,6 +76,13 @@ export function decodeLine(e: readonly number[]): Vec2[] {
 const SURFACE_STEP = 64;
 /** Grid cells filed per SurfaceIndex step at most (a step also ends after SURFACE_STEP surfaces). */
 const CELL_STEP = 512;
+/**
+ * The steps of a paced index (SurfaceIndex.pacedSteps, lane hitch-aerial-ground 2026-11-30): its pacer yields only
+ * between steps, and from the air a 64-surface step of a 3x3's road polygons ran up to 23 ms (`deck-edges-index`).
+ * A step ends after FINE_SURFACE_STEP surfaces or FINE_CELL_STEP grid cells; the pacer still batches steps into
+ * PACE_BUDGET_MS slices, so finer steps only add places to stop. Same polygons, same order.
+ */
+const FINE_SURFACE_STEP = 8, FINE_CELL_STEP = 128;
 /** A 25 m grid cell's key: exact for |gx|, |gy| < 2^20 cells (26,000 km), so the same cells as the old string key. */
 const gridKey = (gx: number, gy: number) => gx * 2_097_152 + gy;
 /** encodedLineBox per encoded ring (the same cell's rings are boxed by every planning index of its 3x3). */
@@ -639,19 +646,20 @@ export class SurfaceIndex<S extends { r: EncodedLine[] } = ParksCell['surfaces']
   private input: { cells: readonly ({ surfaces: readonly S[] } | null | undefined)[]; keep: (s: S) => boolean; within?: readonly [number, number, number, number] } | null;
 
   /** Index the constructor's cells, yielding every SURFACE_STEP surfaces looked at. Runs once. */
-  *indexSteps(): Generator<void, void, void> {
+  *indexSteps(fine = false): Generator<void, void, void> {
     const input = this.input;
     if (!input) return;
     this.input = null;
     const { cells, keep, within } = input;
     const seen = new Set<{ surfaces: readonly S[] }>();
     let looked = 0, filed = 0;
+    const surfaceStep = fine ? FINE_SURFACE_STEP : SURFACE_STEP, cellStep = fine ? FINE_CELL_STEP : CELL_STEP;
     for (const c of cells) {
       if (!c || seen.has(c)) continue;
       seen.add(c);
       for (const s of c.surfaces) {
         // A step also ends after CELL_STEP grid cells filed: one long road polygon's box covers hundreds (lane E6 #219).
-        if (++looked % SURFACE_STEP === 0 || filed >= CELL_STEP) { filed = 0; yield; }
+        if (++looked % surfaceStep === 0 || filed >= cellStep) { filed = 0; yield; }
         if (!keep(s)) continue;
         // Past `within`: skipped before decoding (a planning index over a 3x3 keeps a few dozen of its thousands, #129).
         if (within && c !== cells[0] && s.r.length) {
@@ -675,8 +683,8 @@ export class SurfaceIndex<S extends { r: EncodedLine[] } = ParksCell['surfaces']
   }
 
   /** Build an index as a sequence of tasks: `pace()` between steps (groundStore's pacer). */
-  static async pacedSteps<I extends SurfaceIndex<any>>(index: I, pace: () => Promise<void>): Promise<I> {
-    const steps = index.indexSteps();
+  static async pacedSteps<I extends SurfaceIndex<any>>(index: I, pace: () => Promise<void>, fine = false): Promise<I> {
+    const steps = index.indexSteps(fine);
     for (;;) { if (steps.next().done) return index; await pace(); }
   }
   /** Decoded rings of polygon `k` (outer first). */

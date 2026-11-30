@@ -105,7 +105,7 @@ export function residentSummary(samples: readonly ResidentSample[]): ResidentSum
 
 /** Per-kind statistics of recorder marks (kinds with step ids, e.g. `tiles-publish`, split as `kind:id`). */
 export interface MarkStat { n: number; perMin: number; p50: number; p90: number; max: number; sum: number }
-const SPLIT_BY_ID: ReadonlySet<string> = new Set(['tiles-publish']);
+const SPLIT_BY_ID: ReadonlySet<string> = new Set(['tiles-publish', 'ground-slice']);
 export function markStats(marks: readonly { t: number; ms: number; kind: string; id?: string | null }[], since: number, minutes: number, split: ReadonlySet<string> = SPLIT_BY_ID): Record<string, MarkStat> {
   const by: Record<string, number[]> = {};
   for (const m of marks) {
@@ -121,6 +121,72 @@ export function markStats(marks: readonly { t: number; ms: number; kind: string;
     out[k] = { n: s.length, perMin: minutes > 0 ? r1(s.length / minutes) : 0, p50: r1(q(s, 0.5)), p90: r1(q(s, 0.9)), max: r1(s[s.length - 1]), sum: r1(s.reduce((x, y) => x + y, 0)) };
   }
   return out;
+}
+
+/**
+ * The ground's arrival over a ride (lane hitch-aerial-ground 2026-11-30, David: "roads take a while to pop in and I see
+ * water first"): the own ground draws roads only once a cell is installed (the far ring and the basemap under it have
+ * none). `samples`: once a second, whether the rider's cell is installed and dissolved in, how many of its 3x3 the ring
+ * wants are not, and the cells asked and not installed. `cells`: each install during the ride (gameGround.ts
+ * startup.cells), its ask-to-install latency and the worker's split.
+ */
+export interface GroundSample { t: number; aerial?: boolean; riderIn: boolean | null; blockMissing: number; pending: number; queued: number }
+export interface GroundCellInstall { key: string; installedAt: number; latencyMs: number | null; waitMs?: number | null; inputMs?: number; buildMs?: number; tileMs?: number; queuedMs?: number | null; installMs?: number }
+export interface GroundArrivalSummary {
+  samples: number; aerialSamples: number;
+  /** Share of samples whose rider cell had no installed ground (roads absent under the rider). */
+  riderMissingShare: number;
+  /** Share of samples with a wanted 3x3 cell not installed. */
+  blockMissingShare: number;
+  pendingP50: number; pendingMax: number;
+  installs: number;
+  latency: { p50: number; p90: number; max: number } | null;
+  /** Medians of the install's split: worker queue wait, data in, build, tiles, main-thread install queue, install. */
+  split: Record<string, number | null>;
+}
+const pct = (s: readonly number[], p: number) => s[Math.min(s.length - 1, Math.floor(p * s.length))];
+export function groundArrivalSummary(samples: readonly GroundSample[], cells: readonly GroundCellInstall[], since = -Infinity): GroundArrivalSummary {
+  const ss = samples.filter(s => s.t >= since && s.riderIn !== null);
+  const pend = ss.map(s => s.pending).sort((a, b) => a - b);
+  const ins = cells.filter(c => c.installedAt >= since);
+  const lat = ins.map(c => c.latencyMs).filter((v): v is number => v != null).sort((a, b) => a - b);
+  const med = (k: keyof GroundCellInstall) => { const v = ins.map(c => c[k]).filter((x): x is number => typeof x === 'number').sort((a, b) => a - b); return v.length ? pct(v, 0.5) : null; };
+  const share = (n: number) => (ss.length ? +(n / ss.length).toFixed(3) : 0);
+  return {
+    samples: ss.length, aerialSamples: ss.filter(s => s.aerial).length,
+    riderMissingShare: share(ss.filter(s => !s.riderIn).length), blockMissingShare: share(ss.filter(s => s.blockMissing > 0).length),
+    pendingP50: pend.length ? pct(pend, 0.5) : 0, pendingMax: pend.length ? pend[pend.length - 1] : 0,
+    installs: ins.length,
+    latency: lat.length ? { p50: Math.round(pct(lat, 0.5)), p90: Math.round(pct(lat, 0.9)), max: Math.round(lat[lat.length - 1]) } : null,
+    split: { waitMs: med('waitMs'), inputMs: med('inputMs'), buildMs: med('buildMs'), tileMs: med('tileMs'), queuedMs: med('queuedMs'), installMs: med('installMs') },
+  };
+}
+
+/** Share of recorder rows drawn from the air (hitchRecorder.ts HR_FLAG.aerial = 64). */
+export function aerialShareRows(rafs: readonly { flags?: number }[]): number {
+  const n = rafs.filter(r => r.flags != null).length;
+  return n ? +(rafs.filter(r => r.flags != null && (r.flags & 64) !== 0).length / n).toFixed(3) : 0;
+}
+
+/**
+ * The ground's catch-up after the reveal and after each teleport: `rows` are [ms since reveal, rider cell installed
+ * (1/0, -1 unknown), wanted 3x3 cells not installed, cells asked]. For each start (the reveal, then each teleport), how
+ * long until the rider's cell and then its whole wanted 3x3 were installed (null: not within the sampled window).
+ */
+export interface GroundStartCapture { rows: [number, number, number, number][]; teleports: number[] }
+export interface GroundStartSummary { starts: { at: number; riderInMs: number | null; blockInMs: number | null; pendingAtStart: number }[] }
+export function groundStartSummary(c: GroundStartCapture | null): GroundStartSummary | null {
+  if (!c?.rows?.length) return null;
+  const starts = [0, ...c.teleports.filter(t => t > 0)];
+  return {
+    starts: starts.map((at, i) => {
+      const end = starts[i + 1] ?? Infinity;
+      // From the first sample after this start: a teleport stamped just before its move reads the old place for a tick.
+      const rows = c.rows.filter(r => r[0] > at + 150 && r[0] < end && r[1] >= 0);
+      const rider = rows.find(r => r[1] === 1), block = rows.find(r => r[1] === 1 && r[2] === 0);
+      return { at: Math.round(at), riderInMs: rider ? Math.round(rider[0] - at) : null, blockInMs: block ? Math.round(block[0] - at) : null, pendingAtStart: rows[0]?.[3] ?? -1 };
+    }),
+  };
 }
 
 /** One frame's inventory-tree reading: when, crown instances drawn (leaving meshes apart), crown instances dissolving out, from the air. */

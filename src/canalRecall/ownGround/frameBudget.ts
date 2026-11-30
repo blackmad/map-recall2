@@ -50,14 +50,11 @@ export class FrameBudget {
 
   private spentThisFrame(): boolean { return this.spentFrame === this.frame && this.spent >= this.budgetMs; }
 
-  /** A frame began (the page's rAF tick). */
-  onFrame(): void { this.frame++; }
-
   /**
-   * End the current slice of work. `since` is when this slice began (default: the last resume of any slice, which
-   * over-counts idle time between slices, so it can only defer more, never less).
+   * Count the work since `since` (default: the last resume) and mark it as one slice; `step` (the mark's id) names the
+   * step that just ran (lane hitch-aerial-ground 2026-11-30: which step makes a slice long, without a new kind).
    */
-  async yield(since?: number): Promise<void> {
+  private account(since: number | undefined, step: string | undefined): number {
     const t = this.deps.now();
     if (this.spentFrame !== this.frame) { this.spentFrame = this.frame; this.spent = 0; }
     const t0 = since ?? this.resumedAt;
@@ -65,7 +62,25 @@ export class FrameBudget {
     // The slice as a flight-recorder mark (hitchRecorder.ts; the arrival scheduler's future spent()). The budget's own
     // `since` default spans idle time between slices; the mark starts no earlier than the last work the recorder saw.
     const rec = hitchRecorder();
-    if (rec) { const s0 = rec.clipStart(t0); if (t > s0) rec.mark('ground-slice', s0, t - s0); }
+    if (rec) { const s0 = rec.clipStart(t0); if (t > s0) rec.mark('ground-slice', s0, t - s0, 0, step ?? null); }
+    return t;
+  }
+
+  /**
+   * A chain's last step ran (no yield follows it in this chain): count and mark it now, so the next slice, which may be
+   * another chain's, does not carry it. Never waits.
+   */
+  close(step?: string): void { this.resumedAt = this.account(undefined, step); }
+
+  /** A frame began (the page's rAF tick). */
+  onFrame(): void { this.frame++; }
+
+  /**
+   * End the current slice of work. `since` is when this slice began (default: the last resume of any slice, which
+   * over-counts idle time between slices, so it can only defer more, never less).
+   */
+  async yield(since?: number, step?: string): Promise<void> {
+    this.account(since, step);
     if (this.spent >= this.budgetMs) {
       this.deferrals++;
       await this.deps.nextFrame();
@@ -93,6 +108,22 @@ export function groundFrameBudgetMs(search: string): number | null {
 /** `?groundBudgetGate=0`: deferred slices resume without re-checking the frame's budget (lane E5's behaviour). */
 export function groundBudgetGate(search: string): boolean {
   return !/[?&]groundBudgetGate=(0|off)(&|#|$)/.test(search);
+}
+
+/**
+ * `?groundSlices=0` (lane hitch-aerial-ground 2026-11-30, the A/B's off arm) restores, on the page store: the way-deck
+ * claim test walking every flat footprint and decoding every register bridge per plan (claimRings.ts), holeCarry's
+ * crossers converted all at once (crossLines.ts), the paced road indexes' 64-surface steps (parks.ts FINE_SURFACE_STEP),
+ * and a slice resumed from a fetch or a pool decode counted from the last resume of any slice (the idle and other work
+ * before it charged to the ground's budget). Every one gives the same ground; only the slicing differs. On by default.
+ * A worker has no query string: on there (its store answers the same either way).
+ */
+export function groundSlicesFlag(search: string): boolean {
+  return !/[?&]groundSlices=(0|off)(&|#|$)/.test(search);
+}
+let slicesOn: boolean | undefined;
+export function groundSlicesOn(): boolean {
+  return (slicesOn ??= groundSlicesFlag((globalThis as { location?: { search?: string } }).location?.search ?? ''));
 }
 
 const KEY = '__canalRecallGroundFrameBudget';

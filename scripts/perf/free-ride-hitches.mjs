@@ -18,7 +18,7 @@
 // <kind>, phase <name>, script <fn>, gpu <task>, else unattributed; the summary counts hitches per minute and ms by cause.
 //
 //   PORT=4831 node scripts/perf/free-ride-hitches.mjs <out.json> [--route pijp|kinker|pijp-kinker|centre] [--speed max|<px/s>]
-//     [--dpr 2] [--w 1512] [--h 900] [--hz 120] [--hitch 25] [--settle 60] [--max 240] [--qs 'a=1'] [--cpu 4] [--no-gl] [--trace] [--calls] [--raw] [--profile (CPU profile of the ride, <out>.cpuprofile)]
+//     [--dpr 2] [--w 1512] [--h 900] [--hz 120] [--hitch 25] [--settle 60] [--max 240] [--qs 'a=1'] [--cpu 4] [--aerial] [--aerial-zoom 0.12] [--no-gl] [--trace] [--calls] [--raw] [--profile (CPU profile of the ride, <out>.cpuprofile)]
 //     [--tilt 20 | --tilt 0,20 [--tilt-period 4]]
 // --tilt (lane hitch-aerial-trees 2026-11-30): the chase camera's tilt (vectorMap.setCameraTilt, degrees above the chase
 // pitch; the in-game tilt keys) for the ride. One value holds it (20: the chase eye at ~70 deg, from the air: David's
@@ -31,7 +31,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { aerialShare, markStats, residentSummary, summariseHitches, treeVanishes } from './freeRideHitches.ts';
+import { aerialShare, aerialShareRows, groundArrivalSummary, groundStartSummary, markStats, residentSummary, summariseHitches, treeVanishes } from './freeRideHitches.ts';
 import { classifyHitches } from '../../src/canalRecall/engine/hitchClassify.ts';
 
 const argv = process.argv.slice(2);
@@ -62,8 +62,12 @@ ROUTES.centre = [[52.37306, 4.89263], [52.37466, 4.88382], [52.36413, 4.88262], 
 const routeName = opt('route', 'pijp-kinker'), WAYPOINTS = ROUTES[routeName];
 if (!WAYPOINTS) { console.error(`unknown route ${routeName}`); process.exit(2); }
 const qsExtra = opt('qs', '');
+// --aerial (lane hitch-aerial-ground 2026-11-30): ride zoomed out to the air (rendererShared/aerialView.ts), as David's
+// third H ride (97 % of its frames had the recorder's aerial flag). The camera's zoom multiplier: 0.15 and below read
+// aerial at 1512 x 900 (0.2 did not); log.aerialShare says what share of the ride's rows actually were.
+const AERIAL = has('aerial') ? Number(opt('aerial-zoom', '0.12')) : null;
 const TILTS = opt('tilt', null)?.split(',').map(Number) ?? null, TILT_PERIOD_S = Number(opt('tilt-period', '4'));
-const log = { at: new Date().toISOString(), tilt: TILTS, tiltPeriodS: TILTS && TILTS.length > 1 ? TILT_PERIOD_S : null, origin, gamePath: process.env.GAME_PATH ?? '/canal-drive/', route: routeName, dpr: DPR, viewport: [W, H], hz: HZ, hitchMs: HITCH, gl: GL, trace: TRACE, calls: CALLS, qs: qsExtra, bundles: process.env.BUNDLES_DIR ?? null, loadAtStart: la() };
+const log = { at: new Date().toISOString(), aerialZoom: AERIAL, tilt: TILTS, tiltPeriodS: TILTS && TILTS.length > 1 ? TILT_PERIOD_S : null, origin, gamePath: process.env.GAME_PATH ?? '/canal-drive/', route: routeName, dpr: DPR, viewport: [W, H], hz: HZ, hitchMs: HITCH, gl: GL, trace: TRACE, calls: CALLS, qs: qsExtra, bundles: process.env.BUNDLES_DIR ?? null, loadAtStart: la() };
 
 const args = ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu', '--enable-precise-memory-info'];
 if (HZ > 0) args.push('--disable-gpu-vsync', '--disable-frame-rate-limit');
@@ -144,10 +148,25 @@ const tLoad = Date.now();
 await page.goto(`${origin}${process.env.GAME_PATH ?? '/canal-drive/'}${qs}`, { waitUntil: 'commit' });
 await page.waitForFunction(() => { const g = window.canalRecallGame; return g?.state === 4 && g.freeRide && (!g.camera || !g.camera.introOverview); }, null, { timeout: 240_000, polling: 500 });
 log.rideStartS = (Date.now() - tLoad) / 1000;
+// The ground's catch-up from the reveal (David 11-30: "roads take a while to pop in and I see water first"): every 100 ms
+// for 30 s, the rider's cell and its wanted 3x3 installed, the cells asked; `teleport` stamps when the harness moved the rider.
+await page.evaluate(() => {
+  const S = window.__groundStart = { t0: performance.now(), rows: [], teleports: [] };
+  const id = setInterval(() => {
+    const og = window.canalRecallGame?.vectorMap?._ownGround, t = performance.now() - S.t0;
+    if (t > 30000) { clearInterval(id); return; }
+    try {
+      if (!og?.centre || !og.ready) { S.rows.push([t, -1, -1, -1]); return; }
+      const key = og.store.cellAt(og.centre[0], og.centre[1]), on = k => og.resident.has(k) && !og.fading.has(k);
+      const block = og.store.constructor.neighbours(key).filter(k => og.wantedKeys?.has(k));
+      S.rows.push([t, on(key) ? 1 : 0, block.filter(k => !on(k)).length, og.pending.size]);
+    } catch { S.rows.push([t, -1, -1, -1]); }
+  }, 100);
+});
 say(`free ride started after ${log.rideStartS} s`);
 
 // Teleport to the first waypoint, parked; the loader may rebuild its roads around the rider, so place again until it stops.
-const place = () => page.evaluate(([a, b]) => {
+const place = () => page.evaluate(([a, b, aerial]) => {
   const g = window.canalRecallGame, l = g.osmLoader;
   const p = l.latLngToWorld(a[0], a[1]), q = l.latLngToWorld(b[0], b[1]);
   g._quizFreezesRide = () => false; g.player.handleInput = () => {};
@@ -155,13 +174,17 @@ const place = () => page.evaluate(([a, b]) => {
   g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; };
   g.camera.viewMode = 'chase';
   g.camera.resetForRide?.(g.player);
+  if (aerial != null) g.camera.zoom = aerial;
   return `${l._lastCenterLat},${l._lastCenterLng},${l._lastOffsetX},${l._lastOffsetY}`;
-}, [WAYPOINTS[0], WAYPOINTS[1]]);
+}, [WAYPOINTS[0], WAYPOINTS[1], AERIAL]);
+const stampTeleport = () => page.evaluate(() => window.__groundStart?.teleports.push(performance.now() - window.__groundStart.t0));
+await stampTeleport();
 let at = await place();
 for (let r = 0; r < 5; r++) {
   await page.waitForTimeout(3000);
   const now = await page.evaluate(() => { const l = window.canalRecallGame.osmLoader; return `${l._lastCenterLat},${l._lastCenterLng},${l._lastOffsetX},${l._lastOffsetY}`; });
   if (now === at) break;
+  await stampTeleport();
   at = await place();
 }
 const tSettle = Date.now();
@@ -305,12 +328,24 @@ const tRide = Date.now();
 let lastSay = 0;
 // The resident building set each second (the facade layer's list): the publish costs scale with it (log.resident).
 const residentSamples = [];
+// The own ground's arrival each second (freeRideHitches.ts groundArrivalSummary): the rider's cell installed, its 3x3.
+const groundSamples = [];
 for (;;) {
   await page.waitForTimeout(1000);
   const st = await page.evaluate(() => {
     const v = window.canalRecallGame?.vectorMap, tb = v?._threeBuildings, city = v?._completeCity;
-    return { done: window.__hz.done, ridden: window.__hz.ridden, t: performance.now(), buildings: tb?.lastFeatures?.length ?? 0, tiles: city?.cache?.size ?? 0 };
+    const og = v?._ownGround;
+    let ground = null;
+    try {
+      if (og?.centre && og.ready) {
+        const key = og.store.cellAt(og.centre[0], og.centre[1]), on = k => og.resident.has(k) && !og.fading.has(k);
+        const block = og.store.constructor.neighbours(key).filter(k => og.wantedKeys?.has(k));
+        ground = { riderIn: on(key), blockMissing: block.filter(k => !on(k)).length, pending: og.pending.size, queued: og.installQueue.length };
+      }
+    } catch { ground = null; }
+    return { done: window.__hz.done, ridden: window.__hz.ridden, t: performance.now(), buildings: tb?.lastFeatures?.length ?? 0, tiles: city?.cache?.size ?? 0, ground };
   });
+  if (st.ground) groundSamples.push({ t: st.t, ...st.ground });
   residentSamples.push({ t: st.t, buildings: st.buildings, tiles: st.tiles });
   const s = (Date.now() - tRide) / 1000;
   if (s - lastSay >= 15) { lastSay = s; say(`riding ${s.toFixed(0)} s, ${Math.round(st.ridden / 3)} m`); }
@@ -373,6 +408,13 @@ if (recorder.rafs.length) {
   if (has('raw')) raw.recorder = ev;
 }
 log.resident = residentSummary(residentSamples);
+log.groundStart = groundStartSummary(await page.evaluate(() => window.__groundStart ?? null).catch(() => null));
+{
+  const cells = await page.evaluate(() => window.canalRecallGame?.vectorMap?._ownGround?.startup?.cells ?? []).catch(() => []);
+  log.groundArrival = groundArrivalSummary(groundSamples, cells, raw.t0);
+  log.groundCells = cells.filter(c => c.installedAt >= raw.t0).slice(-80);
+}
+if (recorder.rafs.length) log.aerialShare = aerialShareRows(recorder.rafs.filter(r => r.t >= raw.t0));
 log.machineAtEnd = await machineLoad();
 log.hitches = log.summary.hitchList;
 delete log.summary.hitchList;
@@ -380,5 +422,5 @@ log.errors = errors.slice(0, 5);
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
 if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
-console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeVanishes: log.trees?.vanishCount ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
+console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeVanishes: log.trees?.vanishCount ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
 await browser.close();

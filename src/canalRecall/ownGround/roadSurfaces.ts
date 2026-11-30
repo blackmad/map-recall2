@@ -271,8 +271,8 @@ export class RoadIndex extends SurfaceIndex<RoadSurface> {
   /** `within`: the neighbours' polygons only where the build can ask (the cell, its own ways' reach): earcut of the full 3×3 was a fifth of the roads cost. */
   constructor(cells: readonly (RoadCell | null | undefined)[], within?: readonly [number, number, number, number], deferred = false) { super(cells, () => true, within, deferred); }
   /** The same index built a step per task (`pace` between steps). */
-  static paced(cells: readonly (RoadCell | null | undefined)[], within: readonly [number, number, number, number] | undefined, pace: () => Promise<void>): Promise<RoadIndex> {
-    return SurfaceIndex.pacedSteps(new RoadIndex(cells, within, true), pace);
+  static paced(cells: readonly (RoadCell | null | undefined)[], within: readonly [number, number, number, number] | undefined, pace: () => Promise<void>, fine = false): Promise<RoadIndex> {
+    return SurfaceIndex.pacedSteps(new RoadIndex(cells, within, true), pace, fine);
   }
 
   /** Meshes the runtime overrides (parkingIslands): polygon id → mesh. */
