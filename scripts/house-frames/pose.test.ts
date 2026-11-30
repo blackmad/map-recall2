@@ -114,9 +114,9 @@ test('--lists splits into one argv per list, the shared flags kept and --out/--l
 });
 
 test('pinned eyeball poses: a listed pand takes its pinned capture and bad captures; others and an entry pano are kept', () => {
-  const [k, other, own] = withPinnedPoses([{ id: '0363100012165023', notPanos: ['x'] }, { id: '0363100099999999' }, { id: '0363100012171218', pano: 'mine' }], PINNED_POSES);
-  assert.equal(k.pano, 'TMX7316010203-001047_pano_0000_000803', 'Keizersgracht 165023: the clear 2019-01-10 capture at 5.1 m');
-  assert.deepEqual(k.notPanos, ['x', 'TMX7316010203-002980_pano_0000_000022']);
+  const [k, other, own] = withPinnedPoses([{ id: '0363100012168136', notPanos: ['x'] }, { id: '0363100099999999' }, { id: '0363100012171218', pano: 'mine' }], PINNED_POSES);
+  assert.equal(k.pano, 'TMX7316010203-002950_pano_0000_000349', 'Brouwersgracht 168136: the 2023-01-30 far-quay capture (not stale, kept by the 2026-11-30 re-pick)');
+  assert.deepEqual(k.notPanos, ['x', 'TMX7316010203-001543_pano_0000_002803']);
   assert.deepEqual(other, { id: '0363100099999999' });
   assert.equal(own.pano, 'mine');
 });

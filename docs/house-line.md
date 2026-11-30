@@ -3430,9 +3430,12 @@ buffers, expect about +1 MB.
 ### Eyeball poses
 
 `scripts/house-line/benchmark/eyeball-poses.json` pins one good capture per eyeball-set pand, and lists the bad captures
-as `notPanos`. The picks were made by eye from every capture earlier frames runs drew for the pand. Keizersgracht
-0363100012165023's automatic pick, from 2023 on the far quay, sits behind a tree trunk and a portable toilet. The pin is
-F1's clear 2019-01-10 capture at 5.1 m. house:frames applies the file under `--list` and `--pands`, adds the pin's
+as `notPanos`. The picks were made by eye from every capture earlier frames runs drew for the pand. On 2026-11-30 the
+16 pins the recency census (`docs/reports/pano-recency-census-20261129.json`) called stale were re-picked recency-first:
+the newest capture that shows the whole front clearly, an older year only when every newer one is covered (trees in
+leaf, rain drops, poles), and the entry's `why` says which. Keizersgracht 0363100012165023 moved from F1's 2019-01-10
+5.1 m capture (crown clipped) to the leaf-off 2024-11-21 far-quay capture; every 2025 far-quay capture there is behind
+trees in leaf. house:frames applies the file under `--list` and `--pands`, adds the pin's
 `notPanos` to the entry's own, and skips its sight-line filter for a pinned capture. `--no-pinned-poses` ignores the file.
 
 ## Describer D1 (house plan P1 step 1, 2026-11-13)

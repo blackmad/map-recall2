@@ -16,6 +16,12 @@
     },
     {
       "date": "2026-11-30",
+      "title": "Windows on the Victoria Hotel's Damrak wing",
+      "text": "The lower wing of Park Plaza Victoria, along Damrak beside the station, was a blank beige wall. It now has the same arched ground-floor windows, pedimented first-floor windows and cornice as the rest of the hotel.",
+      "where": [4.8983, 52.3765]
+    },
+    {
+      "date": "2026-11-30",
       "title": "The picture stays sharp while the city loads",
       "text": "When a ride stutters because new streets are still arriving, the game no longer answers by blurring the picture and dropping detail for the rest of the ride. It now only lowers detail when the computer itself is too slow to draw the frames. On a fast Mac the city stays at full sharpness. A slow graphics card still gets the lighter settings, about as quickly as before. Street trees are now kept in small patches that come and go on their own, so the game no longer rebuilds every tree on screen when you turn or ride on. That was the most common cause of a stutter on the street."
     },

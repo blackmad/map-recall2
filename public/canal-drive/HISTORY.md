@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Park Plaza Victoria's lower Damrak wing has windows (2026-11-30)
+
+- **Why.** David's note fde8a55a: a windowless beige slab between the brick row and Park Plaza Victoria on Prins Hendrikkade. The executor traced it to the hotel's own model (`victoria-hotel.glb`, pand 0363100012185508): `victoria-hotel-builder.ts` gave windows only to street walls rising above the 17.9 m eave + 1 m, and the lower south-west wing along Damrak tops out at 14.6-16 m.
+- **Now:** any front taller than 11 m gets bays (ground arches, bel-etage under pediments, the second storey; the third needs 16.8 m and stays off this wing), and the low wing gets a plain sandstone cornice on its flat top. Its bays sit at least 1.25 m from each end because the corners carry 0.3 m pilaster returns (a bay 1.0 m in poked the openings gate, 9 > 8); the main fronts keep the 2.4 m pitch and are unchanged.
+- 23,137 -> 24,677 triangles; lod1/lod2 rebuilt. Openings gate offenders identical to before (8 pokes, 12 outside).
+
 ## One label per marked place; no dice scaffolding or ivy (r25-j, 2026-11-29)
 
 - **Why.** David's notes 3d41abb5 and a06617a3 ("sexmuseum label twice", 'double "the movies" label') and cdf3ec11 ("random lines in buildings - green, yellow", Sumatrakade).

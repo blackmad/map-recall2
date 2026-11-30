@@ -1447,13 +1447,13 @@
       "dateSource": "asset-update"
     },
     "concertgebouw.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.334Z",
-      "version": "b6cc70af1215be15",
+      "updatedAt": "2026-11-29T02:38:14.554Z",
+      "version": "64c8d5ca1831377b",
       "dateSource": "asset-update"
     },
     "concertgebouw.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.141Z",
-      "version": "75662ce96cf375a1",
+      "updatedAt": "2026-11-29T02:38:16.655Z",
+      "version": "3e1e745b9317d7bf",
       "dateSource": "asset-update"
     },
     "condomerie": {
@@ -2274,6 +2274,16 @@
     "eden-hotel": {
       "updatedAt": "2026-11-29T04:38:31.396Z",
       "version": "2f630bb3763d0ff4",
+      "dateSource": "asset-update"
+    },
+    "eden-hotel.lod1": {
+      "updatedAt": "2026-11-29T04:42:27.184Z",
+      "version": "517a66d330623eb8",
+      "dateSource": "asset-update"
+    },
+    "eden-hotel.lod2": {
+      "updatedAt": "2026-11-29T04:42:27.684Z",
+      "version": "246f6e1dc02c94c4",
       "dateSource": "asset-update"
     },
     "eerste-openluchtschool": {
@@ -6441,6 +6451,16 @@
       "version": "7ccdb299e88a6384",
       "dateSource": "asset-update"
     },
+    "prinsengracht-808.lod1": {
+      "updatedAt": "2026-11-29T03:42:34.703Z",
+      "version": "06c3eac24b27bd0e",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-808.lod2": {
+      "updatedAt": "2026-11-29T03:42:35.289Z",
+      "version": "a806cf2ea2da4781",
+      "dateSource": "asset-update"
+    },
     "pulitzer-amsterdam": {
       "updatedAt": "2026-10-20T10:14:54.042Z",
       "version": "a4cfccd473d8830d",
@@ -6727,13 +6747,13 @@
       "dateSource": "asset-update"
     },
     "rijksmuseum.lod1": {
-      "updatedAt": "2026-11-29T01:23:57.675Z",
-      "version": "60b57644dc8a8a42",
+      "updatedAt": "2026-11-29T04:47:02.264Z",
+      "version": "801bf03ebbf0f656",
       "dateSource": "asset-update"
     },
     "rijksmuseum.lod2": {
-      "updatedAt": "2026-11-29T01:23:57.675Z",
-      "version": "5a2caf2b742c0d17",
+      "updatedAt": "2026-11-29T04:47:06.499Z",
+      "version": "f42bea241205bfb0",
       "dateSource": "asset-update"
     },
     "rinus-michelslaan-1": {
@@ -6799,6 +6819,16 @@
     "rokin-102-leesmuseum": {
       "updatedAt": "2026-11-29T03:11:02.906Z",
       "version": "a7e386f19719b967",
+      "dateSource": "asset-update"
+    },
+    "rokin-102-leesmuseum.lod1": {
+      "updatedAt": "2026-11-29T03:42:34.667Z",
+      "version": "fd238f42140523b7",
+      "dateSource": "asset-update"
+    },
+    "rokin-102-leesmuseum.lod2": {
+      "updatedAt": "2026-11-29T03:42:34.959Z",
+      "version": "7899ab9a4e1a0a61",
       "dateSource": "asset-update"
     },
     "ronde-lutherse-kerk": {
@@ -7419,6 +7449,16 @@
     "spuistraat-172": {
       "updatedAt": "2026-11-29T01:58:40.706Z",
       "version": "2b4568f951ef113f",
+      "dateSource": "asset-update"
+    },
+    "spuistraat-172.lod1": {
+      "updatedAt": "2026-11-29T02:38:14.661Z",
+      "version": "e15fe98711a414d0",
+      "dateSource": "asset-update"
+    },
+    "spuistraat-172.lod2": {
+      "updatedAt": "2026-11-29T02:38:17.013Z",
+      "version": "4c694db9c51f2bcf",
       "dateSource": "asset-update"
     },
     "stadhuis": {
@@ -8077,8 +8117,8 @@
       "dateSource": "asset-update"
     },
     "victoria-hotel": {
-      "updatedAt": "2026-10-20T10:16:53.490Z",
-      "version": "721d98704c685d7f",
+      "updatedAt": "2026-11-30T01:10:33.233Z",
+      "version": "b042ae725fb5ece8",
       "dateSource": "asset-update"
     },
     "victoria-hotel.lod1": {
@@ -8214,6 +8254,16 @@
     "vondelstraat-39": {
       "updatedAt": "2026-11-29T03:21:32.889Z",
       "version": "2ccb8ccb90b044ff",
+      "dateSource": "asset-update"
+    },
+    "vondelstraat-39.lod1": {
+      "updatedAt": "2026-11-29T03:42:34.718Z",
+      "version": "c0ebb660ae84897c",
+      "dateSource": "asset-update"
+    },
+    "vondelstraat-39.lod2": {
+      "updatedAt": "2026-11-29T03:42:35.331Z",
+      "version": "063a2e507f748430",
       "dateSource": "asset-update"
     },
     "vondeltuin": {
@@ -8419,6 +8469,16 @@
     "weesperzijde-23": {
       "updatedAt": "2026-11-29T03:20:53.294Z",
       "version": "c1a25a4b8f8406b9",
+      "dateSource": "asset-update"
+    },
+    "weesperzijde-23.lod1": {
+      "updatedAt": "2026-11-29T03:42:34.687Z",
+      "version": "5eeeaf0d7fa10bff",
+      "dateSource": "asset-update"
+    },
+    "weesperzijde-23.lod2": {
+      "updatedAt": "2026-11-29T03:42:35.233Z",
+      "version": "6f74adaf74e68742",
       "dateSource": "asset-update"
     },
     "welgelegen": {
