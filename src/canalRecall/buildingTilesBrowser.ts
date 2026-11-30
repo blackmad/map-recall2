@@ -21,6 +21,7 @@
  */
 
 import { BoxGrid } from './engine/boxGrid.js';
+import { hitchBegin, hitchEnd } from './engine/hitchRecorder.js';
 import { IdleBoxGrid, coverGridIdleEnabled } from './engine/idleBoxGrid.js';
 import { dropNestedDuplicates } from './buildingNesting.js';
 import {
@@ -818,11 +819,16 @@ export class BuildingTileStreamer {
       // preload may publish now so geometry is ready before the player arrives.
       if (!this.flushDirty || this.disposed || this.suspended && !this.preloadBounds) return;
       // Style (facade + roof planning) the arrivals a few ms per frame first; publish once all are styled.
-      if (!this.styleWithin(this.hurried ? HURRIED_STYLE_BUDGET_MS : STYLE_BUDGET_MS)) { this.scheduleFlush(); return; }
+      // Hitch recorder: the streamer's own work, `tiles-publish` with its step as the id (styling slice, flush).
+      hitchBegin();
+      let styledAll: boolean;
+      try { styledAll = this.styleWithin(this.hurried ? HURRIED_STYLE_BUDGET_MS : STYLE_BUDGET_MS); } finally { hitchEnd('tiles-publish', 0, 'style'); }
+      if (!styledAll) { this.scheduleFlush(); return; }
       this.flushDirty = false;
       const hurried = this.hurried;
       this.hurried = false;
-      this.flush(hurried);
+      hitchBegin();
+      try { this.flush(hurried); } finally { hitchEnd('tiles-publish', 0, 'flush'); }
     };
     if (this.hurried) setTimeout(run, 0);
     else if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);

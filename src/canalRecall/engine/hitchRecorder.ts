@@ -21,6 +21,10 @@ export const HITCH_KINDS = [
   'ground-slice', 'ground-install', 'bases-buildings', 'bases-baked', 'bases-extras', 'features-set', 'detail-regroup',
   'tree-rebuild', 'ribbon-rebuild', 'label-place', 'shadow-redraw', 'notch-step', 'pixel-ratio-step', 'tier-probe',
   'program', 'upload', 'worker-message', 'reroute', 'gc-canary', 'loaf', 'hitch-key', 'pause', 'forced', 'other',
+  // The building-tile streamer's own publish work (buildingTilesBrowser.ts), its step in the mark's id: `style` (facade +
+  // roof styling slices), `flush` (the resident list handed on), `deliver` (the game's feature listeners besides the
+  // facade regroup, which marks itself `features-set`). The last free slot: the next kind needs a wider mask.
+  'tiles-publish',
 ] as const;
 export type HitchKind = typeof HITCH_KINDS[number];
 const KIND_INDEX: Record<string, number> = Object.create(null);

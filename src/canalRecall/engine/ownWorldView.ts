@@ -790,8 +790,8 @@ export class OwnWorldView implements WorldViewOracles {
       if (!(await city.probe())) { this.fail('buildings', 'tiles not published'); return; }
       const deliverFeatures = (features: any[]) => {
         this._tileFeatures = features;
-        this._overview?.setFootprints(features);
-        this.extras.setBuildingFeatures(features);
+        hitchBegin();
+        try { this._overview?.setFootprints(features); this.extras.setBuildingFeatures(features); } finally { hitchEnd('tiles-publish', 0, 'deliver'); }
         try { this._threeBuildings.setFeatures(features); } catch (error) { console.warn('[engine] facade sync failed', error); }
       };
       // `?arrivalPace=features` (engine/arrivalPace.ts, lane R4-E #248): from the air, one delivery per gap, the latest set.
