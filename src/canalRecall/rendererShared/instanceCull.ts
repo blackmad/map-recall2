@@ -127,7 +127,7 @@ function upload(attribute: any, count: number): void {
 }
 
 /** Whether a sphere meets all six planes (three Frustum.intersectsSphere, unrolled over plain numbers). */
-function meets(planes: any[], x: number, y: number, z: number, r: number): boolean {
+export function meets(planes: any[], x: number, y: number, z: number, r: number): boolean {
   for (let p = 0; p < 6; p++) {
     const pl = planes[p], nrm = pl.normal;
     if (nrm.x * x + nrm.y * y + nrm.z * z + pl.constant < -r) return false;

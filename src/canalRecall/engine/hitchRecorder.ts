@@ -57,7 +57,17 @@ export const FRAME_SLOTS = 8192;
 export const EVENT_SLOTS = 2048;
 export const LOAF_SLOTS = 64;
 export const HEAP_SLOTS = 512;
-export const LABEL_SLOTS = 256;
+/**
+ * The label table's capacity. Labels are interned, never recycled while a ring row points at them (format v2): v1 reused
+ * 256 slots as a ring while older LoAF and event rows still pointed at them, so 26-35 % of LoAF script ms in David's
+ * 11-29 dumps decoded with stale landmark names. When the table is full, slots no ring row refers to are freed; if
+ * none is, a new label reads LABEL_OTHER.
+ */
+export const LABEL_SLOTS = 4096;
+/** The overflow label's index (slot 1; 0 = none). */
+export const LABEL_OTHER = 1;
+/** The dump format: 2 = interned labels, bpTop as Uint16 (v1: a 256-slot ring, bpTop Uint8). Both decode alike. */
+export const DUMP_VERSION = 2;
 /** A mark is stored as an event from this many ms or bytes; smaller work still adds to its frame's ms and mask. */
 export const EVENT_MIN_MS = 0.5;
 export const EVENT_MIN_BYTES = 64 * 1024;
@@ -81,7 +91,7 @@ export class HitchRecorder {
   readonly cpu = new Uint16Array(FRAME_SLOTS);
   readonly flags = new Uint8Array(FRAME_SLOTS);
   readonly ph = new Uint16Array(FRAME_SLOTS * 8);
-  readonly bpTop = new Uint8Array(FRAME_SLOTS);
+  readonly bpTop = new Uint16Array(FRAME_SLOTS);
   readonly bpMs = new Uint16Array(FRAME_SLOTS);
   readonly arrMs = new Uint16Array(FRAME_SLOTS);
   readonly arrMask = new Uint32Array(FRAME_SLOTS);
@@ -122,8 +132,12 @@ export class HitchRecorder {
   private heapDistinct = 0;
   private lastHeap = -1;
   // ---- labels: strings by reference; 0 = none ----
-  readonly labels: (string | null)[] = new Array(LABEL_SLOTS).fill(null);
-  private labelHead = 1;
+  readonly labels: (string | null)[] = [null, 'other'];
+  private readonly labelIndex = new Map<string, number>([['other', LABEL_OTHER]]);
+  /** Freed slots (by collectLabels), reused before the table grows. */
+  private readonly labelFree: number[] = [];
+  /** Labels that fell back to LABEL_OTHER (the table full of referenced labels). */
+  labelOverflows = 0;
   // ---- the frame in progress ----
   private inFrame = false;
   private row = 0;
@@ -318,14 +332,38 @@ export class HitchRecorder {
    * last resume of any slice" (ownGround/frameBudget.ts) cannot have begun before main-thread work that ran after it.
    */
   clipStart(t0: number): number { return t0 > this.d[8] ? t0 : this.d[8]; }
-  /** The label table index of `s` (by reference first, then by value), adding it when new. Allocation-free when present. */
+  /** The label table index of `s`, interned (a Map hit: allocation-free when present). Never recycled while a row refers to it. */
   labelOf(s: string): number {
+    const have = this.labelIndex.get(s);
+    if (have !== undefined) return have;
     const L = this.labels;
-    for (let i = 1; i < LABEL_SLOTS; i++) if (L[i] === s) return i;
-    const i = this.labelHead;
+    let i = this.labelFree.pop();
+    if (i === undefined) {
+      if (L.length >= LABEL_SLOTS) { this.collectLabels(); i = this.labelFree.pop(); }
+      if (i === undefined) {
+        if (L.length >= LABEL_SLOTS) { this.labelOverflows++; return LABEL_OTHER; }
+        i = L.length;
+      }
+    }
     L[i] = s;
-    this.labelHead = i + 1 >= LABEL_SLOTS ? 1 : i + 1;
+    this.labelIndex.set(s, i);
     return i;
+  }
+  /** Free every slot no live ring row (event ids, LoAF script ids, beforeRender tops) refers to. Runs only when the table is full. */
+  collectLabels(): void {
+    const L = this.labels, used = new Uint8Array(L.length);
+    used[0] = 1; used[LABEL_OTHER] = 1;
+    const ne = Math.min(this.events, EVENT_SLOTS), nl = Math.min(this.loafs, LOAF_SLOTS) * 3, nf = Math.min(this.frames + (this.inFrame ? 1 : 0), FRAME_SLOTS);
+    for (let k = 0; k < ne; k++) used[this.eid[k]] = 1;
+    for (let k = 0; k < nl; k++) used[this.lsid[k]] = 1;
+    for (let k = 0; k < nf; k++) used[this.bpTop[k]] = 1;
+    this.labelFree.length = 0;
+    for (let i = L.length - 1; i >= 2; i--) if (!used[i]) {
+      const s = L[i];
+      if (s !== null) this.labelIndex.delete(s);
+      L[i] = null;
+      this.labelFree.push(i);
+    }
   }
 
   // ---- off-frame evidence ----
@@ -405,7 +443,7 @@ export class HitchRecorder {
     const end = this.now(), from = end - seconds * 1000;
     return {
       header: {
-        v: 1, from, end, period: this.period, origin: this.origin, keyTimes: this.keyTimes.filter(k => k >= from),
+        v: DUMP_VERSION, from, end, period: this.period, origin: this.origin, keyTimes: this.keyTimes.filter(k => k >= from),
         heapPrecise: this.heapPrecise(), kinds: [...HITCH_KINDS], phaseSlots: [...PHASE_SLOTS], invokers: [...INVOKERS],
         flags: { ...HR_FLAG }, units: { lag: 0.02, cpu: 0.02, ph: 0.02, bpMs: 0.02, arrMs: 0.02, upKB: 1, pr: 1 / 64, brg: 0.01, v: 0.01 },
         ...header,

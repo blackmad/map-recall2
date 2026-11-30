@@ -2,7 +2,7 @@
 // a decoded dump exactly as it reads the live rings.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { HitchRecorder, HR_FLAG, FRAME_SLOTS, decodeDump, hitchMark, hitchRecorder, resetHitchRecorderForTests, DUMP_MAX_CHARS } from './hitchRecorder';
+import { HitchRecorder, HR_FLAG, FRAME_SLOTS, decodeDump, hitchMark, hitchRecorder, resetHitchRecorderForTests, DUMP_MAX_CHARS, DUMP_VERSION, LABEL_SLOTS, LABEL_OTHER } from './hitchRecorder';
 import { classifyHitches, evidenceOf } from './hitchClassify';
 
 type Heap = { total_allocated_bytes?: number };
@@ -150,4 +150,45 @@ test('?hitchRecorder=0 turns every mark into a no-op', () => {
     hitchMark('chunk-install', 0, 5, 0, 'x');
     assert.equal(rec.events, 1);
   } finally { g.location = had; resetHitchRecorderForTests(undefined); }
+});
+
+test('labels are interned, never recycled while a row points at them (v1 reused 256 slots as a ring)', async () => {
+  const clock = { t: 1000 };
+  const rec = new HitchRecorder(() => clock.t);
+  drive(rec, 4, clock);
+  // 600 distinct landmark names, each a stored mark, and LoAF rows naming 3 scripts each: v1 wrapped at 256.
+  for (let i = 0; i < 600; i++) { rec.mark('landmark-add', clock.t, 2, 0, `landmark-${i}`); clock.t += 1; }
+  for (let i = 0; i < 60; i++) { rec.loaf(clock.t, 60, 10, 0, 0, [0, 1, 2].map(s => ({ ms: 10 + s, label: `script-${i}-${s}`, inv: 2 }))); clock.t += 1; }
+  drive(rec, 4, clock);
+  const d = await decodeDump(await rec.dumpLast(60));
+  assert.equal(d.header.v, DUMP_VERSION);
+  const ev = evidenceOf(d);
+  const ids = ev.marks.filter(m => m.kind === 'landmark-add').map(m => m.id);
+  assert.deepEqual(ids, Array.from({ length: 600 }, (_, i) => `landmark-${i}`));
+  assert.deepEqual(ev.loaf!.flatMap(l => l.scripts.map(s => s.fn)), Array.from({ length: 60 }, (_, i) => [0, 1, 2].map(s => `script-${i}-${s}`)).flat());
+  // Present labels are found again, not added twice.
+  assert.equal(rec.labelOf('landmark-7'), rec.labelOf('landmark-7'));
+});
+
+test('a full label table frees only slots no ring row refers to; with none free a new label reads "other"', () => {
+  const clock = { t: 1000 };
+  const rec = new HitchRecorder(() => clock.t);
+  // Fill the table with labels the event ring then overwrites: they become free.
+  for (let i = 0; i < LABEL_SLOTS; i++) { rec.mark('landmark-add', clock.t, 2, 0, `old-${i}`); clock.t += 1; }
+  for (let i = 0; i < 2048; i++) { rec.mark('landmark-add', clock.t, 2, 0, `live-${i % 64}`); clock.t += 1; }
+  const before = rec.labels.length;
+  const id = rec.labelOf('fresh');
+  assert.ok(id > 1 && rec.labels.length === before, 'a freed slot is reused, the table does not grow past its cap');
+  assert.equal(rec.labels[id], 'fresh');
+  // Every live event still decodes to its own name.
+  const ev = evidenceOf(rec.evidence(3600));
+  assert.ok(ev.marks.length >= 2048 - 1);
+  for (const m of ev.marks.slice(-64)) assert.match(m.id!, /^live-\d+$/);
+  assert.deepEqual(ev.marks.slice(-64).map(m => m.id), Array.from({ length: 64 }, (_, i) => `live-${i}`));
+  // A table full of referenced labels: every frame row's beforeRender top a distinct label.
+  const full = new HitchRecorder(() => clock.t);
+  for (let i = 0; i < FRAME_SLOTS; i++) { full.frameBegin(clock.t); full.beforeRenderTop(full.labelOf(`participant-${i}`), 1); full.frameEnd(HR_FLAG.drawn, info); clock.t += 8; }
+  assert.equal(full.labelOf('one-too-many'), LABEL_OTHER);
+  assert.equal(full.labels[LABEL_OTHER], 'other');
+  assert.ok(full.labelOverflows >= 1);
 });

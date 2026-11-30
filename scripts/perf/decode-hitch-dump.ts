@@ -1,36 +1,48 @@
 // Decode a hitch recorder dump (engine/hitchRecorder.ts, smoothness P-A) and print the one classifier's summary.
 //
-//   npx tsx scripts/perf/decode-hitch-dump.ts <file> [--json] [--hitches N]
+//   npx tsx scripts/perf/decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union]
 //
 // <file> is any of: a raw "hr1:..." string; a dev-server dump (artifacts/perf/hitch-dumps/<iso>.json, `{ dump, machine }`);
 // a feedback note (`context.hitch`), or the feedback queue's JSON (an array of notes, or `{ notes: [...] }`): every
 // note with a `context.hitch` is decoded. Prints per-minute counts at 25 / 34 / 50 / 100 ms (snapped holds), the
 // longest frame, cadence breaks, slot overruns, ms by class and by arrival kind, and the longest hitches.
+// Several files may be given. `--union` merges every dump found by page load (scripts/perf/hitchUnion.ts: the time origin
+// is the header's loadWall, else wall time minus the last stamp; rAF rows de-duplicated by stamp) and prints one summary
+// per load. Dump v1 (before 2026-11-30) recycled its 256 label slots, so its LoAF and mark names may be stale; v2 interns them.
 import fs from 'node:fs';
 import { decodeDump } from '../../src/canalRecall/engine/hitchRecorder.ts';
 import { classifyHitches, evidenceOf, type HitchSummary } from '../../src/canalRecall/engine/hitchClassify.ts';
+import { unionByLoad, type UnionInput } from './hitchUnion.ts';
 
 const argv = process.argv.slice(2);
-const file = argv.find(a => !a.startsWith('--'));
-if (!file) { console.error('usage: decode-hitch-dump.ts <file> [--json] [--hitches N]'); process.exit(2); }
-const asJson = argv.includes('--json');
-const nHitches = Number(argv[argv.indexOf('--hitches') + 1]) || 12;
+const nAt = argv.indexOf('--hitches');
+const files = argv.filter((a, i) => !a.startsWith('--') && !(nAt >= 0 && i === nAt + 1));
+if (!files.length) { console.error('usage: decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union]'); process.exit(2); }
+const asJson = argv.includes('--json'), union = argv.includes('--union');
+const nHitches = Number(argv[nAt + 1]) || 12;
 
-interface Found { label: string; dump: string; machine?: unknown; text?: string }
-function findDumps(raw: string): Found[] {
+interface Found { label: string; dump: string; machine?: unknown; text?: string; wall?: number | null }
+const wallOf = (o: any): number | null => {
+  for (const v of [o?.at, o?.createdAt, o?.note?.createdAt]) {
+    const t = typeof v === 'string' ? Date.parse(v) : typeof v === 'number' ? v : typeof v?._seconds === 'number' ? v._seconds * 1000 : NaN;
+    if (Number.isFinite(t)) return t;
+  }
+  return null;
+};
+function findDumps(raw: string, file: string): Found[] {
   const t = raw.trim();
-  if (t.startsWith('hr1:')) return [{ label: file!, dump: t }];
+  if (t.startsWith('hr1:')) return [{ label: file, dump: t }];
   const j = JSON.parse(t);
   const out: Found[] = [];
   const visit = (o: any, label: string) => {
     if (!o || typeof o !== 'object') return;
-    if (typeof o.dump === 'string' && o.dump.startsWith('hr1:')) { out.push({ label, dump: o.dump, machine: o.machine, text: o.text }); return; }
+    if (typeof o.dump === 'string' && o.dump.startsWith('hr1:')) { out.push({ label, dump: o.dump, machine: o.machine, text: o.text, wall: wallOf(o) }); return; }
     const h = o.context?.hitch ?? o.note?.context?.hitch;
-    if (typeof h === 'string' && h.startsWith('hr1:')) { out.push({ label: o.id ?? o.noteId ?? label, dump: h, text: o.text ?? o.note?.text }); return; }
+    if (typeof h === 'string' && h.startsWith('hr1:')) { out.push({ label: o.id ?? o.noteId ?? label, dump: h, text: o.text ?? o.note?.text, wall: wallOf(o) }); return; }
     if (Array.isArray(o)) o.forEach((x, i) => visit(x, `${label}[${i}]`));
     else for (const k of ['notes', 'items', 'queue']) if (Array.isArray(o[k])) o[k].forEach((x: unknown, i: number) => visit(x, `${k}[${i}]`));
   };
-  visit(j, file!);
+  visit(j, file);
   return out;
 }
 
@@ -39,6 +51,7 @@ function print(f: Found, header: Record<string, unknown>, s: HitchSummary) {
   console.log(`\n== ${f.label}`);
   if (f.text) console.log(`   note: ${f.text}`);
   const h = header;
+  if (Number(h.v ?? 1) < 2) console.log('   dump v1: labels were a recycled 256-slot ring; LoAF and mark names may be stale');
   console.log(`   build ${h.build ?? '?'} · page ${h.page ?? '?'} · dpr ${h.dpr ?? '?'} · pixel ratio ${h.pixelRatio ?? '?'} · cap ${h.cap ?? 'off'} · notch ${h.notch ?? '?'} · heap precise ${h.heapPrecise ?? '?'}`);
   if (f.machine) console.log(`   machine ${JSON.stringify(f.machine).slice(0, 300)}`);
   console.log(`   ${s.minutes} min, ${s.frames} rAF rows, ${s.drawn} drawn, period ${s.period} ms, n* ${s.nStar}, ${s.judged} judged, ${s.pauses} pauses`);
@@ -55,10 +68,20 @@ function print(f: Found, header: Record<string, unknown>, s: HitchSummary) {
     console.log(`   ${String(x.atS).padStart(7)} s  ${String(x.ms).padStart(6)} ms (hold ${x.holdMs})  ${x.cause}  parts ${JSON.stringify(x.parts)}${x.afterStepMs != null ? `  after step ${x.afterStepMs} ms` : ''}`);
 }
 
-const found = findDumps(fs.readFileSync(file, 'utf8'));
+const found = files.flatMap(file => findDumps(fs.readFileSync(file, 'utf8'), file));
 if (!found.length) { console.error('no "hr1:" dump found'); process.exit(1); }
 const results = [];
-for (const f of found) {
+if (union) {
+  const inputs: UnionInput[] = [];
+  for (const f of found) { const d = await decodeDump(f.dump); inputs.push({ label: f.label, header: d.header, evidence: evidenceOf(d), wall: f.wall ?? null }); }
+  for (const load of unionByLoad(inputs)) {
+    const s = load.summary;
+    const at = load.origin != null ? new Date(load.origin).toISOString() : 'unknown (no wall time)';
+    const label = `load at ${at}: ${load.labels.length} dumps, windows ${load.windows.map(w => `${w.fromS}-${w.toS} s`).join(', ')}`;
+    results.push({ origin: load.origin, labels: load.labels, windows: load.windows, summary: { ...s, hitchList: [...s.hitchList].sort((a, b) => b.ms - a.ms).slice(0, nHitches) } });
+    if (!asJson) print({ label, dump: '' }, { ...(inputs.find(x => x.label === load.labels[0])?.header ?? {}), keyTimes: undefined }, s);
+  }
+} else for (const f of found) {
   const d = await decodeDump(f.dump);
   const s = classifyHitches(evidenceOf(d));
   results.push({ label: f.label, header: d.header, chars: f.dump.length, summary: { ...s, hitchList: s.hitchList.slice(0, nHitches) } });

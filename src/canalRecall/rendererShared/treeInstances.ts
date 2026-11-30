@@ -41,7 +41,7 @@ export type TreeEmit<T extends TreeRecord> = (tree: T, push: (key: string, item:
 
 export type Bounds = { west: number; south: number; east: number; north: number };
 
-type Group = { key: string; count: number; matrices: Float32Array; baseZ: Float64Array; colours: Float32Array; tree: Uint32Array; seq: Uint32Array; segAt: Int32Array; segs: Float64Array };
+export type TreeInstanceGroup = { key: string; count: number; matrices: Float32Array; baseZ: Float64Array; colours: Float32Array; tree: Uint32Array; seq: Uint32Array; segAt: Int32Array; segs: Float64Array };
 
 /** A source's compiled instances: one tile (or the allotment canopy) at one canopy variant. */
 export class TreeInstanceSource {
@@ -51,13 +51,13 @@ export class TreeInstanceSource {
   readonly authored: Uint8Array;
   readonly archetype: Uint16Array;
   readonly archetypes: string[];
-  readonly groups: Group[];
+  readonly groups: TreeInstanceGroup[];
   /** The kept trees' extent. */
   readonly bbox: Bounds;
   /** Per kept tree: its ground lift and the ground revision it was read at (0: never). */
   readonly z0: Float64Array;
   readonly z0Rev: Float64Array;
-  constructor(readonly records: readonly TreeRecord[], lng: number[], lat: number[], authored: number[], archetype: number[], archetypes: string[], groups: Group[]) {
+  constructor(readonly records: readonly TreeRecord[], lng: number[], lat: number[], authored: number[], archetype: number[], archetypes: string[], groups: TreeInstanceGroup[]) {
     this.lng = Float64Array.from(lng); this.lat = Float64Array.from(lat);
     this.authored = Uint8Array.from(authored); this.archetype = Uint16Array.from(archetype); this.archetypes = archetypes;
     this.groups = groups;
@@ -109,15 +109,25 @@ export function segmentInto(out: Float32Array, o: number, seg: ArrayLike<number>
 
 /** Compile one source's trees: `emit` pushes each tree's instances (ground lift 0) as the legacy loop appends them. */
 export function compileTreeSource<T extends TreeRecord>(trees: readonly T[], emit: TreeEmit<T>): TreeInstanceSource {
+  const it = compileTreeSourceSliced(trees, emit, Infinity);
+  for (;;) { const r = it.next(); if (r.done) return r.value; }
+}
+
+/**
+ * compileTreeSource in slices (lane trees-tiles, 2026-11-30): yields after every `step` trees emitted and every `step`
+ * instances composed, so a caller can spread one tile's compile over idle slices. The result is compileTreeSource's.
+ */
+export function* compileTreeSourceSliced<T extends TreeRecord>(trees: readonly T[], emit: TreeEmit<T>, step = 256): Generator<void, TreeInstanceSource> {
   const lng: number[] = [], lat: number[] = [], authored: number[] = [], archetype: number[] = [], archetypes: string[] = [], archIndex = new Map<string, number>();
   const pending = new Map<string, { items: TreeInstanceItem[]; tree: number[]; seq: number[] }>();
-  let seq = 0, kept = 0;
+  let seq = 0, kept = 0, done = 0;
   const push = (key: string, item: TreeInstanceItem) => {
     let g = pending.get(key);
     if (!g) pending.set(key, g = { items: [], tree: [], seq: [] });
     g.items.push(item); g.tree.push(kept); g.seq.push(seq++);
   };
   for (const tree of trees) {
+    if (++done % step === 0) yield;
     if (!Number.isFinite(tree.lng) || !Number.isFinite(tree.lat)) continue;
     const mark = seq;
     const info = emit(tree, push);
@@ -127,10 +137,11 @@ export function compileTreeSource<T extends TreeRecord>(trees: readonly T[], emi
     lng.push(tree.lng); lat.push(tree.lat); authored.push(info.authored ? 1 : 0); archetype.push(a);
     kept++;
   }
-  const groups: Group[] = [];
+  const groups: TreeInstanceGroup[] = [];
   for (const [key, g] of pending) {
     const n = g.items.length, matrices = new Float32Array(16 * n), baseZ = new Float64Array(n), colours = new Float32Array(3 * n), segAt = new Int32Array(n).fill(-1), segList: number[] = [];
     for (let i = 0; i < n; i++) {
+      if (++done % step === 0) yield;
       const it = g.items[i];
       composeInto(matrices, 16 * i, it);
       if (it.seg) { segAt[i] = segList.length / 7; segList.push(it.seg[0], it.seg[1], it.seg[2], it.seg[3], it.seg[4], it.seg[5], it.s[0]); }
@@ -241,7 +252,7 @@ export class TreeInstanceCache<T extends TreeRecord> {
 }
 
 /** Instance `k` of `g`, written at `o`, lifted by `z0`: the translation's z, or a segment recomposed from its ends. */
-function lift(out: Float32Array, o: number, g: Group, k: number, z0: number): void {
+export function lift(out: Float32Array, o: number, g: TreeInstanceGroup, k: number, z0: number): void {
   const at = g.segAt[k];
   if (at >= 0 && z0 !== 0) segmentInto(out, o, g.segs.subarray(7 * at, 7 * at + 6), g.segs[7 * at + 6], z0);
   else out[o + 14] = g.baseZ[k] + z0;

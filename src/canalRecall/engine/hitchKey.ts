@@ -113,6 +113,8 @@ export function installHitchRecorder(win?: W): boolean {
       dpr: w.devicePixelRatio ?? null, pixelRatio: g?.vectorMap?.host?.getPixelRatio?.() ?? null, cap: g?.vectorMap?.host?.maxFps ?? null,
       notch: g?.vectorMap?.detailNotch ?? null, city: g?.cityId ?? null, travelMode: g?.travelMode ?? null,
       viewport: [w.innerWidth, w.innerHeight], userAgent: w.navigator?.userAgent?.slice(0, 200) ?? null,
+      // The page load's wall time and the dump's (decode-hitch-dump.ts --union tells page loads apart by them).
+      loadWall: typeof performance !== 'undefined' && Number.isFinite(performance.timeOrigin) ? Math.round(performance.timeOrigin) : null, wall: Date.now(),
     };
   };
   const summaryOf = (s: HitchSnapshot) => classifyHitches(evidenceOf(snapshotDecoded(s)));
