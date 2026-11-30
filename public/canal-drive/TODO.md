@@ -25,8 +25,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **Hitch causes ranked:** Fable checkpoint 3 (`docs/handoffs/fable-cp3-hitch-ranking-answer-20261129.md`) ranks the causes from David's 12 H dumps (89 s, two page loads). 1. Tree rebuilds: 154 a minute, in 75 % of frames ≥ 100 ms. 2. Feature delivery, base slices and single 18–53 MiB chunk uploads. 3. The governor excuse (sharpness only). GPU work is 0.8 % of long-frame ms.
   - **Merged 2026-11-30 (both measured on a loaded machine only):**
     - The governor excuse (`lane/governor-excuse-20261129`, `?governorExcuse=0`): notch 0 / dpr 2 held where the old rule stepped down. The gpuBurn replay is one window later than today. Quiet period: 2 periods after uploads of 16 MiB or more.
-    - Trees, partial (`lane/trees-street-20261129`): rebuilds down 35 %, not 90 %. Reason ids show ground, tile and tile-drop outnumber view rebuilds on the harness ride. The 128 m grid measured worse and is off (`?treesGrid=1`). Next: per-tile add/remove in place of a whole rebuild, and tiles compiled on arrival.
-  - **Recorder bug:** `labelOf` (hitchRecorder.ts:322) recycles 256 label slots while older rows still point at them, so 26–35 % of LoAF script ms carry stale landmark names. Give LoAF and participant names their own non-recycled table.
+    - Trees by cell (`lane/trees-tiles-20261130`, `?treesTiles=0`): street trees compile per tile in idle slices and are kept in 48 m cells; turns and steps never rebuild. Harness: tree rebuild calls 44/min → 0, tree main-thread ms −52 %, instances about −55 %, 0 tree-holding long frames. Totals ≥34 ms rose in 2 of 4 loaded pairs (+2, +8, none holding tree work): **confirm on David's next H dumps**. Earlier partial step (`lane/trees-street-20261129`): rebuilds down 35 %. Reason ids show ground, tile and tile-drop outnumber view rebuilds on the harness ride. The 128 m grid measured worse and is off (`?treesGrid=1`). Next: per-tile add/remove in place of a whole rebuild, and tiles compiled on arrival.
+  - **Recorder labels fixed:** interned, never recycled while referenced (dump v2 with `loadWall`); `npm run perf:decode-hitch-dump -- --union` groups dumps by page load.
   - **Grey walls at Brouwersgracht (#407, needs David):** not a regression. The frame is identical back to 11-22. 1,433 of 1,449 walls in the cell use the unmeasured citywide palette, a third of which is low-saturation. Options: re-weight the palette toward brick for pre-1900, or measure the walls (`docs/handoffs/grey-world-20261129.md`).
   - **Feedback triage:** `docs/handoffs/feedback-triage-20261129-night.md`. Double labels and the Sumatrakade strips went to the shops integrator (lane r25-j). Mine: the Park Plaza beige slab (fde8a55a); the Westerdokskade fence (434f9ae2) and the Lamonggracht footbridge (7c2b76a1), both roads.
 - **First arrivals item once the recorder lands (planning session's recommendation, 2026-11-29; David's remark "Loading all the buildings 2km out just to draw the skyline basically seems ridiculous?"; he has not ruled on the order or on any default):** at street level, landmarks and chunks load at full detail out to `landmarkReachM` (2000 m desktop, 1000 m touch; `landmarks/landmarkResidency.ts:174`), because `chooseLandmarkLevel` / `initialLandmarkLevel` (`landmarkLod.ts:207`, `:219`) choose the level from the view centre's zoom; lod2 is used only from the air. Plan: pick each model's level, including the first one fetched, from its own projected size (`projectedRadiusPx`) with hysteresis. Give ordinary chunks a tighter rule than large-facade landmarks (the 11-27 frames lost detail on Bijenkorf, de l'Europe and the Stopera at 300 m). First fix what draws in a chunk's place (far prisms omit chunk pands; shells lack the exposure-matched colour). Judge on the recorder (arrivals a minute, main-thread parse bytes a minute, arrival-class long frames) on a ride with turns. Keep it behind a flag until David has seen near/far pairs for those three landmarks and two chunk streets.
@@ -39,6 +39,39 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   4. No Fable post-mortem for this pilot.
   - **Budget change:** cap 250k tokens a face (was 150k), so the ring at 6,000–8,000 faces is roughly 1–2 B subscription tokens (was 0.7–1 B). Keep reporting measured tokens per face.
   - Lane `lane/p1-lean-faces-r3-20261129`.
+- **Phase 1 rounds 3–5 (2026-11-29/30 night, residential rows):**
+  - **Measured inputs fixed:**
+    - A model picks the wall family by eye and the measured colour stays inside it (`frontRead.ts`).
+    - Cornice heights read off 0.5 m ruler crops: error 0.84 → 0.17 m on 43 lane rows.
+  - **Compare loop** on judge-held faces.
+  - **Kit added** (all byte-identical when absent):
+    - white transom bands, and the cornice tone measured on the photo;
+    - square or arched heads per crown variant;
+    - a triangle-budget ladder that never drops a house, plus a `plots-drawn` self-check and a `not-drawn` judge tag;
+    - `crownStepCap: point`;
+    - `continuity.atticLines` against invented mansards;
+    - `barsThatFit`;
+    - a white one-axis erker.
+  - **Post-author reconciliation** (`reconcile.ts`): one repair call, then the read is applied in code, with receipts.
+  - **Column check** accepts the wide-bay range.
+  - **Token reserve:** a 25k final-judge reserve inside the 250k cap.
+  - **Results:**
+    - **nassau-145-152 is staged**: judge pass and self-check pass.
+    - ruysch: judge pass, held by the 157939 footprint gate. Blind 65/13 in r4; 38.7/78 mean of 3 in r5, because author runs vary (balconies, cornice).
+    - schuyt: lean mean 26.7/50 against the lane face's 31.0, so the milestone is **not met**; held on plot 1, one pand drawn where the photo has 3–4 fronts.
+    - bilder: held, walls too light.
+    - blasius: held, window count and plot 11.
+    - Faces cost 85–240k tokens. The pilot has spent about 9.4 M of its 20 M.
+  - **Stopped here for David's look:** `node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=/Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r3-20261129`.
+  - **Open:**
+    - multi-front pands (schuyt 1, blasius 11);
+    - author run-to-run variance (freeze an accepted design and only patch it?);
+    - reconcile runs before the compare loop, so a compare patch can undo a reconciled field;
+    - ornate dormers and aedicules;
+    - the white voussoir ground arch;
+    - bilder wall lightness;
+    - an erker without its axes.
+  - **Blind rubric noise** is about ±8 on one image, so judge on three or more fresh samples (`blind-pair --fresh --account`).
 - **Held for David at the pilot:** shop faces (960 pands on 323 un-authored faces carry a retail-template front that a chunk would replace) are held as `retail-conflict`; `ceintuurbaan-157-191` is shown both ways.
 
 ## Engine round 2026-11-27 (P1) — HISTORY round 20261127b; waiting on David's ride
