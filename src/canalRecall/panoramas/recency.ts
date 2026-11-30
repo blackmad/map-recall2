@@ -151,11 +151,11 @@ export type RecencyPick<T> = {
   newestYear: number | null;
   /** Newest year that had a usable candidate. */
   newestUsableYear: number | null;
-  /** The pick is older than the newest year present. */
+  /** The pick is STALE_GAP_YEARS or more older than the newest year present. */
   stale: boolean;
   /** Why an older year won: "fallback: no usable 2025/2024 capture: obliquity 62°". null when the newest year won. */
   fallback: string | null;
-  /** "photo 2019, newest 2025" when stale, else null. */
+  /** "photo 2019, newest 2025" when stale (a gap of STALE_GAP_YEARS or more), else null. */
   note: string | null;
   /** Usable candidates, recency first. */
   ordered: T[];
@@ -176,7 +176,7 @@ export function pickRecencyFirst<T>(items: readonly T[], o: RecencyOptions<T> & 
   const pick = ordered[0] ?? null, py = pick === null ? null : year(pick);
   const all = yearsNewestFirst(items.map(year)), newestYear = all[0] ?? null;
   const newestUsableYear = yearsNewestFirst(usable.map(year))[0] ?? null;
-  return { pick, year: py, newestYear, newestUsableYear, stale: py !== null && newestYear !== null && py < newestYear, fallback: fallbackNote(py, rejected), note: stalePhotoNote(py, newestYear), ordered, rejected };
+  return { pick, year: py, newestYear, newestUsableYear, stale: py !== null && newestYear !== null && newestYear - py >= STALE_GAP_YEARS, fallback: fallbackNote(py, rejected), note: stalePhotoNote(py, newestYear), ordered, rejected };
 }
 
 /** "fallback: no usable 2025/2024 capture: obliquity 62°; glare 20%" for the rejected years newer than `year`. */
@@ -189,7 +189,14 @@ export function fallbackNote(year: number | null, rejected: readonly { year: num
 }
 
 /** "photo 2019, newest 2025" when the capture's year is at least `minGapYears` older than the newest; else null. */
-export function stalePhotoNote(year: number | null | undefined, newestYear: number | null | undefined, minGapYears = 1): string | null {
+/**
+ * A pick is STALE only when a usable capture is at least this many years newer (David 2026-11-30: "decide yourself"). A one-year
+ * gap is usually the foliage window doing its job (Sportstraat: a 2024 leaf-off capture over a 2025 summer one), so it is not flagged.
+ * Same gap as the reach census (scripts/panoramas/reach-census.ts --gap, default 2).
+ */
+export const STALE_GAP_YEARS = 2;
+
+export function stalePhotoNote(year: number | null | undefined, newestYear: number | null | undefined, minGapYears = STALE_GAP_YEARS): string | null {
   if (!year || !newestYear || newestYear - year < minGapYears) return null;
   return `photo ${year}, newest ${newestYear}`;
 }

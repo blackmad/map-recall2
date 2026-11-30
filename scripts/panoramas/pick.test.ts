@@ -58,6 +58,9 @@ test('stale note', () => {
   assert.equal(stalePhotoNote(2019, 2025), 'photo 2019, newest 2025');
   assert.equal(stalePhotoNote(2025, 2025), null);
   assert.equal(stalePhotoNote(2024, 2025, 2), null);
+  assert.equal(stalePhotoNote(2024, 2025), null, 'a one-year gap (the foliage window) is not stale by default');
+  assert.equal(stalePhotoNote(2023, 2025), 'photo 2023, newest 2025');
+  assert.equal(stalePhotoNote(2024, 2025, 1), 'photo 2024, newest 2025');
 });
 
 test('URL builders keep the old cache keys (pand-reference listPanos, record URLs)', () => {
