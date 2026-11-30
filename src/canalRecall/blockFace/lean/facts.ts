@@ -109,7 +109,10 @@ export function readForDraft(r: import('./frontRead.ts').FrontReadFields): Recor
   const o: Record<string, unknown> = {};
   if (r.gable !== 'unsure') o.gable = r.gable;
   if (r.gable === 'step' && r.stepCap !== 'none') o.stepCap = r.stepCap;
-  if (r.windowHead !== 'unsure') o.windowHead = r.windowHead;
+  // Only flat vs arched: the read confuses a square window under a brick arch (relieving) with an arched window
+  // (segmental): schuyt-18-34 read "segmental" on every plot and the author drew arched windows under square-headed
+  // ones' hoods (blind rubric 20/30 on window dressings, round 5). The kind stays the author's, from the image.
+  if (r.windowHead !== 'unsure') o.windowHeads = r.windowHead === 'flat' ? 'flat' : 'arched';
   if (r.ground !== 'unsure') o.ground = r.ground;
   if (r.erker !== 'unsure' && r.erker !== 'none') o.erker = r.erker;
   if (r.colsSure) o.windowOpenings = r.wideCols ? `${r.cols} (${r.wideCols} wide)` : r.cols;

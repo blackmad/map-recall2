@@ -89,6 +89,9 @@ test('no front read (an answer cached before round 5): no mismatches, the answer
   assert.equal(readFields({n: 1, family: 'brown', corniceM: 12, gableOverFullWidth: false, note: ''}), undefined);
   assert.equal(readFields({n: 1, family: 'brown', corniceM: 12, gableOverFullWidth: false, note: '', gable: 'none', windowHead: 'mixed' as never, ground: 'house'})!.windowHead, 'unsure');
   assert.deepEqual(readForDraft(read({gable: 'unsure', windowHead: 'unsure', ground: 'unsure', erker: 'unsure'})), {});
+  // The author sees only flat vs arched (schuyt-18-34 read 'segmental' for square windows under brick arches).
+  assert.equal(readForDraft(read({windowHead: 'segmental'})).windowHeads, 'arched');
+  assert.equal(readForDraft(read({windowHead: 'flat'})).windowHeads, 'flat');
 });
 
 test('one-plot design: the fix goes into front0 (variants are ignored for one plot); erker white -> finish painted', () => {
