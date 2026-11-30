@@ -21686,10 +21686,10 @@
     "triangles": 1058
    },
    "kitRetail": {
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-43-57.kr.glb?asset=5d9646a4fab4ac6f",
-    "sha256": "5d9646a4fab4ac6fd7e5ef856b414b9bd766f14ed6bbe80e65117e2a72877f5f",
-    "bytes": 245720,
-    "triangles": 9107,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-43-57.kr.glb?asset=527e587a7a2b08a6",
+    "sha256": "527e587a7a2b08a6344e1a1a72498f07930e19abeeff4b16ce76f57368a0b4e0",
+    "bytes": 246060,
+    "triangles": 9133,
     "asOf": "2026-11-14"
    }
   },
@@ -29545,10 +29545,10 @@
     "triangles": 1500
    },
    "kitRetail": {
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.kr.glb?asset=1200e528facfb89b",
-    "sha256": "1200e528facfb89bd6236ce16ec77e97abb522c0ae62777124f5bd69a7e97f9d",
-    "bytes": 972292,
-    "triangles": 44750,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.kr.glb?asset=6f1c70270a6c49c8",
+    "sha256": "6f1c70270a6c49c8cc8a68d8a4504720857bb64062d2e7dd9e0dc0bcfcb48e35",
+    "bytes": 972196,
+    "triangles": 44746,
     "asOf": "2026-11-14"
    }
   },
@@ -52588,10 +52588,10 @@
     "triangles": 1489
    },
    "kitRetail": {
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-24-38-r1.kr.glb?asset=1ed8926f2df8c6bf",
-    "sha256": "1ed8926f2df8c6bfefe84737e4f02cd16f3169d440c901aa8e84fc9fce2915b9",
-    "bytes": 88096,
-    "triangles": 3039,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-24-38-r1.kr.glb?asset=566c81829ee53694",
+    "sha256": "566c81829ee5369423efec5bbb64e24250ec35d4f2b4e0794911dba16a8d72ce",
+    "bytes": 85992,
+    "triangles": 2935,
     "asOf": "2026-11-14"
    }
   },
@@ -53842,10 +53842,10 @@
     "triangles": 1495
    },
    "kitRetail": {
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-1-29.kr.glb?asset=ab6eda878d9c6120",
-    "sha256": "ab6eda878d9c6120910666581616b45aaca1f1cfc40bae888ea17a16fb9bca1c",
-    "bytes": 561600,
-    "triangles": 25639,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kinker-1-29.kr.glb?asset=faf58d2062b5aa3e",
+    "sha256": "faf58d2062b5aa3e0f0fd4d100c1f992c9340b91ec52b0e7061a449b213deb4a",
+    "bytes": 561416,
+    "triangles": 25635,
     "asOf": "2026-11-14"
    }
   },
@@ -63610,10 +63610,10 @@
     "triangles": 1485
    },
    "kitRetail": {
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-39-49-r1.kr.glb?asset=f8e0509f2766b9ff",
-    "sha256": "f8e0509f2766b9ff76c5984a9a3f09bd76945fb61e416589f6925aa5366153c0",
-    "bytes": 168048,
-    "triangles": 6891,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-39-49-r1.kr.glb?asset=1b6183ce79466309",
+    "sha256": "1b6183ce79466309356aa9d369f15abac8a98e914f923557ee98cc85b5cf7fba",
+    "bytes": 167996,
+    "triangles": 6887,
     "asOf": "2026-11-14"
    }
   },
@@ -117679,10 +117679,10 @@
     }
    ],
    "kitRetail": {
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-67-99.kr.glb?asset=3602d18140f349da",
-    "sha256": "3602d18140f349da99c47a3f99b977d41ab961e59c5c232fd72feb1cc7fc7dfe",
-    "bytes": 499636,
-    "triangles": 21241,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-hooft-67-99.kr.glb?asset=711c5dfb20c5d3aa",
+    "sha256": "711c5dfb20c5d3aae1eec4560cbf0cf58c206dd9c82bcce52b9dfadac0a64263",
+    "bytes": 496344,
+    "triangles": 21057,
     "asOf": "2026-11-14"
    }
   },
@@ -122085,10 +122085,10 @@
     }
    ],
    "kitRetail": {
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.kr.glb?asset=2a06693e3f8de21c",
-    "sha256": "2a06693e3f8de21c0ec19d12d96bd2f3df1480828ff23ba231d448cbc6ec0543",
-    "bytes": 420792,
-    "triangles": 18188,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.kr.glb?asset=b4fe26968bca348a",
+    "sha256": "b4fe26968bca348aaf107aa452f5712f9e878acda40a575611c7a982a7fd574b",
+    "bytes": 416900,
+    "triangles": 17994,
     "asOf": "2026-11-14"
    }
   },
@@ -122495,13 +122495,6 @@
     "buildVersion": 4,
     "bytes": 40404,
     "triangles": 1247
-   },
-   "kitRetail": {
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-22-30.kr.glb?asset=ff1e5acbe29b0248",
-    "sha256": "ff1e5acbe29b0248dab6020b556a267bddf6160941593d8839c5c9e2cf170f33",
-    "bytes": 196828,
-    "triangles": 7130,
-    "asOf": "2026-11-14"
    }
   },
   {
@@ -122861,10 +122854,10 @@
     }
    ],
    "kitRetail": {
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-14-18.kr.glb?asset=c9358e071e1abc6b",
-    "sha256": "c9358e071e1abc6b2df693fb381da445fcbfbdda059ba8356f27f3ec4058d619",
-    "bytes": 158580,
-    "triangles": 5984,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-14-18.kr.glb?asset=46cb604ac116bdca",
+    "sha256": "46cb604ac116bdca347e55d1f5030f9528155137f4d3327388ff89c67d93e2dc",
+    "bytes": 158372,
+    "triangles": 5976,
     "asOf": "2026-11-14"
    }
   },
@@ -126168,10 +126161,10 @@
     }
    ],
    "kitRetail": {
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.kr.glb?asset=ddca752a0f52e18a",
-    "sha256": "ddca752a0f52e18abc47f355af98e8784a2a525331c3caa1b033bd9d64788383",
-    "bytes": 357328,
-    "triangles": 14455,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.kr.glb?asset=78e29864abfb079d",
+    "sha256": "78e29864abfb079d949fc93170b31354fc44dd088830576fecdcb51116355455",
+    "bytes": 358132,
+    "triangles": 14461,
     "asOf": "2026-11-14"
    }
   },

@@ -1940,10 +1940,10 @@
      "triangles": 1500
     },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.kr.glb?asset=1200e528facfb89b",
-     "sha256": "1200e528facfb89bd6236ce16ec77e97abb522c0ae62777124f5bd69a7e97f9d",
-     "bytes": 972292,
-     "triangles": 44750,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-162289.kr.glb?asset=6f1c70270a6c49c8",
+     "sha256": "6f1c70270a6c49c8cc8a68d8a4504720857bb64062d2e7dd9e0dc0bcfcb48e35",
+     "bytes": 972196,
+     "triangles": 44746,
      "asOf": "2026-11-14"
     }
    }

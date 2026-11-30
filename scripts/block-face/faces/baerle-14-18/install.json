@@ -361,10 +361,10 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-14-18.kr.glb?asset=c9358e071e1abc6b",
-     "sha256": "c9358e071e1abc6b2df693fb381da445fcbfbdda059ba8356f27f3ec4058d619",
-     "bytes": 158580,
-     "triangles": 5984,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-14-18.kr.glb?asset=46cb604ac116bdca",
+     "sha256": "46cb604ac116bdca347e55d1f5030f9528155137f4d3327388ff89c67d93e2dc",
+     "bytes": 158372,
+     "triangles": 5976,
      "asOf": "2026-11-14"
     }
    }

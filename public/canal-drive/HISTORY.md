@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Corner shop faces read from photos (r25-l, 2026-11-30)
+
+- **Why.** r25-g drew 52 side-street shop faces (53 segments, 38 pand sides) on BAG evidence alone: a shop unit in a corner pand whose front is a shop. The integrator kept them pending a photo check.
+- **Reads** (`data/kit-retail/side-face-reads.json`, reader `opus r25-l`, newest usable facing panorama via the shared picker, keyed `<pandId>:<bearing>`): 22 sides shop, 7 partial (shop glass for 3.6-17 m from the corner), 4 wall (Van Baerlestraat 28-30, 32 and 34; Cornelis Schuytstraat 30-34), 5 unreadable and kept. Five control faces on stronger evidence all read shop or unreadable.
+- **Code:** `src/canalRecall/kitRetail/sideFaceReads.ts` (typed, pure, tested): a wall read at conf >= 0.6 drops the side; a partial read clips it to the shop run. Without the file, or with `--reads=none`, the inventory is byte-identical. `scripts/kit-retail/side-face-photos.ts` cuts the side faces from panoramas.
+- **Installed:** kitRetail variants for evertsen-43-57, nassau-162289, bol-24-38-r1, kinker-1-29, helst-39-49-r1, hooft-67-99, baerle-32-50, baerle-14-18 and schuyt-18-34 (re-staged on main; triangles matched the lane's). baerle-22-30 lost its variant: with no corner shop left it equals the baked chunk. The shards reproduce chunks.json.
+
+## Storefront audit leftovers closed (2026-11-30)
+
+- **Five fronts that predated their specs** (Ladybird/KRULL, Golden Thali, Pizza Project, Naa Thai, Loulou): the shipped world's global hash matches the current `storefrontSpecs.ts` (the 1fe370872a recompile came after r25-i), and all five compile onto their BAG pands (`STOREFRONT_BY_SLUG`). Checked by hash and compile, not by eye at street level.
+- **Bar Karma** (NDSM-kade 6): no AH front draws on its wall. The AH row (node 6736289325) is anchored at ms. van Riemsdijkweg 188, 68 m away, on the same OSM way w717278156. The NDSM-kade face draws a red-brown canopy and plain glass, and the AH template's dark grey board and blue lettering are not there (ride frame 2026-11-30). The "Bar Karma" label is OSM's own POI and stays until OSM drops the closed bar.
+
 ## Ground slices from the air, and roads popping in (2026-11-30)
 
 Lane `lane/hitch-aerial-ground-20261130` (1e239f5ace, merge 644d75dbef). From the air, the way-deck claim test (`groundStore.ts claimedBy`) walked every flat footprint ring per bridge station: about 420 ms per ride, in slices of 112–144 ms (David's ride 3 had one of 118 ms). It also re-decoded every register bridge on every plan. The fix boxes the footprints (`claimRings.ts`), caches the bridge decodes, converts crossing streets lazily (`crossLines.ts`), steps the paced indexes more finely, and counts a slice resumed from a fetch from its own start. It produces exactly the same ground; `?groundSlices=0` turns it off. Over 3 interleaved aerial pairs: ground-slice ms −34 %, p90 6.6 → 3.5 ms, frames ≥50 ms −10 %. David's "roads take a while to pop in and I see water first" was compared against 0bf3db16fa, before the night's changes: no regression. Roads draw only once a ground cell installs; the 3x3 fills over 1–3 s after a start, and from the air the far ring shows water and land with no roads.

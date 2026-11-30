@@ -396,10 +396,10 @@
      "triangles": 1485
     },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-39-49-r1.kr.glb?asset=f8e0509f2766b9ff",
-     "sha256": "f8e0509f2766b9ff76c5984a9a3f09bd76945fb61e416589f6925aa5366153c0",
-     "bytes": 168048,
-     "triangles": 6891,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helst-39-49-r1.kr.glb?asset=1b6183ce79466309",
+     "sha256": "1b6183ce79466309356aa9d369f15abac8a98e914f923557ee98cc85b5cf7fba",
+     "bytes": 167996,
+     "triangles": 6887,
      "asOf": "2026-11-14"
     }
    }

@@ -407,13 +407,6 @@
      "buildVersion": 4,
      "bytes": 40404,
      "triangles": 1247
-    },
-    "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-22-30.kr.glb?asset=ff1e5acbe29b0248",
-     "sha256": "ff1e5acbe29b0248dab6020b556a267bddf6160941593d8839c5c9e2cf170f33",
-     "bytes": 196828,
-     "triangles": 7130,
-     "asOf": "2026-11-14"
     }
    }
   }

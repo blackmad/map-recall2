@@ -262,10 +262,10 @@
      "triangles": 1489
     },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-24-38-r1.kr.glb?asset=1ed8926f2df8c6bf",
-     "sha256": "1ed8926f2df8c6bfefe84737e4f02cd16f3169d440c901aa8e84fc9fce2915b9",
-     "bytes": 88096,
-     "triangles": 3039,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bol-24-38-r1.kr.glb?asset=566c81829ee53694",
+     "sha256": "566c81829ee5369423efec5bbb64e24250ec35d4f2b4e0794911dba16a8d72ce",
+     "bytes": 85992,
+     "triangles": 2935,
      "asOf": "2026-11-14"
     }
    }

@@ -926,10 +926,10 @@
      "triangles": 1058
     },
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-43-57.kr.glb?asset=5d9646a4fab4ac6f",
-     "sha256": "5d9646a4fab4ac6fd7e5ef856b414b9bd766f14ed6bbe80e65117e2a72877f5f",
-     "bytes": 245720,
-     "triangles": 9107,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-43-57.kr.glb?asset=527e587a7a2b08a6",
+     "sha256": "527e587a7a2b08a6344e1a1a72498f07930e19abeeff4b16ce76f57368a0b4e0",
+     "bytes": 246060,
+     "triangles": 9133,
      "asOf": "2026-11-14"
     }
    }
