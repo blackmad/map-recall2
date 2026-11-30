@@ -38,7 +38,7 @@ export const FRUSTUM_DROP_M = 64;
 export const PLACE_TREES_PER_SYNC = 1500;
 
 /**
- * Reach (lane tree-reach 2026-11-30, `?treesReach=0`: every tree to the horizon, as before). David's street pose (eye
+ * Reach (lane tree-reach 2026-11-30; opt-in, `?treesReach=1`: default off, every tree to the horizon, as before). David's street pose (eye
  * ~25 m up, pitch 75) sees to the horizon: ~4.5 k trees placed, most of them hundreds of metres out where a crown is a
  * few pixels in the haze. A cell whose centre lies beyond a band's `fromM` of the eye (horizontal) keeps the trees
  * whose stable rank is under the band's `keep`: the far ring is thinned, not cut, and a nearer band is a superset of a

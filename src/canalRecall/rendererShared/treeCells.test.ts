@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import { TreeInstanceCache, compileTreeSource, compileTreeSourceSliced, type TreeEmit, type TreeInstanceItem } from './treeInstances';
+import { treesReachFlag, treesSegCullFlag } from './treeHook';
 import { BatchCull, CellSource, GroupBatch, TreeCellSet, cellOf, segSide, reachKeep, treeRank, REACH_BANDS, compileCellSource, growBox, treesAerialCellsFlag, treesTilesFlag, TREE_CELL_M } from './treeCells';
 
 type Tree = { lng: number; lat: number; kind: number };
@@ -305,4 +306,39 @@ test('reach: far cells keep a stable, nested share of their trees; an approachin
   let lost = 0; for (const row of near) if (!after.has(row)) lost++;
   // Cells that were dense near the old eye are now far and thinned: they may lose trees; the far ones only gain.
   assert.ok(set.counts(() => false).trees > 0 && lost < near.size);
+});
+
+test('lane tree-reach levers: reach opt-in (default off, ?treesReach=1 on), segment cull default on (?treesSegCull=0 off)', () => {
+  assert.equal(treesReachFlag('', {}), false);
+  assert.equal(treesReachFlag('?treesReach=1', {}), true);
+  assert.equal(treesReachFlag('?a=1&treesReach=on', {}), true);
+  assert.equal(treesReachFlag('?treesReach=0', {}), false);
+  assert.equal(treesReachFlag('', { __canalRecallTreesReach: true }), true);
+  assert.equal(treesSegCullFlag('', {}), true);
+  assert.equal(treesSegCullFlag('?treesSegCull=0', {}), false);
+});
+
+test('the default path (no reach) places exactly today\'s instances, with or without a frustum and eviction passes', () => {
+  const src = new CellSource(1, compileTreeSource(scatter(2500, 31), emit), unit, 0);
+  const cam = new THREE.PerspectiveCamera(60, 1.6, 1, 2000);
+  cam.up.set(0, 0, 1);
+  const a = new TreeCellSet(true), z = new TreeCellSet(true);
+  a.addSource(src); z.addSource(src);
+  const box = { west: 4.89, east: 4.92, south: 52.36, north: 52.38 };
+  for (let t = 0; t < 16; t++) {
+    cam.position.set(30 * t, 40, 25); cam.lookAt(300 + 200 * Math.cos(t), 300 + 200 * Math.sin(t), 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    const planes = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)).planes;
+    const fr = { planes, margins: [24, 64] as const };
+    // Today's call (no reach argument) against the default path's (reach null): same placements, same arrays.
+    const rz = z.sync(box, box, null, null, 3, t * 100, 300, fr, t % 2 === 0, 1500);
+    const ra = a.sync(box, box, null, null, 3, t * 100, 300, fr, t % 2 === 0, 1500, null);
+    assert.deepEqual(ra, rz, `sync ${t}`);
+    assert.equal(a.stats.rebanded, 0);
+    for (const [key, b] of z.batches) {
+      const o = a.batches.get(key)!;
+      assert.equal(o.n, b.n, `${key} ${t}`);
+      assert.deepEqual(o.matrices.subarray(0, 16 * b.n), b.matrices.subarray(0, 16 * b.n), `${key} ${t} matrices`);
+      assert.deepEqual(o.spheres.subarray(0, 4 * b.n), b.spheres.subarray(0, 4 * b.n), `${key} ${t} spheres`);
+    }
+  }
 });

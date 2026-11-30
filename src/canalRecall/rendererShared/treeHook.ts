@@ -60,5 +60,19 @@ export const treesRedetailSwapFlag = (search?: string, w?: any): boolean => tree
 export const treesHandoffCapFlag = (search?: string, w?: any): boolean => treeLever('treesHandoffCap', search, w);
 /** `?treesSegCull=0`: each batch's cull tests every instance, as before (lane tree-reach: a placement's segment first). */
 export const treesSegCullFlag = (search?: string, w?: any): boolean => treeLever('treesSegCull', search, w);
-/** `?treesReach=0`: every tree placed to the horizon, as before (lane tree-reach: far cells thinned, treeCells.ts REACH_BANDS). */
-export const treesReachFlag = (search?: string, w?: any): boolean => treeLever('treesReach', search, w);
+/** Lane tree-reach thinning default: off (coordinator 2026-11-30: the far canopy reads blobbier, frames >= 34/50 ms neutral). */
+export const TREES_REACH_DEFAULT = false;
+/**
+ * `?treesReach=1` (or `window.__canalRecallTreesReach = true`): far cells thinned with widened crowns (treeCells.ts
+ * REACH_BANDS). Default off: every tree placed to the horizon, as before. Tolerates a non-browser global.
+ */
+export function treesReachFlag(search?: string, w: any = globalThis): boolean {
+  try {
+    const g = w as { __canalRecallTreesReach?: boolean | string; location?: { search?: string } };
+    const m = /[?&]treesReach=([^&]*)/.exec(search ?? g.location?.search ?? '');
+    const asked = g.__canalRecallTreesReach ?? (m ? m[1] : null);
+    if (asked === true || asked === '1' || asked === 'true' || asked === 'on') return true;
+    if (asked === false || asked === '0' || asked === 'false' || asked === 'off') return false;
+    return TREES_REACH_DEFAULT;
+  } catch { return TREES_REACH_DEFAULT; }
+}

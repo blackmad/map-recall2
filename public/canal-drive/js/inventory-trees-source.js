@@ -560,7 +560,7 @@ export class InventoryTrees {
       // view); the rest on the next frames. Replacing a handed-off set too (lane hitch-street-trees: the handed-off set stays
       // drawn until every cell is placed; ride 5's first landing placed all at once, 73 + 63 ms; `?treesHandoffCap=0`: all at once).
       const s0=performance.now();
-      // Lane tree-reach (`?treesReach=0`: every tree to the horizon): far cells thinned by the eye's distance (treeCells.ts REACH_BANDS).
+      // Lane tree-reach, opt-in (`?treesReach=1`; default off: every tree to the horizon): far cells thinned by the eye's distance (treeCells.ts REACH_BANDS).
       let reach=null;
       if(this.reachOn){const v=this.reachEye.set(0,0,1,0).applyMatrix4(this.reachInv.copy(this.clipFromLocal).invert());if(v.w)reach={ex:v.x/v.w,ey:v.y/v.w,ez:v.z/v.w};}
       const res=this.cellSet.sync(this.cellNeed,this.cellKeepBox,this.cellGround(),this.thinKeep(),fade,now,TREE_FADE_MS,{planes,margins:[FRUSTUM_PLACE_M,FRUSTUM_DROP_M]},evict,this.handoff&&!this.handoffCap?Infinity:PLACE_TREES_PER_SYNC,reach);
