@@ -125,6 +125,11 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - projecting two-storey balconies, which are drawn flush;
     - a parapet in place of a roof;
     - multi-front pands.
+  - **Strip sight test (2026-11-30, after David saw leliedwars' wrong photos):**
+    - Strip planning now drops panoramas whose view of the front is blocked by another building's outline (`sightClear`, at least 4 of 5 rays clear). A plot with no clear view holds the face as `held:strip`.
+    - Audit: only leliedwars-18-24 (plots 1, 2 and 4, all from cross streets) and hals-69-79 (one panorama) were affected; both were re-stripped.
+    - leliedwars is now judge-held on plot 3 only; hals is still held by its 3DBAG gates.
+    - Still missed: trees and cars, heights (a low shed counts as a full block), cameras inside an outline, far-bank panoramas across a canal.
   - **Archive** the seven new strips to `map-recall2-source-data/block-face-strips`.
   - **Page:** `cd /Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r6-20261130 && node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=$PWD`. A batch needs 9 or more of the 12 marked good.
 - **Held for David at the pilot:** shop faces (960 pands on 323 un-authored faces carry a retail-template front that a chunk would replace) are held as `retail-conflict`; `ceintuurbaan-157-191` is shown both ways.

@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Facade strips check the camera can see the front (2026-11-30)
+
+David saw that leliedwars-18-24's pilot photo was "totally wrong". Strip planning accepted any panorama 5–30 m away and within 45° of square-on, with no line-of-sight test. On the 7 m-wide Tweede Leliedwarsstraat, it picked panoramas from the cross streets, whose view crosses the opposite block. Plots 1 and 2 came out as a skewed, washed-out front, and plot 4 as an unrelated shop pilaster.
+
+`sightClear` (`blockFace/strip.ts`) now casts five rays from the camera to the front and needs at least 4 of them clear of other buildings' 3DBAG outlines. Across the 12 pilot strips, the 258 panoramas taken in the street score 5/5, and the 7 taken from cross streets score 0–2. A plot with no clear view stays grey and holds the face as `held:strip`. Without footprints, the planner gives exactly the same plan as before.
+
 ## Lean pilot round 6: colour fixes and a stricter judge (2026-11-30)
 
 Round 5's staged nassau-145-152 had three misses that also showed on other faces:
