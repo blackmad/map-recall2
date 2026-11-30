@@ -64,3 +64,45 @@ test('markStats: per kind from the start, tiles-publish split by its step', () =
   assert.equal(s['tiles-publish:style'].max, 1);
   assert.equal(s['tiles-publish'], undefined);
 });
+
+test('ground arrival: rider gaps, block gaps and install latency over the ride only', async () => {
+  const { groundArrivalSummary } = await import('./freeRideHitches.ts');
+  const s = groundArrivalSummary([
+    { t: 5, riderIn: false, blockMissing: 3, pending: 9, queued: 0 },
+    { t: 10, riderIn: false, blockMissing: 2, pending: 4, queued: 1, aerial: true },
+    { t: 11, riderIn: true, blockMissing: 1, pending: 2, queued: 0, aerial: true },
+    { t: 12, riderIn: true, blockMissing: 0, pending: 0, queued: 0 },
+    { t: 13, riderIn: null, blockMissing: 0, pending: 0, queued: 0 },
+  ], [
+    { key: 'a', installedAt: 4, latencyMs: 9000 },
+    { key: 'b', installedAt: 10.5, latencyMs: 1200, buildMs: 300, queuedMs: 8 },
+    { key: 'c', installedAt: 11.5, latencyMs: 2400, buildMs: 500, queuedMs: 20 },
+  ], 10);
+  assert.equal(s.samples, 3);
+  assert.equal(s.aerialSamples, 2);
+  assert.equal(s.riderMissingShare, 0.333);
+  assert.equal(s.blockMissingShare, 0.667);
+  assert.equal(s.installs, 2);
+  assert.deepEqual(s.latency, { p50: 2400, p90: 2400, max: 2400 });
+  assert.equal(s.split.buildMs, 500);
+  assert.equal(s.split.waitMs, null);
+});
+
+test('aerial share counts rows with the aerial flag among rows with flags', async () => {
+  const { aerialShare } = await import('./freeRideHitches.ts');
+  assert.equal(aerialShare([{ flags: 64 | 1 }, { flags: 1 }, { flags: 65 }, {}]), 0.667);
+  assert.equal(aerialShare([]), 0);
+});
+
+test('ground start: time to the rider cell and its 3x3 after the reveal and each teleport', async () => {
+  const { groundStartSummary } = await import('./freeRideHitches.ts');
+  const s = groundStartSummary({
+    rows: [[100, -1, -1, -1], [200, 0, 4, 9], [900, 1, 2, 5], [1500, 1, 0, 0], [3100, 1, 0, 0], [3200, 0, 3, 6], [4000, 1, 0, 1]],
+    teleports: [3000],
+  });
+  assert.deepEqual(s?.starts, [
+    { at: 0, riderInMs: 900, blockInMs: 1500, pendingAtStart: 9 },
+    { at: 3000, riderInMs: 1000, blockInMs: 1000, pendingAtStart: 6 },
+  ]);
+  assert.equal(groundStartSummary(null), null);
+});

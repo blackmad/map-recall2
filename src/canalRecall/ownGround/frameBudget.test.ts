@@ -80,3 +80,16 @@ test('gate flag', async () => {
   assert.equal(groundBudgetGate(''), true);
   assert.equal(groundBudgetGate('?groundBudgetGate=0'), false);
 });
+
+test('close (lane hitch-aerial-ground): a chain tail counts toward the frame and starts the next slice, never waits', async () => {
+  const { b, log, work } = fake(8);
+  work(5); b.close('tail');
+  assert.equal(b.spent, 5);
+  assert.deepEqual(log, [], 'close never yields');
+  work(2); await b.yield(undefined, 'next');
+  assert.equal(b.spent, 7, 'the next slice counts from the close, not from the earlier resume');
+  assert.deepEqual(log, ['task']);
+  work(2); b.close();
+  work(1); await b.yield();
+  assert.deepEqual(log, ['task', 'frame'], 'a tail that spends the budget defers the next yield');
+});
