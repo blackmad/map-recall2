@@ -13,6 +13,7 @@
 // quadratic fit about the origin over ±9 km (residual < 1 cm, measured), so
 // heights agree exactly between the worker and the main thread.
 
+import { ChangeLog } from './changeLog.js';
 import { lngLatToRd } from '../facade/rdNew.js';
 import { cellKey, localToLngLat, validateIndex, type BridgeExtract, type ElevationIndex, type WaterCell } from '../elevation/elevationData.js';
 import { decodeFallback, decodeProfile, type DeckProfile } from '../elevation/bridgeDeck.js';
@@ -304,6 +305,9 @@ export class GroundStore {
   waterLevels: WaterLevels | null = null;
   /** Resident cells' water, for `waterZAt`. */
   private readonly waterResident = new Map<string, WaterGeometry>();
+  /** Every cell whose water became resident or was forgotten, over its rectangle (a bridge-house seat reads wetAt; baseStamp.ts). */
+  readonly waterLog = new ChangeLog();
+  private noteWater(key: string): void { const [x0, y0, x1, y1] = this.cellRect(key); this.waterLog.note(Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1)); }
   /** Measured deck surfaces per cell (placed once the cell's relief is resident). */
   private readonly decksByCell = new Map<string, DeckSurface[]>();
   private readonly flatByCell = new Map<string, Vec2[][]>();
@@ -1080,7 +1084,7 @@ export class GroundStore {
           this.attachLevels(key, geo);
           return geo;
         });
-        return (this.options.openings === false ? Promise.resolve(geo) : this.withOpenings(key, geo)).then(out => { this.waterResident.set(key, out); return out; });
+        return (this.options.openings === false ? Promise.resolve(geo) : this.withOpenings(key, geo)).then(out => { this.waterResident.set(key, out); this.noteWater(key); return out; });
       }).catch(() => null);
       this.water.set(key, p);
     }
@@ -1291,6 +1295,7 @@ export class GroundStore {
 
   /** Forget cached water/OSM data for cells far away (relief is evicted separately). */
   forgetCells(keep: ReadonlySet<string>): void {
+    for (const k of this.waterResident.keys()) if (!keep.has(k)) this.noteWater(k);
     for (const map of [this.water, this.osm, this.parks, this.roads, this.marks, this.rail, this.courtyards, this.openGround, this.waterResident, this.cutWayCells] as Map<string, unknown>[]) for (const k of [...map.keys()]) if (!keep.has(k)) map.delete(k);
   }
 

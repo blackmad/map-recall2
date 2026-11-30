@@ -42,6 +42,7 @@ import { farRailDrapeFlag, farRailFlag, installRailStripes, railMinPxFlag, railS
 import { GroundStore, httpFetchBytes, toLocal, fromLocal, WATER_Z, type ReliefTileLoader, type Rect } from './groundStore.js';
 import { BuildRetries, groundEarlyWorkersFlag, groundFirstAloneFlag, groundParallelInitFlag, groundRequeueFlag, railRetryFlag } from './groundResidency.js';
 import { applyLocalToRdInto, readGroundTile } from './heightField.js';
+import { baseChangedSince, takeBaseStamp, type BaseStamp } from './baseStamp.js';
 import { poolReliefLoader } from './reliefDecode.js';
 import { poolWorkerUrl, sharedWorkerPool } from '../engine/workerPool.js';
 /** The page's worker pool runs the building worker bundle next to this one (engine/workerPool.ts). */
@@ -1527,6 +1528,17 @@ export class OwnGround {
    * lifts (`footHeight`); `?groundFronts=0` keeps the prototype's rule, the lowest relief along it (nothing floats, but
    * a street over its yards buried the ground floor).
    */
+  /**
+   * `?basesIdleSkip` (baseStamp.ts): what every footprint base reads besides its ring, now; null while not ready. A
+   * consumer that took one keeps a base whose box `baseChangedSince` says is unchanged, without asking footprintBase.
+   */
+  baseStamp(): BaseStamp | null { return this.ready ? takeBaseStamp(this.store, groundFrontsOn(), bridgeHousesOn()) : null; }
+  /** Whether a footprint base within the local box (own ground metres) may differ from what it was at `stamp`. */
+  baseChangedSince(stamp: BaseStamp | null | undefined, x0: number, y0: number, x1: number, y1: number): boolean {
+    return !this.ready || baseChangedSince(stamp, this.store, groundFrontsOn(), bridgeHousesOn(), x0, y0, x1, y1, this.stampRd);
+  }
+  private readonly stampRd = new Float64Array(2);
+
   footprintBase(ring: readonly LngLat[]): number | null | undefined {
     if (!this.ready || ring.length < 3) return undefined;
     // Lane r24-c (note c361c847): a booth on or beside a bridge deck sits on the deck top (bridgeHouses.ts).

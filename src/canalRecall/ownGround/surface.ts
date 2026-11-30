@@ -16,6 +16,7 @@
 // the relief itself — no seam, no step — and the quay walls, street ribbons
 // and route ribbon all sample this one function.
 
+import { ChangeLog } from './changeLog.js';
 import { applyLocalToRdInto, type GroundField, type LocalToRd } from './heightField.js';
 import type { DeckProfile } from '../elevation/bridgeDeck.js';
 import { cutRelief, insideCut, locateCut, type Cut } from './tunnels.js';
@@ -177,8 +178,19 @@ export class GroundSurface {
   /** Place a tunnel cut (tunnels.ts) and index it for `ground`, `height` and `cutFloor`. */
   /** Bumped by every addCut / removeCut (`ground` reads the cuts). */
   cutVersion = 0;
+  /**
+   * Every cut change and where (baseStamp.ts `?basesIdleSkip`): a deterministic re-plan swaps cuts at every ground cell
+   * prepared, ~22 a minute riding the centre, and a base far from them is unchanged.
+   */
+  readonly cutLog = new ChangeLog();
+  /** Whether a cut over the box [x0, x1] × [y0, y1] (scene metres) was placed or taken off after `cutLog.version` was `version`. */
+  cutsChangedSince(version: number, x0: number, y0: number, x1: number, y1: number): boolean { return this.cutLog.changedSince(version, x0, y0, x1, y1); }
+  private logCut(cut: Cut): void { this.cutLog.note(cut.bbox[0], cut.bbox[1], cut.bbox[2], cut.bbox[3]); }
+  /** Every deck placed or widened, over the box its buckets cover (bridge-house seats read `decksIn`; baseStamp.ts). */
+  readonly deckLog = new ChangeLog();
   addCut(cut: Cut): void {
     this.cutVersion++;
+    this.logCut(cut);
     this.cuts.push(cut);
     const [x0, y0, x1, y1] = cut.bbox;
     for (let bx = Math.floor(x0 / BUCKET_M); bx <= Math.floor(x1 / BUCKET_M); bx++)
@@ -191,6 +203,7 @@ export class GroundSurface {
   /** Take a placed cut off the surface again (groundStore's deterministic cut plans: a lower-keyed plan's cut replaces it). */
   removeCut(cut: Cut): void {
     this.cutVersion++;
+    this.logCut(cut);
     const i = this.cuts.indexOf(cut);
     if (i < 0) return;
     this.cuts.splice(i, 1);
@@ -262,6 +275,7 @@ export class GroundSurface {
     const deck: DeckSurface = { profile, z, ends, span, ease };
     this.decks.push(deck);
     const [x0, y0, x1, y1] = profile.bbox, pad = deckPad(profile);
+    this.deckLog.note(x0 - pad, y0 - pad, x1 + pad, y1 + pad);
     for (let bx = Math.floor((x0 - pad) / BUCKET_M); bx <= Math.floor((x1 + pad) / BUCKET_M); bx++)
       for (let by = Math.floor((y0 - pad) / BUCKET_M); by <= Math.floor((y1 + pad) / BUCKET_M); by++) {
         const k = bucketKey(bx, by);
@@ -280,6 +294,7 @@ export class GroundSurface {
     if (ride) deck.profile.rideEdges = ride.edges;
     // The buckets cover the lift's reach: the tapered edges' box when there is one.
     const [x0, y0, x1, y1] = ride ? [Math.min(bbox[0], ride.bbox[0]), Math.min(bbox[1], ride.bbox[1]), Math.max(bbox[2], ride.bbox[2]), Math.max(bbox[3], ride.bbox[3])] : bbox, pad = deckPad(deck.profile);
+    this.deckLog.note(x0 - pad, y0 - pad, x1 + pad, y1 + pad);
     for (let bx = Math.floor((x0 - pad) / BUCKET_M); bx <= Math.floor((x1 + pad) / BUCKET_M); bx++)
       for (let by = Math.floor((y0 - pad) / BUCKET_M); by <= Math.floor((y1 + pad) / BUCKET_M); by++) {
         const k = bucketKey(bx, by), list = this.buckets.get(k) ?? this.buckets.set(k, []).get(k)!;

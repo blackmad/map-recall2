@@ -973,6 +973,16 @@ export class OwnWorldView implements WorldViewOracles {
         groundBase: (id: string) => tb.bakedCoarseHost()?.groundBase(id),
         groundFoot: () => tb.bakedCoarseHost()?.groundFoot?.() ?? null,
         baseToken: () => tb.bakedCoarseHost()?.baseToken(),
+        // `?basesIdleSkip` (engine/liftRestart.ts): a ground restart re-asks only the buildings whose ground changed.
+        // The facade layer answers null for every base until its ground hook is set (syncGroundConsumers): no stamp before it.
+        baseStamp: () => {
+          const g = this._ownGround?.baseStamp?.();
+          return g && this.groundHooked.has(tb) ? { g, tb } : undefined;
+        },
+        baseChanged: (stamp: unknown, x0: number, y0: number, x1: number, y1: number) => {
+          const s = stamp as { g: unknown; tb: unknown } | undefined;
+          return !s || s.tb !== tb || !this.groundHooked.has(tb) || !this._ownGround?.baseChangedSince || this._ownGround.baseChangedSince(s.g, x0, y0, x1, y1);
+        },
         repaint: () => this.host.triggerRepaint(),
       }, { touch: coarse(), paceInstalls: !!arrivalPaceOption()?.baked, compact: bakedBytesEnabled(), releaseM: bakedReleaseM() });
       this._bakedCoarse = baked;
