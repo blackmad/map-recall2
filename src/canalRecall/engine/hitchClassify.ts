@@ -9,7 +9,7 @@
 //
 // Pure: no DOM, no clock. Thresholds are Fable's starting values, to calibrate on the harness (see the spec's Unsure).
 
-import { HITCH_KINDS, HR_FLAG, INVOKERS, PHASE_SLOTS, PH, STEP_KINDS, isArrivalKind, type DecodedDump } from './hitchRecorder.ts';
+import { HITCH_KINDS, HR_FLAG, INVOKERS, PHASE_SLOTS, PH, PRESSURE_STATES, STEP_KINDS, isArrivalKind, type DecodedDump } from './hitchRecorder.ts';
 
 export interface RafRow {
   /** rAF stamp (ms). */
@@ -52,6 +52,72 @@ export interface HitchEvidence {
   trace?: TraceSlice[] | null;
   named?: NamedPhases[];
   keys?: number[];
+  /** Compute Pressure 'cpu' state changes (dump v3; the first may precede the span: it is the state at its start). */
+  pressure?: PressureRow[];
+  /** Per-second main-thread steal samples, ms (dump v3). */
+  steal?: StealRow[];
+  /** The machine as the page saw it: logical cores and what the pressure observer did. */
+  machineInfo?: { cores: number | null; pressureStatus: string | null } | null;
+}
+export interface PressureRow { t: number; state: string }
+export interface StealRow { t: number; med: number; max: number; n: number }
+
+/** How loaded the machine was over the judged span (dump v3); null when the evidence says nothing about it. */
+export interface MachineSummary {
+  cores: number | null;
+  /** 'observing', 'absent', 'rejected: NotAllowedError', …; null before dump v3. */
+  pressureStatus: string | null;
+  /** Share (0–1) of the span in each Compute Pressure state, 'unknown' for no reading yet; null without any reading. */
+  pressure: Record<string, number> | null;
+  /** The worst state read in the span. */
+  pressureWorst: string | null;
+  /** Main-thread steal over the span's per-second samples: median and p90 of the per-second medians, max of the maxima. */
+  steal: { seconds: number; medMs: number; p90Ms: number; maxMs: number } | null;
+}
+
+/** The judged span (first to last rAF stamp); without rAF rows (a title screen), from `t0` to the last steal sample. */
+function machineSpan(ev: HitchEvidence): [number, number] {
+  const r = ev.rafs;
+  if (r.length) return [r[0].t, r[r.length - 1].t];
+  const st = ev.steal ?? [];
+  return [ev.t0, st.length ? Math.max(ev.t0, ...st.map(x => x.t)) : ev.t0];
+}
+
+/** Whole-span machine reading: `spans` are [from, to] stamps (the union's windows, or one span per dump). */
+export function machineSummary(pressure: readonly PressureRow[], steal: readonly StealRow[], spans: readonly (readonly [number, number])[],
+  info?: { cores: number | null; pressureStatus: string | null } | null): MachineSummary | null {
+  const ps = [...pressure].sort((a, b) => a.t - b.t);
+  const inSpan = (t: number) => spans.some(([a, b]) => t >= a && t <= b);
+  const ss = steal.filter(x => x.n > 0 && inSpan(x.t));
+  if (!ps.length && !ss.length && !info) return null;
+  let total = 0;
+  const ms: Record<string, number> = {};
+  for (const [a, b] of spans) {
+    if (!(b > a)) continue;
+    total += b - a;
+    // The state at `a` is the last reading at or before it.
+    let k = -1;
+    while (k + 1 < ps.length && ps[k + 1].t <= a) k++;
+    let at = a;
+    for (;;) {
+      const next = k + 1 < ps.length && ps[k + 1].t < b ? ps[k + 1].t : b;
+      const st = k >= 0 ? ps[k].state : 'unknown';
+      if (next > at) ms[st] = (ms[st] ?? 0) + next - at;
+      if (next >= b) break;
+      at = next; k++;
+    }
+  }
+  const order = PRESSURE_STATES as readonly string[];
+  const worst = [...order].reverse().find(s => s !== 'unknown' && (ms[s] ?? 0) > 0) ?? null;
+  const share = ps.length && total > 0
+    ? Object.fromEntries(order.filter(s => ms[s] > 0).map(s => [s, Math.round((ms[s] / total) * 1000) / 1000]))
+    : null;
+  const meds = ss.map(x => x.med).sort((a, b) => a - b);
+  const q = (f: number) => meds[Math.min(meds.length - 1, Math.floor(meds.length * f))];
+  return {
+    cores: info?.cores ?? null, pressureStatus: info?.pressureStatus ?? null, pressure: share, pressureWorst: worst,
+    steal: meds.length ? { seconds: meds.length, medMs: r2(q(0.5)), p90Ms: r2(q(0.9)), maxMs: r2(Math.max(...ss.map(x => x.max))) } : null,
+  };
 }
 
 export const HITCH_CLASSES = ['pause', 'step', 'compile', 'gc', 'arrival', 'stacked', 'gpu submit', 'frame', 'script', 'gpu present', 'pacing', 'busy', 'unknown'] as const;
@@ -128,6 +194,8 @@ export interface HitchSummary {
   over50: number;
   over100: number;
   hitchList: Hitch[];
+  /** How loaded the machine was (dump v3: Compute Pressure and main-thread steal); null when the evidence has neither. */
+  machine: MachineSummary | null;
 }
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
@@ -417,6 +485,7 @@ export function classifyHitches(ev: HitchEvidence, { hitchMs = 25 }: ClassifyOpt
     byKindLong, byKindAll, namedMs: r1(namedMs), longMs: r1(longMs),
     hitches: hitchList.length, hitchesPerMin: perMin(hitchList.length), over33: counts.h34, over50: counts.h50, over100: counts.h100,
     hitchList,
+    machine: machineSummary(ev.pressure ?? [], ev.steal ?? [], [machineSpan(ev)], ev.machineInfo),
   };
 }
 
@@ -455,8 +524,15 @@ export function evidenceOf(d: DecodedDump): HitchEvidence {
   }
   const heap: { t: number; mb: number }[] = [];
   for (let i = 0; i < (d.counts.heap ?? 0); i++) heap.push({ t: d.heap.t[i], mb: d.heap.mb[i] });
+  const states: readonly string[] = (d.header.pressureStates as string[] | undefined) ?? PRESSURE_STATES;
+  const pressure: PressureRow[] = [];
+  for (let i = 0; i < (d.counts.pressure ?? 0); i++) pressure.push({ t: d.pressure.t[i], state: states[d.pressure.state[i]] ?? 'unknown' });
+  const steal: StealRow[] = [];
+  for (let i = 0; i < (d.counts.steal ?? 0); i++) steal.push({ t: d.steal.t[i], med: d.steal.med[i] / 50, max: d.steal.max[i] / 50, n: d.steal.n[i] });
+  const v3 = Number(d.header.v ?? 1) >= 3;
   return {
     t0: rafs[0]?.t ?? Number(d.header.from ?? 0), period: (d.header.period as number | null) ?? null, rafs, marks, loaf, canary, heap,
-    heapPrecise: !!d.header.heapPrecise, keys: (d.header.keyTimes as number[] | undefined) ?? [],
+    heapPrecise: !!d.header.heapPrecise, keys: (d.header.keyTimes as number[] | undefined) ?? [], pressure, steal,
+    machineInfo: v3 ? { cores: (d.header.hardwareConcurrency as number | null) ?? null, pressureStatus: (d.header.pressureStatus as string | null) ?? null } : null,
   };
 }

@@ -1,6 +1,9 @@
 // The flight recorder's page side (smoothness P-A; spec docs/handoffs/fable-cp1-hitch-recorder-answer-20261129.md §2),
 // installed once from the engine bundle's entry. All of it is off the frame path:
 //   - the 1 Hz FinalizationRegistry GC canary, the LoAF observer and the 4 Hz heap sample, into the recorder's rings;
+//   - machine pressure (dump v3): Chrome's Compute Pressure observer ('cpu', state changes; absent outside Chromium, and
+//     it may reject), and a 4 Hz main-thread steal probe: a MessageChannel round trip minus the ms our own frame
+//     callbacks ran meanwhile, closed into one median/max row a second. Skipped while the page is hidden;
 //   - the hitch key (`H` while riding): snapshot the last 10 s, wait 500 ms for LoAF entries, a small toast, then one
 //     feedback note through CanalFeedback.saveMany (category bug, `context.hitch` = the "hr1:" dump, at most 256 kB).
 //     Signed out, the dump waits and is filed at ride end or on the next press after sign-in. On localhost it is also
@@ -17,6 +20,8 @@ const RIDING = 4;
 const KEY_SECONDS = 10;
 const LOAF_WAIT_MS = 500;
 const TALLY_EVERY_MS = 20_000;
+/** The steal probe's period (4 Hz: one tiny task each, nothing on the frame path). */
+const STEAL_PROBE_MS = 250;
 
 type W = Window & typeof globalThis & {
   canalRecallGame?: { state?: number; cityId?: string; travelMode?: string; vectorMap?: { host?: { getPixelRatio?(): number; maxFps?: number | null }; detailNotch?: number } };
@@ -76,6 +81,53 @@ const typing = (target: EventTarget | null) => {
   return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName ?? ''));
 };
 
+type PressureRecordLike = { source?: string; state?: string; time?: number };
+type PressureObserverCtor = new (cb: (records: PressureRecordLike[]) => void) => { observe(source: string, o?: { sampleInterval?: number }): Promise<void> | void };
+
+/**
+ * Machine pressure into the recorder: Compute Pressure state changes (Chromium; allowed by default for a same-origin
+ * top-level document, never a prompt) and the main-thread steal probe. Both are off the frame path.
+ */
+export function installMachinePressure(w: W, rec: HitchRecorder): void {
+  const PO = (w as unknown as { PressureObserver?: PressureObserverCtor }).PressureObserver;
+  if (typeof PO !== 'function') rec.pressureStatus = 'absent';
+  else {
+    try {
+      const obs = new PO(records => {
+        for (const r of records) {
+          if (r.source && r.source !== 'cpu') continue;
+          const now = performance.now();
+          // The record's time is a DOMHighResTimeStamp on the page's clock; distrust anything far from now.
+          const t = typeof r.time === 'number' && Math.abs(r.time - now) < 10_000 ? r.time : now;
+          rec.pressure(t, String(r.state ?? 'unknown'));
+        }
+      });
+      rec.pressureStatus = 'starting';
+      Promise.resolve(obs.observe('cpu', { sampleInterval: 1000 })).then(
+        () => { rec.pressureStatus = 'observing'; },
+        (e: unknown) => { rec.pressureStatus = `rejected: ${(e as { name?: string })?.name ?? String(e)}`.slice(0, 80); },
+      );
+    } catch (e) { rec.pressureStatus = `threw: ${(e as { name?: string })?.name ?? String(e)}`.slice(0, 80); }
+  }
+  // Steal: how long a posted message waits for the main thread, less what our own frames used of that wait.
+  if (typeof MessageChannel !== 'function') return;
+  const ch = new MessageChannel();
+  let postAt = 0, ownAt = 0, waiting = false;
+  ch.port1.onmessage = () => {
+    if (!waiting) return;
+    waiting = false;
+    const d = performance.now() - postAt - (rec.ownFrameMs() - ownAt);
+    rec.steal(d);
+  };
+  w.setInterval(() => {
+    if (w.document?.hidden) { waiting = false; return; }
+    // A probe still unanswered after a whole period is itself the reading; post the next one after it lands.
+    if (waiting) return;
+    postAt = performance.now(); ownAt = rec.ownFrameMs(); waiting = true;
+    ch.port2.postMessage(0);
+  }, STEAL_PROBE_MS);
+}
+
 /** Install the page side once. Returns false when the recorder is off. */
 export function installHitchRecorder(win?: W): boolean {
   const w = (win ?? (globalThis as unknown as W));
@@ -105,6 +157,7 @@ export function installHitchRecorder(win?: W): boolean {
       }
     }).observe({ type: 'long-animation-frame', buffered: false } as PerformanceObserverInit);
   } catch { /* no LoAF (Safari, Firefox) */ }
+  installMachinePressure(w, rec);
 
   const header = (): Record<string, unknown> => {
     const g = w.canalRecallGame;
@@ -191,6 +244,7 @@ export function installHitchRecorder(win?: W): boolean {
     // The governor's learned display period (detailGovernor.ts Cadence), for the dump header and the classifier.
     const P = (w.canalRecallGame?.vectorMap as { _detailGovernor?: { cadence?: { periodMs?: number | null } } } | undefined)?._detailGovernor?.cadence?.periodMs;
     if (P && P > 2 && P < 100) rec.period = P;
+    rec.stealSecond(performance.now());
     const riding = w.canalRecallGame?.state === RIDING;
     if (riding && !wasRiding) { w.__canalHitchTally = emptyTally(); lastT = performance.now(); lastTally = lastT; }
     if (riding && performance.now() - lastTally >= TALLY_EVERY_MS) { lastTally = performance.now(); idle(() => { try { tallyNow(); } catch (e) { console.warn('hitch tally failed', e); } }); }

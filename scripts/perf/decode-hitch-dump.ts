@@ -9,6 +9,8 @@
 // Several files may be given. `--union` merges every dump found by page load (scripts/perf/hitchUnion.ts: the time origin
 // is the header's loadWall, else wall time minus the last stamp; rAF rows de-duplicated by stamp) and prints one summary
 // per load. Dump v1 (before 2026-11-30) recycled its 256 label slots, so its LoAF and mark names may be stale; v2 interns them.
+// Dump v3 adds the machine: the share of time in each Compute Pressure state and the main-thread steal median/p90/max,
+// printed as `machine:` (older dumps print "machine: not recorded").
 import fs from 'node:fs';
 import { decodeDump } from '../../src/canalRecall/engine/hitchRecorder.ts';
 import { classifyHitches, evidenceOf, type HitchSummary } from '../../src/canalRecall/engine/hitchClassify.ts';
@@ -47,6 +49,16 @@ function findDumps(raw: string, file: string): Found[] {
 }
 
 const r1 = (v: number) => Math.round(v * 10) / 10;
+function machineLine(s: HitchSummary): string {
+  const m = s.machine;
+  if (!m) return 'not recorded (dump before v3)';
+  const pct = (v: number) => `${Math.round(v * 100)} %`;
+  const pressure = m.pressure
+    ? Object.entries(m.pressure).map(([k, v]) => `${k} ${pct(v)}`).join(' · ') + (m.pressureWorst ? ` (worst ${m.pressureWorst})` : '')
+    : `no reading (${m.pressureStatus ?? 'unknown'})`;
+  const steal = m.steal ? `steal median ${m.steal.medMs} ms, p90 ${m.steal.p90Ms} ms, max ${m.steal.maxMs} ms over ${m.steal.seconds} s` : 'steal: no samples';
+  return `${m.cores ?? '?'} cores · pressure ${pressure} · ${steal}`;
+}
 function print(f: Found, header: Record<string, unknown>, s: HitchSummary) {
   console.log(`\n== ${f.label}`);
   if (f.text) console.log(`   note: ${f.text}`);
@@ -58,6 +70,7 @@ function print(f: Found, header: Record<string, unknown>, s: HitchSummary) {
   console.log(`   per minute: ≥25 ${s.perMin.h25} · ≥34 ${s.perMin.h34} · ≥50 ${s.perMin.h50} · ≥100 ${s.perMin.h100}   (counts ${s.counts.h25} / ${s.counts.h34} / ${s.counts.h50} / ${s.counts.h100})`);
   console.log(`   longest ${s.longestMs} ms (hold ${s.longestHoldMs}), p99 ${s.p99Ms} ms · cadence breaks ${s.cadenceBreaks} (${s.cadenceBreaksPerMin}/min) · slot overruns ${s.slotOverruns ?? 'n/a'} (${s.slotOverrunsPerMin ?? 'n/a'}/min)`);
   console.log(`   named ${s.namedMs} of ${s.longMs} long-frame ms`);
+  console.log(`   machine: ${machineLine(s)}`);
   console.log('   ms by class:  ' + (s.byClass.map(c => `${c.class} ${c.ms} (${c.n}, max ${c.maxMs})`).join(' · ') || 'none'));
   const kinds = (o: Record<string, number>) => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${r1(v)}`).join(' · ') || 'none';
   console.log('   arrival ms in long frames:  ' + kinds(s.byKindLong));

@@ -7,9 +7,10 @@
 // minus its last stamp (`end`). Origins within LOAD_TOLERANCE_MS are one load. Within a load, rAF rows are de-duplicated
 // by stamp, marks by (stamp, kind, ms), LoAF rows by stamp, canary and heap samples by stamp, keys by stamp. A load's
 // rows then split into windows wherever the stamps jump by more than WINDOW_GAP_MS (the classifier would count such a
-// gap as one huge frame); each window is classified alone and the summaries added up.
+// gap as one huge frame); each window is classified alone and the summaries added up. The machine reading (dump v3:
+// pressure states and steal samples, de-duplicated by stamp) is taken once over all of the load's windows.
 // Pure: no I/O. Tested in hitchUnion.test.ts.
-import { classifyHitches, type HitchEvidence, type HitchSummary, type Hitch } from '../../src/canalRecall/engine/hitchClassify.ts';
+import { classifyHitches, machineSummary, type HitchEvidence, type HitchSummary, type Hitch } from '../../src/canalRecall/engine/hitchClassify.ts';
 
 /** Two dumps whose time origins differ by less than this are one page load (a note's server time trails by ~1 s). */
 export const LOAD_TOLERANCE_MS = 5000;
@@ -50,8 +51,11 @@ export function mergeEvidence(list: readonly HitchEvidence[]): HitchEvidence {
   const canary = uniq(list.flatMap(e => e.canary ?? []), t => t, t => t);
   const heap = uniq(list.flatMap(e => e.heap ?? []), h => h.t, h => h.t);
   const keys = uniq(list.flatMap(e => e.keys ?? []), t => t, t => t);
+  const pressure = uniq(list.flatMap(e => e.pressure ?? []), p => p.t, p => p.t);
+  const steal = uniq(list.flatMap(e => e.steal ?? []), x => x.t, x => x.t);
+  const machineInfo = list.find(e => e.machineInfo)?.machineInfo ?? null;
   const period = list.find(e => e.period != null)?.period ?? null;
-  return { t0: rafs[0]?.t ?? Math.min(...list.map(e => e.t0)), period, rafs, marks, loaf, canary, heap, keys, heapPrecise: list.some(e => e.heapPrecise) };
+  return { t0: rafs[0]?.t ?? Math.min(...list.map(e => e.t0)), period, rafs, marks, loaf, canary, heap, keys, heapPrecise: list.some(e => e.heapPrecise), pressure, steal, machineInfo };
 }
 
 /** `e` cut at rAF gaps over `gap` ms, each window with the marks, LoAF, canary, heap and keys inside it. */
@@ -63,7 +67,9 @@ export function windowsOf(e: HitchEvidence, gap = WINDOW_GAP_MS): HitchEvidence[
     const rafs = e.rafs.slice(start, i), a = rafs[0].t - gap / 2, b = rafs.at(-1)!.t;
     const inW = (t: number) => t >= a && t <= b;
     out.push({ ...e, t0: rafs[0].t, rafs, marks: e.marks.filter(m => inW(m.t)), loaf: (e.loaf ?? []).filter(l => inW(l.t)),
-      canary: (e.canary ?? []).filter(inW), heap: (e.heap ?? []).filter(h => inW(h.t)), keys: (e.keys ?? []).filter(inW) });
+      canary: (e.canary ?? []).filter(inW), heap: (e.heap ?? []).filter(h => inW(h.t)), keys: (e.keys ?? []).filter(inW),
+      // Pressure stays whole: a window's state at its start is the last change before it.
+      steal: (e.steal ?? []).filter(x => inW(x.t)) });
     start = i;
   }
   return out;
@@ -103,6 +109,8 @@ export function addSummaries(parts: readonly { s: HitchSummary; offsetS: number 
     byKindLong, byKindAll, namedMs: r1(sum(s => s.namedMs)), longMs: r1(sum(s => s.longMs)),
     hitches: hitchList.length, hitchesPerMin: per(hitchList.length), over33: counts.h34, over50: counts.h50, over100: counts.h100,
     hitchList,
+    // Not additive: unionByLoad takes it over the whole load.
+    machine: null,
   };
 }
 
@@ -126,7 +134,7 @@ export function unionByLoad(inputs: readonly UnionInput[], tolerance = LOAD_TOLE
     return {
       origin: sorted.length ? sorted[Math.floor(sorted.length / 2)] : null, labels: g.xs.map(x => x.label), evidence,
       windows: wins.map(w => ({ fromS: r1(w.rafs[0].t / 1000), toS: r1(w.rafs.at(-1)!.t / 1000) })),
-      summary: addSummaries(parts),
+      summary: { ...addSummaries(parts), machine: machineSummary(evidence.pressure ?? [], evidence.steal ?? [], wins.map(w => [w.rafs[0].t, w.rafs.at(-1)!.t] as const), evidence.machineInfo) },
     };
   });
 }

@@ -2,8 +2,8 @@
 // a decoded dump exactly as it reads the live rings.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { HITCH_KINDS, isArrivalKind, HitchRecorder, HR_FLAG, FRAME_SLOTS, decodeDump, hitchMark, hitchRecorder, resetHitchRecorderForTests, DUMP_MAX_CHARS, DUMP_VERSION, LABEL_SLOTS, LABEL_OTHER } from './hitchRecorder';
-import { classifyHitches, evidenceOf } from './hitchClassify';
+import { HITCH_KINDS, isArrivalKind, HitchRecorder, HR_FLAG, FRAME_SLOTS, decodeDump, encodeSnapshot, hitchMark, hitchRecorder, resetHitchRecorderForTests, DUMP_MAX_CHARS, DUMP_VERSION, LABEL_SLOTS, LABEL_OTHER } from './hitchRecorder';
+import { classifyHitches, evidenceOf, machineSummary } from './hitchClassify';
 
 type Heap = { total_allocated_bytes?: number };
 
@@ -124,7 +124,7 @@ test('the dump round-trips: "hr1:" + base64(deflate-raw), every column and label
   assert.equal(d.header.build, 'test');
   assert.equal(d.counts.frames, live.counts.frames);
   assert.ok(d.counts.frames >= 1199 && d.counts.frames <= 1203, String(d.counts.frames));
-  for (const g of ['frames', 'events', 'loaf', 'heap'] as const) for (const [k, a] of Object.entries(live[g])) assert.deepEqual(Array.from(d[g][k]), Array.from(a), `${g}.${k}`);
+  for (const g of ['frames', 'events', 'loaf', 'heap', 'pressure', 'steal'] as const) for (const [k, a] of Object.entries(live[g])) assert.deepEqual(Array.from(d[g][k]), Array.from(a), `${g}.${k}`);
   assert.ok(d.labels.includes('rijksmuseum') && d.labels.includes('chunk-a'));
   const ev = evidenceOf(d);
   assert.equal(ev.rafs.filter(r => (r.flags! & HR_FLAG.hitchKey) !== 0).length, 1);
@@ -207,4 +207,101 @@ test('a full label table frees only slots no ring row refers to; with none free 
   assert.equal(full.labelOf('one-too-many'), LABEL_OTHER);
   assert.equal(full.labels[LABEL_OTHER], 'other');
   assert.ok(full.labelOverflows >= 1);
+});
+
+/** 10 s at 120 Hz with machine pressure: 'fair' before the window, 'serious' from 4 s in, steal samples every 250 ms. */
+function drivePressured(rec: HitchRecorder, clock: { t: number }) {
+  rec.pressure(clock.t - 30_000, 'fair');
+  const start = clock.t;
+  for (let s = 0; s < 40; s++) {
+    if (s === 16) rec.pressure(clock.t, 'serious');
+    drive(rec, 30, clock); // 250 ms
+    rec.steal(s < 16 ? 1 + (s % 4) : 6 + (s % 4)); // ms
+    if (s % 4 === 3) rec.stealSecond(clock.t);
+  }
+  return start;
+}
+
+test('dump v3 carries machine pressure: state changes (with the state at the window start) and per-second steal', async () => {
+  const clock = { t: 100_000 };
+  const rec = new HitchRecorder(() => clock.t);
+  rec.setState(true, false, false);
+  rec.pressureStatus = 'observing';
+  const start = drivePressured(rec, clock);
+  assert.equal(DUMP_VERSION, 3);
+  const d = await decodeDump(await rec.dumpLast(10));
+  assert.equal(d.header.v, 3);
+  assert.equal(d.header.pressureStatus, 'observing');
+  assert.equal(d.counts.pressure, 2, "the 'fair' reading 30 s before the window is carried in as its start state");
+  assert.deepEqual(Array.from(d.pressure.state), [2, 3]);
+  assert.equal(d.counts.steal, 10);
+  const ev = evidenceOf(d);
+  assert.deepEqual(ev.pressure!.map(p => p.state), ['fair', 'serious']);
+  assert.deepEqual(ev.steal!.slice(0, 2).map(x => [x.med, x.max, x.n]), [[3, 4, 4], [3, 4, 4]]);
+  const m = classifyHitches(ev).machine!;
+  assert.ok(m, 'the summary has a machine field');
+  assert.equal(m.pressureStatus, 'observing');
+  assert.equal(m.pressureWorst, 'serious');
+  // 4 s of 10 'fair', the rest 'serious' (the span is first to last rAF stamp).
+  assert.ok(Math.abs(m.pressure!.fair - 0.4) < 0.01 && Math.abs(m.pressure!.serious - 0.6) < 0.01, JSON.stringify(m.pressure));
+  // The tenth second's row is stamped after the last rAF row, outside the judged span.
+  assert.equal(m.steal!.seconds, 9);
+  assert.equal(m.steal!.medMs, 8); // per-second medians: four seconds of 3, five of 8
+  assert.equal(m.steal!.p90Ms, 8);
+  assert.equal(m.steal!.maxMs, 9);
+  assert.ok(start < ev.rafs[0].t + 1);
+});
+
+test('a dump from before v3 (no pressure or steal groups) decodes, classifies alike, and reads machine null', async () => {
+  const clock = { t: 100_000 };
+  const rec = new HitchRecorder(() => clock.t);
+  rec.setState(true, false, false);
+  drivePressured(rec, clock);
+  const snap = rec.snapshot(10);
+  // What the v2 encoder wrote: four groups, no machine header.
+  const { pressure: _p, steal: _s, ...v2 } = snap;
+  const { pressureStates: _a, pressureStatus: _b, hardwareConcurrency: _c, ...h2 } = v2.header;
+  const old = await decodeDump(await encodeSnapshot({ ...v2, header: { ...h2, v: 2 } }));
+  assert.equal(old.counts.pressure, 0); assert.equal(old.counts.steal, 0);
+  assert.deepEqual(old.pressure, {}); assert.deepEqual(old.steal, {});
+  const sOld = classifyHitches(evidenceOf(old));
+  assert.equal(sOld.machine, null);
+  const sNew = classifyHitches(evidenceOf(await decodeDump(await encodeSnapshot(snap))));
+  assert.deepEqual({ ...sOld, machine: null }, { ...sNew, machine: null });
+  assert.ok(sNew.machine);
+});
+
+test('the steal probe subtracts our own frame callbacks; a second\'s row is its median and max', () => {
+  const clock = { t: 0 };
+  const rec = new HitchRecorder(() => clock.t);
+  const own0 = rec.ownFrameMs();
+  rec.frameBegin(0); clock.t += 7; rec.frameEnd(HR_FLAG.drawn);
+  rec.frameBegin(8); clock.t += 3; rec.frameEnd(HR_FLAG.drawn);
+  assert.equal(rec.ownFrameMs() - own0, 10);
+  rec.stealSecond(1000);
+  assert.equal(rec.steals, 0, 'no probe landed: no row');
+  for (const v of [5, 1, -2, 40]) rec.steal(v);
+  rec.stealSecond(1000);
+  assert.equal(rec.steals, 1);
+  assert.equal(rec.smed[0] / 50, 5); assert.equal(rec.smax[0] / 50, 40); assert.equal(rec.sn[0], 4);
+  // Only state changes are stored.
+  rec.pressure(1, 'nominal'); rec.pressure(2, 'nominal'); rec.pressure(3, 'critical'); rec.pressure(4, 'bogus');
+  assert.equal(rec.pressures, 3);
+  assert.deepEqual(Array.from(rec.pstate.slice(0, 3)), [1, 4, 0]);
+});
+
+test('machineSummary: shares over several spans, unknown before the first reading, null without anything', () => {
+  assert.equal(machineSummary([], [], [[0, 1000]], null), null);
+  const m = machineSummary([{ t: 500, state: 'nominal' }, { t: 1500, state: 'critical' }, { t: 2500, state: 'fair' }],
+    [{ t: 100, med: 1, max: 2, n: 4 }, { t: 2100, med: 30, max: 90, n: 4 }, { t: 5000, med: 99, max: 99, n: 4 }],
+    [[0, 1000], [2000, 3000]], { cores: 10, pressureStatus: 'observing' })!;
+  // 0-500 unknown, 500-1000 nominal, 2000-2500 critical, 2500-3000 fair.
+  assert.deepEqual(m.pressure, { unknown: 0.25, nominal: 0.25, fair: 0.25, critical: 0.25 });
+  assert.equal(m.pressureWorst, 'critical');
+  assert.equal(m.steal!.seconds, 2, 'the sample outside every span is left out');
+  assert.equal(m.steal!.maxMs, 90);
+  assert.equal(m.cores, 10);
+  const noPressure = machineSummary([], [{ t: 10, med: 2, max: 3, n: 4 }], [[0, 100]], { cores: 8, pressureStatus: 'absent' })!;
+  assert.equal(noPressure.pressure, null);
+  assert.equal(noPressure.steal!.medMs, 2);
 });
