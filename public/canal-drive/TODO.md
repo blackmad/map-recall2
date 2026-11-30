@@ -21,8 +21,8 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 
 - **2026-11-30 evening: the Fable planner is closed (David: "stop eating through my fable credits").** The executor reports to David directly. It no longer spawns Fable for plan checkpoints, decides the face-tier cell format and rankings itself, and asks David before adding a description schema, a renderer or a perf metric the plan does not name. It also checks main's CI after each push.
 - **Ring coverage, ordered plan (2026-11-30):**
-  1. Finish the pilot bug lane: floating dormers, stepped frontages (including the koninginneweg compile failure), and roof mass over a parapet. *Running.*
-  2. Recalibrate the checks against David's 12 marks. They must stage his nine goods, hold hartplein, and still fail the old ruysch-307-393-r1 render. The rules are in the shared note `recalibration-brief-inputs-20261130.md`.
+  1. ~~Pilot bug lane~~ merged c5fe04d244 (see HISTORY). Koninginneweg's compile failure moved to step 2.
+  2. *Running (lane/lean-recal-20261130, also fixing koninginneweg).* Recalibrate the checks against David's 12 marks. They must stage his nine goods, hold hartplein, and still fail the old ruysch-307-393-r1 render. The rules are in the shared note `recalibration-brief-inputs-20261130.md`.
   3. Close the two remaining plan gates: the schuyt blind-rubric match, and ruysch's identical plots in one instancing group. *Executor: run beside 1–2; neither depends on them.*
   4. David approves the first batch: one ride-ranked buurt at about 120k tokens a face. Then show him the first faces of each new kind and a sample of about 30.
   5. Roll through the 937 faces that already have a strip record, ride-ranked. Measure the current path's capacity on the way; the plan estimates about 300 faces before the face tier is needed.

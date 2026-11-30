@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Pilot bugs: dormers sit on a roof, parapets stay flat, stepped fronts filled (2026-11-30)
+
+These are David's round-6 notes: "floating dormers" on hals, grey bars on hartplein, and "grey slabs on top" of nassau-139.
+
+- **Dormers:** the kit capped the attic at 3DBAG's maximum and the row's lowest top, about 0.2 m over the cornice, while the dormers reached 2.4 m higher.
+  - `RoofIntent.dormerFloor` raises the attic band to the highest drawn dormer plus 0.15 m. When it is absent, output is byte-identical.
+  - The `dormerRoofNeed` rule sets it for a design with dormers on a cornice or flat crown.
+  - A new `dormers-on-roof` self-check fails any pand whose dormer stands over its roof.
+- **Parapets:** a design whose every crown is a parapet, with no dormers and no stated roof, now draws flat (the `parapetFlat` rule). It was drawing the 3DBAG set-back storeys as 70° slate slabs.
+- **Stepped fronts:** `bayOutline.ts` `frontSteps` fills a recess of 1.8 m or less out to the front plane, so the strip stays contiguous. The kit still has one plane per front, so the recess is drawn flush (`schemaLimits` `front.step`).
+- **Verified:** rerun faces all pass the dormer check, nassau-139 has no slabs and hartplein has no bars. The holds are unchanged apart from judge flips on schuyt and lennepkade, which the recalibration lane takes on.
+- **Still drawn wrong:** the hals attic reads heavier than the photo (the 70° face), and the 77A/79 cornice is about 1 m high.
+
 ## The Mac goes quiet by itself when David rides (2026-11-30)
 
 - **Why:** lanes spoiled rides 5 and 6. Their Playwright perf rides and screenshot runs shared the Mac with David's browser. The manual hold (`touch /tmp/canal-ride-hold`) came too late, or was forgotten.
