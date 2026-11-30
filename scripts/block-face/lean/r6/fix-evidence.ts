@@ -1,7 +1,6 @@
 /**
  * Lean round 6 evidence: the staged nassau-145-152 intent (round 5) with the three round-6 source fixes applied in code
- * (dark family neutral painted brick, accents through the strip white balance, the post-1850 frieze -> heavy and the
- * storey count BAG and the strip agree on), compiled and drawn beside the photo. No model calls.
+ * (dark family neutral painted brick, accents through the strip white balance, the post-1850 frieze -> heavy), compiled and drawn beside the photo. No model calls.
  *
  *   node --import tsx scripts/block-face/lean/r6/fix-evidence.ts --intent=<staged intent.json> [--face=nassau-145-152] [--round=r6-fixed]
  */
@@ -26,8 +25,6 @@ const fixFront = (f: any, pandIds: string[], at: string) => {
   const years = pandIds.map(id => plotOf(id).builtYear ?? 0);
   if (f.cornice === 'frieze' && years.every(y => y >= MEASURED_FIXES.friezeBeforeYear)) { f.cornice = 'heavy'; log.push(`${at}: cornice frieze -> heavy`); }
   for (const c of Object.values(f.crowns ?? {})) if ((c as any).cornice === 'frieze') (c as any).cornice = 'heavy';
-  const agreed = pandIds.map(id => plotOf(id).storeys).filter(s => s.bag && s.bag === s.strip).map(s => s.bag!);
-  if (agreed.length && agreed.every(v => v === agreed[0]) && typeof f.storeys === 'number' && f.storeys !== agreed[0] && !Array.isArray(f.bays) && !f.storeyHeights) { log.push(`${at}: storeys ${f.storeys} -> ${agreed[0]}`); f.storeys = agreed[0]; }
 };
 const fixPalette = (pal: any, dark: boolean, at: string) => {
   const before = JSON.stringify(pal);
@@ -39,7 +36,7 @@ const fixPalette = (pal: any, dark: boolean, at: string) => {
 for (const t of intent.types ?? []) {
   const members = intent.houses.filter((h: any) => h.type?.type === t.id).map((h: any) => h.pandId as string);
   fixFront(t.body, members, t.id);
-  for (const c of Object.values(t.crowns ?? {})) if ((c as any).cornice === 'frieze' && members.every((id: string) => (plotOf(id).builtYear ?? 0) >= 1850)) (c as any).cornice = 'heavy';
+  for (const [k, c] of Object.entries(t.crowns ?? {})) if ((c as any).cornice === 'frieze' && members.every((id: string) => (plotOf(id).builtYear ?? 0) >= 1850)) { (c as any).cornice = 'heavy'; log.push(`${t.id}.crowns.${k}: cornice frieze -> heavy`); }
   const dark = members.every((id: string) => families[ff.plots.findIndex(p => p.pandId === id)] === 'dark');
   for (const [k, pal] of Object.entries(t.palettes ?? {})) fixPalette(pal, dark, `${t.id}.${k}`);
 }

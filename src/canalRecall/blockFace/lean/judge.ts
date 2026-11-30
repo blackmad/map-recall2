@@ -59,7 +59,7 @@ Then hold a plot for any miss a passer-by would notice:
 - gable: the gable kind is wrong (step, neck, bell, spout, pointed) or missing;
 - cornice: a strong cornice line in the photo is missing, one is drawn where the photo has none, or the drawn cornice or band is so tall that it covers the top row of windows;
 - white-detail: white window surrounds, white bands or painted stucco that dominate the photo's front are absent or drawn tan, beige or grey, or the reverse;
-- wall-colour: the wall's colour family differs (a black or charcoal front drawn olive, khaki or brown; red brick drawn yellow or grey);
+- wall-colour: the wall's colour class differs: dark paint, brick (any brick tone), light paint, grey (a black or charcoal front drawn olive, khaki or brown; a white front drawn brick). One brick tone drawn as another is named in photoWall/modelWall but does not hold;
 - window-rows: a different number of window storeys;
 - window-count: a different number of windows per storey on most storeys;
 - house-count: the photo shows a different number of house fronts in the plot than are drawn;
@@ -79,7 +79,13 @@ For every plot give photoUpperRows, modelUpperRows, photoWall, modelWall and whi
 /** The face verdict: the model's plot verdicts decide (a hold anywhere holds the face); its own face verdict is a check. */
 export function faceVerdict(a: JudgeAnswer): {verdict: 'pass' | 'hold'; tags: JudgeTag[]; holds: number[]} {
   // Round 6: what the judge counted and named holds a plot in code, whatever its own verdict (codeTags).
-  const plots = a.plots.map(p => { const extra = codeTags(p).filter(t => !p.tags.includes(t)); return extra.length ? {...p, verdict: 'hold' as const, tags: [...p.tags, ...extra]} : p; });
+  // Code is the authority on the counted and named tags (window-rows, wall-colour) when the counts are present: the model's
+  // own tag is dropped when its counts agree, added when they differ.
+  const plots = a.plots.map(p => {
+    if (!hasCounts(p)) return p;
+    const code = codeTags(p), kept = p.tags.filter(t => !CODE_DECIDED.includes(t)), tags = [...new Set([...kept, ...code])];
+    return {...p, tags, verdict: tags.length ? 'hold' as const : (p.verdict === 'hold' && p.tags.some(t => !CODE_DECIDED.includes(t)) ? 'hold' as const : 'pass' as const)};
+  });
   const holds = plots.filter(p => p.verdict === 'hold').map(p => p.n);
   const tags = [...new Set(plots.flatMap(p => p.tags))];
   if (a.identicalPlots === 'drawn-different' && !tags.includes('identical-plots-differ')) tags.push('identical-plots-differ');
@@ -87,11 +93,21 @@ export function faceVerdict(a: JudgeAnswer): {verdict: 'pass' | 'hold'; tags: Ju
   return {verdict, tags, holds};
 }
 
+/** Tags code decides from the counts and names, whatever the model tagged. */
+export const CODE_DECIDED: JudgeTag[] = ['window-rows', 'wall-colour'];
+const hasCounts = (p: Partial<JudgePlotCounts>) => typeof p.photoUpperRows === 'number' && typeof p.modelUpperRows === 'number' && !!p.photoWall && !!p.modelWall;
+/**
+ * The wall CLASS a name falls in: dark paint, brick (any brick tone, olive-khaki included), light paint, grey or other
+ * paint. A plot holds on wall-colour only across classes (a black front drawn olive or brown, a white front drawn brick):
+ * a brick tone drawn as a neighbouring tone is reported in the names but does not hold, because the lane faces David
+ * liked draw such tones (hooft-13-27 plots 6-7 red-brown drawn olive-brown, nassau-145-152 plot 5 red-orange drawn red-brown).
+ */
+export const wallClass = (w: JudgeWall) => w === 'black-charcoal' ? 'dark' : w === 'white-cream' ? 'light' : w === 'grey' || w === 'other-paint' ? w : 'brick';
 /** The tags a plot's own counts and names imply (round 6); none when the answer predates them. */
 export function codeTags(p: Partial<JudgePlotCounts>): JudgeTag[] {
   const out: JudgeTag[] = [];
   if (typeof p.photoUpperRows === 'number' && typeof p.modelUpperRows === 'number' && p.photoUpperRows !== p.modelUpperRows) out.push('window-rows');
-  if (p.photoWall && p.modelWall && !wallsAgree(p.photoWall, p.modelWall)) out.push('wall-colour');
+  if (p.photoWall && p.modelWall && wallClass(p.photoWall) !== wallClass(p.modelWall) && !wallsAgree(p.photoWall, p.modelWall)) out.push('wall-colour');
   if (p.whiteDetail === 'tan-or-grey' || p.whiteDetail === 'absent') out.push('white-detail');
   return out;
 }

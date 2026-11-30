@@ -39,21 +39,17 @@ test('accent balance: the strip white lands on the drawn white; grey stays grey;
 const answer = (front: Record<string, unknown>, crowns?: Record<string, unknown>): AuthorAnswer => ({id: 'd', design: {fronts: [front], roof: {}, palette: {}}, plots: [{n: 1}], ...(crowns ? {crowns} : {})} as unknown as AuthorAnswer);
 const plots = (year: number, storeys: {bag: number | null; strip: number}): ReadPlot[] => [{n: 1, use: 'residential', year, storeys}];
 
-test('measured fixes: a 1.6 m frieze on a post-1850 row becomes heavy; agreed storeys replace the author count', () => {
+test('measured fixes: a 1.6 m frieze on a post-1850 row becomes heavy; the storey count is left to the author', () => {
   const r = measuredFixes('d', answer({cornice: 'frieze', storeys: 4, bays: 3}, {right: {gable: 'point', cornice: 'frieze'}}), plots(1900, {bag: 5, strip: 5}), () => []);
   const f = r.answer.design.fronts[0] as any;
   assert.equal(f.cornice, 'heavy'); assert.equal((r.answer.crowns as any).right.cornice, 'heavy');
-  assert.equal(f.storeys, 5);
-  assert.deepEqual(r.receipts.map(x => [x.field, x.how]), [['cornice', 'code'], ['storeys', 'code']]);
+  assert.equal(f.storeys, 4, 'BAG counts the attic (nassau 5 vs 4 window storeys): no storey rule');
+  assert.deepEqual(r.receipts.map(x => [x.field, x.how]), [['cornice', 'code']]);
 });
 
-test('measured fixes leave an 18th-c. frieze, a disputed storey count and per-storey fronts alone', () => {
+test('measured fixes leave an 18th-c. frieze alone and keep a refused change out', () => {
   const old = measuredFixes('d', answer({cornice: 'frieze', storeys: 4, bays: 3}), plots(1720, {bag: 4, strip: 4}), () => []);
   assert.equal((old.answer.design.fronts[0] as any).cornice, 'frieze'); assert.equal(old.receipts.length, 0);
-  const disputed = measuredFixes('d', answer({cornice: 'simple', storeys: 4, bays: 3}), plots(1900, {bag: 5, strip: 3}), () => []);
-  assert.equal((disputed.answer.design.fronts[0] as any).storeys, 4);
-  const arrays = measuredFixes('d', answer({cornice: 'simple', storeys: 4, bays: [2, 3, 3, 3]}), plots(1900, {bag: 5, strip: 5}), () => []);
-  assert.equal((arrays.answer.design.fronts[0] as any).storeys, 4); assert.equal(arrays.receipts[0].how, 'not-drawn');
   const refused = measuredFixes('d', answer({cornice: 'frieze', storeys: 5, bays: 3}), plots(1900, {bag: 5, strip: 5}), () => ['nope']);
   assert.equal((refused.answer.design.fronts[0] as any).cornice, 'frieze'); assert.equal(refused.receipts[0].how, 'not-drawn');
 });
@@ -62,6 +58,10 @@ test('judge: counts and names hold a plot in code even when the model passed it'
   assert.deepEqual(codeTags({photoUpperRows: 4, modelUpperRows: 3, photoWall: 'black-charcoal', modelWall: 'olive-khaki', whiteDetail: 'tan-or-grey'}), ['window-rows', 'wall-colour', 'white-detail']);
   assert.deepEqual(codeTags({photoUpperRows: 3, modelUpperRows: 3, photoWall: 'red-orange-brick', modelWall: 'red-brown-brick', whiteDetail: 'white'}), []);
   assert.ok(wallsAgree('black-charcoal', 'grey')); assert.ok(!wallsAgree('black-charcoal', 'brown-brick'));
+  assert.deepEqual(codeTags({photoUpperRows: 2, modelUpperRows: 2, photoWall: 'red-brown-brick', modelWall: 'olive-khaki', whiteDetail: 'white'}), [], 'a brick tone is no class change');
+  // The model's own wall-colour tag is dropped when the names stay in one class (hooft-13-27 plot 6).
+  assert.equal(faceVerdict({plots: [{n: 6, verdict: 'hold', tags: ['wall-colour'], photoUpperRows: 2, modelUpperRows: 2, photoWall: 'red-brown-brick', modelWall: 'olive-khaki', whiteDetail: 'white'}], identicalPlots: 'none-identical', verdict: 'hold', note: ''}).verdict, 'pass');
+  assert.equal(faceVerdict({plots: [{n: 4, verdict: 'hold', tags: ['gable'], photoUpperRows: 3, modelUpperRows: 3, photoWall: 'black-charcoal', modelWall: 'black-charcoal', whiteDetail: 'white'}], identicalPlots: 'none-identical', verdict: 'hold', note: ''}).verdict, 'hold');
   const v = faceVerdict({plots: [{n: 1, verdict: 'pass', tags: [], photoUpperRows: 4, modelUpperRows: 3, photoWall: 'brown-brick', modelWall: 'brown-brick', whiteDetail: 'white'}], identicalPlots: 'none-identical', verdict: 'pass', note: ''});
   assert.equal(v.verdict, 'hold'); assert.deepEqual(v.holds, [1]); assert.deepEqual(v.tags, ['window-rows']);
   // An answer from before round 6 (no counts) keeps the model's own verdict.

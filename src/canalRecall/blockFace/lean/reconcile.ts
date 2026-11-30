@@ -208,16 +208,14 @@ export function reconcileRepairPrompt(items: {id: string; answer: unknown; misma
 }
 
 /**
- * Lean round 6: two measured corrections code makes after the reconciliation, no call (nassau-145-152: "an oversized
+ * Lean round 6: one measured correction code makes after the reconciliation, no call (nassau-145-152: "an oversized
  * cornice band cuts off the top-floor windows"):
  *   1. cornice `frieze` is the kit's 1.6 m plain attic frieze of 18th-century fronts (intent.ts CORNICES). On a design whose
  *      plots were all built from MEASURED_FIXES.friezeBeforeYear on (the 1870-1910 rows), the author means the deep
  *      moulded cornice: it becomes `heavy` (0.8 m), on the front and on every crown variant. The frieze took 1.6 m off the
  *      storeys under it and drew a tan band where the photo's top windows stand.
- *   2. storeys: where BAG and the strip agree on a plot's storey count, every such plot of the design agrees, and the
- *      design draws another count, the design takes it (nassau d2/d3 drew 4 where BAG and the strip read 5, so a whole
- *      window row was missing under the cornice). Not on a front that gives per-storey arrays (bays, storeyHeights,
- *      storeyAxes): those would have to be re-placed.
+ *   (A storey rule from BAG and the strip was tried and dropped: on nassau both read 5 where the front has 4 window
+ *   storeys and an attic; BAG counts the attic, so it added a row the photo does not have.)
  * Each change is kept only when `problems` stays empty; receipts like the reconciliation's (`how: code`).
  */
 export const MEASURED_FIXES = {friezeBeforeYear: 1850} as const;
@@ -241,11 +239,5 @@ export function measuredFixes(design: string, a0: AuthorAnswer, plots: ReadPlot[
       if (f.cornice === 'frieze') f.cornice = 'heavy';
       for (const c of Object.values(x.crowns ?? {})) if ((c as Obj).cornice === 'frieze') (c as Obj).cornice = 'heavy';
     });
-  const agreed = plots.map(p => p.storeys).filter((s): s is {bag: number; strip: number} => !!s && !!s.bag && s.bag === s.strip).map(s => s.bag);
-  const f = a.design.fronts[0] as unknown as Obj;
-  if (agreed.length && agreed.every(v => v === agreed[0]) && typeof f.storeys === 'number' && f.storeys !== agreed[0]) {
-    if (Array.isArray(f.bays) || f.storeyHeights || f.storeyAxes) receipts.push({design, n: n0, field: 'storeys', read: String(agreed[0]), drawn: String(f.storeys), how: 'not-drawn', why: 'the front gives per-storey arrays; code does not re-place them'});
-    else tryFix('storeys', `${agreed[0]} (BAG and strip agree on ${agreed.length} plot(s))`, String(f.storeys), x => { (x.design.fronts[0] as unknown as Obj).storeys = agreed[0]; });
-  }
   return {answer: a, receipts};
 }
