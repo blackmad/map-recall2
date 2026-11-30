@@ -1,5 +1,28 @@
 # Canal Recall — what is built
 
+## Lean pilot round 6: colour fixes and a stricter judge (2026-11-30)
+
+Round 5's staged nassau-145-152 had three misses that also showed on other faces:
+
+- **Painted-black fronts drew olive.** The wall fit's `dark` box let the golden-hour cast through: hue 90–100 at chroma about 9.
+- **White frames and bands drew tan.** The author copied hexes off the cast photo.
+- **A `frieze` cornice covered the top window row.** That is the kit's 1.6 m attic frieze for 18th-century fronts.
+
+Fixes:
+
+- `dark` now takes the painted-wall rule.
+- `balanceAccent` carries the white slots to kit white.
+- A white `palette.band` becomes stone, because the kit draws `band` as band brick.
+- Post-1850 `frieze` becomes `heavy`, with a receipt.
+
+A storey-count rule was tried and dropped, because BAG counts the attic.
+
+The judge now counts window rows, names the wall class and rates the white detail per plot, and code decides those holds. A brick-tone difference is reported but does not hold. That is why hooft-13-27, whose plots 6–7 really are drawn olive-khaki, still passes.
+
+Sonnet authored and judged instead of Opus. Opus held two lane faces on real structural misses, and in round 2 Sonnet completed more author runs.
+
+Twelve faces ran, all residential rows; shopping streets stay with the hand-built lanes. One is staged, ten are held and one failed to compile. The round used 2.71 M tokens.
+
 ## Hitch dumps say how busy the Mac was (2026-11-30)
 
 David's fourth ride ran every frame phase 20–30 % slower than his second, uniformly, while other sessions' gates and Playwright runs shared the Mac (load 29). The dump could not show it. Dump v3 (`lane/hitch-pressure-20261130`) adds Chrome's Compute Pressure 'cpu' state changes and a main-thread steal probe: a posted message's wait minus our own frame time, sampled 4 times a second and stored as per-second median and max. Older dumps decode with `machine: null`.

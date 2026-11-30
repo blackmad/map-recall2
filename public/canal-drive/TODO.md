@@ -99,7 +99,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - bilder: held, walls too light.
     - blasius: held, window count and plot 11.
     - Faces cost 85–240k tokens. The pilot has spent about 9.4 M of its 20 M.
-  - **Stopped here for David's look:** `node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=/Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r3-20261129`.
+  - **Stopped here for David's look** (superseded by round 6, below).
   - **Open:**
     - multi-front pands (schuyt 1, blasius 11);
     - author run-to-run variance (freeze an accepted design and only patch it?);
@@ -109,6 +109,24 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - bilder wall lightness;
     - an erker without its axes.
   - **Blind rubric noise** is about ±8 on one image, so judge on three or more fresh samples (`blind-pair --fresh --account`).
+- **Phase 1 round 6 (2026-11-30): 1 of 12 staged; waiting for David's marks on :4475.**
+  - **Fixed in the lean pipeline:** dark fronts drew olive (now neutral painted), white detail drew tan (now kit white through the strip balance), and a post-1850 `frieze` cornice drew over the top window row (now `heavy`).
+  - **Judge** counts upper window rows, names the wall class and rates white detail; code decides those holds. It now holds the round-5 nassau render and passes the lane faces nassau, schuyt-18-34 and hooft-13-27. hooft 6–7 is a real brick-tone miss that passes, because only a class change holds.
+  - **Results (Sonnet author and judge, Haiku partition):**
+    - staged: nassau-145-152;
+    - judge-held: bilder, blasius-74-110, nassau-139-144 (pitched roof where the photo has a parapet), leliedwars-18-24 (white painted front drawn as grey brick);
+    - self-check-held with a judge pass: ruysch and hals-69-79 (footprint gate), schuyt (plot 1 rows), helmers-79-97 and lennepkade-1-17 (strip rows), hartplein-13-21;
+    - compile failure: koninginneweg-5-13 (frontage not a straight surveyed wall).
+  - **Cost:** faces 95–240k tokens each; round 2.71 M; about 7.9 M of the 20 M budget left.
+  - **Open:**
+    - Are the strip-row self-checks wrong where the judge's counts agree (helmers, lennepkade, schuyt)?
+    - footprint-gate handling;
+    - a white stucco ground storey under brick;
+    - projecting two-storey balconies, which are drawn flush;
+    - a parapet in place of a roof;
+    - multi-front pands.
+  - **Archive** the seven new strips to `map-recall2-source-data/block-face-strips`.
+  - **Page:** `cd /Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r6-20261130 && node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=$PWD`. A batch needs 9 or more of the 12 marked good.
 - **Held for David at the pilot:** shop faces (960 pands on 323 un-authored faces carry a retail-template front that a chunk would replace) are held as `retail-conflict`; `ceintuurbaan-157-191` is shown both ways.
 
 ## Engine round 2026-11-27 (P1) — HISTORY round 20261127b; waiting on David's ride
