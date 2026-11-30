@@ -11,15 +11,36 @@
 // per load. Dump v1 (before 2026-11-30) recycled its 256 label slots, so its LoAF and mark names may be stale; v2 interns them.
 // Dump v3 adds the machine: the share of time in each Compute Pressure state and the main-thread steal median/p90/max,
 // printed as `machine:` (older dumps print "machine: not recorded").
+// `--ride-hold[=<log>]` (2026-11-30) says for each dump (or, with --union, each window) whether the ride hold covered its
+// wall-clock window, from the ride watcher's log (default /tmp/canal-ride-hold.log, scripts/ride-watch/): `covered` means
+// no queued lane job started then and every timed run was stopped; `partly` / `not covered` mean lane work may have run.
+// The window is placed by the dump's load origin (header loadWall, else the note's createdAt minus its last stamp).
 import fs from 'node:fs';
 import { decodeDump } from '../../src/canalRecall/engine/hitchRecorder.ts';
 import { classifyHitches, evidenceOf, type HitchSummary } from '../../src/canalRecall/engine/hitchClassify.ts';
-import { unionByLoad, type UnionInput } from './hitchUnion.ts';
+import { loadOriginOf, unionByLoad, type UnionInput } from './hitchUnion.ts';
+import { holdCoverage, parseHoldLog, type HoldInterval } from '../ride-watch/rideWatch.ts';
 
+const r1 = (v: number) => Math.round(v * 10) / 10;
 const argv = process.argv.slice(2);
 const nAt = argv.indexOf('--hitches');
 const files = argv.filter((a, i) => !a.startsWith('--') && !(nAt >= 0 && i === nAt + 1));
-if (!files.length) { console.error('usage: decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union]'); process.exit(2); }
+if (!files.length) { console.error('usage: decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union] [--ride-hold[=<log>]]'); process.exit(2); }
+const holdArg = argv.find(a => a === '--ride-hold' || a.startsWith('--ride-hold='));
+const holdLog = holdArg ? (holdArg.split('=')[1] || '/tmp/canal-ride-hold.log') : null;
+let holds: HoldInterval[] | null = null;
+if (holdLog) {
+  try { holds = parseHoldLog(fs.readFileSync(holdLog, 'utf8'), Date.now()); }
+  catch { console.error(`--ride-hold: cannot read ${holdLog}; every window will read "no hold log"`); holds = []; }
+}
+/** The ride-hold verdict for a wall-clock window (ms since the epoch), or a reason it cannot be placed. */
+function holdVerdict(from: number | null, to: number | null) {
+  if (!holds) return undefined;
+  if (from == null || to == null || !Number.isFinite(from) || !Number.isFinite(to)) return { verdict: 'unknown (no wall time)' as const };
+  const c = holdCoverage(holds, from, to);
+  return { verdict: c.verdict, coveredS: r1(c.coveredMs / 1000), windowS: r1(c.windowMs / 1000), from: new Date(from).toISOString(), to: new Date(to).toISOString() };
+}
+const holdText = (v: ReturnType<typeof holdVerdict>) => !v ? '' : 'windowS' in v ? `${v.verdict} (${v.coveredS} of ${v.windowS} s, ${v.from} – ${v.to})` : v.verdict;
 const asJson = argv.includes('--json'), union = argv.includes('--union');
 const nHitches = Number(argv[nAt + 1]) || 12;
 
@@ -48,7 +69,6 @@ function findDumps(raw: string, file: string): Found[] {
   return out;
 }
 
-const r1 = (v: number) => Math.round(v * 10) / 10;
 function machineLine(s: HitchSummary): string {
   const m = s.machine;
   if (!m) return 'not recorded (dump before v3)';
@@ -90,14 +110,23 @@ if (union) {
   for (const load of unionByLoad(inputs)) {
     const s = load.summary;
     const at = load.origin != null ? new Date(load.origin).toISOString() : 'unknown (no wall time)';
-    const label = `load at ${at}: ${load.labels.length} dumps, windows ${load.windows.map(w => `${w.fromS}-${w.toS} s`).join(', ')}`;
-    results.push({ origin: load.origin, labels: load.labels, windows: load.windows, summary: { ...s, hitchList: [...s.hitchList].sort((a, b) => b.ms - a.ms).slice(0, nHitches) } });
+    const rideHold = load.windows.map(w => holdVerdict(load.origin == null ? null : load.origin + w.fromS * 1000, load.origin == null ? null : load.origin + w.toS * 1000));
+    const label = `load at ${at}: ${load.labels.length} dumps, windows ${load.windows.map((w, i) => `${w.fromS}-${w.toS} s${holds ? ` [ride hold ${holdText(rideHold[i])}]` : ''}`).join(', ')}`;
+    results.push({ origin: load.origin, labels: load.labels, windows: load.windows, ...(holds ? { rideHold } : {}), summary: { ...s, hitchList: [...s.hitchList].sort((a, b) => b.ms - a.ms).slice(0, nHitches) } });
     if (!asJson) print({ label, dump: '' }, { ...(inputs.find(x => x.label === load.labels[0])?.header ?? {}), keyTimes: undefined }, s);
   }
 } else for (const f of found) {
   const d = await decodeDump(f.dump);
-  const s = classifyHitches(evidenceOf(d));
-  results.push({ label: f.label, header: d.header, chars: f.dump.length, summary: { ...s, hitchList: s.hitchList.slice(0, nHitches) } });
-  if (!asJson) print(f, { ...d.header }, s);
+  const ev = evidenceOf(d);
+  const s = classifyHitches(ev);
+  let rideHold: ReturnType<typeof holdVerdict>;
+  if (holds) {
+    const origin = loadOriginOf({ label: f.label, header: d.header, evidence: ev, wall: f.wall ?? null });
+    const from = Number.isFinite(d.header.from) ? Number(d.header.from) : ev.rafs[0]?.t;
+    const end = Number.isFinite(d.header.end) ? Number(d.header.end) : ev.rafs.at(-1)?.t;
+    rideHold = holdVerdict(origin != null && from != null ? origin + from : null, origin != null && end != null ? origin + end : null);
+  }
+  results.push({ label: f.label, header: d.header, chars: f.dump.length, ...(holds ? { rideHold } : {}), summary: { ...s, hitchList: s.hitchList.slice(0, nHitches) } });
+  if (!asJson) { print(f, { ...d.header }, s); if (holds) console.log(`   ride hold: ${holdText(rideHold)}`); }
 }
 if (asJson) console.log(JSON.stringify(results, null, 1));
