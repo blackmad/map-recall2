@@ -13,7 +13,7 @@ import roseGardens from './rose-garden-data.js';
 // The view comes from the WorldCamera (engine/worldCameraOf.ts, P5 B6), not the CameraMap shim (#129: ~220 calls/s).
 import {worldCameraOf} from '../../../src/canalRecall/engine/worldCameraOf.ts';
 import {hitchBegin,hitchEnd} from '../../../src/canalRecall/engine/hitchRecorder.ts';
-import {HookRing,hookMark,hookMarks,treesRedetailSwapFlag,treesHandoffCapFlag} from '../../../src/canalRecall/rendererShared/treeHook.ts';
+import {HookRing,hookMark,hookMarks,treesRedetailSwapFlag,treesHandoffCapFlag,treesSegCullFlag,treesReachFlag} from '../../../src/canalRecall/rendererShared/treeHook.ts';
 import {InstanceCull} from '../../../src/canalRecall/rendererShared/instanceCull.ts';
 import {trunkGeometry} from '../../../src/canalRecall/rendererShared/trunkGeometry.ts';
 import {RebuildCoalescer,extrasRebuildSync} from '../../../src/canalRecall/rendererShared/rebuildCoalescer.ts';
@@ -116,7 +116,7 @@ export class InventoryTrees {
     this.cellEmit=(tree,push)=>{const shape=this.shapeOf(tree);if(!shape.t)return null;this.appendTree(shape,0,push);return {archetype:shape.t.archetype,authored:tree.source==='allotment-prior'};};
     this.roseEmit=(r,push)=>{const v=this.roseItem(r,false);v.color=new THREE.Color().set(v.color);push('rose-bush',v);return {archetype:'rose-bush',authored:false};};
     this.debugCells={syncs:0,placed:0,evicted:0,compiles:0,compileSlices:0,idleSlices:0,relifted:0,resets:0,capped:0,redetails:0};
-    this.debugHook=new HookRing();this.debugHookMarks=hookMarks;this.redetailSwap=treesRedetailSwapFlag();this.handoffCap=treesHandoffCapFlag();
+    this.debugHook=new HookRing();this.debugHookSync=new HookRing();this.debugHookCull=new HookRing();this.debugHookMarks=hookMarks;this.redetailSwap=treesRedetailSwapFlag();this.segCull=treesSegCullFlag();this.reachOn=treesReachFlag();this.reachInv=new THREE.Matrix4();this.reachEye=new THREE.Vector4();this.handoffCap=treesHandoffCapFlag();
     this.origin=maplibregl.MercatorCoordinate.fromLngLat([4.9,52.37],0);
     this.scale=this.origin.meterInMercatorCoordinateUnits();
     this.transform=new THREE.Matrix4().makeTranslation(this.origin.x,this.origin.y,this.origin.z).scale(new THREE.Vector3(this.scale,-this.scale,this.scale));
@@ -135,10 +135,12 @@ export class InventoryTrees {
         const cells=live&&this.cellsActive&&!!this.cellSet;
         if(live&&(this.culls.length||cells)&&!this.cullTwinOnly){
           this.clipFromLocal.multiplyMatrices(ctx.clipFromWorld,ctx.worldFromMercator).multiply(this.transform);
+          const y0=performance.now();
           if(cells){this.cullFrustum.setFromProjectionMatrix(this.clipFromLocal);this.syncCells(this.cullFrustum.planes);}
           // Only the instances on screen are drawn (rendererShared/instanceCull.ts); the shadow twins keep every one.
-          let c0=performance.now();
+          let c0=performance.now();const k0=c0;this.debugHookSync.push(y0,c0-y0);
           for(const c of this.culls){c.update(this.clipFromLocal,this.cullFrustum);const c1=performance.now();if(c1-c0>4)hookMark(`hook-cull:${c.mesh?.userData?.groupKey??'?'}`,c0,c1);c0=c1;}
+          this.debugHookCull.push(k0,c0-k0);
         }
         this.debugHook.push(h0,performance.now()-h0);
         return live&&(this.meshes.length>0||this.leaving.length>0||!!this.handoff);
@@ -475,7 +477,7 @@ export class InventoryTrees {
   syncCellMeshes() {
     for(const [key,b] of this.cellSet.batches){
       let c=this.cellCulls.get(key);
-      if(!c){c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades),true,this.groupDrawing(key).geometry);this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
+      if(!c){c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades),true,this.groupDrawing(key).geometry);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
       const r=c.regrown();if(!r)continue;
       for(const m of r.old){this.scene.remove(m);m.dispose?.();if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}
       this.meshes=this.meshes.filter(m=>!r.old.includes(m));this.meshes.push(c.mesh);for(const m of r.now)this.scene.add(m);
@@ -525,6 +527,13 @@ export class InventoryTrees {
     }
     this.cellSig=null;this.map.triggerRepaint();
   }
+  // Diagnostics (lane tree-reach): placed cells / trees / instances by distance from the eye (the batches' frame).
+  debugReach(bands=[150,300,500,800]) {
+    if(!this.cellSet)return null;
+    const inv=new THREE.Matrix4().copy(this.clipFromLocal).invert(),v=new THREE.Vector4(0,0,1,0).applyMatrix4(inv);
+    if(!v.w)return null;const ex=v.x/v.w,ey=v.y/v.w;
+    return {bands,eyeZ:Math.round(v.z/v.w),...this.cellSet.reach(ex,ey,bands)};
+  }
   cellGround() {const gb=this.groundBase;return gb?(lng,lat)=>gb([lng,lat])??0:null;}
   // Place the cells the view now needs, evict those it left. With `planes` (the frame's frustum, from beforeRender): every
   // frame, skipped when the clip matrix and the sources are unchanged. Without (moveend, an input change): the inputs are
@@ -551,9 +560,12 @@ export class InventoryTrees {
       // view); the rest on the next frames. Replacing a handed-off set too (lane hitch-street-trees: the handed-off set stays
       // drawn until every cell is placed; ride 5's first landing placed all at once, 73 + 63 ms; `?treesHandoffCap=0`: all at once).
       const s0=performance.now();
-      const res=this.cellSet.sync(this.cellNeed,this.cellKeepBox,this.cellGround(),this.thinKeep(),fade,now,TREE_FADE_MS,{planes,margins:[FRUSTUM_PLACE_M,FRUSTUM_DROP_M]},evict,this.handoff&&!this.handoffCap?Infinity:PLACE_TREES_PER_SYNC);
+      // Lane tree-reach (`?treesReach=0`: every tree to the horizon): far cells thinned by the eye's distance (treeCells.ts REACH_BANDS).
+      let reach=null;
+      if(this.reachOn){const v=this.reachEye.set(0,0,1,0).applyMatrix4(this.reachInv.copy(this.clipFromLocal).invert());if(v.w)reach={ex:v.x/v.w,ey:v.y/v.w,ez:v.z/v.w};}
+      const res=this.cellSet.sync(this.cellNeed,this.cellKeepBox,this.cellGround(),this.thinKeep(),fade,now,TREE_FADE_MS,{planes,margins:[FRUSTUM_PLACE_M,FRUSTUM_DROP_M]},evict,this.handoff&&!this.handoffCap?Infinity:PLACE_TREES_PER_SYNC,reach);
       hookMark(evict?'cells-sync-evict':res.placed?'cells-sync-place':'cells-sync',s0,performance.now());
-      this.debugCells.syncs++;this.debugCells.placed+=res.placed;this.debugCells.evicted+=res.evicted;
+      this.debugCells.syncs++;this.debugCells.rebanded=this.cellSet.stats.rebanded;this.debugCells.placed+=res.placed;this.debugCells.evicted+=res.evicted;
       if(res.more){this.cellSig=null;this.debugCells.capped++;this.map.triggerRepaint();}
       if(res.placed||res.evicted){const m0=performance.now();this.syncCellMeshes();hookMark('cells-meshes',m0,performance.now());if(this.fadeOn){this.fadeUntil=Math.max(this.fadeUntil,now+TREE_FADE_MS+50);this.scheduleCellIdle();}this.map.triggerRepaint();}
       // The handed-off set goes once the cells hold the trees (every queued compile done, or 300 ms of compiles with some placed).

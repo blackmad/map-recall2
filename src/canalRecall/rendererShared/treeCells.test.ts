@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
 import { TreeInstanceCache, compileTreeSource, compileTreeSourceSliced, type TreeEmit, type TreeInstanceItem } from './treeInstances';
-import { BatchCull, CellSource, GroupBatch, TreeCellSet, cellOf, compileCellSource, growBox, treesAerialCellsFlag, treesTilesFlag, TREE_CELL_M } from './treeCells';
+import { BatchCull, CellSource, GroupBatch, TreeCellSet, cellOf, segSide, reachKeep, treeRank, REACH_BANDS, compileCellSource, growBox, treesAerialCellsFlag, treesTilesFlag, TREE_CELL_M } from './treeCells';
 
 type Tree = { lng: number; lat: number; kind: number };
 const emit: TreeEmit<Tree> = (tree, push) => {
@@ -235,4 +235,74 @@ test('treesAerialCellsFlag: default on, ?treesAerialCells=0 or the window switch
   assert.equal(treesAerialCellsFlag('?a=1&treesAerialCells=off', {}), false);
   assert.equal(treesAerialCellsFlag('', { __canalRecallTreesAerialCells: false }), false);
   assert.equal(treesAerialCellsFlag('?treesAerialCells=1', { __canalRecallTreesAerialCells: false }), false);
+});
+
+test('the segment-first cull keeps exactly the per-instance cull\'s set, in order (lane tree-reach)', () => {
+  const src = new CellSource(1, compileTreeSource(scatter(3000, 5), emit), () => ({ cx: 0, cy: 0, cz: 0.5, r: 1.2 }), 0);
+  const set = new TreeCellSet(true); set.addSource(src);
+  const all = { west: 4.89, east: 4.92, south: 52.36, north: 52.38 };
+  set.sync(all, all, (lng, lat) => (lng - 4.9) * 300 + (lat - 52.37) * 100, null, 7, 0, 600);
+  const make = (cap: number, fades: Float32Array | null) => {
+    const g = new THREE.BoxGeometry();
+    if (fades) g.setAttribute('treeFade', new THREE.InstancedBufferAttribute(fades, 1));
+    return new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial(), cap);
+  };
+  const cam = new THREE.PerspectiveCamera(60, 1.6, 1, 3000);
+  cam.up.set(0, 0, 1);
+  let sides = { in: 0, out: 0, part: 0 };
+  for (const [key, b] of set.batches) {
+    const a = new BatchCull(THREE, b, make, false, null), z = new BatchCull(THREE, b, make, false, null);
+    z.bySegment = false;
+    for (let t = 0; t < 24; t++) {
+      cam.position.set(-100 + 40 * t, -50 + 15 * t, 25); cam.lookAt(200 + 300 * Math.cos(t), 150 + 300 * Math.sin(t), 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      const clip = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+      const ra = a.update(clip, undefined, 1e9 + t * 2000), rz = z.update(clip, undefined, 1e9 + t * 2000);
+      assert.equal(ra, rz, `${key} ${t} re-chose`);
+      assert.equal(a.stats.needed, z.stats.needed, `${key} ${t} needed`);
+      assert.equal(a.mesh.count, z.mesh.count, `${key} ${t} kept`);
+      const k = a.mesh.count;
+      assert.deepEqual(a.mesh.instanceMatrix.array.subarray(0, 16 * k), z.mesh.instanceMatrix.array.subarray(0, 16 * k), `${key} ${t} matrices`);
+      assert.deepEqual(a.mesh.instanceColor.array.subarray(0, 3 * k), z.mesh.instanceColor.array.subarray(0, 3 * k), `${key} ${t} colours`);
+      assert.deepEqual(a.mesh.geometry.attributes.treeFade.array.subarray(0, k), z.mesh.geometry.attributes.treeFade.array.subarray(0, k), `${key} ${t} fades`);
+      const planes = new THREE.Frustum().setFromProjectionMatrix(clip).planes;
+      for (const sg of b.segs) { const c = segSide(planes, sg, 30); if (c > 0) sides.in++; else if (c < 0) sides.out++; else sides.part++; }
+    }
+  }
+  assert.ok(sides.in > 0 && sides.out > 0 && sides.part > 0, JSON.stringify(sides));
+});
+
+test('reach: far cells keep a stable, nested share of their trees; an approaching cell gains trees, the kept ones not re-faded (lane tree-reach)', () => {
+  assert.equal(reachKeep(100, 25), 1);
+  assert.equal(reachKeep(REACH_BANDS[0].fromM + 1, 25), REACH_BANDS[0].keep);
+  assert.equal(reachKeep(5000, 25), REACH_BANDS[REACH_BANDS.length - 1].keep);
+  assert.equal(reachKeep(5000, 600), 1, 'from the air nothing is thinned');
+  const ranks = Array.from({ length: 4000 }, (_, i) => treeRank(4.9 + i * 1.3e-5, 52.37 + (i % 61) * 1e-5));
+  const share = ranks.filter(r => r < 0.25).length / ranks.length;
+  assert.ok(share > 0.2 && share < 0.3, `${share}`);
+  const src = new CellSource(1, compileTreeSource(scatter(3000, 21), emit), unit, 0);
+  const box = { west: 4.89, east: 4.92, south: 52.36, north: 52.38 };
+  const full = new TreeCellSet(true); full.addSource(src); full.sync(box, box, null, null, null, 0, 600);
+  const none = new TreeCellSet(true); none.addSource(src); none.sync(box, box, null, null, null, 0, 600, null, true, Infinity, null);
+  for (const [key, b] of full.batches) assert.deepEqual(rowsOf(none.batches.get(key)!.matrices, none.batches.get(key)!.n), rowsOf(b.matrices, b.n), 'null reach is today');
+  // The eye at the scatter's south-west corner, 25 m up: the far side of the scatter (~600 m) is thinned.
+  const set = new TreeCellSet(true); set.addSource(src);
+  set.sync(box, box, null, null, 5, 0, 600, null, true, Infinity, { ex: 0, ey: 0, ez: 25 });
+  const t0 = set.counts(() => false).trees, all = full.counts(() => false).trees;
+  assert.ok(t0 < all * 0.8 && t0 > all * 0.3, `${t0} of ${all}`);
+  const near = new Set(rowsOf(set.batches.get('wood')!.matrices, set.batches.get('wood')!.n));
+  // The eye moves to the far corner: the far cells re-band denser (in the eviction pass), the trees they held keep fade 0.
+  for (const b of set.batches.values()) b.fades!.fill(0, 0, b.n);
+  const r = set.sync(box, box, null, null, 9, 0, 600, null, true, Infinity, { ex: 600, ey: 600, ez: 25 });
+  assert.equal(r.more, false);
+  assert.ok(set.stats.rebanded > 0);
+  const wood = set.batches.get('wood')!;
+  let kept = 0, entered = 0;
+  for (let i = 0; i < wood.n; i++) { const row = Array.from(wood.matrices.subarray(16 * i, 16 * i + 16)).join(','); if (near.has(row)) { kept++; } if (wood.fades![i] === 9) entered++; }
+  assert.ok(entered > 0, 'new trees fade in');
+  assert.equal(kept + entered >= wood.n - 0, true);
+  // Every tree a thinned set held at its band is in the denser set (nested): nothing that stayed wanted vanished.
+  const after = new Set(rowsOf(wood.matrices, wood.n));
+  let lost = 0; for (const row of near) if (!after.has(row)) lost++;
+  // Cells that were dense near the old eye are now far and thinned: they may lose trees; the far ones only gain.
+  assert.ok(set.counts(() => false).trees > 0 && lost < near.size);
 });

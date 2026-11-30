@@ -58,3 +58,7 @@ export function treeLever(name: string, search?: string, w: any = globalThis): b
 export const treesRedetailSwapFlag = (search?: string, w?: any): boolean => treeLever('treesRedetailSwap', search, w);
 /** `?treesHandoffCap=0`: replacing a handed-off set (the first landing, a reset) places every cell in one frame, as before. */
 export const treesHandoffCapFlag = (search?: string, w?: any): boolean => treeLever('treesHandoffCap', search, w);
+/** `?treesSegCull=0`: each batch's cull tests every instance, as before (lane tree-reach: a placement's segment first). */
+export const treesSegCullFlag = (search?: string, w?: any): boolean => treeLever('treesSegCull', search, w);
+/** `?treesReach=0`: every tree placed to the horizon, as before (lane tree-reach: far cells thinned, treeCells.ts REACH_BANDS). */
+export const treesReachFlag = (search?: string, w?: any): boolean => treeLever('treesReach', search, w);
