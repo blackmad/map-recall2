@@ -14,6 +14,7 @@ import {resolvePlacement, typeProblems} from '../houseType.ts';
 import {applyReadFix, drawnOf, readMismatches, reconcileInCode, reconcileRepairPrompt, type ReadPlot} from './reconcile.ts';
 import {columnRange, openingChecks, type PlotReading} from './selfCheck.ts';
 import {compareRoundFits, judgeMayRun, JUDGE_RESERVE} from './tokenReserve.ts';
+import {nextRung} from './budget.ts';
 
 const read = (o: Partial<FrontReadFields> = {}): FrontReadFields => ({gable: 'none', stepCap: 'none', windowHead: 'relieving', ground: 'house', erker: 'none', cols: 3, wideCols: 0, colsSure: false, ...o});
 
@@ -151,4 +152,12 @@ test('token reserve: the compare loop stops to leave the final judge its reserve
   assert.ok(compareRoundFits({spent: 160_000, cap: 250_000, lastRound: 50_000}).ok);
   assert.ok(judgeMayRun(226_000, 250_000));
   assert.ok(!judgeMayRun(250_000, 250_000));
+});
+
+test('budget ladder: stone consoles go when nothing else applies (nassau 160273 at 3025 of 3000); fronts without them unchanged', () => {
+  const f = {windowSurround: 'jack-blocks', balconies: {storeys: [2, 3], bays: [1], style: 'stone-console', rail: 'iron'}};
+  assert.equal(nextRung(f, [])!.rung.id, 'surround-keystone');
+  assert.deepEqual(nextRung(f, ['surround-keystone']), {rung: nextRung(f, ['surround-keystone'])!.rung, changes: {balconies: {storeys: [2, 3], bays: [1], rail: 'iron'}}});
+  assert.equal(nextRung(f, ['surround-keystone'])!.rung.id, 'console-plain');
+  assert.equal(nextRung({balconies: {storeys: [1], style: 'guard'}}, []), null);
 });

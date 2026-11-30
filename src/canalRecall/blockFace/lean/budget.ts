@@ -18,6 +18,9 @@ export const BUDGET_LADDER: Rung[] = [
   {id: 'arch-solid', what: 'voussoir-block arch rings drawn solid', apply: f => (f.windowHead as any)?.archRing?.style === 'blocks' ? {windowHead: {...(f.windowHead as object), archRing: {...(f.windowHead as any).archRing, style: 'solid'}}} : null},
   {id: 'cornice-simple', what: 'bracketed / heavy cornice drawn simple', apply: f => ['bracketed', 'heavy', 'frieze'].includes(f.cornice as string) ? {cornice: 'simple'} : null},
   {id: 'no-band-floors', what: 'coursed band floors and brick stripes left out', apply: f => f.bandFloors || f.brickStripes ? {bandFloors: null, brickStripes: null} : null},
+  // Round 5 (nassau-145-152 160273: 3025 of 3000 after the keystone rung, no further rung applied): the stone consoles
+  // under the balcony slabs go last, the balconies stay on their storeys and bays.
+  {id: 'console-plain', what: 'stone-console balconies drawn without their consoles', apply: f => (f.balconies as any)?.style === 'stone-console' ? {balconies: (({style: _s, ...b}) => b)(f.balconies as any)} : null},
   {id: 'no-basement-windows', what: 'basement windows left out', apply: f => f.basement === 'windows' || f.basement === 'stoop-and-windows' ? {basement: f.basement === 'windows' ? 'none' : 'stoop'} : null},
 ];
 
