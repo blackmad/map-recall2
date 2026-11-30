@@ -85,7 +85,7 @@ export class LabelLayer {
   private winners = new Set<string>();
   private fullRev = -1;
   /** Full placements (all candidates) vs re-placements of the last winners; read by the perf probe. */
-  readonly stats = { full: 0, winnersOnly: 0, skipped: 0, fullMs: 0, lastFullMs: 0, occluded: 0, betweenMs: 0, betweenSightlines: 0, candidates: 0, slicedFrames: 0, churn: 0, lastChurn: 0 };
+  readonly stats = { full: 0, winnersOnly: 0, skipped: 0, fullMs: 0, lastFullMs: 0, occluded: 0, betweenMs: 0, betweenSightlines: 0, candidates: 0, slicedFrames: 0, churn: 0, lastChurn: 0, replaceRounds: 0 };
   /** POI labels hidden behind nearer buildings (engine/labelOcclusion.ts); null tests nothing. */
   private occludedTest: ((c: LabelCandidate) => boolean) | null = null;
   /**
@@ -163,6 +163,8 @@ export class LabelLayer {
   readonly between = { budget: OCCLUSION_PER_FRAME, lines: true };
   /** Copies of street and water names (instanceKeys) found hidden since the last full placement. */
   private readonly hiddenCopies = new Set<string>();
+  /** Full placements test POI occlusion inside the placement walk (`?labelOcclusionInline=0`: re-place in rounds, as before). */
+  occlusionInline = true;
   /** Next drawn POI winner to re-test between full placements. */
   private occlusionCursor = 0;
   setOcclusion(test: ((c: LabelCandidate) => boolean) | null, frontOf: ((id: string) => Vec2 | null) | null = null, lineTest: ((id: string, anchors: readonly Vec2[]) => boolean) | null = null): void {
@@ -499,6 +501,8 @@ export class LabelLayer {
     if (!sliced && !(budgeted && !full && this.pendingFull)) this.stats.candidates = candidates.length;
     if (cap && full && !sliced && candidates.length > cap.count) candidates = candidates.sort((a, b) => b.priority - a.priority).slice(0, cap.count);
     const original = new Map(candidates.map(c => [c.id, c] as const));
+    // POIs tested for occlusion in this full placement, and those found hidden.
+    const tested = new Set<string>(), hidden = new Set<string>();
     const shifted = (list: LabelCandidate[]) => list.map(c => { const at = this.drawAt.get(c.id); return at && c.at ? { ...c, at } : c; });
     if (!sliced) lap(full ? 'collect (full)' : 'collect');
     if (sliced) {
@@ -507,6 +511,19 @@ export class LabelLayer {
       if (sliced.frames === 1) this.placed = sliced.placement.out;
       else { const won = new Set(sliced.placement.out.map(l => l.id)); this.placed = placeLabels(candidates.filter(c => won.has(c.id)), options); }
       lap('place (full, sliced)');
+    } else if (full && this.occludedTest && this.occlusionInline) {
+      // Occlusion inside the walk: a POI that has room is tested before it is placed, so a hidden one leaves its room
+      // to the next candidate in the same walk instead of costing a re-placement of every candidate (up to
+      // OCCLUSION_ROUNDS of them: 13-18 % of label-place in the 2026-11-30 recorder runs). The same tests (each POI that
+      // would win, once per full placement) and the walk's fixed point, which the rounds approached.
+      this.placed = placeLabels(shifted(candidates), { ...options, admit: c => {
+        const o = original.get(c.id);
+        if (!o || o.priority >= 1e6 || o.kind !== 'poi' || !o.at || tested.has(o.id)) return true;
+        tested.add(o.id);
+        if (this.testOcclusion(o).hidden) { hidden.add(o.id); return false; }
+        return this.drawAt.get(o.id) ?? o.at;
+      } });
+      lap('place (full, occlusion inline)');
     } else {
       this.placed = placeLabels(this.occludedTest ? shifted(candidates) : candidates, options);
       lap(full ? 'place (full)' : 'place');
@@ -518,7 +535,6 @@ export class LabelLayer {
     let occluded = 0, occludedCopies = 0;
     if (full && this.occludedTest) {
       this.hiddenCopies.clear();
-      const tested = new Set<string>(), hidden = new Set<string>();
       for (let round = 0; ; round++) {
         let dropped = 0, moved = 0;
         // A long street or canal is placed several times under one id (repeatDistance): each copy is tested on its own
@@ -543,7 +559,10 @@ export class LabelLayer {
         // Out of rounds: drop the hidden newcomers without filling their places.
         if (round === OCCLUSION_ROUNDS) { this.placed = this.placed.filter(l => !hidden.has(l.id)); break; }
         candidates = candidates.filter(c => !hidden.has(c.id));
+        const tr = phases ? performance.now() : 0;
         this.placed = placeLabels(shifted(candidates), options);
+        if (phases) phases.add('labels: occlusion re-place (inside occlusion)', performance.now() - tr);
+        this.stats.replaceRounds++;
       }
       occluded = hidden.size + occludedCopies;
     } else if (!full && this.occludedTest) {
