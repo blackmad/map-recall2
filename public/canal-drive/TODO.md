@@ -50,7 +50,16 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - **Bench** (`scripts/perf/tree-hook-bench.ts`, 40 k trees): crossing 15–34 ms + 47 MB → 2.1 ms + 0 MB; first-fill worst frame 66.6 → 8.8 ms.
     - **Browser harness:** no difference, because it holds only about 500 trees.
     - **New marks:** `tree-rebuild` ids `cells-redetail`, `hook-*` and `cells-sync*` will name the step on his next ride.
-    - **`?treesAerialCells=0` A/B: inconclusive** in both directions. The harness holds about 500 trees and does not reproduce David's tree load. His dumps still show slices going 766 → 1,519 → 1,870 a minute across that change. Next: `lane/harness-real-trees-20261130` (port 4489) makes the harness ride like David, then re-runs this A/B and the two new switches.
+    - **`?treesAerialCells=0` A/B, settled on the realistic harness: not a street regression.** With it off, frames ≥34 ms rise from 65–76 to 72–97 a minute, and a 54 ms landing rebuild comes back.
+    - **Harness `--real`** (`lane/harness-real-trees-20261130`, 71a62637f0) reproduces ride 5's tree load: 1,878–1,903 tree marks a minute against his ~1,813.
+      - The gap was the camera. David's eye is about 99 m behind the view centre at pitch 75 and zoom ×1.43, so the view reaches the horizon and holds about 4.5 k placed trees, against about 800 at the old harness pose.
+      - The other `--real` settings: his ride-5 route, start from spawn, stops, his viewport and cruise speed.
+      - Still different: no landing hand-off, and about 0.6x his frames ≥34 ms (his Mac was loaded).
+    - **Hand-off cap: unsettled** (no hand-off from spawn). **Redetail swap:** about 1 ms a crossing at this load, and David at zoom about 19 doesn't cross z18, so his 229 and 153 ms hooks were probably not crossings.
+    - **Leading tree cost now:** the trees `beforeRender` hook, about 1.05 ms every frame, about 3.4 s a minute.
+      - It is the cells sync over a need-box out to the horizon plus per-batch culls over about 27 k instances.
+      - Rare 135–277 ms spikes come from `cells-sync-evict` and `hook-cull:wood`.
+      - Next lane: cap tree reach by distance from the eye, and make the scan incremental.
     - **Open:**
       - the 1,000 `cells` + 1,000 `cells-idle` a minute in David's dumps (the harness can't reproduce them);
       - a harness that holds David's tree load (start flight, wider view, longer ride);
