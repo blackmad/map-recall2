@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Lean face checks recalibrated to David's 12 marks (2026-11-30)
+
+- **Why:** the round-6 checks held 8 of the 9 faces he marked good. He holds a face for a defect he can see, not for a threshold.
+- **How a face is held now** (`src/canalRecall/blockFace/lean/stageVerdict.ts`, measurements in `faceDefects.ts`):
+  - Named visible defects hold: dormers over the roof, strip or render gaps, undrawn plots, and a roof mass over a parapet where the strip isn't clipped.
+  - The judge's per-plot structural misses hold only when more than half the plots miss. Verdicts at 40 %, 50 % and 60 % are identical.
+  - The judge runs twice, and a miss counts only if both samples name it.
+- **Demoted to warnings on the repair list:** strip-only row and column counts, footprint-vs-BAG (unless the judge sees the outline wrong twice), colour from clipped or crushed strips (exposure guard), and a raised parapet drawn flat (a kit gap he accepted on nassau-139).
+- **Fixes along the way:**
+  - The hals row line is now per house: a house that both the strip and 3DBAG put more than 0.8 m under the line keeps its own eaves.
+  - The koninginneweg corner fronts compile through `frontCurves`.
+- **Old behaviour:** `--verdict=legacy`.
+
 ## Trees: a cheaper visibility cull; far thinning kept opt-in (2026-11-30)
 
 - **Measured on `--real`:** at David's pose about 4.4k trees are placed (27.5k instances), and two thirds of them are beyond 800 m. The trees layer's per-frame hook cost 3.4–3.8 s a minute: about 1.3 s on the cells sync and 2.0–2.5 s on the instance culls.
