@@ -26,18 +26,47 @@ const mode = (v: number[]): {value: number; share: number} | null => {
 
 export interface PlotReading { pandId: string; design: string; stripRows: number | null; stripCols: number | null; modelUpper: number[]; stripEavesM: number; modelEavesM: number;
   /** sRGB luma 0-255 of the strip wall (stripPalette, brick and >= 30 % wall) and of the wall the chunk draws head-on. */
-  stripWallLuma: number | null; drawnWallLuma: number | null }
+  stripWallLuma: number | null; drawnWallLuma: number | null;
+  /** Round 5: widths (m) of the strip's window-column runs, and the front read's confident count (cols, of which wide). */
+  stripColWidthsM?: number[]; readCols?: {cols: number; wideCols: number};
+  /** The upper-storey bays the intent itself draws. nassau-145-152 plot 4 draws 3 axes and the render count reads 4
+   *  (facade-compare `bands.upper` [4, 4, 4] on a three-axis front): a plot passes when either count is in range. */
+  drawnBays?: number }
+
+/**
+ * Round 5, false self-check holds (nassau-145-152 plots 2 and 4, schuyt-18-34 plot 1): the strip reads a wide two-light
+ * window, or two windows close together, as one run, so its column count is a floor, not a count. Each run counts as
+ * round(width / w0) windows at most, w0 = the face's median run width (a period window, 0.9 m on both faces). The front
+ * read's confident count wins over the strip: [cols, cols + wideCols]. Returns the accepted range of drawn columns.
+ */
+export function columnRange(r: Pick<PlotReading, 'stripCols' | 'stripColWidthsM' | 'readCols'>, w0: number): {lo: number; hi: number; source: 'read' | 'strip-wide' | 'strip'} | null {
+  if (r.readCols && r.readCols.cols > 0) return {lo: r.readCols.cols, hi: r.readCols.cols + Math.max(0, r.readCols.wideCols), source: 'read'};
+  if (r.stripCols === null) return null;
+  const extra = Number.isFinite(w0) && w0 > 0 && r.stripColWidthsM?.length === r.stripCols ? r.stripColWidthsM.reduce((s, w) => s + Math.max(0, Math.round(w / w0) - 1), 0) : 0;
+  return {lo: r.stripCols, hi: r.stripCols + extra, source: extra ? 'strip-wide' : 'strip'};
+}
 
 /** Openings per design: the strip's consensus rows and columns against the model's (mode over the design's plots). */
 export function openingChecks(r: PlotReading[]): CheckResult[] {
   const out: CheckResult[] = [];
+  const w0 = median(r.flatMap(x => x.stripColWidthsM ?? []));
   for (const d of [...new Set(r.map(x => x.design))]) {
     const m = r.filter(x => x.design === d);
+    const ranges = m.map(x => ({x, range: columnRange(x, w0), model: median(x.modelUpper)}));
+    const widened = ranges.some(y => y.range && y.range.source !== 'strip');
     const rows = mode(m.map(x => x.stripRows).filter((v): v is number => v !== null)), cols = mode(m.map(x => x.stripCols).filter((v): v is number => v !== null));
     const mRows = mode(m.map(x => x.modelUpper.length)), mCols = mode(m.map(x => median(x.modelUpper)).filter(Number.isFinite));
     if (rows && rows.share >= SELF_CHECK.consensus && mRows) out.push({id: 'opening-rows', design: d, pass: rows.value === mRows.value, detail: `upper window storeys: strip ${rows.value} (${Math.round(rows.share * 100)} % of ${m.length} plots) vs model ${mRows.value}`, pands: m.map(x => x.pandId)});
     else out.push({id: 'opening-rows', design: d, pass: true, detail: `upper window storeys: strip unread or no consensus (${JSON.stringify(m.map(x => x.stripRows))}); not gated`});
-    if (cols && cols.share >= SELF_CHECK.consensus && mCols) out.push({id: 'opening-cols', design: d, pass: Math.abs(cols.value - mCols.value) <= (cols.value >= 5 ? 1 : 0), detail: `window columns: strip ${cols.value} (${Math.round(cols.share * 100)} %) vs model ${mCols.value}`, pands: m.map(x => x.pandId)});
+    if (widened) {
+      // Per plot: the drawn columns inside its accepted range (one column of slack from 5 up); gated when enough plots read.
+      const read = ranges.filter(y => y.range && Number.isFinite(y.model));
+      const inRange = (v: number | undefined, g: {lo: number; hi: number}) => v !== undefined && v >= g.lo - (g.lo >= 5 ? 1 : 0) && v <= g.hi + (g.hi >= 5 ? 1 : 0);
+      const ok = read.filter(y => inRange(y.model, y.range!) || inRange(y.x.drawnBays, y.range!));
+      const detail = `window columns: ${read.map(y => `${y.x.pandId.slice(-6)} ${y.range!.source} ${y.range!.lo === y.range!.hi ? y.range!.lo : `${y.range!.lo}-${y.range!.hi}`} vs model ${y.model}${y.x.drawnBays !== undefined && y.x.drawnBays !== y.model ? ` (intent ${y.x.drawnBays})` : ''}`).join('; ')}`;
+      if (read.length && read.length / m.length >= SELF_CHECK.consensus) out.push({id: 'opening-cols', design: d, pass: ok.length / read.length >= SELF_CHECK.consensus, detail, pands: m.map(x => x.pandId)});
+      else out.push({id: 'opening-cols', design: d, pass: true, detail: `${detail}; too few plots read, not gated`});
+    } else if (cols && cols.share >= SELF_CHECK.consensus && mCols) out.push({id: 'opening-cols', design: d, pass: Math.abs(cols.value - mCols.value) <= (cols.value >= 5 ? 1 : 0), detail: `window columns: strip ${cols.value} (${Math.round(cols.share * 100)} %) vs model ${mCols.value}`, pands: m.map(x => x.pandId)});
     else out.push({id: 'opening-cols', design: d, pass: true, detail: `window columns: strip unread or no consensus (${JSON.stringify(m.map(x => x.stripCols))}); not gated`});
   }
   return out;

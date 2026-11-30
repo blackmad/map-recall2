@@ -11,6 +11,7 @@ import {expandToIntent, type LeanDesign, type LeanPlot} from '../../../src/canal
 import type {FaceFacts, PlotFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import type {PartitionDesign} from '../../../src/canalRecall/blockFace/lean/partition.ts';
 import {modelCall, type Backend, type Usage} from '../../lib/modelCall.ts';
+import {readMismatches, reconcileInCode, reconcileRepairPrompt, type ReadMismatch, type ReadPlot, type ReadReceipt} from '../../../src/canalRecall/blockFace/lean/reconcile.ts';
 import path from 'node:path';
 import {plotCrop, STAGING} from './facts.ts';
 
@@ -38,7 +39,7 @@ function exemplarList(list: [string, number][]): string {
 
 export const DIGEST = () => fs.readFileSync('scripts/block-face/lean/kit-digest.txt', 'utf8');
 
-export interface AuthorOptions { backend?: Backend; model?: string; effort?: 'low' | 'medium' | 'high'; stage?: string; ledgerFace?: string }
+export interface AuthorOptions { backend?: Backend; model?: string; effort?: 'low' | 'medium' | 'high'; stage?: string; ledgerFace?: string; /** round 5: hold the design to the front read (default on) */ reconcile?: boolean }
 export interface AuthorResult { design?: LeanDesign; plots?: LeanPlot[]; answer?: AuthorAnswer; errors: string[]; firstErrors?: string[]; settled?: {component: string; what: string}[]; calls: {ok: boolean; cached: boolean; usage: Usage; ms: number; repair: boolean}[] }
 
 /** Problems of one assembled design, on a mini face of its own plots. */
@@ -96,7 +97,7 @@ export async function authorDesign(ff: FaceFacts, d: PartitionDesign, o: AuthorO
   return {design: built.design, plots: built.plots, answer, errors: [], firstErrors, calls, settled};
 }
 
-export interface FaceAuthorResult { byDesign: Map<string, AuthorResult>; calls: AuthorResult['calls']; errors: string[] }
+export interface FaceAuthorResult { byDesign: Map<string, AuthorResult>; calls: AuthorResult['calls']; errors: string[]; reconcile?: {mismatches: ReadMismatch[]; receipts: ReadReceipt[]} }
 
 /**
  * Round 2: every design of the face in ONE call (labelled strip + the cleanest plot of each design upscaled, read in one
@@ -133,7 +134,7 @@ export async function authorFace(ff: FaceFacts, designs: PartitionDesign[], o: A
       if (d) { const st = state.get(d.id)!; Object.assign(st, {answer: a, built: undefined}, check(d, a)); }
     }
   }
-  const errors: string[] = [];
+  const errors: string[] = [], settledOf = new Map<string, {component: string; what: string}[]>();
   for (const d of designs) {
     const st = state.get(d.id)! as {answer?: AuthorAnswer; built?: ReturnType<typeof assembleDesign>; errors: string[]; first: string[]};
     let settled: {component: string; what: string}[] = [];
@@ -143,8 +144,42 @@ export async function authorFace(ff: FaceFacts, designs: PartitionDesign[], o: A
       st.answer = {...sr.answer, schemaLimits: [...(sr.answer.schemaLimits ?? []), ...sr.limits]}; settled = [...settled, ...sr.limits];
       Object.assign(st, {built: undefined}, check(d, st.answer));
     }
-    if (st.errors.length || !st.built) errors.push(...st.errors.map(e => `${d.id}: ${e}`));
-    byDesign.set(d.id, {design: st.errors.length ? undefined : st.built?.design, plots: st.errors.length ? undefined : st.built?.plots, answer: st.answer, errors: st.errors, firstErrors: st.first, settled, calls: []});
+    settledOf.set(d.id, settled);
   }
-  return {byDesign, calls, errors};
+  // Round 5 (reconcile.ts): the design must carry what the front read states and the kit can say. One targeted repair
+  // call for every design that disagrees, then code applies what still disagrees, field by field, with receipts.
+  const readPlots = (d: PartitionDesign): ReadPlot[] => plotsOf(d).map(p => ({n: number(p.pandId), read: p.read, use: p.ground.use, gableOverFullWidth: p.gableOverFullWidth}));
+  const receipts: ReadReceipt[] = [];
+  const valid = (d: PartitionDesign) => { const st = state.get(d.id)!; return !!st.answer && !st.errors.length; };
+  const off = designs.filter(valid).map(d => ({d, mismatches: readMismatches(d.id, state.get(d.id)!.answer!, readPlots(d))})).filter(x => x.mismatches.length);
+  let reconcileCall: AuthorResult['calls'][number] | undefined;
+  if (off.length && o.reconcile !== false) {
+    const rr = await modelCall<FaceAuthorAnswer>({...base, images: [], prompt: reconcileRepairPrompt(off.map(x => ({id: x.d.id, answer: state.get(x.d.id)!.answer, mismatches: x.mismatches})), digest), stage: `${base.stage}-reconcile`});
+    reconcileCall = {ok: rr.ok, cached: rr.cached, usage: rr.usage, ms: rr.ms, repair: true};
+    calls.push(reconcileCall);
+    for (const a of (rr.ok && Array.isArray(rr.value?.designs) ? rr.value!.designs : [])) {
+      const x = off.find(y => y.d.id === a.id);
+      if (!x) continue;
+      const c = check(x.d, a);
+      if (c.errors.length) continue; // a repair the kit refuses is dropped whole; code applies the read instead
+      const st = state.get(x.d.id)!;
+      const still = readMismatches(x.d.id, a, readPlots(x.d));
+      for (const m of x.mismatches) if (!still.some(s => s.n === m.n && s.field === m.field)) receipts.push({design: m.design, n: m.n, field: m.field, read: m.read, drawn: m.drawn, how: 'repair'});
+      Object.assign(st, {answer: a, built: undefined}, c);
+    }
+  }
+  if (o.reconcile !== false) for (const x of off) {
+    const st = state.get(x.d.id)!;
+    const r = reconcileInCode(x.d.id, st.answer!, readPlots(x.d), ans => check(x.d, ans).errors);
+    receipts.push(...r.receipts);
+    if (r.receipts.some(rc => rc.how === 'code')) Object.assign(st, {answer: r.answer, built: undefined}, check(x.d, r.answer));
+    const notDrawn = r.receipts.filter(rc => rc.how === 'not-drawn');
+    if (notDrawn.length) settledOf.set(x.d.id, [...settledOf.get(x.d.id)!, ...notDrawn.map(rc => ({component: `frontRead.${rc.field}`, what: `plot ${rc.n}: read ${rc.read}, drawn ${rc.drawn}; not drawn: ${rc.why}`}))]);
+  }
+  for (const d of designs) {
+    const st = state.get(d.id)! as {answer?: AuthorAnswer; built?: ReturnType<typeof assembleDesign>; errors: string[]; first: string[]};
+    if (st.errors.length || !st.built) errors.push(...st.errors.map(e => `${d.id}: ${e}`));
+    byDesign.set(d.id, {design: st.errors.length ? undefined : st.built?.design, plots: st.errors.length ? undefined : st.built?.plots, answer: st.answer, errors: st.errors, firstErrors: st.first, settled: settledOf.get(d.id) ?? [], calls: []});
+  }
+  return {byDesign, calls, errors, reconcile: {mismatches: off.flatMap(x => x.mismatches), receipts}};
 }

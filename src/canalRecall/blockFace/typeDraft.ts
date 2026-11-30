@@ -56,6 +56,8 @@ export interface PandMeasure {
   skylineEavesM: number | null; crown: {widthM: number; riseM: number} | null;
   /** Window columns counted on the opening mask, and the bay pitch `measureFacade` autocorrelated. */
   windowCols: number | null; pitchColumns: number | null;
+  /** Widths (m) of the window-column runs, left to right (lean round 5: a wide two-light window is one wide run). */
+  windowColWidthsM?: number[];
   windowWidthM: number | null;
   storey: StoreyProfile | null;
   glazing: number | null;

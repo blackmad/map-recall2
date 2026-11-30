@@ -1,0 +1,170 @@
+{
+ "schemaVersion": 1,
+ "kind": "house-type",
+ "id": "ruysch-307-393-d1",
+ "description": "Row of eleven red-brown brick four-storey houses from about 1900. Each has three window axes, a centre stack of iron balconies on consoles, brick segmental relieving arches over the windows, a brick-frieze cornice and a white flat dormer. Three plots have a gable instead of the dormer.",
+ "body": {
+  "partyClip": true,
+  "storeys": 4,
+  "storeyHeights": [
+   3.5,
+   3.2,
+   3.1,
+   3.1
+  ],
+  "bays": 3,
+  "windows": "casement-toplight",
+  "windowHeights": [
+   0.62,
+   0.66,
+   0.66,
+   0.62
+  ],
+  "windowHead": {
+   "kind": "relieving",
+   "storeys": [
+    1,
+    2
+   ],
+   "tympanum": "band",
+   "archRing": {
+    "colour": "wall",
+    "style": "solid"
+   }
+  },
+  "windowSurround": "sill",
+  "bands": "storey",
+  "balconies": {
+   "storeys": [
+    1,
+    2,
+    3
+   ],
+   "bays": [
+    1
+   ],
+   "style": "stone-console",
+   "rail": "iron"
+  }
+ },
+ "crowns": {
+  "main": {
+   "gable": "cornice",
+   "hoist": false,
+   "cornice": "simple",
+   "dormers": 1,
+   "dormerStyle": "flat",
+   "dormerBody": "timber",
+   "dormerSize": {
+    "sill": 0.3,
+    "rise": 1.6,
+    "setback": 0.4
+   }
+  },
+  "centreNeck": {
+   "gable": "neck",
+   "cornice": "simple",
+   "crownAt": {
+    "from": 0.32,
+    "to": 0.68
+   },
+   "crownRise": 0.6,
+   "crownCap": "rounded",
+   "dormers": 0,
+   "atticWindows": 1
+  },
+  "centreBell": {
+   "gable": "bell",
+   "cornice": "simple",
+   "crownAt": {
+    "from": 0.32,
+    "to": 0.68
+   },
+   "crownRise": 0.75,
+   "crownFinial": true,
+   "dormers": 0,
+   "atticWindows": 1,
+   "crownCap": "pediment"
+  },
+  "fullGable": {
+   "gable": "neck",
+   "cornice": "none",
+   "crownAt": {
+    "from": 0,
+    "to": 1
+   },
+   "crownRise": 0.95,
+   "crownShoulder": "concave",
+   "crownShoulderRise": 0.6,
+   "crownCap": "flat",
+   "dormers": 0,
+   "atticWindows": 1,
+   "windowHead": {
+    "kind": "flat"
+   },
+   "windowSurround": "keystone",
+   "crownFinial": true
+  }
+ },
+ "grounds": {
+  "main": {
+   "basement": "none",
+   "doorBay": 0
+  }
+ },
+ "palettes": {
+  "measured": {
+   "wallMaterial": "brick",
+   "frame": "#dcd8cc",
+   "door": "#1f1f1f",
+   "stone": "#d8d2c4",
+   "band": "#d8d2c4",
+   "cornice": "#a99990",
+   "brick": "#66433c",
+   "wallTint": "measured",
+   "whitePoint": "#9fa1a2"
+  }
+ },
+ "roof": {
+  "material": "slate",
+  "evidence": "only a sliver of roof behind the cornice; dormers stand on it",
+  "source": "front",
+  "rise": 0.69
+ },
+ "rhythm": {
+  "bays": "3 equal axes",
+  "windowsPerStorey": "ground: door + 2 | first: 3 | second: 3 | third: 3 | roof: 1 dormer or gable light",
+  "symmetry": "symmetric above the ground; door alternates left/right",
+  "groundFloor": "door at one side, two casement windows, stone sill bands",
+  "signage": "none",
+  "roofline": "continuous brick-frieze cornice with white flat dormers; small curved centre gables on 3 and 9, full curved neck gable on 6",
+  "citation": "strip.jpg 2020-04-29 plot 11 (lean pipeline)",
+  "photoRows": [
+   2,
+   3,
+   3,
+   3,
+   1
+  ],
+  "photoGables": 0
+ },
+ "evidence": [
+  {
+   "face": "ruysch-307-393",
+   "pands": [
+    "155605",
+    "162696",
+    "159606",
+    "161684",
+    "155674",
+    "156748",
+    "162898",
+    "157939",
+    "163888",
+    "159831",
+    "236020"
+   ],
+   "citation": "strip.jpg 2020-04-29, plots 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11"
+  }
+ ]
+}

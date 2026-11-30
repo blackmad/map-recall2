@@ -52,6 +52,7 @@ Rules:
 - When the photo shows something the kit cannot express, do NOT pick the nearest option: leave it out and list it in schemaLimits as {component, what} (component = the kit part that is missing, what = what the photo shows, on which plots).
 - One design covers every plot of the group: the shared architecture. Differences between plots go in named crown variants (everything above the cornice: dormer, gable, flat), named ground variants (shop or door ground) and a per-plot doorBay (door position counted from the left, 0-based, as seen).
 - Use every field the photo calls for, including those few lane designs use yet: balconies.style stone-console (a stone slab on two consoles with an iron rail) for balconies that project on consoles, shouldered or curved gable shapes, a stepped gable that ends in a point (gable step + crownStepCap point; never bell for a gable with steps), a crown variant's own windowHead/windowSurround when the gabled houses have square heads where their neighbours have arches, groundFront kinds, door colour (palette.door) as seen.
+- A plot's frontRead in the measured draft was read by eye on the photo, and code holds the design to it: gable (and stepCap point = crownStepCap "point") on that plot's crown, windowHeads flat = no arch over any upper window (windowHead.kind flat), arched = an arch over the windows on some storeys (relieving when a square-headed window sits under a brick arch, segmental or round only when the window itself is arched: decide from the image; a crown variant's own windowHead when it differs from its neighbours), ground shop-window = display glazing (a residential ground takes groundFront kind pui, never a shopfront), erker white = bayWindows with finish "painted", windowOpenings = the upper-storey axes (a wide two-light window may be one or two bays).
 - eavesM in the measured draft is the cornice line read by eye on a height ruler: the front body ends there. A gable or dormer stands above it; a plain wall band under the cornice is part of the top storey, never a window row.
 - Storeys count the ground storey. Read storeys, window axes, window kinds, heads, bands, balconies, cornice and roofline off the photo; the measured numbers are from code and may be wrong where the photo is clear.
 - Answer only with JSON matching the schema.`;
@@ -249,6 +250,9 @@ export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPan
       if (/use basement "none"/.test(why)) { for (const h of holders) if (h && h.groundFront) h.basement = 'none'; limits.push({component: 'basement', what: `a ground front stands on the street: basement none (${why})`}); continue; }
       let dropped = false;
       for (const h of holders) dropped = del(h, path) || dropped;
+      // Round 5 (schuyt-18-34 d3): an empty sign text, dropped, leaves a sign the kit still refuses for want of its
+      // text; when the leaf is already gone the part that needs it goes (`shopfront.sign`).
+      if (!dropped && path.length > 1) for (const h of holders) dropped = del(h, path.slice(0, -1)) || dropped;
       if (dropped) limits.push({component: raw, what: `read but refused by the kit after repair, not drawn: ${why}`});
       continue;
     }

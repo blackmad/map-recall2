@@ -3,7 +3,7 @@
  * plots at the same width with house numbers across the top, a 3x zoom pair per house, and one fresh opus call through
  * modelCall with the rubric prompt and nothing else. Used for schuyt-18-34, lean against lane.
  *
- *   node --import tsx scripts/block-face/lean/pilot-review/blind-pair.ts --key=<pilot key> --layer=render|lane [--fresh]
+ *   node --import tsx scripts/block-face/lean/pilot-review/blind-pair.ts --key=<pilot key> --layer=render|lane [--fresh] [--account=r5-2 (its own ledger account: one sample is ~74k tokens, the cap is per account)]
  *
  * Writes artifacts/lean-pilot/<key>/blind-<layer>/{photo.jpg, drawn.jpg, zoom/*.jpg, review.txt}.
  */
@@ -44,7 +44,7 @@ const zooms = labels.map(l => path.join(out, 'zoom', `${l}.jpg`));
 const prompt = fs.readFileSync('scripts/house-specs/rows/blind-review-prompt.md', 'utf8').replace('{{HOUSES}}', labels.join(', '))
   + `\n\nImages attached, in order: photo.jpg, drawn.jpg, then zoom/${labels.join('.jpg, zoom/')}.jpg.`;
 const r = await modelCall<string>({backend: 'claude', model: 'claude-opus-5-5', system: 'You are a strict, independent reviewer. Answer only in the requested line format.', prompt,
-  images: [path.join(out, 'photo.jpg'), path.join(out, 'drawn.jpg'), ...zooms], stage: 'blind-review', face: `${f.face}#blind-${layer}`,
+  images: [path.join(out, 'photo.jpg'), path.join(out, 'drawn.jpg'), ...zooms], stage: 'blind-review', face: `${f.face}#blind-${layer}${arg('account') ? `-${arg('account')}` : ''}`,
   // `--fresh`: a second independent sample (the call is otherwise cached by its inputs, so a rerun repeats the first verdict).
   ...(process.argv.includes('--fresh') ? {fresh: true} : {})});
 fs.writeFileSync(path.join(out, 'review.txt'), (r.ok ? r.raw : `ERROR ${r.error}`) + '\n');

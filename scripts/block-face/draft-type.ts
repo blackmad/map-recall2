@@ -48,7 +48,7 @@ function spanImage(raw: Raw, px: [number, number], ppm: number, heightM: number)
 }
 
 /** Window columns on an opening mask: runs of columns whose opening share over the window storeys is above the midpoint of its p10..p90. */
-function windowColumns(a: {mask: Uint8Array; cols: number; rows: number; cell: number; topM: number; fromM: number; toM: number}): {count: number; widthM: number | null} | null {
+function windowColumns(a: {mask: Uint8Array; cols: number; rows: number; cell: number; topM: number; fromM: number; toM: number}): {count: number; widthM: number | null; widthsM: number[]} | null {
   const {cols, rows, cell} = a, share: number[] = [];
   for (let i = 0; i < cols; i++) {
     let o = 0, u = 0;
@@ -67,8 +67,8 @@ function windowColumns(a: {mask: Uint8Array; cols: number; rows: number; cell: n
     if (!on && s >= 0) { if (runs.length && s - runs[runs.length - 1][1] < 0.25 / cell) runs[runs.length - 1][1] = i; else runs.push([s, i]); s = -1; }
   }
   const real = runs.filter(r => (r[1] - r[0]) * cell >= 0.35);
-  const widths = real.map(r => (r[1] - r[0]) * cell).sort((x, y) => x - y);
-  return {count: real.length, widthM: widths.length ? r2(widths[Math.floor(widths.length / 2)]) : null};
+  const inOrder = real.map(r => r2((r[1] - r[0]) * cell)), widths = real.map(r => (r[1] - r[0]) * cell).sort((x, y) => x - y);
+  return {count: real.length, widthM: widths.length ? r2(widths[Math.floor(widths.length / 2)]) : null, widthsM: inOrder};
 }
 
 export async function measureFace(face: string, ids: Set<string>, record: Map<string, PandRecord>, opts: {brightSky?: boolean; groundFirst?: boolean} = {}): Promise<PandMeasure[]> {
@@ -86,13 +86,13 @@ export async function measureFace(face: string, ids: Set<string>, record: Map<st
     // The facade is read up to the lower of the 3DBAG and the photographed eaves (a gable's shoulder is no wall).
     const eavesM = skyOk ? Math.min(bagEaves, sky!.eavesM) : bagEaves;
     const palette = measureStripPalette({rgb: raw.rgb, width: raw.width, height: raw.height, x0: px[0], x1: px[1], pixelsPerMetre: ppm, eavesM});
-    let groundTopM: number | null = null, alignment: number | null = null, windowCols: number | null = null, pitchColumns: number | null = null, windowWidthM: number | null = null, glazing: number | null = null, profile = null as PandMeasure['storey'];
+    let groundTopM: number | null = null, alignment: number | null = null, windowCols: number | null = null, windowColWidthsM: number[] | undefined, pitchColumns: number | null = null, windowWidthM: number | null = null, glazing: number | null = null, profile = null as PandMeasure['storey'];
     try {
       const lines = Array.from({length: storeys + 1}, (_, k) => r2(k * eavesM / storeys)), widthM = (px[1] - px[0]) / ppm;
       const m = measureFacade({image: spanImage(raw, px, ppm, strip.heightM), box: {u0: 0, u1: widthM, v0: 0, v1: eavesM}, lines});
       pitchColumns = m.columns; glazing = r2(m.glazing);
       const wc = windowColumns({mask: m.mask, cols: m.cols, rows: m.rows, cell: m.cell, topM: eavesM, fromM: 4.4, toM: eavesM - 0.4});
-      if (wc) { windowCols = wc.count; windowWidthM = wc.widthM; }
+      if (wc) { windowCols = wc.count; windowWidthM = wc.widthM; windowColWidthsM = wc.widthsM; }
       const diag: {why?: string} = {};
       // pand-fit (opts.groundFirst): read the ground band first and the window rows only above it.
       if (opts.groundFirst) groundTopM = groundBandTop({mask: m.mask, cols: m.cols, rows: m.rows, cell: m.cell, topM: eavesM, eavesM, isOpen: isOpeningCell});
@@ -103,7 +103,7 @@ export async function measureFace(face: string, ids: Set<string>, record: Map<st
     out.push({
       pandId: span.pandId, face, builtYear: rec.builtYear, storeys: profile ? profile.sillM.length + 1 : storeys, storeys3dbag: rec.storeys3dbag ?? facts.heights.storeys ?? null, widthM: r2(f0.widthM), eavesM: r2(bagEaves),
       skylineEavesM: skyOk ? r2(sky!.eavesM) : null, crown: skyOk && sky!.crown ? {widthM: r2(sky!.crown.widthM), riseM: r2(sky!.crown.riseM)} : null,
-      windowCols, pitchColumns, windowWidthM, storey: profile, glazing,
+      windowCols, ...(windowColWidthsM ? {windowColWidthsM} : {}), pitchColumns, windowWidthM, storey: profile, glazing,
       palette: {wall: palette.wall, accent: palette.accent, frame: palette.frame, band: palette.band, cornice: palette.cornice, stucco: palette.stucco},
       bandRunsM: palette.bandRunsM.map(r => [r2(r[0]), r2(r[1])] as [number, number]),
       roofType: facts.attributes?.b3_dak_type ?? null,

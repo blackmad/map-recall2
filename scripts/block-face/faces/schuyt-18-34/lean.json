@@ -1,6 +1,6 @@
 {
  "face": "schuyt-18-34",
- "startedAt": "2026-11-29T23:29:08.999Z",
+ "startedAt": "2026-11-30T00:18:46.616Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -164,14 +164,14 @@
      "n": 1,
      "eaves": [
       13.18,
-      11.1
+      11.2
      ],
      "wall": [
       "#715f4a",
-      "#675947"
+      "#735345"
      ],
-     "family": "brown",
-     "how": "chosen"
+     "family": "red-brown",
+     "how": "clamped"
     },
     {
      "n": 2,
@@ -181,20 +181,20 @@
      ],
      "wall": [
       "#806e58",
-      "#916044"
+      "#775749"
      ],
-     "family": "red-orange",
+     "family": "red-brown",
      "how": "clamped"
     },
     {
      "n": 3,
      "eaves": [
       11.82,
-      10.9
+      11.1
      ],
      "wall": [
       "#886c54",
-      "#9f6c50"
+      "#bb7750"
      ],
      "family": "red-orange",
      "how": "clamped"
@@ -203,7 +203,7 @@
      "n": 4,
      "eaves": [
       14.34,
-      10.9
+      11
      ],
      "wall": [
       "#7b6c5a",
@@ -216,20 +216,20 @@
      "n": 5,
      "eaves": [
       12,
-      10.9
+      11
      ],
      "wall": [
       "#c49b76",
-      "#946347"
+      "#775749"
      ],
-     "family": "red-orange",
+     "family": "red-brown",
      "how": "clamped"
     },
     {
      "n": 6,
      "eaves": [
       13.41,
-      10.9
+      11
      ],
      "wall": [
       "#7d684f",
@@ -242,7 +242,7 @@
      "n": 7,
      "eaves": [
       11.97,
-      10.9
+      11
      ],
      "wall": [
       "#8e7b63",
@@ -253,23 +253,23 @@
     }
    ],
    "notes": [
-    "1: brick cornice band at top of wall; dormers and attic gables above ignored; tree branches in front",
-    "2: eave gutter; stepped gable rises over most but not all of the front, so it is ignored",
-    "3: overhanging eave gutter on brackets; dormer above",
-    "4: overhanging eave gutter on brackets; dormer above",
-    "5: eave gutter; stepped gable over part of the front ignored; branches in front",
-    "6: overhanging eave gutter on brackets; dormer above; branches in front",
-    "7: overhanging eave gutter; dormer above; only a narrow strip visible"
+    "1: Wide plot spanning several fronts; main brick cornice ~11.2, left corner part eaves higher (~13.0); small pointed dormer gable at centre; trees obscure",
+    "2: Stepped gable over nearly full width, shoulders ~10.9, flat top ~13.3",
+    "3: Projecting gutter cornice on brackets; dormer above",
+    "4: Projecting gutter cornice; dormer above",
+    "5: Stepped gable over nearly full width, shoulders ~11.0; top partly in branches",
+    "6: Bracketed gutter cornice; dormer above",
+    "7: Gutter cornice; dormer above; right edge cropped"
    ]
   },
   "corniceBands": [
-   "#786a53",
+   "#80755b",
    "#ddb995",
-   "#85775c",
-   "#8c7e65",
-   "#c29f7d",
-   "#827257",
-   "#91846c"
+   "#a29c88",
+   "#978f77",
+   "#bc9d7d",
+   "#8a7e66",
+   "#998c72"
   ],
   "partition": {
    "method": "code+model",
@@ -310,9 +310,7 @@
      "crowns": [
       [
        "0363100012160258",
-       "0363100012235947"
-      ],
-      [
+       "0363100012235947",
        "0363100012158893"
       ]
      ],
@@ -336,31 +334,66 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 4,
-     "cacheCreation": 25766,
-     "cacheRead": 19342,
-     "output": 6424,
-     "total": 51536
+     "cacheCreation": 26981,
+     "cacheRead": 19215,
+     "output": 5898,
+     "total": 52098
     },
-    "ms": 42812,
+    "ms": 0,
     "repair": false
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
-     "cacheCreation": 13215,
-     "cacheRead": 1779,
-     "output": 2762,
-     "total": 17758
+     "cacheCreation": 15793,
+     "cacheRead": 1108,
+     "output": 3742,
+     "total": 20645
     },
-    "ms": 16639,
+    "ms": 0,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 12199,
+     "cacheRead": 2028,
+     "output": 1286,
+     "total": 15515
+    },
+    "ms": 0,
     "repair": true
    }
   ],
+  "reconcile": {
+   "mismatches": [
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "ground",
+     "read": "shop-window",
+     "drawn": "house door",
+     "fix": "plot 2's ground shows display glazing (BAG residential): groundFront kind pui (a residential ground never takes a shopfront) in a ground variant"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "ground",
+     "read": "shop-window",
+     "drawn": "house door",
+     "how": "repair"
+    }
+   ]
+  },
   "author": [
    {
     "design": "d1",
@@ -370,7 +403,7 @@
     "firstErrors": [
      "Invalid block face schuyt-18-34-d1:",
      "Invalid intent schuyt-237370:",
-     "front front0.crownAt: {from, to} fractions with 0 <= from < to <= 1 covering at least 0.2"
+     "front front0.windowHead: a relieving arch needs archRing {colour}"
     ],
     "errors": [],
     "settled": []
@@ -383,13 +416,15 @@
     ],
     "firstErrors": [
      "Invalid block face schuyt-18-34-d2:",
-     "house 157345: residential ground floor must not have a shopfront"
+     "Invalid intent schuyt-157345:",
+     "front front0.windowHead: a relieving arch needs archRing {colour}",
+     "front front0.crownStepCap: \"flat\" not in point"
     ],
     "errors": [],
     "settled": [
      {
-      "component": "groundFront.kind",
-      "what": "read but refused by the kit after repair, not drawn: undefined not in arcade|pui|wall"
+      "component": "shopfront",
+      "what": "plot 2: residential ground (BAG and photo) given its design's shop ground; plain house ground (door at axis 0)"
      }
     ]
    },
@@ -400,16 +435,33 @@
      4,
      6
     ],
-    "firstErrors": [],
+    "firstErrors": [
+     "Invalid block face schuyt-18-34-d3:",
+     "Invalid intent schuyt-160258:",
+     "front front0.windowHead: a relieving arch needs archRing {colour}"
+    ],
     "errors": [],
-    "settled": []
+    "settled": [
+     {
+      "component": "shopfront.sign.text",
+      "what": "read but refused by the kit after repair, not drawn: 1..40 of A-Z a-z 0-9 & ' - . space"
+     },
+     {
+      "component": "shopfront.sign.text",
+      "what": "read but refused by the kit after repair, not drawn: 1..40 of A-Z a-z 0-9 & ' - . space"
+     }
+    ]
    },
    {
     "design": "d4",
     "plots": [
      7
     ],
-    "firstErrors": [],
+    "firstErrors": [
+     "Invalid block face schuyt-18-34-d4:",
+     "Invalid intent schuyt-236596:",
+     "front front0.windowHead: a relieving arch needs archRing {colour}"
+    ],
     "errors": [],
     "settled": []
    }
@@ -431,8 +483,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 4 (100 %) vs model 6",
+      "pass": true,
+      "detail": "window columns: 237370 strip-wide 4-10 vs model 7",
       "design": "d1"
      },
      {
@@ -444,7 +496,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "detail": "window columns: 157345 read 3 vs model 3; 166878 read 3 vs model 3",
       "design": "d2"
      },
      {
@@ -456,7 +508,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null,1,2]); not gated",
+      "detail": "window columns: 160258 read 3 vs model 3; 235947 read 3 vs model 3; 158893 read 3 vs model 3",
       "design": "d3"
      },
      {
@@ -474,7 +526,7 @@
      {
       "id": "colour",
       "pass": false,
-      "detail": "strip over drawn (linear) median 1.273 (7 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.345 (7 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -489,10 +541,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "237370 ok; 157345 too saturated (+0.22); 160258 too saturated (+0.15); 235947 hue -13 deg, too saturated (+0.19); 166878 too saturated (+0.10); 158893 too saturated (+0.14); 236596 too saturated (+0.23)"
+      "detail": "237370 hue -19 deg; 157345 hue -14 deg; 160258 too saturated (+0.12); 235947 hue -14 deg, too saturated (+0.18); 166878 hue -13 deg; 158893 too saturated (+0.13); 236596 too saturated (+0.22)"
      }
     ],
-    "triangles": 15052,
+    "triangles": 13860,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -514,8 +566,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 4 (100 %) vs model 6",
+      "pass": true,
+      "detail": "window columns: 237370 strip-wide 4-10 vs model 7",
       "design": "d1"
      },
      {
@@ -527,7 +579,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "detail": "window columns: 157345 read 3 vs model 3; 166878 read 3 vs model 3",
       "design": "d2"
      },
      {
@@ -539,7 +591,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null,1,2]); not gated",
+      "detail": "window columns: 160258 read 3 vs model 3; 235947 read 3 vs model 3; 158893 read 3 vs model 3",
       "design": "d3"
      },
      {
@@ -557,7 +609,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.014 (7 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.017 (7 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -572,10 +624,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "237370 ok; 157345 too saturated (+0.31), too light (+0.11); 160258 hue -12 deg, too saturated (+0.25); 235947 hue -14 deg, too saturated (+0.28); 166878 too saturated (+0.21); 158893 too saturated (+0.24); 236596 too saturated (+0.27)"
+      "detail": "237370 hue -19 deg; 157345 hue -14 deg, too saturated (+0.09); 160258 too saturated (+0.25); 235947 hue -14 deg, too saturated (+0.30); 166878 ok; 158893 too saturated (+0.25); 236596 too saturated (+0.28)"
      }
     ],
-    "triangles": 15052,
+    "triangles": 13860,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -597,8 +649,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 4 (100 %) vs model 6",
+      "pass": true,
+      "detail": "window columns: 237370 strip-wide 4-10 vs model 7",
       "design": "d1"
      },
      {
@@ -610,7 +662,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "detail": "window columns: 157345 read 3 vs model 3; 166878 read 3 vs model 3",
       "design": "d2"
      },
      {
@@ -622,7 +674,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null,1,2]); not gated",
+      "detail": "window columns: 160258 read 3 vs model 3; 235947 read 3 vs model 3; 158893 read 3 vs model 3",
       "design": "d3"
      },
      {
@@ -640,7 +692,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.025 (7 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.038 (7 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -655,10 +707,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "237370 ok; 157345 too saturated (+0.21); 160258 too saturated (+0.20); 235947 hue -15 deg, too saturated (+0.25); 166878 too saturated (+0.17); 158893 too saturated (+0.15); 236596 too saturated (+0.21)"
+      "detail": "237370 hue -20 deg; 157345 hue -14 deg; 160258 too saturated (+0.19); 235947 hue -14 deg, too saturated (+0.25); 166878 ok; 158893 too saturated (+0.15); 236596 too saturated (+0.20)"
      }
     ],
-    "triangles": 15052,
+    "triangles": 13860,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -680,8 +732,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 4 (100 %) vs model 8",
+      "pass": true,
+      "detail": "window columns: 237370 strip-wide 4-10 vs model 8 (intent 2)",
       "design": "d1"
      },
      {
@@ -693,7 +745,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "detail": "window columns: 157345 read 3 vs model 3; 166878 read 3 vs model 3",
       "design": "d2"
      },
      {
@@ -705,7 +757,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null,1,2]); not gated",
+      "detail": "window columns: 160258 read 3 vs model 3; 235947 read 3 vs model 3; 158893 read 3 vs model 3",
       "design": "d3"
      },
      {
@@ -723,7 +775,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.025 (7 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.038 (7 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -738,10 +790,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "237370 ok; 157345 too saturated (+0.21); 160258 too saturated (+0.20); 235947 hue -15 deg, too saturated (+0.25); 166878 too saturated (+0.17); 158893 too saturated (+0.15); 236596 too saturated (+0.21)"
+      "detail": "237370 hue -18 deg; 157345 hue -12 deg; 160258 too saturated (+0.19); 235947 hue -14 deg, too saturated (+0.25); 166878 ok; 158893 too saturated (+0.15); 236596 too saturated (+0.20)"
      }
     ],
-    "triangles": 17188,
+    "triangles": 16279,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -763,8 +815,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 4 (100 %) vs model 8",
+      "pass": true,
+      "detail": "window columns: 237370 strip-wide 4-10 vs model 8 (intent 2)",
       "design": "d1"
      },
      {
@@ -776,7 +828,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "detail": "window columns: 157345 read 3 vs model 3; 166878 read 3 vs model 3",
       "design": "d2"
      },
      {
@@ -788,7 +840,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null,1,2]); not gated",
+      "detail": "window columns: 160258 read 3 vs model 3; 235947 read 3 vs model 3; 158893 read 3 vs model 3",
       "design": "d3"
      },
      {
@@ -806,7 +858,7 @@
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.025 (7 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.038 (7 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -821,10 +873,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "237370 ok; 157345 too saturated (+0.21); 160258 too saturated (+0.20); 235947 hue -15 deg, too saturated (+0.25); 166878 too saturated (+0.17); 158893 too saturated (+0.15); 236596 too saturated (+0.21)"
+      "detail": "237370 hue -19 deg; 157345 hue -12 deg; 160258 too saturated (+0.19); 235947 hue -14 deg, too saturated (+0.25); 166878 ok; 158893 too saturated (+0.15); 236596 too saturated (+0.20)"
      }
     ],
-    "triangles": 16938,
+    "triangles": 15635,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -832,16 +884,24 @@
    }
   ],
   "judge": {
-   "verdict": "pass",
-   "tags": [],
-   "holds": [],
-   "note": "The weakest plot is plot 1: it is drawn as one even brown front, and the left house's white two-storey bay and its higher cornice are left out. That miss is confined to one element, so it doesn't hold the plot.",
+   "verdict": "hold",
+   "tags": [
+    "house-count",
+    "gable"
+   ],
+   "holds": [
+    1
+   ],
+   "note": "Plot 1 shows about four separate house fronts of different heights in the photo, one with a curved gable, but the model draws them as one long front with a single dormer and a pointed gable.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
      "n": 1,
-     "verdict": "pass",
-     "tags": []
+     "verdict": "hold",
+     "tags": [
+      "house-count",
+      "gable"
+     ]
     },
     {
      "n": 2,
@@ -878,66 +938,68 @@
   "compare": [
    {
     "round": 1,
-    "tokens": 50233,
-    "note": "Plot 1 is split into four fronts (corner bay-window house, plain house, small-gabled house, balconied house), plot 2 gets its dark shopfront with a green awning, the d2 stepped gables are lowered, and plot 6's balconies become stone-console.",
+    "tokens": 48770,
+    "note": "I split plot 1 into its four house fronts with their own tops, lowered the d2 stepped gables, and drew plot 2's ground floor as a dark shopfront.",
     "applied": [
      {
       "op": "split",
       "plot": 1,
       "houses": 4,
-      "why": "The photo shows four separate fronts where the model draws one: a corner house with a white stacked bay window and its own higher cornice, a two-window house with no balconies, a narrow house with a small gable and balconies, and a right house with balconies under a flat cornice."
+      "why": "Photo of plot 1 shows four separate house fronts with different tops: a taller left house with a bay window and an attic window, a house with a small curved dormer-gable, and two parapet-topped attics. The model draws one wide building."
      },
      {
       "op": "set",
       "plot": 2,
+      "front": 0,
       "scope": "front",
       "field": "groundUse",
       "valueJson": "\"shop\"",
-      "why": "The photo shows a shopfront with a dark fascia and a green awning, not a house door and windows."
+      "why": "The photo's ground floor in plot 2 is a dark shopfront with an awning, not a white house front with separate windows and a door."
      },
      {
       "op": "set",
       "plot": 2,
+      "front": 0,
       "scope": "front",
       "field": "shopfront",
-      "valueJson": "{\"colour\":\"#1c1c1a\",\"fascia\":true,\"fasciaColour\":\"#1c1c1a\",\"entrance\":\"centre-recessed\",\"glazing\":\"single\",\"stallriser\":\"low\",\"stallriserColour\":\"#1c1c1a\",\"awning\":{\"style\":\"fabric-straight\",\"colour\":\"#3a5a40\"}}",
-      "why": "The ground floor is a dark shopfront under a green fabric awning."
+      "valueJson": "{\"colour\":\"#1c1c1a\",\"fascia\":true,\"entrance\":\"centre-recessed\",\"glazing\":\"single\",\"stallriser\":\"low\",\"awning\":{\"style\":\"fabric-straight\",\"colour\":\"#2a3a32\"}}",
+      "why": "Plot 2's photo shows a dark shop window under a dark green straight awning, running on from the neighbouring shops."
      },
      {
       "op": "set",
       "plot": 1,
       "front": 0,
-      "scope": "front",
-      "field": "bayWindows",
-      "valueJson": "{\"storeys\":[1,2],\"bays\":{\"from\":0,\"to\":0},\"cap\":\"flat\"}",
-      "why": "The white bay window runs through both upper storeys of the corner house."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 0,
-      "scope": "front",
-      "field": "gable",
-      "valueJson": "\"cornice\"",
-      "why": "The corner house ends in a cornice with a roof window behind it. It has no bell gable."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 0,
-      "scope": "front",
-      "field": "balconies",
-      "valueJson": "null",
-      "why": "The corner house has a bay window and no balconies."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 1,
       "scope": "front",
       "field": "bays",
       "valueJson": "2",
-      "why": "The second house has two window axes."
+      "why": "The left house in the photo has two window axes: the white bay window and one window beside it."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "front": 0,
+      "scope": "front",
+      "field": "gable",
+      "valueJson": "\"cornice\"",
+      "why": "The left house ends in a cornice with a hipped attic above it, not a pointed gable."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "front": 0,
+      "scope": "front",
+      "field": "dormers",
+      "valueJson": "1",
+      "why": "The photo shows a single attic window standing on the roof above the left house's cornice."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "front": 0,
+      "scope": "front",
+      "field": "dormerStyle",
+      "valueJson": "\"plain\"",
+      "why": "The left attic window is a plain dormer under the hipped roof."
      },
      {
       "op": "set",
@@ -945,44 +1007,35 @@
       "front": 1,
       "scope": "front",
       "field": "gable",
-      "valueJson": "\"cornice\"",
-      "why": "The second house ends in a straight cornice."
+      "valueJson": "\"bell\"",
+      "why": "The second house has a small curved dormer-gable standing on the cornice, not a triangle."
      },
      {
       "op": "set",
       "plot": 1,
       "front": 1,
       "scope": "front",
-      "field": "balconies",
-      "valueJson": "null",
-      "why": "The second house shows plain windows without balconies."
+      "field": "crownRise",
+      "valueJson": "0.6",
+      "why": "The second house's small gable rises only about half a storey above the cornice."
      },
      {
       "op": "set",
       "plot": 1,
-      "front": 2,
+      "front": 1,
       "scope": "front",
       "field": "crownAt",
-      "valueJson": "{\"from\":0,\"to\":1}",
-      "why": "The small gable with its attic window sits over this house's whole width."
+      "valueJson": "{\"from\":0.3,\"to\":0.7}",
+      "why": "The second house's dormer-gable sits over one central axis."
      },
      {
       "op": "set",
       "plot": 1,
       "front": 2,
       "scope": "front",
-      "field": "balconies",
-      "valueJson": "{\"storeys\":[1,2],\"bays\":[0],\"style\":\"guard\",\"projecting\":true}",
-      "why": "There are iron balconies on both upper storeys under the gable."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "front": 3,
-      "scope": "front",
-      "field": "bays",
-      "valueJson": "2",
-      "why": "The right house has two axes: a balcony axis and a plain window."
+      "field": "gable",
+      "valueJson": "\"flat\"",
+      "why": "The third house ends in a parapet attic with no gable."
      },
      {
       "op": "set",
@@ -990,184 +1043,184 @@
       "front": 3,
       "scope": "front",
       "field": "gable",
-      "valueJson": "\"cornice\"",
-      "why": "The right house ends in a flat cornice."
+      "valueJson": "\"flat\"",
+      "why": "The fourth house ends in a parapet attic with no gable."
      },
      {
       "op": "set",
-      "plot": 1,
-      "front": 3,
-      "scope": "front",
-      "field": "balconies",
-      "valueJson": "{\"storeys\":[1,2],\"bays\":[0],\"style\":\"guard\",\"projecting\":true}",
-      "why": "There are iron balconies on the left axis on both upper storeys."
-     },
-     {
-      "op": "set",
+      "plot": null,
       "design": "d2",
       "scope": "front",
       "field": "crowns.main.crownRise",
       "valueJson": "0.9",
-      "why": "On plots 2 and 5 the stepped gable rises less than a storey over the cornice. The drawn gable is far too tall."
+      "why": "In plots 2 and 5 the stepped gable top is under one storey above the cornice. The render's gable is almost twice as tall."
      }
     ],
-    "refused": [
-     {
-      "patch": {
-       "op": "set",
-       "plot": 1,
-       "front": 0,
-       "scope": "front",
-       "field": "bays",
-       "valueJson": "1",
-       "why": "The corner house is one axis wide: the stacked white bay window."
-      },
-      "why": "Invalid block face schuyt-18-34: |  - Invalid intent schuyt-237370: |  - front h0.doorBay: expected integer 0..0"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 1,
-       "front": 2,
-       "scope": "front",
-       "field": "bays",
-       "valueJson": "1",
-       "why": "The gabled house is one wide axis with a balcony on each upper storey."
-      },
-      "why": "Invalid block face schuyt-18-34: |  - Invalid intent schuyt-237370: |  - front h2.doorBay: expected integer 0..0"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 6,
-       "scope": "front",
-       "field": "balconies",
-       "valueJson": "{\"storeys\":[1,2],\"bays\":[1],\"style\":\"stone-console\",\"projecting\":true}",
-       "why": "The balconies on plot 6 are stone slabs on stone consoles, not thin iron guards."
-      },
-      "why": "Invalid block face schuyt-18-34: |  - Invalid intent schuyt-158893: |  - front front0.balconies: stone-console already projects; drop projecting"
-     }
-    ]
+    "refused": []
    },
    {
     "round": 2,
-    "tokens": 52297,
-    "note": "Plot 2's stepped gable is lowered. Plot 1's ground floor now follows the photo: one dark shop, a brick door-and-window front, a plain dark shop and the Chatelet shop. Plot 6's balconies become stone slabs on consoles.",
+    "tokens": 52641,
+    "note": "I fixed the plot 2 and plot 5 stepped gables, which end in a point (plot 2's gable is also lower), and plot 1's bay windows, balconies and middle gable; plots 3, 4, 6 and 7 already match the photo.",
     "applied": [
      {
       "op": "set",
       "plot": 2,
-      "design": null,
+      "design": "own-157345",
       "front": 0,
       "scope": "front",
       "field": "crownRise",
       "valueJson": "0.9",
-      "why": "Photo: plot 2's stepped pointed gable rises only about one upper storey above the eaves. The render's spire is far taller."
+      "why": "In the photo the plot 2 stepped gable rises less than one storey above the cornice; the render's gable is almost twice as tall."
      },
      {
       "op": "set",
-      "plot": 1,
-      "design": null,
-      "front": 1,
-      "scope": "front",
-      "field": "shopfront",
-      "valueJson": "null",
-      "why": "Photo: the second front of plot 1 has a brick ground floor with separate door and window openings. It has no Chatelet shopfront or awning."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "design": null,
-      "front": 1,
-      "scope": "front",
-      "field": "groundFront",
-      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"window\",\"door\"],\"evidence\":\"brick piers with a separate window and house door under plot 1's second front\"}",
-      "why": "Photo: brick ground storey with a window and a door under the second front of plot 1."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "design": null,
+      "plot": 2,
+      "design": "own-157345",
       "front": 0,
       "scope": "front",
-      "field": "shopfront.sign",
-      "valueJson": "null",
-      "why": "Photo: the leftmost shop has a dark awning with a white logo and no Chatelet lettering."
+      "field": "crownStepCap",
+      "valueJson": "\"point\"",
+      "why": "In the photo the plot 2 gable steps climb to a pointed apex with a finial, not a flat-topped neck."
      },
      {
       "op": "set",
-      "plot": 1,
-      "design": null,
-      "front": 0,
-      "scope": "front",
-      "field": "shopfront.awning.colour",
-      "valueJson": "\"#2a2a28\"",
-      "why": "Photo: the leftmost shop's awning is dark, not olive."
-     },
-     {
-      "op": "set",
-      "plot": 1,
-      "design": null,
-      "front": 2,
-      "scope": "front",
-      "field": "shopfront.sign",
-      "valueJson": "null",
-      "why": "Photo: there is no Chatelet sign on the third front. The sign is only on the right shop's awning."
-     },
-     {
-      "op": "set",
-      "plot": 6,
-      "design": null,
+      "plot": null,
+      "design": "d2",
       "front": null,
       "scope": "front",
-      "field": "balconies.style",
-      "valueJson": "\"stone-console\"",
-      "why": "Photo: plot 6 has stone balcony slabs on consoles in the middle bay on storeys 1 and 2, not thin iron guards."
+      "field": "crowns.main.crownStepCap",
+      "valueJson": "\"point\"",
+      "why": "In the photo the plot 5 stepped gable ends in a pointed top with a finial."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 1,
+      "scope": "front",
+      "field": "bayWindows",
+      "valueJson": "null",
+      "why": "The photo shows a white oriel only on the leftmost house of plot 1; the other fronts have flat walls with balconies at storey 1."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 2,
+      "scope": "front",
+      "field": "bayWindows",
+      "valueJson": "null",
+      "why": "No oriel in the photo on this front, only iron balconies."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 3,
+      "scope": "front",
+      "field": "bayWindows",
+      "valueJson": "null",
+      "why": "No oriel in the photo on the right front of plot 1, only iron balconies."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 2,
+      "scope": "front",
+      "field": "balconies",
+      "valueJson": "{\"storeys\":[1,2],\"bays\":[0],\"style\":\"guard\",\"projecting\":true}",
+      "why": "The photo shows projecting iron balconies at storeys 1 and 2 on the left window of this front."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 3,
+      "scope": "front",
+      "field": "balconies",
+      "valueJson": "{\"storeys\":[1,2],\"bays\":[0],\"style\":\"guard\",\"projecting\":true}",
+      "why": "The photo shows projecting iron balconies at storeys 1 and 2 on the left window of the right front."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 1,
+      "scope": "front",
+      "field": "gable",
+      "valueJson": "\"cornice\"",
+      "why": "In the photo the narrow bell crown is not over this front; the roofline there is plain cornice and roof."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 2,
+      "scope": "front",
+      "field": "gable",
+      "valueJson": "\"point\"",
+      "why": "In the photo a broad pointed dormer gable with one window stands on the cornice near the middle of plot 1."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 2,
+      "scope": "front",
+      "field": "crownAt",
+      "valueJson": "{\"from\":0,\"to\":0.65}",
+      "why": "The photo's middle gable covers the left part of this front."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 2,
+      "scope": "front",
+      "field": "crownRise",
+      "valueJson": "0.7",
+      "why": "The middle gable's apex is about 0.7 storey above the cornice in the photo."
+     },
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 2,
+      "scope": "front",
+      "field": "atticWindows",
+      "valueJson": "1",
+      "why": "The middle gable has one attic window in the photo."
      }
     ],
-    "refused": [
-     {
-      "patch": {
-       "op": "set",
-       "plot": 1,
-       "design": null,
-       "front": 2,
-       "scope": "front",
-       "field": "shopfront.awning",
-       "valueJson": "{\"style\":\"none\"}",
-       "why": "Photo: the third front of plot 1 has a dark shopfront with no awning. The Chatelet awning is only on the rightmost front."
-      },
-      "why": "Invalid block face schuyt-18-34: |  - Invalid intent schuyt-237370: |  - front h2.shopfront.sign: an awning-mounted sign needs a fabric awning (fabric-straight or fabric-dutch)"
-     }
-    ]
+    "refused": []
    }
   ],
   "judgeBeforeCompare": {
    "verdict": "hold",
    "tags": [
     "house-count",
-    "ground-floor"
+    "roofline"
    ],
    "holds": [
-    1,
-    2
+    1
    ],
-   "note": "Plot 1 is drawn as one wide uniform front with a single bell gable, but the photo shows several separate houses (a corner house with a stacked bay window, a gabled middle house and a flat-corniced right house); plot 2 also has a house door and windows drawn where the photo shows a shop front with an awning.",
+   "note": "Plot 1 shows about four separate house fronts with different tops: a taller left house with an attic storey, a centre dormer-gable and parapet attics. The model draws it as one wide building with a single pointed gable on a continuous roof.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
      "n": 1,
      "verdict": "hold",
      "tags": [
-      "house-count"
+      "house-count",
+      "roofline"
      ]
     },
     {
      "n": 2,
-     "verdict": "hold",
-     "tags": [
-      "ground-floor"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 3,
@@ -1217,7 +1270,8 @@
    "kind": "shared",
    "plots": [
     3,
-    4
+    4,
+    6
    ]
   },
   {
@@ -1233,43 +1287,40 @@
    "plots": [
     2
    ]
-  },
-  {
-   "id": "own-158893",
-   "kind": "own",
-   "plots": [
-    6
-   ]
   }
  ],
  "schemaLimits": [
   {
-   "component": "per-section heights",
-   "what": "the left section of plot 1 rises a storey higher with its own deep eaves and an attic window; the rest stops at the cornice (plots 1)"
+   "component": "per-section storeys",
+   "what": "plot 1 left corner house has an extra attic storey with a window and its own bracketed eave above the row cornice (plots 1)"
   },
   {
-   "component": "balconies",
-   "what": "plot 1 left axis: iron balcony on top of the white oriel at the second storey only (plots 1)"
+   "component": "gable",
+   "what": "gable has plain sloping lower flanks with steps only near the top (plots 2, 5) (plots 2, 5)"
   },
   {
-   "component": "crownAt",
-   "what": "plot 1 dormer gable is narrower (about 0.16 of the width, one axis) than the kit minimum of 0.2; drawn at 0.22 (plots 1)"
+   "component": "crownStepCap",
+   "what": "stepped gable ends in a flat cap, not a point (plots 2, 5) (plots 2, 5)"
   },
   {
-   "component": "balconies per plot",
-   "what": "plot 2 has bellied iron balconies on brackets; plot 5 a small balconette at storey 1 and a low rail at storey 2 (plots 2, 5)"
+   "component": "balconies.rail",
+   "what": "plot 6 balconies have a stone balustrade instead of an iron rail (plots 3, 4, 6)"
   },
   {
-   "component": "groundFront awning",
-   "what": "plot 2 residential ground has a black fascia and green fabric awning over its wide window; groundFront has no awning (plots 2, 5)"
+   "component": "dormerStyle",
+   "what": "white dormer with an ornate scrolled crest over a pediment (plots 3, 4, 6) (plots 3, 4, 6)"
   },
   {
-   "component": "groundFront.kind",
-   "what": "read but refused by the kit after repair, not drawn: undefined not in arcade|pui|wall (plots 2, 5)"
+   "component": "shopfront.sign.text",
+   "what": "read but refused by the kit after repair, not drawn: 1..40 of A-Z a-z 0-9 & ' - . space (plots 3, 4, 6)"
   },
   {
-   "component": "balconies per plot",
-   "what": "plot 3 white-painted balconies, plot 4 bellied iron balconies, plot 6 stone balustraded balconies on consoles, all on the centre axis (plots 3, 4, 6)"
+   "component": "shopfront.sign.text",
+   "what": "read but refused by the kit after repair, not drawn: 1..40 of A-Z a-z 0-9 & ' - . space (plots 3, 4, 6)"
+  },
+  {
+   "component": "dormerStyle",
+   "what": "white dormer with an ornate scrolled crest over a pediment (plot 7) (plots 7)"
   }
  ],
  "staged": {
@@ -1278,15 +1329,16 @@
   "sheet": "artifacts/lean-faces/schuyt-18-34/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "author": 51536,
-  "author-repair": 17758,
-  "judge": 20036,
-  "compare-r1": 50233,
-  "compare-r2": 52297,
-  "judge-after-compare": 20214
+  "author": 52098,
+  "author-repair": 20645,
+  "author-reconcile": 15515,
+  "judge": 20009,
+  "compare-r1": 48770,
+  "compare-r2": 52641,
+  "judge-after-compare": 20027
  },
- "status": "held:self-check",
- "why": "opening-rows/d1: upper window storeys: strip 3 (100 % of 1 plots) vs model 2; opening-cols/d1: window columns: strip 4 (100 %) vs model 8",
- "tokens": 212074,
- "seconds": 162
+ "status": "held:judge",
+ "why": "judge holds plots 1: house-count, gable; self-check fails too",
+ "tokens": 229705,
+ "seconds": 102
 }
