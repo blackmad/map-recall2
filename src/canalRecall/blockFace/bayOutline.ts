@@ -256,7 +256,8 @@ export function chordOverFrontStep(facts: BuildingFacts): BuildingFacts | null {
   const z = facts.heights.groundNAP + old.eavesM;
   const fills = steps.map((st, k) => {
     const quad: RD[] = [st.corner, st.inner, st.far, st.filled];
-    return {surfaceId: `front-step-${st.side}-${k}`, vertices: quad.map(q => [q[0], q[1], z]), ringsRD: [[...quad, quad[0]]], slopeDeg: 0, areaM2: round(st.depthM * st.widthM, 2)};
+    const ring = quad.map(q => [q[0], q[1], z]);
+    return {surfaceId: `${facts.pandId}:front-step:${st.side}:${k}`, vertices: ring, ringsRD: [ring], slopeDeg: 0, areaM2: round(st.depthM * st.widthM, 2)};
   });
   const roofsRD = [...facts.roofsRD, ...fills] as BuildingFacts['roofsRD'];
   const a = steps.find(s => s.side === 'left')?.filled ?? old.endpointsRD[0], b = steps.find(s => s.side === 'right')?.filled ?? old.endpointsRD[1];
