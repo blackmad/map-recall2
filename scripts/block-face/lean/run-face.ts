@@ -3,7 +3,7 @@
  *
  *   node --import tsx scripts/block-face/lean/run-face.ts --face=<id> [--author-model=claude-sonnet-5-5] [--judge-model=claude-sonnet-5-5]
  *        [--partition-model=claude-haiku-5-5] [--no-judge] [--patch-rounds=2] [--retail=allow|hold] [--ledger-face=<face>#2 (a rerun's own cap account)]
- *        [--no-front-read] [--read-model=claude-sonnet-5-5] [--compare-rounds=2] [--compare-model=claude-sonnet-5-5]
+ *        [--no-front-read] [--read-model=claude-sonnet-5-5] [--compare-rounds=2] [--compare-model=claude-sonnet-5-5] [--verdict=legacy]
  *   Round 3 adds stage 1b (front read: cornice line and wall family by eye, front-read.ts) and stage 5b (the compare
  *   loop, compare.ts, only on a face the judge holds). The cap is env FACE_CAP_TOKENS (250000 for round 3), else 150k.
  *
@@ -35,6 +35,9 @@ import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
 import {leanContinuity} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import {compareRoundFits, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
+import {STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
+import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
+import {RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 
 export {leanContinuity};
 
@@ -42,7 +45,10 @@ export const RETAIL_BOTH_WAYS = new Set(['ceintuurbaan-157-191']);
 
 export interface RunOptions { authorModel?: string; authorBackend?: Backend; judgeModel?: string; partitionModel?: string; judge?: boolean; patchRounds?: number; retail?: 'hold' | 'allow'; ledgerFace?: string;
   /** Round 3: the front read (cornice line and wall family by eye; default on) and the compare loop (default 2 rounds, only on a face the judge holds). */
-  frontRead?: boolean; readModel?: string; compareRounds?: number; compareModel?: string }
+  frontRead?: boolean; readModel?: string; compareRounds?: number; compareModel?: string;
+  /** Recalibration (2026-11-30): `recal` (default) stages by stageVerdict.ts (named defects hold, the rest a repair list,
+   *  the judge sampled twice); `legacy` is the old rule (every failing check, any judge-held plot). */
+  verdict?: 'recal' | 'legacy' }
 
 export type LeanStatus = 'staged' | 'held:strip' | 'held:retail-conflict' | 'held:author-invalid' | 'held:judge' | 'held:self-check' | 'stopped:cap' | 'failed';
 
@@ -115,6 +121,8 @@ export async function runFace(face: string, o: RunOptions = {}) {
   for (const p of ff.plots) {
     const fp = path.join(FACES, face, 'pands', p.pandId, 'facts.json');
     const step = fs.existsSync(fp) ? (JSON.parse(fs.readFileSync(fp, 'utf8')).fronts?.[0]?.uncertainty as string[] | undefined)?.find(u => u.startsWith('Frontage rebuilt over a stepped street wall')) : undefined;
+    const curve = fs.existsSync(fp) ? (JSON.parse(fs.readFileSync(fp, 'utf8')).fronts?.[0]?.uncertainty as string[] | undefined)?.find(u => u.startsWith('Frontage squared over a rounded corner')) : undefined;
+    if (curve) schemaLimits.push({component: 'front.curve', what: `plot ${number(p.pandId)}: the street wall curves round the corner (${/: (.*) \(was/.exec(curve)?.[1] ?? 'a rounded end'}); the kit has one plane per front, so the curve is drawn square, read, not drawn`});
     if (step) schemaLimits.push({component: 'front.step', what: `plot ${number(p.pandId)}: the street wall steps back (${/: (.*) \(was/.exec(step)?.[1] ?? 'a recessed stretch'}); the kit has one plane per front, so the recessed stretch is drawn flush with the front, read, not drawn as a recess`});
   }
   state.stages.author = authorLog;
@@ -276,8 +284,28 @@ export async function runFace(face: string, o: RunOptions = {}) {
   state.designs = fd.designs.map(d => ({id: d.id, kind: d.type ? 'shared' : 'own', plots: fd.plots.filter(p => p.design === d.id).map(p => number(p.pandId))}));
   state.schemaLimits = schemaLimits;
   state.staged = {intent: path.relative(process.cwd(), path.join(outDir, 'intent.json')), manifestEntry: path.relative(process.cwd(), path.join(outDir, 'manifest-entry.json')), sheet: path.relative(process.cwd(), path.join(outDir, 'review', 'strip-sheet.png'))};
-  const numericOk = lastRun.checks.every(c => c.pass);
+  // Recalibration: a second judge sample on the final render (rule 7), then stageVerdict decides.
+  let verdict: StageVerdict | null = null;
+  if (o.verdict !== 'legacy' && judged?.answer) {
+    const samples = [judged.answer as JudgeAnswer];
+    for (let k = 2; k <= STAGE_RULES.judgeSamples && judgeMayRun(tokens(), faceCapTokens()); k++) {
+      const more = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: lastRun.modelOrtho, spans: ff.plots.map(p => p.px), outDir: lastRun.dir},
+        {model: o.judgeModel, ledgerFace, stage: `judge-sample-${k}`, sample: k, images: judged.imageSet});
+      if (more.answer) samples.push(more.answer);
+    }
+    verdict = stageVerdict({plots: ff.plots.map((p, i) => ({n: i + 1, pandId: p.pandId})), checks: lastRun.checks, judge: samples, exposure: lastRun.exposure, colourRatios: lastRun.colour.ratios,
+      eaves: lastRun.readings.map(r => ({pandId: r.pandId, stripM: r.stripEavesM, modelM: r.modelEavesM, bagM: ff.plots.find(p => p.pandId === r.pandId)?.eaves.bagM ?? null}))});
+    state.stages.verdict = {rules: STAGE_RULES, verdict: verdict.verdict, holds: verdict.holds, samples: samples.length, perSample: verdict.misses.perSample, persistent: verdict.misses.persistent, share: verdict.misses.share,
+      judgeSamples: samples.slice(1).map(a => ({verdict: a.verdict, plots: a.plots, identicalPlots: a.identicalPlots, note: a.note}))};
+    state.repairList = verdict.repairs;
+  }
+  const numericOk = lastRun.checks.filter(c => !RECAL_CHECKS.includes(c.id)).every(c => c.pass);
   state.tokensByStage = Object.fromEntries(readLedger().filter(r => r.face === ledgerFace && !r.cached).reduce((m, r) => m.set(r.stage, (m.get(r.stage) ?? 0) + r.usage.total), new Map<string, number>()));
+  if (verdict) {
+    if (verdict.verdict === 'stage') return stop('staged', `stage verdict: no named defect${verdict.repairs.length ? `; ${verdict.repairs.length} item(s) on the repair list` : ''}; manifest entry staged, not installed`);
+    const why = verdict.holds.map(h => `${h.id} (rule ${h.rule}): ${h.what}`).join('; ');
+    return stop(verdict.holds.every(h => h.id === 'judge') ? 'held:judge' : 'held:self-check', why);
+  }
   if (judged && judged.verdict === 'hold') return stop('held:judge', `judge holds plots ${judged.holds.join(', ')}: ${judged.tags.join(', ')}${numericOk ? '' : '; self-check fails too'}`);
   if (!numericOk) return stop('held:self-check', lastRun.checks.filter(c => !c.pass).map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`).join('; '));
   return stop('staged', 'self-check and judge pass; manifest entry staged, not installed');
@@ -288,5 +316,5 @@ if (process.argv[1]?.endsWith('lean/run-face.ts')) {
   const face = arg('face');
   if (!face) throw Error('Use --face=<id>');
   await runFace(face, {authorModel: arg('author-model'), judgeModel: arg('judge-model'), partitionModel: arg('partition-model'), judge: !process.argv.includes('--no-judge'),
-    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, frontRead: !process.argv.includes('--no-front-read'), compareRounds: arg('compare-rounds') ? +arg('compare-rounds')! : undefined, compareModel: arg('compare-model'), readModel: arg('read-model'), retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face')});
+    patchRounds: arg('patch-rounds') ? +arg('patch-rounds')! : undefined, frontRead: !process.argv.includes('--no-front-read'), compareRounds: arg('compare-rounds') ? +arg('compare-rounds')! : undefined, compareModel: arg('compare-model'), readModel: arg('read-model'), retail: arg('retail') === 'allow' ? 'allow' : arg('retail') === 'hold' ? 'hold' : undefined, ledgerFace: arg('ledger-face'), verdict: arg('verdict') === 'legacy' ? 'legacy' : 'recal'});
 }

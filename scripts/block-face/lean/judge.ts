@@ -11,7 +11,7 @@ import {JUDGE_SCHEMA, JUDGE_SYSTEM, faceVerdict, judgePrompt, type JudgeAnswer} 
 import {modelCall, type Backend, type Usage} from '../../lib/modelCall.ts';
 
 export interface JudgeInput { face: string; street: string; strip: string; modelOrtho: string; spans: [number, number][]; outDir: string }
-export interface JudgeResult { verdict: 'pass' | 'hold'; tags: string[]; holds: number[]; answer?: JudgeAnswer; error?: string; usage: Usage; cached: boolean; images: string[] }
+export interface JudgeResult { verdict: 'pass' | 'hold'; tags: string[]; holds: number[]; answer?: JudgeAnswer; error?: string; usage: Usage; cached: boolean; images: string[]; imageSet?: {path: string; what: string}[] }
 
 const BG = {r: 246, g: 247, b: 248};
 
@@ -46,12 +46,14 @@ export async function judgeImages(j: JudgeInput): Promise<{path: string; what: s
   return out;
 }
 
-export async function judgeFace(j: JudgeInput, o: {backend?: Backend; model?: string; stage?: string; ledgerFace?: string} = {}): Promise<JudgeResult> {
-  const images = await judgeImages(j);
+export async function judgeFace(j: JudgeInput, o: {backend?: Backend; model?: string; stage?: string; ledgerFace?: string; sample?: number; images?: {path: string; what: string}[]} = {}): Promise<JudgeResult> {
+  // A later sample (stageVerdict rule 7) reuses the first sample's images: same pixels, its own cache entry.
+  const images = o.images ?? await judgeImages(j);
   const r = await modelCall<JudgeAnswer>({backend: o.backend ?? 'claude', model: o.model ?? 'claude-sonnet-5-5', system: JUDGE_SYSTEM, schema: JUDGE_SCHEMA as object,
-    prompt: judgePrompt({street: j.street, plots: j.spans.length, images: images.map(i => i.what)}), images: images.map(i => i.path), stage: o.stage ?? 'judge', face: o.ledgerFace ?? j.face, timeoutMs: 600_000});
-  if (!r.ok || !r.value || !Array.isArray((r.value as JudgeAnswer).plots)) return {verdict: 'hold', tags: [], holds: [], error: r.error ?? 'no answer', usage: r.usage, cached: r.cached, images: images.map(i => i.path)};
-  return {...faceVerdict(r.value), answer: r.value, usage: r.usage, cached: r.cached, images: images.map(i => i.path)};
+    prompt: judgePrompt({street: j.street, plots: j.spans.length, images: images.map(i => i.what)}), images: images.map(i => i.path), stage: o.stage ?? 'judge', face: o.ledgerFace ?? j.face, timeoutMs: 600_000,
+    ...(o.sample && o.sample > 1 ? {sample: o.sample} : {})});
+  if (!r.ok || !r.value || !Array.isArray((r.value as JudgeAnswer).plots)) return {verdict: 'hold', tags: [], holds: [], error: r.error ?? 'no answer', usage: r.usage, cached: r.cached, images: images.map(i => i.path), imageSet: images};
+  return {...faceVerdict(r.value), answer: r.value, usage: r.usage, cached: r.cached, images: images.map(i => i.path), imageSet: images};
 }
 
 if (process.argv[1]?.endsWith('lean/judge.ts')) {
