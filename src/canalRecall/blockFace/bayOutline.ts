@@ -267,3 +267,83 @@ export function chordOverFrontStep(facts: BuildingFacts): BuildingFacts | null {
     uncertainty: [...old.uncertainty, `Frontage rebuilt over a stepped street wall: ${steps.map(s => `${s.side} ${s.widthM} m stretch ${s.depthM} m back filled to the front plane`).join('; ')} (was ${round(old.widthM, 2)} m; blockFace/bayOutline.ts chordOverFrontStep).`]};
   return {...facts, bagFootprintRD, surveyFootprintPolygonsRD, roofsRD, fronts: [front, ...facts.fronts.slice(1)]};
 }
+
+/** A rounded corner at a front's end (`frontCurves`), within these bounds (m). */
+export const FRONT_CURVE = {planeTolM: 0.05, minDepthM: 0.3, maxDepthM: 1.2, minWidthM: 0.8, maxWidthM: 3.5, monotonicTolM: 0.02} as const;
+export interface FrontCurve { side: 'left' | 'right'; depthM: number; widthM: number; end: RD; filled: RD; dropped: RD[]; joins: RD }
+
+/**
+ * Rounded and cut corners (koninginneweg-5-13, Koninginneweg 5-9, 1896: "why failed?"). Pand 162397, the corner house:
+ * the street wall runs straight for 7.4 m and then curves round the corner; frontage discovery ended the front 2.6 m into
+ * the curve, so the front's chord stood 0.57 m inside the wall at the curve and 3.7 degrees off the straight wall, and the
+ * kit refused it ("Grouped frontage is not a straight surveyed wall": an outset over its 0.5 m cap). Pand 159961: the
+ * survey footprint cuts its corner by the recessed entrance of no. 11 (a 1.85 m chamfer to a point on the party wall
+ * 1.03 m back) where BAG draws it square, and the kit refused it the same way. `frontCurves` finds, at either end of the
+ * front chain, a run of chain vertices off the front plane (the plane of the chain's
+ * longest segment), every one behind it, each nearer the plane than the last, the end `minDepthM`-`maxDepthM` behind
+ * and the run `minWidthM`-`maxWidthM` along the front (centimetre chain jitter is not a curve). A front with a step (`frontSteps`) is left to that rule.
+ */
+export function frontCurves(facts: Pick<BuildingFacts, 'bagFootprintRD' | 'fronts'>): FrontCurve[] {
+  if (frontSteps(facts).length) return [];
+  const f = facts.fronts[0], chain = f.chainRD, nn = f.outwardNormalRD;
+  if (chain.length < 3) return [];
+  const a = chain[0], d = (q: number[]) => (q[0] - a[0]) * nn[0] + (q[1] - a[1]) * nn[1];
+  const u = [-nn[1], nn[0]], t = (q: number[]) => (q[0] - a[0]) * u[0] + (q[1] - a[1]) * u[1];
+  let best = 0;
+  for (let i = 1; i < chain.length - 1; i++) if (dist(chain[i], chain[i + 1]) > dist(chain[best], chain[best + 1])) best = i;
+  const c = (d(chain[best]) + d(chain[best + 1])) / 2, off = (q: number[]) => d(q) - c;
+  const out: FrontCurve[] = [];
+  for (const [side, order] of [['left', chain], ['right', [...chain].reverse()]] as const) {
+    let k = 0;
+    while (k < order.length && Math.abs(off(order[k])) > FRONT_CURVE.planeTolM) k++;
+    if (k < 1 || k >= order.length - 1) continue;
+    const run = order.slice(0, k);
+    if (run.some(q => off(q) > 0) || -off(run[0]) > FRONT_CURVE.maxDepthM || -off(run[0]) < FRONT_CURVE.minDepthM) continue;
+    if (run.some((q, i) => i > 0 && Math.abs(off(q)) > Math.abs(off(run[i - 1])) + FRONT_CURVE.monotonicTolM)) continue;
+    const width = Math.abs(t(order[k]) - t(order[0]));
+    if (width > FRONT_CURVE.maxWidthM || width < FRONT_CURVE.minWidthM) continue;
+    const e = order[0], filled: RD = [e[0] - off(e) * nn[0], e[1] - off(e) * nn[1]];
+    out.push({side, depthM: round(-off(e), 2), widthM: round(width, 2), end: e as RD, filled, dropped: run.slice(1) as RD[], joins: order[k] as RD});
+  }
+  return out;
+}
+
+/**
+ * The front squared over its rounded corners (`frontCurves`): the end vertex moves out to the front plane (the curve's
+ * vertices between it and the straight wall go), in the BAG and survey footprints; a flat roof at the front eaves covers
+ * the fill; the front's width is unchanged along the plane, so the strip keeps its spans. The kit draws the corner square
+ * (lean intents say so in `schemaLimits`: `front.curve`). Null when the front has no rounded end.
+ */
+export function chordOverFrontCurve(facts: BuildingFacts): BuildingFacts | null {
+  const curves = frontCurves(facts);
+  if (!curves.length) return null;
+  const old = facts.fronts[0];
+  const near = (a: number[], b: number[]) => dist(a, b) < 0.03;
+  // The end vertex stays (it is the party wall's corner); the filled corner goes between it and the straight wall.
+  const fix = <P extends number[]>(ring: P[]): P[] => {
+    const closed = ring.length > 1 && dist(ring[0], ring.at(-1)!) < 1e-9, pts = closed ? ring.slice(0, -1) : ring;
+    const o = pts.filter(v => !curves.some(cv => cv.dropped.some(q => near(v, q))));
+    for (const cv of curves) {
+      const i = o.findIndex(v => near(v, cv.end)), j = o.findIndex(v => near(v, cv.joins)), m = o.length;
+      if (i < 0 || j < 0) continue;
+      const z = o[i].slice(2), q = [cv.filled[0], cv.filled[1], ...z] as unknown as P;
+      if ((i + 1) % m === j) o.splice(i + 1, 0, q); else if ((j + 1) % m === i) o.splice(i, 0, q);
+    }
+    return closed ? [...o, o[0]] : o;
+  };
+  const bagFootprintRD = facts.bagFootprintRD.map(fix);
+  const surveyFootprintPolygonsRD = facts.surveyFootprintPolygonsRD.map(p => [fix(p[0]), ...p.slice(1)]);
+  // The fill's flat roof at the lowest of the front eaves and the 3DBAG roof minimum, so it never stands over the crown.
+  const z = facts.heights.groundNAP + Math.min(old.eavesM, facts.heights.roofMinM ?? old.eavesM);
+  const fills = curves.map((cv, k) => {
+    const ring = [cv.filled, cv.joins, ...[...cv.dropped].reverse(), cv.end].map(q => [q[0], q[1], z]);
+    return {surfaceId: `${facts.pandId}:front-curve:${cv.side}:${k}`, vertices: ring, ringsRD: [ring], slopeDeg: 0, areaM2: round(cv.depthM * cv.widthM / 2, 2)};
+  });
+  const roofsRD = [...facts.roofsRD, ...fills] as BuildingFacts['roofsRD'];
+  const L = curves.find(c => c.side === 'left'), R = curves.find(c => c.side === 'right');
+  const a = L?.filled ?? old.endpointsRD[0], b = R?.filled ?? old.endpointsRD[1];
+  const chainRD = [a, ...old.chainRD.filter(q => !curves.some(cv => near(q, cv.end) || cv.dropped.some(x => near(q, x)))), b].filter((q, i, arr) => i === 0 || !near(q, arr[i - 1]));
+  const front: FrontFacts = {...old, endpointsRD: [a, b], chainRD, widthM: dist(a, b),
+    uncertainty: [...old.uncertainty, `Frontage squared over a rounded corner: ${curves.map(c => `${c.side} ${c.widthM} m curve up to ${c.depthM} m behind the front plane filled to it`).join('; ')} (was ${round(old.widthM, 2)} m; blockFace/bayOutline.ts chordOverFrontCurve).`]};
+  return {...facts, bagFootprintRD, surveyFootprintPolygonsRD, roofsRD, fronts: [front, ...facts.fronts.slice(1)]};
+}

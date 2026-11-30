@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-11-30T19:29:32.903Z",
+ "generatedAt": "2026-11-30T20:07:48.357Z",
  "budget": {
   "roundTokens": 10600000,
-  "spent": 4362264
+  "spent": 5190750
  },
  "faces": [
   {
@@ -165,100 +165,6 @@
    },
    "stripDate": "2024-11-29",
    "stripWidth": 2419
-  },
-  {
-   "key": "koninginneweg-5-13",
-   "face": "koninginneweg-5-13",
-   "street": "Koninginneweg",
-   "status": "failed",
-   "why": "compile: 0363100012162397: Grouped frontage is not a straight surveyed wall",
-   "tokens": 94623,
-   "roundTokens": 94623,
-   "accounts": [
-    "koninginneweg-5-13#r6"
-   ],
-   "stages": [
-    {
-     "stage": "front-read",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 17107
-    },
-    {
-     "stage": "partition",
-     "model": "claude-haiku-5-5",
-     "calls": 1,
-     "tokens": 10936
-    },
-    {
-     "stage": "author",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 49834
-    },
-    {
-     "stage": "author-repair",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 16746
-    }
-   ],
-   "judge": null,
-   "read": "",
-   "plots": [
-    {
-     "n": 1,
-     "pandId": "0363100012162397",
-     "address": "",
-     "px": [
-      0,
-      401
-     ]
-    },
-    {
-     "n": 2,
-     "pandId": "0363100012156316",
-     "address": "",
-     "px": [
-      401,
-      644
-     ]
-    },
-    {
-     "n": 3,
-     "pandId": "0363100012159961",
-     "address": "",
-     "px": [
-      644,
-      890
-     ]
-    },
-    {
-     "n": 4,
-     "pandId": "0363100012163144",
-     "address": "",
-     "px": [
-      892,
-      1144
-     ]
-    },
-    {
-     "n": 5,
-     "pandId": "0363100012167359",
-     "address": "",
-     "px": [
-      1144,
-      1397
-     ]
-    }
-   ],
-   "images": {
-    "photo": "artifacts/lean-pilot/koninginneweg-5-13/photo.jpg",
-    "render": null,
-    "overlay": null
-   },
-   "stripDate": "2024-11-12",
-   "stripWidth": 1396
   },
   {
    "key": "nassau-145-152",
@@ -1558,6 +1464,124 @@
    },
    "stripDate": "2023-01-12",
    "stripWidth": 2369
+  },
+  {
+   "key": "koninginneweg-5-13",
+   "face": "koninginneweg-5-13",
+   "street": "Koninginneweg",
+   "status": "held:self-check",
+   "why": "roof-under-crown (rule kit): plot 1 (162397): compile gate roof-under-crown; interference (rule kit): plots 3 and 4 (159961|163144) overlap",
+   "tokens": 250785,
+   "roundTokens": 250785,
+   "accounts": [
+    "koninginneweg-5-13#r6k"
+   ],
+   "stages": [
+    {
+     "stage": "author",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 51339
+    },
+    {
+     "stage": "author-repair",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 17606
+    },
+    {
+     "stage": "author-reconcile",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 17342
+    },
+    {
+     "stage": "judge",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 21742
+    },
+    {
+     "stage": "compare-r1",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 45423
+    },
+    {
+     "stage": "compare-r2",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 75403
+    },
+    {
+     "stage": "judge-after-compare",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 21930
+    }
+   ],
+   "judge": {
+    "verdict": "hold",
+    "holds": [
+     1
+    ],
+    "note": "Plot 1's white cornice is drawn as a tan-khaki band and its white stucco plinth is missing; plots 4-5 also have a grey roof drawn above what looks like a flat top in the photo, but that is noted only, not held."
+   },
+   "read": "",
+   "plots": [
+    {
+     "n": 1,
+     "pandId": "0363100012162397",
+     "address": "",
+     "px": [
+      0,
+      401
+     ]
+    },
+    {
+     "n": 2,
+     "pandId": "0363100012156316",
+     "address": "",
+     "px": [
+      401,
+      644
+     ]
+    },
+    {
+     "n": 3,
+     "pandId": "0363100012159961",
+     "address": "",
+     "px": [
+      644,
+      890
+     ]
+    },
+    {
+     "n": 4,
+     "pandId": "0363100012163144",
+     "address": "",
+     "px": [
+      892,
+      1144
+     ]
+    },
+    {
+     "n": 5,
+     "pandId": "0363100012167359",
+     "address": "",
+     "px": [
+      1144,
+      1397
+     ]
+    }
+   ],
+   "images": {
+    "photo": "artifacts/lean-pilot/koninginneweg-5-13/photo.jpg",
+    "render": "artifacts/lean-pilot/koninginneweg-5-13/render.png",
+    "overlay": "artifacts/lean-pilot/koninginneweg-5-13/overlay.png"
+   },
+   "stripDate": "2024-11-12",
+   "stripWidth": 1396
   }
  ]
 }
