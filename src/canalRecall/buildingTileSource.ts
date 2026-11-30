@@ -172,13 +172,14 @@ export type BuildingFeature = { type: 'Feature'; properties: Record<string, unkn
 export class BuildingTileCache {
   private readonly tiles = new Map<string, BuildingFeature[]>();
   private list: BuildingFeature[] | null = null;
+  private tileLists: BuildingFeature[][] | null = null;
 
   get heldKeys(): string[] { return [...this.tiles.keys()]; }
   get size(): number { return this.tiles.size; }
   has(key: string): boolean { return this.tiles.has(key); }
 
-  adopt(key: string, features: BuildingFeature[]): void { this.tiles.set(key, features); this.list = null; }
-  drop(key: string): void { if (this.tiles.delete(key)) this.list = null; }
+  adopt(key: string, features: BuildingFeature[]): void { this.tiles.set(key, features); this.list = null; this.tileLists = null; }
+  drop(key: string): void { if (this.tiles.delete(key)) { this.list = null; this.tileLists = null; } }
 
   /** The resident tiles by key, for diffing against what MapLibre holds. */
   entries(): ReadonlyMap<string, BuildingFeature[]> { return this.tiles; }
@@ -194,6 +195,12 @@ export class BuildingTileCache {
       this.list = features;
     }
     return { type: 'FeatureCollection', features: this.list };
+  }
+
+  /** The resident tiles' feature arrays in `collection` order (key order): `collection().features` is their concatenation. */
+  segments(): readonly BuildingFeature[][] {
+    if (!this.tileLists) this.tileLists = [...this.tiles.keys()].sort().map(key => this.tiles.get(key)!);
+    return this.tileLists;
   }
 }
 

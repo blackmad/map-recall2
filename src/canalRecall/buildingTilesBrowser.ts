@@ -21,6 +21,8 @@
  */
 
 import { BoxGrid } from './engine/boxGrid.js';
+import { hitchBegin, hitchEnd } from './engine/hitchRecorder.js';
+import { joinSegments, tilesPublishEnabled } from './segmentedGrouping.js';
 import { IdleBoxGrid, coverGridIdleEnabled } from './engine/idleBoxGrid.js';
 import { dropNestedDuplicates } from './buildingNesting.js';
 import {
@@ -390,6 +392,7 @@ export class BuildingTileStreamer {
   private restyleResident(): void {
     const previous = this.decorated;
     this.decorated = new WeakMap();
+    this.fullyStyled = new WeakSet();
     this.styleVersion++;
     if (!this.cache.size) { this.published = null; return; }
     const changed: BuildingFeature[] = [];
@@ -401,7 +404,7 @@ export class BuildingTileStreamer {
       else changed.push(after);
     }
     if (!changed.length) return;
-    const features = this.cache.collection().features.map(feature => this.styled(feature));
+    const features = this.styledResident();
     this.countsDirty = true;
     this.onFeatures?.(features);
     const source = this.liveSource();
@@ -818,11 +821,16 @@ export class BuildingTileStreamer {
       // preload may publish now so geometry is ready before the player arrives.
       if (!this.flushDirty || this.disposed || this.suspended && !this.preloadBounds) return;
       // Style (facade + roof planning) the arrivals a few ms per frame first; publish once all are styled.
-      if (!this.styleWithin(this.hurried ? HURRIED_STYLE_BUDGET_MS : STYLE_BUDGET_MS)) { this.scheduleFlush(); return; }
+      // Hitch recorder: the streamer's own work, `tiles-publish` with its step as the id (styling slice, flush).
+      hitchBegin();
+      let styledAll: boolean;
+      try { styledAll = this.styleWithin(this.hurried ? HURRIED_STYLE_BUDGET_MS : STYLE_BUDGET_MS); } finally { hitchEnd('tiles-publish', 0, 'style'); }
+      if (!styledAll) { this.scheduleFlush(); return; }
       this.flushDirty = false;
       const hurried = this.hurried;
       this.hurried = false;
-      this.flush(hurried);
+      hitchBegin();
+      try { this.flush(hurried); } finally { hitchEnd('tiles-publish', 0, 'flush'); }
     };
     if (this.hurried) setTimeout(run, 0);
     else if (typeof requestAnimationFrame === 'function') requestAnimationFrame(run);
@@ -862,6 +870,7 @@ export class BuildingTileStreamer {
    * 300–970 ms frames as tiles crossed the ring while riding (docs/perf-motion-stutter-20261016.md).
    */
   private styleWithin(budgetMs: number): boolean {
+    if (this.tilesPublish) return this.styleTilesWithin(budgetMs);
     const deadline = performance.now() + budgetMs;
     const features = this.cache.collection().features;
     for (let i = this.styleCursor < features.length ? this.styleCursor : 0, seen = 0; seen < features.length; seen++, i = i + 1 === features.length ? 0 : i + 1) {
@@ -875,9 +884,58 @@ export class BuildingTileStreamer {
   }
   private styleCursor = 0;
 
+  /** `?tilesPublish=0` restores the whole-list publish (segmentedGrouping.ts). */
+  private readonly tilesPublish = tilesPublishEnabled();
+  /** Resident tile arrays whose every feature is styled under the current `decorated` (reset with it). */
+  private fullyStyled = new WeakSet<readonly BuildingFeature[]>();
+  /** The tile the sliced styling stopped in, and where. */
+  private styleTile: readonly BuildingFeature[] | null = null;
+  private styleTileAt = 0;
+  /**
+   * `styleWithin` by tile: a tile styled through is skipped by identity, so a flush with nothing new to style costs a
+   * pass over the resident tiles, not a lookup per resident building (each frame of a slice used to scan all ~36 k).
+   */
+  private styleTilesWithin(budgetMs: number): boolean {
+    const deadline = performance.now() + budgetMs;
+    let styledCount = 0;
+    for (const tile of this.cache.segments()) {
+      if (this.fullyStyled.has(tile)) continue;
+      for (let i = tile === this.styleTile ? this.styleTileAt : 0; i < tile.length; i++) {
+        const raw = tile[i];
+        if (this.decorated.has(raw)) continue;
+        this.styled(raw);
+        if ((++styledCount & 15) === 0 && performance.now() > deadline) {
+          if (i + 1 < tile.length) { this.styleTile = tile; this.styleTileAt = i + 1; return false; }
+          this.fullyStyled.add(tile); this.styleTile = null;
+          return false;
+        }
+      }
+      this.fullyStyled.add(tile);
+    }
+    this.styleTile = null;
+    return true;
+  }
+
+  /** Each tile's styled copies, kept while the tile and the styling are (an unchanged tile hands on the same array). */
+  private readonly styledTiles = new WeakMap<readonly BuildingFeature[], { decorated: WeakMap<BuildingFeature, BuildingFeature>; list: BuildingFeature[] }>();
+  private styledTile(tile: readonly BuildingFeature[]): BuildingFeature[] {
+    const held = this.styledTiles.get(tile);
+    if (held && held.decorated === this.decorated) return held.list;
+    const list = tile.map(feature => this.styled(feature));
+    // After a restyle most tiles style to the same objects: keep the old array, so the facade layer's grouping holds.
+    const keep = held && held.list.length === list.length && held.list.every((f, i) => f === list[i]) ? held.list : list;
+    this.styledTiles.set(tile, { decorated: this.decorated, list: keep });
+    return keep;
+  }
+
+  /** The resident set, styled, as the flat list the listeners take (tagged with its tiles under `tilesPublish`). */
+  private styledResident(): BuildingFeature[] {
+    if (!this.tilesPublish) return this.cache.collection().features.map(feature => this.styled(feature));
+    return joinSegments(this.cache.segments().map(tile => this.styledTile(tile)));
+  }
+
   private flush(hurried = false): void {
-    const collection = this.cache.collection();
-    const features = collection.features.map(feature => this.styled(feature));
+    const features = this.styledResident();
     this.countsDirty = true;
     // The three.js regroup (onFeatures) runs a frame after MapLibre's diff, so a tile's two main-thread
     // costs land in different frames instead of one (docs/perf-motion-stutter-20261016.md).

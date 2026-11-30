@@ -1,0 +1,399 @@
+{
+ "about": "Photo reads of kit-retail side street faces (lane r25-l, 2026-11-30; src/canalRecall/kitRetail/sideFaceReads.ts). Key <pandId>:<bearing> = one side of the pand (the outward normal bearing as kit-retail.ts prints it; segments within 4 deg share the read). v: shop | wall | partial (shopM: metres of shop glass from the corner with the front) | unreadable. wall at conf >= 0.6 removes the side face; partial clips it to shopM. Panoramas: data.amsterdam.nl (CC BY 4.0), newest usable facing capture via the shared recency-first picker (scripts/kit-retail/side-face-photos.ts).",
+ "reads": {
+  "0363100012236206:338": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-46-40_01877",
+   "date": "2025-07-31",
+   "reader": "opus r25-l",
+   "note": "Ekoplaza: green-awning shop windows along the square face (26 m off, square planting in front)",
+   "address": "Bilderdijkstraat 108-110"
+  },
+  "0363100012161281:339": {
+   "v": "shop",
+   "conf": 0.65,
+   "pano": "recording_2025-07-31_10-53-44_00528",
+   "date": "2025-07-31",
+   "reader": "opus r25-l",
+   "note": "white corner pand: shop glazing turns the corner across the 3.5 m side (29 deg oblique)",
+   "address": "Bilderdijkstraat 113"
+  },
+  "0363100012070651:75": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "TMX7316010203-002638_pano_0005_000001",
+   "date": "2022-06-28",
+   "reader": "opus r25-l",
+   "note": "cafe glazing runs the length of the side behind its terrace screen (newest usable capture is 2022)",
+   "address": "Jan Evertsenstraat 89-91"
+  },
+  "0363100012070081:255": {
+   "v": "shop",
+   "conf": 0.85,
+   "pano": "2025_09_26_09_12_44_00717",
+   "date": "2025-09-26",
+   "reader": "opus r25-l",
+   "note": "Aladdin's shop windows plus a second small shop; one house door between them",
+   "address": "Jan Evertsenstraat 142"
+  },
+  "0363100012107849:75": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "2025_09_26_09_12_44_00529",
+   "date": "2025-09-26",
+   "reader": "opus r25-l",
+   "note": "vacant shop unit: shop windows under a white fascia band along the side",
+   "address": "Jan Evertsenstraat 94"
+  },
+  "0363100012093459:80": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "b_20241206_0806_Track35_Sphere_00315",
+   "date": "2024-12-06",
+   "reader": "opus r25-l",
+   "note": "clothes shop window and poster-covered shop glazing round the corner",
+   "address": "Jan Evertsenstraat 59"
+  },
+  "0363100012085532:255": {
+   "v": "shop",
+   "conf": 0.85,
+   "pano": "TMX7316010203-002638_pano_0005_000001",
+   "date": "2022-06-28",
+   "reader": "opus r25-l",
+   "note": "cafe glazing along the whole side under the first floor (newest usable capture is 2022)",
+   "address": "Jan Evertsenstraat 89"
+  },
+  "0363100012091079:80": {
+   "v": "partial",
+   "conf": 0.75,
+   "shopM": 6,
+   "pano": "b_20241206_0806_Track40_Sphere_00068",
+   "date": "2024-12-06",
+   "reader": "opus r25-l",
+   "note": "shop glazing under a canopy for about 6 m from the corner; then a house door, a graffiti brick wall and house windows",
+   "address": "Jan Evertsenstraat 43"
+  },
+  "0363100012140338:255": {
+   "v": "shop",
+   "conf": 0.65,
+   "pano": "2025_09_26_08_31_34_00826",
+   "date": "2025-09-26",
+   "reader": "opus r25-l",
+   "note": "shop glazing under a canopy with a green sign; 35 deg oblique, works hoardings in front",
+   "address": "Jan Evertsenstraat 74-78"
+  },
+  "0363100012096961:79": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "2025_09_26_09_12_44_00523",
+   "date": "2025-09-26",
+   "reader": "opus r25-l",
+   "note": "restaurant shop window with red fascia; a red door at the far end",
+   "address": "Jan Evertsenstraat 68"
+  },
+  "0363100012131504:254": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "2025_09_25_08_37_35_00487",
+   "date": "2025-09-25",
+   "reader": "opus r25-l",
+   "note": "Lunch Hoek shop window over most of the side; portiek stair entrance in the last metre",
+   "address": "Jan Evertsenstraat 155"
+  },
+  "0363100012177916:23": {
+   "v": "shop",
+   "conf": 0.7,
+   "pano": "recording_2025-06-30_05-16-46_01527",
+   "date": "2025-06-30",
+   "reader": "opus r25-l",
+   "note": "Old Sailor cafe windows run along the steeg face (oblique, 38 deg)",
+   "address": "Oudezijds Achterburgwal 41"
+  },
+  "0363100012177943:201": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "TMX7316010203-002629_pano_0001_000942",
+   "date": "2022-06-27",
+   "reader": "opus r25-l",
+   "note": "only a 2022 capture 3.6 m off at 37 deg; ground shows a grey shuttered door and a graffiti panel that may be a closed roller shutter: cannot tell shop from not",
+   "address": "Oudezijds Achterburgwal 53-55"
+  },
+  "0363100012177946:202": {
+   "v": "unreadable",
+   "conf": 0,
+   "pano": "recording_2025-06-30_05-16-46_01512",
+   "date": "2025-06-30",
+   "reader": "opus r25-l",
+   "note": "no capture in the steeg: every candidate stands on the quay and the side is hidden behind the quay fronts",
+   "address": "Oudezijds Achterburgwal 57"
+  },
+  "0363100012162530:338": {
+   "v": "partial",
+   "conf": 0.6,
+   "shopM": 5.3,
+   "pano": "recording_2025-07-03_10-58-37_00657",
+   "date": "2025-07-03",
+   "reader": "opus r25-l",
+   "note": "shop door and one tall arched shop window at the corner (about 5 m); then smaller arched ground windows that read as house windows; parked vans hide the plinth",
+   "address": "Nassaukade 300"
+  },
+  "0363100012125631:89": {
+   "v": "shop",
+   "conf": 0.55,
+   "pano": "recording_2025-09-26_07-29-39_00451",
+   "date": "2025-09-26",
+   "reader": "opus r25-l",
+   "note": "two wide ground windows with frosted film either side of a plain door; wider than the house windows above, no fascia: a small shop/office front",
+   "address": "Niasstraat 13"
+  },
+  "0363100012158811:5": {
+   "v": "partial",
+   "conf": 0.6,
+   "shopM": 17,
+   "pano": "recording_2025-09-29_09-14-27_01102",
+   "date": "2025-09-29",
+   "reader": "opus r25-l",
+   "note": "cafe terrace and restaurant glazing for about 17 m from the corner; then a garage door and a numbered house door (90-A)",
+   "address": "Ferdinand Bolstraat 24"
+  },
+  "0363100012166843:55": {
+   "v": "shop",
+   "conf": 0.85,
+   "pano": "recording_2025-07-31_10-53-44_00795",
+   "date": "2025-07-31",
+   "reader": "opus r25-l",
+   "note": "Stickers / Orangecopy shopfront fills the side",
+   "address": "Kinkerstraat 1"
+  },
+  "0363100012158003:247": {
+   "v": "partial",
+   "conf": 0.7,
+   "shopM": 3.6,
+   "pano": "recording_2025-07-31_10-53-44_00696",
+   "date": "2025-07-31",
+   "reader": "opus r25-l",
+   "note": "Frites & Frites shop glass for about 3.5 m from the corner; then brick with a narrow door and window",
+   "address": "Kinkerstraat 29"
+  },
+  "0363100012236441:67": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_10-53-44_00669",
+   "date": "2025-07-31",
+   "reader": "opus r25-l",
+   "note": "restaurant fascia and windows continue round the corner",
+   "address": "Kinkerstraat 56-62"
+  },
+  "0363100012166997:67": {
+   "v": "shop",
+   "conf": 0.65,
+   "pano": "recording_2025-06-30_05-16-46_00447",
+   "date": "2025-06-30",
+   "reader": "opus r25-l",
+   "note": "green shopfront at the corner fills most of the side (26 m off, 35 deg)",
+   "address": "Kinkerstraat 112-114"
+  },
+  "0363100012134906:153": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-09-29_07-24-00_01362",
+   "date": "2025-09-29",
+   "reader": "opus r25-l",
+   "note": "a shop window fills the 3.7 m side",
+   "address": "Van Woustraat 90"
+  },
+  "0363100012158451:164": {
+   "v": "partial",
+   "conf": 0.65,
+   "shopM": 3.8,
+   "pano": "recording_2025-07-30_13-20-52_00355",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "Brood bakery window under its awning for about 3.8 m from the corner; then a black plinth with two frosted house windows",
+   "address": "Eerste Van der Helststraat 49"
+  },
+  "0363100012237118:345": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-07-30_13-20-52_00355",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "cafe windows under an awning along the side, terrace in front",
+   "address": "Eerste Van der Helststraat 51"
+  },
+  "0363100012165485:67": {
+   "v": "shop",
+   "conf": 0.55,
+   "pano": "TMX7316010203-002929_pano_0007_000036",
+   "date": "2023-01-12",
+   "reader": "opus r25-l",
+   "note": "two arched masonry windows covered in the shop's bakery foil, then a door: shop use, but behind ordinary windows, not a shopfront (kit cannot say this)",
+   "address": "Hasebroekstraat 1"
+  },
+  "0363100012166357:66": {
+   "v": "shop",
+   "conf": 0.9,
+   "pano": "recording_2025-07-30_09-59-09_01245",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "Profuomo shop windows along the whole side",
+   "address": "Pieter Cornelisz. Hooftstraat 30"
+  },
+  "0363100012254583:67": {
+   "v": "partial",
+   "conf": 0.7,
+   "shopM": 17,
+   "pano": "recording_2025-07-30_09-59-09_01366",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "Louis Vuitton shopfront for about 17 m from the corner; the last 4 m are a low brick annex with two wooden doors",
+   "address": "Pieter Cornelisz. Hooftstraat 67"
+  },
+  "0363100012158770:246": {
+   "v": "unreadable",
+   "conf": 0,
+   "pano": "recording_2025-07-30_09-59-09_01301",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "plaza face seen only from PC Hooftstraat at 40-45 deg and 25 m, behind a tree and parked bikes; the Saint Laurent glass bust window at the corner may turn onto it",
+   "address": "Pieter Cornelisz. Hooftstraat 99"
+  },
+  "0363100012236916:68": {
+   "v": "unreadable",
+   "conf": 0,
+   "pano": "recording_2025-07-30_09-59-09_01296",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "plaza face seen only from PC Hooftstraat at 44 deg and 26 m; trees and bikes; cannot place the wall",
+   "address": "Pieter Cornelisz. Hooftstraat 101"
+  },
+  "0363100012156304:336": {
+   "v": "unreadable",
+   "conf": 0.4,
+   "pano": "recording_2025-07-30_10-47-04_00245",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "side stands 19 m back in a court: a low pavilion with a glazed double door (restaurant courtyard entrance?) and a gate; neither a street shopfront nor a house wall",
+   "address": "Van Baerlestraat 36"
+  },
+  "0363100012157788:336": {
+   "v": "wall",
+   "conf": 0.75,
+   "pano": "recording_2025-07-30_10-47-04_00246",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "plain brick wall of a low annex, no openings (a car hides the bottom metre)",
+   "address": "Van Baerlestraat 34"
+  },
+  "0363100012162838:337": {
+   "v": "wall",
+   "conf": 0.9,
+   "pano": "recording_2025-07-30_10-47-04_00248",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "blind white-painted gable with an ivy hedge and a billboard; no openings",
+   "address": "Van Baerlestraat 32"
+  },
+  "0363100012122051:157": {
+   "v": "wall",
+   "conf": 0.85,
+   "pano": "recording_2025-07-30_10-47-04_00246",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "brick building with ordinary sash windows over a stone plinth with basement grilles; no shop",
+   "address": "Van Baerlestraat 28-30"
+  },
+  "0363100012155878:157": {
+   "v": "partial",
+   "conf": 0.75,
+   "shopM": 4.2,
+   "pano": "recording_2025-07-30_09-59-09_01669",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "American Vintage glass for about 4 m at the corner; then house windows, a vent grille and a graffiti plinth",
+   "address": "Van Baerlestraat 18"
+  },
+  "0363100012164601:337": {
+   "v": "shop",
+   "conf": 0.85,
+   "pano": "recording_2025-07-30_11-08-35_00540",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "restaurant windows under awnings along the side",
+   "address": "Cornelis Schuytstraat 17"
+  },
+  "0363100012157483:156": {
+   "v": "shop",
+   "conf": 0.75,
+   "pano": "recording_2025-07-30_11-08-35_01515",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "shop glazing at both ends; the arched masonry windows between show the shop's clothing racks",
+   "address": "Cornelis Schuytstraat 33"
+  },
+  "0363100012237370:157": {
+   "v": "wall",
+   "conf": 0.6,
+   "pano": "recording_2025-07-30_11-08-35_00645",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "brick wall with graffiti and a lower garden wall; one small canopied business door mid-wall; shop glass only at the corner pier (also covers the osm-shop-on-side segment)",
+   "address": "Cornelis Schuytstraat 30-34"
+  },
+  "0363100012236596:337": {
+   "v": "shop",
+   "conf": 0.85,
+   "pano": "recording_2025-07-30_11-08-35_00546",
+   "date": "2025-07-30",
+   "reader": "opus r25-l",
+   "note": "10DAYS shop windows and awnings along the side",
+   "address": "Cornelis Schuytstraat 18"
+  },
+  "0363100012134746:255": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "2025_09_26_09_12_44_00529",
+   "date": "2025-09-26",
+   "reader": "opus r25-l",
+   "note": "control (osm-shop-on-side): shop glazing under a glass-block fascia",
+   "address": "Jan Evertsenstraat 92"
+  },
+  "0363100012158272:67": {
+   "v": "shop",
+   "conf": 0.85,
+   "pano": "recording_2025-09-29_08-09-56_01229",
+   "date": "2025-09-29",
+   "reader": "opus r25-l",
+   "note": "control (osm-shop-on-side): clothing shop windows along the Hobbemastraat side, under scaffolding",
+   "address": "Pieter Cornelisz. Hooftstraat 29"
+  },
+  "0363100012159426:156": {
+   "v": "shop",
+   "conf": 0.5,
+   "pano": "recording_2025-07-31_08-46-40_01661",
+   "date": "2025-07-31",
+   "reader": "opus r25-l",
+   "note": "control (bag-shop-on-side-street): wide window with blinds and a glazed corner door under a continuous white fascia band; a former shopfront, use unclear",
+   "address": "Bilderdijkstraat 202"
+  },
+  "0363100012173530:21": {
+   "v": "unreadable",
+   "conf": 0,
+   "pano": "recording_2025-06-17_08-04-10_02171",
+   "date": "2025-06-17",
+   "reader": "opus r25-l",
+   "note": "control (bag-shop-on-side-street): side hidden behind scaffolding wrap and trees",
+   "address": "Marnixstraat 124"
+  },
+  "0363100012178865:343": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-14_06-43-08_01364",
+   "date": "2025-07-14",
+   "reader": "opus r25-l",
+   "note": "control (osm-shop-on-side): shop windows with posters, then a door",
+   "address": "Utrechtsestraat 48"
+  }
+ }
+}

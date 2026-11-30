@@ -30,6 +30,12 @@ export const DROP_PAD_M = 128;
 /** Within those boxes a cell is placed when its sphere is within this of the view frustum, evicted beyond FRUSTUM_DROP_M. */
 export const FRUSTUM_PLACE_M = 24;
 export const FRUSTUM_DROP_M = 64;
+/**
+ * Trees placed by one frame's sync at most (lane hitch-aerial-trees, 2026-11-30): from the air a turn or a climb brings
+ * whole tiles of cells into view at once; the rest are placed on the next frames, nearest the view centre first. A sync
+ * right after a reset is not held to it (the reset's set goes back in one frame, as it stood).
+ */
+export const PLACE_TREES_PER_SYNC = 1500;
 
 const M_PER_DEG_LAT = 111_320;
 /** Metres per degree of longitude at one fixed latitude, so a cell never moves under the rider. */
@@ -251,18 +257,21 @@ export class TreeCellSet {
     /** The view frustum's planes in the batches' frame: a cell inside the boxes is placed only when its sphere meets it within `margins[0]` m, and evicted once it is more than `margins[1]` m outside. */
     frustum: { planes: any[]; margins: readonly [number, number] } | null = null,
     /** False: place only (the eviction pass walks every placed cell; the layer runs it every few frames). */
-    evict = true): { placed: number; evicted: number } {
-    let placed = 0, evicted = 0;
+    evict = true,
+    /** Trees placed by this call at most (PLACE_TREES_PER_SYNC); candidates go nearest `need`'s centre first, so the cut leaves the edge for the next call. */
+    maxTrees = Infinity): { placed: number; evicted: number; more: boolean } {
+    let placed = 0, evicted = 0, trees = 0, more = false;
     const seen = (c: CellEntry, m: number) => !frustum || (c.sphere[3] >= 0 && meets(frustum.planes, c.sphere[0], c.sphere[1], c.sphere[2], c.sphere[3] + m));
     for (const { s, ck, cell } of this.candidates(need)) {
       const have = this.placed.get(s.id)?.get(ck);
       if (have && !have.leavingUntil) continue;
       if (!seen(cell, frustum ? frustum.margins[0] : 0)) continue;
+      if (trees >= maxTrees) { more = true; break; }
       if (have) this.unplaceNow(new Set([have.id]), [have]);
       this.place(s, ck, cell, z0, keep, fadeNow);
-      placed++;
+      placed++; trees += cell.trees.length;
     }
-    if (!evict) { this.stats.placed += placed; return { placed, evicted }; }
+    if (!evict) { this.stats.placed += placed; return { placed, evicted, more }; }
     const keepR = cellRange(keepBox);
     let out: Set<number> | null = null, keys: Placement[] | null = null;
     for (const p of this.all()) {
@@ -274,7 +283,7 @@ export class TreeCellSet {
     }
     if (out && keys) this.unplaceNow(out, keys);
     this.stats.placed += placed; this.stats.evicted += evicted;
-    return { placed, evicted };
+    return { placed, evicted, more };
   }
 
   /** Cells whose fade-out ended by `nowMs` leave the batches. Returns how many. */
@@ -330,6 +339,9 @@ export class TreeCellSet {
         if (cell) list.push({ s, ck, cell });
       }
     }
+    // Nearest the box centre first (the order a per-sync cap cuts in); sorted once per range or source change.
+    const ci = (r.i0 + r.i1) / 2, cj = (r.j0 + r.j1) / 2, d = (ck: number) => (Math.floor(ck / 2 ** 21) - HALF - ci) ** 2 + ((ck % 2 ** 21) - HALF - cj) ** 2;
+    list.sort((a, b) => d(a.ck) - d(b.ck));
     this.cand = { sig, list };
     return list;
   }
@@ -503,4 +515,22 @@ export function treesTilesFlag(search?: string, w: any = globalThis): boolean {
     if (asked === false || asked === '0' || asked === 'false' || asked === 'off') return false;
     return TREES_TILES_DEFAULT;
   } catch { return TREES_TILES_DEFAULT; }
+}
+
+/**
+ * `?treesAerialCells=0` (or `window.__canalRecallTreesAerialCells = false`): from the air the whole-rebuild path as before
+ * (lane hitch-aerial-trees 2026-11-30). Default on: the cells serve the air too, so crossing the aerial threshold swaps
+ * nothing (David's ride 3: "all the trees sometimes disappear at once") and a tile, the ground or a view step from the
+ * air never rebuilds every tree (ride 3: tree-rebuild 16 % of long-frame time from the air, 48-88 ms rebuilds).
+ */
+export const TREES_AERIAL_CELLS_DEFAULT = true;
+export function treesAerialCellsFlag(search?: string, w: any = globalThis): boolean {
+  try {
+    const g = w as { __canalRecallTreesAerialCells?: boolean | string; location?: { search?: string } };
+    const m = /[?&]treesAerialCells=([^&]*)/.exec(search ?? g.location?.search ?? '');
+    const asked = g.__canalRecallTreesAerialCells ?? (m ? m[1] : null);
+    if (asked === true || asked === '1' || asked === 'true' || asked === 'on') return true;
+    if (asked === false || asked === '0' || asked === 'false' || asked === 'off') return false;
+    return TREES_AERIAL_CELLS_DEFAULT;
+  } catch { return TREES_AERIAL_CELLS_DEFAULT; }
 }

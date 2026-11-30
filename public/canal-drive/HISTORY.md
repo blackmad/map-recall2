@@ -5,6 +5,27 @@
 - **Five fronts that predated their specs** (Ladybird/KRULL, Golden Thali, Pizza Project, Naa Thai, Loulou): the shipped world's global hash matches the current `storefrontSpecs.ts` (the 1fe370872a recompile came after r25-i), and all five compile onto their BAG pands (`STOREFRONT_BY_SLUG`). Checked by hash and compile, not by eye at street level.
 - **Bar Karma** (NDSM-kade 6): no AH front draws on its wall. The AH row (node 6736289325) is anchored at ms. van Riemsdijkweg 188, 68 m away, on the same OSM way w717278156. The NDSM-kade face draws a red-brown canopy and plain glass, and the AH template's dark grey board and blue lettering are not there (ride frame 2026-11-30). The "Bar Karma" label is OSM's own POI and stays until OSM drops the closed bar.
 
+## Trees no longer vanish at the aerial threshold (2026-11-30)
+
+David: "all the trees sometimes disappear at once". Lane `lane/hitch-aerial-trees-20261130` reproduced it by cycling the chase tilt across the aerial threshold (`free-ride-hitches --tilt 0,20 --tilt-period 4`, `log.trees.vanishes`): 4 vanishes in 60 s on 50c7a04329, each 2 frames with 0 crowns, and none with `?treesTiles=0`. The cause was the trees-tiles merge (51810456f0). Street level drew trees by cell, the air did a whole rebuild, and the swap disposed of the old set before the new one was placed. Tile drop, ground changes and eviction were ruled out. The fix: cells serve the air too (`?treesAerialCells=0` turns this off), and any whole replacement keeps the old set drawn until the new one has its instances (capped at 2.5 s). The z18 crown-detail crossing re-details meshes without a reset, and one sync places at most 1,500 trees, nearest first. The same change removed the aerial whole rebuilds of about 38 k instances that ride 3 ranked first (16 % marked, plus unmarked `inventory-trees` callback time, 71–75 % of which was inside those rebuilds).
+
+## Hitch lanes from David's second ride: labels and building-tile publish (2026-11-30)
+
+Ranked in `docs/handoffs/hitch-ranking-ride2-20261130.md`.
+- **Labels** (`lane/hitch-labels-20261130`): each full placement had re-run `placeLabels` about 1.85 times after dropping occluded POIs, about 1,400 re-placements a minute. Occlusion is now asked once per winning POI inside the pass (`admit` in `ownMap/labels.ts`; `?labelOcclusionInline=0` turns it off). The labels are identical (a 40-seed unit test and a still-pose triple). label-place p90 fell 1.5 → 1.1 ms at 1x and 4.8 → 3.9–4.3 ms at 4x. A sliced occlusion re-index was tried and dropped because it showed no recorder change.
+- **Building-tile publish** (`lane/hitch-tiles-publish-20261130`): the streamer's own work is marked as `tiles-publish` (style/flush/deliver; kind bit 31, the last free bit of the u32 mask). Deliver (the overview footprints and pyramidal roofs) was 4–6 ms per flush and had been unmarked. At the harness's ~3 k resident buildings the per-tile publish (`segmentedGrouping.ts`, per-tile styling, kit filter, footprints, kept pyramidal caps; `?tilesPublish=0` turns it off) showed nothing. On the new `--route centre` (about 33 k, like David's ride) its share of long-frame time fell from 2.9–4.4 % to 0.7–1.0 % on all three interleaved pairs, so it was merged.
+
+## Eyeball benchmark pins re-picked recency-first (2026-11-30)
+
+David approved re-picking the 16 eyeball pins that the panorama recency census flagged as stale
+(`docs/reports/pano-recency-census-20261129.json`). Lane `lane/eyeball-repick-20261130` cut about 150
+candidate views and picked by eye: 11 pins moved to a 2025 capture and 3 to a 2024 one. The integrator then
+overrode two picks after reading the old/new sheets. 165023 Keizersgracht stays on its 2019 F1 pose, because
+the 2024 far-quay capture has lens drops over the front. 176312 Herengracht takes the square 2024-12-03
+capture instead of a 57 m, 31° one taken over road works. Scores taken on these pins (benchmark-v1 and its
+adjudicated set: 164843, 182848, 182849, 182857; v2: 171218; the structure eyeball frames) move and need a
+new baseline before they are compared with older runs.
+
 ## Two decisions on photos and corner shops (2026-11-30)
 
 - **STALE means 2+ years.** David left it to the integrator. `stalePhotoNote` and `pickRecencyFirst().stale` (`src/canalRecall/panoramas/recency.ts`, `STALE_GAP_YEARS = 2`) flag a pick only when a usable capture is at least two years newer. A one-year gap is usually the foliage window choosing a leaf-off capture on purpose (Sportstraat: 2024 over 2025 summer). Flagging it put noise on every review sheet. The reach census already used a 2-year gap. This changes labels only, not which photo is picked.

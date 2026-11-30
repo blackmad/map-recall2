@@ -48,6 +48,13 @@ export interface PlaceOptions {
   padding?: number;
   /** Line labels: try only the centres that can land on screen (default; false: every centre along the run). */
   clipTries?: boolean;
+  /**
+   * Point labels: asked once a point candidate has room (on screen, not too close to its own name, its box free), before
+   * it is placed. `false` rejects it (a building hides it), a point moves it there (re-projected and checked again),
+   * `true` places it where it is. Lets the engine test occlusion inside the walk instead of re-placing every candidate
+   * after dropping the hidden winners (engine/overlays/labelLayer.ts occlusionInline).
+   */
+  admit?: (c: LabelCandidate) => boolean | Vec2;
 }
 
 export interface PlacedGlyph { ch: string; x: number; y: number; angle: number }
@@ -175,12 +182,24 @@ export class LabelPlacement {
     const maxDepth = c.maxDepth ?? opts.maxDepth;
     if (c.at) {
       // Project before measuring: most candidates in the gathered cells are off screen.
-      const p = opts.project(c.at);
-      if (p.depth <= 0 || (maxDepth && p.depth > maxDepth) || p.x < -50 || p.x > W + 50 || p.y < 0 || p.y > H) return;
-      if (this.tooClose(c.text, p.x, p.y)) return;
-      const { textW } = this.measure(c);
-      const box: Box = [p.x - textW / 2 - pad, p.y - size / 2 - pad, p.x + textW / 2 + pad, p.y + size / 2 + pad];
-      if (!inside(box, W, H) || grid.hits(box)) return;
+      let textW = -1;
+      const fits = (at: Vec2) => {
+        const p = opts.project(at);
+        if (p.depth <= 0 || (maxDepth && p.depth > maxDepth) || p.x < -50 || p.x > W + 50 || p.y < 0 || p.y > H) return null;
+        if (this.tooClose(c.text, p.x, p.y)) return null;
+        if (textW < 0) textW = this.measure(c).textW;
+        const box: Box = [p.x - textW / 2 - pad, p.y - size / 2 - pad, p.x + textW / 2 + pad, p.y + size / 2 + pad];
+        if (!inside(box, W, H) || grid.hits(box)) return null;
+        return { p, box };
+      };
+      let hit = fits(c.at);
+      if (!hit) return;
+      if (opts.admit) {
+        const verdict = opts.admit(c);
+        if (verdict === false) return;
+        if (verdict !== true && (verdict[0] !== c.at[0] || verdict[1] !== c.at[1])) { hit = fits(verdict); if (!hit) return; }
+      }
+      const { p, box } = hit;
       grid.insert(box); this.remember(c.text, p.x, p.y);
       out.push({ id: c.id, text: c.text, kind: c.kind, size, x: p.x, y: p.y });
       return;
