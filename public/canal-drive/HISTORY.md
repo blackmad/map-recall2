@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Eyeball benchmark pins re-picked recency-first (2026-11-30)
+
+David approved re-picking the 16 eyeball pins that the panorama recency census flagged as stale
+(`docs/reports/pano-recency-census-20261129.json`). Lane `lane/eyeball-repick-20261130` cut about 150
+candidate views and picked by eye: 11 pins moved to a 2025 capture and 3 to a 2024 one. The integrator then
+overrode two picks after reading the old/new sheets. 165023 Keizersgracht stays on its 2019 F1 pose, because
+the 2024 far-quay capture has lens drops over the front. 176312 Herengracht takes the square 2024-12-03
+capture instead of a 57 m, 31° one taken over road works. Scores taken on these pins (benchmark-v1 and its
+adjudicated set: 164843, 182848, 182849, 182857; v2: 171218; the structure eyeball frames) move and need a
+new baseline before they are compared with older runs.
+
 ## Park Plaza Victoria's lower Damrak wing has windows (2026-11-30)
 
 - **Why.** David's note fde8a55a: a windowless beige slab between the brick row and Park Plaza Victoria on Prins Hendrikkade. The executor traced it to the hotel's own model (`victoria-hotel.glb`, pand 0363100012185508): `victoria-hotel-builder.ts` gave windows only to street walls rising above the 17.9 m eave + 1 m, and the lower south-west wing along Damrak tops out at 14.6-16 m.
