@@ -29,12 +29,11 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     2. label-place: about 1.6 s;
     3. bases-baked: about 1.5 s, which the bases fix cuts about 80 %;
     4. ground-slice: about 1.4 s.
-  - **Spikes:**
-    - 308 ms and 258 ms frames whose measured phases add up to only about 20 ms (the machine or the GPU process, during the lane's browser runs);
-    - idle-dominated frames of 125–200 ms;
-    - a 65 ms beforeRender;
-    - a 108 ms label frame, the second in two rides;
-    - a 73 ms tree-rebuild.
+  - **Spikes (corrected):** all the big ones are our own main-thread work.
+    - The trees layer's `beforeRender` hook took 229, 153, 76 and 65 ms, outside any `tree-rebuild` mark.
+    - An unmarked game-frame step took 295 and 74 ms.
+    - Labels took 58.6 ms (a 108 ms frame).
+    - Only the late-start frames (lag 88–184 ms, cpu under 17 ms) are outside our code.
   - **Bases fix merged** (`lane/hitch-bases-baked-20261130`, off switch `?basesIdleSkip=0`):
     - Each own-ground revision used to re-queue all of the roughly 25,000 lifted buildings. Per-cell ground stamps and a restart scan now queue only those whose ground changed.
     - Harness on/off runs: slices 1,001–1,077 → 177–230 a minute; share of long-frame ms 4.7–5.4 % → 1.6–1.9 %.

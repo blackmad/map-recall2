@@ -50,21 +50,22 @@ Long-frame time is the time spent in frames of 25 ms or more.
 - **Next in line:** chunk-stage (770 ms a minute, p50 4.0 ms), shadow-redraw (730) and landmark-add (610, max 15.5 ms).
 - **In the quieter presses 9–12**, the arrivals inside long frames rank: tree-rebuild 198 ms, features-set 196, ground-slice 170, tiles-publish 164, chunk-stage 149, bases-baked 110.
 
-### One-off spikes
+### One-off spikes (corrected the same evening)
 
-- **Large frames our marks don't explain:** 308 ms (press 8, about 108 s after load) and 258 ms (press 2, 32 s).
-  - Long-animation-frame entries put them in the engine frame callback, but the measured phases add up to only about 20 ms.
-  - Both fall in the lane-browser stretch.
-  - So they are most likely the GPU process or the machine stalling a synchronous call. Watch for them on a quiet machine before opening a lane.
-- **Frames that are mostly main-thread idle:** 200, 183, 159 and 125 ms. The main thread waited on something outside it.
-- **One real beforeRender spike:** 65 ms at 15.6 s after load (press 1), plus 8 ms of labels.
-- **One 108 ms label frame** (press 7). That makes two in two rides, so label placement's maximum is a real repeat.
-- **Other spikes:**
-  - one 73.5 ms tree-rebuild at 4.9 s;
-  - one 52.6 ms ground slice;
-  - stacked arrivals up to 51 ms (landmark-add, chunk-stage, landmark-parse, chunk-install);
-  - one 33 ms shader compile;
-  - one 25 ms garbage collection.
+The first version of this note said the 308 ms and 258 ms frames were "not explained by our marks". That was wrong. My script read the phases of the row *after* each gap, not the row of the frame that ran long. Read correctly, every one of these frames is our own main-thread work. `cpu` is the frame's main-thread ms; `lag` is how late the frame started.
+
+| Press | s after load | Frame | Where the time went |
+|---|---|---|---|
+| 8 | 107.8 | **308 ms** | **game frame phase 295 ms** (cpu 309, lag 3); landmarks top hook only 3 ms. The game frame's sub-steps carry no marks, so the culprit inside it is not yet named. The rider was at cruise; ground slices `openings-*` and `waydecks-*` ran just before, in idle time. |
+| 2 | 32.0 | **258 ms** | **beforeRender, trees hook 229 ms**, with 11.7 MB uploaded that frame while baked cells installed (12 MB, 8.7 MB). |
+| 6 | 71.0 | **184 ms** | **beforeRender, trees hook 153 ms** |
+| 1 | 15.5–15.6 | 108 + 91 ms | **beforeRender, trees hook 76 + 65 ms**, two frames running, plus 13 and 8 ms of labels |
+| 3 | 40.0 | 92 ms | **game frame 74 ms** |
+| 7 | 82.3 | 108 ms | **labels 58.6 ms**, the second label spike in two rides |
+
+The frames that really are outside our code are a different set: 92–201 ms frames with low `cpu` (4–17 ms) and high `lag` (88–184 ms). The frame started late and the main thread was waiting. They are at 10.9–11.8 s (during first uploads), 53.8, 169.9, 200.8, 207.1 and 272.0 s. Those are the browser, GPU process or machine.
+
+**This changes the next lane.** The tree cost is not only the 31-a-second `tree-rebuild` slices. The trees layer's per-frame `beforeRender` hook produced the three biggest spikes of the ride: 229, 153 and 76 ms, outside any `tree-rebuild` mark. A separate unmarked game-frame step produced the 295 ms and 74 ms frames.
 
 ## The bases lane result (merged with this note)
 
@@ -81,9 +82,13 @@ Long-frame time is the time spent in frames of 25 ms or more.
 ## Next
 
 1. **Bases fix ships** with this note.
-2. **Next lane: tree-rebuild at street level.** It is the largest repeat cost, at 31 slices a second. Find out why the cells re-slice at cruise when nothing new is arriving, as the bases lane did.
+2. **Next lane: trees at street level.** Two parts:
+   - the per-frame `beforeRender` trees hook, which made the ride's biggest spikes (229, 153 and 76 ms);
+   - the 31-a-second `tree-rebuild` slices.
+   Start with `?treesAerialCells=0` against the default, since slices doubled after c00e6fc0a4.
 3. **Then:**
    - label placement's maximum (58 ms and 108 ms frames);
    - the facade base memo invalidating on the global `cutVersion` (bases lane follow-up);
    - the `featureById` rebuild on every features publish.
-4. **The 200–300 ms unexplained frames:** wait for one more ride on a truly idle Mac. Hold the lanes before he starts, not after.
+4. **The game-frame spikes (295 and 74 ms):** add sub-step marks inside the game frame, then rank them on the next ride.
+5. **The late-start frames (high `lag`, low `cpu`):** judge them on a ride with the hold set before David starts.
