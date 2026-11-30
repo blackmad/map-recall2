@@ -1,6 +1,6 @@
 {
  "face": "nassau-139-144",
- "startedAt": "2026-11-30T13:24:15.131Z",
+ "startedAt": "2026-11-30T19:00:57.045Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -296,7 +296,7 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 4,
      "cacheCreation": 24779,
@@ -304,12 +304,12 @@
      "output": 5190,
      "total": 50326
     },
-    "ms": 35100,
+    "ms": 1,
     "repair": false
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
      "cacheCreation": 14536,
@@ -317,7 +317,7 @@
      "output": 2804,
      "total": 19370
     },
-    "ms": 15340,
+    "ms": 1,
     "repair": true
    }
   ],
@@ -420,6 +420,38 @@
      "read": "house",
      "drawn": "pui",
      "how": "repair"
+    },
+    {
+     "design": "d1",
+     "n": 1,
+     "field": "roof",
+     "read": "every crown a parapet (gable flat), no dormers: no roof mass over the parapet line",
+     "drawn": "the 3DBAG-bounded attic",
+     "how": "code"
+    },
+    {
+     "design": "d2",
+     "n": 2,
+     "field": "roof",
+     "read": "every crown a parapet (gable flat), no dormers: no roof mass over the parapet line",
+     "drawn": "the 3DBAG-bounded attic (3DBAG max over the eaves on plots 2 (3.00 m))",
+     "how": "code"
+    },
+    {
+     "design": "d3",
+     "n": 3,
+     "field": "roof",
+     "read": "every crown a parapet (gable flat), no dormers: no roof mass over the parapet line",
+     "drawn": "the 3DBAG-bounded attic",
+     "how": "code"
+    },
+    {
+     "design": "d4",
+     "n": 5,
+     "field": "roof",
+     "read": "every crown a parapet (gable flat), no dormers: no roof mass over the parapet line",
+     "drawn": "the 3DBAG-bounded attic (3DBAG max over the eaves on plots 5 (3.90 m), 6 (2.74 m))",
+     "how": "code"
     }
    ]
   },
@@ -531,6 +563,11 @@
       "detail": "158752 model 15.01 vs strip 13.72"
      },
      {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
       "id": "plots-drawn",
       "pass": true,
       "detail": "every plot drawn (cover >= 60 %)"
@@ -541,7 +578,7 @@
       "detail": "159278 too saturated (+0.13); 159538 ok; 162782 hue -12 deg; 157005 ok; 158752 too saturated (+0.14); 156901 too saturated (+0.12)"
      }
     ],
-    "triangles": 10711,
+    "triangles": 10685,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -614,6 +651,11 @@
       "detail": "158752 model 15.01 vs strip 13.72"
      },
      {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
       "id": "plots-drawn",
       "pass": true,
       "detail": "every plot drawn (cover >= 60 %)"
@@ -624,7 +666,7 @@
       "detail": "159278 ok; 159538 ok; 162782 hue -12 deg; 157005 ok; 158752 ok; 156901 ok"
      }
     ],
-    "triangles": 10711,
+    "triangles": 10685,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -697,6 +739,11 @@
       "detail": "158752 model 15.01 vs strip 13.72"
      },
      {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
       "id": "plots-drawn",
       "pass": true,
       "detail": "every plot drawn (cover >= 60 %)"
@@ -707,7 +754,7 @@
       "detail": "159278 ok; 159538 ok; 162782 hue -13 deg; 157005 ok; 158752 ok; 156901 ok"
      }
     ],
-    "triangles": 10711,
+    "triangles": 10685,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -718,8 +765,8 @@
     "checks": [
      {
       "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
+      "pass": false,
+      "detail": "162782/storey-height, 158752/storey-height, 156901/storey-height"
      },
      {
       "id": "opening-rows",
@@ -772,12 +819,193 @@
      {
       "id": "colour",
       "pass": true,
+      "detail": "strip over drawn (linear) median 0.992 (6 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "158752 model 15.01 vs strip 13.72"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "159278 ok; 159538 ok; 162782 hue -14 deg, too saturated (+0.11); 157005 too saturated (+0.10); 158752 too saturated (+0.10); 156901 too saturated (+0.12)"
+     }
+    ],
+    "triangles": 8765,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/nassau-139-144/c2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": false,
+      "detail": "162782/storey-height, 158752/storey-height, 156901/storey-height | interference 158752|156901"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159278 read 3 vs model 3",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159538 read 3 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 162782 read 3 vs model 3; 157005 read 3 vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158752 read 3 vs model 3; 156901 read 3 vs model 3",
+      "design": "d4"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 0.992 (6 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": false,
+      "detail": "158752 model 15.01 vs strip 13.72"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "159278 ok; 159538 ok; 162782 hue -14 deg, too saturated (+0.11); 157005 ok; 158752 too saturated (+0.10); 156901 too saturated (+0.12)"
+     }
+    ],
+    "triangles": 9439,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/nassau-139-144/replay",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "own-159278"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "design": "own-159278"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
+      "design": "own-159538"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 159538 strip-wide 1-5 vs model 3",
+      "design": "own-159538"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "nassau-139-144-d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 162782 strip 3 vs model 3; 157005 strip-wide 2-4 vs model 3",
+      "design": "nassau-139-144-d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([3,2]); not gated",
+      "design": "nassau-139-144-d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 3 (100 %) vs model 3",
+      "design": "nassau-139-144-d4"
+     },
+     {
+      "id": "colour",
+      "pass": true,
       "detail": "strip over drawn (linear) median 1.028 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
       "pass": false,
       "detail": "158752 model 15.01 vs strip 13.72"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "no dormers drawn"
      },
      {
       "id": "plots-drawn",
@@ -789,26 +1017,25 @@
       "pass": true,
       "detail": "159278 ok; 159538 ok; 162782 hue -13 deg; 157005 ok; 158752 ok; 156901 ok"
      }
-    ],
-    "triangles": 10711,
-    "instancing": {
-     "groups": [],
-     "savedPercent": 0
-    }
+    ]
    }
   ],
   "judge": {
    "verdict": "hold",
    "tags": [
-    "roofline",
-    "identical-plots-differ"
+    "white-detail",
+    "roofline"
    ],
    "holds": [
+    1,
     2,
-    5
+    3,
+    4,
+    5,
+    6
    ],
-   "note": "Plots 2 and 5 have a large slate pitched roof drawn above the cornice where the photo shows only a flat parapet and sky, which also makes plot 5 look different from its mirror twin, plot 6; plots 3–6 also lose the raised arched parapet with two top windows over a lower wing, which is drawn as a flat top with three windows.",
-   "identicalPlots": "drawn-different",
+   "note": "On plots 3-6 the photo's raised central parapet, with two arched top windows and lower side wings with small arches, is drawn as a flat three-window top; on every plot the bright white lintel blocks are drawn as small grey blocks.",
+   "identicalPlots": "drawn-identical",
    "plots": [
     {
      "n": 1,
@@ -816,9 +1043,11 @@
      "modelUpperRows": 3,
      "photoWall": "red-orange-brick",
      "modelWall": "red-orange-brick",
-     "whiteDetail": "white",
-     "verdict": "pass",
-     "tags": []
+     "whiteDetail": "tan-or-grey",
+     "verdict": "hold",
+     "tags": [
+      "white-detail"
+     ]
     },
     {
      "n": 2,
@@ -826,10 +1055,10 @@
      "modelUpperRows": 3,
      "photoWall": "red-orange-brick",
      "modelWall": "red-orange-brick",
-     "whiteDetail": "white",
+     "whiteDetail": "tan-or-grey",
      "verdict": "hold",
      "tags": [
-      "roofline"
+      "white-detail"
      ]
     },
     {
@@ -838,9 +1067,12 @@
      "modelUpperRows": 3,
      "photoWall": "red-orange-brick",
      "modelWall": "red-orange-brick",
-     "whiteDetail": "white",
-     "verdict": "pass",
-     "tags": []
+     "whiteDetail": "tan-or-grey",
+     "verdict": "hold",
+     "tags": [
+      "roofline",
+      "white-detail"
+     ]
     },
     {
      "n": 4,
@@ -848,9 +1080,12 @@
      "modelUpperRows": 3,
      "photoWall": "red-orange-brick",
      "modelWall": "red-orange-brick",
-     "whiteDetail": "white",
-     "verdict": "pass",
-     "tags": []
+     "whiteDetail": "tan-or-grey",
+     "verdict": "hold",
+     "tags": [
+      "roofline",
+      "white-detail"
+     ]
     },
     {
      "n": 5,
@@ -858,11 +1093,11 @@
      "modelUpperRows": 3,
      "photoWall": "red-orange-brick",
      "modelWall": "red-orange-brick",
-     "whiteDetail": "white",
+     "whiteDetail": "tan-or-grey",
      "verdict": "hold",
      "tags": [
       "roofline",
-      "identical-plots-differ"
+      "white-detail"
      ]
     },
     {
@@ -871,210 +1106,153 @@
      "modelUpperRows": 3,
      "photoWall": "red-orange-brick",
      "modelWall": "red-orange-brick",
-     "whiteDetail": "white",
-     "verdict": "pass",
-     "tags": []
+     "whiteDetail": "tan-or-grey",
+     "verdict": "hold",
+     "tags": [
+      "roofline",
+      "white-detail"
+     ]
     }
    ]
   },
   "compare": [
    {
-    "round": 1,
-    "tokens": 45444,
-    "note": "Plots 2 and 5 get flat roofs instead of slate. On plots 3–6 the flat top becomes a raised two-window block over two bays beside a lower three-storey wing, mirrored on alternate plots.",
-    "applied": [
+    "replayedFrom": "HEAD",
+    "base": "artifacts/lean-faces/nassau-139-144/r2",
+    "outcomes": [
      {
-      "op": "set",
-      "plot": null,
-      "design": "d3",
-      "scope": "front",
-      "field": "storeys",
-      "valueJson": "3",
-      "why": "The side bay of plots 3 and 4 has three window rows under a low parapet with small arches. The fourth row is only the two arched windows in the raised block."
+      "round": 1,
+      "rolledBack": 10,
+      "why": "0363100012162782: Opening escapes its wall"
      },
      {
-      "op": "set",
-      "plot": null,
-      "design": "d3",
-      "scope": "front",
-      "field": "storeyHeights",
-      "valueJson": "[3.8,3.5,3.5]",
-      "why": "Three full storeys under the raised block (see storeys)."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d3",
-      "scope": "front",
-      "field": "crowns.main.gable",
-      "valueJson": "\"cornice\"",
-      "why": "Plots 3 and 4 have a raised rectangular block with a cornice over two bays, standing above a lower one-bay wing."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d3",
-      "scope": "front",
-      "field": "crowns.main.crownRise",
-      "valueJson": "1.0",
-      "why": "The raised block stands one full storey above the side wing's parapet."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d3",
-      "scope": "front",
-      "field": "crowns.main.atticWindows",
-      "valueJson": "2",
-      "why": "The raised block has two tall arched-head windows, not three."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d4",
-      "scope": "front",
-      "field": "storeys",
-      "valueJson": "3",
-      "why": "Plots 5 and 6 have the same pattern: a side bay of three storeys with a small-arched parapet, and a raised two-window block on top."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d4",
-      "scope": "front",
-      "field": "storeyHeights",
-      "valueJson": "[3.8,3.5,3.5]",
-      "why": "Three full storeys under the raised block."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d4",
-      "scope": "front",
-      "field": "crowns.main.gable",
-      "valueJson": "\"cornice\"",
-      "why": "A raised rectangular block with a cornice over two bays on plots 5 and 6."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d4",
-      "scope": "front",
-      "field": "crowns.main.crownRise",
-      "valueJson": "1.0",
-      "why": "The raised block is one storey above the side wing's parapet."
-     },
-     {
-      "op": "set",
-      "plot": null,
-      "design": "d4",
-      "scope": "front",
-      "field": "crowns.main.atticWindows",
-      "valueJson": "2",
-      "why": "There are two arched-head windows in the raised block."
-     }
-    ],
-    "refused": [
-     {
-      "patch": {
-       "op": "set",
-       "plot": null,
-       "design": "d2",
-       "scope": "roof",
-       "field": "roof.form",
-       "valueJson": "\"flat\"",
-       "why": "Plot 2 photo shows only a flat brick parapet with sky above it; no slate roof face is visible."
-      },
-      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-159538: |  - roof: unknown field roof"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": null,
-       "design": "d4",
-       "scope": "roof",
-       "field": "roof.form",
-       "valueJson": "\"flat\"",
-       "why": "Plots 5 and 6 show a flat parapet against the sky, but plot 5 is drawn with a large slate roof."
-      },
-      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-158752: |  - roof: unknown field roof"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": null,
-       "design": "d4",
-       "scope": "front",
-       "field": "crowns.main.crownAt",
-       "valueJson": "{\"from\":0.33,\"to\":1}",
-       "why": "On plot 5 the raised block covers the right two bays; the left bay is a low wing with small arches."
-      },
-      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-158752: |  - front front0.crownAt/crownBays: the front has no crown to place (gable cornice needs a crownCap)"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": null,
-       "design": "d3",
-       "scope": "front",
-       "field": "crowns.main.crownAt",
-       "valueJson": "{\"from\":0.33,\"to\":1}",
-       "why": "On plot 3 the raised block covers the right two bays; the left bay ends lower with small arched parapet openings."
-      },
-      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-162782: |  - front front0.crownAt/crownBays: the front has no crown to place (gable cornice needs a crownCap)"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 4,
-       "design": "d3",
-       "front": 0,
-       "scope": "front",
-       "field": "crownAt",
-       "valueJson": "{\"from\":0,\"to\":0.67}",
-       "why": "Plot 4 mirrors plot 3: the raised block is over the left two bays and the low wing with small arches is on the right."
-      },
-      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-157005: |  - front front0.crownAt/crownBays: the front has no crown to place (gable cornice needs a crownCap)"
-     },
-     {
-      "patch": {
-       "op": "set",
-       "plot": 6,
-       "design": "d4",
-       "front": 0,
-       "scope": "front",
-       "field": "crownAt",
-       "valueJson": "{\"from\":0,\"to\":0.67}",
-       "why": "Plot 6 mirrors plot 5: the raised block is over the left two bays and the low arched wing is on the right."
-      },
-      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-156901: |  - front front0.crownAt/crownBays: the front has no crown to place (gable cornice needs a crownCap)"
+      "round": 2,
+      "rolledBack": 4,
+      "why": "0363100012162782: Non-finite assembly dimension"
      }
     ]
-   },
+   }
+  ],
+  "judgeBeforeCompare": {
+   "verdict": "hold",
+   "tags": [
+    "white-detail",
+    "roofline"
+   ],
+   "holds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "note": "On plots 3-6 the photo's raised central parapet, with two arched top windows and lower side wings with small arches, is drawn as a flat three-window top; on every plot the bright white lintel blocks are drawn as small grey blocks.",
+   "identicalPlots": "drawn-identical",
+   "plots": [
+    {
+     "n": 1,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "tan-or-grey",
+     "verdict": "hold",
+     "tags": [
+      "white-detail"
+     ]
+    },
+    {
+     "n": 2,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "tan-or-grey",
+     "verdict": "hold",
+     "tags": [
+      "white-detail"
+     ]
+    },
+    {
+     "n": 3,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "tan-or-grey",
+     "verdict": "hold",
+     "tags": [
+      "roofline",
+      "white-detail"
+     ]
+    },
+    {
+     "n": 4,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "tan-or-grey",
+     "verdict": "hold",
+     "tags": [
+      "roofline",
+      "white-detail"
+     ]
+    },
+    {
+     "n": 5,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "tan-or-grey",
+     "verdict": "hold",
+     "tags": [
+      "roofline",
+      "white-detail"
+     ]
+    },
+    {
+     "n": 6,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "tan-or-grey",
+     "verdict": "hold",
+     "tags": [
+      "roofline",
+      "white-detail"
+     ]
+    }
+   ]
+  },
+  "compareFresh": [
    {
     "round": 1,
-    "compileError": "0363100012162782: Opening escapes its wall",
-    "rolledBack": 5
-   },
-   {
-    "round": 1,
-    "compileError": "0363100012158752: Opening escapes its wall",
-    "rolledBack": 5
-   },
-   {
-    "round": 2,
-    "tokens": 44446,
-    "note": "On plots 3–6 the top storey has only two arched windows under a raised block, and the outer bay steps down to small arched openings, so each of those plots now gets two top-storey windows instead of three. The step-down itself can't be described with the fields available, so it still won't show in the drawing.",
+    "tokens": 46243,
+    "note": "On plots 3-6 the top storey stands only over two bays as a raised block, with the third bay one storey lower. Shared designs d3 and d4 now have three storeys plus a flat-capped raised part on each plot's correct side. All designs get painted stone, so the lintel blocks show bright white.",
     "applied": [
      {
       "op": "set",
-      "plot": 3,
+      "plot": null,
       "design": "d3",
-      "front": 0,
+      "front": null,
       "scope": "front",
-      "field": "storeyAxes.3",
-      "valueJson": "[1,2]",
-      "why": "In the photo, plot 3's top storey has only two tall arched windows, over the right two bays under the raised parapet. The left bay steps down to small arched openings."
+      "field": "storeys",
+      "valueJson": "3",
+      "why": "Plots 3-4: in the photo the outer bay stops one storey lower, with small arches at the level of the third-floor head. The top storey survives only in the raised two-bay block."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "front": null,
+      "scope": "front",
+      "field": "storeyHeights",
+      "valueJson": "[3.8,3.5,3.5]",
+      "why": "Matches the three full storeys below the raised block on plots 3-4."
      },
      {
       "op": "set",
@@ -1082,19 +1260,29 @@
       "design": "d3",
       "front": 0,
       "scope": "front",
-      "field": "storeyAxes.3",
-      "valueJson": "[0,1]",
-      "why": "In the photo, plot 4's top storey has only two arched windows, over the left two bays under the raised parapet. The right bay steps down to small arched openings."
+      "field": "tower",
+      "valueJson": "{\"bays\":{\"from\":0,\"to\":2},\"cap\":\"flat\",\"rise\":1.0}",
+      "why": "Plot 4 photo: the left two bays rise a storey as a flat-topped block with two arched windows. The right bay ends lower with small arches."
      },
      {
       "op": "set",
-      "plot": 5,
+      "plot": null,
       "design": "d4",
-      "front": 0,
+      "front": null,
       "scope": "front",
-      "field": "storeyAxes.3",
-      "valueJson": "[1,2]",
-      "why": "In the photo, plot 5's top storey has two arched windows over the right two bays under the raised block. The left bay is lower, with small arches."
+      "field": "storeys",
+      "valueJson": "3",
+      "why": "Plots 5-6: the outer bay ends one storey lower under small arches. Only the two-bay raised block carries the top storey."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "front": null,
+      "scope": "front",
+      "field": "storeyHeights",
+      "valueJson": "[3.8,3.5,3.5]",
+      "why": "Matches the three full storeys below the raised block on plots 5-6."
      },
      {
       "op": "set",
@@ -1102,41 +1290,188 @@
       "design": "d4",
       "front": 0,
       "scope": "front",
-      "field": "storeyAxes.3",
-      "valueJson": "[0,1]",
-      "why": "In the photo, plot 6's top storey has two arched windows over the left two bays. The right bay steps down to small arched openings."
+      "field": "tower",
+      "valueJson": "{\"bays\":{\"from\":0,\"to\":2},\"cap\":\"flat\",\"rise\":1.0}",
+      "why": "Plot 6 photo: the raised flat parapet block with two arched windows covers the left two bays, and the right bay is lower."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d1",
+      "front": null,
+      "scope": "palette",
+      "field": "stoneMaterial",
+      "valueJson": "\"painted\"",
+      "why": "The springer blocks at the window arches are bright white in the photo but render grey."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d2",
+      "front": null,
+      "scope": "palette",
+      "field": "stoneMaterial",
+      "valueJson": "\"painted\"",
+      "why": "The springer blocks at the window arches are bright white in the photo but render grey."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d3",
+      "front": null,
+      "scope": "palette",
+      "field": "stoneMaterial",
+      "valueJson": "\"painted\"",
+      "why": "The springer blocks at the window arches are bright white in the photo but render grey."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d4",
+      "front": null,
+      "scope": "palette",
+      "field": "stoneMaterial",
+      "valueJson": "\"painted\"",
+      "why": "The springer blocks at the window arches are bright white in the photo but render grey."
      }
     ],
-    "refused": []
+    "refused": [
+     {
+      "patch": {
+       "op": "set",
+       "plot": 3,
+       "design": "d3",
+       "front": 0,
+       "scope": "front",
+       "field": "tower",
+       "valueJson": "{\"bays\":{\"from\":1,\"to\":3},\"cap\":\"flat\",\"rise\":1.0}",
+       "why": "Plot 3 photo: the right two bays rise a full storey as a flat-topped parapet block with two arched windows. The left bay ends lower."
+      },
+      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-162782: |  - front front0.tower.bays: {from, to} bay axes within 0..2"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": 5,
+       "design": "d4",
+       "front": 0,
+       "scope": "front",
+       "field": "tower",
+       "valueJson": "{\"bays\":{\"from\":1,\"to\":3},\"cap\":\"flat\",\"rise\":1.0}",
+       "why": "Plot 5 photo: the raised flat parapet block with two arched windows covers the right two bays, and the left bay is lower."
+      },
+      "why": "Invalid block face nassau-139-144: |  - Invalid intent nassau-158752: |  - front front0.tower.bays: {from, to} bay axes within 0..2"
+     }
+    ]
    },
    {
     "round": 2,
-    "compileError": "0363100012162782: Non-finite assembly dimension",
-    "rolledBack": 1
-   },
-   {
-    "round": 2,
-    "compileError": "0363100012157005: Non-finite assembly dimension",
-    "rolledBack": 1
-   },
-   {
-    "round": 2,
-    "compileError": "0363100012158752: Non-finite assembly dimension",
-    "rolledBack": 1
+    "tokens": 45972,
+    "note": "On plots 3–6, the raised top storey with two arched windows covers only two of the three bays, on the side the photo shows. Each of these houses also gets its second-storey balcony back.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": 4,
+      "design": "own-157005",
+      "front": 0,
+      "scope": "front",
+      "field": "tower.bays",
+      "valueJson": "{\"from\":0,\"to\":1}",
+      "why": "Photo plot 4: the raised top storey with two arched windows covers only the left two bays; the right bay stops at the eaves with small blind arches. The render's tower runs across the full width."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "design": "own-156901",
+      "front": 0,
+      "scope": "front",
+      "field": "tower.bays",
+      "valueJson": "{\"from\":0,\"to\":1}",
+      "why": "Photo plot 6: the raised top storey has two arched windows over the left two bays only, and the right bay is lower with small arches. The render's tower spans all three bays."
+     },
+     {
+      "op": "set",
+      "plot": 3,
+      "design": "d3",
+      "front": 0,
+      "scope": "front",
+      "field": "tower",
+      "valueJson": "{\"bays\":{\"from\":1,\"to\":2},\"cap\":\"flat\",\"rise\":1}",
+      "why": "Photo plot 3: a fourth storey with two arched windows rises over the right two bays, and the left bay ends lower with small blind arches. The render stops flat at three storeys."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "tower",
+      "valueJson": "{\"bays\":{\"from\":1,\"to\":2},\"cap\":\"flat\",\"rise\":1}",
+      "why": "Photo plot 5: a raised top storey with two arched windows stands over the right two bays, and the left bay is lower with small blind arches. The render has no raised storey."
+     },
+     {
+      "op": "set",
+      "plot": 4,
+      "design": "own-157005",
+      "front": 0,
+      "scope": "front",
+      "field": "balconies.storeys",
+      "valueJson": "[1,2]",
+      "why": "Photo plot 4 shows two stacked console balconies in the middle bay, on the first and second storeys."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "design": "own-156901",
+      "front": 0,
+      "scope": "front",
+      "field": "balconies.storeys",
+      "valueJson": "[1,2]",
+      "why": "Photo plot 6 shows two stacked console balconies in the middle bay, on the first and second storeys."
+     }
+    ],
+    "refused": [
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d3",
+       "scope": "front",
+       "field": "balconies.storeys",
+       "valueJson": "[1,2]",
+       "why": "Photo plot 3 has stone-console balconies with iron rails on both the first and second storeys in the middle bay. The render shows only one."
+      },
+      "why": "no plot of design d3"
+     },
+     {
+      "patch": {
+       "op": "set",
+       "plot": null,
+       "design": "d4",
+       "scope": "front",
+       "field": "balconies.storeys",
+       "valueJson": "[1,2]",
+       "why": "Photo plot 5 has balconies on the first and second storeys in the middle bay. The render shows only one."
+      },
+      "why": "no plot of design d4"
+     }
+    ]
    }
   ],
-  "judgeBeforeCompare": {
+  "judgeFresh": {
    "verdict": "hold",
    "tags": [
     "roofline",
-    "identical-plots-differ"
+    "window-rows"
    ],
    "holds": [
-    2,
-    5
+    3,
+    4,
+    5,
+    6
    ],
-   "note": "Plots 2 and 5 have a large slate pitched roof drawn above the cornice where the photo shows only a flat parapet and sky, which also makes plot 5 look different from its mirror twin, plot 6; plots 3–6 also lose the raised arched parapet with two top windows over a lower wing, which is drawn as a flat top with three windows.",
-   "identicalPlots": "drawn-different",
+   "note": "On plots 3-6 the photo's top storey, a raised parapet with arched windows, is drawn as a tall box with a single window that sits on the roof, so the front has 2 window storeys instead of 3 and the top outline is wrong.",
+   "identicalPlots": "drawn-identical",
    "plots": [
     {
      "n": 1,
@@ -1152,56 +1487,63 @@
      "n": 2,
      "photoUpperRows": 3,
      "modelUpperRows": 3,
-     "photoWall": "red-orange-brick",
+     "photoWall": "red-brown-brick",
      "modelWall": "red-orange-brick",
      "whiteDetail": "white",
-     "verdict": "hold",
-     "tags": [
-      "roofline"
-     ]
+     "verdict": "pass",
+     "tags": []
     },
     {
      "n": 3,
      "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "red-orange-brick",
-     "modelWall": "red-orange-brick",
-     "whiteDetail": "white",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 4,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
-     "photoWall": "red-orange-brick",
-     "modelWall": "red-orange-brick",
-     "whiteDetail": "white",
-     "verdict": "pass",
-     "tags": []
-    },
-    {
-     "n": 5,
-     "photoUpperRows": 3,
-     "modelUpperRows": 3,
+     "modelUpperRows": 2,
      "photoWall": "red-orange-brick",
      "modelWall": "red-orange-brick",
      "whiteDetail": "white",
      "verdict": "hold",
      "tags": [
-      "roofline",
-      "identical-plots-differ"
+      "window-rows",
+      "roofline"
+     ]
+    },
+    {
+     "n": 4,
+     "photoUpperRows": 3,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "hold",
+     "tags": [
+      "window-rows",
+      "roofline"
+     ]
+    },
+    {
+     "n": 5,
+     "photoUpperRows": 3,
+     "modelUpperRows": 2,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "white",
+     "verdict": "hold",
+     "tags": [
+      "window-rows",
+      "roofline"
      ]
     },
     {
      "n": 6,
      "photoUpperRows": 3,
-     "modelUpperRows": 3,
+     "modelUpperRows": 2,
      "photoWall": "red-orange-brick",
      "modelWall": "red-orange-brick",
      "whiteDetail": "white",
-     "verdict": "pass",
-     "tags": []
+     "verdict": "hold",
+     "tags": [
+      "window-rows",
+      "roofline"
+     ]
     }
    ]
   }
@@ -1224,17 +1566,39 @@
   {
    "id": "d3",
    "kind": "shared",
-   "plots": [
-    3,
-    4
-   ]
+   "plots": []
   },
   {
    "id": "d4",
    "kind": "shared",
+   "plots": []
+  },
+  {
+   "id": "own-157005",
+   "kind": "own",
    "plots": [
-    5,
+    4
+   ]
+  },
+  {
+   "id": "own-156901",
+   "kind": "own",
+   "plots": [
     6
+   ]
+  },
+  {
+   "id": "own-162782",
+   "kind": "own",
+   "plots": [
+    3
+   ]
+  },
+  {
+   "id": "own-158752",
+   "kind": "own",
+   "plots": [
+    5
    ]
   }
  ],
@@ -1274,16 +1638,13 @@
   "sheet": "artifacts/lean-faces/nassau-139-144/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "front-read": 18230,
-  "partition": 12305,
-  "author": 50326,
-  "author-reconcile": 19370,
-  "judge": 21309,
-  "compare-r1": 45444,
-  "compare-r2": 44446
+  "judge": 23700,
+  "compare-r1": 46243,
+  "compare-r2": 45972,
+  "judge-after-compare": 20543
  },
  "status": "held:judge",
- "why": "judge holds plots 2, 5: roofline, identical-plots-differ; self-check fails too",
- "tokens": 211430,
- "seconds": 161
+ "why": "judge holds plots 1, 2, 3, 4, 5, 6: white-detail, roofline; self-check fails too",
+ "tokens": 136458,
+ "seconds": 106
 }

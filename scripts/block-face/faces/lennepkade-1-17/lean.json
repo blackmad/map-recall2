@@ -1,6 +1,6 @@
 {
  "face": "lennepkade-1-17",
- "startedAt": "2026-11-30T13:47:24.568Z",
+ "startedAt": "2026-11-30T19:21:12.209Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -440,7 +440,7 @@
      "output": 8029,
      "total": 59187
     },
-    "ms": 0,
+    "ms": 1,
     "repair": false
    },
    {
@@ -518,6 +518,14 @@
      "how": "code"
     },
     {
+     "design": "d1",
+     "n": 1,
+     "field": "roof",
+     "read": "dormers stand 3.15 m over the eaves (sill + body + roof + 0.15 m); 3DBAG rises 3.31 m (median roof max - eaves): roof.rise 1.01 (3.33 m) and dormerFloor",
+     "drawn": "roof.rise 0.68 (2.25 m)",
+     "how": "code"
+    },
+    {
      "design": "d2",
      "n": 2,
      "field": "cornice",
@@ -526,11 +534,43 @@
      "how": "code"
     },
     {
+     "design": "d2",
+     "n": 2,
+     "field": "roof",
+     "read": "dormers stand 3.15 m over the eaves (sill + body + roof + 0.15 m); 3DBAG rises 1.93 m (median roof max - eaves): roof.rise 0.96 (3.17 m) and dormerFloor",
+     "drawn": "roof.rise 0.8 (2.65 m); 3DBAG max under the dormers on plots 2 (1.93 m)",
+     "how": "code"
+    },
+    {
+     "design": "d3",
+     "n": 3,
+     "field": "roof",
+     "read": "dormers stand 3.15 m over the eaves (sill + body + roof + 0.15 m); 3DBAG rises 3.10 m (median roof max - eaves): roof.rise 0.96 (3.17 m) and dormerFloor",
+     "drawn": "roof.rise 0.8 (2.65 m); 3DBAG max under the dormers on plots 3 (3.10 m), 4 (3.04 m)",
+     "how": "code"
+    },
+    {
      "design": "d4",
      "n": 5,
      "field": "cornice",
      "read": "built 1886-1886: a moulded cornice",
      "drawn": "frieze (1.6 m attic frieze)",
+     "how": "code"
+    },
+    {
+     "design": "d4",
+     "n": 5,
+     "field": "roof",
+     "read": "dormers stand 2.95 m over the eaves (sill + body + roof + 0.15 m); 3DBAG rises 2.77 m (median roof max - eaves): roof.rise 0.9 (2.97 m) and dormerFloor",
+     "drawn": "roof.rise 0.74 (2.45 m); 3DBAG max under the dormers on plots 5 (2.63 m), 6 (2.77 m)",
+     "how": "code"
+    },
+    {
+     "design": "d6",
+     "n": 9,
+     "field": "roof",
+     "read": "dormers stand 2.75 m over the eaves (sill + body + roof + 0.15 m); 3DBAG rises 1.45 m (median roof max - eaves): roof.rise 0.86 (2.75 m) and dormerFloor",
+     "drawn": "roof.rise 0.7 (2.25 m); 3DBAG max under the dormers on plots 9 (1.45 m)",
      "how": "code"
     }
    ]
@@ -686,6 +726,11 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "7 dormered pands, every dormer under its roof's top"
+     },
+     {
       "id": "plots-drawn",
       "pass": true,
       "detail": "every plot drawn (cover >= 60 %)"
@@ -696,7 +741,7 @@
       "detail": "236045 ok; 158679 ok; 163172 hue -14 deg; 152833 ok; 156086 ok; 165613 ok; 157474 too light (+0.11); 161673 hue -13 deg; 236701 hue -15 deg"
      }
     ],
-    "triangles": 17755,
+    "triangles": 17743,
     "instancing": {
      "groups": [
       [
@@ -802,6 +847,11 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "7 dormered pands, every dormer under its roof's top"
+     },
+     {
       "id": "plots-drawn",
       "pass": true,
       "detail": "every plot drawn (cover >= 60 %)"
@@ -812,7 +862,7 @@
       "detail": "236045 ok; 158679 too light (+0.11); 163172 hue -13 deg; 152833 ok; 156086 ok; 165613 hue -13 deg; 157474 ok; 161673 hue -13 deg; 236701 ok"
      }
     ],
-    "triangles": 17755,
+    "triangles": 17743,
     "instancing": {
      "groups": [
       [
@@ -918,6 +968,11 @@
       "detail": "every plot within 0.6 m of the strip eaves"
      },
      {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "7 dormered pands, every dormer under its roof's top"
+     },
+     {
       "id": "plots-drawn",
       "pass": true,
       "detail": "every plot drawn (cover >= 60 %)"
@@ -928,7 +983,231 @@
       "detail": "236045 ok; 158679 too light (+0.11); 163172 hue -13 deg; 152833 ok; 156086 ok; 165613 ok; 157474 ok; 161673 ok; 236701 ok"
      }
     ],
-    "triangles": 17755,
+    "triangles": 17743,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/lennepkade-1-17/c1",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 4 (100 % of 1 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158679 read 3 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([4,3]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 163172 read 3 vs model 3; 152833 read 3 vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null,null]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 156086 read 3 vs model 3; 165613 read 3 vs model 3",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 4 (100 % of 2 plots) vs model 2",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 157474 read 3-4 vs model 3; 161673 read 3-4 vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 4 (100 % of 1 plots) vs model 3",
+      "design": "d6"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 236701 strip-wide 4-5 vs model 3",
+      "design": "d6"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.000 (9 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "7 dormered pands, every dormer under its roof's top"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "236045 ok; 158679 too light (+0.11); 163172 hue -13 deg; 152833 ok; 156086 ok; 165613 ok; 157474 ok; 161673 ok; 236701 ok"
+     }
+    ],
+    "triangles": 18143,
+    "instancing": {
+     "groups": [],
+     "savedPercent": 0
+    }
+   },
+   {
+    "dir": "artifacts/lean-faces/lennepkade-1-17/c2",
+    "checks": [
+     {
+      "id": "compile-gates",
+      "pass": true,
+      "detail": "all compile gates and interference pass"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 4 (100 % of 1 plots) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: strip 2 (100 %) vs model 2",
+      "design": "d1"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip 2 (100 % of 1 plots) vs model 2",
+      "design": "d2"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 158679 read 3 vs model 3",
+      "design": "d2"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([4,3]); not gated",
+      "design": "d3"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 163172 read 3 vs model 3; 152833 read 3 vs model 3",
+      "design": "d3"
+     },
+     {
+      "id": "opening-rows",
+      "pass": true,
+      "detail": "upper window storeys: strip unread or no consensus ([null,null]); not gated",
+      "design": "d4"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 156086 read 3 vs model 3; 165613 read 3 vs model 3",
+      "design": "d4"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 4 (100 % of 2 plots) vs model 2",
+      "design": "d5"
+     },
+     {
+      "id": "opening-cols",
+      "pass": true,
+      "detail": "window columns: 157474 read 3-4 vs model 3; 161673 read 3-4 vs model 3",
+      "design": "d5"
+     },
+     {
+      "id": "opening-rows",
+      "pass": false,
+      "detail": "upper window storeys: strip 4 (100 % of 1 plots) vs model 3",
+      "design": "d6"
+     },
+     {
+      "id": "opening-cols",
+      "pass": false,
+      "detail": "window columns: 236701 strip-wide 4-5 vs model 3",
+      "design": "d6"
+     },
+     {
+      "id": "colour",
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.002 (9 plots), bar 0.8-1.25"
+     },
+     {
+      "id": "eaves",
+      "pass": true,
+      "detail": "every plot within 0.6 m of the strip eaves"
+     },
+     {
+      "id": "dormers-on-roof",
+      "pass": true,
+      "detail": "7 dormered pands, every dormer under its roof's top"
+     },
+     {
+      "id": "plots-drawn",
+      "pass": true,
+      "detail": "every plot drawn (cover >= 60 %)"
+     },
+     {
+      "id": "wall-colour-photo",
+      "pass": true,
+      "detail": "236045 ok; 158679 too light (+0.11); 163172 hue -13 deg; 152833 ok; 156086 ok; 165613 ok; 157474 ok; 161673 ok; 236701 ok"
+     }
+    ],
+    "triangles": 18059,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -936,11 +1215,199 @@
    }
   ],
   "judge": {
-   "verdict": "pass",
-   "tags": [],
-   "holds": [],
-   "note": "Plot 6's dark brown brick front is drawn in a mustard olive-khaki tone that clashes with its twin, plot 5; the cream stucco ground floors of plots 5-6 drawn as brick are a minor one-storey miss.",
+   "verdict": "hold",
+   "tags": [
+    "white-detail"
+   ],
+   "holds": [
+    5,
+    6
+   ],
+   "note": "The worst miss is the cream stucco ground floors on plots 5–6 (and on plots 1 and 9), which are drawn as plain brick; this affects only one storey, so no plot is held.",
    "identicalPlots": "drawn-identical",
+   "plots": [
+    {
+     "n": 1,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "none-in-photo",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 2,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-orange-brick",
+     "modelWall": "red-orange-brick",
+     "whiteDetail": "none-in-photo",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 3,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 4,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 5,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "absent",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 6,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "brown-brick",
+     "modelWall": "brown-brick",
+     "whiteDetail": "absent",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 7,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 8,
+     "photoUpperRows": 2,
+     "modelUpperRows": 2,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    },
+    {
+     "n": 9,
+     "photoUpperRows": 3,
+     "modelUpperRows": 3,
+     "photoWall": "red-brown-brick",
+     "modelWall": "red-brown-brick",
+     "whiteDetail": "white",
+     "verdict": "pass",
+     "tags": []
+    }
+   ]
+  },
+  "compare": [
+   {
+    "round": 1,
+    "tokens": 50263,
+    "note": "I gave plots 5, 6 and 9 the cream stucco ground floors the photo shows, made plot 5's balconies deep iron ones on consoles, and gave the ground storey of plots 7 and 8 round arches; I left plot 6's olive-brown wall colour alone because wall colours can't be patched.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": 5,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"window\",\"window\",\"door\"],\"colour\":\"cream-painted\",\"evidence\":\"photo: ground storey of plot 5 is cream rusticated stucco with two windows and an arched door at right\"}",
+      "why": "Photo shows a cream rusticated stucco ground floor on plot 5; the model draws it as brick."
+     },
+     {
+      "op": "set",
+      "plot": 6,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"door\",\"window\",\"window\"],\"colour\":\"cream-painted\",\"evidence\":\"photo: ground storey of plot 6 is the same cream rusticated stucco, arched door at left and a wide window at right\"}",
+      "why": "Plot 6 has the same cream stucco ground floor as plot 5 in the photo; the model draws brick."
+     },
+     {
+      "op": "set",
+      "plot": 5,
+      "design": "d4",
+      "front": 0,
+      "scope": "front",
+      "field": "balconies",
+      "valueJson": "{\"storeys\":[1,2],\"bays\":[1],\"style\":\"stone-console\",\"rail\":\"iron\",\"projecting\":true}",
+      "why": "Plot 5's photo shows two deep projecting iron-railed balconies on consoles in the middle bay, not thin window guards."
+     },
+     {
+      "op": "set",
+      "plot": null,
+      "design": "d5",
+      "front": 0,
+      "scope": "front",
+      "field": "windowHead",
+      "valueJson": "{\"kind\":\"round\",\"storeys\":[0],\"archRing\":{\"colour\":\"stone\",\"style\":\"blocks\"}}",
+      "why": "On plots 7 and 8 the ground-floor windows and door have round arches with white block rings, and the upper windows are rectangular; the model draws every head flat."
+     },
+     {
+      "op": "set",
+      "plot": 9,
+      "design": "d6",
+      "front": 0,
+      "scope": "front",
+      "field": "groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"window\",\"door\",\"door\",\"window\"],\"colour\":\"cream-painted\",\"evidence\":\"photo: plot 9 ground storey is cream-painted with two dark doors in the middle and windows either side\"}",
+      "why": "Photo shows a cream-painted ground storey with two dark doors on plot 9; the model draws brick with one door."
+     }
+    ],
+    "refused": []
+   },
+   {
+    "round": 2,
+    "tokens": 50498,
+    "note": "The model already matches the photo in house count, rooflines, cornices, storeys and balconies; this round only changes plot 1's ground floor from a white glazed shop-style front to a cream painted wall with a window and a door.",
+    "applied": [
+     {
+      "op": "set",
+      "plot": 1,
+      "design": "d1",
+      "front": 0,
+      "scope": "front",
+      "field": "groundFront",
+      "valueJson": "{\"kind\":\"wall\",\"bays\":[\"window\",\"door\"],\"colour\":\"cream-painted\"}",
+      "why": "Photo plot 1 ground storey is a cream painted rusticated wall with a separate window at left and a dark door at right, not a white-framed glazed pui as rendered."
+     }
+    ],
+    "refused": []
+   }
+  ],
+  "judgeBeforeCompare": {
+   "verdict": "hold",
+   "tags": [
+    "white-detail",
+    "identical-plots-differ"
+   ],
+   "holds": [
+    5,
+    6
+   ],
+   "note": "In the photo, plots 5 and 6 are one design with a cream rusticated stucco ground floor. The model leaves the stucco out on both, draws them in different wall colours, and makes plot 6 an olive-khaki brown instead of brick.",
+   "identicalPlots": "drawn-different",
    "plots": [
     {
      "n": 1,
@@ -988,9 +1455,12 @@
      "modelUpperRows": 2,
      "photoWall": "red-brown-brick",
      "modelWall": "red-brown-brick",
-     "whiteDetail": "white",
-     "verdict": "pass",
-     "tags": []
+     "whiteDetail": "absent",
+     "verdict": "hold",
+     "tags": [
+      "white-detail",
+      "identical-plots-differ"
+     ]
     },
     {
      "n": 6,
@@ -998,10 +1468,12 @@
      "modelUpperRows": 2,
      "photoWall": "brown-brick",
      "modelWall": "olive-khaki",
-     "whiteDetail": "white",
+     "whiteDetail": "absent",
      "verdict": "hold",
      "tags": [
-      "wall-colour"
+      "white-detail",
+      "wall-colour",
+      "identical-plots-differ"
      ]
     },
     {
@@ -1063,10 +1535,7 @@
   {
    "id": "d4",
    "kind": "shared",
-   "plots": [
-    5,
-    6
-   ]
+   "plots": []
   },
   {
    "id": "d5",
@@ -1081,6 +1550,20 @@
    "kind": "own",
    "plots": [
     9
+   ]
+  },
+  {
+   "id": "own-156086",
+   "kind": "own",
+   "plots": [
+    5
+   ]
+  },
+  {
+   "id": "own-165613",
+   "kind": "own",
+   "plots": [
+    6
    ]
   }
  ],
@@ -1144,10 +1627,13 @@
   "sheet": "artifacts/lean-faces/lennepkade-1-17/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "judge": 23210
+  "judge": 23004,
+  "compare-r1": 50263,
+  "compare-r2": 50498,
+  "judge-after-compare": 23523
  },
- "status": "held:self-check",
- "why": "opening-rows/d1: upper window storeys: strip 4 (100 % of 1 plots) vs model 2; opening-rows/d5: upper window storeys: strip 4 (100 % of 2 plots) vs model 2; opening-rows/d6: upper window storeys: strip 4 (100 % of 1 plots) vs model 3; opening-cols/d6: window columns: 236701 strip-wide 4-5 vs model 3",
- "tokens": 23210,
- "seconds": 38
+ "status": "held:judge",
+ "why": "judge holds plots 5, 6: white-detail; self-check fails too",
+ "tokens": 147288,
+ "seconds": 129
 }

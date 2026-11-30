@@ -96,6 +96,9 @@ test('dormers in the sky: a roof that cannot carry its dormers rises to them, do
   const rc = r.receipts.find(x => x.field === 'roof')!;
   assert.equal(rc.how, 'code');
   assert.match(rc.drawn, /roof\.rise 0\.7 \(2\.24 m\); 3DBAG max under the dormers on plots 1 \(2\.05 m\), 2 \(0\.24 m\)/);
+  // A saddle form on a cornice front draws the attic face: carried the same way (bilder-236022 plot 1).
+  const saddle = dormered(0.6); (saddle.design.roof as any).form = 'saddle';
+  assert.equal((measuredFixes('d', saddle, halsPlots, () => []).answer.design.roof as any).dormerFloor, true);
   // A roof that already carries them and a survey that clears them: untouched.
   const ok = measuredFixes('d', dormered(1.2), [{n: 1, use: 'residential', eavesM: 13, roofMaxM: 16.5}], () => []);
   assert.equal(ok.receipts.length, 0); assert.equal((ok.answer.design.roof as any).dormerFloor, undefined);

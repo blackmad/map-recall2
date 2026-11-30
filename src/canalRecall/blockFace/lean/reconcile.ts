@@ -297,7 +297,9 @@ export function dormerHeightM(c: Obj): number {
  */
 export function dormerRoofNeed(a: AuthorAnswer, plots: ReadPlot[]): {rise: number; read: string; drawn: string} | null {
   const front = a.design.fronts[0] as unknown as Obj, roof = (a.design.roof ?? {}) as unknown as Obj;
-  if (roof.hip || roof.form === 'saddle' || roof.form === 'flat' || roof.dormerFloor) return null;
+  // A `saddle` form on a cornice front has no crown outline to pitch under and draws the attic face (frontRoofSpecs.ts),
+  // so it is carried like the attic (bilder-236022-167243 plot 1, Bilderdijkstraat 135: saddle, rise 0.6, 2.3 m dormers).
+  if (roof.hip || roof.form === 'flat' || roof.dormerFloor) return null;
   const crowns: Obj[] = [front, ...Object.values(a.crowns ?? {}).map(c => ({gable: front.gable, ...(c as Obj)}))];
   const dormered = crowns.filter(c => (c.dormers ?? 0) > 0 && gableClass(c.gable) === 'none' && c.roofFront !== 'mansard');
   if (!dormered.length) return null;
