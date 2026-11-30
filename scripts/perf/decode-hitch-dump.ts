@@ -11,16 +11,19 @@
 // per load. Dump v1 (before 2026-11-30) recycled its 256 label slots, so its LoAF and mark names may be stale; v2 interns them.
 // Dump v3 adds the machine: the share of time in each Compute Pressure state and the main-thread steal median/p90/max,
 // printed as `machine:` (older dumps print "machine: not recorded").
+// `--causes` (with --union) adds the cause table (freeRideHitches.ts causeTable): per mark kind calls and ms a minute,
+// p50/p90/max and long-frame share; the unmarked frame steps; late starts. `--json` carries it as `causes`.
 import fs from 'node:fs';
 import { decodeDump } from '../../src/canalRecall/engine/hitchRecorder.ts';
 import { classifyHitches, evidenceOf, type HitchSummary } from '../../src/canalRecall/engine/hitchClassify.ts';
 import { unionByLoad, type UnionInput } from './hitchUnion.ts';
+import { causeTable } from './freeRideHitches.ts';
 
 const argv = process.argv.slice(2);
 const nAt = argv.indexOf('--hitches');
 const files = argv.filter((a, i) => !a.startsWith('--') && !(nAt >= 0 && i === nAt + 1));
 if (!files.length) { console.error('usage: decode-hitch-dump.ts <file...> [--json] [--hitches N] [--union]'); process.exit(2); }
-const asJson = argv.includes('--json'), union = argv.includes('--union');
+const asJson = argv.includes('--json'), union = argv.includes('--union'), withCauses = argv.includes('--causes');
 const nHitches = Number(argv[nAt + 1]) || 12;
 
 interface Found { label: string; dump: string; machine?: unknown; text?: string; wall?: number | null }
@@ -91,8 +94,14 @@ if (union) {
     const s = load.summary;
     const at = load.origin != null ? new Date(load.origin).toISOString() : 'unknown (no wall time)';
     const label = `load at ${at}: ${load.labels.length} dumps, windows ${load.windows.map(w => `${w.fromS}-${w.toS} s`).join(', ')}`;
-    results.push({ origin: load.origin, labels: load.labels, windows: load.windows, summary: { ...s, hitchList: [...s.hitchList].sort((a, b) => b.ms - a.ms).slice(0, nHitches) } });
+    const causes = withCauses ? causeTable(s, load.evidence.marks) : null;
+    results.push({ origin: load.origin, labels: load.labels, windows: load.windows, summary: { ...s, hitchList: [...s.hitchList].sort((a, b) => b.ms - a.ms).slice(0, nHitches) }, causes });
     if (!asJson) print({ label, dump: '' }, { ...(inputs.find(x => x.label === load.labels[0])?.header ?? {}), keyTimes: undefined }, s);
+    if (!asJson && causes) {
+      console.log(`   causes over ${causes.minutes} min (${causes.longMsPerMin} long-frame ms a minute): kind  calls/min  ms/min  p50  p90  max  long ms/min  long share`);
+      for (const r of causes.marks) console.log(`     ${r.kind.padEnd(16)} ${String(r.perMin).padStart(7)} ${String(r.msPerMin).padStart(7)} ${String(r.p50).padStart(5)} ${String(r.p90).padStart(5)} ${String(r.max).padStart(6)} ${String(r.longMsPerMin).padStart(7)} ${(r.longShare * 100).toFixed(1).padStart(6)} %`);
+      for (const f of causes.frames) console.log(`     ${f.what.padEnd(34)} ${f.n} frames, ${f.perMin}/min, ${f.msPerMin} ms/min, max ${f.maxMs} ms, ${(f.share * 100).toFixed(1)} % of long-frame ms`);
+    }
   }
 } else for (const f of found) {
   const d = await decodeDump(f.dump);
