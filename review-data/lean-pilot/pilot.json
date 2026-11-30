@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-11-29T23:35:24.365Z",
+ "generatedAt": "2026-11-30T00:21:03.299Z",
  "budget": {
   "roundTokens": 5000000,
-  "spent": 3229694
+  "spent": 5076344
  },
  "faces": [
   {
@@ -866,60 +866,45 @@
    "key": "ruysch-307-393",
    "face": "ruysch-307-393",
    "street": "Ruyschstraat",
-   "status": "held:judge",
-   "why": "judge holds plots 6: ground-floor, gable; self-check fails too",
-   "tokens": 207810,
-   "roundTokens": 457821,
+   "status": "held:self-check",
+   "why": "compile-gates: 157939/footprint-vs-bag",
+   "tokens": 109349,
+   "roundTokens": 109349,
    "accounts": [
-    "ruysch-307-393#r4b",
-    "ruysch-307-393#r4"
+    "ruysch-307-393#r5b"
    ],
    "stages": [
+    {
+     "stage": "front-read",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 23170
+    },
     {
      "stage": "author",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 48063
+     "tokens": 48423
     },
     {
      "stage": "author-repair",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 16271
+     "tokens": 16426
     },
     {
      "stage": "judge",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 21097
-    },
-    {
-     "stage": "compare-r1",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 48199
-    },
-    {
-     "stage": "compare-r2",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 52504
-    },
-    {
-     "stage": "judge-after-compare",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 21676
+     "tokens": 21330
     }
    ],
    "judge": {
-    "verdict": "hold",
-    "holds": [
-     6
-    ],
-    "note": "In plot 6, the photo has a white-framed shop window on the ground floor, but the model draws ordinary house windows and a door; the photo's pointed gable with stepped shoulders is also drawn as a rounded bell gable with a flat top."
+    "verdict": "pass",
+    "holds": [],
+    "note": "The worst miss is plot 6's ornate curved-shoulder gable, which the model simplifies to a plain triangle, and plot 9's pointed dormer, drawn as a bell; neither changes the overall outline enough to hold, and the balconies are drawn narrower and shallower than the deep bracketed ones in the photo."
    },
-   "read": "Round 4 (Opus read): reads as the row now. No invented mansards (attic line per design), cornice a thin light line instead of the cream band, flat dormers. Plot 6 is still a neck/bell gable with a flat top where the photo has a stepped pointed gable (the author never used crownStepCap); plots 3 and 9 still carry the row's relieving arches where the photo has square heads and keystones (variant windowHead used only on plot 6); plot 6's shop window missing; plot 1's white voussoirs not drawn. Blind rubric 65/13 (round 3: 44/33).",
+   "read": "Round 5: judge passes every plot. The front read reached the author in the draft and the author carried it (no reconciliation needed): square heads and keystones on 6 and 9, a white pui on 6 and 9 (BAG residential), small curved dormer gables on 3 and 9. Still off: plot 6's gable is a plain triangle where the photo has short plumb shoulders and a finial block; balconies are flat rails, not deep console balconies; plot 1's white voussoir ground arch is not drawn (kit gap). Held only by the compile gate footprint-vs-bag on 157939 (IoU 0.90, the same in round 4).",
    "plots": [
     {
      "n": 1,
@@ -1030,283 +1015,58 @@
    "stripWidth": 2431
   },
   {
-   "key": "nassau-145-152",
-   "face": "nassau-145-152",
-   "street": "Nassaukade",
-   "status": "held:self-check",
-   "why": "opening-cols/d2: window columns: strip 2 (100 %) vs model 3; opening-cols/d4: window columns: strip 2 (100 %) vs model 4",
-   "tokens": 84660,
-   "roundTokens": 84660,
-   "accounts": [
-    "nassau-145-152#r4"
-   ],
-   "stages": [
-    {
-     "stage": "author",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 50022
-    },
-    {
-     "stage": "author-repair",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 15747
-    },
-    {
-     "stage": "judge",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 18891
-    }
-   ],
-   "judge": {
-    "verdict": "pass",
-    "holds": [],
-    "note": "The worst misses are small: plot 4's top is drawn as a rounded bell where the photo's is closer to a trapezoid mansard-like gable, and plot 5's single bay window and plot 6's two projecting balconies are left out, but none of these holds a plot."
-   },
-   "read": "Round 4 (Opus read): every plot drawn (plots-drawn 100 %); round 3's empty left column was the corner pand 116526, which belongs to chunk-face-clercq-236681 and is outside the face, not a dropped house. Plot 4 (160273) over budget was simplified (jack-block surrounds drawn as keystones), the gate passes. Held only on the strip column count (2 vs 3/4 on d2/d4), which looks like a strip misread of the wide centre bays; plot 4's trapezoid gable still drawn as a bell; plot 5's bay window missing.",
-   "plots": [
-    {
-     "n": 1,
-     "pandId": "0363100012164843",
-     "address": "",
-     "px": [
-      507,
-      744
-     ]
-    },
-    {
-     "n": 2,
-     "pandId": "0363100012161422",
-     "address": "",
-     "px": [
-      744,
-      987
-     ]
-    },
-    {
-     "n": 3,
-     "pandId": "0363100012157426",
-     "address": "",
-     "px": [
-      987,
-      1231
-     ]
-    },
-    {
-     "n": 4,
-     "pandId": "0363100012160273",
-     "address": "",
-     "px": [
-      1231,
-      1521
-     ]
-    },
-    {
-     "n": 5,
-     "pandId": "0363100012160704",
-     "address": "",
-     "px": [
-      1521,
-      1766
-     ]
-    },
-    {
-     "n": 6,
-     "pandId": "0363100012159694",
-     "address": "",
-     "px": [
-      1766,
-      2003
-     ]
-    }
-   ],
-   "images": {
-    "photo": "artifacts/lean-pilot/nassau-145-152/photo.jpg",
-    "render": "artifacts/lean-pilot/nassau-145-152/render.png",
-    "overlay": "artifacts/lean-pilot/nassau-145-152/overlay.png"
-   },
-   "stripDate": "2024-11-21",
-   "stripWidth": 2003
-  },
-  {
-   "key": "bilder-236022-167243",
-   "face": "bilder-236022-167243",
-   "street": "Bilderdijkstraat",
-   "status": "held:judge",
-   "why": "judge holds plots 1: roofline; self-check fails too",
-   "tokens": 231439,
-   "roundTokens": 231439,
-   "accounts": [
-    "bilder-236022-167243#r4"
-   ],
-   "stages": [
-    {
-     "stage": "author",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 61061
-    },
-    {
-     "stage": "author-repair",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 24615
-    },
-    {
-     "stage": "judge",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 20584
-    },
-    {
-     "stage": "compare-r1",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 51550
-    },
-    {
-     "stage": "compare-r2",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 53105
-    },
-    {
-     "stage": "judge-after-compare",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 20524
-    }
-   ],
-   "judge": {
-    "verdict": "hold",
-    "holds": [
-     1
-    ],
-    "note": "Plot 1's roofline has eight tall white spire-like elements that aren't in the photo, which shows only simple dormers and one pointed gable, so the top outline changes visibly (plot 4's top windows are also stacked instead of side by side, a minor miss)."
-   },
-   "read": "Round 4 (Opus read): rhythm and shopfronts right, plots 3 and 6 gables recognisable; plot 1 has a row of tall thin spire-like dormers the photo does not have (judge hold, roofline); plot 2 drawn orange, lighter than the photo; plot 6's ornate twin gables reduced to necks.",
-   "plots": [
-    {
-     "n": 1,
-     "pandId": "0363100012236022",
-     "address": "",
-     "px": [
-      0,
-      711
-     ]
-    },
-    {
-     "n": 2,
-     "pandId": "0363100012159868",
-     "address": "",
-     "px": [
-      711,
-      948
-     ]
-    },
-    {
-     "n": 3,
-     "pandId": "0363100012236711",
-     "address": "",
-     "px": [
-      947,
-      1184
-     ]
-    },
-    {
-     "n": 4,
-     "pandId": "0363100012162572",
-     "address": "",
-     "px": [
-      1184,
-      1421
-     ]
-    },
-    {
-     "n": 5,
-     "pandId": "0363100012237294",
-     "address": "",
-     "px": [
-      1421,
-      1658
-     ]
-    },
-    {
-     "n": 6,
-     "pandId": "0363100012236474",
-     "address": "",
-     "px": [
-      1658,
-      2132
-     ]
-    },
-    {
-     "n": 7,
-     "pandId": "0363100012167243",
-     "address": "",
-     "px": [
-      2132,
-      2369
-     ]
-    }
-   ],
-   "images": {
-    "photo": "artifacts/lean-pilot/bilder-236022-167243/photo.jpg",
-    "render": "artifacts/lean-pilot/bilder-236022-167243/render.png",
-    "overlay": "artifacts/lean-pilot/bilder-236022-167243/overlay.png"
-   },
-   "stripDate": "2023-01-12",
-   "stripWidth": 2369
-  },
-  {
    "key": "blasius-74-110",
    "face": "blasius-74-110",
    "street": "Blasiusstraat",
    "status": "held:judge",
-   "why": "judge holds plots 1, 3, 5, 11: window-count, house-count, roofline; self-check fails too",
-   "tokens": 250570,
-   "roundTokens": 250570,
+   "why": "judge holds plots 1, 3, 11: window-count, house-count, white-detail, roofline; self-check fails too",
+   "tokens": 240276,
+   "roundTokens": 240276,
    "accounts": [
-    "blasius-74-110#r4"
+    "blasius-74-110#r5b"
    ],
    "stages": [
+    {
+     "stage": "front-read",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 25475
+    },
     {
      "stage": "author",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 70158
+     "tokens": 72546
     },
     {
      "stage": "author-repair",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 16042
+     "tokens": 19608
+    },
+    {
+     "stage": "author-reconcile",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 14991
     },
     {
      "stage": "judge",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 24628
+     "tokens": 24889
     },
     {
      "stage": "compare-r1",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 57589
-    },
-    {
-     "stage": "compare-r2",
-     "model": "claude-sonnet-5-5",
-     "calls": 1,
-     "tokens": 57608
+     "tokens": 58284
     },
     {
      "stage": "judge-after-compare",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 24545
+     "tokens": 24483
     }
    ],
    "judge": {
@@ -1314,12 +1074,11 @@
     "holds": [
      1,
      3,
-     5,
      11
     ],
-    "note": "Plot 11 shows two house fronts in the photo, a plain one with a flat cornice and a white-detailed one with a dormer, but the model draws them as one front under a single mansard roof; separately, plots 1, 3 and 5 have two windows per storey in the photo but three in the model."
+    "note": "Worst miss is plot 11: the photo shows two house fronts, a plain flat-topped one and a white-trimmed one with a dormer, but the model draws a single plain house with two windows per storey; plots 1 and 3 also have three windows per storey where the photo has two."
    },
-   "read": "Round 4 (Opus read): the long row reads; plot 11 is two fronts drawn as one, plots 1, 3, 5 draw three windows a storey where the photo has two, and dormers are missing on the 1900s block; the brick tones are close.",
+   "read": "Round 5: the cap reserve worked (compare round 2 stopped for the reserve; the final re-judge ran at 216k, the face ended at 240k). Reconciliation: plots 15-16 read house grounds, the repair dropped their puis. Judge still holds 1, 3 (three windows where the photo has two) and 11 (one pand that is two fronts on the photo). Rows self-check (strip 2-3 vs model 3-4 upper storeys) and eaves on 165397/155620 (13 m drawn, 10.3 m strip) also fail.",
    "plots": [
     {
      "n": 1,
@@ -1484,60 +1243,317 @@
    "stripWidth": 4099
   },
   {
+   "key": "nassau-145-152",
+   "face": "nassau-145-152",
+   "street": "Nassaukade",
+   "status": "staged",
+   "why": "self-check and judge pass; manifest entry staged, not installed",
+   "tokens": 141826,
+   "roundTokens": 141826,
+   "accounts": [
+    "nassau-145-152#r5b"
+   ],
+   "stages": [
+    {
+     "stage": "front-read",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 18594
+    },
+    {
+     "stage": "author",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 53872
+    },
+    {
+     "stage": "author-repair",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 16309
+    },
+    {
+     "stage": "author-reconcile",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 15501
+    },
+    {
+     "stage": "judge",
+     "model": "claude-sonnet-5-5",
+     "calls": 2,
+     "tokens": 37550
+    }
+   ],
+   "judge": {
+    "verdict": "pass",
+    "holds": [],
+    "note": "No plot holds. The worst miss is small: plot 6's two stacked projecting balconies, and plot 5's bay window, are drawn as flat railings, but that covers only two storeys, so it is below the hold threshold."
+   },
+   "read": "Round 5: staged. The judge passes all six; the column hold is gone (plot 4 reconciled to 3 axes; the column check takes the intent's bays when the render count reads 4); the budget ladder's new console-plain rung brings 160273 under 3000. Still off: plot 5's white erker is read but not drawn (the repair did not place it; code cannot without its axes), plot 6's stacked balconies are flat rails, the dormers are plain points where the photo has ornate pedimented dormers, plot 2's cornice band reads olive.",
+   "plots": [
+    {
+     "n": 1,
+     "pandId": "0363100012164843",
+     "address": "",
+     "px": [
+      507,
+      744
+     ]
+    },
+    {
+     "n": 2,
+     "pandId": "0363100012161422",
+     "address": "",
+     "px": [
+      744,
+      987
+     ]
+    },
+    {
+     "n": 3,
+     "pandId": "0363100012157426",
+     "address": "",
+     "px": [
+      987,
+      1231
+     ]
+    },
+    {
+     "n": 4,
+     "pandId": "0363100012160273",
+     "address": "",
+     "px": [
+      1231,
+      1521
+     ]
+    },
+    {
+     "n": 5,
+     "pandId": "0363100012160704",
+     "address": "",
+     "px": [
+      1521,
+      1766
+     ]
+    },
+    {
+     "n": 6,
+     "pandId": "0363100012159694",
+     "address": "",
+     "px": [
+      1766,
+      2003
+     ]
+    }
+   ],
+   "images": {
+    "photo": "artifacts/lean-pilot/nassau-145-152/photo.jpg",
+    "render": "artifacts/lean-pilot/nassau-145-152/render.png",
+    "overlay": "artifacts/lean-pilot/nassau-145-152/overlay.png"
+   },
+   "stripDate": "2024-11-21",
+   "stripWidth": 2003
+  },
+  {
+   "key": "bilder-236022-167243",
+   "face": "bilder-236022-167243",
+   "street": "Bilderdijkstraat",
+   "status": "held:self-check",
+   "why": "opening-rows/d1: upper window storeys: strip 2 (100 % of 1 plots) vs model 3; opening-rows/d6: upper window storeys: strip 2 (100 % of 1 plots) vs model 3; colour: strip over drawn (linear) median 0.516 (7 plots), bar 0.8-1.25",
+   "tokens": 215746,
+   "roundTokens": 215746,
+   "accounts": [
+    "bilder-236022-167243#r5b"
+   ],
+   "stages": [
+    {
+     "stage": "front-read",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 21713
+    },
+    {
+     "stage": "author",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 61056
+    },
+    {
+     "stage": "author-repair",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 23262
+    },
+    {
+     "stage": "author-reconcile",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 15579
+    },
+    {
+     "stage": "judge",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 21035
+    },
+    {
+     "stage": "compare-r1",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 52624
+    },
+    {
+     "stage": "judge-after-compare",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 20477
+    }
+   ],
+   "judge": {
+    "verdict": "pass",
+    "holds": [],
+    "note": "Nothing holds a plot; the biggest difference is plot 1, where the two left dormers are drawn as tall flared neck gables but the photo shows small flat-topped dormers with cornices, and the dormers still sit in the same places."
+   },
+   "read": "Round 5: the judge passes every plot (round 4 held plot 1's spires). Held by self-check: colour (strip over drawn 0.52: the walls are drawn far lighter than the dark photo) and upper rows on d1/d6 (strip 2 vs model 3; the photo shows 3 window storeys, the strip under-reads). My read: plot 1's two left dormers are still tall neck chimneys where the photo has small flat-topped dormers; plot 4's projecting balconies were refused by the kit and drawn flush (schema limit).",
+   "plots": [
+    {
+     "n": 1,
+     "pandId": "0363100012236022",
+     "address": "",
+     "px": [
+      0,
+      711
+     ]
+    },
+    {
+     "n": 2,
+     "pandId": "0363100012159868",
+     "address": "",
+     "px": [
+      711,
+      948
+     ]
+    },
+    {
+     "n": 3,
+     "pandId": "0363100012236711",
+     "address": "",
+     "px": [
+      947,
+      1184
+     ]
+    },
+    {
+     "n": 4,
+     "pandId": "0363100012162572",
+     "address": "",
+     "px": [
+      1184,
+      1421
+     ]
+    },
+    {
+     "n": 5,
+     "pandId": "0363100012237294",
+     "address": "",
+     "px": [
+      1421,
+      1658
+     ]
+    },
+    {
+     "n": 6,
+     "pandId": "0363100012236474",
+     "address": "",
+     "px": [
+      1658,
+      2132
+     ]
+    },
+    {
+     "n": 7,
+     "pandId": "0363100012167243",
+     "address": "",
+     "px": [
+      2132,
+      2369
+     ]
+    }
+   ],
+   "images": {
+    "photo": "artifacts/lean-pilot/bilder-236022-167243/photo.jpg",
+    "render": "artifacts/lean-pilot/bilder-236022-167243/render.png",
+    "overlay": "artifacts/lean-pilot/bilder-236022-167243/overlay.png"
+   },
+   "stripDate": "2023-01-12",
+   "stripWidth": 2369
+  },
+  {
    "key": "schuyt-18-34",
    "face": "schuyt-18-34",
    "street": "Cornelis Schuytstraat",
-   "status": "held:self-check",
-   "why": "opening-rows/d1: upper window storeys: strip 3 (100 % of 1 plots) vs model 2; opening-cols/d1: window columns: strip 4 (100 %) vs model 8",
-   "tokens": 212074,
-   "roundTokens": 212074,
+   "status": "held:judge",
+   "why": "judge holds plots 1: house-count, gable; self-check fails too",
+   "tokens": 229705,
+   "roundTokens": 589802,
    "accounts": [
-    "schuyt-18-34#r4"
+    "schuyt-18-34#r5d",
+    "schuyt-18-34#r5c",
+    "schuyt-18-34#r5b"
    ],
    "stages": [
     {
      "stage": "author",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 51536
+     "tokens": 52098
     },
     {
      "stage": "author-repair",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 17758
+     "tokens": 20645
+    },
+    {
+     "stage": "author-reconcile",
+     "model": "claude-sonnet-5-5",
+     "calls": 1,
+     "tokens": 15515
     },
     {
      "stage": "judge",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 20036
+     "tokens": 20009
     },
     {
      "stage": "compare-r1",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 50233
+     "tokens": 48770
     },
     {
      "stage": "compare-r2",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 52297
+     "tokens": 52641
     },
     {
      "stage": "judge-after-compare",
      "model": "claude-sonnet-5-5",
      "calls": 1,
-     "tokens": 20214
+     "tokens": 20027
     }
    ],
    "judge": {
-    "verdict": "pass",
-    "holds": [],
-    "note": "The weakest plot is plot 1: it is drawn as one even brown front, and the left house's white two-storey bay and its higher cornice are left out. That miss is confined to one element, so it doesn't hold the plot."
+    "verdict": "hold",
+    "holds": [
+     1
+    ],
+    "note": "Plot 1 shows about four separate house fronts of different heights in the photo, one with a curved gable, but the model draws them as one long front with a single dormer and a pointed gable."
    },
-   "read": "Round 4 (Opus read): plots 2-7 now carry the white transom-height bands and read close to the photo; plot 1 is the miss: tan wall, slate blocks either side of its neck gable, no white erker. Blind rubric lean 29/21 and 27/23 against lane 23/27 and 36/14 (round 3 lane 39/10): the lean face improved from 20/29 but does not reliably beat the lane face; the rubric's sample noise is about 15 points on the lane.",
+   "read": "Round 5 (final run, account r5d): square windows under brick relieving arches again (the read's 'segmental' now reaches the author only as 'arched'); white erker at plot 1 drawn painted; plot 2's ground a dark shopfront; stepped gables on 2 and 5. The judge still holds plot 1: on the photo one pand is three or four fronts of different heights with a curved central gable; drawn as one long front under one slate roof with a plain point gable (the compare loop's split is not visible in the render). Also off: the slate roof stands too tall, dormers on 3, 4, 6, 7 are plain boxes where the photo has ornate aedicules, the white bands are thin grey lines.",
    "plots": [
     {
      "n": 1,

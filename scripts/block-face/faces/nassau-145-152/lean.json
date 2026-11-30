@@ -1,6 +1,6 @@
 {
  "face": "nassau-145-152",
- "startedAt": "2026-11-29T23:19:41.847Z",
+ "startedAt": "2026-11-30T00:11:38.049Z",
  "models": {
   "author": "claude-sonnet-5-5",
   "judge": "claude-sonnet-5-5",
@@ -143,11 +143,11 @@
      "n": 1,
      "eaves": [
       17,
-      16.4
+      16.6
      ],
      "wall": [
       "#4b452e",
-      "#443f34"
+      "#444034"
      ],
      "family": "dark",
      "how": "chosen"
@@ -156,11 +156,11 @@
      "n": 2,
      "eaves": [
       15.7,
-      15.6
+      15.9
      ],
      "wall": [
       "#5c5744",
-      "#3e3a2d"
+      "#3f3a2d"
      ],
      "family": "dark",
      "how": "clamped"
@@ -169,20 +169,20 @@
      "n": 3,
      "eaves": [
       15.72,
-      15.6
+      15.9
      ],
      "wall": [
       "#796545",
-      "#7c5544"
+      "#7d6449"
      ],
-     "family": "red-brown",
+     "family": "brown",
      "how": "clamped"
     },
     {
      "n": 4,
      "eaves": [
       17.23,
-      15.9
+      15.8
      ],
      "wall": [
       "#4e4632",
@@ -208,7 +208,7 @@
      "n": 6,
      "eaves": [
       15.78,
-      15.7
+      15.8
      ],
      "wall": [
       "#b8855b",
@@ -219,21 +219,21 @@
     }
    ],
    "notes": [
-    "1: Stepped gable across the full front. The shoulders are read at the lowest steps, about 16.3–16.5 m.",
-    "2: Heavy stucco cornice. A dormer gable sits above it. The wall is dark grey-brown, so it could also be brown brick; the family is uncertain.",
-    "3: Heavy stucco cornice that continues from plot 2. The dormer above it is ignored.",
-    "4: Bell/mansard-shaped gable across the full width. The shoulders are read where its sloped sides begin. The wall is dark brown-black.",
-    "5: Heavy stucco cornice. The dormer above it is ignored.",
-    "6: Heavy stucco cornice that continues from plot 5. The dormer above it is ignored."
+    "1: Full-width stepped gable, flat-topped crown; height given at lowest step shoulders",
+    "2: Deep stucco cornice; small pointed dormer gable above",
+    "3: Deep stucco cornice; small pointed dormer gable above",
+    "4: Full-width curved gable; height at shoulders",
+    "5: Deep stucco cornice; small pointed dormer gable above",
+    "6: Stucco cornice; small pointed dormer gable above; plot cropped at right"
    ]
   },
   "corniceBands": [
-   "#54513f",
-   "#98906f",
-   "#b0a379",
-   "#6a674a",
+   "#595744",
+   "#868163",
+   "#918a68",
+   "#686448",
    "#a29571",
-   "#bdb089"
+   "#b7ab85"
   ],
   "partition": {
    "method": "code+model",
@@ -296,31 +296,67 @@
   "authorCalls": [
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 4,
-     "cacheCreation": 25255,
-     "cacheRead": 19411,
-     "output": 5352,
-     "total": 50022
+     "cacheCreation": 25656,
+     "cacheRead": 20310,
+     "output": 7902,
+     "total": 53872
     },
-    "ms": 36271,
+    "ms": 0,
     "repair": false
    },
    {
     "ok": true,
-    "cached": false,
+    "cached": true,
     "usage": {
      "input": 2,
-     "cacheCreation": 12448,
-     "cacheRead": 1705,
-     "output": 1592,
-     "total": 15747
+     "cacheCreation": 12644,
+     "cacheRead": 1954,
+     "output": 1709,
+     "total": 16309
     },
-    "ms": 9742,
+    "ms": 0,
+    "repair": true
+   },
+   {
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "input": 2,
+     "cacheCreation": 12098,
+     "cacheRead": 1954,
+     "output": 1447,
+     "total": 15501
+    },
+    "ms": 0,
     "repair": true
    }
   ],
+  "reconcile": {
+   "mismatches": [
+    {
+     "design": "d3",
+     "n": 5,
+     "field": "erker",
+     "read": "white",
+     "drawn": "none",
+     "fix": "plot 5 has a white erker (projecting bay window) on its upper storeys: bayWindows {bays, storeys, finish \"painted\"}"
+    }
+   ],
+   "receipts": [
+    {
+     "design": "d3",
+     "n": 5,
+     "field": "erker",
+     "read": "white",
+     "drawn": "none",
+     "how": "not-drawn",
+     "why": "an erker where the design has none: its axes and storeys are not read, the repair must place it"
+    }
+   ]
+  },
   "author": [
    {
     "design": "d1",
@@ -330,7 +366,8 @@
     "firstErrors": [
      "Invalid block face nassau-145-152-d1:",
      "Invalid intent nassau-164843:",
-     "front front0.windowHead: a relieving arch needs archRing {colour}"
+     "front front0.windowHead: a relieving arch needs archRing {colour}",
+     "front front0.crownStepCap: \"flat\" not in point"
     ],
     "errors": [],
     "settled": []
@@ -353,7 +390,12 @@
     ],
     "firstErrors": [],
     "errors": [],
-    "settled": []
+    "settled": [
+     {
+      "component": "frontRead.erker",
+      "what": "plot 5: read white, drawn none; not drawn: an erker where the design has none: its axes and storeys are not read, the repair must place it"
+     }
+    ]
    },
    {
     "design": "d4",
@@ -387,7 +429,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "detail": "window columns: 164843 read 3 vs model 3",
       "design": "d1"
      },
      {
@@ -398,8 +440,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "pass": true,
+      "detail": "window columns: 161422 read 2-3 vs model 3 (intent 2)",
       "design": "d2"
      },
      {
@@ -411,7 +453,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null,3,1]); not gated",
+      "detail": "window columns: 157426 read 3 vs model 3; 160704 read 3 vs model 3; 159694 read 2-3 vs model 1 (intent 3)",
       "design": "d3"
      },
      {
@@ -422,14 +464,14 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 2 (100 %) vs model 4",
+      "pass": true,
+      "detail": "window columns: 160273 read 3 vs model 4 (intent 3)",
       "design": "d4"
      },
      {
       "id": "colour",
-      "pass": false,
-      "detail": "strip over drawn (linear) median 1.287 (6 plots), bar 0.8-1.25"
+      "pass": true,
+      "detail": "strip over drawn (linear) median 1.244 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -444,23 +486,18 @@
      {
       "id": "budget-simplified",
       "pass": true,
-      "detail": "160273: jack-block / eared / dentil window surrounds drawn as keystones"
+      "detail": "160273: jack-block / eared / dentil window surrounds drawn as keystones; 160273: stone-console balconies drawn without their consoles"
      },
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "164843 ok; 161422 ok; 157426 hue -15 deg, too light (+0.12); 160273 ok; 160704 ok; 159694 ok"
+      "detail": "164843 ok; 161422 ok; 157426 hue -16 deg, too light (+0.13); 160273 ok; 160704 ok; 159694 ok"
      }
     ],
-    "triangles": 14453,
+    "triangles": 14807,
     "instancing": {
-     "groups": [
-      [
-       3,
-       5
-      ]
-     ],
-     "savedPercent": 16.4
+     "groups": [],
+     "savedPercent": 0
     }
    },
    {
@@ -480,7 +517,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null]); not gated",
+      "detail": "window columns: 164843 read 3 vs model 3",
       "design": "d1"
      },
      {
@@ -491,8 +528,8 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 2 (100 %) vs model 3",
+      "pass": true,
+      "detail": "window columns: 161422 read 2-3 vs model 3 (intent 2)",
       "design": "d2"
      },
      {
@@ -504,7 +541,7 @@
      {
       "id": "opening-cols",
       "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null,3,1]); not gated",
+      "detail": "window columns: 157426 read 3 vs model 3; 160704 read 3 vs model 3; 159694 read 2-3 vs model 1 (intent 3)",
       "design": "d3"
      },
      {
@@ -515,14 +552,14 @@
      },
      {
       "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 2 (100 %) vs model 4",
+      "pass": true,
+      "detail": "window columns: 160273 read 3 vs model 4 (intent 3)",
       "design": "d4"
      },
      {
       "id": "colour",
       "pass": true,
-      "detail": "strip over drawn (linear) median 1.013 (6 plots), bar 0.8-1.25"
+      "detail": "strip over drawn (linear) median 1.244 (6 plots), bar 0.8-1.25"
      },
      {
       "id": "eaves",
@@ -537,98 +574,10 @@
      {
       "id": "wall-colour-photo",
       "pass": true,
-      "detail": "164843 ok; 161422 ok; 157426 hue -16 deg, too saturated (+0.18), too light (+0.18); 160273 ok; 160704 too saturated (+0.16); 159694 ok"
+      "detail": "164843 ok; 161422 ok; 157426 ok; 160273 ok; 160704 ok; 159694 ok"
      }
     ],
-    "triangles": 14453,
-    "instancing": {
-     "groups": [
-      [
-       3,
-       5
-      ]
-     ],
-     "savedPercent": 16.4
-    }
-   },
-   {
-    "dir": "artifacts/lean-faces/nassau-145-152/r2",
-    "checks": [
-     {
-      "id": "compile-gates",
-      "pass": true,
-      "detail": "all compile gates and interference pass"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
-      "design": "d1"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null]); not gated",
-      "design": "d1"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip 3 (100 % of 1 plots) vs model 3",
-      "design": "d2"
-     },
-     {
-      "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 2 (100 %) vs model 3",
-      "design": "d2"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null,4,2]); not gated",
-      "design": "d3"
-     },
-     {
-      "id": "opening-cols",
-      "pass": true,
-      "detail": "window columns: strip unread or no consensus ([null,3,1]); not gated",
-      "design": "d3"
-     },
-     {
-      "id": "opening-rows",
-      "pass": true,
-      "detail": "upper window storeys: strip unread or no consensus ([null]); not gated",
-      "design": "d4"
-     },
-     {
-      "id": "opening-cols",
-      "pass": false,
-      "detail": "window columns: strip 2 (100 %) vs model 4",
-      "design": "d4"
-     },
-     {
-      "id": "colour",
-      "pass": true,
-      "detail": "strip over drawn (linear) median 1.031 (6 plots), bar 0.8-1.25"
-     },
-     {
-      "id": "eaves",
-      "pass": true,
-      "detail": "every plot within 0.6 m of the strip eaves"
-     },
-     {
-      "id": "plots-drawn",
-      "pass": true,
-      "detail": "every plot drawn (cover >= 60 %)"
-     },
-     {
-      "id": "wall-colour-photo",
-      "pass": true,
-      "detail": "164843 ok; 161422 ok; 157426 hue -15 deg, too saturated (+0.10); 160273 ok; 160704 too saturated (+0.12); 159694 ok"
-     }
-    ],
-    "triangles": 14453,
+    "triangles": 14807,
     "instancing": {
      "groups": [],
      "savedPercent": 0
@@ -639,7 +588,7 @@
    "verdict": "pass",
    "tags": [],
    "holds": [],
-   "note": "The worst misses are small: plot 4's top is drawn as a rounded bell where the photo's is closer to a trapezoid mansard-like gable, and plot 5's single bay window and plot 6's two projecting balconies are left out, but none of these holds a plot.",
+   "note": "No plot holds. The worst miss is small: plot 6's two stacked projecting balconies, and plot 5's bay window, are drawn as flat railings, but that covers only two storeys, so it is below the hold threshold.",
    "identicalPlots": "drawn-identical",
    "plots": [
     {
@@ -709,32 +658,32 @@
  ],
  "schemaLimits": [
   {
-   "component": "doorway",
-   "what": "round-arched open entrance porch with stair up to the raised ground on plot 1 (plots 1)"
+   "component": "ground door head",
+   "what": "the entrance at left is a round-arched open porch with stairs going up inside (plot 1) (plots 1)"
   },
   {
-   "component": "atticWindow",
-   "what": "round-arched gable window with stone surround on plot 1 (plots 1)"
+   "component": "crownStepCap",
+   "what": "the stepped gable ends in a flat-topped neck, not a point; the kit only has a pointed cap for stepped gables (plot 1) (plots 1)"
   },
   {
-   "component": "dormer",
-   "what": "open timber fretwork in the pointed dormer gable on plot 2 (plots 2)"
+   "component": "gableOrnament",
+   "what": "white timber sunburst infill in the small pointed gable (plot 2) (plots 2)"
   },
   {
-   "component": "balconies",
-   "what": "plot 3: centre balcony on consoles with iron rail on storey 1; plot 5: white glazed bay window on storey 1 centre; plot 6: white timber balconies with turned rails on storeys 1-2 over the right two axes (plots 3, 5, 6)"
+   "component": "balconies per plot",
+   "what": "Plot 6 has white timber balconies across its right two axes on the 1st and 2nd storeys. Plot 5 has only the top-storey centre balconette. (plots 3, 5, 6)"
   },
   {
-   "component": "bays",
-   "what": "plot 6 has 2 axes above ground (single left, wide double right) instead of 3 (plots 3, 5, 6)"
+   "component": "bays per plot",
+   "what": "Plot 6 has 2 axes, not 3: a narrow left one and a wide two-light right one. (plots 3, 5, 6)"
   },
   {
-   "component": "groundFront",
-   "what": "plot 3 ground storey painted dark grey (plots 3, 5, 6)"
+   "component": "gableOrnament",
+   "what": "White timber sunburst infill in the small pointed gables (plots 3, 5, 6) (plots 3, 5, 6)"
   },
   {
-   "component": "balconies",
-   "what": "iron balconette on the centre axis of storey 3 on plot 4, in addition to the storey-2 console balcony (plots 4)"
+   "component": "balconies extent",
+   "what": "the 2nd-storey balcony slab spans the centre and right axes, not one axis (plot 4) (plots 4)"
   }
  ],
  "staged": {
@@ -743,12 +692,14 @@
   "sheet": "artifacts/lean-faces/nassau-145-152/review/strip-sheet.png"
  },
  "tokensByStage": {
-  "author": 50022,
-  "author-repair": 15747,
-  "judge": 18891
+  "front-read": 18594,
+  "author": 53872,
+  "author-repair": 16309,
+  "author-reconcile": 15501,
+  "judge": 37550
  },
- "status": "held:self-check",
- "why": "opening-cols/d2: window columns: strip 2 (100 %) vs model 3; opening-cols/d4: window columns: strip 2 (100 %) vs model 4",
- "tokens": 84660,
- "seconds": 83
+ "status": "staged",
+ "why": "self-check and judge pass; manifest entry staged, not installed",
+ "tokens": 141826,
+ "seconds": 30
 }
