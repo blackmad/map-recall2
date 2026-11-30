@@ -12,6 +12,7 @@
  * What it may never do: write a wall colour (palette.brick, wallTint, whitePoint, measuredPalette), which stays
  * measured (front read + wall fit); such a patch is refused here, before the validator.
  */
+import {ACCENT_BALANCE, balanceAccent} from './white.ts';
 import type {BlockFaceIntent, GroundFloorUse, HouseDesign} from '../intent.ts';
 import {GROUND_USES, validateBlockFace} from '../intent.ts';
 import {CROWN_BODY_KEYS, CROWN_KEYS, GROUND_KEYS, resizePerStorey, resolvePlacement, type HouseTypeIntent} from '../houseType.ts';
@@ -227,11 +228,20 @@ export function applyPatch(fd: FaceDesigns, raw: Patch): void {
     const id = d.type ? detach(fd, i) : (fd.plots.filter(x => x.design === d.id).length > 1 ? detach(fd, i) : d.id);
     const own = fd.designs.find(x => x.id === id)!.design!;
     if (patch.scope === 'roof') { own.roof = {...own.roof}; setPath(own.roof as unknown as Record<string, unknown>, patch.field, value); continue; }
-    if (patch.scope === 'palette') { own.palette = {...own.palette}; setPath(own.palette as unknown as Record<string, unknown>, patch.field, value); continue; }
+    if (patch.scope === 'palette') { own.palette = {...own.palette}; setPalette(own.palette as unknown as Record<string, unknown>, patch.field, value); continue; }
     const fronts = patch.front === null ? own.fronts : [own.fronts[patch.front]];
     if (fronts.some(f => !f)) throw Error(`plot ${i + 1} has no front ${patch.front}`);
     for (const f of fronts) applyToFront(f as unknown as Record<string, unknown>, patch.field, value);
   }
+}
+
+/**
+ * Round 6 (white.ts balanceAccent): a frame, stone, band or sash hex the compare call reads off the photo is carried
+ * through the palette's white point like the author's, or the white detail it fixes comes back tan.
+ */
+function setPalette(pal: Record<string, unknown>, field: string, value: unknown) {
+  const wp = typeof pal.whitePoint === 'string' ? pal.whitePoint : undefined;
+  setPath(pal, field, typeof value === 'string' && wp && (ACCENT_BALANCE.slots as readonly string[]).includes(field) ? balanceAccent(value, wp) : value);
 }
 
 function patchType(t: HouseTypeIntent, patch: FieldPatch, value: unknown) {
@@ -249,7 +259,7 @@ function patchType(t: HouseTypeIntent, patch: FieldPatch, value: unknown) {
   }
   if (top === 'crowns' || top === 'grounds' || top === 'body') throw Error(`${patch.field}: name the variant (${top}.<name>.<field>) or give the bare field`);
   if (patch.scope === 'roof') { setPath(t.roof as unknown as Record<string, unknown>, patch.field, value); return; }
-  if (patch.scope === 'palette') { for (const pal of Object.values(t.palettes)) setPath(pal as unknown as Record<string, unknown>, patch.field, value); return; }
+  if (patch.scope === 'palette') { for (const pal of Object.values(t.palettes)) setPalette(pal as unknown as Record<string, unknown>, patch.field, value); return; }
   if (isCrown(top)) { for (const c of Object.values(t.crowns)) setPath(c as unknown as Record<string, unknown>, patch.field, value); return; }
   if (isGround(top)) {
     t.grounds = t.grounds && Object.keys(t.grounds).length ? t.grounds : {main: {}};

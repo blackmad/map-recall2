@@ -84,6 +84,10 @@ export function isFoliage(p: Rgb, lab = rgbToLab(p)): boolean {
 export function fitWallColour(pixels: readonly Rgb[], opts: WallFitOptions = {}): WallFit | null {
   const fam = opts.family && opts.family !== 'painted' ? opts.family : undefined;
   if (fam) opts = {...opts, colourOnBalanced: true};
+  // Lean round 6: the `dark` family is black or anthracite PAINT (frontRead.ts), so it takes step 5: no brick split, and
+  // drawn neutral. Kept in the box's hue, nassau-145-152's painted-black 149, 147A and 150 drew olive (#3f3a2d, #444034:
+  // the golden-hour cast survived the white balance as hue 90-100 at C* 9, which the dark box allowed).
+  if (fam === 'dark') opts = {...opts, painted: true};
   const labs: Rgb[] = [], g = opts.gains ?? [1, 1, 1];
   let nLeaf = 0, nTrim = 0;
   for (const p of pixels) {

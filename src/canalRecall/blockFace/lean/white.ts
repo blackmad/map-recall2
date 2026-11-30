@@ -56,3 +56,26 @@ export function corniceTone(bands: string[], whitePoint: string | undefined, fra
   const drawn = toHex(hexToRgb(band).map((v, c) => Math.min(fr[c], v * fr[c] / Math.max(1, wp[c]))));
   return {cornice: drawn, white: false, why: `cornice band ${band} is ${share.toFixed(2)} of the white frames ${whitePoint}: not white, drawn ${drawn}`};
 }
+
+/**
+ * Lean round 6: white detail drawn tan. nassau-145-152's lintel blocks, transom bands and frames are white paint that
+ * the golden-hour strip photographs as #b8b392; the author copies the measured frame hex "as seen" into frame, stone
+ * and band, and the kit draws those slots at their hex (only a measured WALL is carried to sunlit exposure), so every
+ * white detail came out tan. The fix carries each accent hex through the strip's white balance: per channel
+ * x DRAWN_WHITE / the strip's white frames (the gain capped at ACCENT_BALANCE.maxGain, so a dull grey stays grey and a
+ * dark band stays dark), never past 255. A white frame lands on the kit's `white` swatch; a cream or grey detail keeps
+ * its relation to the white. A swatch name is the author's classification and is left alone. Pure.
+ */
+export const ACCENT_BALANCE = {slots: ['frame', 'stone', 'band', 'sash', 'cornice'] as const, drawnWhite: '#ece9e0', maxGain: 1.6} as const;
+export function balanceAccent(hex: string, stripWhite: string): string {
+  if (!/^#[0-9a-f]{6}$/i.test(hex) || !/^#[0-9a-f]{6}$/i.test(stripWhite)) return hex;
+  const c = hexToRgb(hex), w = hexToRgb(stripWhite), d = hexToRgb(ACCENT_BALANCE.drawnWhite);
+  return toHex(c.map((v, i) => Math.min(255, v * Math.min(ACCENT_BALANCE.maxGain, d[i] / Math.max(1, w[i])))));
+}
+/** The palette's accent slots carried through the strip white balance (balanceAccent); a new object. */
+export function balanceAccents<T extends Record<string, unknown>>(pal: T, stripWhite: string | undefined): T {
+  if (!stripWhite) return pal;
+  const out: Record<string, unknown> = {...pal};
+  for (const k of ACCENT_BALANCE.slots) if (typeof out[k] === 'string') out[k] = balanceAccent(out[k] as string, stripWhite);
+  return out as T;
+}

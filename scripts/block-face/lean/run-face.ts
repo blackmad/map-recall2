@@ -157,7 +157,9 @@ export async function runFace(face: string, o: RunOptions = {}) {
     if (k === (o.patchRounds ?? 2)) break;
     if (col.pass || !Number.isFinite(col.median)) {
       // Per-plot wall patch (wallTowardPhoto): plots facade-compare reads off the photo get their own brick.
-      const off = ff.plots.map((p, i) => ({p, w: run.walls[i]})).filter(x => x.w && !x.w.pass);
+      // Round 6: a `dark` (black paint) plot is drawn neutral on purpose; the photo's olive cast is not its hue, so it is
+      // never patched toward the photo (nassau-145-152 149/147A/150 read "too grey" against a golden-hour strip).
+      const off = ff.plots.map((p, i) => ({p, w: run.walls[i]})).filter(x => x.w && !x.w.pass && x.p.family !== 'dark');
       if (!off.length) break;
       for (const {p, w} of off) {
         const lp = fd.plots.find(x => x.pandId === p.pandId)!, d = fd.designs.find(x => x.id === lp.design)!;

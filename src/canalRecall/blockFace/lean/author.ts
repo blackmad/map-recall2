@@ -18,7 +18,7 @@ import type {PlotFacts} from './facts.ts';
 import {measuredDraft} from './facts.ts';
 import type {PartitionDesign} from './partition.ts';
 import {typeFromDesign, type LeanDesign, type LeanPlot} from './designs.ts';
-import {corniceTone} from './white.ts';
+import {balanceAccents, corniceTone} from './white.ts';
 
 export const PLOT_WALL_DE = 18;
 
@@ -157,11 +157,17 @@ export function measuredPalette(design: HouseDesign, plots: PlotFacts[]): HouseD
   const brick = walls.length ? medianHex(walls) : (plots.map(p => p.palette.wall).find(Boolean) ?? '#7a4a3a');
   const frames = plots.map(p => p.palette.frame).filter((h): h is string => !!h && luma(h) > 140);
   const stucco = pal.wallMaterial === 'stucco';
-  const whitePoint = !stucco && frames.length ? medianHex(frames) : undefined;
+  const stripWhite = frames.length ? medianHex(frames) : undefined, whitePoint = !stucco ? stripWhite : undefined;
+  // Round 6 (white.ts balanceAccent): the author's frame, stone, band and cornice hexes are read off the cast photo
+  // (nassau-145-152's white lintels and bands drew tan, #b8b392); carried through the strip's white balance first.
+  const bal = balanceAccents(pal, stripWhite);
   // Round 4 (white.ts): the cornice paint from the strip's cornice band against the white frames, not the author's hex.
-  const tone = corniceTone(plots.map(p => p.corniceBand).filter((h): h is string => !!h), whitePoint, typeof pal.frame === 'string' ? swatch(pal.frame) : undefined);
-  if (tone) pal.cornice = tone.cornice;
-  return {...pal, brick, ...(!stucco ? {wallTint: 'measured' as const} : {}), ...(whitePoint ? {whitePoint} : {})} as HouseDesign['palette'];
+  const tone = corniceTone(plots.map(p => p.corniceBand).filter((h): h is string => !!h), whitePoint, typeof bal.frame === 'string' ? swatch(bal.frame) : undefined);
+  if (tone) bal.cornice = tone.cornice;
+  // Round 6: a design whose plots all read `dark` (black or anthracite paint) is painted brick, not brick.
+  const families = plots.map(p => p.family).filter(Boolean);
+  if (families.length && families.every(f => f === 'dark') && (bal.wallMaterial === undefined || bal.wallMaterial === 'brick')) bal.wallMaterial = 'painted-brick';
+  return {...bal, brick, ...(!stucco ? {wallTint: 'measured' as const} : {}), ...(whitePoint ? {whitePoint} : {})} as HouseDesign['palette'];
 }
 
 /**
