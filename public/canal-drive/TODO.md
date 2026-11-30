@@ -20,6 +20,19 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs/handoffs/faces-and-smoothness-brief-20261129.md`. Executor: the faces-and-smoothness Opus session (worktree `faces-smoothness-20261129-3f82af`, port 4471). Fable only at the plan's five checkpoints. No API-billed model calls (`claude -p` on the subscription, local ollama, Jev within its caps).
 
 - **2026-11-30 evening: the Fable planner is closed (David: "stop eating through my fable credits").** The executor reports to David directly. It no longer spawns Fable for plan checkpoints, decides the face-tier cell format and rankings itself, and asks David before adding a description schema, a renderer or a perf metric the plan does not name. It also checks main's CI after each push.
+- **Overnight queue, 2026-11-30 → 12-01 (David asleep: "use good judgement"; surveys, landmarks and systemic browsing are welcome):**
+  - **Running:**
+    - the ring buurt survey and intake (`lane/ring-survey-20261130`, nice 15, stops at 35 GB free);
+    - road pop-in;
+    - grey world;
+    - the pose ranking (needs load under 6).
+  - **After the ranking's ALLDONE:**
+    - Felix Meritis (approved);
+    - landmark lane(s) for unmodelled famous or ornate canal and ring houses. The catalogue lacks the Gouden Bocht's Herengracht 475/476, the Kleine Trippenhuis, De Gecroonde Raep and Herengracht 502; verify each and rank by ride;
+    - a systemic-issues browse lane (ride the game at David's pose and look for city-wide rendering or measurement faults);
+    - plan step 3 (the schuyt blind rubric, ruysch instancing);
+    - restage hals.
+  - **Not without David:** the first batch, or any new schema, renderer or metric.
 - **Ring coverage, ordered plan (2026-11-30):**
   1. ~~Pilot bug lane~~ merged c5fe04d244 (see HISTORY). Koninginneweg's compile failure moved to step 2.
   2. ~~Recalibrate~~ merged 84e48e7bee: 8 of 9 goods stage, each with a repair list. nassau-139 is held on one cornice drawn 1.3 m high (plot 5, 158752), a real defect. Hartplein, koninginneweg (kit gaps: no stepped party wall between houses of different height), leliedwars and the old ruysch r1 are held. Judge flips fell from 10/39 to 0/39 with two samples. The hals row line is now per house (`isLowerHouse`, 0.8 m), but hals's staged lean.json must be restaged from its reline round before publishing. Lane spend: 1.09 M tokens. Next for David: a look at the current renders of the 8 staged goods before the first batch. Original item: Recalibrate the checks against David's 12 marks. They must stage his nine goods, hold hartplein, and still fail the old ruysch-307-393-r1 render. The rules are in the shared note `recalibration-brief-inputs-20261130.md`.
