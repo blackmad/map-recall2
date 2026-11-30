@@ -169,3 +169,15 @@ test('budget ladder: stone consoles go when nothing else applies (nassau 160273 
   const front = {...base.fronts[0], balconies: {storeys: [1], bays: [1], style: 'stone-console', rail: 'iron'}};
   assert.doesNotThrow(() => validateIntent({...base, fronts: [{...front, ...nextRung(front, ['surround-keystone', 'rail-iron', 'arch-solid', 'cornice-simple', 'no-band-floors'])!.changes}, ...base.fronts.slice(1)]}));
 });
+
+test('settleRefusals: a refused leaf already gone takes its part with it (schuyt d3: an empty sign text)', async () => {
+  const {settleRefusals} = await import('./author.ts');
+  const ans = {description: 'x', design: {fronts: [{id: 'front0', storeys: 3, bays: 3, gable: 'cornice', cornice: 'simple'}], roof: {material: 'slate'}, palette: {}}, plots: [{n: 1, ground: 'dark'}], rhythm: {}, schemaLimits: [],
+    grounds: {dark: {shopfront: {colour: '#1c1c1a', sign: {mount: 'fascia', text: ''}}}}} as unknown as AuthorAnswer;
+  const err = "front front0.shopfront.sign.text: 1..40 of A-Z a-z 0-9 & ' - . space";
+  const once = settleRefusals(ans, [err]);
+  assert.deepEqual((once.answer.grounds!.dark as any).shopfront.sign, {mount: 'fascia'});
+  const twice = settleRefusals(once.answer, [err]);
+  assert.equal((twice.answer.grounds!.dark as any).shopfront.sign, undefined);
+  assert.equal(twice.limits.length, 1);
+});

@@ -250,6 +250,9 @@ export function settleRefusals(answer: AuthorAnswer, errors: string[], plotOfPan
       if (/use basement "none"/.test(why)) { for (const h of holders) if (h && h.groundFront) h.basement = 'none'; limits.push({component: 'basement', what: `a ground front stands on the street: basement none (${why})`}); continue; }
       let dropped = false;
       for (const h of holders) dropped = del(h, path) || dropped;
+      // Round 5 (schuyt-18-34 d3): an empty sign text, dropped, leaves a sign the kit still refuses for want of its
+      // text; when the leaf is already gone the part that needs it goes (`shopfront.sign`).
+      if (!dropped && path.length > 1) for (const h of holders) dropped = del(h, path.slice(0, -1)) || dropped;
       if (dropped) limits.push({component: raw, what: `read but refused by the kit after repair, not drawn: ${why}`});
       continue;
     }
