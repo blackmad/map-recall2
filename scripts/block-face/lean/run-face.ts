@@ -35,9 +35,10 @@ import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
 import {leanContinuity} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
 import {compareRoundFits, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
-import {STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
+import {PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
-import {RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
+import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
+import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
 
 export {leanContinuity};
 
@@ -293,11 +294,15 @@ export async function runFace(face: string, o: RunOptions = {}) {
         {model: o.judgeModel, ledgerFace, stage: `judge-sample-${k}`, sample: k, images: judged.imageSet});
       if (more.answer) samples.push(more.answer);
     }
-    verdict = stageVerdict({plots: ff.plots.map((p, i) => ({n: i + 1, pandId: p.pandId})), checks: lastRun.checks, judge: samples, exposure: lastRun.exposure, colourRatios: lastRun.colour.ratios,
+    const parapetPlots = houseIntents(intent).map((h, i) => isParapetFront((h.fronts?.[0] ?? {}) as Record<string, unknown>) ? i + 1 : 0).filter(n => n);
+    verdict = stageVerdict({plots: ff.plots.map((p, i) => ({n: i + 1, pandId: p.pandId})), checks: lastRun.checks, judge: samples, exposure: lastRun.exposure, colourRatios: lastRun.colour.ratios, parapetPlots,
       eaves: lastRun.readings.map(r => ({pandId: r.pandId, stripM: r.stripEavesM, modelM: r.modelEavesM, bagM: ff.plots.find(p => p.pandId === r.pandId)?.eaves.bagM ?? null}))});
     state.stages.verdict = {rules: STAGE_RULES, verdict: verdict.verdict, holds: verdict.holds, samples: samples.length, perSample: verdict.misses.perSample, persistent: verdict.misses.persistent, share: verdict.misses.share,
       judgeSamples: samples.slice(1).map(a => ({verdict: a.verdict, plots: a.plots, identicalPlots: a.identicalPlots, note: a.note}))};
     state.repairList = verdict.repairs;
+    // A parapet front's roofline miss is a kit gap, filed for the kit lane (coordinator ruling 2026-11-30).
+    const gap = verdict.repairs.find(r => r.id === 'kit-gap');
+    if (gap) state.schemaLimits = [...(state.schemaLimits ?? []), {component: PARAPET_KIT_GAP.component, what: `${PARAPET_KIT_GAP.what} (plots ${gap.plots!.join(', ')})`}];
   }
   const numericOk = lastRun.checks.filter(c => !RECAL_CHECKS.includes(c.id)).every(c => c.pass);
   state.tokensByStage = Object.fromEntries(readLedger().filter(r => r.face === ledgerFace && !r.cached).reduce((m, r) => m.set(r.stage, (m.get(r.stage) ?? 0) + r.usage.total), new Map<string, number>()));

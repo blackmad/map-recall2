@@ -47,6 +47,9 @@ export const STRUCTURAL_TAGS: JudgeTag[] = ['roofline', 'gable', 'cornice', 'win
 /** Structural misses that mean a plot's outline is wrong on the sheet (footprint-vs-BAG shows there). */
 export const OUTLINE_TAGS: JudgeTag[] = ['roofline', 'house-count', 'not-drawn'];
 
+/** The kit gap a parapet front's roofline miss is filed under (coordinator ruling 2026-11-30). */
+export const PARAPET_KIT_GAP = {component: 'parapet', what: 'raised central parapet over lower wings drawn flat'} as const;
+
 export interface Finding { id: string; rule: string; what: string; plots?: number[] }
 export interface StageInput {
   plots: {n: number; pandId: string}[];
@@ -58,6 +61,12 @@ export interface StageInput {
   exposure?: (Exposure | null)[];
   /** Strip over drawn wall ratios (linear) by pand (selfCheck colourCheck). */
   colourRatios?: Record<string, number>;
+  /**
+   * Plots drawn as a parapet front (faceDefects.isParapetFront). Coordinator ruling 2026-11-30 on nassau-139-144: a
+   * `roofline` miss there (a raised central parapet over lower wings drawn as one flat top, which David marked good)
+   * is a kit gap on the repair list (`PARAPET_KIT_GAP`), never toward the hold share; gable or house-count misses still count.
+   */
+  parapetPlots?: number[];
   /** Per plot eaves: the strip read the gate used, the compiled eaves, the 3DBAG eaves. */
   eaves?: {pandId: string; stripM: number; modelM: number; bagM: number | null}[];
 }
@@ -67,13 +76,13 @@ export interface StageVerdict { verdict: 'stage' | 'hold'; holds: Finding[]; rep
 const median = (v: number[]) => { const s = v.filter(Number.isFinite).sort((a, b) => a - b); return s.length ? s[s.length >> 1] : NaN; };
 
 /** Rules 2 and 7: per sample, the plots with a structural miss (code-settled tags); persistent = named in `persist` samples. */
-export function plotMisses(samples: JudgeAnswer[], plots: number, r: StageRules = STAGE_RULES): PlotMisses {
+export function plotMisses(samples: JudgeAnswer[], plots: number, r: StageRules = STAGE_RULES, parapetPlots: number[] = []): PlotMisses {
   const tags = new Map<number, {tags: JudgeTag[]; seen: number}>();
   const perSample = samples.map(a => {
     const out: number[] = [];
     for (const p of codedPlots(a)) {
       if (p.tags.length) { const t = tags.get(p.n) ?? {tags: [], seen: 0}; t.tags = [...new Set([...t.tags, ...p.tags])]; tags.set(p.n, t); }
-      if (p.tags.some(t => STRUCTURAL_TAGS.includes(t))) { out.push(p.n); }
+      if (p.tags.some(t => STRUCTURAL_TAGS.includes(t) && !(t === 'roofline' && parapetPlots.includes(p.n)))) { out.push(p.n); }
     }
     return out;
   });
@@ -104,7 +113,7 @@ const inRange = (v: number | undefined, lo: number, hi: number) => v !== undefin
 export function stageVerdict(i: StageInput, r: StageRules = STAGE_RULES): StageVerdict {
   const holds: Finding[] = [], repairs: Finding[] = [];
   const nOf = (pand: string) => i.plots.find(p => p.pandId === pand || p.pandId.endsWith(pand))?.n ?? 0;
-  const misses = plotMisses(i.judge, i.plots.length, r);
+  const misses = plotMisses(i.judge, i.plots.length, r, i.parapetPlots ?? []);
   const outlineMiss = (n: number) => i.judge.length > 0 && misses.persistent.includes(n) && (misses.tags.get(n)?.tags ?? []).some(t => OUTLINE_TAGS.includes(t));
   const notDrawn = new Set((i.checks.find(c => c.id === 'plots-drawn' && !c.pass)?.detail.match(/plot (\d+)/g) ?? []).map(s => +s.slice(5)));
 
@@ -183,6 +192,8 @@ export function stageVerdict(i: StageInput, r: StageRules = STAGE_RULES): StageV
   // Rule 2: the judge.
   for (const [n, t] of [...misses.tags].sort((a, b) => a[0] - b[0]))
     repairs.push({id: 'judge', rule: '2', plots: [n], what: `plot ${n}: ${t.tags.join(', ')} (${t.seen}/${i.judge.length} samples structural)`});
+  const gap = [...misses.tags].filter(([n, t]) => t.tags.includes('roofline') && (i.parapetPlots ?? []).includes(n)).map(([n]) => n).sort((a, b) => a - b);
+  if (gap.length) repairs.push({id: 'kit-gap', rule: '2', plots: gap, what: `plots ${gap.join(', ')}: roofline on a parapet front, a kit gap (schemaLimits ${PARAPET_KIT_GAP.component}: ${PARAPET_KIT_GAP.what})`});
   const differ = i.judge.filter(a => a.identicalPlots === 'drawn-different').length;
   if (differ) repairs.push({id: 'identical-plots-differ', rule: '2', what: `plots of one design drawn differently (${differ}/${i.judge.length} samples)`});
   if (misses.share > r.plotMissHoldShare) holds.push({id: 'judge', rule: '2', plots: misses.persistent, what: `${misses.persistent.length}/${i.plots.length} plots (${Math.round(misses.share * 100)} %) miss in ${Math.min(r.persistSamples, i.judge.length)} of ${i.judge.length} samples: ${misses.persistent.map(n => `${n} ${(misses.tags.get(n)?.tags ?? []).filter(t => STRUCTURAL_TAGS.includes(t)).join('/')}`).join(', ')}`});

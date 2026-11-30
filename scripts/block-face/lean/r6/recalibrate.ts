@@ -16,6 +16,8 @@ import {colourCheck, dormersOnRoofCheck, type CheckResult, type PlotReading} fro
 import {faceVerdict, type JudgeAnswer} from '../../../../src/canalRecall/blockFace/lean/judge.ts';
 import {legacyVerdict, plotMisses, STAGE_RULES, stageVerdict, type StageInput} from '../../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import {readLedger} from '../../../lib/modelCall.ts';
+import {houseIntents} from '../../../../src/canalRecall/blockFace/intent.ts';
+import {isParapetFront} from '../../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const SAMPLES = +(arg('samples') ?? 3), CALLS = !process.argv.includes('--no-calls');
@@ -38,7 +40,9 @@ for (const face of FACE_IDS) {
   const lean = fs.existsSync(path.join(FACES, face, 'lean.json')) ? readJson(path.join(FACES, face, 'lean.json')) : null;
   const strip = readJson(path.join(FACES, face, 'strip.json'));
   // ruysch-307-393-r1: the auto-placed install judged in calibration; its round is artifacts/lean-faces/ruysch-307-393-r1/lane.
-  const dir = face === 'ruysch-307-393-r1' ? path.join(LEAN_OUT, face, 'lane') : lean?.stages?.selfCheck?.at(-1)?.dir;
+  // --round=<face>:<dir name> scores another round of a face (hals-69-79:reline, the row-line fix).
+  const override = (arg('round') ?? '').split(',').map(x => x.split(':')).find(([f]) => f === face)?.[1];
+  const dir = override ? path.join(LEAN_OUT, face, override) : face === 'ruysch-307-393-r1' ? path.join(LEAN_OUT, face, 'lane') : lean?.stages?.selfCheck?.at(-1)?.dir;
   if (!dir || !fs.existsSync(path.join(dir, 'self-check.json'))) { console.log(`${face}: no self-check round (${lean?.status ?? 'no run'}: ${lean?.why ?? ''})`); rows.push({face, mark: MARKS[face]?.mark ?? null, note: MARKS[face]?.note ?? '', old: pilot?.status ?? lean?.status ?? '-', oldWhy: pilot?.why ?? '', legacy: '-', verdict: '-', holds: [lean?.why ?? 'no render'], repairs: [], shares: [], persistentShare: NaN, samples: [], input: null as any, dir: ''}); continue; }
   const sc = readJson(path.join(dir, 'self-check.json')), report = readJson(path.join(dir, 'report.json')), intent = readJson(path.join(dir, 'intent.json'));
   const readings: PlotReading[] = sc.readings;
@@ -51,7 +55,7 @@ for (const face of FACE_IDS) {
   // Sample 1: the run's final judge answer; samples 2..SAMPLES drawn on the same images.
   const samples: JudgeAnswer[] = [];
   const j0 = lean?.stages?.judge;
-  if (j0?.plots && face !== 'ruysch-307-393-r1') samples.push({plots: j0.plots, identicalPlots: j0.identicalPlots, verdict: j0.verdict, note: j0.note});
+  if (j0?.plots && face !== 'ruysch-307-393-r1' && !override) samples.push({plots: j0.plots, identicalPlots: j0.identicalPlots, verdict: j0.verdict, note: j0.note});
   // A round never judged (ruysch-307-393-r1's lane compile) gets its images from the first sample's call.
   let images: {path: string; what: string}[] | undefined = imagesOf(dir);
   if (!images.length) images = undefined;
@@ -66,7 +70,7 @@ for (const face of FACE_IDS) {
   }
   const bag = (i: number) => lean?.stages?.facts?.plots?.[i]?.eaves?.bagM ?? null;
   const input: StageInput = {plots: strip.spans.map((s: any, i: number) => ({n: i + 1, pandId: s.pandId})), checks, judge: samples.slice(0, STAGE_RULES.judgeSamples), exposure: d.exposure,
-    colourRatios: colourCheck(readings).ratios, eaves: readings.map((r, i) => ({pandId: r.pandId, stripM: r.stripEavesM, modelM: r.modelEavesM, bagM: bag(i)}))};
+    colourRatios: colourCheck(readings).ratios, parapetPlots: houseIntents(intent).map((h: any, i: number) => isParapetFront(h.fronts?.[0] ?? {}) ? i + 1 : 0).filter((n: number) => n), eaves: readings.map((r, i) => ({pandId: r.pandId, stripM: r.stripEavesM, modelM: r.modelEavesM, bagM: bag(i)}))};
   const v = stageVerdict(input), legacy = legacyVerdict({checks: stored, judge: samples.slice(0, 1)});
   rows.push({face, mark: MARKS[face]?.mark ?? null, note: MARKS[face]?.note ?? '', old: pilot?.status ?? lean?.status ?? (face === 'ruysch-307-393-r1' ? 'calibration: expect hold' : '-'), oldWhy: pilot?.why ?? '',
     legacy: legacy.verdict, verdict: v.verdict, holds: v.holds.map(h => `${h.id} [${h.rule}]: ${h.what}`), repairs: v.repairs.map(h => `${h.id} [${h.rule}]: ${h.what}`),

@@ -3,7 +3,8 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {legacyVerdict, parseColumnEntries, parseGates, plotMisses, STAGE_RULES, stageVerdict, type StageInput} from './stageVerdict.ts';
+import {isLowerHouse, ROW_SPLIT_M} from './continuity.ts';
+import {PARAPET_KIT_GAP, legacyVerdict, parseColumnEntries, parseGates, plotMisses, STAGE_RULES, stageVerdict, type StageInput} from './stageVerdict.ts';
 import {isParapetFront, parapetRoofCheck, renderGaps, stripExposure, stripGapCheck} from './faceDefects.ts';
 import {chordOverFrontCurve, frontCurves} from '../bayOutline.ts';
 import type {JudgeAnswer, JudgeTag} from './judge.ts';
@@ -150,4 +151,27 @@ test('koninginneweg-5-13: a rounded corner and a cut corner are squared to the f
   assert.ok(Math.abs(n2.fronts[0].widthM - 6.16) < 0.01);
   // Centimetre jitter at a front end is not a curve.
   assert.equal(frontCurves({...facts, fronts: [{...facts.fronts[0], chainRD: [[0, 0], [2, 0.05], [10, 0.12]], endpointsRD: [[0, 0], [10, 0.12]]}]}).length, 0);
+});
+
+test('ruling 1 (nassau-139): roofline on a parapet front is a kit gap, not a hold; a gable miss there still counts', () => {
+  const tags = {3: ['roofline'], 4: ['roofline'], 5: ['roofline'], 6: ['roofline']} as Record<number, JudgeTag[]>;
+  assert.equal(stageVerdict(base(6, {judge: [sample(6, tags), sample(6, tags)]})).verdict, 'hold');
+  const v = stageVerdict(base(6, {judge: [sample(6, tags), sample(6, tags)], parapetPlots: [3, 4, 5, 6]}));
+  assert.equal(v.verdict, 'stage'); assert.deepEqual(v.misses.persistent, []);
+  assert.deepEqual(v.repairs.find(f => f.id === 'kit-gap')?.plots, [3, 4, 5, 6]);
+  assert.equal(PARAPET_KIT_GAP.component, 'parapet');
+  const g = {3: ['gable'], 4: ['house-count'], 5: ['roofline'], 6: ['roofline']} as Record<number, JudgeTag[]>;
+  const w = stageVerdict(base(6, {judge: [sample(6, g), sample(6, g)], parapetPlots: [3, 4, 5, 6]}));
+  assert.deepEqual(w.misses.persistent, [3, 4]);
+});
+
+test('ruling 5 (hals-69-79): a house the strip and 3DBAG both put > 0.8 m under the row line is not lifted to it', () => {
+  assert.equal(ROW_SPLIT_M, 0.8);
+  // 164121 / 166205: line 14.8 m, strip 13.8 / 13.1 m, 3DBAG 12.74 / 11.87 m.
+  assert.ok(isLowerHouse(14.8, {useM: 13.8, bagM: 12.74}));
+  assert.ok(isLowerHouse(14.8, {useM: 13.1, bagM: 11.87}));
+  // 3DBAG low but the strip near the line: a row house, lifted.
+  assert.ok(!isLowerHouse(14.8, {useM: 14.4, bagM: 12.9}));
+  // Strip low but 3DBAG at the line (an occluded or mis-read cornice): lifted.
+  assert.ok(!isLowerHouse(14.8, {useM: 13.5, bagM: 14.6}));
 });
