@@ -560,23 +560,44 @@ export const GLASS_TINT_CELL_MEAN = (() => {
   return sum / (GLASS_TINT_CELL_W * GLASS_TINT_CELL_H);
 })();
 /**
- * Lightness floor of a measured glass colour: about the stock pane's mean as the game draws it (85,102,113 ÷ shade,
- * L 0.39). Glass colour measured from a crop is the glass under that day's sky, not a material: an overcast crop reads
- * panes near-black (Waagdragerhof's #3a4650, L 0.27), while on a ride glass shows the sky like every other window. So
- * the measured hue and saturation are kept and the lightness is max(measured, 0.40); pale reflective glass
- * (Houthavenkade's columns #8e9ea4, L 0.60) keeps its own. A 0.5 blend with the stock mean was rejected: it still
- * draws half the overcast darkness, darker than every unmeasured window beside it, which is what the user objected to.
+ * The stock (unmeasured) pane's lightness as the game draws it (85,102,113 ÷ shade, L 0.39), the floor every unmeasured
+ * window keeps. Until 2026-12-01 it was also the floor of measured glass (2026-10-14: "glass colour measured from a crop
+ * is the glass under that day's sky", so the measured hue was lifted to L 0.40); David ruled on 2026-12-01 that
+ * measured glass draws as measured (lane dark-glass-20261202): in the street panoramas panes read 0.31-0.48 of the
+ * window frames' brightness (25th / 95th percentile luma in the window: Herengracht 476 0.31, Nassaukade 310 0.40,
+ * Herengracht 475 0.44, Schuytstraat 20 0.46, Bloemgracht 160 0.48 from 25 m, blurred), the lifted and stock panes drew
+ * 0.46-0.58 in game, washing out the white frames that carry the canal-house look; measured and kit glass now draw
+ * 0.27-0.48. The stock pane stays the floor of unmeasured glass: in game it reads 0.46-0.50 of its frames, at the top of
+ * the photo range, so a window without a colour never goes black. An authored kit glass colour (a face
+ * kit's or recipe's `#2a3a42`, not measured per pand) is drawn the same way but never lighter than this: a pale tint on
+ * a kit glass slot is a shop or door colour that landed on glazing (`#ece9e0_glass` on the Kinkerstraat faces), not a
+ * reading of the pane.
  */
-export const MEASURED_GLASS_MIN_L = 0.40;
+export const STOCK_GLASS_L = 0.40;
 /**
- * A measured glass colour: hue and saturation of the authored hex at L >= MEASURED_GLASS_MIN_L, divided by the
- * measured-glass cell mean so cell x tint lands on it. Beyond the palest the full-strength pane can reach (the cell
- * mean, ~0.62 per channel) the tint is scaled down as a whole, so the hue holds.
+ * A measured glass colour: the authored hex as measured, divided by the measured-glass cell mean so cell x tint lands
+ * on it. Beyond the palest the full-strength pane can reach (the cell mean, ~0.62 per channel) the tint is scaled down
+ * as a whole, so the hue holds.
  */
 export function cityMeasuredGlassTint(hex: string): string {
-  const [h, s, l] = rgbToHsl(hexToRgb(hex)), lifted = l >= MEASURED_GLASS_MIN_L ? hexToRgb(hex) : hslToRgb([h, s, MEASURED_GLASS_MIN_L]);
-  const raw = lifted.map(v => v / (GLASS_TINT_CELL_MEAN / 255)), over = Math.max(1, ...raw.map(v => v / 255));
+  const raw = hexToRgb(hex).map(v => v / (GLASS_TINT_CELL_MEAN / 255)), over = Math.max(1, ...raw.map(v => v / 255));
   return rgbToHex(raw.map(v => Math.min(255, Math.round(v / over))) as RGB);
+}
+/** An authored (kit, unmeasured) glass colour as the look draws it: its hue and saturation, lightness at most STOCK_GLASS_L. */
+export function authoredGlassHex(hex: string): string {
+  const [h, s, l] = rgbToHsl(hexToRgb(hex));
+  return l <= STOCK_GLASS_L ? rgbToHex(hexToRgb(hex)) : rgbToHex(hslToRgb([h, s, STOCK_GLASS_L]));
+}
+/**
+ * The tint source a glass slot is drawn with. Measured glass stays measured; an explicit glass slot with an authored
+ * tint (a block face's or recipe's palette glass: `materialSlot: 'glass'`, `tint`, no `materialSlotSource: 'inferred'`)
+ * is drawn as measured too, at `authoredGlassHex`, instead of the stock blue-grey pane that ignored its colour. Glass
+ * found from a material name (inferred, and the landmark builders' tags, which keep `materialSlotSource: 'inferred'`)
+ * keeps the stock pane: that is the floor for unmeasured glass. Off the glass slot the source is unchanged.
+ */
+export function glassSlotTint(slot: string, tint: string, source: TintSource | undefined, inferred: boolean): { tint: string; source: TintSource | undefined } {
+  if (slot !== 'glass' || source === MEASURED_TINT_SOURCE || inferred) return { tint, source };
+  return { tint: authoredGlassHex(tint), source: MEASURED_TINT_SOURCE };
 }
 /** Mean of the stone cell (slotCells.ts `paintStoneCanvas`: 228 +- 8 noise) as a 0..1 multiplier. */
 export const STONE_CELL_MEAN = 228 / 255;

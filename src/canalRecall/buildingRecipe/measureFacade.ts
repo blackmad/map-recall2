@@ -152,8 +152,8 @@ export interface FacadeMeasurement {
   /**
    * Median colour of the dark not-wall cells. This is the glass under that crop's sky, not a material: panes are
    * mirrors, so an overcast crop reads them near-black (Waagdragerhof 198 #3a4650, Apollohal #46545c) and a sunny one
-   * shows the sky or the street opposite. The game look keeps the measured hue and lifts the lightness to the stock
-   * pane's (look/palette.ts `MEASURED_GLASS_MIN_L`, `cityMeasuredGlassTint`); do not darken or lighten it here.
+   * shows the sky or the street opposite. Until 2026-12-01 the game look lifted it to the stock pane's lightness; it
+   * now draws it as measured (look/palette.ts `cityMeasuredGlassTint`, `STOCK_GLASS_L`); do not darken or lighten it here.
    */
   glass: {raw: Rgb; normalised: Rgb; hex: string; rawHex: string; cells: number} | null;
   trim: {normalised: Rgb; hex: string; cells: number} | null;

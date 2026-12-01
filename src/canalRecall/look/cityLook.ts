@@ -40,7 +40,7 @@
 import { modelWallFloorOn, modelWallTint } from './modelWallFloor.ts';
 import { installThinFade } from './thinFade.ts';
 import { optOutFog } from './depthFade.ts';
-import { CITY_BRICK_LIGHTNESS, CITY_ROOF, PERIOD_FROM, PHOTO_WALL_CELL_MEAN, SLOT_CELL, SLOT_TILE_M, cityTint, isMeasuredTint, type TintSource, hexToRgb, hslToRgb, rgbToHex, rgbToHsl, type MaterialSlot, type SlotCell } from './palette.ts';
+import { CITY_BRICK_LIGHTNESS, CITY_ROOF, PERIOD_FROM, PHOTO_WALL_CELL_MEAN, SLOT_CELL, SLOT_TILE_M, cityTint, glassSlotTint, isMeasuredTint, type TintSource, hexToRgb, hslToRgb, rgbToHex, rgbToHsl, type MaterialSlot, type SlotCell } from './palette.ts';
 import { inferMaterialSlot, isMaterialSlot, isWhiteWord, INFERRED_SLOT_SOURCE } from './materialSlotInference.ts';
 import { paintBrick20Canvas, paintBrickCanvas, paintDoorCanvas, paintGlassCanvas, paintGlassTintCanvas, paintStoneCanvas, paintStuccoCanvas, paintWhiteCanvas, paintWhiteStuccoCanvas, roofCanvas } from './slotCells.ts';
 import { HIGHLIGHT_GLSL, highlightDefines } from './highlight.ts';
@@ -148,7 +148,7 @@ export const SLOT_LAYERS: readonly SlotLayer[] = [
   // canal brick's gain, so it renders lighter by that ratio; the white render is gained to its mean like stucco.
   { cell: 'brick20', tileM: SLOT_TILE_M.brick, clampUv: false, litGain: LIFT * CITY_LIT_LEVEL, skyTint: false },
   { cell: 'whiteStucco', tileM: SLOT_TILE_M.stucco, clampUv: false, litGain: WHITE_STUCCO_GAIN * CITY_LIT_LEVEL, skyTint: false },
-  // 2026-10-14: measured glass (`tintSource: 'measured'`): the stock pane in grey at full strength, tinted to the measured hue with L >= 0.40 (palette.ts `glassTintCellValue`, `cityMeasuredGlassTint`: glass keeps the sky).
+  // 2026-10-14: measured glass (`tintSource: 'measured'`): the stock pane in grey at full strength, tinted to the measured colour (palette.ts `glassTintCellValue`, `cityMeasuredGlassTint`; the L >= 0.40 floor went 2026-12-01). An authored kit glass tint samples it too (`glassSlotTint`).
   { cell: 'glassTint', tileM: SLOT_TILE_M.glass, clampUv: true, litGain: 1, skyTint: true },
 ];
 export const SLOT_LAYER_COUNT = SLOT_LAYERS.length;
@@ -164,7 +164,7 @@ export type SlotVariantHints = {
   /**
    * `measured`: the tint is a surveyed colour. Brick/accent skip the city clamp (palette.ts `cityMeasuredWallTint`) and
    * always sample the canal brick, whose mean that tint divides by (the lighter 20th-century cell drew a measured wall
-   * 0.02-0.03 L light); glass samples the grey measured-glass pane in the measured hue, lifted to the stock pane's lightness (`cityMeasuredGlassTint`).
+   * 0.02-0.03 L light); glass samples the grey measured-glass pane in the measured colour (`cityMeasuredGlassTint`).
    */
   source?: TintSource;
   /** The white a measured tint was recorded under (the `tintWhitePoint` glTF extra), for the sunny look's exposure. */
@@ -906,14 +906,18 @@ export function slotForMaterial(material: any, infer: boolean, glassReflect: boo
   // `?glassReflect=1`: a material tagged reflective glass is glass whatever slot it falls back to without the flag
   // (Room Mate Aitana's curtain wall is a pale `paint` panel today because flat glass read as dark cladding).
   if (glassReflect && isGlassFinish(ud[GLASS_FINISH_EXTRA]) && isMaterialSlot(ud.materialSlot) && typeof ud.tint === 'string') {
-    const measured = ud.materialSlot === 'glass' && ud.tintSource === 'measured';
-    return { slot: 'glass', tint: ud.tint, inferred: ud.materialSlotSource === INFERRED_SLOT_SOURCE, ...(measured ? { source: 'measured' as const } : {}), glassFinish: ud[GLASS_FINISH_EXTRA] };
+    const inferred = ud.materialSlotSource === INFERRED_SLOT_SOURCE;
+    const glass = glassSlotTint('glass', ud.tint, ud.materialSlot === 'glass' && ud.tintSource === 'measured' ? 'measured' : undefined, inferred || ud.materialSlot !== 'glass');
+    return { slot: 'glass', tint: glass.tint, inferred, ...(glass.source ? { source: glass.source } : {}), glassFinish: ud[GLASS_FINISH_EXTRA] };
   }
   if (isMaterialSlot(ud.materialSlot) && typeof ud.tint === 'string') {
     // Inferred extras written into a GLB only take part under the flag (they are, here).
     // The wall rule (wallRule.ts, `?wallRule=1`) reads a record or measured wall tint as measured.
-    const measured = ruledSlotSource(ud.materialSlot, ud.tint, ud.tintSource === 'measured' ? 'measured' : undefined) === 'measured';
-    return { slot: ud.materialSlot, tint: ud.tint, inferred: ud.materialSlotSource === INFERRED_SLOT_SOURCE, ...(measured ? { source: 'measured' as const } : {}), ...(measured && typeof ud.tintWhitePoint === 'string' ? { white: ud.tintWhitePoint } : {}), ...(ud.windowGrid === true ? { windowGrid: true as const } : {}) };
+    // Glass: an authored kit glass colour is drawn like a measured one, never lighter than the stock pane (palette.ts `glassSlotTint`).
+    const inferred = ud.materialSlotSource === INFERRED_SLOT_SOURCE;
+    const ruled = glassSlotTint(ud.materialSlot, ud.tint, ruledSlotSource(ud.materialSlot, ud.tint, ud.tintSource === 'measured' ? 'measured' : undefined), inferred);
+    const measured = ruled.source === 'measured';
+    return { slot: ud.materialSlot, tint: ruled.tint, inferred, ...(measured ? { source: 'measured' as const } : {}), ...(measured && typeof ud.tintWhitePoint === 'string' ? { white: ud.tintWhitePoint } : {}), ...(ud.windowGrid === true ? { windowGrid: true as const } : {}) };
   }
   if (!infer || slotIneligible(material) || !material.color) return null;
   const tint = '#' + material.color.getHexString();

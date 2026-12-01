@@ -1568,6 +1568,18 @@
     if (Object.keys(options).length) return compact([[0, eavesM], [left, shoulderM], ...capPoints, [right, shoulderM], [widthM, eavesM]]);
     return [[0, eavesM], [left, shoulderM], [left, topM], [right, topM], [right, shoulderM], [widthM, eavesM]];
   }
+  function steppedPointProfile(width, eaves, top, left, steps, pointShare) {
+    positive(width, steps);
+    finite(eaves, top, left, pointShare);
+    if (!Number.isInteger(steps) || steps < 1 || left <= 0 || left >= width / 2 || top <= eaves || pointShare <= 0 || pointShare >= 1) throw new Error("Invalid stepped point crown");
+    const shoulder = eaves + (top - eaves) * (1 - pointShare), out = [[0, eaves]];
+    for (let i = 1; i <= steps; i++) {
+      const x = round(left * i / steps, 4), y = round(eaves + (shoulder - eaves) * i / steps, 4);
+      out.push([x, out.at(-1)[1]], [x, y]);
+    }
+    const lefts = out.slice(1);
+    return [...out, [round(width / 2, 4), round(top, 4)], ...lefts.reverse().map(([x, y]) => [round(width - x, 4), y]), [width, eaves]];
+  }
   var neckShare = (f4) => f4.crownNeckWidth ?? (f4.gable === "bell" ? 0.46 : 0.5);
   var capRiseOf = (f4, rise, width) => f4.crownCap === "flat" ? 0 : f4.crownCapRatio !== void 0 ? Math.min(f4.crownCapRatio * width * neckShare(f4), rise * 0.4) : f4.gable === "bell" ? Math.min(0.6, rise * 0.15) : Math.min(0.45, rise * 0.1);
   var capWidthOf = (f4, neck) => f4.crownCapWidth === void 0 ? neck : neck * f4.crownCapWidth;
@@ -1612,8 +1624,12 @@
         return canalhouseCrownProfile("punt", width, eaves, top, 0, eaves, 0);
       case "spout":
         return canalhouseCrownProfile("tuit", width, eaves, top, width * 0.34, top - Math.min(0.7, rise * 0.15), 0);
-      case "step":
-        return canalhouseCrownProfile("trap", width, eaves, top, width * 0.3, eaves, f4.crownSteps ?? clamp2(Math.round(rise / 1.4), 2, 5));
+      case "step": {
+        const steps = f4.crownSteps ?? clamp2(Math.round(rise / 1.4), 2, 5);
+        if (f4.crownStepCap !== "point" && f4.crownStepNeck === void 0) return canalhouseCrownProfile("trap", width, eaves, top, width * 0.3, eaves, steps);
+        const left = f4.crownStepNeck === void 0 ? width * 0.3 : width * (1 - f4.crownStepNeck) / 2;
+        return f4.crownStepCap === "point" ? steppedPointProfile(width, eaves, top, left, steps, f4.crownStepPointRise ?? 0.35) : canalhouseCrownProfile("trap", width, eaves, top, left, eaves, steps);
+      }
       // Flanks: `crownShoulder` (measured off the strip, gableFromStrip `flankCurvature`), default concave. The kit drew
       // every neck (power 0.6) and bell (quarter sine) flank convex, the inverse of the claw pieces and bell flares on the
       // photos (user, 2026-10-16); every flank measured on the six bell/neck faces reads concave.
@@ -14225,7 +14241,7 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
     // canal brick's gain, so it renders lighter by that ratio; the white render is gained to its mean like stucco.
     { cell: "brick20", tileM: SLOT_TILE_M.brick, clampUv: false, litGain: LIFT * CITY_LIT_LEVEL, skyTint: false },
     { cell: "whiteStucco", tileM: SLOT_TILE_M.stucco, clampUv: false, litGain: WHITE_STUCCO_GAIN * CITY_LIT_LEVEL, skyTint: false },
-    // 2026-10-14: measured glass (`tintSource: 'measured'`): the stock pane in grey at full strength, tinted to the measured hue with L >= 0.40 (palette.ts `glassTintCellValue`, `cityMeasuredGlassTint`: glass keeps the sky).
+    // 2026-10-14: measured glass (`tintSource: 'measured'`): the stock pane in grey at full strength, tinted to the measured colour (palette.ts `glassTintCellValue`, `cityMeasuredGlassTint`; the L >= 0.40 floor went 2026-12-01). An authored kit glass tint samples it too (`glassSlotTint`).
     { cell: "glassTint", tileM: SLOT_TILE_M.glass, clampUv: true, litGain: 1, skyTint: true }
   ];
   var SLOT_LAYER_COUNT = SLOT_LAYERS.length;
