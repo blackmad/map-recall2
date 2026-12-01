@@ -3192,77 +3192,77 @@
  },
  "haparandaweg-902-950": {
   "lod2": {
-   "sourceHash": "08bbb5afa02a6771",
+   "sourceHash": "312e1026c3cb3f11",
    "buildVersion": 6,
-   "bytes": 7384,
+   "bytes": 7496,
    "triangles": 252
   }
  },
  "haparandaweg-650-706": {
-  "sourceHash": "0238fd0b70e128ff",
+  "sourceHash": "3c7b2842748e1793",
   "buildVersion": 2,
-  "bytes": 38000,
+  "bytes": 38112,
   "triangles": 1875,
   "lod2": {
-   "sourceHash": "0238fd0b70e128ff",
+   "sourceHash": "3c7b2842748e1793",
    "buildVersion": 6,
-   "bytes": 11424,
+   "bytes": 11536,
    "triangles": 446
   }
  },
  "haparandaweg-708-744": {
   "lod2": {
-   "sourceHash": "93161a2fea7eaaed",
+   "sourceHash": "477cfeea16a6b93f",
    "buildVersion": 6,
-   "bytes": 9388,
+   "bytes": 9500,
    "triangles": 368
   }
  },
  "haparandaweg-746-786": {
   "lod2": {
-   "sourceHash": "0a203537f621bc8f",
+   "sourceHash": "a3e2d9100feb1883",
    "buildVersion": 6,
-   "bytes": 6272,
+   "bytes": 6496,
    "triangles": 170
   }
  },
  "haparandaweg-870-900": {
-  "sourceHash": "096faadbd3087afa",
+  "sourceHash": "88b60ba1f6400909",
   "buildVersion": 2,
-  "bytes": 30444,
+  "bytes": 30664,
   "triangles": 919,
   "lod2": {
-   "sourceHash": "096faadbd3087afa",
+   "sourceHash": "88b60ba1f6400909",
    "buildVersion": 6,
-   "bytes": 11344,
+   "bytes": 11564,
    "triangles": 407
   }
  },
  "haparandaweg-952-1002": {
-  "sourceHash": "d0c351045d289a86",
+  "sourceHash": "5de4b14e68fd6d6a",
   "buildVersion": 2,
-  "bytes": 25688,
+  "bytes": 25908,
   "triangles": 1327,
   "lod2": {
-   "sourceHash": "d0c351045d289a86",
+   "sourceHash": "5de4b14e68fd6d6a",
    "buildVersion": 6,
-   "bytes": 10576,
+   "bytes": 10800,
    "triangles": 618
   }
  },
  "haparandaweg-788-868": {
   "lod2": {
-   "sourceHash": "8073532d86b175be",
+   "sourceHash": "23e8aa8175b7e9b1",
    "buildVersion": 6,
-   "bytes": 5960,
+   "bytes": 6068,
    "triangles": 165
   }
  },
  "haparandaweg-65": {
   "lod2": {
-   "sourceHash": "98edd4b045ac2c7e",
+   "sourceHash": "4732077c3090f256",
    "buildVersion": 6,
-   "bytes": 8248,
+   "bytes": 8356,
    "triangles": 322
   }
  },
