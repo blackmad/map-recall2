@@ -95,6 +95,7 @@ import { uploadArrayMips, type ArrayMipUploadResult } from './look/arrayMipUploa
 import { AtlasAerialSwitch, atlasAerialEnabled, atlasAerialMeasureOnly, chunkLodEstimate, focalPxOf } from './look/atlasAerial.js';
 import { isAerialView } from './rendererShared/aerialView.js';
 import { hitchBegin, hitchEnd } from './engine/hitchRecorder.js';
+import { loadSliceOn } from './engine/loadSlice.js';
 
 /** A query flag's raw value, or null (tolerates a page without URLSearchParams). */
 function pageFlag(name: string): string | null {
@@ -414,6 +415,9 @@ function chunkAnchor(lift: GroundLift): [number, number] | null {
  * (docs/perf-motion-stutter-20261016.md). Staged, the old chunk keeps drawing until the new one swaps in.
  */
 export const INSTALL_BUDGET_MS = 4;
+const sameList = (a: readonly Feature[] | undefined, b: readonly Feature[]): boolean => !!a && (a === b || (a.length === b.length && a.every((f, i) => f === b[i])));
+/** ms of the sliced regroup (`?loadSlice=regroup`) a frame: the publish stages' slice. */
+const REGROUP_SLICE_MS = 3;
 /**
  * Chunk geometry the main thread installs (and the GPU then uploads) per frame, bytes of typed arrays
  * (engine/worldStreamer.ts FrameBudget, lane L4). The first chunk of a frame always installs, as before; small
@@ -483,6 +487,7 @@ export class ThreeBuildings {
     if (!this.ready) this.atlasSliceMs = RESTORE_TEXTURE_SLICE_MS;
     // Installs, one budgeted drain per animation frame, also go on timers while the hold waits: frames came 0.3-0.9 s
     // apart behind the loading screen. Back to frames once nothing is left to install.
+    if (this.regroupJob) this.stepRegroup(Infinity);
     if (this.staged.length || this.pending.length || this.inflight.size) this.installHurried = true;
   }
   private installHurried = false;
@@ -1039,16 +1044,55 @@ export class ThreeBuildings {
   /** The resident building set from the tile streamer; rebuilds only chunks whose features changed. */
   setFeatures(features: readonly Feature[]): void {
     hitchBegin();
-    try { this.setFeaturesNow(features); } finally { hitchEnd('features-set'); }
+    try { this.setFeaturesNow(features); } finally { hitchEnd('features-set', 0, this.regroupPhase); }
   }
+  /**
+   * `?loadSlice=regroup` (lane regroup-slice 2026-12-01): the call groups and drops at once, and the rest (the resident
+   * diff, the context index, each group's neighbours and the rebuild queue) runs `REGROUP_SLICE_MS` a frame after it
+   * (stepRegroup). A whole-set regroup (the baked gate applying, ~41k buildings) was 20-67 ms in one frame. Nothing new is
+   * drawn until its chunk rebuilds, as before; a group's rebuild is only queued a few frames later.
+   */
+  private readonly regroupSliced = loadSliceOn('regroup');
+  /** The call's dominant phase (the features-set mark's label): diff, group, contexts or commit. */
+  private regroupPhase: string | null = null;
+  /** Recent calls and slices over 4 ms, with their phases (diagnostics; `__canalRecallThreeBuildings.regroupLog`). */
+  readonly regroupLog: { t: number; phases: Record<string, number>; groups: number; regrouped: number; sliced: boolean }[] = [];
+  private noteRegroup(t0: number, phases: Record<string, number>, groups: number, regrouped: number, sliced: boolean): void {
+    let top = '', ms = -1;
+    for (const k in phases) if (phases[k] > ms) { ms = phases[k]; top = k; }
+    this.regroupPhase = top || null;
+    let total = 0;
+    for (const k in phases) total += phases[k];
+    if (total < 4) return;
+    this.regroupLog.push({ t: Math.round(t0), phases: Object.fromEntries(Object.entries(phases).map(([k, v]) => [k, Math.round(v * 10) / 10])), groups, regrouped, sliced });
+    if (this.regroupLog.length > 400) this.regroupLog.splice(0, 100);
+  }
+  /**
+   * The sliced rest of a call: the resident lists to diff (every call since the last job finished, so a cached context
+   * computed against a list a later call replaced is still checked), the groups in order, and each context key's answer.
+   */
+  private regroupJob: { diffs: [readonly Feature[], readonly Feature[]][]; changes: [number, number, number, number][] | null; entries: [string, Feature[]][]; i: number; contexts: Map<string, Feature[]> } | null = null;
+  private regroupScheduled = false;
   private setFeaturesNow(features: readonly Feature[]): void {
+    const t0 = performance.now();
+    const sliced = this.regroupSliced;
+    const job = this.regroupJob;
+    let diffs: [readonly Feature[], readonly Feature[]][] = [];
+    if (sliced && job) {
+      // Unfinished: its changes (or the diffs it has yet to compute) are still owed to the groups it did not reach.
+      if (job.changes) this.carriedChanges = job.changes; else diffs = job.diffs.slice();
+    } else this.carriedChanges = null;
     if (features !== this.lastFeatures) {
       // The index is built only if some group's context must be recomputed (contextFor).
       this.contextIndex = undefined;
       this.contextFeatures = features;
-      const changed = this.tilesPublish ? changedBySegments(this.lastFeatures, features) : null;
-      this.contextChanges = changed ? changed.map(f => this.boundsFor(f)) : this.changedBoxes(this.lastFeatures, features);
-    } else this.contextChanges = [];
+      if (sliced) diffs.push([this.lastFeatures, features]);
+      else {
+        const changed = this.tilesPublish ? changedBySegments(this.lastFeatures, features) : null;
+        this.contextChanges = changed ? changed.map(f => this.boundsFor(f)) : this.changedBoxes(this.lastFeatures, features);
+      }
+    } else if (!sliced) this.contextChanges = [];
+    const t1 = performance.now();
     // `?tilesPublish` (segmentedGrouping.ts, default on): the streamer's list carries its tiles, each grouped once and
     // reused until a detail tile, baked cell or houseboat id it reads changes. Same groups, same order, same lists.
     const segments = this.tilesPublish ? segmentsOf(features) : null;
@@ -1067,26 +1111,111 @@ export class ThreeBuildings {
       // Houseboats ride along with the resident building tiles, one chunk per tile.
       if (this.boatTiles.size) for (const feature of features) { const g = this.groupOf(feature); if (g.tile !== null && this.boatTiles.has(g.tile)) groups.set(BOAT_PREFIX + g.tile, NO_SOURCE); }
     }
+    const t2 = performance.now();
     this.lastFeatures = features;
     this.sourceGroups = groups;
     this.coarseIndex.clear();
     for (const key of groups.keys()) if (key.startsWith(COARSE_PREFIX)) this.coarseIndex.add(key);
-    const same = (a: readonly Feature[] | undefined, b: readonly Feature[]) => !!a && (a === b || (a.length === b.length && a.every((f, i) => f === b[i])));
     for (const key of [...this.chunks.keys(), ...this.inflight.keys()]) if (!groups.has(key)) { this.dropChunk(key, true); this.inflight.delete(key); this.inflightOptions.delete(key); this.gens.set(key, (this.gens.get(key) ?? 0) + 1); }
     for(const key of this.contextGroups.keys()) if(!groups.has(key)) this.contextGroups.delete(key);
-    const contexts = new Map<string, Feature[]>();
-    for (const [key, list] of groups) {
-      const contextKey = key.startsWith(EXTRAS_PREFIX) ? `near:${key.slice(EXTRAS_PREFIX.length)}` : key;
-      let context = contexts.get(contextKey);
-      if (!context) { context = key === KIT_KEY || key.startsWith(BOAT_PREFIX) ? [] : this.cachedContextFor(contextKey, list); contexts.set(contextKey, context); }
-      const previousContext=this.contextGroups.get(key);
-      this.contextGroups.set(key,context);
-      const flying = this.inflight.get(key);
-      if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list))) continue;
-      this.pending.push(key, () => this.rebuild(key, list));
+    const regrouped = this.grouper?.lastRegrouped ?? 0;
+    if (sliced) {
+      // Groups whose own buildings changed first: they rebuild whatever their context, and one whose cells the baked gate
+      // just gave back has nothing drawn until it does. The rest only check whether a neighbour came or went.
+      const changed: [string, Feature[]][] = [], rest: [string, Feature[]][] = [];
+      for (const entry of groups) {
+        const [key, list] = entry, flying = this.inflight.get(key), source = flying ?? this.chunks.get(key)?.source;
+        (source && sameList(source, list) ? rest : changed).push(entry);
+      }
+      this.regroupJob = { diffs, changes: null, entries: changed.concat(rest), i: 0, contexts: new Map() };
+      const t3 = performance.now();
+      this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2 }, groups.size, regrouped, true);
+      if (this.installHurried) this.stepRegroup(Infinity, false); else this.scheduleRegroup();
+      return;
     }
+    const t3 = performance.now();
+    const contexts = new Map<string, Feature[]>();
+    for (const [key, list] of groups) this.regroupEntry(key, list, contexts);
     for (const k of [...this.contextCache.keys()]) if (!contexts.has(k)) this.contextCache.delete(k);
+    const t4 = performance.now();
     this.pump();
+    this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2, contexts: t4 - t3 }, groups.size, regrouped, false);
+  }
+  /** One group: its context (deduplicated by context key), and a rebuild unless its list and context are unchanged. */
+  private regroupEntry(key: string, list: Feature[], contexts: Map<string, Feature[]>): void {
+    const same = sameList;
+    const contextKey = key.startsWith(EXTRAS_PREFIX) ? `near:${key.slice(EXTRAS_PREFIX.length)}` : key;
+    let context = contexts.get(contextKey);
+    if (!context) { context = key === KIT_KEY || key.startsWith(BOAT_PREFIX) ? [] : this.cachedContextFor(contextKey, list); contexts.set(contextKey, context); }
+    const previousContext=this.contextGroups.get(key);
+    this.contextGroups.set(key,context);
+    const flying = this.inflight.get(key);
+    if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list))) return;
+    this.pending.push(key, () => this.rebuild(key, list));
+  }
+  /** Changes owed by an unfinished job that a newer call replaced (its groups not yet reached must still see them). */
+  private carriedChanges: [number, number, number, number][] | null = null;
+  private scheduleRegroup(): void {
+    if (this.regroupScheduled) return;
+    this.regroupScheduled = true;
+    const run = () => { this.regroupScheduled = false; if (this.regroupJob) this.stepRegroup(this.installHurried ? Infinity : REGROUP_SLICE_MS); };
+    if (this.installHurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
+  }
+  /** One slice of the regroup job (`budgetMs` Infinity: to the end). */
+  private stepRegroup(budgetMs: number, mark = true): void {
+    const job = this.regroupJob;
+    if (!job) return;
+    const t0 = performance.now(), deadline = t0 + budgetMs;
+    const phases: Record<string, number> = {};
+    if (mark) hitchBegin();
+    try {
+      if (!job.changes) {
+        const out: [number, number, number, number][] = this.carriedChanges ? this.carriedChanges.slice() : [];
+        this.carriedChanges = null;
+        for (const [prev, next] of job.diffs) {
+          const changed = this.tilesPublish ? changedBySegments(prev, next) : null;
+          if (changed) for (const f of changed) out.push(this.boundsFor(f));
+          else for (const b of this.changedBoxes(prev, next)) out.push(b);
+        }
+        job.changes = out;
+        phases.diff = performance.now() - t0;
+        // The diff of a whole new resident list is a frame's worth on its own.
+        if (performance.now() > deadline - REGROUP_SLICE_MS / 2) return;
+      }
+      this.contextChanges = job.changes;
+      const t1 = performance.now();
+      let indexMs = 0;
+      const n = job.entries.length;
+      while (job.i < n) {
+        const [key, list] = job.entries[job.i];
+        const contextKey = key.startsWith(EXTRAS_PREFIX) ? `near:${key.slice(EXTRAS_PREFIX.length)}` : key;
+        if (!job.contexts.has(contextKey) && key !== KIT_KEY && !key.startsWith(BOAT_PREFIX)) {
+          const held = this.heldContext(contextKey, list);
+          if (held) job.contexts.set(contextKey, held);
+          else if (!(this.contextIndex ??= new BuildingContextIndex(this.contextFeatures, f => this.boundsFor(f), true)).complete) {
+            // A miss needs the context index: built a slice at a time first.
+            const ti = performance.now();
+            const done = this.contextIndex.fill(deadline);
+            indexMs += performance.now() - ti;
+            if (!done) break;
+          }
+        }
+        this.regroupEntry(key, list, job.contexts);
+        job.i++;
+        if (performance.now() > deadline) break;
+      }
+      phases.index = indexMs;
+      phases.contexts = performance.now() - t1 - indexMs;
+      if (job.i >= n) {
+        for (const k of [...this.contextCache.keys()]) if (!job.contexts.has(k)) this.contextCache.delete(k);
+        this.regroupJob = null;
+      }
+      this.pump();
+    } finally {
+      this.noteRegroup(t0, phases, job.entries.length, 0, true);
+      if (mark) hitchEnd('features-set', 0, `regroup ${this.regroupPhase ?? ''}`.trim());
+      if (this.regroupJob) this.scheduleRegroup();
+    }
   }
 
   /**
@@ -1766,13 +1895,19 @@ export class ThreeBuildings {
     for (const f of previous) if (!after.has(f)) out.push(this.boundsFor(f));
     return out;
   }
-  private cachedContextFor(cacheKey: string, source: readonly Feature[]): Feature[] {
+  /** The cached context of `cacheKey` when still valid for `source` and the current changes, else null. */
+  private heldContext(cacheKey: string, source: readonly Feature[]): Feature[] | null {
     const held = this.contextCache.get(cacheKey);
     const PAD = 1e-6;
     if (held && held.boats === this.boatIds && (held.source === source || held.source.length === source.length && held.source.every((f, i) => f === source[i]))) {
       const [x0, y0, x1, y1] = held.box;
       if (!this.contextChanges.some(b => b[2] >= x0 - PAD && b[0] <= x1 + PAD && b[3] >= y0 - PAD && b[1] <= y1 + PAD)) return held.context;
     }
+    return null;
+  }
+  private cachedContextFor(cacheKey: string, source: readonly Feature[]): Feature[] {
+    const held = this.heldContext(cacheKey, source);
+    if (held) return held;
     const context = this.contextFor(source);
     const box: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
     for (const f of source) { const b = this.boundsFor(f); if (b[0] < box[0]) box[0] = b[0]; if (b[1] < box[1]) box[1] = b[1]; if (b[2] > box[2]) box[2] = b[2]; if (b[3] > box[3]) box[3] = b[3]; }
@@ -2695,7 +2830,7 @@ export class ThreeBuildings {
    */
   get loadingCount(): number {
     if (!this.visible || this.view.zoom() < MIN_ZOOM) return 0;
-    return this.pending.length + this.inflight.size + this.staged.length + (!this.ready && this.textureSets.size ? 1 : 0);
+    return this.pending.length + this.inflight.size + this.staged.length + (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob ? 1 : 0);
   }
 
   /**
@@ -2708,7 +2843,7 @@ export class ThreeBuildings {
   loadingWithin(ringM: number): number {
     if (!this.visible || this.view.zoom() < MIN_ZOOM) return 0;
     const keys = [...this.pending.keys(), ...this.inflight.keys(), ...this.staged.map(job => job.key)];
-    let n = !this.ready && this.textureSets.size ? 1 : 0;
+    let n = (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob ? 1 : 0);
     for (const key of new Set(keys)) if (chunkKeyDistanceM(key, this.rider, TILE_ZOOM) <= ringM) n++;
     return n;
   }

@@ -7,14 +7,14 @@ import { stepScan } from './liftRestart';
 test('?loadSlice: default ground, trees and publish, =all every part, =0 none, a list the listed parts, the window switch when the URL is silent', () => {
   assert.deepEqual([...loadSliceParts('')].sort(), ['ground', 'publish', 'trees']);
   assert.deepEqual([...loadSliceParts('?loadSlice=1')].sort(), ['ground', 'publish', 'trees']);
-  assert.deepEqual([...loadSliceParts('?loadSlice=all')].sort(), ['bases', 'ground', 'publish', 'trees']);
+  assert.deepEqual([...loadSliceParts('?loadSlice=all')].sort(), ['bases', 'ground', 'publish', 'regroup', 'trees']);
   assert.equal(loadSliceParts('?a=1&loadSlice=0').size, 0);
   assert.equal(loadSliceParts('?loadSlice=off').size, 0);
   assert.deepEqual([...loadSliceParts('?loadSlice=ground,trees')].sort(), ['ground', 'trees']);
   assert.deepEqual([...loadSliceParts('?loadSlice=bases,nope')], ['bases']);
   assert.equal(loadSliceParts('', false).size, 0);
   assert.deepEqual([...loadSliceParts('', 'trees')], ['trees']);
-  assert.equal(loadSliceParts('?loadSlice=all', false).size, 4, 'the URL wins');
+  assert.equal(loadSliceParts('?loadSlice=all', false).size, 5, 'the URL wins');
 });
 
 test('liftRanges with checkMask 3 stops within 4 slow bases of the deadline and ends where an unbounded lift does', () => {

@@ -12,6 +12,9 @@
  * - `publish` (lane publish-wave 2026-12-01): the building-tile publish wave staged across frames (publishStages.ts): the
  *   facade layer's per-building cache warmed in slices, then the facade regroup, the pyramidal roofs and the overview
  *   footprints one frame each, instead of `features-set` and `tiles-publish deliver` in one frame.
+ * - `regroup` (lane regroup-slice 2026-12-01): a facade regroup groups and drops in its call, and the resident diff, the
+ *   context index and each group's neighbours run 3 ms a frame after it (threeBuildingsBrowser.ts stepRegroup); a whole-set
+ *   regroup was 20-67 ms in one frame.
  *
  * Default: `ground`, `trees` and `publish` (publish since 2026-12-01: 3 quiet interleaved pairs at David's pose, the wave per
  * frame p90 11-13 ms off, 4-6 ms on; long frames holding features-set and tiles-publish together 45-85 off, 10-13 on; frame
@@ -21,8 +24,8 @@
  * part off; `?loadSlice=all` every part on; `?loadSlice=ground,bases` exactly the listed parts. A worker has no query
  * string: the default there (its answers are the same either way).
  */
-export type LoadSlicePart = 'ground' | 'trees' | 'bases' | 'publish';
-const PARTS: readonly LoadSlicePart[] = ['ground', 'trees', 'bases', 'publish'];
+export type LoadSlicePart = 'ground' | 'trees' | 'bases' | 'publish' | 'regroup';
+const PARTS: readonly LoadSlicePart[] = ['ground', 'trees', 'bases', 'publish', 'regroup'];
 /** The parts on when nothing says otherwise. */
 export const LOAD_SLICE_DEFAULT: readonly LoadSlicePart[] = ['ground', 'trees', 'publish'];
 
