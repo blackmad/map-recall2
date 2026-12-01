@@ -949,14 +949,14 @@
   }
  },
  "de-bijenkorf": {
-  "sourceHash": "3997d133fbb0e19a",
+  "sourceHash": "e208c26e9c9a46b1",
   "buildVersion": 2,
-  "bytes": 78392,
+  "bytes": 78496,
   "triangles": 4497,
   "lod2": {
-   "sourceHash": "3997d133fbb0e19a",
+   "sourceHash": "e208c26e9c9a46b1",
    "buildVersion": 6,
-   "bytes": 30236,
+   "bytes": 30340,
    "triangles": 1485
   }
  },
