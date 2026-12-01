@@ -1,0 +1,127 @@
+{
+ "street": "Wijde Kerksteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177734",
+   "addresses": [
+    "Wijde Kerksteeg 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 101",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000939385"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268016496,
+     "lngLat": [
+      4.896958,
+      52.3744577
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101",
+      "addr:postcode": "1012HZ",
+      "addr:street": "Warmoesstraat",
+      "contact:instagram": "bodycult.nl",
+      "email": "warmoes@bodycult.nl",
+      "name": "Bodycult",
+      "opening_hours": "Mo-Su 11:00-22:00",
+      "phone": "+31 20 779 9254",
+      "shop": "tattoo",
+      "website": "https://www.bodycult.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253729",
+   "addresses": [
+    "Wijde Kerksteeg 3",
+    "Wijde Kerksteeg 3A",
+    "Wijde Kerksteeg 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wijde Kerksteeg 3",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000868647"
+    },
+    {
+     "address": "Wijde Kerksteeg 3A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 50,
+     "bagId": "0363010003713720"
+    },
+    {
+     "address": "Wijde Kerksteeg 3B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010003713721"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177726",
+   "addresses": [
+    "Wijde Kerksteeg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wijde Kerksteeg 5",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000868649"
+    },
+    {
+     "address": "Wijde Kerksteeg 5",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010003713722"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285561,
+     "lngLat": [
+      4.8971852,
+      52.3744305
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012GW",
+      "addr:street": "Wijde Kerksteeg",
+      "amenity": "fast_food",
+      "contact:instagram": "highsnackamsterdam",
+      "name": "High Snack",
+      "opening_hours": "Su-Th 12:00-03:00; Fr-Sa 12:00-04:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,459 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168399",
+   "addresses": [
+    "Spuistraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 80-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000817051"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721523160,
+     "lngLat": [
+      4.8915489,
+      52.3755984
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "80-H",
+      "addr:postcode": "1012TX",
+      "addr:street": "Spuistraat",
+      "amenity": "cafe",
+      "name": "Mediterrané coffeeshop",
+      "note": "Dutch Coffeeshop (marihuana)",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168400",
+   "addresses": [
+    "Spuistraat 78",
+    "Spuistraat 78A",
+    "Spuistraat 78B",
+    "Spuistraat 78C",
+    "Spuistraat 78D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 78",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 420,
+     "bagId": "0363010000984696"
+    },
+    {
+     "address": "Spuistraat 78A",
+     "use": "kantoorfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012094425"
+    },
+    {
+     "address": "Spuistraat 78B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012094426"
+    },
+    {
+     "address": "Spuistraat 78C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012094427"
+    },
+    {
+     "address": "Spuistraat 78D",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010012094428"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168541",
+   "addresses": [
+    "Spuistraat 74A",
+    "Spuistraat 74C",
+    "Spuistraat 74D",
+    "Spuistraat 74E",
+    "Spuistraat 74B",
+    "Spuistraat 76B",
+    "Spuistraat 76C",
+    "Spuistraat 76D",
+    "Spuistraat 76A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 74A",
+     "use": "industriefunctie",
+     "areaM2": 93,
+     "bagId": "0363010000817040"
+    },
+    {
+     "address": "Spuistraat 74C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000817042"
+    },
+    {
+     "address": "Spuistraat 74D",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000817043"
+    },
+    {
+     "address": "Spuistraat 74E",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000817044"
+    },
+    {
+     "address": "Spuistraat 76B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000817046"
+    },
+    {
+     "address": "Spuistraat 76C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000817047"
+    },
+    {
+     "address": "Spuistraat 76D",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000817048"
+    },
+    {
+     "address": "Spuistraat 76A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000960384"
+    },
+    {
+     "address": "Spuistraat 74B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010003714287"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168542",
+   "addresses": [
+    "Spuistraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 72-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000817037"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168538",
+   "addresses": [
+    "Spuistraat 64A",
+    "Spuistraat 64C",
+    "Spuistraat 64G",
+    "Spuistraat 64K",
+    "Spuistraat 64D",
+    "Spuistraat 64E",
+    "Spuistraat 64F",
+    "Spuistraat 64B",
+    "Spuistraat 64H",
+    "Spuistraat 66C",
+    "Spuistraat 66E",
+    "Spuistraat 66F",
+    "Spuistraat 66G",
+    "Spuistraat 66K",
+    "Spuistraat 66M",
+    "Spuistraat 66N",
+    "Spuistraat 66A",
+    "Spuistraat 66B",
+    "Spuistraat 66D",
+    "Spuistraat 66H",
+    "Spuistraat 66L",
+    "Spuistraat 68A",
+    "Spuistraat 68B",
+    "Spuistraat 68C",
+    "Spuistraat 68D",
+    "Spuistraat 68E",
+    "Spuistraat 68F",
+    "Spuistraat 70A",
+    "Spuistraat 70B",
+    "Spuistraat 70D",
+    "Spuistraat 70E",
+    "Spuistraat 70F",
+    "Spuistraat 70C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 64A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000817013"
+    },
+    {
+     "address": "Spuistraat 64C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000817015"
+    },
+    {
+     "address": "Spuistraat 64G",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000817019"
+    },
+    {
+     "address": "Spuistraat 64K",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000817021"
+    },
+    {
+     "address": "Spuistraat 66C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000817024"
+    },
+    {
+     "address": "Spuistraat 66E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000817026"
+    },
+    {
+     "address": "Spuistraat 66F",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000817027"
+    },
+    {
+     "address": "Spuistraat 66G",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000817028"
+    },
+    {
+     "address": "Spuistraat 66K",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000817030"
+    },
+    {
+     "address": "Spuistraat 66M",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000817032"
+    },
+    {
+     "address": "Spuistraat 66N",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000817033"
+    },
+    {
+     "address": "Spuistraat 68A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000817034"
+    },
+    {
+     "address": "Spuistraat 70A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000817035"
+    },
+    {
+     "address": "Spuistraat 68B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000990538"
+    },
+    {
+     "address": "Spuistraat 68C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000990539"
+    },
+    {
+     "address": "Spuistraat 68D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000990540"
+    },
+    {
+     "address": "Spuistraat 68E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000990541"
+    },
+    {
+     "address": "Spuistraat 68F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000990542"
+    },
+    {
+     "address": "Spuistraat 70B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000990543"
+    },
+    {
+     "address": "Spuistraat 70D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000990544"
+    },
+    {
+     "address": "Spuistraat 70E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000990545"
+    },
+    {
+     "address": "Spuistraat 70F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000990546"
+    },
+    {
+     "address": "Spuistraat 70C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000990547"
+    },
+    {
+     "address": "Spuistraat 64D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000817016"
+    },
+    {
+     "address": "Spuistraat 64E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000817017"
+    },
+    {
+     "address": "Spuistraat 64F",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000817018"
+    },
+    {
+     "address": "Spuistraat 66A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000817022"
+    },
+    {
+     "address": "Spuistraat 66B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000817023"
+    },
+    {
+     "address": "Spuistraat 66D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000817025"
+    },
+    {
+     "address": "Spuistraat 66H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000817029"
+    },
+    {
+     "address": "Spuistraat 64B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000817014"
+    },
+    {
+     "address": "Spuistraat 66L",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000817031"
+    },
+    {
+     "address": "Spuistraat 64H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000817020"
+    }
+   ],
+   "units": 33,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175111",
+   "addresses": [
+    "Spuistraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 62-H",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010000817009"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522635,
+     "lngLat": [
+      4.8920282,
+      52.3759729
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "62-1",
+      "addr:postcode": "1012TW",
+      "addr:street": "Spuistraat",
+      "name": "Wild Romance",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

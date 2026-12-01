@@ -1,0 +1,223 @@
+{
+ "street": "Raamsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172050",
+   "addresses": [
+    "Raamsteeg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamsteeg 6",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000787618"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722212490,
+     "lngLat": [
+      4.8886425,
+      52.3701526
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012VZ",
+      "addr:street": "Raamsteeg",
+      "name": "Traiterie Chef",
+      "opening_hours": "Mo-Th 16:00-01:00; Fr-Sa 12:00-03:00; Su 12:00-22:30",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "node",
+     "id": 2722212542,
+     "lngLat": [
+      4.8886269,
+      52.3702334
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1012VZ",
+      "addr:street": "Raamsteeg",
+      "name": "Margarida",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171291",
+   "addresses": [
+    "Raamsteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamsteeg 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000787615"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 359239780,
+     "lngLat": [
+      4.8887186,
+      52.3702533
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012VZ",
+      "addr:street": "Raamsteeg",
+      "amenity": "pub",
+      "craft_beer": "yes",
+      "name": "Cafe Gollem",
+      "website": "https://cafegollem.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1369880156,
+     "lngLat": [
+      4.8887158,
+      52.3701709
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012VZ",
+      "addr:street": "Raamsteeg",
+      "name": "Scissorhands",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "node",
+     "id": 2722208444,
+     "lngLat": [
+      4.8887646,
+      52.3701851
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012VZ",
+      "addr:street": "Raamsteeg",
+      "name": "Eduard van Dishoeck",
+      "shop": "antiques",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171292",
+   "addresses": [
+    "Raamsteeg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamsteeg 2",
+     "use": "kantoorfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000787613"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722208740,
+     "lngLat": [
+      4.8887881,
+      52.37027
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012VZ",
+      "addr:street": "Raamsteeg",
+      "brand": "&tea",
+      "brand:website": "https://andtea.nl/",
+      "name": "&tea",
+      "old_name": "10-27 Ten Twentyseven; Juice brothers",
+      "shop": "tea",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://andtea.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2722210727,
+     "lngLat": [
+      4.8888617,
+      52.3701984
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "274-H",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "contact:facebook": "https://www.facebook.com/people/Bakkerij-Egstorf/100069674407947/",
+      "contact:instagram": "hansegstorf",
+      "name": "Hans Egstorf",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "phone": "+31 20 623 2338",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.hansegstorf.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  }
+ ]
+}

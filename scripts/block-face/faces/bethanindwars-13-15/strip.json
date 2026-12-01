@@ -1,0 +1,87 @@
+{
+ "face": "bethanindwars-13-15",
+ "image": "staging/block-face/bethanindwars-13-15/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 337,
+ "height": 641,
+ "groundNAP": 0.942,
+ "heightM": 16.02,
+ "frame": {
+  "midRD": [
+   121680.78218750001,
+   487171.22575000004
+  ],
+  "uRD": [
+   -0.46461785564033603,
+   -0.8855112919777905
+  ],
+  "nRD": [
+   -0.8855112919777905,
+   0.46461785564033603
+  ]
+ },
+ "x0M": -4.2,
+ "x1M": 4.21,
+ "date": "2025-01-14",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012571502",
+   "x0M": -4.2,
+   "x1M": -0.01,
+   "px": [
+    0,
+    168
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012178201",
+   "x0M": -0.01,
+   "x1M": 4.21,
+   "px": [
+    168,
+    337
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2016-06-09": 0,
+  "2025-07-03": 0,
+  "2022-12-15": 0,
+  "2019-05-10": 0,
+  "2017-03-29": 0,
+  "2025-01-14": 0,
+  "2019-05-16": 0,
+  "2022-09-05": 0,
+  "2019-01-14": 0,
+  "2020-01-10": 0,
+  "2021-03-08": 0,
+  "2020-04-21": 0,
+  "2018-05-07": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012178201": [
+    "TMX7315120208-000073_pano_0003_000278 2016-06-09 0/5"
+   ]
+  },
+  "unseen": [
+   "0363100012571502",
+   "0363100012178201"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 571502, 178201"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

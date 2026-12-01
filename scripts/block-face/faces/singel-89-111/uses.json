@@ -1,0 +1,563 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169146",
+   "addresses": [
+    "Singel 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 89",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000809800"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168540",
+   "addresses": [
+    "Singel 91D",
+    "Singel 91A",
+    "Singel 91B",
+    "Singel 91C",
+    "Singel 91E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 91A",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000944211"
+    },
+    {
+     "address": "Singel 91B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000944212"
+    },
+    {
+     "address": "Singel 91C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000946692"
+    },
+    {
+     "address": "Singel 91E",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012072033"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253987",
+   "addresses": [
+    "Singel 93B",
+    "Singel 93F",
+    "Singel 93A",
+    "Singel 93C",
+    "Singel 93D",
+    "Singel 93G",
+    "Singel 93E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 93B",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010010953572"
+    },
+    {
+     "address": "Singel 93F",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010010953574"
+    },
+    {
+     "address": "Singel 93A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010010953575"
+    },
+    {
+     "address": "Singel 93C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010010953576"
+    },
+    {
+     "address": "Singel 93D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010010953577"
+    },
+    {
+     "address": "Singel 93G",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010010953578"
+    },
+    {
+     "address": "Singel 93E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010010953573"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168410",
+   "addresses": [
+    "Singel 95",
+    "Singel 95A",
+    "Singel 95E",
+    "Singel 95C",
+    "Singel 95D",
+    "Singel 95B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 95",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 587,
+     "bagId": "0363010000809804"
+    },
+    {
+     "address": "Singel 95A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010003758270"
+    },
+    {
+     "address": "Singel 95E",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010003758272"
+    },
+    {
+     "address": "Singel 95C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010003758273"
+    },
+    {
+     "address": "Singel 95D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003758274"
+    },
+    {
+     "address": "Singel 95B",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010003758271"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168409",
+   "addresses": [
+    "Singel 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 97",
+     "use": "woonfunctie",
+     "areaM2": 314,
+     "bagId": "0363010000809806"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180436",
+   "addresses": [
+    "Singel 99A",
+    "Singel 99B",
+    "Singel 99C",
+    "Singel 99D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 99A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000809808"
+    },
+    {
+     "address": "Singel 99C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012156832"
+    },
+    {
+     "address": "Singel 99D",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010012156833"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180421",
+   "addresses": [
+    "Singel 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 101-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000809811"
+    },
+    {
+     "address": "Singel 101-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000809812"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721518184,
+     "lngLat": [
+      4.8912919,
+      52.3758577
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101-H",
+      "addr:postcode": "1012VG",
+      "addr:street": "Singel",
+      "amenity": "restaurant",
+      "check_date": "2024-06-29",
+      "indoor_seating": "yes",
+      "name": "Singel",
+      "opening_hours": "Tu-Fr \"on request\"; Sa-Su 13:00-17:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 771 0915",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.singel101.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180422",
+   "addresses": [
+    "Singel 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 103-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000809818"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721518262,
+     "lngLat": [
+      4.8912408,
+      52.3758211
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103-H",
+      "addr:postcode": "1012VG",
+      "addr:street": "Singel",
+      "amenity": "cafe",
+      "branch": "Singel",
+      "brand": "Greenwoods",
+      "brand:website": "https://greenwoods.eu",
+      "email": "singel@greenwoods.eu",
+      "indoor_seating": "yes",
+      "name": "Greenwoods",
+      "opening_hours": "Mo-Th 08:30-15:30; Fr-Su 08:30-16:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 623 7071",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://greenwoods.eu/restaurant/singel/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168408",
+   "addresses": [
+    "Singel 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 105-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000809821"
+    },
+    {
+     "address": "Singel 105-1",
+     "use": "kantoorfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000809828"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12117260840,
+     "lngLat": [
+      4.8911899,
+      52.3757826
+     ],
+     "tags": {
+      "name": "L'Atelier",
+      "shop": "tailor"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168407",
+   "addresses": [
+    "Singel 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 107",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000639130"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168032",
+   "addresses": [
+    "Singel 109A",
+    "Singel 109B",
+    "Singel 109L",
+    "Singel 109M",
+    "Singel 109C",
+    "Singel 109F",
+    "Singel 109K",
+    "Singel 109N",
+    "Singel 109P",
+    "Singel 109R",
+    "Singel 109S",
+    "Singel 109D",
+    "Singel 109E",
+    "Singel 109G",
+    "Singel 109H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 109A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000593603"
+    },
+    {
+     "address": "Singel 109B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000593604"
+    },
+    {
+     "address": "Singel 109L",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000689299"
+    },
+    {
+     "address": "Singel 109M",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000689300"
+    },
+    {
+     "address": "Singel 109C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000689578"
+    },
+    {
+     "address": "Singel 109F",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000689579"
+    },
+    {
+     "address": "Singel 109K",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000785882"
+    },
+    {
+     "address": "Singel 109N",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000850360"
+    },
+    {
+     "address": "Singel 109P",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000850361"
+    },
+    {
+     "address": "Singel 109R",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000944368"
+    },
+    {
+     "address": "Singel 109S",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000944369"
+    },
+    {
+     "address": "Spuistraat 82",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000948620"
+    },
+    {
+     "address": "Singel 109D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000618115"
+    },
+    {
+     "address": "Singel 109E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000618116"
+    },
+    {
+     "address": "Singel 109G",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000679852"
+    },
+    {
+     "address": "Singel 109H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000679853"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180277",
+   "addresses": [
+    "Singel 111K",
+    "Singel 111A",
+    "Singel 111C",
+    "Singel 111D",
+    "Singel 111E",
+    "Singel 111F",
+    "Singel 111G",
+    "Singel 111H",
+    "Singel 111B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 111K",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000809853"
+    },
+    {
+     "address": "Singel 111A",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000940961"
+    },
+    {
+     "address": "Singel 111C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000940963"
+    },
+    {
+     "address": "Singel 111D",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000940964"
+    },
+    {
+     "address": "Singel 111E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000940965"
+    },
+    {
+     "address": "Singel 111F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000940966"
+    },
+    {
+     "address": "Singel 111G",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000940967"
+    },
+    {
+     "address": "Singel 111H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000940968"
+    },
+    {
+     "address": "Singel 111B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000940962"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,1391 @@
+{
+ "street": "Damstraat",
+ "seed": "0363100012179141",
+ "members": [
+  "0363100012179141",
+  "0363100012167912",
+  "0363100012167921",
+  "0363100012180386",
+  "0363100012165293"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012179141 (face continues: 179138)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165121",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012165124",
+   "reason": "frontage 183.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012165125",
+   "reason": "frontage 189.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012165126",
+   "reason": "frontage 93.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012165127",
+   "reason": "frontage 176.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012165128",
+   "reason": "frontage 137.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012165129",
+   "reason": "sightline to Damstraat crosses 0363100012179174"
+  },
+  {
+   "pandId": "0363100012165369",
+   "reason": "frontage 56.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012165370",
+   "reason": "frontage 114.2 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012165372",
+   "reason": "frontage 73.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012165687",
+   "reason": "frontage 71.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167472",
+   "reason": "frontage 57.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167473",
+   "reason": "frontage 92.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167520",
+   "reason": "frontage 143.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167525",
+   "reason": "frontage 155.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167568",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012167569",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012167570",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012167571",
+   "reason": "frontage 187.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167572",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012167573",
+   "reason": "frontage 150.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167574",
+   "reason": "frontage 138.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167575",
+   "reason": "frontage 122.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167576",
+   "reason": "frontage 139.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167579",
+   "reason": "frontage 155.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167906",
+   "reason": "frontage 74.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167907",
+   "reason": "frontage 45.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167909",
+   "reason": "frontage 39.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167913",
+   "reason": "frontage 112.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167916",
+   "reason": "sightline to Damstraat crosses 0363100012167915"
+  },
+  {
+   "pandId": "0363100012167917",
+   "reason": "frontage 40.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167918",
+   "reason": "frontage 45.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167919",
+   "reason": "frontage 56.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167920",
+   "reason": "frontage 78.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012165051",
+   "reason": "frontage 184.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167972",
+   "reason": "frontage 122.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167973",
+   "reason": "frontage 167.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168047",
+   "reason": "frontage 193.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168048",
+   "reason": "frontage 188.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168049",
+   "reason": "frontage 171.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168050",
+   "reason": "frontage 184.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168052",
+   "reason": "frontage 78.2 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012165371",
+   "reason": "frontage 137.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168116",
+   "reason": "frontage 58.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168529",
+   "reason": "frontage 106.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168530",
+   "reason": "frontage 146.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168531",
+   "reason": "frontage 118.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168532",
+   "reason": "sightline to Damstraat crosses 0363100012167911"
+  },
+  {
+   "pandId": "0363100012171201",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012171202",
+   "reason": "frontage 65.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171203",
+   "reason": "frontage 35.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171238",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012171241",
+   "reason": "frontage 48.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171796",
+   "reason": "frontage 139.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171797",
+   "reason": "frontage 115.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171798",
+   "reason": "frontage 115.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171800",
+   "reason": "frontage 128.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171803",
+   "reason": "frontage 115.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171804",
+   "reason": "frontage 134.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171870",
+   "reason": "frontage 115.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175273",
+   "reason": "frontage 200.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175298",
+   "reason": "frontage 206.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175299",
+   "reason": "frontage 203.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175300",
+   "reason": "frontage 190.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168113",
+   "reason": "frontage 123.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168114",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012168115",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012168117",
+   "reason": "frontage 153.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012168118",
+   "reason": "frontage 157.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012169014",
+   "reason": "frontage 180.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012169079",
+   "reason": "frontage 190.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171794",
+   "reason": "frontage 176.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171795",
+   "reason": "frontage 144.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171799",
+   "reason": "frontage 171.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171802",
+   "reason": "frontage 216.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171873",
+   "reason": "frontage 229.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171951",
+   "reason": "frontage 198.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171952",
+   "reason": "frontage 173.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171953",
+   "reason": "frontage 193.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171867",
+   "reason": "frontage 230.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171869",
+   "reason": "frontage 234.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171872",
+   "reason": "frontage 239.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171875",
+   "reason": "frontage 234.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171205",
+   "reason": "frontage 113.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171208",
+   "reason": "frontage 61.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171213",
+   "reason": "frontage 101.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171236",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012171245",
+   "reason": "frontage 71.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171246",
+   "reason": "frontage 78.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012171801",
+   "reason": "frontage 135.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175301",
+   "reason": "frontage 217.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175302",
+   "reason": "frontage 206.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175303",
+   "reason": "frontage 213.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175304",
+   "reason": "frontage 196.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175305",
+   "reason": "frontage 219.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175310",
+   "reason": "frontage 118.2 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175311",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175312",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175313",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175314",
+   "reason": "frontage 162.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175315",
+   "reason": "frontage 160.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175316",
+   "reason": "frontage 157.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175317",
+   "reason": "frontage 170.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175338",
+   "reason": "frontage 187.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175339",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175340",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175341",
+   "reason": "frontage 145.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175342",
+   "reason": "frontage 123.2 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175343",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175344",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175345",
+   "reason": "frontage 122.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175346",
+   "reason": "frontage 122.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175347",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175348",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175349",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175350",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175351",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175352",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175353",
+   "reason": "frontage 158.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175354",
+   "reason": "frontage 164.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175355",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012175378",
+   "reason": "frontage 84.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175379",
+   "reason": "frontage 105.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175380",
+   "reason": "frontage 107.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175381",
+   "reason": "frontage 90.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175382",
+   "reason": "frontage 137.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175383",
+   "reason": "frontage 149.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175384",
+   "reason": "frontage 88.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175385",
+   "reason": "frontage 111.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175386",
+   "reason": "frontage 120.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175387",
+   "reason": "frontage 153.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175388",
+   "reason": "frontage 161.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175389",
+   "reason": "frontage 155.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175390",
+   "reason": "frontage 157.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175391",
+   "reason": "frontage 158.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175392",
+   "reason": "frontage 162.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175414",
+   "reason": "frontage 138.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012175416",
+   "reason": "frontage 175.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012177736",
+   "reason": "frontage 253.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178640",
+   "reason": "frontage 120.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178646",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178657",
+   "reason": "frontage 114.2 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178661",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178662",
+   "reason": "frontage 61.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178663",
+   "reason": "frontage 71.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178738",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178739",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178740",
+   "reason": "frontage 57.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178741",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178748",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178751",
+   "reason": "frontage 30.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178753",
+   "reason": "frontage 32.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178754",
+   "reason": "frontage 40.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178755",
+   "reason": "frontage 45.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178824",
+   "reason": "frontage 51.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178825",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178826",
+   "reason": "frontage 66.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178827",
+   "reason": "frontage 54.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178829",
+   "reason": "frontage 62.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178830",
+   "reason": "frontage 65.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178832",
+   "reason": "frontage 53.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178833",
+   "reason": "frontage 48.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178840",
+   "reason": "frontage 102.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178911",
+   "reason": "frontage 102.2 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178912",
+   "reason": "frontage 98.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178913",
+   "reason": "frontage 93.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178914",
+   "reason": "frontage 115.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178641",
+   "reason": "frontage 124.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178643",
+   "reason": "frontage 117.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178644",
+   "reason": "frontage 109.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178645",
+   "reason": "frontage 107.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178647",
+   "reason": "frontage 118.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178658",
+   "reason": "frontage 110.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178732",
+   "reason": "frontage 100.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178733",
+   "reason": "frontage 99.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178734",
+   "reason": "frontage 98.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178743",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178744",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178745",
+   "reason": "frontage 82.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178746",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178749",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178750",
+   "reason": "frontage 60.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178828",
+   "reason": "frontage 71.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178831",
+   "reason": "frontage 68.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178834",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178835",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012178836",
+   "reason": "frontage 85.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178837",
+   "reason": "frontage 65.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178838",
+   "reason": "frontage 62.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178915",
+   "reason": "frontage 85.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178918",
+   "reason": "frontage 67.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178919",
+   "reason": "frontage 115.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178922",
+   "reason": "frontage 88.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178924",
+   "reason": "frontage 122.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178925",
+   "reason": "frontage 115.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178926",
+   "reason": "frontage 115.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179030",
+   "reason": "frontage 128.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179125",
+   "reason": "frontage 61.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179126",
+   "reason": "frontage 76.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179127",
+   "reason": "frontage 87.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179128",
+   "reason": "frontage 90.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179130",
+   "reason": "frontage 96.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179131",
+   "reason": "frontage 77.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179132",
+   "reason": "frontage 75.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179133",
+   "reason": "frontage 71.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179134",
+   "reason": "frontage 58.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179135",
+   "reason": "frontage 81.2 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179136",
+   "reason": "frontage 76.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179137",
+   "reason": "frontage 64.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179139",
+   "reason": "sightline to Damstraat crosses 0363100012179138"
+  },
+  {
+   "pandId": "0363100012179008",
+   "reason": "frontage 202.2 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179032",
+   "reason": "frontage 198.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179033",
+   "reason": "frontage 197.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178931",
+   "reason": "frontage 194.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179009",
+   "reason": "frontage 201.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179010",
+   "reason": "frontage 202.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179011",
+   "reason": "frontage 202.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179024",
+   "reason": "frontage 198.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179027",
+   "reason": "frontage 179.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178916",
+   "reason": "frontage 95.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178917",
+   "reason": "frontage 99.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178921",
+   "reason": "frontage 90.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178928",
+   "reason": "frontage 107.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178930",
+   "reason": "frontage 106.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012178933",
+   "reason": "frontage 165.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179006",
+   "reason": "frontage 165.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179007",
+   "reason": "frontage 165.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179019",
+   "reason": "frontage 166.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179020",
+   "reason": "frontage 171.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179021",
+   "reason": "frontage 181.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179028",
+   "reason": "frontage 165.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179029",
+   "reason": "frontage 175.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179031",
+   "reason": "frontage 158.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179181",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012179182",
+   "reason": "sightline to Damstraat crosses 0363100012179141"
+  },
+  {
+   "pandId": "0363100012179183",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012179957",
+   "reason": "frontage 108.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179958",
+   "reason": "frontage 54.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179959",
+   "reason": "frontage 52.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179960",
+   "reason": "frontage 45.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180029",
+   "reason": "frontage 41.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180030",
+   "reason": "frontage 37.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180031",
+   "reason": "frontage 42.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180032",
+   "reason": "frontage 38.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180033",
+   "reason": "frontage 41.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180036",
+   "reason": "frontage 53.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180037",
+   "reason": "frontage 52.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180038",
+   "reason": "frontage 49.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180039",
+   "reason": "frontage 46.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180138",
+   "reason": "sightline to Damstraat crosses 0363100012180142"
+  },
+  {
+   "pandId": "0363100012180139",
+   "reason": "frontage 32.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180140",
+   "reason": "sightline to Damstraat crosses 0363100012180034"
+  },
+  {
+   "pandId": "0363100012180141",
+   "reason": "frontage 77.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180144",
+   "reason": "sightline to Damstraat crosses 0363100012180146"
+  },
+  {
+   "pandId": "0363100012180145",
+   "reason": "sightline to Damstraat crosses 0363100012180146"
+  },
+  {
+   "pandId": "0363100012180146",
+   "reason": "sightline to Damstraat crosses 0363100012180142"
+  },
+  {
+   "pandId": "0363100012180147",
+   "reason": "sightline to Damstraat crosses 0363100012180148"
+  },
+  {
+   "pandId": "0363100012180214",
+   "reason": "frontage 31.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180215",
+   "reason": "frontage 71.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180216",
+   "reason": "frontage 75.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180217",
+   "reason": "sightline to Damstraat crosses 0363100012180035"
+  },
+  {
+   "pandId": "0363100012180218",
+   "reason": "frontage 42.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180220",
+   "reason": "frontage 77.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179219",
+   "reason": "frontage 171.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179220",
+   "reason": "frontage 174.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179221",
+   "reason": "frontage 175.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179224",
+   "reason": "frontage 170.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179225",
+   "reason": "frontage 170.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012179227",
+   "reason": "frontage 173.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180316",
+   "reason": "sightline to Damstraat crosses 0363100012165293"
+  },
+  {
+   "pandId": "0363100012180317",
+   "reason": "sightline to Damstraat crosses 0363100012165293"
+  },
+  {
+   "pandId": "0363100012180384",
+   "reason": "sightline to Damstraat crosses 0363100012165293"
+  },
+  {
+   "pandId": "0363100012180385",
+   "reason": "sightline to Damstraat crosses 0363100012165293"
+  },
+  {
+   "pandId": "0363100012180387",
+   "reason": "frontage 113.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180388",
+   "reason": "frontage 114.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180390",
+   "reason": "frontage 114.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180391",
+   "reason": "frontage 113.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180392",
+   "reason": "frontage 113.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012180393",
+   "reason": "frontage 114.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012185596",
+   "reason": "frontage 152.4 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012186196",
+   "reason": "frontage 103.3 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012243483",
+   "reason": "frontage 112.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012250980",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012250981",
+   "reason": "frontage 101.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012250983",
+   "reason": "frontage 85.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012253738",
+   "reason": "frontage 173.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012253747",
+   "reason": "frontage 206.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012253748",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012253866",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012253867",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012253924",
+   "reason": "frontage 110.2 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012253931",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012253948",
+   "reason": "frontage 52.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012254471",
+   "reason": "frontage 75.5 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012252019",
+   "reason": "frontage 226.8 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012252020",
+   "reason": "frontage 222.0 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012253761",
+   "reason": "frontage 213.9 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012253823",
+   "reason": "frontage 119.7 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012253910",
+   "reason": "frontage 114.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012253913",
+   "reason": "no frontage on Damstraat: No footprint edge faces Damstraat"
+  },
+  {
+   "pandId": "0363100012253914",
+   "reason": "frontage 128.6 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012185597",
+   "reason": "frontage 153.1 m from Damstraat"
+  },
+  {
+   "pandId": "0363100012167910",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167911",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167914",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167915",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167922",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171239",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171240",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179140",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179174",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179175",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179176",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179177",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179178",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179179",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179180",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180034",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180035",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180040",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180142",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180143",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180148",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180212",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180213",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180219",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180221",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180315",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012179141",
+   "alongM": 0,
+   "widthM": 11.34,
+   "eavesM": 17.32,
+   "roofMaxM": 20.42,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167912",
+   "alongM": 13.12,
+   "widthM": 14.9,
+   "eavesM": 15.76,
+   "roofMaxM": 21.34,
+   "storeys3dbag": 0,
+   "builtYear": 1788,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012167921",
+   "alongM": 25.72,
+   "widthM": 9.43,
+   "eavesM": 15.32,
+   "roofMaxM": 18.78,
+   "storeys3dbag": 0,
+   "builtYear": 1776,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180386",
+   "alongM": 36.25,
+   "widthM": 11.69,
+   "eavesM": 11.74,
+   "roofMaxM": 19.04,
+   "storeys3dbag": 0,
+   "builtYear": 1778,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165293",
+   "alongM": 72.96,
+   "widthM": 62.04,
+   "eavesM": 17.85,
+   "roofMaxM": 27.56,
+   "storeys3dbag": 0,
+   "builtYear": 1994,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

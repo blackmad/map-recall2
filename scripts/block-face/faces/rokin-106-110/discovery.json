@@ -1,0 +1,526 @@
+{
+ "street": "Rokin",
+ "seed": "0363100012175266",
+ "members": [
+  "0363100012175267",
+  "0363100012175266"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012165109 24.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012168288 11.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168144",
+   "reason": "frontage 77.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012168145",
+   "reason": "frontage 62.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012168146",
+   "reason": "frontage 99.3 m from Rokin"
+  },
+  {
+   "pandId": "0363100012168195",
+   "reason": "sightline to Rokin crosses 0363100012168288"
+  },
+  {
+   "pandId": "0363100012168196",
+   "reason": "sightline to Rokin crosses 0363100012175266"
+  },
+  {
+   "pandId": "0363100012168198",
+   "reason": "frontage 58.3 m from Rokin"
+  },
+  {
+   "pandId": "0363100012168199",
+   "reason": "frontage 61.8 m from Rokin"
+  },
+  {
+   "pandId": "0363100012168200",
+   "reason": "sightline to Rokin crosses 0363100012168349"
+  },
+  {
+   "pandId": "0363100012168201",
+   "reason": "sightline to Rokin crosses 0363100012168347"
+  },
+  {
+   "pandId": "0363100012168289",
+   "reason": "sightline to Rokin crosses 0363100012175267"
+  },
+  {
+   "pandId": "0363100012168320",
+   "reason": "sightline to Rokin crosses 0363100012175261"
+  },
+  {
+   "pandId": "0363100012168321",
+   "reason": "sightline to Rokin crosses 0363100012168319"
+  },
+  {
+   "pandId": "0363100012168325",
+   "reason": "sightline to Rokin crosses 0363100012168322"
+  },
+  {
+   "pandId": "0363100012168384",
+   "reason": "sightline to Rokin crosses 0363100012175272"
+  },
+  {
+   "pandId": "0363100012168462",
+   "reason": "frontage 30.8 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175258",
+   "reason": "sightline to Rokin crosses 0363100012168319"
+  },
+  {
+   "pandId": "0363100012175259",
+   "reason": "sightline to Rokin crosses 0363100012168319"
+  },
+  {
+   "pandId": "0363100012175260",
+   "reason": "sightline to Rokin crosses 0363100012168319"
+  },
+  {
+   "pandId": "0363100012167505",
+   "reason": "sightline to Rokin crosses 0363100012167997"
+  },
+  {
+   "pandId": "0363100012167508",
+   "reason": "frontage 57.7 m from Rokin"
+  },
+  {
+   "pandId": "0363100012167509",
+   "reason": "frontage 31.0 m from Rokin"
+  },
+  {
+   "pandId": "0363100012167925",
+   "reason": "frontage 101.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012167926",
+   "reason": "frontage 57.6 m from Rokin"
+  },
+  {
+   "pandId": "0363100012167927",
+   "reason": "frontage 57.6 m from Rokin"
+  },
+  {
+   "pandId": "0363100012167994",
+   "reason": "frontage 34.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012167998",
+   "reason": "sightline to Rokin crosses 0363100012167997"
+  },
+  {
+   "pandId": "0363100012168172",
+   "reason": "frontage 46.6 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175024",
+   "reason": "frontage 83.9 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175025",
+   "reason": "frontage 57.7 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175262",
+   "reason": "sightline to Rokin crosses 0363100012175261"
+  },
+  {
+   "pandId": "0363100012175265",
+   "reason": "sightline to Rokin crosses 0363100012175261"
+  },
+  {
+   "pandId": "0363100012175463",
+   "reason": "frontage 30.6 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175464",
+   "reason": "sightline to Rokin crosses 0363100012168350"
+  },
+  {
+   "pandId": "0363100012175465",
+   "reason": "frontage 58.9 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175466",
+   "reason": "frontage 59.9 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175467",
+   "reason": "frontage 88.0 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175468",
+   "reason": "frontage 84.4 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175469",
+   "reason": "frontage 58.4 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175470",
+   "reason": "frontage 77.0 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175471",
+   "reason": "frontage 92.4 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175472",
+   "reason": "frontage 61.1 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175473",
+   "reason": "frontage 101.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175487",
+   "reason": "frontage 34.7 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175488",
+   "reason": "frontage 59.4 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175489",
+   "reason": "frontage 61.3 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175490",
+   "reason": "sightline to Rokin crosses 0363100012168289"
+  },
+  {
+   "pandId": "0363100012175491",
+   "reason": "frontage 78.0 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175492",
+   "reason": "frontage 74.7 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175493",
+   "reason": "frontage 71.7 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175494",
+   "reason": "frontage 62.8 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175495",
+   "reason": "frontage 81.8 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175631",
+   "reason": "frontage 102.1 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175632",
+   "reason": "frontage 37.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175633",
+   "reason": "frontage 57.3 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175634",
+   "reason": "frontage 57.5 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175635",
+   "reason": "frontage 104.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175636",
+   "reason": "frontage 104.4 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175637",
+   "reason": "frontage 102.9 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175638",
+   "reason": "frontage 103.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175639",
+   "reason": "frontage 102.3 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175640",
+   "reason": "frontage 103.4 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175641",
+   "reason": "frontage 103.8 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175644",
+   "reason": "frontage 102.5 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175669",
+   "reason": "frontage 36.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175670",
+   "reason": "sightline to Rokin crosses 0363100012168288"
+  },
+  {
+   "pandId": "0363100012175726",
+   "reason": "sightline to Rokin crosses 0363100012168196"
+  },
+  {
+   "pandId": "0363100012175727",
+   "reason": "sightline to Rokin crosses 0363100012168289"
+  },
+  {
+   "pandId": "0363100012175728",
+   "reason": "sightline to Rokin crosses 0363100012168196"
+  },
+  {
+   "pandId": "0363100012175730",
+   "reason": "frontage 60.1 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175732",
+   "reason": "frontage 63.1 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175733",
+   "reason": "frontage 41.9 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175735",
+   "reason": "frontage 32.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012176765",
+   "reason": "frontage 31.5 m from Rokin"
+  },
+  {
+   "pandId": "0363100012176766",
+   "reason": "frontage 33.9 m from Rokin"
+  },
+  {
+   "pandId": "0363100012176767",
+   "reason": "frontage 57.7 m from Rokin"
+  },
+  {
+   "pandId": "0363100012176768",
+   "reason": "frontage 58.0 m from Rokin"
+  },
+  {
+   "pandId": "0363100012176769",
+   "reason": "frontage 58.8 m from Rokin"
+  },
+  {
+   "pandId": "0363100012176770",
+   "reason": "sightline to Rokin crosses 0363100012168350"
+  },
+  {
+   "pandId": "0363100012176771",
+   "reason": "frontage 33.2 m from Rokin"
+  },
+  {
+   "pandId": "0363100012253962",
+   "reason": "sightline to Rokin crosses 0363100012168327"
+  },
+  {
+   "pandId": "0363100012571516",
+   "reason": "frontage 102.5 m from Rokin"
+  },
+  {
+   "pandId": "0363100012571517",
+   "reason": "frontage 102.4 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175736",
+   "reason": "frontage 57.5 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175737",
+   "reason": "frontage 57.4 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175738",
+   "reason": "frontage 33.0 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175739",
+   "reason": "frontage 81.0 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175740",
+   "reason": "frontage 77.4 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175741",
+   "reason": "frontage 57.9 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175742",
+   "reason": "frontage 34.3 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175743",
+   "reason": "frontage 32.8 m from Rokin"
+  },
+  {
+   "pandId": "0363100012175744",
+   "reason": "frontage 31.8 m from Rokin"
+  },
+  {
+   "pandId": "0363100012176130",
+   "reason": "frontage 102.4 m from Rokin"
+  },
+  {
+   "pandId": "0363100012176764",
+   "reason": "frontage 58.5 m from Rokin"
+  },
+  {
+   "pandId": "0363100012247454",
+   "reason": "frontage 71.7 m from Rokin"
+  },
+  {
+   "pandId": "0363100012253551",
+   "reason": "frontage 31.1 m from Rokin"
+  },
+  {
+   "pandId": "0363100012165686",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168319",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168322",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168324",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168326",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168327",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168375",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175261",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167997",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168054",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168055",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168056",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168057",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168058",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168059",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175227",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175228",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175263",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175264",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175270",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175271",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175272",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253950",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253951",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253961",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175267",
+   "alongM": -7.15,
+   "widthM": 9.48,
+   "eavesM": 10.86,
+   "roofMaxM": 13.23,
+   "storeys3dbag": 0,
+   "builtYear": 1650,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175266",
+   "alongM": 0,
+   "widthM": 4.84,
+   "eavesM": 10.63,
+   "roofMaxM": 12.95,
+   "storeys3dbag": 0,
+   "builtYear": 1798,
+   "uncertainty": []
+  }
+ ]
+}

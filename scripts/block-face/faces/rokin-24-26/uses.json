@@ -1,0 +1,111 @@
+{
+ "street": "Rokin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253931",
+   "addresses": [
+    "Rokin 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 26",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 430,
+     "bagId": "0363010000795757"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000589,
+     "lngLat": [
+      4.8926194,
+      52.3716882
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012KS",
+      "addr:street": "Rokin",
+      "amenity": "restaurant",
+      "name": "FuLu Mandarijn",
+      "name:zh": "福祿",
+      "opening_hours": "Mo-Th,Su 11:30-22:00; Fr-Sa 11:30-22:30",
+      "reservation": "recommended",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://fulumandarijn.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175351",
+   "addresses": [
+    "Rokin 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 24-H",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000795752"
+    },
+    {
+     "address": "Rokin 24-O",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000795753"
+    },
+    {
+     "address": "Rokin 24-1",
+     "use": "kantoorfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000795754"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212657868,
+     "lngLat": [
+      4.8926283,
+      52.3717319
+     ],
+     "tags": {
+      "shop": "gift",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212657881,
+     "lngLat": [
+      4.8924977,
+      52.3717394
+     ],
+     "tags": {
+      "name": "Xin Hai",
+      "shop": "massage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175605",
+   "addresses": [
+    "Spuistraat 260"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 260-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000993817"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722210188,
+     "lngLat": [
+      4.8889467,
+      52.3705649
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "260-H",
+      "addr:postcode": "1012VW",
+      "addr:street": "Spuistraat",
+      "check_date": "2026-04-26",
+      "name": "New Times",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012241677",
+   "addresses": [
+    "Spuistraat 258"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 258",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001173153"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

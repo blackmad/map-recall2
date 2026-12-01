@@ -1,0 +1,189 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175488",
+   "addresses": [
+    "Kalverstraat 146",
+    "Kalverstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 146",
+     "use": "winkelfunctie",
+     "areaM2": 424,
+     "bagId": "0363010000696833"
+    },
+    {
+     "address": "Kalverstraat 150",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001016376"
+    },
+    {
+     "address": "Spui 8A",
+     "use": "woonfunctie",
+     "areaM2": 240,
+     "bagId": "0363010001016377"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310974823,
+     "lngLat": [
+      4.8908811,
+      52.3690107
+     ],
+     "tags": {
+      "amenity": "atm",
+      "cash_in": "no",
+      "operator": "GWK Travelex",
+      "source": "survey"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724000453,
+     "lngLat": [
+      4.8909164,
+      52.3690208
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "150",
+      "addr:postcode": "1012XD",
+      "addr:street": "Kalverstraat",
+      "amenity": "bureau_de_change",
+      "name": "GWK Travelex",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175730",
+   "addresses": [
+    "Kalverstraat 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 142",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000696831"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175489",
+   "addresses": [
+    "Kalverstraat 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 140-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000696829"
+    },
+    {
+     "address": "Spui 10A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 234,
+     "bagId": "0363010000816863"
+    },
+    {
+     "address": "Spui 10",
+     "use": "bijeenkomstfunctie,kantoorfunctie,winkelfunctie",
+     "areaM2": 2272,
+     "bagId": "0363010000967218"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000369,
+     "lngLat": [
+      4.8906526,
+      52.3689837
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012WZ",
+      "addr:street": "Spui",
+      "beauty": "cosmetics;skin_care;spa;massage",
+      "brand": "Rituals",
+      "brand:wikidata": "Q62874140",
+      "building:levels": "1,2,3",
+      "check_date": "2025-02-13",
+      "currency:EUR": "yes",
+      "description": "Flagship store for the brand Rituals. Includes a spa and mind oasis.",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "level": "0",
+      "name": "House of Rituals",
+      "opening_hours": "Mo,Su 11:00-19:00; Tu-We,Fr-Sa 10:00-19:00; Th 10:00-21:00",
+      "operator": "Rituals Cosmetics Enterprise B.V.",
+      "payment:cash": "yes",
+      "payment:debit_cards": "yes",
+      "payment:maestro": "yes",
+      "phone": "+31 20 705 5180",
+      "second_hand": "no",
+      "shop": "beauty",
+      "source": "https://www.rituals.com/en-nl/house-of-rituals.html;BAG",
+      "source:date": "2014-02-11",
+      "stroller": "yes",
+      "toilets": "yes",
+      "website": "https://www.rituals.com/en-nl/house-of-rituals.html",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10937944718,
+     "lngLat": [
+      4.8905509,
+      52.3689746
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012WZ",
+      "addr:street": "Spui",
+      "amenity": "restaurant",
+      "name": "Rouhi",
+      "opening_hours": "Tu-Sa 10:00-22:00; Su 11:00-17:00",
+      "phone": "+31 20 705 5180",
+      "toilets:wheelchair": "yes",
+      "website": "https://rouhi.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

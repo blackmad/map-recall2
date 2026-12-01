@@ -1,0 +1,378 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012243264",
+   "addresses": [
+    "Spuistraat 227",
+    "Spuistraat 229",
+    "Spuistraat 229A",
+    "Spuistraat 229B",
+    "Spuistraat 229C",
+    "Spuistraat 229D",
+    "Spuistraat 229E",
+    "Spuistraat 229F",
+    "Spuistraat 229G",
+    "Spuistraat 229K",
+    "Spuistraat 229L",
+    "Spuistraat 229M",
+    "Spuistraat 229N",
+    "Spuistraat 229P",
+    "Spuistraat 231"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 229-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817166"
+    },
+    {
+     "address": "Spuistraat 231-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000817173"
+    },
+    {
+     "address": "Spuistraat 231-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000817174"
+    },
+    {
+     "address": "Spuistraat 231",
+     "use": "winkelfunctie",
+     "areaM2": 134,
+     "bagId": "0363010012085095"
+    },
+    {
+     "address": "Spuistraat 229A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012085096"
+    },
+    {
+     "address": "Spuistraat 229B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012085097"
+    },
+    {
+     "address": "Spuistraat 229C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012085098"
+    },
+    {
+     "address": "Spuistraat 229D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012085099"
+    },
+    {
+     "address": "Spuistraat 229E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012085100"
+    },
+    {
+     "address": "Spuistraat 229F",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012085101"
+    },
+    {
+     "address": "Spuistraat 229G",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012085102"
+    },
+    {
+     "address": "Spuistraat 229K",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012085103"
+    },
+    {
+     "address": "Spuistraat 229L",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012085104"
+    },
+    {
+     "address": "Spuistraat 229M",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012085105"
+    },
+    {
+     "address": "Spuistraat 229N",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012085106"
+    },
+    {
+     "address": "Spuistraat 229P",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012085107"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165117",
+   "addresses": [
+    "Spuistraat 233"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 233-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000817177"
+    },
+    {
+     "address": "Spuistraat 233-O",
+     "use": "industriefunctie",
+     "areaM2": 41,
+     "bagId": "0363010000817178"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165115",
+   "addresses": [
+    "Spuistraat 239A",
+    "Spuistraat 239B",
+    "Spuistraat 239C",
+    "Spuistraat 239D",
+    "Spuistraat 239E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 239A",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 476,
+     "bagId": "0363010001017179"
+    },
+    {
+     "address": "Spuistraat 239B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 235,
+     "bagId": "0363010001017180"
+    },
+    {
+     "address": "Spuistraat 239C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 235,
+     "bagId": "0363010001017181"
+    },
+    {
+     "address": "Spuistraat 239D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 235,
+     "bagId": "0363010001017182"
+    },
+    {
+     "address": "Spuistraat 239E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 235,
+     "bagId": "0363010001017183"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 278",
+     "use": "logiesfunctie",
+     "areaM2": 3263,
+     "bagId": "0363010001171236"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722209230,
+     "lngLat": [
+      4.8893865,
+      52.3709953
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "239A",
+      "addr:postcode": "1012VP",
+      "addr:street": "Spuistraat",
+      "healthcare": "hospital",
+      "healthcare:speciality": "cardiology;dermatology;gynaecology;internal;otolaryngology;neurology;ophthalmology;sports_medicine",
+      "name": "OLVG Spuistraat",
+      "opening_hours": "Mo-Fr 07:00-19:00",
+      "phone": "+31 20 599 4100",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.olvg.nl/locaties/olvg-locatie-spuistraat/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2722209241,
+     "lngLat": [
+      4.8893829,
+      52.3709777
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "239C",
+      "addr:postcode": "1012VP",
+      "addr:street": "Spuistraat",
+      "amenity": "pharmacy",
+      "healthcare": "pharmacy",
+      "name": "Medicijnman Apotheek Spuistraat",
+      "opening_hours": "Mo-Fr 08:30-12:15, 12:45-17:30",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8373466071,
+     "lngLat": [
+      4.8900868,
+      52.3712392
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "276",
+      "addr:postcode": "1012RS",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Nova Hotel",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "tourism": "hotel",
+      "website": "https://www.novahotel.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 616153016,
+     "lngLat": [
+      4.8892967,
+      52.3709808
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "way",
+     "id": 616153016,
+     "lngLat": [
+      4.8892967,
+      52.3709808
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253944",
+   "addresses": [
+    "Spuistraat 241A",
+    "Spuistraat 241B",
+    "Spuistraat 241C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 241A",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010001171520"
+    },
+    {
+     "address": "Spuistraat 241B",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010001171529"
+    },
+    {
+     "address": "Spuistraat 241C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001171548"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175748",
+   "addresses": [
+    "Spuistraat 245"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 245-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000817204"
+    },
+    {
+     "address": "Spuistraat 245-1",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817205"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722209323,
+     "lngLat": [
+      4.8893549,
+      52.37083
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "245-H",
+      "addr:postcode": "1012VP",
+      "addr:street": "Spuistraat",
+      "amenity": "pub",
+      "brewery": "budels",
+      "name": "The Minds",
+      "opening_hours": "Su-Th 21:00-03:00; Fr-Sa 21:00-04:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://theminds.nl/en/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

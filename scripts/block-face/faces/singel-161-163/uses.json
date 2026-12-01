@@ -1,0 +1,73 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175920",
+   "addresses": [
+    "Singel 161B",
+    "Singel 161A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 161B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000829764"
+    },
+    {
+     "address": "Singel 161A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000948240"
+    },
+    {
+     "address": "Torensteeg 7",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000948241"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13308366371,
+     "lngLat": [
+      4.8897564,
+      52.3744535
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Petit Heemelrijck",
+      "opening_hours": "Mo-Su 10:00-23:00",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175922",
+   "addresses": [
+    "Singel 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 163-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000809938"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

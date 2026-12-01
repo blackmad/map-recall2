@@ -1,0 +1,149 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175833",
+   "addresses": [
+    "Singel 259"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 259-H",
+     "use": "kantoorfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000953101"
+    },
+    {
+     "address": "Singel 259-1",
+     "use": "kantoorfunctie",
+     "areaM2": 348,
+     "bagId": "0363010003696113"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5002723025,
+     "lngLat": [
+      4.8887935,
+      52.3717476
+     ],
+     "tags": {
+      "name": "Home - Mansard",
+      "tourism": "guest_house"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175756",
+   "addresses": [
+    "Singel 261A",
+    "Singel 261B",
+    "Singel 263A",
+    "Singel 263B",
+    "Singel 263C",
+    "Singel 263D",
+    "Singel 263E",
+    "Singel 263F",
+    "Singel 263G",
+    "Singel 263H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 261A",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000810010"
+    },
+    {
+     "address": "Singel 261B",
+     "use": "kantoorfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000810011"
+    },
+    {
+     "address": "Singel 263A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000810015"
+    },
+    {
+     "address": "Singel 263B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000810016"
+    },
+    {
+     "address": "Singel 263C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000810017"
+    },
+    {
+     "address": "Singel 263D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000810018"
+    },
+    {
+     "address": "Singel 263E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000810019"
+    },
+    {
+     "address": "Singel 263F",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000810020"
+    },
+    {
+     "address": "Singel 263G",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000810021"
+    },
+    {
+     "address": "Singel 263H",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000810022"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175761",
+   "addresses": [
+    "Singel 265A",
+    "Singel 265B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 265A",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000810027"
+    },
+    {
+     "address": "Singel 265B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000810028"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

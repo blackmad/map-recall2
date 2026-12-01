@@ -1,0 +1,173 @@
+{
+ "street": "Oude Nieuwstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175283",
+   "addresses": [
+    "Oude Nieuwstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Nieuwstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000945015"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175284",
+   "addresses": [
+    "Oude Nieuwstraat 8A",
+    "Oude Nieuwstraat 8B",
+    "Oude Nieuwstraat 8C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Nieuwstraat 8A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000984823"
+    },
+    {
+     "address": "Oude Nieuwstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000984824"
+    },
+    {
+     "address": "Oude Nieuwstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000984825"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400618,
+     "lngLat": [
+      4.8925699,
+      52.3766545
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "node",
+     "id": 12695400619,
+     "lngLat": [
+      4.8925001,
+      52.3767044
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175285",
+   "addresses": [
+    "Oude Nieuwstraat 6C",
+    "Oude Nieuwstraat 6A",
+    "Oude Nieuwstraat 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Nieuwstraat 6C",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008755"
+    },
+    {
+     "address": "Oude Nieuwstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001014494"
+    },
+    {
+     "address": "Oude Nieuwstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001014495"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400620,
+     "lngLat": [
+      4.8925484,
+      52.376738
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175247",
+   "addresses": [
+    "Oude Nieuwstraat 4A",
+    "Oude Nieuwstraat 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Nieuwstraat 4A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008756"
+    },
+    {
+     "address": "Oude Nieuwstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008757"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 560865969,
+     "lngLat": [
+      4.8925788,
+      52.3767712
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:street": "Oude Nieuwstraat",
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

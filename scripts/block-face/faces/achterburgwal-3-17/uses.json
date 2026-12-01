@@ -1,0 +1,370 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177997",
+   "addresses": [
+    "Oudezijds Achterburgwal 3A",
+    "Oudezijds Achterburgwal 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 3A",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001009652"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 3B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001009653"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531900152,
+     "lngLat": [
+      4.9002442,
+      52.3744007
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177983",
+   "addresses": [
+    "Oudezijds Achterburgwal 5",
+    "Oudezijds Achterburgwal 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 5-1",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966404"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 7",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976784"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 5-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000975298"
+    },
+    {
+     "address": "Zeedijk 86",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 430,
+     "bagId": "0363010000758831"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663184,
+     "lngLat": [
+      4.9001821,
+      52.374326
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012DA",
+      "addr:street": "Oudezijds Achterburgwal",
+      "amenity": "nightclub",
+      "min_age": "18",
+      "name": "Moulin Rouge",
+      "name:en": "Moulin Rouge",
+      "name:nl": "Moulin Rouge",
+      "name:ru": "Мулен Руж",
+      "opening_hours": "Mo-Th 20:00-02:00; Fr 16:30-02:00; Sa 14:00-02:00; Su 18:00-02:00",
+      "phone": "+31 20 627 5030",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://MoulinRougeAmsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177992",
+   "addresses": [
+    "Oudezijds Achterburgwal 9A",
+    "Oudezijds Achterburgwal 9B",
+    "Oudezijds Achterburgwal 9C",
+    "Oudezijds Achterburgwal 9D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 9A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000758841"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 9B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000758842"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 9C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758843"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 9D",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008741"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531900154,
+     "lngLat": [
+      4.9001249,
+      52.3742906
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177991",
+   "addresses": [
+    "Oudezijds Achterburgwal 13A",
+    "Oudezijds Achterburgwal 13B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 13A",
+     "use": "winkelfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001008742"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 13B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010001008743"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531900156,
+     "lngLat": [
+      4.9000836,
+      52.374264
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177985",
+   "addresses": [
+    "Oudezijds Achterburgwal 15A",
+    "Oudezijds Achterburgwal 15B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 15A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008744"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 15B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008745"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531900153,
+     "lngLat": [
+      4.9000582,
+      52.3742409
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177987",
+   "addresses": [
+    "Oudezijds Achterburgwal 17B",
+    "Oudezijds Achterburgwal 17A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 17B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000758858"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 17A",
+     "use": "winkelfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001009450"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 17A",
+     "use": "winkelfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012111861"
+    },
+    {
+     "address": "Boomsteeg 1A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012111862"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531900155,
+     "lngLat": [
+      4.9000416,
+      52.374216
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "17",
+      "addr:postcode": "1012BE",
+      "addr:street": "Oudezijds Achterburgwal",
+      "amenity": "brothel",
+      "contact:email": "info@myredlight.nl",
+      "contact:facebook": "https://www.facebook.com/myredlightamsterdam",
+      "contact:linkedin": "http://www.linkedin.com/company/myredlight",
+      "contact:mastodon": "https://todon.nl/@myredlight",
+      "contact:peertube": "https://peertube.co.uk/accounts/myredlight",
+      "contact:phone": "+31 6 15121456",
+      "contact:twitter": "https://www.twitter.com/my_red_light",
+      "contact:website": "https://myredlight.nl/",
+      "description": "My Red Light is a non-profit window brothel situated in the Amsterdam red light district that has been established to promote better labour conditions for sex workers, to elevate their agency, to improve their treatment and to strengthen their rights.",
+      "level": "0",
+      "name": "Rooms belonging to My Red Light Foundation",
+      "opening_hours": "Tu-Su 10:00-05:00; Mo 20:00-05:00",
+      "source": "www.myredlight.nl;www.twitter.com/my_red_light;https://www.facebook.com/myredlightamsterdam/;https://www.linkedin.com/company/myredlight;https://todon.nl/@myredlight;https://peertube.co.uk/accounts/myredlight;https://g.page/my_red_light",
+      "start_date": "2017-02-17"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531908329,
+     "lngLat": [
+      4.8999903,
+      52.3741619
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "19",
+      "addr:postcode": "1012DA",
+      "addr:street": "Oudezijds Achterburgwal",
+      "amenity": "brothel",
+      "contact:email": "info@myredlight.nl",
+      "contact:facebook": "https://www.facebook.com/myredlightamsterdam",
+      "contact:linkedin": "http://www.linkedin.com/company/myredlight",
+      "contact:mastodon": "https://todon.nl/@myredlight",
+      "contact:peertube": "https://peertube.co.uk/accounts/myredlight",
+      "contact:phone": "+31 6 15121456",
+      "contact:twitter": "https://www.twitter.com/my_red_light",
+      "contact:website": "https://myredlight.nl/",
+      "description": "My Red Light is a non-profit window brothel situated in the Amsterdam red light district that has been established to promote better labour conditions for sex workers, to elevate their agency, to improve their treatment and to strengthen their rights.",
+      "level": "0",
+      "name": "Rooms belonging to My Red Light Foundation",
+      "opening_hours": "Tu-Su 10:00-05:00; Mo 20:00-05:00",
+      "source": "www.myredlight.nl;www.twitter.com/my_red_light;www.facebook.com/myredlightamsterdam;www.linkedin.com/company/myredlight;https://todon.nl/@myredlight;https://peertube.co.uk/accounts/myredlight;https://g.page/my_red_light",
+      "start_date": "2017-02-17"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "node",
+     "id": 6765591194,
+     "lngLat": [
+      4.9000956,
+      52.3741864
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1A",
+      "addr:postcode": "1012BE",
+      "addr:street": "Boomsteeg",
+      "contact:email": "info@myredlight.nl",
+      "contact:facebook": "https://www.facebook.com/myredlightamsterdam",
+      "contact:linkedin": "http://www.linkedin.com/company/myredlight",
+      "contact:mastodon": "https://todon.nl/@myredlight",
+      "contact:peertube": "https://peertube.co.uk/accounts/myredlight",
+      "contact:phone": "+31 6 15121456",
+      "contact:twitter": "https://www.twitter.com/my_red_light",
+      "contact:website": "https://myredlight.nl/",
+      "description": "My Red Light is a non-profit window brothel situated in the Amsterdam red light district that has been established to promote better labour conditions for sex workers, to elevate their agency, to improve their treatment and to strengthen their rights.",
+      "name": "My Red Light Foundation | Stichting Eigen Raam",
+      "office": "ngo",
+      "opening_hours": "Tu-Su 10:00-05:00; Mo 20:00-05:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

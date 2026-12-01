@@ -1,0 +1,127 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180261",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 142",
+     "use": "winkelfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000758543"
+    },
+    {
+     "address": "Mosterdpotsteeg 2",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000746339"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6561922164,
+     "lngLat": [
+      4.8913628,
+      52.374938
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "142",
+      "addr:postcode": "1012SH",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "contact:instagram": "ben.g.skateboardshop",
+      "name": "Ben G",
+      "phone": "+31 20 421 2858",
+      "shop": "sports",
+      "sport": "skateboard",
+      "website": "https://www.ben-g.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12951803297,
+     "lngLat": [
+      4.8913682,
+      52.3748748
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "144",
+      "addr:postcode": "1012SJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "image": "https://hotel-tamara.amsterdamhotele.com/data/Photos/OriginalPhoto/8506/850625/850625201.JPEG",
+      "name": "Hotel Tamara",
+      "tourism": "hotel",
+      "website": "https://hotel-tamara.amsterdamhotele.com/en/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180262",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 140-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012080523"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 140-O",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010011872180"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 140-H",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010011872181"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721520007,
+     "lngLat": [
+      4.891557,
+      52.3750219
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "136B",
+      "addr:postcode": "1012SH",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "facebook": "pontevecchio.dam",
+      "name": "Ponte Vecchio",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  }
+ ]
+}

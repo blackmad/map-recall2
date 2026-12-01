@@ -1,0 +1,241 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180342",
+   "addresses": [
+    "Singel 115A",
+    "Singel 115B",
+    "Singel 115C",
+    "Singel 115D",
+    "Singel 115E",
+    "Singel 115F",
+    "Singel 115G",
+    "Singel 115H",
+    "Singel 115K",
+    "Singel 115L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 86",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000948227"
+    },
+    {
+     "address": "Singel 115A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000948228"
+    },
+    {
+     "address": "Singel 115B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000948229"
+    },
+    {
+     "address": "Singel 115C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000948230"
+    },
+    {
+     "address": "Singel 115D",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000948231"
+    },
+    {
+     "address": "Singel 115E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000948232"
+    },
+    {
+     "address": "Singel 115F",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000948233"
+    },
+    {
+     "address": "Singel 115G",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000948234"
+    },
+    {
+     "address": "Singel 115H",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000948235"
+    },
+    {
+     "address": "Singel 115K",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000948236"
+    },
+    {
+     "address": "Singel 115L",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000948237"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180358",
+   "addresses": [
+    "Singel 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 117-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 165,
+     "bagId": "0363010001027499"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12117290892,
+     "lngLat": [
+      4.8908568,
+      52.375482
+     ],
+     "tags": {
+      "name": "SwitchLegal",
+      "office": "lawyer"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180344",
+   "addresses": [
+    "Singel 119A",
+    "Singel 119B",
+    "Singel 119C",
+    "Singel 119D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 119A",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000809844"
+    },
+    {
+     "address": "Singel 119B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000809845"
+    },
+    {
+     "address": "Singel 119C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000809846"
+    },
+    {
+     "address": "Singel 119D",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000809847"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180343",
+   "addresses": [
+    "Singel 121A",
+    "Singel 121B",
+    "Singel 121C",
+    "Singel 121D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 121A",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000809849"
+    },
+    {
+     "address": "Singel 121B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000809859"
+    },
+    {
+     "address": "Singel 121C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000809860"
+    },
+    {
+     "address": "Singel 121D",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000809861"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12117288805,
+     "lngLat": [
+      4.8907445,
+      52.3753668
+     ],
+     "tags": {
+      "name": "Merk Echt",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180265",
+   "addresses": [
+    "Singel 123"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175747",
+   "addresses": [
+    "Singel 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 125-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 228,
+     "bagId": "0363010000958499"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

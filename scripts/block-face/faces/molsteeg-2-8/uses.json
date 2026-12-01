@@ -1,0 +1,87 @@
+{
+ "street": "Molsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175573",
+   "addresses": [
+    "Molsteeg 8",
+    "Molsteeg 8B",
+    "Molsteeg 8A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molsteeg 8",
+     "use": "winkelfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000745369"
+    },
+    {
+     "address": "Molsteeg 8B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010010953886"
+    },
+    {
+     "address": "Molsteeg 8A",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010010953887"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175581",
+   "addresses": [
+    "Molsteeg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molsteeg 6",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000745367"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175582",
+   "addresses": [
+    "Molsteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molsteeg 4",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000745365"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175583",
+   "addresses": [
+    "Molsteeg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molsteeg 2",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000700017"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168287",
+   "addresses": [
+    "Kalverstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 98",
+     "use": "winkelfunctie",
+     "areaM2": 311,
+     "bagId": "0363010000696803"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13319225417,
+     "lngLat": [
+      4.891401,
+      52.370315
+     ],
+     "tags": {
+      "check_date": "2025-11-15",
+      "name": "Moleskine",
+      "shop": "stationery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13325981014,
+     "lngLat": [
+      4.891401,
+      52.370315
+     ],
+     "tags": {
+      "check_date": "2025-11-15",
+      "name": "Moleskine",
+      "shop": "stationery",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13384452474,
+     "lngLat": [
+      4.891401,
+      52.370315
+     ],
+     "tags": {
+      "check_date": "2025-11-15",
+      "name": "Moleskine",
+      "shop": "stationery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175958",
+   "addresses": [
+    "Kalverstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 96",
+     "use": "winkelfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000696802"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001511,
+     "lngLat": [
+      4.8914301,
+      52.370362
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "96",
+      "addr:postcode": "1012PJ",
+      "addr:street": "Kalverstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-11-15",
+      "name": "Ter Marsch & Co",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175885",
+   "addresses": [
+    "Kalverstraat 94",
+    "Kalverstraat 94B",
+    "Kalverstraat 94A",
+    "Kalverstraat 94C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000696801"
+    },
+    {
+     "address": "Kalverstraat 94B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010011943679"
+    },
+    {
+     "address": "Kalverstraat 94A",
+     "use": "winkelfunctie",
+     "areaM2": 103,
+     "bagId": "0363010011943680"
+    },
+    {
+     "address": "Kalverstraat 94C",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010011943681"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5392629122,
+     "lngLat": [
+      4.8914391,
+      52.3704032
+     ],
+     "tags": {
+      "brand": "Kiehl's",
+      "brand:wikidata": "Q3196447",
+      "brand:wikipedia": "en:Kiehl's",
+      "check_date": "2025-11-15",
+      "name": "Kiehl's",
+      "shop": "cosmetics",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

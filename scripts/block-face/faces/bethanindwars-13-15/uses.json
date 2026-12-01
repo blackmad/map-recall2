@@ -1,0 +1,41 @@
+{
+ "street": "Bethaniëndwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012571502",
+   "addresses": [
+    "Bethaniëndwarsstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 13-H",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010000583239"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178201",
+   "addresses": [
+    "Bethaniëndwarsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000583256"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

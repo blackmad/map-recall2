@@ -1,0 +1,276 @@
+{
+ "street": "Paleisstraat",
+ "seed": "0363100012167515",
+ "members": [
+  "0363100012167515",
+  "0363100012175838",
+  "0363100012175837",
+  "0363100012175836",
+  "0363100012175844"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012167515 (face continues: 176223)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012175844 (face continues: 175842)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165119",
+   "reason": "frontage 65.9 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012167516",
+   "reason": "sightline to Paleisstraat crosses 0363100012175837"
+  },
+  {
+   "pandId": "0363100012167520",
+   "reason": "frontage 66.5 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012167521",
+   "reason": "frontage 59.6 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012167522",
+   "reason": "frontage 42.8 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012167523",
+   "reason": "frontage 74.6 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012167524",
+   "reason": "frontage 66.4 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012167526",
+   "reason": "frontage 64.3 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012167527",
+   "reason": "frontage 53.3 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012167528",
+   "reason": "frontage 57.7 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012167573",
+   "reason": "frontage 78.0 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012168352",
+   "reason": "frontage 86.3 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012168353",
+   "reason": "sightline to Paleisstraat crosses 0363100012175842"
+  },
+  {
+   "pandId": "0363100012168413",
+   "reason": "frontage 82.1 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175755",
+   "reason": "frontage 69.9 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175834",
+   "reason": "frontage 51.4 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175835",
+   "reason": "frontage 44.1 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175843",
+   "reason": "sightline to Paleisstraat crosses 0363100012175845"
+  },
+  {
+   "pandId": "0363100012175845",
+   "reason": "sightline to Paleisstraat crosses 0363100012175842"
+  },
+  {
+   "pandId": "0363100012175846",
+   "reason": "sightline to Paleisstraat crosses 0363100012175842"
+  },
+  {
+   "pandId": "0363100012175960",
+   "reason": "frontage 65.3 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175961",
+   "reason": "frontage 64.9 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175962",
+   "reason": "frontage 49.8 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175963",
+   "reason": "frontage 49.9 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175964",
+   "reason": "frontage 74.2 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175965",
+   "reason": "frontage 70.2 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175966",
+   "reason": "frontage 57.8 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175967",
+   "reason": "frontage 79.5 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012176140",
+   "reason": "frontage 65.6 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175756",
+   "reason": "frontage 50.0 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175758",
+   "reason": "frontage 76.6 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175759",
+   "reason": "frontage 75.5 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175760",
+   "reason": "frontage 52.5 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175761",
+   "reason": "frontage 63.9 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175833",
+   "reason": "frontage 41.8 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012175840",
+   "reason": "sightline to Paleisstraat crosses 0363100012175839"
+  },
+  {
+   "pandId": "0363100012175841",
+   "reason": "sightline to Paleisstraat crosses 0363100012175839"
+  },
+  {
+   "pandId": "0363100012176218",
+   "reason": "sightline to Paleisstraat crosses 0363100012176223"
+  },
+  {
+   "pandId": "0363100012176219",
+   "reason": "sightline to Paleisstraat crosses 0363100012176141"
+  },
+  {
+   "pandId": "0363100012176220",
+   "reason": "sightline to Paleisstraat crosses 0363100012176144"
+  },
+  {
+   "pandId": "0363100012176221",
+   "reason": "frontage 31.5 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012176222",
+   "reason": "sightline to Paleisstraat crosses 0363100012176141"
+  },
+  {
+   "pandId": "0363100012243495",
+   "reason": "frontage 42.7 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012253832",
+   "reason": "frontage 92.0 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012253858",
+   "reason": "frontage 73.7 m from Paleisstraat"
+  },
+  {
+   "pandId": "0363100012165118",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167579",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175839",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175847",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012167515",
+   "alongM": 0,
+   "widthM": 19.01,
+   "eavesM": 20.73,
+   "roofMaxM": 23.84,
+   "storeys3dbag": 0,
+   "builtYear": 1876,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175838",
+   "alongM": 12.36,
+   "widthM": 5.63,
+   "eavesM": 14.56,
+   "roofMaxM": 21.08,
+   "storeys3dbag": 5,
+   "builtYear": 1771,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175837",
+   "alongM": 18.17,
+   "widthM": 5.98,
+   "eavesM": 11.91,
+   "roofMaxM": 14.66,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175836",
+   "alongM": 23.62,
+   "widthM": 4.94,
+   "eavesM": 11.65,
+   "roofMaxM": 13.53,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175844",
+   "alongM": 28.47,
+   "widthM": 4.75,
+   "eavesM": 12.06,
+   "roofMaxM": 13.68,
+   "storeys3dbag": 4,
+   "builtYear": 1782,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "street": "Beursstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012249040",
+   "addresses": [
+    "Beursstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beursstraat 7",
+     "use": "logiesfunctie",
+     "areaM2": 763,
+     "bagId": "0363010000583634"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724286051,
+     "lngLat": [
+      4.8971632,
+      52.3750955
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012JT",
+      "addr:street": "Beursstraat",
+      "check_date": "2025-10-12",
+      "contact:facebook": "hotelben",
+      "email": "info@hotelben.nl",
+      "name": "Hotel Ben",
+      "phone": "+31 20 330 1401",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://hotelben.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172022",
+   "addresses": [
+    "Beursstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beursstraat 9",
+     "use": "logiesfunctie",
+     "areaM2": 329,
+     "bagId": "0363010000583635"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171967",
+   "addresses": [
+    "Beursstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beursstraat 11",
+     "use": "logiesfunctie",
+     "areaM2": 4151,
+     "bagId": "0363010001024223"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2833777347,
+     "lngLat": [
+      4.8968197,
+      52.3748977
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-19",
+      "addr:postcode": "1012JT",
+      "addr:street": "Beursstraat",
+      "contact:facebook": "xohotels",
+      "contact:instagram": "xohotels",
+      "contact:twitter": "xo_hotels",
+      "email": "info@xohotels.com",
+      "name": "XO Hotels City Centre",
+      "phone": "+31 20 580 0365",
+      "tourism": "hotel",
+      "website": "https://xohotels.com/hotel/xo-hotels-city-centre-amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171961",
+   "addresses": [
+    "Beursstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beursstraat 21",
+     "use": "logiesfunctie",
+     "areaM2": 354,
+     "bagId": "0363010003701289"
+    },
+    {
+     "address": "Warmoesstraat 86",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003701290"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1757250543,
+     "lngLat": [
+      4.8971308,
+      52.3747299
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "86",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "amenity": "bar",
+      "check_date": "2025-02-13",
+      "contact:facebook": "DirtyDicksAMS",
+      "contact:twitter": "DirtyDicksAMS",
+      "darkroom": "yes",
+      "description": "Cruisy gay bar with darkroom",
+      "level": "0",
+      "lgbtq": "primary",
+      "name": "Dirty Dick's",
+      "opening_hours": "Mo-Th,Su 20:00-03:00; Fr-Sa 20:00-04:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.dirtydicksamsterdam.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724284462,
+     "lngLat": [
+      4.8967664,
+      52.374854
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012JT",
+      "addr:street": "Beursstraat",
+      "check_date": "2025-10-12",
+      "name": "Hotel Ben",
+      "phone": "+31 20 330 1401",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "stars": "1",
+      "tourism": "hotel",
+      "website": "https://www.hotelben.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171962",
+   "addresses": [
+    "Beursstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beursstraat 23",
+     "use": "logiesfunctie",
+     "areaM2": 1092,
+     "bagId": "0363010011943907"
+    },
+    {
+     "address": "Warmoesstraat 88",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010011943908"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284533,
+     "lngLat": [
+      4.8966962,
+      52.3748239
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "23",
+      "addr:postcode": "1012JV",
+      "addr:street": "Beursstraat",
+      "check_date": "2025-10-12",
+      "name": "Travel Hotel Amsterdam",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "http://www.travelhotel-amsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724286137,
+     "lngLat": [
+      4.8970673,
+      52.3746927
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "88",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "name": "Hotelrunners",
+      "office": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.hotelrunners.com/amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171965",
+   "addresses": [
+    "Beursstraat 25A",
+    "Beursstraat 25D",
+    "Beursstraat 25C",
+    "Beursstraat 25E",
+    "Beursstraat 25B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beursstraat 25A",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000583657"
+    },
+    {
+     "address": "Beursstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000964018"
+    },
+    {
+     "address": "Beursstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000974014"
+    },
+    {
+     "address": "Beursstraat 25E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000974015"
+    },
+    {
+     "address": "Beursstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001014300"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866428343,
+     "lngLat": [
+      4.8966382,
+      52.3747911
+     ],
+     "tags": {
+      "name": "R Hotel Info",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

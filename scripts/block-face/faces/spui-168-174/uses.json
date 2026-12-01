@@ -1,0 +1,187 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175847",
+   "addresses": [
+    "Spuistraat 172",
+    "Spuistraat 174"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paleisstraat 14",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000770512"
+    },
+    {
+     "address": "Singel 213",
+     "use": "kantoorfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000975899"
+    },
+    {
+     "address": "Spuistraat 174",
+     "use": "winkelfunctie",
+     "areaM2": 438,
+     "bagId": "0363010000967250"
+    },
+    {
+     "address": "Spuistraat 172",
+     "use": "logiesfunctie",
+     "areaM2": 5371,
+     "bagId": "0363010000975551"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722208587,
+     "lngLat": [
+      4.8891983,
+      52.3723411
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012RB",
+      "addr:street": "Paleisstraat",
+      "amenity": "fast_food",
+      "check_date": "2025-03-17",
+      "indoor_seating": "yes",
+      "name": "The Butcher",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4453950318,
+     "lngLat": [
+      4.8893528,
+      52.3728113
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "172",
+      "addr:postcode": "1012VT",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-17",
+      "cuisine": "italian",
+      "name": "The Duchess",
+      "note": "in the building of hotel W.",
+      "stars": "1",
+      "website": "https://www.wamsterdam.nl/duchess",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4453950322,
+     "lngLat": [
+      4.8893099,
+      52.3726762
+     ],
+     "tags": {
+      "brand": "W Hotels",
+      "brand:wikidata": "Q7958488",
+      "brand:wikipedia": "en:W Hotels",
+      "check_date": "2025-03-17",
+      "check_date:internet_access": "2025-03-17",
+      "internet_access": "wlan",
+      "name": "W",
+      "short_name": "W",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165119",
+   "addresses": [
+    "Spuistraat 168",
+    "Spuistraat 168A",
+    "Spuistraat 168B",
+    "Spuistraat 168C",
+    "Spuistraat 168D",
+    "Spuistraat 168E",
+    "Spuistraat 168F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 168",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 3215,
+     "bagId": "0363010000817126"
+    },
+    {
+     "address": "Spuistraat 168",
+     "use": "kantoorfunctie,winkelfunctie",
+     "areaM2": 1561,
+     "bagId": "0363010012128945"
+    },
+    {
+     "address": "Singel 211",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1510,
+     "bagId": "0363010012128946"
+    },
+    {
+     "address": "Spuistraat 168A",
+     "use": "winkelfunctie",
+     "areaM2": 280,
+     "bagId": "0363010012143253"
+    },
+    {
+     "address": "Spuistraat 168B",
+     "use": "kantoorfunctie",
+     "areaM2": 287,
+     "bagId": "0363010012143254"
+    },
+    {
+     "address": "Spuistraat 168C",
+     "use": "kantoorfunctie",
+     "areaM2": 269,
+     "bagId": "0363010012143255"
+    },
+    {
+     "address": "Spuistraat 168D",
+     "use": "kantoorfunctie",
+     "areaM2": 270,
+     "bagId": "0363010012143256"
+    },
+    {
+     "address": "Spuistraat 168E",
+     "use": "kantoorfunctie",
+     "areaM2": 296,
+     "bagId": "0363010012143257"
+    },
+    {
+     "address": "Spuistraat 168F",
+     "use": "kantoorfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012171403"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

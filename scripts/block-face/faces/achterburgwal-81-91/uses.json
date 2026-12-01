@@ -1,0 +1,311 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178992",
+   "addresses": [
+    "Oudezijds Achterburgwal 81A",
+    "Oudezijds Achterburgwal 81B",
+    "Oudezijds Achterburgwal 81C",
+    "Oudezijds Achterburgwal 81D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 81A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000759056"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 81B",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010011073763"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 81C",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010011073764"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 81D",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010011073765"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532015170,
+     "lngLat": [
+      4.8985007,
+      52.37277
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Cafe Remember",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178990",
+   "addresses": [
+    "Oudezijds Achterburgwal 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 83",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 743,
+     "bagId": "0363010000759065"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663323,
+     "lngLat": [
+      4.8984524,
+      52.3727101
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "83",
+      "addr:postcode": "1012DC",
+      "addr:street": "Oudezijds Achterburgwal",
+      "name": "Erotic Outlet",
+      "shop": "erotic",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "relation",
+     "id": 3585280,
+     "lngLat": [
+      4.8986313,
+      52.3726571
+     ],
+     "tags": {
+      "building": "yes",
+      "height": "19.1",
+      "name": "Hotel 83",
+      "ref:bag": "0363100012178990",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1005",
+      "tourism": "hotel",
+      "website": "https://www.hotel83.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178721",
+   "addresses": [
+    "Oudezijds Achterburgwal 85",
+    "Oudezijds Achterburgwal 85A",
+    "Oudezijds Achterburgwal 85B",
+    "Oudezijds Achterburgwal 85C",
+    "Oudezijds Achterburgwal 85D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 85",
+     "use": "woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000759067"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 85A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010011872161"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 85B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010011872162"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 85C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010011872163"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 85D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010011872164"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178991",
+   "addresses": [
+    "Oudezijds Achterburgwal 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 87",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000759069"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178803",
+   "addresses": [
+    "Oudezijds Achterburgwal 89A",
+    "Oudezijds Achterburgwal 89B",
+    "Oudezijds Achterburgwal 89C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 89A",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001009517"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 89B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001009518"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 89C",
+     "use": "woonfunctie",
+     "areaM2": 166,
+     "bagId": "0363010001009519"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532015169,
+     "lngLat": [
+      4.8983422,
+      52.3726198
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178723",
+   "addresses": [
+    "Oudezijds Achterburgwal 91",
+    "Oudezijds Achterburgwal 91A",
+    "Oudezijds Achterburgwal 91B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 91",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000944230"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 91A",
+     "use": "kantoorfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001994177"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 91B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001994178"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251187547,
+     "lngLat": [
+      4.8982082,
+      52.3725261
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "93",
+      "addr:postcode": "1012DD",
+      "addr:street": "Oudezijds Achterburgwal",
+      "check_date": "2025-08-16",
+      "email": "info@torenzicht.com",
+      "name": "Torenzicht",
+      "phone": "+31 20 623 2900",
+      "stars": "1",
+      "tourism": "hotel",
+      "website": "https://www.hoteltorenzicht.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "node",
+     "id": 9206573720,
+     "lngLat": [
+      4.8981589,
+      52.3726058
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "toilets",
+      "changing_table": "no",
+      "drinking_water": "no",
+      "fee": "no",
+      "female": "no",
+      "male": "yes",
+      "opening_hours": "24/7",
+      "toilets:disposal": "pitlatrine",
+      "toilets:position": "urinal",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,470 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175379",
+   "addresses": [
+    "Kalverstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 7",
+     "use": "winkelfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000696739"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001415,
+     "lngLat": [
+      4.8921272,
+      52.3723692
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "brand": "Kapten & Son",
+      "check_date": "2026-08-21",
+      "check_date:opening_hours": "2026-08-21",
+      "name": "Kapten & Son",
+      "opening_hours:signed": "no",
+      "shop": "bag"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175385",
+   "addresses": [
+    "Kalverstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 292,
+     "bagId": "0363010000696741"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001501,
+     "lngLat": [
+      4.8921277,
+      52.3723243
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "name": "Elbenwald",
+      "opening_hours": "Mo 11:00-20:00; Tu,We,Fr,Sa 10:00-20:00; Th 10:00-21:00; Su 11:00-19:00",
+      "shop": "anime",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 14109854475,
+     "lngLat": [
+      4.892067,
+      52.372312
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165126",
+   "addresses": [
+    "Kalverstraat 11",
+    "Kalverstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 11",
+     "use": "winkelfunctie",
+     "areaM2": 315,
+     "bagId": "0363010000696744"
+    },
+    {
+     "address": "Papenbroekssteeg 2",
+     "use": "kantoorfunctie",
+     "areaM2": 4233,
+     "bagId": "0363010000771367"
+    },
+    {
+     "address": "Rokin 12",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000795748"
+    },
+    {
+     "address": "Rokin 16",
+     "use": "winkelfunctie",
+     "areaM2": 810,
+     "bagId": "0363010000795749"
+    },
+    {
+     "address": "Kalverstraat 17",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001166708"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000395,
+     "lngLat": [
+      4.8921139,
+      52.3722433
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "brand": "Uniqlo",
+      "brand:wikidata": "Q26070",
+      "brand:wikipedia": "en:Uniqlo",
+      "check_date": "2024-01-08",
+      "name": "Uniqlo",
+      "name:en": "Uniqlo",
+      "name:nl": "Uniqlo",
+      "opening_hours": "Mo 11:00-20:00; Tu-We,Fr-Sa 10:00-20:00; Th 10:00-21:00; Su 12:00-19:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724000407,
+     "lngLat": [
+      4.8919375,
+      52.3722606
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012PC",
+      "addr:street": "Kalverstraat",
+      "alt_name": "Siebel Juweliers",
+      "branch": "Amsterdam Kalverstraat",
+      "brand": "Siebel",
+      "brand:website": "https://www.siebeljuweliers.nl",
+      "brand:wikidata": "Q15910342",
+      "email": "siebel182@siebeljuweliers.nl",
+      "name": "Siebel",
+      "phone": "+31 88 6550382",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.siebeljuweliers.nl/amsterdam-centrum-kalverstraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 10
+    },
+    {
+     "type": "node",
+     "id": 2724000408,
+     "lngLat": [
+      4.8926575,
+      52.3722186
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012KR",
+      "addr:street": "Rokin",
+      "brand": "Uniqlo",
+      "brand:wikidata": "Q26070",
+      "check_date": "2026-07-13",
+      "name": "Uniqlo",
+      "opening_hours": "Mo 11:00-20:00; Tu-We,Fr-Sa 10:00-20:00; Th 10:00-21:00; Su 12:00-19:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724000474,
+     "lngLat": [
+      4.8926448,
+      52.3720388
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1012KR",
+      "addr:street": "Rokin",
+      "brand": "Pull & Bear",
+      "brand:wikidata": "Q691029",
+      "brand:wikipedia": "en:Pull&Bear",
+      "check_date": "2026-07-13",
+      "name": "Pull & Bear",
+      "opening_hours": "Mo 11:00-20:00; Tu-We,Fr 10:00-20:00; Th 10:00-21:00; Sa 10:00-19:00; Su 11:00-19:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 14109854475,
+     "lngLat": [
+      4.892067,
+      52.372312
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175386",
+   "addresses": [
+    "Kalverstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 13",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1499,
+     "bagId": "0363010001166685"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167575",
+   "addresses": [
+    "Kalverstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 15",
+     "use": "winkelfunctie",
+     "areaM2": 172,
+     "bagId": "0363010000696746"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000450,
+     "lngLat": [
+      4.8921302,
+      52.3720996
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "brand": "Pull & Bear",
+      "brand:wikidata": "Q691029",
+      "brand:wikipedia": "en:Pull&Bear",
+      "check_date": "2024-01-08",
+      "name": "Pull & Bear",
+      "opening_hours": "Mo 11:00-20:00; Tu-We,Fr 10:00-20:00; Th 10:00-21:00; Sa 10:00-19:00; Su 11:00-19:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175342",
+   "addresses": [
+    "Kalverstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 19",
+     "use": "winkelfunctie",
+     "areaM2": 220,
+     "bagId": "0363010000696748"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000522,
+     "lngLat": [
+      4.8921164,
+      52.3720186
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "brand": "KIKO Milano",
+      "brand:wikidata": "Q3812045",
+      "brand:wikipedia": "it:KIKO",
+      "check_date": "2025-11-13",
+      "name": "KIKO Milano",
+      "shop": "cosmetics",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.kikocosmetics.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175346",
+   "addresses": [
+    "Kalverstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 21",
+     "use": "winkelfunctie",
+     "areaM2": 258,
+     "bagId": "0363010000696750"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000549,
+     "lngLat": [
+      4.8921023,
+      52.3719647
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "brand": "Manfield",
+      "brand:wikidata": "Q58328872",
+      "brand:wikipedia": "nl:Manfield schoenen",
+      "name": "Manfield",
+      "phone": "+31 20 623 4638",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.manfield.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175345",
+   "addresses": [
+    "Kalverstraat 23",
+    "Kalverstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 23",
+     "use": "winkelfunctie",
+     "areaM2": 427,
+     "bagId": "0363010001020942"
+    },
+    {
+     "address": "Kalverstraat 25",
+     "use": "winkelfunctie",
+     "areaM2": 562,
+     "bagId": "0363010001020943"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000582,
+     "lngLat": [
+      4.8921035,
+      52.3718568
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "brand": "Odido",
+      "brand:wikidata": "Q28406140",
+      "name": "Odido",
+      "shop": "telecommunication",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.odido.nl/winkels/amsterdam/kalverstraat",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

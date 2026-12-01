@@ -1,0 +1,126 @@
+{
+ "street": "Sint Jansstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180387",
+   "addresses": [
+    "Sint Jansstraat 1",
+    "Sint Jansstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000817669"
+    },
+    {
+     "address": "Warmoesstraat 163",
+     "use": "industriefunctie",
+     "areaM2": 73,
+     "bagId": "0363010001014267"
+    },
+    {
+     "address": "Sint Jansstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000817668"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284030,
+     "lngLat": [
+      4.8952155,
+      52.3732809
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "163",
+      "addr:postcode": "1012JC",
+      "addr:street": "Warmoesstraat",
+      "brand": "Dirk",
+      "brand:wikidata": "Q17502722",
+      "brand:wikipedia": "en:Dirk (supermarket)",
+      "check_date": "2025-02-13",
+      "level": "0",
+      "name": "Dirk",
+      "old_name": "Dirk van den Broek",
+      "opening_hours": "Mo 07:00-20:00; Tu-Th,Sa-Su 09:30-20:00; Fr 09:30-19:00",
+      "phone": "+31 88 313 4155",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.dirk.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180392",
+   "addresses": [
+    "Sint Jansstraat 5",
+    "Sint Jansstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001014592"
+    },
+    {
+     "address": "Sint Jansstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001014591"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180391",
+   "addresses": [
+    "Sint Jansstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001014510"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180393",
+   "addresses": [
+    "Sint Jansstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010001014511"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "face": "annendwars-9-13",
+ "image": "staging/block-face/annendwars-9-13/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 431,
+ "height": 623,
+ "groundNAP": 0.817,
+ "heightM": 15.58,
+ "frame": {
+  "midRD": [
+   121624.5705,
+   487430.67225
+  ],
+  "uRD": [
+   -0.41625550487009894,
+   -0.9092476860929254
+  ],
+  "nRD": [
+   -0.9092476860929254,
+   0.41625550487009894
+  ]
+ },
+ "x0M": -5.62,
+ "x1M": 5.15,
+ "date": "2025-01-14",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012179026",
+   "x0M": -5.62,
+   "x1M": 0.24,
+   "px": [
+    0,
+    234
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012179025",
+   "x0M": 0.24,
+   "x1M": 5.15,
+   "px": [
+    234,
+    430
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2017-03-29": 0,
+  "2016-06-09": 0,
+  "2025-01-14": 0,
+  "2025-06-16": 0,
+  "2019-05-10": 0,
+  "2020-04-21": 0,
+  "2023-01-13": 0,
+  "2021-03-08": 0,
+  "2022-06-27": 0,
+  "2019-01-14": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012179026": [
+    "TMX7316010203-000227_pano_0000_000394 2017-03-29 0/5"
+   ],
+   "0363100012179025": [
+    "TMX7316010203-000227_pano_0000_000394 2017-03-29 0/5",
+    "TMX7316010203-000227_pano_0000_000393 2017-03-29 2/5",
+    "TMX7316010203-000227_pano_0000_000385 2017-03-29 3/5"
+   ]
+  },
+  "unseen": [
+   "0363100012179026",
+   "0363100012179025"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 179026, 179025"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

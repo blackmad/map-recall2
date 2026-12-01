@@ -1,0 +1,610 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177956",
+   "addresses": [
+    "Oudezijds Achterburgwal 56A",
+    "Oudezijds Achterburgwal 56B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 56A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009097"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 56B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001009098"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172007",
+   "addresses": [
+    "Oudezijds Achterburgwal 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 54",
+     "use": "winkelfunctie",
+     "areaM2": 306,
+     "bagId": "0363010000758958"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4715157543,
+     "lngLat": [
+      4.8992098,
+      52.3739131
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54",
+      "addr:postcode": "1012DP",
+      "addr:street": "Oudezijds Achterburgwal",
+      "alt_name": "Sexy Art Gallery",
+      "check_date": "2024-07-29",
+      "fee": "yes",
+      "name": "Erotisch Museum",
+      "name:en": "Erotic Museum",
+      "name:nl": "Erotisch Museum",
+      "name:ru": "Музей эротики",
+      "opening_hours": "Mo-Su 13:00-20:00",
+      "phone": "+31 20 627 8954",
+      "tourism": "museum",
+      "website": "https://erotisch-museum.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172013",
+   "addresses": [
+    "Oudezijds Achterburgwal 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 52-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000684088"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 52-1",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000943851"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733950,
+     "lngLat": [
+      4.899294,
+      52.3739374
+     ],
+     "tags": {
+      "amenity": "bar",
+      "check_date": "2024-07-29",
+      "name": "New Castle Bar"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177994",
+   "addresses": [
+    "Oudezijds Achterburgwal 50A",
+    "Oudezijds Achterburgwal 50B",
+    "Oudezijds Achterburgwal 50C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 50A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008461"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 50B",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001008462"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 50C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012569057"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733948,
+     "lngLat": [
+      4.8993487,
+      52.3739817
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "check_date": "2024-07-29"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178009",
+   "addresses": [
+    "Oudezijds Achterburgwal 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 48",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000758943"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724367024,
+     "lngLat": [
+      4.8993924,
+      52.3740261
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "48",
+      "addr:postcode": "1012DP",
+      "addr:street": "Oudezijds Achterburgwal",
+      "amenity": "bar",
+      "brewery": "yes",
+      "check_date": "2024-07-29",
+      "contact:facebook": "https://www.facebook.com/pages/Excalibur-Bar/145690995473022",
+      "email": "verkoop@excaliburcafe.nl",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "name": "Excalibur",
+      "opening_hours": "Mo-Th 11:00-01:00; Fr-Sa 10:30-02:00; Su 11:00-01:00",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 6 11928793",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.excaliburcafe.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177989",
+   "addresses": [
+    "Oudezijds Achterburgwal 46B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 46B",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000758941"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 59",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 590,
+     "bagId": "0363010012087251"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737474,
+     "lngLat": [
+      4.8994392,
+      52.3740662
+     ],
+     "tags": {
+      "name": "Casa Rosso",
+      "shop": "tattoo",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177990",
+   "addresses": [
+    "Oudezijds Achterburgwal 46A",
+    "Oudezijds Achterburgwal 46C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 46A",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010001041072"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 46C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001041073"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 57",
+     "use": "woonfunctie",
+     "areaM2": 248,
+     "bagId": "0363010001041074"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177965",
+   "addresses": [
+    "Oudezijds Achterburgwal 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 46-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001007521"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737472,
+     "lngLat": [
+      4.8995929,
+      52.3741841
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177984",
+   "addresses": [
+    "Oudezijds Achterburgwal 44B",
+    "Oudezijds Achterburgwal 44A",
+    "Oudezijds Achterburgwal 44C",
+    "Oudezijds Achterburgwal 44D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 44B",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758930"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 44C",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010012098770"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 44D",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012098771"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737482,
+     "lngLat": [
+      4.8996317,
+      52.3742139
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177977",
+   "addresses": [
+    "Oudezijds Achterburgwal 42B",
+    "Oudezijds Achterburgwal 42C",
+    "Oudezijds Achterburgwal 42A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 42B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000758925"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 42C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000758929"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 42A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001009575"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177978",
+   "addresses": [
+    "Oudezijds Achterburgwal 40A",
+    "Oudezijds Achterburgwal 40B",
+    "Oudezijds Achterburgwal 40C",
+    "Oudezijds Achterburgwal 40D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 40A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001009171"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 40B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001009172"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 40C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001009173"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 40D",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001009174"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737481,
+     "lngLat": [
+      4.8997105,
+      52.3742755
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177979",
+   "addresses": [
+    "Oudezijds Achterburgwal 38A",
+    "Oudezijds Achterburgwal 38B",
+    "Oudezijds Achterburgwal 38C",
+    "Oudezijds Achterburgwal 38D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 38A",
+     "use": "winkelfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000586410"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 38B",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000586411"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 38C",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012094550"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 38D",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012098767"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737480,
+     "lngLat": [
+      4.8997535,
+      52.3743197
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178012",
+   "addresses": [
+    "Oudezijds Achterburgwal 36B",
+    "Oudezijds Achterburgwal 36A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 36B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000758910"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 36A",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000758911"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737479,
+     "lngLat": [
+      4.8997957,
+      52.3743459
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178013",
+   "addresses": [
+    "Oudezijds Achterburgwal 34A",
+    "Oudezijds Achterburgwal 34B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 34A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000758905"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 34B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000758906"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178003",
+   "addresses": [
+    "Oudezijds Achterburgwal 32A",
+    "Oudezijds Achterburgwal 32B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 32A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758889"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 32B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000758898"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737478,
+     "lngLat": [
+      4.8998723,
+      52.3744217
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178004",
+   "addresses": [
+    "Oudezijds Achterburgwal 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 30-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758882"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

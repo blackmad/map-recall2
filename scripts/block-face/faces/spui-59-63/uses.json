@@ -1,0 +1,72 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175118",
+   "addresses": [
+    "Spuistraat 59A",
+    "Spuistraat 59B",
+    "Spuistraat 59C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 59A",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001009142"
+    },
+    {
+     "address": "Spuistraat 59C",
+     "use": "industriefunctie",
+     "areaM2": 24,
+     "bagId": "0363010001009144"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175117",
+   "addresses": [
+    "Spuistraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 61",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000817008"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168539",
+   "addresses": [
+    "Spuistraat 63A",
+    "Spuistraat 63B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 63A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000817011"
+    },
+    {
+     "address": "Spuistraat 63B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000817012"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

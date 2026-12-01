@@ -1,0 +1,197 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171795",
+   "addresses": [
+    "Warmoesstraat 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 153-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000862110"
+    },
+    {
+     "address": "Warmoesstraat 153-2",
+     "use": "kantoorfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000862111"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171796",
+   "addresses": [
+    "Warmoesstraat 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 155",
+     "use": "industriefunctie",
+     "areaM2": 447,
+     "bagId": "0363010000862113"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283942,
+     "lngLat": [
+      4.8954488,
+      52.3734256
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "155",
+      "addr:postcode": "1012JC",
+      "addr:street": "Warmoesstraat",
+      "contact:instagram": "houseofelinn",
+      "email": "info@houseofelin.nl",
+      "female:signed": "no",
+      "male:signed": "no",
+      "name": "House of Elin",
+      "opening_hours": "Tu-Sa 11:00-20:00; Mo,Su off",
+      "payment:cards": "yes",
+      "payment:contactless": "yes",
+      "phone": "+31 6 38958144",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165370",
+   "addresses": [
+    "Warmoesstraat 157",
+    "Warmoesstraat 159A",
+    "Warmoesstraat 159B",
+    "Warmoesstraat 159C",
+    "Warmoesstraat 159D",
+    "Warmoesstraat 159E",
+    "Warmoesstraat 159F",
+    "Warmoesstraat 159G",
+    "Warmoesstraat 159H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 2538,
+     "bagId": "0363010000862114"
+    },
+    {
+     "address": "Leidekkerssteeg 19A",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012099697"
+    },
+    {
+     "address": "Leidekkerssteeg 19B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012099698"
+    },
+    {
+     "address": "Leidekkerssteeg 19C",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012099699"
+    },
+    {
+     "address": "Leidekkerssteeg 19D",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012099700"
+    },
+    {
+     "address": "Sint Jansstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012099701"
+    },
+    {
+     "address": "Sint Jansstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012099702"
+    },
+    {
+     "address": "Sint Jansstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012099703"
+    },
+    {
+     "address": "Warmoesstraat 157",
+     "use": "winkelfunctie",
+     "areaM2": 675,
+     "bagId": "0363010012099704"
+    },
+    {
+     "address": "Warmoesstraat 159A",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012099705"
+    },
+    {
+     "address": "Warmoesstraat 159B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012099706"
+    },
+    {
+     "address": "Warmoesstraat 159C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012099707"
+    },
+    {
+     "address": "Warmoesstraat 159D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012099708"
+    },
+    {
+     "address": "Warmoesstraat 159E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012099709"
+    },
+    {
+     "address": "Warmoesstraat 159F",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012099710"
+    },
+    {
+     "address": "Warmoesstraat 159G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012099711"
+    },
+    {
+     "address": "Warmoesstraat 159H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012099712"
+    }
+   ],
+   "units": 17,
+   "osm": []
+  }
+ ]
+}

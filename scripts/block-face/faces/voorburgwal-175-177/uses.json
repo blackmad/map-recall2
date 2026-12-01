@@ -1,0 +1,74 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175964",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 175-H",
+     "use": "winkelfunctie",
+     "areaM2": 385,
+     "bagId": "0363010003691685"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752436068,
+     "lngLat": [
+      4.8910064,
+      52.3719321
+     ],
+     "tags": {
+      "name": "Tozai Travel",
+      "office": "travel_agent"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253858",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 177"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752436080,
+     "lngLat": [
+      4.8910174,
+      52.3718975
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "177",
+      "addr:postcode": "1012RK",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "check_date": "2025-03-17",
+      "name": "'t Japanse Winkeltje",
+      "opening_hours": "Tu-Sa 10:00-18:00",
+      "phone": "+31 20 627 9523",
+      "shop": "interior_decoration",
+      "website": "https://www.japansewinkeltje-webshop.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

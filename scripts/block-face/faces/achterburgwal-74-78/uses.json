@@ -1,0 +1,163 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178297",
+   "addresses": [
+    "Oudezijds Achterburgwal 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 78-H",
+     "use": "winkelfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001011464"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866728900,
+     "lngLat": [
+      4.8985653,
+      52.3732629
+     ],
+     "tags": {
+      "name": "Love Boutique",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178396",
+   "addresses": [
+    "Oudezijds Achterburgwal 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 76",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001010059"
+    },
+    {
+     "address": "Kreupelsteeg 2",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010001010060"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866728898,
+     "lngLat": [
+      4.8986156,
+      52.3733072
+     ],
+     "tags": {
+      "amenity": "stripclub",
+      "min_age": "18",
+      "name": "Casa Rosso"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866728899,
+     "lngLat": [
+      4.8986249,
+      52.3733275
+     ],
+     "tags": {
+      "amenity": "atm",
+      "cash_in": "no",
+      "operator": "In2Retail",
+      "source": "survey"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179005",
+   "addresses": [
+    "Oudezijds Achterburgwal 74A",
+    "Oudezijds Achterburgwal 74B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 74A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009660"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 74B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001009661"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733943,
+     "lngLat": [
+      4.8987182,
+      52.3734068
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    },
+    {
+     "type": "node",
+     "id": 4866733945,
+     "lngLat": [
+      4.8986572,
+      52.3733542
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866733959,
+     "lngLat": [
+      4.8987503,
+      52.3734317
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  }
+ ]
+}

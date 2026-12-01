@@ -1,0 +1,167 @@
+{
+ "street": "Stormsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182476",
+   "addresses": [
+    "Stormsteeg 6C",
+    "Stormsteeg 6B",
+    "Stormsteeg 6A",
+    "Stormsteeg 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stormsteeg 8",
+     "use": "winkelfunctie",
+     "areaM2": 285,
+     "bagId": "0363010001041943"
+    },
+    {
+     "address": "Stormsteeg 8",
+     "use": "winkelfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012072833"
+    },
+    {
+     "address": "Stormsteeg 6C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012072834"
+    },
+    {
+     "address": "Stormsteeg 6B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012072835"
+    },
+    {
+     "address": "Stormsteeg 6A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012072836"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663295,
+     "lngLat": [
+      4.9007996,
+      52.3742566
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012BD",
+      "addr:street": "Stormsteeg",
+      "amenity": "cannabis",
+      "name": "Munchies",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182480",
+   "addresses": [
+    "Stormsteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stormsteeg 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000975425"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531598965,
+     "lngLat": [
+      4.9007028,
+      52.3743094
+     ],
+     "tags": {
+      "name": "Sakelicious",
+      "shop": "alcohol"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182478",
+   "addresses": [
+    "Stormsteeg 2A",
+    "Stormsteeg 2B",
+    "Stormsteeg 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 85",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001024045"
+    },
+    {
+     "address": "Stormsteeg 2A",
+     "use": "woonfunctie",
+     "areaM2": 19,
+     "bagId": "0363010001024046"
+    },
+    {
+     "address": "Stormsteeg 2B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010001024047"
+    },
+    {
+     "address": "Stormsteeg 2C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001024048"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1174575276,
+     "lngLat": [
+      4.9005681,
+      52.3743423
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "85",
+      "addr:postcode": "1012AT",
+      "addr:street": "Zeedijk",
+      "amenity": "pub",
+      "name": "Oost-West",
+      "opening_hours": "16:00-01:00",
+      "smoking": "outside",
+      "website": "https://www.facebook.com/pages/Cafe-Oost-West/146878995397091",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

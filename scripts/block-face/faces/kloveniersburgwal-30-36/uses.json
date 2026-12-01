@@ -1,0 +1,191 @@
+{
+ "street": "Kloveniersburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178198",
+   "addresses": [
+    "Kloveniersburgwal 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 36",
+     "use": "kantoorfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012581103"
+    },
+    {
+     "address": "Kloveniersburgwal 36-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000708195"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 582834916,
+     "lngLat": [
+      4.8986226,
+      52.371321
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38-H",
+      "addr:postcode": "1012CW",
+      "addr:street": "Kloveniersburgwal",
+      "amenity": "restaurant",
+      "cuisine": "malaysian",
+      "name": "Nyonya",
+      "opening_hours": "Th-Su 12:00-21:00",
+      "phone": "+31 20 422 2447",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.nyonyamalaysiarest.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    },
+    {
+     "type": "node",
+     "id": 2724826947,
+     "lngLat": [
+      4.8986986,
+      52.3713612
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36HS",
+      "addr:postcode": "1012CW",
+      "addr:street": "Kloveniersburgwal",
+      "contact:instagram": "cheesecakeprojectnl",
+      "email": "info@cheesecakeproject.nl",
+      "level": "0",
+      "name": "Cheesecake Project",
+      "opening_hours": "Tu-Th 13:00-20:00; Fr-Sa 13:00-21:00; Su 13:00-20:00",
+      "phone": "+31 20 221 19 96",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://cheesecakeproject.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531990534,
+     "lngLat": [
+      4.8986563,
+      52.37131
+     ],
+     "tags": {
+      "level": "-1",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178200",
+   "addresses": [
+    "Kloveniersburgwal 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 34",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000708193"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531990528,
+     "lngLat": [
+      4.8987318,
+      52.3713944
+     ],
+     "tags": {
+      "name": "Dermadonna",
+      "shop": "tattoo",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178199",
+   "addresses": [
+    "Kloveniersburgwal 32"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531990521,
+     "lngLat": [
+      4.8987754,
+      52.3714312
+     ],
+     "tags": {
+      "name": "Old Indian Shop",
+      "shop": "drug_paraphernalia"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178308",
+   "addresses": [
+    "Kloveniersburgwal 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 30-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000708184"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531990533,
+     "lngLat": [
+      4.898801,
+      52.3714987
+     ],
+     "tags": {
+      "name": "Sam Tabak & Souvenirs",
+      "shop": "tobacco",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

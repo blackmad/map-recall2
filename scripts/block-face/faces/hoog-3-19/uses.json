@@ -1,0 +1,394 @@
+{
+ "street": "Oude Hoogstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178660",
+   "addresses": [
+    "Oude Hoogstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 12,
+     "bagId": "0363010000614614"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531990526,
+     "lngLat": [
+      4.8972914,
+      52.3714254
+     ],
+     "tags": {
+      "name": "PsiloCybe CBD&SonjaDelight",
+      "shop": "smartshop"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178659",
+   "addresses": [
+    "Oude Hoogstraat 5",
+    "Oude Hoogstraat 7A",
+    "Oude Hoogstraat 7B",
+    "Oude Hoogstraat 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 5",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001018837"
+    },
+    {
+     "address": "Oude Hoogstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001018838"
+    },
+    {
+     "address": "Oude Hoogstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001018839"
+    },
+    {
+     "address": "Oude Hoogstraat 7C",
+     "use": "winkelfunctie",
+     "areaM2": 16,
+     "bagId": "0363010001018840"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724827051,
+     "lngLat": [
+      4.897336,
+      52.3714112
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "amenity": "ice_cream",
+      "name": "Dolce & Gelato Bio",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531990538,
+     "lngLat": [
+      4.8973915,
+      52.3713973
+     ],
+     "tags": {
+      "name": "Q&Q",
+      "shop": "gift",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171212",
+   "addresses": [
+    "Oude Hoogstraat 9",
+    "Oude Hoogstraat 9B",
+    "Oude Hoogstraat 9A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 9",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000589173"
+    },
+    {
+     "address": "Oude Hoogstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012587563"
+    },
+    {
+     "address": "Oude Hoogstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012587562"
+    },
+    {
+     "address": "Oude Hoogstraat 9",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012587561"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724827291,
+     "lngLat": [
+      4.897448,
+      52.3713848
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "amenity": "restaurant",
+      "name": "Tasteful",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171251",
+   "addresses": [
+    "Oude Hoogstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 11",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000766675"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826659,
+     "lngLat": [
+      4.897497,
+      52.3713703
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "amenity": "pub",
+      "name": "Cafe Tapvreugd",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178716",
+   "addresses": [
+    "Oude Hoogstraat 13",
+    "Oude Hoogstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 13",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000766677"
+    },
+    {
+     "address": "Oude Hoogstraat 15-H",
+     "use": "overige gebruiksfunctie,winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000766681"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531990525,
+     "lngLat": [
+      4.8976263,
+      52.3713436
+     ],
+     "tags": {
+      "name": "Q&Q",
+      "shop": "gift",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531990532,
+     "lngLat": [
+      4.8975743,
+      52.3713497
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Tapvreugd"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178465",
+   "addresses": [
+    "Oude Hoogstraat 17A",
+    "Oude Hoogstraat 17C",
+    "Oude Hoogstraat 17B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 17A",
+     "use": "winkelfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000766683"
+    },
+    {
+     "address": "Oude Hoogstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000766685"
+    },
+    {
+     "address": "Oude Hoogstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000766684"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178466",
+   "addresses": [
+    "Oude Hoogstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 19",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000766686"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000992336"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826854,
+     "lngLat": [
+      4.8978713,
+      52.3712792
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "amenity": "fast_food",
+      "name": "Fabel Friet",
+      "opening_hours": "Mo-Th 12:00-21:00; Fr-Su 12:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    },
+    {
+     "type": "node",
+     "id": 2724826860,
+     "lngLat": [
+      4.8976721,
+      52.3712349
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012CE",
+      "addr:street": "Oude Hoogstraat",
+      "email": "info@hetkleinstehuis.nl",
+      "name": "Het Kleinste Huis",
+      "name:nl": "Het Kleinste Huis",
+      "opening_hours": "We-Sa 11:00-18:00",
+      "phone": "+31 20 752 75 85",
+      "ref:vatin": "NL002096245B77",
+      "shop": "tea",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "2014",
+      "website": "https://www.hetkleinstehuis.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "node",
+     "id": 3769314876,
+     "lngLat": [
+      4.8977104,
+      52.3712304
+     ],
+     "tags": {
+      "barrier": "gate",
+      "name": "Walenpoortje",
+      "name:en": "Walen Gate",
+      "tourism": "attraction",
+      "wikidata": "Q17288856"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175510",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 348"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 348-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000953289"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175509",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 346A",
+    "Nieuwezijds Voorburgwal 346B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 346A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001170238"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 346B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001170239"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722212002,
+     "lngLat": [
+      4.8891393,
+      52.3690672
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "346A",
+      "addr:postcode": "1012RX",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Trattoria Da Tonino",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:access": "customers",
+      "toilets:fee": "no",
+      "website": "https://trattoriadatonino.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175508",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 344"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 344-H",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000993174"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171290",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 336",
+    "Nieuwezijds Voorburgwal 338A",
+    "Nieuwezijds Voorburgwal 338B",
+    "Nieuwezijds Voorburgwal 338C",
+    "Nieuwezijds Voorburgwal 340A",
+    "Nieuwezijds Voorburgwal 340B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 291A",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684170"
+    },
+    {
+     "address": "Spuistraat 291B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010003684171"
+    },
+    {
+     "address": "Spuistraat 293A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 556,
+     "bagId": "0363010003684172"
+    },
+    {
+     "address": "Spuistraat 293B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010003684173"
+    },
+    {
+     "address": "Spuistraat 293C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010003684174"
+    },
+    {
+     "address": "Spuistraat 295",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010003684175"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 338A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010003684177"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 340A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010003684179"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 340B",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010003684180"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 336-H",
+     "use": "kantoorfunctie",
+     "areaM2": 96,
+     "bagId": "0363010012072514"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 336-1",
+     "use": "kantoorfunctie",
+     "areaM2": 96,
+     "bagId": "0363010012072516"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 336-2",
+     "use": "kantoorfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012072517"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 338B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010003684176"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 338C",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010003684178"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253862",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 334"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 287",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684169"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 334-H",
+     "use": "winkelfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012072515"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 334-1",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012072519"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 334-2",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012072520"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 334-3",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012072521"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175599",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 332"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 332-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000878061"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 332-1",
+     "use": "kantoorfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000951308"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 332-2",
+     "use": "kantoorfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000951309"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

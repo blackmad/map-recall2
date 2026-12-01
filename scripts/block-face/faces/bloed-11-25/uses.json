@@ -1,0 +1,286 @@
+{
+ "street": "Bloedstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171857",
+   "addresses": [
+    "Bloedstraat 11",
+    "Bloedstraat 13A",
+    "Bloedstraat 13E",
+    "Bloedstraat 13F",
+    "Bloedstraat 13G",
+    "Bloedstraat 13B",
+    "Bloedstraat 13C",
+    "Bloedstraat 13D",
+    "Bloedstraat 15",
+    "Bloedstraat 17F",
+    "Bloedstraat 17E",
+    "Bloedstraat 17G",
+    "Bloedstraat 17D",
+    "Bloedstraat 17A",
+    "Bloedstraat 17C",
+    "Bloedstraat 17B",
+    "Bloedstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012064499"
+    },
+    {
+     "address": "Bloedstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012064500"
+    },
+    {
+     "address": "Bloedstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012064501"
+    },
+    {
+     "address": "Bloedstraat 13E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012064502"
+    },
+    {
+     "address": "Bloedstraat 13F",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012064503"
+    },
+    {
+     "address": "Bloedstraat 13G",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012064504"
+    },
+    {
+     "address": "Bloedstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012064505"
+    },
+    {
+     "address": "Bloedstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012064506"
+    },
+    {
+     "address": "Bloedstraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012064507"
+    },
+    {
+     "address": "Bloedstraat 17F",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012064508"
+    },
+    {
+     "address": "Bloedstraat 17E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012064509"
+    },
+    {
+     "address": "Bloedstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012064510"
+    },
+    {
+     "address": "Bloedstraat 17G",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012064511"
+    },
+    {
+     "address": "Bloedstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012064512"
+    },
+    {
+     "address": "Bloedstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012064513"
+    },
+    {
+     "address": "Bloedstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012064514"
+    },
+    {
+     "address": "Bloedstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012064515"
+    },
+    {
+     "address": "Bloedstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012064516"
+    },
+    {
+     "address": "Gordijnensteeg 19",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012064517"
+    },
+    {
+     "address": "Gordijnensteeg 17",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012064518"
+    },
+    {
+     "address": "Gordijnensteeg 15",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012064519"
+    },
+    {
+     "address": "Gordijnensteeg 21",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012064520"
+    },
+    {
+     "address": "Gordijnensteeg 27",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012064521"
+    },
+    {
+     "address": "Gordijnensteeg 25",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012064522"
+    },
+    {
+     "address": "Gordijnensteeg 23",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012064523"
+    },
+    {
+     "address": "Gordijnensteeg 5",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012064524"
+    },
+    {
+     "address": "Gordijnensteeg 1",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012064525"
+    },
+    {
+     "address": "Gordijnensteeg 3",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012064526"
+    },
+    {
+     "address": "Gordijnensteeg 7",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012064527"
+    },
+    {
+     "address": "Gordijnensteeg 13",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012064528"
+    },
+    {
+     "address": "Gordijnensteeg 11",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012064529"
+    },
+    {
+     "address": "Gordijnensteeg 9",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012064530"
+    }
+   ],
+   "units": 32,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662840,
+     "lngLat": [
+      4.8990069,
+      52.3730269
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012BS",
+      "addr:street": "Bloedstraat",
+      "amenity": "brothel",
+      "name:signed": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 14.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182845",
+   "addresses": [
+    "Bloedstraat 19A",
+    "Bloedstraat 21",
+    "Bloedstraat 23",
+    "Bloedstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bloedstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000979964"
+    },
+    {
+     "address": "Bloedstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000979965"
+    },
+    {
+     "address": "Bloedstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000979966"
+    },
+    {
+     "address": "Bloedstraat 19A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012569051"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

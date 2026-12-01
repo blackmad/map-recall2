@@ -1,0 +1,361 @@
+{
+ "street": "Koestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178997",
+   "addresses": [
+    "Koestraat 3A",
+    "Koestraat 3B",
+    "Koestraat 3C",
+    "Koestraat 3D",
+    "Koestraat 3E",
+    "Koestraat 3F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000708651"
+    },
+    {
+     "address": "Koestraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000708652"
+    },
+    {
+     "address": "Koestraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000708653"
+    },
+    {
+     "address": "Koestraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000708654"
+    },
+    {
+     "address": "Koestraat 3E",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000708655"
+    },
+    {
+     "address": "Koestraat 3F",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000708657"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165013",
+   "addresses": [
+    "Koestraat 5A",
+    "Koestraat 5B",
+    "Koestraat 5C",
+    "Koestraat 5D",
+    "Koestraat 5E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 5A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 149,
+     "bagId": "0363010001042058"
+    },
+    {
+     "address": "Koestraat 5B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 141,
+     "bagId": "0363010001042059"
+    },
+    {
+     "address": "Koestraat 5C",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001042060"
+    },
+    {
+     "address": "Koestraat 5D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001042061"
+    },
+    {
+     "address": "Koestraat 5E",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001042062"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662894,
+     "lngLat": [
+      4.8982679,
+      52.3721251
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5A",
+      "addr:postcode": "1012BW",
+      "addr:street": "Koestraat",
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "name": "Huisartsenpraktijk A.M. Heijnen",
+      "opening_hours": "Mo-Fr 08:00-17:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171634",
+   "addresses": [
+    "Koestraat 7",
+    "Koestraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000708663"
+    },
+    {
+     "address": "Koestraat 7-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000708664"
+    },
+    {
+     "address": "Koestraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000708668"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171632",
+   "addresses": [
+    "Koestraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000708673"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171630",
+   "addresses": [
+    "Koestraat 13C",
+    "Koestraat 13A",
+    "Koestraat 13B",
+    "Koestraat 13D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000825476"
+    },
+    {
+     "address": "Koestraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000708678"
+    },
+    {
+     "address": "Koestraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000708679"
+    },
+    {
+     "address": "Koestraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000825499"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171631",
+   "addresses": [
+    "Koestraat 15A",
+    "Koestraat 15B",
+    "Koestraat 15C",
+    "Koestraat 15D",
+    "Koestraat 15E",
+    "Koestraat 15F",
+    "Koestraat 15G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000708683"
+    },
+    {
+     "address": "Koestraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000708684"
+    },
+    {
+     "address": "Koestraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000708685"
+    },
+    {
+     "address": "Koestraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000708686"
+    },
+    {
+     "address": "Koestraat 15E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000708687"
+    },
+    {
+     "address": "Koestraat 15F",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000708688"
+    },
+    {
+     "address": "Koestraat 15G",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000708689"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178450",
+   "addresses": [
+    "Koestraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000708691"
+    },
+    {
+     "address": "Koestraat 17-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000708692"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178451",
+   "addresses": [
+    "Koestraat 19",
+    "Koestraat 19A",
+    "Koestraat 19B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 19",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010011943949"
+    },
+    {
+     "address": "Koestraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012163972"
+    },
+    {
+     "address": "Koestraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012163973"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178457",
+   "addresses": [
+    "Koestraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 21",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000708701"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662435,
+     "lngLat": [
+      4.8988721,
+      52.3719299
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012BW",
+      "addr:street": "Koestraat",
+      "erotic": "yes",
+      "massage": "sexual",
+      "name": "Club21",
+      "opening_hours": "Mo-Su 14:00-00:00; Sa, Su 00:00-01:00",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

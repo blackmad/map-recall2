@@ -1,0 +1,504 @@
+{
+ "street": "Torensteeg",
+ "seed": "0363100012175923",
+ "members": [
+  "0363100012175923",
+  "0363100012175930"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012175923 (face continues: 175921 175924)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012175930 (face continues: 175920)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167633",
+   "reason": "frontage 109.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167640",
+   "reason": "no frontage on Torensteeg: No footprint edge faces Torensteeg"
+  },
+  {
+   "pandId": "0363100012167658",
+   "reason": "frontage 71.5 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167660",
+   "reason": "frontage 79.7 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167662",
+   "reason": "frontage 81.8 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167663",
+   "reason": "frontage 72.8 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167668",
+   "reason": "frontage 79.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167672",
+   "reason": "frontage 61.1 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167673",
+   "reason": "frontage 64.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167674",
+   "reason": "frontage 69.8 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167675",
+   "reason": "frontage 73.6 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167676",
+   "reason": "frontage 57.5 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167677",
+   "reason": "frontage 67.7 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167678",
+   "reason": "frontage 46.2 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167679",
+   "reason": "frontage 74.5 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167680",
+   "reason": "frontage 80.0 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167681",
+   "reason": "frontage 80.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167683",
+   "reason": "frontage 77.7 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167684",
+   "reason": "frontage 44.7 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167687",
+   "reason": "frontage 59.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012169005",
+   "reason": "no frontage on Torensteeg: No footprint edge faces Torensteeg"
+  },
+  {
+   "pandId": "0363100012169150",
+   "reason": "frontage 62.6 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012165429",
+   "reason": "sightline to Torensteeg crosses 0363100012175921"
+  },
+  {
+   "pandId": "0363100012167578",
+   "reason": "frontage 46.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167963",
+   "reason": "frontage 73.8 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012167967",
+   "reason": "sightline to Torensteeg crosses 0363100012167966"
+  },
+  {
+   "pandId": "0363100012167971",
+   "reason": "frontage 65.7 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012168027",
+   "reason": "frontage 58.1 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012168028",
+   "reason": "sightline to Torensteeg crosses 0363100012167966"
+  },
+  {
+   "pandId": "0363100012168030",
+   "reason": "sightline to Torensteeg crosses 0363100012167966"
+  },
+  {
+   "pandId": "0363100012168031",
+   "reason": "sightline to Torensteeg crosses 0363100012167966"
+  },
+  {
+   "pandId": "0363100012168397",
+   "reason": "frontage 63.3 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012168398",
+   "reason": "frontage 75.8 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012168405",
+   "reason": "frontage 37.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012169079",
+   "reason": "frontage 73.6 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175496",
+   "reason": "frontage 55.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175567",
+   "reason": "frontage 50.5 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175568",
+   "reason": "no frontage on Torensteeg: No footprint edge faces Torensteeg"
+  },
+  {
+   "pandId": "0363100012175569",
+   "reason": "frontage 64.8 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175570",
+   "reason": "sightline to Torensteeg crosses 0363100012175571"
+  },
+  {
+   "pandId": "0363100012175571",
+   "reason": "sightline to Torensteeg crosses 0363100012176226"
+  },
+  {
+   "pandId": "0363100012175572",
+   "reason": "frontage 31.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175573",
+   "reason": "sightline to Torensteeg crosses 0363100012175585"
+  },
+  {
+   "pandId": "0363100012175574",
+   "reason": "frontage 35.3 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175577",
+   "reason": "frontage 71.6 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175578",
+   "reason": "frontage 38.6 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175579",
+   "reason": "frontage 73.0 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175580",
+   "reason": "no frontage on Torensteeg: No footprint edge faces Torensteeg"
+  },
+  {
+   "pandId": "0363100012175925",
+   "reason": "frontage 47.3 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175926",
+   "reason": "frontage 48.7 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175927",
+   "reason": "frontage 57.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175928",
+   "reason": "frontage 53.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175929",
+   "reason": "frontage 63.1 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175933",
+   "reason": "frontage 55.1 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176004",
+   "reason": "frontage 87.6 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176005",
+   "reason": "frontage 73.0 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176007",
+   "reason": "frontage 48.2 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176008",
+   "reason": "frontage 46.3 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176009",
+   "reason": "frontage 68.5 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176010",
+   "reason": "frontage 51.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176011",
+   "reason": "frontage 54.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176012",
+   "reason": "frontage 78.6 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176013",
+   "reason": "frontage 92.5 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176017",
+   "reason": "frontage 86.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176091",
+   "reason": "frontage 53.1 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176095",
+   "reason": "no frontage on Torensteeg: No footprint edge faces Torensteeg"
+  },
+  {
+   "pandId": "0363100012175581",
+   "reason": "frontage 30.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175582",
+   "reason": "frontage 34.3 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175583",
+   "reason": "frontage 38.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175584",
+   "reason": "frontage 37.7 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175746",
+   "reason": "frontage 33.6 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175747",
+   "reason": "frontage 95.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175815",
+   "reason": "frontage 88.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175816",
+   "reason": "frontage 68.5 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175818",
+   "reason": "frontage 73.7 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175819",
+   "reason": "frontage 58.3 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175821",
+   "reason": "frontage 82.5 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175822",
+   "reason": "frontage 41.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175823",
+   "reason": "frontage 45.6 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175824",
+   "reason": "frontage 99.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175825",
+   "reason": "frontage 104.6 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175826",
+   "reason": "frontage 110.0 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175827",
+   "reason": "frontage 49.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175828",
+   "reason": "frontage 82.8 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175829",
+   "reason": "frontage 91.5 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012175922",
+   "reason": "sightline to Torensteeg crosses 0363100012175920"
+  },
+  {
+   "pandId": "0363100012175932",
+   "reason": "sightline to Torensteeg crosses 0363100012175931"
+  },
+  {
+   "pandId": "0363100012176090",
+   "reason": "no frontage on Torensteeg: No footprint edge faces Torensteeg"
+  },
+  {
+   "pandId": "0363100012176227",
+   "reason": "sightline to Torensteeg crosses 0363100012176226"
+  },
+  {
+   "pandId": "0363100012176228",
+   "reason": "sightline to Torensteeg crosses 0363100012176226"
+  },
+  {
+   "pandId": "0363100012176303",
+   "reason": "frontage 132.3 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176304",
+   "reason": "frontage 121.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176935",
+   "reason": "frontage 75.3 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012177591",
+   "reason": "frontage 112.7 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012176229",
+   "reason": "sightline to Torensteeg crosses 0363100012168029"
+  },
+  {
+   "pandId": "0363100012176271",
+   "reason": "no frontage on Torensteeg: No footprint edge faces Torensteeg"
+  },
+  {
+   "pandId": "0363100012180265",
+   "reason": "frontage 102.8 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180266",
+   "reason": "frontage 89.7 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180267",
+   "reason": "frontage 81.5 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180268",
+   "reason": "frontage 80.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180269",
+   "reason": "frontage 84.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180270",
+   "reason": "frontage 58.1 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180271",
+   "reason": "frontage 63.3 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180272",
+   "reason": "frontage 53.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180273",
+   "reason": "frontage 74.4 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180274",
+   "reason": "frontage 78.9 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180275",
+   "reason": "frontage 83.0 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012180359",
+   "reason": "frontage 96.2 m from Torensteeg"
+  },
+  {
+   "pandId": "0363100012253785",
+   "reason": "sightline to Torensteeg crosses 0363100012175923"
+  },
+  {
+   "pandId": "0363100012167966",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168029",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175585",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175931",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176226",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175923",
+   "alongM": 0,
+   "widthM": 3.47,
+   "eavesM": 10.78,
+   "roofMaxM": 14.64,
+   "storeys3dbag": 4,
+   "builtYear": 1735,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175930",
+   "alongM": 5.85,
+   "widthM": 4.08,
+   "eavesM": 13.81,
+   "roofMaxM": 13.9,
+   "storeys3dbag": 4,
+   "builtYear": 1704,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

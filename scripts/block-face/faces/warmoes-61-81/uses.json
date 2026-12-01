@@ -1,0 +1,661 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178356",
+   "addresses": [
+    "Warmoesstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000862044"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285989,
+     "lngLat": [
+      4.8980384,
+      52.3751694
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "61",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "name": "Satisfyer Geske",
+      "shop": "erotic",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.satisfyer.com/nl/satisfyer-stores-amsterdam-warmoesstraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178355",
+   "addresses": [
+    "Warmoesstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 198,
+     "bagId": "0363010000862046"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267980005,
+     "lngLat": [
+      4.8979762,
+      52.3751613
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63",
+      "addr:postcode": "1012HW",
+      "addr:street": "Warmoesstraat",
+      "amenity": "fast_food",
+      "name": "Grillroom Donny"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178354",
+   "addresses": [
+    "Warmoesstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 195,
+     "bagId": "0363010003695362"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178280",
+   "addresses": [
+    "Warmoesstraat 67",
+    "Warmoesstraat 67A",
+    "Warmoesstraat 67C",
+    "Warmoesstraat 67D",
+    "Warmoesstraat 67G",
+    "Warmoesstraat 67B",
+    "Warmoesstraat 67E",
+    "Warmoesstraat 67F",
+    "Warmoesstraat 69",
+    "Warmoesstraat 69B",
+    "Warmoesstraat 69C",
+    "Warmoesstraat 69A",
+    "Warmoesstraat 69D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 67",
+     "use": "winkelfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000862051"
+    },
+    {
+     "address": "Warmoesstraat 69",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 449,
+     "bagId": "0363010000862052"
+    },
+    {
+     "address": "Warmoesstraat 67A",
+     "use": "winkelfunctie",
+     "areaM2": 225,
+     "bagId": "0363010012027482"
+    },
+    {
+     "address": "Warmoesstraat 67C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012027483"
+    },
+    {
+     "address": "Warmoesstraat 67D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012027484"
+    },
+    {
+     "address": "Warmoesstraat 67G",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012027485"
+    },
+    {
+     "address": "Warmoesstraat 67B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012027486"
+    },
+    {
+     "address": "Warmoesstraat 67E",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012027487"
+    },
+    {
+     "address": "Warmoesstraat 67F",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012027488"
+    },
+    {
+     "address": "Warmoesstraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012027489"
+    },
+    {
+     "address": "Warmoesstraat 69C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012027490"
+    },
+    {
+     "address": "Warmoesstraat 69A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 278,
+     "bagId": "0363010012027491"
+    },
+    {
+     "address": "Warmoesstraat 69D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012027492"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724286027,
+     "lngLat": [
+      4.8977417,
+      52.3751275
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64-H",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "name": "Grizzly",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    },
+    {
+     "type": "node",
+     "id": 4267980006,
+     "lngLat": [
+      4.8978868,
+      52.3751005
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:street": "Warmoesstraat",
+      "name": "DC Store",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4268044760,
+     "lngLat": [
+      4.8976894,
+      52.3750898
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "66",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "amenity": "restaurant",
+      "name": "Restaurant 40",
+      "opening_hours": "Th-Sa 18:00-00:00",
+      "operator": "Heffer",
+      "website": "https://kanaal40.tv/restaurant40/restaurant"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    },
+    {
+     "type": "node",
+     "id": 12800174627,
+     "lngLat": [
+      4.89783,
+      52.375051
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "De Bakkerswinkel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178535",
+   "addresses": [
+    "Warmoesstraat 71A",
+    "Warmoesstraat 71B",
+    "Warmoesstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 71A",
+     "use": "kantoorfunctie",
+     "areaM2": 159,
+     "bagId": "0363010001027210"
+    },
+    {
+     "address": "Warmoesstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 357,
+     "bagId": "0363010011950788"
+    },
+    {
+     "address": "Warmoesstraat 71A",
+     "use": "winkelfunctie",
+     "areaM2": 151,
+     "bagId": "0363010012603968"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1757265842,
+     "lngLat": [
+      4.8977663,
+      52.3749991
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "71",
+      "addr:postcode": "1012HX",
+      "addr:street": "Warmoesstraat",
+      "contact:facebook": "robamsterdam",
+      "contact:instagram": "robamsterdamshop",
+      "description": "Gay leather/rubber/fetish store",
+      "email": "sales@rob.eu",
+      "fetish:bdsm": "yes",
+      "lgbtq": "primary",
+      "name": "RoB",
+      "opening_hours": "Mo-Sa 11:00-19:00; Su 13:00-18:00",
+      "phone": "+31 20 428 3000",
+      "shop": "erotic",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.rob.eu"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178810",
+   "addresses": [
+    "Warmoesstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 73-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 123,
+     "bagId": "0363010001956560"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267980007,
+     "lngLat": [
+      4.8976937,
+      52.3749671
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73HS",
+      "addr:postcode": "1012HX",
+      "addr:street": "Warmoesstraat",
+      "amenity": "fast_food",
+      "contact:facebook": "burgerfabriek",
+      "contact:instagram": "burgerfabriek",
+      "cuisine": "burger",
+      "name": "Burger Fabriek",
+      "opening_hours": "Su-Th 11:00-23:00; Fr-Sa 11:00-23:00",
+      "phone": "+31 20 362 7952",
+      "website": "https://burgerfabriek.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5161804825,
+     "lngLat": [
+      4.8976705,
+      52.3749644
+     ],
+     "tags": {
+      "tourism": "hostel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5161826521,
+     "lngLat": [
+      4.8976561,
+      52.3749537
+     ],
+     "tags": {
+      "tourism": "motel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178809",
+   "addresses": [
+    "Warmoesstraat 75",
+    "Warmoesstraat 75A",
+    "Warmoesstraat 75B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 75",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 396,
+     "bagId": "0363010000862064"
+    },
+    {
+     "address": "Warmoesstraat 75A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 128,
+     "bagId": "0363010012124631"
+    },
+    {
+     "address": "Warmoesstraat 75B",
+     "use": "logiesfunctie",
+     "areaM2": 232,
+     "bagId": "0363010012124632"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267980008,
+     "lngLat": [
+      4.8976479,
+      52.3749404
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "75",
+      "addr:postcode": "1012HX",
+      "addr:street": "Warmoesstraat",
+      "amenity": "fast_food",
+      "contact:facebook": "crepesandwaffles",
+      "contact:instagram": "crepesandwafflesofficial",
+      "email": "info@crepesandwaffles.nl",
+      "name": "Crepes & Wafles",
+      "note": "Adres bestaat niet meer volgens de BAG, wordt wel gebruikt door het bedrijf.",
+      "opening_hours": "Su-Th 09:00-01:00; Fr-Sa 09:00-03:00",
+      "website": "https://www.crepesandwaffles.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4267980009,
+     "lngLat": [
+      4.8976286,
+      52.3749249
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "75",
+      "addr:postcode": "1012HX",
+      "addr:street": "Warmoesstraat",
+      "name": "Hostel Easy-Stay",
+      "note": "Sign outside says Hotel, yet website says Hostel",
+      "phone": "+31 20 627 6065",
+      "tourism": "hostel",
+      "website": "https://hostel-easystayamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172034",
+   "addresses": [
+    "Warmoesstraat 77A",
+    "Warmoesstraat 77B",
+    "Warmoesstraat 77C",
+    "Warmoesstraat 77D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 30A",
+     "use": "industriefunctie",
+     "areaM2": 43,
+     "bagId": "0363010000767347"
+    },
+    {
+     "address": "Oudekerksplein 30B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000767348"
+    },
+    {
+     "address": "Warmoesstraat 77A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000957086"
+    },
+    {
+     "address": "Warmoesstraat 77B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000957087"
+    },
+    {
+     "address": "Warmoesstraat 77C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000957088"
+    },
+    {
+     "address": "Warmoesstraat 77D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000957089"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4267980010,
+     "lngLat": [
+      4.8975981,
+      52.3749069
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "77",
+      "addr:postcode": "1012HX",
+      "addr:street": "Warmoesstraat",
+      "amenity": "cafe",
+      "name": "Route 66 Club Lounge"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866626963,
+     "lngLat": [
+      4.8978941,
+      52.3747254
+     ],
+     "tags": {
+      "name": "RLR AMS Shop",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172035",
+   "addresses": [
+    "Warmoesstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 79-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000862067"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4166609790,
+     "lngLat": [
+      4.8975489,
+      52.3748633
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "79",
+      "addr:postcode": "1012HX",
+      "addr:street": "Warmoesstraat",
+      "amenity": "bar",
+      "name": "Cafe The Tribe"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172037",
+   "addresses": [
+    "Warmoesstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 81-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000862070"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268016491,
+     "lngLat": [
+      4.8974225,
+      52.3747825
+     ],
+     "tags": {
+      "addr:housenumber": "83A",
+      "addr:postcode": "1012HZ",
+      "addr:street": "Warmoesstraat",
+      "contact:facebook": "https://facebook.com/people/Jemi-Bloemenwinkel/100063697384609",
+      "contact:instagram": "jemi_bloemenwinkel",
+      "email": "bloemen@jemi.nl",
+      "name": "Jemi",
+      "opening_hours": "Mo-Fr 08:00-17:00",
+      "phone": "+31 20 625 6034",
+      "shop": "florist",
+      "website": "https://jemibloe.bloemplein.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    },
+    {
+     "type": "node",
+     "id": 4866455000,
+     "lngLat": [
+      4.8975094,
+      52.3748363
+     ],
+     "tags": {
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

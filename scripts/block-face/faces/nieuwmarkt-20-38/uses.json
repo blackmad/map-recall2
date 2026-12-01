@@ -1,0 +1,629 @@
+{
+ "street": "Nieuwmarkt",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182850",
+   "addresses": [
+    "Nieuwmarkt 38C",
+    "Nieuwmarkt 38A",
+    "Nieuwmarkt 38B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 38C",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000752716"
+    },
+    {
+     "address": "Nieuwmarkt 38A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000752717"
+    },
+    {
+     "address": "Nieuwmarkt 38B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000949468"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6229637753,
+     "lngLat": [
+      4.8994441,
+      52.3722805
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Lokaal Loosie",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182851",
+   "addresses": [
+    "Nieuwmarkt 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 36",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000752715"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251168512,
+     "lngLat": [
+      4.8994598,
+      52.3723193
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Toko Joyce",
+      "shop": "beverages",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182852",
+   "addresses": [
+    "Nieuwmarkt 32",
+    "Nieuwmarkt 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 32",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000752713"
+    },
+    {
+     "address": "Nieuwmarkt 34",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 164,
+     "bagId": "0363010001975900"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251168509,
+     "lngLat": [
+      4.8995,
+      52.3723799
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Café 't Loosje",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182853",
+   "addresses": [
+    "Nieuwmarkt 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 30-H",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001011977"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4135956273,
+     "lngLat": [
+      4.8995486,
+      52.3724186
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:street": "Nieuwmarkt",
+      "name": "Ice 4 You",
+      "shop": "confectionery",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182854",
+   "addresses": [
+    "Nieuwmarkt 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 28-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000752709"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251168510,
+     "lngLat": [
+      4.8995457,
+      52.3724585
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "pub",
+      "name": "Café Del Mondo",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182855",
+   "addresses": [
+    "Nieuwmarkt 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 26",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000752708"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251168511,
+     "lngLat": [
+      4.8995992,
+      52.3724981
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012CS",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "fast_food",
+      "contact:facebook": "downtownburgernl",
+      "contact:instagram": "downtownburgernl",
+      "email": "info@downtownburger.nl",
+      "name": "Downtown Burger",
+      "phone": "+31 20 422 02 55",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.downtownburger.nl/",
+      "website:menu": "https://www.downtownburger.nl/menu/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182856",
+   "addresses": [
+    "Nieuwmarkt 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 24-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 119,
+     "bagId": "0363010001956391"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251169840,
+     "lngLat": [
+      4.8996205,
+      52.3725409
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Café Poco Loco",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182857",
+   "addresses": [
+    "Nieuwmarkt 20",
+    "Nieuwmarkt 20A",
+    "Nieuwmarkt 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 20",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000752704"
+    },
+    {
+     "address": "Nieuwmarkt 22",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000752707"
+    },
+    {
+     "address": "Nieuwmarkt 20A",
+     "use": "woonfunctie",
+     "areaM2": 186,
+     "bagId": "0363010001956064"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251169841,
+     "lngLat": [
+      4.8996739,
+      52.3726532
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:notes": "yes",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "Geld opnemen en storten; In Geldmaat-winkel",
+      "indoor": "yes",
+      "located_in:wikidata": "Q74051230",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230",
+      "ref": "1012020",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1012020",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1350821472,
+     "lngLat": [
+      4.8996826,
+      52.372651
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:notes": "yes",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "Geld opnemen en storten; In Geldmaat-winkel",
+      "indoor": "yes",
+      "located_in:wikidata": "Q74051230",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230",
+      "ref": "1012020",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1012020",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725662457,
+     "lngLat": [
+      4.8996432,
+      52.3725801
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "name": "Jellien's Nailstudio",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12912717912,
+     "lngLat": [
+      4.8996773,
+      52.3726429
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "shop": "money",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13041800261,
+     "lngLat": [
+      4.8996653,
+      52.3726554
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:notes": "yes",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "Geld opnemen en storten; In Geldmaat-winkel",
+      "indoor": "yes",
+      "located_in:wikidata": "Q74051230",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230",
+      "ref": "1012020",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1012020",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13041800262,
+     "lngLat": [
+      4.8996904,
+      52.3726314
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:coins": "yes",
+      "cash_in:notes": "no",
+      "cash_out": "no",
+      "description": "Alleen munten storten; In Geldmaat-winkel",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo 07:00-22:00; Tu-Su 07:00-21:00",
+      "ref": "101220",
+      "speech_output": "no",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/101220"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13041800263,
+     "lngLat": [
+      4.8996817,
+      52.3726331
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:coins": "yes",
+      "cash_in:notes": "no",
+      "cash_out": "no",
+      "description": "Alleen munten storten; In Geldmaat-winkel",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo 07:00-22:00; Tu-Su 07:00-21:00",
+      "ref": "101220",
+      "speech_output": "no",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/101220"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13041800264,
+     "lngLat": [
+      4.8996559,
+      52.372639
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "no",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "In Geldmaat-winkel",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "ref": "1012019",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1012019"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13041800265,
+     "lngLat": [
+      4.8996998,
+      52.3726466
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:notes": "yes",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "Geld opnemen en storten; In Geldmaat-winkel",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "ref": "1012020",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1012020"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13041800266,
+     "lngLat": [
+      4.8996912,
+      52.3726488
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:notes": "yes",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "description": "Geld opnemen en storten; In Geldmaat-winkel",
+      "indoor": "yes",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "ref": "1012020",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1012020"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175675",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 300",
+    "Nieuwezijds Voorburgwal 300A",
+    "Nieuwezijds Voorburgwal 300B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 300",
+     "use": "winkelfunctie",
+     "areaM2": 248,
+     "bagId": "0363010000758684"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 300A",
+     "use": "winkelfunctie",
+     "areaM2": 124,
+     "bagId": "0363010012143856"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 300B",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012143857"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175750",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 298"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 298",
+     "use": "kantoorfunctie",
+     "areaM2": 354,
+     "bagId": "0363010001167661"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175751",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 296"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 296",
+     "use": "kantoorfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000758683"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175749",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 294"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 294-H",
+     "use": "kantoorfunctie",
+     "areaM2": 184,
+     "bagId": "0363010001007778"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175677",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 290"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 290-H",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000978449"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175671",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 288",
+    "Nieuwezijds Voorburgwal 288A",
+    "Nieuwezijds Voorburgwal 288B",
+    "Nieuwezijds Voorburgwal 288C",
+    "Nieuwezijds Voorburgwal 292"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 288-O",
+     "use": "industriefunctie",
+     "areaM2": 31,
+     "bagId": "0363010000758666"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 292",
+     "use": "kantoorfunctie",
+     "areaM2": 836,
+     "bagId": "0363010000758674"
+    },
+    {
+     "address": "Spuistraat 247-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000817209"
+    },
+    {
+     "address": "Spuistraat 247-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817210"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 288-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000975306"
+    },
+    {
+     "address": "Spuistraat 247-2V",
+     "use": "kantoorfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000983662"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 288A",
+     "use": "kantoorfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012571287"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 288B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012571288"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 288C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012571289"
+    }
+   ],
+   "units": 19,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211202,
+     "lngLat": [
+      4.8899131,
+      52.3707691
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "292",
+      "addr:postcode": "1012RT",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "social_facility",
+      "email": "info@centerforsexworkers.nl",
+      "internet_access": "wlan",
+      "name": "Amsterdam Center for Sex Workers",
+      "opening_hours": "Mo-Th 13:00-21:30; Fr 09:00-17:00",
+      "phone": "+31 20 531 86 00",
+      "short_name": "ACS",
+      "source": "BAG",
+      "source:date": "2024-10-09",
+      "website": "https://amsterdamcenterforsexworkers.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4538446695,
+     "lngLat": [
+      4.8893827,
+      52.3707574
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "247",
+      "addr:postcode": "1012VP",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "contact:facebook": "https://www.facebook.com/luciusamsterdam/",
+      "contact:instagram": "luciusamsterdam",
+      "cuisine": "fish",
+      "name": "Lucius",
+      "opening_hours": "Th-Tu 17:00-23:00; Apr 27 off",
+      "phone": "+31 20 624 1831",
+      "website": "https://lucius.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175686",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 286A",
+    "Nieuwezijds Voorburgwal 286B",
+    "Nieuwezijds Voorburgwal 286C",
+    "Nieuwezijds Voorburgwal 286"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 286A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012121513"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 286B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012121514"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 286C",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010012121515"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 286",
+     "use": "woonfunctie",
+     "areaM2": 238,
+     "bagId": "0363010000758665"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175687",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 284"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 284",
+     "use": "woonfunctie",
+     "areaM2": 454,
+     "bagId": "0363010000758664"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175688",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 282",
+    "Nieuwezijds Voorburgwal 282A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 282-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 621,
+     "bagId": "0363010000758661"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 282A",
+     "use": "industriefunctie",
+     "areaM2": 111,
+     "bagId": "0363010000758663"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722210891,
+     "lngLat": [
+      4.8900858,
+      52.3711377
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "282-H",
+      "addr:postcode": "1012RT",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "theatre",
+      "name": "Theater De Richel",
+      "old_name": "Betty Asfalt Complex",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://theaterderichel.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179572",
+   "addresses": [
+    "Spuistraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 58-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001010058"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522335,
+     "lngLat": [
+      4.8921565,
+      52.3760709
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58-H",
+      "addr:postcode": "1012TV",
+      "addr:street": "Spuistraat",
+      "name": "De Buurman",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721522583,
+     "lngLat": [
+      4.8920719,
+      52.376009
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "60",
+      "addr:postcode": "1012TW",
+      "addr:street": "Spuistraat",
+      "name": "L'Amour",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175188",
+   "addresses": [
+    "Spuistraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000816992"
+    },
+    {
+     "address": "Spuistraat 56-O",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000816993"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522307,
+     "lngLat": [
+      4.892227,
+      52.3761024
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56-H",
+      "addr:postcode": "1012TV",
+      "addr:street": "Spuistraat",
+      "name": "Hairtrends & Beauty",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175189",
+   "addresses": [
+    "Spuistraat 54A",
+    "Spuistraat 54B",
+    "Spuistraat 54C",
+    "Spuistraat 54D",
+    "Spuistraat 54E",
+    "Spuistraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000990529"
+    },
+    {
+     "address": "Spuistraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000990530"
+    },
+    {
+     "address": "Spuistraat 54D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000990532"
+    },
+    {
+     "address": "Spuistraat 54E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012151722"
+    },
+    {
+     "address": "Spuistraat 54",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012593645"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522291,
+     "lngLat": [
+      4.8921696,
+      52.3761624
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54D",
+      "addr:postcode": "1012TV",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "cuisine": "indian",
+      "name": "Ashoka",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.ashokarestaurant.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175190",
+   "addresses": [
+    "Spuistraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 52",
+     "use": "logiesfunctie",
+     "areaM2": 580,
+     "bagId": "0363010001018129"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522157,
+     "lngLat": [
+      4.892246,
+      52.3761988
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "52",
+      "addr:postcode": "1012TV",
+      "addr:street": "Spuistraat",
+      "name": "Budget Hotel Tourist Inn",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hostel",
+      "website": "https://www.tourist-inn.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12695400616,
+     "lngLat": [
+      4.8920549,
+      52.3762713
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175196",
+   "addresses": [
+    "Spuistraat 50",
+    "Spuistraat 50A",
+    "Spuistraat 50B",
+    "Spuistraat 50C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 50-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012062412"
+    },
+    {
+     "address": "Spuistraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010012117747"
+    },
+    {
+     "address": "Spuistraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010012117748"
+    },
+    {
+     "address": "Spuistraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012117749"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522232,
+     "lngLat": [
+      4.8923684,
+      52.3762179
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "50-H",
+      "addr:postcode": "1012TV",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-16",
+      "cuisine": "thai",
+      "name": "Curry Express",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178730",
+   "addresses": [
+    "Oudezijds Achterburgwal 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 93",
+     "use": "logiesfunctie",
+     "areaM2": 720,
+     "bagId": "0363010001025351"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251187547,
+     "lngLat": [
+      4.8982082,
+      52.3725261
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "93",
+      "addr:postcode": "1012DD",
+      "addr:street": "Oudezijds Achterburgwal",
+      "check_date": "2025-08-16",
+      "email": "info@torenzicht.com",
+      "name": "Torenzicht",
+      "phone": "+31 20 623 2900",
+      "stars": "1",
+      "tourism": "hotel",
+      "website": "https://www.hoteltorenzicht.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5532005404,
+     "lngLat": [
+      4.8983918,
+      52.3724863
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "indoor_seating": "yes",
+      "name": "Torenzicht",
+      "outdoor_seating": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9206573720,
+     "lngLat": [
+      4.8981589,
+      52.3726058
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "toilets",
+      "changing_table": "no",
+      "drinking_water": "no",
+      "fee": "no",
+      "female": "no",
+      "male": "yes",
+      "opening_hours": "24/7",
+      "toilets:disposal": "pitlatrine",
+      "toilets:position": "urinal",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178719",
+   "addresses": [
+    "Oudezijds Achterburgwal 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 95-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000612692"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178718",
+   "addresses": [
+    "Oudezijds Achterburgwal 97",
+    "Oudezijds Achterburgwal 97A",
+    "Oudezijds Achterburgwal 97B",
+    "Oudezijds Achterburgwal 97C",
+    "Oudezijds Achterburgwal 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 97",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 162,
+     "bagId": "0363010000759100"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 117-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000759119"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 117-O",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000759120"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 97A",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010001017769"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 97B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001017772"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 97C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001017773"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532013907,
+     "lngLat": [
+      4.8981336,
+      52.3724148
+     ],
+     "tags": {
+      "amenity": "nightclub",
+      "name": "Theater 97",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5532013910,
+     "lngLat": [
+      4.8980964,
+      52.3724283
+     ],
+     "tags": {
+      "amenity": "stripclub",
+      "min_age": "18",
+      "name": "Amor Rosso",
+      "opening_hours": "Mo-Su 20:00-02:00",
+      "phone": "+31 20 627 8954",
+      "website": "https://amorrosso.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5532013911,
+     "lngLat": [
+      4.8980539,
+      52.3723777
+     ],
+     "tags": {
+      "name": "Z",
+      "shop": "erotic",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178994",
+   "addresses": [
+    "Oudezijds Achterburgwal 117A",
+    "Oudezijds Achterburgwal 117B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 117A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009123"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 117B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001009124"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 117A",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012569580"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532013909,
+     "lngLat": [
+      4.8980281,
+      52.3723418
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178995",
+   "addresses": [
+    "Oudezijds Achterburgwal 119A",
+    "Oudezijds Achterburgwal 119B",
+    "Oudezijds Achterburgwal 119C",
+    "Oudezijds Achterburgwal 119D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 119A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000759125"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 119B",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000759126"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 119C",
+     "use": "woonfunctie",
+     "areaM2": 201,
+     "bagId": "0363010000759127"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 119D",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000759128"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531996706,
+     "lngLat": [
+      4.8978411,
+      52.3721777
+     ],
+     "tags": {
+      "name": "Adiuvantes",
+      "shop": "clothes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  }
+ ]
+}

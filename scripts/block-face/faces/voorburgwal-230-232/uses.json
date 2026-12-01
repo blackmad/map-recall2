@@ -1,0 +1,93 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180385",
+   "addresses": [
+    "Oudezijds Voorburgwal 232A",
+    "Oudezijds Voorburgwal 232B",
+    "Oudezijds Voorburgwal 232C",
+    "Oudezijds Voorburgwal 232D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 232A",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010000952956"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 232B",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000952957"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 232C",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000952958"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 232D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000952959"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171203",
+   "addresses": [
+    "Oudezijds Voorburgwal 230A",
+    "Oudezijds Voorburgwal 230B",
+    "Oudezijds Voorburgwal 230C",
+    "Oudezijds Voorburgwal 230D"
+   ],
+   "groundUnits": [],
+   "units": 24,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3093658989,
+     "lngLat": [
+      4.8959716,
+      52.3721958
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    },
+    {
+     "type": "node",
+     "id": 6249588868,
+     "lngLat": [
+      4.8960294,
+      52.3721797
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "check_date": "2026-07-05"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  }
+ ]
+}

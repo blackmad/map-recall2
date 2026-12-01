@@ -1,0 +1,344 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168028",
+   "addresses": [
+    "Spuistraat 110",
+    "Spuistraat 112A",
+    "Spuistraat 112B",
+    "Spuistraat 112C",
+    "Spuistraat 112D",
+    "Spuistraat 114A",
+    "Spuistraat 114B",
+    "Spuistraat 114C",
+    "Spuistraat 114D",
+    "Spuistraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 112A",
+     "use": "kantoorfunctie",
+     "areaM2": 600,
+     "bagId": "0363010000817099"
+    },
+    {
+     "address": "Spuistraat 112B",
+     "use": "kantoorfunctie",
+     "areaM2": 230,
+     "bagId": "0363010000817100"
+    },
+    {
+     "address": "Spuistraat 112C",
+     "use": "kantoorfunctie",
+     "areaM2": 395,
+     "bagId": "0363010000817101"
+    },
+    {
+     "address": "Spuistraat 112D",
+     "use": "kantoorfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000817102"
+    },
+    {
+     "address": "Spuistraat 114A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817103"
+    },
+    {
+     "address": "Spuistraat 114B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817104"
+    },
+    {
+     "address": "Spuistraat 114C",
+     "use": "kantoorfunctie",
+     "areaM2": 270,
+     "bagId": "0363010000817105"
+    },
+    {
+     "address": "Spuistraat 114D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 201,
+     "bagId": "0363010000817109"
+    },
+    {
+     "address": "Spuistraat 110",
+     "use": "winkelfunctie",
+     "areaM2": 216,
+     "bagId": "0363010000977973"
+    },
+    {
+     "address": "Singel 151",
+     "use": "kantoorfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000809915"
+    },
+    {
+     "address": "Spuistraat 116",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000817110"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721518885,
+     "lngLat": [
+      4.8905307,
+      52.3748241
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "110",
+      "addr:postcode": "1012VA",
+      "addr:street": "Spuistraat",
+      "amenity": "bicycle_rental",
+      "name": "Amsterdam Velo",
+      "phone": "+31 6 38306643",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721518974,
+     "lngLat": [
+      4.8904771,
+      52.3747547
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "110",
+      "addr:postcode": "1012VA",
+      "addr:street": "Spuistraat",
+      "contact:instagram": "rushhourstore",
+      "name": "Rush Hour",
+      "name:en": "Rush Hour",
+      "opening_hours": "Mo 12:00-18:00; Tu-Th 11:00-18:00; Fr-Sa 11:00-19:00; Su 13:00-18:00",
+      "phone": "+31 20 427 4505",
+      "shop": "music",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.rushhour.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12117264112,
+     "lngLat": [
+      4.8901384,
+      52.37476
+     ],
+     "tags": {
+      "name": "Stichting Democratie en Media",
+      "office": "foundation"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12117283826,
+     "lngLat": [
+      4.8901384,
+      52.37476
+     ],
+     "tags": {
+      "name": "Inc.",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175819",
+   "addresses": [
+    "Spuistraat 102",
+    "Spuistraat 104A",
+    "Spuistraat 104B",
+    "Spuistraat 104C",
+    "Spuistraat 104D",
+    "Spuistraat 106",
+    "Spuistraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 102",
+     "use": "winkelfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000613154"
+    },
+    {
+     "address": "Spuistraat 104A",
+     "use": "kantoorfunctie",
+     "areaM2": 237,
+     "bagId": "0363010000933606"
+    },
+    {
+     "address": "Spuistraat 104B",
+     "use": "kantoorfunctie",
+     "areaM2": 209,
+     "bagId": "0363010000933607"
+    },
+    {
+     "address": "Spuistraat 104C",
+     "use": "kantoorfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000933608"
+    },
+    {
+     "address": "Spuistraat 104D",
+     "use": "kantoorfunctie",
+     "areaM2": 274,
+     "bagId": "0363010000933638"
+    },
+    {
+     "address": "Spuistraat 106",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000933639"
+    },
+    {
+     "address": "Spuistraat 108",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000933699"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721518302,
+     "lngLat": [
+      4.8906705,
+      52.3749307
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "104A",
+      "addr:postcode": "1012VA",
+      "addr:street": "Spuistraat",
+      "name": "ClipForce",
+      "office": "media",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721518307,
+     "lngLat": [
+      4.8906464,
+      52.3749397
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "104B",
+      "addr:postcode": "1012VA",
+      "addr:street": "Spuistraat",
+      "name": "Iers Nationaal Bureau voor Toerisme",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4454080673,
+     "lngLat": [
+      4.8905892,
+      52.3748876
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "108",
+      "addr:postcode": "1012VA",
+      "addr:street": "Spuistraat",
+      "name": "Innerspace Smartshop",
+      "shop": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10772849739,
+     "lngLat": [
+      4.8907614,
+      52.3750114
+     ],
+     "tags": {
+      "addr:housenumber": "102",
+      "addr:street": "Spuistraat",
+      "amenity": "fast_food",
+      "cuisine": "italian;sandwich;pizza",
+      "description": "Panini place",
+      "diet:vegetarian": "yes",
+      "name": "Caldi e Freddi",
+      "opening_hours": "Mo-Fr 09:00-17:30",
+      "phone": "+31 20 320 2024",
+      "website": "https://caldiefreddi.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 14088735845,
+     "lngLat": [
+      4.8907497,
+      52.3750021
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "106",
+      "addr:postcode": "1012VA",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "cuisine": "indonesian;soup;salad;dessert",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Koeah",
+      "opening_hours": "Su-Mo 11:30-20:00",
+      "phone": "+31 203 620 215",
+      "website": "https://www.koeah.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

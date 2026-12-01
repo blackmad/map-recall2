@@ -1,0 +1,83 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175841",
+   "addresses": [
+    "Singel 233"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 233-H",
+     "use": "industriefunctie",
+     "areaM2": 110,
+     "bagId": "0363010000809994"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175840",
+   "addresses": [
+    "Singel 235"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 235-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000809997"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175839",
+   "addresses": [
+    "Singel 237"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 237-1",
+     "use": "kantoorfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000809999"
+    },
+    {
+     "address": "Paleisstraat 16",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 270,
+     "bagId": "0363010003692246"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2212804856,
+     "lngLat": [
+      4.8889702,
+      52.3723164
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Cafe Het Paleis",
+      "outdoor_seating": "pedestrian_zone",
+      "toilets": "yes",
+      "toilets:wheelchair": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "street": "Sint Annendwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179023",
+   "addresses": [
+    "Sint Annendwarsstraat 5A",
+    "Sint Annendwarsstraat 5B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annendwarsstraat 5A",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000817330"
+    },
+    {
+     "address": "Sint Annendwarsstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000817331"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284584,
+     "lngLat": [
+      4.8971027,
+      52.3738687
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24A",
+      "addr:postcode": "1012HC",
+      "addr:street": "Sint Annendwarsstraat",
+      "amenity": "fast_food",
+      "cuisine": "sandwich;burger",
+      "diet:gluten_free": "only",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "drive_through": "no",
+      "name": "Croque Madame",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://croquemadame.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    },
+    {
+     "type": "node",
+     "id": 2724285010,
+     "lngLat": [
+      4.89725,
+      52.3738825
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3A",
+      "addr:postcode": "1012HC",
+      "addr:street": "Sint Annendwarsstraat",
+      "name": "Hangover Information Centre",
+      "shop": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179022",
+   "addresses": [
+    "Sint Annendwarsstraat 7A",
+    "Sint Annendwarsstraat 7B",
+    "Sint Annendwarsstraat 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dollebegijnensteeg 3",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000980330"
+    },
+    {
+     "address": "Sint Annendwarsstraat 7A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008441"
+    },
+    {
+     "address": "Sint Annendwarsstraat 7C",
+     "use": "winkelfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012169244"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13274028201,
+     "lngLat": [
+      4.8971736,
+      52.373744
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9C",
+      "addr:postcode": "1012HC",
+      "addr:street": "Sint Annendwarsstraat",
+      "name": "Sexyland shop",
+      "opening_hours": "We-Su 12:00-19:00",
+      "shop": "art",
+      "website": "https://nolimitsartcastle.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  }
+ ]
+}

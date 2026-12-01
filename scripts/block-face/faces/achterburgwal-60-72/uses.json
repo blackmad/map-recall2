@@ -1,0 +1,362 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178293",
+   "addresses": [
+    "Oudezijds Achterburgwal 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 72",
+     "use": "winkelfunctie",
+     "areaM2": 243,
+     "bagId": "0363010001009658"
+    },
+    {
+     "address": "Kreupelsteeg 5",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001009659"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733943,
+     "lngLat": [
+      4.8987182,
+      52.3734068
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866733945,
+     "lngLat": [
+      4.8986572,
+      52.3733542
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178395",
+   "addresses": [
+    "Oudezijds Achterburgwal 70A",
+    "Oudezijds Achterburgwal 70B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 70A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009129"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 70B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001009130"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733959,
+     "lngLat": [
+      4.8987503,
+      52.3734317
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178394",
+   "addresses": [
+    "Oudezijds Achterburgwal 68A",
+    "Oudezijds Achterburgwal 68B",
+    "Oudezijds Achterburgwal 68C",
+    "Oudezijds Achterburgwal 68D",
+    "Oudezijds Achterburgwal 68E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 68A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009512"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 68B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001009513"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 68C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001009514"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 68D",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001009515"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 68E",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001009516"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733957,
+     "lngLat": [
+      4.8988139,
+      52.3734806
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178298",
+   "addresses": [
+    "Oudezijds Achterburgwal 66A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 66A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1439,
+     "bagId": "0363010000561719"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706195,
+     "lngLat": [
+      4.8984277,
+      52.3736148
+     ],
+     "tags": {
+      "amenity": "social_facility",
+      "name": "Gastenburgh",
+      "operator": "Leger des Heils",
+      "operator:wikidata": "Q11688635",
+      "operator:wikipedia": "en:Leger des Heils"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866733955,
+     "lngLat": [
+      4.8988555,
+      52.3735178
+     ],
+     "tags": {
+      "name": "Kompakt meets Oz",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178295",
+   "addresses": [
+    "Oudezijds Achterburgwal 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 66-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001009111"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733951,
+     "lngLat": [
+      4.8988811,
+      52.3735692
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Brutus Bros"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866733953,
+     "lngLat": [
+      4.8989048,
+      52.3735621
+     ],
+     "tags": {
+      "name": "Life is So Sweet",
+      "shop": "confectionery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171847",
+   "addresses": [
+    "Oudezijds Achterburgwal 64A",
+    "Oudezijds Achterburgwal 64B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 64A",
+     "use": "industriefunctie",
+     "areaM2": 92,
+     "bagId": "0363010001009089"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 64B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001009090"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171848",
+   "addresses": [
+    "Oudezijds Achterburgwal 60",
+    "Oudezijds Achterburgwal 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 62-H",
+     "use": "industriefunctie",
+     "areaM2": 68,
+     "bagId": "0363010001011449"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 60-H",
+     "use": "industriefunctie,kantoorfunctie",
+     "areaM2": 156,
+     "bagId": "0363010011872068"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172006",
+   "addresses": [
+    "Oudezijds Achterburgwal 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 60-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758973"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 60-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758974"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733947,
+     "lngLat": [
+      4.8990613,
+      52.3737226
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "check_date": "2024-07-29"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "node",
+     "id": 4866733949,
+     "lngLat": [
+      4.8989754,
+      52.3736461
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "60",
+      "addr:postcode": "1012DP",
+      "addr:street": "Oudezijds Achterburgwal",
+      "fee": "yes",
+      "name": "Red Light Secrets",
+      "opening_hours": "Mo-Su 11:00-22:00; Fr,Sa 11:00-23:00",
+      "phone": "+31 20 846 7020",
+      "tourism": "museum",
+      "website": "https://www.redlightsecrets.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

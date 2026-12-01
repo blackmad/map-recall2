@@ -1,0 +1,306 @@
+{
+ "street": "Barndesteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171711",
+   "addresses": [
+    "Barndesteeg 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 2-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000944321"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251168506,
+     "lngLat": [
+      4.8993518,
+      52.3721371
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:street": "Kloveniersburgwal",
+      "amenity": "pub",
+      "brewery": "Guinness;Heineken;Magners;Kilkenny;Hertog Jan",
+      "check_date": "2025-01-28",
+      "diet:pescetarian": "yes",
+      "diet:vegetarian": "yes",
+      "microbrewery": "no",
+      "name": "Temple Bar",
+      "opening_hours": "Mo-Th,Su 11:00-01:00; Fr-Sa 11:00-03:00",
+      "outdoor_seating": "yes",
+      "real_fire": "no",
+      "source": "survey",
+      "toilets": "yes",
+      "toilets:menstrual_products": "no",
+      "toilets:wheelchair": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 1713408764,
+     "lngLat": [
+      4.899417,
+      52.3722197
+     ],
+     "tags": {
+      "name": "Delicious",
+      "shop": "confectionery",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171708",
+   "addresses": [
+    "Barndesteeg 8A",
+    "Barndesteeg 8C",
+    "Barndesteeg 8B",
+    "Barndesteeg 10B",
+    "Barndesteeg 10A",
+    "Barndesteeg 12B",
+    "Barndesteeg 12A",
+    "Barndesteeg 12C",
+    "Barndesteeg 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 14",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 385,
+     "bagId": "0363010000615493"
+    },
+    {
+     "address": "Barndesteeg 8A",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000667948"
+    },
+    {
+     "address": "Barndesteeg 12B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000685518"
+    },
+    {
+     "address": "Barndesteeg 8C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001971323"
+    },
+    {
+     "address": "Barndesteeg 12A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000685517"
+    },
+    {
+     "address": "Barndesteeg 8B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000667949"
+    },
+    {
+     "address": "Barndesteeg 10B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000670434"
+    },
+    {
+     "address": "Barndesteeg 12C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000709613"
+    },
+    {
+     "address": "Barndesteeg 10A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000670433"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178725",
+   "addresses": [
+    "Barndesteeg 6A",
+    "Barndesteeg 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 6A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000577557"
+    },
+    {
+     "address": "Barndesteeg 6B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 245,
+     "bagId": "0363010000577558"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532005407,
+     "lngLat": [
+      4.8988677,
+      52.3724104
+     ],
+     "tags": {
+      "name": "Grey Tree Bakery",
+      "shop": "bakery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178722",
+   "addresses": [
+    "Barndesteeg 4A",
+    "Barndesteeg 4B",
+    "Barndesteeg 4C",
+    "Barndesteeg 4D",
+    "Barndesteeg 4E",
+    "Barndesteeg 4F",
+    "Barndesteeg 4G",
+    "Barndesteeg 4H",
+    "Barndesteeg 4K",
+    "Barndesteeg 4L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 4A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000577539"
+    },
+    {
+     "address": "Barndesteeg 4B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000577540"
+    },
+    {
+     "address": "Barndesteeg 4C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000577541"
+    },
+    {
+     "address": "Barndesteeg 4D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000577542"
+    },
+    {
+     "address": "Barndesteeg 4E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000577543"
+    },
+    {
+     "address": "Barndesteeg 4F",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000577544"
+    },
+    {
+     "address": "Barndesteeg 4G",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000577545"
+    },
+    {
+     "address": "Barndesteeg 4H",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000577546"
+    },
+    {
+     "address": "Barndesteeg 4K",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000577547"
+    },
+    {
+     "address": "Barndesteeg 4L",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000577548"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532005403,
+     "lngLat": [
+      4.8986887,
+      52.3724585
+     ],
+     "tags": {
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "node",
+     "id": 5532005405,
+     "lngLat": [
+      4.8986376,
+      52.3724837
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    },
+    {
+     "type": "node",
+     "id": 5532005406,
+     "lngLat": [
+      4.8984777,
+      52.3725304
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  }
+ ]
+}

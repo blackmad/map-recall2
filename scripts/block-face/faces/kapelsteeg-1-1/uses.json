@@ -1,0 +1,105 @@
+{
+ "street": "Wijde Kapelsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012571538",
+   "addresses": [
+    "Wijde Kapelsteeg 1F",
+    "Wijde Kapelsteeg 1K",
+    "Wijde Kapelsteeg 1H",
+    "Wijde Kapelsteeg 1G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wijde Kapelsteeg 1F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012170410"
+    },
+    {
+     "address": "Wijde Kapelsteeg 1K",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012170413"
+    },
+    {
+     "address": "Wijde Kapelsteeg 1H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012170412"
+    },
+    {
+     "address": "Wijde Kapelsteeg 1G",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012170411"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001437,
+     "lngLat": [
+      4.8921946,
+      52.3702754
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74",
+      "addr:postcode": "1012KW",
+      "addr:street": "Rokin",
+      "amenity": "cafe",
+      "brand": "Starbucks",
+      "brand:wikidata": "Q37158",
+      "brand:wikipedia": "en:Starbucks",
+      "cuisine": "coffee_shop",
+      "name": "Starbucks",
+      "official_name": "Starbucks Coffee",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "phone": "+31 20 217 0700",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "toilets:wheelchair": "yes",
+      "website": "https://www.starbucks.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168351",
+   "addresses": [
+    "Wijde Kapelsteeg 1A",
+    "Wijde Kapelsteeg 1B",
+    "Wijde Kapelsteeg 1C",
+    "Wijde Kapelsteeg 1D",
+    "Wijde Kapelsteeg 1E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wijde Kapelsteeg 1B",
+     "use": "kantoorfunctie",
+     "areaM2": 306,
+     "bagId": "0363010012076715"
+    },
+    {
+     "address": "Wijde Kapelsteeg 1A",
+     "use": "kantoorfunctie",
+     "areaM2": 213,
+     "bagId": "0363010012076716"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

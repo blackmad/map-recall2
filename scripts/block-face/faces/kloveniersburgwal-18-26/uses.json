@@ -1,0 +1,233 @@
+{
+ "street": "Kloveniersburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171633",
+   "addresses": [
+    "Kloveniersburgwal 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 26",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000708182"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826887,
+     "lngLat": [
+      4.8989048,
+      52.3716334
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012CV",
+      "addr:street": "Kloveniersburgwal",
+      "name": "Webers Holland",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171707",
+   "addresses": [
+    "Kloveniersburgwal 22",
+    "Kloveniersburgwal 24B",
+    "Kloveniersburgwal 24C",
+    "Kloveniersburgwal 24A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 24B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001042626"
+    },
+    {
+     "address": "Kloveniersburgwal 22",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001044636"
+    },
+    {
+     "address": "Kloveniersburgwal 24C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001042627"
+    },
+    {
+     "address": "Kloveniersburgwal 24A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001042625"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826857,
+     "lngLat": [
+      4.8989776,
+      52.3716876
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1012CV",
+      "addr:street": "Kloveniersburgwal",
+      "name": "M Food & Drinks",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531990527,
+     "lngLat": [
+      4.8989722,
+      52.3716538
+     ],
+     "tags": {
+      "name": "Mandon Travel",
+      "shop": "travel_agency",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11889597672,
+     "lngLat": [
+      4.899115,
+      52.3716325
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171705",
+   "addresses": [
+    "Kloveniersburgwal 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 20",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000708167"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826844,
+     "lngLat": [
+      4.8990243,
+      52.3717192
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012CV",
+      "addr:street": "Kloveniersburgwal",
+      "amenity": "bar",
+      "email": "info@rosalias.amsterdam",
+      "name": "Rosalia's Menagerie",
+      "opening_hours": "Mo-Su 18:00-01:00",
+      "phone": "+31 20 330 6242",
+      "smoking": "outside",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.rosalias.amsterdam",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182582",
+   "addresses": [
+    "Kloveniersburgwal 18A",
+    "Kloveniersburgwal 18B",
+    "Kloveniersburgwal 18C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 18A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000708164"
+    },
+    {
+     "address": "Kloveniersburgwal 18B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000708165"
+    },
+    {
+     "address": "Kloveniersburgwal 18C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000708166"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1976834530,
+     "lngLat": [
+      4.8990698,
+      52.3717598
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:street": "Kloveniersburgwal",
+      "amenity": "fast_food",
+      "name": "Franz Sausages",
+      "source": "survey"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

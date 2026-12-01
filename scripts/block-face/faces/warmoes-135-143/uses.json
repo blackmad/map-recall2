@@ -1,0 +1,282 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179033",
+   "addresses": [
+    "Warmoesstraat 135A",
+    "Warmoesstraat 135B",
+    "Warmoesstraat 135C",
+    "Warmoesstraat 135D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 135A",
+     "use": "industriefunctie",
+     "areaM2": 104,
+     "bagId": "0363010000862106"
+    },
+    {
+     "address": "Warmoesstraat 135B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001020807"
+    },
+    {
+     "address": "Warmoesstraat 135C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001020808"
+    },
+    {
+     "address": "Warmoesstraat 135D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001020809"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4492981872,
+     "lngLat": [
+      4.8960993,
+      52.3738303
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "cuisine": "waffle",
+      "internet_access": "wlan",
+      "name": "Metropolitan",
+      "shop": "pastry",
+      "website": "https://www.metropolitan.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171953",
+   "addresses": [
+    "Warmoesstraat 137A",
+    "Warmoesstraat 137C",
+    "Warmoesstraat 137B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 137A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001036828"
+    },
+    {
+     "address": "Warmoesstraat 137C",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001036830"
+    },
+    {
+     "address": "Warmoesstraat 137B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001036829"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283874,
+     "lngLat": [
+      4.8960174,
+      52.3737965
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "137A",
+      "addr:postcode": "1012JB",
+      "addr:street": "Warmoesstraat",
+      "name": "Port of Call",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171952",
+   "addresses": [
+    "Warmoesstraat 139",
+    "Warmoesstraat 139A",
+    "Warmoesstraat 139B",
+    "Warmoesstraat 139C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 106",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 298,
+     "bagId": "0363010001021544"
+    },
+    {
+     "address": "Warmoesstraat 139",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 819,
+     "bagId": "0363010001037199"
+    },
+    {
+     "address": "Warmoesstraat 139A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001037200"
+    },
+    {
+     "address": "Warmoesstraat 139B",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001037201"
+    },
+    {
+     "address": "Warmoesstraat 139C",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010001037202"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283878,
+     "lngLat": [
+      4.8959885,
+      52.3737514
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "139",
+      "addr:postcode": "1012JB",
+      "addr:street": "Warmoesstraat",
+      "contact:phone": "+31 20 6229434",
+      "name": "W139",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "gallery",
+      "website": "https://w139.nl",
+      "wikidata": "Q2429597",
+      "wikimedia_commons": "Category:W139 (Amsterdam)",
+      "wikipedia": "nl:W139"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171794",
+   "addresses": [
+    "Warmoesstraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 141",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 193,
+     "bagId": "0363010001037203"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251150452,
+     "lngLat": [
+      4.8958719,
+      52.373679
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "141",
+      "addr:postcode": "1012JB",
+      "addr:street": "Warmoesstraat",
+      "contact:email": "info@condomerie.com",
+      "contact:instagram": "condomerie",
+      "contact:phone": "+31 20 627 4174",
+      "contact:website": "https://condomerie.com",
+      "erotic": "condoms",
+      "level": "0",
+      "name": "Condomerie",
+      "opening_hours": "Mo,We-Sa 10:00-21:00; Tu 11:00-18:00; Su 13:00-18:00",
+      "ref:vatin": "NL0086.82.033.b01",
+      "shop": "erotic",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171799",
+   "addresses": [
+    "Warmoesstraat 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 143",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001037204"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283893,
+     "lngLat": [
+      4.8958135,
+      52.3736428
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "143",
+      "addr:postcode": "1012JB",
+      "addr:street": "Warmoesstraat",
+      "amenity": "cafe",
+      "check_date": "2026-08-25",
+      "check_date:opening_hours": "2026-08-25",
+      "internet_access": "wlan",
+      "level": "0",
+      "name": "The Stroopist",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://thestroopist.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

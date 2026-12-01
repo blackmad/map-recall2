@@ -1,0 +1,440 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177961",
+   "addresses": [
+    "Oudezijds Achterburgwal 21B",
+    "Oudezijds Achterburgwal 21C",
+    "Oudezijds Achterburgwal 21D",
+    "Oudezijds Achterburgwal 21A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 21B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000758871"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 21C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000758872"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 21D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758873"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 21A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008746"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531908331,
+     "lngLat": [
+      4.8999493,
+      52.3741286
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177963",
+   "addresses": [
+    "Oudezijds Achterburgwal 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 23-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 216,
+     "bagId": "0363010000981347"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 23-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000981348"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531908327,
+     "lngLat": [
+      4.8998964,
+      52.3740805
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Black Tiger Bar"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178007",
+   "addresses": [
+    "Oudezijds Achterburgwal 25A",
+    "Oudezijds Achterburgwal 25B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 25A",
+     "use": "winkelfunctie",
+     "areaM2": 380,
+     "bagId": "0363010001009075"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 25B",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001009076"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531908330,
+     "lngLat": [
+      4.8998571,
+      52.3740378
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177970",
+   "addresses": [
+    "Oudezijds Achterburgwal 27A",
+    "Oudezijds Achterburgwal 27B",
+    "Oudezijds Achterburgwal 27C",
+    "Oudezijds Achterburgwal 27D",
+    "Oudezijds Achterburgwal 27E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 27A",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001009654"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 27A",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012113525"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 27B",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012113526"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 27C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012113527"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 27D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012113528"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 27E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012113529"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531908332,
+     "lngLat": [
+      4.8998195,
+      52.3740022
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "27",
+      "addr:postcode": "1012BE",
+      "addr:street": "Oudezijds Achterburgwal",
+      "amenity": "brothel",
+      "contact:email": "info@myredlight.nl",
+      "contact:facebook": "https://www.facebook.com/myredlightamsterdam",
+      "contact:linkedin": "http://www.linkedin.com/company/myredlight",
+      "contact:mastodon": "https://todon.nl/@myredlight",
+      "contact:peertube": "https://peertube.co.uk/accounts/myredlight",
+      "contact:phone": "+31 6 15121456",
+      "contact:twitter": "https://www.twitter.com/my_red_light",
+      "contact:website": "https://myredlight.nl/",
+      "description": "My Red Light is a non-profit window brothel situated in the Amsterdam red light district that has been established to promote better labour conditions for sex workers, to elevate their agency, to improve their treatment and to strengthen their rights.",
+      "level": "0",
+      "name": "Rooms belonging to My Red Light Foundation",
+      "opening_hours": "Tu-Su 10:00-05:00; Mo 20:00-05:00",
+      "source": "www.myredlight.nl;www.facebook.com/myredlightamsterdam;www.twitter.com/my_red_light;www.linkedin.com/company/myredlight;https://todon.nl/@myredlight;https://peertube.co.uk/accounts/myredlight;https://g.page/my_red_light",
+      "start_date": "2017-02-17"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172009",
+   "addresses": [
+    "Oudezijds Achterburgwal 29D",
+    "Oudezijds Achterburgwal 29A",
+    "Oudezijds Achterburgwal 29B",
+    "Oudezijds Achterburgwal 29C",
+    "Oudezijds Achterburgwal 29E",
+    "Oudezijds Achterburgwal 29F",
+    "Oudezijds Achterburgwal 29G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 29A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000954145"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 29F",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010010953652"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 29G",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010010953653"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531908328,
+     "lngLat": [
+      4.8997724,
+      52.3739593
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Grill-Bar Baby"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171999",
+   "addresses": [
+    "Oudezijds Achterburgwal 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 31-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000758885"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 31-O",
+     "use": "winkelfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000758886"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177953",
+   "addresses": [
+    "Oudezijds Achterburgwal 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 33-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000758900"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 33-O",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000758901"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531910757,
+     "lngLat": [
+      4.8997018,
+      52.3738929
+     ],
+     "tags": {
+      "name": "Erotic Shop",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177952",
+   "addresses": [
+    "Oudezijds Achterburgwal 35D",
+    "Oudezijds Achterburgwal 35B",
+    "Oudezijds Achterburgwal 35C",
+    "Oudezijds Achterburgwal 35A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 35D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000586570"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 35B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000758908"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 35C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000758909"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 35A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000979354"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177954",
+   "addresses": [
+    "Oudezijds Achterburgwal 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 37",
+     "use": "winkelfunctie",
+     "areaM2": 212,
+     "bagId": "0363010000758912"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4494581367,
+     "lngLat": [
+      4.8996679,
+      52.373811
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37",
+      "addr:postcode": "1012DA",
+      "addr:street": "Oudezijds Achterburgwal",
+      "amenity": "stripclub",
+      "internet_access": "wlan",
+      "min_age": "18",
+      "name": "Bananenbar",
+      "opening_hours": "Su-Th 20:00-02:00; Fr-Sa 19:30-02:00",
+      "website": "https://www.bananenbar.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177913",
+   "addresses": [
+    "Oudezijds Achterburgwal 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 39-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758913"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531912118,
+     "lngLat": [
+      4.8995809,
+      52.3737703
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

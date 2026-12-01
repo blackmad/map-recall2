@@ -1,0 +1,430 @@
+{
+ "street": "Bethaniënstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178453",
+   "addresses": [
+    "Bethaniënstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000583267"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178530",
+   "addresses": [
+    "Bethaniënstraat 3A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000984166"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178389",
+   "addresses": [
+    "Bethaniënstraat 5B",
+    "Bethaniënstraat 5A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 5B",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010000583274"
+    },
+    {
+     "address": "Bethaniënstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000583275"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178388",
+   "addresses": [
+    "Bethaniënstraat 7A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000975014"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178455",
+   "addresses": [
+    "Bethaniënstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 9",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 370,
+     "bagId": "0363010000583279"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571524",
+   "addresses": [
+    "Bethaniënstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 275,
+     "bagId": "0363010000583280"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178456",
+   "addresses": [
+    "Bethaniënstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000583287"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178212",
+   "addresses": [
+    "Bethaniënstraat 17",
+    "Bethaniënstraat 19",
+    "Bethaniënstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000583288"
+    },
+    {
+     "address": "Bethaniënstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000583289"
+    },
+    {
+     "address": "Bethaniënstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000583290"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178270",
+   "addresses": [
+    "Bethaniënstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 23",
+     "use": "industriefunctie",
+     "areaM2": 32,
+     "bagId": "0363010000583293"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178271",
+   "addresses": [
+    "Bethaniënstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000583294"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178272",
+   "addresses": [
+    "Bethaniënstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 27-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000583296"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178273",
+   "addresses": [
+    "Bethaniënstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 29-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000993906"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178462",
+   "addresses": [
+    "Bethaniënstraat 33A",
+    "Bethaniënstraat 35A",
+    "Bethaniënstraat 35C",
+    "Bethaniënstraat 35E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000583302"
+    },
+    {
+     "address": "Bethaniënstraat 35A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000583303"
+    },
+    {
+     "address": "Bethaniënstraat 35C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000583304"
+    },
+    {
+     "address": "Bethaniënstraat 35E",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000583305"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178379",
+   "addresses": [
+    "Bethaniënstraat 33B",
+    "Bethaniënstraat 35B",
+    "Bethaniënstraat 35D",
+    "Bethaniënstraat 35F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000583318"
+    },
+    {
+     "address": "Bethaniënstraat 35B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000583319"
+    },
+    {
+     "address": "Bethaniënstraat 35D",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000583320"
+    },
+    {
+     "address": "Bethaniënstraat 35F",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000583321"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178380",
+   "addresses": [
+    "Bethaniënstraat 37A",
+    "Bethaniënstraat 37B",
+    "Bethaniënstraat 37C",
+    "Bethaniënstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000583322"
+    },
+    {
+     "address": "Bethaniënstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000583323"
+    },
+    {
+     "address": "Bethaniënstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000583324"
+    },
+    {
+     "address": "Bethaniënstraat 39",
+     "use": "industriefunctie",
+     "areaM2": 101,
+     "bagId": "0363010000583325"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531990537,
+     "lngLat": [
+      4.89869,
+      52.3716592
+     ],
+     "tags": {
+      "name": "Rutger Brandt",
+      "shop": "art"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178382",
+   "addresses": [
+    "Bethaniënstraat 43",
+    "Bethaniënstraat 43A",
+    "Bethaniënstraat 43B",
+    "Bethaniënstraat 43C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 28",
+     "use": "winkelfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000708183"
+    },
+    {
+     "address": "Bethaniënstraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012118034"
+    },
+    {
+     "address": "Bethaniënstraat 43B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012118035"
+    },
+    {
+     "address": "Bethaniënstraat 43C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012118036"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826887,
+     "lngLat": [
+      4.8989048,
+      52.3716334
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012CV",
+      "addr:street": "Kloveniersburgwal",
+      "name": "Webers Holland",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    },
+    {
+     "type": "node",
+     "id": 2724826900,
+     "lngLat": [
+      4.8988611,
+      52.3715973
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28",
+      "addr:postcode": "1012CV",
+      "addr:street": "Kloveniersburgwal",
+      "name": "Shanghai",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

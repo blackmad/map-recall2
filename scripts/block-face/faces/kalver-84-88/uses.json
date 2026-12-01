@@ -1,0 +1,124 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175715",
+   "addresses": [
+    "Kalverstraat 86",
+    "Kalverstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 86",
+     "use": "winkelfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000696798"
+    },
+    {
+     "address": "Kalverstraat 88",
+     "use": "winkelfunctie",
+     "areaM2": 350,
+     "bagId": "0363010000696799"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001488,
+     "lngLat": [
+      4.8915452,
+      52.3705692
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "86",
+      "addr:postcode": "1012PH",
+      "addr:street": "Kalverstraat",
+      "brand": "Lovisa",
+      "brand:wikidata": "Q106298409",
+      "check_date": "2025-11-15",
+      "name": "Lovisa",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724001491,
+     "lngLat": [
+      4.8915311,
+      52.3705242
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "88",
+      "addr:postcode": "1012PH",
+      "addr:street": "Kalverstraat",
+      "brand": "Timberland",
+      "brand:wikidata": "Q1539185",
+      "brand:wikipedia": "en:Pepe Jeans",
+      "check_date": "2025-11-15",
+      "name": "Timberland",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175890",
+   "addresses": [
+    "Kalverstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 84",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000696797"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001485,
+     "lngLat": [
+      4.8915594,
+      52.3706142
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "84",
+      "addr:postcode": "1012PH",
+      "addr:street": "Kalverstraat",
+      "brand": "The Body Shop",
+      "brand:wikidata": "Q837851",
+      "check_date": "2025-11-15",
+      "name": "Fine Art Box",
+      "shop": "art",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,580 @@
+{
+ "street": "Wijde Kerksteeg",
+ "seed": "0363100012177734",
+ "members": [
+  "0363100012177734",
+  "0363100012253729",
+  "0363100012177726"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012177726 (face continues: 177723)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165051",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012177732"
+  },
+  {
+   "pandId": "0363100012171794",
+   "reason": "frontage 101.1 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171799",
+   "reason": "frontage 106.1 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171802",
+   "reason": "frontage 51.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171873",
+   "reason": "frontage 36.5 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171951",
+   "reason": "frontage 72.3 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171952",
+   "reason": "frontage 89.3 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171953",
+   "reason": "frontage 85.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171966",
+   "reason": "frontage 52.6 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012165089",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012165090",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171329",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171805",
+   "reason": "frontage 63.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171867",
+   "reason": "frontage 56.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171868",
+   "reason": "frontage 51.5 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171869",
+   "reason": "frontage 53.3 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171871",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171872",
+   "reason": "frontage 32.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171874",
+   "reason": "frontage 45.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171875",
+   "reason": "frontage 51.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171876",
+   "reason": "frontage 46.0 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171882",
+   "reason": "frontage 80.5 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171883",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171884",
+   "reason": "frontage 84.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171885",
+   "reason": "frontage 48.6 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171886",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171887",
+   "reason": "frontage 51.4 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171950",
+   "reason": "frontage 58.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171961",
+   "reason": "frontage 40.0 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171962",
+   "reason": "frontage 35.1 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171963",
+   "reason": "frontage 31.0 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171964",
+   "reason": "frontage 40.4 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171965",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171967",
+   "reason": "frontage 44.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012171968",
+   "reason": "frontage 65.3 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172022",
+   "reason": "frontage 69.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172023",
+   "reason": "frontage 80.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172024",
+   "reason": "frontage 93.1 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172026",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172027",
+   "reason": "frontage 51.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172028",
+   "reason": "frontage 44.4 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172029",
+   "reason": "frontage 76.5 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172030",
+   "reason": "frontage 86.6 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172033",
+   "reason": "frontage 93.8 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172034",
+   "reason": "frontage 60.1 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172035",
+   "reason": "frontage 56.0 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172036",
+   "reason": "frontage 67.0 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012172037",
+   "reason": "frontage 52.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012177699",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012177732",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012177733",
+   "reason": "frontage 32.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012177735",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012177738",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012177740",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012178235"
+  },
+  {
+   "pandId": "0363100012178235",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012177724",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012177734"
+  },
+  {
+   "pandId": "0363100012177725",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012177724"
+  },
+  {
+   "pandId": "0363100012177727",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012177726"
+  },
+  {
+   "pandId": "0363100012177728",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012177723"
+  },
+  {
+   "pandId": "0363100012177729",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012178235"
+  },
+  {
+   "pandId": "0363100012177730",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012178235"
+  },
+  {
+   "pandId": "0363100012177731",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012178235"
+  },
+  {
+   "pandId": "0363100012177736",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012178234"
+  },
+  {
+   "pandId": "0363100012177737",
+   "reason": "frontage 39.6 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012177739",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012178235"
+  },
+  {
+   "pandId": "0363100012177741",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012177723"
+  },
+  {
+   "pandId": "0363100012177742",
+   "reason": "frontage 39.0 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012177743",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012177724"
+  },
+  {
+   "pandId": "0363100012177744",
+   "reason": "sightline to Wijde Kerksteeg crosses 0363100012253729"
+  },
+  {
+   "pandId": "0363100012178227",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178228",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178229",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178230",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178231",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178278",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178279",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178280",
+   "reason": "frontage 82.0 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178281",
+   "reason": "frontage 105.8 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178282",
+   "reason": "frontage 101.3 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178283",
+   "reason": "frontage 96.8 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178284",
+   "reason": "frontage 89.3 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178287",
+   "reason": "frontage 110.8 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178288",
+   "reason": "frontage 111.3 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178354",
+   "reason": "frontage 94.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178355",
+   "reason": "frontage 98.8 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178356",
+   "reason": "frontage 102.4 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178357",
+   "reason": "frontage 98.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178470",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178474",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178475",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178476",
+   "reason": "no frontage on Wijde Kerksteeg: No footprint edge faces Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178477",
+   "reason": "frontage 68.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178478",
+   "reason": "frontage 38.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178479",
+   "reason": "frontage 43.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178480",
+   "reason": "frontage 43.4 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179008",
+   "reason": "frontage 74.3 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179032",
+   "reason": "frontage 72.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179033",
+   "reason": "frontage 78.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012252019",
+   "reason": "frontage 51.4 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012252020",
+   "reason": "frontage 56.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012253761",
+   "reason": "frontage 60.8 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012253907",
+   "reason": "frontage 31.0 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178481",
+   "reason": "frontage 53.0 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178535",
+   "reason": "frontage 75.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178536",
+   "reason": "frontage 98.1 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178537",
+   "reason": "frontage 95.8 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178543",
+   "reason": "frontage 114.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178544",
+   "reason": "frontage 120.8 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178545",
+   "reason": "frontage 102.5 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178546",
+   "reason": "frontage 118.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178548",
+   "reason": "frontage 89.0 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178621",
+   "reason": "frontage 103.5 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178622",
+   "reason": "frontage 92.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178809",
+   "reason": "frontage 64.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178810",
+   "reason": "frontage 70.5 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178819",
+   "reason": "frontage 110.8 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178931",
+   "reason": "frontage 79.5 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178932",
+   "reason": "frontage 81.5 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179009",
+   "reason": "frontage 75.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179010",
+   "reason": "frontage 76.1 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179011",
+   "reason": "frontage 76.8 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179017",
+   "reason": "frontage 71.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179018",
+   "reason": "frontage 55.4 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179022",
+   "reason": "frontage 61.9 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179023",
+   "reason": "frontage 58.4 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179024",
+   "reason": "frontage 77.6 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179025",
+   "reason": "frontage 72.3 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012179026",
+   "reason": "frontage 66.7 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012249040",
+   "reason": "frontage 72.2 m from Wijde Kerksteeg"
+  },
+  {
+   "pandId": "0363100012178234",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178469",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012177734",
+   "alongM": 0,
+   "widthM": 11.01,
+   "eavesM": 10.88,
+   "roofMaxM": 15.19,
+   "storeys3dbag": 4,
+   "builtYear": 1893,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012253729",
+   "alongM": 7.43,
+   "widthM": 3.85,
+   "eavesM": 11.44,
+   "roofMaxM": 11.75,
+   "storeys3dbag": 4,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177726",
+   "alongM": 10.85,
+   "widthM": 3.01,
+   "eavesM": 3.55,
+   "roofMaxM": 12,
+   "storeys3dbag": 4,
+   "builtYear": 1893,
+   "uncertainty": []
+  }
+ ]
+}

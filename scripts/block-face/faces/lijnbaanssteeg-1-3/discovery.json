@@ -1,0 +1,753 @@
+{
+ "street": "Korte Lijnbaanssteeg",
+ "seed": "0363100012175195",
+ "members": [
+  "0363100012175195",
+  "0363100012175193"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012175195 (face continues: 175235)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012175193 (face continues: 175191)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165747",
+   "reason": "frontage 65.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012167497",
+   "reason": "frontage 101.1 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012167986",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012167987",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168032",
+   "reason": "frontage 69.0 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168259",
+   "reason": "frontage 78.0 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168267",
+   "reason": "frontage 75.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168329",
+   "reason": "frontage 44.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168330",
+   "reason": "frontage 59.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168399",
+   "reason": "frontage 63.9 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168400",
+   "reason": "frontage 58.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168401",
+   "reason": "frontage 96.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168402",
+   "reason": "frontage 115.0 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168403",
+   "reason": "frontage 106.0 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168404",
+   "reason": "frontage 110.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168407",
+   "reason": "frontage 70.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168408",
+   "reason": "frontage 70.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168409",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168410",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168470",
+   "reason": "frontage 34.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168537",
+   "reason": "frontage 78.8 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168538",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168539",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175117"
+  },
+  {
+   "pandId": "0363100012168540",
+   "reason": "frontage 31.1 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168541",
+   "reason": "frontage 48.5 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168542",
+   "reason": "frontage 42.8 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012169083",
+   "reason": "frontage 35.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012169084",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012169145"
+  },
+  {
+   "pandId": "0363100012169143",
+   "reason": "frontage 48.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012169144",
+   "reason": "frontage 37.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012169145",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175119"
+  },
+  {
+   "pandId": "0363100012169146",
+   "reason": "frontage 46.8 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012169147",
+   "reason": "frontage 42.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012169148",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012169149",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012170981",
+   "reason": "frontage 60.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012170983",
+   "reason": "frontage 41.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012170984",
+   "reason": "frontage 55.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012170985",
+   "reason": "frontage 50.8 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012170993",
+   "reason": "frontage 70.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012170994",
+   "reason": "frontage 55.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012170995",
+   "reason": "frontage 65.9 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012170996",
+   "reason": "frontage 42.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012170997",
+   "reason": "frontage 47.0 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012171000",
+   "reason": "frontage 76.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012171026",
+   "reason": "frontage 88.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012171027",
+   "reason": "frontage 93.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012171028",
+   "reason": "frontage 51.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012171029",
+   "reason": "frontage 60.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012171030",
+   "reason": "frontage 65.9 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012171031",
+   "reason": "frontage 86.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175108",
+   "reason": "frontage 33.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175109",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175107"
+  },
+  {
+   "pandId": "0363100012175110",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175107"
+  },
+  {
+   "pandId": "0363100012175111",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175112",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175187"
+  },
+  {
+   "pandId": "0363100012175113",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175188"
+  },
+  {
+   "pandId": "0363100012175114",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175107"
+  },
+  {
+   "pandId": "0363100012175115",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175107"
+  },
+  {
+   "pandId": "0363100012175116",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175107"
+  },
+  {
+   "pandId": "0363100012175117",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175118"
+  },
+  {
+   "pandId": "0363100012175118",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175119"
+  },
+  {
+   "pandId": "0363100012175119",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175121"
+  },
+  {
+   "pandId": "0363100012175120",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175107"
+  },
+  {
+   "pandId": "0363100012175121",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175235"
+  },
+  {
+   "pandId": "0363100012175122",
+   "reason": "frontage 47.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175123",
+   "reason": "frontage 38.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175124",
+   "reason": "frontage 42.9 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175125",
+   "reason": "frontage 48.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175126",
+   "reason": "frontage 51.1 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175127",
+   "reason": "frontage 41.5 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175128",
+   "reason": "frontage 43.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175173",
+   "reason": "frontage 33.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175174",
+   "reason": "frontage 40.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175175",
+   "reason": "frontage 44.5 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175176",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175177",
+   "reason": "frontage 33.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175178",
+   "reason": "frontage 37.0 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175179",
+   "reason": "frontage 38.0 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175180",
+   "reason": "frontage 44.8 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175181",
+   "reason": "frontage 39.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175182",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175183"
+  },
+  {
+   "pandId": "0363100012175183",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175185"
+  },
+  {
+   "pandId": "0363100012175184",
+   "reason": "frontage 53.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175185",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175186",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175187",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012179572"
+  },
+  {
+   "pandId": "0363100012175188",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175189",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175190",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175192",
+   "reason": "frontage 48.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175196",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175189"
+  },
+  {
+   "pandId": "0363100012175233",
+   "reason": "frontage 51.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175234",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175107"
+  },
+  {
+   "pandId": "0363100012175236",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175237",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175238",
+   "reason": "frontage 35.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175239",
+   "reason": "frontage 44.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175240",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175194"
+  },
+  {
+   "pandId": "0363100012175251",
+   "reason": "frontage 81.5 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175279",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175280",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175281",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175283",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175284",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175287",
+   "reason": "frontage 72.8 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175460",
+   "reason": "frontage 80.5 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175817",
+   "reason": "frontage 79.5 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175820",
+   "reason": "frontage 106.1 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012175826",
+   "reason": "frontage 112.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179039",
+   "reason": "frontage 104.1 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179230",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179232",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179235",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179236",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179237",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179238",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179239",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179264",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179265",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179267",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179269",
+   "reason": "frontage 86.1 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179270",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179271",
+   "reason": "frontage 63.8 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179272",
+   "reason": "frontage 66.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179273",
+   "reason": "frontage 69.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179274",
+   "reason": "frontage 61.5 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179278",
+   "reason": "frontage 85.5 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179279",
+   "reason": "frontage 86.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179283",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179284",
+   "reason": "frontage 54.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179285",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179286",
+   "reason": "frontage 71.1 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179309",
+   "reason": "frontage 75.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179310",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179311",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179312",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179315",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179316",
+   "reason": "frontage 67.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179322",
+   "reason": "frontage 43.8 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179323",
+   "reason": "frontage 51.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179324",
+   "reason": "frontage 60.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179325",
+   "reason": "frontage 64.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179353",
+   "reason": "frontage 110.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179354",
+   "reason": "frontage 105.1 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179355",
+   "reason": "frontage 108.8 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179358",
+   "reason": "frontage 115.1 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179562",
+   "reason": "frontage 75.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179564",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179565",
+   "reason": "frontage 76.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179566",
+   "reason": "frontage 67.9 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179567",
+   "reason": "frontage 55.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179568",
+   "reason": "frontage 56.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179571",
+   "reason": "frontage 56.9 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179596",
+   "reason": "frontage 100.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012179597",
+   "reason": "frontage 102.0 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012180264",
+   "reason": "frontage 110.6 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012180277",
+   "reason": "frontage 82.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012180342",
+   "reason": "frontage 90.0 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012180357",
+   "reason": "frontage 100.8 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012180359",
+   "reason": "frontage 121.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012180421",
+   "reason": "frontage 61.9 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012180422",
+   "reason": "frontage 65.4 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012180436",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012240392",
+   "reason": "frontage 74.0 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012240393",
+   "reason": "frontage 73.3 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012246628",
+   "reason": "sightline to Korte Lijnbaanssteeg crosses 0363100012175191"
+  },
+  {
+   "pandId": "0363100012246977",
+   "reason": "frontage 78.7 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012253843",
+   "reason": "frontage 61.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012253870",
+   "reason": "frontage 60.2 m from Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012253987",
+   "reason": "no frontage on Korte Lijnbaanssteeg: No footprint edge faces Korte Lijnbaanssteeg"
+  },
+  {
+   "pandId": "0363100012168268",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168328",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170982",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175107",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175194",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179572",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175195",
+   "alongM": 0,
+   "widthM": 3.47,
+   "eavesM": 10.59,
+   "roofMaxM": 12.87,
+   "storeys3dbag": 0,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175193",
+   "alongM": 3.45,
+   "widthM": 3.43,
+   "eavesM": 11.35,
+   "roofMaxM": 11.7,
+   "storeys3dbag": 3,
+   "builtYear": 1873,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

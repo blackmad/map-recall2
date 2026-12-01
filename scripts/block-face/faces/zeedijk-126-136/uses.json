@@ -1,0 +1,289 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177932",
+   "addresses": [
+    "Zeedijk 136A",
+    "Zeedijk 136B",
+    "Zeedijk 136C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 136A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000879409"
+    },
+    {
+     "address": "Zeedijk 136B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000879410"
+    },
+    {
+     "address": "Zeedijk 136C",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000980974"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4229970794,
+     "lngLat": [
+      4.9001655,
+      52.3730985
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2023-10-16",
+      "cuisine": "noodles;caribbean;asian",
+      "name": "Tokoman",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177933",
+   "addresses": [
+    "Zeedijk 134A",
+    "Zeedijk 134B",
+    "Zeedijk 134C",
+    "Zeedijk 134D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 134A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000980105"
+    },
+    {
+     "address": "Zeedijk 134B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000980106"
+    },
+    {
+     "address": "Zeedijk 134C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000980107"
+    },
+    {
+     "address": "Zeedijk 134D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000980108"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531817723,
+     "lngLat": [
+      4.9001538,
+      52.3731551
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Kroegtijger",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177934",
+   "addresses": [
+    "Zeedijk 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 132-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000879404"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725661306,
+     "lngLat": [
+      4.9001543,
+      52.3731987
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "132-2",
+      "addr:postcode": "1012BC",
+      "addr:street": "Zeedijk",
+      "name": "D Trendy",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177909",
+   "addresses": [
+    "Zeedijk 130A",
+    "Zeedijk 130B",
+    "Zeedijk 130C",
+    "Zeedijk 130D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 130A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 204,
+     "bagId": "0363010001956176"
+    },
+    {
+     "address": "Zeedijk 130B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001956177"
+    },
+    {
+     "address": "Zeedijk 130C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001956178"
+    },
+    {
+     "address": "Zeedijk 130D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001956179"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251177425,
+     "lngLat": [
+      4.9001515,
+      52.3732425
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "A Fusion",
+      "opening_hours": "Mo-Th 16:00-22:30; Fr,Sa 12:00-23:15; Su 12:00-22:30",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177935",
+   "addresses": [
+    "Zeedijk 128B",
+    "Zeedijk 128C",
+    "Zeedijk 128D",
+    "Zeedijk 128A",
+    "Zeedijk 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 128B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000879396"
+    },
+    {
+     "address": "Zeedijk 128C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000879397"
+    },
+    {
+     "address": "Zeedijk 128D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000879398"
+    },
+    {
+     "address": "Zeedijk 128A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000980468"
+    },
+    {
+     "address": "Zeedijk 128",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010012573407"
+    },
+    {
+     "address": "Zeedijk 128A",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012573408"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177936",
+   "addresses": [
+    "Zeedijk 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 126-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000879385"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531817724,
+     "lngLat": [
+      4.9001463,
+      52.3733323
+     ],
+     "tags": {
+      "name": "De Waag",
+      "shop": "newsagent",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

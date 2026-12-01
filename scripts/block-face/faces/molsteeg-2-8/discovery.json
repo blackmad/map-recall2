@@ -1,0 +1,413 @@
+{
+ "street": "Molsteeg",
+ "seed": "0363100012175583",
+ "members": [
+  "0363100012175573",
+  "0363100012175581",
+  "0363100012175582",
+  "0363100012175583"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012175573 (face continues: 175585)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167579",
+   "reason": "frontage 69.1 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012165429",
+   "reason": "frontage 30.7 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012167578",
+   "reason": "frontage 34.0 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012167963",
+   "reason": "sightline to Molsteeg crosses 0363100012169079"
+  },
+  {
+   "pandId": "0363100012167965",
+   "reason": "frontage 42.6 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012167966",
+   "reason": "sightline to Molsteeg crosses 0363100012168029"
+  },
+  {
+   "pandId": "0363100012167967",
+   "reason": "sightline to Molsteeg crosses 0363100012167966"
+  },
+  {
+   "pandId": "0363100012167971",
+   "reason": "frontage 61.9 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012168027",
+   "reason": "frontage 55.5 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012168028",
+   "reason": "frontage 34.4 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012168030",
+   "reason": "no frontage on Molsteeg: No footprint edge faces Molsteeg"
+  },
+  {
+   "pandId": "0363100012168031",
+   "reason": "no frontage on Molsteeg: No footprint edge faces Molsteeg"
+  },
+  {
+   "pandId": "0363100012168397",
+   "reason": "frontage 61.3 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012168398",
+   "reason": "frontage 72.6 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012168402",
+   "reason": "frontage 103.4 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012168405",
+   "reason": "frontage 45.1 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012168467",
+   "reason": "frontage 91.1 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012168468",
+   "reason": "frontage 107.8 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012168469",
+   "reason": "no frontage on Molsteeg: No footprint edge faces Molsteeg"
+  },
+  {
+   "pandId": "0363100012169014",
+   "reason": "frontage 100.5 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012169079",
+   "reason": "sightline to Molsteeg crosses 0363100012175577"
+  },
+  {
+   "pandId": "0363100012169082",
+   "reason": "no frontage on Molsteeg: No footprint edge faces Molsteeg"
+  },
+  {
+   "pandId": "0363100012175420",
+   "reason": "frontage 92.3 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175423",
+   "reason": "frontage 94.4 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175424",
+   "reason": "frontage 65.5 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175425",
+   "reason": "frontage 83.6 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175426",
+   "reason": "frontage 98.1 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175427",
+   "reason": "frontage 56.7 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175428",
+   "reason": "frontage 55.4 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175429",
+   "reason": "frontage 56.7 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175458",
+   "reason": "frontage 67.3 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175459",
+   "reason": "no frontage on Molsteeg: No footprint edge faces Molsteeg"
+  },
+  {
+   "pandId": "0363100012175496",
+   "reason": "frontage 49.5 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175567",
+   "reason": "frontage 37.7 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175568",
+   "reason": "frontage 37.8 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175569",
+   "reason": "frontage 55.8 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175575",
+   "reason": "sightline to Molsteeg crosses 0363100012175579"
+  },
+  {
+   "pandId": "0363100012175576",
+   "reason": "frontage 34.9 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175580",
+   "reason": "sightline to Molsteeg crosses 0363100012176226"
+  },
+  {
+   "pandId": "0363100012175584",
+   "reason": "sightline to Molsteeg crosses 0363100012175583"
+  },
+  {
+   "pandId": "0363100012175746",
+   "reason": "sightline to Molsteeg crosses 0363100012175582"
+  },
+  {
+   "pandId": "0363100012175816",
+   "reason": "frontage 72.6 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175818",
+   "reason": "frontage 76.7 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175819",
+   "reason": "frontage 59.2 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175822",
+   "reason": "no frontage on Molsteeg: No footprint edge faces Molsteeg"
+  },
+  {
+   "pandId": "0363100012175823",
+   "reason": "no frontage on Molsteeg: No footprint edge faces Molsteeg"
+  },
+  {
+   "pandId": "0363100012175827",
+   "reason": "frontage 55.3 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175828",
+   "reason": "frontage 81.1 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175829",
+   "reason": "frontage 89.7 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175848",
+   "reason": "frontage 117.9 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175919",
+   "reason": "frontage 107.0 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175920",
+   "reason": "frontage 31.6 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012175922",
+   "reason": "sightline to Molsteeg crosses 0363100012175921"
+  },
+  {
+   "pandId": "0363100012175923",
+   "reason": "sightline to Molsteeg crosses 0363100012175921"
+  },
+  {
+   "pandId": "0363100012175924",
+   "reason": "sightline to Molsteeg crosses 0363100012175921"
+  },
+  {
+   "pandId": "0363100012175930",
+   "reason": "sightline to Molsteeg crosses 0363100012175921"
+  },
+  {
+   "pandId": "0363100012175931",
+   "reason": "sightline to Molsteeg crosses 0363100012167966"
+  },
+  {
+   "pandId": "0363100012175932",
+   "reason": "frontage 30.1 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012176224",
+   "reason": "frontage 54.8 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012176229",
+   "reason": "no frontage on Molsteeg: No footprint edge faces Molsteeg"
+  },
+  {
+   "pandId": "0363100012180261",
+   "reason": "frontage 90.3 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012180262",
+   "reason": "frontage 95.1 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012180270",
+   "reason": "frontage 61.9 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012180271",
+   "reason": "frontage 68.1 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012180272",
+   "reason": "frontage 59.9 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012180273",
+   "reason": "frontage 72.5 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012180274",
+   "reason": "frontage 77.1 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012180275",
+   "reason": "frontage 77.4 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012180276",
+   "reason": "frontage 84.0 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012180359",
+   "reason": "frontage 94.5 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012253785",
+   "reason": "no frontage on Molsteeg: No footprint edge faces Molsteeg"
+  },
+  {
+   "pandId": "0363100012571549",
+   "reason": "frontage 60.5 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012571550",
+   "reason": "no frontage on Molsteeg: No footprint edge faces Molsteeg"
+  },
+  {
+   "pandId": "0363100012571551",
+   "reason": "frontage 90.6 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012571552",
+   "reason": "frontage 78.4 m from Molsteeg"
+  },
+  {
+   "pandId": "0363100012168029",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175570",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175571",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175572",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175574",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175577",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175578",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175579",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175921",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176226",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176227",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176228",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175573",
+   "alongM": -13.55,
+   "widthM": 4.88,
+   "eavesM": 9.74,
+   "roofMaxM": 13.43,
+   "storeys3dbag": 4,
+   "builtYear": 1765,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175581",
+   "alongM": -9.37,
+   "widthM": 3.47,
+   "eavesM": 7.97,
+   "roofMaxM": 10.53,
+   "storeys3dbag": 3,
+   "builtYear": 1708,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175582",
+   "alongM": -5.2,
+   "widthM": 4.87,
+   "eavesM": 12.87,
+   "roofMaxM": 14.5,
+   "storeys3dbag": 5,
+   "builtYear": 1719,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175583",
+   "alongM": 0,
+   "widthM": 5.53,
+   "eavesM": 14.75,
+   "roofMaxM": 17.34,
+   "storeys3dbag": 4,
+   "builtYear": 1939,
+   "uncertainty": []
+  }
+ ]
+}

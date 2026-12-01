@@ -1,0 +1,104 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175239",
+   "addresses": [
+    "Singel 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 83",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 525,
+     "bagId": "0363010000809787"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721523192,
+     "lngLat": [
+      4.8917251,
+      52.3762678
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "83",
+      "addr:postcode": "1012VE",
+      "addr:street": "Singel",
+      "check_date": "2025-11-16",
+      "check_date:internet_access": "2025-11-16",
+      "internet_access": "wlan",
+      "name": "Hotel The Craftsmen",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://hotelthecraftsmen.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175175",
+   "addresses": [
+    "Singel 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 85",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000809791"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721523220,
+     "lngLat": [
+      4.8916002,
+      52.3761598
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87",
+      "addr:postcode": "1012VG",
+      "addr:street": "Singel",
+      "name": "The Totalitarian Art Gallery",
+      "shop": "antiques",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.sovietart.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "node",
+     "id": 12117277932,
+     "lngLat": [
+      4.8915272,
+      52.3761827
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    }
+   ]
+  }
+ ]
+}

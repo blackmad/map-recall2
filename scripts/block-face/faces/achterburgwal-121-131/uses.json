@@ -1,0 +1,228 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178996",
+   "addresses": [
+    "Oudezijds Achterburgwal 121B",
+    "Oudezijds Achterburgwal 121A",
+    "Oudezijds Achterburgwal 121C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 121A",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001009122"
+    },
+    {
+     "address": "Koestraat 2A",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012098459"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 121A",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012098460"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 121C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012098462"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531996706,
+     "lngLat": [
+      4.8978411,
+      52.3721777
+     ],
+     "tags": {
+      "name": "Adiuvantes",
+      "shop": "clothes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171791",
+   "addresses": [
+    "Oudezijds Achterburgwal 123B",
+    "Oudezijds Achterburgwal 123A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 123B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000759137"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 123A",
+     "use": "winkelfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001009121"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171731",
+   "addresses": [
+    "Oudezijds Achterburgwal 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 125-H",
+     "use": "kantoorfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000759139"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178377",
+   "addresses": [
+    "Oudezijds Achterburgwal 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 127-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000759141"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531996091,
+     "lngLat": [
+      4.897696,
+      52.3720669
+     ],
+     "tags": {
+      "name": "Red Light Souvenirs",
+      "shop": "erotic",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178391",
+   "addresses": [
+    "Oudezijds Achterburgwal 129A",
+    "Oudezijds Achterburgwal 129B",
+    "Oudezijds Achterburgwal 129C",
+    "Oudezijds Achterburgwal 129D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 129A",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759147"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 129B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000759148"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 129C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000759149"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 129D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000949775"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531996090,
+     "lngLat": [
+      4.8976557,
+      52.3720356
+     ],
+     "tags": {
+      "fixme": "type of shop",
+      "name": "The District",
+      "shop": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178390",
+   "addresses": [
+    "Oudezijds Achterburgwal 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 131",
+     "use": "winkelfunctie",
+     "areaM2": 184,
+     "bagId": "0363010000759151"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826699,
+     "lngLat": [
+      4.8976379,
+      52.3719967
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "131",
+      "addr:postcode": "1012DE",
+      "addr:street": "Oudezijds Achterburgwal",
+      "name": "The Flying Dutchmen",
+      "shop": "drug_paraphernalia",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

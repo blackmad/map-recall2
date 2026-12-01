@@ -1,0 +1,49 @@
+{
+ "street": "Bethaniënstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178717",
+   "addresses": [
+    "Bethaniënstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 8",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000583278"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178467",
+   "addresses": [
+    "Bethaniënstraat 6C",
+    "Bethaniënstraat 6A",
+    "Bethaniënstraat 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniënstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000846982"
+    },
+    {
+     "address": "Bethaniënstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012131742"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

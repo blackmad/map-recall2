@@ -1,0 +1,495 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167623",
+   "addresses": [
+    "Spuistraat 234A",
+    "Spuistraat 234B",
+    "Spuistraat 234C",
+    "Spuistraat 234D",
+    "Spuistraat 234E",
+    "Spuistraat 234F",
+    "Spuistraat 234G",
+    "Spuistraat 234H",
+    "Spuistraat 234N",
+    "Spuistraat 234P",
+    "Spuistraat 234R",
+    "Spuistraat 234K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 234A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000817181"
+    },
+    {
+     "address": "Spuistraat 234B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000817182"
+    },
+    {
+     "address": "Spuistraat 234C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000817183"
+    },
+    {
+     "address": "Spuistraat 234D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000817184"
+    },
+    {
+     "address": "Spuistraat 234E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000817185"
+    },
+    {
+     "address": "Spuistraat 234G",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000817187"
+    },
+    {
+     "address": "Spuistraat 234H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000817188"
+    },
+    {
+     "address": "Spuistraat 234N",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000817192"
+    },
+    {
+     "address": "Spuistraat 234P",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000817193"
+    },
+    {
+     "address": "Spuistraat 234R",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000817194"
+    },
+    {
+     "address": "Spuistraat 234K",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001025545"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175762",
+   "addresses": [
+    "Spuistraat 232"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 232-H",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000817175"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722209019,
+     "lngLat": [
+      4.8891227,
+      52.3712696
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "232-H",
+      "addr:postcode": "1012VV",
+      "addr:street": "Spuistraat",
+      "name": "Van Ness Cupcake",
+      "shop": "pastry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.vannesscupcake.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175763",
+   "addresses": [
+    "Spuistraat 230"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 230-H",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010000817171"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253942",
+   "addresses": [
+    "Spuistraat 228"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 228",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001167527"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4807241141,
+     "lngLat": [
+      4.8892755,
+      52.3713441
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "check_date:recycling": "2022-06-19",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167625",
+   "addresses": [
+    "Spuistraat 226"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 226-H",
+     "use": "kantoorfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000817163"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175764",
+   "addresses": [
+    "Spuistraat 224"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 224-H",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000604727"
+    },
+    {
+     "address": "Spuistraat 224-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000984842"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175758",
+   "addresses": [
+    "Spuistraat 220",
+    "Spuistraat 222"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 220-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817154"
+    },
+    {
+     "address": "Spuistraat 222-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000817156"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175760",
+   "addresses": [
+    "Spuistraat 214",
+    "Spuistraat 216",
+    "Spuistraat 218A",
+    "Spuistraat 218B",
+    "Spuistraat 218C",
+    "Spuistraat 218D",
+    "Spuistraat 218E",
+    "Spuistraat 218F",
+    "Spuistraat 218G",
+    "Spuistraat 218H",
+    "Spuistraat 218K",
+    "Spuistraat 218L",
+    "Spuistraat 218M",
+    "Spuistraat 218N"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 267E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000544743"
+    },
+    {
+     "address": "Singel 267F",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000583658"
+    },
+    {
+     "address": "Spuistraat 214-H",
+     "use": "industriefunctie",
+     "areaM2": 107,
+     "bagId": "0363010000952432"
+    },
+    {
+     "address": "Spuistraat 216",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 300,
+     "bagId": "0363010000952575"
+    },
+    {
+     "address": "Singel 267A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952576"
+    },
+    {
+     "address": "Singel 267B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952577"
+    },
+    {
+     "address": "Singel 267C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952578"
+    },
+    {
+     "address": "Singel 267D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952579"
+    },
+    {
+     "address": "Singel 267G",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952580"
+    },
+    {
+     "address": "Spuistraat 218A",
+     "use": "woonfunctie",
+     "areaM2": 1628,
+     "bagId": "0363010000952584"
+    },
+    {
+     "address": "Spuistraat 218B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952585"
+    },
+    {
+     "address": "Spuistraat 218C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952586"
+    },
+    {
+     "address": "Spuistraat 218D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952587"
+    },
+    {
+     "address": "Spuistraat 218E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952588"
+    },
+    {
+     "address": "Spuistraat 218F",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952589"
+    },
+    {
+     "address": "Spuistraat 218G",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952590"
+    },
+    {
+     "address": "Spuistraat 218H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952591"
+    },
+    {
+     "address": "Spuistraat 218K",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952592"
+    },
+    {
+     "address": "Spuistraat 218L",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952593"
+    },
+    {
+     "address": "Spuistraat 218M",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952594"
+    },
+    {
+     "address": "Spuistraat 218N",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000952595"
+    }
+   ],
+   "units": 26,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2765972487,
+     "lngLat": [
+      4.8892221,
+      52.3716913
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "216",
+      "addr:postcode": "1012VT",
+      "addr:street": "Spuistraat",
+      "amenity": "community_centre",
+      "check_date": "2026-04-26",
+      "name": "Vrankrijk",
+      "payment:cash": "yes",
+      "payment:others": "no",
+      "website": "https://vrankrijk.org/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9970251675,
+     "lngLat": [
+      4.8891581,
+      52.3716297
+     ],
+     "tags": {
+      "artwork_type": "graffiti",
+      "description": "Comic Book style explosion spread across entire face of an apartment building",
+      "tourism": "artwork"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167624",
+   "addresses": [
+    "Spuistraat 210",
+    "Spuistraat 212"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 210",
+     "use": "onderwijsfunctie",
+     "areaM2": 8429,
+     "bagId": "0363010000817142"
+    },
+    {
+     "address": "Spuistraat 212",
+     "use": "onderwijsfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962168"
+    },
+    {
+     "address": "Spuistraat 210",
+     "use": "bijeenkomstfunctie,logiesfunctie,sportfunctie,winkelfunctie",
+     "areaM2": 7892,
+     "bagId": "0363010012109919"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722208772,
+     "lngLat": [
+      4.8892294,
+      52.3720757
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "210",
+      "addr:postcode": "1012VT",
+      "addr:street": "Spuistraat",
+      "brand:wikidata": "Q7554758",
+      "name": "Soho House",
+      "phone": "+31 20 888 0300",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.sohohouseamsterdam.com/",
+      "wheelchair": "no",
+      "wikimedia_commons": "Category:Soho House (club)",
+      "wikipedia": "en:Soho House (club)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

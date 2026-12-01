@@ -1,0 +1,103 @@
+{
+ "street": "Koestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178203",
+   "addresses": [
+    "Koestraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000708710"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178202",
+   "addresses": [
+    "Koestraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000708706"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178211",
+   "addresses": [
+    "Koestraat 24",
+    "Koestraat 26",
+    "Koestraat 28",
+    "Koestraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 24",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000708702"
+    },
+    {
+     "address": "Koestraat 26",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000708703"
+    },
+    {
+     "address": "Koestraat 28",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000708704"
+    },
+    {
+     "address": "Koestraat 30",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000708705"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662435,
+     "lngLat": [
+      4.8988721,
+      52.3719299
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012BW",
+      "addr:street": "Koestraat",
+      "erotic": "yes",
+      "massage": "sexual",
+      "name": "Club21",
+      "opening_hours": "Mo-Su 14:00-00:00; Sa, Su 00:00-01:00",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  }
+ ]
+}

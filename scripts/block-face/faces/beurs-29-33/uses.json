@@ -1,0 +1,249 @@
+{
+ "street": "Beursstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177738",
+   "addresses": [
+    "Beursstraat 29A",
+    "Beursstraat 29B",
+    "Beursstraat 29C",
+    "Beursstraat 29D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beursstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000583640"
+    },
+    {
+     "address": "Beursstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000583641"
+    },
+    {
+     "address": "Beursstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000583642"
+    },
+    {
+     "address": "Beursstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000583643"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177740",
+   "addresses": [
+    "Beursstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beursstraat 31-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010001013497"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178235",
+   "addresses": [
+    "Beursstraat 33",
+    "Beursstraat 33A",
+    "Beursstraat 33B",
+    "Beursstraat 33C",
+    "Beursstraat 33D",
+    "Beursstraat 33E",
+    "Beursstraat 33F",
+    "Beursstraat 33G",
+    "Beursstraat 33H",
+    "Beursstraat 33K",
+    "Beursstraat 33L",
+    "Beursstraat 33N",
+    "Beursstraat 33P",
+    "Beursstraat 33M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beursstraat 33",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 2205,
+     "bagId": "0363010000583644"
+    },
+    {
+     "address": "Beursstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012116744"
+    },
+    {
+     "address": "Beursstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012116745"
+    },
+    {
+     "address": "Beursstraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012116746"
+    },
+    {
+     "address": "Beursstraat 33D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012116747"
+    },
+    {
+     "address": "Beursstraat 33E",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012116748"
+    },
+    {
+     "address": "Beursstraat 33F",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012116749"
+    },
+    {
+     "address": "Beursstraat 33G",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012116750"
+    },
+    {
+     "address": "Beursstraat 33H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012116751"
+    },
+    {
+     "address": "Beursstraat 33K",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012116752"
+    },
+    {
+     "address": "Warmoesstraat 98A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012116753"
+    },
+    {
+     "address": "Warmoesstraat 98B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012116754"
+    },
+    {
+     "address": "Warmoesstraat 98C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012116755"
+    },
+    {
+     "address": "Warmoesstraat 98D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012116756"
+    },
+    {
+     "address": "Warmoesstraat 98E",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012116757"
+    },
+    {
+     "address": "Warmoesstraat 98F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012116758"
+    },
+    {
+     "address": "Warmoesstraat 98G",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012116759"
+    },
+    {
+     "address": "Beursstraat 33L",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012123910"
+    },
+    {
+     "address": "Beursstraat 33N",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012123912"
+    },
+    {
+     "address": "Beursstraat 33P",
+     "use": "winkelfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012123913"
+    },
+    {
+     "address": "Warmoesstraat 98H",
+     "use": "winkelfunctie",
+     "areaM2": 159,
+     "bagId": "0363010012123914"
+    },
+    {
+     "address": "Beursstraat 33M",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012123911"
+    }
+   ],
+   "units": 22,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8373482632,
+     "lngLat": [
+      4.8967749,
+      52.3744793
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "98H",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "branch": "Amsterdam Warmoesstraat",
+      "brand": "SPAR city",
+      "brand:website": "https://www.spar.nl/city/",
+      "brand:wikidata": "Q124630664",
+      "email": "sparcitywarmoesstraat@despar.info",
+      "name": "SPAR city",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "operator": "SPAR",
+      "operator:wikidata": "Q610492",
+      "phone": "+31 20 8205000",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "website": "https://www.spar.nl/winkels/spar-city-a'dam-warmoesstraat-884/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

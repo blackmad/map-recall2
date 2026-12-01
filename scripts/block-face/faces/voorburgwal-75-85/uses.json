@@ -1,0 +1,232 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178398",
+   "addresses": [
+    "Oudezijds Voorburgwal 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 75-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000759476"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685849,
+     "lngLat": [
+      4.8986826,
+      52.3738207
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2024-07-29",
+      "name": "Cafe Pleinzicht"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6249588865,
+     "lngLat": [
+      4.8985505,
+      52.373834
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177703",
+   "addresses": [
+    "Oudezijds Voorburgwal 77A",
+    "Oudezijds Voorburgwal 77B",
+    "Oudezijds Voorburgwal 77C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 77A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001164233"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 77B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001164234"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 77C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001164235"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6249588865,
+     "lngLat": [
+      4.8985505,
+      52.373834
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177702",
+   "addresses": [
+    "Oudezijds Voorburgwal 79B",
+    "Oudezijds Voorburgwal 79A",
+    "Oudezijds Voorburgwal 79C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 79B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000759488"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 79A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001013487"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 79C",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001013488"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685847,
+     "lngLat": [
+      4.8986183,
+      52.3737547
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177704",
+   "addresses": [
+    "Oudezijds Voorburgwal 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 81",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000944238"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706199,
+     "lngLat": [
+      4.8985847,
+      52.3737182
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177700",
+   "addresses": [
+    "Oudezijds Voorburgwal 83A",
+    "Oudezijds Voorburgwal 83B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 83A",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001009451"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 83B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001009452"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178296",
+   "addresses": [
+    "Oudezijds Voorburgwal 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 85-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000945976"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706197,
+     "lngLat": [
+      4.8984894,
+      52.3736605
+     ],
+     "tags": {
+      "name": "Friendship Rederij Amsterdam",
+      "shop": "ticket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

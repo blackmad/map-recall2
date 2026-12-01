@@ -1,0 +1,212 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175716",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 325",
+    "Nieuwezijds Voorburgwal 327A",
+    "Nieuwezijds Voorburgwal 327B",
+    "Nieuwezijds Voorburgwal 327C",
+    "Nieuwezijds Voorburgwal 327D",
+    "Nieuwezijds Voorburgwal 329A",
+    "Nieuwezijds Voorburgwal 329B",
+    "Nieuwezijds Voorburgwal 329C",
+    "Nieuwezijds Voorburgwal 329D",
+    "Nieuwezijds Voorburgwal 331A",
+    "Nieuwezijds Voorburgwal 331B",
+    "Nieuwezijds Voorburgwal 331C",
+    "Nieuwezijds Voorburgwal 331D",
+    "Nieuwezijds Voorburgwal 333"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 327A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000758721"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 327B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000758722"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 327C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000758723"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 327D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000758724"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 329A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000758725"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 329B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000758726"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 329C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000758727"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 329D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000758728"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 331A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758743"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 331B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000758744"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 331C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000758745"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 331D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000758746"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 333",
+     "use": "woonfunctie",
+     "areaM2": 290,
+     "bagId": "0363010003688220"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 325",
+     "use": "kantoorfunctie",
+     "areaM2": 540,
+     "bagId": "0363010011872107"
+    },
+    {
+     "address": "Sint Luciënsteeg 18",
+     "use": "winkelfunctie",
+     "areaM2": 437,
+     "bagId": "0363010012093295"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752436072,
+     "lngLat": [
+      4.8908107,
+      52.3707095
+     ],
+     "tags": {
+      "check_date": "2024-05-09",
+      "name": "Laundry Industry",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175956",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 347A",
+    "Nieuwezijds Voorburgwal 347B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 347A",
+     "use": "kantoorfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011290358"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 347B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010011290359"
+    },
+    {
+     "address": "Sint Luciënsteeg 20",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010011290360"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000543,
+     "lngLat": [
+      4.8906336,
+      52.3706823
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012PM",
+      "addr:street": "Sint Luciënsteeg",
+      "brand": "De Pindakaaswinkel",
+      "brand:website": "https://depindakaaswinkel.nl/",
+      "brand:wikidata": "Q122975987",
+      "description:fr": "Emeline - Beurre cacahouètes",
+      "name": "De Pindakaaswinkel",
+      "opening_hours": "Mo-We,Fr-Su 11:00-20:00; Th 11:00-21:00",
+      "outdoor_seating": "no",
+      "shop": "peanut_butter",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://depindakaaswinkel.nl/verkooplocaties/amsterdam-3/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752436074,
+     "lngLat": [
+      4.8906055,
+      52.3707132
+     ],
+     "tags": {
+      "name": "Fred de la Bretonniere",
+      "shop": "shoes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

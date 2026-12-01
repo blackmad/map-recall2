@@ -1,0 +1,135 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175466",
+   "addresses": [
+    "Kalverstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 128",
+     "use": "winkelfunctie",
+     "areaM2": 599,
+     "bagId": "0363010000579623"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000421,
+     "lngLat": [
+      4.8910844,
+      52.3696198
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "128",
+      "addr:postcode": "1012PK",
+      "addr:street": "Kalverstraat",
+      "check_date": "2025-11-15",
+      "name": "Size?",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.sizeofficial.nl/store-locator/amsterdam/055/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175465",
+   "addresses": [
+    "Kalverstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 126",
+     "use": "winkelfunctie",
+     "areaM2": 257,
+     "bagId": "0363010000696825"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000420,
+     "lngLat": [
+      4.8911146,
+      52.3696866
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "126",
+      "addr:postcode": "1012PK",
+      "addr:street": "Kalverstraat",
+      "brand:wikidata": "Q83750",
+      "brand:wikipedia": "en:Desigual",
+      "check_date": "2025-11-15",
+      "name": "The Racing Store",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176769",
+   "addresses": [
+    "Kalverstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 124",
+     "use": "winkelfunctie",
+     "areaM2": 360,
+     "bagId": "0363010000696823"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000418,
+     "lngLat": [
+      4.8911288,
+      52.3697316
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "124",
+      "addr:postcode": "1012PK",
+      "addr:street": "Kalverstraat",
+      "brand": "Crocs",
+      "brand:wikidata": "Q926699",
+      "brand:wikipedia": "en:Crocs",
+      "check_date": "2025-11-15",
+      "name": "Official Ajax Fanshop",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

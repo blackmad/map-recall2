@@ -1,0 +1,439 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175759",
+   "addresses": [
+    "Singel 269"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 269",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000810030"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175765",
+   "addresses": [
+    "Singel 271"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 271-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962103"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167621",
+   "addresses": [
+    "Singel 273"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 273-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 189,
+     "bagId": "0363010000810039"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167620",
+   "addresses": [
+    "Singel 277A",
+    "Singel 277B",
+    "Singel 277C",
+    "Singel 279"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 277A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000604716"
+    },
+    {
+     "address": "Singel 277B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000604719"
+    },
+    {
+     "address": "Singel 277C",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000604721"
+    },
+    {
+     "address": "Singel 279",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000810050"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253943",
+   "addresses": [
+    "Singel 281"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 281-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001167521"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167622",
+   "addresses": [
+    "Singel 283A",
+    "Singel 283B",
+    "Singel 283C",
+    "Singel 283D",
+    "Singel 283F",
+    "Singel 283E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 283A",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001168294"
+    },
+    {
+     "address": "Singel 283B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001168295"
+    },
+    {
+     "address": "Singel 283C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001168296"
+    },
+    {
+     "address": "Singel 283E",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012109998"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167619",
+   "addresses": [
+    "Singel 285"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 285-H",
+     "use": "kantoorfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000810063"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171369",
+   "addresses": [
+    "Singel 287A",
+    "Singel 287B",
+    "Singel 287D",
+    "Singel 287E",
+    "Singel 287C",
+    "Singel 289D",
+    "Singel 289E",
+    "Singel 289F",
+    "Singel 289G",
+    "Singel 289H",
+    "Singel 289K",
+    "Singel 289L",
+    "Singel 289M",
+    "Singel 289N",
+    "Singel 289R",
+    "Singel 289S",
+    "Singel 289P",
+    "Singel 289A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 287A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000810074"
+    },
+    {
+     "address": "Singel 287B",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000810075"
+    },
+    {
+     "address": "Singel 287D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000969919"
+    },
+    {
+     "address": "Singel 287E",
+     "use": "industriefunctie",
+     "areaM2": 168,
+     "bagId": "0363010000974084"
+    },
+    {
+     "address": "Singel 289E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000990513"
+    },
+    {
+     "address": "Singel 289F",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000990514"
+    },
+    {
+     "address": "Singel 289G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000990515"
+    },
+    {
+     "address": "Singel 289H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000990516"
+    },
+    {
+     "address": "Singel 289K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000990517"
+    },
+    {
+     "address": "Singel 289M",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000990519"
+    },
+    {
+     "address": "Singel 289N",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000990520"
+    },
+    {
+     "address": "Singel 289R",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000990521"
+    },
+    {
+     "address": "Singel 289S",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000990522"
+    },
+    {
+     "address": "Singel 289P",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000990523"
+    },
+    {
+     "address": "Singel 289A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001169928"
+    },
+    {
+     "address": "Singel 287C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000810076"
+    }
+   ],
+   "units": 20,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171298",
+   "addresses": [
+    "Singel 295"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 295",
+     "use": "winkelfunctie",
+     "areaM2": 757,
+     "bagId": "0363010000810078"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171301",
+   "addresses": [
+    "Singel 297B",
+    "Singel 297C",
+    "Singel 297D",
+    "Singel 297E",
+    "Singel 297F",
+    "Singel 297G",
+    "Singel 297H",
+    "Singel 297K",
+    "Singel 297L",
+    "Singel 297A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 297B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000740362"
+    },
+    {
+     "address": "Singel 297C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000810081"
+    },
+    {
+     "address": "Singel 297D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000810082"
+    },
+    {
+     "address": "Singel 297E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000810083"
+    },
+    {
+     "address": "Singel 297F",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000810084"
+    },
+    {
+     "address": "Singel 297G",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000810085"
+    },
+    {
+     "address": "Singel 297H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000810086"
+    },
+    {
+     "address": "Singel 297K",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000810087"
+    },
+    {
+     "address": "Singel 297L",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000810088"
+    },
+    {
+     "address": "Singel 297A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000810080"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165113",
+   "addresses": [
+    "Singel 299"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 299-H",
+     "use": "woonfunctie",
+     "areaM2": 208,
+     "bagId": "0363010000810107"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170875",
+   "addresses": [
+    "Singel 301"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 301",
+     "use": "logiesfunctie",
+     "areaM2": 279,
+     "bagId": "0363010000810125"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2418915252,
+     "lngLat": [
+      4.8885927,
+      52.3706647
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "301",
+      "addr:postcode": "1012WH",
+      "addr:street": "Singel",
+      "check_date": "2023-06-27",
+      "name": "Hoksbergen",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://hotelhoksbergen.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

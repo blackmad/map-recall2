@@ -1,0 +1,876 @@
+{
+ "street": "Oudekerksplein",
+ "seed": "0363100012178276",
+ "members": [
+  "0363100012165089",
+  "0363100012165090",
+  "0363100012171329",
+  "0363100012178277",
+  "0363100012178276"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012172026 6.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012178276 (face continues: 178274)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171325",
+   "reason": "sightline to Oudekerksplein crosses 0363100012178274"
+  },
+  {
+   "pandId": "0363100012171326",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171325"
+  },
+  {
+   "pandId": "0363100012171327",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171325"
+  },
+  {
+   "pandId": "0363100012171328",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171326"
+  },
+  {
+   "pandId": "0363100012171330",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171329"
+  },
+  {
+   "pandId": "0363100012171331",
+   "reason": "frontage 42.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171332",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171329"
+  },
+  {
+   "pandId": "0363100012171333",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171329"
+  },
+  {
+   "pandId": "0363100012171335",
+   "reason": "frontage 66.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171336",
+   "reason": "frontage 79.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171422",
+   "reason": "frontage 80.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171423",
+   "reason": "frontage 83.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171424",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171325"
+  },
+  {
+   "pandId": "0363100012171425",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171325"
+  },
+  {
+   "pandId": "0363100012171497",
+   "reason": "frontage 96.1 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171498",
+   "reason": "frontage 41.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171500",
+   "reason": "frontage 64.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171501",
+   "reason": "frontage 66.1 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171502",
+   "reason": "frontage 78.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171503",
+   "reason": "frontage 90.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171805",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171885"
+  },
+  {
+   "pandId": "0363100012171849",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171883",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171887"
+  },
+  {
+   "pandId": "0363100012171948",
+   "reason": "frontage 40.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171964",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171963"
+  },
+  {
+   "pandId": "0363100012171967",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171963"
+  },
+  {
+   "pandId": "0363100012171968",
+   "reason": "frontage 34.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171999",
+   "reason": "frontage 82.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172007",
+   "reason": "frontage 54.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172009",
+   "reason": "frontage 81.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172010",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172011",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172012",
+   "reason": "frontage 98.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172013",
+   "reason": "frontage 56.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172023",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172024",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172027",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172028",
+   "reason": "sightline to Oudekerksplein crosses 0363100012178478"
+  },
+  {
+   "pandId": "0363100012172029",
+   "reason": "frontage 38.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172030",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172031",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172032",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172033",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172035",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012172036",
+   "reason": "sightline to Oudekerksplein crosses 0363100012172034"
+  },
+  {
+   "pandId": "0363100012172037",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177699",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171950"
+  },
+  {
+   "pandId": "0363100012177701",
+   "reason": "frontage 33.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177904",
+   "reason": "frontage 97.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177913",
+   "reason": "frontage 84.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177921",
+   "reason": "frontage 103.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177948",
+   "reason": "frontage 45.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177952",
+   "reason": "frontage 85.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177953",
+   "reason": "frontage 84.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177954",
+   "reason": "frontage 86.7 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177955",
+   "reason": "frontage 50.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177956",
+   "reason": "frontage 57.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177958",
+   "reason": "frontage 55.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177960",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177961",
+   "reason": "frontage 80.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177962",
+   "reason": "frontage 96.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177963",
+   "reason": "frontage 80.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177964",
+   "reason": "frontage 74.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177965",
+   "reason": "frontage 50.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177966",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177967",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177968",
+   "reason": "frontage 35.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177969",
+   "reason": "frontage 32.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177970",
+   "reason": "frontage 80.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177971",
+   "reason": "frontage 30.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177972",
+   "reason": "frontage 30.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177973",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177974",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177975",
+   "reason": "frontage 33.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177976",
+   "reason": "frontage 31.7 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177977",
+   "reason": "frontage 51.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177978",
+   "reason": "frontage 48.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177979",
+   "reason": "frontage 55.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177980",
+   "reason": "frontage 38.1 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177981",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177982",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177984",
+   "reason": "frontage 52.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177985",
+   "reason": "frontage 83.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177986",
+   "reason": "frontage 81.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177987",
+   "reason": "frontage 83.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177988",
+   "reason": "frontage 90.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177989",
+   "reason": "frontage 35.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177990",
+   "reason": "frontage 32.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177991",
+   "reason": "frontage 84.7 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177992",
+   "reason": "frontage 85.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177994",
+   "reason": "frontage 57.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177995",
+   "reason": "frontage 96.7 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012177996",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178003",
+   "reason": "frontage 58.1 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178004",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178005",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178006",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178007",
+   "reason": "frontage 80.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178009",
+   "reason": "frontage 51.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178011",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178012",
+   "reason": "frontage 53.7 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178013",
+   "reason": "frontage 55.7 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178015",
+   "reason": "frontage 65.1 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178016",
+   "reason": "frontage 52.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178017",
+   "reason": "frontage 63.7 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178018",
+   "reason": "frontage 42.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178019",
+   "reason": "frontage 42.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178020",
+   "reason": "frontage 58.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178021",
+   "reason": "frontage 63.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178028",
+   "reason": "frontage 90.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178029",
+   "reason": "frontage 105.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178030",
+   "reason": "frontage 77.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178031",
+   "reason": "frontage 76.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178032",
+   "reason": "frontage 76.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178033",
+   "reason": "frontage 84.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178034",
+   "reason": "frontage 90.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178036",
+   "reason": "frontage 48.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178037",
+   "reason": "frontage 103.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178038",
+   "reason": "frontage 107.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178039",
+   "reason": "frontage 43.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178040",
+   "reason": "frontage 77.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178041",
+   "reason": "frontage 93.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178227",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171885"
+  },
+  {
+   "pandId": "0363100012178230",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171950"
+  },
+  {
+   "pandId": "0363100012178231",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171950"
+  },
+  {
+   "pandId": "0363100012178275",
+   "reason": "sightline to Oudekerksplein crosses 0363100012178277"
+  },
+  {
+   "pandId": "0363100012178279",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178280",
+   "reason": "frontage 31.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178281",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178282",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178283",
+   "reason": "frontage 39.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178284",
+   "reason": "sightline to Oudekerksplein crosses 0363100012165090"
+  },
+  {
+   "pandId": "0363100012178285",
+   "reason": "frontage 44.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178286",
+   "reason": "frontage 52.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178287",
+   "reason": "frontage 56.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178288",
+   "reason": "frontage 54.7 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178301",
+   "reason": "frontage 37.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178354",
+   "reason": "frontage 46.2 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178355",
+   "reason": "frontage 50.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178356",
+   "reason": "frontage 53.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178357",
+   "reason": "frontage 46.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178358",
+   "reason": "frontage 46.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178473",
+   "reason": "frontage 32.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178480",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178534",
+   "reason": "frontage 50.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178535",
+   "reason": "sightline to Oudekerksplein crosses 0363100012172026"
+  },
+  {
+   "pandId": "0363100012178536",
+   "reason": "frontage 37.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178537",
+   "reason": "frontage 41.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178538",
+   "reason": "frontage 84.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178539",
+   "reason": "frontage 88.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178540",
+   "reason": "frontage 79.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178541",
+   "reason": "frontage 68.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178542",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178543",
+   "reason": "frontage 63.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178544",
+   "reason": "frontage 66.8 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178545",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178546",
+   "reason": "frontage 66.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178547",
+   "reason": "frontage 70.7 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178548",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178549",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171329"
+  },
+  {
+   "pandId": "0363100012178550",
+   "reason": "frontage 49.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178619",
+   "reason": "frontage 47.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178620",
+   "reason": "frontage 43.1 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178621",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178622",
+   "reason": "no frontage on Oudekerksplein: No footprint edge faces Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178623",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171329"
+  },
+  {
+   "pandId": "0363100012178808",
+   "reason": "sightline to Oudekerksplein crosses 0363100012171329"
+  },
+  {
+   "pandId": "0363100012178809",
+   "reason": "sightline to Oudekerksplein crosses 0363100012172034"
+  },
+  {
+   "pandId": "0363100012178810",
+   "reason": "sightline to Oudekerksplein crosses 0363100012172034"
+  },
+  {
+   "pandId": "0363100012178812",
+   "reason": "frontage 66.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178813",
+   "reason": "frontage 79.3 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178814",
+   "reason": "frontage 82.5 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178815",
+   "reason": "frontage 86.6 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178817",
+   "reason": "frontage 63.9 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178818",
+   "reason": "frontage 60.0 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012178819",
+   "reason": "frontage 60.1 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012249040",
+   "reason": "frontage 36.4 m from Oudekerksplein"
+  },
+  {
+   "pandId": "0363100012171846",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171871",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171876",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171885",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171886",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171887",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171950",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171963",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177703",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178397",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178398",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178469",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178470",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178471",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178472",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178475",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178476",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178477",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178479",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012165089",
+   "alongM": -44.95,
+   "widthM": 5.01,
+   "eavesM": 9.06,
+   "roofMaxM": 9.19,
+   "storeys3dbag": 3,
+   "builtYear": 1814,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012165090",
+   "alongM": -40.24,
+   "widthM": 4.7,
+   "eavesM": 6.13,
+   "roofMaxM": 8.85,
+   "storeys3dbag": 3,
+   "builtYear": 1803,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012171329",
+   "alongM": -18.1,
+   "widthM": 16.18,
+   "eavesM": 5.99,
+   "roofMaxM": 8.83,
+   "storeys3dbag": 0,
+   "builtYear": 1999,
+   "uncertainty": [
+    "Other ground polygons were not joined; disconnected or separately surveyed frontage may remain.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178277",
+   "alongM": -6.27,
+   "widthM": 7.55,
+   "eavesM": 9.04,
+   "roofMaxM": 13.04,
+   "storeys3dbag": 4,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178276",
+   "alongM": 0,
+   "widthM": 4.99,
+   "eavesM": 9.06,
+   "roofMaxM": 13,
+   "storeys3dbag": 4,
+   "builtYear": 1933,
+   "uncertainty": []
+  }
+ ]
+}

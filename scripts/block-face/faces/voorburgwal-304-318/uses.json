@@ -1,0 +1,453 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175593",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 318"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 318-H",
+     "use": "kantoorfunctie",
+     "areaM2": 453,
+     "bagId": "0363010000817243"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 318-H",
+     "use": "kantoorfunctie",
+     "areaM2": 263,
+     "bagId": "0363010012173635"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 459976907,
+     "lngLat": [
+      4.8891296,
+      52.3698955
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "273",
+      "addr:postcode": "1012VR",
+      "addr:street": "Spuistraat",
+      "disused:shop": "restaurant",
+      "old_name": "Haesje Claes",
+      "shop": "vacant",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175514",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 316"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 316-H",
+     "use": "winkelfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000758712"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175589",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 314A",
+    "Nieuwezijds Voorburgwal 314B",
+    "Nieuwezijds Voorburgwal 314C",
+    "Nieuwezijds Voorburgwal 314D",
+    "Nieuwezijds Voorburgwal 314E",
+    "Nieuwezijds Voorburgwal 314F",
+    "Nieuwezijds Voorburgwal 314G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 269",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000817236"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 314A",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010001168303"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 314B",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001168304"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 314C",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001168305"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 314D",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001168306"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 314E",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001168307"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 314F",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001168308"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 314G",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010001168309"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722210601,
+     "lngLat": [
+      4.8891389,
+      52.3699978
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "269",
+      "addr:postcode": "1012VR",
+      "addr:street": "Spuistraat",
+      "amenity": "cafe",
+      "contact:instagram": "cafedekoningshut",
+      "email": "contact@cafedekoningshut.nl",
+      "indoor_seating": "yes",
+      "name": "Café De Koningshut",
+      "opening_hours": "Fr-Sa 12:00-03:00; Mo-Th 16:00-01:00; Su 12:00-22:30",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 894 4988",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cafedekoningshut.nl/",
+      "website:menu": "https://www.cafedekoningshut.nl/wp-content/uploads/2025/07/Drank.pdf"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175587",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 312",
+    "Nieuwezijds Voorburgwal 312C",
+    "Nieuwezijds Voorburgwal 312B",
+    "Nieuwezijds Voorburgwal 312A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 312",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 932,
+     "bagId": "0363010000952626"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 312C",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010012069098"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 312B",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012069099"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 312A",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012069100"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 312",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 490,
+     "bagId": "0363010012069101"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165111",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 308A",
+    "Nieuwezijds Voorburgwal 308B",
+    "Nieuwezijds Voorburgwal 308C",
+    "Nieuwezijds Voorburgwal 308D",
+    "Nieuwezijds Voorburgwal 308E",
+    "Nieuwezijds Voorburgwal 308F",
+    "Nieuwezijds Voorburgwal 308G",
+    "Nieuwezijds Voorburgwal 308H",
+    "Nieuwezijds Voorburgwal 308K",
+    "Nieuwezijds Voorburgwal 308L",
+    "Nieuwezijds Voorburgwal 308M",
+    "Nieuwezijds Voorburgwal 308N",
+    "Nieuwezijds Voorburgwal 308P",
+    "Nieuwezijds Voorburgwal 308R",
+    "Nieuwezijds Voorburgwal 310"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 310",
+     "use": "kantoorfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000951683"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000951684"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000951685"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000951686"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000951687"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308E",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000951688"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308F",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000951689"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308G",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000951690"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000951691"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308K",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000951692"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308L",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000951693"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308M",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000951694"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308N",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000951695"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308P",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000951696"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 308R",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000951697"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211473,
+     "lngLat": [
+      4.8895378,
+      52.3701923
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "310",
+      "addr:postcode": "1012RV",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "description": "open on appointment",
+      "name": "The Amsterdam Toy Museum",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "museum",
+      "website": "https://theamsterdamtoymuseum.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165114",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 306"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 306-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000954546"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 306-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000954547"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211311,
+     "lngLat": [
+      4.8896426,
+      52.3703139
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "306-O",
+      "addr:postcode": "1012RV",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "cuisine": "vietnamese",
+      "name": "Hanoi Old Quarter Restaurant",
+      "old_name": "Le Petit Latin",
+      "opening_hours": "Mo-Su 17:00-22:00",
+      "source": "BAG;survey",
+      "source:date": "2014-02-11",
+      "website": "https://www.hanoioq.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175680",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 304"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 304",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001169625"
+    },
+    {
+     "address": "Rosmarijnsteeg 3",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001169626"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211283,
+     "lngLat": [
+      4.8896827,
+      52.3703637
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "304",
+      "addr:postcode": "1012RV",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "shop": "optician",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6299130976,
+     "lngLat": [
+      4.8897995,
+      52.3704001
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "man_made": "water_tap",
+      "operator": "Waternet",
+      "operator:wikidata": "Q2137469",
+      "operator:wikipedia": "nl:Waternet (bedrijf)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  }
+ ]
+}

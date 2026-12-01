@@ -1,0 +1,131 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175299",
+   "addresses": [
+    "Kalverstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 49-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000696779"
+    },
+    {
+     "address": "Kalverstraat 49",
+     "use": "winkelfunctie",
+     "areaM2": 247,
+     "bagId": "0363010000965582"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001037,
+     "lngLat": [
+      4.8919648,
+      52.3710775
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49-H",
+      "addr:postcode": "1012NZ",
+      "addr:street": "Kalverstraat",
+      "name": "Sidestep",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175298",
+   "addresses": [
+    "Kalverstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 51",
+     "use": "winkelfunctie",
+     "areaM2": 278,
+     "bagId": "0363010000696781"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001139,
+     "lngLat": [
+      4.8919657,
+      52.3710473
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51",
+      "addr:postcode": "1012NZ",
+      "addr:street": "Kalverstraat",
+      "name": "City Diamonds",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175302",
+   "addresses": [
+    "Kalverstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 53",
+     "use": "winkelfunctie",
+     "areaM2": 328,
+     "bagId": "0363010000696782"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001144,
+     "lngLat": [
+      4.8919369,
+      52.3710023
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53",
+      "addr:postcode": "1012NZ",
+      "addr:street": "Kalverstraat",
+      "name": "Kingdom of Sweets",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

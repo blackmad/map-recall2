@@ -1,0 +1,304 @@
+{
+ "street": "Stoofsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178923",
+   "addresses": [
+    "Stoofsteeg 1A",
+    "Stoofsteeg 1B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stoofsteeg 1A",
+     "use": "winkelfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001009145"
+    },
+    {
+     "address": "Stoofsteeg 1B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001009146"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866715618,
+     "lngLat": [
+      4.8972924,
+      52.3725812
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866716454,
+     "lngLat": [
+      4.8972518,
+      52.3725342
+     ],
+     "tags": {
+      "name": "Tours & Tickets",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165373",
+   "addresses": [
+    "Stoofsteeg 3",
+    "Stoofsteeg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stoofsteeg 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000822407"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 133-H",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000951437"
+    },
+    {
+     "address": "Stoofsteeg 3",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001013485"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866715619,
+     "lngLat": [
+      4.8973854,
+      52.3725627
+     ],
+     "tags": {
+      "name": "RL1012",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866716452,
+     "lngLat": [
+      4.8973277,
+      52.3725046
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "node",
+     "id": 4866716457,
+     "lngLat": [
+      4.8973923,
+      52.3724879
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165375",
+   "addresses": [
+    "Stoofsteeg 7A",
+    "Stoofsteeg 7B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stoofsteeg 7A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009149"
+    },
+    {
+     "address": "Stoofsteeg 7B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001009150"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866716456,
+     "lngLat": [
+      4.8974505,
+      52.3724662
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "node",
+     "id": 4866721021,
+     "lngLat": [
+      4.897467,
+      52.3725274
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171790",
+   "addresses": [
+    "Stoofsteeg 9",
+    "Stoofsteeg 13",
+    "Stoofsteeg 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stoofsteeg 15",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000822418"
+    },
+    {
+     "address": "Stoofsteeg 13",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000975426"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 114",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001007882"
+    },
+    {
+     "address": "Stoofsteeg 9",
+     "use": "winkelfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001038549"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866710307,
+     "lngLat": [
+      4.8976094,
+      52.3723905
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "The Pint"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "node",
+     "id": 4866715620,
+     "lngLat": [
+      4.897521,
+      52.3725099
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866716455,
+     "lngLat": [
+      4.8975031,
+      52.3724425
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    },
+    {
+     "type": "node",
+     "id": 4866716456,
+     "lngLat": [
+      4.8974505,
+      52.3724662
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "node",
+     "id": 4866728896,
+     "lngLat": [
+      4.8977066,
+      52.3724646
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "De Stoof"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

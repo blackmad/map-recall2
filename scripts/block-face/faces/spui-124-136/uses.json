@@ -1,0 +1,259 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165429",
+   "addresses": [
+    "Spuistraat 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 134",
+     "use": "onderwijsfunctie",
+     "areaM2": 17801,
+     "bagId": "0363010001976482"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 158207851,
+     "lngLat": [
+      4.8897062,
+      52.373851
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "128",
+      "addr:postcode": "1012VB",
+      "addr:street": "Spuistraat",
+      "alt_name": "Letterenpaleis",
+      "amenity": "university",
+      "building": "yes",
+      "check_date": "2026-01-13",
+      "height": "32.1",
+      "name": "UvA PC Hoofthuis",
+      "ref:bag": "0363100012165429",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1984"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 158207851,
+     "lngLat": [
+      4.8897062,
+      52.373851
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "128",
+      "addr:postcode": "1012VB",
+      "addr:street": "Spuistraat",
+      "alt_name": "Letterenpaleis",
+      "amenity": "university",
+      "building": "yes",
+      "check_date": "2026-01-13",
+      "height": "32.1",
+      "name": "UvA PC Hoofthuis",
+      "ref:bag": "0363100012165429",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1984"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253785",
+   "addresses": [
+    "Spuistraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 128",
+     "use": "winkelfunctie",
+     "areaM2": 207,
+     "bagId": "0363010000967247"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721472451,
+     "lngLat": [
+      4.8900061,
+      52.3742657
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "128",
+      "addr:postcode": "1012VB",
+      "addr:street": "Spuistraat",
+      "name": "Printerette",
+      "opening_hours": "Mo-Fr 09:00-17:30; Sa 11:00-18:00",
+      "shop": "copyshop",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175924",
+   "addresses": [
+    "Spuistraat 126B",
+    "Spuistraat 126C",
+    "Spuistraat 126D",
+    "Spuistraat 126E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 126B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001044615"
+    },
+    {
+     "address": "Spuistraat 126C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001044616"
+    },
+    {
+     "address": "Spuistraat 126D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001044617"
+    },
+    {
+     "address": "Spuistraat 126E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001044618"
+    },
+    {
+     "address": "Torensteeg 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 109,
+     "bagId": "0363010001044619"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12117263315,
+     "lngLat": [
+      4.8900107,
+      52.3744134
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012TH",
+      "addr:street": "Torensteeg",
+      "amenity": "restaurant",
+      "contact:facebook": "https://www.facebook.com/theaterrestaurant",
+      "entertainment": "theater",
+      "lgbtq": "welcome",
+      "name": "'t Sluisje",
+      "note": "'t Sluisje dragshow restaurant",
+      "opening_hours": "We-Th 19:00-22:00 \"Reservation required\"; Fr 18:00-20:30,21:00+ \"Reservation required\"; Sa 17:30-20:30,21:00+ \"Reservation required\"; Su 18:00-21:00 \"Reservation required\"",
+      "performance": "yes",
+      "phone": "+31 20 624 0813",
+      "reservation": "required",
+      "reservation:website": "https://sluisje.nl/reserveer-nu/",
+      "website": "https://sluisje.nl/",
+      "website:menu": "https://sluisje.nl/menu/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175921",
+   "addresses": [
+    "Spuistraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 124-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000817116"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 500279928,
+     "lngLat": [
+      4.8901384,
+      52.3744591
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012TH",
+      "addr:street": "Torensteeg",
+      "amenity": "cafe",
+      "name": "Cafe de Barones",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "node",
+     "id": 4454080672,
+     "lngLat": [
+      4.8900649,
+      52.3743858
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "124",
+      "addr:postcode": "1012VB",
+      "addr:street": "Spuistraat",
+      "amenity": "fast_food",
+      "cuisine": "ice_cream",
+      "name": "Sugar 'n Bakery",
+      "opening_hours": "Mo-Su 08:00-22:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

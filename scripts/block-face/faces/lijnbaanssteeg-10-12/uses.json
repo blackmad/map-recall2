@@ -1,0 +1,106 @@
+{
+ "street": "Lijnbaanssteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175174",
+   "addresses": [
+    "Lijnbaanssteeg 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaanssteeg 12",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000724500"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175238",
+   "addresses": [
+    "Lijnbaanssteeg 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaanssteeg 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000724496"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721518065,
+     "lngLat": [
+      4.8918056,
+      52.3761787
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10-1",
+      "addr:postcode": "1012TE",
+      "addr:street": "Lijnbaanssteeg",
+      "name": "Vleeshouwerij D. Reinhart",
+      "shop": "butcher",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721521802,
+     "lngLat": [
+      4.8918424,
+      52.3760842
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3-H",
+      "addr:postcode": "1012TE",
+      "addr:street": "Lijnbaanssteeg",
+      "name": "'t Kroontje",
+      "shop": "kiosk",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "node",
+     "id": 2721522214,
+     "lngLat": [
+      4.8917919,
+      52.3760977
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012TE",
+      "addr:street": "Lijnbaanssteeg",
+      "amenity": "restaurant",
+      "name": "​Tales & Spirits",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.talesandspirits.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  }
+ ]
+}

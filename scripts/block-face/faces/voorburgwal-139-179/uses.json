@@ -1,0 +1,771 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178927",
+   "addresses": [
+    "Oudezijds Voorburgwal 139A",
+    "Oudezijds Voorburgwal 139B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 139A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000657262"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 139B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000657263"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706203,
+     "lngLat": [
+      4.897048,
+      52.3725366
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178928",
+   "addresses": [
+    "Oudezijds Voorburgwal 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 141-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000759595"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 141-O",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000759596"
+    },
+    {
+     "address": "Stoofsteeg 2C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009148"
+    },
+    {
+     "address": "Stoofsteeg 2B",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001009147"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706201,
+     "lngLat": [
+      4.8970257,
+      52.3724846
+     ],
+     "tags": {
+      "name": "Hanky Panky",
+      "shop": "tattoo"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866706202,
+     "lngLat": [
+      4.8970103,
+      52.3725048
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Café Old Town"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866716453,
+     "lngLat": [
+      4.8971927,
+      52.3725534
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178930",
+   "addresses": [
+    "Oudezijds Voorburgwal 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 143-H",
+     "use": "industriefunctie",
+     "areaM2": 124,
+     "bagId": "0363010000759600"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178917",
+   "addresses": [
+    "Oudezijds Voorburgwal 145A",
+    "Oudezijds Voorburgwal 145B",
+    "Oudezijds Voorburgwal 145C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 145A",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000759607"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 145B",
+     "use": "woonfunctie",
+     "areaM2": 289,
+     "bagId": "0363010000759608"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 145C",
+     "use": "woonfunctie",
+     "areaM2": 311,
+     "bagId": "0363010000759609"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178916",
+   "addresses": [
+    "Oudezijds Voorburgwal 147E",
+    "Oudezijds Voorburgwal 147A",
+    "Oudezijds Voorburgwal 147B",
+    "Oudezijds Voorburgwal 147C",
+    "Oudezijds Voorburgwal 147D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 147E",
+     "use": "winkelfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000759611"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 147A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000759612"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 147B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001008072"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 147C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001008073"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 147D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001008074"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706200,
+     "lngLat": [
+      4.8968675,
+      52.3723781
+     ],
+     "tags": {
+      "name": "Bike Rental",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178921",
+   "addresses": [
+    "Oudezijds Voorburgwal 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 149-H",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000759614"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 149-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000759615"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178915",
+   "addresses": [
+    "Oudezijds Voorburgwal 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 151-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000759618"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 151-1",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001011577"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 151-H",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010012119501"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171246",
+   "addresses": [
+    "Oudezijds Voorburgwal 153A",
+    "Oudezijds Voorburgwal 153",
+    "Oudezijds Voorburgwal 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 155-H",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000759620"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 153A",
+     "use": "woonfunctie",
+     "areaM2": 267,
+     "bagId": "0363010011211141"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 153",
+     "use": "woonfunctie",
+     "areaM2": 317,
+     "bagId": "0363010011211140"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706198,
+     "lngLat": [
+      4.8967417,
+      52.3722651
+     ],
+     "tags": {
+      "name": "Love Experience",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171245",
+   "addresses": [
+    "Oudezijds Voorburgwal 157B",
+    "Oudezijds Voorburgwal 157A",
+    "Oudezijds Voorburgwal 159A",
+    "Oudezijds Voorburgwal 159B",
+    "Oudezijds Voorburgwal 159C",
+    "Oudezijds Voorburgwal 159D",
+    "Oudezijds Voorburgwal 159E",
+    "Oudezijds Voorburgwal 159F",
+    "Oudezijds Voorburgwal 159G",
+    "Oudezijds Voorburgwal 159K",
+    "Oudezijds Voorburgwal 159S",
+    "Oudezijds Voorburgwal 159R",
+    "Oudezijds Voorburgwal 159M",
+    "Oudezijds Voorburgwal 159H",
+    "Oudezijds Voorburgwal 159L",
+    "Oudezijds Voorburgwal 159N",
+    "Oudezijds Voorburgwal 159P"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 159S",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012164083"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 159R",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012164082"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 159M",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012164079"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 159H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012164076"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 159L",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012164078"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 159N",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012164080"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 159P",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012164081"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 157B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 188,
+     "bagId": "0363010001163639"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 157A",
+     "use": "kantoorfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001163638"
+    }
+   ],
+   "units": 26,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3093661195,
+     "lngLat": [
+      4.8966234,
+      52.3722237
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "NUON",
+      "operator:wikidata": "Q513830",
+      "operator:wikipedia": "nl:Vattenfall Nederland",
+      "socket:type2": "2"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.5
+    },
+    {
+     "type": "node",
+     "id": 4866706196,
+     "lngLat": [
+      4.8966709,
+      52.3721989
+     ],
+     "tags": {
+      "name": "Amsterdam Holiday Service",
+      "office": "tourist"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171208",
+   "addresses": [
+    "Oudezijds Voorburgwal 161A",
+    "Oudezijds Voorburgwal 161B",
+    "Oudezijds Voorburgwal 161C",
+    "Oudezijds Voorburgwal 161D",
+    "Oudezijds Voorburgwal 161E",
+    "Oudezijds Voorburgwal 161F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 161A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000759629"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 161B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000759630"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 161C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000759637"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 161D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000759638"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 161E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000759639"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 161F",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000759640"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171236",
+   "addresses": [
+    "Oudezijds Voorburgwal 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 163-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000759644"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706194,
+     "lngLat": [
+      4.8965511,
+      52.372096
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Saint Morris",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178749",
+   "addresses": [
+    "Oudezijds Voorburgwal 165"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 165",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 354,
+     "bagId": "0363010000759647"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724369563,
+     "lngLat": [
+      4.8965067,
+      52.3720459
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "165",
+      "addr:postcode": "1012ET",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "social_facility",
+      "name": "Princehof",
+      "operator": "De Regenboog",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178748",
+   "addresses": [
+    "Oudezijds Voorburgwal 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 167-H",
+     "use": "industriefunctie",
+     "areaM2": 80,
+     "bagId": "0363010000759648"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178741",
+   "addresses": [
+    "Oudezijds Voorburgwal 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 169-H",
+     "use": "winkelfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000759651"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706192,
+     "lngLat": [
+      4.8964126,
+      52.3719832
+     ],
+     "tags": {
+      "check_date": "2023-08-07",
+      "name": "Sexy Amsterdam",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178740",
+   "addresses": [
+    "Oudezijds Voorburgwal 171B",
+    "Oudezijds Voorburgwal 171C",
+    "Oudezijds Voorburgwal 171A",
+    "Oudezijds Voorburgwal 171D",
+    "Oudezijds Voorburgwal 171E",
+    "Oudezijds Voorburgwal 171F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 171A",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001044657"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 171D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012085383"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 171E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012085384"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 171F",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012085385"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706205,
+     "lngLat": [
+      4.8963671,
+      52.3719621
+     ],
+     "tags": {
+      "check_date": "2023-08-07",
+      "name": "Pure Lust",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178739",
+   "addresses": [
+    "Oudezijds Voorburgwal 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 173-H",
+     "use": "winkelfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000759656"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178738",
+   "addresses": [
+    "Oudezijds Voorburgwal 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 175",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000759658"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178751",
+   "addresses": [
+    "Oudezijds Voorburgwal 179"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 179",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 233,
+     "bagId": "0363010001994103"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 363719080,
+     "lngLat": [
+      4.8963879,
+      52.3717749
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "amenity": "restaurant",
+      "name": "Golden Chopsticks",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3889159256,
+     "lngLat": [
+      4.8963021,
+      52.3718212
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "177-179",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "restaurant",
+      "cuisine": "asian",
+      "email": "booking@oriental-city.com",
+      "name": "Oriental City",
+      "opening_hours": "Su-Th 11:30-22:00; Fr,Sa 11:30-22:30",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 626 8352",
+      "website": "https://www.oriental-city.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

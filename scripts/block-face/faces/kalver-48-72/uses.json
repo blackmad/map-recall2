@@ -1,0 +1,271 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165121",
+   "addresses": [
+    "Kalverstraat 66",
+    "Kalverstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 66",
+     "use": "winkelfunctie",
+     "areaM2": 1342,
+     "bagId": "0363010001023849"
+    },
+    {
+     "address": "Kalverstraat 72",
+     "use": "winkelfunctie",
+     "areaM2": 4929,
+     "bagId": "0363010001023850"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 305",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001023851"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001403,
+     "lngLat": [
+      4.8917165,
+      52.3710103
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "66",
+      "addr:postcode": "1012PG",
+      "addr:street": "Kalverstraat",
+      "brand": "Zara",
+      "brand:wikidata": "Q147662",
+      "brand:wikipedia": "en:Zara (retailer)",
+      "check_date": "2024-05-09",
+      "name": "Zara",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167568",
+   "addresses": [
+    "Kalverstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 64",
+     "use": "winkelfunctie",
+     "areaM2": 380,
+     "bagId": "0363010000696787"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253748",
+   "addresses": [
+    "Kalverstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 60",
+     "use": "winkelfunctie",
+     "areaM2": 392,
+     "bagId": "0363010000947445"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253747",
+   "addresses": [
+    "Kalverstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 58",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 836,
+     "bagId": "0363010000696786"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 266903909,
+     "lngLat": [
+      4.8915156,
+      52.3711773
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58",
+      "addr:postcode": "1012PG",
+      "addr:street": "Kalverstraat",
+      "alt_name": "Sint-Jozefkerk;H. Petrus- en Pauluskerk",
+      "alt_name:en": "Saint Joseph",
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "roman_catholic",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "name": "De Papegaai",
+      "operator": "RK Parochie H. Nicolaas",
+      "operator:website": "https://www.nicolaas-parochie.nl/papegaai/",
+      "ref:bag": "0363100012167577",
+      "ref:rce": "2147",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1917",
+      "website": "https://www.nicolaas-parochie.nl/papegaai/",
+      "wikidata": "Q2102894",
+      "wikimedia_commons": "Category:De Papegaai",
+      "wikipedia": "nl:De Papegaai (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 266903909,
+     "lngLat": [
+      4.8915156,
+      52.3711773
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58",
+      "addr:postcode": "1012PG",
+      "addr:street": "Kalverstraat",
+      "alt_name": "Sint-Jozefkerk;H. Petrus- en Pauluskerk",
+      "alt_name:en": "Saint Joseph",
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "roman_catholic",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "name": "De Papegaai",
+      "operator": "RK Parochie H. Nicolaas",
+      "operator:website": "https://www.nicolaas-parochie.nl/papegaai/",
+      "ref:bag": "0363100012167577",
+      "ref:rce": "2147",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1917",
+      "website": "https://www.nicolaas-parochie.nl/papegaai/",
+      "wikidata": "Q2102894",
+      "wikimedia_commons": "Category:De Papegaai",
+      "wikipedia": "nl:De Papegaai (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175355",
+   "addresses": [
+    "Kalverstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 56",
+     "use": "winkelfunctie",
+     "areaM2": 307,
+     "bagId": "0363010000696785"
+    },
+    {
+     "address": "Kalverstraat 56",
+     "use": "winkelfunctie",
+     "areaM2": 315,
+     "bagId": "0363010012578038"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175313",
+   "addresses": [
+    "Kalverstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 54",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000696783"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167569",
+   "addresses": [
+    "Kalverstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 48",
+     "use": "winkelfunctie",
+     "areaM2": 2251,
+     "bagId": "0363010000696778"
+    },
+    {
+     "address": "Kalverstraat 48",
+     "use": "winkelfunctie",
+     "areaM2": 1169,
+     "bagId": "0363010012165376"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001003,
+     "lngLat": [
+      4.8918738,
+      52.3714059
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "48",
+      "addr:postcode": "1012PE",
+      "addr:street": "Kalverstraat",
+      "name": "Topshop / Topman",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "street": "Oudekerksplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177723",
+   "addresses": [
+    "Oudekerksplein 38A",
+    "Oudekerksplein 38B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 38A",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001009650"
+    },
+    {
+     "address": "Oudekerksplein 38B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001009651"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285561,
+     "lngLat": [
+      4.8971852,
+      52.3744305
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012GW",
+      "addr:street": "Wijde Kerksteeg",
+      "amenity": "fast_food",
+      "contact:instagram": "highsnackamsterdam",
+      "name": "High Snack",
+      "opening_hours": "Su-Th 12:00-03:00; Fr-Sa 12:00-04:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177744",
+   "addresses": [
+    "Oudekerksplein 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 95",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000943375"
+    },
+    {
+     "address": "Oudekerksplein 38-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001021578"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1388946516,
+     "lngLat": [
+      4.8970686,
+      52.3745288
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "95",
+      "addr:postcode": "1012HZ",
+      "addr:street": "Warmoesstraat",
+      "amenity": "bar",
+      "name": "Kings Cross"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177728",
+   "addresses": [
+    "Oudekerksplein 36D",
+    "Oudekerksplein 36E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 36D",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001007983"
+    },
+    {
+     "address": "Oudekerksplein 36E",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001007984"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866626959,
+     "lngLat": [
+      4.8972812,
+      52.3745036
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes",
+      "level": "0"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177727",
+   "addresses": [
+    "Oudekerksplein 36A",
+    "Oudekerksplein 36B",
+    "Oudekerksplein 36C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 36A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000786936"
+    },
+    {
+     "address": "Oudekerksplein 36B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000786967"
+    },
+    {
+     "address": "Oudekerksplein 36C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000786998"
+    },
+    {
+     "address": "Warmoesstraat 91",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000862082"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268016493,
+     "lngLat": [
+      4.8971693,
+      52.3746113
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "91",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "amenity": "cafe",
+      "contact:facebook": "Stonescafenightclub",
+      "contact:instagram": "stonesnightclub.ams",
+      "name": "Stones Cafe",
+      "name:it": "Stones",
+      "opening_hours": "Su-Th 09:00-01:00; Fr-Sa 09:00-03:00",
+      "phone": "+31 20 624 1406",
+      "website": "https://www.stonescafe.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

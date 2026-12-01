@@ -1,0 +1,106 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175191",
+   "addresses": [
+    "Spuistraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 51",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000816980"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521773,
+     "lngLat": [
+      4.892415,
+      52.3758969
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012SL",
+      "addr:street": "Korte Lijnbaanssteeg",
+      "name": "Boudewijn Veltman",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "node",
+     "id": 2721522245,
+     "lngLat": [
+      4.8923814,
+      52.3759114
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51",
+      "addr:postcode": "1012ST",
+      "addr:street": "Spuistraat",
+      "shop": "art",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012246628",
+   "addresses": [
+    "Spuistraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 53-H",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000816986"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522278,
+     "lngLat": [
+      4.8923291,
+      52.375883
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53-H",
+      "addr:postcode": "1012ST",
+      "addr:street": "Spuistraat",
+      "name": "Oh You Pretty Things",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.ohyouprettythings.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

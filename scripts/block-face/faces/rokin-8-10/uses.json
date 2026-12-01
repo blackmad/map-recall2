@@ -1,0 +1,114 @@
+{
+ "street": "Rokin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175381",
+   "addresses": [
+    "Rokin 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 261,
+     "bagId": "0363010000795745"
+    },
+    {
+     "address": "Rokin 10-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000795746"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000377,
+     "lngLat": [
+      4.8926699,
+      52.3722607
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10-H",
+      "addr:postcode": "1012KR",
+      "addr:street": "Rokin",
+      "check_date": "2024-01-08",
+      "email": "Info@thebakeryshopamsterdam.nl",
+      "indoor_seating": "yes",
+      "level": "0",
+      "name": "The Bakery Shop",
+      "outdoor_seating": "no",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "shop": "bakery",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://thebakeryshopamsterdam.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175384",
+   "addresses": [
+    "Rokin 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 8-H",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001025264"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251528265,
+     "lngLat": [
+      4.8926728,
+      52.3723189
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8-H",
+      "addr:postcode": "1012KR",
+      "addr:street": "Rokin",
+      "air_conditioning": "yes",
+      "amenity": "cafe",
+      "check_date": "2024-01-08",
+      "contact:instagram": "lucys.amsterdam",
+      "indoor_seating": "yes",
+      "level": "0",
+      "name": "Lucy's",
+      "opening_hours": "Mo-Su 10:00-20:00",
+      "outdoor_seating": "no",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

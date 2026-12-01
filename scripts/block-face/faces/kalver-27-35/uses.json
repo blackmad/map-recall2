@@ -1,0 +1,256 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175349",
+   "addresses": [
+    "Kalverstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 27",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 589,
+     "bagId": "0363010001956788"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000582,
+     "lngLat": [
+      4.8921035,
+      52.3718568
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "brand": "Odido",
+      "brand:wikidata": "Q28406140",
+      "name": "Odido",
+      "shop": "telecommunication",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.odido.nl/winkels/amsterdam/kalverstraat",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175350",
+   "addresses": [
+    "Kalverstraat 31",
+    "Kalverstraat 31C",
+    "Kalverstraat 31B",
+    "Kalverstraat 31A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 31",
+     "use": "winkelfunctie",
+     "areaM2": 510,
+     "bagId": "0363010000696764"
+    },
+    {
+     "address": "Kalverstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012072138"
+    },
+    {
+     "address": "Kalverstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012072139"
+    },
+    {
+     "address": "Kalverstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012072140"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000660,
+     "lngLat": [
+      4.89212,
+      52.3716951
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "brand": "Urban Outfitters",
+      "brand:wikidata": "Q3552193",
+      "brand:wikipedia": "en:Urban Outfitters",
+      "name": "Urban Outfitters",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.urbanoutfitters.com/stores/amsterdam",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253867",
+   "addresses": [
+    "Kalverstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 33",
+     "use": "kantoorfunctie,winkelfunctie",
+     "areaM2": 1156,
+     "bagId": "0363010012072137"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4774473735,
+     "lngLat": [
+      4.8921412,
+      52.371633
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "amenity": "cafe",
+      "brand": "Urban Outfitters",
+      "brand:wikidata": "Q3552193",
+      "brand:wikipedia": "en:Urban Outfitters",
+      "name": "Urban Outfitters",
+      "name:en": "Urban Outfitters",
+      "opening_hours": "Mo 11:00-20:00; Tu-Sa 10:00-20:00; Su 11:00-19:00",
+      "phone": "+31 20 422 2981",
+      "shop": "clothes",
+      "website": "https://www.urbanoutfitters.com/en-gb/stores/amsterdam",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175311",
+   "addresses": [
+    "Kalverstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 35",
+     "use": "winkelfunctie",
+     "areaM2": 684,
+     "bagId": "0363010002001916"
+    },
+    {
+     "address": "Gapersteeg 2",
+     "use": "kantoorfunctie",
+     "areaM2": 613,
+     "bagId": "0363010002001917"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000731,
+     "lngLat": [
+      4.8921512,
+      52.3715335
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1012NX",
+      "addr:street": "Kalverstraat",
+      "brand": "Mango",
+      "brand:wikidata": "Q136503",
+      "brand:wikipedia": "en:Mango (retailer)",
+      "check_date": "2025-11-13",
+      "name": "Mango",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724000766,
+     "lngLat": [
+      4.8920644,
+      52.3714162
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39",
+      "addr:postcode": "1012NZ",
+      "addr:street": "Kalverstraat",
+      "branch": "Amsterdam Kalverstraat",
+      "brand": "Jamin",
+      "brand:website": "https://jamin.nl",
+      "brand:wikidata": "Q2291848",
+      "email": "jaminkalverstraat@hotmail.com",
+      "name": "Jamin",
+      "opening_hours": "Mo-Sa 09:00-17:00",
+      "phone": "+31 20 6202256",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://jamin.nl/winkel/amsterdam-kalverstraat/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 11772235740,
+     "lngLat": [
+      4.8925557,
+      52.3714596
+     ],
+     "tags": {
+      "email": "info@capisoft.nl",
+      "name": "Capisoft",
+      "office": "it",
+      "phone": "+31 20 21 01716",
+      "website": "https://www.capisoft.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

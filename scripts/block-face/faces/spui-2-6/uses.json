@@ -1,0 +1,185 @@
+{
+ "street": "Spui",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175728",
+   "addresses": [
+    "Spui 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spui 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000816857"
+    },
+    {
+     "address": "Taksteeg 7-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001169638"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001420,
+     "lngLat": [
+      4.8915165,
+      52.369203
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012PB",
+      "addr:street": "Taksteeg",
+      "amenity": "restaurant",
+      "cuisine": "breakfast;lunch",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Gartine",
+      "opening_hours": "Mo-Su 10:00-18:00",
+      "phone": "+31 20 320 4132",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.gartine.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212657880,
+     "lngLat": [
+      4.8914878,
+      52.3690832
+     ],
+     "tags": {
+      "check_date": "2025-11-15",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175490",
+   "addresses": [
+    "Spui 4",
+    "Spui 4A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spui 4",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000816855"
+    },
+    {
+     "address": "Spui 4",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012165299"
+    },
+    {
+     "address": "Spui 4",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012165871"
+    },
+    {
+     "address": "Spui 4A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012165872"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000778,
+     "lngLat": [
+      4.8915618,
+      52.3690863
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012WZ",
+      "addr:street": "Spui",
+      "amenity": "cafe",
+      "branch": "Amsterdam Spui",
+      "brand": "YOYO!",
+      "brand:website": "https://www.yoyotea.nl",
+      "brand:wikidata": "Q136231871",
+      "check_date": "2025-11-15",
+      "cuisine": "bubble_tea",
+      "name": "YOYO!",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.yoyofreshtea.com/shops/yoyo-amsterdam-spui"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168289",
+   "addresses": [
+    "Spui 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spui 2",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010000816853"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000539,
+     "lngLat": [
+      4.8916645,
+      52.3690957
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012WZ",
+      "addr:street": "Spui",
+      "amenity": "fast_food",
+      "brand": "New York Pizza",
+      "brand:website": "https://www.newyorkpizza.nl/",
+      "brand:wikidata": "Q2639128",
+      "brand:wikipedia": "nl:New York Pizza",
+      "check_date": "2023-04-10",
+      "cuisine": "pizza",
+      "name": "New York Pizza",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

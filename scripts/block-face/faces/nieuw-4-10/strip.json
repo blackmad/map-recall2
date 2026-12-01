@@ -1,0 +1,124 @@
+{
+ "face": "nieuw-4-10",
+ "image": "staging/block-face/nieuw-4-10/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 788,
+ "height": 681,
+ "groundNAP": 0.656,
+ "heightM": 17.01,
+ "frame": {
+  "midRD": [
+   121316.0764375,
+   487764.0025
+  ],
+  "uRD": [
+   0.661731149233296,
+   0.7497412127757027
+  ],
+  "nRD": [
+   0.7497412127757027,
+   -0.661731149233296
+  ]
+ },
+ "x0M": -9.86,
+ "x1M": 9.84,
+ "date": "2025-01-20",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012175283",
+   "x0M": -9.86,
+   "x1M": -5.23,
+   "px": [
+    0,
+    185
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012175284",
+   "x0M": -5.23,
+   "x1M": 0.23,
+   "px": [
+    185,
+    404
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012175285",
+   "x0M": 0.23,
+   "x1M": 5.01,
+   "px": [
+    403,
+    594
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012175247",
+   "x0M": 5.01,
+   "x1M": 9.84,
+   "px": [
+    595,
+    788
+   ],
+   "date": "2025-01-20",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2021-12-27": 0,
+  "2020-08-31": 0,
+  "2019-05-16": 0,
+  "2022-04-22": 0,
+  "2018-05-14": 0,
+  "2025-06-16": 0,
+  "2025-01-09": 0,
+  "2023-02-13": 0,
+  "2023-03-06": 0,
+  "2021-03-17": 0,
+  "2023-02-20": 0,
+  "2019-05-13": 0,
+  "2023-01-11": 0,
+  "2025-01-20": 0,
+  "2023-03-20": 0,
+  "2019-01-15": 0,
+  "2020-01-08": 0,
+  "2017-03-27": 0,
+  "2023-02-27": 0,
+  "2023-03-27": 0,
+  "2023-02-06": 0,
+  "2022-04-25": 0,
+  "2019-05-10": 0,
+  "2017-03-29": 0,
+  "2021-03-08": 0,
+  "2019-01-10": 0,
+  "2023-01-13": 0,
+  "2016-08-17": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012175283",
+   "0363100012175284",
+   "0363100012175285",
+   "0363100012175247"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "4 plot(s) have no panorama with a clear sight line: 175283, 175284, 175285, 175247"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

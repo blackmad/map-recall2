@@ -1,0 +1,245 @@
+{
+ "street": "Sint Jansstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178840",
+   "addresses": [
+    "Sint Jansstraat 50",
+    "Sint Jansstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000967256"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 206",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000759679"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 208",
+     "use": "winkelfunctie",
+     "areaM2": 15,
+     "bagId": "0363010000759680"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4089931982,
+     "lngLat": [
+      4.8966253,
+      52.3728193
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "204",
+      "addr:postcode": "1012GH",
+      "addr:street": "Oudezijds Voorburgwal",
+      "name": "Mirna Supermarkt",
+      "opening_hours": "Fr-We 10:00-22:00; Th 10:00-21:00",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    },
+    {
+     "type": "node",
+     "id": 4089931983,
+     "lngLat": [
+      4.8965421,
+      52.3727426
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:street": "Oudezijds Voorburgwal",
+      "name": "The Bulldog Souvenirs",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4089931984,
+     "lngLat": [
+      4.8965209,
+      52.3727243
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "fast_food",
+      "cuisine": "chips",
+      "drive_through": "no",
+      "name": "Friet Point",
+      "takeaway": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866529886,
+     "lngLat": [
+      4.8965171,
+      52.3728364
+     ],
+     "tags": {
+      "name": "Let petites Puces",
+      "shop": "jewelry",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178912",
+   "addresses": [
+    "Sint Jansstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000959878"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178913",
+   "addresses": [
+    "Sint Jansstraat 24",
+    "Sint Jansstraat 26",
+    "Sint Jansstraat 28",
+    "Sint Jansstraat 30",
+    "Sint Jansstraat 32",
+    "Sint Jansstraat 34",
+    "Sint Jansstraat 36",
+    "Sint Jansstraat 38",
+    "Sint Jansstraat 40",
+    "Sint Jansstraat 42",
+    "Sint Jansstraat 44",
+    "Sint Jansstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000860831"
+    },
+    {
+     "address": "Sint Jansstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000860856"
+    },
+    {
+     "address": "Sint Jansstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000860857"
+    },
+    {
+     "address": "Sint Jansstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000986485"
+    },
+    {
+     "address": "Sint Jansstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000986486"
+    },
+    {
+     "address": "Sint Jansstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000986487"
+    },
+    {
+     "address": "Sint Jansstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000986488"
+    },
+    {
+     "address": "Sint Jansstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000986489"
+    },
+    {
+     "address": "Sint Jansstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000986490"
+    },
+    {
+     "address": "Sint Jansstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000986491"
+    },
+    {
+     "address": "Sint Jansstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000986492"
+    },
+    {
+     "address": "Sint Jansstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000986493"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285610,
+     "lngLat": [
+      4.8962914,
+      52.3729258
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51",
+      "addr:postcode": "1012HG",
+      "addr:street": "Sint Jansstraat",
+      "name": "Papieren Helden",
+      "office": "publisher",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.papierenhelden.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  }
+ ]
+}

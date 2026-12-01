@@ -1,0 +1,107 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178002",
+   "addresses": [
+    "Zeedijk 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 84",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000959935"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663325,
+     "lngLat": [
+      4.9003291,
+      52.3743086
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "84",
+      "addr:postcode": "1012BB",
+      "addr:street": "Zeedijk",
+      "healthcare": "physiotherapist",
+      "name": "Wing Tsoen Tong",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012571542",
+   "addresses": [
+    "Zeedijk 82A",
+    "Zeedijk 82B",
+    "Zeedijk 82C",
+    "Zeedijk 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 82A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000959936"
+    },
+    {
+     "address": "Zeedijk 82B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000959937"
+    },
+    {
+     "address": "Zeedijk 82C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000959938"
+    },
+    {
+     "address": "Zeedijk 82",
+     "use": "winkelfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012086819"
+    },
+    {
+     "address": "Zeedijk 82",
+     "use": "winkelfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012589691"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531817725,
+     "lngLat": [
+      4.9003722,
+      52.3743322
+     ],
+     "tags": {
+      "name": "Luna",
+      "shop": "antiques",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

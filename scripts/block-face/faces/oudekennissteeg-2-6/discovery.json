@@ -1,0 +1,790 @@
+{
+ "street": "Oudekennissteeg",
+ "seed": "0363100012177701",
+ "members": [
+  "0363100012171949",
+  "0363100012178301",
+  "0363100012177701"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012171949 (face continues: 177949)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012177701 (face continues: 178398)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171325",
+   "reason": "frontage 82.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171805",
+   "reason": "frontage 75.2 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171806",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171846",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012178397"
+  },
+  {
+   "pandId": "0363100012171847",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012171848"
+  },
+  {
+   "pandId": "0363100012171848",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012172006"
+  },
+  {
+   "pandId": "0363100012171849",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012171846"
+  },
+  {
+   "pandId": "0363100012171866",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171876",
+   "reason": "frontage 73.2 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171882",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171883",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171884",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171885",
+   "reason": "frontage 67.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171886",
+   "reason": "frontage 58.0 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171887",
+   "reason": "frontage 63.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171950",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171999",
+   "reason": "frontage 44.4 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012172006",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012177949"
+  },
+  {
+   "pandId": "0363100012172007",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012177956"
+  },
+  {
+   "pandId": "0363100012172009",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012172010",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012171846"
+  },
+  {
+   "pandId": "0363100012172011",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012171948"
+  },
+  {
+   "pandId": "0363100012172012",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012172013",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012172007"
+  },
+  {
+   "pandId": "0363100012177699",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177700",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012177702"
+  },
+  {
+   "pandId": "0363100012177702",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012177703"
+  },
+  {
+   "pandId": "0363100012177703",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012178398"
+  },
+  {
+   "pandId": "0363100012177704",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012177702"
+  },
+  {
+   "pandId": "0363100012165014",
+   "reason": "frontage 102.4 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012165015",
+   "reason": "frontage 78.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171788",
+   "reason": "frontage 85.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171845",
+   "reason": "frontage 69.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171851",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171853",
+   "reason": "frontage 78.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171854",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171855",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171856",
+   "reason": "frontage 64.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171857",
+   "reason": "frontage 62.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171859",
+   "reason": "frontage 54.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171860",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171878",
+   "reason": "frontage 112.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171880",
+   "reason": "frontage 107.4 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171881",
+   "reason": "frontage 101.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171945",
+   "reason": "frontage 58.9 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171946",
+   "reason": "frontage 76.2 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171947",
+   "reason": "frontage 72.4 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177904",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177906",
+   "reason": "frontage 58.4 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177907",
+   "reason": "frontage 30.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177908",
+   "reason": "frontage 55.0 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177910",
+   "reason": "frontage 35.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177913",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177914",
+   "reason": "frontage 38.9 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177917",
+   "reason": "frontage 30.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177918",
+   "reason": "frontage 34.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177919",
+   "reason": "frontage 38.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177920",
+   "reason": "frontage 30.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177921",
+   "reason": "frontage 53.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177923",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177925",
+   "reason": "frontage 58.0 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177926",
+   "reason": "frontage 59.0 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177927",
+   "reason": "frontage 53.2 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177928",
+   "reason": "frontage 49.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177930",
+   "reason": "frontage 42.9 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177947",
+   "reason": "frontage 46.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177950",
+   "reason": "frontage 43.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177951",
+   "reason": "frontage 42.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177952",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177953",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177954",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177902",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177905",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177909",
+   "reason": "frontage 61.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177911",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177912",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177929",
+   "reason": "frontage 79.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177931",
+   "reason": "frontage 89.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177932",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177933",
+   "reason": "frontage 81.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177934",
+   "reason": "frontage 80.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177935",
+   "reason": "frontage 73.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177936",
+   "reason": "frontage 70.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177937",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177942",
+   "reason": "frontage 52.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177943",
+   "reason": "frontage 34.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177944",
+   "reason": "frontage 83.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177945",
+   "reason": "frontage 67.9 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177946",
+   "reason": "frontage 44.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177956",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012177958"
+  },
+  {
+   "pandId": "0363100012177957",
+   "reason": "frontage 50.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177960",
+   "reason": "frontage 99.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177961",
+   "reason": "frontage 67.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177962",
+   "reason": "frontage 75.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177963",
+   "reason": "frontage 62.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177965",
+   "reason": "frontage 55.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177966",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012171948"
+  },
+  {
+   "pandId": "0363100012177967",
+   "reason": "frontage 34.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177968",
+   "reason": "frontage 74.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177969",
+   "reason": "frontage 66.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177970",
+   "reason": "frontage 51.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177971",
+   "reason": "frontage 53.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177972",
+   "reason": "frontage 56.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177973",
+   "reason": "frontage 115.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177974",
+   "reason": "frontage 109.9 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177975",
+   "reason": "frontage 71.0 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177976",
+   "reason": "frontage 61.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177977",
+   "reason": "frontage 64.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177978",
+   "reason": "frontage 69.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177979",
+   "reason": "frontage 74.0 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177980",
+   "reason": "frontage 80.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177981",
+   "reason": "frontage 85.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177982",
+   "reason": "frontage 89.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177984",
+   "reason": "frontage 60.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177985",
+   "reason": "frontage 82.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177986",
+   "reason": "frontage 73.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177987",
+   "reason": "frontage 79.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177988",
+   "reason": "frontage 81.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177989",
+   "reason": "frontage 39.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177990",
+   "reason": "frontage 46.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177991",
+   "reason": "frontage 85.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177992",
+   "reason": "frontage 88.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177994",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012172007"
+  },
+  {
+   "pandId": "0363100012177995",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177996",
+   "reason": "frontage 94.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178003",
+   "reason": "frontage 88.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178004",
+   "reason": "frontage 93.0 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178005",
+   "reason": "frontage 97.9 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178007",
+   "reason": "frontage 57.0 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178009",
+   "reason": "frontage 33.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178011",
+   "reason": "frontage 101.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178012",
+   "reason": "frontage 78.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178013",
+   "reason": "frontage 83.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178227",
+   "reason": "frontage 68.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178228",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178229",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178230",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012177959",
+   "reason": "frontage 58.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178231",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178232",
+   "reason": "frontage 42.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178233",
+   "reason": "frontage 38.4 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178274",
+   "reason": "frontage 76.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178276",
+   "reason": "frontage 77.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178277",
+   "reason": "frontage 79.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178293",
+   "reason": "frontage 43.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178294",
+   "reason": "frontage 39.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178295",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012171847"
+  },
+  {
+   "pandId": "0363100012178296",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012177700"
+  },
+  {
+   "pandId": "0363100012178298",
+   "reason": "sightline to Oudekennissteeg crosses 0363100012177700"
+  },
+  {
+   "pandId": "0363100012178299",
+   "reason": "frontage 54.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178300",
+   "reason": "frontage 49.2 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178394",
+   "reason": "frontage 33.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178395",
+   "reason": "frontage 40.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178469",
+   "reason": "frontage 39.2 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178470",
+   "reason": "frontage 68.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178471",
+   "reason": "frontage 59.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178472",
+   "reason": "frontage 60.5 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178473",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178474",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178475",
+   "reason": "frontage 53.1 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178476",
+   "reason": "frontage 77.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178477",
+   "reason": "frontage 32.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178289",
+   "reason": "frontage 73.0 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178290",
+   "reason": "frontage 65.8 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178291",
+   "reason": "frontage 58.9 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178292",
+   "reason": "frontage 74.4 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178297",
+   "reason": "frontage 60.0 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178302",
+   "reason": "frontage 80.2 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178303",
+   "reason": "frontage 74.6 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178396",
+   "reason": "frontage 49.9 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012178729",
+   "reason": "frontage 117.3 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012179005",
+   "reason": "frontage 49.4 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012182845",
+   "reason": "no frontage on Oudekennissteeg: No footprint edge faces Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012571529",
+   "reason": "frontage 86.7 m from Oudekennissteeg"
+  },
+  {
+   "pandId": "0363100012171948",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177903",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177915",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177916",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177922",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177924",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177948",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177955",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177958",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178397",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171949",
+   "alongM": -9.85,
+   "widthM": 4.24,
+   "eavesM": 6.3,
+   "roofMaxM": 10.9,
+   "storeys3dbag": 0,
+   "builtYear": 1932,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178301",
+   "alongM": -5.58,
+   "widthM": 4.3,
+   "eavesM": 9.53,
+   "roofMaxM": 11.92,
+   "storeys3dbag": 4,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177701",
+   "alongM": 0,
+   "widthM": 6.85,
+   "eavesM": 7.35,
+   "roofMaxM": 10.97,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": []
+  }
+ ]
+}

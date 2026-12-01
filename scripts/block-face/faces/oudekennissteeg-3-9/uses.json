@@ -1,0 +1,241 @@
+{
+ "street": "Oudekennissteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171948",
+   "addresses": [
+    "Oudekennissteeg 3A",
+    "Oudekennissteeg 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekennissteeg 3A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008739"
+    },
+    {
+     "address": "Oudekennissteeg 3B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001008740"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733946,
+     "lngLat": [
+      4.8989175,
+      52.373845
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866733956,
+     "lngLat": [
+      4.8988918,
+      52.3737835
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177948",
+   "addresses": [
+    "Oudekennissteeg 5A",
+    "Oudekennissteeg 5B",
+    "Oudekennissteeg 5C",
+    "Oudekennissteeg 5D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekennissteeg 5A",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001008758"
+    },
+    {
+     "address": "Oudekennissteeg 5B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001008759"
+    },
+    {
+     "address": "Oudekennissteeg 5C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001008760"
+    },
+    {
+     "address": "Oudekennissteeg 5D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001008761"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733942,
+     "lngLat": [
+      4.8990076,
+      52.3738303
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866733954,
+     "lngLat": [
+      4.8989613,
+      52.3737642
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177955",
+   "addresses": [
+    "Oudekennissteeg 7A",
+    "Oudekennissteeg 7B",
+    "Oudekennissteeg 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekennissteeg 7A",
+     "use": "winkelfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000767323"
+    },
+    {
+     "address": "Oudekennissteeg 7B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000767324"
+    },
+    {
+     "address": "Oudekennissteeg 7C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000767325"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733947,
+     "lngLat": [
+      4.8990613,
+      52.3737226
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "check_date": "2024-07-29"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    },
+    {
+     "type": "node",
+     "id": 4866733958,
+     "lngLat": [
+      4.8990779,
+      52.3737963
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177958",
+   "addresses": [
+    "Oudekennissteeg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekennissteeg 9-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001011962"
+    },
+    {
+     "address": "Oudekennissteeg 9-H",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001011963"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733947,
+     "lngLat": [
+      4.8990613,
+      52.3737226
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "check_date": "2024-07-29"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    },
+    {
+     "type": "node",
+     "id": 4866733952,
+     "lngLat": [
+      4.8991598,
+      52.3737822
+     ],
+     "tags": {
+      "check_date": "2024-07-29",
+      "name": "Star Shop",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

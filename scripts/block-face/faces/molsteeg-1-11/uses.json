@@ -1,0 +1,159 @@
+{
+ "street": "Molsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175574",
+   "addresses": [
+    "Molsteeg 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molsteeg 1",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000745363"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175572",
+   "addresses": [
+    "Molsteeg 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molsteeg 3",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000745364"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175570",
+   "addresses": [
+    "Molsteeg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molsteeg 5",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000745366"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175571",
+   "addresses": [
+    "Molsteeg 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molsteeg 7",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000745368"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10940675205,
+     "lngLat": [
+      4.8905984,
+      52.3742008
+     ],
+     "tags": {
+      "name": "Arti Choc",
+      "shop": "confectionery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176228",
+   "addresses": [
+    "Molsteeg 9A",
+    "Molsteeg 9B",
+    "Molsteeg 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molsteeg 9A",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001994428"
+    },
+    {
+     "address": "Molsteeg 9B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001994429"
+    },
+    {
+     "address": "Molsteeg 9",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000745370"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176227",
+   "addresses": [
+    "Molsteeg 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molsteeg 11",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000745371"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 538535052,
+     "lngLat": [
+      4.8905487,
+      52.3743309
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012SM",
+      "addr:street": "Molsteeg",
+      "name": "United Nude",
+      "note": "witnessed opening when surveying",
+      "opening_hours": "Mo-Su 12:00-18:00, Th 18:00-19:00, Mo-Sa 11:00-12:00",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  }
+ ]
+}

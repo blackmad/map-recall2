@@ -1,0 +1,812 @@
+{
+ "street": "Bloedstraat",
+ "seed": "0363100012171852",
+ "members": [
+  "0363100012182858",
+  "0363100012182859",
+  "0363100012177898",
+  "0363100012177897",
+  "0363100012177899",
+  "0363100012182846",
+  "0363100012171852"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012182858 (face continues: 182847)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012178726 7.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171847",
+   "reason": "frontage 59.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171848",
+   "reason": "frontage 62.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171882",
+   "reason": "frontage 92.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012172000",
+   "reason": "frontage 88.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012172001",
+   "reason": "frontage 93.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012172002",
+   "reason": "frontage 102.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012172006",
+   "reason": "frontage 68.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012165013",
+   "reason": "frontage 90.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012165014",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012165374",
+   "reason": "frontage 91.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171630",
+   "reason": "frontage 96.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171631",
+   "reason": "frontage 93.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171632",
+   "reason": "frontage 91.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171634",
+   "reason": "frontage 90.5 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171635",
+   "reason": "frontage 45.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171701",
+   "reason": "frontage 91.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171704",
+   "reason": "frontage 84.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171708",
+   "reason": "frontage 70.0 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171709",
+   "reason": "frontage 46.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171710",
+   "reason": "frontage 80.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171711",
+   "reason": "frontage 73.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171731",
+   "reason": "frontage 119.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171732",
+   "reason": "frontage 112.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171790",
+   "reason": "frontage 95.0 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171791",
+   "reason": "frontage 116.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171844",
+   "reason": "sightline to Bloedstraat crosses 0363100012182846"
+  },
+  {
+   "pandId": "0363100012171845",
+   "reason": "sightline to Bloedstraat crosses 0363100012178292"
+  },
+  {
+   "pandId": "0363100012171851",
+   "reason": "sightline to Bloedstraat crosses 0363100012171854"
+  },
+  {
+   "pandId": "0363100012171854",
+   "reason": "sightline to Bloedstraat crosses 0363100012182848"
+  },
+  {
+   "pandId": "0363100012171855",
+   "reason": "sightline to Bloedstraat crosses 0363100012182845"
+  },
+  {
+   "pandId": "0363100012171856",
+   "reason": "sightline to Bloedstraat crosses 0363100012171845"
+  },
+  {
+   "pandId": "0363100012171858",
+   "reason": "frontage 52.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171859",
+   "reason": "sightline to Bloedstraat crosses 0363100012171845"
+  },
+  {
+   "pandId": "0363100012171860",
+   "reason": "sightline to Bloedstraat crosses 0363100012171854"
+  },
+  {
+   "pandId": "0363100012171877",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171878",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171879",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171880",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171881",
+   "reason": "frontage 46.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012171945",
+   "reason": "sightline to Bloedstraat crosses 0363100012171845"
+  },
+  {
+   "pandId": "0363100012171947",
+   "reason": "sightline to Bloedstraat crosses 0363100012171946"
+  },
+  {
+   "pandId": "0363100012172005",
+   "reason": "frontage 75.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012172008",
+   "reason": "frontage 59.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177699",
+   "reason": "frontage 95.0 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177700",
+   "reason": "frontage 62.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177702",
+   "reason": "frontage 73.5 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177704",
+   "reason": "frontage 68.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177903",
+   "reason": "frontage 84.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177906",
+   "reason": "frontage 59.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177907",
+   "reason": "frontage 85.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177908",
+   "reason": "frontage 61.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177910",
+   "reason": "frontage 85.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177914",
+   "reason": "frontage 84.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177915",
+   "reason": "frontage 72.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177916",
+   "reason": "frontage 77.0 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177917",
+   "reason": "frontage 72.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177918",
+   "reason": "frontage 72.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177919",
+   "reason": "frontage 71.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177920",
+   "reason": "frontage 52.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177921",
+   "reason": "frontage 89.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177922",
+   "reason": "frontage 58.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177923",
+   "reason": "frontage 57.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177924",
+   "reason": "frontage 67.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177925",
+   "reason": "frontage 83.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177926",
+   "reason": "frontage 83.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177927",
+   "reason": "frontage 83.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177928",
+   "reason": "frontage 84.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177930",
+   "reason": "frontage 64.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177938",
+   "reason": "frontage 84.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177941",
+   "reason": "frontage 80.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177896",
+   "reason": "sightline to Bloedstraat crosses 0363100012177897"
+  },
+  {
+   "pandId": "0363100012177900",
+   "reason": "frontage 32.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177901",
+   "reason": "frontage 56.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177902",
+   "reason": "frontage 35.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177905",
+   "reason": "sightline to Bloedstraat crosses 0363100012171857"
+  },
+  {
+   "pandId": "0363100012177909",
+   "reason": "frontage 53.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177911",
+   "reason": "sightline to Bloedstraat crosses 0363100012171855"
+  },
+  {
+   "pandId": "0363100012177912",
+   "reason": "sightline to Bloedstraat crosses 0363100012171857"
+  },
+  {
+   "pandId": "0363100012177929",
+   "reason": "frontage 35.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177931",
+   "reason": "frontage 34.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177932",
+   "reason": "frontage 39.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177933",
+   "reason": "frontage 44.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177934",
+   "reason": "frontage 48.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177935",
+   "reason": "frontage 58.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177936",
+   "reason": "frontage 63.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177937",
+   "reason": "frontage 36.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177939",
+   "reason": "frontage 62.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177940",
+   "reason": "frontage 69.0 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177942",
+   "reason": "frontage 37.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177943",
+   "reason": "frontage 38.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177947",
+   "reason": "frontage 84.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177949",
+   "reason": "frontage 73.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177950",
+   "reason": "frontage 84.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177957",
+   "reason": "frontage 57.0 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178229",
+   "reason": "frontage 93.5 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178232",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178233",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178293",
+   "reason": "frontage 37.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178294",
+   "reason": "frontage 42.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178295",
+   "reason": "frontage 55.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178296",
+   "reason": "frontage 61.5 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178298",
+   "reason": "frontage 51.5 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178299",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178300",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178301",
+   "reason": "frontage 72.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178394",
+   "reason": "frontage 42.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178395",
+   "reason": "frontage 41.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177944",
+   "reason": "frontage 35.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177945",
+   "reason": "sightline to Bloedstraat crosses 0363100012171853"
+  },
+  {
+   "pandId": "0363100012177946",
+   "reason": "frontage 36.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012177959",
+   "reason": "frontage 36.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178204",
+   "reason": "frontage 90.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178289",
+   "reason": "frontage 34.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178291",
+   "reason": "frontage 33.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178377",
+   "reason": "frontage 126.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178396",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178454",
+   "reason": "frontage 112.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178718",
+   "reason": "frontage 71.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178719",
+   "reason": "frontage 71.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178720",
+   "reason": "frontage 84.5 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178721",
+   "reason": "frontage 44.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178722",
+   "reason": "frontage 64.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178723",
+   "reason": "frontage 56.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178724",
+   "reason": "frontage 60.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178725",
+   "reason": "frontage 66.0 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178727",
+   "reason": "frontage 74.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178728",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178729",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178730",
+   "reason": "frontage 64.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178731",
+   "reason": "frontage 56.5 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178802",
+   "reason": "frontage 56.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178803",
+   "reason": "frontage 52.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178804",
+   "reason": "frontage 49.7 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178805",
+   "reason": "frontage 44.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178806",
+   "reason": "frontage 44.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178807",
+   "reason": "frontage 44.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178990",
+   "reason": "frontage 38.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178991",
+   "reason": "frontage 48.5 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178992",
+   "reason": "frontage 32.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178993",
+   "reason": "sightline to Bloedstraat crosses 0363100012171844"
+  },
+  {
+   "pandId": "0363100012178994",
+   "reason": "frontage 89.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178995",
+   "reason": "frontage 90.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178996",
+   "reason": "frontage 112.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178997",
+   "reason": "frontage 101.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178998",
+   "reason": "frontage 75.9 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012178999",
+   "reason": "frontage 76.0 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012179000",
+   "reason": "frontage 56.3 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012179001",
+   "reason": "frontage 66.1 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012179002",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012179003",
+   "reason": "frontage 80.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012179004",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012179005",
+   "reason": "no frontage on Bloedstraat: No footprint edge faces Bloedstraat"
+  },
+  {
+   "pandId": "0363100012182581",
+   "reason": "frontage 86.6 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012182844",
+   "reason": "frontage 63.8 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012182849",
+   "reason": "sightline to Bloedstraat crosses 0363100012182848"
+  },
+  {
+   "pandId": "0363100012182850",
+   "reason": "frontage 57.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012182851",
+   "reason": "frontage 53.0 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012182852",
+   "reason": "frontage 45.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012182853",
+   "reason": "frontage 41.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012182854",
+   "reason": "frontage 35.4 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012182855",
+   "reason": "frontage 32.2 m from Bloedstraat"
+  },
+  {
+   "pandId": "0363100012182856",
+   "reason": "sightline to Bloedstraat crosses 0363100012182847"
+  },
+  {
+   "pandId": "0363100012182857",
+   "reason": "sightline to Bloedstraat crosses 0363100012182847"
+  },
+  {
+   "pandId": "0363100012182860",
+   "reason": "sightline to Bloedstraat crosses 0363100012177898"
+  },
+  {
+   "pandId": "0363100012571530",
+   "reason": "sightline to Bloedstraat crosses 0363100012571529"
+  },
+  {
+   "pandId": "0363100012571531",
+   "reason": "sightline to Bloedstraat crosses 0363100012571529"
+  },
+  {
+   "pandId": "0363100012165015",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171850",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171853",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171857",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171946",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178290",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178292",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178297",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178302",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178303",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182845",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182848",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012182858",
+   "alongM": -42.4,
+   "widthM": 4.43,
+   "eavesM": 11.36,
+   "roofMaxM": 15.18,
+   "storeys3dbag": 4,
+   "builtYear": 1692,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182859",
+   "alongM": -32.35,
+   "widthM": 15.88,
+   "eavesM": 13.95,
+   "roofMaxM": 18.53,
+   "storeys3dbag": 5,
+   "builtYear": 1660,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177898",
+   "alongM": -21.64,
+   "widthM": 5.77,
+   "eavesM": 13.48,
+   "roofMaxM": 15.98,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177897",
+   "alongM": -15.63,
+   "widthM": 6.38,
+   "eavesM": 13.7,
+   "roofMaxM": 16.6,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177899",
+   "alongM": -9.57,
+   "widthM": 5.82,
+   "eavesM": 7.88,
+   "roofMaxM": 11.93,
+   "storeys3dbag": 3,
+   "builtYear": 1726,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182846",
+   "alongM": -4.88,
+   "widthM": 3.59,
+   "eavesM": 6.85,
+   "roofMaxM": 9.49,
+   "storeys3dbag": 0,
+   "builtYear": 1723,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171852",
+   "alongM": 0,
+   "widthM": 6.17,
+   "eavesM": 10.61,
+   "roofMaxM": 14.91,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

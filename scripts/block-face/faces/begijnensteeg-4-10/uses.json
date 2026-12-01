@@ -1,0 +1,199 @@
+{
+ "street": "Begijnensteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175471",
+   "addresses": [
+    "Begijnensteeg 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Begijnensteeg 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000579628"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752444201,
+     "lngLat": [
+      4.8905806,
+      52.3694741
+     ],
+     "tags": {
+      "check_date": "2025-11-15",
+      "female:signed": "no",
+      "male:signed": "no",
+      "name": "Hair Fashion Amsterdam by Leo",
+      "shop": "hairdresser",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175467",
+   "addresses": [
+    "Begijnensteeg 8A",
+    "Begijnensteeg 8B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Begijnensteeg 8A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001994014"
+    },
+    {
+     "address": "Begijnensteeg 8B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001994015"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13230630111,
+     "lngLat": [
+      4.8906519,
+      52.3694879
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8A",
+      "addr:postcode": "1012PN",
+      "addr:street": "Begijnensteeg",
+      "amenity": "restaurant",
+      "check_date": "2025-11-15",
+      "indoor_seating": "yes",
+      "name": "Onze Zaak",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175468",
+   "addresses": [
+    "Begijnensteeg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Begijnensteeg 6",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001994013"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175469",
+   "addresses": [
+    "Begijnensteeg 4A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Begijnensteeg 4A",
+     "use": "industriefunctie",
+     "areaM2": 199,
+     "bagId": "0363010000579625"
+    },
+    {
+     "address": "Gedempte Begijnensloot 11",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000641998"
+    },
+    {
+     "address": "Kalverstraat 122",
+     "use": "winkelfunctie",
+     "areaM2": 687,
+     "bagId": "0363010000696821"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000416,
+     "lngLat": [
+      4.8911723,
+      52.3697768
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "122",
+      "addr:postcode": "1012PK",
+      "addr:street": "Kalverstraat",
+      "brand:wikidata": "Q62390668",
+      "check_date": "2025-11-15",
+      "name": "H&M Home",
+      "shop": "houseware",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175470",
+   "addresses": [
+    "Begijnensteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Begijnensteeg 4",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000579624"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000770,
+     "lngLat": [
+      4.8908519,
+      52.3695417
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4",
+      "addr:postcode": "1012PN",
+      "addr:street": "Begijnensteeg",
+      "amenity": "bar",
+      "name": "De Engelse Reet",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

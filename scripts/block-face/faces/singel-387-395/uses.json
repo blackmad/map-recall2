@@ -1,0 +1,138 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177209",
+   "addresses": [
+    "Singel 387"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 387-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000810274"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4453223381,
+     "lngLat": [
+      4.8882265,
+      52.3687535
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "387",
+      "addr:postcode": "1012WN",
+      "addr:street": "Singel",
+      "name": "Strain Hunters CoffeeShop",
+      "note": "Dutch Coffeeshop (cannabis)",
+      "shop": "cannabis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177204",
+   "addresses": [
+    "Singel 389"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 389",
+     "use": "woonfunctie,winkelfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000810279"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177203",
+   "addresses": [
+    "Singel 391"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 391-H",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000810280"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177202",
+   "addresses": [
+    "Singel 393"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 393-H",
+     "use": "winkelfunctie",
+     "areaM2": 118,
+     "bagId": "0363010003701401"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722212336,
+     "lngLat": [
+      4.8883657,
+      52.3686595
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "393-1",
+      "addr:postcode": "1012WN",
+      "addr:street": "Singel",
+      "name": "Hairlounge Amsterdam",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177201",
+   "addresses": [
+    "Singel 395"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 395-H",
+     "use": "kantoorfunctie",
+     "areaM2": 217,
+     "bagId": "0363010000810293"
+    },
+    {
+     "address": "Singel 395-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000810294"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

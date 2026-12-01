@@ -1,0 +1,261 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175513",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 326",
+    "Nieuwezijds Voorburgwal 328F",
+    "Nieuwezijds Voorburgwal 328G",
+    "Nieuwezijds Voorburgwal 328H",
+    "Nieuwezijds Voorburgwal 328K",
+    "Nieuwezijds Voorburgwal 328L",
+    "Nieuwezijds Voorburgwal 328A",
+    "Nieuwezijds Voorburgwal 328B",
+    "Nieuwezijds Voorburgwal 328C",
+    "Nieuwezijds Voorburgwal 328D",
+    "Nieuwezijds Voorburgwal 328E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 328F",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000579193"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 328G",
+     "use": "kantoorfunctie",
+     "areaM2": 254,
+     "bagId": "0363010000639036"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 328H",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000639037"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 328K",
+     "use": "kantoorfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000761806"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 328L",
+     "use": "kantoorfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000785604"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 326",
+     "use": "kantoorfunctie",
+     "areaM2": 393,
+     "bagId": "0363010000946666"
+    },
+    {
+     "address": "Spuistraat 281A",
+     "use": "winkelfunctie",
+     "areaM2": 569,
+     "bagId": "0363010000946667"
+    },
+    {
+     "address": "Spuistraat 281B",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000946668"
+    },
+    {
+     "address": "Spuistraat 281C",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000946669"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 328A",
+     "use": "kantoorfunctie",
+     "areaM2": 189,
+     "bagId": "0363010000947434"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 328B",
+     "use": "kantoorfunctie",
+     "areaM2": 367,
+     "bagId": "0363010000947435"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 328C",
+     "use": "kantoorfunctie",
+     "areaM2": 490,
+     "bagId": "0363010000947436"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 328D",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000947437"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 328E",
+     "use": "kantoorfunctie",
+     "areaM2": 260,
+     "bagId": "0363010000947438"
+    },
+    {
+     "address": "Spuistraat 281A",
+     "use": "winkelfunctie",
+     "areaM2": 541,
+     "bagId": "0363010012130865"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3955008027,
+     "lngLat": [
+      4.8890212,
+      52.3696212
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "281",
+      "addr:street": "Spuistraat",
+      "check_date": "2024-05-09",
+      "name": "HAY",
+      "shop": "furniture",
+      "website": "http://www.hay-amsterdam.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12014521066,
+     "lngLat": [
+      4.8890045,
+      52.3695667
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "281",
+      "addr:postcode": "1012VR",
+      "addr:street": "Spuistraat",
+      "amenity": "cafe",
+      "email": "info@dekoffiesalon.nl",
+      "indoor_seating": "yes",
+      "name": "De Koffiesalon",
+      "opening_hours": "Mo-Su 07:00-19:00",
+      "outdoor_seating": "yes",
+      "payment:credit_cards": "yes",
+      "phone": "+31 20 8204489",
+      "website": "https://www.dekoffiesalon.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175590",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 324",
+    "Nieuwezijds Voorburgwal 324A",
+    "Nieuwezijds Voorburgwal 324B",
+    "Nieuwezijds Voorburgwal 324C",
+    "Nieuwezijds Voorburgwal 324F",
+    "Nieuwezijds Voorburgwal 324D",
+    "Nieuwezijds Voorburgwal 324E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 281",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817257"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 324-H",
+     "use": "kantoorfunctie",
+     "areaM2": 309,
+     "bagId": "0363010000979804"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 324A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012091632"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 324B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012091633"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 324C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012091634"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 324F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012091635"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 324D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012091636"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 324E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012091637"
+    },
+    {
+     "address": "Spuistraat 281",
+     "use": "winkelfunctie",
+     "areaM2": 309,
+     "bagId": "0363010012091638"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722210853,
+     "lngLat": [
+      4.8890296,
+      52.3696779
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "281",
+      "addr:postcode": "1012VR",
+      "addr:street": "Spuistraat",
+      "check_date": "2024-05-09",
+      "name": "SOAP",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

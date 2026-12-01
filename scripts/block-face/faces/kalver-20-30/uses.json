@@ -1,0 +1,232 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175316",
+   "addresses": [
+    "Kalverstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 30",
+     "use": "winkelfunctie",
+     "areaM2": 416,
+     "bagId": "0363010000696763"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000653,
+     "lngLat": [
+      4.8919278,
+      52.3718111
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30",
+      "addr:postcode": "1012PD",
+      "addr:street": "Kalverstraat",
+      "name": "Kingdom of Candy",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167525",
+   "addresses": [
+    "Kalverstraat 28",
+    "Kalverstraat 28A",
+    "Kalverstraat 28B",
+    "Kalverstraat 28C",
+    "Kalverstraat 28D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 28-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000696759"
+    },
+    {
+     "address": "Kalverstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012156082"
+    },
+    {
+     "address": "Kalverstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012156083"
+    },
+    {
+     "address": "Kalverstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012156084"
+    },
+    {
+     "address": "Kalverstraat 28D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012156085"
+    },
+    {
+     "address": "Kalverstraat 28",
+     "use": "winkelfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012578318"
+    },
+    {
+     "address": "Kalverstraat 28",
+     "use": "winkelfunctie",
+     "areaM2": 2887,
+     "bagId": "0363010012135484"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000610,
+     "lngLat": [
+      4.8919414,
+      52.3718559
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28-H",
+      "addr:postcode": "1012PD",
+      "addr:street": "Kalverstraat",
+      "name": "Pampling & Co",
+      "opening_hours": "Mo-Su 10:00-21:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167573",
+   "addresses": [
+    "Kalverstraat 22A",
+    "Kalverstraat 22B",
+    "Kalverstraat 24",
+    "Kalverstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 22A",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000696751"
+    },
+    {
+     "address": "Kalverstraat 22B",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000696752"
+    },
+    {
+     "address": "Kalverstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000696755"
+    },
+    {
+     "address": "Kalverstraat 26",
+     "use": "winkelfunctie",
+     "areaM2": 1473,
+     "bagId": "0363010000696756"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000588,
+     "lngLat": [
+      4.8919415,
+      52.3719011
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1012PD",
+      "addr:street": "Kalverstraat",
+      "brand": "Bershka",
+      "brand:wikidata": "Q827258",
+      "name": "Bershka",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175341",
+   "addresses": [
+    "Kalverstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 20",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000696749"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000541,
+     "lngLat": [
+      4.8919251,
+      52.3720538
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1012PD",
+      "addr:street": "Kalverstraat",
+      "brand": "Sacha",
+      "brand:website": "https://www.sacha.nl",
+      "brand:wikidata": "Q58328925",
+      "fixme": "Filiaal wordt niet vermeld op website Sacha. Bestaat deze nog?",
+      "name": "Sacha",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.sacha.nl/winkels/amsterdam-kalverstraat-20/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "street": "Oudekennissteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171949",
+   "addresses": [
+    "Oudekennissteeg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekennissteeg 6",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767322"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733942,
+     "lngLat": [
+      4.8990076,
+      52.3738303
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    },
+    {
+     "type": "node",
+     "id": 4866733954,
+     "lngLat": [
+      4.8989613,
+      52.3737642
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178301",
+   "addresses": [
+    "Oudekennissteeg 4A",
+    "Oudekennissteeg 4B",
+    "Oudekennissteeg 4C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekennissteeg 4A",
+     "use": "winkelfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000767317"
+    },
+    {
+     "address": "Oudekennissteeg 4B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000767318"
+    },
+    {
+     "address": "Oudekennissteeg 4C",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000767319"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733946,
+     "lngLat": [
+      4.8989175,
+      52.373845
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "node",
+     "id": 4866733956,
+     "lngLat": [
+      4.8988918,
+      52.3737835
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177701",
+   "addresses": [
+    "Oudekennissteeg 2A",
+    "Oudekennissteeg 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekennissteeg 2A",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001007534"
+    },
+    {
+     "address": "Oudekennissteeg 2B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001007535"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866733944,
+     "lngLat": [
+      4.8988213,
+      52.3737971
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

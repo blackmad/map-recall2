@@ -1,0 +1,329 @@
+{
+ "street": "Sint Annenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179016",
+   "addresses": [
+    "Sint Annenstraat 28",
+    "Sint Annenstraat 28A",
+    "Sint Annenstraat 28B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annenstraat 28-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817369"
+    },
+    {
+     "address": "Sint Annenstraat 28-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817370"
+    },
+    {
+     "address": "Sint Annenstraat 28",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000975536"
+    },
+    {
+     "address": "Sint Annenstraat 28A",
+     "use": "industriefunctie",
+     "areaM2": 41,
+     "bagId": "0363010003767216"
+    },
+    {
+     "address": "Sint Annenstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010003767217"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178932",
+   "addresses": [
+    "Sint Annenstraat 26A",
+    "Sint Annenstraat 26B",
+    "Sint Annenstraat 26C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annenstraat 26A",
+     "use": "industriefunctie",
+     "areaM2": 78,
+     "bagId": "0363010000817366"
+    },
+    {
+     "address": "Sint Annenstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000817367"
+    },
+    {
+     "address": "Sint Annenstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000817368"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178931",
+   "addresses": [
+    "Sint Annenstraat 20A",
+    "Sint Annenstraat 20C",
+    "Sint Annenstraat 20B",
+    "Sint Annenstraat 22B",
+    "Sint Annenstraat 22C",
+    "Sint Annenstraat 22D",
+    "Sint Annenstraat 22E",
+    "Sint Annenstraat 22A",
+    "Sint Annenstraat 24A",
+    "Sint Annenstraat 24B",
+    "Sint Annenstraat 24C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annenstraat 20A",
+     "use": "industriefunctie",
+     "areaM2": 39,
+     "bagId": "0363010001994534"
+    },
+    {
+     "address": "Sint Annenstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001994536"
+    },
+    {
+     "address": "Sint Annenstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001994538"
+    },
+    {
+     "address": "Sint Annenstraat 22C",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010001994539"
+    },
+    {
+     "address": "Sint Annenstraat 22D",
+     "use": "industriefunctie",
+     "areaM2": 43,
+     "bagId": "0363010001994540"
+    },
+    {
+     "address": "Sint Annenstraat 22E",
+     "use": "industriefunctie",
+     "areaM2": 49,
+     "bagId": "0363010001994541"
+    },
+    {
+     "address": "Sint Annenstraat 24A",
+     "use": "industriefunctie",
+     "areaM2": 39,
+     "bagId": "0363010001994543"
+    },
+    {
+     "address": "Sint Annenstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001994544"
+    },
+    {
+     "address": "Sint Annenstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001994545"
+    },
+    {
+     "address": "Sint Annenstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001994535"
+    },
+    {
+     "address": "Sint Annenstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001994537"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283793,
+     "lngLat": [
+      4.8970989,
+      52.373696
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012HC",
+      "addr:street": "Sint Annendwarsstraat",
+      "name": "The Upcycle Store",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    },
+    {
+     "type": "node",
+     "id": 4866584946,
+     "lngLat": [
+      4.8969255,
+      52.373676
+     ],
+     "tags": {
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179024",
+   "addresses": [
+    "Sint Annenstraat 18A",
+    "Sint Annenstraat 18C",
+    "Sint Annenstraat 18B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annenstraat 18A",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010000817354"
+    },
+    {
+     "address": "Sint Annenstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000817356"
+    },
+    {
+     "address": "Sint Annenstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000817355"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866584945,
+     "lngLat": [
+      4.8968461,
+      52.373697
+     ],
+     "tags": {
+      "craft": "tailor",
+      "name": "Multiple Identities"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179011",
+   "addresses": [
+    "Sint Annenstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annenstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000757224"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179010",
+   "addresses": [
+    "Sint Annenstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annenstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000757223"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866584944,
+     "lngLat": [
+      4.8967348,
+      52.3737262
+     ],
+     "tags": {
+      "name": "Stichting Nationaal Muziekinstrumenten Fonds",
+      "office": "foundation"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179009",
+   "addresses": [
+    "Sint Annenstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annenstraat 12",
+     "use": "kantoorfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000665383"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179008",
+   "addresses": [
+    "Sint Annenstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annenstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000954963"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

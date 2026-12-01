@@ -1,0 +1,83 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175494",
+   "addresses": [
+    "Kalverstraat 138"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 138",
+     "use": "winkelfunctie",
+     "areaM2": 216,
+     "bagId": "0363010000696828"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000430,
+     "lngLat": [
+      4.890928,
+      52.3692994
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "138",
+      "addr:postcode": "1012XD",
+      "addr:street": "Kalverstraat",
+      "check_date": "2023-04-10",
+      "name": "Ray-Ban",
+      "opening_hours": "Mo 13:00-18:00; Tu-We 10:00-18:00; Th 10:00-21:00; Fr 10:00-18:00; Sa 10:00-17:00; Su 12:00-17:00",
+      "shop": "sunglasses",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168145",
+   "addresses": [
+    "Kalverstraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 136",
+     "use": "winkelfunctie",
+     "areaM2": 174,
+     "bagId": "0363010003713990"
+    },
+    {
+     "address": "Gedempte Begijnensloot 15A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003713991"
+    },
+    {
+     "address": "Gedempte Begijnensloot 15B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003713992"
+    },
+    {
+     "address": "Gedempte Begijnensloot 15",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012061555"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

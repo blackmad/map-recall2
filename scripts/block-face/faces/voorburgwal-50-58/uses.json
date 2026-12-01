@@ -1,0 +1,107 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179309",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 56A",
+    "Nieuwezijds Voorburgwal 56B",
+    "Nieuwezijds Voorburgwal 56C",
+    "Nieuwezijds Voorburgwal 56D",
+    "Nieuwezijds Voorburgwal 56E",
+    "Nieuwezijds Voorburgwal 56F",
+    "Nieuwezijds Voorburgwal 56G",
+    "Nieuwezijds Voorburgwal 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 56A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000784276"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 56B",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000784277"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 56C",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000784278"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 56D",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000784279"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 56E",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000784280"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 56F",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000784281"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 56G",
+     "use": "woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000784282"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 58",
+     "use": "kantoorfunctie",
+     "areaM2": 196,
+     "bagId": "0363010012582914"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171031",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 50",
+     "use": "logiesfunctie",
+     "areaM2": 2954,
+     "bagId": "0363010003684992"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 237898651,
+     "lngLat": [
+      4.8935818,
+      52.3765293
+     ],
+     "tags": {
+      "name": "WestCord City Center",
+      "tourism": "hotel",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

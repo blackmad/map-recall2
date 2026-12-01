@@ -1,0 +1,168 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172041",
+   "addresses": [
+    "Spuistraat 290"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 290",
+     "use": "kantoorfunctie",
+     "areaM2": 6230,
+     "bagId": "0363010000953185"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 440088177,
+     "lngLat": [
+      4.8886879,
+      52.3698407
+     ],
+     "tags": {
+      "check_date": "2023-06-27",
+      "contact:email": "nhcitycentre@nh-hotels.com",
+      "contact:phone": "+31 20 420 4545",
+      "contact:website": "http://www.nh-hotels.com/hotel/nh-city-centre-amsterdam",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "NH City Centre Amsterdam",
+      "old_name": "Tulip Inn",
+      "operator": "NH",
+      "rooms": "209",
+      "stars": "3",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13072385882,
+     "lngLat": [
+      4.8889776,
+      52.3701515
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "TotalEnergies"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    },
+    {
+     "type": "way",
+     "id": 616153020,
+     "lngLat": [
+      4.8888864,
+      52.3697565
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "22",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "way",
+     "id": 616153020,
+     "lngLat": [
+      4.8888864,
+      52.3697565
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "22",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171293",
+   "addresses": [
+    "Spuistraat 274"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 274-H",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000817244"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722210673,
+     "lngLat": [
+      4.888876,
+      52.3702884
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "272",
+      "addr:postcode": "1012VW",
+      "addr:street": "Spuistraat",
+      "name": "DAAD",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "node",
+     "id": 2722210727,
+     "lngLat": [
+      4.8888617,
+      52.3701984
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "274-H",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "contact:facebook": "https://www.facebook.com/people/Bakkerij-Egstorf/100069674407947/",
+      "contact:instagram": "hansegstorf",
+      "name": "Hans Egstorf",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "phone": "+31 20 623 2338",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.hansegstorf.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

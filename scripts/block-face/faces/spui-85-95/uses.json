@@ -1,0 +1,186 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168403",
+   "addresses": [
+    "Spuistraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 132",
+     "use": "logiesfunctie",
+     "areaM2": 255,
+     "bagId": "0363010000758533"
+    },
+    {
+     "address": "Spuistraat 85",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010001994057"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721519917,
+     "lngLat": [
+      4.8916121,
+      52.3750993
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "132",
+      "addr:postcode": "1012SH",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Hotel Utopia",
+      "name:nl": "Hotel Utopia",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hostel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180264",
+   "addresses": [
+    "Spuistraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 87-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000967237"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168402",
+   "addresses": [
+    "Spuistraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 89-H",
+     "use": "kantoorfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000817057"
+    },
+    {
+     "address": "Spuistraat 89-H",
+     "use": "kantoorfunctie",
+     "areaM2": 53,
+     "bagId": "0363010002002016"
+    },
+    {
+     "address": "Spuistraat 89-1",
+     "use": "kantoorfunctie",
+     "areaM2": 37,
+     "bagId": "0363010002002017"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 136A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 164,
+     "bagId": "0363010003684627"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 136B",
+     "use": "woonfunctie",
+     "areaM2": 252,
+     "bagId": "0363010003684628"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721520007,
+     "lngLat": [
+      4.891557,
+      52.3750219
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "136B",
+      "addr:postcode": "1012SH",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "facebook": "pontevecchio.dam",
+      "name": "Ponte Vecchio",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180359",
+   "addresses": [
+    "Spuistraat 91",
+    "Spuistraat 93A",
+    "Spuistraat 93C",
+    "Spuistraat 93B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010010953149"
+    },
+    {
+     "address": "Spuistraat 91-H",
+     "use": "kantoorfunctie",
+     "areaM2": 25,
+     "bagId": "0363010010953150"
+    },
+    {
+     "address": "Spuistraat 93C",
+     "use": "kantoorfunctie",
+     "areaM2": 31,
+     "bagId": "0363010010953151"
+    },
+    {
+     "address": "Spuistraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010010953152"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175829",
+   "addresses": [
+    "Spuistraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 95-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817066"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

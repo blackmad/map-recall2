@@ -1,0 +1,526 @@
+{
+ "street": "Raamsteeg",
+ "seed": "0363100012171292",
+ "members": [
+  "0363100012172050",
+  "0363100012171291",
+  "0363100012171292"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012172050 (face continues: 177467)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012171292 (face continues: 171296)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165111",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012165114",
+   "reason": "sightline to Raamsteeg crosses 0363100012165112"
+  },
+  {
+   "pandId": "0363100012165115",
+   "reason": "frontage 74.1 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012168060",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012168142",
+   "reason": "frontage 84.0 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012168143",
+   "reason": "frontage 69.1 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012168198",
+   "reason": "frontage 63.4 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175514",
+   "reason": "frontage 38.6 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175515",
+   "reason": "frontage 78.5 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175516",
+   "reason": "frontage 79.8 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175517",
+   "reason": "frontage 81.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175518",
+   "reason": "frontage 82.7 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175519",
+   "reason": "frontage 71.8 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175587",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175589",
+   "reason": "frontage 30.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175590",
+   "reason": "frontage 61.7 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175596",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012164994",
+   "reason": "frontage 75.3 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012165113",
+   "reason": "frontage 45.4 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012167619",
+   "reason": "frontage 92.4 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012167626",
+   "reason": "frontage 108.2 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012170875",
+   "reason": "frontage 45.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012170876",
+   "reason": "sightline to Raamsteeg crosses 0363100012172050"
+  },
+  {
+   "pandId": "0363100012171287",
+   "reason": "sightline to Raamsteeg crosses 0363100012170876"
+  },
+  {
+   "pandId": "0363100012171288",
+   "reason": "sightline to Raamsteeg crosses 0363100012170876"
+  },
+  {
+   "pandId": "0363100012171289",
+   "reason": "frontage 45.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012171294",
+   "reason": "sightline to Raamsteeg crosses 0363100012171295"
+  },
+  {
+   "pandId": "0363100012171295",
+   "reason": "sightline to Raamsteeg crosses 0363100012171296"
+  },
+  {
+   "pandId": "0363100012171298",
+   "reason": "frontage 62.4 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012171299",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012171301",
+   "reason": "frontage 56.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012171369",
+   "reason": "frontage 72.4 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012171969",
+   "reason": "frontage 53.6 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012172044",
+   "reason": "frontage 69.8 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012172051",
+   "reason": "sightline to Raamsteeg crosses 0363100012177467"
+  },
+  {
+   "pandId": "0363100012172052",
+   "reason": "frontage 58.6 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012172054",
+   "reason": "frontage 65.7 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012172056",
+   "reason": "frontage 60.7 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175513",
+   "reason": "frontage 66.7 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175588",
+   "reason": "sightline to Raamsteeg crosses 0363100012165112"
+  },
+  {
+   "pandId": "0363100012175591",
+   "reason": "frontage 52.1 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175592",
+   "reason": "frontage 47.5 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175593",
+   "reason": "frontage 42.4 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175594",
+   "reason": "frontage 34.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175597",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175598",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175601",
+   "reason": "frontage 53.8 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175602",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175603",
+   "reason": "frontage 76.5 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175604",
+   "reason": "frontage 85.8 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175671",
+   "reason": "frontage 52.3 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175672",
+   "reason": "frontage 34.0 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175673",
+   "reason": "frontage 37.8 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175674",
+   "reason": "frontage 42.2 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175675",
+   "reason": "frontage 39.5 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175677",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175678",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175680",
+   "reason": "frontage 31.6 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175682",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175683",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175684",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175685",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175686",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175687",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175688",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175748",
+   "reason": "frontage 59.0 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175749",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175750",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175751",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175753",
+   "reason": "sightline to Raamsteeg crosses 0363100012175678"
+  },
+  {
+   "pandId": "0363100012175599",
+   "reason": "frontage 86.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175600",
+   "reason": "frontage 80.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175605",
+   "reason": "frontage 30.3 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175606",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175679",
+   "reason": "frontage 86.2 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175681",
+   "reason": "sightline to Raamsteeg crosses 0363100012171296"
+  },
+  {
+   "pandId": "0363100012175752",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012175754",
+   "reason": "frontage 44.7 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176318",
+   "reason": "frontage 74.8 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176319",
+   "reason": "frontage 67.5 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176320",
+   "reason": "frontage 63.2 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176321",
+   "reason": "frontage 45.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176322",
+   "reason": "frontage 46.5 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176323",
+   "reason": "frontage 49.1 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176324",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176325",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176326",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176329",
+   "reason": "sightline to Raamsteeg crosses 0363100012172051"
+  },
+  {
+   "pandId": "0363100012176330",
+   "reason": "frontage 101.2 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176331",
+   "reason": "frontage 47.5 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176333",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176334",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012176336",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177164",
+   "reason": "frontage 81.7 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012253944",
+   "reason": "frontage 67.1 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177165",
+   "reason": "frontage 102.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177452",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177453",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177454",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177455",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177457",
+   "reason": "frontage 46.5 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177459",
+   "reason": "frontage 55.5 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177460",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177461",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177462",
+   "reason": "frontage 98.3 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177463",
+   "reason": "frontage 95.4 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177464",
+   "reason": "no frontage on Raamsteeg: No footprint edge faces Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177465",
+   "reason": "frontage 49.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012177466",
+   "reason": "frontage 47.6 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012241677",
+   "reason": "frontage 34.9 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012253759",
+   "reason": "frontage 61.1 m from Raamsteeg"
+  },
+  {
+   "pandId": "0363100012253859",
+   "reason": "sightline to Raamsteeg crosses 0363100012165112"
+  },
+  {
+   "pandId": "0363100012253949",
+   "reason": "sightline to Raamsteeg crosses 0363100012175588"
+  },
+  {
+   "pandId": "0363100012165112",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171293",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172041",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177629",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571956",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172050",
+   "alongM": -12.09,
+   "widthM": 5.79,
+   "eavesM": 9.31,
+   "roofMaxM": 19.64,
+   "storeys3dbag": 4,
+   "builtYear": 1635,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171291",
+   "alongM": -5.92,
+   "widthM": 6.51,
+   "eavesM": 10.02,
+   "roofMaxM": 10.03,
+   "storeys3dbag": 4,
+   "builtYear": 1806,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171292",
+   "alongM": 0,
+   "widthM": 5.33,
+   "eavesM": 6.79,
+   "roofMaxM": 10.24,
+   "storeys3dbag": 0,
+   "builtYear": 1650,
+   "uncertainty": []
+  }
+ ]
+}

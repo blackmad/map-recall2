@@ -1,0 +1,126 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175633",
+   "addresses": [
+    "Kalverstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 110",
+     "use": "winkelfunctie",
+     "areaM2": 1125,
+     "bagId": "0363010000696815"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4869724562,
+     "lngLat": [
+      4.891234,
+      52.3700394
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "110",
+      "addr:postcode": "1012PJ",
+      "addr:street": "Kalverstraat",
+      "alt_name": "Hunkemöller Flagship Store",
+      "brand": "Hunkemöller",
+      "brand:wikidata": "Q2604175",
+      "brand:wikipedia": "en:Hunkemöller",
+      "check_date": "2025-11-15",
+      "clothes": "underwear",
+      "name": "Hunkemöller",
+      "name:en": "Hunkemöller Flagship Store",
+      "name:nl": "Hunkemöller",
+      "old_name": "Costes",
+      "shop": "clothes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175634",
+   "addresses": [
+    "Kalverstraat 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 108",
+     "use": "winkelfunctie",
+     "areaM2": 434,
+     "bagId": "0363010000976046"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13319225422,
+     "lngLat": [
+      4.8913015,
+      52.3701145
+     ],
+     "tags": {
+      "brand": "Nelson Schoenen",
+      "brand:wikidata": "Q114905305",
+      "check_date": "2025-11-15",
+      "name": "Nelson",
+      "shop": "shoes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13325981013,
+     "lngLat": [
+      4.8913015,
+      52.3701145
+     ],
+     "tags": {
+      "brand": "Nelson Schoenen",
+      "brand:wikidata": "Q114905305",
+      "check_date": "2025-11-15",
+      "name": "Nelson",
+      "shop": "shoes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13384452473,
+     "lngLat": [
+      4.8913015,
+      52.3701145
+     ],
+     "tags": {
+      "brand": "Nelson Schoenen",
+      "brand:wikidata": "Q114905305",
+      "check_date": "2025-11-15",
+      "name": "Nelson",
+      "shop": "shoes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

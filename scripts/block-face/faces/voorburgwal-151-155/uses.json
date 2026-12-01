@@ -1,0 +1,145 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176142",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 151B",
+    "Nieuwezijds Voorburgwal 151A",
+    "Nieuwezijds Voorburgwal 151C",
+    "Nieuwezijds Voorburgwal 155A",
+    "Nieuwezijds Voorburgwal 155B",
+    "Nieuwezijds Voorburgwal 155C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 151B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000758551"
+    },
+    {
+     "address": "Paleisstraat 21",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 243,
+     "bagId": "0363010000958154"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 155A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000958155"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 155B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000958157"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 155C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000958159"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 151A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001170242"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 151C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000758552"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2385772431,
+     "lngLat": [
+      4.8910962,
+      52.3725149
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012RB",
+      "addr:street": "Paleisstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-17",
+      "name": "Burger Bistro",
+      "note": "Two entrances: Paleisstraat 21 & Nieuwez Voorburgwal 151."
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176219",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 153"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 153",
+     "use": "woonfunctie",
+     "areaM2": 196,
+     "bagId": "0363010000758557"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000457,
+     "lngLat": [
+      4.8909372,
+      52.3724182
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "153",
+      "addr:postcode": "1012RK",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Easy Room",
+      "office": "estate_agent",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4916742472,
+     "lngLat": [
+      4.8908946,
+      52.3723651
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "157",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "cuisine": "dutch",
+      "name": "Dam",
+      "shop": "bakery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    }
+   ]
+  }
+ ]
+}

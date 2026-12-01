@@ -1,0 +1,321 @@
+{
+ "street": "Bethaniëndwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178529",
+   "addresses": [
+    "Bethaniëndwarsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000583264"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826782,
+     "lngLat": [
+      4.8979412,
+      52.3713544
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17-H",
+      "addr:postcode": "1012CB",
+      "addr:street": "Bethaniëndwarsstraat",
+      "amenity": "restaurant",
+      "name": "Samrat",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://samratrestaurant.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178384",
+   "addresses": [
+    "Bethaniëndwarsstraat 18A",
+    "Bethaniëndwarsstraat 18B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000583261"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000959632"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178385",
+   "addresses": [
+    "Bethaniëndwarsstraat 16A",
+    "Bethaniëndwarsstraat 16B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000937095"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178383",
+   "addresses": [
+    "Bethaniëndwarsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 12-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000583236"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178386",
+   "addresses": [
+    "Bethaniëndwarsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 10-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000806601"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178387",
+   "addresses": [
+    "Bethaniëndwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 8-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000583226"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 8-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000583227"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171249",
+   "addresses": [
+    "Bethaniëndwarsstraat 6A",
+    "Bethaniëndwarsstraat 6B",
+    "Bethaniëndwarsstraat 6C",
+    "Bethaniëndwarsstraat 6D",
+    "Bethaniëndwarsstraat 6E",
+    "Bethaniëndwarsstraat 6F",
+    "Bethaniëndwarsstraat 6G",
+    "Bethaniëndwarsstraat 6K",
+    "Bethaniëndwarsstraat 6L",
+    "Bethaniëndwarsstraat 6M",
+    "Bethaniëndwarsstraat 6N",
+    "Bethaniëndwarsstraat 6P",
+    "Bethaniëndwarsstraat 6R",
+    "Bethaniëndwarsstraat 6S"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 141M",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000759169"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141G",
+     "use": "kantoorfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001169215"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141K",
+     "use": "kantoorfunctie",
+     "areaM2": 179,
+     "bagId": "0363010001169216"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141L",
+     "use": "kantoorfunctie",
+     "areaM2": 14,
+     "bagId": "0363010001169217"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141N",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001169218"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141P",
+     "use": "kantoorfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001169219"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6A",
+     "use": "kantoorfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001169193"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6B",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001169194"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6C",
+     "use": "kantoorfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001169195"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6D",
+     "use": "kantoorfunctie",
+     "areaM2": 153,
+     "bagId": "0363010001169196"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6E",
+     "use": "kantoorfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001169197"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6F",
+     "use": "kantoorfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001169199"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6G",
+     "use": "kantoorfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001169200"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6K",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001169201"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6L",
+     "use": "kantoorfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001169202"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6M",
+     "use": "kantoorfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001169203"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6N",
+     "use": "kantoorfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001169204"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6P",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001169205"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6R",
+     "use": "kantoorfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001169206"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 6S",
+     "use": "kantoorfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001169207"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141A",
+     "use": "kantoorfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001169209"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141B",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001169210"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141C",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010001169211"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141D",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001169212"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141E",
+     "use": "kantoorfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001169213"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 141F",
+     "use": "kantoorfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001169214"
+    }
+   ],
+   "units": 26,
+   "osm": []
+  }
+ ]
+}

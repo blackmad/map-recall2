@@ -1,0 +1,457 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182293",
+   "addresses": [
+    "Zeedijk 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 93",
+     "use": "industriefunctie",
+     "areaM2": 144,
+     "bagId": "0363010000879341"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170937",
+   "addresses": [
+    "Zeedijk 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 95-H",
+     "use": "winkelfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000879342"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14109790751,
+     "lngLat": [
+      4.9004276,
+      52.3740926
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date:opening_hours": "2026-08-21",
+      "name": "Sweet Station",
+      "opening_hours:signed": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170935",
+   "addresses": [
+    "Zeedijk 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 97-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000879345"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2524864843,
+     "lngLat": [
+      4.9003906,
+      52.3740475
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97",
+      "addr:postcode": "1012AT",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "check_date:opening_hours": "2026-08-21",
+      "cuisine": "argentinian",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "internet_access": "wlan",
+      "name": "La Vida Argentinian Steakhouse",
+      "opening_hours:signed": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170936",
+   "addresses": [
+    "Zeedijk 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 99-H",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000879349"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663415,
+     "lngLat": [
+      4.9003917,
+      52.3739942
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "99-H",
+      "addr:postcode": "1012AT",
+      "addr:street": "Zeedijk",
+      "name": "H. Vet",
+      "shop": "butcher",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012571543",
+   "addresses": [
+    "Zeedijk 101B",
+    "Zeedijk 101C",
+    "Zeedijk 101D",
+    "Zeedijk 101A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 101B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000953357"
+    },
+    {
+     "address": "Zeedijk 101C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000953361"
+    },
+    {
+     "address": "Zeedijk 101D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000953362"
+    },
+    {
+     "address": "Zeedijk 101A",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000953350"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4170539689,
+     "lngLat": [
+      4.9003619,
+      52.373959
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101a",
+      "addr:postcode": "1012AV",
+      "addr:street": "Zeedijk",
+      "alt_name": "Henk's Comics and Manga Store",
+      "books": "comic;manga",
+      "check_date": "2026-08-21",
+      "check_date:opening_hours": "2026-08-21",
+      "email": "henk@comics.nl",
+      "name": "Henk Comics",
+      "opening_hours": "Mo-Sa 11:00-19:00; Su 12:00-18:00",
+      "payment:cash": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 4213688",
+      "shop": "books",
+      "website": "https://www.comics.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172014",
+   "addresses": [
+    "Zeedijk 103",
+    "Zeedijk 103A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 103-H",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000879357"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531734094,
+     "lngLat": [
+      4.9003478,
+      52.3738957
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Si-Chuan",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172004",
+   "addresses": [
+    "Zeedijk 105A",
+    "Zeedijk 105B",
+    "Zeedijk 105C",
+    "Zeedijk 105D",
+    "Zeedijk 105E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 105A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001008153"
+    },
+    {
+     "address": "Zeedijk 105B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001008154"
+    },
+    {
+     "address": "Zeedijk 105C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001008155"
+    },
+    {
+     "address": "Zeedijk 105D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001008156"
+    },
+    {
+     "address": "Zeedijk 105E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001008157"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571545",
+   "addresses": [
+    "Zeedijk 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 107",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001008158"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3738123139,
+     "lngLat": [
+      4.9003215,
+      52.3738092
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "105-107",
+      "addr:postcode": "1012AV",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "level": "0",
+      "name": "Xi'an Delicious Foods Express",
+      "name:zh": "西安面馆",
+      "self_service": "no",
+      "website": "https://xianfoods.nl/",
+      "website:menu": "https://xianfoods.nl/wp-content/uploads/2025/05/web_menu-scaled.png",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172003",
+   "addresses": [
+    "Zeedijk 109A",
+    "Zeedijk 109B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 109A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000980814"
+    },
+    {
+     "address": "Zeedijk 109B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000980815"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531769685,
+     "lngLat": [
+      4.9003067,
+      52.3737541
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Taste of Culture",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172002",
+   "addresses": [
+    "Zeedijk 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 111",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 219,
+     "bagId": "0363010000953085"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251177427,
+     "lngLat": [
+      4.9003096,
+      52.3737013
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "111-113",
+      "addr:postcode": "1012AV",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "contact:facebook": "namkee.amsterdam",
+      "contact:instagram": "namkee.amsterdam",
+      "cuisine": "chinese;cantonese",
+      "email": "chinatown@namkee.nl",
+      "name": "Nam Kee",
+      "opening_hours": "Mo-Th,Su 12:00-21:30; Fr-Sa 12:00-22:00",
+      "phone": "+31 20 624 3470",
+      "website": "http://www.namkee.nl",
+      "website:menu": "https://www.namkee.nl/NKZ-2025-03-22.pdf",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172001",
+   "addresses": [
+    "Zeedijk 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 115-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 302,
+     "bagId": "0363010000879373"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1720286925,
+     "lngLat": [
+      4.9003001,
+      52.3736127
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "115-H",
+      "addr:postcode": "1012AV",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "name": "New King",
+      "phone": "+31 20 625 2180",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

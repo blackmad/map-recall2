@@ -1,0 +1,559 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168401",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 130A",
+    "Nieuwezijds Voorburgwal 130B",
+    "Nieuwezijds Voorburgwal 130C",
+    "Nieuwezijds Voorburgwal 130D",
+    "Nieuwezijds Voorburgwal 130E",
+    "Nieuwezijds Voorburgwal 130F",
+    "Nieuwezijds Voorburgwal 130G",
+    "Nieuwezijds Voorburgwal 130H",
+    "Nieuwezijds Voorburgwal 130K",
+    "Nieuwezijds Voorburgwal 130L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 130A",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758519"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 130B",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758520"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 130C",
+     "use": "kantoorfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000758521"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 130D",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758526"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 130E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758527"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 130F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758528"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 130G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758529"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 130H",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758530"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 130K",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000758531"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 130L",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000758532"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168537",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 120",
+     "use": "kantoorfunctie",
+     "areaM2": 1739,
+     "bagId": "0363010010914401"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11132676659,
+     "lngLat": [
+      4.8917464,
+      52.3752509
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "120",
+      "addr:postcode": "1012SH",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "addr:unit": "4",
+      "name": "323 Trading",
+      "office": "company",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://323trading.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179566",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 116",
+    "Nieuwezijds Voorburgwal 118K",
+    "Nieuwezijds Voorburgwal 118M",
+    "Nieuwezijds Voorburgwal 118A",
+    "Nieuwezijds Voorburgwal 118B",
+    "Nieuwezijds Voorburgwal 118C",
+    "Nieuwezijds Voorburgwal 118D",
+    "Nieuwezijds Voorburgwal 118E",
+    "Nieuwezijds Voorburgwal 118F",
+    "Nieuwezijds Voorburgwal 118G",
+    "Nieuwezijds Voorburgwal 118H",
+    "Nieuwezijds Voorburgwal 118L",
+    "Nieuwezijds Voorburgwal 118N"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 116",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001994181"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 116",
+     "use": "winkelfunctie",
+     "areaM2": 186,
+     "bagId": "0363010012111499"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 118A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012111500"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 118B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012111501"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 118C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012111502"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 118D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012111503"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 118E",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012111504"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 118F",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012111505"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 118G",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012111506"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 118H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012111507"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 118L",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012111509"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 118N",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012111511"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253843",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 112",
+    "Nieuwezijds Voorburgwal 112D",
+    "Nieuwezijds Voorburgwal 112C",
+    "Nieuwezijds Voorburgwal 112B",
+    "Nieuwezijds Voorburgwal 112A",
+    "Nieuwezijds Voorburgwal 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 112",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001994179"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 114",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001994180"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 112D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012081752"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 112C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012081753"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 112B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012081754"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 112A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012081755"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179568",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 110-H",
+     "use": "kantoorfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000758509"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168470",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 104",
+     "use": "kantoorfunctie",
+     "areaM2": 1275,
+     "bagId": "0363010000758506"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169083",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 102",
+     "use": "kantoorfunctie",
+     "areaM2": 245,
+     "bagId": "0363010000758505"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169084",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 100",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 842,
+     "bagId": "0363010000604619"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 237904890,
+     "lngLat": [
+      4.8923093,
+      52.3756802
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "100",
+      "addr:postcode": "1012SG",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "The Highlander",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.thehighlanderhotel.com/nl/hotel-citadel-is-the-highlander"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169145",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 96",
+     "use": "kantoorfunctie",
+     "areaM2": 360,
+     "bagId": "0363010001015067"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175119",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 94A",
+    "Nieuwezijds Voorburgwal 94B",
+    "Nieuwezijds Voorburgwal 94C",
+    "Nieuwezijds Voorburgwal 94D",
+    "Nieuwezijds Voorburgwal 94E",
+    "Nieuwezijds Voorburgwal 94F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000816997"
+    },
+    {
+     "address": "Spuistraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000816998"
+    },
+    {
+     "address": "Spuistraat 57C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000816999"
+    },
+    {
+     "address": "Spuistraat 57D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000817000"
+    },
+    {
+     "address": "Spuistraat 57E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000817001"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 94A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758495"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 94B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758496"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 94C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758497"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 94D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758498"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 94E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758499"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 94F",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758500"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175121",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 92",
+     "use": "logiesfunctie",
+     "areaM2": 324,
+     "bagId": "0363010000758481"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 237904886,
+     "lngLat": [
+      4.8925292,
+      52.3757913
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "92",
+      "addr:postcode": "1012SG",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "check_date": "2026-02-20",
+      "name": "Xplore Hostel Amsterdam",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hostel",
+      "website": "https://xplorehostel.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175235",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 90A",
+    "Nieuwezijds Voorburgwal 90B",
+    "Nieuwezijds Voorburgwal 90C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 90A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001164260"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3246674020,
+     "lngLat": [
+      4.8925906,
+      52.3758175
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "90",
+      "addr:postcode": "1012SG",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "cafe",
+      "cuisine": "spanish",
+      "name": "De Spaanse Ruiter",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3246685942,
+     "lngLat": [
+      4.8926698,
+      52.375874
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "88",
+      "addr:postcode": "1012SE",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Moussaïque",
+      "shop": "bakery",
+      "website": "http://www.moussaique.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "face": "monniken-4-12",
+ "image": "staging/block-face/monniken-4-12/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 936,
+ "height": 694,
+ "groundNAP": 1.268,
+ "heightM": 17.36,
+ "frame": {
+  "midRD": [
+   121794.3451875,
+   487361.7695833333
+  ],
+  "uRD": [
+   -0.9341399287745789,
+   0.3569069815358404
+  ],
+  "nRD": [
+   0.3569069815358404,
+   0.9341399287745789
+  ]
+ },
+ "x0M": -10.11,
+ "x1M": 13.29,
+ "date": "2025-01-14",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012177911",
+   "x0M": -10.11,
+   "x1M": -3.25,
+   "px": [
+    0,
+    274
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012177912",
+   "x0M": -3.25,
+   "x1M": 1.66,
+   "px": [
+    274,
+    471
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012177905",
+   "x0M": 1.66,
+   "x1M": 13.29,
+   "px": [
+    471,
+    936
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2022-06-27": 0,
+  "2025-07-03": 0,
+  "2025-01-14": 0,
+  "2019-01-14": 0,
+  "2020-04-21": 0,
+  "2017-03-29": 0,
+  "2021-12-27": 0,
+  "2017-11-17": 0,
+  "2016-06-09": 0,
+  "2023-03-13": 0,
+  "2025-01-08": 0,
+  "2017-03-27": 0,
+  "2018-05-08": 0,
+  "2016-08-17": 0,
+  "2019-01-15": 0,
+  "2022-04-26": 0,
+  "2021-03-08": 0,
+  "2019-05-10": 0,
+  "2020-01-10": 0,
+  "2022-12-15": 0,
+  "2021-09-15": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012177911",
+   "0363100012177912",
+   "0363100012177905"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 177911, 177912, 177905"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

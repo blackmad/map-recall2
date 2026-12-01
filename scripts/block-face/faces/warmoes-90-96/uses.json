@@ -1,0 +1,274 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177729",
+   "addresses": [
+    "Warmoesstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 96",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000862085"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1519491736,
+     "lngLat": [
+      4.8968609,
+      52.374537
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "96",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "amenity": "bar",
+      "name": "Stone's Cafe",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4268016496,
+     "lngLat": [
+      4.896958,
+      52.3744577
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101",
+      "addr:postcode": "1012HZ",
+      "addr:street": "Warmoesstraat",
+      "contact:instagram": "bodycult.nl",
+      "email": "warmoes@bodycult.nl",
+      "name": "Bodycult",
+      "opening_hours": "Mo-Su 11:00-22:00",
+      "phone": "+31 20 779 9254",
+      "shop": "tattoo",
+      "website": "https://www.bodycult.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177730",
+   "addresses": [
+    "Warmoesstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 94-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000952501"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268028250,
+     "lngLat": [
+      4.8969282,
+      52.3745736
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "94",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "amenity": "bar",
+      "name": "Big Shots",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177739",
+   "addresses": [
+    "Warmoesstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Beursstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000583639"
+    },
+    {
+     "address": "Warmoesstraat 92-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000944601"
+    },
+    {
+     "address": "Beursstraat 27A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012087009"
+    },
+    {
+     "address": "Beursstraat 27B",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012087010"
+    },
+    {
+     "address": "Beursstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012087011"
+    },
+    {
+     "address": "Beursstraat 27D",
+     "use": "kantoorfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012087012"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268028251,
+     "lngLat": [
+      4.8969796,
+      52.3746106
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "92",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "name": "Dolce & Gelato",
+      "shop": "confectionery",
+      "website": "http://www.dolceengelatobio.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177731",
+   "addresses": [
+    "Warmoesstraat 90A",
+    "Warmoesstraat 90D",
+    "Warmoesstraat 90B",
+    "Warmoesstraat 90C",
+    "Warmoesstraat 90E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 90A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000862078"
+    },
+    {
+     "address": "Warmoesstraat 90D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000862081"
+    },
+    {
+     "address": "Warmoesstraat 90B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001039897"
+    },
+    {
+     "address": "Warmoesstraat 90E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001039900"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1519491824,
+     "lngLat": [
+      4.897024,
+      52.3746491
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "90",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "amenity": "bar",
+      "check_date": "2025-02-13",
+      "contact:facebook": "EagleAmsterdam",
+      "contact:instagram": "EagleAmsterdam",
+      "darkroom": "yes",
+      "description": "Large gay bar with darkroom downstairs. Weekly and monthly events listed on website.",
+      "fetish:bdsm": "yes",
+      "fetish:cruising": "yes",
+      "lgbtq": "primary",
+      "name": "Eagle",
+      "opening_hours": "Th,Su 22:00-04:00; Fr-Sa 22:00-05:00",
+      "source": "own GPS survey (Garmin Etrex 30)",
+      "website": "https://www.eagleamsterdam.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4268016493,
+     "lngLat": [
+      4.8971693,
+      52.3746113
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "91",
+      "addr:postcode": "1012JH",
+      "addr:street": "Warmoesstraat",
+      "amenity": "cafe",
+      "contact:facebook": "Stonescafenightclub",
+      "contact:instagram": "stonesnightclub.ams",
+      "name": "Stones Cafe",
+      "name:it": "Stones",
+      "opening_hours": "Su-Th 09:00-01:00; Fr-Sa 09:00-03:00",
+      "phone": "+31 20 624 1406",
+      "website": "https://www.stonescafe.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    }
+   ]
+  }
+ ]
+}

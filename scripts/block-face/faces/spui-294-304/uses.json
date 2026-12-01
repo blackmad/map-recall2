@@ -1,0 +1,160 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172053",
+   "addresses": [
+    "Spuistraat 304"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 304",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003685091"
+    },
+    {
+     "address": "Spuistraat 304",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 295,
+     "bagId": "0363010012147881"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211288,
+     "lngLat": [
+      4.8886343,
+      52.3693981
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "304",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "cuisine": "basque",
+      "indoor_seating": "yes",
+      "name": "Sagardi",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 10 200 4317",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://sagardi.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172052",
+   "addresses": [
+    "Spuistraat 294",
+    "Spuistraat 296",
+    "Spuistraat 298",
+    "Spuistraat 300",
+    "Spuistraat 302"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 294",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1067,
+     "bagId": "0363010000817269"
+    },
+    {
+     "address": "Spuistraat 298-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817273"
+    },
+    {
+     "address": "Singel 359-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962106"
+    },
+    {
+     "address": "Spuistraat 294-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962177"
+    },
+    {
+     "address": "Spuistraat 296",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962179"
+    },
+    {
+     "address": "Spuistraat 300-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962180"
+    },
+    {
+     "address": "Vliegendesteeg 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000963227"
+    },
+    {
+     "address": "Vliegendesteeg 5",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000963228"
+    },
+    {
+     "address": "Vliegendesteeg 3",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 2950,
+     "bagId": "0363010000976751"
+    },
+    {
+     "address": "Spuistraat 294-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000975546"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1103394120,
+     "lngLat": [
+      4.8886397,
+      52.369578
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "294-302",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "cuisine": "dutch",
+      "name": "d'Vijff Vlieghen",
+      "note": "also entrance in Vliegende Steeg ?",
+      "url": "http://vijffvlieghen.nl",
+      "website": "http://www.d-vijffvlieghen.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

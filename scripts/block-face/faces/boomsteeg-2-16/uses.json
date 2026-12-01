@@ -1,0 +1,342 @@
+{
+ "street": "Boomsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177962",
+   "addresses": [
+    "Boomsteeg 10",
+    "Boomsteeg 12",
+    "Boomsteeg 14",
+    "Boomsteeg 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomsteeg 10",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000950845"
+    },
+    {
+     "address": "Boomsteeg 12",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000950846"
+    },
+    {
+     "address": "Boomsteeg 14",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000950847"
+    },
+    {
+     "address": "Boomsteeg 16",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000950848"
+    },
+    {
+     "address": "Zeedijk 98",
+     "use": "industriefunctie",
+     "areaM2": 86,
+     "bagId": "0363010000950849"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663386,
+     "lngLat": [
+      4.9002721,
+      52.3741556
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "94",
+      "addr:postcode": "1012BB",
+      "addr:street": "Zeedijk",
+      "amenity": "fast_food",
+      "name": "Billy Buns",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    },
+    {
+     "type": "node",
+     "id": 2725663408,
+     "lngLat": [
+      4.9002439,
+      52.3740476
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "98",
+      "addr:postcode": "1012BB",
+      "addr:street": "Zeedijk",
+      "amenity": "cafe",
+      "branch": "Amsterdam Zeedijk",
+      "brand": "YOYO!",
+      "brand:website": "https://www.yoyotea.nl",
+      "brand:wikidata": "Q136231871",
+      "check_date": "2025-02-19",
+      "cuisine": "bubble_tea",
+      "name": "YOYO!",
+      "opening_hours": "Mo-We,Su 12:00-20:00; Th 10:00-20:00; Fr-Sa 12:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.yoyofreshtea.com/shops/yoyo-amsterdam",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177986",
+   "addresses": [
+    "Boomsteeg 2",
+    "Boomsteeg 4",
+    "Boomsteeg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 19",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000758690"
+    },
+    {
+     "address": "Boomsteeg 4",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000758691"
+    },
+    {
+     "address": "Boomsteeg 6",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000758692"
+    },
+    {
+     "address": "Boomsteeg 2",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012575065"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725660862,
+     "lngLat": [
+      4.9001542,
+      52.3741911
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012BE",
+      "addr:street": "Boomsteeg",
+      "amenity": "brothel",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    },
+    {
+     "type": "node",
+     "id": 5531900153,
+     "lngLat": [
+      4.9000582,
+      52.3742409
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    },
+    {
+     "type": "node",
+     "id": 5531900155,
+     "lngLat": [
+      4.9000416,
+      52.374216
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "17",
+      "addr:postcode": "1012BE",
+      "addr:street": "Oudezijds Achterburgwal",
+      "amenity": "brothel",
+      "contact:email": "info@myredlight.nl",
+      "contact:facebook": "https://www.facebook.com/myredlightamsterdam",
+      "contact:linkedin": "http://www.linkedin.com/company/myredlight",
+      "contact:mastodon": "https://todon.nl/@myredlight",
+      "contact:peertube": "https://peertube.co.uk/accounts/myredlight",
+      "contact:phone": "+31 6 15121456",
+      "contact:twitter": "https://www.twitter.com/my_red_light",
+      "contact:website": "https://myredlight.nl/",
+      "description": "My Red Light is a non-profit window brothel situated in the Amsterdam red light district that has been established to promote better labour conditions for sex workers, to elevate their agency, to improve their treatment and to strengthen their rights.",
+      "level": "0",
+      "name": "Rooms belonging to My Red Light Foundation",
+      "opening_hours": "Tu-Su 10:00-05:00; Mo 20:00-05:00",
+      "source": "www.myredlight.nl;www.twitter.com/my_red_light;https://www.facebook.com/myredlightamsterdam/;https://www.linkedin.com/company/myredlight;https://todon.nl/@myredlight;https://peertube.co.uk/accounts/myredlight;https://g.page/my_red_light",
+      "start_date": "2017-02-17"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    },
+    {
+     "type": "node",
+     "id": 5531908326,
+     "lngLat": [
+      4.9001495,
+      52.3741316
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "contact:email": "info@myredlight.nl",
+      "contact:phone": "+31 6 15121456",
+      "contact:website": "https://myredlight.nl/",
+      "description": "My Red Light is a non-profit window brothel situated in the Amsterdam red light district that has been established to promote better labour conditions for sex workers, to elevate their agency, to improve their treatment and to strengthen their rights.",
+      "name": "Rooms belonging to My Red Light Foundation",
+      "source": "www.myredlight.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531908329,
+     "lngLat": [
+      4.8999903,
+      52.3741619
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "19",
+      "addr:postcode": "1012DA",
+      "addr:street": "Oudezijds Achterburgwal",
+      "amenity": "brothel",
+      "contact:email": "info@myredlight.nl",
+      "contact:facebook": "https://www.facebook.com/myredlightamsterdam",
+      "contact:linkedin": "http://www.linkedin.com/company/myredlight",
+      "contact:mastodon": "https://todon.nl/@myredlight",
+      "contact:peertube": "https://peertube.co.uk/accounts/myredlight",
+      "contact:phone": "+31 6 15121456",
+      "contact:twitter": "https://www.twitter.com/my_red_light",
+      "contact:website": "https://myredlight.nl/",
+      "description": "My Red Light is a non-profit window brothel situated in the Amsterdam red light district that has been established to promote better labour conditions for sex workers, to elevate their agency, to improve their treatment and to strengthen their rights.",
+      "level": "0",
+      "name": "Rooms belonging to My Red Light Foundation",
+      "opening_hours": "Tu-Su 10:00-05:00; Mo 20:00-05:00",
+      "source": "www.myredlight.nl;www.twitter.com/my_red_light;www.facebook.com/myredlightamsterdam;www.linkedin.com/company/myredlight;https://todon.nl/@myredlight;https://peertube.co.uk/accounts/myredlight;https://g.page/my_red_light",
+      "start_date": "2017-02-17"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531908331,
+     "lngLat": [
+      4.8999493,
+      52.3741286
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    },
+    {
+     "type": "node",
+     "id": 6765591194,
+     "lngLat": [
+      4.9000956,
+      52.3741864
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1A",
+      "addr:postcode": "1012BE",
+      "addr:street": "Boomsteeg",
+      "contact:email": "info@myredlight.nl",
+      "contact:facebook": "https://www.facebook.com/myredlightamsterdam",
+      "contact:linkedin": "http://www.linkedin.com/company/myredlight",
+      "contact:mastodon": "https://todon.nl/@myredlight",
+      "contact:peertube": "https://peertube.co.uk/accounts/myredlight",
+      "contact:phone": "+31 6 15121456",
+      "contact:twitter": "https://www.twitter.com/my_red_light",
+      "contact:website": "https://myredlight.nl/",
+      "description": "My Red Light is a non-profit window brothel situated in the Amsterdam red light district that has been established to promote better labour conditions for sex workers, to elevate their agency, to improve their treatment and to strengthen their rights.",
+      "name": "My Red Light Foundation | Stichting Eigen Raam",
+      "office": "ngo",
+      "opening_hours": "Tu-Su 10:00-05:00; Mo 20:00-05:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    },
+    {
+     "type": "node",
+     "id": 6765686248,
+     "lngLat": [
+      4.9001252,
+      52.3741766
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012BE",
+      "addr:street": "Boomsteeg",
+      "amenity": "brothel",
+      "contact:email": "info@myredlight.nl",
+      "contact:facebook": "https://www.facebook.com/myredlightamsterdam",
+      "contact:linkedin": "http://www.linkedin.com/company/myredlight",
+      "contact:mastodon": "https://todon.nl/@myredlight",
+      "contact:peertube": "https://peertube.co.uk/accounts/myredlight",
+      "contact:phone": "+31 6 15121456",
+      "contact:twitter": "https://www.twitter.com/my_red_light",
+      "contact:website": "https://myredlight.nl/",
+      "description": "My Red Light is a non-profit window brothel situated in the Amsterdam red light district that has been established to promote better labour conditions for sex workers, to elevate their agency, to improve their treatment and to strengthen their rights.",
+      "internet_access": "yes",
+      "internet_access:fee": "no",
+      "level": "0",
+      "name": "Rooms belonging to My Red Light Foundation",
+      "opening_hours": "Tu-Su 10:00-05:00; Mo 20:00-05:00",
+      "operator": "My Red Light Foundation | Stichting Eigen Raam",
+      "rooms": "1",
+      "source": "www.myredlight.nl;www.facebook.com/myredlightamsterdam;www.twitter.com/my_red_light;www.linkedin.com/company/myredlight;https://todon.nl/@myredlight;https://peertube.co.uk/accounts/myredlight;https://g.page/my_red_light",
+      "start_date": "2017-02-17"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    }
+   ]
+  }
+ ]
+}

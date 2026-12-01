@@ -1,0 +1,587 @@
+{
+ "street": "Sint Annendwarsstraat",
+ "seed": "0363100012179023",
+ "members": [
+  "0363100012179023",
+  "0363100012179022"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012171868 6.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012179026 6.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165370",
+   "reason": "frontage 87.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171796",
+   "reason": "frontage 79.1 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171797",
+   "reason": "frontage 88.0 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171798",
+   "reason": "frontage 92.0 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171800",
+   "reason": "frontage 83.0 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171803",
+   "reason": "frontage 90.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171804",
+   "reason": "frontage 61.1 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171870",
+   "reason": "frontage 88.1 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012165051",
+   "reason": "frontage 60.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171794",
+   "reason": "frontage 59.1 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171795",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171799",
+   "reason": "frontage 66.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171873",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171867"
+  },
+  {
+   "pandId": "0363100012171951",
+   "reason": "frontage 42.9 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171952",
+   "reason": "frontage 36.3 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171953",
+   "reason": "frontage 53.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171966",
+   "reason": "frontage 100.8 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171329",
+   "reason": "frontage 93.3 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171805",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012179022"
+  },
+  {
+   "pandId": "0363100012171806",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012178931"
+  },
+  {
+   "pandId": "0363100012171866",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171806"
+  },
+  {
+   "pandId": "0363100012171871",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012177737"
+  },
+  {
+   "pandId": "0363100012171875",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171869"
+  },
+  {
+   "pandId": "0363100012171876",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171871"
+  },
+  {
+   "pandId": "0363100012171882",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012179017"
+  },
+  {
+   "pandId": "0363100012171883",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171805"
+  },
+  {
+   "pandId": "0363100012171884",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012179017"
+  },
+  {
+   "pandId": "0363100012171885",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171871"
+  },
+  {
+   "pandId": "0363100012171886",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171871"
+  },
+  {
+   "pandId": "0363100012171887",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171871"
+  },
+  {
+   "pandId": "0363100012171950",
+   "reason": "frontage 35.5 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171963",
+   "reason": "frontage 56.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177699",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171805"
+  },
+  {
+   "pandId": "0363100012177700",
+   "reason": "frontage 89.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177702",
+   "reason": "frontage 92.6 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177703",
+   "reason": "frontage 93.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177704",
+   "reason": "frontage 91.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177723",
+   "reason": "frontage 31.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177724",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012165014",
+   "reason": "frontage 101.5 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012165015",
+   "reason": "frontage 78.0 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171801",
+   "reason": "frontage 70.5 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171878",
+   "reason": "frontage 84.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171880",
+   "reason": "frontage 82.9 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171881",
+   "reason": "frontage 79.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177732",
+   "reason": "frontage 51.8 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177733",
+   "reason": "frontage 77.0 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177735",
+   "reason": "frontage 52.6 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177740",
+   "reason": "frontage 71.8 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178235",
+   "reason": "frontage 52.1 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177725",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177726",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177727",
+   "reason": "frontage 47.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177728",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177729",
+   "reason": "frontage 53.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177730",
+   "reason": "frontage 55.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177734",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177739",
+   "reason": "frontage 57.3 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177741",
+   "reason": "frontage 52.1 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177742",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012177737"
+  },
+  {
+   "pandId": "0363100012177743",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012177744",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178227",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171868"
+  },
+  {
+   "pandId": "0363100012178228",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171805"
+  },
+  {
+   "pandId": "0363100012178229",
+   "reason": "frontage 33.5 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178230",
+   "reason": "frontage 35.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178231",
+   "reason": "frontage 35.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178232",
+   "reason": "frontage 84.8 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178233",
+   "reason": "frontage 86.1 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178234",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178277",
+   "reason": "frontage 104.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178293",
+   "reason": "frontage 110.3 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178294",
+   "reason": "frontage 102.0 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178296",
+   "reason": "frontage 89.9 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178298",
+   "reason": "frontage 88.0 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178299",
+   "reason": "frontage 81.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178300",
+   "reason": "frontage 82.9 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178394",
+   "reason": "frontage 103.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178395",
+   "reason": "frontage 110.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178398",
+   "reason": "frontage 94.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178469",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012178470"
+  },
+  {
+   "pandId": "0363100012178472",
+   "reason": "frontage 90.6 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178473",
+   "reason": "frontage 80.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178474",
+   "reason": "frontage 33.5 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178475",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012178470"
+  },
+  {
+   "pandId": "0363100012178289",
+   "reason": "frontage 77.8 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178290",
+   "reason": "frontage 78.6 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178291",
+   "reason": "frontage 80.1 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178297",
+   "reason": "frontage 104.3 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178302",
+   "reason": "frontage 98.8 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178303",
+   "reason": "frontage 98.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178396",
+   "reason": "frontage 102.8 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178924",
+   "reason": "frontage 83.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179030",
+   "reason": "frontage 86.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012185596",
+   "reason": "frontage 53.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179008",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012178931"
+  },
+  {
+   "pandId": "0363100012179032",
+   "reason": "frontage 33.3 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179033",
+   "reason": "frontage 54.1 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012252019",
+   "reason": "frontage 42.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012252020",
+   "reason": "frontage 46.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012253761",
+   "reason": "frontage 42.9 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012253907",
+   "reason": "frontage 77.5 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178477",
+   "reason": "frontage 62.5 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178931",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178932",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012178931"
+  },
+  {
+   "pandId": "0363100012179009",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012178931"
+  },
+  {
+   "pandId": "0363100012179010",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012178931"
+  },
+  {
+   "pandId": "0363100012179011",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012178931"
+  },
+  {
+   "pandId": "0363100012179014",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179015",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179016",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012178931"
+  },
+  {
+   "pandId": "0363100012179017",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012179025"
+  },
+  {
+   "pandId": "0363100012179018",
+   "reason": "sightline to Sint Annendwarsstraat crosses 0363100012171868"
+  },
+  {
+   "pandId": "0363100012179024",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179027",
+   "reason": "frontage 30.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012253729",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012178933",
+   "reason": "frontage 41.3 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179005",
+   "reason": "frontage 109.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179006",
+   "reason": "frontage 41.3 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179007",
+   "reason": "frontage 42.0 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179013",
+   "reason": "no frontage on Sint Annendwarsstraat: No footprint edge faces Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179019",
+   "reason": "frontage 49.5 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179020",
+   "reason": "frontage 45.9 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179021",
+   "reason": "frontage 37.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179028",
+   "reason": "frontage 41.7 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179029",
+   "reason": "frontage 37.4 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012179031",
+   "reason": "frontage 56.2 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012185597",
+   "reason": "frontage 60.9 m from Sint Annendwarsstraat"
+  },
+  {
+   "pandId": "0363100012171802",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171867",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171869",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171872",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177736",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178470",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178476",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179023",
+   "alongM": 0,
+   "widthM": 4.64,
+   "eavesM": 3.96,
+   "roofMaxM": 9.17,
+   "storeys3dbag": 3,
+   "builtYear": 1812,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012179022",
+   "alongM": 4.06,
+   "widthM": 3.48,
+   "eavesM": 3.63,
+   "roofMaxM": 10.2,
+   "storeys3dbag": 4,
+   "builtYear": 1863,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  }
+ ]
+}

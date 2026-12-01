@@ -1,0 +1,165 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175818",
+   "addresses": [
+    "Singel 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 133-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000809885"
+    },
+    {
+     "address": "Singel 133-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000809886"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175816",
+   "addresses": [
+    "Singel 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 135-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000809891"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180271",
+   "addresses": [
+    "Singel 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 137-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001172055"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180270",
+   "addresses": [
+    "Singel 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 139-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000809897"
+    },
+    {
+     "address": "Singel 139-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000937474"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180272",
+   "addresses": [
+    "Singel 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 141-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012067127"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175827",
+   "addresses": [
+    "Singel 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 143-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000809902"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175823",
+   "addresses": [
+    "Singel 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 145",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000809907"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175822",
+   "addresses": [
+    "Singel 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 147",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000809909"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168405",
+   "addresses": [
+    "Singel 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 149",
+     "use": "woonfunctie",
+     "areaM2": 242,
+     "bagId": "0363010000809912"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

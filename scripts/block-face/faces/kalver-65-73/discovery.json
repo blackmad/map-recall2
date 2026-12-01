@@ -1,0 +1,355 @@
+{
+ "street": "Kalverstraat",
+ "seed": "0363100012175308",
+ "members": [
+  "0363100012175308",
+  "0363100012175275",
+  "0363100012253838"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012175301 22.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012168348 27.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165124",
+   "reason": "sightline to Kalverstraat crosses 0363100012165125"
+  },
+  {
+   "pandId": "0363100012165127",
+   "reason": "sightline to Kalverstraat crosses 0363100012175338"
+  },
+  {
+   "pandId": "0363100012165130",
+   "reason": "frontage 85.7 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012167517",
+   "reason": "sightline to Kalverstraat crosses 0363100012165121"
+  },
+  {
+   "pandId": "0363100012167518",
+   "reason": "no frontage on Kalverstraat: No footprint edge faces Kalverstraat"
+  },
+  {
+   "pandId": "0363100012167519",
+   "reason": "frontage 39.1 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012167577",
+   "reason": "no frontage on Kalverstraat: No footprint edge faces Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168323",
+   "reason": "frontage 94.4 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168326",
+   "reason": "frontage 96.3 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168327",
+   "reason": "frontage 97.5 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168346",
+   "reason": "sightline to Kalverstraat crosses 0363100012168348"
+  },
+  {
+   "pandId": "0363100012168347",
+   "reason": "sightline to Kalverstraat crosses 0363100012168201"
+  },
+  {
+   "pandId": "0363100012168351",
+   "reason": "frontage 32.1 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168383",
+   "reason": "frontage 95.3 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168463",
+   "reason": "frontage 92.3 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168464",
+   "reason": "frontage 89.6 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168526",
+   "reason": "frontage 92.4 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168527",
+   "reason": "frontage 91.7 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168528",
+   "reason": "frontage 85.7 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012168530",
+   "reason": "frontage 81.9 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175268",
+   "reason": "frontage 35.8 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175269",
+   "reason": "frontage 35.8 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175273",
+   "reason": "sightline to Kalverstraat crosses 0363100012175301"
+  },
+  {
+   "pandId": "0363100012175274",
+   "reason": "sightline to Kalverstraat crosses 0363100012175308"
+  },
+  {
+   "pandId": "0363100012175276",
+   "reason": "frontage 31.7 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175277",
+   "reason": "frontage 30.5 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175300",
+   "reason": "sightline to Kalverstraat crosses 0363100012165125"
+  },
+  {
+   "pandId": "0363100012175303",
+   "reason": "sightline to Kalverstraat crosses 0363100012175301"
+  },
+  {
+   "pandId": "0363100012175304",
+   "reason": "sightline to Kalverstraat crosses 0363100012175298"
+  },
+  {
+   "pandId": "0363100012175305",
+   "reason": "sightline to Kalverstraat crosses 0363100012175301"
+  },
+  {
+   "pandId": "0363100012175306",
+   "reason": "sightline to Kalverstraat crosses 0363100012175308"
+  },
+  {
+   "pandId": "0363100012175307",
+   "reason": "sightline to Kalverstraat crosses 0363100012175275"
+  },
+  {
+   "pandId": "0363100012175309",
+   "reason": "sightline to Kalverstraat crosses 0363100012175275"
+  },
+  {
+   "pandId": "0363100012175312",
+   "reason": "sightline to Kalverstraat crosses 0363100012175311"
+  },
+  {
+   "pandId": "0363100012175317",
+   "reason": "sightline to Kalverstraat crosses 0363100012175339"
+  },
+  {
+   "pandId": "0363100012175353",
+   "reason": "sightline to Kalverstraat crosses 0363100012175340"
+  },
+  {
+   "pandId": "0363100012175354",
+   "reason": "sightline to Kalverstraat crosses 0363100012175339"
+  },
+  {
+   "pandId": "0363100012175636",
+   "reason": "frontage 49.0 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175714",
+   "reason": "sightline to Kalverstraat crosses 0363100012165122"
+  },
+  {
+   "pandId": "0363100012175716",
+   "reason": "frontage 57.4 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175886",
+   "reason": "sightline to Kalverstraat crosses 0363100012175715"
+  },
+  {
+   "pandId": "0363100012175889",
+   "reason": "frontage 74.7 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175891",
+   "reason": "frontage 37.4 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175955",
+   "reason": "frontage 72.9 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175956",
+   "reason": "frontage 67.4 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175957",
+   "reason": "frontage 37.3 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012175959",
+   "reason": "frontage 45.4 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012243483",
+   "reason": "frontage 81.7 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012253738",
+   "reason": "sightline to Kalverstraat crosses 0363100012175339"
+  },
+  {
+   "pandId": "0363100012253837",
+   "reason": "sightline to Kalverstraat crosses 0363100012175275"
+  },
+  {
+   "pandId": "0363100012253951",
+   "reason": "frontage 97.0 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012253962",
+   "reason": "frontage 116.9 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012571538",
+   "reason": "frontage 37.7 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012571539",
+   "reason": "frontage 35.8 m from Kalverstraat"
+  },
+  {
+   "pandId": "0363100012165121",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165122",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165123",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167568",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167569",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167570",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168198",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168287",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175313",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175355",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175633",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175634",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175715",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175885",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175958",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176767",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253747",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253748",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253832",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175308",
+   "alongM": 0,
+   "widthM": 16.72,
+   "eavesM": 12.8,
+   "roofMaxM": 17.84,
+   "storeys3dbag": 0,
+   "builtYear": 1686,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175275",
+   "alongM": 14.3,
+   "widthM": 11.88,
+   "eavesM": 19.99,
+   "roofMaxM": 23.25,
+   "storeys3dbag": 0,
+   "builtYear": 1719,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012253838",
+   "alongM": 23.04,
+   "widthM": 5.69,
+   "eavesM": 12.26,
+   "roofMaxM": 15.23,
+   "storeys3dbag": 0,
+   "builtYear": 1886,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

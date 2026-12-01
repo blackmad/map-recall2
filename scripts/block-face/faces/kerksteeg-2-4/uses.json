@@ -1,0 +1,163 @@
+{
+ "street": "Enge Kerksteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178479",
+   "addresses": [
+    "Enge Kerksteeg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Enge Kerksteeg 2",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001956387"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866626957,
+     "lngLat": [
+      4.8977103,
+      52.3747594
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes",
+      "level": "0"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "node",
+     "id": 4866626958,
+     "lngLat": [
+      4.8976184,
+      52.3746713
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes",
+      "level": "0"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "node",
+     "id": 4866626964,
+     "lngLat": [
+      4.8978239,
+      52.3747307
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012GV",
+      "addr:street": "Enge Kerksteeg",
+      "contact:website": "https://www.pic-amsterdam.com",
+      "description": "Information for tourists, customers and sex workers about prostitution in the red light district",
+      "information": "office",
+      "level": "0",
+      "name": "Prostitutie Informatie Centrum",
+      "name:en": "Prostitution Information Centre",
+      "opening_hours": "We,Th,Fr 10:00-17:00; Sa 10:00-19:00; Su,PH off",
+      "short_name": "PIC",
+      "tourism": "information",
+      "wikidata": "Q7250999",
+      "wikimedia_commons": "Category:Prostitution Information Center",
+      "wikipedia": "nl:Prostitutie Informatie Centrum"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "node",
+     "id": 5657107953,
+     "lngLat": [
+      4.8978299,
+      52.3747458
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012GV",
+      "addr:street": "Enge Kerksteeg",
+      "amenity": "social_facility",
+      "check_date": "2026-01-23",
+      "contact:website": "https://wijzijnproud.nl",
+      "description:en": "Dutch Union for Sex workers",
+      "description:nl": "Belangenvereniging voor en door sekswerkers",
+      "level": "0",
+      "name": "PROUD",
+      "opening_hours": "Mo,Tu 11:00-17:00",
+      "social_facility": "outreach",
+      "social_facility:for": "prostitutes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178480",
+   "addresses": [
+    "Enge Kerksteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Enge Kerksteeg 4",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001015019"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866626957,
+     "lngLat": [
+      4.8977103,
+      52.3747594
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes",
+      "level": "0"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "node",
+     "id": 4866626958,
+     "lngLat": [
+      4.8976184,
+      52.3746713
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes",
+      "level": "0"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    }
+   ]
+  }
+ ]
+}

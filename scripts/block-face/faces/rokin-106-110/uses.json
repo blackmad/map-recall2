@@ -1,0 +1,115 @@
+{
+ "street": "Rokin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175267",
+   "addresses": [
+    "Rokin 108",
+    "Rokin 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 110",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000795834"
+    },
+    {
+     "address": "Rokin 108",
+     "use": "industriefunctie",
+     "areaM2": 52,
+     "bagId": "0363010012084038"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000399,
+     "lngLat": [
+      4.8917673,
+      52.3690962
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "110",
+      "addr:postcode": "1012LA",
+      "addr:street": "Rokin",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175266",
+   "addresses": [
+    "Rokin 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 106",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000795823"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000384,
+     "lngLat": [
+      4.8918387,
+      52.3692762
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "104-H",
+      "addr:postcode": "1012KZ",
+      "addr:street": "Rokin",
+      "name": "popcult",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    },
+    {
+     "type": "node",
+     "id": 2724000386,
+     "lngLat": [
+      4.8917957,
+      52.3691772
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "106",
+      "addr:postcode": "1012LA",
+      "addr:street": "Rokin",
+      "name": "Q & Q III Tabak En Souveniers",
+      "opening_hours": "Mo-Su 08:00-20:00",
+      "phone": "+31 20 622 5221",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

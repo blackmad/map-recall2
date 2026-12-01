@@ -1,0 +1,150 @@
+{
+ "street": "Bloedstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171946",
+   "addresses": [
+    "Bloedstraat 1",
+    "Bloedstraat 3",
+    "Bloedstraat 3A",
+    "Bloedstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bloedstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000944227"
+    },
+    {
+     "address": "Bloedstraat 1",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000944228"
+    },
+    {
+     "address": "Bloedstraat 5",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001006724"
+    },
+    {
+     "address": "Bloedstraat 3A",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001006725"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725660861,
+     "lngLat": [
+      4.8989037,
+      52.3730624
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012BS",
+      "addr:street": "Bloedstraat",
+      "amenity": "brothel",
+      "name:signed": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725662699,
+     "lngLat": [
+      4.8989627,
+      52.3730357
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012BS",
+      "addr:street": "Bloedstraat",
+      "amenity": "brothel",
+      "name:signed": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725662840,
+     "lngLat": [
+      4.8990069,
+      52.3730269
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012BS",
+      "addr:street": "Bloedstraat",
+      "amenity": "brothel",
+      "name:signed": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171853",
+   "addresses": [
+    "Bloedstraat 7A",
+    "Bloedstraat 7B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bloedstraat 7A",
+     "use": "winkelfunctie",
+     "areaM2": 10,
+     "bagId": "0363010000588372"
+    },
+    {
+     "address": "Bloedstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000756945"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531930116,
+     "lngLat": [
+      4.8990791,
+      52.372999
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "name:signed": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

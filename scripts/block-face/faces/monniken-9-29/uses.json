@@ -1,0 +1,372 @@
+{
+ "street": "Monnikenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177942",
+   "addresses": [
+    "Monnikenstraat 9",
+    "Monnikenstraat 13B",
+    "Monnikenstraat 13C",
+    "Monnikenstraat 13D",
+    "Monnikenstraat 13F",
+    "Monnikenstraat 13G",
+    "Monnikenstraat 13H",
+    "Monnikenstraat 13A",
+    "Monnikenstraat 13E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 9",
+     "use": "industriefunctie",
+     "areaM2": 252,
+     "bagId": "0363010000807368"
+    },
+    {
+     "address": "Monnikenstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000807374"
+    },
+    {
+     "address": "Monnikenstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000807375"
+    },
+    {
+     "address": "Monnikenstraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000807379"
+    },
+    {
+     "address": "Monnikenstraat 13F",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000807381"
+    },
+    {
+     "address": "Monnikenstraat 13G",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000807382"
+    },
+    {
+     "address": "Monnikenstraat 13H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000807383"
+    },
+    {
+     "address": "Monnikenstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000949090"
+    },
+    {
+     "address": "Monnikenstraat 13E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000984841"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177937",
+   "addresses": [
+    "Monnikenstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 15-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000746142"
+    },
+    {
+     "address": "Monnikenstraat 15-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012098624"
+    },
+    {
+     "address": "Monnikenstraat 15-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012098625"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531926331,
+     "lngLat": [
+      4.8996577,
+      52.37318
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "The Old Wembley",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177959",
+   "addresses": [
+    "Monnikenstraat 19A",
+    "Monnikenstraat 19C",
+    "Monnikenstraat 19D",
+    "Monnikenstraat 19E",
+    "Monnikenstraat 19G",
+    "Monnikenstraat 19B",
+    "Monnikenstraat 19F",
+    "Monnikenstraat 19",
+    "Monnikenstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005207"
+    },
+    {
+     "address": "Monnikenstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005208"
+    },
+    {
+     "address": "Monnikenstraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005209"
+    },
+    {
+     "address": "Monnikenstraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005210"
+    },
+    {
+     "address": "Monnikenstraat 19G",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005211"
+    },
+    {
+     "address": "Monnikenstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005212"
+    },
+    {
+     "address": "Monnikenstraat 19F",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001005213"
+    },
+    {
+     "address": "Monnikenstraat 19",
+     "use": "logiesfunctie",
+     "areaM2": 594,
+     "bagId": "0363010012086798"
+    },
+    {
+     "address": "Monnikenstraat 21",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 260,
+     "bagId": "0363010012086799"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725660993,
+     "lngLat": [
+      4.8996965,
+      52.3730747
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012BP",
+      "addr:street": "Monnikenstraat",
+      "amenity": "fast_food",
+      "name": "Fifty",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    },
+    {
+     "type": "node",
+     "id": 5531926330,
+     "lngLat": [
+      4.8997906,
+      52.3731722
+     ],
+     "tags": {
+      "name": "TheMonkApartHotel.com",
+      "tourism": "hotel",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11245874937,
+     "lngLat": [
+      4.8997248,
+      52.3730874
+     ],
+     "tags": {
+      "addr:housenumber": "12",
+      "addr:postcode": "1012BP",
+      "addr:street": "Monnikenstraat",
+      "amenity": "fast_food",
+      "name": "Juicy Kebab",
+      "website": "https://juicykebab.amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177929",
+   "addresses": [
+    "Monnikenstraat 23",
+    "Monnikenstraat 23A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000746152"
+    },
+    {
+     "address": "Monnikenstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012607709"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177944",
+   "addresses": [
+    "Monnikenstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 25-H",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000746163"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531926332,
+     "lngLat": [
+      4.8999462,
+      52.3731018
+     ],
+     "tags": {
+      "name": "Jenny Coiffeur",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177931",
+   "addresses": [
+    "Monnikenstraat 27",
+    "Monnikenstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001011585"
+    },
+    {
+     "address": "Monnikenstraat 29",
+     "use": "winkelfunctie",
+     "areaM2": 19,
+     "bagId": "0363010001011586"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 866615738,
+     "lngLat": [
+      4.8999587,
+      52.3730136
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "dammie sandwiches & coffee"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    },
+    {
+     "type": "node",
+     "id": 2725662640,
+     "lngLat": [
+      4.9000635,
+      52.3730852
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29",
+      "addr:postcode": "1012BP",
+      "addr:street": "Monnikenstraat",
+      "check_date": "2023-10-16",
+      "name": "C&N",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

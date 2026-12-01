@@ -1,0 +1,94 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176320",
+   "addresses": [
+    "Singel 349"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 349",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000810202"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176319",
+   "addresses": [
+    "Singel 351",
+    "Singel 353",
+    "Singel 353A",
+    "Singel 353B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 351",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000810204"
+    },
+    {
+     "address": "Singel 353",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000810206"
+    },
+    {
+     "address": "Singel 353A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012163708"
+    },
+    {
+     "address": "Singel 353B",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012163709"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176318",
+   "addresses": [
+    "Singel 355"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 355-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962105"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172042",
+   "addresses": [
+    "Singel 357"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 357",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000810211"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

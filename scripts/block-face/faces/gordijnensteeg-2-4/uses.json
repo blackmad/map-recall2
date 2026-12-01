@@ -1,0 +1,90 @@
+{
+ "street": "Gordijnensteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171947",
+   "addresses": [
+    "Gordijnensteeg 4A",
+    "Gordijnensteeg 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gordijnensteeg 4A",
+     "use": "winkelfunctie",
+     "areaM2": 346,
+     "bagId": "0363010001008699"
+    },
+    {
+     "address": "Gordijnensteeg 4B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001008700"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662821,
+     "lngLat": [
+      4.8990799,
+      52.3730632
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4A",
+      "addr:postcode": "1012BT",
+      "addr:street": "Gordijnensteeg",
+      "amenity": "brothel",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177945",
+   "addresses": [
+    "Gordijnensteeg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gordijnensteeg 2",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000647383"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662365,
+     "lngLat": [
+      4.8991089,
+      52.3730992
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012BT",
+      "addr:street": "Gordijnensteeg",
+      "amenity": "brothel",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

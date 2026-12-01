@@ -1,0 +1,222 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171859",
+   "addresses": [
+    "Oudezijds Achterburgwal 59A",
+    "Oudezijds Achterburgwal 59B",
+    "Oudezijds Achterburgwal 59C",
+    "Oudezijds Achterburgwal 59D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gordijnensteeg 2A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000995565"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 59A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001007949"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 59B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001007950"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 59C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001007951"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 59D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001007952"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531937101,
+     "lngLat": [
+      4.898982,
+      52.3732533
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13239873457,
+     "lngLat": [
+      4.8990742,
+      52.3732396
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13239873458,
+     "lngLat": [
+      4.8991809,
+      52.3732134
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171945",
+   "addresses": [
+    "Oudezijds Achterburgwal 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 61-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 387,
+     "bagId": "0363010001955794"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 61-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 436,
+     "bagId": "0363010001955795"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531919060,
+     "lngLat": [
+      4.8989149,
+      52.373196
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Red Light Bar"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171856",
+   "addresses": [
+    "Oudezijds Achterburgwal 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 63",
+     "use": "industriefunctie",
+     "areaM2": 452,
+     "bagId": "0363010000758980"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171845",
+   "addresses": [
+    "Oudezijds Achterburgwal 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 65-H",
+     "use": "industriefunctie",
+     "areaM2": 75,
+     "bagId": "0363010000758982"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531919062,
+     "lngLat": [
+      4.8988356,
+      52.3731087
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "name:signed": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178292",
+   "addresses": [
+    "Oudezijds Achterburgwal 67A",
+    "Oudezijds Achterburgwal 67B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 67A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001009656"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 67B",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009657"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531919061,
+     "lngLat": [
+      4.8988144,
+      52.3730832
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "name:signed": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

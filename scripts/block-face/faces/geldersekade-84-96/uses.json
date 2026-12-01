@@ -1,0 +1,339 @@
+{
+ "street": "Geldersekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172015",
+   "addresses": [
+    "Geldersekade 96A",
+    "Geldersekade 96B",
+    "Geldersekade 96C",
+    "Geldersekade 96D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 96A",
+     "use": "winkelfunctie",
+     "areaM2": 123,
+     "bagId": "0363010001012519"
+    },
+    {
+     "address": "Geldersekade 96B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001012520"
+    },
+    {
+     "address": "Geldersekade 96C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001012521"
+    },
+    {
+     "address": "Geldersekade 96D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001012522"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531598963,
+     "lngLat": [
+      4.9007168,
+      52.3738476
+     ],
+     "tags": {
+      "books": "comic",
+      "check_date": "2024-08-20",
+      "name": "Henk",
+      "shop": "books",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171324",
+   "addresses": [
+    "Geldersekade 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 94-H",
+     "use": "winkelfunctie",
+     "areaM2": 213,
+     "bagId": "0363010000642740"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170938",
+   "addresses": [
+    "Geldersekade 90",
+    "Geldersekade 92A",
+    "Geldersekade 92B",
+    "Geldersekade 92C",
+    "Geldersekade 92D",
+    "Geldersekade 92E",
+    "Geldersekade 92F",
+    "Geldersekade 92G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 92A",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010001044445"
+    },
+    {
+     "address": "Geldersekade 92B",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001044446"
+    },
+    {
+     "address": "Geldersekade 92C",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001044447"
+    },
+    {
+     "address": "Geldersekade 92D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001044448"
+    },
+    {
+     "address": "Geldersekade 92E",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001044449"
+    },
+    {
+     "address": "Geldersekade 92F",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010001044450"
+    },
+    {
+     "address": "Geldersekade 90",
+     "use": "winkelfunctie",
+     "areaM2": 458,
+     "bagId": "0363010001044451"
+    },
+    {
+     "address": "Geldersekade 92G",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001170035"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 866516428,
+     "lngLat": [
+      4.9007231,
+      52.3740031
+     ],
+     "tags": {
+      "check_date": "2024-08-20",
+      "name": "Wah Nam Hong",
+      "origin": "asian",
+      "shop": "supermarket",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182475",
+   "addresses": [
+    "Geldersekade 86",
+    "Geldersekade 88D",
+    "Geldersekade 88H",
+    "Geldersekade 88N",
+    "Geldersekade 88A",
+    "Geldersekade 88B",
+    "Geldersekade 88C",
+    "Geldersekade 88E",
+    "Geldersekade 88F",
+    "Geldersekade 88G",
+    "Geldersekade 88K",
+    "Geldersekade 88L",
+    "Geldersekade 88M",
+    "Geldersekade 88P",
+    "Geldersekade 88R",
+    "Geldersekade 88S"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 86",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000642716"
+    },
+    {
+     "address": "Geldersekade 88H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000642726"
+    },
+    {
+     "address": "Geldersekade 88N",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000642727"
+    },
+    {
+     "address": "Zeedijk 89",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000879338"
+    },
+    {
+     "address": "Geldersekade 88E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000983717"
+    },
+    {
+     "address": "Geldersekade 88F",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000983718"
+    },
+    {
+     "address": "Geldersekade 88G",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000983719"
+    },
+    {
+     "address": "Geldersekade 88K",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000983720"
+    },
+    {
+     "address": "Geldersekade 88L",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000983721"
+    },
+    {
+     "address": "Geldersekade 88M",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000983722"
+    },
+    {
+     "address": "Geldersekade 88P",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000983771"
+    },
+    {
+     "address": "Geldersekade 88R",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000983772"
+    },
+    {
+     "address": "Geldersekade 88S",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000983773"
+    }
+   ],
+   "units": 21,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12081392358,
+     "lngLat": [
+      4.9004973,
+      52.3742254
+     ],
+     "tags": {
+      "amenity": "marketplace",
+      "check_date": "2024-07-29",
+      "name": "Nishi Japanese Mini Mall"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182294",
+   "addresses": [
+    "Geldersekade 84A",
+    "Geldersekade 84B",
+    "Geldersekade 84C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 84A",
+     "use": "winkelfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001172714"
+    },
+    {
+     "address": "Geldersekade 84B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001172715"
+    },
+    {
+     "address": "Geldersekade 84C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010001172716"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663326,
+     "lngLat": [
+      4.9008588,
+      52.3742119
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "84A",
+      "addr:postcode": "1012BL",
+      "addr:street": "Geldersekade",
+      "amenity": "pharmacy",
+      "healthcare": "pharmacy",
+      "name": "Apotheek H.W. van der Meulen",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

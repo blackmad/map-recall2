@@ -1,0 +1,85 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175506",
+   "addresses": [
+    "Spuistraat 297A",
+    "Spuistraat 297B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 297A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000817271"
+    },
+    {
+     "address": "Spuistraat 297B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000817272"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6401788685,
+     "lngLat": [
+      4.8888766,
+      52.3691055
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "indoor_seating": "yes",
+      "name": "Chipsy King",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175507",
+   "addresses": [
+    "Spuistraat 299"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 299",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000817275"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6401788585,
+     "lngLat": [
+      4.888876,
+      52.3690517
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Tapas Bar",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

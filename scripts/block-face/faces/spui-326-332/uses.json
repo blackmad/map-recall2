@@ -1,0 +1,180 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177125",
+   "addresses": [
+    "Spuistraat 332A",
+    "Spuistraat 332E",
+    "Spuistraat 332B",
+    "Spuistraat 332C",
+    "Spuistraat 332D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 332A",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000604741"
+    },
+    {
+     "address": "Spuistraat 332E",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000817309"
+    },
+    {
+     "address": "Spuistraat 332B",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000817310"
+    },
+    {
+     "address": "Spuistraat 332C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000817311"
+    },
+    {
+     "address": "Spuistraat 332D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000817312"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211903,
+     "lngLat": [
+      4.8885712,
+      52.3689379
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "332E",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "amenity": "fast_food",
+      "cuisine": "burger;kebab",
+      "name": "Snack Bar Spui",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176925",
+   "addresses": [
+    "Spuistraat 328",
+    "Spuistraat 330"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 330-H",
+     "use": "winkelfunctie",
+     "areaM2": 296,
+     "bagId": "0363010001018295"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211858,
+     "lngLat": [
+      4.8885793,
+      52.3689928
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "330-H",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "name": "Gastrovino",
+      "old_name": "Profiles Hair & Body Spa",
+      "old_name_1": "Dutch delicacy",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176928",
+   "addresses": [
+    "Spuistraat 326D",
+    "Spuistraat 326A",
+    "Spuistraat 326B",
+    "Spuistraat 326C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 326D",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000817299"
+    },
+    {
+     "address": "Spuistraat 326A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000817300"
+    },
+    {
+     "address": "Spuistraat 326B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000817301"
+    },
+    {
+     "address": "Spuistraat 326C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000817302"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211771,
+     "lngLat": [
+      4.8885766,
+      52.3690616
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "326A",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "amenity": "pub",
+      "check_date": "2023-06-27",
+      "name": "Lange Leo",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cafelangeleo.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

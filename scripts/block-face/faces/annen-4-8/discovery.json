@@ -1,0 +1,459 @@
+{
+ "street": "Sint Annenstraat",
+ "seed": "0363100012171951",
+ "members": [
+  "0363100012179032",
+  "0363100012171951"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012179008 7.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165293",
+   "reason": "frontage 101.8 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012165370",
+   "reason": "frontage 73.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012165687",
+   "reason": "frontage 39.7 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171796",
+   "reason": "frontage 67.6 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171797",
+   "reason": "frontage 87.2 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171798",
+   "reason": "frontage 88.6 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171800",
+   "reason": "frontage 81.9 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171803",
+   "reason": "frontage 85.9 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171804",
+   "reason": "frontage 45.6 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171870",
+   "reason": "frontage 81.1 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012168052",
+   "reason": "frontage 111.5 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171794",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171951"
+  },
+  {
+   "pandId": "0363100012171795",
+   "reason": "frontage 63.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171799",
+   "reason": "frontage 35.4 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171873",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171802"
+  },
+  {
+   "pandId": "0363100012171952",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171951"
+  },
+  {
+   "pandId": "0363100012171953",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171951"
+  },
+  {
+   "pandId": "0363100012171966",
+   "reason": "frontage 62.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171805",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012179017"
+  },
+  {
+   "pandId": "0363100012171866",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171806"
+  },
+  {
+   "pandId": "0363100012171867",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171802"
+  },
+  {
+   "pandId": "0363100012171868",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012179022"
+  },
+  {
+   "pandId": "0363100012171869",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171802"
+  },
+  {
+   "pandId": "0363100012171871",
+   "reason": "frontage 32.1 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171872",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171802"
+  },
+  {
+   "pandId": "0363100012171874",
+   "reason": "frontage 30.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171875",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171802"
+  },
+  {
+   "pandId": "0363100012171876",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012179017"
+  },
+  {
+   "pandId": "0363100012171882",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171884"
+  },
+  {
+   "pandId": "0363100012171883",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171882"
+  },
+  {
+   "pandId": "0363100012171885",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171805"
+  },
+  {
+   "pandId": "0363100012171886",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171882"
+  },
+  {
+   "pandId": "0363100012171887",
+   "reason": "frontage 30.6 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171963",
+   "reason": "frontage 106.5 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177699",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171882"
+  },
+  {
+   "pandId": "0363100012177723",
+   "reason": "frontage 79.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177724",
+   "reason": "frontage 80.3 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177725",
+   "reason": "frontage 83.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177726",
+   "reason": "frontage 78.4 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177727",
+   "reason": "frontage 94.9 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177728",
+   "reason": "frontage 89.9 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177729",
+   "reason": "frontage 80.2 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177730",
+   "reason": "frontage 86.6 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171801",
+   "reason": "frontage 70.5 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012171878",
+   "reason": "frontage 59.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012178924",
+   "reason": "frontage 82.7 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179030",
+   "reason": "frontage 81.2 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177732",
+   "reason": "frontage 62.8 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177733",
+   "reason": "frontage 61.5 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177735",
+   "reason": "frontage 57.1 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177740",
+   "reason": "frontage 82.1 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012178235",
+   "reason": "frontage 71.1 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177734",
+   "reason": "frontage 76.3 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177736",
+   "reason": "frontage 39.8 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177737",
+   "reason": "frontage 35.1 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177739",
+   "reason": "frontage 92.2 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177741",
+   "reason": "frontage 101.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177742",
+   "reason": "frontage 35.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177743",
+   "reason": "frontage 90.1 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012177744",
+   "reason": "frontage 85.7 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012178227",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171883"
+  },
+  {
+   "pandId": "0363100012178228",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171882"
+  },
+  {
+   "pandId": "0363100012178229",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171882"
+  },
+  {
+   "pandId": "0363100012178234",
+   "reason": "frontage 45.3 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012178469",
+   "reason": "frontage 66.5 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012178470",
+   "reason": "frontage 62.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012178474",
+   "reason": "frontage 88.9 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012178476",
+   "reason": "frontage 66.2 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179014",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171806"
+  },
+  {
+   "pandId": "0363100012179015",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171806"
+  },
+  {
+   "pandId": "0363100012179018",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012179017"
+  },
+  {
+   "pandId": "0363100012179022",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012179025"
+  },
+  {
+   "pandId": "0363100012179023",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012179022"
+  },
+  {
+   "pandId": "0363100012179026",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012179025"
+  },
+  {
+   "pandId": "0363100012179027",
+   "reason": "frontage 30.6 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012178933",
+   "reason": "frontage 41.3 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179006",
+   "reason": "frontage 41.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179007",
+   "reason": "frontage 40.8 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179013",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171806"
+  },
+  {
+   "pandId": "0363100012179019",
+   "reason": "frontage 46.2 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179020",
+   "reason": "frontage 42.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179021",
+   "reason": "frontage 31.2 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179028",
+   "reason": "frontage 41.5 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179029",
+   "reason": "frontage 36.6 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179031",
+   "reason": "frontage 53.5 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012180387",
+   "reason": "frontage 92.2 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012180388",
+   "reason": "frontage 85.1 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012180390",
+   "reason": "frontage 85.2 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012180391",
+   "reason": "frontage 90.5 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012180392",
+   "reason": "frontage 90.9 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012180393",
+   "reason": "frontage 90.2 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012185596",
+   "reason": "frontage 53.0 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012179033",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012171951"
+  },
+  {
+   "pandId": "0363100012252019",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012252020"
+  },
+  {
+   "pandId": "0363100012252020",
+   "reason": "sightline to Sint Annenstraat crosses 0363100012253761"
+  },
+  {
+   "pandId": "0363100012253907",
+   "reason": "frontage 66.4 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012253729",
+   "reason": "frontage 77.9 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012185597",
+   "reason": "frontage 59.4 m from Sint Annenstraat"
+  },
+  {
+   "pandId": "0363100012165051",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171802",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171884",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179017",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179025",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253761",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012179032",
+   "alongM": -16.62,
+   "widthM": 9.81,
+   "eavesM": 12.37,
+   "roofMaxM": 14.34,
+   "storeys3dbag": 4,
+   "builtYear": 2005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171951",
+   "alongM": 0,
+   "widthM": 23.42,
+   "eavesM": 13.08,
+   "roofMaxM": 17.71,
+   "storeys3dbag": 5,
+   "builtYear": 2005,
+   "uncertainty": []
+  }
+ ]
+}

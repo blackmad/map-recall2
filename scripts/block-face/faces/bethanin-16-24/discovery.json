@@ -1,0 +1,732 @@
+{
+ "street": "Bethaniënstraat",
+ "seed": "0363100012178532",
+ "members": [
+  "0363100012178381",
+  "0363100012178533",
+  "0363100012178532"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012178381 (face continues: 178308)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012178209 10.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165008",
+   "reason": "frontage 65.3 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012165009",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178532"
+  },
+  {
+   "pandId": "0363100012165010",
+   "reason": "frontage 44.6 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012165011",
+   "reason": "frontage 37.4 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012165012",
+   "reason": "frontage 44.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012165013",
+   "reason": "frontage 35.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012165016",
+   "reason": "frontage 83.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012165017",
+   "reason": "frontage 78.9 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012165371",
+   "reason": "frontage 100.7 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171204",
+   "reason": "frontage 68.4 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171206",
+   "reason": "frontage 66.9 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171209",
+   "reason": "frontage 49.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171210",
+   "reason": "frontage 69.3 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171211",
+   "reason": "frontage 69.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171212",
+   "reason": "frontage 53.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171214",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171250"
+  },
+  {
+   "pandId": "0363100012171215",
+   "reason": "frontage 40.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171235",
+   "reason": "frontage 36.1 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171237",
+   "reason": "frontage 44.6 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171242",
+   "reason": "frontage 38.4 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171243",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171248",
+   "reason": "frontage 67.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171250",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178378"
+  },
+  {
+   "pandId": "0363100012171251",
+   "reason": "frontage 48.1 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171252",
+   "reason": "frontage 67.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171253",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171250"
+  },
+  {
+   "pandId": "0363100012171629",
+   "reason": "frontage 44.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171630",
+   "reason": "frontage 35.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171631",
+   "reason": "frontage 35.4 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171632",
+   "reason": "frontage 35.6 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171633",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178382"
+  },
+  {
+   "pandId": "0363100012171634",
+   "reason": "frontage 35.7 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171635",
+   "reason": "frontage 82.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171636",
+   "reason": "frontage 40.9 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171637",
+   "reason": "frontage 74.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171638",
+   "reason": "frontage 40.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171701",
+   "reason": "frontage 45.1 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171702",
+   "reason": "frontage 41.4 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171703",
+   "reason": "frontage 34.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171704",
+   "reason": "frontage 62.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171705",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171633"
+  },
+  {
+   "pandId": "0363100012171706",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171633"
+  },
+  {
+   "pandId": "0363100012171707",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171633"
+  },
+  {
+   "pandId": "0363100012171708",
+   "reason": "frontage 58.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171709",
+   "reason": "frontage 82.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171710",
+   "reason": "frontage 66.4 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171711",
+   "reason": "frontage 70.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171731",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178388"
+  },
+  {
+   "pandId": "0363100012171732",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012171789",
+   "reason": "frontage 42.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171791",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012171792",
+   "reason": "frontage 47.1 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012177900",
+   "reason": "frontage 82.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012177901",
+   "reason": "frontage 82.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178195",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178196"
+  },
+  {
+   "pandId": "0363100012178198",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178199"
+  },
+  {
+   "pandId": "0363100012178199",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178308"
+  },
+  {
+   "pandId": "0363100012178200",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178199"
+  },
+  {
+   "pandId": "0363100012178201",
+   "reason": "frontage 42.0 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178202",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178380"
+  },
+  {
+   "pandId": "0363100012178203",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178380"
+  },
+  {
+   "pandId": "0363100012178204",
+   "reason": "frontage 50.3 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178205",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178209"
+  },
+  {
+   "pandId": "0363100012178206",
+   "reason": "frontage 31.9 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178207",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178208"
+  },
+  {
+   "pandId": "0363100012178210",
+   "reason": "frontage 46.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178211",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178379"
+  },
+  {
+   "pandId": "0363100012178305",
+   "reason": "frontage 50.6 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178306",
+   "reason": "frontage 50.9 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178307",
+   "reason": "frontage 51.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178375",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178273"
+  },
+  {
+   "pandId": "0363100012178377",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178390"
+  },
+  {
+   "pandId": "0363100012178383",
+   "reason": "frontage 34.4 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178384",
+   "reason": "frontage 43.1 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178385",
+   "reason": "frontage 38.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178386",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171249"
+  },
+  {
+   "pandId": "0363100012178387",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171249"
+  },
+  {
+   "pandId": "0363100012178391",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178390"
+  },
+  {
+   "pandId": "0363100012178392",
+   "reason": "frontage 32.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178393",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178198"
+  },
+  {
+   "pandId": "0363100012178450",
+   "reason": "frontage 35.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178451",
+   "reason": "frontage 35.0 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178452",
+   "reason": "frontage 50.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178454",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012571524"
+  },
+  {
+   "pandId": "0363100012178457",
+   "reason": "frontage 34.9 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178458",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012571524"
+  },
+  {
+   "pandId": "0363100012178459",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178456"
+  },
+  {
+   "pandId": "0363100012178460",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178212"
+  },
+  {
+   "pandId": "0363100012178461",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178271"
+  },
+  {
+   "pandId": "0363100012178463",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178273"
+  },
+  {
+   "pandId": "0363100012178464",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178272"
+  },
+  {
+   "pandId": "0363100012178465",
+   "reason": "frontage 47.0 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178466",
+   "reason": "frontage 50.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178529",
+   "reason": "frontage 46.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178656",
+   "reason": "frontage 109.0 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178659",
+   "reason": "frontage 53.9 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178660",
+   "reason": "frontage 57.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178716",
+   "reason": "frontage 47.4 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178718",
+   "reason": "frontage 54.1 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178722",
+   "reason": "frontage 65.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178725",
+   "reason": "frontage 58.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178737",
+   "reason": "frontage 70.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178839",
+   "reason": "frontage 54.6 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178917",
+   "reason": "frontage 40.1 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178930",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178994",
+   "reason": "frontage 49.4 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178995",
+   "reason": "frontage 36.3 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178996",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012178997",
+   "reason": "frontage 36.0 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178998",
+   "reason": "frontage 59.1 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012178999",
+   "reason": "frontage 58.9 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182323",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182324",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182325",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182329",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182330",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182331",
+   "reason": "frontage 85.7 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182332",
+   "reason": "frontage 88.3 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182333",
+   "reason": "frontage 47.6 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182503",
+   "reason": "frontage 91.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182504",
+   "reason": "frontage 95.0 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182505",
+   "reason": "frontage 88.0 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182506",
+   "reason": "frontage 98.3 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182507",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182508",
+   "reason": "frontage 68.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182509",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182510",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182511",
+   "reason": "frontage 69.4 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182578",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182579",
+   "reason": "frontage 105.0 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182580",
+   "reason": "frontage 52.6 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182581",
+   "reason": "frontage 58.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182582",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012171633"
+  },
+  {
+   "pandId": "0363100012182583",
+   "reason": "frontage 53.7 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182776",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182777",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182844",
+   "reason": "frontage 82.1 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182850",
+   "reason": "frontage 87.2 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182851",
+   "reason": "frontage 93.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012182852",
+   "reason": "frontage 96.7 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012249775",
+   "reason": "frontage 48.5 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012249776",
+   "reason": "frontage 42.9 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012251338",
+   "reason": "frontage 89.1 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012571049",
+   "reason": "sightline to Bethaniënstraat crosses 0363100012178199"
+  },
+  {
+   "pandId": "0363100012571502",
+   "reason": "frontage 37.8 m from Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012571675",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012571679",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012571680",
+   "reason": "no frontage on Bethaniënstraat: No footprint edge faces Bethaniënstraat"
+  },
+  {
+   "pandId": "0363100012171207",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171247",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178212",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178270",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178271",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178272",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178273",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178379",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178380",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178382",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178388",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178390",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178453",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178455",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178456",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178462",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178530",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178746",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178920",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571524",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012178381",
+   "alongM": -11.55,
+   "widthM": 4.54,
+   "eavesM": 7.1,
+   "roofMaxM": 10.1,
+   "storeys3dbag": 3,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178533",
+   "alongM": -7.01,
+   "widthM": 4.53,
+   "eavesM": 7.6,
+   "roofMaxM": 12.15,
+   "storeys3dbag": 3,
+   "builtYear": 1741,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178532",
+   "alongM": 0,
+   "widthM": 9.48,
+   "eavesM": 9.67,
+   "roofMaxM": 11.14,
+   "storeys3dbag": 4,
+   "builtYear": 1992,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177968",
+   "addresses": [
+    "Oudezijds Voorburgwal 45A",
+    "Oudezijds Voorburgwal 45B",
+    "Oudezijds Voorburgwal 45C",
+    "Oudezijds Voorburgwal 45D",
+    "Oudezijds Voorburgwal 45F",
+    "Oudezijds Voorburgwal 45H",
+    "Oudezijds Voorburgwal 45L",
+    "Oudezijds Voorburgwal 45E",
+    "Oudezijds Voorburgwal 45K",
+    "Oudezijds Voorburgwal 45G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 45A",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000759407"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 45B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000990378"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 45C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000990379"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 45D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000990380"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 45F",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000990381"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 45H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000990382"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 45L",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000990383"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 45E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000990384"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 45K",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000990385"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 45G",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001016048"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177975",
+   "addresses": [
+    "Oudezijds Voorburgwal 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 47-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000759409"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12081392359,
+     "lngLat": [
+      4.8994089,
+      52.3743924
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2024-07-29",
+      "cuisine": "kebab",
+      "name": "Baba Kebab"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

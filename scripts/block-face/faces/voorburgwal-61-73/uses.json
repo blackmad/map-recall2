@@ -1,0 +1,255 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177967",
+   "addresses": [
+    "Oudezijds Voorburgwal 61",
+    "Oudezijds Voorburgwal 61A",
+    "Oudezijds Voorburgwal 61B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 61",
+     "use": "woonfunctie",
+     "areaM2": 222,
+     "bagId": "0363010000996514"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 61A",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012145212"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 61B",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012145213"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177966",
+   "addresses": [
+    "Oudezijds Voorburgwal 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 63-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 487,
+     "bagId": "0363010000759441"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172011",
+   "addresses": [
+    "Oudezijds Voorburgwal 65A",
+    "Oudezijds Voorburgwal 65B",
+    "Oudezijds Voorburgwal 65C",
+    "Oudezijds Voorburgwal 65D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 65A",
+     "use": "kantoorfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001041627"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 65B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001041628"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 65C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001041629"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 65D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001041630"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685853,
+     "lngLat": [
+      4.8989357,
+      52.3740465
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "name": "The Tabernacle",
+      "religion": "jewish"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172010",
+   "addresses": [
+    "Oudezijds Voorburgwal 67",
+    "Oudezijds Voorburgwal 67A",
+    "Oudezijds Voorburgwal 67D",
+    "Oudezijds Voorburgwal 67B",
+    "Oudezijds Voorburgwal 67C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 67-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000759461"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 67A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 192,
+     "bagId": "0363010011950762"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 67D",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010011950764"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 67B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010011950765"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 67C",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010011950763"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685851,
+     "lngLat": [
+      4.8988846,
+      52.373996
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "American Bar-bq"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171849",
+   "addresses": [
+    "Oudezijds Voorburgwal 69A",
+    "Oudezijds Voorburgwal 69B",
+    "Oudezijds Voorburgwal 69C",
+    "Oudezijds Voorburgwal 69D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 69A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001013486"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 69B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001027699"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 69C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001027700"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 69D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001027701"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171846",
+   "addresses": [
+    "Oudezijds Voorburgwal 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 71-H",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010000966447"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178397",
+   "addresses": [
+    "Oudezijds Voorburgwal 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 73-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759472"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685849,
+     "lngLat": [
+      4.8986826,
+      52.3738207
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2024-07-29",
+      "name": "Cafe Pleinzicht"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  }
+ ]
+}

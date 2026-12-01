@@ -1,0 +1,167 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175842",
+   "addresses": [
+    "Spuistraat 179A",
+    "Spuistraat 179B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 179A",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000817128"
+    },
+    {
+     "address": "Spuistraat 179B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000986496"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722208564,
+     "lngLat": [
+      4.8897205,
+      52.3722333
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "137",
+      "addr:postcode": "1012ZL",
+      "addr:street": "Paleisstraat",
+      "name": "ZAP RECORDS",
+      "opening_hours": "Mo-Su 12:00-19:00",
+      "shop": "music",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175846",
+   "addresses": [
+    "Spuistraat 181B",
+    "Spuistraat 181A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 181B",
+     "use": "winkelfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000817130"
+    },
+    {
+     "address": "Spuistraat 181A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000817129"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "way",
+     "id": 616153014,
+     "lngLat": [
+      4.8895498,
+      52.3721916
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "14",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "way",
+     "id": 616153014,
+     "lngLat": [
+      4.8895498,
+      52.3721916
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "14",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175845",
+   "addresses": [
+    "Spuistraat 183B",
+    "Spuistraat 183A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 183B",
+     "use": "winkelfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000817132"
+    },
+    {
+     "address": "Spuistraat 183A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000817131"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175843",
+   "addresses": [
+    "Spuistraat 185A",
+    "Spuistraat 185B",
+    "Spuistraat 185C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 185A",
+     "use": "winkelfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000817133"
+    },
+    {
+     "address": "Spuistraat 185B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000817134"
+    },
+    {
+     "address": "Spuistraat 185C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000963308"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

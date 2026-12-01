@@ -1,0 +1,149 @@
+{
+ "street": "Nieuwmarkt",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182848",
+   "addresses": [
+    "Nieuwmarkt 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 14-H",
+     "use": "winkelfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000752693"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725661547,
+     "lngLat": [
+      4.8998311,
+      52.3728238
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14-H",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "cafe",
+      "indoor_seating": "yes",
+      "name": "Greenhouse Effect",
+      "outdoor_seating": "yes",
+      "shop": "marihuana",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182849",
+   "addresses": [
+    "Nieuwmarkt 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 12-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000752686"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251171043,
+     "lngLat": [
+      4.8998649,
+      52.3728646
+     ],
+     "tags": {
+      "indoor_seating": "yes",
+      "name": "Coffeeshop Rock-it",
+      "outdoor_seating": "yes",
+      "shop": "cannabis",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171854",
+   "addresses": [
+    "Nieuwmarkt 8",
+    "Nieuwmarkt 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 16",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 16,
+     "bagId": "0363010000746144"
+    },
+    {
+     "address": "Nieuwmarkt 8-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 312,
+     "bagId": "0363010000995095"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251169842,
+     "lngLat": [
+      4.8997837,
+      52.3727127
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "pub",
+      "name": "Gewaeght Café",
+      "note": "Adres opgeheven volgens BAG, wordt wel nog gebruikt door het bedrijf.",
+      "outdoor_seating": "yes",
+      "website": "http://gewaeght.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 19.8
+    },
+    {
+     "type": "node",
+     "id": 251171045,
+     "lngLat": [
+      4.8999239,
+      52.3729579
+     ],
+     "tags": {
+      "name": "Alexander",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

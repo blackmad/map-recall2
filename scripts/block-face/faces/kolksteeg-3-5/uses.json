@@ -1,0 +1,190 @@
+{
+ "street": "Korte Kolksteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179355",
+   "addresses": [
+    "Korte Kolksteeg 3D",
+    "Korte Kolksteeg 3A",
+    "Korte Kolksteeg 3B",
+    "Korte Kolksteeg 3C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Kolksteeg 3D",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001007513"
+    },
+    {
+     "address": "Korte Kolksteeg 3A",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010001007514"
+    },
+    {
+     "address": "Korte Kolksteeg 3B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001007515"
+    },
+    {
+     "address": "Korte Kolksteeg 3C",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001007516"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400608,
+     "lngLat": [
+      4.8936012,
+      52.3767511
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "node",
+     "id": 12695400609,
+     "lngLat": [
+      4.8936997,
+      52.3767351
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179353",
+   "addresses": [
+    "Korte Kolksteeg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Kolksteeg 5-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 17,
+     "bagId": "0363010000989583"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 560865980,
+     "lngLat": [
+      4.8934648,
+      52.3766918
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012SR",
+      "addr:street": "Spuistraat",
+      "amenity": "brothel",
+      "email": "info@boysclub21.nl",
+      "name": "Boysclub 21",
+      "opening_hours": "We-Su 16:00-22:00",
+      "phone": "+31 20 622 88 28",
+      "website": "https://boysclub21.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    },
+    {
+     "type": "node",
+     "id": 2721521583,
+     "lngLat": [
+      4.893446,
+      52.3766712
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21B",
+      "addr:postcode": "1012SR",
+      "addr:street": "Spuistraat",
+      "name": "His & Hers",
+      "old_name": "St. Gagharina di Siera",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    },
+    {
+     "type": "node",
+     "id": 2721522224,
+     "lngLat": [
+      4.8935325,
+      52.3767071
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5-H",
+      "addr:postcode": "1012SK",
+      "addr:street": "Korte Kolksteeg",
+      "amenity": "fast_food",
+      "name": "Toastable",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12695400607,
+     "lngLat": [
+      4.8935871,
+      52.3767753
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    },
+    {
+     "type": "node",
+     "id": 12695400608,
+     "lngLat": [
+      4.8936012,
+      52.3767511
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  }
+ ]
+}

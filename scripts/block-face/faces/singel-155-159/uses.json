@@ -1,0 +1,257 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168031",
+   "addresses": [
+    "Singel 155B",
+    "Singel 155C",
+    "Singel 155D",
+    "Singel 155E",
+    "Singel 155F",
+    "Singel 155A",
+    "Singel 155S"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 155B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001041605"
+    },
+    {
+     "address": "Singel 155C",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001041606"
+    },
+    {
+     "address": "Singel 155D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001041607"
+    },
+    {
+     "address": "Singel 155E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001041608"
+    },
+    {
+     "address": "Singel 155F",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001041609"
+    },
+    {
+     "address": "Spuistraat 118",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001041610"
+    },
+    {
+     "address": "Singel 155A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001988388"
+    },
+    {
+     "address": "Singel 155S",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001988389"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721519223,
+     "lngLat": [
+      4.8902812,
+      52.3746084
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "118",
+      "addr:postcode": "1012VA",
+      "addr:street": "Spuistraat",
+      "name": "Green Planet Coffeeshop",
+      "note": "Dutch coffeeshop (marihuana)",
+      "old_name": "Monaco",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167967",
+   "addresses": [
+    "Singel 157B",
+    "Singel 157A",
+    "Singel 157C",
+    "Singel 157D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 157B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000945216"
+    },
+    {
+     "address": "Singel 157A",
+     "use": "kantoorfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011951705"
+    },
+    {
+     "address": "Singel 157C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000809918"
+    },
+    {
+     "address": "Singel 157D",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000809921"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175932",
+   "addresses": [
+    "Singel 159C",
+    "Singel 159D",
+    "Singel 159A",
+    "Singel 159B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 159C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000809924"
+    },
+    {
+     "address": "Singel 159D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000809925"
+    },
+    {
+     "address": "Singel 159A",
+     "use": "kantoorfunctie",
+     "areaM2": 48,
+     "bagId": "0363010011951706"
+    },
+    {
+     "address": "Singel 159B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000809923"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12117262733,
+     "lngLat": [
+      4.8899358,
+      52.3746268
+     ],
+     "tags": {
+      "name": "Oode",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175931",
+   "addresses": [
+    "Singel 159E",
+    "Singel 159F",
+    "Singel 159G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Torensteeg 8",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000829761"
+    },
+    {
+     "address": "Singel 159E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000949176"
+    },
+    {
+     "address": "Singel 159F",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000949177"
+    },
+    {
+     "address": "Singel 159G",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000949178"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 538535045,
+     "lngLat": [
+      4.8899,
+      52.3745529
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012TH",
+      "addr:street": "Torensteeg",
+      "amenity": "pub",
+      "brewery": "Grolsch",
+      "check_date": "2026-07-18",
+      "indoor_seating": "yes",
+      "name": "Cafe Van Zuylen",
+      "opening_hours": "Su-Th 10:00-01:00, Fr,Sa 10:00-03:00",
+      "outdoor_seating": "yes",
+      "payment:american_express": "yes",
+      "payment:cards": "yes",
+      "payment:diners_club": "yes",
+      "payment:jcb": "yes",
+      "payment:mastercard": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,798 @@
+{
+ "street": "Monnikenstraat",
+ "seed": "0363100012177905",
+ "members": [
+  "0363100012177911",
+  "0363100012177912",
+  "0363100012177905"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012171860 9.4 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012177905 (face continues: 171857)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170933",
+   "reason": "frontage 48.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012170934",
+   "reason": "frontage 52.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012170938",
+   "reason": "frontage 112.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171324",
+   "reason": "frontage 104.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171846",
+   "reason": "frontage 63.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171847",
+   "reason": "frontage 33.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171848",
+   "reason": "frontage 35.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171849",
+   "reason": "frontage 70.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171948",
+   "reason": "frontage 57.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171949",
+   "reason": "frontage 46.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171999",
+   "reason": "frontage 81.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172000",
+   "reason": "frontage 56.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172001",
+   "reason": "frontage 61.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172002",
+   "reason": "frontage 69.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172003",
+   "reason": "frontage 78.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172004",
+   "reason": "frontage 86.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172006",
+   "reason": "frontage 39.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172007",
+   "reason": "frontage 66.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172009",
+   "reason": "frontage 85.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172010",
+   "reason": "frontage 67.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172012",
+   "reason": "frontage 90.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172013",
+   "reason": "frontage 72.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172014",
+   "reason": "frontage 91.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172015",
+   "reason": "frontage 98.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177700",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012165014",
+   "reason": "frontage 63.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012165015",
+   "reason": "frontage 48.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012170932",
+   "reason": "frontage 43.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171635",
+   "reason": "frontage 80.4 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171708",
+   "reason": "frontage 104.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171709",
+   "reason": "frontage 81.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171788",
+   "reason": "frontage 35.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171844",
+   "reason": "frontage 50.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171845",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171856"
+  },
+  {
+   "pandId": "0363100012171852",
+   "reason": "frontage 37.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171853",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171859"
+  },
+  {
+   "pandId": "0363100012171855",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177911"
+  },
+  {
+   "pandId": "0363100012171856",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171859"
+  },
+  {
+   "pandId": "0363100012171858",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171945",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171859"
+  },
+  {
+   "pandId": "0363100012171946",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171856"
+  },
+  {
+   "pandId": "0363100012171947",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171859"
+  },
+  {
+   "pandId": "0363100012172005",
+   "reason": "frontage 43.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012172008",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171858"
+  },
+  {
+   "pandId": "0363100012177701",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177702",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177703",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177704",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177903",
+   "reason": "frontage 50.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177904",
+   "reason": "frontage 79.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177906",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177909"
+  },
+  {
+   "pandId": "0363100012177907",
+   "reason": "frontage 50.4 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177908",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177906"
+  },
+  {
+   "pandId": "0363100012177910",
+   "reason": "frontage 50.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177913",
+   "reason": "frontage 61.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177914",
+   "reason": "frontage 50.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177915",
+   "reason": "frontage 39.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177916",
+   "reason": "frontage 43.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177917",
+   "reason": "frontage 37.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177918",
+   "reason": "frontage 37.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177919",
+   "reason": "frontage 36.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177920",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177943"
+  },
+  {
+   "pandId": "0363100012177921",
+   "reason": "frontage 55.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177922",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177943"
+  },
+  {
+   "pandId": "0363100012177923",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177920"
+  },
+  {
+   "pandId": "0363100012177924",
+   "reason": "frontage 33.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177925",
+   "reason": "frontage 49.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177926",
+   "reason": "frontage 49.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177927",
+   "reason": "frontage 49.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177928",
+   "reason": "frontage 49.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177930",
+   "reason": "frontage 30.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177938",
+   "reason": "frontage 52.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177941",
+   "reason": "frontage 48.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177896",
+   "reason": "frontage 54.4 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177897",
+   "reason": "frontage 38.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177898",
+   "reason": "frontage 38.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177899",
+   "reason": "frontage 38.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177900",
+   "reason": "frontage 67.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177901",
+   "reason": "frontage 89.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177909",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177959"
+  },
+  {
+   "pandId": "0363100012177932",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177902"
+  },
+  {
+   "pandId": "0363100012177933",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177944"
+  },
+  {
+   "pandId": "0363100012177934",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177931"
+  },
+  {
+   "pandId": "0363100012177935",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177909"
+  },
+  {
+   "pandId": "0363100012177936",
+   "reason": "frontage 30.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177939",
+   "reason": "frontage 31.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177940",
+   "reason": "frontage 37.4 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177947",
+   "reason": "frontage 50.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177948",
+   "reason": "frontage 55.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177949",
+   "reason": "frontage 44.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177950",
+   "reason": "frontage 50.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177951",
+   "reason": "frontage 65.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177952",
+   "reason": "frontage 71.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177953",
+   "reason": "frontage 76.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177954",
+   "reason": "frontage 66.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177955",
+   "reason": "frontage 53.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177956",
+   "reason": "frontage 61.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177957",
+   "reason": "sightline to Monnikenstraat crosses 0363100012177937"
+  },
+  {
+   "pandId": "0363100012177958",
+   "reason": "frontage 52.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178232",
+   "reason": "frontage 35.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178233",
+   "reason": "frontage 36.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178294",
+   "reason": "sightline to Monnikenstraat crosses 0363100012178293"
+  },
+  {
+   "pandId": "0363100012178295",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178296",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178298",
+   "reason": "frontage 36.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178299",
+   "reason": "frontage 35.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178300",
+   "reason": "frontage 34.4 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178301",
+   "reason": "frontage 46.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178397",
+   "reason": "frontage 62.4 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178398",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012177945",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171859"
+  },
+  {
+   "pandId": "0363100012178289",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178290",
+   "reason": "frontage 50.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178291",
+   "reason": "frontage 35.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178292",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171845"
+  },
+  {
+   "pandId": "0363100012178297",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178302",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178303",
+   "reason": "no frontage on Monnikenstraat: No footprint edge faces Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178718",
+   "reason": "frontage 104.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178719",
+   "reason": "frontage 103.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178721",
+   "reason": "frontage 76.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178722",
+   "reason": "frontage 98.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178723",
+   "reason": "frontage 88.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178725",
+   "reason": "frontage 101.4 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178726",
+   "reason": "frontage 37.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178730",
+   "reason": "frontage 96.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178731",
+   "reason": "frontage 89.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178802",
+   "reason": "frontage 88.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182304",
+   "reason": "frontage 78.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182305",
+   "reason": "frontage 82.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182306",
+   "reason": "frontage 87.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182307",
+   "reason": "frontage 73.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182308",
+   "reason": "frontage 56.4 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182309",
+   "reason": "frontage 60.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182399",
+   "reason": "frontage 65.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182400",
+   "reason": "frontage 69.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182472",
+   "reason": "frontage 92.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012571543",
+   "reason": "frontage 99.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012571545",
+   "reason": "frontage 82.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178803",
+   "reason": "frontage 84.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178804",
+   "reason": "frontage 85.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178805",
+   "reason": "frontage 79.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178806",
+   "reason": "frontage 79.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178807",
+   "reason": "frontage 78.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178990",
+   "reason": "frontage 71.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178991",
+   "reason": "frontage 80.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178992",
+   "reason": "frontage 65.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178993",
+   "reason": "frontage 56.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178995",
+   "reason": "frontage 121.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178998",
+   "reason": "frontage 110.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012178999",
+   "reason": "frontage 111.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012179004",
+   "reason": "frontage 69.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182845",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171855"
+  },
+  {
+   "pandId": "0363100012182846",
+   "reason": "frontage 38.1 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182847",
+   "reason": "frontage 35.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182848",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171854"
+  },
+  {
+   "pandId": "0363100012182849",
+   "reason": "sightline to Monnikenstraat crosses 0363100012171851"
+  },
+  {
+   "pandId": "0363100012182850",
+   "reason": "frontage 89.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182851",
+   "reason": "frontage 85.6 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182852",
+   "reason": "frontage 78.0 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182853",
+   "reason": "frontage 74.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182854",
+   "reason": "frontage 68.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182855",
+   "reason": "frontage 64.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182856",
+   "reason": "frontage 58.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182857",
+   "reason": "frontage 47.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182858",
+   "reason": "frontage 36.9 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182859",
+   "reason": "frontage 37.5 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012182860",
+   "reason": "frontage 54.2 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012571529",
+   "reason": "frontage 36.3 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012571530",
+   "reason": "frontage 43.8 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012571531",
+   "reason": "frontage 47.7 m from Monnikenstraat"
+  },
+  {
+   "pandId": "0363100012171850",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177902",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177929",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177931",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177937",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178293",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178394",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178395",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177942",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177943",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177944",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177946",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177959",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178396",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179005",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012177911",
+   "alongM": -14.15,
+   "widthM": 6.86,
+   "eavesM": 12.49,
+   "roofMaxM": 15.36,
+   "storeys3dbag": 4,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177912",
+   "alongM": -8.27,
+   "widthM": 4.91,
+   "eavesM": 3.63,
+   "roofMaxM": 4.38,
+   "storeys3dbag": 0,
+   "builtYear": 1746,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177905",
+   "alongM": 0,
+   "widthM": 11.62,
+   "eavesM": 12.82,
+   "roofMaxM": 15.06,
+   "storeys3dbag": 5,
+   "builtYear": 1738,
+   "uncertainty": []
+  }
+ ]
+}

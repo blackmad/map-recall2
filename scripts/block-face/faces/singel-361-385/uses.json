@@ -1,0 +1,387 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171904",
+   "addresses": [
+    "Singel 361"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 361-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001019524"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171903",
+   "addresses": [
+    "Singel 363"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 306",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000817286"
+    },
+    {
+     "address": "Spuistraat 306A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012155990"
+    },
+    {
+     "address": "Spuistraat 306B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012155991"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211292,
+     "lngLat": [
+      4.8886235,
+      52.3693703
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "306",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "name": "Luden",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://ludenamsterdam.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176931",
+   "addresses": [
+    "Singel 367"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 367-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000810229"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722212170,
+     "lngLat": [
+      4.8883011,
+      52.3692164
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "367-H",
+      "addr:postcode": "1012WL",
+      "addr:street": "Singel",
+      "name": "Pegasus",
+      "shop": "books",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.pegasusboek.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176930",
+   "addresses": [
+    "Singel 369"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 369-H",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000810234"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176929",
+   "addresses": [
+    "Singel 371"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 371-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000810237"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10067093037,
+     "lngLat": [
+      4.8882808,
+      52.3691315
+     ],
+     "tags": {
+      "addr:housenumber": "371-1",
+      "addr:street": "Singel",
+      "amenity": "restaurant",
+      "check_date": "2022-10-01",
+      "cuisine": "surinamese",
+      "name": "Seth takeout",
+      "opening_hours": "Mo,Su off; Tu-Fr 11:30-19:00; Sa 14:00-19:00",
+      "website": "https://www.seth-takeout.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176927",
+   "addresses": [
+    "Singel 373C",
+    "Singel 373A",
+    "Singel 373B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 373C",
+     "use": "kantoorfunctie",
+     "areaM2": 205,
+     "bagId": "0363010003691657"
+    },
+    {
+     "address": "Spuistraat 320",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 380,
+     "bagId": "0363010003691658"
+    },
+    {
+     "address": "Singel 373A",
+     "use": "kantoorfunctie",
+     "areaM2": 210,
+     "bagId": "0363010003691655"
+    },
+    {
+     "address": "Singel 373B",
+     "use": "kantoorfunctie",
+     "areaM2": 235,
+     "bagId": "0363010003691656"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211694,
+     "lngLat": [
+      4.8885882,
+      52.3691074
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "320",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Dante",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.amsterdamdante.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177126",
+   "addresses": [
+    "Singel 377"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 377-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000810245"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176926",
+   "addresses": [
+    "Singel 379A",
+    "Singel 379B",
+    "Singel 379C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 379A",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000810248"
+    },
+    {
+     "address": "Singel 379B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000810249"
+    },
+    {
+     "address": "Singel 379C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000810250"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177124",
+   "addresses": [
+    "Singel 381"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 381-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000810254"
+    },
+    {
+     "address": "Singel 381-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000810255"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177123",
+   "addresses": [
+    "Singel 383"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 383-H",
+     "use": "winkelfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001172188"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177380",
+   "addresses": [
+    "Singel 385"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 385-H",
+     "use": "winkelfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000810267"
+    },
+    {
+     "address": "Singel 385-H",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012574823"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1246097778,
+     "lngLat": [
+      4.8882199,
+      52.3688307
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "385",
+      "addr:postcode": "1012WL",
+      "addr:street": "Singel",
+      "email": "bestellingen@lanskroon.nl",
+      "name": "Lanskroon",
+      "opening_hours": "Mo-Th 09:00-17:00; Fr-Sa 09:00-17:30; Su 10:00-17:00",
+      "phone": "+31 20 623 7743",
+      "shop": "pastry",
+      "website": "https://www.lanskroon.nl",
+      "wheelchair": "yes",
+      "wikimedia_commons": "Category:Lanskroon, Singel 385, Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4453223381,
+     "lngLat": [
+      4.8882265,
+      52.3687535
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "387",
+      "addr:postcode": "1012WN",
+      "addr:street": "Singel",
+      "name": "Strain Hunters CoffeeShop",
+      "note": "Dutch Coffeeshop (cannabis)",
+      "shop": "cannabis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  }
+ ]
+}

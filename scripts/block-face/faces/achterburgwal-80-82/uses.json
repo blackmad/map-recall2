@@ -1,0 +1,168 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178302",
+   "addresses": [
+    "Oudezijds Achterburgwal 82A",
+    "Oudezijds Achterburgwal 82C",
+    "Oudezijds Achterburgwal 82D",
+    "Oudezijds Achterburgwal 82E",
+    "Oudezijds Achterburgwal 82B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 82A",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000759061"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 82D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000759063"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 82E",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000759064"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 82A",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012077926"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 82B",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012077927"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866728901,
+     "lngLat": [
+      4.8983932,
+      52.3731148
+     ],
+     "tags": {
+      "name": "Dignita",
+      "shop": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178303",
+   "addresses": [
+    "Oudezijds Achterburgwal 80A",
+    "Oudezijds Achterburgwal 80B",
+    "Oudezijds Achterburgwal 80C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 80A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001013482"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 80C",
+     "use": "woonfunctie",
+     "areaM2": 199,
+     "bagId": "0363010001013484"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 80A",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012077924"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 80B",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012077925"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4512095395,
+     "lngLat": [
+      4.8984933,
+      52.3731715
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "80B",
+      "addr:postcode": "1012DR",
+      "addr:street": "Oudezijds Achterburgwal",
+      "email": "headenlightdistrict@gmail.com",
+      "internet_access": "wlan",
+      "name": "Head Enlight District Barber & Store",
+      "opening_hours": "Mo-Su 10:00-22:00; 24/7",
+      "phone": "+31 20 772 9064",
+      "shop": "hairdresser",
+      "website": "https://www.facebook.com/headenlightdistrict"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866728902,
+     "lngLat": [
+      4.8984327,
+      52.3731644
+     ],
+     "tags": {
+      "name": "Off the Wall",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12559958381,
+     "lngLat": [
+      4.8985958,
+      52.3731725
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "toilets",
+      "drinking_water": "no",
+      "fee": "no",
+      "female": "no",
+      "male": "yes",
+      "opening_hours": "24/7",
+      "toilets:disposal": "pitlatrine",
+      "toilets:position": "urinal",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "street": "Koestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178463",
+   "addresses": [
+    "Koestraat 20",
+    "Koestraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 20",
+     "use": "industriefunctie",
+     "areaM2": 33,
+     "bagId": "0363010000949083"
+    },
+    {
+     "address": "Koestraat 22",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000970017"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178375",
+   "addresses": [
+    "Koestraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000708696"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178464",
+   "addresses": [
+    "Koestraat 16A",
+    "Koestraat 16B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000591277"
+    },
+    {
+     "address": "Koestraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000591836"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178461",
+   "addresses": [
+    "Koestraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 14",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000665090"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178460",
+   "addresses": [
+    "Koestraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 10",
+     "use": "woonfunctie",
+     "areaM2": 405,
+     "bagId": "0363010001983143"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "relation",
+     "id": 3584292,
+     "lngLat": [
+      4.8983148,
+      52.3719408
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "alt_name:es": "Wijnkopersgildehuis",
+      "building": "house",
+      "height": "12.1",
+      "name": "Wijnkopersgildehuis",
+      "name:en": "Wine buyers' guildhall",
+      "ref:bag": "0363100012178460",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1005",
+      "tourism": "attraction",
+      "wikidata": "Q2164887",
+      "wikimedia_commons": "Category:Wijnkopersgildehuis",
+      "wikipedia": "nl:Wijnkopersgildehuis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178459",
+   "addresses": [
+    "Koestraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 8",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010000708667"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662894,
+     "lngLat": [
+      4.8982679,
+      52.3721251
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5A",
+      "addr:postcode": "1012BW",
+      "addr:street": "Koestraat",
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "name": "Huisartsenpraktijk A.M. Heijnen",
+      "opening_hours": "Mo-Fr 08:00-17:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178458",
+   "addresses": [
+    "Koestraat 6A",
+    "Koestraat 6B",
+    "Koestraat 6C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000950554"
+    },
+    {
+     "address": "Koestraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000950555"
+    },
+    {
+     "address": "Koestraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000950556"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725662894,
+     "lngLat": [
+      4.8982679,
+      52.3721251
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5A",
+      "addr:postcode": "1012BW",
+      "addr:street": "Koestraat",
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "name": "Huisartsenpraktijk A.M. Heijnen",
+      "opening_hours": "Mo-Fr 08:00-17:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178454",
+   "addresses": [
+    "Koestraat 4A",
+    "Koestraat 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 4A",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000708658"
+    },
+    {
+     "address": "Koestraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001989321"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171732",
+   "addresses": [
+    "Koestraat 2",
+    "Koestraat 2F",
+    "Koestraat 2E",
+    "Koestraat 2B",
+    "Koestraat 2D",
+    "Koestraat 2G",
+    "Koestraat 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Koestraat 2-H",
+     "use": "industriefunctie",
+     "areaM2": 77,
+     "bagId": "0363010000708649"
+    },
+    {
+     "address": "Koestraat 2-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000708650"
+    },
+    {
+     "address": "Koestraat 2F",
+     "use": "kantoorfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012609352"
+    },
+    {
+     "address": "Koestraat 2E",
+     "use": "kantoorfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012609351"
+    },
+    {
+     "address": "Koestraat 2B",
+     "use": "kantoorfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012609350"
+    },
+    {
+     "address": "Koestraat 2D",
+     "use": "kantoorfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012609349"
+    },
+    {
+     "address": "Koestraat 2G",
+     "use": "kantoorfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012609348"
+    },
+    {
+     "address": "Koestraat 2C",
+     "use": "kantoorfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012609347"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

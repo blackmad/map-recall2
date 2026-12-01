@@ -1,0 +1,159 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175308",
+   "addresses": [
+    "Kalverstraat 65",
+    "Kalverstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Duifjessteeg 5",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000627191"
+    },
+    {
+     "address": "Kalverstraat 65",
+     "use": "winkelfunctie",
+     "areaM2": 1369,
+     "bagId": "0363010000696788"
+    },
+    {
+     "address": "Kalverstraat 67",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976048"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001402,
+     "lngLat": [
+      4.8918223,
+      52.3707412
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65",
+      "addr:postcode": "1012NZ",
+      "addr:street": "Kalverstraat",
+      "branch": "Kalverstraat Amsterdam",
+      "brand": "WE",
+      "brand:website": "https://www.wefashion.com",
+      "brand:wikidata": "Q1987861",
+      "check_date": "2025-11-15",
+      "email": "1136@we-stores.com",
+      "name": "WE",
+      "phone": "+31 20 6263452",
+      "ref": "1136",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.wefashion.com/nl_NL/winkels/amsterdam-kalverstraat-65-67/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175275",
+   "addresses": [
+    "Kalverstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 71",
+     "use": "winkelfunctie",
+     "areaM2": 1793,
+     "bagId": "0363010000696789"
+    },
+    {
+     "address": "Rokin 68",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001021166"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001423,
+     "lngLat": [
+      4.8917362,
+      52.370561
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "71",
+      "addr:postcode": "1012NZ",
+      "addr:street": "Kalverstraat",
+      "brand": "Douglas",
+      "brand:wikidata": "Q2052213",
+      "brand:wikipedia": "de:Parfümerie Douglas",
+      "check_date": "2025-11-15",
+      "name": "Douglas",
+      "shop": "perfumery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253838",
+   "addresses": [
+    "Kalverstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 73",
+     "use": "winkelfunctie",
+     "areaM2": 335,
+     "bagId": "0363010000696790"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12036388256,
+     "lngLat": [
+      4.8917076,
+      52.370498
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73",
+      "addr:postcode": "1012NZ",
+      "addr:street": "Kalverstraat",
+      "brand": "Pandora",
+      "brand:wikidata": "Q2241604",
+      "check_date": "2025-11-15",
+      "name": "Pandora",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2024-06-28"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

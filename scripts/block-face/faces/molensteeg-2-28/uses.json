@@ -1,0 +1,490 @@
+{
+ "street": "Molensteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177906",
+   "addresses": [
+    "Molensteeg 16B",
+    "Molensteeg 16C",
+    "Molensteeg 20",
+    "Molensteeg 22",
+    "Molensteeg 24",
+    "Molensteeg 26",
+    "Molensteeg 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molensteeg 20",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000745328"
+    },
+    {
+     "address": "Molensteeg 22",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000745329"
+    },
+    {
+     "address": "Molensteeg 24",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000745330"
+    },
+    {
+     "address": "Molensteeg 28",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000745331"
+    },
+    {
+     "address": "Molensteeg 26",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000745351"
+    },
+    {
+     "address": "Molensteeg 16B",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000981379"
+    },
+    {
+     "address": "Molensteeg 16C",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000981381"
+    },
+    {
+     "address": "Zeedijk 122",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001020738"
+    },
+    {
+     "address": "Zeedijk 124",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001020739"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363364999,
+     "lngLat": [
+      4.9001332,
+      52.373427
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "122",
+      "addr:postcode": "1012BB",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "email": "contact@hoitin.nl",
+      "name": "Hoi Tin",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.hoitin.nl/",
+      "website:menu": "https://www.hoitin.nl/menu/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531817728,
+     "lngLat": [
+      4.900139,
+      52.373519
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Dijk 120",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    },
+    {
+     "type": "node",
+     "id": 5531914340,
+     "lngLat": [
+      4.9000207,
+      52.3735352
+     ],
+     "tags": {
+      "name": "Sigarenmagazijn Simons",
+      "shop": "tobacco"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    },
+    {
+     "type": "node",
+     "id": 5531920222,
+     "lngLat": [
+      4.8999552,
+      52.3735575
+     ],
+     "tags": {
+      "addr:housenumber": "13-H",
+      "addr:street": "Molensteeg",
+      "amenity": "restaurant",
+      "check_date": "2024-07-29",
+      "contact:facebook": "https://www.facebook.com/Kimssokoreanfood/",
+      "contact:instagram": "https://www.instagram.com/kimssokoreanfood",
+      "cuisine": "korean",
+      "name": "Kim's So",
+      "outdoor_seating": "no",
+      "phone": "+31 20 308 6877",
+      "reservation": "recommended",
+      "website": "http://molensteeg.kimsso.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177908",
+   "addresses": [
+    "Molensteeg 14B",
+    "Molensteeg 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molensteeg 14B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000745322"
+    },
+    {
+     "address": "Molensteeg 14A",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001006716"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531914362,
+     "lngLat": [
+      4.8998917,
+      52.3735114
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "check_date": "2024-07-29"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531920222,
+     "lngLat": [
+      4.8999552,
+      52.3735575
+     ],
+     "tags": {
+      "addr:housenumber": "13-H",
+      "addr:street": "Molensteeg",
+      "amenity": "restaurant",
+      "check_date": "2024-07-29",
+      "contact:facebook": "https://www.facebook.com/Kimssokoreanfood/",
+      "contact:instagram": "https://www.instagram.com/kimssokoreanfood",
+      "cuisine": "korean",
+      "name": "Kim's So",
+      "outdoor_seating": "no",
+      "phone": "+31 20 308 6877",
+      "reservation": "recommended",
+      "website": "http://molensteeg.kimsso.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177957",
+   "addresses": [
+    "Molensteeg 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molensteeg 12",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000759787"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725660988,
+     "lngLat": [
+      4.8998533,
+      52.3735067
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012BG",
+      "addr:street": "Molensteeg",
+      "amenity": "bar",
+      "name": "The Mill",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531919820,
+     "lngLat": [
+      4.8998962,
+      52.3735813
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "check_date": "2024-07-29"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177930",
+   "addresses": [
+    "Molensteeg 8",
+    "Molensteeg 10A",
+    "Molensteeg 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molensteeg 8-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000745309"
+    },
+    {
+     "address": "Molensteeg 10A",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001009068"
+    },
+    {
+     "address": "Molensteeg 10B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001009069"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531914364,
+     "lngLat": [
+      4.8998082,
+      52.3735348
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531914366,
+     "lngLat": [
+      4.8997506,
+      52.3735529
+     ],
+     "tags": {
+      "name": "Mar-Ant",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531920221,
+     "lngLat": [
+      4.8998004,
+      52.3736078
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    },
+    {
+     "type": "node",
+     "id": 5531920223,
+     "lngLat": [
+      4.8998456,
+      52.3736004
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177919",
+   "addresses": [
+    "Molensteeg 6A",
+    "Molensteeg 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molensteeg 6A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001006714"
+    },
+    {
+     "address": "Molensteeg 6B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001006715"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531914363,
+     "lngLat": [
+      4.8996996,
+      52.3735594
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531919819,
+     "lngLat": [
+      4.8997442,
+      52.3736169
+     ],
+     "tags": {
+      "name": "Food & Drink SHOP",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177918",
+   "addresses": [
+    "Molensteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molensteeg 4",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000745301"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531914365,
+     "lngLat": [
+      4.8996557,
+      52.3735722
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177917",
+   "addresses": [
+    "Molensteeg 2A",
+    "Molensteeg 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Molensteeg 2A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000745298"
+    },
+    {
+     "address": "Molensteeg 2B",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000745299"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531914367,
+     "lngLat": [
+      4.8995865,
+      52.3735925
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

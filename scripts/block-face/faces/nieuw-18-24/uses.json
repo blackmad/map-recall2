@@ -1,0 +1,139 @@
+{
+ "street": "Oude Nieuwstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175181",
+   "addresses": [
+    "Oude Nieuwstraat 24B",
+    "Oude Nieuwstraat 24A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Nieuwstraat 24B",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767095"
+    },
+    {
+     "address": "Oude Nieuwstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000767096"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 560865958,
+     "lngLat": [
+      4.8919897,
+      52.3763022
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12695400616,
+     "lngLat": [
+      4.8920549,
+      52.3762713
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175127",
+   "addresses": [
+    "Oude Nieuwstraat 22A",
+    "Oude Nieuwstraat 22B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Nieuwstraat 22A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008751"
+    },
+    {
+     "address": "Oude Nieuwstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001008752"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400617,
+     "lngLat": [
+      4.892016,
+      52.3763483
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175128",
+   "addresses": [
+    "Oude Nieuwstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Nieuwstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010001994310"
+    },
+    {
+     "address": "Oude Nieuwstraat 20-1",
+     "use": "logiesfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001994311"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175237",
+   "addresses": [
+    "Oude Nieuwstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Nieuwstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001020094"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

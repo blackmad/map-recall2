@@ -1,0 +1,269 @@
+{
+ "street": "Spuistraat",
+ "seed": "0363100012175842",
+ "members": [
+  "0363100012175842",
+  "0363100012175846",
+  "0363100012175845",
+  "0363100012175843"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012165118 59.1 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012175843 (face continues: 168353)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167513",
+   "reason": "frontage 33.4 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012167514",
+   "reason": "frontage 33.6 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012167515",
+   "reason": "frontage 33.0 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012167516",
+   "reason": "sightline to Spuistraat crosses 0363100012168353"
+  },
+  {
+   "pandId": "0363100012167521",
+   "reason": "frontage 98.6 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012167522",
+   "reason": "frontage 46.9 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012167523",
+   "reason": "frontage 50.3 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012167524",
+   "reason": "frontage 49.3 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012167527",
+   "reason": "frontage 97.6 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012167579",
+   "reason": "frontage 73.4 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012168352",
+   "reason": "frontage 43.5 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012175836",
+   "reason": "sightline to Spuistraat crosses 0363100012175842"
+  },
+  {
+   "pandId": "0363100012175837",
+   "reason": "sightline to Spuistraat crosses 0363100012175836"
+  },
+  {
+   "pandId": "0363100012175838",
+   "reason": "sightline to Spuistraat crosses 0363100012175836"
+  },
+  {
+   "pandId": "0363100012175844",
+   "reason": "sightline to Spuistraat crosses 0363100012175846"
+  },
+  {
+   "pandId": "0363100012175962",
+   "reason": "frontage 48.3 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012175963",
+   "reason": "frontage 51.2 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012175964",
+   "reason": "frontage 101.0 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012175965",
+   "reason": "frontage 50.6 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012175966",
+   "reason": "frontage 51.8 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012175967",
+   "reason": "frontage 52.4 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012176140",
+   "reason": "frontage 98.1 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012176141",
+   "reason": "frontage 90.4 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012167620",
+   "reason": "sightline to Spuistraat crosses 0363100012167625"
+  },
+  {
+   "pandId": "0363100012167621",
+   "reason": "sightline to Spuistraat crosses 0363100012175758"
+  },
+  {
+   "pandId": "0363100012167627",
+   "reason": "frontage 86.5 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012175756",
+   "reason": "sightline to Spuistraat crosses 0363100012175760"
+  },
+  {
+   "pandId": "0363100012175759",
+   "reason": "sightline to Spuistraat crosses 0363100012175758"
+  },
+  {
+   "pandId": "0363100012175761",
+   "reason": "sightline to Spuistraat crosses 0363100012175760"
+  },
+  {
+   "pandId": "0363100012175765",
+   "reason": "sightline to Spuistraat crosses 0363100012167621"
+  },
+  {
+   "pandId": "0363100012175833",
+   "reason": "sightline to Spuistraat crosses 0363100012167624"
+  },
+  {
+   "pandId": "0363100012175839",
+   "reason": "frontage 30.0 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012175840",
+   "reason": "frontage 30.3 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012175841",
+   "reason": "sightline to Spuistraat crosses 0363100012175847"
+  },
+  {
+   "pandId": "0363100012176142",
+   "reason": "frontage 91.1 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012176218",
+   "reason": "frontage 45.4 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012176219",
+   "reason": "frontage 92.0 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012176220",
+   "reason": "frontage 95.8 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012176221",
+   "reason": "frontage 94.0 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012176222",
+   "reason": "frontage 92.9 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012176223",
+   "reason": "frontage 48.0 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012253832",
+   "reason": "frontage 107.2 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012253858",
+   "reason": "frontage 101.8 m from Spuistraat"
+  },
+  {
+   "pandId": "0363100012165119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167624",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167625",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175758",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175760",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175764",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175847",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175842",
+   "alongM": 0,
+   "widthM": 3.54,
+   "eavesM": 9.56,
+   "roofMaxM": 13.2,
+   "storeys3dbag": 3,
+   "builtYear": 1625,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175846",
+   "alongM": 3.85,
+   "widthM": 4.23,
+   "eavesM": 9.73,
+   "roofMaxM": 13.25,
+   "storeys3dbag": 4,
+   "builtYear": 1685,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175845",
+   "alongM": 7.68,
+   "widthM": 3.43,
+   "eavesM": 7.94,
+   "roofMaxM": 11.87,
+   "storeys3dbag": 4,
+   "builtYear": 1650,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175843",
+   "alongM": 11.57,
+   "widthM": 4.37,
+   "eavesM": 8.24,
+   "roofMaxM": 10.81,
+   "storeys3dbag": 4,
+   "builtYear": 1989,
+   "uncertainty": []
+  }
+ ]
+}

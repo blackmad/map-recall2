@@ -1,0 +1,751 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178300",
+   "addresses": [
+    "Oudezijds Voorburgwal 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 95",
+     "use": "woonfunctie",
+     "areaM2": 222,
+     "bagId": "0363010000944239"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724354741,
+     "lngLat": [
+      4.8982385,
+      52.3734641
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "95",
+      "addr:postcode": "1012EL",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "restaurant",
+      "delivery": "no",
+      "email": "soepvankana@oudezijds100.nl",
+      "name": "Soep van Kana",
+      "opening_hours": "Th-Fr 12:00-19:00",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 266949472,
+     "lngLat": [
+      4.8981942,
+      52.3734588
+     ],
+     "tags": {
+      "description:en": "Red Light District Amsterdam",
+      "name": "de Wallen",
+      "name:en": "Red Light District",
+      "name:ko": "홍등가(드 발런)",
+      "name:nl": "de Wallen",
+      "note": "Is de Wallen same as Red Light District? Are the present boundarie correct (no)",
+      "tourism": "attraction",
+      "wheelchair": "yes",
+      "wikidata": "Q447664",
+      "wikimedia_commons": "Category:Red-light district (Amsterdam)",
+      "wikipedia": "nl:De Wallen"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 266949472,
+     "lngLat": [
+      4.8981942,
+      52.3734588
+     ],
+     "tags": {
+      "description:en": "Red Light District Amsterdam",
+      "name": "de Wallen",
+      "name:en": "Red Light District",
+      "name:ko": "홍등가(드 발런)",
+      "name:nl": "de Wallen",
+      "note": "Is de Wallen same as Red Light District? Are the present boundarie correct (no)",
+      "tourism": "attraction",
+      "wheelchair": "yes",
+      "wikidata": "Q447664",
+      "wikimedia_commons": "Category:Red-light district (Amsterdam)",
+      "wikipedia": "nl:De Wallen"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178299",
+   "addresses": [
+    "Oudezijds Voorburgwal 97A",
+    "Oudezijds Voorburgwal 97B",
+    "Oudezijds Voorburgwal 97C",
+    "Oudezijds Voorburgwal 97D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 97A",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001011466"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 97B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001011467"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 97C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001011468"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 97D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001011469"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866706193,
+     "lngLat": [
+      4.8982197,
+      52.3734242
+     ],
+     "tags": {
+      "name": "Sapora Concept",
+      "shop": "interior_decoration"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178291",
+   "addresses": [
+    "Oudezijds Voorburgwal 99A",
+    "Oudezijds Voorburgwal 99B",
+    "Oudezijds Voorburgwal 99C",
+    "Oudezijds Voorburgwal 99D",
+    "Oudezijds Voorburgwal 99E",
+    "Oudezijds Voorburgwal 99F",
+    "Oudezijds Voorburgwal 99G",
+    "Oudezijds Voorburgwal 99H",
+    "Oudezijds Voorburgwal 99K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 99A",
+     "use": "kantoorfunctie",
+     "areaM2": 443,
+     "bagId": "0363010000758693"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 99C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012135025"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 99D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012135026"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 99E",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012135027"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 99F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012135028"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 99G",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012135029"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 99H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012135030"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 99K",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012135031"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178290",
+   "addresses": [
+    "Oudezijds Voorburgwal 101",
+    "Oudezijds Voorburgwal 101B",
+    "Oudezijds Voorburgwal 101E",
+    "Oudezijds Voorburgwal 101C",
+    "Oudezijds Voorburgwal 101A",
+    "Oudezijds Voorburgwal 101D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 101-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011950770"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 78A",
+     "use": "kantoorfunctie",
+     "areaM2": 304,
+     "bagId": "0363010011950772"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 101B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012568986"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 101E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012568989"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 101C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012568987"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 101A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012568985"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 101-H",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010012072967"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 101D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012568988"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 101-O",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012072968"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178289",
+   "addresses": [
+    "Oudezijds Voorburgwal 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 103",
+     "use": "woonfunctie",
+     "areaM2": 471,
+     "bagId": "0363010000759523"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165015",
+   "addresses": [
+    "Oudezijds Voorburgwal 107A",
+    "Oudezijds Voorburgwal 107B",
+    "Oudezijds Voorburgwal 107C",
+    "Oudezijds Voorburgwal 107D",
+    "Oudezijds Voorburgwal 107E",
+    "Oudezijds Voorburgwal 107F",
+    "Oudezijds Voorburgwal 109A",
+    "Oudezijds Voorburgwal 109B",
+    "Oudezijds Voorburgwal 109C",
+    "Oudezijds Voorburgwal 109D",
+    "Oudezijds Voorburgwal 109E",
+    "Oudezijds Voorburgwal 109F",
+    "Oudezijds Voorburgwal 109G",
+    "Oudezijds Voorburgwal 109H",
+    "Oudezijds Voorburgwal 109K",
+    "Oudezijds Voorburgwal 109L",
+    "Oudezijds Voorburgwal 109M",
+    "Oudezijds Voorburgwal 109N",
+    "Oudezijds Voorburgwal 111A",
+    "Oudezijds Voorburgwal 111B",
+    "Oudezijds Voorburgwal 111C",
+    "Oudezijds Voorburgwal 111D",
+    "Oudezijds Voorburgwal 111E",
+    "Oudezijds Voorburgwal 111F",
+    "Oudezijds Voorburgwal 111G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 84",
+     "use": "winkelfunctie",
+     "areaM2": 255,
+     "bagId": "0363010000759066"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 107A",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000759524"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 107B",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000759525"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 107C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000759526"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 107D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000759527"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 107E",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000759528"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 107F",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000759529"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000759530"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000759531"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000759532"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000759533"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109E",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000759534"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109F",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000759535"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109G",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000759536"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000759537"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109K",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000759538"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109L",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000759539"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109M",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000759540"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 109N",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000759541"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 111A",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000759545"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 111B",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000759546"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 111C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000759547"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 111D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000759548"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 111E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000759549"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 111F",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000759550"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 111G",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000759551"
+    }
+   ],
+   "units": 26,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866728903,
+     "lngLat": [
+      4.8982895,
+      52.3730388
+     ],
+     "tags": {
+      "amenity": "stripclub",
+      "check_date": "2024-08-15",
+      "min_age": "18",
+      "name": "Sex Palace Peep Show",
+      "opening_hours": "Mo-Su 11:00-02:00",
+      "website": "https://www.casarosso.nl/peepshow"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171881",
+   "addresses": [
+    "Oudezijds Voorburgwal 113A",
+    "Oudezijds Voorburgwal 113B",
+    "Oudezijds Voorburgwal 113C",
+    "Oudezijds Voorburgwal 113D",
+    "Oudezijds Voorburgwal 113E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 113A",
+     "use": "kantoorfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000759553"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 113D",
+     "use": "woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010012105552"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 113E",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010012105553"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171880",
+   "addresses": [
+    "Oudezijds Voorburgwal 115",
+    "Oudezijds Voorburgwal 115B",
+    "Oudezijds Voorburgwal 115C",
+    "Oudezijds Voorburgwal 115A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 115",
+     "use": "woonfunctie",
+     "areaM2": 315,
+     "bagId": "0363010000759556"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 115B",
+     "use": "woonfunctie",
+     "areaM2": 276,
+     "bagId": "0363010012155771"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 115C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012572542"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 115A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012155770"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171878",
+   "addresses": [
+    "Oudezijds Voorburgwal 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 117-H",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010001027591"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178729",
+   "addresses": [
+    "Oudezijds Voorburgwal 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 119",
+     "use": "woonfunctie",
+     "areaM2": 290,
+     "bagId": "0363010000759559"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178728",
+   "addresses": [
+    "Oudezijds Voorburgwal 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 121-H",
+     "use": "industriefunctie",
+     "areaM2": 74,
+     "bagId": "0363010000759560"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179002",
+   "addresses": [
+    "Oudezijds Voorburgwal 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 123-H",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010000759564"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171879",
+   "addresses": [
+    "Oudezijds Voorburgwal 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 125-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000759567"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171877",
+   "addresses": [
+    "Oudezijds Voorburgwal 127",
+    "Oudezijds Voorburgwal 127A",
+    "Oudezijds Voorburgwal 127B",
+    "Oudezijds Voorburgwal 127C",
+    "Oudezijds Voorburgwal 129",
+    "Oudezijds Voorburgwal 129A",
+    "Oudezijds Voorburgwal 129B",
+    "Oudezijds Voorburgwal 129C",
+    "Oudezijds Voorburgwal 129D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 129",
+     "use": "woonfunctie",
+     "areaM2": 1013,
+     "bagId": "0363010000976463"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 127",
+     "use": "woonfunctie",
+     "areaM2": 352,
+     "bagId": "0363010001011452"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 127A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012094661"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 127B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012094662"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 127C",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010012094663"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 129A",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 180,
+     "bagId": "0363010012094664"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 129B",
+     "use": "kantoorfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012094665"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 129C",
+     "use": "kantoorfunctie",
+     "areaM2": 316,
+     "bagId": "0363010012094666"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 129D",
+     "use": "kantoorfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012094667"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165374",
+   "addresses": [
+    "Oudezijds Voorburgwal 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 131-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010001011576"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

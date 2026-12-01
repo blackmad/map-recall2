@@ -1,0 +1,489 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178831",
+   "addresses": [
+    "Oudezijds Achterburgwal 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000766646"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1221433734,
+     "lngLat": [
+      4.8967162,
+      52.3716436
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "amenity": "cafe",
+      "brand": "Coffee Company",
+      "brand:wikidata": "Q108927063",
+      "cuisine": "coffee_shop",
+      "indoor_seating": "yes",
+      "name": "Coffee Company",
+      "opening_hours": "Mo-Fr 07:30-20:30; Sa-Su 08:30-20:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 303 2453",
+      "takeaway": "yes",
+      "website": "https://www.coffeecompany.nl/locations/oude-doelenstraat-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178750",
+   "addresses": [
+    "Oudezijds Achterburgwal 152A",
+    "Oudezijds Achterburgwal 152B",
+    "Oudezijds Achterburgwal 152C",
+    "Oudezijds Achterburgwal 152D",
+    "Oudezijds Achterburgwal 152E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 152A",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010001042078"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 152B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001042079"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 152C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001042081"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 152D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001042082"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 152E",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001042083"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5673220373,
+     "lngLat": [
+      4.8969306,
+      52.3716517
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178838",
+   "addresses": [
+    "Oudezijds Achterburgwal 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 150-H",
+     "use": "winkelfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000759183"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724369380,
+     "lngLat": [
+      4.8969173,
+      52.3717242
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "150-H",
+      "addr:postcode": "1012DV",
+      "addr:street": "Oudezijds Achterburgwal",
+      "name": "Sensi Seeds Bank",
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "shop": "growshop",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://sensiseeds.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178837",
+   "addresses": [
+    "Oudezijds Achterburgwal 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 148-H",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000759178"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310974825,
+     "lngLat": [
+      4.896959,
+      52.3717617
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "148",
+      "addr:postcode": "1012DV",
+      "addr:street": "Oudezijds Achterburgwal",
+      "description": "This is an information centre cq attraction, that does not conform to the museum definitions of Unesco, ICOM and Museumvereniging.",
+      "fee": "yes",
+      "name": "Hash Marihuana & Hemp Museum",
+      "name:en": "Hash Marihuana & Hemp Museum",
+      "name:nl": "Hash Marihuana & Hemp Museum",
+      "name:ru": "Музей гашиша и марихуаны",
+      "name:zh": "大麻博物館",
+      "opening_hours": "10:00-22:00",
+      "tourism": "museum",
+      "website": "https://hashmuseum.com/amsterdam",
+      "wheelchair": "yes",
+      "wikidata": "Q3783595",
+      "wikimedia_commons": "Category:Hash, Marihuana & Hemp Museum",
+      "wikipedia": "nl:Hash Marihuana & Hemp Museum"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178743",
+   "addresses": [
+    "Oudezijds Achterburgwal 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 146",
+     "use": "kantoorfunctie",
+     "areaM2": 265,
+     "bagId": "0363010001042713"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178745",
+   "addresses": [
+    "Oudezijds Achterburgwal 144A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 144A",
+     "use": "woonfunctie",
+     "areaM2": 282,
+     "bagId": "0363010001042712"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178835",
+   "addresses": [
+    "Oudezijds Achterburgwal 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 144",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010000825103"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1935816836,
+     "lngLat": [
+      4.8970226,
+      52.3718683
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "144",
+      "addr:postcode": "1012DV",
+      "addr:street": "Oudezijds Achterburgwal",
+      "name": "B&B 1680",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "guest_house",
+      "website": "https://www.bb1680.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178744",
+   "addresses": [
+    "Oudezijds Achterburgwal 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 142-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000759170"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 142-3",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000966425"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 142-2V",
+     "use": "industriefunctie",
+     "areaM2": 61,
+     "bagId": "0363010003720934"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866710311,
+     "lngLat": [
+      4.8970974,
+      52.3718915
+     ],
+     "tags": {
+      "name": "Hemp Story",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178834",
+   "addresses": [
+    "Oudezijds Achterburgwal 138",
+    "Oudezijds Achterburgwal 140",
+    "Oudezijds Achterburgwal 140B",
+    "Oudezijds Achterburgwal 140E",
+    "Oudezijds Achterburgwal 140F",
+    "Oudezijds Achterburgwal 140A",
+    "Oudezijds Achterburgwal 140C",
+    "Oudezijds Achterburgwal 140D",
+    "Oudezijds Achterburgwal 140G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 140-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000759166"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 140-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000759167"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 138",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976783"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 140A",
+     "use": "kantoorfunctie",
+     "areaM2": 102,
+     "bagId": "0363010010953276"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 140D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010010953278"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 140A",
+     "use": "kantoorfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012125479"
+    }
+   ],
+   "units": 16,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866710310,
+     "lngLat": [
+      4.8971401,
+      52.3719721
+     ],
+     "tags": {
+      "name": "Tobacco Experience",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178746",
+   "addresses": [
+    "Oudezijds Achterburgwal 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 136",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 344,
+     "bagId": "0363010000759158"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171207",
+   "addresses": [
+    "Oudezijds Achterburgwal 134"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 134",
+     "use": "woonfunctie",
+     "areaM2": 274,
+     "bagId": "0363010000943332"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171247",
+   "addresses": [
+    "Oudezijds Achterburgwal 128A",
+    "Oudezijds Achterburgwal 128B",
+    "Oudezijds Achterburgwal 128C",
+    "Oudezijds Achterburgwal 130",
+    "Oudezijds Achterburgwal 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 128A",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000783123"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 128B",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000783124"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 128C",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000783125"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 130",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 158,
+     "bagId": "0363010001982831"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 132",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010001982832"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724369153,
+     "lngLat": [
+      4.8972549,
+      52.3721119
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "130",
+      "addr:postcode": "1012DT",
+      "addr:street": "Oudezijds Achterburgwal",
+      "fee": "yes",
+      "name": "Hemp Gallery",
+      "note": "Part of the \"Hash Marihuana & Hemp Museum\". This is an information centre cq attraction, that does not conform to the museum definitions of Unesco, ICOM and Museumvereniging.",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "museum",
+      "website": "https://hashmuseum.com/en/amsterdam/hemp-gallery",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

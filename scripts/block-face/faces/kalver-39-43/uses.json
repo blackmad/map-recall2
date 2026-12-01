@@ -1,0 +1,151 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175340",
+   "addresses": [
+    "Kalverstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 39",
+     "use": "winkelfunctie",
+     "areaM2": 328,
+     "bagId": "0363010000696772"
+    },
+    {
+     "address": "Kalverstraat 39",
+     "use": "winkelfunctie",
+     "areaM2": 333,
+     "bagId": "0363010012118868"
+    },
+    {
+     "address": "Gapersteeg 1",
+     "use": "woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010012118869"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000766,
+     "lngLat": [
+      4.8920644,
+      52.3714162
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39",
+      "addr:postcode": "1012NZ",
+      "addr:street": "Kalverstraat",
+      "branch": "Amsterdam Kalverstraat",
+      "brand": "Jamin",
+      "brand:website": "https://jamin.nl",
+      "brand:wikidata": "Q2291848",
+      "email": "jaminkalverstraat@hotmail.com",
+      "name": "Jamin",
+      "opening_hours": "Mo-Sa 09:00-17:00",
+      "phone": "+31 20 6202256",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://jamin.nl/winkel/amsterdam-kalverstraat/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175339",
+   "addresses": [
+    "Kalverstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 41",
+     "use": "winkelfunctie",
+     "areaM2": 1055,
+     "bagId": "0363010000696774"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000840,
+     "lngLat": [
+      4.8920461,
+      52.3713161
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41",
+      "addr:postcode": "1012NZ",
+      "addr:street": "Kalverstraat",
+      "brand": "Guess",
+      "brand:wikidata": "Q2470307",
+      "brand:wikipedia": "en:Guess (clothing)",
+      "name": "Guess",
+      "phone": "+31 20 854 5286",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.guess.eu/nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175338",
+   "addresses": [
+    "Kalverstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 43",
+     "use": "winkelfunctie",
+     "areaM2": 309,
+     "bagId": "0363010000696776"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000905,
+     "lngLat": [
+      4.8920224,
+      52.3712363
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "43",
+      "addr:postcode": "1012NZ",
+      "addr:street": "Kalverstraat",
+      "brand": "Triumph",
+      "brand:wikidata": "Q671216",
+      "clothes": "underwear",
+      "name": "Triumph",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

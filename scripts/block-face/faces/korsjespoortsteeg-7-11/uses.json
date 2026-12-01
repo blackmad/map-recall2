@@ -1,0 +1,118 @@
+{
+ "street": "Korte Korsjespoortsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175289",
+   "addresses": [
+    "Korte Korsjespoortsteeg 7A",
+    "Korte Korsjespoortsteeg 7B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Korsjespoortsteeg 7A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008566"
+    },
+    {
+     "address": "Korte Korsjespoortsteeg 7B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001008567"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400621,
+     "lngLat": [
+      4.8926906,
+      52.3768191
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12695400622,
+     "lngLat": [
+      4.8927167,
+      52.3768649
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175286",
+   "addresses": [
+    "Korte Korsjespoortsteeg 9A",
+    "Korte Korsjespoortsteeg 9B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Korsjespoortsteeg 9A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001008716"
+    },
+    {
+     "address": "Korte Korsjespoortsteeg 9B",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011122493"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400623,
+     "lngLat": [
+      4.8926222,
+      52.3768731
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175248",
+   "addresses": [
+    "Korte Korsjespoortsteeg 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Korsjespoortsteeg 11-H",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001018436"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "street": "Korte Niezel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178005",
+   "addresses": [
+    "Korte Niezel 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 28",
+     "use": "winkelfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000567320"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737475,
+     "lngLat": [
+      4.9000403,
+      52.3745871
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2024-07-29",
+      "name": "Cafe Corso"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "node",
+     "id": 4866737477,
+     "lngLat": [
+      4.8999773,
+      52.3745133
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2024-07-29",
+      "name": "Café de Zeevaart"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178011",
+   "addresses": [
+    "Korte Niezel 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Niezel 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000714342"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866737471,
+     "lngLat": [
+      4.8998576,
+      52.3745708
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Pizza King"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177960",
+   "addresses": [
+    "Korte Niezel 2A",
+    "Korte Niezel 2B",
+    "Korte Niezel 2C",
+    "Korte Niezel 2D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Niezel 2A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000714337"
+    },
+    {
+     "address": "Korte Niezel 2B",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000714338"
+    },
+    {
+     "address": "Korte Niezel 2C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000714339"
+    },
+    {
+     "address": "Korte Niezel 2D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000714340"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 31-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000759381"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 35",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 232,
+     "bagId": "0363010000968833"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 31C",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012077346"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 31B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012077347"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 31A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012077348"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724366976,
+     "lngLat": [
+      4.8996355,
+      52.3746203
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1012EJ",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "fast_food",
+      "brand": "FEBO",
+      "brand:wikidata": "Q582245",
+      "brand:wikipedia": "nl:Febo (snackbar)",
+      "check_date": "2024-07-29",
+      "cuisine": "friture",
+      "name": "FEBO",
+      "opening_hours": "Mo-Su 12:00-21:00",
+      "phone": "+31 20 626 0360",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://bestellen.febo.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4528951889,
+     "lngLat": [
+      4.8997333,
+      52.3747122
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1012EH",
+      "addr:street": "Oudezijds Voorburgwal",
+      "name": "Amsterdam Cheese Deli",
+      "shop": "cheese"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866737473,
+     "lngLat": [
+      4.8998464,
+      52.3746556
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Snack King"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  }
+ ]
+}

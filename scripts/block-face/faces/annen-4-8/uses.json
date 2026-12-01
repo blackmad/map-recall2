@@ -1,0 +1,146 @@
+{
+ "street": "Sint Annenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179032",
+   "addresses": [
+    "Sint Annenstraat 6",
+    "Sint Annenstraat 8A",
+    "Sint Annenstraat 8D",
+    "Sint Annenstraat 8E",
+    "Sint Annenstraat 8F",
+    "Sint Annenstraat 8C",
+    "Sint Annenstraat 8B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annenstraat 8A",
+     "use": "industriefunctie",
+     "areaM2": 49,
+     "bagId": "0363010001032837"
+    },
+    {
+     "address": "Sint Annenstraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001032840"
+    },
+    {
+     "address": "Sint Annenstraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001032841"
+    },
+    {
+     "address": "Sint Annenstraat 8F",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010001032842"
+    },
+    {
+     "address": "Sint Annenstraat 6",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010001032428"
+    },
+    {
+     "address": "Sint Annenstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001032839"
+    },
+    {
+     "address": "Sint Annenstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001032838"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171951",
+   "addresses": [
+    "Sint Annenstraat 4C",
+    "Sint Annenstraat 4D",
+    "Sint Annenstraat 4E",
+    "Sint Annenstraat 4A",
+    "Sint Annenstraat 4B",
+    "Sint Annenstraat 4F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 133",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010001032413"
+    },
+    {
+     "address": "Sint Annenstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001032421"
+    },
+    {
+     "address": "Sint Annenstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001032423"
+    },
+    {
+     "address": "Sint Annenstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001032425"
+    },
+    {
+     "address": "Sint Annenstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001032417"
+    },
+    {
+     "address": "Sint Annenstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001032419"
+    },
+    {
+     "address": "Sint Annenstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001032427"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283863,
+     "lngLat": [
+      4.8961635,
+      52.373869
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "133",
+      "addr:postcode": "1012JB",
+      "addr:street": "Warmoesstraat",
+      "amenity": "cafe",
+      "name": "De Bakkerswinkel",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

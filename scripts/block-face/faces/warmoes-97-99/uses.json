@@ -1,0 +1,64 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177725",
+   "addresses": [
+    "Warmoesstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000862086"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724286180,
+     "lngLat": [
+      4.8970403,
+      52.3745046
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97",
+      "addr:postcode": "1012HZ",
+      "addr:street": "Warmoesstraat",
+      "name": "Elements Of Nature",
+      "phone": "+31 20 528 5655",
+      "shop": "smartshop",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177724",
+   "addresses": [
+    "Warmoesstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001014289"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

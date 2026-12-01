@@ -1,0 +1,109 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176921",
+   "addresses": [
+    "Spuistraat 318"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 318-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000817295"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211669,
+     "lngLat": [
+      4.8885994,
+      52.3692024
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "318-H",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "amenity": "pub",
+      "check_date": "2023-06-27",
+      "indoor_seating": "yes",
+      "name": "Café 't Spui -tje",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cafehetspui-tje.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176922",
+   "addresses": [
+    "Spuistraat 316"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 316-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000817292"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176923",
+   "addresses": [
+    "Spuistraat 314"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 314-H",
+     "use": "winkelfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000817289"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722211292,
+     "lngLat": [
+      4.8886235,
+      52.3693703
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "306",
+      "addr:postcode": "1012VX",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "name": "Luden",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://ludenamsterdam.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  }
+ ]
+}

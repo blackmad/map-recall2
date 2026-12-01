@@ -1,0 +1,661 @@
+{
+ "street": "Geldersekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171858",
+   "addresses": [
+    "Geldersekade 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 132",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000550540"
+    },
+    {
+     "address": "Nieuwmarkt 2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000752660"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 866516424,
+     "lngLat": [
+      4.9003415,
+      52.3731852
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "amenity": "pub",
+      "check_date": "2024-08-20",
+      "name": "Cafe de Zon",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13361013811,
+     "lngLat": [
+      4.9005123,
+      52.3731942
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "way",
+     "id": 1343590215,
+     "lngLat": [
+      4.9004963,
+      52.3731303
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "parking",
+      "capacity:disabled": "no",
+      "fee": "yes",
+      "orientation": "parallel",
+      "parking": "on_kerb",
+      "restriction": "loading_only"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    },
+    {
+     "type": "way",
+     "id": 1343590215,
+     "lngLat": [
+      4.9004963,
+      52.3731303
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "parking",
+      "capacity:disabled": "no",
+      "fee": "yes",
+      "orientation": "parallel",
+      "parking": "on_kerb",
+      "restriction": "loading_only"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172008",
+   "addresses": [
+    "Geldersekade 126",
+    "Geldersekade 128A",
+    "Geldersekade 128C",
+    "Geldersekade 128D",
+    "Geldersekade 128F",
+    "Geldersekade 128B",
+    "Geldersekade 128E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 147",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000951420"
+    },
+    {
+     "address": "Geldersekade 126",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000951421"
+    },
+    {
+     "address": "Geldersekade 128A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000951422"
+    },
+    {
+     "address": "Geldersekade 128C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000951423"
+    },
+    {
+     "address": "Geldersekade 128D",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000951424"
+    },
+    {
+     "address": "Geldersekade 128F",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000951433"
+    },
+    {
+     "address": "Geldersekade 128B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000951434"
+    },
+    {
+     "address": "Geldersekade 128E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000951435"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725661561,
+     "lngLat": [
+      4.9003115,
+      52.373239
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "147",
+      "addr:postcode": "1012AW",
+      "addr:street": "Zeedijk",
+      "amenity": "fast_food",
+      "name": "Het Oosten",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170932",
+   "addresses": [
+    "Geldersekade 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 120",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000642827"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725661022,
+     "lngLat": [
+      4.900457,
+      52.3733654
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "120",
+      "addr:postcode": "1012BN",
+      "addr:street": "Geldersekade",
+      "amenity": "restaurant",
+      "check_date": "2024-08-20",
+      "cuisine": "italian",
+      "name": "Bella Ciao",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170933",
+   "addresses": [
+    "Geldersekade 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 118",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000642825"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170934",
+   "addresses": [
+    "Geldersekade 116",
+    "Geldersekade 116A",
+    "Geldersekade 116B",
+    "Geldersekade 116C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 116",
+     "use": "industriefunctie",
+     "areaM2": 131,
+     "bagId": "0363010000984993"
+    },
+    {
+     "address": "Geldersekade 116A",
+     "use": "winkelfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012117417"
+    },
+    {
+     "address": "Geldersekade 116B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012117418"
+    },
+    {
+     "address": "Geldersekade 116C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012117419"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182308",
+   "addresses": [
+    "Geldersekade 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 114",
+     "use": "winkelfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000983257"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182309",
+   "addresses": [
+    "Geldersekade 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 112-H",
+     "use": "winkelfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000977512"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182399",
+   "addresses": [
+    "Geldersekade 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 110",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000992478"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725660934,
+     "lngLat": [
+      4.9005724,
+      52.3735546
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "110",
+      "addr:postcode": "1012BN",
+      "addr:street": "Geldersekade",
+      "shop": "antiques",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182400",
+   "addresses": [
+    "Geldersekade 108"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 108-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000946011"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725660920,
+     "lngLat": [
+      4.9005893,
+      52.3735848
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "108-H",
+      "addr:postcode": "1012BN",
+      "addr:street": "Geldersekade",
+      "check_date": "2025-02-13",
+      "internet_access": "no",
+      "level": "0",
+      "name": "Canna420",
+      "opening_hours": "Mo-Sa 11:00-22:00; Su 14:00-22:00",
+      "shop": "headshop",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182307",
+   "addresses": [
+    "Geldersekade 106",
+    "Geldersekade 106A",
+    "Geldersekade 106B",
+    "Geldersekade 106C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 106-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000642795"
+    },
+    {
+     "address": "Geldersekade 106A",
+     "use": "industriefunctie",
+     "areaM2": 73,
+     "bagId": "0363010012152077"
+    },
+    {
+     "address": "Geldersekade 106B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012152078"
+    },
+    {
+     "address": "Geldersekade 106C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012152079"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182304",
+   "addresses": [
+    "Geldersekade 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 104",
+     "use": "winkelfunctie",
+     "areaM2": 183,
+     "bagId": "0363010003701641"
+    },
+    {
+     "address": "Geldersekade 104",
+     "use": "industriefunctie",
+     "areaM2": 266,
+     "bagId": "0363010012069131"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725660905,
+     "lngLat": [
+      4.9006161,
+      52.3736637
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "104",
+      "addr:postcode": "1012BM",
+      "addr:street": "Geldersekade",
+      "check_date": "2024-08-20",
+      "name": "Bun-Air Travel Service",
+      "shop": "travel_agency",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182305",
+   "addresses": [
+    "Geldersekade 102A",
+    "Geldersekade 102B",
+    "Geldersekade 102C",
+    "Geldersekade 102D",
+    "Geldersekade 102E",
+    "Geldersekade 102F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 102A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000994599"
+    },
+    {
+     "address": "Geldersekade 102B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000994600"
+    },
+    {
+     "address": "Geldersekade 102C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000994601"
+    },
+    {
+     "address": "Geldersekade 102D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000994602"
+    },
+    {
+     "address": "Geldersekade 102E",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000994603"
+    },
+    {
+     "address": "Geldersekade 102F",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000994604"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182306",
+   "addresses": [
+    "Geldersekade 100B",
+    "Geldersekade 100C",
+    "Geldersekade 100A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 100B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000642775"
+    },
+    {
+     "address": "Geldersekade 100C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000642776"
+    },
+    {
+     "address": "Geldersekade 100A",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010012069132"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725660881,
+     "lngLat": [
+      4.9006536,
+      52.3737473
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "100A",
+      "addr:postcode": "1012BM",
+      "addr:street": "Geldersekade",
+      "check_date": "2024-08-20",
+      "name": "City Records",
+      "shop": "music",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4946833722,
+     "lngLat": [
+      4.9007808,
+      52.3737411
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182472",
+   "addresses": [
+    "Geldersekade 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Geldersekade 98-O",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000642770"
+    },
+    {
+     "address": "Geldersekade 98-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000980737"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4946833722,
+     "lngLat": [
+      4.9007808,
+      52.3737411
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "node",
+     "id": 5531598963,
+     "lngLat": [
+      4.9007168,
+      52.3738476
+     ],
+     "tags": {
+      "books": "comic",
+      "check_date": "2024-08-20",
+      "name": "Henk",
+      "shop": "books",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  }
+ ]
+}

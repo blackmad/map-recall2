@@ -1,0 +1,100 @@
+{
+ "street": "Sint Annendwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179026",
+   "addresses": [
+    "Sint Annendwarsstraat 9A",
+    "Sint Annendwarsstraat 9B",
+    "Sint Annendwarsstraat 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annendwarsstraat 9A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009103"
+    },
+    {
+     "address": "Sint Annendwarsstraat 9C",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012169247"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13274028201,
+     "lngLat": [
+      4.8971736,
+      52.373744
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9C",
+      "addr:postcode": "1012HC",
+      "addr:street": "Sint Annendwarsstraat",
+      "name": "Sexyland shop",
+      "opening_hours": "We-Su 12:00-19:00",
+      "shop": "art",
+      "website": "https://nolimitsartcastle.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179025",
+   "addresses": [
+    "Sint Annendwarsstraat 11",
+    "Sint Annendwarsstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annendwarsstraat 13",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000817359"
+    },
+    {
+     "address": "Sint Annendwarsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000817337"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283793,
+     "lngLat": [
+      4.8970989,
+      52.373696
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1012HC",
+      "addr:street": "Sint Annendwarsstraat",
+      "name": "The Upcycle Store",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

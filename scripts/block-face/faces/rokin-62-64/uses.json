@@ -1,0 +1,113 @@
+{
+ "street": "Rokin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175274",
+   "addresses": [
+    "Rokin 64A",
+    "Rokin 64B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 64A",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000795784"
+    },
+    {
+     "address": "Rokin 64B",
+     "use": "kantoorfunctie",
+     "areaM2": 20,
+     "bagId": "0363010011073659"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001400,
+     "lngLat": [
+      4.8923546,
+      52.3706371
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64A",
+      "addr:postcode": "1012KW",
+      "addr:street": "Rokin",
+      "brand": "Odido",
+      "brand:wikidata": "Q28406140",
+      "name": "Odido",
+      "shop": "telecommunication",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.odido.nl/winkels/amsterdam/rokin",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212657858,
+     "lngLat": [
+      4.8923196,
+      52.3705677
+     ],
+     "tags": {
+      "name": "Curlygirl Movement",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175306",
+   "addresses": [
+    "Rokin 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 62",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 399,
+     "bagId": "0363010000795783"
+    },
+    {
+     "address": "Rokin 62",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1546,
+     "bagId": "0363010012073121"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251528285,
+     "lngLat": [
+      4.8923394,
+      52.3707199
+     ],
+     "tags": {
+      "check_date": "2024-08-15",
+      "name": "Cordial",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

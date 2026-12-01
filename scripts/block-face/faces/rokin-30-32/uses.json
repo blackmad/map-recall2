@@ -1,0 +1,73 @@
+{
+ "street": "Rokin",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175312",
+   "addresses": [
+    "Rokin 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 32-H",
+     "use": "winkelfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000795762"
+    },
+    {
+     "address": "Rokin 32-1",
+     "use": "kantoorfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000795763"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4212657854,
+     "lngLat": [
+      4.8925811,
+      52.3715275
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "32",
+      "addr:postcode": "1012KT",
+      "addr:street": "Rokin",
+      "brand": "Vodafone",
+      "brand:wikidata": "Q122141",
+      "name": "Vodafone",
+      "opening_hours": "Su-Mo 12:00-17:00; Tu-Sa 09:00-17:00",
+      "phone:NL": "0800 0094",
+      "shop": "telecommunication",
+      "website": "https://vodafone.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175352",
+   "addresses": [
+    "Rokin 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 30-H",
+     "use": "winkelfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000795758"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

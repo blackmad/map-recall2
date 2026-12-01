@@ -1,0 +1,108 @@
+{
+ "street": "Kloveniersburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171703",
+   "addresses": [
+    "Kloveniersburgwal 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 16-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000708160"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251168504,
+     "lngLat": [
+      4.8990709,
+      52.3718562
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1012CT",
+      "addr:street": "Kloveniersburgwal",
+      "alt_name": "Tofani",
+      "amenity": "ice_cream",
+      "diet:vegan": "yes",
+      "name": "IJssalon Tofani",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171702",
+   "addresses": [
+    "Kloveniersburgwal 14A",
+    "Kloveniersburgwal 14C",
+    "Kloveniersburgwal 14D",
+    "Kloveniersburgwal 14B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 14A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000708155"
+    },
+    {
+     "address": "Kloveniersburgwal 14C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000708157"
+    },
+    {
+     "address": "Kloveniersburgwal 14D",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000708158"
+    },
+    {
+     "address": "Kloveniersburgwal 14B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000708156"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251168505,
+     "lngLat": [
+      4.8991163,
+      52.371915
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012CT",
+      "addr:street": "Kloveniersburgwal",
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "name": "Song Kwae",
+      "website": "https://www.songkwae.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

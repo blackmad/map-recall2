@@ -1,0 +1,750 @@
+{
+ "street": "Koestraat",
+ "seed": "0363100012178211",
+ "members": [
+  "0363100012178203",
+  "0363100012178202",
+  "0363100012178211"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012171706 5.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012178462 5.3 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165008",
+   "reason": "frontage 98.0 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012165009",
+   "reason": "frontage 61.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012165010",
+   "reason": "frontage 77.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012165011",
+   "reason": "frontage 70.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012165012",
+   "reason": "frontage 77.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012165373",
+   "reason": "frontage 42.9 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012165374",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012165375",
+   "reason": "frontage 38.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171204",
+   "reason": "frontage 102.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171206",
+   "reason": "frontage 100.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171209",
+   "reason": "frontage 82.9 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171212",
+   "reason": "frontage 87.7 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171214",
+   "reason": "frontage 58.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171215",
+   "reason": "frontage 74.8 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171235",
+   "reason": "frontage 70.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171237",
+   "reason": "frontage 79.0 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171244",
+   "reason": "frontage 33.0 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171248",
+   "reason": "frontage 101.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171249",
+   "reason": "frontage 36.9 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171250",
+   "reason": "frontage 41.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171251",
+   "reason": "frontage 82.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171252",
+   "reason": "frontage 101.0 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171253",
+   "reason": "frontage 45.8 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171629",
+   "reason": "frontage 76.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171633",
+   "reason": "sightline to Koestraat crosses 0363100012171705"
+  },
+  {
+   "pandId": "0363100012171635",
+   "reason": "frontage 49.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171636",
+   "reason": "frontage 60.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171638",
+   "reason": "frontage 46.9 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171700",
+   "reason": "frontage 76.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171701",
+   "reason": "sightline to Koestraat crosses 0363100012178451"
+  },
+  {
+   "pandId": "0363100012171702",
+   "reason": "sightline to Koestraat crosses 0363100012171703"
+  },
+  {
+   "pandId": "0363100012171704",
+   "reason": "frontage 30.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171705",
+   "reason": "sightline to Koestraat crosses 0363100012182582"
+  },
+  {
+   "pandId": "0363100012171707",
+   "reason": "sightline to Koestraat crosses 0363100012171705"
+  },
+  {
+   "pandId": "0363100012171708",
+   "reason": "sightline to Koestraat crosses 0363100012171701"
+  },
+  {
+   "pandId": "0363100012171709",
+   "reason": "frontage 49.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171710",
+   "reason": "frontage 34.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171711",
+   "reason": "frontage 38.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012171731",
+   "reason": "sightline to Koestraat crosses 0363100012171791"
+  },
+  {
+   "pandId": "0363100012171790",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012171791",
+   "reason": "sightline to Koestraat crosses 0363100012178996"
+  },
+  {
+   "pandId": "0363100012177900",
+   "reason": "frontage 49.8 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012177901",
+   "reason": "frontage 50.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178193",
+   "reason": "frontage 37.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178195",
+   "reason": "frontage 44.7 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178196",
+   "reason": "frontage 37.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178198",
+   "reason": "frontage 53.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178199",
+   "reason": "frontage 43.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178200",
+   "reason": "frontage 49.8 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178201",
+   "reason": "frontage 75.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178204",
+   "reason": "sightline to Koestraat crosses 0363100012178450"
+  },
+  {
+   "pandId": "0363100012178205",
+   "reason": "frontage 59.9 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178206",
+   "reason": "frontage 65.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178207",
+   "reason": "frontage 58.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178208",
+   "reason": "frontage 35.9 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178209",
+   "reason": "frontage 35.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178210",
+   "reason": "frontage 79.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178212",
+   "reason": "sightline to Koestraat crosses 0363100012178460"
+  },
+  {
+   "pandId": "0363100012178270",
+   "reason": "sightline to Koestraat crosses 0363100012178460"
+  },
+  {
+   "pandId": "0363100012178271",
+   "reason": "sightline to Koestraat crosses 0363100012178461"
+  },
+  {
+   "pandId": "0363100012178272",
+   "reason": "sightline to Koestraat crosses 0363100012178464"
+  },
+  {
+   "pandId": "0363100012178273",
+   "reason": "sightline to Koestraat crosses 0363100012178375"
+  },
+  {
+   "pandId": "0363100012178305",
+   "reason": "frontage 82.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178306",
+   "reason": "frontage 82.9 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178307",
+   "reason": "frontage 83.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178308",
+   "reason": "frontage 34.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178377",
+   "reason": "sightline to Koestraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012178378",
+   "reason": "frontage 37.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178379",
+   "reason": "sightline to Koestraat crosses 0363100012178211"
+  },
+  {
+   "pandId": "0363100012178380",
+   "reason": "sightline to Koestraat crosses 0363100012178202"
+  },
+  {
+   "pandId": "0363100012178381",
+   "reason": "frontage 34.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178382",
+   "reason": "sightline to Koestraat crosses 0363100012171633"
+  },
+  {
+   "pandId": "0363100012178383",
+   "reason": "frontage 68.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178384",
+   "reason": "frontage 76.9 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178385",
+   "reason": "frontage 72.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178386",
+   "reason": "frontage 63.7 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178387",
+   "reason": "frontage 60.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178388",
+   "reason": "sightline to Koestraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012178389",
+   "reason": "sightline to Koestraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012178390",
+   "reason": "sightline to Koestraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012178391",
+   "reason": "sightline to Koestraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012178392",
+   "reason": "frontage 64.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178393",
+   "reason": "frontage 60.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178452",
+   "reason": "frontage 84.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178453",
+   "reason": "sightline to Koestraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012178455",
+   "reason": "sightline to Koestraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012178456",
+   "reason": "sightline to Koestraat crosses 0363100012178460"
+  },
+  {
+   "pandId": "0363100012178465",
+   "reason": "frontage 80.9 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178466",
+   "reason": "frontage 84.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178467",
+   "reason": "frontage 36.7 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178529",
+   "reason": "frontage 80.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178530",
+   "reason": "sightline to Koestraat crosses 0363100012171731"
+  },
+  {
+   "pandId": "0363100012178531",
+   "reason": "frontage 35.7 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178532",
+   "reason": "frontage 35.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178533",
+   "reason": "frontage 34.8 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178659",
+   "reason": "frontage 88.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178716",
+   "reason": "frontage 81.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178717",
+   "reason": "frontage 36.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178718",
+   "reason": "sightline to Koestraat crosses 0363100012178995"
+  },
+  {
+   "pandId": "0363100012178719",
+   "reason": "frontage 31.8 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178720",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012178721",
+   "reason": "frontage 61.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178722",
+   "reason": "frontage 31.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178723",
+   "reason": "frontage 49.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178725",
+   "reason": "sightline to Koestraat crosses 0363100012171630"
+  },
+  {
+   "pandId": "0363100012178727",
+   "reason": "frontage 42.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178730",
+   "reason": "frontage 38.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178731",
+   "reason": "frontage 49.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178802",
+   "reason": "frontage 49.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178803",
+   "reason": "frontage 53.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178804",
+   "reason": "frontage 49.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178805",
+   "reason": "frontage 49.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178806",
+   "reason": "frontage 49.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178807",
+   "reason": "frontage 49.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178910",
+   "reason": "frontage 36.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178920",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012178990",
+   "reason": "frontage 65.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178991",
+   "reason": "frontage 57.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178992",
+   "reason": "frontage 71.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012178994",
+   "reason": "sightline to Koestraat crosses 0363100012178995"
+  },
+  {
+   "pandId": "0363100012178998",
+   "reason": "sightline to Koestraat crosses 0363100012165013"
+  },
+  {
+   "pandId": "0363100012178999",
+   "reason": "sightline to Koestraat crosses 0363100012165013"
+  },
+  {
+   "pandId": "0363100012179003",
+   "reason": "frontage 35.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182333",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012182507",
+   "reason": "frontage 84.0 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182508",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012182509",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012182510",
+   "reason": "frontage 81.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182511",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012182580",
+   "reason": "sightline to Koestraat crosses 0363100012171701"
+  },
+  {
+   "pandId": "0363100012182581",
+   "reason": "sightline to Koestraat crosses 0363100012171701"
+  },
+  {
+   "pandId": "0363100012182583",
+   "reason": "sightline to Koestraat crosses 0363100012171701"
+  },
+  {
+   "pandId": "0363100012182584",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012182585",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012182586",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012182587",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012182776",
+   "reason": "frontage 40.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182777",
+   "reason": "frontage 47.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182778",
+   "reason": "no frontage on Koestraat: No footprint edge faces Koestraat"
+  },
+  {
+   "pandId": "0363100012182844",
+   "reason": "frontage 50.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182850",
+   "reason": "frontage 55.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182851",
+   "reason": "frontage 61.8 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182852",
+   "reason": "frontage 64.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182853",
+   "reason": "frontage 71.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182854",
+   "reason": "frontage 77.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182855",
+   "reason": "frontage 83.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182856",
+   "reason": "frontage 86.6 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182857",
+   "reason": "frontage 92.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182858",
+   "reason": "frontage 86.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182859",
+   "reason": "frontage 85.8 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012182860",
+   "reason": "frontage 85.7 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012249775",
+   "reason": "frontage 39.8 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012249776",
+   "reason": "frontage 42.4 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012571049",
+   "reason": "frontage 52.7 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012571502",
+   "reason": "frontage 71.2 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012571524",
+   "reason": "sightline to Koestraat crosses 0363100012178458"
+  },
+  {
+   "pandId": "0363100012571675",
+   "reason": "frontage 76.1 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012571679",
+   "reason": "frontage 44.5 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012571680",
+   "reason": "frontage 42.3 m from Koestraat"
+  },
+  {
+   "pandId": "0363100012165013",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171242",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171243",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171630",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171631",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171632",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171634",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171703",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171789",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171792",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178450",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178451",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178457",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178997",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012178203",
+   "alongM": -11.68,
+   "widthM": 4.6,
+   "eavesM": 12.37,
+   "roofMaxM": 15.51,
+   "storeys3dbag": 5,
+   "builtYear": 1725,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178202",
+   "alongM": -7.09,
+   "widthM": 4.6,
+   "eavesM": 12.44,
+   "roofMaxM": 15.52,
+   "storeys3dbag": 5,
+   "builtYear": 1725,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178211",
+   "alongM": 0,
+   "widthM": 9.57,
+   "eavesM": 12.56,
+   "roofMaxM": 16.86,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": []
+  }
+ ]
+}

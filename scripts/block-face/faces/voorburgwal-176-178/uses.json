@@ -1,0 +1,122 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175580",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 178"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 178",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 4908,
+     "bagId": "0363010000817124"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2161457972,
+     "lngLat": [
+      4.890601,
+      52.3740616
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "176",
+      "addr:postcode": "1012SJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "contact:facebook": "WixStudio",
+      "contact:instagram": "wix",
+      "designation": "4",
+      "email": "reservations@dieportvancleve.com",
+      "internet_access": "wlan",
+      "name": "Die Port van Cleve",
+      "phone": "+31 20 714 2000",
+      "tourism": "hotel",
+      "website": "https://www.dieportvancleve.com/",
+      "wikidata": "Q2482159",
+      "wikimedia_commons": "Category:Spuistraat 129-131, Amsterdam",
+      "wikipedia": "nl:Hotel Die Port van Cleve"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721472601,
+     "lngLat": [
+      4.8906252,
+      52.3739629
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "178",
+      "addr:postcode": "1012SJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "bar",
+      "name": "De Blauwe Parade",
+      "opening_hours": "Mo-Su 16:00-23:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.deblauweparade.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13630715660,
+     "lngLat": [
+      4.8907098,
+      52.3740513
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "178",
+      "addr:postcode": "1012SJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "check_date": "2026-03-17",
+      "cuisine": "french",
+      "diet:meat": "yes",
+      "diet:non-vegetarian": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Bouillon d’Amsterdam",
+      "opening_hours": "Mo-Su 12:00-23:00",
+      "phone": "+31 20 227 9889",
+      "website": "https://www.bouillondamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175578",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 176"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 176",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000738812"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

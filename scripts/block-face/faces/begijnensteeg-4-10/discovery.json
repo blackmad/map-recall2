@@ -1,0 +1,564 @@
+{
+ "street": "Begijnensteeg",
+ "seed": "0363100012175469",
+ "members": [
+  "0363100012175471",
+  "0363100012175467",
+  "0363100012175468",
+  "0363100012175469",
+  "0363100012175470"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012175470 (face continues: 175466)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165109",
+   "reason": "frontage 67.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012165111",
+   "reason": "frontage 107.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012165114",
+   "reason": "frontage 116.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168060",
+   "reason": "frontage 52.2 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168061",
+   "reason": "frontage 40.5 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168141",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168146"
+  },
+  {
+   "pandId": "0363100012168142",
+   "reason": "frontage 50.8 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168143",
+   "reason": "frontage 57.6 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168145",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168144"
+  },
+  {
+   "pandId": "0363100012168146",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168195",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168200"
+  },
+  {
+   "pandId": "0363100012168196",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168197",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168198",
+   "reason": "frontage 51.4 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168199",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175472"
+  },
+  {
+   "pandId": "0363100012168200",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168201",
+   "reason": "frontage 41.7 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168286",
+   "reason": "frontage 50.9 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168287",
+   "reason": "frontage 84.2 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168288",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168289",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168346",
+   "reason": "frontage 72.2 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168347",
+   "reason": "frontage 58.4 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168348",
+   "reason": "frontage 66.5 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168349",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175632"
+  },
+  {
+   "pandId": "0363100012168350",
+   "reason": "frontage 30.5 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168351",
+   "reason": "frontage 103.3 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175035",
+   "reason": "frontage 55.4 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175266",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175267",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175268",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175269",
+   "reason": "frontage 97.8 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175276",
+   "reason": "frontage 126.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175309",
+   "reason": "frontage 120.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175463",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175464",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175463"
+  },
+  {
+   "pandId": "0363100012175465",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175466"
+  },
+  {
+   "pandId": "0363100012175473",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175487",
+   "reason": "frontage 36.2 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175488",
+   "reason": "frontage 42.7 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175489",
+   "reason": "frontage 30.9 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012165112",
+   "reason": "frontage 121.9 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175490",
+   "reason": "frontage 53.6 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175491",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168144"
+  },
+  {
+   "pandId": "0363100012175492",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168144"
+  },
+  {
+   "pandId": "0363100012175493",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168144"
+  },
+  {
+   "pandId": "0363100012175494",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168145"
+  },
+  {
+   "pandId": "0363100012175495",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168145"
+  },
+  {
+   "pandId": "0363100012175497",
+   "reason": "frontage 74.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175498",
+   "reason": "frontage 60.0 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175499",
+   "reason": "frontage 59.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175500",
+   "reason": "frontage 58.4 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175501",
+   "reason": "frontage 69.8 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175502",
+   "reason": "frontage 72.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175503",
+   "reason": "frontage 50.5 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175504",
+   "reason": "frontage 45.3 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175511",
+   "reason": "frontage 67.0 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175514",
+   "reason": "frontage 90.9 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175515",
+   "reason": "frontage 52.2 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175516",
+   "reason": "frontage 51.3 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175517",
+   "reason": "frontage 50.9 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175518",
+   "reason": "frontage 49.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175519",
+   "reason": "frontage 55.9 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175587",
+   "reason": "frontage 101.5 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175589",
+   "reason": "frontage 96.0 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175596",
+   "reason": "frontage 57.0 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175597",
+   "reason": "frontage 48.0 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175598",
+   "reason": "frontage 47.7 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175602",
+   "reason": "frontage 48.8 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175603",
+   "reason": "frontage 55.6 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175604",
+   "reason": "frontage 48.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175631",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175632",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175633",
+   "reason": "frontage 44.6 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175634",
+   "reason": "frontage 56.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175635",
+   "reason": "frontage 42.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175636",
+   "reason": "frontage 46.7 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175637",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175471"
+  },
+  {
+   "pandId": "0363100012175638",
+   "reason": "frontage 31.4 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175639",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175631"
+  },
+  {
+   "pandId": "0363100012175640",
+   "reason": "frontage 34.7 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175641",
+   "reason": "frontage 38.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175642",
+   "reason": "frontage 51.2 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175643",
+   "reason": "frontage 52.0 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175644",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175471"
+  },
+  {
+   "pandId": "0363100012175667",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168146"
+  },
+  {
+   "pandId": "0363100012175668",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168146"
+  },
+  {
+   "pandId": "0363100012175669",
+   "reason": "sightline to Begijnensteeg crosses 0363100012168195"
+  },
+  {
+   "pandId": "0363100012175670",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175672",
+   "reason": "frontage 128.7 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175673",
+   "reason": "frontage 128.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175674",
+   "reason": "frontage 127.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175680",
+   "reason": "frontage 117.9 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175715",
+   "reason": "frontage 104.1 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175726",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175727",
+   "reason": "frontage 39.3 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175728",
+   "reason": "frontage 42.8 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175729",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175667"
+  },
+  {
+   "pandId": "0363100012175730",
+   "reason": "frontage 36.6 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175732",
+   "reason": "frontage 64.2 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175733",
+   "reason": "frontage 65.7 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175734",
+   "reason": "frontage 52.2 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175753",
+   "reason": "frontage 130.9 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175885",
+   "reason": "frontage 92.8 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012175958",
+   "reason": "frontage 88.8 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012176765",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175463"
+  },
+  {
+   "pandId": "0363100012176766",
+   "reason": "frontage 33.7 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012176767",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175469"
+  },
+  {
+   "pandId": "0363100012176768",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175465"
+  },
+  {
+   "pandId": "0363100012176769",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175465"
+  },
+  {
+   "pandId": "0363100012176770",
+   "reason": "sightline to Begijnensteeg crosses 0363100012176771"
+  },
+  {
+   "pandId": "0363100012176771",
+   "reason": "no frontage on Begijnensteeg: No footprint edge faces Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012253837",
+   "reason": "frontage 115.9 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012253838",
+   "reason": "frontage 111.9 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012571516",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175639"
+  },
+  {
+   "pandId": "0363100012571517",
+   "reason": "sightline to Begijnensteeg crosses 0363100012175631"
+  },
+  {
+   "pandId": "0363100012571538",
+   "reason": "frontage 108.2 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012571539",
+   "reason": "frontage 103.0 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012247454",
+   "reason": "frontage 64.3 m from Begijnensteeg"
+  },
+  {
+   "pandId": "0363100012168144",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175472",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175471",
+   "alongM": -15.89,
+   "widthM": 6.93,
+   "eavesM": 10.32,
+   "roofMaxM": 13.11,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175467",
+   "alongM": -9.69,
+   "widthM": 5.5,
+   "eavesM": 8.37,
+   "roofMaxM": 13.78,
+   "storeys3dbag": 4,
+   "builtYear": 1759,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175468",
+   "alongM": -4.64,
+   "widthM": 4.63,
+   "eavesM": 5.98,
+   "roofMaxM": 11.07,
+   "storeys3dbag": 3,
+   "builtYear": 2008,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175469",
+   "alongM": 0,
+   "widthM": 4.66,
+   "eavesM": 11.31,
+   "roofMaxM": 19.93,
+   "storeys3dbag": 0,
+   "builtYear": 1880,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175470",
+   "alongM": 4.55,
+   "widthM": 4.45,
+   "eavesM": 11.27,
+   "roofMaxM": 14.34,
+   "storeys3dbag": 3,
+   "builtYear": 1780,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

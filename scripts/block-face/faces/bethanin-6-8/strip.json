@@ -1,0 +1,81 @@
+{
+ "face": "bethanin-6-8",
+ "image": "staging/block-face/bethanin-6-8/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 447,
+ "height": 664,
+ "groundNAP": 0.561,
+ "heightM": 16.61,
+ "frame": {
+  "midRD": [
+   121689.10237499999,
+   487211.5155
+  ],
+  "uRD": [
+   -0.8836966043938111,
+   0.4680601578673922
+  ],
+  "nRD": [
+   0.4680601578673922,
+   0.8836966043938111
+  ]
+ },
+ "x0M": -5.53,
+ "x1M": 5.65,
+ "date": "2025-01-14",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012178717",
+   "x0M": -5.53,
+   "x1M": -0.06,
+   "px": [
+    0,
+    219
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012178467",
+   "x0M": -0.06,
+   "x1M": 5.65,
+   "px": [
+    219,
+    447
+   ],
+   "date": "2025-01-14",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2020-04-21": 0,
+  "2016-06-09": 0,
+  "2018-05-07": 0,
+  "2017-03-29": 0,
+  "2022-06-27": 0,
+  "2025-01-14": 0,
+  "2022-12-15": 0,
+  "2025-06-30": 0,
+  "2020-01-10": 0,
+  "2019-05-10": 0,
+  "2021-12-27": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012178717",
+   "0363100012178467"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 178717, 178467"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

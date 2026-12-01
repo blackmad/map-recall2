@@ -1,0 +1,143 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167571",
+   "addresses": [
+    "Kalverstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 40",
+     "use": "winkelfunctie",
+     "areaM2": 216,
+     "bagId": "0363010000696773"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000808,
+     "lngLat": [
+      4.89193,
+      52.3716134
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "40",
+      "addr:postcode": "1012PE",
+      "addr:street": "Kalverstraat",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167572",
+   "addresses": [
+    "Kalverstraat 36",
+    "Kalverstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 36",
+     "use": "winkelfunctie",
+     "areaM2": 559,
+     "bagId": "0363010000696769"
+    },
+    {
+     "address": "Kalverstraat 38",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000696771"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11364376992,
+     "lngLat": [
+      4.8919305,
+      52.371665
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36-38",
+      "addr:postcode": "1012PD",
+      "addr:street": "Kalverstraat",
+      "branch": "Amsterdam Kalverstraat",
+      "brand": "Flying Tiger Copenhagen",
+      "brand:website": "https://flyingtiger.com",
+      "brand:wikidata": "Q2786319",
+      "check_date": "2025-02-19",
+      "name": "Flying Tiger Copenhagen",
+      "opening_hours": "Mo 11:00-20:00; Tu-Sa 10:00-20:00; Su 12:00-18:00",
+      "shop": "variety_store",
+      "short_name": "Flying Tiger",
+      "website": "https://flyingtiger.com/nl-nl/pages/store-locator#!/l/nl/amsterdam/kalverstraat-36-38/nl01031",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175314",
+   "addresses": [
+    "Kalverstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 34",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000696767"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 251",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012141952"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000728,
+     "lngLat": [
+      4.8919289,
+      52.3717123
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:postcode": "1012PD",
+      "addr:street": "Kalverstraat",
+      "name": "Just in Case",
+      "shop": "mobile_phone",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172000",
+   "addresses": [
+    "Zeedijk 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 119",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000879376"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 447566444,
+     "lngLat": [
+      4.9003082,
+      52.3735356
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "119",
+      "addr:postcode": "1012AW",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "internet_access": "wlan",
+      "name": "Jasmine",
+      "name:en": "Pad Thai",
+      "name:nl": "Pad Thai",
+      "opening_hours": "Mo-Su 12:00-23:00",
+      "phone": "+31 20 280 7841",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://padthai.world/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177938",
+   "addresses": [
+    "Zeedijk 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 121-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000879378"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725661047,
+     "lngLat": [
+      4.9002992,
+      52.3734962
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "121-H",
+      "addr:postcode": "1012AW",
+      "addr:street": "Zeedijk",
+      "amenity": "fast_food",
+      "name": "Dolcia",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177941",
+   "addresses": [
+    "Zeedijk 123B",
+    "Zeedijk 123A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 123B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000862038"
+    },
+    {
+     "address": "Zeedijk 123A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000879392"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531782154,
+     "lngLat": [
+      4.9002995,
+      52.3734587
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "cuisine": "italian",
+      "name": "Del Posto",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172005",
+   "addresses": [
+    "Zeedijk 125B",
+    "Zeedijk 125C",
+    "Zeedijk 125A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 125B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000946334"
+    },
+    {
+     "address": "Zeedijk 125C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000946335"
+    },
+    {
+     "address": "Zeedijk 125A",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000946333"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177940",
+   "addresses": [
+    "Zeedijk 127",
+    "Zeedijk 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 127",
+     "use": "kantoorfunctie",
+     "areaM2": 19,
+     "bagId": "0363010000879388"
+    },
+    {
+     "address": "Zeedijk 129-H",
+     "use": "winkelfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000983601"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725661105,
+     "lngLat": [
+      4.9003248,
+      52.3733649
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "127",
+      "addr:postcode": "1012AW",
+      "addr:street": "Zeedijk",
+      "amenity": "cafe",
+      "cuisine": "bubble_tea",
+      "name": "BIU!TEA",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://biutea.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531782153,
+     "lngLat": [
+      4.9003158,
+      52.3733373
+     ],
+     "tags": {
+      "name": "Amsterdamsche Vishandel",
+      "shop": "seafood"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177939",
+   "addresses": [
+    "Zeedijk 137",
+    "Zeedijk 139",
+    "Zeedijk 141",
+    "Zeedijk 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 137",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000879411"
+    },
+    {
+     "address": "Zeedijk 139",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000879413"
+    },
+    {
+     "address": "Zeedijk 141",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000879414"
+    },
+    {
+     "address": "Zeedijk 143",
+     "use": "winkelfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000948698"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725661558,
+     "lngLat": [
+      4.9003112,
+      52.373266
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "143",
+      "addr:postcode": "1012AW",
+      "addr:street": "Zeedijk",
+      "amenity": "cafe",
+      "changing_table": "no",
+      "diet:vegetarian": "yes",
+      "internet_access": "yes",
+      "internet_access:fee": "no",
+      "internet_access:type": "wlan",
+      "name": "Latei",
+      "name:nl": "Latei",
+      "opening_hours": "Mo-Fr 08:00-20:00; Sa 09:00-20:00; Su 10:00-20:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "website": "https://www.latei.net",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

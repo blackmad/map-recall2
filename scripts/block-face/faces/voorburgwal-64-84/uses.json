@@ -1,0 +1,469 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175116",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 84-H",
+     "use": "industriefunctie",
+     "areaM2": 206,
+     "bagId": "0363010000758467"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12475621581,
+     "lngLat": [
+      4.892777,
+      52.3759531
+     ],
+     "tags": {
+      "name": "De Denneboom",
+      "opening_hours": "Su 10:00-17:00; Mo 11:00-19:00; Tu 10:00-19:00; We 09:00-19:00; Th-Sa 09:00-18:00",
+      "shop": "general"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175120",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 82-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000954011"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3246692068,
+     "lngLat": [
+      4.8928106,
+      52.3759829
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "82",
+      "addr:postcode": "1012SE",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "cuisine": "pizza",
+      "name": "La Bettola",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175109",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 80-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000758464"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175110",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 78A",
+    "Nieuwezijds Voorburgwal 78B",
+    "Nieuwezijds Voorburgwal 78C",
+    "Nieuwezijds Voorburgwal 78D",
+    "Nieuwezijds Voorburgwal 78E",
+    "Nieuwezijds Voorburgwal 78F",
+    "Nieuwezijds Voorburgwal 78G",
+    "Nieuwezijds Voorburgwal 78K",
+    "Nieuwezijds Voorburgwal 78L",
+    "Nieuwezijds Voorburgwal 78M",
+    "Nieuwezijds Voorburgwal 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 78A",
+     "use": "industriefunctie",
+     "areaM2": 29,
+     "bagId": "0363010012080540"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 78B",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010012080541"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 78C",
+     "use": "industriefunctie",
+     "areaM2": 106,
+     "bagId": "0363010012080542"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 78D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012080543"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 78E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012080544"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 78F",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012080545"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 78G",
+     "use": "industriefunctie",
+     "areaM2": 130,
+     "bagId": "0363010012080546"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 78K",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010012080547"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 78L",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012080548"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 78M",
+     "use": "industriefunctie",
+     "areaM2": 121,
+     "bagId": "0363010012080549"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 78",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000917209"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169144",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 76D",
+    "Nieuwezijds Voorburgwal 76E",
+    "Nieuwezijds Voorburgwal 76F",
+    "Nieuwezijds Voorburgwal 76A",
+    "Nieuwezijds Voorburgwal 76B",
+    "Nieuwezijds Voorburgwal 76C",
+    "Nieuwezijds Voorburgwal 76G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 39",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000816960"
+    },
+    {
+     "address": "Spuistraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012080551"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 76G",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012088431"
+    },
+    {
+     "address": "Spuistraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012088432"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170996",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 74A",
+    "Nieuwezijds Voorburgwal 74B",
+    "Nieuwezijds Voorburgwal 74C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 74B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000724033"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 74C",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000724034"
+    },
+    {
+     "address": "Spuistraat 37B",
+     "use": "kantoorfunctie,winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012156059"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170997",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 72A",
+    "Nieuwezijds Voorburgwal 72B",
+    "Nieuwezijds Voorburgwal 72C",
+    "Nieuwezijds Voorburgwal 72D",
+    "Nieuwezijds Voorburgwal 72E",
+    "Nieuwezijds Voorburgwal 72F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 37A",
+     "use": "winkelfunctie",
+     "areaM2": 395,
+     "bagId": "0363010001009137"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 72A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000758452"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 72B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000758453"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 72C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000758454"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 72D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000758455"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 72E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000758456"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 72F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758457"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400610,
+     "lngLat": [
+      4.8928904,
+      52.3762885
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171028",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 68",
+     "use": "kantoorfunctie",
+     "areaM2": 870,
+     "bagId": "0363010001044608"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171029",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 66C",
+    "Nieuwezijds Voorburgwal 66D",
+    "Nieuwezijds Voorburgwal 66E",
+    "Nieuwezijds Voorburgwal 66F",
+    "Nieuwezijds Voorburgwal 66G",
+    "Nieuwezijds Voorburgwal 66H",
+    "Nieuwezijds Voorburgwal 66B",
+    "Nieuwezijds Voorburgwal 66A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 66C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001170512"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 66D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001170514"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 66E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001170516"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 66F",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001170519"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 66G",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001170523"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 66H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001170524"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 66B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001173837"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 66A",
+     "use": "kantoorfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001170525"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 66A-2",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012609353"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 66A-1",
+     "use": "kantoorfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012609354"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171030",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 64A",
+    "Nieuwezijds Voorburgwal 64B",
+    "Nieuwezijds Voorburgwal 64C",
+    "Nieuwezijds Voorburgwal 64D",
+    "Nieuwezijds Voorburgwal 64E",
+    "Nieuwezijds Voorburgwal 64F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 64A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000758444"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 64B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000758445"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 64C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000758446"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 64D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000758447"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 64E",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000758448"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 64F",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000758449"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

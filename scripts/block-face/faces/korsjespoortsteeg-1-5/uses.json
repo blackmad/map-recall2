@@ -1,0 +1,87 @@
+{
+ "street": "Korte Korsjespoortsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171001",
+   "addresses": [
+    "Korte Korsjespoortsteeg 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Korsjespoortsteeg 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000713948"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175245",
+   "addresses": [
+    "Korte Korsjespoortsteeg 3B",
+    "Korte Korsjespoortsteeg 3A",
+    "Korte Korsjespoortsteeg 3C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Korsjespoortsteeg 3B",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010001994157"
+    },
+    {
+     "address": "Korte Korsjespoortsteeg 3A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001994158"
+    },
+    {
+     "address": "Korte Korsjespoortsteeg 3C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001994159"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175244",
+   "addresses": [
+    "Korte Korsjespoortsteeg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Korte Korsjespoortsteeg 5-H",
+     "use": "kantoorfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000713955"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400622,
+     "lngLat": [
+      4.8927167,
+      52.3768649
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  }
+ ]
+}

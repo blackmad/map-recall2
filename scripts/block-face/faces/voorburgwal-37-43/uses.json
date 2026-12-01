@@ -1,0 +1,245 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177996",
+   "addresses": [
+    "Oudezijds Voorburgwal 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 37-H",
+     "use": "winkelfunctie",
+     "areaM2": 372,
+     "bagId": "0363010000759391"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685838,
+     "lngLat": [
+      4.899581,
+      52.3745796
+     ],
+     "tags": {
+      "check_date": "2024-07-29",
+      "name": "Old Bridge",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177982",
+   "addresses": [
+    "Oudezijds Voorburgwal 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 39-1",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976241"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 39-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966443"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866685855,
+     "lngLat": [
+      4.899529,
+      52.3745488
+     ],
+     "tags": {
+      "check_date": "2024-07-29",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6249815424,
+     "lngLat": [
+      4.8994441,
+      52.3746
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "8",
+      "covered": "no",
+      "operator": "Gemeente Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    },
+    {
+     "type": "node",
+     "id": 13361102196,
+     "lngLat": [
+      4.8995379,
+      52.3745544
+     ],
+     "tags": {
+      "amenity": "atm",
+      "cash_in": "no",
+      "operator": "Euronet"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177981",
+   "addresses": [
+    "Oudezijds Voorburgwal 41",
+    "Oudezijds Voorburgwal 41A",
+    "Oudezijds Voorburgwal 41D",
+    "Oudezijds Voorburgwal 41E",
+    "Oudezijds Voorburgwal 41B",
+    "Oudezijds Voorburgwal 41C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 41A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012158306"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 41D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012158304"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 41E",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012158305"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 41B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012158303"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 41C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012158302"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 41-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000759400"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177980",
+   "addresses": [
+    "Oudezijds Voorburgwal 43",
+    "Oudezijds Voorburgwal 43A",
+    "Oudezijds Voorburgwal 43B",
+    "Oudezijds Voorburgwal 43C",
+    "Oudezijds Voorburgwal 43D",
+    "Oudezijds Voorburgwal 43E",
+    "Oudezijds Voorburgwal 43F",
+    "Oudezijds Voorburgwal 43G",
+    "Oudezijds Voorburgwal 43L",
+    "Oudezijds Voorburgwal 43K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 43",
+     "use": "industriefunctie",
+     "areaM2": 350,
+     "bagId": "0363010000759405"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 43A",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012083405"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 43B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012083406"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 43C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012083407"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 43D",
+     "use": "woonfunctie",
+     "areaM2": 19,
+     "bagId": "0363010012083408"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 43E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012083409"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 43F",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010012083410"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 43G",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012083411"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 43L",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012083413"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 43K",
+     "use": "woonfunctie",
+     "areaM2": 19,
+     "bagId": "0363010012083412"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

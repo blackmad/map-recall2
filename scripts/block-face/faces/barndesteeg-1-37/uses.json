@@ -1,0 +1,404 @@
+{
+ "street": "Barndesteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178802",
+   "addresses": [
+    "Barndesteeg 1A",
+    "Barndesteeg 1B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 1A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008457"
+    },
+    {
+     "address": "Barndesteeg 1B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001008458"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532005404,
+     "lngLat": [
+      4.8983918,
+      52.3724863
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "indoor_seating": "yes",
+      "name": "Torenzicht",
+      "outdoor_seating": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 5532005408,
+     "lngLat": [
+      4.8984276,
+      52.3725509
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178731",
+   "addresses": [
+    "Barndesteeg 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 3",
+     "use": "winkelfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000577538"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532005404,
+     "lngLat": [
+      4.8983918,
+      52.3724863
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "indoor_seating": "yes",
+      "name": "Torenzicht",
+      "outdoor_seating": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    },
+    {
+     "type": "node",
+     "id": 5532005406,
+     "lngLat": [
+      4.8984777,
+      52.3725304
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178807",
+   "addresses": [
+    "Barndesteeg 5D",
+    "Barndesteeg 5E",
+    "Barndesteeg 5A",
+    "Barndesteeg 5B",
+    "Barndesteeg 5C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 5D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000577552"
+    },
+    {
+     "address": "Barndesteeg 5E",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000577553"
+    },
+    {
+     "address": "Barndesteeg 5A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000577554"
+    },
+    {
+     "address": "Barndesteeg 5B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000577555"
+    },
+    {
+     "address": "Barndesteeg 5C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000577556"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178806",
+   "addresses": [
+    "Barndesteeg 7A",
+    "Barndesteeg 7B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 7A",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001008459"
+    },
+    {
+     "address": "Barndesteeg 7B",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001008460"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532005405,
+     "lngLat": [
+      4.8986376,
+      52.3724837
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178805",
+   "addresses": [
+    "Barndesteeg 9C",
+    "Barndesteeg 9",
+    "Barndesteeg 9A",
+    "Barndesteeg 9B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 9C",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001039208"
+    },
+    {
+     "address": "Barndesteeg 9A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012105673"
+    },
+    {
+     "address": "Barndesteeg 9B",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012105674"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532005403,
+     "lngLat": [
+      4.8986887,
+      52.3724585
+     ],
+     "tags": {
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178804",
+   "addresses": [
+    "Barndesteeg 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 11-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000577561"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171635",
+   "addresses": [
+    "Barndesteeg 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 13-H",
+     "use": "industriefunctie",
+     "areaM2": 93,
+     "bagId": "0363010000577563"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5532005407,
+     "lngLat": [
+      4.8988677,
+      52.3724104
+     ],
+     "tags": {
+      "name": "Grey Tree Bakery",
+      "shop": "bakery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171709",
+   "addresses": [
+    "Barndesteeg 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 15-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000577566"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177900",
+   "addresses": [
+    "Barndesteeg 21",
+    "Barndesteeg 23",
+    "Barndesteeg 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 21",
+     "use": "logiesfunctie",
+     "areaM2": 1087,
+     "bagId": "0363010000577583"
+    },
+    {
+     "address": "Barndesteeg 25",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000577584"
+    },
+    {
+     "address": "Barndesteeg 23",
+     "use": "logiesfunctie",
+     "areaM2": 1194,
+     "bagId": "0363010012171428"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177901",
+   "addresses": [
+    "Barndesteeg 27",
+    "Barndesteeg 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Barndesteeg 29",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010012089835"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182844",
+   "addresses": [
+    "Barndesteeg 33",
+    "Barndesteeg 35",
+    "Barndesteeg 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwmarkt 40",
+     "use": "winkelfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000725030"
+    },
+    {
+     "address": "Barndesteeg 33",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000752718"
+    },
+    {
+     "address": "Barndesteeg 35",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000752719"
+    },
+    {
+     "address": "Barndesteeg 37",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000752720"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1713408764,
+     "lngLat": [
+      4.899417,
+      52.3722197
+     ],
+     "tags": {
+      "name": "Delicious",
+      "shop": "confectionery",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

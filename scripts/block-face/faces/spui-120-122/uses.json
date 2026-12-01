@@ -1,0 +1,143 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168029",
+   "addresses": [
+    "Spuistraat 122C",
+    "Spuistraat 122A",
+    "Spuistraat 122B",
+    "Spuistraat 122D",
+    "Spuistraat 122E",
+    "Spuistraat 122F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Torensteeg 2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000829759"
+    },
+    {
+     "address": "Spuistraat 122D",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010010914689"
+    },
+    {
+     "address": "Spuistraat 122E",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010010914690"
+    },
+    {
+     "address": "Spuistraat 122F",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010010914691"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 500279928,
+     "lngLat": [
+      4.8901384,
+      52.3744591
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012TH",
+      "addr:street": "Torensteeg",
+      "amenity": "cafe",
+      "name": "Cafe de Barones",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13509676601,
+     "lngLat": [
+      4.8902116,
+      52.3745231
+     ],
+     "tags": {
+      "addr:housenumber": "122",
+      "addr:street": "Spuistraat",
+      "amenity": "cafe",
+      "name": "Chun Café"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168030",
+   "addresses": [
+    "Spuistraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 122-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000817112"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176229",
+   "addresses": [
+    "Spuistraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 120",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000817111"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721519404,
+     "lngLat": [
+      4.890267,
+      52.3745724
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "120",
+      "addr:postcode": "1012VA",
+      "addr:street": "Spuistraat",
+      "name": "Green Future - Ekletta",
+      "opening_hours": "Mo-Su 09:00-18:00",
+      "shop": "bicycle",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

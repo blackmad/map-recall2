@@ -1,0 +1,147 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175584",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 172"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 172-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000642722"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175746",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 162",
+     "use": "kantoorfunctie",
+     "areaM2": 3696,
+     "bagId": "0363010001977266"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521139,
+     "lngLat": [
+      4.8909705,
+      52.3743906
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "162",
+      "addr:postcode": "1012SJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "addr:unit": "Mindspace Dam",
+      "name": "Akvo Foundation",
+      "office": "foundation",
+      "phone": "+31 20 820 0175",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://akvo.org"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175568",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 160",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 357,
+     "bagId": "0363010000758568"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1907019944,
+     "lngLat": [
+      4.8911049,
+      52.374495
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "160",
+      "addr:postcode": "1012SJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "contact:email": "hotelmevlana@hotmail.com",
+      "contact:fax": "+31 20 330 8010",
+      "contact:phone": "+31 20 330 6641",
+      "contact:website": "https://www.mevlanahotel.com",
+      "name": "Hotel Mevlana",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hostel",
+      "website": "https://www.mevlanahotel.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175567",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 158"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 158",
+     "use": "kantoorfunctie",
+     "areaM2": 498,
+     "bagId": "0363010000758565"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3117016626,
+     "lngLat": [
+      4.8911509,
+      52.3745387
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "158",
+      "addr:postcode": "1012SJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "ARTO",
+      "office": "employment_agency",
+      "website": "https://www.arto.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

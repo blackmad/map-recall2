@@ -1,0 +1,858 @@
+{
+ "street": "Stormsteeg",
+ "seed": "0363100012182478",
+ "members": [
+  "0363100012182476",
+  "0363100012182480",
+  "0363100012182478"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012182476 (face continues: 182294)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165628",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012165690",
+   "reason": "frontage 56.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012165696",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012165697",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012165698",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012170935",
+   "reason": "frontage 38.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012170936",
+   "reason": "frontage 42.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012170937",
+   "reason": "frontage 31.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012170938",
+   "reason": "sightline to Stormsteeg crosses 0363100012182475"
+  },
+  {
+   "pandId": "0363100012171324",
+   "reason": "frontage 40.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171422",
+   "reason": "frontage 44.2 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171423",
+   "reason": "frontage 45.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171481",
+   "reason": "frontage 65.4 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171482",
+   "reason": "frontage 82.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171487",
+   "reason": "frontage 47.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171488",
+   "reason": "frontage 51.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171489",
+   "reason": "frontage 55.2 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171490",
+   "reason": "frontage 39.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171491",
+   "reason": "frontage 37.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171492",
+   "reason": "frontage 39.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171495",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171496",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171497",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171503",
+   "reason": "frontage 43.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171581",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171639",
+   "reason": "sightline to Stormsteeg crosses 0363100012171426"
+  },
+  {
+   "pandId": "0363100012171640",
+   "reason": "frontage 37.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171641",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171642",
+   "reason": "frontage 51.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171643",
+   "reason": "frontage 56.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171644",
+   "reason": "frontage 46.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171645",
+   "reason": "frontage 50.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171696",
+   "reason": "frontage 42.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171697",
+   "reason": "frontage 36.4 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171756",
+   "reason": "frontage 63.1 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171757",
+   "reason": "frontage 59.1 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171761",
+   "reason": "frontage 36.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171762",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171912",
+   "reason": "frontage 79.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171999",
+   "reason": "frontage 72.4 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172000",
+   "reason": "frontage 90.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172001",
+   "reason": "frontage 81.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172002",
+   "reason": "frontage 73.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172003",
+   "reason": "frontage 69.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172004",
+   "reason": "frontage 60.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172007",
+   "reason": "frontage 103.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172009",
+   "reason": "frontage 66.4 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172012",
+   "reason": "frontage 56.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172013",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172014",
+   "reason": "frontage 52.4 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012172015",
+   "reason": "frontage 47.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177903",
+   "reason": "frontage 97.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177904",
+   "reason": "frontage 70.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177907",
+   "reason": "frontage 91.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177910",
+   "reason": "frontage 95.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177913",
+   "reason": "frontage 93.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177914",
+   "reason": "frontage 94.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177915",
+   "reason": "frontage 116.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177916",
+   "reason": "frontage 111.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177917",
+   "reason": "frontage 109.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177918",
+   "reason": "frontage 108.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177919",
+   "reason": "frontage 108.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177921",
+   "reason": "frontage 63.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177922",
+   "reason": "frontage 124.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177924",
+   "reason": "frontage 119.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177925",
+   "reason": "frontage 95.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177926",
+   "reason": "frontage 98.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177927",
+   "reason": "frontage 89.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177928",
+   "reason": "frontage 89.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177930",
+   "reason": "frontage 107.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177947",
+   "reason": "frontage 90.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177950",
+   "reason": "frontage 90.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177951",
+   "reason": "frontage 85.2 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177952",
+   "reason": "frontage 81.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177953",
+   "reason": "frontage 76.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177954",
+   "reason": "frontage 86.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177956",
+   "reason": "frontage 107.1 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177957",
+   "reason": "frontage 107.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177960",
+   "reason": "frontage 49.1 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177961",
+   "reason": "frontage 46.1 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177962",
+   "reason": "frontage 38.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177963",
+   "reason": "frontage 48.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177964",
+   "reason": "frontage 49.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177965",
+   "reason": "frontage 67.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177966",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177967",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177968",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177969",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177970",
+   "reason": "frontage 62.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177971",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177972",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177973",
+   "reason": "frontage 36.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177974",
+   "reason": "frontage 35.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177975",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177976",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177977",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177978",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177979",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177980",
+   "reason": "frontage 59.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177981",
+   "reason": "frontage 56.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177982",
+   "reason": "frontage 54.4 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177983",
+   "reason": "sightline to Stormsteeg crosses 0363100012178002"
+  },
+  {
+   "pandId": "0363100012177984",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177985",
+   "reason": "frontage 34.2 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177986",
+   "reason": "frontage 40.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177987",
+   "reason": "frontage 37.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177988",
+   "reason": "frontage 32.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177989",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177990",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177991",
+   "reason": "frontage 30.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177992",
+   "reason": "sightline to Stormsteeg crosses 0363100012165628"
+  },
+  {
+   "pandId": "0363100012177994",
+   "reason": "frontage 91.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177995",
+   "reason": "frontage 48.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177996",
+   "reason": "frontage 52.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177997",
+   "reason": "sightline to Stormsteeg crosses 0363100012165628"
+  },
+  {
+   "pandId": "0363100012177998",
+   "reason": "frontage 30.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012177999",
+   "reason": "sightline to Stormsteeg crosses 0363100012177983"
+  },
+  {
+   "pandId": "0363100012178000",
+   "reason": "sightline to Stormsteeg crosses 0363100012177983"
+  },
+  {
+   "pandId": "0363100012178001",
+   "reason": "sightline to Stormsteeg crosses 0363100012177983"
+  },
+  {
+   "pandId": "0363100012178002",
+   "reason": "sightline to Stormsteeg crosses 0363100012165628"
+  },
+  {
+   "pandId": "0363100012178003",
+   "reason": "frontage 43.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178004",
+   "reason": "frontage 40.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178005",
+   "reason": "frontage 37.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178006",
+   "reason": "frontage 50.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178007",
+   "reason": "frontage 57.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178009",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178010",
+   "reason": "frontage 40.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178011",
+   "reason": "frontage 46.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178012",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178013",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178014",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178016",
+   "reason": "frontage 104.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178017",
+   "reason": "frontage 105.2 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178021",
+   "reason": "frontage 106.2 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178035",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178036",
+   "reason": "frontage 103.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178037",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178038",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012178040",
+   "reason": "frontage 108.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182249",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182293",
+   "reason": "sightline to Stormsteeg crosses 0363100012182475"
+  },
+  {
+   "pandId": "0363100012182295",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182304",
+   "reason": "frontage 69.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182305",
+   "reason": "frontage 64.1 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182306",
+   "reason": "frontage 59.4 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182307",
+   "reason": "frontage 72.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182309",
+   "reason": "frontage 85.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182363",
+   "reason": "sightline to Stormsteeg crosses 0363100012182375"
+  },
+  {
+   "pandId": "0363100012182364",
+   "reason": "frontage 33.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182365",
+   "reason": "frontage 36.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182366",
+   "reason": "sightline to Stormsteeg crosses 0363100012182373"
+  },
+  {
+   "pandId": "0363100012182367",
+   "reason": "frontage 34.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182368",
+   "reason": "frontage 42.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182369",
+   "reason": "frontage 39.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182370",
+   "reason": "frontage 43.1 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182371",
+   "reason": "frontage 51.1 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182372",
+   "reason": "frontage 46.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182373",
+   "reason": "sightline to Stormsteeg crosses 0363100012182375"
+  },
+  {
+   "pandId": "0363100012182374",
+   "reason": "sightline to Stormsteeg crosses 0363100012182380"
+  },
+  {
+   "pandId": "0363100012182375",
+   "reason": "sightline to Stormsteeg crosses 0363100012182474"
+  },
+  {
+   "pandId": "0363100012182376",
+   "reason": "sightline to Stormsteeg crosses 0363100012171581"
+  },
+  {
+   "pandId": "0363100012182377",
+   "reason": "sightline to Stormsteeg crosses 0363100012171581"
+  },
+  {
+   "pandId": "0363100012182378",
+   "reason": "frontage 33.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182379",
+   "reason": "sightline to Stormsteeg crosses 0363100012182375"
+  },
+  {
+   "pandId": "0363100012182380",
+   "reason": "sightline to Stormsteeg crosses 0363100012182382"
+  },
+  {
+   "pandId": "0363100012182381",
+   "reason": "sightline to Stormsteeg crosses 0363100012182380"
+  },
+  {
+   "pandId": "0363100012182399",
+   "reason": "frontage 81.2 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182400",
+   "reason": "frontage 77.3 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182407",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182409",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182410",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182470",
+   "reason": "frontage 89.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182471",
+   "reason": "frontage 94.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182472",
+   "reason": "frontage 54.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182473",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182475",
+   "reason": "sightline to Stormsteeg crosses 0363100012182476"
+  },
+  {
+   "pandId": "0363100012182477",
+   "reason": "sightline to Stormsteeg crosses 0363100012182474"
+  },
+  {
+   "pandId": "0363100012182479",
+   "reason": "sightline to Stormsteeg crosses 0363100012182480"
+  },
+  {
+   "pandId": "0363100012182531",
+   "reason": "frontage 99.1 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182548",
+   "reason": "frontage 85.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182549",
+   "reason": "frontage 90.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182550",
+   "reason": "frontage 95.1 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182637",
+   "reason": "frontage 65.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182638",
+   "reason": "frontage 62.6 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182639",
+   "reason": "frontage 70.4 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182640",
+   "reason": "frontage 75.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182706",
+   "reason": "frontage 84.7 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182707",
+   "reason": "frontage 86.4 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182709",
+   "reason": "frontage 65.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182710",
+   "reason": "frontage 73.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182711",
+   "reason": "frontage 56.0 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182712",
+   "reason": "frontage 60.9 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182714",
+   "reason": "frontage 76.8 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012182715",
+   "reason": "frontage 78.5 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012571542",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012571543",
+   "reason": "frontage 47.4 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012571545",
+   "reason": "frontage 65.2 m from Stormsteeg"
+  },
+  {
+   "pandId": "0363100012571648",
+   "reason": "no frontage on Stormsteeg: No footprint edge faces Stormsteeg"
+  },
+  {
+   "pandId": "0363100012171426",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182382",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182474",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012182476",
+   "alongM": -16.04,
+   "widthM": 7.28,
+   "eavesM": 10.34,
+   "roofMaxM": 16.98,
+   "storeys3dbag": 5,
+   "builtYear": 1696,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182480",
+   "alongM": -7.57,
+   "widthM": 9.65,
+   "eavesM": 12.62,
+   "roofMaxM": 17.64,
+   "storeys3dbag": 5,
+   "builtYear": 1704,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182478",
+   "alongM": 0,
+   "widthM": 5.5,
+   "eavesM": 13.3,
+   "roofMaxM": 16.68,
+   "storeys3dbag": 5,
+   "builtYear": 1717,
+   "uncertainty": []
+  }
+ ]
+}

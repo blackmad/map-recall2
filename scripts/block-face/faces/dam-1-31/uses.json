@@ -1,0 +1,691 @@
+{
+ "street": "Damstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179141",
+   "addresses": [
+    "Damstraat 1A",
+    "Damstraat 1B",
+    "Damstraat 1C",
+    "Damstraat 1D",
+    "Damstraat 1E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 1A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 259,
+     "bagId": "0363010000553603"
+    },
+    {
+     "address": "Damstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000553665"
+    },
+    {
+     "address": "Damstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000553666"
+    },
+    {
+     "address": "Damstraat 1D",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000553694"
+    },
+    {
+     "address": "Damstraat 1E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000553695"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866537195,
+     "lngLat": [
+      4.8943303,
+      52.372456
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Asiadam",
+      "opening_hours:signed": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167912",
+   "addresses": [
+    "Damstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 3",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1019,
+     "bagId": "0363010000614788"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284858,
+     "lngLat": [
+      4.8944764,
+      52.372397
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012JL",
+      "addr:street": "Damstraat",
+      "email": "info@hoteldoria.nl",
+      "name": "Hotel Doria",
+      "phone": "+31 20 6388826",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.hoteldoria.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4391859393,
+     "lngLat": [
+      4.8945072,
+      52.3724717
+     ],
+     "tags": {
+      "shop": "photo"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866537196,
+     "lngLat": [
+      4.8945042,
+      52.3723785
+     ],
+     "tags": {
+      "addr:street": "Damstraat",
+      "amenity": "fast_food",
+      "check_date:opening_hours": "2023-04-18",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "name": "Pizzeria Calata",
+      "opening_hours:signed": "no",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167921",
+   "addresses": [
+    "Damstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 5",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 697,
+     "bagId": "0363010000614790"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4455038984,
+     "lngLat": [
+      4.8946018,
+      52.3723779
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012JL",
+      "addr:street": "Damstraat",
+      "amenity": "restaurant",
+      "cuisine": "argentinian",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "name": "CAU",
+      "name:en": "CAU",
+      "name:es": "Carne Argentina Unica",
+      "opening_hours:signed": "no",
+      "toilets:wheelchair": "no",
+      "website": "https://www.caurestaurants.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180386",
+   "addresses": [
+    "Damstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Damstraat 7",
+     "use": "winkelfunctie",
+     "areaM2": 563,
+     "bagId": "0363010000614792"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866537194,
+     "lngLat": [
+      4.8947221,
+      52.3723071
+     ],
+     "tags": {
+      "name": "Asian Spirit",
+      "opening_hours": "Mo-Sa 10:00-18:00; Su 11:00-17:00",
+      "shop": "clothes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10273665909,
+     "lngLat": [
+      4.8946943,
+      52.3723052
+     ],
+     "tags": {
+      "name": "Chimera",
+      "opening_hours": "Mo-Su 10:00-18:00",
+      "shop": "gift",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165293",
+   "addresses": [
+    "Damstraat 9",
+    "Damstraat 11",
+    "Damstraat 13",
+    "Damstraat 15",
+    "Damstraat 17",
+    "Damstraat 19",
+    "Damstraat 21",
+    "Damstraat 23",
+    "Damstraat 25",
+    "Damstraat 27",
+    "Damstraat 29",
+    "Damstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dam 9",
+     "use": "logiesfunctie",
+     "areaM2": 28249,
+     "bagId": "0363010000614573"
+    },
+    {
+     "address": "Damstraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001015263"
+    },
+    {
+     "address": "Damstraat 11",
+     "use": "winkelfunctie",
+     "areaM2": 254,
+     "bagId": "0363010001015264"
+    },
+    {
+     "address": "Damstraat 13",
+     "use": "winkelfunctie",
+     "areaM2": 961,
+     "bagId": "0363010001015265"
+    },
+    {
+     "address": "Damstraat 15",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001015266"
+    },
+    {
+     "address": "Damstraat 17",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001015267"
+    },
+    {
+     "address": "Damstraat 19",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001015268"
+    },
+    {
+     "address": "Damstraat 21",
+     "use": "winkelfunctie",
+     "areaM2": 201,
+     "bagId": "0363010001015269"
+    },
+    {
+     "address": "Damstraat 23",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001015270"
+    },
+    {
+     "address": "Damstraat 25",
+     "use": "winkelfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001015271"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 236",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 292,
+     "bagId": "0363010001015307"
+    },
+    {
+     "address": "Damstraat 29",
+     "use": "winkelfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000614814"
+    },
+    {
+     "address": "Damstraat 31",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000614816"
+    },
+    {
+     "address": "Warmoesstraat 167",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 13823,
+     "bagId": "0363010003692227"
+    },
+    {
+     "address": "Damstraat 27",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000614809"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251150450,
+     "lngLat": [
+      4.8943846,
+      52.3727291
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012JS",
+      "addr:street": "Dam",
+      "brand": "Anantara",
+      "brand:wikidata": "Q112671781",
+      "email": "krasnapolsky@anantara.com",
+      "name": "Anantara Grand Hotel Krasnapolsky",
+      "operator": "Anantara Hotels",
+      "phone": "+31 20 554 9111",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "stars": "5",
+      "tourism": "hotel",
+      "website": "https://www.anantara.com/en/grand-hotel-krasnapolsky-amsterdam",
+      "wheelchair": "yes",
+      "wikidata": "Q1213720",
+      "wikimedia_commons": "Category:Hotel Krasnapolsky",
+      "wikipedia": "nl:Grand Hotel Krasnapolsky"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724284098,
+     "lngLat": [
+      4.8952133,
+      52.3721484
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17",
+      "addr:postcode": "1012JL",
+      "addr:street": "Damstraat",
+      "name": "Old Amsterdam Cheese Store",
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724284463,
+     "lngLat": [
+      4.8953459,
+      52.372113
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1012JL",
+      "addr:street": "Damstraat",
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Carne Argentina",
+      "outdoor_seating": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724284534,
+     "lngLat": [
+      4.89539,
+      52.3721042
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1012JL",
+      "addr:street": "Damstraat",
+      "name": "Q & Q Company Souvenir Shop",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724284613,
+     "lngLat": [
+      4.895449,
+      52.3720865
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25",
+      "addr:postcode": "1012JL",
+      "addr:street": "Damstraat",
+      "amenity": "ice_cream",
+      "name": "Dolce & Gelato",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724284830,
+     "lngLat": [
+      4.8955668,
+      52.372051
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29",
+      "addr:postcode": "1012JL",
+      "addr:street": "Damstraat",
+      "name": "Parfumerie Marjo",
+      "shop": "cosmetics",
+      "source": "BAG;survey;streetlevel imagery",
+      "source:date": "2014-02-11",
+      "website": "https://www.parfumerie.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724284882,
+     "lngLat": [
+      4.8956258,
+      52.3720333
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1012JL",
+      "addr:street": "Damstraat",
+      "name": "Tours & Tickets",
+      "opening_hours:signed": "no",
+      "shop": "ticket",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866537192,
+     "lngLat": [
+      4.895074,
+      52.372228
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1012JL",
+      "addr:street": "Damstraat",
+      "alt_name": "CoCo Bubble Tea",
+      "amenity": "cafe",
+      "brand": "CoCo",
+      "brand:wikidata": "Q65084369",
+      "cuisine": "bubble_tea",
+      "name": "CoCo Fresh Tea & Juice",
+      "short_name": "CoCo",
+      "takeaway": "yes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866537193,
+     "lngLat": [
+      4.8949746,
+      52.3722558
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Amsterdam",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866537200,
+     "lngLat": [
+      4.8957058,
+      52.3720514
+     ],
+     "tags": {
+      "amenity": "atm",
+      "cash_in": "no",
+      "indoor": "no",
+      "operator": "In2Retail",
+      "source": "survey",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866537202,
+     "lngLat": [
+      4.8957213,
+      52.3720887
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "ramen",
+      "name": "Ramen-Ya",
+      "website": "https://ramen-ya.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5469382621,
+     "lngLat": [
+      4.8947478,
+      52.3727246
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "The Tailor"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5810407253,
+     "lngLat": [
+      4.8949862,
+      52.3731296
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "167",
+      "addr:postcode": "1012JC",
+      "addr:street": "Warmoesstraat",
+      "alt_name": "Dunkin' Donuts",
+      "amenity": "fast_food",
+      "brand": "Dunkin'",
+      "brand:wikidata": "Q847743",
+      "brand:wikipedia": "en:Dunkin' Donuts",
+      "cuisine": "donut;coffee_shop",
+      "name": "Dunkin'",
+      "phone": "+31 88 377 8805",
+      "takeaway": "yes",
+      "website": "https://www.dunkin.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6295791085,
+     "lngLat": [
+      4.8945051,
+      52.3727901
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1012JS",
+      "addr:street": "Dam",
+      "amenity": "restaurant",
+      "name": "The White Room by Jacob Jan Boerma",
+      "opening_hours": "We-Fr 18:00-00:00, Sa 12:00-00:00",
+      "phone": "+31 20 554 9454",
+      "stars": "1",
+      "website": "https://www.restaurantthewhiteroom.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6296553185,
+     "lngLat": [
+      4.8951584,
+      52.3725198
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:street": "Dam",
+      "amenity": "restaurant",
+      "name": "The White Room by Jacob Jan Boerma"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

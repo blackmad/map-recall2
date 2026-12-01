@@ -1,0 +1,398 @@
+{
+ "street": "Wijdesteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175755",
+   "addresses": [
+    "Wijdesteeg 16",
+    "Wijdesteeg 34",
+    "Wijdesteeg 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 217-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 298,
+     "bagId": "0363010000817148"
+    },
+    {
+     "address": "Spuistraat 217-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817149"
+    },
+    {
+     "address": "Spuistraat 217",
+     "use": "industriefunctie",
+     "areaM2": 32,
+     "bagId": "0363010012086103"
+    },
+    {
+     "address": "Wijdesteeg 16",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010012086104"
+    },
+    {
+     "address": "Wijdesteeg 34",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010012086105"
+    },
+    {
+     "address": "Wijdesteeg 52",
+     "use": "industriefunctie",
+     "areaM2": 123,
+     "bagId": "0363010012086106"
+    },
+    {
+     "address": "Spuistraat 217",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012130859"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6761981953,
+     "lngLat": [
+      4.8895306,
+      52.3716179
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "217",
+      "addr:postcode": "1012VN",
+      "addr:street": "Spuistraat",
+      "amenity": "cafe",
+      "check_date": "2026-06-16",
+      "check_date:currency:XBT": "2026-06-16",
+      "contact:facebook": "HummingbirdAmsterdamSpecialtyCoffee",
+      "contact:instagram": "hummingbirdamsterdam",
+      "currency:XBT": "yes",
+      "email": "info@hummingbird.amsterdam",
+      "indoor_seating": "yes",
+      "internet_access": "no",
+      "level": "0",
+      "name": "Hummingbird Amsterdam",
+      "opening_hours": "Mo-Fr 08:30-17:00; Sa-Su 09:00-17:30",
+      "outdoor_seating": "yes",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "payment:lightning": "yes",
+      "payment:lightning_contactless": "no",
+      "payment:onchain": "no",
+      "phone": "+31 6 24 331 985",
+      "survey:date": "2025-03-28",
+      "toilets": "yes",
+      "toilets:access": "customers",
+      "toilets:disposal": "flush",
+      "website": "https://hummingbird.amsterdam/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012243495",
+   "addresses": [
+    "Wijdesteeg 4",
+    "Wijdesteeg 6",
+    "Wijdesteeg 8",
+    "Wijdesteeg 10",
+    "Wijdesteeg 12",
+    "Wijdesteeg 14",
+    "Wijdesteeg 18",
+    "Wijdesteeg 20",
+    "Wijdesteeg 22",
+    "Wijdesteeg 24",
+    "Wijdesteeg 26",
+    "Wijdesteeg 28",
+    "Wijdesteeg 30",
+    "Wijdesteeg 32",
+    "Wijdesteeg 36",
+    "Wijdesteeg 38",
+    "Wijdesteeg 40",
+    "Wijdesteeg 42",
+    "Wijdesteeg 44",
+    "Wijdesteeg 46",
+    "Wijdesteeg 48",
+    "Wijdesteeg 50",
+    "Wijdesteeg 54",
+    "Wijdesteeg 56",
+    "Wijdesteeg 58",
+    "Wijdesteeg 60",
+    "Wijdesteeg 62",
+    "Wijdesteeg 64",
+    "Wijdesteeg 66",
+    "Wijdesteeg 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizerrijk 3",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000700279"
+    },
+    {
+     "address": "Spuistraat 215",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000817147"
+    },
+    {
+     "address": "Wijdesteeg 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000868731"
+    },
+    {
+     "address": "Keizerrijk 11",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976505"
+    },
+    {
+     "address": "Wijdesteeg 18-1",
+     "use": "sportfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000977473"
+    },
+    {
+     "address": "Wijdesteeg 4-H",
+     "use": "sportfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000967911"
+    },
+    {
+     "address": "Wijdesteeg 4-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 922,
+     "bagId": "0363010000967912"
+    },
+    {
+     "address": "Wijdesteeg 18-H",
+     "use": "sportfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000967913"
+    },
+    {
+     "address": "Keizerrijk 9",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000968316"
+    },
+    {
+     "address": "Wijdesteeg 20-3",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001963751"
+    },
+    {
+     "address": "Keizerrijk 3",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012086051"
+    },
+    {
+     "address": "Keizerrijk 5",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012086052"
+    },
+    {
+     "address": "Keizerrijk 7",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010012086053"
+    },
+    {
+     "address": "Spuistraat 215",
+     "use": "winkelfunctie",
+     "areaM2": 310,
+     "bagId": "0363010012086054"
+    },
+    {
+     "address": "Wijdesteeg 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1068,
+     "bagId": "0363010012086055"
+    },
+    {
+     "address": "Wijdesteeg 6",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010012086056"
+    },
+    {
+     "address": "Wijdesteeg 8",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010012086057"
+    },
+    {
+     "address": "Wijdesteeg 10",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010012086058"
+    },
+    {
+     "address": "Wijdesteeg 12",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010012086059"
+    },
+    {
+     "address": "Wijdesteeg 14",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010012086060"
+    },
+    {
+     "address": "Wijdesteeg 22",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012086063"
+    },
+    {
+     "address": "Wijdesteeg 24",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012086064"
+    },
+    {
+     "address": "Wijdesteeg 26",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012086065"
+    },
+    {
+     "address": "Wijdesteeg 28",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012086066"
+    },
+    {
+     "address": "Wijdesteeg 30",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012086067"
+    },
+    {
+     "address": "Wijdesteeg 32",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012086068"
+    },
+    {
+     "address": "Wijdesteeg 36",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012086069"
+    },
+    {
+     "address": "Wijdesteeg 38",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012086070"
+    },
+    {
+     "address": "Wijdesteeg 40",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012086071"
+    },
+    {
+     "address": "Wijdesteeg 42",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012086072"
+    },
+    {
+     "address": "Wijdesteeg 44",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012086073"
+    },
+    {
+     "address": "Wijdesteeg 46",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012086074"
+    },
+    {
+     "address": "Wijdesteeg 48",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012086075"
+    },
+    {
+     "address": "Wijdesteeg 50",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012086076"
+    },
+    {
+     "address": "Wijdesteeg 54",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012086077"
+    },
+    {
+     "address": "Wijdesteeg 56",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012086078"
+    },
+    {
+     "address": "Wijdesteeg 58",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012086079"
+    },
+    {
+     "address": "Wijdesteeg 60",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010012086080"
+    },
+    {
+     "address": "Wijdesteeg 62",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012086081"
+    },
+    {
+     "address": "Wijdesteeg 64",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012086082"
+    },
+    {
+     "address": "Wijdesteeg 66",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012086083"
+    },
+    {
+     "address": "Wijdesteeg 68",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012086084"
+    }
+   ],
+   "units": 46,
+   "osm": []
+  }
+ ]
+}

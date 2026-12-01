@@ -1,0 +1,403 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178720",
+   "addresses": [
+    "Oudezijds Achterburgwal 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 112-H",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000759114"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866728905,
+     "lngLat": [
+      4.8977522,
+      52.3725173
+     ],
+     "tags": {
+      "name": "Erotic Discount Centre",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179003",
+   "addresses": [
+    "Oudezijds Achterburgwal 110A",
+    "Oudezijds Achterburgwal 110D",
+    "Oudezijds Achterburgwal 110E",
+    "Oudezijds Achterburgwal 110B",
+    "Oudezijds Achterburgwal 110C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 110D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012568951"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 110E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012568952"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 110A",
+     "use": "winkelfunctie",
+     "areaM2": 121,
+     "bagId": "0363010001009131"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 110C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012568950"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866728904,
+     "lngLat": [
+      4.8978022,
+      52.3725626
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178727",
+   "addresses": [
+    "Oudezijds Achterburgwal 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 106",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 153,
+     "bagId": "0363010003761628"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251187546,
+     "lngLat": [
+      4.8978578,
+      52.3726139
+     ],
+     "tags": {
+      "amenity": "nightclub",
+      "name": "Casa Rosso",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179001",
+   "addresses": [
+    "Oudezijds Achterburgwal 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 104",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010012068142"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178724",
+   "addresses": [
+    "Oudezijds Achterburgwal 102B",
+    "Oudezijds Achterburgwal 102C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 102B",
+     "use": "woonfunctie",
+     "areaM2": 198,
+     "bagId": "0363010012094669"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 102C",
+     "use": "woonfunctie",
+     "areaM2": 16,
+     "bagId": "0363010012094670"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179000",
+   "addresses": [
+    "Oudezijds Achterburgwal 100",
+    "Oudezijds Achterburgwal 102",
+    "Oudezijds Achterburgwal 102A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 100",
+     "use": "woonfunctie",
+     "areaM2": 204,
+     "bagId": "0363010000759106"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 102",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012068141"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 102A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 436,
+     "bagId": "0363010012094668"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179004",
+   "addresses": [
+    "Oudezijds Achterburgwal 88",
+    "Oudezijds Achterburgwal 90A",
+    "Oudezijds Achterburgwal 90B",
+    "Oudezijds Achterburgwal 90C",
+    "Oudezijds Achterburgwal 90D",
+    "Oudezijds Achterburgwal 90E",
+    "Oudezijds Achterburgwal 90F",
+    "Oudezijds Achterburgwal 92A",
+    "Oudezijds Achterburgwal 92B",
+    "Oudezijds Achterburgwal 92C",
+    "Oudezijds Achterburgwal 92D",
+    "Oudezijds Achterburgwal 92E",
+    "Oudezijds Achterburgwal 92F",
+    "Oudezijds Achterburgwal 94A",
+    "Oudezijds Achterburgwal 94B",
+    "Oudezijds Achterburgwal 94C",
+    "Oudezijds Achterburgwal 94D",
+    "Oudezijds Achterburgwal 94E",
+    "Oudezijds Achterburgwal 94F",
+    "Oudezijds Achterburgwal 96A",
+    "Oudezijds Achterburgwal 96B",
+    "Oudezijds Achterburgwal 96C",
+    "Oudezijds Achterburgwal 96D",
+    "Oudezijds Achterburgwal 96E",
+    "Oudezijds Achterburgwal 96F",
+    "Oudezijds Achterburgwal 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 88",
+     "use": "industriefunctie",
+     "areaM2": 35,
+     "bagId": "0363010000759070"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 90A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759072"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 90B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759073"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 90C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759074"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 90D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759075"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 90E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759076"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 92A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759081"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 92B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759082"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 92C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759083"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 92D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759084"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 92E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759085"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 92F",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000759086"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 94A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759087"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 94B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759088"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 94C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759089"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 94D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759090"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 94E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759091"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 94F",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000759092"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 96A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759094"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 96B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759095"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 96C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759096"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 96D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759097"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 96E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000759098"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 96F",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000759099"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 98",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000759102"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 90F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000759077"
+    }
+   ],
+   "units": 26,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165014",
+   "addresses": [
+    "Oudezijds Achterburgwal 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 86",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000759068"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

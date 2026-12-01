@@ -1,0 +1,76 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171812",
+   "addresses": [
+    "Singel 399C",
+    "Singel 399E",
+    "Singel 399D",
+    "Singel 399B",
+    "Singel 399A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 399C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000963187"
+    },
+    {
+     "address": "Singel 399E",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000963188"
+    },
+    {
+     "address": "Singel 399D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000976702"
+    },
+    {
+     "address": "Singel 399B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000976703"
+    },
+    {
+     "address": "Singel 399A",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010001164431"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171814",
+   "addresses": [
+    "Singel 401B",
+    "Singel 401A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 401B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000810305"
+    },
+    {
+     "address": "Singel 401A",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000980383"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

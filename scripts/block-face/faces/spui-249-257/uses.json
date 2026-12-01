@@ -1,0 +1,273 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175685",
+   "addresses": [
+    "Spuistraat 249C",
+    "Spuistraat 249D",
+    "Spuistraat 249E",
+    "Spuistraat 249F",
+    "Spuistraat 249G",
+    "Spuistraat 249A",
+    "Spuistraat 249B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 249C",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010003696138"
+    },
+    {
+     "address": "Spuistraat 249D",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010003696139"
+    },
+    {
+     "address": "Spuistraat 249E",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010003696141"
+    },
+    {
+     "address": "Spuistraat 249F",
+     "use": "kantoorfunctie",
+     "areaM2": 51,
+     "bagId": "0363010003696142"
+    },
+    {
+     "address": "Spuistraat 249G",
+     "use": "winkelfunctie",
+     "areaM2": 116,
+     "bagId": "0363010003696143"
+    },
+    {
+     "address": "Spuistraat 249A",
+     "use": "kantoorfunctie",
+     "areaM2": 60,
+     "bagId": "0363010003696145"
+    },
+    {
+     "address": "Spuistraat 249B",
+     "use": "kantoorfunctie",
+     "areaM2": 42,
+     "bagId": "0363010003696146"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4149547495,
+     "lngLat": [
+      4.8893628,
+      52.3706768
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "249",
+      "addr:postcode": "1012VP",
+      "addr:street": "Spuistraat",
+      "check_date": "2026-04-26",
+      "name": "The Magic Mushroom Gallery",
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "phone": "+31 20 427 5765",
+      "shop": "smartshop",
+      "website": "https://www.magicmushroom.com/contact"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175684",
+   "addresses": [
+    "Spuistraat 251"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 251-H",
+     "use": "winkelfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001017633"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175683",
+   "addresses": [
+    "Spuistraat 253"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 253-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001017631"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175682",
+   "addresses": [
+    "Spuistraat 255A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 255A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000817213"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175752",
+   "addresses": [
+    "Spuistraat 255B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 255B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000945479"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175606",
+   "addresses": [
+    "Spuistraat 257B",
+    "Spuistraat 257C",
+    "Spuistraat 257D",
+    "Spuistraat 257A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rosmarijnsteeg 12",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000797217"
+    },
+    {
+     "address": "Spuistraat 257D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000817217"
+    },
+    {
+     "address": "Spuistraat 257A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000983315"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722208526,
+     "lngLat": [
+      4.8892712,
+      52.3703979
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012RP",
+      "addr:street": "Rosmarijnsteeg",
+      "amenity": "restaurant",
+      "check_date": "2025-12-29",
+      "check_date:diet:gluten_free": "2025-12-29",
+      "check_date:diet:vegan": "2025-12-29",
+      "check_date:diet:vegetarian": "2025-12-29",
+      "check_date:opening_hours": "2025-12-29",
+      "cuisine": "pancakes",
+      "diet:gluten_free": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "The Happy Pig",
+      "old_name": "Trunk Tournier",
+      "opening_hours": "Mo-Su 09:00-18:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://www.thehappypig.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11891250265,
+     "lngLat": [
+      4.8892403,
+      52.3702936
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "indoor_seating": "yes",
+      "name": "Bora Bora",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "way",
+     "id": 616153017,
+     "lngLat": [
+      4.8891617,
+      52.3703727
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "4",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    },
+    {
+     "type": "way",
+     "id": 616153017,
+     "lngLat": [
+      4.8891617,
+      52.3703727
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "4",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  }
+ ]
+}

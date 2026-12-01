@@ -1,0 +1,100 @@
+{
+ "street": "Sint Luciënsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175888",
+   "addresses": [
+    "Sint Luciënsteeg 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Luciënsteeg 24-H",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000817736"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000579,
+     "lngLat": [
+      4.8904972,
+      52.3706451
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24-H",
+      "addr:postcode": "1012PM",
+      "addr:street": "Sint Luciënsteeg",
+      "check_date": "2025-03-17",
+      "culture": "tibetan;nepalese",
+      "name": "Palbü",
+      "shop": "interior_decoration",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175955",
+   "addresses": [
+    "Sint Luciënsteeg 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Luciënsteeg 22-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000817732"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752436069,
+     "lngLat": [
+      4.8905619,
+      52.3706434
+     ],
+     "tags": {
+      "name": "Lucies Amsterdam",
+      "shop": "clothes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5752436077,
+     "lngLat": [
+      4.8905231,
+      52.3707247
+     ],
+     "tags": {
+      "check_date": "2025-03-17",
+      "name": "Flagiella",
+      "shop": "clothes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

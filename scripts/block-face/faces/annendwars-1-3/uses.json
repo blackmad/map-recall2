@@ -1,0 +1,127 @@
+{
+ "street": "Sint Annendwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171874",
+   "addresses": [
+    "Sint Annendwarsstraat 1A",
+    "Sint Annendwarsstraat 1B",
+    "Sint Annendwarsstraat 1C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annendwarsstraat 1A",
+     "use": "winkelfunctie",
+     "areaM2": 384,
+     "bagId": "0363010001009101"
+    },
+    {
+     "address": "Sint Annendwarsstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001009102"
+    },
+    {
+     "address": "Sint Annendwarsstraat 1C",
+     "use": "kantoorfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012169241"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171868",
+   "addresses": [
+    "Sint Annendwarsstraat 3A",
+    "Sint Annendwarsstraat 3C",
+    "Sint Annendwarsstraat 3E",
+    "Sint Annendwarsstraat 3D",
+    "Sint Annendwarsstraat 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annendwarsstraat 3A",
+     "use": "winkelfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001014286"
+    },
+    {
+     "address": "Sint Annendwarsstraat 3E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012076481"
+    },
+    {
+     "address": "Sint Annendwarsstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012076482"
+    },
+    {
+     "address": "Sint Annendwarsstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001014287"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284584,
+     "lngLat": [
+      4.8971027,
+      52.3738687
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24A",
+      "addr:postcode": "1012HC",
+      "addr:street": "Sint Annendwarsstraat",
+      "amenity": "fast_food",
+      "cuisine": "sandwich;burger",
+      "diet:gluten_free": "only",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "drive_through": "no",
+      "name": "Croque Madame",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://croquemadame.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    },
+    {
+     "type": "node",
+     "id": 2724285010,
+     "lngLat": [
+      4.89725,
+      52.3738825
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3A",
+      "addr:postcode": "1012HC",
+      "addr:street": "Sint Annendwarsstraat",
+      "name": "Hangover Information Centre",
+      "shop": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

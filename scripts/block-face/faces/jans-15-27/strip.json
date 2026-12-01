@@ -1,0 +1,72 @@
+{
+ "face": "jans-15-27",
+ "image": "staging/block-face/jans-15-27/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 623,
+ "height": 635,
+ "groundNAP": 1.263,
+ "heightM": 15.88,
+ "frame": {
+  "midRD": [
+   121536.21825,
+   487354.36875
+  ],
+  "uRD": [
+   0.8840777433460775,
+   -0.4673398589036755
+  ],
+  "nRD": [
+   -0.4673398589036755,
+   -0.8840777433460775
+  ]
+ },
+ "x0M": -9.33,
+ "x1M": 6.25,
+ "date": "2017-03-29",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012180388",
+   "x0M": -9.33,
+   "x1M": 1.54,
+   "px": [
+    0,
+    435
+   ],
+   "date": "2017-03-29",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012180390",
+   "x0M": 1.54,
+   "x1M": 6.25,
+   "px": [
+    435,
+    623
+   ],
+   "date": "2017-03-29",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2018-05-14": 0,
+  "2017-03-29": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012180388",
+   "0363100012180390"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 180388, 180390"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

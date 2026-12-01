@@ -1,0 +1,152 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175596",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 371A",
+    "Nieuwezijds Voorburgwal 371B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 371A",
+     "use": "winkelfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000758776"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 371B",
+     "use": "woonfunctie",
+     "areaM2": 203,
+     "bagId": "0363010000758777"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000746,
+     "lngLat": [
+      4.8896203,
+      52.3695423
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "371A",
+      "addr:postcode": "1012RM",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Exalto",
+      "shop": "books",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://recordsandbooks.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168060",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 381A",
+    "Nieuwezijds Voorburgwal 381B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Begijnhof 29",
+     "use": "winkelfunctie",
+     "areaM2": 240,
+     "bagId": "0363010000758778"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 381A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000758779"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 381B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758780"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 292367162,
+     "lngLat": [
+      4.8896053,
+      52.3692964
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30",
+      "addr:postcode": "1012WT",
+      "addr:street": "Begijnhof",
+      "amenity": "place_of_worship",
+      "check_date": "2026-07-05",
+      "denomination": "roman_catholic",
+      "name": "Begijnhofkapel",
+      "note": "Johannes en Ursula-kerk",
+      "religion": "christian",
+      "website": "https://begijnhofkapelamsterdam.nl/",
+      "wheelchair": "yes",
+      "wikidata": "Q2740663",
+      "wikimedia_commons": "Category:Begijnhofkapel (Amsterdam)",
+      "wikipedia": "nl:Begijnhofkapel (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175501",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 383"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 383-H",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000758781"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000755,
+     "lngLat": [
+      4.8894616,
+      52.3691314
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "383-1",
+      "addr:postcode": "1012RM",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Barong Barong",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,332 @@
+{
+ "street": "Lijnbaanssteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175185",
+   "addresses": [
+    "Lijnbaanssteeg 1A",
+    "Lijnbaanssteeg 1B",
+    "Lijnbaanssteeg 1C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 60",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000981120"
+    },
+    {
+     "address": "Lijnbaanssteeg 1A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000981121"
+    },
+    {
+     "address": "Lijnbaanssteeg 1B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000981122"
+    },
+    {
+     "address": "Lijnbaanssteeg 1C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000984688"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522335,
+     "lngLat": [
+      4.8921565,
+      52.3760709
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "58-H",
+      "addr:postcode": "1012TV",
+      "addr:street": "Spuistraat",
+      "name": "De Buurman",
+      "shop": "convenience",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "node",
+     "id": 2721522583,
+     "lngLat": [
+      4.8920719,
+      52.376009
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "60",
+      "addr:postcode": "1012TW",
+      "addr:street": "Spuistraat",
+      "name": "L'Amour",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721522635,
+     "lngLat": [
+      4.8920282,
+      52.3759729
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "62-1",
+      "addr:postcode": "1012TW",
+      "addr:street": "Spuistraat",
+      "name": "Wild Romance",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175183",
+   "addresses": [
+    "Lijnbaanssteeg 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaanssteeg 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000571972"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721517853,
+     "lngLat": [
+      4.891895,
+      52.3760622
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012TE",
+      "addr:street": "Lijnbaanssteeg",
+      "amenity": "fast_food",
+      "branch": "Centrum",
+      "brand": "Freddy Fryday",
+      "brand:website": "https://www.freddyfryday.nl",
+      "email": "info@freddyfryday.nl",
+      "name": "Freddy Fryday",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://freddyfryday.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175182",
+   "addresses": [
+    "Lijnbaanssteeg 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaanssteeg 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 11,
+     "bagId": "0363010000724491"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521802,
+     "lngLat": [
+      4.8918424,
+      52.3760842
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3-H",
+      "addr:postcode": "1012TE",
+      "addr:street": "Lijnbaanssteeg",
+      "name": "'t Kroontje",
+      "shop": "kiosk",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175173",
+   "addresses": [
+    "Lijnbaanssteeg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaanssteeg 5",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 272,
+     "bagId": "0363010000724495"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721518065,
+     "lngLat": [
+      4.8918056,
+      52.3761787
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10-1",
+      "addr:postcode": "1012TE",
+      "addr:street": "Lijnbaanssteeg",
+      "name": "Vleeshouwerij D. Reinhart",
+      "shop": "butcher",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    },
+    {
+     "type": "node",
+     "id": 2721522214,
+     "lngLat": [
+      4.8917919,
+      52.3760977
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012TE",
+      "addr:street": "Lijnbaanssteeg",
+      "amenity": "restaurant",
+      "name": "​Tales & Spirits",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.talesandspirits.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169147",
+   "addresses": [
+    "Lijnbaanssteeg 9A",
+    "Lijnbaanssteeg 9B",
+    "Lijnbaanssteeg 9C",
+    "Lijnbaanssteeg 9D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 87",
+     "use": "winkelfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000937439"
+    },
+    {
+     "address": "Lijnbaanssteeg 9A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000937440"
+    },
+    {
+     "address": "Lijnbaanssteeg 9B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000937441"
+    },
+    {
+     "address": "Lijnbaanssteeg 9C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000937442"
+    },
+    {
+     "address": "Lijnbaanssteeg 9D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000937443"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721523220,
+     "lngLat": [
+      4.8916002,
+      52.3761598
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87",
+      "addr:postcode": "1012VG",
+      "addr:street": "Singel",
+      "name": "The Totalitarian Art Gallery",
+      "shop": "antiques",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://www.sovietart.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12117277932,
+     "lngLat": [
+      4.8915272,
+      52.3761827
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  }
+ ]
+}

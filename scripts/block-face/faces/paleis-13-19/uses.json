@@ -1,0 +1,151 @@
+{
+ "street": "Paleisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176146",
+   "addresses": [
+    "Paleisstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paleisstraat 13",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000770511"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000426,
+     "lngLat": [
+      4.8913609,
+      52.3726087
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13",
+      "addr:postcode": "1012RB",
+      "addr:street": "Paleisstraat",
+      "cuisine": "bubble_tea;sweets",
+      "name": "Sweet Tree",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176145",
+   "addresses": [
+    "Paleisstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paleisstraat 15",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 339,
+     "bagId": "0363010000961724"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2385772430,
+     "lngLat": [
+      4.8912975,
+      52.3725793
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1012RB",
+      "addr:street": "Paleisstraat",
+      "amenity": "restaurant",
+      "cuisine": "argentinian",
+      "name": "La Boca",
+      "url": "https://www.laboca-restaurant.nl/",
+      "website": "https://www.laboca-restaurant.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176144",
+   "addresses": [
+    "Paleisstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paleisstraat 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000770516"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2385772434,
+     "lngLat": [
+      4.8912184,
+      52.372567
+     ],
+     "tags": {
+      "name": "Mama Ducks Store",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176143",
+   "addresses": [
+    "Paleisstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paleisstraat 19-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000770520"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752409514,
+     "lngLat": [
+      4.8911367,
+      52.3725807
+     ],
+     "tags": {
+      "name": "China Massage",
+      "shop": "massage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179014",
+   "addresses": [
+    "Oudezijds Voorburgwal 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 102-H",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010000759519"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012179015",
+   "addresses": [
+    "Oudezijds Voorburgwal 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 100",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000759518"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171866",
+   "addresses": [
+    "Oudezijds Voorburgwal 98A",
+    "Oudezijds Voorburgwal 98B",
+    "Oudezijds Voorburgwal 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 98A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001964167"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 98B",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010001964168"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 98",
+     "use": "industriefunctie",
+     "areaM2": 244,
+     "bagId": "0363010000759517"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171806",
+   "addresses": [
+    "Oudezijds Voorburgwal 96A",
+    "Oudezijds Voorburgwal 96B",
+    "Oudezijds Voorburgwal 96C",
+    "Oudezijds Voorburgwal 96D",
+    "Oudezijds Voorburgwal 104",
+    "Oudezijds Voorburgwal 104A",
+    "Oudezijds Voorburgwal 104B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Annenstraat 30",
+     "use": "industriefunctie",
+     "areaM2": 33,
+     "bagId": "0363010000817371"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 104",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976246"
+    },
+    {
+     "address": "Sint Annenstraat 32-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000975416"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 96A",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000759513"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 96B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000759514"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 96C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000759515"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 96D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010003767210"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 104A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010003767211"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 104B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010003767212"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284866,
+     "lngLat": [
+      4.8972388,
+      52.3735679
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30",
+      "addr:postcode": "1012HE",
+      "addr:street": "Sint Annenstraat",
+      "email": "info@san-serriffe.com",
+      "name": "San Serriffe",
+      "opening_hours": "Th-Sa 13:00-19:00; Su 13:00-17:00",
+      "shop": "books",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.san-serriffe.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724286176,
+     "lngLat": [
+      4.8974891,
+      52.373506
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "96A",
+      "addr:postcode": "1012GH",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "cafe",
+      "contact:email": "ivybrosamsterdam@gmail.com",
+      "contact:facebook": "https://www.facebook.com/ivyandbros",
+      "name": "Ivy & Bros",
+      "old_name": "Megalodon",
+      "opening_hours": "Mo-Su 10:00-19:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

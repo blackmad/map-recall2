@@ -1,0 +1,378 @@
+{
+ "street": "Sint Jansstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171870",
+   "addresses": [
+    "Sint Jansstraat 29",
+    "Sint Jansstraat 31",
+    "Sint Jansstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001014599"
+    },
+    {
+     "address": "Sint Jansstraat 33",
+     "use": "industriefunctie",
+     "areaM2": 78,
+     "bagId": "0363010001014600"
+    },
+    {
+     "address": "Sint Jansstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001014598"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284622,
+     "lngLat": [
+      4.8958641,
+      52.3730499
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25",
+      "addr:postcode": "1012HG",
+      "addr:street": "Sint Jansstraat",
+      "name": "Josephine Colsen",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171803",
+   "addresses": [
+    "Sint Jansstraat 35",
+    "Sint Jansstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 35",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010001014507"
+    },
+    {
+     "address": "Sint Jansstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010001014508"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171798",
+   "addresses": [
+    "Sint Jansstraat 37",
+    "Sint Jansstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 37",
+     "use": "industriefunctie",
+     "areaM2": 78,
+     "bagId": "0363010001014589"
+    },
+    {
+     "address": "Sint Jansstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001014590"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724284986,
+     "lngLat": [
+      4.8961117,
+      52.3729667
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37",
+      "addr:postcode": "1012HG",
+      "addr:street": "Sint Jansstraat",
+      "amenity": "theatre",
+      "name": "Astaro Theatro",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://astarotheatro.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171797",
+   "addresses": [
+    "Sint Jansstraat 41",
+    "Sint Jansstraat 43",
+    "Sint Jansstraat 47",
+    "Sint Jansstraat 49",
+    "Sint Jansstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 41",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010001014601"
+    },
+    {
+     "address": "Sint Jansstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001014602"
+    },
+    {
+     "address": "Sint Jansstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001014603"
+    },
+    {
+     "address": "Sint Jansstraat 51",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010001014605"
+    },
+    {
+     "address": "Sint Jansstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001014604"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285077,
+     "lngLat": [
+      4.8961737,
+      52.3729433
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41",
+      "addr:postcode": "1012HG",
+      "addr:street": "Sint Jansstraat",
+      "amenity": "community_centre",
+      "name": "Treasure House",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.treasurehouse.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724285610,
+     "lngLat": [
+      4.8962914,
+      52.3729258
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51",
+      "addr:postcode": "1012HG",
+      "addr:street": "Sint Jansstraat",
+      "name": "Papieren Helden",
+      "office": "publisher",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.papierenhelden.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178925",
+   "addresses": [
+    "Sint Jansstraat 53",
+    "Sint Jansstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 55",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010001014597"
+    },
+    {
+     "address": "Sint Jansstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001014596"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178926",
+   "addresses": [
+    "Sint Jansstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001014595"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178919",
+   "addresses": [
+    "Sint Jansstraat 59",
+    "Sint Jansstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Sint Jansstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010001014593"
+    },
+    {
+     "address": "Sint Jansstraat 61",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010001014594"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178914",
+   "addresses": [
+    "Sint Jansstraat 63",
+    "Sint Jansstraat 65",
+    "Sint Jansstraat 67",
+    "Sint Jansstraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 204",
+     "use": "winkelfunctie",
+     "areaM2": 115,
+     "bagId": "0363010011156823"
+    },
+    {
+     "address": "Sint Jansstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001014607"
+    },
+    {
+     "address": "Sint Jansstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001014608"
+    },
+    {
+     "address": "Sint Jansstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001014609"
+    },
+    {
+     "address": "Sint Jansstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010011156824"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4089931982,
+     "lngLat": [
+      4.8966253,
+      52.3728193
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "204",
+      "addr:postcode": "1012GH",
+      "addr:street": "Oudezijds Voorburgwal",
+      "name": "Mirna Supermarkt",
+      "opening_hours": "Fr-We 10:00-22:00; Th 10:00-21:00",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4089931983,
+     "lngLat": [
+      4.8965421,
+      52.3727426
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:street": "Oudezijds Voorburgwal",
+      "name": "The Bulldog Souvenirs",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    },
+    {
+     "type": "node",
+     "id": 4866529886,
+     "lngLat": [
+      4.8965171,
+      52.3728364
+     ],
+     "tags": {
+      "name": "Let petites Puces",
+      "shop": "jewelry",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

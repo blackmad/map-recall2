@@ -1,0 +1,149 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177969",
+   "addresses": [
+    "Oudezijds Voorburgwal 49A",
+    "Oudezijds Voorburgwal 49B",
+    "Oudezijds Voorburgwal 49C",
+    "Oudezijds Voorburgwal 49D",
+    "Oudezijds Voorburgwal 49F",
+    "Oudezijds Voorburgwal 49E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 49A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000980395"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 49B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000980396"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 49C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000980397"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 49D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000980398"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 49F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000980400"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 49E",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000980399"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12081392359,
+     "lngLat": [
+      4.8994089,
+      52.3743924
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "check_date": "2024-07-29",
+      "cuisine": "kebab",
+      "name": "Baba Kebab"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177976",
+   "addresses": [
+    "Oudezijds Voorburgwal 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 51-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000759425"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177972",
+   "addresses": [
+    "Oudezijds Voorburgwal 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 53-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000759427"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177971",
+   "addresses": [
+    "Oudezijds Voorburgwal 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 55",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 417,
+     "bagId": "0363010000759433"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724367094,
+     "lngLat": [
+      4.899243,
+      52.3742592
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55",
+      "addr:postcode": "1012EJ",
+      "addr:street": "Oudezijds Voorburgwal",
+      "amenity": "bar",
+      "name": "Anco",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

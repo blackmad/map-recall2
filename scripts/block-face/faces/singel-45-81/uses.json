@@ -1,0 +1,537 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175249",
+   "addresses": [
+    "Singel 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 45-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000721377"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13669204115,
+     "lngLat": [
+      4.8924258,
+      52.3769091
+     ],
+     "tags": {
+      "name": "Bloem & Co",
+      "opening_hours": "Mo,Tu,Th-Sa 08:30-18:30",
+      "shop": "florist"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175288",
+   "addresses": [
+    "Singel 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 47-H",
+     "use": "woonfunctie",
+     "areaM2": 202,
+     "bagId": "0363010000809714"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175282",
+   "addresses": [
+    "Singel 49B",
+    "Singel 49C",
+    "Singel 49A",
+    "Singel 49D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 49B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001036896"
+    },
+    {
+     "address": "Singel 49C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001036897"
+    },
+    {
+     "address": "Singel 49A",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001009456"
+    },
+    {
+     "address": "Singel 49D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012072270"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400614,
+     "lngLat": [
+      4.8923325,
+      52.3768477
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175281",
+   "addresses": [
+    "Singel 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 51",
+     "use": "woonfunctie",
+     "areaM2": 219,
+     "bagId": "0363010000809719"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175280",
+   "addresses": [
+    "Singel 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 53-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000809720"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175279",
+   "addresses": [
+    "Singel 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 55",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000809723"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169149",
+   "addresses": [
+    "Singel 57",
+    "Singel 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 59",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001025073"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169148",
+   "addresses": [
+    "Singel 61",
+    "Singel 61A",
+    "Singel 61B",
+    "Singel 61C",
+    "Singel 61D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 61",
+     "use": "woonfunctie",
+     "areaM2": 325,
+     "bagId": "0363010001982866"
+    },
+    {
+     "address": "Singel 61A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010011290727"
+    },
+    {
+     "address": "Singel 61B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010011290728"
+    },
+    {
+     "address": "Singel 61C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010011290729"
+    },
+    {
+     "address": "Singel 61D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010011290730"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167987",
+   "addresses": [
+    "Singel 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 63-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000809749"
+    },
+    {
+     "address": "Singel 63",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 284,
+     "bagId": "0363010012147112"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167986",
+   "addresses": [
+    "Singel 65A",
+    "Singel 65C",
+    "Singel 65B",
+    "Singel 65D",
+    "Singel 65E",
+    "Singel 65F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 65A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010003761403"
+    },
+    {
+     "address": "Singel 65C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010003761404"
+    },
+    {
+     "address": "Singel 65B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010003761399"
+    },
+    {
+     "address": "Singel 65D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010003761400"
+    },
+    {
+     "address": "Singel 65E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010003761401"
+    },
+    {
+     "address": "Singel 65F",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010003761402"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175186",
+   "addresses": [
+    "Singel 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 67",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000809753"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175236",
+   "addresses": [
+    "Singel 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 69",
+     "use": "logiesfunctie",
+     "areaM2": 223,
+     "bagId": "0363010000809755"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522835,
+     "lngLat": [
+      4.8919782,
+      52.3765029
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "69",
+      "addr:postcode": "1012VE",
+      "addr:street": "Singel",
+      "internet_access": "wlan",
+      "name": "Hotel Tourist INN",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175184",
+   "addresses": [
+    "Singel 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 71",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000809757"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175233",
+   "addresses": [
+    "Singel 73B",
+    "Singel 73A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 73B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000809761"
+    },
+    {
+     "address": "Singel 73A",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001009454"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400613,
+     "lngLat": [
+      4.8919006,
+      52.376458
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175192",
+   "addresses": [
+    "Singel 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 75-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000958247"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175122",
+   "addresses": [
+    "Singel 77A",
+    "Singel 77B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 77A",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000809774"
+    },
+    {
+     "address": "Singel 77B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001009503"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400612,
+     "lngLat": [
+      4.8918376,
+      52.3763962
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175179",
+   "addresses": [
+    "Singel 79B",
+    "Singel 79A",
+    "Singel 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 79A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009458"
+    },
+    {
+     "address": "Singel 79",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010011909484"
+    },
+    {
+     "address": "Oude Nieuwstraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011909485"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175180",
+   "addresses": [
+    "Singel 81B",
+    "Singel 81A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 81B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000809782"
+    },
+    {
+     "address": "Singel 81A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009453"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721523192,
+     "lngLat": [
+      4.8917251,
+      52.3762678
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "83",
+      "addr:postcode": "1012VE",
+      "addr:street": "Singel",
+      "check_date": "2025-11-16",
+      "check_date:internet_access": "2025-11-16",
+      "internet_access": "wlan",
+      "name": "Hotel The Craftsmen",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://hotelthecraftsmen.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    }
+   ]
+  }
+ ]
+}

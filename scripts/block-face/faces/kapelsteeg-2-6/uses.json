@@ -1,0 +1,114 @@
+{
+ "street": "Wijde Kapelsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253837",
+   "addresses": [
+    "Wijde Kapelsteeg 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Wijde Kapelsteeg 6",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 85,
+     "bagId": "0363010003695445"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175309",
+   "addresses": [
+    "Wijde Kapelsteeg 2A",
+    "Wijde Kapelsteeg 2B",
+    "Wijde Kapelsteeg 2C",
+    "Wijde Kapelsteeg 2D",
+    "Wijde Kapelsteeg 2E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rokin 72",
+     "use": "winkelfunctie",
+     "areaM2": 238,
+     "bagId": "0363010001963352"
+    },
+    {
+     "address": "Wijde Kapelsteeg 2A",
+     "use": "kantoorfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001963353"
+    },
+    {
+     "address": "Wijde Kapelsteeg 2B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001963354"
+    },
+    {
+     "address": "Wijde Kapelsteeg 2C",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001963355"
+    },
+    {
+     "address": "Wijde Kapelsteeg 2D",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963356"
+    },
+    {
+     "address": "Wijde Kapelsteeg 2E",
+     "use": "kantoorfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001963357"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001434,
+     "lngLat": [
+      4.8922811,
+      52.3704195
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "72",
+      "addr:postcode": "1012KW",
+      "addr:street": "Rokin",
+      "check_date": "2023-07-06",
+      "name": "J.M. Schmidt",
+      "shop": "optician",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4212657871,
+     "lngLat": [
+      4.8920511,
+      52.3704592
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "'t Mirakel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

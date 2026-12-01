@@ -1,0 +1,379 @@
+{
+ "street": "Sint Luciënsteeg",
+ "seed": "0363100012175955",
+ "members": [
+  "0363100012175888",
+  "0363100012175955"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012175888 (face continues: 175887)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012175955 (face continues: 175956 175716)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165111",
+   "reason": "no frontage on Sint Luciënsteeg: No footprint edge faces Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012165114",
+   "reason": "no frontage on Sint Luciënsteeg: No footprint edge faces Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012165115",
+   "reason": "frontage 51.3 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012165116",
+   "reason": "frontage 84.0 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012165117",
+   "reason": "frontage 84.0 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012167513",
+   "reason": "frontage 93.0 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012167514",
+   "reason": "frontage 102.4 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012167517",
+   "reason": "sightline to Sint Luciënsteeg crosses 0363100012165121"
+  },
+  {
+   "pandId": "0363100012167518",
+   "reason": "frontage 45.6 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012167519",
+   "reason": "frontage 54.8 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012167568",
+   "reason": "frontage 30.8 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012167569",
+   "reason": "frontage 55.3 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012167570",
+   "reason": "frontage 71.9 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012167571",
+   "reason": "frontage 86.4 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012167577",
+   "reason": "frontage 34.2 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012168143",
+   "reason": "frontage 61.6 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012168201",
+   "reason": "frontage 79.4 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012168287",
+   "reason": "frontage 42.4 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012168346",
+   "reason": "frontage 44.5 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012168347",
+   "reason": "frontage 87.2 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012168348",
+   "reason": "frontage 39.4 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012168352",
+   "reason": "frontage 107.1 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012168413",
+   "reason": "frontage 87.8 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175275",
+   "reason": "sightline to Sint Luciënsteeg crosses 0363100012175308"
+  },
+  {
+   "pandId": "0363100012175308",
+   "reason": "no frontage on Sint Luciënsteeg: No footprint edge faces Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175313",
+   "reason": "frontage 57.4 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175355",
+   "reason": "frontage 51.6 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175514",
+   "reason": "frontage 66.7 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175587",
+   "reason": "no frontage on Sint Luciënsteeg: No footprint edge faces Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175589",
+   "reason": "frontage 68.3 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175633",
+   "reason": "frontage 67.8 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175634",
+   "reason": "frontage 62.4 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175643",
+   "reason": "frontage 64.8 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175671",
+   "reason": "frontage 32.5 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175672",
+   "reason": "sightline to Sint Luciënsteeg crosses 0363100012175673"
+  },
+  {
+   "pandId": "0363100012175673",
+   "reason": "sightline to Sint Luciënsteeg crosses 0363100012175674"
+  },
+  {
+   "pandId": "0363100012175677",
+   "reason": "frontage 35.4 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175678",
+   "reason": "frontage 41.9 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012165112",
+   "reason": "frontage 34.8 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175588",
+   "reason": "frontage 59.1 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175593",
+   "reason": "no frontage on Sint Luciënsteeg: No footprint edge faces Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175594",
+   "reason": "no frontage on Sint Luciënsteeg: No footprint edge faces Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175606",
+   "reason": "frontage 48.3 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175682",
+   "reason": "frontage 39.5 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175683",
+   "reason": "frontage 38.6 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175684",
+   "reason": "frontage 38.2 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175685",
+   "reason": "frontage 42.1 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175686",
+   "reason": "frontage 45.3 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175687",
+   "reason": "frontage 50.0 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175688",
+   "reason": "frontage 55.4 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175715",
+   "reason": "sightline to Sint Luciënsteeg crosses 0363100012165122"
+  },
+  {
+   "pandId": "0363100012175748",
+   "reason": "frontage 53.0 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175749",
+   "reason": "no frontage on Sint Luciënsteeg: No footprint edge faces Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175751",
+   "reason": "sightline to Sint Luciënsteeg crosses 0363100012175675"
+  },
+  {
+   "pandId": "0363100012175753",
+   "reason": "frontage 33.7 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175885",
+   "reason": "frontage 34.9 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175886",
+   "reason": "sightline to Sint Luciënsteeg crosses 0363100012175714"
+  },
+  {
+   "pandId": "0363100012175889",
+   "reason": "frontage 51.9 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175890",
+   "reason": "sightline to Sint Luciënsteeg crosses 0363100012165122"
+  },
+  {
+   "pandId": "0363100012175958",
+   "reason": "frontage 38.9 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012176767",
+   "reason": "frontage 76.7 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012243264",
+   "reason": "frontage 84.1 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012253747",
+   "reason": "frontage 36.5 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012253748",
+   "reason": "sightline to Sint Luciënsteeg crosses 0363100012165121"
+  },
+  {
+   "pandId": "0363100012253831",
+   "reason": "frontage 113.1 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012253832",
+   "reason": "frontage 75.5 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012253838",
+   "reason": "sightline to Sint Luciënsteeg crosses 0363100012175275"
+  },
+  {
+   "pandId": "0363100012253944",
+   "reason": "no frontage on Sint Luciënsteeg: No footprint edge faces Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175752",
+   "reason": "frontage 39.1 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012175758",
+   "reason": "frontage 122.6 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012253859",
+   "reason": "frontage 56.9 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012253949",
+   "reason": "frontage 65.7 m from Sint Luciënsteeg"
+  },
+  {
+   "pandId": "0363100012165122",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165123",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168198",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175301",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175674",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175675",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175680",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175714",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175750",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175891",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175957",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175959",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175888",
+   "alongM": -4.85,
+   "widthM": 4.34,
+   "eavesM": 13.18,
+   "roofMaxM": 14.27,
+   "storeys3dbag": 4,
+   "builtYear": 1744,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175955",
+   "alongM": 0,
+   "widthM": 5.36,
+   "eavesM": 13.95,
+   "roofMaxM": 15.63,
+   "storeys3dbag": 5,
+   "builtYear": 1751,
+   "uncertainty": []
+  }
+ ]
+}

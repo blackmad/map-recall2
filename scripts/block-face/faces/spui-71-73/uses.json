@@ -1,0 +1,85 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179567",
+   "addresses": [
+    "Spuistraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 71-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 17,
+     "bagId": "0363010000967234"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522896,
+     "lngLat": [
+      4.891857,
+      52.3755406
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "71-H",
+      "addr:postcode": "1012ST",
+      "addr:street": "Spuistraat",
+      "check_date": "2025-07-07",
+      "name": "Tatli",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253870",
+   "addresses": [
+    "Spuistraat 73B",
+    "Spuistraat 73C",
+    "Spuistraat 73A",
+    "Spuistraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 73B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012164225"
+    },
+    {
+     "address": "Spuistraat 73C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012164226"
+    },
+    {
+     "address": "Spuistraat 73A",
+     "use": "winkelfunctie",
+     "areaM2": 96,
+     "bagId": "0363010012164224"
+    },
+    {
+     "address": "Spuistraat 73",
+     "use": "winkelfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012072299"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

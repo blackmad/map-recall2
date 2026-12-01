@@ -1,0 +1,250 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177925",
+   "addresses": [
+    "Zeedijk 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 120-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001011580"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2363364999,
+     "lngLat": [
+      4.9001332,
+      52.373427
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "122",
+      "addr:postcode": "1012BB",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "email": "contact@hoitin.nl",
+      "name": "Hoi Tin",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.hoitin.nl/",
+      "website:menu": "https://www.hoitin.nl/menu/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    },
+    {
+     "type": "node",
+     "id": 5531817728,
+     "lngLat": [
+      4.900139,
+      52.373519
+     ],
+     "tags": {
+      "amenity": "pub",
+      "name": "Dijk 120",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177921",
+   "addresses": [
+    "Zeedijk 110",
+    "Zeedijk 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 118",
+     "use": "woonfunctie",
+     "areaM2": 760,
+     "bagId": "0363010001034764"
+    },
+    {
+     "address": "Zeedijk 110",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 670,
+     "bagId": "0363010011872108"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "way",
+     "id": 267091468,
+     "lngLat": [
+      4.900075,
+      52.3737263
+     ],
+     "tags": {
+      "abbr_name": "He Hua Tempel",
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "110",
+      "addr:postcode": "1012BB",
+      "addr:street": "Zeedijk",
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "humanistic_buddhism",
+      "name": "Fo Guang Shan He Hua Tempel",
+      "name:zh": "荷華寺",
+      "opening_hours": "Tu-Su 13:00-17:00",
+      "outdoor_seating": "no",
+      "ref:bag": "0363100012177921",
+      "religion": "buddhist",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "2000",
+      "tourism": "attraction",
+      "website": "https://ibps.nl/he-hua-temple/",
+      "wheelchair": "no",
+      "wikidata": "Q2780472",
+      "wikimedia_commons": "Category:He Hua Tempel",
+      "wikipedia": "nl:He Hua Tempel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 267091468,
+     "lngLat": [
+      4.900075,
+      52.3737263
+     ],
+     "tags": {
+      "abbr_name": "He Hua Tempel",
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "110",
+      "addr:postcode": "1012BB",
+      "addr:street": "Zeedijk",
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "humanistic_buddhism",
+      "name": "Fo Guang Shan He Hua Tempel",
+      "name:zh": "荷華寺",
+      "opening_hours": "Tu-Su 13:00-17:00",
+      "outdoor_seating": "no",
+      "ref:bag": "0363100012177921",
+      "religion": "buddhist",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "2000",
+      "tourism": "attraction",
+      "website": "https://ibps.nl/he-hua-temple/",
+      "wheelchair": "no",
+      "wikidata": "Q2780472",
+      "wikimedia_commons": "Category:He Hua Tempel",
+      "wikipedia": "nl:He Hua Tempel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172012",
+   "addresses": [
+    "Zeedijk 104C",
+    "Zeedijk 104A",
+    "Zeedijk 104B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 104C",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000970863"
+    },
+    {
+     "address": "Zeedijk 104C",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001013893"
+    },
+    {
+     "address": "Zeedijk 104B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012152895"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4946031721,
+     "lngLat": [
+      4.9001725,
+      52.3739232
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "104B",
+      "addr:street": "Zeedijk",
+      "amenity": "bar",
+      "name": "Lime Bar",
+      "name:nl": "Lime Bar"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177995",
+   "addresses": [
+    "Zeedijk 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 102-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000879353"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5414140641,
+     "lngLat": [
+      4.9001981,
+      52.373971
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Cafe De Zeemeeuw",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

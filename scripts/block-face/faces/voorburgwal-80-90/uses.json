@@ -1,0 +1,168 @@
+{
+ "street": "Oudezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178229",
+   "addresses": [
+    "Oudezijds Voorburgwal 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 90-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000759502"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724286155,
+     "lngLat": [
+      4.8977039,
+      52.3736586
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "90-H",
+      "addr:postcode": "1012GG",
+      "addr:street": "Oudezijds Voorburgwal",
+      "brand": "The Bulldog",
+      "brand:wikidata": "Q2466162",
+      "brand:wikipedia": "nl:The Bulldog",
+      "name": "The Bulldog The First",
+      "opening_hours": "Mo-Su 08:00-01:00",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://thebulldog.com/locations/coffeeshops/the-bulldog-the-first/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177699",
+   "addresses": [
+    "Oudezijds Voorburgwal 86",
+    "Oudezijds Voorburgwal 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 86-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000759496"
+    },
+    {
+     "address": "Oudezijds Voorburgwal 88-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000759499"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724286140,
+     "lngLat": [
+      4.8977544,
+      52.3736996
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "88-H",
+      "addr:postcode": "1012GG",
+      "addr:street": "Oudezijds Voorburgwal",
+      "brand": "The Bulldog",
+      "brand:wikidata": "Q2466162",
+      "brand:wikipedia": "nl:The Bulldog",
+      "name": "The Bulldog - Gottahaves",
+      "shop": "tourist",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 494416803,
+     "lngLat": [
+      4.8977063,
+      52.3737406
+     ],
+     "tags": {
+      "alt_name": "Trompettersteeg",
+      "description:en": "the narrowest street in Amsterdam",
+      "highway": "footway",
+      "name": "Trompetterssteeg",
+      "tourism": "attraction",
+      "tunnel": "building_passage",
+      "width": "0.7"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178230",
+   "addresses": [
+    "Oudezijds Voorburgwal 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 84",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 254,
+     "bagId": "0363010000759494"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178231",
+   "addresses": [
+    "Oudezijds Voorburgwal 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 82",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010000759492"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171950",
+   "addresses": [
+    "Oudezijds Voorburgwal 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Voorburgwal 80-H",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000759489"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

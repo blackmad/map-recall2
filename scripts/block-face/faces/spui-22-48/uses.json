@@ -1,0 +1,625 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175177",
+   "addresses": [
+    "Spuistraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 48-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000975387"
+    },
+    {
+     "address": "Oude Nieuwstraat 15A-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767088"
+    },
+    {
+     "address": "Oude Nieuwstraat 15A-1",
+     "use": "industriefunctie",
+     "areaM2": 36,
+     "bagId": "0363010000767089"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522232,
+     "lngLat": [
+      4.8923684,
+      52.3762179
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "50-H",
+      "addr:postcode": "1012TV",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-16",
+      "cuisine": "thai",
+      "name": "Curry Express",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175123",
+   "addresses": [
+    "Spuistraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 46-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 209,
+     "bagId": "0363010000733434"
+    },
+    {
+     "address": "Spuistraat 46-1",
+     "use": "logiesfunctie",
+     "areaM2": 326,
+     "bagId": "0363010000733435"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8371950781,
+     "lngLat": [
+      4.8924799,
+      52.3762983
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "46-H",
+      "addr:postcode": "1012TV",
+      "addr:street": "Spuistraat",
+      "amenity": "pub",
+      "name": "The Palace",
+      "source": "BAG",
+      "source:date": "2021-01-08"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175124",
+   "addresses": [
+    "Spuistraat 44D",
+    "Spuistraat 44A",
+    "Spuistraat 44B",
+    "Spuistraat 44C",
+    "Spuistraat 44E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 44D",
+     "use": "winkelfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000816971"
+    },
+    {
+     "address": "Spuistraat 44A",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001013477"
+    },
+    {
+     "address": "Spuistraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001013478"
+    },
+    {
+     "address": "Spuistraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001013479"
+    },
+    {
+     "address": "Spuistraat 44D",
+     "use": "winkelfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012132864"
+    },
+    {
+     "address": "Spuistraat 44E",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012132865"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721522125,
+     "lngLat": [
+      4.892538,
+      52.3763525
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "44A",
+      "addr:postcode": "1012TV",
+      "addr:street": "Spuistraat",
+      "contact:facebook": "GaysandGadgets",
+      "contact:instagram": "gaysandgadgets",
+      "contact:twitter": "gaysandgadgets",
+      "email": "info@gaysandgadgets.com",
+      "name": "Gays & Gadgets",
+      "opening_hours": "Su-Th 12:00-19:00; Fr-Sa 11:00-19:00",
+      "phone": "+31 20 330 1461",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.gaysandgadgets.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175125",
+   "addresses": [
+    "Spuistraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000816966"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175126",
+   "addresses": [
+    "Spuistraat 40A",
+    "Spuistraat 40B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001042578"
+    },
+    {
+     "address": "Spuistraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001042579"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170994",
+   "addresses": [
+    "Spuistraat 36A",
+    "Spuistraat 36B",
+    "Spuistraat 36C",
+    "Spuistraat 36D",
+    "Spuistraat 36E",
+    "Spuistraat 36F",
+    "Spuistraat 36G",
+    "Spuistraat 36H",
+    "Spuistraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000816944"
+    },
+    {
+     "address": "Spuistraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000816945"
+    },
+    {
+     "address": "Spuistraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000816946"
+    },
+    {
+     "address": "Spuistraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000816954"
+    },
+    {
+     "address": "Spuistraat 36E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000816955"
+    },
+    {
+     "address": "Spuistraat 36F",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000816956"
+    },
+    {
+     "address": "Spuistraat 36G",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000816957"
+    },
+    {
+     "address": "Spuistraat 36H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000816958"
+    },
+    {
+     "address": "Spuistraat 38",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010000816959"
+    },
+    {
+     "address": "Oude Nieuwstraat 11",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767084"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170995",
+   "addresses": [
+    "Spuistraat 34A",
+    "Spuistraat 34B",
+    "Spuistraat 34C",
+    "Spuistraat 34D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010001020818"
+    },
+    {
+     "address": "Spuistraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001020819"
+    },
+    {
+     "address": "Spuistraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001020820"
+    },
+    {
+     "address": "Spuistraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010001020821"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170993",
+   "addresses": [
+    "Spuistraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000945229"
+    },
+    {
+     "address": "Spuistraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012077492"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171000",
+   "addresses": [
+    "Spuistraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 30-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012063092"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 560865970,
+     "lngLat": [
+      4.8927527,
+      52.3766666
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2721521818,
+     "lngLat": [
+      4.8928828,
+      52.3765994
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30-H",
+      "addr:postcode": "1012TS",
+      "addr:street": "Spuistraat",
+      "amenity": "bicycle_rental",
+      "email": "info@webikeamsterdam.com",
+      "opening_hours": "Mo-Su 09:00-18:00",
+      "operator": "We Bike Amsterdam",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.webikeamsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 6761981932,
+     "lngLat": [
+      4.8928982,
+      52.3765878
+     ],
+     "tags": {
+      "amenity": "bicycle_rental",
+      "check_date:opening_hours": "2021-09-23",
+      "email": "info@webikeamsterdam.com",
+      "name": "Hotelbikes",
+      "opening_hours": "Mo-Su 09:00-18:00",
+      "website": "https://www.webikeamsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175251",
+   "addresses": [
+    "Spuistraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001019793"
+    },
+    {
+     "address": "Oude Nieuwstraat 3B",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010011211603"
+    },
+    {
+     "address": "Oude Nieuwstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010011211604"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171026",
+   "addresses": [
+    "Spuistraat 26B",
+    "Spuistraat 26A",
+    "Spuistraat 26C",
+    "Spuistraat 26D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000816933"
+    },
+    {
+     "address": "Spuistraat 26A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001989149"
+    },
+    {
+     "address": "Spuistraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001989150"
+    },
+    {
+     "address": "Spuistraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001989151"
+    },
+    {
+     "address": "Oude Nieuwstraat 1",
+     "use": "industriefunctie",
+     "areaM2": 120,
+     "bagId": "0363010011290776"
+    },
+    {
+     "address": "Oude Nieuwstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012111662"
+    },
+    {
+     "address": "Oude Nieuwstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012111660"
+    },
+    {
+     "address": "Oude Nieuwstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010012111661"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171027",
+   "addresses": [
+    "Spuistraat 24B",
+    "Spuistraat 24C",
+    "Spuistraat 24D",
+    "Spuistraat 24E",
+    "Spuistraat 24F",
+    "Spuistraat 24A",
+    "Spuistraat 24G",
+    "Spuistraat 24H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 24F",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000816932"
+    },
+    {
+     "address": "Spuistraat 24A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009165"
+    },
+    {
+     "address": "Spuistraat 24G",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001009166"
+    },
+    {
+     "address": "Spuistraat 24H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001009167"
+    },
+    {
+     "address": "Spuistraat 24E",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012069145"
+    },
+    {
+     "address": "Spuistraat 24A",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012069151"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6761981947,
+     "lngLat": [
+      4.8930871,
+      52.3767248
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179350",
+   "addresses": [
+    "Spuistraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 22-H",
+     "use": "industriefunctie",
+     "areaM2": 76,
+     "bagId": "0363010000816924"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6761981938,
+     "lngLat": [
+      4.8931562,
+      52.3767797
+     ],
+     "tags": {
+      "name": "Apartments",
+      "office": "estate_agent"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,293 @@
+{
+ "street": "Paleisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167515",
+   "addresses": [
+    "Paleisstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paleisstraat 105",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 308,
+     "bagId": "0363010000770526"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4648726258,
+     "lngLat": [
+      4.8900922,
+      52.3723303
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "105",
+      "addr:postcode": "1012ZL",
+      "addr:street": "Paleisstraat",
+      "amenity": "pub",
+      "check_date": "2025-03-17",
+      "cuisine": "irish",
+      "email": "amsterdam@oreillys.com",
+      "food": "yes",
+      "indoor_seating": "yes",
+      "name": "o'reilly's",
+      "opening_hours": "Su-Th 11:00-01:00; Fr-Sa 11:00-03:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 6249498",
+      "theme": "irish",
+      "toilets:wheelchair": "no",
+      "website": "https://www.oreillys.com/amsterdam",
+      "website:menu": "https://www.oreillys.com/menus",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175838",
+   "addresses": [
+    "Paleisstraat 107",
+    "Paleisstraat 109",
+    "Paleisstraat 111",
+    "Paleisstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paleisstraat 107",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000770527"
+    },
+    {
+     "address": "Paleisstraat 109",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000770528"
+    },
+    {
+     "address": "Paleisstraat 111",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000770529"
+    },
+    {
+     "address": "Paleisstraat 113",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000770530"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13534597737,
+     "lngLat": [
+      4.8899453,
+      52.3722722
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "description": "exhibition space, arts venue, artists workspaces",
+      "name": "Vrij Paleis",
+      "website": "https://www.vrijpaleis.nl",
+      "wikidata": "Q138039445"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175837",
+   "addresses": [
+    "Paleisstraat 115",
+    "Paleisstraat 117",
+    "Paleisstraat 119",
+    "Paleisstraat 121",
+    "Paleisstraat 123",
+    "Paleisstraat 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paleisstraat 115",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000770531"
+    },
+    {
+     "address": "Paleisstraat 119",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000770533"
+    },
+    {
+     "address": "Paleisstraat 121",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000770534"
+    },
+    {
+     "address": "Paleisstraat 123",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000770535"
+    },
+    {
+     "address": "Paleisstraat 125",
+     "use": "winkelfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000770536"
+    },
+    {
+     "address": "Paleisstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000770532"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8373466032,
+     "lngLat": [
+      4.8898817,
+      52.3722699
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "125",
+      "addr:postcode": "1012ZL",
+      "addr:street": "Paleisstraat",
+      "check_date": "2025-03-17",
+      "comment": "beer shop",
+      "drink": "beer",
+      "drink:club-mate": "yes",
+      "name": "De Bierkoning",
+      "opening_hours": "Mo-Sa 11:00-19:00; Su 13:00-18:00",
+      "phone": "+31 20 625 2336",
+      "shop": "alcohol",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "website": "https://bierkoning.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175836",
+   "addresses": [
+    "Paleisstraat 127",
+    "Paleisstraat 129",
+    "Paleisstraat 131",
+    "Paleisstraat 133",
+    "Paleisstraat 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paleisstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000770537"
+    },
+    {
+     "address": "Paleisstraat 135",
+     "use": "winkelfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000770538"
+    },
+    {
+     "address": "Paleisstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000984790"
+    },
+    {
+     "address": "Paleisstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000984791"
+    },
+    {
+     "address": "Paleisstraat 133",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000984792"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175844",
+   "addresses": [
+    "Paleisstraat 137",
+    "Paleisstraat 139",
+    "Paleisstraat 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Paleisstraat 137",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000770539"
+    },
+    {
+     "address": "Paleisstraat 141",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000770546"
+    },
+    {
+     "address": "Paleisstraat 139",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000770545"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722208564,
+     "lngLat": [
+      4.8897205,
+      52.3722333
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "137",
+      "addr:postcode": "1012ZL",
+      "addr:street": "Paleisstraat",
+      "name": "ZAP RECORDS",
+      "opening_hours": "Mo-Su 12:00-19:00",
+      "shop": "music",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

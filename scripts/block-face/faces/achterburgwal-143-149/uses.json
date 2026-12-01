@@ -1,0 +1,184 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171235",
+   "addresses": [
+    "Oudezijds Achterburgwal 143A",
+    "Oudezijds Achterburgwal 143B",
+    "Oudezijds Achterburgwal 143C",
+    "Oudezijds Achterburgwal 143D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 143A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000759172"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 143B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000759174"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 143C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000759175"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 143D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000759176"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171215",
+   "addresses": [
+    "Oudezijds Achterburgwal 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 145-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001011975"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826737,
+     "lngLat": [
+      4.8972717,
+      52.371617
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "145-H",
+      "addr:postcode": "1012DG",
+      "addr:street": "Oudezijds Achterburgwal",
+      "name": "Love Stories Archive",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171237",
+   "addresses": [
+    "Oudezijds Achterburgwal 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 147-H",
+     "use": "industriefunctie",
+     "areaM2": 69,
+     "bagId": "0363010001014276"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171209",
+   "addresses": [
+    "Oudezijds Achterburgwal 149"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178839",
+   "addresses": [
+    "Oudezijds Achterburgwal 149A",
+    "Oudezijds Achterburgwal 149B",
+    "Oudezijds Achterburgwal 149C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 1",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010001164422"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 149A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001164423"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 149B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010001164424"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 149C",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001164425"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826643,
+     "lngLat": [
+      4.8971152,
+      52.3714642
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "name": "Capsicum",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12971339911,
+     "lngLat": [
+      4.8971424,
+      52.3715054
+     ],
+     "tags": {
+      "amenity": "pub",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

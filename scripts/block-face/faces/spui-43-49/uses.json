@@ -1,0 +1,212 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175115",
+   "addresses": [
+    "Spuistraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 43",
+     "use": "woonfunctie",
+     "areaM2": 267,
+     "bagId": "0363010000816970"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175114",
+   "addresses": [
+    "Spuistraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 45",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010003720970"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175240",
+   "addresses": [
+    "Spuistraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 47-O",
+     "use": "winkelfunctie",
+     "areaM2": 195,
+     "bagId": "0363010001009520"
+    },
+    {
+     "address": "Spuistraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001009523"
+    },
+    {
+     "address": "Spuistraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012063752"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12695400611,
+     "lngLat": [
+      4.8925347,
+      52.3760503
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175234",
+   "addresses": [
+    "Spuistraat 47B",
+    "Spuistraat 47A",
+    "Spuistraat 47C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 86",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000961575"
+    },
+    {
+     "address": "Spuistraat 47B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001977236"
+    },
+    {
+     "address": "Spuistraat 47A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 349,
+     "bagId": "0363010001977237"
+    },
+    {
+     "address": "Spuistraat 47C",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010012134266"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175194",
+   "addresses": [
+    "Spuistraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 49",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001172199"
+    },
+    {
+     "address": "Spuistraat 49",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012109256"
+    },
+    {
+     "address": "Korte Lijnbaanssteeg 6",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012109257"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721521773,
+     "lngLat": [
+      4.892415,
+      52.3758969
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012SL",
+      "addr:street": "Korte Lijnbaanssteeg",
+      "name": "Boudewijn Veltman",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "node",
+     "id": 2721522199,
+     "lngLat": [
+      4.8925048,
+      52.3759379
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4B",
+      "addr:postcode": "1012SL",
+      "addr:street": "Korte Lijnbaanssteeg",
+      "amenity": "restaurant",
+      "name": "Made in Sud",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    },
+    {
+     "type": "node",
+     "id": 2721522245,
+     "lngLat": [
+      4.8923814,
+      52.3759114
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51",
+      "addr:postcode": "1012ST",
+      "addr:street": "Spuistraat",
+      "shop": "art",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  }
+ ]
+}

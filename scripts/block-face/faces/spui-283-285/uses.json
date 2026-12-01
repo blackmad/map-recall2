@@ -1,0 +1,54 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175600",
+   "addresses": [
+    "Spuistraat 283"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 283",
+     "use": "kantoorfunctie",
+     "areaM2": 524,
+     "bagId": "0363010001166921"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 330",
+     "use": "kantoorfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001166922"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175595",
+   "addresses": [
+    "Spuistraat 285A",
+    "Spuistraat 285B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 285A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001167534"
+    },
+    {
+     "address": "Spuistraat 285B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001167536"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

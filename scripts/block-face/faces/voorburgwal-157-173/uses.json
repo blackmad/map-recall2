@@ -1,0 +1,299 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176222",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 157"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 157-H",
+     "use": "winkelfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000758562"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000457,
+     "lngLat": [
+      4.8909372,
+      52.3724182
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "153",
+      "addr:postcode": "1012RK",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Easy Room",
+      "office": "estate_agent",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    },
+    {
+     "type": "node",
+     "id": 4916742472,
+     "lngLat": [
+      4.8908946,
+      52.3723651
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "157",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "cuisine": "dutch",
+      "name": "Dam",
+      "shop": "bakery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176221",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 159",
+    "Nieuwezijds Voorburgwal 159A",
+    "Nieuwezijds Voorburgwal 159B",
+    "Nieuwezijds Voorburgwal 159C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 159",
+     "use": "winkelfunctie",
+     "areaM2": 293,
+     "bagId": "0363010003684888"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 159A",
+     "use": "kantoorfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012105514"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 159B",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012105515"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 159C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012105516"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176220",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 161",
+    "Nieuwezijds Voorburgwal 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 161",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 440,
+     "bagId": "0363010001976382"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 167",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 720,
+     "bagId": "0363010001976383"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000479,
+     "lngLat": [
+      4.8909682,
+      52.3722745
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "161",
+      "addr:postcode": "1012RK",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "restaurant",
+      "check_date": "2025-09-20",
+      "cuisine": "asian",
+      "level": "0",
+      "name": "Miu",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167527",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 169A",
+    "Nieuwezijds Voorburgwal 169B",
+    "Nieuwezijds Voorburgwal 169C",
+    "Nieuwezijds Voorburgwal 169D",
+    "Nieuwezijds Voorburgwal 169E",
+    "Nieuwezijds Voorburgwal 169F",
+    "Nieuwezijds Voorburgwal 169G",
+    "Nieuwezijds Voorburgwal 169H",
+    "Nieuwezijds Voorburgwal 169K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Jonge Roelensteeg 10",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 166,
+     "bagId": "0363010000994797"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 169A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 220,
+     "bagId": "0363010000994798"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 169B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000994799"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 169C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000994800"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 169D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000994801"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 169E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000994802"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 169F",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000994804"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 169G",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000994805"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 169H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000994807"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 169K",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000994808"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752436078,
+     "lngLat": [
+      4.8909384,
+      52.3721089
+     ],
+     "tags": {
+      "amenity": "nightclub",
+      "name": "ClubNL"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167521",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 171"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 171-H",
+     "use": "woonfunctie",
+     "areaM2": 208,
+     "bagId": "0363010000758570"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 171-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000758571"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5752436076,
+     "lngLat": [
+      4.8909485,
+      52.3720636
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Tropico"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176140",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 173",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000983635"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

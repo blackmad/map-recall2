@@ -1,0 +1,160 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175569",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 154",
+    "Nieuwezijds Voorburgwal 154E",
+    "Nieuwezijds Voorburgwal 154D",
+    "Nieuwezijds Voorburgwal 154B",
+    "Nieuwezijds Voorburgwal 154A",
+    "Nieuwezijds Voorburgwal 154C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 154-H",
+     "use": "industriefunctie",
+     "areaM2": 168,
+     "bagId": "0363010000954083"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 154E",
+     "use": "industriefunctie",
+     "areaM2": 83,
+     "bagId": "0363010012119174"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 154D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012119178"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 154B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012119176"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 154A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012119175"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 154C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012119177"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167971",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 152",
+    "Nieuwezijds Voorburgwal 152A",
+    "Nieuwezijds Voorburgwal 152B",
+    "Nieuwezijds Voorburgwal 152C",
+    "Nieuwezijds Voorburgwal 152G",
+    "Nieuwezijds Voorburgwal 152K",
+    "Nieuwezijds Voorburgwal 152L",
+    "Nieuwezijds Voorburgwal 152E",
+    "Nieuwezijds Voorburgwal 152F",
+    "Nieuwezijds Voorburgwal 152D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 152A",
+     "use": "kantoorfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012094473"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 152B",
+     "use": "kantoorfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012094474"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 152C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012094475"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 152G",
+     "use": "woonfunctie",
+     "areaM2": 19,
+     "bagId": "0363010012094479"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 152K",
+     "use": "woonfunctie",
+     "areaM2": 19,
+     "bagId": "0363010012094480"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 152L",
+     "use": "woonfunctie",
+     "areaM2": 19,
+     "bagId": "0363010012094481"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 152-H",
+     "use": "kantoorfunctie",
+     "areaM2": 214,
+     "bagId": "0363010000667180"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 152E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012094477"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 152F",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012094478"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 152D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012094476"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3117027887,
+     "lngLat": [
+      4.8912656,
+      52.3746837
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "152",
+      "addr:postcode": "1012SJ",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Juridisch Centrum",
+      "office": "lawyer",
+      "website": "https://www.juridischcentrum.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

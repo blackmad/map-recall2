@@ -1,0 +1,220 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172028",
+   "addresses": [
+    "Warmoesstraat 83A",
+    "Warmoesstraat 83B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 83A",
+     "use": "winkelfunctie",
+     "areaM2": 158,
+     "bagId": "0363010001015020"
+    },
+    {
+     "address": "Warmoesstraat 83B",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001015021"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268016491,
+     "lngLat": [
+      4.8974225,
+      52.3747825
+     ],
+     "tags": {
+      "addr:housenumber": "83A",
+      "addr:postcode": "1012HZ",
+      "addr:street": "Warmoesstraat",
+      "contact:facebook": "https://facebook.com/people/Jemi-Bloemenwinkel/100063697384609",
+      "contact:instagram": "jemi_bloemenwinkel",
+      "email": "bloemen@jemi.nl",
+      "name": "Jemi",
+      "opening_hours": "Mo-Fr 08:00-17:00",
+      "phone": "+31 20 625 6034",
+      "shop": "florist",
+      "website": "https://jemibloe.bloemplein.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866455000,
+     "lngLat": [
+      4.8975094,
+      52.3748363
+     ],
+     "tags": {
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171964",
+   "addresses": [
+    "Warmoesstraat 85A",
+    "Warmoesstraat 85B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 85A",
+     "use": "winkelfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001963566"
+    },
+    {
+     "address": "Warmoesstraat 85B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001963728"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 355242215,
+     "lngLat": [
+      4.8973751,
+      52.3747503
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "85",
+      "addr:postcode": "1012HZ",
+      "addr:street": "Warmoesstraat",
+      "amenity": "fast_food",
+      "brand": "Wok to Walk",
+      "brand:wikidata": "Q4020634",
+      "check_date": "2026-07-08",
+      "cuisine": "asian",
+      "designation": "Quality Asian Fast Food",
+      "name": "Wok to Walk",
+      "phone": "+31 20 427 6960",
+      "takeaway": "yes",
+      "website": "https://www.woktowalk.com/nl/restaurants/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171963",
+   "addresses": [
+    "Warmoesstraat 87",
+    "Warmoesstraat 87A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 87",
+     "use": "logiesfunctie",
+     "areaM2": 628,
+     "bagId": "0363010000862076"
+    },
+    {
+     "address": "Warmoesstraat 87",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012116510"
+    },
+    {
+     "address": "Warmoesstraat 87A",
+     "use": "logiesfunctie",
+     "areaM2": 458,
+     "bagId": "0363010012116511"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251150711,
+     "lngLat": [
+      4.8973185,
+      52.3746948
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87",
+      "addr:postcode": "1012HZ",
+      "addr:street": "Warmoesstraat",
+      "amenity": "pub",
+      "contact:facebook": "slainteamsterdam",
+      "cuisine": "irish",
+      "name": "Slainte",
+      "opening_hours": "Su-Th 09:00-01:00; Fr-Sa 09:00-03:00",
+      "phone": "+31 20 625 5974",
+      "theme": "irish",
+      "website": "http://www.irishpubslainte.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724286136,
+     "lngLat": [
+      4.8973768,
+      52.3747061
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "87",
+      "addr:postcode": "1012HZ",
+      "addr:street": "Warmoesstraat",
+      "contact:facebook": "White-Tulip-Hostel-Amsterdam-110043792403249",
+      "name": "The White Tulip Hostel",
+      "opening_hours": "Su-Th 09:00-01:00; Fr-Sa 09:00-03:00",
+      "phone": "+31 20 625 5974",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hostel",
+      "website": "https://www.wittetulp.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177741",
+   "addresses": [
+    "Warmoesstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 89",
+     "use": "winkelfunctie",
+     "areaM2": 269,
+     "bagId": "0363010000862077"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

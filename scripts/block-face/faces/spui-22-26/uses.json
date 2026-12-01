@@ -1,0 +1,133 @@
+{
+ "street": "Spui",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171819",
+   "addresses": [
+    "Spui 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spui 26",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000816871"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310974799,
+     "lngLat": [
+      4.8888368,
+      52.3685446
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30",
+      "addr:postcode": "1012XA",
+      "addr:street": "Spui",
+      "amenity": "pub",
+      "check_date": "2025-03-15",
+      "indoor_seating": "yes",
+      "name": "De Brabantse Aap",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 622 5110",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://debrabantseaap.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.2
+    },
+    {
+     "type": "node",
+     "id": 2722210848,
+     "lngLat": [
+      4.8887924,
+      52.3685804
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28",
+      "addr:postcode": "1012XA",
+      "addr:street": "Spui",
+      "amenity": "cafe",
+      "brand": "Coffee Company",
+      "brand:wikidata": "Q108927063",
+      "cuisine": "coffee_shop",
+      "name": "Coffee Company",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171813",
+   "addresses": [
+    "Spui 22",
+    "Spui 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spui 22-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 331,
+     "bagId": "0363010000816868"
+    },
+    {
+     "address": "Spui 24",
+     "use": "kantoorfunctie",
+     "areaM2": 198,
+     "bagId": "0363010000976689"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 603364812,
+     "lngLat": [
+      4.8887034,
+      52.3686609
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1012XA",
+      "addr:street": "Spui",
+      "amenity": "restaurant",
+      "check_date": "2025-03-17",
+      "cuisine": "dutch",
+      "indoor_seating": "yes",
+      "name": "Café Luxembourg",
+      "opening_hours": "Su-Th 09:00-24:00, Fr-Sa 09:00-01:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 620 6264",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.luxembourg.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

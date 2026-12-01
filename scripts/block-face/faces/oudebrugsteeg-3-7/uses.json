@@ -1,0 +1,166 @@
+{
+ "street": "Oudebrugsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178622",
+   "addresses": [
+    "Oudebrugsteeg 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 3",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 229,
+     "bagId": "0363010000767274"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724285937,
+     "lngLat": [
+      4.8976701,
+      52.3752903
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-H",
+      "addr:postcode": "1012JP",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "fast_food",
+      "cuisine": "kebab",
+      "drive_through": "no",
+      "name": "Kebab Corner",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    },
+    {
+     "type": "node",
+     "id": 4268044761,
+     "lngLat": [
+      4.897587,
+      52.3752054
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "fast_food",
+      "cuisine": "kebab",
+      "name": "Donnerkebab"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172033",
+   "addresses": [
+    "Oudebrugsteeg 5",
+    "Oudebrugsteeg 5C",
+    "Oudebrugsteeg 5B",
+    "Oudebrugsteeg 5A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000767275"
+    },
+    {
+     "address": "Oudebrugsteeg 5C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012593042"
+    },
+    {
+     "address": "Oudebrugsteeg 5B",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012593041"
+    },
+    {
+     "address": "Oudebrugsteeg 5A",
+     "use": "winkelfunctie,kantoorfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012593040"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4268044762,
+     "lngLat": [
+      4.8975496,
+      52.3752436
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1012JN",
+      "addr:street": "Oudebrugsteeg",
+      "name": "The Happy Shop",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172024",
+   "addresses": [
+    "Oudebrugsteeg 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudebrugsteeg 7",
+     "use": "logiesfunctie",
+     "areaM2": 329,
+     "bagId": "0363010000767279"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10839940278,
+     "lngLat": [
+      4.8974437,
+      52.37526
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012JN",
+      "addr:street": "Oudebrugsteeg",
+      "amenity": "pub",
+      "check_date": "2026-04-19",
+      "check_date:opening_hours": "2026-04-19",
+      "contact:instagram": "https://www.instagram.com/cafe40.ams/",
+      "internet_access": "wlan",
+      "name": "café40",
+      "opening_hours": "Su-Th 10:00-01:00; Fr-Sa 10:00-03:00",
+      "phone": "+31 20 785 0878"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

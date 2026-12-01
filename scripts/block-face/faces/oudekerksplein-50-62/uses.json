@@ -1,0 +1,195 @@
+{
+ "street": "Oudekerksplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171886",
+   "addresses": [
+    "Oudekerksplein 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 62-H",
+     "use": "industriefunctie",
+     "areaM2": 119,
+     "bagId": "0363010000767395"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866620330,
+     "lngLat": [
+      4.8977101,
+      52.3739267
+     ],
+     "tags": {
+      "amenity": "bicycle_rental",
+      "name": "Black Bikes",
+      "website": "https://black-bikes.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171887",
+   "addresses": [
+    "Oudekerksplein 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 60-H",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010001020176"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866620329,
+     "lngLat": [
+      4.8976423,
+      52.3739338
+     ],
+     "tags": {
+      "name": "La Familia",
+      "shop": "tattoo",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171885",
+   "addresses": [
+    "Oudekerksplein 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 58-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000767387"
+    },
+    {
+     "address": "Oudekerksplein 58-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767388"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866620328,
+     "lngLat": [
+      4.8975655,
+      52.3739422
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "Zzoggy's"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171876",
+   "addresses": [
+    "Oudekerksplein 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 56-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001963104"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171871",
+   "addresses": [
+    "Oudekerksplein 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 54",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000767381"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866620327,
+     "lngLat": [
+      4.8974433,
+      52.3739834
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "The Old Church",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177742",
+   "addresses": [
+    "Oudekerksplein 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 52",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000767379"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177737",
+   "addresses": [
+    "Oudekerksplein 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 50",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000767378"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

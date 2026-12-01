@@ -1,0 +1,263 @@
+{
+ "street": "Rosmarijnsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175678",
+   "addresses": [
+    "Rosmarijnsteeg 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rosmarijnsteeg 10",
+     "use": "winkelfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000797215"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722208465,
+     "lngLat": [
+      4.889355,
+      52.370407
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1012RP",
+      "addr:street": "Rosmarijnsteeg",
+      "name": "Wind",
+      "old_name": "NUNC",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175753",
+   "addresses": [
+    "Rosmarijnsteeg 6A",
+    "Rosmarijnsteeg 6B",
+    "Rosmarijnsteeg 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rosmarijnsteeg 6A",
+     "use": "industriefunctie,winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001166037"
+    },
+    {
+     "address": "Rosmarijnsteeg 6B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001166038"
+    },
+    {
+     "address": "Rosmarijnsteeg 8",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010001166039"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722212586,
+     "lngLat": [
+      4.8894998,
+      52.3704341
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6A",
+      "addr:postcode": "1012RP",
+      "addr:street": "Rosmarijnsteeg",
+      "name": "De Friedesche Molen",
+      "shop": "books",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2722212648,
+     "lngLat": [
+      4.8894207,
+      52.3704185
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012RP",
+      "addr:street": "Rosmarijnsteeg",
+      "name": "BonBon Boutique",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.bonbonboutique.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175672",
+   "addresses": [
+    "Rosmarijnsteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rosmarijnsteeg 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011214871"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722212437,
+     "lngLat": [
+      4.8895497,
+      52.370444
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "4-H",
+      "addr:postcode": "1012RP",
+      "addr:street": "Rosmarijnsteeg",
+      "name": "Haarbarbaar",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175673",
+   "addresses": [
+    "Rosmarijnsteeg 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Rosmarijnsteeg 2",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000797204"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722208747,
+     "lngLat": [
+      4.8896375,
+      52.3704624
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012RP",
+      "addr:street": "Rosmarijnsteeg",
+      "name": "Ariadne",
+      "note": "Stamps and coins",
+      "shop": "antiques",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175674",
+   "addresses": [
+    "Rosmarijnsteeg 2A",
+    "Rosmarijnsteeg 2B",
+    "Rosmarijnsteeg 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 302",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000758685"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 302",
+     "use": "winkelfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012164132"
+    },
+    {
+     "address": "Rosmarijnsteeg 2A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012164133"
+    },
+    {
+     "address": "Rosmarijnsteeg 2B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012164134"
+    },
+    {
+     "address": "Rosmarijnsteeg 2C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012164135"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6299130976,
+     "lngLat": [
+      4.8897995,
+      52.3704001
+     ],
+     "tags": {
+      "amenity": "drinking_water",
+      "man_made": "water_tap",
+      "operator": "Waternet",
+      "operator:wikidata": "Q2137469",
+      "operator:wikipedia": "nl:Waternet (bedrijf)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  }
+ ]
+}

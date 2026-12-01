@@ -1,0 +1,233 @@
+{
+ "street": "Stoofsteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171244",
+   "addresses": [
+    "Stoofsteeg 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stoofsteeg 10",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000822414"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866715620,
+     "lngLat": [
+      4.897521,
+      52.3725099
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    },
+    {
+     "type": "node",
+     "id": 4866716456,
+     "lngLat": [
+      4.8974505,
+      52.3724662
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866721021,
+     "lngLat": [
+      4.897467,
+      52.3725274
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178910",
+   "addresses": [
+    "Stoofsteeg 8A",
+    "Stoofsteeg 8B",
+    "Stoofsteeg 8C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stoofsteeg 8A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000822411"
+    },
+    {
+     "address": "Stoofsteeg 8B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000822412"
+    },
+    {
+     "address": "Stoofsteeg 8C",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000995584"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866716457,
+     "lngLat": [
+      4.8973923,
+      52.3724879
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866721021,
+     "lngLat": [
+      4.897467,
+      52.3725274
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178843",
+   "addresses": [
+    "Stoofsteeg 6A",
+    "Stoofsteeg 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stoofsteeg 6A",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000822408"
+    },
+    {
+     "address": "Stoofsteeg 6B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000822409"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866715619,
+     "lngLat": [
+      4.8973854,
+      52.3725627
+     ],
+     "tags": {
+      "name": "RL1012",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    },
+    {
+     "type": "node",
+     "id": 4866716452,
+     "lngLat": [
+      4.8973277,
+      52.3725046
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178842",
+   "addresses": [
+    "Stoofsteeg 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Stoofsteeg 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000822405"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866715618,
+     "lngLat": [
+      4.8972924,
+      52.3725812
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "brothel:window": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    },
+    {
+     "type": "node",
+     "id": 4866716454,
+     "lngLat": [
+      4.8972518,
+      52.3725342
+     ],
+     "tags": {
+      "name": "Tours & Tickets",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

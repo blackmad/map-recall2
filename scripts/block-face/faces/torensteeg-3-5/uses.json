@@ -1,0 +1,94 @@
+{
+ "street": "Torensteeg",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175923",
+   "addresses": [
+    "Torensteeg 3A",
+    "Torensteeg 3B",
+    "Torensteeg 3C",
+    "Torensteeg 3D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Torensteeg 3A",
+     "use": "winkelfunctie",
+     "areaM2": 137,
+     "bagId": "0363010001022247"
+    },
+    {
+     "address": "Torensteeg 3B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001022248"
+    },
+    {
+     "address": "Torensteeg 3C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001022249"
+    },
+    {
+     "address": "Torensteeg 3D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001022250"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13270357264,
+     "lngLat": [
+      4.8899323,
+      52.3744296
+     ],
+     "tags": {
+      "name": "MUD Jeans",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175930",
+   "addresses": [
+    "Torensteeg 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Torensteeg 5",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000829762"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11741357689,
+     "lngLat": [
+      4.8898759,
+      52.3744581
+     ],
+     "tags": {
+      "name": "Forever young",
+      "shop": "fashion_accessories"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

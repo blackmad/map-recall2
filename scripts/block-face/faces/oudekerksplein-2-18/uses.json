@@ -1,0 +1,219 @@
+{
+ "street": "Oudekerksplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165089",
+   "addresses": [
+    "Oudekerksplein 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 18-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000767338"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866626961,
+     "lngLat": [
+      4.8981537,
+      52.3747024
+     ],
+     "tags": {
+      "name": "5DPORN",
+      "shop": "erotic"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4866626962,
+     "lngLat": [
+      4.8980493,
+      52.3747165
+     ],
+     "tags": {
+      "amenity": "studio",
+      "name": "Red Light Radio"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165090",
+   "addresses": [
+    "Oudekerksplein 16B",
+    "Oudekerksplein 16A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 16B",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767335"
+    },
+    {
+     "address": "Oudekerksplein 16A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000767336"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866626960,
+     "lngLat": [
+      4.8982122,
+      52.3746985
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171329",
+   "addresses": [
+    "Oudekerksplein 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 8",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 440,
+     "bagId": "0363010003696181"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724286110,
+     "lngLat": [
+      4.8984161,
+      52.3746692
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012GZ",
+      "addr:street": "Oudekerksplein",
+      "amenity": "childcare",
+      "check_date": "2026-01-23",
+      "name": "Prinses Juliana Kinderdagverblijf",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178277",
+   "addresses": [
+    "Oudekerksplein 4A",
+    "Oudekerksplein 4B",
+    "Oudekerksplein 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 4A",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001009644"
+    },
+    {
+     "address": "Oudekerksplein 4B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001009645"
+    },
+    {
+     "address": "Oudekerksplein 4",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 133,
+     "bagId": "0363010012083854"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4873731021,
+     "lngLat": [
+      4.8986985,
+      52.3746114
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Quartier Putain",
+      "name:en": "Quartier Putain"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178276",
+   "addresses": [
+    "Oudekerksplein 2A",
+    "Oudekerksplein 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 2A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001007531"
+    },
+    {
+     "address": "Oudekerksplein 2B",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001007532"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4866627962,
+     "lngLat": [
+      4.8987933,
+      52.3745861
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "name:signed": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

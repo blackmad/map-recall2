@@ -1,0 +1,158 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171296",
+   "addresses": [
+    "Spuistraat 272"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 272",
+     "use": "kantoorfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000817242"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722208740,
+     "lngLat": [
+      4.8887881,
+      52.37027
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1012VZ",
+      "addr:street": "Raamsteeg",
+      "brand": "&tea",
+      "brand:website": "https://andtea.nl/",
+      "name": "&tea",
+      "old_name": "10-27 Ten Twentyseven; Juice brothers",
+      "shop": "tea",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://andtea.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "node",
+     "id": 2722210673,
+     "lngLat": [
+      4.888876,
+      52.3702884
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "272",
+      "addr:postcode": "1012VW",
+      "addr:street": "Spuistraat",
+      "name": "DAAD",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175681",
+   "addresses": [
+    "Spuistraat 270"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 270-H",
+     "use": "winkelfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000817237"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11891253823,
+     "lngLat": [
+      4.8888633,
+      52.370343
+     ],
+     "tags": {
+      "name": "Oxfort House Gallery",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171295",
+   "addresses": [
+    "Spuistraat 266",
+    "Spuistraat 268"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 266-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 192,
+     "bagId": "0363010001044656"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722210445,
+     "lngLat": [
+      4.8888961,
+      52.3704249
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "266-H",
+      "addr:postcode": "1012VW",
+      "addr:street": "Spuistraat",
+      "amenity": "cafe",
+      "brand": "Le Pain Quotidien",
+      "brand:wikidata": "Q2046903",
+      "brand:wikipedia": "en:Le Pain Quotidien",
+      "cuisine": "coffee_shop",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Le Pain Quotidien",
+      "opening_hours": "Mo-Su 09:00-16:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 622 2555",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://www.lepainquotidien.com/nl/nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,716 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "seed": "0363100012165014",
+ "members": [
+  "0363100012178720",
+  "0363100012179003",
+  "0363100012178727",
+  "0363100012179001",
+  "0363100012178724",
+  "0363100012179000",
+  "0363100012179004",
+  "0363100012165014"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012178720 (face continues: 171790)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012165014 (face continues: 165015 178302 178303 178290 178297 178396 179005)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171804",
+   "reason": "frontage 83.4 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171802",
+   "reason": "frontage 121.1 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171805",
+   "reason": "frontage 96.8 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171806",
+   "reason": "frontage 78.2 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171866",
+   "reason": "frontage 78.8 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171882",
+   "reason": "frontage 77.1 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171883",
+   "reason": "frontage 92.2 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171884",
+   "reason": "frontage 77.5 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171886",
+   "reason": "frontage 89.8 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171949",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012177949"
+  },
+  {
+   "pandId": "0363100012177699",
+   "reason": "frontage 75.9 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012165013",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178995"
+  },
+  {
+   "pandId": "0363100012165373",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012165375"
+  },
+  {
+   "pandId": "0363100012165374",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178720"
+  },
+  {
+   "pandId": "0363100012165375",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171790"
+  },
+  {
+   "pandId": "0363100012171244",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171792"
+  },
+  {
+   "pandId": "0363100012171634",
+   "reason": "frontage 40.1 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171635",
+   "reason": "frontage 45.1 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171708",
+   "reason": "frontage 56.3 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171709",
+   "reason": "frontage 51.6 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171711",
+   "reason": "frontage 79.5 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171801",
+   "reason": "frontage 83.7 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171852",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171788"
+  },
+  {
+   "pandId": "0363100012171853",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171845"
+  },
+  {
+   "pandId": "0363100012171857",
+   "reason": "frontage 30.2 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012171877",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178724"
+  },
+  {
+   "pandId": "0363100012171878",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171880"
+  },
+  {
+   "pandId": "0363100012171879",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171877"
+  },
+  {
+   "pandId": "0363100012171880",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012179004"
+  },
+  {
+   "pandId": "0363100012171881",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012165014"
+  },
+  {
+   "pandId": "0363100012171946",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178292"
+  },
+  {
+   "pandId": "0363100012171947",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171845"
+  },
+  {
+   "pandId": "0363100012177700",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171847"
+  },
+  {
+   "pandId": "0363100012177701",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171949"
+  },
+  {
+   "pandId": "0363100012177702",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171848"
+  },
+  {
+   "pandId": "0363100012177703",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012172006"
+  },
+  {
+   "pandId": "0363100012177704",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171848"
+  },
+  {
+   "pandId": "0363100012177948",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012177955"
+  },
+  {
+   "pandId": "0363100012177955",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012177958"
+  },
+  {
+   "pandId": "0363100012178227",
+   "reason": "frontage 95.3 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178228",
+   "reason": "frontage 88.0 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178229",
+   "reason": "frontage 76.5 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178230",
+   "reason": "frontage 75.5 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178232",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178293"
+  },
+  {
+   "pandId": "0363100012178233",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178293"
+  },
+  {
+   "pandId": "0363100012178294",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178293"
+  },
+  {
+   "pandId": "0363100012178296",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178295"
+  },
+  {
+   "pandId": "0363100012178299",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178396"
+  },
+  {
+   "pandId": "0363100012178300",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178396"
+  },
+  {
+   "pandId": "0363100012178301",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171949"
+  },
+  {
+   "pandId": "0363100012178398",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171949"
+  },
+  {
+   "pandId": "0363100012177896",
+   "reason": "frontage 43.4 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012177897",
+   "reason": "frontage 39.1 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012177898",
+   "reason": "frontage 45.7 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012177899",
+   "reason": "frontage 33.5 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012177900",
+   "reason": "frontage 56.6 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012177901",
+   "reason": "frontage 79.1 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012177905",
+   "reason": "frontage 34.3 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012177945",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171856"
+  },
+  {
+   "pandId": "0363100012178289",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178303"
+  },
+  {
+   "pandId": "0363100012178291",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178297"
+  },
+  {
+   "pandId": "0363100012178931",
+   "reason": "frontage 104.9 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178932",
+   "reason": "frontage 106.5 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178722",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178718"
+  },
+  {
+   "pandId": "0363100012178725",
+   "reason": "frontage 42.0 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178726",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171788"
+  },
+  {
+   "pandId": "0363100012178728",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012179000"
+  },
+  {
+   "pandId": "0363100012178729",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012179004"
+  },
+  {
+   "pandId": "0363100012178731",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178723"
+  },
+  {
+   "pandId": "0363100012178802",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178723"
+  },
+  {
+   "pandId": "0363100012178804",
+   "reason": "frontage 38.3 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178805",
+   "reason": "frontage 33.0 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178806",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178807"
+  },
+  {
+   "pandId": "0363100012178807",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178803"
+  },
+  {
+   "pandId": "0363100012178841",
+   "reason": "frontage 37.1 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178842",
+   "reason": "frontage 30.7 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178843",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171789"
+  },
+  {
+   "pandId": "0363100012178910",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171789"
+  },
+  {
+   "pandId": "0363100012178915",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171247"
+  },
+  {
+   "pandId": "0363100012178916",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178920"
+  },
+  {
+   "pandId": "0363100012178917",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178920"
+  },
+  {
+   "pandId": "0363100012178921",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171247"
+  },
+  {
+   "pandId": "0363100012178923",
+   "reason": "frontage 33.8 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178927",
+   "reason": "frontage 42.2 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178928",
+   "reason": "frontage 36.7 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178929",
+   "reason": "frontage 41.1 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178930",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171242"
+  },
+  {
+   "pandId": "0363100012178997",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178995"
+  },
+  {
+   "pandId": "0363100012178998",
+   "reason": "frontage 31.0 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012178999",
+   "reason": "frontage 33.3 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179002",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012178724"
+  },
+  {
+   "pandId": "0363100012179011",
+   "reason": "frontage 131.3 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179014",
+   "reason": "frontage 79.7 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179015",
+   "reason": "frontage 79.2 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179016",
+   "reason": "frontage 101.3 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179017",
+   "reason": "frontage 94.0 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179022",
+   "reason": "frontage 104.9 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179023",
+   "reason": "frontage 101.5 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179024",
+   "reason": "frontage 126.0 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179025",
+   "reason": "frontage 106.6 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179026",
+   "reason": "frontage 107.5 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179027",
+   "reason": "frontage 106.6 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179013",
+   "reason": "frontage 80.4 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179019",
+   "reason": "frontage 82.2 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179020",
+   "reason": "frontage 81.8 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179021",
+   "reason": "frontage 81.0 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179028",
+   "reason": "frontage 103.3 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179029",
+   "reason": "frontage 81.3 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012179031",
+   "reason": "frontage 82.9 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012182844",
+   "reason": "frontage 86.6 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012182846",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171788"
+  },
+  {
+   "pandId": "0363100012182850",
+   "reason": "frontage 85.7 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012182851",
+   "reason": "frontage 77.9 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012182852",
+   "reason": "frontage 77.2 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012182853",
+   "reason": "frontage 76.2 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012182854",
+   "reason": "frontage 75.4 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012182858",
+   "reason": "frontage 68.1 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012182859",
+   "reason": "frontage 52.5 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012182860",
+   "reason": "frontage 48.6 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012185597",
+   "reason": "frontage 83.2 m from Oudezijds Achterburgwal"
+  },
+  {
+   "pandId": "0363100012571529",
+   "reason": "sightline to Oudezijds Achterburgwal crosses 0363100012171788"
+  },
+  {
+   "pandId": "0363100012171788",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171844",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171845",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171856",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171859",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171945",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177915",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177916",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177920",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177922",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177923",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177924",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177943",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177946",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178292",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178718",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178719",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178721",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178723",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178730",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178803",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178990",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178991",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178992",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178993",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178994",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178996",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571530",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571531",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012178720",
+   "alongM": -57.36,
+   "widthM": 8.78,
+   "eavesM": 11.72,
+   "roofMaxM": 13.64,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179003",
+   "alongM": -50.55,
+   "widthM": 4.84,
+   "eavesM": 11.96,
+   "roofMaxM": 13.99,
+   "storeys3dbag": 5,
+   "builtYear": 1693,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178727",
+   "alongM": -43.71,
+   "widthM": 8.84,
+   "eavesM": 6.62,
+   "roofMaxM": 14.61,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179001",
+   "alongM": -35.82,
+   "widthM": 6.94,
+   "eavesM": 13.2,
+   "roofMaxM": 17.77,
+   "storeys3dbag": 5,
+   "builtYear": 1702,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178724",
+   "alongM": -28.14,
+   "widthM": 4.44,
+   "eavesM": 16.62,
+   "roofMaxM": 18.21,
+   "storeys3dbag": 5,
+   "builtYear": 1693,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179000",
+   "alongM": -22.73,
+   "widthM": 1.51,
+   "eavesM": 14.53,
+   "roofMaxM": 15.12,
+   "storeys3dbag": 4,
+   "builtYear": 1718,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012179004",
+   "alongM": -12.35,
+   "widthM": 18.34,
+   "eavesM": 16.25,
+   "roofMaxM": 19.74,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012165014",
+   "alongM": 0,
+   "widthM": 6.37,
+   "eavesM": 11.43,
+   "roofMaxM": 18.26,
+   "storeys3dbag": 4,
+   "builtYear": 1725,
+   "uncertainty": []
+  }
+ ]
+}

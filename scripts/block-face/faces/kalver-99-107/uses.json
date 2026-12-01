@@ -1,0 +1,229 @@
+{
+ "street": "Kalverstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168201",
+   "addresses": [
+    "Kalverstraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 99",
+     "use": "winkelfunctie",
+     "areaM2": 1354,
+     "bagId": "0363010000696804"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724001554,
+     "lngLat": [
+      4.8914642,
+      52.3699892
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "99",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "branch": "Amsterdam Kalverstraat",
+      "brand": "JD Sports",
+      "brand:website": "https://www.jdsports.nl",
+      "brand:wikidata": "Q6108019",
+      "check_date": "2025-11-15",
+      "name": "JD Sports",
+      "phone": "+31 20 8085656",
+      "shop": "sports",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.jdsports.nl/store-locator/amsterdam-kalverstraat/1877/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176766",
+   "addresses": [
+    "Kalverstraat 101"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 101",
+     "use": "winkelfunctie",
+     "areaM2": 420,
+     "bagId": "0363010000696806"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000379,
+     "lngLat": [
+      4.8913776,
+      52.3698046
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "branch": "Amsterdam (Kalverstraat)",
+      "brand": "Ecco",
+      "brand:website": "https://nl.ecco.com",
+      "brand:wikidata": "Q1280255",
+      "brand:wikipedia": "nl:ECCO",
+      "check_date": "2025-11-15",
+      "name": "Ecco",
+      "phone": "+31 85 114 9111",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://nl.ecco.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176765",
+   "addresses": [
+    "Kalverstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 103",
+     "use": "winkelfunctie",
+     "areaM2": 418,
+     "bagId": "0363010000965584"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000382,
+     "lngLat": [
+      4.8913341,
+      52.3697505
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "brand": "Kids Foot Locker",
+      "brand:wikidata": "Q108100400",
+      "check_date": "2025-11-15",
+      "clothes": "children",
+      "name": "Armani Exchange",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175464",
+   "addresses": [
+    "Kalverstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 105",
+     "use": "winkelfunctie",
+     "areaM2": 448,
+     "bagId": "0363010000696809"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000385,
+     "lngLat": [
+      4.8913201,
+      52.3696965
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "105",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "check_date": "2025-11-13",
+      "email": "cm.kalverstraat@henriwillig.com",
+      "name": "Cheese & More by Henri Willig",
+      "opening_hours": "Mo-Su 10:00-19:00",
+      "phone": "+31 6 8370 9622",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://henriwillig.com/bezoek-ons/kaaswinkels/amsterdam/kalverstraat/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175463",
+   "addresses": [
+    "Kalverstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kalverstraat 107",
+     "use": "winkelfunctie",
+     "areaM2": 288,
+     "bagId": "0363010000696810"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724000387,
+     "lngLat": [
+      4.8912912,
+      52.3696514
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "107",
+      "addr:postcode": "1012PA",
+      "addr:street": "Kalverstraat",
+      "check_date": "2025-11-15",
+      "name": "Mini So",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

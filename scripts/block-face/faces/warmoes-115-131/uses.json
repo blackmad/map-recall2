@@ -1,0 +1,347 @@
+{
+ "street": "Warmoesstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171873",
+   "addresses": [
+    "Warmoesstraat 115",
+    "Warmoesstraat 117",
+    "Warmoesstraat 119B",
+    "Warmoesstraat 119C",
+    "Warmoesstraat 119D",
+    "Warmoesstraat 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 119B",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000691561"
+    },
+    {
+     "address": "Warmoesstraat 119C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000691562"
+    },
+    {
+     "address": "Warmoesstraat 117",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000946154"
+    },
+    {
+     "address": "Warmoesstraat 119D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000949750"
+    },
+    {
+     "address": "Warmoesstraat 115",
+     "use": "logiesfunctie",
+     "areaM2": 287,
+     "bagId": "0363010001964482"
+    },
+    {
+     "address": "Warmoesstraat 121",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 304,
+     "bagId": "0363010000667986"
+    },
+    {
+     "address": "Warmoesstraat 115",
+     "use": "logiesfunctie",
+     "areaM2": 385,
+     "bagId": "0363010012099186"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251150454,
+     "lngLat": [
+      4.8965373,
+      52.3741125
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "115",
+      "addr:postcode": "1012JA",
+      "addr:street": "Warmoesstraat",
+      "amenity": "pub",
+      "name": "Durty Nelly's",
+      "opening_hours": "Mo-Th 17:00-25:00; Fr,Sa 12:00-27:00; Su 12:00-25:00",
+      "phone": "+31 20 638 0125",
+      "theme": "irish",
+      "website": "https://durtynellys.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 4412151625,
+     "lngLat": [
+      4.8965775,
+      52.374088
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "115-117",
+      "addr:postcode": "1012JA",
+      "addr:street": "Warmoesstraat",
+      "email": "info@durtynellys.nl",
+      "internet_access": "wlan",
+      "name": "Durty Nellys Inn",
+      "opening_hours": "Su-Th 09:00-01:00; Fr-Sa 09:00-03:00",
+      "phone": "+31 20 638 0125",
+      "tourism": "hostel",
+      "website": "https://durtynellys.nl/Hostel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 7371675,
+     "lngLat": [
+      4.8963005,
+      52.3740717
+     ],
+     "tags": {
+      "bicycle": "yes",
+      "emergency": "yes",
+      "highway": "pedestrian",
+      "lit": "yes",
+      "maxwidth": "2",
+      "maxwidth:emergency": "default",
+      "motor_vehicle:conditional": "delivery @ (07:00-12:00)",
+      "name": "Warmoesstraat",
+      "segregated": "no",
+      "smoothness": "intermediate",
+      "surface": "paving_stones",
+      "tourism": "attraction",
+      "traffic_sign": "NL:G7",
+      "wikidata": "Q389909",
+      "wikipedia": "nl:Warmoesstraat (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012252019",
+   "addresses": [
+    "Warmoesstraat 125",
+    "Warmoesstraat 127",
+    "Warmoesstraat 127A",
+    "Warmoesstraat 127B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000987728"
+    },
+    {
+     "address": "Warmoesstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000987731"
+    },
+    {
+     "address": "Warmoesstraat 127A",
+     "use": "logiesfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012140868"
+    },
+    {
+     "address": "Warmoesstraat 127B",
+     "use": "logiesfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012140869"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 7371675,
+     "lngLat": [
+      4.8963005,
+      52.3740717
+     ],
+     "tags": {
+      "bicycle": "yes",
+      "emergency": "yes",
+      "highway": "pedestrian",
+      "lit": "yes",
+      "maxwidth": "2",
+      "maxwidth:emergency": "default",
+      "motor_vehicle:conditional": "delivery @ (07:00-12:00)",
+      "name": "Warmoesstraat",
+      "segregated": "no",
+      "smoothness": "intermediate",
+      "surface": "paving_stones",
+      "tourism": "attraction",
+      "traffic_sign": "NL:G7",
+      "wikidata": "Q389909",
+      "wikipedia": "nl:Warmoesstraat (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012252020",
+   "addresses": [
+    "Warmoesstraat 123",
+    "Warmoesstraat 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 123",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000987733"
+    },
+    {
+     "address": "Warmoesstraat 129",
+     "use": "bijeenkomstfunctie,logiesfunctie",
+     "areaM2": 1748,
+     "bagId": "0363010012061149"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251150453,
+     "lngLat": [
+      4.8963885,
+      52.373993
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "129",
+      "addr:postcode": "1012JA",
+      "addr:street": "Warmoesstraat",
+      "name": "St. Christopher's at The Winston",
+      "operator": "St Christophers Inns",
+      "tourism": "hostel",
+      "website": "https://www.st-christophers.co.uk/amsterdam/winston-hostel/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 576280426,
+     "lngLat": [
+      4.8963635,
+      52.3739684
+     ],
+     "tags": {
+      "addr:housenumber": "129",
+      "addr:postcode": "1012JA",
+      "addr:street": "Warmoesstraat",
+      "amenity": "nightclub",
+      "email": "winston@winston.nl",
+      "name": "Winston",
+      "phone": "+31 20 623 1380",
+      "website": "https://www.winston.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724283838,
+     "lngLat": [
+      4.8965109,
+      52.3739521
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "129",
+      "addr:postcode": "1012JA",
+      "addr:street": "Warmoesstraat",
+      "amenity": "bar",
+      "contact:facebook": "belushis.bars",
+      "contact:instagram": "belushis",
+      "contact:twitter": "belushis",
+      "cuisine": "american;burger",
+      "description": "Cool location with good music (alternative rock/pop) and a lot of food, beer, cocktails and extra rooms to see sports",
+      "name": "Belushi's Amsterdam",
+      "name:en": "Belushi's Amsterdam",
+      "opening_hours": "Su-Th 10:00-03:00; Fr-Sa 10:00-04:00",
+      "phone": "+31 20 623 1380",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.belushis.com/amsterdam-central",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 15.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253761",
+   "addresses": [
+    "Warmoesstraat 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Warmoesstraat 131",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001029842"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283863,
+     "lngLat": [
+      4.8961635,
+      52.373869
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "133",
+      "addr:postcode": "1012JB",
+      "addr:street": "Warmoesstraat",
+      "amenity": "cafe",
+      "name": "De Bakkerswinkel",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    }
+   ]
+  }
+ ]
+}

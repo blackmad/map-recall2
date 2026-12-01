@@ -1,0 +1,200 @@
+{
+ "street": "Oudekerksplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178472",
+   "addresses": [
+    "Oudekerksplein 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767329"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4873731021,
+     "lngLat": [
+      4.8986985,
+      52.3746114
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Quartier Putain",
+      "name:en": "Quartier Putain"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178469",
+   "addresses": [
+    "Oudekerksplein 15",
+    "Oudekerksplein 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudekerksplein 15",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767334"
+    },
+    {
+     "address": "Oudekerksplein 25",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000767344"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724286110,
+     "lngLat": [
+      4.8984161,
+      52.3746692
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012GZ",
+      "addr:street": "Oudekerksplein",
+      "amenity": "childcare",
+      "check_date": "2026-01-23",
+      "name": "Prinses Juliana Kinderdagverblijf",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    },
+    {
+     "type": "node",
+     "id": 4866626960,
+     "lngLat": [
+      4.8982122,
+      52.3746985
+     ],
+     "tags": {
+      "amenity": "brothel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "way",
+     "id": 57857592,
+     "lngLat": [
+      4.8980721,
+      52.3743606
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1012GX",
+      "addr:street": "Oudekerksplein",
+      "building": "church",
+      "denomination": "protestant",
+      "description": "Kerkgebouw voor religieus en seculier gebruik. Oorspronkelijk een rooms-katholieke kerk gewijd aan Sint-Nicolaas, totdat het werd omgevormd tot een protestantse kerk met de naam Oude Kerk.",
+      "description:en": "Church building used for religious and secular purposes. Originally a Roman Catholic Church until it was changed to a Dutch Reformed Church. Originally it was named in honor of Saint Nicholas. Now it is simply known as the Old Church.",
+      "fee": "yes",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "historic": "yes",
+      "name": "Oude Kerk",
+      "name:de": "Alte Kirche",
+      "name:en": "Old Church",
+      "name:es": "Iglesia Vieja",
+      "name:ml": "പഴയ ദൈവാലയം",
+      "name:nl": "Oude Kerk",
+      "name:ru": "Ауде-керк",
+      "name:uk": "Аудекерк",
+      "name:zh": "老教堂",
+      "opening_hours": "Mo-Sa 10:00-18:00; Su 13:00-17:30",
+      "orig_name": "Sint-Nicolaas",
+      "payment:museumkaart": "yes",
+      "ref:bag": "0363100012178469",
+      "ref:rce": "3990",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1300",
+      "tourism": "museum",
+      "website": "https://www.oudekerk.nl/",
+      "wheelchair": "yes",
+      "wikidata": "Q623558",
+      "wikimedia_commons": "Category:Oude Kerk (Amsterdam)",
+      "wikipedia": "nl:Oude Kerk (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 57857592,
+     "lngLat": [
+      4.8980721,
+      52.3743606
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1012GX",
+      "addr:street": "Oudekerksplein",
+      "building": "church",
+      "denomination": "protestant",
+      "description": "Kerkgebouw voor religieus en seculier gebruik. Oorspronkelijk een rooms-katholieke kerk gewijd aan Sint-Nicolaas, totdat het werd omgevormd tot een protestantse kerk met de naam Oude Kerk.",
+      "description:en": "Church building used for religious and secular purposes. Originally a Roman Catholic Church until it was changed to a Dutch Reformed Church. Originally it was named in honor of Saint Nicholas. Now it is simply known as the Old Church.",
+      "fee": "yes",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "historic": "yes",
+      "name": "Oude Kerk",
+      "name:de": "Alte Kirche",
+      "name:en": "Old Church",
+      "name:es": "Iglesia Vieja",
+      "name:ml": "പഴയ ദൈവാലയം",
+      "name:nl": "Oude Kerk",
+      "name:ru": "Ауде-керк",
+      "name:uk": "Аудекерк",
+      "name:zh": "老教堂",
+      "opening_hours": "Mo-Sa 10:00-18:00; Su 13:00-17:30",
+      "orig_name": "Sint-Nicolaas",
+      "payment:museumkaart": "yes",
+      "ref:bag": "0363100012178469",
+      "ref:rce": "3990",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1300",
+      "tourism": "museum",
+      "website": "https://www.oudekerk.nl/",
+      "wheelchair": "yes",
+      "wikidata": "Q623558",
+      "wikimedia_commons": "Category:Oude Kerk (Amsterdam)",
+      "wikipedia": "nl:Oude Kerk (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "street": "Spuistraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012175821",
+   "addresses": [
+    "Spuistraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spaarpotsteeg 2",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000817078"
+    },
+    {
+     "address": "Spuistraat 100-H",
+     "use": "industriefunctie",
+     "areaM2": 71,
+     "bagId": "0363010000975554"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10772849739,
+     "lngLat": [
+      4.8907614,
+      52.3750114
+     ],
+     "tags": {
+      "addr:housenumber": "102",
+      "addr:street": "Spuistraat",
+      "amenity": "fast_food",
+      "cuisine": "italian;sandwich;pizza",
+      "description": "Panini place",
+      "diet:vegetarian": "yes",
+      "name": "Caldi e Freddi",
+      "opening_hours": "Mo-Fr 09:00-17:30",
+      "phone": "+31 20 320 2024",
+      "website": "https://caldiefreddi.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "node",
+     "id": 14088735845,
+     "lngLat": [
+      4.8907497,
+      52.3750021
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "106",
+      "addr:postcode": "1012VA",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "cuisine": "indonesian;soup;salad;dessert",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Koeah",
+      "opening_hours": "Su-Mo 11:30-20:00",
+      "phone": "+31 203 620 215",
+      "website": "https://www.koeah.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180266",
+   "addresses": [
+    "Spuistraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 98-H",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000817071"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175815",
+   "addresses": [
+    "Spuistraat 96A",
+    "Spuistraat 96B",
+    "Spuistraat 96C",
+    "Spuistraat 96D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 96A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000785880"
+    },
+    {
+     "address": "Spuistraat 96B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000785881"
+    },
+    {
+     "address": "Spuistraat 96C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000816922"
+    },
+    {
+     "address": "Spuistraat 96D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000834369"
+    },
+    {
+     "address": "Singel 127-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000959903"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721523382,
+     "lngLat": [
+      4.8909428,
+      52.3751481
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "96A",
+      "addr:postcode": "1012TZ",
+      "addr:street": "Spuistraat",
+      "name": "Episode",
+      "opening_hours": "Mo 13:00-19:00; Tu-Sa 11:00-19:00; Th 11:00-20:00; Su 13:00-18:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12117265031,
+     "lngLat": [
+      4.8905953,
+      52.3752107
+     ],
+     "tags": {
+      "name": "Episode",
+      "shop": "shoes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175824",
+   "addresses": [
+    "Spuistraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 94-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000817064"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175825",
+   "addresses": [
+    "Spuistraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 92",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000817063"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175826",
+   "addresses": [
+    "Spuistraat 90A",
+    "Spuistraat 90B",
+    "Spuistraat 90C",
+    "Spuistraat 90D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 90A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001014290"
+    },
+    {
+     "address": "Spuistraat 90B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001014291"
+    },
+    {
+     "address": "Spuistraat 90C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001014292"
+    },
+    {
+     "address": "Spuistraat 90D",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001014293"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2721523305,
+     "lngLat": [
+      4.8910963,
+      52.3752589
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "90A",
+      "addr:postcode": "1012TZ",
+      "addr:street": "Spuistraat",
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "name": "Maenaam Thai",
+      "opening_hours": "Mo-Su 17:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.maenaamthai.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175820",
+   "addresses": [
+    "Spuistraat 88F",
+    "Spuistraat 88G",
+    "Spuistraat 88H",
+    "Spuistraat 88K",
+    "Spuistraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 90",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000817059"
+    },
+    {
+     "address": "Spuistraat 88F",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012116221"
+    },
+    {
+     "address": "Spuistraat 88G",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012116222"
+    },
+    {
+     "address": "Spuistraat 88H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012116223"
+    },
+    {
+     "address": "Spuistraat 88K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012116224"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180357",
+   "addresses": [
+    "Spuistraat 88B",
+    "Spuistraat 88C",
+    "Spuistraat 88A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Spuistraat 88B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012586825"
+    },
+    {
+     "address": "Spuistraat 88C",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012586826"
+    },
+    {
+     "address": "Spuistraat 88A",
+     "use": "kantoorfunctie,winkelfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012586824"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

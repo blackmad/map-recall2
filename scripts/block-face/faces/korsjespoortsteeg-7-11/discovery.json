@@ -1,0 +1,736 @@
+{
+ "street": "Korte Korsjespoortsteeg",
+ "seed": "0363100012175289",
+ "members": [
+  "0363100012175289",
+  "0363100012175286",
+  "0363100012175248"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012175244 10.1 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012175248 (face continues: 175249)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167498",
+   "reason": "frontage 58.5 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167928",
+   "reason": "frontage 67.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167930",
+   "reason": "frontage 63.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167931",
+   "reason": "frontage 45.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167932",
+   "reason": "frontage 52.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167935",
+   "reason": "frontage 85.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167936",
+   "reason": "frontage 76.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167986",
+   "reason": "frontage 46.4 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167987",
+   "reason": "frontage 41.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167988",
+   "reason": "frontage 43.4 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167989",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167990",
+   "reason": "frontage 53.8 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167991",
+   "reason": "frontage 42.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167992",
+   "reason": "frontage 40.1 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012167993",
+   "reason": "frontage 38.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012168062",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012168063",
+   "reason": "frontage 74.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012168410",
+   "reason": "frontage 120.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012168538",
+   "reason": "frontage 113.5 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012168540",
+   "reason": "frontage 108.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012169143",
+   "reason": "frontage 40.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012169144",
+   "reason": "frontage 70.8 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012169146",
+   "reason": "frontage 104.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012169147",
+   "reason": "frontage 100.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012169148",
+   "reason": "frontage 37.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012169149",
+   "reason": "frontage 32.4 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012170993",
+   "reason": "frontage 31.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012170994",
+   "reason": "frontage 40.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012170995",
+   "reason": "frontage 35.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012170996",
+   "reason": "frontage 66.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012170997",
+   "reason": "frontage 62.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012170998",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012170999",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171000",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175251"
+  },
+  {
+   "pandId": "0363100012171025",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171026",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175245"
+  },
+  {
+   "pandId": "0363100012171027",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012179350"
+  },
+  {
+   "pandId": "0363100012171028",
+   "reason": "frontage 54.1 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171029",
+   "reason": "frontage 49.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171030",
+   "reason": "frontage 44.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171031",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012179353"
+  },
+  {
+   "pandId": "0363100012171034",
+   "reason": "frontage 63.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171035",
+   "reason": "frontage 79.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171036",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171037",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171040",
+   "reason": "frontage 73.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171069",
+   "reason": "frontage 63.8 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171070",
+   "reason": "frontage 68.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175108",
+   "reason": "frontage 73.5 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175109",
+   "reason": "frontage 87.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175110",
+   "reason": "frontage 76.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175111",
+   "reason": "frontage 109.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175112",
+   "reason": "frontage 89.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175113",
+   "reason": "frontage 85.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175114",
+   "reason": "frontage 87.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175115",
+   "reason": "frontage 84.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175116",
+   "reason": "frontage 95.5 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175120",
+   "reason": "frontage 91.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175122",
+   "reason": "frontage 70.8 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175123",
+   "reason": "frontage 62.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175124",
+   "reason": "frontage 56.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175125",
+   "reason": "frontage 52.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175126",
+   "reason": "frontage 51.1 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175127",
+   "reason": "frontage 69.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175128",
+   "reason": "frontage 66.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175173",
+   "reason": "frontage 100.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175174",
+   "reason": "frontage 85.4 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175175",
+   "reason": "frontage 91.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175176",
+   "reason": "frontage 72.5 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175177",
+   "reason": "frontage 68.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175178",
+   "reason": "frontage 81.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175179",
+   "reason": "frontage 76.1 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175180",
+   "reason": "frontage 78.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175181",
+   "reason": "frontage 73.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175182",
+   "reason": "frontage 101.8 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175183",
+   "reason": "frontage 102.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175184",
+   "reason": "frontage 60.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175185",
+   "reason": "frontage 104.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175186",
+   "reason": "frontage 51.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175187",
+   "reason": "frontage 94.8 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175188",
+   "reason": "frontage 91.5 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175189",
+   "reason": "frontage 86.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175190",
+   "reason": "frontage 80.1 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175192",
+   "reason": "frontage 66.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175196",
+   "reason": "frontage 76.1 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175233",
+   "reason": "frontage 63.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175234",
+   "reason": "frontage 98.8 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175236",
+   "reason": "frontage 57.5 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175237",
+   "reason": "frontage 64.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175238",
+   "reason": "frontage 87.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175239",
+   "reason": "frontage 83.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175240",
+   "reason": "frontage 92.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175241",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175242",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175243",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175246",
+   "reason": "frontage 38.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175247",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175286"
+  },
+  {
+   "pandId": "0363100012175250",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175290"
+  },
+  {
+   "pandId": "0363100012175251",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012171026"
+  },
+  {
+   "pandId": "0363100012175254",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175278",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175250"
+  },
+  {
+   "pandId": "0363100012175279",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175249"
+  },
+  {
+   "pandId": "0363100012175280",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175249"
+  },
+  {
+   "pandId": "0363100012175281",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175249"
+  },
+  {
+   "pandId": "0363100012175282",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175249"
+  },
+  {
+   "pandId": "0363100012175283",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175247"
+  },
+  {
+   "pandId": "0363100012175284",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175247"
+  },
+  {
+   "pandId": "0363100012175285",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175247"
+  },
+  {
+   "pandId": "0363100012175287",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012171000"
+  },
+  {
+   "pandId": "0363100012175288",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012175249"
+  },
+  {
+   "pandId": "0363100012175292",
+   "reason": "frontage 82.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175359",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012175360",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179040",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179041",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179042",
+   "reason": "frontage 55.8 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179286",
+   "reason": "frontage 40.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179309",
+   "reason": "frontage 30.4 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179310",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179311",
+   "reason": "frontage 78.4 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179312",
+   "reason": "frontage 74.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179313",
+   "reason": "frontage 75.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179314",
+   "reason": "frontage 78.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179327",
+   "reason": "frontage 40.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179328",
+   "reason": "frontage 63.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179329",
+   "reason": "frontage 72.5 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179347",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179348",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179349",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179351",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179352",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012179351"
+  },
+  {
+   "pandId": "0363100012179355",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012179353"
+  },
+  {
+   "pandId": "0363100012179357",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179358",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012179353"
+  },
+  {
+   "pandId": "0363100012179359",
+   "reason": "sightline to Korte Korsjespoortsteeg crosses 0363100012179352"
+  },
+  {
+   "pandId": "0363100012179360",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179361",
+   "reason": "frontage 33.3 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179362",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179363",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179364",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179367",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179408",
+   "reason": "frontage 78.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179416",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179417",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179419",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179420",
+   "reason": "frontage 89.1 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179572",
+   "reason": "frontage 96.1 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179590",
+   "reason": "frontage 70.5 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179591",
+   "reason": "frontage 67.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179592",
+   "reason": "frontage 65.2 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179593",
+   "reason": "frontage 60.4 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179595",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179598",
+   "reason": "frontage 70.4 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179599",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179674",
+   "reason": "frontage 86.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179675",
+   "reason": "frontage 88.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012179676",
+   "reason": "frontage 90.7 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012180440",
+   "reason": "frontage 72.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012180441",
+   "reason": "frontage 67.6 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012180442",
+   "reason": "frontage 63.0 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012185841",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012253925",
+   "reason": "no frontage on Korte Korsjespoortsteeg: No footprint edge faces Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012253933",
+   "reason": "frontage 52.1 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012253987",
+   "reason": "frontage 114.9 m from Korte Korsjespoortsteeg"
+  },
+  {
+   "pandId": "0363100012171033",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175252",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175253",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012175290",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179353",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179354",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012175289",
+   "alongM": 0,
+   "widthM": 4.99,
+   "eavesM": 9.26,
+   "roofMaxM": 12.9,
+   "storeys3dbag": 3,
+   "builtYear": 1665,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012175286",
+   "alongM": 5.91,
+   "widthM": 6.83,
+   "eavesM": 10.56,
+   "roofMaxM": 12.85,
+   "storeys3dbag": 4,
+   "builtYear": 1728,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012175248",
+   "alongM": 12.06,
+   "widthM": 5.5,
+   "eavesM": 10.16,
+   "roofMaxM": 14.27,
+   "storeys3dbag": 4,
+   "builtYear": 1715,
+   "uncertainty": []
+  }
+ ]
+}

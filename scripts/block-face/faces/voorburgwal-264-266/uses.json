@@ -1,0 +1,53 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167514",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 266"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 266-H",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000963061"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 266-O",
+     "use": "industriefunctie",
+     "areaM2": 100,
+     "bagId": "0363010000976559"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168352",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 264"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 264",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 260,
+     "bagId": "0363010000756570"
+    },
+    {
+     "address": "Wijdesteeg 1",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012081468"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "street": "Kloveniersburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182580",
+   "addresses": [
+    "Kloveniersburgwal 10"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182581",
+   "addresses": [
+    "Kloveniersburgwal 8",
+    "Kloveniersburgwal 8A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 8A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012070785"
+    },
+    {
+     "address": "Kloveniersburgwal 8-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 268,
+     "bagId": "0363010012072300"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 251168507,
+     "lngLat": [
+      4.8992627,
+      52.3720321
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-8",
+      "addr:postcode": "1012CT",
+      "addr:street": "Kloveniersburgwal",
+      "amenity": "pub",
+      "microbrewery": "yes",
+      "name": "De Bekeerde Suster",
+      "outdoor_seating": "street",
+      "phone": "+31 20 423 0112",
+      "website": "https://debekeerdesuster.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171704",
+   "addresses": [
+    "Kloveniersburgwal 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 6-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 224,
+     "bagId": "0363010000708138"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171710",
+   "addresses": [
+    "Kloveniersburgwal 4A",
+    "Kloveniersburgwal 4B",
+    "Kloveniersburgwal 4C",
+    "Kloveniersburgwal 4D",
+    "Kloveniersburgwal 4E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kloveniersburgwal 4A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001994512"
+    },
+    {
+     "address": "Kloveniersburgwal 4B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001994513"
+    },
+    {
+     "address": "Kloveniersburgwal 4C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001994514"
+    },
+    {
+     "address": "Kloveniersburgwal 4D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010001994515"
+    },
+    {
+     "address": "Kloveniersburgwal 4E",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010001994516"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4135965001,
+     "lngLat": [
+      4.899319,
+      52.3720943
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:street": "Kloveniersburgwal",
+      "name": "Coffee Shop Green Place",
+      "shop": "cannabis",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

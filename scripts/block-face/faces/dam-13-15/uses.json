@@ -1,0 +1,101 @@
+{
+ "street": "Dam",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012179139",
+   "addresses": [
+    "Dam 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dam 13",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000614576"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283845,
+     "lngLat": [
+      4.894181,
+      52.3725485
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13",
+      "addr:postcode": "1012JS",
+      "addr:street": "Dam",
+      "amenity": "ice_cream",
+      "name": "Happiness",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012179138",
+   "addresses": [
+    "Dam 15",
+    "Dam 15A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Dam 15",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000614577"
+    },
+    {
+     "address": "Dam 15A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963689"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724283910,
+     "lngLat": [
+      4.8941519,
+      52.3725215
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1012JS",
+      "addr:street": "Dam",
+      "amenity": "bar",
+      "contact:instagram": "cafezwartdam",
+      "food": "yes",
+      "internet_access": "wlan",
+      "name": "Café Zwart",
+      "opening_hours": "Mo-Su 10:00-03:00",
+      "opening_hours:signed": "no",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.amsterdam-dam.com/cafezwart/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "street": "Bethaniëndwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178208",
+   "addresses": [
+    "Bethaniëndwarsstraat 1",
+    "Bethaniëndwarsstraat 3G",
+    "Bethaniëndwarsstraat 3H",
+    "Bethaniëndwarsstraat 3K",
+    "Bethaniëndwarsstraat 3A",
+    "Bethaniëndwarsstraat 3B",
+    "Bethaniëndwarsstraat 3C",
+    "Bethaniëndwarsstraat 3D",
+    "Bethaniëndwarsstraat 3E",
+    "Bethaniëndwarsstraat 3F",
+    "Bethaniëndwarsstraat 5",
+    "Bethaniëndwarsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 3G",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000656902"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 3H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000656993"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 3K",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000661330"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000661331"
+    },
+    {
+     "address": "Bethaniënstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000661332"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 5",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010000661336"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000884878"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000884908"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000884909"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000884970"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000884971"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 3E",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000885032"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 3F",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000885033"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178207",
+   "addresses": [
+    "Bethaniëndwarsstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 9-O",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010000583229"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000583228"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178206",
+   "addresses": [
+    "Bethaniëndwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000583233"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 11-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000583234"
+    },
+    {
+     "address": "Bethaniëndwarsstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012112183"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

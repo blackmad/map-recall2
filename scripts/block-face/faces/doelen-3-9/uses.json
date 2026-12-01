@@ -1,0 +1,116 @@
+{
+ "street": "Oude Doelenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178833",
+   "addresses": [
+    "Oude Doelenstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000766632"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724369653,
+     "lngLat": [
+      4.8964665,
+      52.3717238
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "amenity": "ice_cream",
+      "name": "Ice Bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178832",
+   "addresses": [
+    "Oude Doelenstraat 5A",
+    "Oude Doelenstraat 5B",
+    "Oude Doelenstraat 5C",
+    "Oude Doelenstraat 7",
+    "Oude Doelenstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Doelenstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000766635"
+    },
+    {
+     "address": "Oude Doelenstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000766636"
+    },
+    {
+     "address": "Oude Doelenstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000766637"
+    },
+    {
+     "address": "Oude Doelenstraat 7",
+     "use": "winkelfunctie",
+     "areaM2": 207,
+     "bagId": "0363010000766643"
+    },
+    {
+     "address": "Oude Doelenstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000766644"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724369693,
+     "lngLat": [
+      4.8965841,
+      52.3716867
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1012ED",
+      "addr:street": "Oude Doelenstraat",
+      "amenity": "cafe",
+      "name": "Bakery Cafe",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

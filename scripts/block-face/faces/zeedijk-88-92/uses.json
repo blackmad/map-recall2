@@ -1,0 +1,107 @@
+{
+ "street": "Zeedijk",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177999",
+   "addresses": [
+    "Zeedijk 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 92",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001020747"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663376,
+     "lngLat": [
+      4.9002865,
+      52.3741826
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "92",
+      "addr:postcode": "1012BB",
+      "addr:street": "Zeedijk",
+      "check_date": "2024-07-29",
+      "name": "Phone & Service",
+      "shop": "mobile_phone",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178000",
+   "addresses": [
+    "Zeedijk 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 90",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000879339"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178001",
+   "addresses": [
+    "Zeedijk 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Zeedijk 88",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000879337"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4135821989,
+     "lngLat": [
+      4.9003163,
+      52.3742355
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "88-90",
+      "addr:postcode": "1012BB",
+      "addr:street": "Zeedijk",
+      "amenity": "restaurant",
+      "check_date": "2024-07-29",
+      "cuisine": "vietnamese",
+      "drive_through": "no",
+      "name": "Little Saigon",
+      "takeaway": "yes",
+      "website": "http://www.littlesaigon.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "street": "Monnikenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177911",
+   "addresses": [
+    "Monnikenstraat 10",
+    "Monnikenstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 12",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000746139"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725660993,
+     "lngLat": [
+      4.8996965,
+      52.3730747
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:postcode": "1012BP",
+      "addr:street": "Monnikenstraat",
+      "amenity": "fast_food",
+      "name": "Fifty",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2725661524,
+     "lngLat": [
+      4.8997996,
+      52.3730482
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1012BP",
+      "addr:street": "Monnikenstraat",
+      "amenity": "cafe",
+      "cuisine": "bubble_tea",
+      "name": "Imi Bubble Tea Shop",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.imibubbletea.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "node",
+     "id": 11245874937,
+     "lngLat": [
+      4.8997248,
+      52.3730874
+     ],
+     "tags": {
+      "addr:housenumber": "12",
+      "addr:postcode": "1012BP",
+      "addr:street": "Monnikenstraat",
+      "amenity": "fast_food",
+      "name": "Juicy Kebab",
+      "website": "https://juicykebab.amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177912",
+   "addresses": [
+    "Monnikenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 8",
+     "use": "winkelfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000746136"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2725663294,
+     "lngLat": [
+      4.8995936,
+      52.3730922
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1012BP",
+      "addr:street": "Monnikenstraat",
+      "laundry_service": "yes",
+      "name": "Wasserette Nieuwmarkt",
+      "name:en": "Wasserette Nieuwmarkt Laundry",
+      "name:sv": "Wasserette Nieuwmarkt tvättstuga/laundry",
+      "opening_hours": "Mo-Su 08:00-18:00",
+      "phone": "+31 20 624 1841",
+      "self_service": "no",
+      "shop": "laundry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.wasserettenieuwmarkt.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531926331,
+     "lngLat": [
+      4.8996577,
+      52.37318
+     ],
+     "tags": {
+      "amenity": "bar",
+      "name": "The Old Wembley",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177905",
+   "addresses": [
+    "Monnikenstraat 4",
+    "Monnikenstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Monnikenstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001977215"
+    },
+    {
+     "address": "Monnikenstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001977216"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

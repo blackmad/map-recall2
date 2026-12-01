@@ -1,0 +1,329 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167523",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 260"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 260-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000758644"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722210129,
+     "lngLat": [
+      4.8903719,
+      52.3717417
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "260-2",
+      "addr:postcode": "1012RS",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "name": "Vintage Clothes & Design",
+      "old_name": "Speijk;Ruig",
+      "opening_hours": "Mo 13:00-17:00; We-Sa 13:00-17:00",
+      "shop": "antiques",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175965",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 258",
+    "Nieuwezijds Voorburgwal 258A",
+    "Nieuwezijds Voorburgwal 258B",
+    "Nieuwezijds Voorburgwal 258D",
+    "Nieuwezijds Voorburgwal 258E",
+    "Nieuwezijds Voorburgwal 258C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 258-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000957968"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 258A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012122418"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 258B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012122419"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 258D",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012122421"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 258E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012122422"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 258C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012122420"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167524",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 256"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 256-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000758638"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 256-1",
+     "use": "industriefunctie",
+     "areaM2": 83,
+     "bagId": "0363010000758639"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722209916,
+     "lngLat": [
+      4.8903706,
+      52.3718405
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "256-3",
+      "addr:postcode": "1012RS",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "cafe",
+      "check_date": "2025-03-17",
+      "contact:facebook": "Dewegdewaarheidenhetleven",
+      "indoor_seating": "yes",
+      "name": "Diep",
+      "opening_hours": "Su-Tu, Th 17:00-01:00, We 09:00-01:00, Fr-Sa 17:00-03:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 420 2020",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://cafediep.business.site/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175966",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 252",
+    "Nieuwezijds Voorburgwal 254B",
+    "Nieuwezijds Voorburgwal 254C",
+    "Nieuwezijds Voorburgwal 254D",
+    "Nieuwezijds Voorburgwal 254E",
+    "Nieuwezijds Voorburgwal 254F",
+    "Nieuwezijds Voorburgwal 254G",
+    "Nieuwezijds Voorburgwal 254H",
+    "Nieuwezijds Voorburgwal 254A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 252",
+     "use": "winkelfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000758629"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 254B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000758631"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 254C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000758632"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 254D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000758633"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 254E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000758634"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 254F",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000758635"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 254G",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000758636"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 254H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000758637"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 254A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000758630"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012175962",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 250"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 250-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000758625"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2234326677,
+     "lngLat": [
+      4.8903561,
+      52.3719783
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "250",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "air_conditioning": "yes",
+      "amenity": "pub",
+      "baby_feeding": "no",
+      "changing_table": "no",
+      "check_date": "2026-07-14",
+      "email": "info@beertemple.nl",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "level": "0",
+      "name": "Beer Temple",
+      "name:fi": "Beer Temple",
+      "opening_hours": "Mo-Th 14:00-24:00; Fr-Sa 12:00-24:00; Sa-Su 00:00-01:00; Su 12:00-22:00",
+      "outdoor_seating": "yes",
+      "payment:american_express": "yes",
+      "payment:cash": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 627 1427",
+      "smoking": "outside",
+      "takeaway": "yes",
+      "toilets": "yes",
+      "toilets:access": "customers",
+      "toilets:wheelchair": "no",
+      "website": "https://www.beertemple.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012175963",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 248"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 248-H",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000758622"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722209299,
+     "lngLat": [
+      4.8903683,
+      52.3720832
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "242",
+      "addr:postcode": "1012RR",
+      "addr:street": "Nieuwezijds Voorburgwal",
+      "amenity": "pub",
+      "contact:facebook": "https://www.facebook.com/RestaurantCafeScheltema",
+      "contact:instagram": "https://www.instagram.com/cafe_scheltema/",
+      "indoor_seating": "yes",
+      "name": "Scheltema",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://caferestaurantscheltema.nl/",
+      "wheelchair": "no",
+      "wikidata": "Q46719869",
+      "wikipedia": "nl:Scheltema (café)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "street": "Singel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180269",
+   "addresses": [
+    "Singel 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 129",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000809882"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180268",
+   "addresses": [
+    "Singel 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Singel 131",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000809883"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

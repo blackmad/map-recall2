@@ -1,0 +1,281 @@
+{
+ "street": "Bloedstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182858",
+   "addresses": [
+    "Bloedstraat 26",
+    "Bloedstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bloedstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001172342"
+    },
+    {
+     "address": "Bloedstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001172343"
+    },
+    {
+     "address": "Nieuwmarkt 18",
+     "use": "winkelfunctie",
+     "areaM2": 621,
+     "bagId": "0363010001172344"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 34044767,
+     "lngLat": [
+      4.8997302,
+      52.3726884
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1012CR",
+      "addr:street": "Nieuwmarkt",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+      "designation": "Supermarket",
+      "name": "Albert Heijn",
+      "opening_hours": "Mo-Sa 08:00-22:00; Su 10:00-22:00",
+      "phone": "+31 20 623 2461",
+      "ref": "1314",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.ah.nl/winkel/1314",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182859",
+   "addresses": [
+    "Bloedstraat 20",
+    "Bloedstraat 22",
+    "Bloedstraat 24"
+   ],
+   "groundUnits": [],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177898",
+   "addresses": [
+    "Bloedstraat 18A",
+    "Bloedstraat 18B",
+    "Bloedstraat 18C",
+    "Bloedstraat 18D",
+    "Bloedstraat 18E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bloedstraat 18A",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010000588383"
+    },
+    {
+     "address": "Bloedstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000588384"
+    },
+    {
+     "address": "Bloedstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000588385"
+    },
+    {
+     "address": "Bloedstraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000588386"
+    },
+    {
+     "address": "Bloedstraat 18E",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012575383"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177897",
+   "addresses": [
+    "Bloedstraat 16B",
+    "Bloedstraat 16C",
+    "Bloedstraat 16D",
+    "Bloedstraat 16A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bloedstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000588380"
+    },
+    {
+     "address": "Bloedstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000588381"
+    },
+    {
+     "address": "Bloedstraat 16D",
+     "use": "industriefunctie",
+     "areaM2": 83,
+     "bagId": "0363010000588382"
+    },
+    {
+     "address": "Bloedstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000588379"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177899",
+   "addresses": [
+    "Bloedstraat 14B",
+    "Bloedstraat 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bloedstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000588378"
+    },
+    {
+     "address": "Bloedstraat 14A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001006525"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531949127,
+     "lngLat": [
+      4.8991301,
+      52.3728774
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "name:signed": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182846",
+   "addresses": [
+    "Bloedstraat 12A",
+    "Bloedstraat 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bloedstraat 12A",
+     "use": "winkelfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001006584"
+    },
+    {
+     "address": "Bloedstraat 12B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001006585"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531949126,
+     "lngLat": [
+      4.8990708,
+      52.3728934
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "name:signed": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171852",
+   "addresses": [
+    "Bloedstraat 8",
+    "Bloedstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bloedstraat 10",
+     "use": "winkelfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000588374"
+    },
+    {
+     "address": "Bloedstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000588375"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531949125,
+     "lngLat": [
+      4.8989032,
+      52.3729318
+     ],
+     "tags": {
+      "amenity": "brothel",
+      "name:signed": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  }
+ ]
+}

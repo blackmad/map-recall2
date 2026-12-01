@@ -1,0 +1,175 @@
+{
+ "street": "Oudezijds Achterburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178378",
+   "addresses": [
+    "Oudezijds Achterburgwal 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 133",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010000759152"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826700,
+     "lngLat": [
+      4.8975508,
+      52.3719064
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "133",
+      "addr:postcode": "1012DG",
+      "addr:street": "Oudezijds Achterburgwal",
+      "name": "Red Light Records",
+      "opening_hours": "Mo-Sa 12:00-18:00",
+      "shop": "music",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171250",
+   "addresses": [
+    "Oudezijds Achterburgwal 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 135",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000759157"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171253",
+   "addresses": [
+    "Oudezijds Achterburgwal 137A",
+    "Oudezijds Achterburgwal 137B",
+    "Oudezijds Achterburgwal 137C",
+    "Oudezijds Achterburgwal 137D",
+    "Oudezijds Achterburgwal 137E",
+    "Oudezijds Achterburgwal 137F",
+    "Oudezijds Achterburgwal 137G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 137A",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010001016319"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 137B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001016321"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 137C",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001016326"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 137D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001016327"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 137E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001016328"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 137F",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001016329"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171214",
+   "addresses": [
+    "Oudezijds Achterburgwal 139B",
+    "Oudezijds Achterburgwal 139C",
+    "Oudezijds Achterburgwal 139D",
+    "Oudezijds Achterburgwal 139E",
+    "Oudezijds Achterburgwal 139F",
+    "Oudezijds Achterburgwal 139G",
+    "Oudezijds Achterburgwal 139A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudezijds Achterburgwal 139B",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000759160"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 139C",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000759161"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 139D",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000759162"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 139E",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000759163"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 139F",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000759164"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 139G",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000759165"
+    },
+    {
+     "address": "Oudezijds Achterburgwal 139A",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000945478"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

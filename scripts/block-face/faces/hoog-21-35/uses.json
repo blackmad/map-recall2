@@ -1,0 +1,396 @@
+{
+ "street": "Oude Hoogstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178452",
+   "addresses": [
+    "Oude Hoogstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 21-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000766690"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826854,
+     "lngLat": [
+      4.8978713,
+      52.3712792
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "amenity": "fast_food",
+      "name": "Fabel Friet",
+      "opening_hours": "Mo-Th 12:00-21:00; Fr-Su 12:00-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5531990524,
+     "lngLat": [
+      4.8978971,
+      52.3712742
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "amenity": "fast_food",
+      "cuisine": "burger;kebab",
+      "name": "Chipsy King",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178210",
+   "addresses": [
+    "Oude Hoogstraat 23",
+    "Oude Hoogstraat 25",
+    "Oude Hoogstraat 25C",
+    "Oude Hoogstraat 25D",
+    "Oude Hoogstraat 25A",
+    "Oude Hoogstraat 25B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Bethaniëndwarsstraat 17-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000583259"
+    },
+    {
+     "address": "Oude Hoogstraat 23-H",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000766694"
+    },
+    {
+     "address": "Oude Hoogstraat 25",
+     "use": "woonfunctie,winkelfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000766697"
+    },
+    {
+     "address": "Oude Hoogstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010012122430"
+    },
+    {
+     "address": "Oude Hoogstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010012122431"
+    },
+    {
+     "address": "Oude Hoogstraat 25A",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012122428"
+    },
+    {
+     "address": "Oude Hoogstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010012122429"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826782,
+     "lngLat": [
+      4.8979412,
+      52.3713544
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "17-H",
+      "addr:postcode": "1012CB",
+      "addr:street": "Bethaniëndwarsstraat",
+      "amenity": "restaurant",
+      "name": "Samrat",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://samratrestaurant.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724826875,
+     "lngLat": [
+      4.8979422,
+      52.3712565
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23-H",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "name": "Q&Q",
+      "shop": "drug_paraphernalia",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2724826883,
+     "lngLat": [
+      4.8979987,
+      52.3712432
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "name": "Jade House",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165011",
+   "addresses": [
+    "Oude Hoogstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 27-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000567510"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531990530,
+     "lngLat": [
+      4.8980878,
+      52.371214
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Destra del Ponte",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165012",
+   "addresses": [
+    "Oude Hoogstraat 29A",
+    "Oude Hoogstraat 29B",
+    "Oude Hoogstraat 29C",
+    "Oude Hoogstraat 29D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 29A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000995160"
+    },
+    {
+     "address": "Oude Hoogstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000995161"
+    },
+    {
+     "address": "Oude Hoogstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000995162"
+    },
+    {
+     "address": "Oude Hoogstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001007850"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531990523,
+     "lngLat": [
+      4.8981503,
+      52.3711997
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Wokman",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165010",
+   "addresses": [
+    "Oude Hoogstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 31-H",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001011983"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5531990535,
+     "lngLat": [
+      4.8982279,
+      52.3711825
+     ],
+     "tags": {
+      "name": "Bake my Day",
+      "shop": "bakery",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178307",
+   "addresses": [
+    "Oude Hoogstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 33",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000766704"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826929,
+     "lngLat": [
+      4.8982636,
+      52.3711814
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "name": "Bunnyip",
+      "shop": "headshop",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178306",
+   "addresses": [
+    "Oude Hoogstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oude Hoogstraat 35",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001023879"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2724826937,
+     "lngLat": [
+      4.8983668,
+      52.3711458
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1012CD",
+      "addr:street": "Oude Hoogstraat",
+      "brand": "Vans",
+      "brand:wikidata": "Q1135366",
+      "brand:wikipedia": "en:Vans",
+      "name": "Vans",
+      "opening_hours": "Mo-Sa 10:00-18:00; Su 12:00-18:00",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

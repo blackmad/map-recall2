@@ -1,0 +1,130 @@
+{
+ "street": "Nieuwezijds Voorburgwal",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176218",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 230A",
+    "Nieuwezijds Voorburgwal 230B",
+    "Nieuwezijds Voorburgwal 230C",
+    "Nieuwezijds Voorburgwal 230D",
+    "Nieuwezijds Voorburgwal 230F",
+    "Nieuwezijds Voorburgwal 230G",
+    "Nieuwezijds Voorburgwal 230E",
+    "Nieuwezijds Voorburgwal 230H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 230A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758589"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 230B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000758590"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 230C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000990345"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 230D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000990346"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 230F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000990347"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 230G",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000990348"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 230E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000990349"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 230H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000990350"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176223",
+   "addresses": [
+    "Nieuwezijds Voorburgwal 228A",
+    "Nieuwezijds Voorburgwal 228C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwezijds Voorburgwal 228A",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000758581"
+    },
+    {
+     "address": "Nieuwezijds Voorburgwal 228C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000758588"
+    },
+    {
+     "address": "Paleisstraat 101",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770525"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722208470,
+     "lngLat": [
+      4.8903352,
+      52.3724156
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101",
+      "addr:postcode": "1012ZL",
+      "addr:street": "Paleisstraat",
+      "amenity": "pub",
+      "check_date": "2025-03-17",
+      "indoor_seating": "yes",
+      "name": "Café van Daele",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://nl.cafevandaele.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

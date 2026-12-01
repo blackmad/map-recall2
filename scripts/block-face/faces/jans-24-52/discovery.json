@@ -1,0 +1,478 @@
+{
+ "street": "Sint Jansstraat",
+ "seed": "0363100012178913",
+ "members": [
+  "0363100012178840",
+  "0363100012178912",
+  "0363100012178913"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012178913 (face continues: 165293)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165369",
+   "reason": "frontage 44.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012165372",
+   "reason": "sightline to Sint Jansstraat crosses 0363100012178913"
+  },
+  {
+   "pandId": "0363100012167915",
+   "reason": "frontage 118.0 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171203",
+   "reason": "frontage 58.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171796",
+   "reason": "sightline to Sint Jansstraat crosses 0363100012165370"
+  },
+  {
+   "pandId": "0363100012171800",
+   "reason": "sightline to Sint Jansstraat crosses 0363100012171797"
+  },
+  {
+   "pandId": "0363100012171804",
+   "reason": "sightline to Sint Jansstraat crosses 0363100012171803"
+  },
+  {
+   "pandId": "0363100012178740",
+   "reason": "frontage 93.7 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178741",
+   "reason": "frontage 90.4 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178748",
+   "reason": "frontage 84.8 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171794",
+   "reason": "frontage 64.5 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171795",
+   "reason": "frontage 32.5 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171799",
+   "reason": "frontage 59.6 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171952",
+   "reason": "frontage 60.6 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171806",
+   "reason": "frontage 81.3 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171866",
+   "reason": "frontage 91.8 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171884",
+   "reason": "frontage 106.0 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012165373",
+   "reason": "frontage 35.5 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012165374",
+   "reason": "frontage 38.7 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012165375",
+   "reason": "frontage 57.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171207",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171208",
+   "reason": "frontage 72.9 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171236",
+   "reason": "frontage 76.9 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171242",
+   "reason": "frontage 55.9 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171243",
+   "reason": "frontage 68.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171244",
+   "reason": "frontage 59.2 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171245",
+   "reason": "frontage 66.4 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171246",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171247",
+   "reason": "frontage 70.0 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171789",
+   "reason": "frontage 60.8 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171790",
+   "reason": "frontage 61.0 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171792",
+   "reason": "frontage 63.4 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171801",
+   "reason": "sightline to Sint Jansstraat crosses 0363100012178919"
+  },
+  {
+   "pandId": "0363100012171877",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012171879",
+   "reason": "frontage 64.3 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178728",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178744",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178746",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178749",
+   "reason": "frontage 79.5 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178834",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178841",
+   "reason": "frontage 33.9 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178842",
+   "reason": "frontage 43.6 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178911",
+   "reason": "sightline to Sint Jansstraat crosses 0363100012178840"
+  },
+  {
+   "pandId": "0363100012178918",
+   "reason": "frontage 41.5 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178922",
+   "reason": "sightline to Sint Jansstraat crosses 0363100012178840"
+  },
+  {
+   "pandId": "0363100012178924",
+   "reason": "sightline to Sint Jansstraat crosses 0363100012178914"
+  },
+  {
+   "pandId": "0363100012179030",
+   "reason": "sightline to Sint Jansstraat crosses 0363100012171803"
+  },
+  {
+   "pandId": "0363100012180034",
+   "reason": "frontage 118.0 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012180035",
+   "reason": "frontage 118.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012180040",
+   "reason": "frontage 118.0 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012180142",
+   "reason": "frontage 118.2 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012180212",
+   "reason": "frontage 118.3 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012180221",
+   "reason": "frontage 118.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012180315",
+   "reason": "frontage 118.2 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012180316",
+   "reason": "frontage 83.2 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012180317",
+   "reason": "frontage 76.4 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178931",
+   "reason": "frontage 80.7 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178932",
+   "reason": "frontage 87.8 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179014",
+   "reason": "frontage 81.7 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179015",
+   "reason": "frontage 85.8 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179016",
+   "reason": "frontage 81.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179024",
+   "reason": "frontage 85.7 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179027",
+   "reason": "frontage 65.8 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178843",
+   "reason": "frontage 49.3 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178910",
+   "reason": "frontage 54.6 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178915",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178916",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178917",
+   "reason": "frontage 39.7 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178920",
+   "reason": "frontage 64.6 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178921",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178923",
+   "reason": "frontage 43.7 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178927",
+   "reason": "frontage 33.4 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178928",
+   "reason": "frontage 34.6 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178929",
+   "reason": "frontage 32.9 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178930",
+   "reason": "frontage 36.4 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012178933",
+   "reason": "frontage 52.2 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179002",
+   "reason": "no frontage on Sint Jansstraat: No footprint edge faces Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179006",
+   "reason": "frontage 52.4 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179007",
+   "reason": "frontage 52.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179013",
+   "reason": "frontage 72.5 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179019",
+   "reason": "frontage 52.4 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179020",
+   "reason": "frontage 57.5 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179021",
+   "reason": "frontage 67.7 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179028",
+   "reason": "frontage 52.3 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179029",
+   "reason": "frontage 61.6 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012179031",
+   "reason": "frontage 44.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012180384",
+   "reason": "frontage 85.6 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012180385",
+   "reason": "frontage 78.3 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012185596",
+   "reason": "frontage 39.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012185597",
+   "reason": "frontage 39.1 m from Sint Jansstraat"
+  },
+  {
+   "pandId": "0363100012165370",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165687",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171797",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171798",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171803",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171870",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178914",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178919",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178925",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178926",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180388",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180390",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180391",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180392",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012180393",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012178840",
+   "alongM": -18.54,
+   "widthM": 13.35,
+   "eavesM": 11,
+   "roofMaxM": 14.96,
+   "storeys3dbag": 4,
+   "builtYear": 1757,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178912",
+   "alongM": -9.4,
+   "widthM": 4.94,
+   "eavesM": 10.23,
+   "roofMaxM": 13.53,
+   "storeys3dbag": 4,
+   "builtYear": 1907,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178913",
+   "alongM": 0,
+   "widthM": 13.87,
+   "eavesM": 7.8,
+   "roofMaxM": 14.49,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}
