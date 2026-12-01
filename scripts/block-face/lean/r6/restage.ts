@@ -6,6 +6,8 @@
  *        [--judge-from=<lean.json of the run that staged it>] (its judge samples, reused because the intent is unchanged)
  *        [--windows] settle window size on this render (windowSize.ts) and recompile when it changes anything: the intent
  *        then differs from the staged one, so the judge samples are not reused ("not judged")
+ *        [--judge=<model>] when no samples are reused, judge this render once (one sample; stageVerdict rule 7 then
+ *        needs that one sample) and score the verdict with it
  *        [--no-judge] decide as run-face.ts --no-judge does: every gating self-check, with opening-rows and colour unread
  *        on strips the exposure check flags (stageVerdict.exposureUnread); writes `numeric` beside the verdict
  *
@@ -22,6 +24,7 @@ import {settleFaceWindows} from '../../../../src/canalRecall/blockFace/lean/wind
 import {houseIntents, type BlockFaceIntent} from '../../../../src/canalRecall/blockFace/intent.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {exposureUnread, stageVerdict} from '../../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
+import {judgeFace} from '../judge.ts';
 import type {JudgeAnswer} from '../../../../src/canalRecall/blockFace/lean/judge.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
@@ -61,10 +64,16 @@ if (judgeFrom && !changed) {
   const st = JSON.parse(fs.readFileSync(judgeFrom, 'utf8'));
   if (st.stages?.judge) samples.push(st.stages.judge, ...(st.stages.verdict?.judgeSamples ?? []));
 }
+const judgeModel = arg('judge');
+if (judgeModel && !samples.length) {
+  const j = await judgeFace({face, street: ff.street, strip: ff.strip.image, modelOrtho: run.modelOrtho, spans: ff.plots.map(p => p.px), outDir: run.dir}, {model: judgeModel, ledgerFace: `${face}#judge-${round}`, stage: 'judge'});
+  if (j.answer) samples.push(j.answer as JudgeAnswer); else console.log(`${face}: judge failed (${j.error})`);
+  console.log(`${face} judge: ${j.verdict} plots ${JSON.stringify(j.answer?.plots?.filter((p: any) => p.tags?.length).map((p: any) => `${p.n}:${p.tags.join('/')}`) ?? [])} tokens ${j.usage?.total ?? 0}${j.cached ? ' (cached)' : ''}`);
+}
 const parapetPlots = houseIntents(intent).map((h, i) => isParapetFront((h.fronts?.[0] ?? {}) as Record<string, unknown>) ? i + 1 : 0).filter(n => n);
 const v = stageVerdict({plots: ff.plots.map((p, i) => ({n: i + 1, pandId: p.pandId})), checks: run.checks, judge: samples, exposure: run.exposure, colourRatios: run.colour.ratios, parapetPlots,
   eaves: run.readings.map(r => ({pandId: r.pandId, stripM: r.stripEavesM, modelM: r.modelEavesM, bagM: ff.plots.find(p => p.pandId === r.pandId)?.eaves.bagM ?? null}))});
-const judgeNote = samples.length ? `${samples.length} judge sample(s) of the staging run, reused (intent unchanged)` : changed ? 'not judged: the intent changed (windows settled)' : 'not judged';
+const judgeNote = samples.length ? (judgeModel && !judgeFrom ? `1 judge sample (${judgeModel}) on this render` : `${samples.length} judge sample(s) of the staging run, reused (intent unchanged)`) : changed ? 'not judged: the intent changed (windows settled)' : 'not judged';
 const exp = exposureUnread({plots: ff.plots, checks: run.checks, exposure: run.exposure, colourRatios: run.colour.ratios});
 const numeric = {verdict: exp.checks.filter(c => !RECAL_CHECKS.includes(c.id)).every(c => c.pass) ? 'stage' : 'hold',
   holds: exp.checks.filter(c => !c.pass && !RECAL_CHECKS.includes(c.id)).map(c => `${c.id}${c.design ? '/' + c.design : ''}: ${c.detail}`),
