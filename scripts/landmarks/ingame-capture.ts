@@ -54,7 +54,10 @@ async function ride(page: Page) {
   await page.evaluate(() => { (window as any).canalRecallGame.vectorMap.sync = () => {}; });
 }
 
-const br = await chromium.launch({headless: true});
+// The e2e suite's browser: PW_CHROME, else the installed Chrome (playwright.config.ts); the bundled shell may be absent.
+const localChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const chromePath = process.env.PW_CHROME || (fs.existsSync(localChrome) ? localChrome : undefined);
+const br = await chromium.launch({headless: true, ...(chromePath ? {executablePath: chromePath} : {})});
 try {
   for (const [size, viewport] of [['desktop', {width: 1280, height: 800}], ['phone', {width: 390, height: 844}]] as const) {
     const page = await br.newPage({viewport, deviceScaleFactor: size === 'phone' ? 2 : 1});
