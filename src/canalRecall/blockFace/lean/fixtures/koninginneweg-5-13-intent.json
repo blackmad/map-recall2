@@ -1,0 +1,581 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "koninginneweg-5-13",
+ "street": "Koninginneweg",
+ "sources": [
+  {
+   "id": "strip-2024-11-12",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-12",
+   "image": "staging/block-face/koninginneweg-5-13/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "lean-faces pipeline (author claude-sonnet-5-5)",
+  "passes": 1,
+  "startedAt": "2026-12-01T13:01:41.894Z",
+  "note": "scripts/block-face/lean/run-face.ts: measured seed, code partition, one author call per face, numeric self-check, structure judge"
+ },
+ "types": [
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "koninginneweg-5-13-d2",
+   "description": "Koninginneweg 7-9: brick fronts over a low souterrain, with white-banded round-headed windows and a heavy curved white cornice. Plot 2 has a curved-flank dormer gable; plot 3 has a tall brick dormer block.",
+   "body": {
+    "windows": "sash",
+    "bays": 3,
+    "storeys": 2,
+    "storeyHeights": [
+     1.29,
+     3.7,
+     3.8
+    ],
+    "windowHeights": [
+     0.68,
+     0.68
+    ],
+    "windowHead": {
+     "kind": "round",
+     "storeys": [
+      0,
+      1
+     ],
+     "archRing": {
+      "style": "solid",
+      "colour": "wall"
+     }
+    },
+    "bands": "both",
+    "balconies": {
+     "storeys": [
+      1
+     ],
+     "bays": [
+      1
+     ],
+     "style": "stone-console",
+     "rail": "iron"
+    },
+    "partyClip": true,
+    "plinth": "low",
+    "windowShare": 0.69
+   },
+   "crowns": {
+    "main": {
+     "gable": "neck",
+     "hoist": false,
+     "crownShoulder": "concave",
+     "crownNeckWidth": 0.67,
+     "crownCap": "flat",
+     "crownAt": {
+      "from": 0.22,
+      "to": 0.78
+     },
+     "crownRise": 0.85,
+     "atticWindows": 2,
+     "cornice": "heavy"
+    },
+    "dormer": {
+     "gable": "flat",
+     "cornice": "heavy",
+     "roofFront": "mansard",
+     "dormers": 1,
+     "dormerStyle": "flat",
+     "dormerBody": "brick",
+     "dormerAt": [
+      {
+       "from": 0.3,
+       "to": 0.75
+      }
+     ]
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "stoop-and-windows",
+     "doorBay": 2,
+     "souterrain": true,
+     "stoop": {
+      "steps": 8
+     }
+    },
+    "stoop": {
+     "basement": "stoop-and-windows",
+     "doorBay": 0,
+     "souterrain": true,
+     "stoop": {
+      "steps": 8
+     }
+    },
+    "street-door": {
+     "basement": "windows",
+     "doorBay": null,
+     "souterrain": true,
+     "basementDoor": 2
+    }
+   },
+   "palettes": {
+    "measured": {
+     "wallMaterial": "brick",
+     "frame": "#ece2e0",
+     "door": "#8a4a2a",
+     "stone": "#ffffff",
+     "cornice": "#ece2e0",
+     "brick": "#624436",
+     "wallTint": "measured",
+     "whitePoint": "#afb29a"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "evidence": "slate mansard behind the cornice",
+    "source": "front"
+   },
+   "rhythm": {
+    "bays": "3 axes",
+    "windowsPerStorey": "ground: 2 barred windows + door | first: 3 round-headed | second: 3 round-headed, centre balcony | gable: 2",
+    "symmetry": "symmetric above the ground",
+    "groundFloor": "low souterrain with barred windows; plot 3 a stoop to the door at left",
+    "signage": "none",
+    "roofline": "heavy curved white cornice; plot 2 curved neck dormer gable, plot 3 tall flat brick dormer",
+    "citation": "strip.jpg 2024-11-12 plot 3 (lean pipeline)",
+    "photoRows": [
+     3,
+     3,
+     3,
+     2
+    ],
+    "photoGables": 1
+   },
+   "evidence": [
+    {
+     "face": "koninginneweg-5-13",
+     "pands": [
+      "156316",
+      "159961"
+     ],
+     "citation": "strip.jpg 2024-11-12, plots 2, 3"
+    }
+   ],
+   "notes": [
+    "lean souterrain (openingRows.ts, souterrain.ts convert): strip rows: souterrain lights 0.4-1.1 m, bel-etage sill 2.5 m, floor line 1.45 m (1 of 1 voting plots, 1 read); drawn ground top 2.7 m, eaves 9.9 m. The drawn ground storey was the souterrain: storeys 3 -> 2, storey fields moved down (windowHeights, windowHead, balconies); storeyHeights [1.29,3.7,3.8] (souterrain first, weighted to the 1.45 m floor line), basement stoop-and-windows, plinth low (souterrain wall 0.98 x the upper wall's luma: brick), stoop 8 risers (0.18 m)",
+    "lean white cornice (cornice.ts): the front read names a white cornice on 156316 (\"White stucco cornice at ~9.9 m; central neck-type dormer gable with curved shoulders over part of front\"); cornice #9a9179 (L* 60) drawn in the front's measured white #ece2e0",
+    "lean entrance (entrance.ts, foot read) 156316: door at the street 0.5-2.43 m (Wood door at the right of the plot with a tall gridded window over it. Brick base with two basement windows. Bikes at the foot.); ground variant street-door (basementDoor 2, no stoop), its base 2.65 m: storeyHeights [2.74,3.7,3.8]",
+    "lean window size (strip openings, windowSize.ts): windowShare 0.69 (each plot's windows of 1.4 m over its front): strip window 1.4 m vs drawn 1.02 m (median over 1 plot(s): 156316); storey 1: strip window 0.61 of the storey (head 0.89) vs drawn 0.67 (1 plot(s): 156316); kept"
+   ]
+  },
+  {
+   "schemaVersion": 1,
+   "kind": "house-type",
+   "id": "koninginneweg-5-13-d3",
+   "description": "Koninginneweg 11-13: four-storey red-brick block with white bands, brick relieving arches with white keystone blocks, centre balconette, brick frieze and simple cornice",
+   "body": {
+    "windows": "casement-toplight",
+    "bays": 3,
+    "storeys": 3,
+    "storeyHeights": [
+     1.45,
+     3.6,
+     3.6,
+     3.9
+    ],
+    "windowHeights": [
+     0.7,
+     0.85,
+     0.62
+    ],
+    "windowHead": {
+     "kind": "relieving",
+     "storeys": [
+      0,
+      1
+     ],
+     "archRing": {
+      "style": "springers",
+      "colour": "wall",
+      "keystone": true
+     }
+    },
+    "bands": "both",
+    "balconies": {
+     "storeys": [
+      1
+     ],
+     "bays": [
+      1
+     ],
+     "style": "guard",
+     "projecting": true
+    },
+    "partyClip": true,
+    "plinth": "low",
+    "headLines": [
+     0.86,
+     0.9,
+     0.86
+    ]
+   },
+   "crowns": {
+    "main": {
+     "gable": "flat",
+     "hoist": false,
+     "cornice": "simple"
+    }
+   },
+   "grounds": {
+    "main": {
+     "basement": "stoop-and-windows",
+     "doorBay": 2,
+     "souterrain": true,
+     "stoop": {
+      "steps": 9
+     }
+    }
+   },
+   "palettes": {
+    "measured": {
+     "wallMaterial": "brick",
+     "frame": "#ebe9e0",
+     "door": "#6a3f22",
+     "stone": "#ffffff",
+     "cornice": "#beb9a6",
+     "brick": "#624336",
+     "wallTint": "measured",
+     "whitePoint": "#b2b49b"
+    }
+   },
+   "roof": {
+    "material": "slate",
+    "form": "flat",
+    "source": "front"
+   },
+   "rhythm": {
+    "bays": "3 equal axes",
+    "windowsPerStorey": "ground: 2 barred souterrain windows | first: 2 + door | second: 3, centre balconette | third: 3",
+    "symmetry": "door at right axis",
+    "groundFloor": "low souterrain under relieving arches, door at right",
+    "signage": "none",
+    "roofline": "brick frieze under a simple white cornice, flat",
+    "citation": "strip.jpg 2024-11-12 plot 5 (lean pipeline)",
+    "photoRows": [
+     2,
+     2,
+     3,
+     3
+    ],
+    "photoGables": 0
+   },
+   "evidence": [
+    {
+     "face": "koninginneweg-5-13",
+     "pands": [
+      "163144",
+      "167359"
+     ],
+     "citation": "strip.jpg 2024-11-12, plots 4, 5"
+    }
+   ],
+   "notes": [
+    "lean souterrain (openingRows.ts, souterrain.ts convert): strip rows: souterrain lights 0.1-1.7 m, bel-etage sill 2 m, floor line 1.54 m (2 of 2 voting plots, 2 read); drawn ground top 2.12 m, eaves 13.31 m. The drawn ground storey was the souterrain: storeys 4 -> 3, storey fields moved down (windowHeights, windowHead, balconies); storeyHeights [1.45,3.6,3.6,3.9] (souterrain first, weighted to the 1.54 m floor line), basement stoop-and-windows, plinth low (souterrain wall 0.89 x the upper wall's luma: brick), stoop 9 risers (0.17 m)",
+    "lean window size (strip openings, windowSize.ts): width: strip window 1.2 m vs drawn 1.02 m (median over 2 plot(s): 163144, 167359), within 12 % or no consensus; kept; storey 1: strip window 0.87 of the storey (head 1.02) vs drawn 0.66 (2 plot(s): 163144, 167359); storey 2: strip window 0.83 of the storey (head 0.97) vs drawn 0.63 (2 plot(s): 163144, 167359); kept"
+   ]
+  }
+ ],
+ "houses": [
+  {
+   "pandId": "0363100012162397",
+   "slug": "koninginneweg-162397",
+   "address": "Koninginneweg 5",
+   "design": {
+    "fronts": [
+     {
+      "id": "front0",
+      "street": "Koninginneweg",
+      "basement": "windows",
+      "hoist": false,
+      "gable": "flat",
+      "roofFront": "mansard",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 4,
+      "storeys": 2,
+      "storeyHeights": [
+       2.86,
+       3.7,
+       3.8
+      ],
+      "windowHeights": [
+       0.68,
+       0.68
+      ],
+      "windowHead": {
+       "kind": "round",
+       "storeys": [
+        0,
+        1
+       ],
+       "archRing": {
+        "style": "solid",
+        "colour": "wall"
+       }
+      },
+      "bayWindows": {
+       "bays": {
+        "from": 0,
+        "to": 0
+       },
+       "storeys": [
+        1
+       ]
+      },
+      "bands": "both",
+      "dormers": 3,
+      "dormerStyle": "flat",
+      "dormerBody": "timber",
+      "partyClip": true,
+      "souterrain": true,
+      "basementDoor": 3
+     }
+    ],
+    "roof": {
+     "material": "slate",
+     "evidence": "slate mansard with white-framed dormers behind the heavy cornice",
+     "source": "front",
+     "rise": 0.54
+    },
+    "palette": {
+     "wallMaterial": "brick",
+     "frame": "#ece9e0",
+     "door": "#8a4a2a",
+     "stone": "#ffffff",
+     "cornice": "#ece9e0",
+     "brick": "#715143",
+     "wallTint": "measured",
+     "whitePoint": "#b6bfa6"
+    },
+    "notes": [
+     "lean white cornice (cornice.ts): the front read names a white cornice on 162397 (\"White stucco cornice at ~9.9 m; corner bay/turret at left rises to ~13 m above it; tree branches obscure the top\"); cornice #98947d (L* 61) drawn in the front's measured white #ece9e0",
+     "lean entrance (entrance.ts, foot read): every plot's door at the street (162397 0.5-2.83 m, first window row sill 2.73 m, white base): a souterrain base 2.73 m with a street door on bay 3, no stoop; the drawn ground storey was the base: storeys 3 -> 2 (windowHeights, windowHead, bayWindows, paintedStoreys moved down); storeyHeights [2.86,3.7,3.8]"
+    ]
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-12",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "bays": "4 axes, a brick erker at the left",
+    "windowsPerStorey": "ground: 3 barred souterrain windows + door | first: 4 round-headed | second: 4 round-headed | roof: 3 dormers",
+    "symmetry": "asymmetric (erker at left, door right)",
+    "groundFloor": "white-plastered souterrain, wooden door at right",
+    "signage": "none",
+    "roofline": "heavy white cornice, slate mansard with dormers, domed cap over the corner bay",
+    "citation": "strip.jpg 2024-11-12 plot 1 (lean pipeline)",
+    "photoRows": [
+     3,
+     4,
+     4,
+     3
+    ],
+    "photoGables": 0
+   }
+  },
+  {
+   "pandId": "0363100012156316",
+   "slug": "koninginneweg-156316",
+   "address": "Koninginneweg 7",
+   "type": {
+    "type": "koninginneweg-5-13-d2",
+    "ground": "street-door",
+    "doorBay": null,
+    "overrides": {
+     "storeyHeights": [
+      2.74,
+      3.7,
+      3.8
+     ]
+    },
+    "paletteOverrides": {
+     "brick": "#705142",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-12",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-12 plot 2 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012159961",
+   "slug": "koninginneweg-159961",
+   "address": "Koninginneweg 9",
+   "type": {
+    "type": "koninginneweg-5-13-d2",
+    "crown": "dormer",
+    "ground": "stoop",
+    "paletteOverrides": {
+     "brick": "#5e4033",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-12",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-12 plot 3 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012163144",
+   "slug": "koninginneweg-163144",
+   "address": "Koninginneweg 11",
+   "type": {
+    "type": "koninginneweg-5-13-d3",
+    "paletteOverrides": {
+     "brick": "#775749",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-12",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-12 plot 4 (lean pipeline)"
+   }
+  },
+  {
+   "pandId": "0363100012167359",
+   "slug": "koninginneweg-167359",
+   "address": "Koninginneweg 13",
+   "type": {
+    "type": "koninginneweg-5-13-d3",
+    "paletteOverrides": {
+     "brick": "#5b3d30",
+     "wallTint": "measured"
+    }
+   },
+   "groundFloor": {
+    "use": "residential",
+    "bag": [
+     "woonfunctie"
+    ],
+    "photoDate": "2024-11-12",
+    "agreement": "bag-only"
+   },
+   "rhythm": {
+    "citation": "strip.jpg 2024-11-12 plot 5 (lean pipeline)"
+   }
+  }
+ ],
+ "schemaLimits": [
+  {
+   "component": "bayWindows",
+   "what": "the left erker of plot 1 is rounded (a curved corner bay) and rises through the roof to a round domed cap; the kit draws a square brick bay with flat or hip cap (plots 1)"
+  },
+  {
+   "component": "dormerSize",
+   "what": "the size of the 3 white timber dormers on the mansard of plot 1 (about 1.4 m tall) cannot be set on a mansard (plots 1)"
+  },
+  {
+   "component": "cornice",
+   "what": "cornice curves forward over plots 2-3 (bowed ensemble front) (plots 2, 3)"
+  },
+  {
+   "component": "roofFront",
+   "what": "slate mansard face on either side of the curved neck dormer gable on plot 2; a mansard cannot stand behind a neck gable (plots 2, 3)"
+  },
+  {
+   "component": "dormerSize",
+   "what": "tall brick dormer block (about 2.2 m) on the mansard of plot 3; its size cannot be set on a mansard (plots 2, 3)"
+  },
+  {
+   "component": "front.curve",
+   "what": "plot 1: the street wall curves round the corner (left 1.36 m curve up to 0.65 m behind the front plane filled to it); the kit has one plane per front, so the curve is drawn square, read, not drawn"
+  },
+  {
+   "component": "front.curve",
+   "what": "plot 3: the street wall curves round the corner (right 1.53 m curve up to 1.03 m behind the front plane filled to it); the kit has one plane per front, so the curve is drawn square, read, not drawn"
+  },
+  {
+   "component": "stoop",
+   "what": "lean entrance: read, not drawn: 163144 enters by a door 0.65-3.4 m off a short stoop (Tall dark brown door at the right of the plot, set in a deep arched opening. Its sill is about 0.65 m up and partly hidden by a shrub. Brick base with basement windows.); the kit's stoop lands at the bel-etage floor and basementDoor stops 0.45 m under the base top"
+  },
+  {
+   "component": "stoop",
+   "what": "lean entrance: read, not drawn: 167359 enters by a door 0.1-3.55 m off a short stoop (Dark door at the right end of the plot, about at pavement level, with a gridded fanlight above. Brick base with basement windows. Bikes at the foot.); the kit's stoop lands at the bel-etage floor and basementDoor stops 0.45 m under the base top"
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "measuredEaves": [
+   {
+    "pand": "0363100012162397",
+    "stripRow": 329,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 9.9 m (median of 1 plots of this run; 3DBAG 9.41 m)"
+   },
+   {
+    "pand": "0363100012156316",
+    "stripRow": 329,
+    "evidence": "lean pipeline: the author reads this front's body ending at the row's cornice line 9.9 m (median of the face; skyline 11.75 m and 3DBAG 10.77 m read the gable's shoulders)"
+   },
+   {
+    "pand": "0363100012159961",
+    "stripRow": 329,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 9.9 m (median of 2 plots of this run; 3DBAG 13.34 m)"
+   },
+   {
+    "pand": "0363100012163144",
+    "stripRow": 193,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13.3 m (median of 2 plots of this run; 3DBAG 13.98 m)"
+   },
+   {
+    "pand": "0363100012167359",
+    "stripRow": 193,
+    "evidence": "lean pipeline: strip cornice line read on a height ruler 13.3 m (median of 2 plots of this run; 3DBAG 13.73 m)"
+   }
+  ],
+  "atticLines": [
+   {
+    "pands": [
+     "0363100012156316",
+     "0363100012159961"
+    ],
+    "evidence": "lean pipeline: design d2, one row; its roof behind the cornice is one line on strip.jpg 2024-11-12"
+   },
+   {
+    "pands": [
+     "0363100012163144",
+     "0363100012167359"
+    ],
+    "evidence": "lean pipeline: design d3, one row; its roof behind the cornice is one line on strip.jpg 2024-11-12"
+   }
+  ]
+ }
+}
