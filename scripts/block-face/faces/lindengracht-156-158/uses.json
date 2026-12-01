@@ -1,0 +1,125 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172089",
+   "addresses": [
+    "Lindengracht 158"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 25",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010000550407"
+    },
+    {
+     "address": "Lindengracht 158-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012085343"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8373636815,
+     "lngLat": [
+      4.8842998,
+      52.3803375
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "158-H",
+      "addr:postcode": "1015KK",
+      "addr:street": "Lindengracht",
+      "check_date": "2026-05-16",
+      "contact:facebook": "saintjean.nl",
+      "contact:instagram": "saintjean.nl",
+      "diet:vegan": "only",
+      "email": "info@saintjean.nl",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "name": "Saint-Jean",
+      "opening_hours": "Mo-Fr 08:00-17:00; Sa-Su 09:00-17:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2021-01-08",
+      "toilets:wheelchair": "no",
+      "website": "https://saintjean.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173310",
+   "addresses": [
+    "Lindengracht 156"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 156-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000724881"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720811825,
+     "lngLat": [
+      4.8844841,
+      52.3803328
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "152-H",
+      "addr:postcode": "1015KK",
+      "addr:street": "Lindengracht",
+      "amenity": "restaurant",
+      "cuisine": "argentinian",
+      "name": "Luna",
+      "opening_hours": "Su-Fr 17:00-22:00+; Sa 13:00-22:00+",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.restaurantluna.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    },
+    {
+     "type": "node",
+     "id": 12061328457,
+     "lngLat": [
+      4.8843703,
+      52.3802744
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "14",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "street": "Derde Goudsbloemdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168625",
+   "addresses": [
+    "Derde Goudsbloemdwarsstraat 1",
+    "Derde Goudsbloemdwarsstraat 3",
+    "Derde Goudsbloemdwarsstraat 5",
+    "Derde Goudsbloemdwarsstraat 7",
+    "Derde Goudsbloemdwarsstraat 9",
+    "Derde Goudsbloemdwarsstraat 11",
+    "Derde Goudsbloemdwarsstraat 13",
+    "Derde Goudsbloemdwarsstraat 15",
+    "Derde Goudsbloemdwarsstraat 17",
+    "Derde Goudsbloemdwarsstraat 19",
+    "Derde Goudsbloemdwarsstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Goudsbloemdwarsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000555056"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000555062"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000555063"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000555036"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000555040"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000555043"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000555048"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000555051"
+    },
+    {
+     "address": "Lindengracht 248-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000725044"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000989825"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000989826"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000989827"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7746686623,
+     "lngLat": [
+      4.8826861,
+      52.3800663
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "248",
+      "addr:postcode": "1015KM",
+      "addr:street": "Lindengracht",
+      "amenity": "restaurant",
+      "cuisine": "french",
+      "name": "O Bistro",
+      "opening_hours": "We,Th 17:30-23:00; Fr,Sa 17:30-23:30",
+      "phone": "+31 6 55958583",
+      "source": "survey",
+      "website": "https://www.obistro.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168615",
+   "addresses": [
+    "Derde Goudsbloemdwarsstraat 31",
+    "Derde Goudsbloemdwarsstraat 33",
+    "Derde Goudsbloemdwarsstraat 35",
+    "Derde Goudsbloemdwarsstraat 37",
+    "Derde Goudsbloemdwarsstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Goudsbloemdwarsstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000555064"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000555065"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000555066"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000555067"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000555068"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "street": "Palmstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172548",
+   "addresses": [
+    "Palmstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000940463"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172549",
+   "addresses": [
+    "Palmstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000980813"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

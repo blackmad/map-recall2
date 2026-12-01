@@ -1,0 +1,140 @@
+{
+ "street": "Eerste Goudsbloemdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169660",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 14",
+    "Eerste Goudsbloemdwarsstraat 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000544472"
+    },
+    {
+     "address": "Goudsbloemstraat 34",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000647870"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169669",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000544468"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172093",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 6",
+    "Eerste Goudsbloemdwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 8",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010011943684"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2300280777,
+     "lngLat": [
+      4.8854385,
+      52.3811427
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1015JW",
+      "addr:street": "Eerste Goudsbloemdwarsstraat",
+      "name": "Sterrenstof",
+      "phone": "+31 6 49107622",
+      "shop": "clothes",
+      "website": "http://sterrenstof.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172092",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 4A",
+    "Eerste Goudsbloemdwarsstraat 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001020706"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001020708"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172091",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 2A",
+    "Eerste Goudsbloemdwarsstraat 2B",
+    "Eerste Goudsbloemdwarsstraat 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001172952"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010001172953"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001172954"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

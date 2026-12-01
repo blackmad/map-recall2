@@ -1,0 +1,414 @@
+{
+ "street": "Willemsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168630",
+   "addresses": [
+    "Willemsstraat 212B",
+    "Willemsstraat 212C",
+    "Willemsstraat 212D",
+    "Willemsstraat 212A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 212B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000873651"
+    },
+    {
+     "address": "Willemsstraat 212C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000873652"
+    },
+    {
+     "address": "Willemsstraat 212D",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000873653"
+    },
+    {
+     "address": "Willemsstraat 212A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000873650"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012239867",
+   "addresses": [
+    "Willemsstraat 204",
+    "Willemsstraat 206",
+    "Willemsstraat 208",
+    "Willemsstraat 210"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 204",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010002002010"
+    },
+    {
+     "address": "Willemsstraat 206",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010002002011"
+    },
+    {
+     "address": "Willemsstraat 208",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010002002012"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168659",
+   "addresses": [
+    "Willemsstraat 192"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168658",
+   "addresses": [
+    "Willemsstraat 190"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168670",
+   "addresses": [
+    "Willemsstraat 188A",
+    "Willemsstraat 188B",
+    "Willemsstraat 188C",
+    "Willemsstraat 188D",
+    "Willemsstraat 188E",
+    "Willemsstraat 188F",
+    "Willemsstraat 188G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 188A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000873628"
+    },
+    {
+     "address": "Willemsstraat 188B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000873629"
+    },
+    {
+     "address": "Willemsstraat 188C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000873630"
+    },
+    {
+     "address": "Willemsstraat 188D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000873631"
+    },
+    {
+     "address": "Willemsstraat 188E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000873632"
+    },
+    {
+     "address": "Willemsstraat 188F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000873633"
+    },
+    {
+     "address": "Willemsstraat 188G",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000873634"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172537",
+   "addresses": [
+    "Willemsstraat 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 186-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000873626"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172545",
+   "addresses": [
+    "Willemsstraat 178",
+    "Willemsstraat 180",
+    "Willemsstraat 182",
+    "Willemsstraat 184"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 182",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001166777"
+    },
+    {
+     "address": "Willemsstraat 184",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001166778"
+    },
+    {
+     "address": "Willemsstraat 180",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001166776"
+    },
+    {
+     "address": "Willemsstraat 178",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001166737"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172546",
+   "addresses": [
+    "Willemsstraat 168A",
+    "Willemsstraat 168B",
+    "Willemsstraat 168C",
+    "Willemsstraat 168D",
+    "Willemsstraat 170A",
+    "Willemsstraat 170B",
+    "Willemsstraat 170C",
+    "Willemsstraat 170D",
+    "Willemsstraat 172A",
+    "Willemsstraat 172B",
+    "Willemsstraat 172C",
+    "Willemsstraat 174A",
+    "Willemsstraat 174B",
+    "Willemsstraat 174C",
+    "Willemsstraat 174D",
+    "Willemsstraat 176A",
+    "Willemsstraat 176B",
+    "Willemsstraat 176C",
+    "Willemsstraat 176D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 168A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000873585"
+    },
+    {
+     "address": "Willemsstraat 168B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000873586"
+    },
+    {
+     "address": "Willemsstraat 168C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000873587"
+    },
+    {
+     "address": "Willemsstraat 168D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000873588"
+    },
+    {
+     "address": "Willemsstraat 170A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000873592"
+    },
+    {
+     "address": "Willemsstraat 170B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000873593"
+    },
+    {
+     "address": "Willemsstraat 170C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000873594"
+    },
+    {
+     "address": "Willemsstraat 170D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000873595"
+    },
+    {
+     "address": "Willemsstraat 172A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000873602"
+    },
+    {
+     "address": "Willemsstraat 172B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000873603"
+    },
+    {
+     "address": "Willemsstraat 172C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000873604"
+    },
+    {
+     "address": "Willemsstraat 174A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000873605"
+    },
+    {
+     "address": "Willemsstraat 174B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000873606"
+    },
+    {
+     "address": "Willemsstraat 174C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000873607"
+    },
+    {
+     "address": "Willemsstraat 174D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000873608"
+    },
+    {
+     "address": "Willemsstraat 176A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873609"
+    },
+    {
+     "address": "Willemsstraat 176B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873610"
+    },
+    {
+     "address": "Willemsstraat 176C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873611"
+    },
+    {
+     "address": "Willemsstraat 176D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000873612"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172539",
+   "addresses": [
+    "Willemsstraat 162A",
+    "Willemsstraat 162B",
+    "Willemsstraat 162C",
+    "Willemsstraat 162D",
+    "Willemsstraat 166"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 162A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000873572"
+    },
+    {
+     "address": "Willemsstraat 162B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000873573"
+    },
+    {
+     "address": "Willemsstraat 162C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000873574"
+    },
+    {
+     "address": "Willemsstraat 162D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000873575"
+    },
+    {
+     "address": "Willemsstraat 166",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000873580"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11210875816,
+     "lngLat": [
+      4.8836162,
+      52.3811423
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010610-1"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.5
+    }
+   ]
+  }
+ ]
+}

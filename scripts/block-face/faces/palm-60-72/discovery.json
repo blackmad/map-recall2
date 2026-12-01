@@ -1,0 +1,803 @@
+{
+ "street": "Palmstraat",
+ "seed": "0363100012172547",
+ "members": [
+  "0363100012172555",
+  "0363100012172551",
+  "0363100012172552",
+  "0363100012172547"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012168676 5.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012172541 2.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165063",
+   "reason": "frontage 32.7 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168627",
+   "reason": "frontage 62.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168628",
+   "reason": "frontage 38.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168629",
+   "reason": "frontage 38.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168630",
+   "reason": "frontage 38.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168658",
+   "reason": "frontage 38.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168659",
+   "reason": "frontage 38.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168670",
+   "reason": "frontage 37.6 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168675",
+   "reason": "sightline to Palmstraat crosses 0363100012172555"
+  },
+  {
+   "pandId": "0363100012168715",
+   "reason": "sightline to Palmstraat crosses 0363100012172551"
+  },
+  {
+   "pandId": "0363100012168716",
+   "reason": "frontage 84.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168720",
+   "reason": "frontage 65.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169075",
+   "reason": "frontage 61.8 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169140",
+   "reason": "frontage 32.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169309",
+   "reason": "sightline to Palmstraat crosses 0363100012169310"
+  },
+  {
+   "pandId": "0363100012169311",
+   "reason": "sightline to Palmstraat crosses 0363100012169310"
+  },
+  {
+   "pandId": "0363100012169312",
+   "reason": "sightline to Palmstraat crosses 0363100012172569"
+  },
+  {
+   "pandId": "0363100012169316",
+   "reason": "sightline to Palmstraat crosses 0363100012169310"
+  },
+  {
+   "pandId": "0363100012169317",
+   "reason": "sightline to Palmstraat crosses 0363100012169310"
+  },
+  {
+   "pandId": "0363100012169318",
+   "reason": "sightline to Palmstraat crosses 0363100012169309"
+  },
+  {
+   "pandId": "0363100012169323",
+   "reason": "sightline to Palmstraat crosses 0363100012169310"
+  },
+  {
+   "pandId": "0363100012169431",
+   "reason": "frontage 61.7 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169432",
+   "reason": "frontage 61.6 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169433",
+   "reason": "frontage 61.7 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169435",
+   "reason": "frontage 61.8 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169588",
+   "reason": "sightline to Palmstraat crosses 0363100012172570"
+  },
+  {
+   "pandId": "0363100012169661",
+   "reason": "frontage 61.8 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169668",
+   "reason": "frontage 92.6 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172062",
+   "reason": "sightline to Palmstraat crosses 0363100012173039"
+  },
+  {
+   "pandId": "0363100012172063",
+   "reason": "sightline to Palmstraat crosses 0363100012173040"
+  },
+  {
+   "pandId": "0363100012172064",
+   "reason": "sightline to Palmstraat crosses 0363100012173240"
+  },
+  {
+   "pandId": "0363100012172065",
+   "reason": "sightline to Palmstraat crosses 0363100012173037"
+  },
+  {
+   "pandId": "0363100012172066",
+   "reason": "sightline to Palmstraat crosses 0363100012168676"
+  },
+  {
+   "pandId": "0363100012172068",
+   "reason": "sightline to Palmstraat crosses 0363100012172063"
+  },
+  {
+   "pandId": "0363100012172074",
+   "reason": "frontage 90.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168712",
+   "reason": "no frontage on Palmstraat: No footprint edge faces Palmstraat"
+  },
+  {
+   "pandId": "0363100012168717",
+   "reason": "frontage 101.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169313",
+   "reason": "frontage 79.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169314",
+   "reason": "frontage 81.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169319",
+   "reason": "frontage 65.8 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012169375",
+   "reason": "frontage 79.6 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172071",
+   "reason": "frontage 97.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172072",
+   "reason": "frontage 102.7 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172073",
+   "reason": "frontage 98.6 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172075",
+   "reason": "frontage 92.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172076",
+   "reason": "frontage 83.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172077",
+   "reason": "frontage 65.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172078",
+   "reason": "frontage 65.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172079",
+   "reason": "frontage 65.7 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172471",
+   "reason": "frontage 84.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172472",
+   "reason": "frontage 89.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172473",
+   "reason": "frontage 72.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172474",
+   "reason": "frontage 76.2 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172475",
+   "reason": "frontage 82.6 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172476",
+   "reason": "frontage 79.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172477",
+   "reason": "frontage 80.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172478",
+   "reason": "frontage 74.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172483",
+   "reason": "frontage 62.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172484",
+   "reason": "frontage 62.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172485",
+   "reason": "frontage 61.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172486",
+   "reason": "frontage 61.8 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172497",
+   "reason": "frontage 62.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172498",
+   "reason": "frontage 62.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172499",
+   "reason": "frontage 62.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172500",
+   "reason": "frontage 62.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172513",
+   "reason": "frontage 69.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172517",
+   "reason": "frontage 38.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172518",
+   "reason": "sightline to Palmstraat crosses 0363100012172564"
+  },
+  {
+   "pandId": "0363100012172519",
+   "reason": "sightline to Palmstraat crosses 0363100012172565"
+  },
+  {
+   "pandId": "0363100012172520",
+   "reason": "sightline to Palmstraat crosses 0363100012172565"
+  },
+  {
+   "pandId": "0363100012172524",
+   "reason": "sightline to Palmstraat crosses 0363100012172527"
+  },
+  {
+   "pandId": "0363100012172525",
+   "reason": "sightline to Palmstraat crosses 0363100012172549"
+  },
+  {
+   "pandId": "0363100012172526",
+   "reason": "sightline to Palmstraat crosses 0363100012172553"
+  },
+  {
+   "pandId": "0363100012172528",
+   "reason": "sightline to Palmstraat crosses 0363100012172566"
+  },
+  {
+   "pandId": "0363100012172529",
+   "reason": "sightline to Palmstraat crosses 0363100012172528"
+  },
+  {
+   "pandId": "0363100012172530",
+   "reason": "sightline to Palmstraat crosses 0363100012172527"
+  },
+  {
+   "pandId": "0363100012172531",
+   "reason": "sightline to Palmstraat crosses 0363100012172551"
+  },
+  {
+   "pandId": "0363100012172532",
+   "reason": "sightline to Palmstraat crosses 0363100012172533"
+  },
+  {
+   "pandId": "0363100012172533",
+   "reason": "sightline to Palmstraat crosses 0363100012172543"
+  },
+  {
+   "pandId": "0363100012172534",
+   "reason": "sightline to Palmstraat crosses 0363100012172532"
+  },
+  {
+   "pandId": "0363100012172535",
+   "reason": "sightline to Palmstraat crosses 0363100012172552"
+  },
+  {
+   "pandId": "0363100012172536",
+   "reason": "sightline to Palmstraat crosses 0363100012172552"
+  },
+  {
+   "pandId": "0363100012172537",
+   "reason": "frontage 30.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172538",
+   "reason": "sightline to Palmstraat crosses 0363100012172568"
+  },
+  {
+   "pandId": "0363100012172539",
+   "reason": "frontage 39.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172540",
+   "reason": "sightline to Palmstraat crosses 0363100012172547"
+  },
+  {
+   "pandId": "0363100012172542",
+   "reason": "sightline to Palmstraat crosses 0363100012172548"
+  },
+  {
+   "pandId": "0363100012172080",
+   "reason": "frontage 108.8 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172543",
+   "reason": "sightline to Palmstraat crosses 0363100012172567"
+  },
+  {
+   "pandId": "0363100012172544",
+   "reason": "frontage 31.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172545",
+   "reason": "frontage 32.6 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172546",
+   "reason": "frontage 38.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172557",
+   "reason": "sightline to Palmstraat crosses 0363100012172565"
+  },
+  {
+   "pandId": "0363100012172558",
+   "reason": "sightline to Palmstraat crosses 0363100012172556"
+  },
+  {
+   "pandId": "0363100012172559",
+   "reason": "sightline to Palmstraat crosses 0363100012172556"
+  },
+  {
+   "pandId": "0363100012172560",
+   "reason": "sightline to Palmstraat crosses 0363100012172556"
+  },
+  {
+   "pandId": "0363100012172571",
+   "reason": "frontage 66.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172572",
+   "reason": "frontage 66.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172573",
+   "reason": "frontage 66.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172599",
+   "reason": "frontage 99.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172682",
+   "reason": "frontage 62.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172686",
+   "reason": "frontage 62.8 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172712",
+   "reason": "frontage 62.7 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172761",
+   "reason": "frontage 38.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012173011",
+   "reason": "sightline to Palmstraat crosses 0363100012169310"
+  },
+  {
+   "pandId": "0363100012173012",
+   "reason": "sightline to Palmstraat crosses 0363100012173091"
+  },
+  {
+   "pandId": "0363100012173041",
+   "reason": "sightline to Palmstraat crosses 0363100012173243"
+  },
+  {
+   "pandId": "0363100012172600",
+   "reason": "frontage 103.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172760",
+   "reason": "frontage 38.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172787",
+   "reason": "frontage 84.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172788",
+   "reason": "frontage 89.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172789",
+   "reason": "frontage 94.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172597",
+   "reason": "frontage 114.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172795",
+   "reason": "frontage 105.6 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012172796",
+   "reason": "frontage 109.7 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012173042",
+   "reason": "sightline to Palmstraat crosses 0363100012173041"
+  },
+  {
+   "pandId": "0363100012173085",
+   "reason": "sightline to Palmstraat crosses 0363100012173096"
+  },
+  {
+   "pandId": "0363100012173088",
+   "reason": "frontage 37.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012173089",
+   "reason": "sightline to Palmstraat crosses 0363100012172095"
+  },
+  {
+   "pandId": "0363100012173093",
+   "reason": "sightline to Palmstraat crosses 0363100012172094"
+  },
+  {
+   "pandId": "0363100012173248",
+   "reason": "sightline to Palmstraat crosses 0363100012173041"
+  },
+  {
+   "pandId": "0363100012173279",
+   "reason": "frontage 35.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012173290",
+   "reason": "sightline to Palmstraat crosses 0363100012173012"
+  },
+  {
+   "pandId": "0363100012173291",
+   "reason": "sightline to Palmstraat crosses 0363100012172094"
+  },
+  {
+   "pandId": "0363100012173292",
+   "reason": "sightline to Palmstraat crosses 0363100012172095"
+  },
+  {
+   "pandId": "0363100012173318",
+   "reason": "frontage 89.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012173319",
+   "reason": "frontage 89.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012173320",
+   "reason": "frontage 96.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176772",
+   "reason": "frontage 66.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176773",
+   "reason": "frontage 53.7 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176774",
+   "reason": "frontage 66.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176778",
+   "reason": "frontage 66.2 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176790",
+   "reason": "frontage 66.2 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176792",
+   "reason": "frontage 65.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176793",
+   "reason": "frontage 66.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176794",
+   "reason": "frontage 71.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012173282",
+   "reason": "frontage 65.2 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012173285",
+   "reason": "frontage 65.5 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012173286",
+   "reason": "frontage 72.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176776",
+   "reason": "frontage 97.7 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176780",
+   "reason": "frontage 98.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176783",
+   "reason": "frontage 85.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176784",
+   "reason": "frontage 80.6 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176785",
+   "reason": "frontage 87.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176786",
+   "reason": "frontage 82.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176787",
+   "reason": "frontage 85.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176788",
+   "reason": "frontage 80.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176789",
+   "reason": "frontage 76.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176791",
+   "reason": "frontage 66.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176866",
+   "reason": "frontage 78.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176867",
+   "reason": "frontage 66.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176871",
+   "reason": "frontage 80.2 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176875",
+   "reason": "frontage 66.3 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012239867",
+   "reason": "frontage 37.4 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012570738",
+   "reason": "frontage 61.7 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176795",
+   "reason": "frontage 70.8 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176796",
+   "reason": "frontage 77.0 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176797",
+   "reason": "frontage 75.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176798",
+   "reason": "frontage 65.8 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176868",
+   "reason": "frontage 89.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176872",
+   "reason": "frontage 90.1 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176874",
+   "reason": "frontage 97.6 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012176876",
+   "reason": "frontage 80.9 m from Palmstraat"
+  },
+  {
+   "pandId": "0363100012168635",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169322",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172090",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172521",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172522",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172527",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172556",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172562",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172563",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172564",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172565",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172566",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172568",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172570",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173096",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173247",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173250",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173251",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173252",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173253",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173246",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172555",
+   "alongM": -27.92,
+   "widthM": 3.99,
+   "eavesM": 7.58,
+   "roofMaxM": 9.36,
+   "storeys3dbag": 3,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172551",
+   "alongM": -21.48,
+   "widthM": 8.88,
+   "eavesM": 12.86,
+   "roofMaxM": 12.89,
+   "storeys3dbag": 4,
+   "builtYear": 1986,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172552",
+   "alongM": -9.62,
+   "widthM": 14.85,
+   "eavesM": 3.56,
+   "roofMaxM": 10.3,
+   "storeys3dbag": 2,
+   "builtYear": 1864,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172547",
+   "alongM": 0,
+   "widthM": 4.49,
+   "eavesM": 10.89,
+   "roofMaxM": 12.62,
+   "storeys3dbag": 4,
+   "builtYear": 1886,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

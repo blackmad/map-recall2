@@ -1,0 +1,565 @@
+{
+ "street": "Nieuwe Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170366",
+   "addresses": [
+    "Nieuwe Keizersgracht 428",
+    "Nieuwe Keizersgracht 430",
+    "Nieuwe Keizersgracht 432",
+    "Nieuwe Keizersgracht 434",
+    "Nieuwe Keizersgracht 436",
+    "Nieuwe Keizersgracht 438",
+    "Nieuwe Keizersgracht 440",
+    "Nieuwe Keizersgracht 442",
+    "Nieuwe Keizersgracht 444",
+    "Nieuwe Keizersgracht 446",
+    "Nieuwe Keizersgracht 448",
+    "Nieuwe Keizersgracht 450",
+    "Nieuwe Keizersgracht 452",
+    "Nieuwe Keizersgracht 454",
+    "Nieuwe Keizersgracht 456",
+    "Nieuwe Keizersgracht 458",
+    "Nieuwe Keizersgracht 460",
+    "Nieuwe Keizersgracht 462"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 428",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000756183"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 430",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756184"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 432",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000756185"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 434",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756186"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 436",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000756187"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 438",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756188"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 440",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000756189"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 442",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756190"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 444",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000756191"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 446",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756192"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 448",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000756193"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 450",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756194"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 452",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000756195"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 454",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756196"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 458",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000756198"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 460",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000756199"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 462",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000756200"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 456",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000756197"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183010",
+   "addresses": [
+    "Nieuwe Keizersgracht 392",
+    "Nieuwe Keizersgracht 394",
+    "Nieuwe Keizersgracht 396",
+    "Nieuwe Keizersgracht 398",
+    "Nieuwe Keizersgracht 400",
+    "Nieuwe Keizersgracht 402",
+    "Nieuwe Keizersgracht 404",
+    "Nieuwe Keizersgracht 406",
+    "Nieuwe Keizersgracht 408",
+    "Nieuwe Keizersgracht 410",
+    "Nieuwe Keizersgracht 414",
+    "Nieuwe Keizersgracht 418",
+    "Nieuwe Keizersgracht 420",
+    "Nieuwe Keizersgracht 422",
+    "Nieuwe Keizersgracht 424",
+    "Nieuwe Keizersgracht 426"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 392",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000756152"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 394",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000756153"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 396",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000756154"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 398",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756155"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 400",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000756156"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 402",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756157"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 404",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000756171"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 406",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756172"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 408",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000756173"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 410",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756174"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 418",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756178"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 420",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000756179"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 426",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000756182"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 414",
+     "use": "woonfunctie",
+     "areaM2": 250,
+     "bagId": "0363010001977359"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 422",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000756180"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 424",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000756181"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183009",
+   "addresses": [
+    "Nieuwe Keizersgracht 368",
+    "Nieuwe Keizersgracht 370",
+    "Nieuwe Keizersgracht 372",
+    "Nieuwe Keizersgracht 374",
+    "Nieuwe Keizersgracht 376",
+    "Nieuwe Keizersgracht 378",
+    "Nieuwe Keizersgracht 380",
+    "Nieuwe Keizersgracht 382",
+    "Nieuwe Keizersgracht 384",
+    "Nieuwe Keizersgracht 386",
+    "Nieuwe Keizersgracht 388",
+    "Nieuwe Keizersgracht 390"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 368",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000756140"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 370",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000756141"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 372",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756142"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 374",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000756143"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 376",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000756144"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 378",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756145"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 380",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000756146"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 382",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000756147"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 384",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000756148"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 386",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000756149"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 388",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000756150"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 390",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000756151"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165762",
+   "addresses": [
+    "Nieuwe Keizersgracht 94",
+    "Nieuwe Keizersgracht 96",
+    "Nieuwe Keizersgracht 98",
+    "Nieuwe Keizersgracht 100",
+    "Nieuwe Keizersgracht 102",
+    "Nieuwe Keizersgracht 104",
+    "Nieuwe Keizersgracht 106",
+    "Nieuwe Keizersgracht 108",
+    "Nieuwe Keizersgracht 110",
+    "Nieuwe Keizersgracht 112",
+    "Nieuwe Keizersgracht 114",
+    "Nieuwe Keizersgracht 116",
+    "Nieuwe Keizersgracht 118",
+    "Nieuwe Keizersgracht 120",
+    "Nieuwe Keizersgracht 122",
+    "Nieuwe Keizersgracht 124",
+    "Nieuwe Keizersgracht 126",
+    "Nieuwe Keizersgracht 128",
+    "Nieuwe Keizersgracht 130",
+    "Nieuwe Keizersgracht 132",
+    "Nieuwe Keizersgracht 134",
+    "Nieuwe Keizersgracht 136",
+    "Nieuwe Keizersgracht 138",
+    "Nieuwe Keizersgracht 140"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 94",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001027094"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 96",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001027095"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 98",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001027096"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 100",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001027097"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 102",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001027098"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 104",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001027099"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 106",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001027100"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 108",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027101"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 110",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027102"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 112",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010001027104"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 114",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027105"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 116",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001027106"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 118",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027107"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 120",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001027108"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 122",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001027109"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 124",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027110"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 126",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001027112"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 128",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027113"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 130",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027115"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 132",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010001027116"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 134",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027117"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 136",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027118"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 138",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010001027119"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 140",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001027120"
+    }
+   ],
+   "units": 24,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169739",
+   "addresses": [
+    "Nieuwe Keizersgracht 92A",
+    "Nieuwe Keizersgracht 92B",
+    "Nieuwe Keizersgracht 92C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 92A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001019094"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 92B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001019095"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 92C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001019096"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

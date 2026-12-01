@@ -1,0 +1,164 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173731",
+   "addresses": [
+    "Lindengracht 188"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 188",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000724928"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172504",
+   "addresses": [
+    "Lindengracht 186"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 186",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000724924"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172510",
+   "addresses": [
+    "Lindengracht 184"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 184",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000724923"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172511",
+   "addresses": [
+    "Lindengracht 180"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 180-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000724919"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172501",
+   "addresses": [
+    "Lindengracht 168"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 168-H",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000724902"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172502",
+   "addresses": [
+    "Lindengracht 162"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 162",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000724504"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12061328456,
+     "lngLat": [
+      4.8840369,
+      52.380227
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "floor",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172515",
+   "addresses": [
+    "Lindengracht 160"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 160-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001989146"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720811905,
+     "lngLat": [
+      4.8841199,
+      52.3802953
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "160-H",
+      "addr:postcode": "1015KL",
+      "addr:street": "Lindengracht",
+      "amenity": "bar",
+      "check_date": "2024-05-20",
+      "name": "De Kat in de Wijngaert",
+      "opening_hours": "Mo-Th 10:00-01:00, Fr 10:00-03:00, Sa 09:00-03:00, Su 11:00-01:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "street": "Roetersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181276",
+   "addresses": [
+    "Roetersstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roetersstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000948255"
+    },
+    {
+     "address": "Roetersstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012101315"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181277",
+   "addresses": [
+    "Roetersstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roetersstraat 16-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000795471"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181278",
+   "addresses": [
+    "Roetersstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roetersstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000795466"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181273",
+   "addresses": [
+    "Roetersstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Roetersstraat 12-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000795462"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742803490,
+     "lngLat": [
+      4.9104761,
+      52.3634565
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12-H",
+      "addr:postcode": "1018WD",
+      "addr:street": "Roetersstraat",
+      "name": "Coffeeshop Het Ballonnetje",
+      "opening_hours": "Mo-Su 09:00-24:00",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.coffeeshophetballonnetje.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

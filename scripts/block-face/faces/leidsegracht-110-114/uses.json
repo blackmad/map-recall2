@@ -1,0 +1,167 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169868",
+   "addresses": [
+    "Leidsegracht 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 114",
+     "use": "logiesfunctie",
+     "areaM2": 517,
+     "bagId": "0363010000721387"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1342449715,
+     "lngLat": [
+      4.8802527,
+      52.3654973
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "114",
+      "addr:postcode": "1016CT",
+      "addr:street": "Leidsegracht",
+      "check_date": "2023-06-21",
+      "name": "Backstage Hotel",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.backstagehotel.com",
+      "wikidata": "Q111114742"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169869",
+   "addresses": [
+    "Leidsegracht 112",
+    "Leidsegracht 112A",
+    "Leidsegracht 112B",
+    "Leidsegracht 112C",
+    "Leidsegracht 112D",
+    "Leidsegracht 112E",
+    "Leidsegracht 112F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 112-H",
+     "use": "kantoorfunctie",
+     "areaM2": 267,
+     "bagId": "0363010000721379"
+    },
+    {
+     "address": "Leidsegracht 112A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012593759"
+    },
+    {
+     "address": "Leidsegracht 112B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012593760"
+    },
+    {
+     "address": "Leidsegracht 112C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012593761"
+    },
+    {
+     "address": "Leidsegracht 112D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012593762"
+    },
+    {
+     "address": "Leidsegracht 112E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012593763"
+    },
+    {
+     "address": "Leidsegracht 112F",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012593764"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169865",
+   "addresses": [
+    "Leidsegracht 110",
+    "Leidsegracht 110A",
+    "Leidsegracht 110B",
+    "Leidsegracht 110C",
+    "Leidsegracht 110D",
+    "Leidsegracht 110E",
+    "Leidsegracht 110F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 110-H",
+     "use": "kantoorfunctie",
+     "areaM2": 324,
+     "bagId": "0363010000721370"
+    },
+    {
+     "address": "Leidsegracht 110A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012593750"
+    },
+    {
+     "address": "Leidsegracht 110B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012593751"
+    },
+    {
+     "address": "Leidsegracht 110C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012593752"
+    },
+    {
+     "address": "Leidsegracht 110D",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012593753"
+    },
+    {
+     "address": "Leidsegracht 110E",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012593754"
+    },
+    {
+     "address": "Leidsegracht 110F",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012593755"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

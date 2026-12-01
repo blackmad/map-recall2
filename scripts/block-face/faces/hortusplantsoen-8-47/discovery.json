@@ -1,0 +1,208 @@
+{
+ "street": "Hortusplantsoen",
+ "seed": "0363100012183078",
+ "members": [
+  "0363100012182566",
+  "0363100012183076",
+  "0363100012183078"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012182566 (face continues: 170493 170439 183074 183073 183072)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012183078 (face continues: 183077 183070)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164942",
+   "reason": "frontage 38.6 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012165762",
+   "reason": "no frontage on Hortusplantsoen: No footprint edge faces Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012165763",
+   "reason": "frontage 46.2 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012169741",
+   "reason": "frontage 63.6 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012169743",
+   "reason": "sightline to Hortusplantsoen crosses 0363100012169744"
+  },
+  {
+   "pandId": "0363100012169746",
+   "reason": "frontage 44.2 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012169747",
+   "reason": "frontage 34.8 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012169748",
+   "reason": "frontage 63.6 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012169749",
+   "reason": "no frontage on Hortusplantsoen: No footprint edge faces Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012170366",
+   "reason": "frontage 56.9 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012170434",
+   "reason": "no frontage on Hortusplantsoen: No footprint edge faces Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012170435",
+   "reason": "no frontage on Hortusplantsoen: No footprint edge faces Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012170436",
+   "reason": "sightline to Hortusplantsoen crosses 0363100012182566"
+  },
+  {
+   "pandId": "0363100012170437",
+   "reason": "sightline to Hortusplantsoen crosses 0363100012183072"
+  },
+  {
+   "pandId": "0363100012170438",
+   "reason": "sightline to Hortusplantsoen crosses 0363100012183074"
+  },
+  {
+   "pandId": "0363100012170492",
+   "reason": "frontage 68.4 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012170494",
+   "reason": "frontage 68.4 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012181027",
+   "reason": "frontage 43.4 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012181028",
+   "reason": "frontage 34.8 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012181029",
+   "reason": "frontage 68.5 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012181851",
+   "reason": "frontage 74.1 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012181852",
+   "reason": "frontage 65.7 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012181853",
+   "reason": "frontage 64.0 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012181855",
+   "reason": "frontage 60.9 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012181857",
+   "reason": "frontage 40.7 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012183009",
+   "reason": "no frontage on Hortusplantsoen: No footprint edge faces Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012183010",
+   "reason": "no frontage on Hortusplantsoen: No footprint edge faces Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012183011",
+   "reason": "frontage 61.0 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012183065",
+   "reason": "frontage 60.2 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012183066",
+   "reason": "frontage 57.0 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012183067",
+   "reason": "no frontage on Hortusplantsoen: No footprint edge faces Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012183068",
+   "reason": "no frontage on Hortusplantsoen: No footprint edge faces Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012183069",
+   "reason": "no frontage on Hortusplantsoen: No footprint edge faces Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012183079",
+   "reason": "frontage 37.0 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012183080",
+   "reason": "frontage 36.6 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012247448",
+   "reason": "frontage 64.2 m from Hortusplantsoen"
+  },
+  {
+   "pandId": "0363100012169740",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012244423",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012182566",
+   "alongM": -23.4,
+   "widthM": 5.56,
+   "eavesM": 14.45,
+   "roofMaxM": 15.94,
+   "storeys3dbag": 5,
+   "builtYear": 1977,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012183076",
+   "alongM": -11.77,
+   "widthM": 17.7,
+   "eavesM": 14.25,
+   "roofMaxM": 14.28,
+   "storeys3dbag": 5,
+   "builtYear": 1987,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012183078",
+   "alongM": 0,
+   "widthM": 5.83,
+   "eavesM": 15.83,
+   "roofMaxM": 16.6,
+   "storeys3dbag": 5,
+   "builtYear": 1768,
+   "uncertainty": []
+  }
+ ]
+}

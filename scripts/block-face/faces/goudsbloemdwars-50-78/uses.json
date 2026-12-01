@@ -1,0 +1,132 @@
+{
+ "street": "Eerste Goudsbloemdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169664",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 64",
+    "Eerste Goudsbloemdwarsstraat 66",
+    "Eerste Goudsbloemdwarsstraat 68",
+    "Eerste Goudsbloemdwarsstraat 70",
+    "Eerste Goudsbloemdwarsstraat 72",
+    "Eerste Goudsbloemdwarsstraat 74",
+    "Eerste Goudsbloemdwarsstraat 76",
+    "Eerste Goudsbloemdwarsstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989683"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000989685"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000989684"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000544496"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000989679"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000989681"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000989680"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000989682"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173462",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 50",
+    "Eerste Goudsbloemdwarsstraat 52",
+    "Eerste Goudsbloemdwarsstraat 54",
+    "Eerste Goudsbloemdwarsstraat 56",
+    "Eerste Goudsbloemdwarsstraat 58",
+    "Eerste Goudsbloemdwarsstraat 60",
+    "Eerste Goudsbloemdwarsstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000544488"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000989675"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000989677"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000989671"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000989670"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000989673"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000989674"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

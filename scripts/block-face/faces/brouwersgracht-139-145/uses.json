@@ -1,0 +1,108 @@
+{
+ "street": "Brouwersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176443",
+   "addresses": [
+    "Brouwersgracht 139"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 139-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984222"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5599705324,
+     "lngLat": [
+      4.8860898,
+      52.3815364
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2026-04-24",
+      "name": "Tazzina",
+      "opening_hours": "Mo-Fr 08:00-17:30; Sa,Su 09:00-17:30",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176439",
+   "addresses": [
+    "Brouwersgracht 141"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 141",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000597025"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176437",
+   "addresses": [
+    "Brouwersgracht 143"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 143-H",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010000597026"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176438",
+   "addresses": [
+    "Brouwersgracht 145"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 145-H",
+     "use": "winkelfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000597029"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10861041003,
+     "lngLat": [
+      4.8859022,
+      52.3816455
+     ],
+     "tags": {
+      "name": "Artwear Jordaan",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

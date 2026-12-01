@@ -1,0 +1,604 @@
+{
+ "street": "Nieuwe Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171619",
+   "addresses": [
+    "Nieuwe Kerkstraat 1A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 1A-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000756258"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171681",
+   "addresses": [
+    "Nieuwe Kerkstraat 1B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 1B-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001994148"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182203",
+   "addresses": [
+    "Nieuwe Kerkstraat 1C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 1C-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000756266"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182204",
+   "addresses": [
+    "Nieuwe Kerkstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 3-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000756274"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 3",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010011872226"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9655404847,
+     "lngLat": [
+      4.9036768,
+      52.3638656
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "wikidata": "Q111549285"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171682",
+   "addresses": [
+    "Nieuwe Kerkstraat 5",
+    "Nieuwe Kerkstraat 5E",
+    "Nieuwe Kerkstraat 5G",
+    "Nieuwe Kerkstraat 5K",
+    "Nieuwe Kerkstraat 5B",
+    "Nieuwe Kerkstraat 5D",
+    "Nieuwe Kerkstraat 5F",
+    "Nieuwe Kerkstraat 5A",
+    "Nieuwe Kerkstraat 5C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 5-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000756281"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010011872231"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 5G",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010011872233"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 5K",
+     "use": "winkelfunctie",
+     "areaM2": 108,
+     "bagId": "0363010011872234"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011872228"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011872230"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 5F",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010011872232"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010011872227"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010011872229"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4997776929,
+     "lngLat": [
+      4.9037635,
+      52.3639114
+     ],
+     "tags": {
+      "amenity": "dojo",
+      "check_date": "2024-08-18",
+      "name": "Under Ground",
+      "website": "https://www.undergroundcrew.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171683",
+   "addresses": [
+    "Nieuwe Kerkstraat 7",
+    "Nieuwe Kerkstraat 7A",
+    "Nieuwe Kerkstraat 7B",
+    "Nieuwe Kerkstraat 7C",
+    "Nieuwe Kerkstraat 7D",
+    "Nieuwe Kerkstraat 7E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 7-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000756289"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 7A",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010011872235"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010011872236"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011872237"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010011872238"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010011872239"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171623",
+   "addresses": [
+    "Nieuwe Kerkstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000984142"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012087364"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012159916"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171624",
+   "addresses": [
+    "Nieuwe Kerkstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 11-H",
+     "use": "winkelfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001172383"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742802104,
+     "lngLat": [
+      4.9039632,
+      52.363946
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11-H",
+      "addr:postcode": "1018DW",
+      "addr:street": "Nieuwe Kerkstraat",
+      "check_date": "2024-08-18",
+      "name": "Yindee Wellness Massage",
+      "opening_hours": "Tu-Th 11:00-22:00; Fr-Mo 10:00-22:00",
+      "phone": "+31 20 770 6675",
+      "shop": "massage",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://yindeewellnessmassage.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171680",
+   "addresses": [
+    "Nieuwe Kerkstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000756304"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165500",
+   "addresses": [
+    "Nieuwe Kerkstraat 21A",
+    "Nieuwe Kerkstraat 21C",
+    "Nieuwe Kerkstraat 21B",
+    "Nieuwe Kerkstraat 21D",
+    "Nieuwe Kerkstraat 23C",
+    "Nieuwe Kerkstraat 23D",
+    "Nieuwe Kerkstraat 23A",
+    "Nieuwe Kerkstraat 23B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000756326"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000756328"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000756336"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000756337"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000756327"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000756329"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000756334"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000756335"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165499",
+   "addresses": [
+    "Nieuwe Kerkstraat 25A",
+    "Nieuwe Kerkstraat 25B",
+    "Nieuwe Kerkstraat 25C",
+    "Nieuwe Kerkstraat 25D",
+    "Nieuwe Kerkstraat 27B",
+    "Nieuwe Kerkstraat 27C",
+    "Nieuwe Kerkstraat 27D",
+    "Nieuwe Kerkstraat 27A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000756338"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000756339"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000756340"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000756341"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000756346"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000756347"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 27D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000756348"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000756345"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170853",
+   "addresses": [
+    "Nieuwe Kerkstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000756352"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170857",
+   "addresses": [
+    "Nieuwe Kerkstraat 31",
+    "Nieuwe Kerkstraat 33A",
+    "Nieuwe Kerkstraat 33C",
+    "Nieuwe Kerkstraat 33E",
+    "Nieuwe Kerkstraat 33G",
+    "Nieuwe Kerkstraat 33B",
+    "Nieuwe Kerkstraat 33D",
+    "Nieuwe Kerkstraat 33F",
+    "Nieuwe Kerkstraat 33H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000756354"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000756361"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000756363"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 33E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000756365"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 33G",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000756367"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000756362"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 33D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000756364"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 33F",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000756366"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 33H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000756368"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170854",
+   "addresses": [
+    "Nieuwe Kerkstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000996813"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170855",
+   "addresses": [
+    "Nieuwe Kerkstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000996814"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181966",
+   "addresses": [
+    "Nieuwe Kerkstraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000996815"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181965",
+   "addresses": [
+    "Nieuwe Kerkstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000996816"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,369 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173505",
+   "addresses": [
+    "Marnixstraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 100-H",
+     "use": "winkelfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000736979"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743653436,
+     "lngLat": [
+      4.8792326,
+      52.3789157
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "100-H",
+      "addr:postcode": "1015VZ",
+      "addr:street": "Marnixstraat",
+      "name": "Slagerij Rief",
+      "shop": "supermarket",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174985",
+   "addresses": [
+    "Marnixstraat 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 98-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000736967"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174986",
+   "addresses": [
+    "Marnixstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 96-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000736955"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174987",
+   "addresses": [
+    "Marnixstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 94-H",
+     "use": "industriefunctie",
+     "areaM2": 76,
+     "bagId": "0363010000736943"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743670785,
+     "lngLat": [
+      4.8793428,
+      52.3790803
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "94-H",
+      "addr:postcode": "1015VZ",
+      "addr:street": "Marnixstraat",
+      "name": "De Schans",
+      "opening_hours": "Mo-Sa 12:00-20:00",
+      "shop": "tobacco",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174988",
+   "addresses": [
+    "Marnixstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 92-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 47,
+     "bagId": "0363010003684217"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168303",
+   "addresses": [
+    "Marnixstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 90-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001020703"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168306",
+   "addresses": [
+    "Marnixstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 88-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000736908"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173512",
+   "addresses": [
+    "Marnixstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 86-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000736897"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11160428687,
+     "lngLat": [
+      4.879479,
+      52.3792788
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "86",
+      "addr:postcode": "1015VX",
+      "addr:street": "Marnixstraat",
+      "amenity": "restaurant",
+      "check_date:opening_hours": "2025-05-14",
+      "cuisine": "thai",
+      "name": "Sonkran",
+      "opening_hours": "We-Su 16:00-21:30",
+      "phone": "+31 20 320 4562",
+      "website": "https://www.songkran.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174066",
+   "addresses": [
+    "Marnixstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 84-H",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010011259449"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174171",
+   "addresses": [
+    "Marnixstraat 78",
+    "Marnixstraat 80",
+    "Marnixstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 82-H",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000975366"
+    },
+    {
+     "address": "Marnixstraat 80-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000966064"
+    },
+    {
+     "address": "Marnixstraat 78-H",
+     "use": "winkelfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000966063"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743669628,
+     "lngLat": [
+      4.879556,
+      52.379436
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "80-H",
+      "addr:postcode": "1015VX",
+      "addr:street": "Marnixstraat",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174170",
+   "addresses": [
+    "Marnixstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 76-H",
+     "use": "winkelfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000736852"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743670684,
+     "lngLat": [
+      4.8796333,
+      52.3795335
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "76",
+      "addr:street": "Marnixstraat",
+      "name": "Coffeeshop Bronx",
+      "opening_hours": "10:00-24:00",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174172",
+   "addresses": [
+    "Marnixstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 74-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000736838"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743668776,
+     "lngLat": [
+      4.8796701,
+      52.3795902
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "74-H",
+      "addr:postcode": "1015VX",
+      "addr:street": "Marnixstraat",
+      "check_date:opening_hours": "2025-05-14",
+      "contact:facebook": "https://www.facebook.com/CoffeeshoptKeteltje/",
+      "contact:instagram": "https://www.instagram.com/coffeeshopketeltje/",
+      "name": "Coffeeshop 't Keteltje",
+      "opening_hours": "09:00-01:00",
+      "phone": "+31 20 622 6998",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11724549213,
+     "lngLat": [
+      4.8797171,
+      52.379654
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  }
+ ]
+}

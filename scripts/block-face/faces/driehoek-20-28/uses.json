@@ -1,0 +1,76 @@
+{
+ "street": "Driehoekstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176788",
+   "addresses": [
+    "Driehoekstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000626687"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176787",
+   "addresses": [
+    "Driehoekstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 24-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000992753"
+    },
+    {
+     "address": "Driehoekstraat 24-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000992754"
+    },
+    {
+     "address": "Driehoekstraat 24-H",
+     "use": "kantoorfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000992738"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176776",
+   "addresses": [
+    "Driehoekstraat 20",
+    "Driehoekstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 20-H",
+     "use": "industriefunctie",
+     "areaM2": 78,
+     "bagId": "0363010000626677"
+    },
+    {
+     "address": "Driehoekstraat 22-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000971485"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

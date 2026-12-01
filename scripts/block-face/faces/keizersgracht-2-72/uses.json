@@ -1,0 +1,535 @@
+{
+ "street": "Nieuwe Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180922",
+   "addresses": [
+    "Nieuwe Keizersgracht 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 46-H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000756052"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 46-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963506"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181961",
+   "addresses": [
+    "Nieuwe Keizersgracht 28A",
+    "Nieuwe Keizersgracht 28B",
+    "Nieuwe Keizersgracht 30A",
+    "Nieuwe Keizersgracht 30B",
+    "Nieuwe Keizersgracht 32B",
+    "Nieuwe Keizersgracht 32A",
+    "Nieuwe Keizersgracht 34A",
+    "Nieuwe Keizersgracht 34B",
+    "Nieuwe Keizersgracht 34C",
+    "Nieuwe Keizersgracht 34D",
+    "Nieuwe Keizersgracht 36A",
+    "Nieuwe Keizersgracht 36B",
+    "Nieuwe Keizersgracht 38B",
+    "Nieuwe Keizersgracht 38A",
+    "Nieuwe Keizersgracht 40A",
+    "Nieuwe Keizersgracht 40B",
+    "Nieuwe Keizersgracht 42B",
+    "Nieuwe Keizersgracht 42A",
+    "Nieuwe Keizersgracht 42C",
+    "Nieuwe Keizersgracht 44C",
+    "Nieuwe Keizersgracht 44E",
+    "Nieuwe Keizersgracht 44A",
+    "Nieuwe Keizersgracht 44B",
+    "Nieuwe Keizersgracht 44D",
+    "Nieuwe Keizersgracht 44F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 44C",
+     "use": "woonfunctie",
+     "areaM2": 12,
+     "bagId": "0363010001027526"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 44E",
+     "use": "woonfunctie",
+     "areaM2": 12,
+     "bagId": "0363010001027527"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 28A",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027264"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 28B",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027265"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 30A",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027266"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 30B",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027268"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 32B",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027269"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 32A",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027270"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 34A",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027271"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 34B",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027272"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 34C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001027273"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 34D",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010001027274"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 36A",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027275"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 36B",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027276"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 38B",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027277"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 38A",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027278"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 40A",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027279"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 40B",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027280"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 42B",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010001027281"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 44A",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010001027283"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 44B",
+     "use": "woonfunctie",
+     "areaM2": 14,
+     "bagId": "0363010001027284"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 44D",
+     "use": "woonfunctie",
+     "areaM2": 12,
+     "bagId": "0363010001027286"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 44F",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010012065384"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 42C",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010012079355"
+    }
+   ],
+   "units": 26,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181962",
+   "addresses": [
+    "Nieuwe Keizersgracht 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 26",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 607,
+     "bagId": "0363010000755993"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742806792,
+     "lngLat": [
+      4.9039004,
+      52.3646165
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1018DS",
+      "addr:street": "Nieuwe Keizersgracht",
+      "email": "Adolesce@xs4all.nl",
+      "internet_access": "wlan",
+      "name": "Hotel Adolesce",
+      "operator": "Kees Wuurman",
+      "phone": "+31 20 626 3959",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "hotel",
+      "website": "http://nl.adolesce.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180909",
+   "addresses": [
+    "Nieuwe Keizersgracht 24A",
+    "Nieuwe Keizersgracht 24C",
+    "Nieuwe Keizersgracht 24B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 24A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000755989"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 24C",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000755991"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 24B",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001019735"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180910",
+   "addresses": [
+    "Nieuwe Keizersgracht 22A",
+    "Nieuwe Keizersgracht 22B",
+    "Nieuwe Keizersgracht 22C",
+    "Nieuwe Keizersgracht 22D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 22A",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000755981"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 22B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000755982"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 22C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000755983"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 22D",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000755985"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181974",
+   "addresses": [
+    "Nieuwe Keizersgracht 20A",
+    "Nieuwe Keizersgracht 20B",
+    "Nieuwe Keizersgracht 20C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 20A",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010001022619"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 20B",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010001022620"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 20C",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001022621"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180912",
+   "addresses": [
+    "Nieuwe Keizersgracht 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 18-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000755967"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180915",
+   "addresses": [
+    "Nieuwe Keizersgracht 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 16",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 382,
+     "bagId": "0363010000755966"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 441754254,
+     "lngLat": [
+      4.9035195,
+      52.3645431
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1018DR",
+      "addr:street": "Nieuwe Keizersgracht",
+      "alt_name": "Hotel Hermitage",
+      "email": "info@hotelhermitageamsterdam.nl",
+      "name": "Hermitage Hotel",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "hotel",
+      "website": "https://www.hotelhermitage.nl/en/",
+      "wikidata": "Q111114810"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171685",
+   "addresses": [
+    "Nieuwe Keizersgracht 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 14",
+     "use": "woonfunctie",
+     "areaM2": 199,
+     "bagId": "0363010000755965"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181755",
+   "addresses": [
+    "Nieuwe Keizersgracht 12A",
+    "Nieuwe Keizersgracht 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 12A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001009698"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 12B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001009701"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100100092375",
+   "addresses": [
+    "Nieuwe Keizersgracht 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 10-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000755951"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181754",
+   "addresses": [
+    "Nieuwe Keizersgracht 6",
+    "Nieuwe Keizersgracht 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 8",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001009056"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181756",
+   "addresses": [
+    "Nieuwe Keizersgracht 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 4",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000752823"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181762",
+   "addresses": [
+    "Nieuwe Keizersgracht 2",
+    "Nieuwe Keizersgracht 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 2A-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000955118"
+    },
+    {
+     "address": "Amstel 53",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010001001834"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 264575281,
+     "lngLat": [
+      4.9028231,
+      52.3644288
+     ],
+     "tags": {
+      "amenity": "post_box",
+      "check_date": "2021-04-27",
+      "collection_times": "Mo-Fr 17:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

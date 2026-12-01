@@ -1,0 +1,104 @@
+{
+ "street": "Nieuwe Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180948",
+   "addresses": [
+    "Nieuwe Kerkstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 126",
+     "use": "industriefunctie,kantoorfunctie,onderwijsfunctie",
+     "areaM2": 1235,
+     "bagId": "0363010003761662"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170363",
+   "addresses": [
+    "Nieuwe Kerkstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 124",
+     "use": "kantoorfunctie",
+     "areaM2": 239,
+     "bagId": "0363010000944769"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742803568,
+     "lngLat": [
+      4.9077925,
+      52.3644795
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "124",
+      "addr:postcode": "1018VM",
+      "addr:street": "Nieuwe Kerkstraat",
+      "amenity": "community_centre",
+      "community_centre": "ontmoetingscentrum_voor_ouderen",
+      "name": "Soop",
+      "opening_hours": "Mo-Fr 11:00-14:00",
+      "phone": "+31 20 422 3152",
+      "source": "BAG",
+      "source:date": "2014-03-24"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170362",
+   "addresses": [
+    "Nieuwe Kerkstraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 122",
+     "use": "onderwijsfunctie,woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001005256"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10840046631,
+     "lngLat": [
+      4.9075933,
+      52.3644876
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "122",
+      "addr:postcode": "1018VM",
+      "addr:street": "Nieuwe Kerkstraat",
+      "amenity": "music_school",
+      "name": "Muziekschool Amsterdam - Centrum/Oost",
+      "opening_hours": "Mo-Fr 08:30-17:00",
+      "website": "https://www.muziekschoolamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

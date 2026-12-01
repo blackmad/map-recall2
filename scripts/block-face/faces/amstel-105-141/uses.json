@@ -1,0 +1,520 @@
+{
+ "street": "Amstel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182176",
+   "addresses": [
+    "Amstel 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 105-H",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010001029802"
+    },
+    {
+     "address": "Amstel 105",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012601638"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182177",
+   "addresses": [
+    "Amstel 107",
+    "Amstel 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 107-H",
+     "use": "logiesfunctie",
+     "areaM2": 861,
+     "bagId": "0363010000566690"
+    },
+    {
+     "address": "Amstel 111",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000566695"
+    },
+    {
+     "address": "Amstel 107-H",
+     "use": "logiesfunctie",
+     "areaM2": 2610,
+     "bagId": "0363010011950775"
+    },
+    {
+     "address": "Amstel 111",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 318,
+     "bagId": "0363010012601639"
+    },
+    {
+     "address": "Nieuwe Prinsengracht 6",
+     "use": "logiesfunctie,bijeenkomstfunctie",
+     "areaM2": 5914,
+     "bagId": "0363010012573406"
+    },
+    {
+     "address": "Nieuwe Prinsengracht 4",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 251,
+     "bagId": "0363010012601641"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 416031707,
+     "lngLat": [
+      4.9037722,
+      52.3626403
+     ],
+     "tags": {
+      "name": "The Bridge Hotel",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182172",
+   "addresses": [
+    "Amstel 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 113-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000566697"
+    },
+    {
+     "address": "Amstel 113-H",
+     "use": "kantoorfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012601640"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165489",
+   "addresses": [
+    "Amstel 115",
+    "Amstel 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 115",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 516,
+     "bagId": "0363010000566706"
+    },
+    {
+     "address": "Amstel 125",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 3835,
+     "bagId": "0363010001042100"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 178910348,
+     "lngLat": [
+      4.9039264,
+      52.3623349
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:street": "Amstel",
+      "amenity": "theatre",
+      "name": "Koninklijk Theater Carré",
+      "name:en": "Royal Theater Carré",
+      "note": "Koninklijk Theater Carré / Royal Theatre Carré",
+      "panoramax": "0260f6ed-f469-414e-b520-ceba8c042850",
+      "phone:NL": "0900 2525255",
+      "website": "https://www.theatercarre.nl",
+      "wheelchair": "yes",
+      "wikidata": "Q1106490",
+      "wikimedia_commons": "Category:Koninklijk Theater Carré",
+      "wikipedia": "nl:Koninklijk Theater Carré"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182166",
+   "addresses": [
+    "Amstel 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 127",
+     "use": "kantoorfunctie",
+     "areaM2": 186,
+     "bagId": "0363010000995964"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182165",
+   "addresses": [
+    "Amstel 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 129",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000566739"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182169",
+   "addresses": [
+    "Amstel 131A",
+    "Amstel 131B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 131A",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000566744"
+    },
+    {
+     "address": "Amstel 131B",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000566745"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182168",
+   "addresses": [
+    "Amstel 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 133-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000566751"
+    },
+    {
+     "address": "Amstel 133-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000566752"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4997612727,
+     "lngLat": [
+      4.9040371,
+      52.3620231
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Bistro De Carrékelder",
+      "opening_hours:signed": "no",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182171",
+   "addresses": [
+    "Amstel 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 135",
+     "use": "winkelfunctie",
+     "areaM2": 1645,
+     "bagId": "0363010000810165"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4997612726,
+     "lngLat": [
+      4.9040783,
+      52.3619731
+     ],
+     "tags": {
+      "name": "Intercodam",
+      "opening_hours": "Tu-Fr 10:00-17:30; Sa 10:00-17:00",
+      "shop": "bathroom_furnishing"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182167",
+   "addresses": [
+    "Amstel 135A",
+    "Amstel 135B",
+    "Amstel 135C",
+    "Amstel 135D",
+    "Amstel 135E",
+    "Amstel 135F",
+    "Amstel 135G",
+    "Amstel 137",
+    "Amstel 137A",
+    "Amstel 137B",
+    "Amstel 137C",
+    "Amstel 137D",
+    "Amstel 137E",
+    "Amstel 137F",
+    "Amstel 139",
+    "Amstel 139A",
+    "Amstel 139B",
+    "Amstel 139C",
+    "Amstel 139E",
+    "Amstel 139F",
+    "Amstel 139D",
+    "Amstel 141",
+    "Amstel 141A",
+    "Amstel 141B",
+    "Amstel 141C",
+    "Amstel 141D",
+    "Amstel 141E",
+    "Amstel 141F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 135A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000566756"
+    },
+    {
+     "address": "Amstel 135B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000566757"
+    },
+    {
+     "address": "Amstel 135C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000566758"
+    },
+    {
+     "address": "Amstel 135D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000566759"
+    },
+    {
+     "address": "Amstel 135E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000566760"
+    },
+    {
+     "address": "Amstel 135F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000566761"
+    },
+    {
+     "address": "Amstel 135G",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000566767"
+    },
+    {
+     "address": "Amstel 137",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000566769"
+    },
+    {
+     "address": "Amstel 137A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000566770"
+    },
+    {
+     "address": "Amstel 137B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000566771"
+    },
+    {
+     "address": "Amstel 137C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000566772"
+    },
+    {
+     "address": "Amstel 137D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000566773"
+    },
+    {
+     "address": "Amstel 137E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000566774"
+    },
+    {
+     "address": "Amstel 137F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000566775"
+    },
+    {
+     "address": "Amstel 139",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000566778"
+    },
+    {
+     "address": "Amstel 139A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000566779"
+    },
+    {
+     "address": "Amstel 139B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000566780"
+    },
+    {
+     "address": "Amstel 139C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000566781"
+    },
+    {
+     "address": "Amstel 139E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000566782"
+    },
+    {
+     "address": "Amstel 139F",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000566783"
+    },
+    {
+     "address": "Amstel 141",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000566788"
+    },
+    {
+     "address": "Amstel 141A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000566789"
+    },
+    {
+     "address": "Amstel 141B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000566790"
+    },
+    {
+     "address": "Amstel 141D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000566792"
+    },
+    {
+     "address": "Amstel 141E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000566793"
+    },
+    {
+     "address": "Amstel 141F",
+     "use": "kantoorfunctie",
+     "areaM2": 865,
+     "bagId": "0363010000566794"
+    },
+    {
+     "address": "Amstel 139D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000737599"
+    }
+   ],
+   "units": 29,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742804458,
+     "lngLat": [
+      4.9042105,
+      52.3617507
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "141F",
+      "addr:postcode": "1018EP",
+      "addr:street": "Amstel",
+      "email": "info@bakkerspees.nl",
+      "it:sales": "software",
+      "name": "Bakker & Spees",
+      "office": "it",
+      "phone": "+31 20 638 1489",
+      "website": "https://www.bakkerspees.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "street": "Tweede Goudsbloemdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172503",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001020643"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172494",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 26-H",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000550408"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720813063,
+     "lngLat": [
+      4.884078,
+      52.3804212
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26-H",
+      "addr:postcode": "1015JZ",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "amenity": "fast_food",
+      "cuisine": "sandwich",
+      "name": "Leauf",
+      "opening_hours": "Mo-Su 10:30-17:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172495",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 24-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000550405"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720812887,
+     "lngLat": [
+      4.8841998,
+      52.3804925
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1015JX",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "name": "J&J Law",
+      "office": "lawyer",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    },
+    {
+     "type": "node",
+     "id": 2720813011,
+     "lngLat": [
+      4.8840664,
+      52.3804607
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24-H",
+      "addr:postcode": "1015JZ",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "name": "Som Tam Thai",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172493",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 22-H",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000550399"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720812935,
+     "lngLat": [
+      4.8840408,
+      52.3805058
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22-H",
+      "addr:postcode": "1015JZ",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "check_date": "2024-05-20",
+      "name": "Erdim",
+      "shop": "greengrocer",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172490",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 20-H",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000550394"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720812842,
+     "lngLat": [
+      4.8840232,
+      52.3805566
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20-H",
+      "addr:postcode": "1015JZ",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "name": "Saint-jean",
+      "office": "company",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

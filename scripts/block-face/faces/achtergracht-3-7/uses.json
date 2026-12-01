@@ -1,0 +1,57 @@
+{
+ "street": "Nieuwe Achtergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170844",
+   "addresses": [
+    "Nieuwe Achtergracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Onbekendegracht 17",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000761462"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170845",
+   "addresses": [
+    "Nieuwe Achtergracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 5-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000755025"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170843",
+   "addresses": [
+    "Nieuwe Achtergracht 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 7-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000755029"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

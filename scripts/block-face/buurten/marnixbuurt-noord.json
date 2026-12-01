@@ -1,0 +1,6374 @@
+{
+ "buurt": "Marnixbuurt-Noord",
+ "code": "AB01",
+ "identificatie": "03630980000025",
+ "slug": "marnixbuurt-noord",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   120489.349,
+   488088.834
+  ],
+  [
+   120407.281,
+   487880.732
+  ],
+  [
+   120373.935,
+   487893.388
+  ],
+  [
+   120394.75,
+   487947.775
+  ],
+  [
+   120338.664,
+   487970.252
+  ],
+  [
+   120456.205,
+   488271.405
+  ],
+  [
+   120456.979,
+   488278.447
+  ],
+  [
+   120455.76,
+   488284.845
+  ],
+  [
+   120440.848,
+   488312.398
+  ],
+  [
+   120437.563,
+   488322.985
+  ],
+  [
+   120436.909,
+   488329.256
+  ],
+  [
+   120437.329,
+   488337.08
+  ],
+  [
+   120438.677,
+   488343.291
+  ],
+  [
+   120441.569,
+   488350.659
+  ],
+  [
+   120446.141,
+   488358.202
+  ],
+  [
+   120453.339,
+   488365.781
+  ],
+  [
+   120473.341,
+   488378.584
+  ],
+  [
+   120489.162,
+   488391.987
+  ],
+  [
+   120499.657,
+   488403.749
+  ],
+  [
+   120510.984,
+   488420.676
+  ],
+  [
+   120518.581,
+   488436.647
+  ],
+  [
+   120581.443,
+   488599.89
+  ],
+  [
+   120640.429,
+   488570.984
+  ],
+  [
+   120645.398,
+   488567.542
+  ],
+  [
+   120667.493,
+   488546.071
+  ],
+  [
+   120669.391,
+   488540.505
+  ],
+  [
+   120489.349,
+   488088.834
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "marnixplantsoen-2-2",
+   "street": "Eerste Marnixplantsoen",
+   "side": "even",
+   "seed": "0363100012173375",
+   "members": [
+    "0363100012173375"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 3.5
+  },
+  {
+   "id": "marnixkade-4-4",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012172802",
+   "members": [
+    "0363100012172802"
+   ],
+   "numbers": [
+    4,
+    4
+   ],
+   "lengthM": 4.7
+  },
+  {
+   "id": "marnixkade-6-6",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173744",
+   "members": [
+    "0363100012173744"
+   ],
+   "numbers": [
+    6,
+    6
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "marnixkade-8-8",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173742",
+   "members": [
+    "0363100012173742"
+   ],
+   "numbers": [
+    8,
+    8
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-10-10",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012172880",
+   "members": [
+    "0363100012172880"
+   ],
+   "numbers": [
+    10,
+    10
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-12-12",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173739",
+   "members": [
+    "0363100012173739"
+   ],
+   "numbers": [
+    12,
+    12
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-14-14",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173737",
+   "members": [
+    "0363100012173737"
+   ],
+   "numbers": [
+    14,
+    14
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-16-16",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173741",
+   "members": [
+    "0363100012173741"
+   ],
+   "numbers": [
+    16,
+    16
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-18-18",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012168711",
+   "members": [
+    "0363100012168711"
+   ],
+   "numbers": [
+    18,
+    18
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-20-20",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012168682",
+   "members": [
+    "0363100012168682"
+   ],
+   "numbers": [
+    20,
+    20
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-22-22",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012168678",
+   "members": [
+    "0363100012168678"
+   ],
+   "numbers": [
+    22,
+    22
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-24-24",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012168674",
+   "members": [
+    "0363100012168674"
+   ],
+   "numbers": [
+    24,
+    24
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-26-26",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012168672",
+   "members": [
+    "0363100012168672"
+   ],
+   "numbers": [
+    26,
+    26
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-28-28",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173445",
+   "members": [
+    "0363100012173445"
+   ],
+   "numbers": [
+    28,
+    28
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-30-30",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173381",
+   "members": [
+    "0363100012173381"
+   ],
+   "numbers": [
+    30,
+    30
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "marnixkade-40-40",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173357",
+   "members": [
+    "0363100012173357"
+   ],
+   "numbers": [
+    40,
+    40
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "marnixkade-42-42",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173369",
+   "members": [
+    "0363100012173369"
+   ],
+   "numbers": [
+    42,
+    42
+   ],
+   "lengthM": 6.1
+  },
+  {
+   "id": "marnixkade-44-44",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173367",
+   "members": [
+    "0363100012173367"
+   ],
+   "numbers": [
+    44,
+    44
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "marnixkade-46-46",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173365",
+   "members": [
+    "0363100012173365"
+   ],
+   "numbers": [
+    46,
+    46
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "marnixkade-48-48",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012168363",
+   "members": [
+    "0363100012168363"
+   ],
+   "numbers": [
+    48,
+    48
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-50-50",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012168361",
+   "members": [
+    "0363100012168361"
+   ],
+   "numbers": [
+    50,
+    50
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "marnixkade-52-52",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012168357",
+   "members": [
+    "0363100012168357"
+   ],
+   "numbers": [
+    52,
+    52
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "marnixkade-54-54",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012168355",
+   "members": [
+    "0363100012168355"
+   ],
+   "numbers": [
+    54,
+    54
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-56-56",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012174067",
+   "members": [
+    "0363100012174067"
+   ],
+   "numbers": [
+    56,
+    56
+   ],
+   "lengthM": 6.1
+  },
+  {
+   "id": "marnixkade-58-58",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012174071",
+   "members": [
+    "0363100012174071"
+   ],
+   "numbers": [
+    58,
+    58
+   ],
+   "lengthM": 5.7
+  },
+  {
+   "id": "marnixkade-60-60",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012174069",
+   "members": [
+    "0363100012174069"
+   ],
+   "numbers": [
+    60,
+    60
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "marnixkade-64-64",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012571346",
+   "members": [
+    "0363100012571346"
+   ],
+   "numbers": [
+    64,
+    64
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "marnixkade-66-66",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173510",
+   "members": [
+    "0363100012173510"
+   ],
+   "numbers": [
+    66,
+    66
+   ],
+   "lengthM": 6.5
+  },
+  {
+   "id": "marnixkade-68-68",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012168302",
+   "members": [
+    "0363100012168302"
+   ],
+   "numbers": [
+    68,
+    68
+   ],
+   "lengthM": 6.5
+  },
+  {
+   "id": "marnixkade-70-70",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012174984",
+   "members": [
+    "0363100012174984"
+   ],
+   "numbers": [
+    70,
+    70
+   ],
+   "lengthM": 5.7
+  },
+  {
+   "id": "marnixkade-72-72",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012173504",
+   "members": [
+    "0363100012173504"
+   ],
+   "numbers": [
+    72,
+    72
+   ],
+   "lengthM": 6.2
+  },
+  {
+   "id": "marnixkade-74-74",
+   "street": "Marnixkade",
+   "side": "even",
+   "seed": "0363100012174990",
+   "members": [
+    "0363100012174990",
+    "0363100012174991"
+   ],
+   "numbers": [
+    74,
+    74
+   ],
+   "lengthM": 12.5
+  },
+  {
+   "id": "marnixkade-3-3",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012172803",
+   "members": [
+    "0363100012172803"
+   ],
+   "numbers": [
+    3,
+    3
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "marnixkade-5-5",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012172801",
+   "members": [
+    "0363100012172801"
+   ],
+   "numbers": [
+    5,
+    5
+   ],
+   "lengthM": 4.9
+  },
+  {
+   "id": "marnixkade-7-7",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173743",
+   "members": [
+    "0363100012173743"
+   ],
+   "numbers": [
+    7,
+    7
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-9-9",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173734",
+   "members": [
+    "0363100012173734"
+   ],
+   "numbers": [
+    9,
+    9
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-11-11",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173740",
+   "members": [
+    "0363100012173740"
+   ],
+   "numbers": [
+    11,
+    11
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-13-13",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173738",
+   "members": [
+    "0363100012173738"
+   ],
+   "numbers": [
+    13,
+    13
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-15-15",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173736",
+   "members": [
+    "0363100012173736"
+   ],
+   "numbers": [
+    15,
+    15
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-17-17",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012168714",
+   "members": [
+    "0363100012168714"
+   ],
+   "numbers": [
+    17,
+    17
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-19-19",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012172070",
+   "members": [
+    "0363100012172070"
+   ],
+   "numbers": [
+    19,
+    19
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-21-21",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012168680",
+   "members": [
+    "0363100012168680"
+   ],
+   "numbers": [
+    21,
+    21
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-23-23",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012168671",
+   "members": [
+    "0363100012168671"
+   ],
+   "numbers": [
+    23,
+    23
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-25-25",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012168673",
+   "members": [
+    "0363100012168673"
+   ],
+   "numbers": [
+    25,
+    25
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-27-27",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173446",
+   "members": [
+    "0363100012173446"
+   ],
+   "numbers": [
+    27,
+    27
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-29-29",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173382",
+   "members": [
+    "0363100012173382"
+   ],
+   "numbers": [
+    29,
+    29
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-31-31",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173380",
+   "members": [
+    "0363100012173380"
+   ],
+   "numbers": [
+    31,
+    31
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "marnixkade-33-39",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012169467",
+   "members": [
+    "0363100012169467",
+    "0363100012173358"
+   ],
+   "numbers": [
+    33,
+    39
+   ],
+   "lengthM": 41.4
+  },
+  {
+   "id": "marnixkade-41-41",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173363",
+   "members": [
+    "0363100012173363"
+   ],
+   "numbers": [
+    41,
+    41
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-43-43",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173368",
+   "members": [
+    "0363100012173368"
+   ],
+   "numbers": [
+    43,
+    43
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "marnixkade-45-45",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173366",
+   "members": [
+    "0363100012173366"
+   ],
+   "numbers": [
+    45,
+    45
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-47-47",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012168364",
+   "members": [
+    "0363100012168364"
+   ],
+   "numbers": [
+    47,
+    47
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-49-49",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012168362",
+   "members": [
+    "0363100012168362"
+   ],
+   "numbers": [
+    49,
+    49
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "marnixkade-51-51",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012168358",
+   "members": [
+    "0363100012168358"
+   ],
+   "numbers": [
+    51,
+    51
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-53-53",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012168359",
+   "members": [
+    "0363100012168359"
+   ],
+   "numbers": [
+    53,
+    53
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "marnixkade-55-55",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012174068",
+   "members": [
+    "0363100012174068"
+   ],
+   "numbers": [
+    55,
+    55
+   ],
+   "lengthM": 5.8
+  },
+  {
+   "id": "marnixkade-57-57",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012174072",
+   "members": [
+    "0363100012174072"
+   ],
+   "numbers": [
+    57,
+    57
+   ],
+   "lengthM": 5.9
+  },
+  {
+   "id": "marnixkade-59-59",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012174070",
+   "members": [
+    "0363100012174070"
+   ],
+   "numbers": [
+    59,
+    59
+   ],
+   "lengthM": 6
+  },
+  {
+   "id": "marnixkade-61-63",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173506",
+   "members": [
+    "0363100012173506",
+    "0363100012173509"
+   ],
+   "numbers": [
+    61,
+    63
+   ],
+   "lengthM": 18.7
+  },
+  {
+   "id": "marnixkade-65-65",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173511",
+   "members": [
+    "0363100012173511"
+   ],
+   "numbers": [
+    65,
+    65
+   ],
+   "lengthM": 18.4
+  },
+  {
+   "id": "marnixkade-67-67",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012168307",
+   "members": [
+    "0363100012168307"
+   ],
+   "numbers": [
+    67,
+    67
+   ],
+   "lengthM": 5.7
+  },
+  {
+   "id": "marnixkade-69-69",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012174909",
+   "members": [
+    "0363100012174909"
+   ],
+   "numbers": [
+    69,
+    69
+   ],
+   "lengthM": 6.1
+  },
+  {
+   "id": "marnixkade-71-71",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012174910",
+   "members": [
+    "0363100012174910"
+   ],
+   "numbers": [
+    71,
+    71
+   ],
+   "lengthM": 6.1
+  },
+  {
+   "id": "marnixkade-73-73",
+   "street": "Marnixkade",
+   "side": "odd",
+   "seed": "0363100012173500",
+   "members": [
+    "0363100012173501",
+    "0363100012173500"
+   ],
+   "numbers": [
+    73,
+    73
+   ],
+   "lengthM": 12.7
+  },
+  {
+   "id": "marnixplein-2-2",
+   "street": "Marnixplein",
+   "side": "even",
+   "seed": "0363100012174813",
+   "members": [
+    "0363100012174813"
+   ],
+   "numbers": [
+    2,
+    2
+   ],
+   "lengthM": 10.4
+  },
+  {
+   "id": "marnixplein-2-8",
+   "street": "Marnixplein",
+   "side": "even",
+   "seed": "0363100012174906",
+   "members": [
+    "0363100012168305",
+    "0363100012168300",
+    "0363100012174907",
+    "0363100012174906"
+   ],
+   "numbers": [
+    2,
+    8
+   ],
+   "lengthM": 38.4
+  },
+  {
+   "id": "marnixplein-10-12",
+   "street": "Marnixplein",
+   "side": "even",
+   "seed": "0363100012173498",
+   "members": [
+    "0363100012173499",
+    "0363100012173498"
+   ],
+   "numbers": [
+    10,
+    12
+   ],
+   "lengthM": 14
+  },
+  {
+   "id": "marnix-2-8",
+   "street": "Marnixstraat",
+   "side": "even",
+   "seed": "0363100012168723",
+   "members": [
+    "0363100012172805",
+    "0363100012172806",
+    "0363100012168723"
+   ],
+   "numbers": [
+    2,
+    8
+   ],
+   "lengthM": 33.1
+  },
+  {
+   "id": "marnix-14-38",
+   "street": "Marnixstraat",
+   "side": "even",
+   "seed": "0363100012172804",
+   "members": [
+    "0363100012168679",
+    "0363100012172793",
+    "0363100012172794",
+    "0363100012172790",
+    "0363100012172791",
+    "0363100012172792",
+    "0363100012172069",
+    "0363100012168681",
+    "0363100012173735",
+    "0363100012172808",
+    "0363100012172799",
+    "0363100012172800",
+    "0363100012172804"
+   ],
+   "numbers": [
+    14,
+    38
+   ],
+   "lengthM": 151.1,
+   "dropped": [
+    "0363100012168679",
+    "0363100012172793",
+    "0363100012172794",
+    "0363100012172790"
+   ]
+  },
+  {
+   "id": "marnix-46-72",
+   "street": "Marnixstraat",
+   "side": "even",
+   "seed": "0363100012169468",
+   "members": [
+    "0363100012168356",
+    "0363100012168360",
+    "0363100012173256",
+    "0363100012173257",
+    "0363100012168365",
+    "0363100012173275",
+    "0363100012173370",
+    "0363100012173371",
+    "0363100012173374",
+    "0363100012173277",
+    "0363100012173356",
+    "0363100012173359",
+    "0363100012173360",
+    "0363100012169468"
+   ],
+   "numbers": [
+    46,
+    72
+   ],
+   "lengthM": 165.3,
+   "dropped": [
+    "0363100012168356",
+    "0363100012168360",
+    "0363100012173256",
+    "0363100012173257",
+    "0363100012168365"
+   ]
+  },
+  {
+   "id": "marnix-74-100",
+   "street": "Marnixstraat",
+   "side": "even",
+   "seed": "0363100012174172",
+   "members": [
+    "0363100012173505",
+    "0363100012174985",
+    "0363100012174986",
+    "0363100012174987",
+    "0363100012174988",
+    "0363100012168303",
+    "0363100012168306",
+    "0363100012173512",
+    "0363100012174066",
+    "0363100012174171",
+    "0363100012174170",
+    "0363100012174172"
+   ],
+   "numbers": [
+    74,
+    100
+   ],
+   "lengthM": 84.4
+  },
+  {
+   "id": "marnix-102-104",
+   "street": "Marnixstraat",
+   "side": "even",
+   "seed": "0363100012185764",
+   "members": [
+    "0363100012185767",
+    "0363100012185766",
+    "0363100012185765",
+    "0363100012185764"
+   ],
+   "numbers": [
+    102,
+    104
+   ],
+   "lengthM": 19.3
+  },
+  {
+   "id": "marnix-104-104",
+   "street": "Marnixstraat",
+   "side": "even",
+   "seed": "0363100012174992",
+   "members": [
+    "0363100012174992"
+   ],
+   "numbers": [
+    104,
+    104
+   ],
+   "lengthM": 1.3
+  },
+  {
+   "id": "marnix-1-121",
+   "street": "Marnixstraat",
+   "side": "odd",
+   "seed": "0363100012168725",
+   "members": [
+    "0363100012168725",
+    "0363100012168724",
+    "0363100012172807",
+    "0363100012173745",
+    "0363100012184744",
+    "0363100012168722",
+    "0363100012172798",
+    "0363100012172598",
+    "0363100012172597",
+    "0363100012172080",
+    "0363100012172600",
+    "0363100012172599",
+    "0363100012172789",
+    "0363100012172788",
+    "0363100012172787",
+    "0363100012172786",
+    "0363100012172601",
+    "0363100012168677",
+    "0363100012173335",
+    "0363100012173334",
+    "0363100012173333",
+    "0363100012173332",
+    "0363100012173254",
+    "0363100012173338",
+    "0363100012173337",
+    "0363100012173336",
+    "0363100012169469",
+    "0363100012168634",
+    "0363100012168633",
+    "0363100012169696",
+    "0363100012169695",
+    "0363100012169697",
+    "0363100012173378",
+    "0363100012173377",
+    "0363100012173376",
+    "0363100012169693",
+    "0363100012173362"
+   ],
+   "numbers": [
+    1,
+    121
+   ],
+   "lengthM": 315.5,
+   "dropped": [
+    "0363100012172798",
+    "0363100012172598",
+    "0363100012172597",
+    "0363100012172080",
+    "0363100012172600",
+    "0363100012172599",
+    "0363100012172789",
+    "0363100012172788",
+    "0363100012172787",
+    "0363100012172786",
+    "0363100012172601",
+    "0363100012168677",
+    "0363100012173335",
+    "0363100012173334",
+    "0363100012173333",
+    "0363100012173332",
+    "0363100012173254",
+    "0363100012173338",
+    "0363100012173337",
+    "0363100012173336",
+    "0363100012169469",
+    "0363100012168634",
+    "0363100012168633",
+    "0363100012169696",
+    "0363100012169695",
+    "0363100012169697",
+    "0363100012173378",
+    "0363100012173377",
+    "0363100012173376",
+    "0363100012169693",
+    "0363100012173362"
+   ]
+  },
+  {
+   "id": "marnix-125-213",
+   "street": "Marnixstraat",
+   "side": "odd",
+   "seed": "0363100012173278",
+   "members": [
+    "0363100012173278",
+    "0363100012173276",
+    "0363100012173373",
+    "0363100012173372",
+    "0363100012169399",
+    "0363100012169398",
+    "0363100012173178",
+    "0363100012173177",
+    "0363100012173176",
+    "0363100012173175",
+    "0363100012173174",
+    "0363100012173179",
+    "0363100012173255",
+    "0363100012168354",
+    "0363100012168313",
+    "0363100012168304",
+    "0363100012173503"
+   ],
+   "numbers": [
+    125,
+    213
+   ],
+   "lengthM": 282.3,
+   "dropped": [
+    "0363100012173177",
+    "0363100012173176",
+    "0363100012173175",
+    "0363100012173174",
+    "0363100012173179",
+    "0363100012173255",
+    "0363100012168354",
+    "0363100012168313",
+    "0363100012168304",
+    "0363100012173503"
+   ]
+  },
+  {
+   "id": "gieters-1-5",
+   "street": "Nieuwe Gietersstraat",
+   "side": "odd",
+   "seed": "0363100012174989",
+   "members": [
+    "0363100012174989",
+    "0363100012173497",
+    "0363100012173502"
+   ],
+   "numbers": [
+    1,
+    5
+   ],
+   "lengthM": 22.5
+  },
+  {
+   "id": "willems-2-14",
+   "street": "Nieuwe Willemsstraat",
+   "side": "even",
+   "seed": "0363100012173364",
+   "members": [
+    "0363100012173361",
+    "0363100012173364"
+   ],
+   "numbers": [
+    2,
+    14
+   ],
+   "lengthM": 15.9
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012173375",
+   "street": "Eerste Marnixplantsoen",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1986,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 3.5,
+   "eavesM": 3.4,
+   "ridgeM": 3.6,
+   "roofMaxM": 3.5,
+   "normal": [
+    -0.657,
+    -0.754
+   ],
+   "frontMidRD": [
+    120490.92,
+    488275.52
+   ]
+  },
+  {
+   "pandId": "0363100012172803",
+   "street": "Marnixkade",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 16.2,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120588.91,
+    488538.38
+   ]
+  },
+  {
+   "pandId": "0363100012172802",
+   "street": "Marnixkade",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.7,
+   "eavesM": 16.2,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.3,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120586.98,
+    488533.47
+   ]
+  },
+  {
+   "pandId": "0363100012172801",
+   "street": "Marnixkade",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.9,
+   "eavesM": 16.4,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120585.22,
+    488529
+   ]
+  },
+  {
+   "pandId": "0363100012173744",
+   "street": "Marnixkade",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.6,
+   "ridgeM": 17.8,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.927,
+    0.374
+   ],
+   "frontMidRD": [
+    120579.7,
+    488514.8
+   ]
+  },
+  {
+   "pandId": "0363100012173743",
+   "street": "Marnixkade",
+   "numbers": [
+    7
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1891,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.6,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.927,
+    0.374
+   ],
+   "frontMidRD": [
+    120577.49,
+    488509.32
+   ]
+  },
+  {
+   "pandId": "0363100012173742",
+   "street": "Marnixkade",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.6,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120575.35,
+    488503.94
+   ]
+  },
+  {
+   "pandId": "0363100012173734",
+   "street": "Marnixkade",
+   "numbers": [
+    9
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.7,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120573.23,
+    488498.55
+   ]
+  },
+  {
+   "pandId": "0363100012172880",
+   "street": "Marnixkade",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.8,
+   "ridgeM": 17.9,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120571.11,
+    488493.16
+   ]
+  },
+  {
+   "pandId": "0363100012173740",
+   "street": "Marnixkade",
+   "numbers": [
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.8,
+   "ridgeM": 18,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120569,
+    488487.77
+   ]
+  },
+  {
+   "pandId": "0363100012173739",
+   "street": "Marnixkade",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.6,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.7,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120566.88,
+    488482.38
+   ]
+  },
+  {
+   "pandId": "0363100012173738",
+   "street": "Marnixkade",
+   "numbers": [
+    13
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 14.6,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.7,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120564.77,
+    488476.98
+   ]
+  },
+  {
+   "pandId": "0363100012173737",
+   "street": "Marnixkade",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.8,
+   "ridgeM": 17.8,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.93,
+    0.366
+   ],
+   "frontMidRD": [
+    120562.74,
+    488471.55
+   ]
+  },
+  {
+   "pandId": "0363100012173736",
+   "street": "Marnixkade",
+   "numbers": [
+    15
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.7,
+   "ridgeM": 17.8,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.93,
+    0.366
+   ],
+   "frontMidRD": [
+    120560.62,
+    488466.16
+   ]
+  },
+  {
+   "pandId": "0363100012173741",
+   "street": "Marnixkade",
+   "numbers": [
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.6,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.93,
+    0.366
+   ],
+   "frontMidRD": [
+    120558.49,
+    488460.76
+   ]
+  },
+  {
+   "pandId": "0363100012168714",
+   "street": "Marnixkade",
+   "numbers": [
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120556.37,
+    488455.37
+   ]
+  },
+  {
+   "pandId": "0363100012168711",
+   "street": "Marnixkade",
+   "numbers": [
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120554.24,
+    488449.98
+   ]
+  },
+  {
+   "pandId": "0363100012172070",
+   "street": "Marnixkade",
+   "numbers": [
+    19
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.3,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120552.11,
+    488444.59
+   ]
+  },
+  {
+   "pandId": "0363100012168682",
+   "street": "Marnixkade",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.3,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.93,
+    0.366
+   ],
+   "frontMidRD": [
+    120549.99,
+    488439.19
+   ]
+  },
+  {
+   "pandId": "0363100012168680",
+   "street": "Marnixkade",
+   "numbers": [
+    21
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.3,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120547.86,
+    488433.8
+   ]
+  },
+  {
+   "pandId": "0363100012168678",
+   "street": "Marnixkade",
+   "numbers": [
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.3,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120545.74,
+    488428.42
+   ]
+  },
+  {
+   "pandId": "0363100012168671",
+   "street": "Marnixkade",
+   "numbers": [
+    23
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.4,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120543.62,
+    488423.03
+   ]
+  },
+  {
+   "pandId": "0363100012168674",
+   "street": "Marnixkade",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.93,
+    0.366
+   ],
+   "frontMidRD": [
+    120541.5,
+    488417.65
+   ]
+  },
+  {
+   "pandId": "0363100012168673",
+   "street": "Marnixkade",
+   "numbers": [
+    25
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120539.37,
+    488412.26
+   ]
+  },
+  {
+   "pandId": "0363100012168672",
+   "street": "Marnixkade",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.8,
+   "roofMaxM": 18,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120537.25,
+    488406.86
+   ]
+  },
+  {
+   "pandId": "0363100012173446",
+   "street": "Marnixkade",
+   "numbers": [
+    27
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 0,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120535.13,
+    488401.47
+   ]
+  },
+  {
+   "pandId": "0363100012173445",
+   "street": "Marnixkade",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120533.01,
+    488396.09
+   ]
+  },
+  {
+   "pandId": "0363100012173382",
+   "street": "Marnixkade",
+   "numbers": [
+    29
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120530.89,
+    488390.7
+   ]
+  },
+  {
+   "pandId": "0363100012173381",
+   "street": "Marnixkade",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.5,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120528.83,
+    488385.23
+   ]
+  },
+  {
+   "pandId": "0363100012173380",
+   "street": "Marnixkade",
+   "numbers": [
+    31
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.6,
+   "ridgeM": 17.7,
+   "roofMaxM": 18.1,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120526.68,
+    488379.74
+   ]
+  },
+  {
+   "pandId": "0363100012169467",
+   "street": "Marnixkade",
+   "numbers": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 20,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 35.6,
+   "eavesM": 13.5,
+   "ridgeM": 18.4,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120475.41,
+    488249.73
+   ]
+  },
+  {
+   "pandId": "0363100012173358",
+   "street": "Marnixkade",
+   "numbers": [
+    39
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.6,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.928,
+    0.372
+   ],
+   "frontMidRD": [
+    120467.71,
+    488230.48
+   ]
+  },
+  {
+   "pandId": "0363100012173357",
+   "street": "Marnixkade",
+   "numbers": [
+    40
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.5,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.928,
+    0.372
+   ],
+   "frontMidRD": [
+    120465.56,
+    488225.05
+   ]
+  },
+  {
+   "pandId": "0363100012173363",
+   "street": "Marnixkade",
+   "numbers": [
+    41
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.6,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.937,
+    0.349
+   ],
+   "frontMidRD": [
+    120463.49,
+    488219.59
+   ]
+  },
+  {
+   "pandId": "0363100012173369",
+   "street": "Marnixkade",
+   "numbers": [
+    42
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.6,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120461.37,
+    488214.03
+   ]
+  },
+  {
+   "pandId": "0363100012173368",
+   "street": "Marnixkade",
+   "numbers": [
+    43
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.4,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120459.17,
+    488208.48
+   ]
+  },
+  {
+   "pandId": "0363100012173367",
+   "street": "Marnixkade",
+   "numbers": [
+    44
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.4,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.93,
+    0.369
+   ],
+   "frontMidRD": [
+    120456.96,
+    488202.98
+   ]
+  },
+  {
+   "pandId": "0363100012173366",
+   "street": "Marnixkade",
+   "numbers": [
+    45
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.4,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120454.7,
+    488197.58
+   ]
+  },
+  {
+   "pandId": "0363100012173365",
+   "street": "Marnixkade",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.4,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120452.54,
+    488192.09
+   ]
+  },
+  {
+   "pandId": "0363100012168364",
+   "street": "Marnixkade",
+   "numbers": [
+    47
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120450.38,
+    488186.59
+   ]
+  },
+  {
+   "pandId": "0363100012168363",
+   "street": "Marnixkade",
+   "numbers": [
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.4,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120448.23,
+    488181.18
+   ]
+  },
+  {
+   "pandId": "0363100012168362",
+   "street": "Marnixkade",
+   "numbers": [
+    49
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1005,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.4,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.925,
+    0.381
+   ],
+   "frontMidRD": [
+    120446.08,
+    488175.7
+   ]
+  },
+  {
+   "pandId": "0363100012168361",
+   "street": "Marnixkade",
+   "numbers": [
+    50
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.4,
+   "ridgeM": 17.8,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120443.93,
+    488170.12
+   ]
+  },
+  {
+   "pandId": "0363100012168358",
+   "street": "Marnixkade",
+   "numbers": [
+    51
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.4,
+   "ridgeM": 17.7,
+   "roofMaxM": 18.2,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120441.77,
+    488164.63
+   ]
+  },
+  {
+   "pandId": "0363100012168357",
+   "street": "Marnixkade",
+   "numbers": [
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.4,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120439.6,
+    488159.14
+   ]
+  },
+  {
+   "pandId": "0363100012168359",
+   "street": "Marnixkade",
+   "numbers": [
+    53
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.6,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120437.31,
+    488153.56
+   ]
+  },
+  {
+   "pandId": "0363100012168355",
+   "street": "Marnixkade",
+   "numbers": [
+    54
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.8,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120435.15,
+    488148.09
+   ]
+  },
+  {
+   "pandId": "0363100012174068",
+   "street": "Marnixkade",
+   "numbers": [
+    55
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 13.5,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.929,
+    0.371
+   ],
+   "frontMidRD": [
+    120433.09,
+    488142.66
+   ]
+  },
+  {
+   "pandId": "0363100012174067",
+   "street": "Marnixkade",
+   "numbers": [
+    56
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.4,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.929,
+    0.371
+   ],
+   "frontMidRD": [
+    120430.89,
+    488137.13
+   ]
+  },
+  {
+   "pandId": "0363100012174072",
+   "street": "Marnixkade",
+   "numbers": [
+    57
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 14.4,
+   "ridgeM": 18.6,
+   "roofMaxM": 18.5,
+   "normal": [
+    -0.929,
+    0.37
+   ],
+   "frontMidRD": [
+    120428.65,
+    488131.56
+   ]
+  },
+  {
+   "pandId": "0363100012174071",
+   "street": "Marnixkade",
+   "numbers": [
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14.4,
+   "ridgeM": 18.6,
+   "roofMaxM": 18.6,
+   "normal": [
+    -0.929,
+    0.37
+   ],
+   "frontMidRD": [
+    120426.49,
+    488126.15
+   ]
+  },
+  {
+   "pandId": "0363100012174070",
+   "street": "Marnixkade",
+   "numbers": [
+    59
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.5,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.929,
+    0.371
+   ],
+   "frontMidRD": [
+    120424.19,
+    488120.71
+   ]
+  },
+  {
+   "pandId": "0363100012174069",
+   "street": "Marnixkade",
+   "numbers": [
+    60
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.3,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.929,
+    0.37
+   ],
+   "frontMidRD": [
+    120421.96,
+    488115.13
+   ]
+  },
+  {
+   "pandId": "0363100012173506",
+   "street": "Marnixkade",
+   "numbers": [
+    61,
+    62
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1900,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 12.7,
+   "eavesM": 13.5,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.926,
+    0.376
+   ],
+   "frontMidRD": [
+    120414.83,
+    488097.21
+   ]
+  },
+  {
+   "pandId": "0363100012173509",
+   "street": "Marnixkade",
+   "numbers": [
+    63
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1881,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.5,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120411.37,
+    488088.54
+   ]
+  },
+  {
+   "pandId": "0363100012571346",
+   "street": "Marnixkade",
+   "numbers": [
+    64
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.7,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120409.18,
+    488083.01
+   ]
+  },
+  {
+   "pandId": "0363100012173511",
+   "street": "Marnixkade",
+   "numbers": [
+    65
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1874,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 18.4,
+   "eavesM": 10.6,
+   "ridgeM": 14.1,
+   "roofMaxM": 14.1,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120404.73,
+    488071.72
+   ]
+  },
+  {
+   "pandId": "0363100012173510",
+   "street": "Marnixkade",
+   "numbers": [
+    66
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 13.6,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    -0.933,
+    0.359
+   ],
+   "frontMidRD": [
+    120400.17,
+    488060.13
+   ]
+  },
+  {
+   "pandId": "0363100012168307",
+   "street": "Marnixkade",
+   "numbers": [
+    67
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1882,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 14,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.933,
+    0.359
+   ],
+   "frontMidRD": [
+    120397.97,
+    488054.4
+   ]
+  },
+  {
+   "pandId": "0363100012168302",
+   "street": "Marnixkade",
+   "numbers": [
+    68
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1884,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.5,
+   "eavesM": 13.5,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120395.75,
+    488048.7
+   ]
+  },
+  {
+   "pandId": "0363100012174909",
+   "street": "Marnixkade",
+   "numbers": [
+    69
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.7,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120393.45,
+    488042.84
+   ]
+  },
+  {
+   "pandId": "0363100012174984",
+   "street": "Marnixkade",
+   "numbers": [
+    70
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1876,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 13.8,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.2,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120391.3,
+    488037.36
+   ]
+  },
+  {
+   "pandId": "0363100012174910",
+   "street": "Marnixkade",
+   "numbers": [
+    71
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 14.1,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.925,
+    0.381
+   ],
+   "frontMidRD": [
+    120389.08,
+    488031.87
+   ]
+  },
+  {
+   "pandId": "0363100012173504",
+   "street": "Marnixkade",
+   "numbers": [
+    72
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 13.8,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120386.8,
+    488026.18
+   ]
+  },
+  {
+   "pandId": "0363100012173500",
+   "street": "Marnixkade",
+   "numbers": [
+    73
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 15.6,
+   "ridgeM": 15.7,
+   "roofMaxM": 15.6,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120375.33,
+    487996.98
+   ]
+  },
+  {
+   "pandId": "0363100012173501",
+   "street": "Marnixkade",
+   "numbers": [
+    73
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 15.7,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.7,
+   "normal": [
+    -0.931,
+    0.364
+   ],
+   "frontMidRD": [
+    120377.64,
+    488002.85
+   ]
+  },
+  {
+   "pandId": "0363100012174990",
+   "street": "Marnixkade",
+   "numbers": [
+    74
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 15.5,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120373.03,
+    487991.17
+   ]
+  },
+  {
+   "pandId": "0363100012174991",
+   "street": "Marnixkade",
+   "numbers": [
+    74
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 15.4,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.932,
+    0.362
+   ],
+   "frontMidRD": [
+    120370.72,
+    487985.31
+   ]
+  },
+  {
+   "pandId": "0363100012174813",
+   "street": "Marnixplein",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 4,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 10.4,
+   "eavesM": 14.5,
+   "ridgeM": 18.8,
+   "roofMaxM": 18.8,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120395.85,
+    487914.68
+   ]
+  },
+  {
+   "pandId": "0363100012174906",
+   "street": "Marnixplein",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 11.5,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120399.4,
+    487923.91
+   ]
+  },
+  {
+   "pandId": "0363100012174907",
+   "street": "Marnixplein",
+   "numbers": [
+    4
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10,
+   "eavesM": 11.7,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.4,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120405.54,
+    487937.95
+   ]
+  },
+  {
+   "pandId": "0363100012168300",
+   "street": "Marnixplein",
+   "numbers": [
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.3,
+   "eavesM": 11.7,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.5,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120408.96,
+    487947.48
+   ]
+  },
+  {
+   "pandId": "0363100012168305",
+   "street": "Marnixplein",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1891,
+   "storeys3dbag": 5,
+   "units": 11,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.7,
+   "eavesM": 11.7,
+   "ridgeM": 15.8,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.929,
+    0.37
+   ],
+   "frontMidRD": [
+    120412.94,
+    487958.24
+   ]
+  },
+  {
+   "pandId": "0363100012173498",
+   "street": "Marnixplein",
+   "numbers": [
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.2,
+   "eavesM": 15.1,
+   "ridgeM": 16.1,
+   "roofMaxM": 16.1,
+   "normal": [
+    -0.37,
+    -0.929
+   ],
+   "frontMidRD": [
+    120378.39,
+    487969.91
+   ]
+  },
+  {
+   "pandId": "0363100012173499",
+   "street": "Marnixplein",
+   "numbers": [
+    12
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.8,
+   "eavesM": 15.2,
+   "ridgeM": 15.4,
+   "roofMaxM": 15.2,
+   "normal": [
+    -0.378,
+    -0.926
+   ],
+   "frontMidRD": [
+    120371.92,
+    487972.51
+   ]
+  },
+  {
+   "pandId": "0363100012168725",
+   "street": "Marnixstraat",
+   "numbers": [
+    1,
+    3,
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1980,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.2,
+   "eavesM": 13,
+   "ridgeM": 13.2,
+   "roofMaxM": 13,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120641.99,
+    488537.86
+   ]
+  },
+  {
+   "pandId": "0363100012168723",
+   "street": "Marnixstraat",
+   "numbers": [
+    2
+   ],
+   "otherStreets": {
+    "Marnixkade": [
+     1
+    ]
+   },
+   "side": "even",
+   "builtYear": 1883,
+   "storeys3dbag": 3,
+   "units": 2,
+   "groundUses": [
+    "logiesfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 19.2,
+   "eavesM": 11.6,
+   "ridgeM": 15,
+   "roofMaxM": 18.7,
+   "normal": [
+    0.93,
+    -0.369
+   ],
+   "frontMidRD": [
+    120621.36,
+    488543.68
+   ]
+  },
+  {
+   "pandId": "0363100012172806",
+   "street": "Marnixstraat",
+   "numbers": [
+    4,
+    6
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 9.3,
+   "eavesM": 14.3,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.3,
+   "normal": [
+    0.93,
+    -0.368
+   ],
+   "frontMidRD": [
+    120615.08,
+    488524.52
+   ]
+  },
+  {
+   "pandId": "0363100012168724",
+   "street": "Marnixstraat",
+   "numbers": [
+    7,
+    9,
+    11
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1980,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.2,
+   "eavesM": 12.7,
+   "ridgeM": 13,
+   "roofMaxM": 12.8,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120636.41,
+    488523.77
+   ]
+  },
+  {
+   "pandId": "0363100012172805",
+   "street": "Marnixstraat",
+   "numbers": [
+    8
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 4.6,
+   "eavesM": 14.3,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.3,
+   "normal": [
+    0.93,
+    -0.368
+   ],
+   "frontMidRD": [
+    120612.51,
+    488518.03
+   ]
+  },
+  {
+   "pandId": "0363100012172807",
+   "street": "Marnixstraat",
+   "numbers": [
+    13,
+    15,
+    17
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1980,
+   "storeys3dbag": 4,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.3,
+   "eavesM": 12.8,
+   "ridgeM": 13,
+   "roofMaxM": 12.9,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120630.76,
+    488509.62
+   ]
+  },
+  {
+   "pandId": "0363100012172804",
+   "street": "Marnixstraat",
+   "numbers": [
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.7,
+   "eavesM": 10.7,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.2,
+   "normal": [
+    0.93,
+    -0.366
+   ],
+   "frontMidRD": [
+    120605.8,
+    488501.32
+   ]
+  },
+  {
+   "pandId": "0363100012172800",
+   "street": "Marnixstraat",
+   "numbers": [
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 10.8,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.93,
+    -0.366
+   ],
+   "frontMidRD": [
+    120601.56,
+    488490.49
+   ]
+  },
+  {
+   "pandId": "0363100012172799",
+   "street": "Marnixstraat",
+   "numbers": [
+    18
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 11,
+   "ridgeM": 14.6,
+   "roofMaxM": 14.6,
+   "normal": [
+    0.93,
+    -0.366
+   ],
+   "frontMidRD": [
+    120597.36,
+    488479.72
+   ]
+  },
+  {
+   "pandId": "0363100012173745",
+   "street": "Marnixstraat",
+   "numbers": [
+    19,
+    21,
+    35
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1995,
+   "storeys3dbag": 0,
+   "units": 14,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 8,
+   "eavesM": 13.6,
+   "ridgeM": 22.4,
+   "roofMaxM": 22.4,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120623.56,
+    488491.5
+   ]
+  },
+  {
+   "pandId": "0363100012172808",
+   "street": "Marnixstraat",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 10.9,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120593.21,
+    488468.9
+   ]
+  },
+  {
+   "pandId": "0363100012173735",
+   "street": "Marnixstraat",
+   "numbers": [
+    22
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 10.9,
+   "ridgeM": 14.5,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.93,
+    -0.366
+   ],
+   "frontMidRD": [
+    120588.96,
+    488458.12
+   ]
+  },
+  {
+   "pandId": "0363100012184744",
+   "street": "Marnixstraat",
+   "numbers": [
+    23,
+    37,
+    39,
+    41
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1994,
+   "storeys3dbag": 5,
+   "units": 9,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 14.5,
+   "eavesM": 13.6,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120619.43,
+    488481.03
+   ]
+  },
+  {
+   "pandId": "0363100012168681",
+   "street": "Marnixstraat",
+   "numbers": [
+    24
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 10.9,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120584.67,
+    488447.36
+   ]
+  },
+  {
+   "pandId": "0363100012168722",
+   "street": "Marnixstraat",
+   "numbers": [
+    25,
+    27,
+    43,
+    45,
+    47,
+    49,
+    51
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1994,
+   "storeys3dbag": 5,
+   "units": 24,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 31,
+   "eavesM": 13.6,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120611.11,
+    488459.86
+   ]
+  },
+  {
+   "pandId": "0363100012172069",
+   "street": "Marnixstraat",
+   "numbers": [
+    26
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 10.8,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.93,
+    -0.366
+   ],
+   "frontMidRD": [
+    120580.47,
+    488436.55
+   ]
+  },
+  {
+   "pandId": "0363100012172792",
+   "street": "Marnixstraat",
+   "numbers": [
+    28
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 10.7,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120576.22,
+    488425.76
+   ]
+  },
+  {
+   "pandId": "0363100012172798",
+   "street": "Marnixstraat",
+   "numbers": [
+    29,
+    53,
+    55
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.1,
+   "eavesM": 13.6,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120602.87,
+    488438.88
+   ]
+  },
+  {
+   "pandId": "0363100012172791",
+   "street": "Marnixstraat",
+   "numbers": [
+    30
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 10.7,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120571.97,
+    488414.99
+   ]
+  },
+  {
+   "pandId": "0363100012172598",
+   "street": "Marnixstraat",
+   "numbers": [
+    31,
+    57,
+    59
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.1,
+   "eavesM": 13.6,
+   "ridgeM": 16.4,
+   "roofMaxM": 16.4,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120597.71,
+    488425.78
+   ]
+  },
+  {
+   "pandId": "0363100012172790",
+   "street": "Marnixstraat",
+   "numbers": [
+    32
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 10.8,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.93,
+    -0.366
+   ],
+   "frontMidRD": [
+    120567.73,
+    488404.21
+   ]
+  },
+  {
+   "pandId": "0363100012172597",
+   "street": "Marnixstraat",
+   "numbers": [
+    33,
+    61,
+    63
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1993,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 14.2,
+   "eavesM": 16.5,
+   "ridgeM": 16.5,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.931,
+    0.364
+   ],
+   "frontMidRD": [
+    120592.53,
+    488412.61
+   ]
+  },
+  {
+   "pandId": "0363100012172794",
+   "street": "Marnixstraat",
+   "numbers": [
+    34
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.5,
+   "eavesM": 10.7,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.93,
+    -0.366
+   ],
+   "frontMidRD": [
+    120563.48,
+    488393.41
+   ]
+  },
+  {
+   "pandId": "0363100012172793",
+   "street": "Marnixstraat",
+   "numbers": [
+    36
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.6,
+   "eavesM": 10.7,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120559.24,
+    488382.65
+   ]
+  },
+  {
+   "pandId": "0363100012168679",
+   "street": "Marnixstraat",
+   "numbers": [
+    38
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 10.5,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.1,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120554.94,
+    488371.75
+   ]
+  },
+  {
+   "pandId": "0363100012169468",
+   "street": "Marnixstraat",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 3,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 12,
+   "eavesM": 10.8,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.2,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120506.79,
+    488249.98
+   ]
+  },
+  {
+   "pandId": "0363100012173360",
+   "street": "Marnixstraat",
+   "numbers": [
+    48
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.8,
+   "eavesM": 10.8,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120502.44,
+    488238.88
+   ]
+  },
+  {
+   "pandId": "0363100012173359",
+   "street": "Marnixstraat",
+   "numbers": [
+    50
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.8,
+   "eavesM": 10.7,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.931,
+    -0.364
+   ],
+   "frontMidRD": [
+    120498.12,
+    488227.88
+   ]
+  },
+  {
+   "pandId": "0363100012173356",
+   "street": "Marnixstraat",
+   "numbers": [
+    52
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.7,
+   "eavesM": 10,
+   "ridgeM": 13.5,
+   "roofMaxM": 13.5,
+   "normal": [
+    0.929,
+    -0.371
+   ],
+   "frontMidRD": [
+    120493.8,
+    488216.94
+   ]
+  },
+  {
+   "pandId": "0363100012173277",
+   "street": "Marnixstraat",
+   "numbers": [
+    54
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 5,
+   "units": 7,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.8,
+   "eavesM": 10.9,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120489.55,
+    488205.96
+   ]
+  },
+  {
+   "pandId": "0363100012173374",
+   "street": "Marnixstraat",
+   "numbers": [
+    56
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.7,
+   "eavesM": 10.9,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120485.13,
+    488195.05
+   ]
+  },
+  {
+   "pandId": "0363100012173371",
+   "street": "Marnixstraat",
+   "numbers": [
+    58
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.8,
+   "eavesM": 10.8,
+   "ridgeM": 14.2,
+   "roofMaxM": 14.2,
+   "normal": [
+    0.932,
+    -0.363
+   ],
+   "frontMidRD": [
+    120480.81,
+    488184.1
+   ]
+  },
+  {
+   "pandId": "0363100012173370",
+   "street": "Marnixstraat",
+   "numbers": [
+    60
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.8,
+   "eavesM": 10.6,
+   "ridgeM": 14.1,
+   "roofMaxM": 14.1,
+   "normal": [
+    0.931,
+    -0.365
+   ],
+   "frontMidRD": [
+    120476.47,
+    488173.12
+   ]
+  },
+  {
+   "pandId": "0363100012173275",
+   "street": "Marnixstraat",
+   "numbers": [
+    62
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 10.8,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.929,
+    -0.37
+   ],
+   "frontMidRD": [
+    120472.16,
+    488162.09
+   ]
+  },
+  {
+   "pandId": "0363100012168365",
+   "street": "Marnixstraat",
+   "numbers": [
+    64
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.7,
+   "eavesM": 10.9,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.929,
+    -0.371
+   ],
+   "frontMidRD": [
+    120467.85,
+    488151.08
+   ]
+  },
+  {
+   "pandId": "0363100012172080",
+   "street": "Marnixstraat",
+   "numbers": [
+    65
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1891,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 14,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.933,
+    0.36
+   ],
+   "frontMidRD": [
+    120588.81,
+    488403.11
+   ]
+  },
+  {
+   "pandId": "0363100012173257",
+   "street": "Marnixstraat",
+   "numbers": [
+    66
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.7,
+   "eavesM": 10.9,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.93,
+    -0.368
+   ],
+   "frontMidRD": [
+    120463.42,
+    488140.21
+   ]
+  },
+  {
+   "pandId": "0363100012172600",
+   "street": "Marnixstraat",
+   "numbers": [
+    67
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1956,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.2,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120586.57,
+    488397.43
+   ]
+  },
+  {
+   "pandId": "0363100012173256",
+   "street": "Marnixstraat",
+   "numbers": [
+    68
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.9,
+   "eavesM": 10.9,
+   "ridgeM": 14.3,
+   "roofMaxM": 14.3,
+   "normal": [
+    0.93,
+    -0.368
+   ],
+   "frontMidRD": [
+    120459.07,
+    488129.22
+   ]
+  },
+  {
+   "pandId": "0363100012172599",
+   "street": "Marnixstraat",
+   "numbers": [
+    69
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 15,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120584.38,
+    488391.86
+   ]
+  },
+  {
+   "pandId": "0363100012168360",
+   "street": "Marnixstraat",
+   "numbers": [
+    70
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 11.7,
+   "eavesM": 10.9,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.4,
+   "normal": [
+    0.93,
+    -0.369
+   ],
+   "frontMidRD": [
+    120454.67,
+    488118.25
+   ]
+  },
+  {
+   "pandId": "0363100012172789",
+   "street": "Marnixstraat",
+   "numbers": [
+    71
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 15.1,
+   "ridgeM": 17.8,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120582.2,
+    488386.28
+   ]
+  },
+  {
+   "pandId": "0363100012168356",
+   "street": "Marnixstraat",
+   "numbers": [
+    72
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1872,
+   "storeys3dbag": 4,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12,
+   "eavesM": 11.2,
+   "ridgeM": 14.4,
+   "roofMaxM": 14.5,
+   "normal": [
+    0.93,
+    -0.368
+   ],
+   "frontMidRD": [
+    120450.43,
+    488107.15
+   ]
+  },
+  {
+   "pandId": "0363100012172788",
+   "street": "Marnixstraat",
+   "numbers": [
+    73
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.9,
+   "ridgeM": 17.5,
+   "roofMaxM": 17.5,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120580.01,
+    488380.7
+   ]
+  },
+  {
+   "pandId": "0363100012174172",
+   "street": "Marnixstraat",
+   "numbers": [
+    74
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.5,
+   "ridgeM": 17,
+   "roofMaxM": 17,
+   "normal": [
+    0.929,
+    -0.37
+   ],
+   "frontMidRD": [
+    120443.14,
+    488089.27
+   ]
+  },
+  {
+   "pandId": "0363100012172787",
+   "street": "Marnixstraat",
+   "numbers": [
+    75
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.8,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.4,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120577.8,
+    488375.09
+   ]
+  },
+  {
+   "pandId": "0363100012174170",
+   "street": "Marnixstraat",
+   "numbers": [
+    76
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 13.4,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    0.929,
+    -0.37
+   ],
+   "frontMidRD": [
+    120440.98,
+    488083.52
+   ]
+  },
+  {
+   "pandId": "0363100012172786",
+   "street": "Marnixstraat",
+   "numbers": [
+    77
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.9,
+   "ridgeM": 18.3,
+   "roofMaxM": 18.3,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120575.6,
+    488369.5
+   ]
+  },
+  {
+   "pandId": "0363100012174171",
+   "street": "Marnixstraat",
+   "numbers": [
+    78,
+    80,
+    82
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1898,
+   "storeys3dbag": 5,
+   "units": 15,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 18.2,
+   "eavesM": 13.4,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.2,
+   "normal": [
+    0.931,
+    -0.364
+   ],
+   "frontMidRD": [
+    120436.51,
+    488072.2
+   ]
+  },
+  {
+   "pandId": "0363100012172601",
+   "street": "Marnixstraat",
+   "numbers": [
+    79
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 15.4,
+   "ridgeM": 18.2,
+   "roofMaxM": 18.2,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120573.39,
+    488363.9
+   ]
+  },
+  {
+   "pandId": "0363100012168677",
+   "street": "Marnixstraat",
+   "numbers": [
+    81,
+    83
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 12,
+   "eavesM": 14.7,
+   "ridgeM": 17.8,
+   "roofMaxM": 17.8,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120570.08,
+    488355.52
+   ]
+  },
+  {
+   "pandId": "0363100012174066",
+   "street": "Marnixstraat",
+   "numbers": [
+    84
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.3,
+   "normal": [
+    0.931,
+    -0.364
+   ],
+   "frontMidRD": [
+    120432.09,
+    488060.94
+   ]
+  },
+  {
+   "pandId": "0363100012173335",
+   "street": "Marnixstraat",
+   "numbers": [
+    85
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 15.4,
+   "ridgeM": 18.6,
+   "roofMaxM": 18.6,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120566.78,
+    488347.16
+   ]
+  },
+  {
+   "pandId": "0363100012173512",
+   "street": "Marnixstraat",
+   "numbers": [
+    86
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 6,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 13.2,
+   "ridgeM": 16.2,
+   "roofMaxM": 16.3,
+   "normal": [
+    0.931,
+    -0.364
+   ],
+   "frontMidRD": [
+    120429.86,
+    488055.25
+   ]
+  },
+  {
+   "pandId": "0363100012173334",
+   "street": "Marnixstraat",
+   "numbers": [
+    87
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 0,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 15.3,
+   "ridgeM": 18.7,
+   "roofMaxM": 18.6,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120564.58,
+    488341.58
+   ]
+  },
+  {
+   "pandId": "0363100012168306",
+   "street": "Marnixstraat",
+   "numbers": [
+    88
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.3,
+   "eavesM": 13.1,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.8,
+   "normal": [
+    0.928,
+    -0.373
+   ],
+   "frontMidRD": [
+    120427.56,
+    488049.43
+   ]
+  },
+  {
+   "pandId": "0363100012173333",
+   "street": "Marnixstraat",
+   "numbers": [
+    89
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.8,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120562.37,
+    488336
+   ]
+  },
+  {
+   "pandId": "0363100012168303",
+   "street": "Marnixstraat",
+   "numbers": [
+    90
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1885,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.2,
+   "eavesM": 12.9,
+   "ridgeM": 15.8,
+   "roofMaxM": 16,
+   "normal": [
+    0.928,
+    -0.373
+   ],
+   "frontMidRD": [
+    120425.22,
+    488043.62
+   ]
+  },
+  {
+   "pandId": "0363100012173332",
+   "street": "Marnixstraat",
+   "numbers": [
+    91
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 14.7,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120560.17,
+    488330.47
+   ]
+  },
+  {
+   "pandId": "0363100012174988",
+   "street": "Marnixstraat",
+   "numbers": [
+    92
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1886,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.2,
+   "ridgeM": 16.3,
+   "roofMaxM": 16.3,
+   "normal": [
+    0.928,
+    -0.373
+   ],
+   "frontMidRD": [
+    120422.95,
+    488037.97
+   ]
+  },
+  {
+   "pandId": "0363100012173254",
+   "street": "Marnixstraat",
+   "numbers": [
+    93
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 14.9,
+   "ridgeM": 17.9,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120557.97,
+    488324.93
+   ]
+  },
+  {
+   "pandId": "0363100012174987",
+   "street": "Marnixstraat",
+   "numbers": [
+    94
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 13.8,
+   "ridgeM": 17.3,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.928,
+    -0.373
+   ],
+   "frontMidRD": [
+    120420.7,
+    488032.37
+   ]
+  },
+  {
+   "pandId": "0363100012173338",
+   "street": "Marnixstraat",
+   "numbers": [
+    95
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 15,
+   "ridgeM": 17.9,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120555.76,
+    488319.36
+   ]
+  },
+  {
+   "pandId": "0363100012174986",
+   "street": "Marnixstraat",
+   "numbers": [
+    96
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1886,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 13.1,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.7,
+   "normal": [
+    0.929,
+    -0.37
+   ],
+   "frontMidRD": [
+    120418.42,
+    488026.67
+   ]
+  },
+  {
+   "pandId": "0363100012173337",
+   "street": "Marnixstraat",
+   "numbers": [
+    97
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1890,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.5,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120553.55,
+    488313.78
+   ]
+  },
+  {
+   "pandId": "0363100012174985",
+   "street": "Marnixstraat",
+   "numbers": [
+    98
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 13.8,
+   "ridgeM": 17.4,
+   "roofMaxM": 17.5,
+   "normal": [
+    0.929,
+    -0.37
+   ],
+   "frontMidRD": [
+    120416.14,
+    488020.94
+   ]
+  },
+  {
+   "pandId": "0363100012173336",
+   "street": "Marnixstraat",
+   "numbers": [
+    99
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.7,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120551.33,
+    488308.2
+   ]
+  },
+  {
+   "pandId": "0363100012173505",
+   "street": "Marnixstraat",
+   "numbers": [
+    100
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.2,
+   "eavesM": 13.9,
+   "ridgeM": 17.7,
+   "roofMaxM": 18.6,
+   "normal": [
+    0.929,
+    -0.37
+   ],
+   "frontMidRD": [
+    120414.09,
+    488015.79
+   ]
+  },
+  {
+   "pandId": "0363100012168634",
+   "street": "Marnixstraat",
+   "numbers": [
+    101,
+    103
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.8,
+   "ridgeM": 17.2,
+   "roofMaxM": 17,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120546.91,
+    488297.05
+   ]
+  },
+  {
+   "pandId": "0363100012169469",
+   "street": "Marnixstraat",
+   "numbers": [
+    101
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.8,
+   "ridgeM": 17.2,
+   "roofMaxM": 17,
+   "normal": [
+    -0.93,
+    0.369
+   ],
+   "frontMidRD": [
+    120549.12,
+    488302.63
+   ]
+  },
+  {
+   "pandId": "0363100012185764",
+   "street": "Marnixstraat",
+   "numbers": [
+    102
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.3,
+   "eavesM": 3.5,
+   "ridgeM": 3.5,
+   "roofMaxM": 15.1,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120397.8,
+    487992.4
+   ]
+  },
+  {
+   "pandId": "0363100012185765",
+   "street": "Marnixstraat",
+   "numbers": [
+    102
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 2.9,
+   "eavesM": 3.6,
+   "ridgeM": 3.5,
+   "roofMaxM": 3.7,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120396.3,
+    487988.58
+   ]
+  },
+  {
+   "pandId": "0363100012174992",
+   "street": "Marnixstraat",
+   "numbers": [
+    104
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1988,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 1.3,
+   "eavesM": 3.5,
+   "ridgeM": 3.5,
+   "roofMaxM": 15.2,
+   "normal": [
+    0.399,
+    -0.917
+   ],
+   "frontMidRD": [
+    120389.44,
+    487972.43
+   ]
+  },
+  {
+   "pandId": "0363100012185766",
+   "street": "Marnixstraat",
+   "numbers": [
+    104
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 5.4,
+   "eavesM": 3.6,
+   "ridgeM": 3.5,
+   "roofMaxM": 3.7,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120394.78,
+    487984.73
+   ]
+  },
+  {
+   "pandId": "0363100012185767",
+   "street": "Marnixstraat",
+   "numbers": [
+    104
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1939,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "winkelfunctie"
+   ],
+   "frontWidthM": 5.7,
+   "eavesM": 3.5,
+   "ridgeM": 3.5,
+   "roofMaxM": 3.5,
+   "normal": [
+    0.93,
+    -0.367
+   ],
+   "frontMidRD": [
+    120392.75,
+    487979.57
+   ]
+  },
+  {
+   "pandId": "0363100012168633",
+   "street": "Marnixstraat",
+   "numbers": [
+    105
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.7,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120544.71,
+    488291.47
+   ]
+  },
+  {
+   "pandId": "0363100012169696",
+   "street": "Marnixstraat",
+   "numbers": [
+    107
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1883,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.5,
+   "ridgeM": 17.7,
+   "roofMaxM": 17.3,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120542.5,
+    488285.88
+   ]
+  },
+  {
+   "pandId": "0363100012169695",
+   "street": "Marnixstraat",
+   "numbers": [
+    109
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 16.7,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.7,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120540.29,
+    488280.25
+   ]
+  },
+  {
+   "pandId": "0363100012169697",
+   "street": "Marnixstraat",
+   "numbers": [
+    111
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6,
+   "eavesM": 16.7,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120538.09,
+    488274.62
+   ]
+  },
+  {
+   "pandId": "0363100012173378",
+   "street": "Marnixstraat",
+   "numbers": [
+    111,
+    113
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.1,
+   "eavesM": 16.3,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.6,
+   "normal": [
+    -0.931,
+    0.365
+   ],
+   "frontMidRD": [
+    120535.88,
+    488268.99
+   ]
+  },
+  {
+   "pandId": "0363100012173377",
+   "street": "Marnixstraat",
+   "numbers": [
+    115
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 16.4,
+   "ridgeM": 17.2,
+   "roofMaxM": 17,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120533.67,
+    488263.4
+   ]
+  },
+  {
+   "pandId": "0363100012169693",
+   "street": "Marnixstraat",
+   "numbers": [
+    117,
+    119
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 16.8,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120529.29,
+    488252.35
+   ]
+  },
+  {
+   "pandId": "0363100012173376",
+   "street": "Marnixstraat",
+   "numbers": [
+    117
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 16.8,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.8,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120531.48,
+    488257.88
+   ]
+  },
+  {
+   "pandId": "0363100012173362",
+   "street": "Marnixstraat",
+   "numbers": [
+    121
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1887,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.9,
+   "eavesM": 16.7,
+   "ridgeM": 17.1,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.932,
+    0.362
+   ],
+   "frontMidRD": [
+    120527.11,
+    488246.82
+   ]
+  },
+  {
+   "pandId": "0363100012173278",
+   "street": "Marnixstraat",
+   "numbers": [
+    125,
+    127
+   ],
+   "otherStreets": {
+    "Nieuwe Willemsstraat": [
+     3
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 5,
+   "units": 14,
+   "groundUses": [
+    "woonfunctie",
+    "winkelfunctie",
+    "industriefunctie"
+   ],
+   "frontWidthM": 18.1,
+   "eavesM": 16.4,
+   "ridgeM": 17.9,
+   "roofMaxM": 17.9,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120515.78,
+    488218.44
+   ]
+  },
+  {
+   "pandId": "0363100012173276",
+   "street": "Marnixstraat",
+   "numbers": [
+    129,
+    131,
+    133
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 16.5,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120509.71,
+    488202.99
+   ]
+  },
+  {
+   "pandId": "0363100012173373",
+   "street": "Marnixstraat",
+   "numbers": [
+    133,
+    135,
+    137
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 0,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 14.8,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120504.2,
+    488188.97
+   ]
+  },
+  {
+   "pandId": "0363100012173372",
+   "street": "Marnixstraat",
+   "numbers": [
+    137,
+    139,
+    141
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 0,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 14.8,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120498.68,
+    488174.94
+   ]
+  },
+  {
+   "pandId": "0363100012169399",
+   "street": "Marnixstraat",
+   "numbers": [
+    141,
+    143,
+    145
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 0,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 14.8,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120493.17,
+    488160.91
+   ]
+  },
+  {
+   "pandId": "0363100012169398",
+   "street": "Marnixstraat",
+   "numbers": [
+    145,
+    147,
+    149
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 0,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 14.7,
+   "ridgeM": 16.7,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120487.66,
+    488146.88
+   ]
+  },
+  {
+   "pandId": "0363100012173178",
+   "street": "Marnixstraat",
+   "numbers": [
+    151,
+    153,
+    155
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1996,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "winkelfunctie",
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 15.1,
+   "eavesM": 16.6,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.6,
+   "normal": [
+    -0.931,
+    0.366
+   ],
+   "frontMidRD": [
+    120482.18,
+    488132.84
+   ]
+  },
+  {
+   "pandId": "0363100012173177",
+   "street": "Marnixstraat",
+   "numbers": [
+    157
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1905,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "woonfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 6.6,
+   "eavesM": 14.3,
+   "ridgeM": 17.1,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120478.21,
+    488122.76
+   ]
+  },
+  {
+   "pandId": "0363100012173176",
+   "street": "Marnixstraat",
+   "numbers": [
+    159,
+    161
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 8,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 12.6,
+   "eavesM": 14.6,
+   "ridgeM": 16.9,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120474.63,
+    488113.86
+   ]
+  },
+  {
+   "pandId": "0363100012173175",
+   "street": "Marnixstraat",
+   "numbers": [
+    163
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1888,
+   "storeys3dbag": 5,
+   "units": 3,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 7.4,
+   "eavesM": 14.6,
+   "ridgeM": 16.8,
+   "roofMaxM": 16.9,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120470.95,
+    488104.57
+   ]
+  },
+  {
+   "pandId": "0363100012173174",
+   "street": "Marnixstraat",
+   "numbers": [
+    165,
+    167
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 16.5,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.93,
+    0.369
+   ],
+   "frontMidRD": [
+    120466.83,
+    488094.18
+   ]
+  },
+  {
+   "pandId": "0363100012173179",
+   "street": "Marnixstraat",
+   "numbers": [
+    169,
+    171,
+    173
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 16.5,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.929,
+    0.369
+   ],
+   "frontMidRD": [
+    120461.3,
+    488080.23
+   ]
+  },
+  {
+   "pandId": "0363100012173255",
+   "street": "Marnixstraat",
+   "numbers": [
+    175,
+    177,
+    179
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 16.5,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.93,
+    0.367
+   ],
+   "frontMidRD": [
+    120455.77,
+    488066.29
+   ]
+  },
+  {
+   "pandId": "0363100012168354",
+   "street": "Marnixstraat",
+   "numbers": [
+    181,
+    183,
+    185
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 16.5,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.93,
+    0.369
+   ],
+   "frontMidRD": [
+    120450.25,
+    488052.34
+   ]
+  },
+  {
+   "pandId": "0363100012168313",
+   "street": "Marnixstraat",
+   "numbers": [
+    187,
+    189,
+    191
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1999,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 16.5,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120444.73,
+    488038.4
+   ]
+  },
+  {
+   "pandId": "0363100012168304",
+   "street": "Marnixstraat",
+   "numbers": [
+    193,
+    195,
+    197
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1999,
+   "storeys3dbag": 5,
+   "units": 10,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 15,
+   "eavesM": 16.5,
+   "ridgeM": 16.6,
+   "roofMaxM": 16.5,
+   "normal": [
+    -0.93,
+    0.368
+   ],
+   "frontMidRD": [
+    120439.2,
+    488024.45
+   ]
+  },
+  {
+   "pandId": "0363100012173503",
+   "street": "Marnixstraat",
+   "numbers": [
+    199,
+    201,
+    203,
+    205,
+    207,
+    209,
+    211,
+    213
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1998,
+   "storeys3dbag": 5,
+   "units": 35,
+   "groundUses": [
+    "woonfunctie",
+    "bijeenkomstfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 57,
+   "eavesM": 16,
+   "ridgeM": 17.6,
+   "roofMaxM": 17.7,
+   "normal": [
+    -0.93,
+    0.369
+   ],
+   "frontMidRD": [
+    120425.94,
+    487990.98
+   ]
+  },
+  {
+   "pandId": "0363100012174989",
+   "street": "Nieuwe Gietersstraat",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {
+    "Marnixstraat": [
+     102
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "winkelfunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.4,
+   "eavesM": 15.4,
+   "ridgeM": 15.5,
+   "roofMaxM": 15.4,
+   "normal": [
+    0.368,
+    0.93
+   ],
+   "frontMidRD": [
+    120399.92,
+    488006.67
+   ]
+  },
+  {
+   "pandId": "0363100012173497",
+   "street": "Nieuwe Gietersstraat",
+   "numbers": [
+    3
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 6.7,
+   "eavesM": 15.5,
+   "ridgeM": 15.6,
+   "roofMaxM": 15.5,
+   "normal": [
+    0.368,
+    0.93
+   ],
+   "frontMidRD": [
+    120393.82,
+    488009.09
+   ]
+  },
+  {
+   "pandId": "0363100012173502",
+   "street": "Nieuwe Gietersstraat",
+   "numbers": [
+    5
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1939,
+   "storeys3dbag": 5,
+   "units": 4,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 9.4,
+   "eavesM": 12.9,
+   "ridgeM": 16,
+   "roofMaxM": 15.9,
+   "normal": [
+    0.368,
+    0.93
+   ],
+   "frontMidRD": [
+    120386.42,
+    488012.29
+   ]
+  },
+  {
+   "pandId": "0363100012173364",
+   "street": "Nieuwe Willemsstraat",
+   "numbers": [
+    2,
+    10
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1877,
+   "storeys3dbag": 5,
+   "units": 2,
+   "groundUses": [
+    "woonfunctie"
+   ],
+   "frontWidthM": 5.8,
+   "eavesM": 15,
+   "ridgeM": 17.2,
+   "roofMaxM": 17.1,
+   "normal": [
+    -0.36,
+    -0.933
+   ],
+   "frontMidRD": [
+    120536.67,
+    488231.72
+   ]
+  },
+  {
+   "pandId": "0363100012173361",
+   "street": "Nieuwe Willemsstraat",
+   "numbers": [
+    4,
+    6,
+    8,
+    12,
+    14
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1883,
+   "storeys3dbag": 5,
+   "units": 5,
+   "groundUses": [
+    "industriefunctie",
+    "woonfunctie"
+   ],
+   "frontWidthM": 10.1,
+   "eavesM": 13.6,
+   "ridgeM": 15.9,
+   "roofMaxM": 15.8,
+   "normal": [
+    -0.359,
+    -0.933
+   ],
+   "frontMidRD": [
+    120529.27,
+    488234.57
+   ]
+  }
+ ]
+}

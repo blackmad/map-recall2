@@ -1,0 +1,238 @@
+{
+ "street": "Palmstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169310",
+   "addresses": [
+    "Palmstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 34",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1075,
+     "bagId": "0363010000771005"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12041144834,
+     "lngLat": [
+      4.8840775,
+      52.3816625
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    },
+    {
+     "type": "node",
+     "id": 12041169217,
+     "lngLat": [
+      4.8842184,
+      52.3816841
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173091",
+   "addresses": [
+    "Palmstraat 32A",
+    "Palmstraat 32B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000771003"
+    },
+    {
+     "address": "Palmstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000771004"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173092",
+   "addresses": [
+    "Palmstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000770999"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172094",
+   "addresses": [
+    "Palmstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000770995"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172095",
+   "addresses": [
+    "Palmstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000770991"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172096",
+   "addresses": [
+    "Palmstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 24-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000770987"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172098",
+   "addresses": [
+    "Palmstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 22-H",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000770984"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12041127148,
+     "lngLat": [
+      4.8847255,
+      52.3817644
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172099",
+   "addresses": [
+    "Palmstraat 18A",
+    "Palmstraat 18B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000770982"
+    },
+    {
+     "address": "Palmstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000770983"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173002",
+   "addresses": [
+    "Palmstraat 14A",
+    "Palmstraat 14B",
+    "Palmstraat 14C",
+    "Palmstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000770974"
+    },
+    {
+     "address": "Palmstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000770979"
+    },
+    {
+     "address": "Palmstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000770980"
+    },
+    {
+     "address": "Palmstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000770981"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

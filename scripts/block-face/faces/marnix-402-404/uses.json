@@ -1,0 +1,140 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169858",
+   "addresses": [
+    "Marnixstraat 404"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 404",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1195,
+     "bagId": "0363010000738211"
+    },
+    {
+     "address": "Marnixstraat 404",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 205,
+     "bagId": "0363010012065910"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2381016223,
+     "lngLat": [
+      4.8810039,
+      52.3642547
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "402",
+      "addr:street": "Marnixstraat",
+      "amenity": "restaurant",
+      "name": "Grand Café DeLaMar",
+      "website": "https://delamar.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730045848,
+     "lngLat": [
+      4.8810406,
+      52.3643004
+     ],
+     "tags": {
+      "artist_name": "Hildo Krop",
+      "artwork_type": "statue",
+      "historic": "memorial",
+      "memorial": "plaque",
+      "start_date": "1947",
+      "tourism": "artwork",
+      "wikidata": "Q104807735",
+      "wikimedia_commons": "Category:Monument aan de Marnixstraat, Amsterdam",
+      "wikipedia": "nl:Oorlogsmonument Marnixstraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012571556",
+   "addresses": [
+    "Marnixstraat 396",
+    "Marnixstraat 398",
+    "Marnixstraat 400",
+    "Marnixstraat 402"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 398-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 2451,
+     "bagId": "0363010000733417"
+    },
+    {
+     "address": "Marnixstraat 396-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 12,
+     "bagId": "0363010000738196"
+    },
+    {
+     "address": "Marnixstraat 402",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000738206"
+    },
+    {
+     "address": "Marnixstraat 402",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 6540,
+     "bagId": "0363010011909491"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 437330097,
+     "lngLat": [
+      4.8806878,
+      52.3644194
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "402",
+      "addr:postcode": "1017PL",
+      "addr:street": "Marnixstraat",
+      "alt_name": "De La Mar Theater",
+      "amenity": "theatre",
+      "check_date": "2026-04-23",
+      "name": "DeLaMar",
+      "source": "wikipedia;Theaterencyclopedie",
+      "source:date": "2014-02-11",
+      "website": "https://delamar.nl/",
+      "wheelchair": "yes",
+      "wikidata": "Q2200865",
+      "wikimedia_commons": "Category:DeLaMar Theater",
+      "wikipedia": "nl:DeLaMar"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

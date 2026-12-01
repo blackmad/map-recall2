@@ -1,0 +1,305 @@
+{
+ "street": "Nieuwe Kerkstraat",
+ "seed": "0363100012170362",
+ "members": [
+  "0363100012180948",
+  "0363100012170363",
+  "0363100012170362"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180948 (face continues: 180946 180945)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012183008 16.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165761",
+   "reason": "frontage 41.6 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012170298",
+   "reason": "frontage 113.5 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012170305",
+   "reason": "frontage 113.4 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012170359",
+   "reason": "frontage 51.4 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012170360",
+   "reason": "frontage 63.7 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012170361",
+   "reason": "frontage 51.4 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012170365",
+   "reason": "frontage 47.1 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012170431",
+   "reason": "frontage 36.7 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180466",
+   "reason": "frontage 113.1 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180467",
+   "reason": "frontage 113.1 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180468",
+   "reason": "frontage 113.0 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180469",
+   "reason": "frontage 113.0 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180930",
+   "reason": "frontage 113.2 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180931",
+   "reason": "frontage 113.2 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180932",
+   "reason": "frontage 113.1 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180933",
+   "reason": "frontage 113.1 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180936",
+   "reason": "frontage 113.4 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180937",
+   "reason": "frontage 113.4 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180938",
+   "reason": "frontage 119.8 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180939",
+   "reason": "frontage 113.3 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180940",
+   "reason": "frontage 72.6 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180943",
+   "reason": "frontage 113.3 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180944",
+   "reason": "frontage 113.2 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180947",
+   "reason": "frontage 32.2 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012180949",
+   "reason": "sightline to Nieuwe Kerkstraat crosses 0363100012180948"
+  },
+  {
+   "pandId": "0363100012181023",
+   "reason": "sightline to Nieuwe Kerkstraat crosses 0363100012180948"
+  },
+  {
+   "pandId": "0363100012182925",
+   "reason": "frontage 48.8 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012182926",
+   "reason": "frontage 48.8 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012182927",
+   "reason": "frontage 51.5 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012182928",
+   "reason": "frontage 51.5 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012182930",
+   "reason": "frontage 113.5 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012165762",
+   "reason": "frontage 30.1 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012169739",
+   "reason": "frontage 62.7 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012170366",
+   "reason": "frontage 60.8 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012181024",
+   "reason": "sightline to Nieuwe Kerkstraat crosses 0363100012180946"
+  },
+  {
+   "pandId": "0363100012181025",
+   "reason": "sightline to Nieuwe Kerkstraat crosses 0363100012170420"
+  },
+  {
+   "pandId": "0363100012182931",
+   "reason": "frontage 38.8 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012182996",
+   "reason": "frontage 42.7 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012182997",
+   "reason": "frontage 34.3 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012182998",
+   "reason": "sightline to Nieuwe Kerkstraat crosses 0363100012182999"
+  },
+  {
+   "pandId": "0363100012182999",
+   "reason": "sightline to Nieuwe Kerkstraat crosses 0363100012183008"
+  },
+  {
+   "pandId": "0363100012183009",
+   "reason": "frontage 60.3 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012183010",
+   "reason": "frontage 60.5 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012185595",
+   "reason": "frontage 62.7 m from Nieuwe Kerkstraat"
+  },
+  {
+   "pandId": "0363100012170364",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170420",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170421",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170422",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170423",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170424",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170425",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170426",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170427",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170428",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182934",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182935",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182993",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182994",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183006",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183007",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012180948",
+   "alongM": -41.65,
+   "widthM": 17.31,
+   "eavesM": 11.75,
+   "roofMaxM": 17.76,
+   "storeys3dbag": 0,
+   "builtYear": 1897,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170363",
+   "alongM": -10.93,
+   "widthM": 8.54,
+   "eavesM": 7.29,
+   "roofMaxM": 13.84,
+   "storeys3dbag": 0,
+   "builtYear": 1897,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170362",
+   "alongM": 0,
+   "widthM": 13.31,
+   "eavesM": 4.25,
+   "roofMaxM": 18.46,
+   "storeys3dbag": 3,
+   "builtYear": 1897,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

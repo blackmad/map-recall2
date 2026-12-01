@@ -1,0 +1,453 @@
+{
+ "street": "Willemsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169432",
+   "addresses": [
+    "Willemsstraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010012061045"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733783000,
+     "lngLat": [
+      4.8838108,
+      52.381044
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "name": "Top Thai Thuis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.6
+    },
+    {
+     "type": "node",
+     "id": 12041161516,
+     "lngLat": [
+      4.8837624,
+      52.3810862
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169433",
+   "addresses": [
+    "Willemsstraat 99A",
+    "Willemsstraat 99B",
+    "Willemsstraat 99C",
+    "Willemsstraat 99D",
+    "Willemsstraat 99E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 99A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000873449"
+    },
+    {
+     "address": "Willemsstraat 99B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000873450"
+    },
+    {
+     "address": "Willemsstraat 99C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000873451"
+    },
+    {
+     "address": "Willemsstraat 99D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001020775"
+    },
+    {
+     "address": "Willemsstraat 99E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001022975"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172486",
+   "addresses": [
+    "Willemsstraat 101",
+    "Willemsstraat 103",
+    "Willemsstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000873452"
+    },
+    {
+     "address": "Willemsstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000873453"
+    },
+    {
+     "address": "Willemsstraat 105",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000873454"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172485",
+   "addresses": [
+    "Willemsstraat 107A",
+    "Willemsstraat 107B",
+    "Willemsstraat 107C",
+    "Willemsstraat 107D",
+    "Willemsstraat 107E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 107A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873455"
+    },
+    {
+     "address": "Willemsstraat 107B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873456"
+    },
+    {
+     "address": "Willemsstraat 107C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873457"
+    },
+    {
+     "address": "Willemsstraat 107D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873458"
+    },
+    {
+     "address": "Willemsstraat 107E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873459"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172484",
+   "addresses": [
+    "Willemsstraat 109A",
+    "Willemsstraat 109B",
+    "Willemsstraat 109C",
+    "Willemsstraat 109D",
+    "Willemsstraat 109E",
+    "Willemsstraat 109F",
+    "Willemsstraat 109G",
+    "Willemsstraat 109H",
+    "Willemsstraat 109K",
+    "Willemsstraat 109L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 109A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000873462"
+    },
+    {
+     "address": "Willemsstraat 109B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000873463"
+    },
+    {
+     "address": "Willemsstraat 109C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000873464"
+    },
+    {
+     "address": "Willemsstraat 109D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000873465"
+    },
+    {
+     "address": "Willemsstraat 109E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000873466"
+    },
+    {
+     "address": "Willemsstraat 109F",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000873467"
+    },
+    {
+     "address": "Willemsstraat 109G",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000873468"
+    },
+    {
+     "address": "Willemsstraat 109H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000873469"
+    },
+    {
+     "address": "Willemsstraat 109K",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000873470"
+    },
+    {
+     "address": "Willemsstraat 109L",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000873471"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172483",
+   "addresses": [
+    "Willemsstraat 111"
+   ],
+   "groundUnits": [],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172497",
+   "addresses": [
+    "Willemsstraat 127A",
+    "Willemsstraat 127B",
+    "Willemsstraat 127C",
+    "Willemsstraat 127D",
+    "Willemsstraat 127E",
+    "Willemsstraat 129A",
+    "Willemsstraat 129B",
+    "Willemsstraat 129C",
+    "Willemsstraat 129D",
+    "Willemsstraat 129E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 127A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000873495"
+    },
+    {
+     "address": "Willemsstraat 127B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000873496"
+    },
+    {
+     "address": "Willemsstraat 127C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000873497"
+    },
+    {
+     "address": "Willemsstraat 127D",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000873498"
+    },
+    {
+     "address": "Willemsstraat 127E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000873499"
+    },
+    {
+     "address": "Willemsstraat 129A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000873501"
+    },
+    {
+     "address": "Willemsstraat 129B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000873502"
+    },
+    {
+     "address": "Willemsstraat 129C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000873503"
+    },
+    {
+     "address": "Willemsstraat 129D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000873504"
+    },
+    {
+     "address": "Willemsstraat 129E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000873505"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172500",
+   "addresses": [
+    "Willemsstraat 131A",
+    "Willemsstraat 131B",
+    "Willemsstraat 131C",
+    "Willemsstraat 131D",
+    "Willemsstraat 131E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 131A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873507"
+    },
+    {
+     "address": "Willemsstraat 131B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873508"
+    },
+    {
+     "address": "Willemsstraat 131C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873509"
+    },
+    {
+     "address": "Willemsstraat 131D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000873510"
+    },
+    {
+     "address": "Willemsstraat 131E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000873511"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172499",
+   "addresses": [
+    "Willemsstraat 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 133-H",
+     "use": "industriefunctie",
+     "areaM2": 155,
+     "bagId": "0363010000954127"
+    },
+    {
+     "address": "Willemsstraat 133-H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012128603"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172498",
+   "addresses": [
+    "Willemsstraat 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 135-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000873516"
+    },
+    {
+     "address": "Willemsstraat 135-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012076892"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720811648,
+     "lngLat": [
+      4.8826176,
+      52.3808758
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "141-H",
+      "addr:postcode": "1015JC",
+      "addr:street": "Willemsstraat",
+      "amenity": "cafe",
+      "name": "a Sense of Place - Hi-Fidelity Coffee",
+      "opening_hours": "We-Su 10:00-18:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://asenseofplace.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "street": "Lepelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181828",
+   "addresses": [
+    "Lepelstraat 10",
+    "Lepelstraat 12",
+    "Lepelstraat 14",
+    "Lepelstraat 16",
+    "Lepelstraat 18",
+    "Lepelstraat 20",
+    "Lepelstraat 22",
+    "Lepelstraat 24",
+    "Lepelstraat 26",
+    "Lepelstraat 28",
+    "Lepelstraat 30",
+    "Lepelstraat 32",
+    "Lepelstraat 34",
+    "Lepelstraat 36",
+    "Lepelstraat 38",
+    "Lepelstraat 40",
+    "Lepelstraat 42",
+    "Lepelstraat 44",
+    "Lepelstraat 46",
+    "Lepelstraat 48",
+    "Lepelstraat 50",
+    "Lepelstraat 52",
+    "Lepelstraat 54",
+    "Lepelstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lepelstraat 14",
+     "use": "kantoorfunctie",
+     "areaM2": 68,
+     "bagId": "0363010003721221"
+    },
+    {
+     "address": "Lepelstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010003721222"
+    },
+    {
+     "address": "Lepelstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010003721223"
+    },
+    {
+     "address": "Lepelstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010003721224"
+    },
+    {
+     "address": "Lepelstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010003721227"
+    },
+    {
+     "address": "Lepelstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010003721228"
+    },
+    {
+     "address": "Lepelstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010003721230"
+    },
+    {
+     "address": "Lepelstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010003721231"
+    },
+    {
+     "address": "Lepelstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010003721234"
+    },
+    {
+     "address": "Lepelstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010003721236"
+    },
+    {
+     "address": "Lepelstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010003721238"
+    },
+    {
+     "address": "Lepelstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010003721242"
+    },
+    {
+     "address": "Lepelstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010003721220"
+    },
+    {
+     "address": "Lepelstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010003721235"
+    },
+    {
+     "address": "Lepelstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010003721240"
+    },
+    {
+     "address": "Lepelstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010003721225"
+    },
+    {
+     "address": "Lepelstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010003721226"
+    },
+    {
+     "address": "Lepelstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010003721232"
+    },
+    {
+     "address": "Lepelstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010003721239"
+    },
+    {
+     "address": "Lepelstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010003721241"
+    },
+    {
+     "address": "Lepelstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010003721229"
+    },
+    {
+     "address": "Lepelstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010003721233"
+    },
+    {
+     "address": "Lepelstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010003721237"
+    },
+    {
+     "address": "Lepelstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010003721219"
+    }
+   ],
+   "units": 24,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181829",
+   "addresses": [
+    "Lepelstraat 2C",
+    "Lepelstraat 4",
+    "Lepelstraat 6",
+    "Lepelstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lepelstraat 2C-H",
+     "use": "industriefunctie",
+     "areaM2": 63,
+     "bagId": "0363010000722620"
+    },
+    {
+     "address": "Nieuwe Achtergracht 9-1",
+     "use": "kantoorfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000755038"
+    },
+    {
+     "address": "Nieuwe Achtergracht 13-H",
+     "use": "sportfunctie",
+     "areaM2": 275,
+     "bagId": "0363010000755045"
+    },
+    {
+     "address": "Lepelstraat 6-H",
+     "use": "industriefunctie",
+     "areaM2": 72,
+     "bagId": "0363010001172762"
+    },
+    {
+     "address": "Lepelstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010003721218"
+    },
+    {
+     "address": "Nieuwe Achtergracht 13-3",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000755054"
+    },
+    {
+     "address": "Nieuwe Achtergracht 9-H",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000755037"
+    },
+    {
+     "address": "Nieuwe Achtergracht 13-2",
+     "use": "kantoorfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000755053"
+    }
+   ],
+   "units": 24,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181822",
+   "addresses": [
+    "Lepelstraat 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lepelstraat 2B-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000722616"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181825",
+   "addresses": [
+    "Lepelstraat 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lepelstraat 2A-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000722612"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181823",
+   "addresses": [
+    "Lepelstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Onbekendegracht 7",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000761445"
+    },
+    {
+     "address": "Lepelstraat 2-H",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010001018640"
+    },
+    {
+     "address": "Lepelstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010011291296"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

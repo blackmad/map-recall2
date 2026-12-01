@@ -1,0 +1,546 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173311",
+   "addresses": [
+    "Lindengracht 152"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 152-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000724871"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720811825,
+     "lngLat": [
+      4.8844841,
+      52.3803328
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "152-H",
+      "addr:postcode": "1015KK",
+      "addr:street": "Lindengracht",
+      "amenity": "restaurant",
+      "cuisine": "argentinian",
+      "name": "Luna",
+      "opening_hours": "Su-Fr 17:00-22:00+; Sa 13:00-22:00+",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.restaurantluna.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12061328457,
+     "lngLat": [
+      4.8843703,
+      52.3802744
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "14",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173312",
+   "addresses": [
+    "Lindengracht 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 150-H",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000724866"
+    },
+    {
+     "address": "Lindengracht 150-O",
+     "use": "industriefunctie",
+     "areaM2": 31,
+     "bagId": "0363010001024037"
+    },
+    {
+     "address": "Lindengracht 150-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012098807"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173226",
+   "addresses": [
+    "Lindengracht 148"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 148-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000724862"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720811704,
+     "lngLat": [
+      4.884635,
+      52.3803636
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "148-H",
+      "addr:postcode": "1015KK",
+      "addr:street": "Lindengracht",
+      "fee": "no",
+      "name": "Kersgallery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173309",
+   "addresses": [
+    "Lindengracht 146A",
+    "Lindengracht 146F",
+    "Lindengracht 146K",
+    "Lindengracht 146L",
+    "Lindengracht 146M",
+    "Lindengracht 146E",
+    "Lindengracht 146B",
+    "Lindengracht 146C",
+    "Lindengracht 146D",
+    "Lindengracht 146G",
+    "Lindengracht 146H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 146A",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010003767259"
+    },
+    {
+     "address": "Lindengracht 146F",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003767260"
+    },
+    {
+     "address": "Lindengracht 146K",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003767261"
+    },
+    {
+     "address": "Lindengracht 146L",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010003767262"
+    },
+    {
+     "address": "Lindengracht 146M",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003767263"
+    },
+    {
+     "address": "Lindengracht 146E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003767264"
+    },
+    {
+     "address": "Lindengracht 146B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003767265"
+    },
+    {
+     "address": "Lindengracht 146C",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010003767266"
+    },
+    {
+     "address": "Lindengracht 146D",
+     "use": "woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010003767267"
+    },
+    {
+     "address": "Lindengracht 146G",
+     "use": "woonfunctie",
+     "areaM2": 189,
+     "bagId": "0363010003767268"
+    },
+    {
+     "address": "Lindengracht 146H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010003767269"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763371839,
+     "lngLat": [
+      4.8847899,
+      52.3803329
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-0581"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172085",
+   "addresses": [
+    "Lindengracht 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 136",
+     "use": "woonfunctie",
+     "areaM2": 232,
+     "bagId": "0363010000724849"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172086",
+   "addresses": [
+    "Lindengracht 128"
+   ],
+   "groundUnits": [],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173463",
+   "addresses": [
+    "Lindengracht 126A",
+    "Lindengracht 126B",
+    "Lindengracht 126D",
+    "Lindengracht 126C",
+    "Lindengracht 126F",
+    "Lindengracht 126E",
+    "Lindengracht 126K",
+    "Lindengracht 126G",
+    "Lindengracht 126L",
+    "Lindengracht 126M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 126A",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000724823"
+    },
+    {
+     "address": "Lindengracht 126B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000724824"
+    },
+    {
+     "address": "Lindengracht 126D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000724825"
+    },
+    {
+     "address": "Lindengracht 126C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000724826"
+    },
+    {
+     "address": "Lindengracht 126F",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000724827"
+    },
+    {
+     "address": "Lindengracht 126E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000724828"
+    },
+    {
+     "address": "Lindengracht 126K",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000724829"
+    },
+    {
+     "address": "Lindengracht 126G",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000724830"
+    },
+    {
+     "address": "Lindengracht 126L",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010011259042"
+    },
+    {
+     "address": "Lindengracht 126M",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011259044"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173122",
+   "addresses": [
+    "Lindengracht 96A",
+    "Lindengracht 96B",
+    "Lindengracht 96C",
+    "Lindengracht 96E",
+    "Lindengracht 96F",
+    "Lindengracht 96G",
+    "Lindengracht 96H",
+    "Lindengracht 96D",
+    "Lindengracht 100B",
+    "Lindengracht 100A",
+    "Lindengracht 102A",
+    "Lindengracht 102B",
+    "Lindengracht 104A",
+    "Lindengracht 104B",
+    "Lindengracht 106A",
+    "Lindengracht 106B",
+    "Lindengracht 110A",
+    "Lindengracht 110B",
+    "Lindengracht 112",
+    "Lindengracht 112A",
+    "Lindengracht 112B",
+    "Lindengracht 112C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 112",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 1198,
+     "bagId": "0363010001173339"
+    },
+    {
+     "address": "Lindengracht 96A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012569420"
+    },
+    {
+     "address": "Lindengracht 96B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012569421"
+    },
+    {
+     "address": "Lindengracht 96C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012569422"
+    },
+    {
+     "address": "Lindengracht 96E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012569424"
+    },
+    {
+     "address": "Lindengracht 96F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012569425"
+    },
+    {
+     "address": "Lindengracht 96G",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012569426"
+    },
+    {
+     "address": "Lindengracht 96H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012569427"
+    },
+    {
+     "address": "Lindengracht 102A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012569430"
+    },
+    {
+     "address": "Lindengracht 104A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012569431"
+    },
+    {
+     "address": "Lindengracht 106A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012569432"
+    },
+    {
+     "address": "Lindengracht 100B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012569433"
+    },
+    {
+     "address": "Lindengracht 102B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012569434"
+    },
+    {
+     "address": "Lindengracht 104B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012569435"
+    },
+    {
+     "address": "Lindengracht 106B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012569436"
+    },
+    {
+     "address": "Lindengracht 110A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012569437"
+    },
+    {
+     "address": "Lindengracht 110B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012569438"
+    },
+    {
+     "address": "Lindengracht 112A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012569439"
+    },
+    {
+     "address": "Lindengracht 112B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012569440"
+    },
+    {
+     "address": "Lindengracht 100A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012569429"
+    },
+    {
+     "address": "Lindengracht 112C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012569428"
+    },
+    {
+     "address": "Lindengracht 96D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012569423"
+    }
+   ],
+   "units": 22,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169666",
+   "addresses": [
+    "Lindengracht 90",
+    "Lindengracht 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 90-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000955467"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720816643,
+     "lngLat": [
+      4.8856647,
+      52.3805171
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "90-H",
+      "addr:postcode": "1015KK",
+      "addr:street": "Lindengracht",
+      "amenity": "restaurant",
+      "name": "féline",
+      "opening_hours": "Tu-Th 18:00-01:00, Fr,Sa 12:00-01:00; Su,Mo off",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

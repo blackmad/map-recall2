@@ -1,0 +1,830 @@
+{
+ "street": "Eerste Goudsbloemdwarsstraat",
+ "seed": "0363100012172091",
+ "members": [
+  "0363100012169660",
+  "0363100012169669",
+  "0363100012172093",
+  "0363100012172092",
+  "0363100012172091"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012172082 21.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165071",
+   "reason": "frontage 52.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165072",
+   "reason": "frontage 92.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167778",
+   "reason": "frontage 93.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167781",
+   "reason": "frontage 93.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167782",
+   "reason": "frontage 105.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169075",
+   "reason": "frontage 63.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169121",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169660"
+  },
+  {
+   "pandId": "0363100012169127",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169128"
+  },
+  {
+   "pandId": "0363100012169128",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169133"
+  },
+  {
+   "pandId": "0363100012169129",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169128"
+  },
+  {
+   "pandId": "0363100012169134",
+   "reason": "frontage 31.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169135",
+   "reason": "frontage 42.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169136",
+   "reason": "frontage 48.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169137",
+   "reason": "frontage 36.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169138",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012173095"
+  },
+  {
+   "pandId": "0363100012169140",
+   "reason": "frontage 79.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169309",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169310",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169316",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169318",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169320",
+   "reason": "frontage 84.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169321",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012173007"
+  },
+  {
+   "pandId": "0363100012169322",
+   "reason": "frontage 82.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169323",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169434",
+   "reason": "frontage 98.6 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169435",
+   "reason": "frontage 79.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169518",
+   "reason": "frontage 59.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169526",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169527",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169321"
+  },
+  {
+   "pandId": "0363100012169588",
+   "reason": "frontage 84.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169661",
+   "reason": "frontage 71.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169662",
+   "reason": "frontage 93.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169663",
+   "reason": "frontage 92.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169665",
+   "reason": "frontage 52.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169668",
+   "reason": "frontage 86.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169670",
+   "reason": "frontage 41.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169671",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012172092"
+  },
+  {
+   "pandId": "0363100012169672",
+   "reason": "frontage 59.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172081",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012172082"
+  },
+  {
+   "pandId": "0363100012172083",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169660"
+  },
+  {
+   "pandId": "0363100012172084",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169660"
+  },
+  {
+   "pandId": "0363100012172085",
+   "reason": "frontage 52.6 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172086",
+   "reason": "frontage 46.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172087",
+   "reason": "frontage 46.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172088",
+   "reason": "frontage 41.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172090",
+   "reason": "frontage 42.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172094",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172095",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172096",
+   "reason": "frontage 71.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172097",
+   "reason": "frontage 47.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172098",
+   "reason": "frontage 68.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172099",
+   "reason": "frontage 66.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172471",
+   "reason": "frontage 94.6 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172472",
+   "reason": "frontage 98.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172473",
+   "reason": "frontage 92.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172474",
+   "reason": "frontage 92.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172477",
+   "reason": "frontage 94.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172490",
+   "reason": "frontage 111.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172493",
+   "reason": "frontage 111.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172495",
+   "reason": "frontage 111.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172570",
+   "reason": "frontage 92.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173002",
+   "reason": "frontage 63.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173004",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173005",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173008",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173009",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173010",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012173095"
+  },
+  {
+   "pandId": "0363100012173011",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173012",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173085",
+   "reason": "frontage 45.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173087",
+   "reason": "frontage 35.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173088",
+   "reason": "frontage 69.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173089",
+   "reason": "frontage 87.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173090",
+   "reason": "frontage 79.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173091",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173092",
+   "reason": "no frontage on Eerste Goudsbloemdwarsstraat: No footprint edge faces Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173093",
+   "reason": "frontage 90.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173094",
+   "reason": "frontage 52.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173096",
+   "reason": "frontage 68.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173122",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169666"
+  },
+  {
+   "pandId": "0363100012173123",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169660"
+  },
+  {
+   "pandId": "0363100012173124",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169660"
+  },
+  {
+   "pandId": "0363100012173206",
+   "reason": "frontage 37.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173226",
+   "reason": "frontage 75.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173227",
+   "reason": "frontage 35.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173228",
+   "reason": "frontage 30.6 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173229",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012172081"
+  },
+  {
+   "pandId": "0363100012173230",
+   "reason": "frontage 51.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173231",
+   "reason": "frontage 44.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173232",
+   "reason": "frontage 39.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173279",
+   "reason": "frontage 60.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173280",
+   "reason": "frontage 84.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173281",
+   "reason": "frontage 84.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173283",
+   "reason": "frontage 76.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173284",
+   "reason": "frontage 79.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173287",
+   "reason": "frontage 83.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173288",
+   "reason": "frontage 79.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173290",
+   "reason": "frontage 99.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173291",
+   "reason": "frontage 97.6 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173292",
+   "reason": "frontage 93.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173306",
+   "reason": "frontage 62.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173307",
+   "reason": "frontage 58.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173308",
+   "reason": "frontage 84.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173309",
+   "reason": "frontage 58.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173313",
+   "reason": "frontage 92.6 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173314",
+   "reason": "frontage 62.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173315",
+   "reason": "frontage 56.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173316",
+   "reason": "frontage 70.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173317",
+   "reason": "frontage 66.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173318",
+   "reason": "frontage 77.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173319",
+   "reason": "frontage 82.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173320",
+   "reason": "frontage 71.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173321",
+   "reason": "frontage 81.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173322",
+   "reason": "frontage 76.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173405",
+   "reason": "frontage 84.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173406",
+   "reason": "frontage 91.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173407",
+   "reason": "frontage 88.6 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173408",
+   "reason": "frontage 87.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173463",
+   "reason": "frontage 40.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173464",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012172081"
+  },
+  {
+   "pandId": "0363100012173465",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012172081"
+  },
+  {
+   "pandId": "0363100012176374",
+   "reason": "frontage 57.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176378",
+   "reason": "frontage 96.6 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176379",
+   "reason": "frontage 63.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176380",
+   "reason": "frontage 73.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176381",
+   "reason": "frontage 68.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176382",
+   "reason": "frontage 72.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176383",
+   "reason": "frontage 62.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176384",
+   "reason": "frontage 59.5 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176385",
+   "reason": "frontage 57.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176386",
+   "reason": "frontage 35.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176387",
+   "reason": "frontage 50.8 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176388",
+   "reason": "frontage 40.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176430",
+   "reason": "frontage 56.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176431",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169119"
+  },
+  {
+   "pandId": "0363100012176432",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169138"
+  },
+  {
+   "pandId": "0363100012176433",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169138"
+  },
+  {
+   "pandId": "0363100012176437",
+   "reason": "frontage 34.6 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176438",
+   "reason": "frontage 35.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176439",
+   "reason": "frontage 43.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176440",
+   "reason": "frontage 98.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176442",
+   "reason": "frontage 51.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176443",
+   "reason": "frontage 44.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176444",
+   "reason": "frontage 69.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176504",
+   "reason": "frontage 112.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176505",
+   "reason": "frontage 117.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176506",
+   "reason": "frontage 109.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176564",
+   "reason": "frontage 93.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177305",
+   "reason": "frontage 71.6 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177306",
+   "reason": "frontage 66.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177308",
+   "reason": "frontage 61.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177309",
+   "reason": "frontage 66.2 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177310",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012176375"
+  },
+  {
+   "pandId": "0363100012177311",
+   "reason": "frontage 32.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177312",
+   "reason": "frontage 52.0 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177314",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012176376"
+  },
+  {
+   "pandId": "0363100012177315",
+   "reason": "frontage 37.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177316",
+   "reason": "frontage 43.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177552",
+   "reason": "frontage 49.1 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177553",
+   "reason": "frontage 53.4 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177555",
+   "reason": "frontage 38.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177559",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012177561"
+  },
+  {
+   "pandId": "0363100012177560",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012176375"
+  },
+  {
+   "pandId": "0363100012177562",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012176376"
+  },
+  {
+   "pandId": "0363100012177563",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012176376"
+  },
+  {
+   "pandId": "0363100012177564",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012176376"
+  },
+  {
+   "pandId": "0363100012177565",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012176376"
+  },
+  {
+   "pandId": "0363100012247544",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012177310"
+  },
+  {
+   "pandId": "0363100012249435",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012173008"
+  },
+  {
+   "pandId": "0363100012249611",
+   "reason": "frontage 76.3 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012251225",
+   "reason": "frontage 36.9 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012255060",
+   "reason": "sightline to Eerste Goudsbloemdwarsstraat crosses 0363100012169671"
+  },
+  {
+   "pandId": "0363100012570738",
+   "reason": "frontage 84.7 m from Eerste Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169120",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169122",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169123",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169133",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169139",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173006",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173007",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173095",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176375",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176376",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177556",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177557",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177558",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177561",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169660",
+   "alongM": -31.74,
+   "widthM": 13.37,
+   "eavesM": 11.78,
+   "roofMaxM": 15.25,
+   "storeys3dbag": 4,
+   "builtYear": 1994,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169669",
+   "alongM": -23.04,
+   "widthM": 4.03,
+   "eavesM": 11.47,
+   "roofMaxM": 11.51,
+   "storeys3dbag": 3,
+   "builtYear": 1821,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172093",
+   "alongM": -15.46,
+   "widthM": 11.13,
+   "eavesM": 9.7,
+   "roofMaxM": 12.11,
+   "storeys3dbag": 3,
+   "builtYear": 1879,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172092",
+   "alongM": -6.61,
+   "widthM": 6.58,
+   "eavesM": 12.45,
+   "roofMaxM": 13.49,
+   "storeys3dbag": 4,
+   "builtYear": 2004,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172091",
+   "alongM": 0,
+   "widthM": 6.64,
+   "eavesM": 11.25,
+   "roofMaxM": 14.16,
+   "storeys3dbag": 4,
+   "builtYear": 2009,
+   "uncertainty": []
+  }
+ ]
+}

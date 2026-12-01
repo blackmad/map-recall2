@@ -1,0 +1,169 @@
+{
+ "street": "Willemsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176388",
+   "addresses": [
+    "Willemsstraat 1",
+    "Willemsstraat 3",
+    "Willemsstraat 5",
+    "Willemsstraat 7",
+    "Willemsstraat 9",
+    "Willemsstraat 11",
+    "Willemsstraat 13",
+    "Willemsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005703"
+    },
+    {
+     "address": "Willemsstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001005704"
+    },
+    {
+     "address": "Willemsstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001005705"
+    },
+    {
+     "address": "Willemsstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001005706"
+    },
+    {
+     "address": "Willemsstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001005707"
+    },
+    {
+     "address": "Willemsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001005708"
+    },
+    {
+     "address": "Willemsstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001005709"
+    },
+    {
+     "address": "Willemsstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001005710"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176386",
+   "addresses": [
+    "Willemsstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 21-H",
+     "use": "winkelfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000873339"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220104284,
+     "lngLat": [
+      4.8859756,
+      52.3813674
+     ],
+     "tags": {
+      "name": "Sytac DevHub",
+      "office": "company",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176433",
+   "addresses": [
+    "Willemsstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 23-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000873347"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176431",
+   "addresses": [
+    "Willemsstraat 25A",
+    "Willemsstraat 25B",
+    "Willemsstraat 25C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 25A",
+     "use": "industriefunctie",
+     "areaM2": 202,
+     "bagId": "0363010000626663"
+    },
+    {
+     "address": "Willemsstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000631130"
+    },
+    {
+     "address": "Willemsstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000631131"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220132173,
+     "lngLat": [
+      4.8858149,
+      52.3813563
+     ],
+     "tags": {
+      "name": "andsome",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "street": "Goudsbloemstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172492",
+   "addresses": [
+    "Goudsbloemstraat 107D",
+    "Goudsbloemstraat 107A",
+    "Goudsbloemstraat 107C",
+    "Goudsbloemstraat 107B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 107D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000682527"
+    },
+    {
+     "address": "Goudsbloemstraat 107A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000682528"
+    },
+    {
+     "address": "Goudsbloemstraat 107C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000682530"
+    },
+    {
+     "address": "Goudsbloemstraat 107B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000682529"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172462",
+   "addresses": [
+    "Goudsbloemstraat 109A",
+    "Goudsbloemstraat 109B",
+    "Goudsbloemstraat 109C",
+    "Goudsbloemstraat 109D",
+    "Goudsbloemstraat 109E",
+    "Goudsbloemstraat 111A",
+    "Goudsbloemstraat 111B",
+    "Goudsbloemstraat 111C",
+    "Goudsbloemstraat 111D",
+    "Goudsbloemstraat 111E",
+    "Goudsbloemstraat 113A",
+    "Goudsbloemstraat 113C",
+    "Goudsbloemstraat 113E",
+    "Goudsbloemstraat 113B",
+    "Goudsbloemstraat 113D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 109A",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000648057"
+    },
+    {
+     "address": "Goudsbloemstraat 109B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000648058"
+    },
+    {
+     "address": "Goudsbloemstraat 109C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000648059"
+    },
+    {
+     "address": "Goudsbloemstraat 109D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000648060"
+    },
+    {
+     "address": "Goudsbloemstraat 109E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000648061"
+    },
+    {
+     "address": "Goudsbloemstraat 111A",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000648066"
+    },
+    {
+     "address": "Goudsbloemstraat 111B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000648067"
+    },
+    {
+     "address": "Goudsbloemstraat 111C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000648068"
+    },
+    {
+     "address": "Goudsbloemstraat 111D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000648069"
+    },
+    {
+     "address": "Goudsbloemstraat 111E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000648070"
+    },
+    {
+     "address": "Goudsbloemstraat 113A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000648075"
+    },
+    {
+     "address": "Goudsbloemstraat 113C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000648077"
+    },
+    {
+     "address": "Goudsbloemstraat 113E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000648079"
+    },
+    {
+     "address": "Goudsbloemstraat 113B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000648076"
+    },
+    {
+     "address": "Goudsbloemstraat 113D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000648078"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172464",
+   "addresses": [
+    "Goudsbloemstraat 115A",
+    "Goudsbloemstraat 115B",
+    "Goudsbloemstraat 115C",
+    "Goudsbloemstraat 117A",
+    "Goudsbloemstraat 117B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 115A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000648080"
+    },
+    {
+     "address": "Goudsbloemstraat 115B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000648081"
+    },
+    {
+     "address": "Goudsbloemstraat 115C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000648082"
+    },
+    {
+     "address": "Goudsbloemstraat 117A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000648083"
+    },
+    {
+     "address": "Goudsbloemstraat 117B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000648084"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172463",
+   "addresses": [
+    "Goudsbloemstraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 123-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000648093"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172514",
+   "addresses": [
+    "Goudsbloemstraat 125"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172469",
+   "addresses": [
+    "Goudsbloemstraat 127"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172468",
+   "addresses": [
+    "Goudsbloemstraat 129"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172467",
+   "addresses": [
+    "Goudsbloemstraat 131"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172466",
+   "addresses": [
+    "Goudsbloemstraat 133"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172470",
+   "addresses": [
+    "Goudsbloemstraat 135"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168668",
+   "addresses": [
+    "Goudsbloemstraat 137"
+   ],
+   "groundUnits": [],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168626",
+   "addresses": [
+    "Goudsbloemstraat 139"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

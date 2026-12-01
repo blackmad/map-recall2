@@ -1,0 +1,330 @@
+{
+ "street": "Weesperstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185595",
+   "addresses": [
+    "Weesperstraat 61",
+    "Weesperstraat 61A",
+    "Weesperstraat 63",
+    "Weesperstraat 65",
+    "Weesperstraat 67",
+    "Weesperstraat 73",
+    "Weesperstraat 75",
+    "Weesperstraat 77",
+    "Weesperstraat 79",
+    "Weesperstraat 81",
+    "Weesperstraat 83",
+    "Weesperstraat 85",
+    "Weesperstraat 87",
+    "Weesperstraat 89",
+    "Weesperstraat 91",
+    "Weesperstraat 93",
+    "Weesperstraat 95",
+    "Weesperstraat 97",
+    "Weesperstraat 99",
+    "Weesperstraat 101",
+    "Weesperstraat 101A",
+    "Weesperstraat 103",
+    "Weesperstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Keizersgracht 88",
+     "use": "kantoorfunctie",
+     "areaM2": 4981,
+     "bagId": "0363010000756102"
+    },
+    {
+     "address": "Weesperstraat 63",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 450,
+     "bagId": "0363010000864278"
+    },
+    {
+     "address": "Weesperstraat 65",
+     "use": "winkelfunctie",
+     "areaM2": 695,
+     "bagId": "0363010000864279"
+    },
+    {
+     "address": "Weesperstraat 67",
+     "use": "winkelfunctie",
+     "areaM2": 406,
+     "bagId": "0363010000864280"
+    },
+    {
+     "address": "Weesperstraat 73",
+     "use": "kantoorfunctie",
+     "areaM2": 6510,
+     "bagId": "0363010000864281"
+    },
+    {
+     "address": "Weesperstraat 75",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1230,
+     "bagId": "0363010000864282"
+    },
+    {
+     "address": "Weesperstraat 77",
+     "use": "kantoorfunctie",
+     "areaM2": 427,
+     "bagId": "0363010000864283"
+    },
+    {
+     "address": "Weesperstraat 79",
+     "use": "kantoorfunctie",
+     "areaM2": 1318,
+     "bagId": "0363010000864284"
+    },
+    {
+     "address": "Weesperstraat 81",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1230,
+     "bagId": "0363010000864285"
+    },
+    {
+     "address": "Weesperstraat 83",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864286"
+    },
+    {
+     "address": "Weesperstraat 85",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864287"
+    },
+    {
+     "address": "Weesperstraat 87",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864288"
+    },
+    {
+     "address": "Weesperstraat 89",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864289"
+    },
+    {
+     "address": "Weesperstraat 91",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864290"
+    },
+    {
+     "address": "Weesperstraat 93",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864291"
+    },
+    {
+     "address": "Weesperstraat 95",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864306"
+    },
+    {
+     "address": "Weesperstraat 97",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864307"
+    },
+    {
+     "address": "Weesperstraat 99",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864308"
+    },
+    {
+     "address": "Weesperstraat 101",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 296,
+     "bagId": "0363010000864309"
+    },
+    {
+     "address": "Weesperstraat 103",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864310"
+    },
+    {
+     "address": "Weesperstraat 105",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000864311"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 90A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001027086"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 90E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001027090"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 90F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001027091"
+    },
+    {
+     "address": "Nieuwe Keizersgracht 90G",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001027092"
+    },
+    {
+     "address": "Weesperstraat 83",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 972,
+     "bagId": "0363010012098695"
+    },
+    {
+     "address": "Weesperstraat 105",
+     "use": "logiesfunctie",
+     "areaM2": 4619,
+     "bagId": "0363010012098696"
+    },
+    {
+     "address": "Weesperstraat 61",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 7587,
+     "bagId": "0363010012099695"
+    },
+    {
+     "address": "Weesperstraat 101A",
+     "use": "winkelfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012115904"
+    },
+    {
+     "address": "Weesperstraat 103",
+     "use": "winkelfunctie",
+     "areaM2": 189,
+     "bagId": "0363010012115905"
+    },
+    {
+     "address": "Weesperstraat 101A",
+     "use": "bijeenkomstfunctie,winkelfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012120115"
+    },
+    {
+     "address": "Weesperstraat 103",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012120116"
+    },
+    {
+     "address": "Weesperstraat 61A",
+     "use": "industriefunctie",
+     "areaM2": 228,
+     "bagId": "0363010012582743"
+    }
+   ],
+   "units": 39,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6815949185,
+     "lngLat": [
+      4.9067653,
+      52.363941
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "105",
+      "addr:postcode": "1018VN",
+      "addr:street": "Weesperstraat",
+      "check_date": "2024-07-25",
+      "email": "hello@livezoku.com",
+      "name": "Zoku",
+      "opening_hours": "Mo-Su 07:00-10:00,12:00-14:00,18:30-22:00",
+      "phone": "+31 20 811 2811",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "hotel",
+      "website": "https://livezoku.com/amsterdam/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9039123157,
+     "lngLat": [
+      4.9065968,
+      52.3641012
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101A",
+      "addr:postcode": "1018VN",
+      "addr:street": "Weesperstraat",
+      "amenity": "restaurant",
+      "cuisine": "french",
+      "internet_access": "yes",
+      "internet_access:fee": "no",
+      "name": "Petit Lou",
+      "outdoor_seating": "yes",
+      "payment:account_cards": "yes",
+      "payment:american_express": "yes",
+      "payment:apple_pay": "yes",
+      "payment:cash": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 775 0325",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.petitlouamsterdam.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12732945677,
+     "lngLat": [
+      4.9061143,
+      52.3650106
+     ],
+     "tags": {
+      "name": "Wework",
+      "office": "coworking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165761",
+   "addresses": [
+    "Weesperstraat 105A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Weesperstraat 105A",
+     "use": "kantoorfunctie",
+     "areaM2": 4474,
+     "bagId": "0363010000964242"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

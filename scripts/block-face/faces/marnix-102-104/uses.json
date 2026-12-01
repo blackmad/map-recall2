@@ -1,0 +1,90 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012185767",
+   "addresses": [
+    "Marnixstraat 104A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 104A",
+     "use": "winkelfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000737000"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185766",
+   "addresses": [
+    "Marnixstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 104",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000736999"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11245640363,
+     "lngLat": [
+      4.8789795,
+      52.3786541
+     ],
+     "tags": {
+      "check_date": "2025-12-27",
+      "craft": "glaziery",
+      "name": "Glashandel Actief"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012185765",
+   "addresses": [
+    "Marnixstraat 102C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 102C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000736991"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185764",
+   "addresses": [
+    "Marnixstraat 102B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 102B",
+     "use": "winkelfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000966066"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

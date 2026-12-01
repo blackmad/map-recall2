@@ -1,0 +1,289 @@
+{
+ "street": "Roetersstraat",
+ "seed": "0363100012181273",
+ "members": [
+  "0363100012181276",
+  "0363100012181277",
+  "0363100012181278",
+  "0363100012181273"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012181276 (face continues: 181265)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012181273 (face continues: 181275)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164936",
+   "reason": "frontage 38.6 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012164937",
+   "reason": "frontage 33.9 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012164940",
+   "reason": "frontage 38.9 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012170303",
+   "reason": "frontage 87.5 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012170353",
+   "reason": "frontage 65.6 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012170354",
+   "reason": "frontage 60.2 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012170355",
+   "reason": "frontage 54.7 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012170356",
+   "reason": "frontage 49.4 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012170357",
+   "reason": "frontage 61.7 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012170358",
+   "reason": "frontage 44.0 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012170419",
+   "reason": "frontage 99.0 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012170433",
+   "reason": "frontage 94.5 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012170469",
+   "reason": "sightline to Roetersstraat crosses 0363100012181178"
+  },
+  {
+   "pandId": "0363100012180452",
+   "reason": "frontage 93.2 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012180458",
+   "reason": "frontage 99.0 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012180459",
+   "reason": "frontage 95.1 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012180941",
+   "reason": "frontage 107.8 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012180942",
+   "reason": "frontage 103.4 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181093",
+   "reason": "frontage 82.0 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181094",
+   "reason": "frontage 76.6 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181095",
+   "reason": "frontage 71.1 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181097",
+   "reason": "frontage 40.6 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181098",
+   "reason": "sightline to Roetersstraat crosses 0363100012181176"
+  },
+  {
+   "pandId": "0363100012181099",
+   "reason": "sightline to Roetersstraat crosses 0363100012181175"
+  },
+  {
+   "pandId": "0363100012181102",
+   "reason": "frontage 77.5 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181103",
+   "reason": "frontage 55.6 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181178",
+   "reason": "sightline to Roetersstraat crosses 0363100012181265"
+  },
+  {
+   "pandId": "0363100012181179",
+   "reason": "frontage 45.9 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181180",
+   "reason": "frontage 41.4 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181181",
+   "reason": "frontage 37.0 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181182",
+   "reason": "frontage 32.6 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181183",
+   "reason": "sightline to Roetersstraat crosses 0363100012181184"
+  },
+  {
+   "pandId": "0363100012181184",
+   "reason": "sightline to Roetersstraat crosses 0363100012181195"
+  },
+  {
+   "pandId": "0363100012181185",
+   "reason": "frontage 67.6 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181186",
+   "reason": "frontage 63.5 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181187",
+   "reason": "frontage 59.1 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181188",
+   "reason": "frontage 54.7 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181189",
+   "reason": "frontage 50.3 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181195",
+   "reason": "sightline to Roetersstraat crosses 0363100012181269"
+  },
+  {
+   "pandId": "0363100012181196",
+   "reason": "frontage 90.1 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181197",
+   "reason": "frontage 85.6 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181198",
+   "reason": "frontage 81.2 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181264",
+   "reason": "frontage 32.7 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181266",
+   "reason": "frontage 76.8 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181267",
+   "reason": "frontage 72.3 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181270",
+   "reason": "sightline to Roetersstraat crosses 0363100012181191"
+  },
+  {
+   "pandId": "0363100012181271",
+   "reason": "sightline to Roetersstraat crosses 0363100012181191"
+  },
+  {
+   "pandId": "0363100012181272",
+   "reason": "sightline to Roetersstraat crosses 0363100012181273"
+  },
+  {
+   "pandId": "0363100012181274",
+   "reason": "sightline to Roetersstraat crosses 0363100012181272"
+  },
+  {
+   "pandId": "0363100012247432",
+   "reason": "frontage 76.0 m from Roetersstraat"
+  },
+  {
+   "pandId": "0363100012181096",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181175",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181176",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181177",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012164938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185420",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181276",
+   "alongM": -18.08,
+   "widthM": 5.54,
+   "eavesM": 15.05,
+   "roofMaxM": 17.17,
+   "storeys3dbag": 5,
+   "builtYear": 1835,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181277",
+   "alongM": -12.53,
+   "widthM": 5.56,
+   "eavesM": 16.03,
+   "roofMaxM": 18.34,
+   "storeys3dbag": 0,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181278",
+   "alongM": -6.83,
+   "widthM": 5.83,
+   "eavesM": 15.31,
+   "roofMaxM": 17.43,
+   "storeys3dbag": 0,
+   "builtYear": 1884,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181273",
+   "alongM": 0,
+   "widthM": 7.83,
+   "eavesM": 17.06,
+   "roofMaxM": 17.38,
+   "storeys3dbag": 0,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173275",
+   "addresses": [
+    "Marnixstraat 62"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173370",
+   "addresses": [
+    "Marnixstraat 60"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173371",
+   "addresses": [
+    "Marnixstraat 58"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173374",
+   "addresses": [
+    "Marnixstraat 56"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173277",
+   "addresses": [
+    "Marnixstraat 54"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173356",
+   "addresses": [
+    "Marnixstraat 52"
+   ],
+   "groundUnits": [],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173359",
+   "addresses": [
+    "Marnixstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 50-HR",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000966043"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173360",
+   "addresses": [
+    "Marnixstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 48-H",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000736689"
+    },
+    {
+     "address": "Marnixstraat 48-HL",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966040"
+    },
+    {
+     "address": "Marnixstraat 48-HR",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000961353"
+    },
+    {
+     "address": "Marnixstraat 48-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012110667"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169468",
+   "addresses": [
+    "Marnixstraat 46",
+    "Marnixstraat 46A",
+    "Marnixstraat 46B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 46",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000736686"
+    },
+    {
+     "address": "Marnixstraat 46A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000736687"
+    },
+    {
+     "address": "Marnixstraat 46B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010011291313"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11724569606,
+     "lngLat": [
+      4.8806423,
+      52.3810813
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.8
+    }
+   ]
+  }
+ ]
+}

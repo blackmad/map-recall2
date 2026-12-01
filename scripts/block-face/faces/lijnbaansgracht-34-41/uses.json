@@ -1,0 +1,161 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169692",
+   "addresses": [
+    "Lijnbaansgracht 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 211",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000648265"
+    },
+    {
+     "address": "Goudsbloemstraat 209",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000944680"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763290756,
+     "lngLat": [
+      4.8809693,
+      52.3801553
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "ctaste dining in the dark"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173258",
+   "addresses": [
+    "Lijnbaansgracht 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 35-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000723739"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173269",
+   "addresses": [
+    "Lijnbaansgracht 36",
+    "Lijnbaansgracht 36A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 36-H",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000723743"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173267",
+   "addresses": [
+    "Lijnbaansgracht 37",
+    "Lijnbaansgracht 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 37",
+     "use": "industriefunctie",
+     "areaM2": 79,
+     "bagId": "0363010011909606"
+    },
+    {
+     "address": "Lijnbaansgracht 38",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010011909607"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173266",
+   "addresses": [
+    "Lijnbaansgracht 40",
+    "Lijnbaansgracht 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 40",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000975719"
+    },
+    {
+     "address": "Lindengracht 342",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000961285"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1588286502,
+     "lngLat": [
+      4.8808038,
+      52.3798108
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2023-09-06",
+      "cuisine": "mexican",
+      "name": "Caramba!",
+      "opening_hours": "Su-Fr 17:30-22:00+; Sa 11:00-22:00+"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11763366681,
+     "lngLat": [
+      4.8807356,
+      52.379736
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11017",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.2
+    }
+   ]
+  }
+ ]
+}

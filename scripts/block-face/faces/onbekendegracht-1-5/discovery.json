@@ -1,0 +1,422 @@
+{
+ "street": "Onbekendegracht",
+ "seed": "0363100012170840",
+ "members": [
+  "0363100012170840",
+  "0363100012182009",
+  "0363100012182010"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012170840 (face continues: 170770)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012181823 17.5 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165498",
+   "reason": "frontage 45.5 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012165501",
+   "reason": "no frontage on Onbekendegracht: No footprint edge faces Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012170769",
+   "reason": "frontage 43.9 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012170841",
+   "reason": "frontage 82.8 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012170842",
+   "reason": "frontage 74.1 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012170843",
+   "reason": "sightline to Onbekendegracht crosses 0363100012170844"
+  },
+  {
+   "pandId": "0363100012170845",
+   "reason": "sightline to Onbekendegracht crosses 0363100012170844"
+  },
+  {
+   "pandId": "0363100012170847",
+   "reason": "frontage 48.8 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012170848",
+   "reason": "frontage 91.4 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012170849",
+   "reason": "no frontage on Onbekendegracht: No footprint edge faces Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012170850",
+   "reason": "frontage 107.0 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012170851",
+   "reason": "frontage 87.5 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012181821",
+   "reason": "sightline to Onbekendegracht crosses 0363100012170770"
+  },
+  {
+   "pandId": "0363100012181822",
+   "reason": "sightline to Onbekendegracht crosses 0363100012181823"
+  },
+  {
+   "pandId": "0363100012181825",
+   "reason": "sightline to Onbekendegracht crosses 0363100012181823"
+  },
+  {
+   "pandId": "0363100012181828",
+   "reason": "frontage 44.3 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012181829",
+   "reason": "sightline to Onbekendegracht crosses 0363100012181824"
+  },
+  {
+   "pandId": "0363100012181830",
+   "reason": "frontage 44.9 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012181831",
+   "reason": "frontage 89.5 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012181832",
+   "reason": "frontage 70.0 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012181833",
+   "reason": "frontage 81.8 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012181835",
+   "reason": "no frontage on Onbekendegracht: No footprint edge faces Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012181836",
+   "reason": "frontage 79.8 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012181839",
+   "reason": "no frontage on Onbekendegracht: No footprint edge faces Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012181840",
+   "reason": "no frontage on Onbekendegracht: No footprint edge faces Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182011",
+   "reason": "frontage 91.3 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182012",
+   "reason": "frontage 82.6 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182013",
+   "reason": "frontage 65.2 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182014",
+   "reason": "frontage 57.1 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182015",
+   "reason": "frontage 63.6 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182016",
+   "reason": "sightline to Onbekendegracht crosses 0363100012181827"
+  },
+  {
+   "pandId": "0363100012182017",
+   "reason": "sightline to Onbekendegracht crosses 0363100012181824"
+  },
+  {
+   "pandId": "0363100012182018",
+   "reason": "sightline to Onbekendegracht crosses 0363100012182010"
+  },
+  {
+   "pandId": "0363100012182020",
+   "reason": "sightline to Onbekendegracht crosses 0363100012170840"
+  },
+  {
+   "pandId": "0363100012182021",
+   "reason": "sightline to Onbekendegracht crosses 0363100012170840"
+  },
+  {
+   "pandId": "0363100012182022",
+   "reason": "frontage 51.2 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182023",
+   "reason": "frontage 71.1 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182024",
+   "reason": "frontage 79.3 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182026",
+   "reason": "sightline to Onbekendegracht crosses 0363100012181827"
+  },
+  {
+   "pandId": "0363100012165497",
+   "reason": "frontage 87.5 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182027",
+   "reason": "sightline to Onbekendegracht crosses 0363100012181827"
+  },
+  {
+   "pandId": "0363100012182028",
+   "reason": "sightline to Onbekendegracht crosses 0363100012181824"
+  },
+  {
+   "pandId": "0363100012182029",
+   "reason": "sightline to Onbekendegracht crosses 0363100012181824"
+  },
+  {
+   "pandId": "0363100012182030",
+   "reason": "sightline to Onbekendegracht crosses 0363100012182010"
+  },
+  {
+   "pandId": "0363100012182031",
+   "reason": "frontage 30.3 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182032",
+   "reason": "frontage 37.2 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182033",
+   "reason": "frontage 43.8 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182034",
+   "reason": "frontage 50.4 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182035",
+   "reason": "frontage 30.4 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182165",
+   "reason": "frontage 63.7 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182168",
+   "reason": "frontage 55.2 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182169",
+   "reason": "frontage 61.2 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182170",
+   "reason": "frontage 43.7 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182171",
+   "reason": "frontage 44.0 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182174",
+   "reason": "frontage 41.3 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182179",
+   "reason": "frontage 79.1 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182184",
+   "reason": "frontage 79.8 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182185",
+   "reason": "frontage 76.8 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182208",
+   "reason": "no frontage on Onbekendegracht: No footprint edge faces Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182209",
+   "reason": "frontage 47.1 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182210",
+   "reason": "frontage 44.7 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182211",
+   "reason": "frontage 42.3 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182212",
+   "reason": "frontage 41.1 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182213",
+   "reason": "frontage 40.9 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182214",
+   "reason": "frontage 41.2 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182218",
+   "reason": "frontage 42.1 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182219",
+   "reason": "frontage 43.3 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012183081",
+   "reason": "frontage 39.2 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012183082",
+   "reason": "frontage 47.9 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012183083",
+   "reason": "frontage 73.8 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012183084",
+   "reason": "frontage 56.8 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012183085",
+   "reason": "frontage 65.5 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012183086",
+   "reason": "frontage 56.7 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012183087",
+   "reason": "frontage 39.5 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012183088",
+   "reason": "frontage 48.1 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012183089",
+   "reason": "frontage 30.9 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012183090",
+   "reason": "sightline to Onbekendegracht crosses 0363100012170770"
+  },
+  {
+   "pandId": "0363100012182166",
+   "reason": "frontage 63.3 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182172",
+   "reason": "frontage 61.9 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182173",
+   "reason": "frontage 53.8 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182176",
+   "reason": "frontage 68.7 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182177",
+   "reason": "frontage 63.5 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182196",
+   "reason": "frontage 88.4 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182197",
+   "reason": "no frontage on Onbekendegracht: No footprint edge faces Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182199",
+   "reason": "frontage 74.9 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182200",
+   "reason": "frontage 93.0 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182205",
+   "reason": "no frontage on Onbekendegracht: No footprint edge faces Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182206",
+   "reason": "no frontage on Onbekendegracht: No footprint edge faces Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012182207",
+   "reason": "no frontage on Onbekendegracht: No footprint edge faces Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012571473",
+   "reason": "frontage 86.1 m from Onbekendegracht"
+  },
+  {
+   "pandId": "0363100012165489",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182175",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170840",
+   "alongM": 0,
+   "widthM": 9.07,
+   "eavesM": 15.03,
+   "roofMaxM": 19.86,
+   "storeys3dbag": 5,
+   "builtYear": 1879,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182009",
+   "alongM": 9.34,
+   "widthM": 9.6,
+   "eavesM": 13.85,
+   "roofMaxM": 16.9,
+   "storeys3dbag": 5,
+   "builtYear": 1879,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182010",
+   "alongM": 17.4,
+   "widthM": 6.52,
+   "eavesM": 13.36,
+   "roofMaxM": 16.8,
+   "storeys3dbag": 5,
+   "builtYear": 1879,
+   "uncertainty": []
+  }
+ ]
+}

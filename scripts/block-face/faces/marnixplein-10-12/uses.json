@@ -1,0 +1,41 @@
+{
+ "street": "Marnixplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173499",
+   "addresses": [
+    "Marnixplein 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixplein 12-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000736537"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173498",
+   "addresses": [
+    "Marnixplein 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixplein 10-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000736533"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

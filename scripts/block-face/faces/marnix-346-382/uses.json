@@ -1,0 +1,462 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174368",
+   "addresses": [
+    "Marnixstraat 380A",
+    "Marnixstraat 380B",
+    "Marnixstraat 380C",
+    "Marnixstraat 380D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 380A",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001019535"
+    },
+    {
+     "address": "Marnixstraat 380B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001019536"
+    },
+    {
+     "address": "Marnixstraat 380C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001019538"
+    },
+    {
+     "address": "Marnixstraat 380D",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001019539"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174364",
+   "addresses": [
+    "Marnixstraat 378"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 378-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000738147"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174363",
+   "addresses": [
+    "Marnixstraat 376",
+    "Marnixstraat 376A",
+    "Marnixstraat 376B",
+    "Marnixstraat 376C",
+    "Marnixstraat 376D",
+    "Marnixstraat 376E",
+    "Marnixstraat 376F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 376A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012103539"
+    },
+    {
+     "address": "Marnixstraat 376B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012103540"
+    },
+    {
+     "address": "Marnixstraat 376C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012103541"
+    },
+    {
+     "address": "Marnixstraat 376D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012103542"
+    },
+    {
+     "address": "Marnixstraat 376E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010012103543"
+    },
+    {
+     "address": "Marnixstraat 376F",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012103544"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167460",
+   "addresses": [
+    "Marnixstraat 372",
+    "Marnixstraat 374"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 372",
+     "use": "logiesfunctie",
+     "areaM2": 870,
+     "bagId": "0363010011909610"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722146978,
+     "lngLat": [
+      4.8797651,
+      52.3657648
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "372",
+      "addr:postcode": "1016XX",
+      "addr:street": "Marnixstraat",
+      "email": "reservation@krisotel.com",
+      "internet_access": "yes",
+      "name": "Krisotel Amsterdam",
+      "phone": "+31 20 622 5587",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://krisotel.com/",
+      "wikidata": "Q111875791"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174453",
+   "addresses": [
+    "Marnixstraat 370"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 370-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010001044441"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174449",
+   "addresses": [
+    "Marnixstraat 368A",
+    "Marnixstraat 368B",
+    "Marnixstraat 368C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 368A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001173898"
+    },
+    {
+     "address": "Marnixstraat 368B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001173899"
+    },
+    {
+     "address": "Marnixstraat 368C",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001173900"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174450",
+   "addresses": [
+    "Marnixstraat 366"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 366-H",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000738123"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174451",
+   "addresses": [
+    "Marnixstraat 364B",
+    "Marnixstraat 364C",
+    "Marnixstraat 364A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 364B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000586811"
+    },
+    {
+     "address": "Marnixstraat 364C",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000586812"
+    },
+    {
+     "address": "Marnixstraat 364A",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000586810"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174452",
+   "addresses": [
+    "Marnixstraat 362"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 362-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000738119"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174454",
+   "addresses": [
+    "Marnixstraat 360"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 360-H",
+     "use": "logiesfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000738115"
+    },
+    {
+     "address": "Marnixstraat 360-2",
+     "use": "logiesfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000738116"
+    },
+    {
+     "address": "Marnixstraat 360-3",
+     "use": "logiesfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000738117"
+    },
+    {
+     "address": "Marnixstraat 360-4",
+     "use": "logiesfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000738118"
+    },
+    {
+     "address": "Marnixstraat 360-1",
+     "use": "logiesfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000961371"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722146808,
+     "lngLat": [
+      4.8796434,
+      52.3660788
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "360-4",
+      "addr:postcode": "1016XW",
+      "addr:street": "Marnixstraat",
+      "name": "Marnix Modern",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "apartment",
+      "website": "https://eatbu.nl/modern-and-light-apartment-in-city-center-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174457",
+   "addresses": [
+    "Marnixstraat 358"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 358-H",
+     "use": "kantoorfunctie",
+     "areaM2": 199,
+     "bagId": "0363010000738112"
+    },
+    {
+     "address": "Marnixstraat 358-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010010953799"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174443",
+   "addresses": [
+    "Marnixstraat 356"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 356-H",
+     "use": "woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000738108"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174446",
+   "addresses": [
+    "Marnixstraat 354",
+    "Marnixstraat 354A",
+    "Marnixstraat 354B",
+    "Marnixstraat 354C",
+    "Marnixstraat 354D",
+    "Marnixstraat 354F",
+    "Marnixstraat 354G",
+    "Marnixstraat 354E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 354-H",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000992668"
+    },
+    {
+     "address": "Marnixstraat 354A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012124689"
+    },
+    {
+     "address": "Marnixstraat 354B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012124690"
+    },
+    {
+     "address": "Marnixstraat 354C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012124691"
+    },
+    {
+     "address": "Marnixstraat 354D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012124692"
+    },
+    {
+     "address": "Marnixstraat 354F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012124694"
+    },
+    {
+     "address": "Marnixstraat 354G",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012124695"
+    },
+    {
+     "address": "Marnixstraat 354E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012124693"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174447",
+   "addresses": [
+    "Marnixstraat 352"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174448",
+   "addresses": [
+    "Marnixstraat 346"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 346-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012069924"
+    },
+    {
+     "address": "Marnixstraat 346-H",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012078318"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

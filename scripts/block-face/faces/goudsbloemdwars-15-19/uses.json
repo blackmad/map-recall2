@@ -1,0 +1,55 @@
+{
+ "street": "Eerste Goudsbloemdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177558",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 15",
+    "Eerste Goudsbloemdwarsstraat 15A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000544477"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 15A-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000544480"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177561",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 17",
+    "Eerste Goudsbloemdwarsstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000544484"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001019589"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "street": "Brouwersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165068",
+   "addresses": [
+    "Brouwersgracht 799",
+    "Brouwersgracht 801",
+    "Brouwersgracht 803",
+    "Brouwersgracht 805"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 799",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000597387"
+    },
+    {
+     "address": "Brouwersgracht 801",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000597388"
+    },
+    {
+     "address": "Brouwersgracht 803",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000597389"
+    },
+    {
+     "address": "Brouwersgracht 805",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000597390"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176878",
+   "addresses": [
+    "Brouwersgracht 807",
+    "Brouwersgracht 809",
+    "Brouwersgracht 811",
+    "Brouwersgracht 813"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 807",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000597391"
+    },
+    {
+     "address": "Brouwersgracht 809",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000597392"
+    },
+    {
+     "address": "Brouwersgracht 811",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000597393"
+    },
+    {
+     "address": "Brouwersgracht 813",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000597394"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165067",
+   "addresses": [
+    "Brouwersgracht 815",
+    "Brouwersgracht 817",
+    "Brouwersgracht 819",
+    "Brouwersgracht 821",
+    "Brouwersgracht 823",
+    "Brouwersgracht 825",
+    "Brouwersgracht 827"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 815",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 11,
+     "bagId": "0363010000597395"
+    },
+    {
+     "address": "Brouwersgracht 817",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000597396"
+    },
+    {
+     "address": "Brouwersgracht 819",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000597397"
+    },
+    {
+     "address": "Brouwersgracht 823",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000597399"
+    },
+    {
+     "address": "Brouwersgracht 825",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000597400"
+    },
+    {
+     "address": "Brouwersgracht 827",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000597401"
+    },
+    {
+     "address": "Brouwersgracht 821",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000597398"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176877",
+   "addresses": [
+    "Brouwersgracht 829",
+    "Brouwersgracht 831",
+    "Brouwersgracht 833",
+    "Brouwersgracht 835",
+    "Brouwersgracht 837",
+    "Brouwersgracht 839",
+    "Brouwersgracht 841",
+    "Brouwersgracht 843",
+    "Brouwersgracht 845",
+    "Brouwersgracht 847"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 829",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000597402"
+    },
+    {
+     "address": "Brouwersgracht 831",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000597403"
+    },
+    {
+     "address": "Brouwersgracht 833",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000597404"
+    },
+    {
+     "address": "Brouwersgracht 835",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000597405"
+    },
+    {
+     "address": "Brouwersgracht 837",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000597406"
+    },
+    {
+     "address": "Brouwersgracht 839",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000597407"
+    },
+    {
+     "address": "Brouwersgracht 841",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000597408"
+    },
+    {
+     "address": "Brouwersgracht 843",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000597415"
+    },
+    {
+     "address": "Brouwersgracht 845",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000597416"
+    },
+    {
+     "address": "Brouwersgracht 847",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000597417"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  }
+ ]
+}

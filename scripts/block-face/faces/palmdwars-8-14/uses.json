@@ -1,0 +1,71 @@
+{
+ "street": "Palmdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172567",
+   "addresses": [
+    "Palmdwarsstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmdwarsstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000770744"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172543",
+   "addresses": [
+    "Palmdwarsstraat 12A",
+    "Palmdwarsstraat 12B",
+    "Palmdwarsstraat 12C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmdwarsstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000940464"
+    },
+    {
+     "address": "Palmdwarsstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000940465"
+    },
+    {
+     "address": "Palmdwarsstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000940466"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172533",
+   "addresses": [
+    "Palmdwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmdwarsstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010000770738"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

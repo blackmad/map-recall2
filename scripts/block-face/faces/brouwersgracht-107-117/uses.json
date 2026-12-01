@@ -1,0 +1,218 @@
+{
+ "street": "Brouwersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177490",
+   "addresses": [
+    "Brouwersgracht 107",
+    "Brouwersgracht 107A",
+    "Brouwersgracht 107B",
+    "Brouwersgracht 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 107",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000596943"
+    },
+    {
+     "address": "Brouwersgracht 107",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012171792"
+    },
+    {
+     "address": "Brouwersgracht 107A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012171793"
+    },
+    {
+     "address": "Brouwersgracht 107B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012171794"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 616765675,
+     "lngLat": [
+      4.8873628,
+      52.3807807
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "107",
+      "addr:postcode": "1015GD",
+      "addr:street": "Brouwersgracht",
+      "amenity": "pub",
+      "contact:facebook": "https://www.facebook.com/cafethijssen",
+      "contact:instagram": "https://www.instagram.com/cafe_thijssen/",
+      "name": "Café Thijssen",
+      "opening_hours": "Mo-Th 08:00-01:00; Fr 08:00-03:00; Sa 07:30-03:00; Su 07:00-24:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 623 8994",
+      "toilets": "yes",
+      "toilets:access": "customers",
+      "website": "https://cafethijssen.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177489",
+   "addresses": [
+    "Brouwersgracht 111"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 111-H",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000596946"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167767",
+   "addresses": [
+    "Brouwersgracht 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 113-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000596952"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720810948,
+     "lngLat": [
+      4.8872099,
+      52.3809162
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "113-H",
+      "addr:postcode": "1015GD",
+      "addr:street": "Brouwersgracht",
+      "amenity": "cafe",
+      "name": "Jardin",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167751",
+   "addresses": [
+    "Brouwersgracht 115A",
+    "Brouwersgracht 115B",
+    "Brouwersgracht 115C",
+    "Brouwersgracht 115D",
+    "Brouwersgracht 115E",
+    "Brouwersgracht 115F",
+    "Brouwersgracht 115G",
+    "Brouwersgracht 115H",
+    "Brouwersgracht 115K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 115A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000596957"
+    },
+    {
+     "address": "Brouwersgracht 115B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000596958"
+    },
+    {
+     "address": "Brouwersgracht 115C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000596959"
+    },
+    {
+     "address": "Brouwersgracht 115D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000596960"
+    },
+    {
+     "address": "Brouwersgracht 115E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000596961"
+    },
+    {
+     "address": "Brouwersgracht 115F",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000596962"
+    },
+    {
+     "address": "Brouwersgracht 115G",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000596963"
+    },
+    {
+     "address": "Brouwersgracht 115H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000596964"
+    },
+    {
+     "address": "Brouwersgracht 115K",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000596965"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176368",
+   "addresses": [
+    "Brouwersgracht 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 117-H",
+     "use": "industriefunctie",
+     "areaM2": 72,
+     "bagId": "0363010001166035"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

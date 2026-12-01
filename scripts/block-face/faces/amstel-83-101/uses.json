@@ -1,0 +1,241 @@
+{
+ "street": "Amstel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171620",
+   "addresses": [
+    "Amstel 83A",
+    "Amstel 83B",
+    "Amstel 83C",
+    "Amstel 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 83A",
+     "use": "kantoorfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000566629"
+    },
+    {
+     "address": "Amstel 83B",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000566630"
+    },
+    {
+     "address": "Amstel 83C",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000566631"
+    },
+    {
+     "address": "Amstel 83",
+     "use": "woonfunctie",
+     "areaM2": 396,
+     "bagId": "0363010012578813"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165495",
+   "addresses": [
+    "Amstel 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 85",
+     "use": "woonfunctie",
+     "areaM2": 325,
+     "bagId": "0363010000566633"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165496",
+   "addresses": [
+    "Amstel 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 87-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000566634"
+    },
+    {
+     "address": "Amstel 87-O",
+     "use": "kantoorfunctie",
+     "areaM2": 193,
+     "bagId": "0363010000566635"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165497",
+   "addresses": [
+    "Amstel 89",
+    "Amstel 91",
+    "Amstel 91D",
+    "Amstel 91A",
+    "Amstel 91B",
+    "Amstel 91C",
+    "Amstel 91E",
+    "Amstel 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 89",
+     "use": "woonfunctie",
+     "areaM2": 540,
+     "bagId": "0363010000566644"
+    },
+    {
+     "address": "Amstel 91",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001994102"
+    },
+    {
+     "address": "Amstel 91D",
+     "use": "woonfunctie",
+     "areaM2": 186,
+     "bagId": "0363010012078519"
+    },
+    {
+     "address": "Amstel 91A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 404,
+     "bagId": "0363010012078520"
+    },
+    {
+     "address": "Amstel 91B",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010012078521"
+    },
+    {
+     "address": "Amstel 91C",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010012078522"
+    },
+    {
+     "address": "Amstel 91E",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012078523"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171615",
+   "addresses": [
+    "Amstel 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 95-O",
+     "use": "kantoorfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000566650"
+    },
+    {
+     "address": "Amstel 95-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000566649"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171614",
+   "addresses": [
+    "Amstel 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 97-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000566653"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171616",
+   "addresses": [
+    "Amstel 99B",
+    "Amstel 99C",
+    "Amstel 99D",
+    "Amstel 99A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 99B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000566677"
+    },
+    {
+     "address": "Amstel 99C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001165456"
+    },
+    {
+     "address": "Amstel 99D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001165457"
+    },
+    {
+     "address": "Amstel 99A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000566675"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171617",
+   "addresses": [
+    "Amstel 101A",
+    "Amstel 101B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 101A",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001036647"
+    },
+    {
+     "address": "Amstel 101B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001036650"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

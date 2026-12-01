@@ -1,0 +1,818 @@
+{
+ "street": "Derde Goudsbloemdwarsstraat",
+ "seed": "0363100012168625",
+ "members": [
+  "0363100012168625",
+  "0363100012168615"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165034",
+   "reason": "frontage 33.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168614",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168616"
+  },
+  {
+   "pandId": "0363100012168626",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168625"
+  },
+  {
+   "pandId": "0363100012168627",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168628",
+   "reason": "frontage 58.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168629",
+   "reason": "frontage 58.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168630",
+   "reason": "frontage 59.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168658",
+   "reason": "frontage 69.5 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168659",
+   "reason": "frontage 64.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168661",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168615"
+  },
+  {
+   "pandId": "0363100012168662",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168615"
+  },
+  {
+   "pandId": "0363100012168663",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168615"
+  },
+  {
+   "pandId": "0363100012168664",
+   "reason": "frontage 42.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168665",
+   "reason": "frontage 48.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168666",
+   "reason": "frontage 31.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168667",
+   "reason": "frontage 36.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168668",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168625"
+  },
+  {
+   "pandId": "0363100012168669",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172680"
+  },
+  {
+   "pandId": "0363100012168670",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169431",
+   "reason": "frontage 116.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169432",
+   "reason": "frontage 111.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169433",
+   "reason": "frontage 105.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169698",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168616"
+  },
+  {
+   "pandId": "0363100012172462",
+   "reason": "frontage 71.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172463",
+   "reason": "frontage 56.8 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172464",
+   "reason": "frontage 62.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172465",
+   "reason": "frontage 53.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172466",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168625"
+  },
+  {
+   "pandId": "0363100012172467",
+   "reason": "frontage 35.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172468",
+   "reason": "frontage 40.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172469",
+   "reason": "frontage 45.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168617",
+   "reason": "frontage 68.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168618",
+   "reason": "frontage 72.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168619",
+   "reason": "frontage 55.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168620",
+   "reason": "frontage 70.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168621",
+   "reason": "frontage 75.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168622",
+   "reason": "frontage 70.8 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168623",
+   "reason": "frontage 59.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168624",
+   "reason": "frontage 63.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168631",
+   "reason": "frontage 79.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168632",
+   "reason": "frontage 61.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169422",
+   "reason": "frontage 102.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169681",
+   "reason": "frontage 87.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169682",
+   "reason": "frontage 95.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172060",
+   "reason": "frontage 61.5 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172061",
+   "reason": "frontage 50.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172470",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168625"
+  },
+  {
+   "pandId": "0363100012172475",
+   "reason": "frontage 99.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172476",
+   "reason": "frontage 104.5 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172478",
+   "reason": "frontage 107.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172479",
+   "reason": "frontage 65.5 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172480",
+   "reason": "frontage 76.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172481",
+   "reason": "frontage 80.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172482",
+   "reason": "frontage 85.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172483",
+   "reason": "frontage 73.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172484",
+   "reason": "frontage 83.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172485",
+   "reason": "frontage 93.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172486",
+   "reason": "frontage 99.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172487",
+   "reason": "frontage 55.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172488",
+   "reason": "frontage 60.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172489",
+   "reason": "frontage 101.5 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172491",
+   "reason": "frontage 106.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172492",
+   "reason": "frontage 92.8 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172493",
+   "reason": "frontage 101.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172494",
+   "reason": "frontage 102.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172497",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172498",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172499",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172500",
+   "reason": "frontage 60.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172501",
+   "reason": "frontage 96.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172504",
+   "reason": "frontage 83.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172506",
+   "reason": "frontage 33.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172507",
+   "reason": "frontage 39.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172509",
+   "reason": "frontage 49.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172510",
+   "reason": "frontage 87.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172511",
+   "reason": "frontage 91.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172512",
+   "reason": "frontage 60.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172513",
+   "reason": "frontage 114.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172514",
+   "reason": "frontage 51.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172516",
+   "reason": "frontage 90.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172680",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172681",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172680"
+  },
+  {
+   "pandId": "0363100012172682",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172683",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172684"
+  },
+  {
+   "pandId": "0363100012172684",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172686",
+   "reason": "frontage 35.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172687",
+   "reason": "frontage 40.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172688",
+   "reason": "frontage 35.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172689",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172683"
+  },
+  {
+   "pandId": "0363100012172690",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172683"
+  },
+  {
+   "pandId": "0363100012172677",
+   "reason": "frontage 46.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172678",
+   "reason": "frontage 38.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172679",
+   "reason": "frontage 44.5 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172691",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172695",
+   "reason": "frontage 56.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172696",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168614"
+  },
+  {
+   "pandId": "0363100012172697",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012168616"
+  },
+  {
+   "pandId": "0363100012172699",
+   "reason": "frontage 53.5 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172700",
+   "reason": "frontage 49.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172701",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172702",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172710",
+   "reason": "frontage 42.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172712",
+   "reason": "frontage 35.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172713",
+   "reason": "frontage 45.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172761",
+   "reason": "frontage 60.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172762",
+   "reason": "frontage 42.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172782",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172684"
+  },
+  {
+   "pandId": "0363100012172784",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172785"
+  },
+  {
+   "pandId": "0363100012172785",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172962"
+  },
+  {
+   "pandId": "0363100012172962",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172972"
+  },
+  {
+   "pandId": "0363100012172963",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172684"
+  },
+  {
+   "pandId": "0363100012172965",
+   "reason": "frontage 34.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172966",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172967",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172968",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172684"
+  },
+  {
+   "pandId": "0363100012173589",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173590",
+   "reason": "frontage 57.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173640",
+   "reason": "frontage 81.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172703",
+   "reason": "frontage 44.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172704",
+   "reason": "frontage 79.5 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172705",
+   "reason": "frontage 73.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172706",
+   "reason": "frontage 65.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172707",
+   "reason": "frontage 59.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172708",
+   "reason": "frontage 91.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172709",
+   "reason": "frontage 86.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172711",
+   "reason": "frontage 62.5 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172758",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172759",
+   "reason": "frontage 66.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172760",
+   "reason": "frontage 62.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172763",
+   "reason": "frontage 51.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172764",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172765",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172766",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172783",
+   "reason": "frontage 38.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172957",
+   "reason": "frontage 56.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172958",
+   "reason": "frontage 58.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172959",
+   "reason": "frontage 56.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172960",
+   "reason": "frontage 73.8 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172961",
+   "reason": "frontage 57.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172964",
+   "reason": "frontage 39.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173642",
+   "reason": "frontage 56.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173643",
+   "reason": "frontage 61.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173644",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173645",
+   "reason": "frontage 86.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173646",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173647",
+   "reason": "frontage 73.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173648",
+   "reason": "frontage 69.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173649",
+   "reason": "frontage 65.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173650",
+   "reason": "frontage 66.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173651",
+   "reason": "frontage 40.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173652",
+   "reason": "frontage 47.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173653",
+   "reason": "frontage 73.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173654",
+   "reason": "frontage 76.6 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173655",
+   "reason": "frontage 77.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173656",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173658",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173659",
+   "reason": "frontage 39.8 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173661",
+   "reason": "frontage 71.4 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173662",
+   "reason": "frontage 65.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173710",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173711",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173712",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173713",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173714",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173715",
+   "reason": "frontage 71.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173716",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173717",
+   "reason": "frontage 76.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173718",
+   "reason": "frontage 47.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173719",
+   "reason": "frontage 54.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173720",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173721",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173722",
+   "reason": "frontage 61.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173723",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173724",
+   "reason": "frontage 63.2 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173725",
+   "reason": "frontage 43.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173726",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173727",
+   "reason": "no frontage on Derde Goudsbloemdwarsstraat: No footprint edge faces Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173728",
+   "reason": "frontage 81.3 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173729",
+   "reason": "frontage 93.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173731",
+   "reason": "frontage 78.7 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012239611",
+   "reason": "sightline to Derde Goudsbloemdwarsstraat crosses 0363100012172972"
+  },
+  {
+   "pandId": "0363100012239867",
+   "reason": "frontage 61.1 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012240310",
+   "reason": "frontage 44.9 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012246479",
+   "reason": "frontage 58.0 m from Derde Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168616",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168660",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172685",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172698",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172969",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172970",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172971",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172972",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173657",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012168625",
+   "alongM": 0,
+   "widthM": 20.63,
+   "eavesM": 8.61,
+   "roofMaxM": 17.22,
+   "storeys3dbag": 4,
+   "builtYear": 1932,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012168615",
+   "alongM": 22.89,
+   "widthM": 12.3,
+   "eavesM": 13.59,
+   "roofMaxM": 15.37,
+   "storeys3dbag": 5,
+   "builtYear": 1983,
+   "uncertainty": []
+  }
+ ]
+}

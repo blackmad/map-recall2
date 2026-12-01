@@ -1,0 +1,79 @@
+{
+ "street": "Willemsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176432",
+   "addresses": [
+    "Willemsstraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 27-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000873357"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220132173,
+     "lngLat": [
+      4.8858149,
+      52.3813563
+     ],
+     "tags": {
+      "name": "andsome",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169138",
+   "addresses": [
+    "Willemsstraat 27A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 27A-H",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010001983544"
+    },
+    {
+     "address": "Willemsstraat 27A-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012135534"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173010",
+   "addresses": [
+    "Willemsstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000891333"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

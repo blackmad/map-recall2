@@ -1,0 +1,93 @@
+{
+ "street": "Palmgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176791",
+   "addresses": [
+    "Palmgracht 40",
+    "Palmgracht 42",
+    "Palmgracht 44A",
+    "Palmgracht 44B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 42",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000770882"
+    },
+    {
+     "address": "Palmgracht 44A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000770883"
+    },
+    {
+     "address": "Palmgracht 44B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000770884"
+    },
+    {
+     "address": "Palmgracht 40",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000770881"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12095095103,
+     "lngLat": [
+      4.8837074,
+      52.3821627
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176774",
+   "addresses": [
+    "Palmgracht 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 38",
+     "use": "woonfunctie",
+     "areaM2": 22,
+     "bagId": "0363010000770880"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176792",
+   "addresses": [
+    "Palmgracht 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 28-H",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010012589363"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

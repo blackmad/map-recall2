@@ -1,0 +1,190 @@
+{
+ "street": "Hortusplantsoen",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182566",
+   "addresses": [
+    "Hortusplantsoen 12A",
+    "Hortusplantsoen 12B",
+    "Hortusplantsoen 12C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hortusplantsoen 12A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000673358"
+    },
+    {
+     "address": "Hortusplantsoen 12B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000673359"
+    },
+    {
+     "address": "Hortusplantsoen 12C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000673360"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183076",
+   "addresses": [
+    "Hortusplantsoen 30",
+    "Hortusplantsoen 31",
+    "Hortusplantsoen 32",
+    "Hortusplantsoen 33",
+    "Hortusplantsoen 34",
+    "Hortusplantsoen 35",
+    "Hortusplantsoen 36",
+    "Hortusplantsoen 37",
+    "Hortusplantsoen 38",
+    "Hortusplantsoen 39",
+    "Hortusplantsoen 40",
+    "Hortusplantsoen 41",
+    "Hortusplantsoen 42",
+    "Hortusplantsoen 43",
+    "Hortusplantsoen 44",
+    "Hortusplantsoen 45",
+    "Hortusplantsoen 46",
+    "Hortusplantsoen 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hortusplantsoen 30",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673371"
+    },
+    {
+     "address": "Hortusplantsoen 31",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673372"
+    },
+    {
+     "address": "Hortusplantsoen 32",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673373"
+    },
+    {
+     "address": "Hortusplantsoen 33",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673374"
+    },
+    {
+     "address": "Hortusplantsoen 34",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673375"
+    },
+    {
+     "address": "Hortusplantsoen 35",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673376"
+    },
+    {
+     "address": "Hortusplantsoen 36",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673380"
+    },
+    {
+     "address": "Hortusplantsoen 37",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673381"
+    },
+    {
+     "address": "Hortusplantsoen 38",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673382"
+    },
+    {
+     "address": "Hortusplantsoen 39",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673383"
+    },
+    {
+     "address": "Hortusplantsoen 40",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673384"
+    },
+    {
+     "address": "Hortusplantsoen 41",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673385"
+    },
+    {
+     "address": "Hortusplantsoen 42",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673386"
+    },
+    {
+     "address": "Hortusplantsoen 43",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673387"
+    },
+    {
+     "address": "Hortusplantsoen 44",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673388"
+    },
+    {
+     "address": "Hortusplantsoen 45",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673389"
+    },
+    {
+     "address": "Hortusplantsoen 46",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673390"
+    },
+    {
+     "address": "Hortusplantsoen 47",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000673391"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183078",
+   "addresses": [
+    "Hortusplantsoen 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Hortusplantsoen 8-H",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010000673354"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

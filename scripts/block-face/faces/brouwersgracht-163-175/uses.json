@@ -1,0 +1,175 @@
+{
+ "street": "Brouwersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169518",
+   "addresses": [
+    "Brouwersgracht 163",
+    "Brouwersgracht 165",
+    "Brouwersgracht 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 167",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 985,
+     "bagId": "0363010000597075"
+    },
+    {
+     "address": "Brouwersgracht 165-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000954028"
+    },
+    {
+     "address": "Brouwersgracht 167-1",
+     "use": "kantoorfunctie",
+     "areaM2": 173,
+     "bagId": "0363010012173495"
+    },
+    {
+     "address": "Brouwersgracht 167-H",
+     "use": "kantoorfunctie",
+     "areaM2": 134,
+     "bagId": "0363010012173496"
+    },
+    {
+     "address": "Brouwersgracht 167-2",
+     "use": "kantoorfunctie",
+     "areaM2": 173,
+     "bagId": "0363010012173497"
+    },
+    {
+     "address": "Brouwersgracht 167-3",
+     "use": "kantoorfunctie",
+     "areaM2": 173,
+     "bagId": "0363010012173498"
+    },
+    {
+     "address": "Brouwersgracht 167-4",
+     "use": "kantoorfunctie",
+     "areaM2": 167,
+     "bagId": "0363010012173499"
+    },
+    {
+     "address": "Brouwersgracht 163-H",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000954027"
+    },
+    {
+     "address": "Palmstraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012158495"
+    },
+    {
+     "address": "Palmstraat 12A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012065971"
+    },
+    {
+     "address": "Palmstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012158493"
+    },
+    {
+     "address": "Palmstraat 12B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012065970"
+    },
+    {
+     "address": "Palmstraat 12F",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012158496"
+    },
+    {
+     "address": "Palmstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010012158494"
+    }
+   ],
+   "units": 22,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173283",
+   "addresses": [
+    "Brouwersgracht 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 169-H",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010011944097"
+    },
+    {
+     "address": "Brouwersgracht 169-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012173101"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173284",
+   "addresses": [
+    "Brouwersgracht 171"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 171-H",
+     "use": "industriefunctie",
+     "areaM2": 38,
+     "bagId": "0363010011944098"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173287",
+   "addresses": [
+    "Brouwersgracht 173"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 173-H",
+     "use": "industriefunctie",
+     "areaM2": 43,
+     "bagId": "0363010000597100"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173281",
+   "addresses": [
+    "Brouwersgracht 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 175-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000597107"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

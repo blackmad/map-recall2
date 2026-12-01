@@ -1,0 +1,141 @@
+{
+ "street": "Brouwersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169526",
+   "addresses": [
+    "Brouwersgracht 151"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 151-H",
+     "use": "industriefunctie",
+     "areaM2": 109,
+     "bagId": "0363010000597044"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10861041003,
+     "lngLat": [
+      4.8859022,
+      52.3816455
+     ],
+     "tags": {
+      "name": "Artwear Jordaan",
+      "shop": "gift"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169527",
+   "addresses": [
+    "Brouwersgracht 153",
+    "Brouwersgracht 155A",
+    "Brouwersgracht 155B",
+    "Brouwersgracht 155C",
+    "Brouwersgracht 155D",
+    "Brouwersgracht 155E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 153-H",
+     "use": "winkelfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000597048"
+    },
+    {
+     "address": "Brouwersgracht 155A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001036152"
+    },
+    {
+     "address": "Brouwersgracht 155B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001036153"
+    },
+    {
+     "address": "Brouwersgracht 155C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001036154"
+    },
+    {
+     "address": "Brouwersgracht 155D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001036155"
+    },
+    {
+     "address": "Brouwersgracht 155E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001036156"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169321",
+   "addresses": [
+    "Brouwersgracht 157",
+    "Brouwersgracht 159A",
+    "Brouwersgracht 159B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 157",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 243,
+     "bagId": "0363010000979313"
+    },
+    {
+     "address": "Brouwersgracht 159A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001012484"
+    },
+    {
+     "address": "Brouwersgracht 159B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001012485"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6412087404,
+     "lngLat": [
+      4.885598,
+      52.3818008
+     ],
+     "tags": {
+      "artist_name": "Leonard van Munster",
+      "artwork_type": "installation",
+      "name": "Nail House",
+      "source": "survey",
+      "tourism": "artwork"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

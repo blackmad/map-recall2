@@ -1,0 +1,83 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169864",
+   "addresses": [
+    "Leidsegracht 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 113-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010001962994"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730033614,
+     "lngLat": [
+      4.8807405,
+      52.3652028
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "111",
+      "addr:postcode": "1017ND",
+      "addr:street": "Leidsegracht",
+      "check_date": "2023-06-21",
+      "email": "info@hotelamsterdaminn.com",
+      "name": "Amsterdam Inn",
+      "phone": "+31 20 623 2221",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://hotelamsterdaminn.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169863",
+   "addresses": [
+    "Leidsegracht 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 115-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000721388"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169870",
+   "addresses": [
+    "Leidsegracht 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 117-H",
+     "use": "logiesfunctie",
+     "areaM2": 170,
+     "bagId": "0363010001039216"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

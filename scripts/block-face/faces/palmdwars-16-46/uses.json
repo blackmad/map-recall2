@@ -1,0 +1,216 @@
+{
+ "street": "Palmdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172517",
+   "addresses": [
+    "Palmdwarsstraat 44",
+    "Palmdwarsstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmdwarsstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000770780"
+    },
+    {
+     "address": "Palmdwarsstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000770782"
+    },
+    {
+     "address": "Willemsstraat 160",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001172319"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172544",
+   "addresses": [
+    "Palmdwarsstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmdwarsstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000770778"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172538",
+   "addresses": [
+    "Palmdwarsstraat 28",
+    "Palmdwarsstraat 30",
+    "Palmdwarsstraat 32",
+    "Palmdwarsstraat 36",
+    "Palmdwarsstraat 38",
+    "Palmdwarsstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmdwarsstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770765"
+    },
+    {
+     "address": "Palmdwarsstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770767"
+    },
+    {
+     "address": "Palmdwarsstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770769"
+    },
+    {
+     "address": "Palmdwarsstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000770772"
+    },
+    {
+     "address": "Palmdwarsstraat 38",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000770774"
+    },
+    {
+     "address": "Palmdwarsstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000770776"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720814000,
+     "lngLat": [
+      4.8836691,
+      52.3813663
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38",
+      "addr:postcode": "1015HV",
+      "addr:street": "Palmdwarsstraat",
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "healthcare:speciality": "general;homeopathy",
+      "name": "Cosmetiek en Homeopathie",
+      "operator": "Huisarts Integraal",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cosmetiekenhomeopathie.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172568",
+   "addresses": [
+    "Palmdwarsstraat 16",
+    "Palmdwarsstraat 18",
+    "Palmdwarsstraat 20",
+    "Palmdwarsstraat 22",
+    "Palmdwarsstraat 24",
+    "Palmdwarsstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 61",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000771029"
+    },
+    {
+     "address": "Palmstraat 63",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000771031"
+    },
+    {
+     "address": "Palmstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000771032"
+    },
+    {
+     "address": "Palmdwarsstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000770746"
+    },
+    {
+     "address": "Palmdwarsstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000770748"
+    },
+    {
+     "address": "Palmdwarsstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000770750"
+    },
+    {
+     "address": "Palmdwarsstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770751"
+    },
+    {
+     "address": "Palmdwarsstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770753"
+    },
+    {
+     "address": "Palmdwarsstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770763"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733764431,
+     "lngLat": [
+      4.883491,
+      52.381559
+     ],
+     "tags": {
+      "name": "Palmstraat Collective",
+      "office": "coworking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

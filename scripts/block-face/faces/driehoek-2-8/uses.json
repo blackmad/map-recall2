@@ -1,0 +1,135 @@
+{
+ "street": "Driehoekstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176873",
+   "addresses": [
+    "Driehoekstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 8-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000547377"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10843576924,
+     "lngLat": [
+      4.8832356,
+      52.3826376
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1015GL",
+      "addr:street": "Driehoekstraat",
+      "craft": "distillery",
+      "name": "A. van Wees Distilleerderij de Ooievaar",
+      "phone": "+31 20 626 7752",
+      "website": "https://www.de-ooievaar.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165064",
+   "addresses": [
+    "Driehoekstraat 4",
+    "Driehoekstraat 6",
+    "Driehoekstraat 6A",
+    "Driehoekstraat 6B",
+    "Driehoekstraat 6C",
+    "Driehoekstraat 6D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 4-H",
+     "use": "industriefunctie",
+     "areaM2": 615,
+     "bagId": "0363010000546690"
+    },
+    {
+     "address": "Driehoekstraat 6-H",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000971479"
+    },
+    {
+     "address": "Driehoekstraat 6A",
+     "use": "industriefunctie",
+     "areaM2": 615,
+     "bagId": "0363010012087000"
+    },
+    {
+     "address": "Driehoekstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012087001"
+    },
+    {
+     "address": "Driehoekstraat 6C",
+     "use": "kantoorfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012087002"
+    },
+    {
+     "address": "Driehoekstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012087003"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165066",
+   "addresses": [
+    "Driehoekstraat 2A",
+    "Driehoekstraat 2C",
+    "Driehoekstraat 2D",
+    "Driehoekstraat 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000626656"
+    },
+    {
+     "address": "Driehoekstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000626658"
+    },
+    {
+     "address": "Driehoekstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000626659"
+    },
+    {
+     "address": "Driehoekstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000626657"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

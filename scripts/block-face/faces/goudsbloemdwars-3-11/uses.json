@@ -1,0 +1,274 @@
+{
+ "street": "Tweede Goudsbloemdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172473",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 3A",
+    "Tweede Goudsbloemdwarsstraat 3B",
+    "Tweede Goudsbloemdwarsstraat 3C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000939029"
+    },
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000939030"
+    },
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 3C",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000939031"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11210934284,
+     "lngLat": [
+      4.8839822,
+      52.3809936
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1015JX",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "amenity": "cafe",
+      "contact:instagram": "https://www.instagram.com/brunosamsterdam/",
+      "cuisine": "coffee_shop",
+      "indoor_seating": "yes",
+      "name": "Bruno's coffee and tea",
+      "opening_hours": "Tu-Fr 07:30-14:00; Sa 07:30-16:00; Su 10:00-14:00; Mo off",
+      "outdoor_seating": "yes",
+      "website": "https://www.brunos.amsterdam/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172474",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 3F",
+    "Tweede Goudsbloemdwarsstraat 3D",
+    "Tweede Goudsbloemdwarsstraat 3E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 3F",
+     "use": "winkelfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000939034"
+    },
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000939032"
+    },
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 3E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000939033"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720814069,
+     "lngLat": [
+      4.8840562,
+      52.3809544
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3F",
+      "addr:postcode": "1015JX",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "name": "De Colibri",
+      "shop": "antiques",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172477",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 5B",
+    "Tweede Goudsbloemdwarsstraat 5A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 5B",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000550367"
+    },
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000939027"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11210934285,
+     "lngLat": [
+      4.8840294,
+      52.3809111
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1015JX",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "name": "Alfabetolibri",
+      "opening_hours": "Tu-Fr 12:00-18:00; Sa,Su 10:30-18:00; Mo off",
+      "shop": "books"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11210934288,
+     "lngLat": [
+      4.8838962,
+      52.3808949
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8",
+      "addr:postcode": "1015JZ",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "dry_cleaning": "yes",
+      "name": "De Jordaan",
+      "opening_hours": "Th 08:00-20:00; Mo-We,Fr,Sa 08:00-18:00; Su off",
+      "shop": "tailor",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172471",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 7A",
+    "Tweede Goudsbloemdwarsstraat 7B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 7A",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000550370"
+    },
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000939028"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11210934286,
+     "lngLat": [
+      4.8840398,
+      52.38087
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1015JX",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "female": "yes",
+      "male": "yes",
+      "name": "Maison Yvonne",
+      "shop": "hairdresser",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11210934287,
+     "lngLat": [
+      4.8839136,
+      52.380861
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1015JZ",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "name": "Haarhemel",
+      "shop": "hairdresser",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172472",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 9",
+    "Tweede Goudsbloemdwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000550374"
+    },
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 11",
+     "use": "industriefunctie",
+     "areaM2": 24,
+     "bagId": "0363010000550379"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

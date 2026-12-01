@@ -1,0 +1,78 @@
+{
+ "street": "Nieuwe Gietersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174989",
+   "addresses": [
+    "Nieuwe Gietersstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 102",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000736990"
+    },
+    {
+     "address": "Marnixstraat 102A",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966065"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173497",
+   "addresses": [
+    "Nieuwe Gietersstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Gietersstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000755431"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173502",
+   "addresses": [
+    "Nieuwe Gietersstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Gietersstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000755435"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11211060830,
+     "lngLat": [
+      4.8788154,
+      52.3789487
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  }
+ ]
+}

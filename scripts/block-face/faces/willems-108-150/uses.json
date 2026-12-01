@@ -1,0 +1,215 @@
+{
+ "street": "Willemsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169140",
+   "addresses": [
+    "Willemsstraat 132",
+    "Willemsstraat 134",
+    "Willemsstraat 136",
+    "Willemsstraat 138",
+    "Willemsstraat 140",
+    "Willemsstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 132",
+     "use": "industriefunctie",
+     "areaM2": 20,
+     "bagId": "0363010000873512"
+    },
+    {
+     "address": "Willemsstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000873526"
+    },
+    {
+     "address": "Willemsstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000873520"
+    },
+    {
+     "address": "Willemsstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000873521"
+    },
+    {
+     "address": "Willemsstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000873515"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173088",
+   "addresses": [
+    "Willemsstraat 124",
+    "Willemsstraat 126",
+    "Willemsstraat 128",
+    "Willemsstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 124",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000873493"
+    },
+    {
+     "address": "Willemsstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000873494"
+    },
+    {
+     "address": "Willemsstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000873500"
+    },
+    {
+     "address": "Willemsstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000873506"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220124163,
+     "lngLat": [
+      4.8843453,
+      52.3813008
+     ],
+     "tags": {
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "healthcare:speciality": "general",
+      "name": "Huisarts Integraal",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173279",
+   "addresses": [
+    "Willemsstraat 108",
+    "Willemsstraat 110",
+    "Willemsstraat 112",
+    "Willemsstraat 114",
+    "Willemsstraat 116",
+    "Willemsstraat 118",
+    "Willemsstraat 120",
+    "Willemsstraat 122"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001036991"
+    },
+    {
+     "address": "Willemsstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001036992"
+    },
+    {
+     "address": "Willemsstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001036993"
+    },
+    {
+     "address": "Willemsstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010001036994"
+    },
+    {
+     "address": "Willemsstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010001036996"
+    },
+    {
+     "address": "Willemsstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001036997"
+    },
+    {
+     "address": "Willemsstraat 122",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001036998"
+    },
+    {
+     "address": "Willemsstraat 110",
+     "use": "industriefunctie",
+     "areaM2": 55,
+     "bagId": "0363010001036999"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11428833731,
+     "lngLat": [
+      4.884489,
+      52.3813341
+     ],
+     "tags": {
+      "healthcare": "speech_therapist",
+      "name": "Logopediepraktijk Jordaan",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11486850890,
+     "lngLat": [
+      4.884604,
+      52.3812901
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity": "2",
+      "fee": "yes",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010352",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.7
+    }
+   ]
+  }
+ ]
+}

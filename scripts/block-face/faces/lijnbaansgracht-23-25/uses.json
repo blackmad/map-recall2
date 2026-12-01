@@ -1,0 +1,90 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173244",
+   "addresses": [
+    "Lijnbaansgracht 23",
+    "Lijnbaansgracht 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 24",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000723696"
+    },
+    {
+     "address": "Palmstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000771152"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173249",
+   "addresses": [
+    "Lijnbaansgracht 25A",
+    "Lijnbaansgracht 25B",
+    "Lijnbaansgracht 25C",
+    "Lijnbaansgracht 25D",
+    "Lijnbaansgracht 25E",
+    "Lijnbaansgracht 25F",
+    "Lijnbaansgracht 25G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 25A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000723703"
+    },
+    {
+     "address": "Lijnbaansgracht 25B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000723704"
+    },
+    {
+     "address": "Lijnbaansgracht 25C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000723705"
+    },
+    {
+     "address": "Lijnbaansgracht 25D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000723706"
+    },
+    {
+     "address": "Lijnbaansgracht 25E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000723707"
+    },
+    {
+     "address": "Lijnbaansgracht 25F",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000723708"
+    },
+    {
+     "address": "Lijnbaansgracht 25G",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000723709"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

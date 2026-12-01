@@ -1,0 +1,79 @@
+{
+ "street": "Willemsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172763",
+   "addresses": [
+    "Willemsstraat 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 167-H",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000873581"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172959",
+   "addresses": [
+    "Willemsstraat 169"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11210891234,
+     "lngLat": [
+      4.8815725,
+      52.3807276
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "167-169",
+      "addr:postcode": "1015JC",
+      "addr:street": "Willemsstraat",
+      "craft": "upholsterer",
+      "name": "Links & Co",
+      "phone": "+31 20 626 5928",
+      "website": "https://www.linksenco.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172711",
+   "addresses": [
+    "Willemsstraat 171",
+    "Willemsstraat 183"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 171-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000873596"
+    },
+    {
+     "address": "Willemsstraat 183-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000962651"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

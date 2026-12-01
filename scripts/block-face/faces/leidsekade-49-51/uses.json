@@ -1,0 +1,93 @@
+{
+ "street": "Leidsekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174374",
+   "addresses": [
+    "Leidsekade 49",
+    "Leidsekade 50A",
+    "Leidsekade 50B",
+    "Leidsekade 50C",
+    "Leidsekade 50D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekade 49",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000721397"
+    },
+    {
+     "address": "Leidsekade 50A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000721398"
+    },
+    {
+     "address": "Leidsekade 50B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000721399"
+    },
+    {
+     "address": "Leidsekade 50C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000721400"
+    },
+    {
+     "address": "Nieuwe Passeerdersstraat 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1012,
+     "bagId": "0363010011944106"
+    },
+    {
+     "address": "Nieuwe Passeerdersstraat 1",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 794,
+     "bagId": "0363010012069903"
+    },
+    {
+     "address": "Marnixstraat 344-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012069907"
+    },
+    {
+     "address": "Marnixstraat 344-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012078315"
+    },
+    {
+     "address": "Leidsekade 50D",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012171787"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174444",
+   "addresses": [
+    "Leidsekade 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekade 51-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000721401"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,316 @@
+{
+ "street": "Willemsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169671",
+   "addresses": [
+    "Willemsstraat 31",
+    "Willemsstraat 33",
+    "Willemsstraat 39",
+    "Willemsstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000873378"
+    },
+    {
+     "address": "Willemsstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000873385"
+    },
+    {
+     "address": "Willemsstraat 39",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976804"
+    },
+    {
+     "address": "Willemsstraat 31",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 874,
+     "bagId": "0363010001026114"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012255060",
+   "addresses": [
+    "Willemsstraat 43",
+    "Willemsstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 190,
+     "bagId": "0363010001036871"
+    },
+    {
+     "address": "Willemsstraat 45",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 224,
+     "bagId": "0363010001036872"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220113435,
+     "lngLat": [
+      4.8848679,
+      52.3812055
+     ],
+     "tags": {
+      "healthcare": "physiotherapist",
+      "name": "De Gouden Reael",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169670",
+   "addresses": [
+    "Willemsstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 47-H",
+     "use": "industriefunctie",
+     "areaM2": 138,
+     "bagId": "0363010000873387"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172097",
+   "addresses": [
+    "Willemsstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 57-H",
+     "use": "winkelfunctie",
+     "areaM2": 26,
+     "bagId": "0363010000873393"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173094",
+   "addresses": [
+    "Willemsstraat 59",
+    "Willemsstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000873395"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169672",
+   "addresses": [
+    "Willemsstraat 65"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169075",
+   "addresses": [
+    "Willemsstraat 67"
+   ],
+   "groundUnits": [],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169661",
+   "addresses": [
+    "Willemsstraat 79A",
+    "Willemsstraat 79B",
+    "Willemsstraat 79C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 79A",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000873423"
+    },
+    {
+     "address": "Willemsstraat 79B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000873424"
+    },
+    {
+     "address": "Willemsstraat 79C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000873425"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220124147,
+     "lngLat": [
+      4.8843295,
+      52.381127
+     ],
+     "tags": {
+      "name": "Nightshop Dolf",
+      "opening_hours": "Su-Th 12:00-01:00, Fr,Sa 12:00-02:00",
+      "shop": "convenience",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169435",
+   "addresses": [
+    "Willemsstraat 81",
+    "Willemsstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 81",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000873426"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11416881065,
+     "lngLat": [
+      4.8842358,
+      52.3811237
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "JWO Indonesian take-away"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012570738",
+   "addresses": [
+    "Willemsstraat 87A",
+    "Willemsstraat 87B",
+    "Willemsstraat 87C",
+    "Willemsstraat 89B",
+    "Willemsstraat 89A",
+    "Willemsstraat 89C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 1",
+     "use": "winkelfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000550359"
+    },
+    {
+     "address": "Willemsstraat 87A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000873430"
+    },
+    {
+     "address": "Willemsstraat 87B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000873431"
+    },
+    {
+     "address": "Willemsstraat 89B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000873434"
+    },
+    {
+     "address": "Willemsstraat 89A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000873433"
+    },
+    {
+     "address": "Willemsstraat 89C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000873435"
+    },
+    {
+     "address": "Willemsstraat 87C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000873432"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720810776,
+     "lngLat": [
+      4.883982,
+      52.381017
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1015JX",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "check_date": "2026-04-24",
+      "name": "JWO Lekkernijen",
+      "opening_hours": "Mo-Fr 08:00-17:30; Sa 07:30-17:00; Su 10:00-16:00",
+      "phone": "+31 20 623 1804",
+      "shop": "deli",
+      "source": "BAG;survey",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

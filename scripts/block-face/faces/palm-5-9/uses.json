@@ -1,0 +1,48 @@
+{
+ "street": "Kromme Palmstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168717",
+   "addresses": [
+    "Kromme Palmstraat 5",
+    "Kromme Palmstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kromme Palmstraat 5-H",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000996074"
+    },
+    {
+     "address": "Kromme Palmstraat 7-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000996077"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176780",
+   "addresses": [
+    "Kromme Palmstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kromme Palmstraat 9",
+     "use": "industriefunctie",
+     "areaM2": 57,
+     "bagId": "0363010000711826"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

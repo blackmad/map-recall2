@@ -1,0 +1,622 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168725",
+   "addresses": [
+    "Marnixstraat 1",
+    "Marnixstraat 3A",
+    "Marnixstraat 3B",
+    "Marnixstraat 5A",
+    "Marnixstraat 5C",
+    "Marnixstraat 5D",
+    "Marnixstraat 5B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000736543"
+    },
+    {
+     "address": "Marnixstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000736548"
+    },
+    {
+     "address": "Marnixstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000736550"
+    },
+    {
+     "address": "Marnixstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000736544"
+    },
+    {
+     "address": "Marnixstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000736551"
+    },
+    {
+     "address": "Marnixstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000736541"
+    },
+    {
+     "address": "Marnixstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000736549"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168724",
+   "addresses": [
+    "Marnixstraat 7",
+    "Marnixstraat 9A",
+    "Marnixstraat 9B",
+    "Marnixstraat 11A",
+    "Marnixstraat 11C",
+    "Marnixstraat 11D",
+    "Marnixstraat 11B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000736560"
+    },
+    {
+     "address": "Marnixstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000736562"
+    },
+    {
+     "address": "Marnixstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000736565"
+    },
+    {
+     "address": "Marnixstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000736566"
+    },
+    {
+     "address": "Marnixstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000736555"
+    },
+    {
+     "address": "Marnixstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000736561"
+    },
+    {
+     "address": "Marnixstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000736563"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172807",
+   "addresses": [
+    "Marnixstraat 13",
+    "Marnixstraat 15B",
+    "Marnixstraat 15A",
+    "Marnixstraat 17B",
+    "Marnixstraat 17D",
+    "Marnixstraat 17A",
+    "Marnixstraat 17C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000736567"
+    },
+    {
+     "address": "Marnixstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000736574"
+    },
+    {
+     "address": "Marnixstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000736582"
+    },
+    {
+     "address": "Marnixstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000736584"
+    },
+    {
+     "address": "Marnixstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000736573"
+    },
+    {
+     "address": "Marnixstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000736581"
+    },
+    {
+     "address": "Marnixstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000736583"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173745",
+   "addresses": [
+    "Marnixstraat 19B",
+    "Marnixstraat 19C",
+    "Marnixstraat 19D",
+    "Marnixstraat 19A",
+    "Marnixstraat 19E",
+    "Marnixstraat 19G",
+    "Marnixstraat 19F",
+    "Marnixstraat 19H",
+    "Marnixstraat 21A",
+    "Marnixstraat 21B",
+    "Marnixstraat 21C",
+    "Marnixstraat 21D",
+    "Marnixstraat 21E",
+    "Marnixstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000710358"
+    },
+    {
+     "address": "Marnixstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000710359"
+    },
+    {
+     "address": "Marnixstraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000710360"
+    },
+    {
+     "address": "Marnixstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000708215"
+    },
+    {
+     "address": "Marnixstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000711868"
+    },
+    {
+     "address": "Marnixstraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000711475"
+    },
+    {
+     "address": "Marnixstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000943078"
+    },
+    {
+     "address": "Marnixstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000943079"
+    },
+    {
+     "address": "Marnixstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000943084"
+    },
+    {
+     "address": "Marnixstraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000943178"
+    },
+    {
+     "address": "Marnixstraat 21E",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000943179"
+    },
+    {
+     "address": "Marnixstraat 19G",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000943182"
+    },
+    {
+     "address": "Marnixstraat 19F",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000988759"
+    },
+    {
+     "address": "Marnixstraat 19H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000988760"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12056898490,
+     "lngLat": [
+      4.8822617,
+      52.3832872
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "8",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.2
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012184744",
+   "addresses": [
+    "Marnixstraat 23A",
+    "Marnixstraat 23B",
+    "Marnixstraat 37A",
+    "Marnixstraat 37C",
+    "Marnixstraat 37B",
+    "Marnixstraat 39B",
+    "Marnixstraat 39A",
+    "Marnixstraat 39C",
+    "Marnixstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 37A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000943088"
+    },
+    {
+     "address": "Marnixstraat 37C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000943129"
+    },
+    {
+     "address": "Marnixstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000943175"
+    },
+    {
+     "address": "Marnixstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000943176"
+    },
+    {
+     "address": "Marnixstraat 41",
+     "use": "winkelfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000943199"
+    },
+    {
+     "address": "Marnixstraat 39B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000703391"
+    },
+    {
+     "address": "Marnixstraat 39A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000943092"
+    },
+    {
+     "address": "Marnixstraat 39C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000943136"
+    },
+    {
+     "address": "Marnixstraat 37B",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000943121"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11203225073,
+     "lngLat": [
+      4.8822249,
+      52.383061
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41",
+      "addr:postcode": "1015VA",
+      "addr:street": "Marnixstraat",
+      "name": "Accu Verkoop Amsterdam",
+      "opening_hours": "Mo-Fr 08:00-17:00; Sa 10:00-13:00",
+      "phone": "+31 20 624 5387",
+      "shop": "electrical",
+      "website": "https://www.accuverkoopamsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168722",
+   "addresses": [
+    "Marnixstraat 25A",
+    "Marnixstraat 25B",
+    "Marnixstraat 27B",
+    "Marnixstraat 27A",
+    "Marnixstraat 43A",
+    "Marnixstraat 43B",
+    "Marnixstraat 43C",
+    "Marnixstraat 45C",
+    "Marnixstraat 45A",
+    "Marnixstraat 45B",
+    "Marnixstraat 47",
+    "Marnixstraat 47F",
+    "Marnixstraat 47E",
+    "Marnixstraat 47D",
+    "Marnixstraat 47C",
+    "Marnixstraat 47B",
+    "Marnixstraat 47A",
+    "Marnixstraat 49A",
+    "Marnixstraat 49B",
+    "Marnixstraat 49C",
+    "Marnixstraat 51D",
+    "Marnixstraat 51A",
+    "Marnixstraat 51C",
+    "Marnixstraat 51B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000943089"
+    },
+    {
+     "address": "Marnixstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000943090"
+    },
+    {
+     "address": "Marnixstraat 43B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000943122"
+    },
+    {
+     "address": "Marnixstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000943125"
+    },
+    {
+     "address": "Marnixstraat 43C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000943131"
+    },
+    {
+     "address": "Marnixstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000943133"
+    },
+    {
+     "address": "Marnixstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000943172"
+    },
+    {
+     "address": "Marnixstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000943173"
+    },
+    {
+     "address": "Marnixstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000943174"
+    },
+    {
+     "address": "Marnixstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000943177"
+    },
+    {
+     "address": "Marnixstraat 47",
+     "use": "winkelfunctie",
+     "areaM2": 382,
+     "bagId": "0363010000943200"
+    },
+    {
+     "address": "Marnixstraat 45C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000943137"
+    },
+    {
+     "address": "Marnixstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000943142"
+    },
+    {
+     "address": "Marnixstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000943099"
+    },
+    {
+     "address": "Marnixstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000943138"
+    },
+    {
+     "address": "Marnixstraat 45A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000943093"
+    },
+    {
+     "address": "Marnixstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000943097"
+    },
+    {
+     "address": "Marnixstraat 45B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000705156"
+    },
+    {
+     "address": "Marnixstraat 47F",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010012612374"
+    },
+    {
+     "address": "Marnixstraat 47E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012612373"
+    },
+    {
+     "address": "Marnixstraat 47D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012612372"
+    },
+    {
+     "address": "Marnixstraat 47C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012612371"
+    },
+    {
+     "address": "Marnixstraat 47B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012612370"
+    },
+    {
+     "address": "Marnixstraat 47A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012612369"
+    }
+   ],
+   "units": 24,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11203225072,
+     "lngLat": [
+      4.8821584,
+      52.3829455
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "47",
+      "addr:postcode": "1015VA",
+      "addr:street": "Marnixstraat",
+      "fee": "yes",
+      "name": "BikeFlip",
+      "opening_hours": "Th-Fr 12:00-18:00; Sa 09:00-13:00",
+      "service:bicycle:pump": "no",
+      "service:bicycle:rental": "yes",
+      "shop": "bicycle",
+      "website": "https://www.bikeflip.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12056873264,
+     "lngLat": [
+      4.8821061,
+      52.3830484
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "4",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.4
+    }
+   ]
+  }
+ ]
+}

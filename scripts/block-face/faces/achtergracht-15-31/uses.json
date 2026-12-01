@@ -1,0 +1,105 @@
+{
+ "street": "Nieuwe Achtergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181830",
+   "addresses": [
+    "Nieuwe Achtergracht 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 15-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001172763"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182022",
+   "addresses": [
+    "Nieuwe Achtergracht 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 17",
+     "use": "kantoorfunctie",
+     "areaM2": 897,
+     "bagId": "0363010000755062"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182023",
+   "addresses": [
+    "Nieuwe Achtergracht 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 25-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000755072"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182024",
+   "addresses": [
+    "Nieuwe Achtergracht 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 27-H",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000755076"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170851",
+   "addresses": [
+    "Nieuwe Achtergracht 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 29-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755080"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182923",
+   "addresses": [
+    "Nieuwe Achtergracht 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 31-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000755088"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

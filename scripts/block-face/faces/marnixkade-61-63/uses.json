@@ -1,0 +1,106 @@
+{
+ "street": "Marnixkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173506",
+   "addresses": [
+    "Marnixkade 61",
+    "Marnixkade 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixkade 62-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000736233"
+    },
+    {
+     "address": "Marnixkade 61-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000976851"
+    },
+    {
+     "address": "Marnixkade 61-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000736228"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11203227369,
+     "lngLat": [
+      4.8793411,
+      52.3797478
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11042",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.7
+    },
+    {
+     "type": "node",
+     "id": 11724188231,
+     "lngLat": [
+      4.879183,
+      52.3796949
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "4",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173509",
+   "addresses": [
+    "Marnixkade 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixkade 63-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000736237"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11724260472,
+     "lngLat": [
+      4.8791163,
+      52.3795835
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "10",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  }
+ ]
+}

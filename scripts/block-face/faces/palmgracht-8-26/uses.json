@@ -1,0 +1,149 @@
+{
+ "street": "Palmgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176793",
+   "addresses": [
+    "Palmgracht 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 20",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000770849"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176798",
+   "addresses": [
+    "Palmgracht 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 18-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000770842"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169319",
+   "addresses": [
+    "Palmgracht 12",
+    "Palmgracht 14",
+    "Palmgracht 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 12-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 295,
+     "bagId": "0363010000770819"
+    },
+    {
+     "address": "Palmgracht 14-H",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010003716787"
+    },
+    {
+     "address": "Palmgracht 14-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010011872281"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11295910193,
+     "lngLat": [
+      4.8841833,
+      52.3822871
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "fee": "yes",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-3714*1"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173285",
+   "addresses": [
+    "Palmgracht 8",
+    "Palmgracht 10D",
+    "Palmgracht 10F",
+    "Palmgracht 10A",
+    "Palmgracht 10B",
+    "Palmgracht 10C",
+    "Palmgracht 10E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 10D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000951160"
+    },
+    {
+     "address": "Palmgracht 10F",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000951162"
+    },
+    {
+     "address": "Palmgracht 8",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000951165"
+    },
+    {
+     "address": "Palmgracht 10A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000951157"
+    },
+    {
+     "address": "Palmgracht 10B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000951158"
+    },
+    {
+     "address": "Palmgracht 10C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000951159"
+    },
+    {
+     "address": "Palmgracht 10E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000951161"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176371",
+   "addresses": [
+    "Lindengracht 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 12-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000563610"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176367",
+   "addresses": [
+    "Lindengracht 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 10-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000864770"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177636",
+   "addresses": [
+    "Lindengracht 8A",
+    "Lindengracht 8B",
+    "Lindengracht 8C",
+    "Lindengracht 8D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 8A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000724610"
+    },
+    {
+     "address": "Lindengracht 8B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000724611"
+    },
+    {
+     "address": "Lindengracht 8C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000724612"
+    },
+    {
+     "address": "Lindengracht 8D",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000724613"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177637",
+   "addresses": [
+    "Lindengracht 6A",
+    "Lindengracht 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 6A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000609035"
+    },
+    {
+     "address": "Lindengracht 6B",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000632682"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763402765,
+     "lngLat": [
+      4.887102,
+      52.3806781
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-3693"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167768",
+   "addresses": [
+    "Lindengracht 4A",
+    "Lindengracht 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 4A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000602120"
+    },
+    {
+     "address": "Lindengracht 4B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000602121"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763402765,
+     "lngLat": [
+      4.887102,
+      52.3806781
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-3693"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177497",
+   "addresses": [
+    "Lindengracht 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 2-H",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000724606"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

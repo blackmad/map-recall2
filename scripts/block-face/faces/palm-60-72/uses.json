@@ -1,0 +1,115 @@
+{
+ "street": "Palmstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172555",
+   "addresses": [
+    "Palmstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000771041"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172551",
+   "addresses": [
+    "Palmstraat 70A",
+    "Palmstraat 70B",
+    "Palmstraat 70C",
+    "Palmstraat 70D",
+    "Palmstraat 70E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 70A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000771033"
+    },
+    {
+     "address": "Palmstraat 70B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000771034"
+    },
+    {
+     "address": "Palmstraat 70C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000771035"
+    },
+    {
+     "address": "Palmstraat 70D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000771036"
+    },
+    {
+     "address": "Palmstraat 70E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012156864"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172552",
+   "addresses": [
+    "Palmstraat 62",
+    "Palmstraat 66",
+    "Palmstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 66",
+     "use": "industriefunctie",
+     "areaM2": 266,
+     "bagId": "0363010000976271"
+    },
+    {
+     "address": "Palmstraat 62",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 247,
+     "bagId": "0363010012081641"
+    },
+    {
+     "address": "Palmstraat 68",
+     "use": "industriefunctie",
+     "areaM2": 43,
+     "bagId": "0363010012081642"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172547",
+   "addresses": [
+    "Palmstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 60-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000771026"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

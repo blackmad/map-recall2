@@ -1,0 +1,647 @@
+{
+ "street": "Kromme Palmstraat",
+ "seed": "0363100012168717",
+ "members": [
+  "0363100012168717",
+  "0363100012176780"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012168717 (face continues: 172796 172795)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012176780 (face continues: 176874)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165063",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168675",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168715",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168720",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012172573"
+  },
+  {
+   "pandId": "0363100012169310",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012169311",
+   "reason": "frontage 64.3 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012169312",
+   "reason": "frontage 48.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012169316",
+   "reason": "frontage 72.2 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012169317",
+   "reason": "frontage 68.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172062",
+   "reason": "frontage 52.0 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172063",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172064",
+   "reason": "frontage 69.0 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172065",
+   "reason": "frontage 56.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172066",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172068",
+   "reason": "frontage 45.3 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172074",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012172071"
+  },
+  {
+   "pandId": "0363100012172076",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012172074"
+  },
+  {
+   "pandId": "0363100012172077",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012168720"
+  },
+  {
+   "pandId": "0363100012172078",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012168720"
+  },
+  {
+   "pandId": "0363100012172079",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012172074"
+  },
+  {
+   "pandId": "0363100012168677",
+   "reason": "frontage 69.6 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168680",
+   "reason": "frontage 70.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168681",
+   "reason": "frontage 57.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168682",
+   "reason": "frontage 69.9 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168711",
+   "reason": "frontage 70.7 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168714",
+   "reason": "frontage 69.6 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172069",
+   "reason": "frontage 54.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172070",
+   "reason": "frontage 70.0 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012165064",
+   "reason": "frontage 51.3 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012165066",
+   "reason": "frontage 64.0 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012165067",
+   "reason": "frontage 57.2 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012165068",
+   "reason": "frontage 68.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012165069",
+   "reason": "frontage 130.0 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168718",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012172795"
+  },
+  {
+   "pandId": "0363100012168719",
+   "reason": "frontage 37.7 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168721",
+   "reason": "frontage 51.9 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168722",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012169313",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012169314",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012169315",
+   "reason": "frontage 60.0 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012169319",
+   "reason": "frontage 76.7 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172071",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012172072"
+  },
+  {
+   "pandId": "0363100012172075",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012172071"
+  },
+  {
+   "pandId": "0363100012172080",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172532",
+   "reason": "frontage 40.9 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172533",
+   "reason": "frontage 44.0 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172534",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172543",
+   "reason": "frontage 48.9 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172547",
+   "reason": "frontage 44.3 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172548",
+   "reason": "frontage 46.7 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172549",
+   "reason": "frontage 42.6 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172552",
+   "reason": "frontage 43.3 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172553",
+   "reason": "frontage 47.8 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172554",
+   "reason": "frontage 53.0 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172567",
+   "reason": "frontage 56.7 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172569",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172571",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012176778"
+  },
+  {
+   "pandId": "0363100012172572",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012172571"
+  },
+  {
+   "pandId": "0363100012172573",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012176772"
+  },
+  {
+   "pandId": "0363100012172599",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173248",
+   "reason": "frontage 84.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172600",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172601",
+   "reason": "frontage 64.8 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172786",
+   "reason": "frontage 59.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172787",
+   "reason": "frontage 54.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172788",
+   "reason": "frontage 49.0 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172789",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172790",
+   "reason": "frontage 59.9 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172791",
+   "reason": "frontage 55.8 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172792",
+   "reason": "frontage 53.8 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172793",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172794",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172808",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172880",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173254",
+   "reason": "frontage 104.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173332",
+   "reason": "frontage 98.7 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173333",
+   "reason": "frontage 92.9 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172797",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012172795"
+  },
+  {
+   "pandId": "0363100012172798",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172799",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172800",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172804",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012172807",
+   "reason": "frontage 91.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176773",
+   "reason": "frontage 62.9 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176774",
+   "reason": "frontage 54.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176790",
+   "reason": "frontage 37.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176792",
+   "reason": "frontage 58.7 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176793",
+   "reason": "frontage 66.6 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176794",
+   "reason": "frontage 54.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176867",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012176778"
+  },
+  {
+   "pandId": "0363100012173334",
+   "reason": "frontage 87.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173335",
+   "reason": "frontage 81.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173338",
+   "reason": "frontage 110.2 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173734",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173735",
+   "reason": "frontage 62.3 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173736",
+   "reason": "frontage 75.5 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173737",
+   "reason": "frontage 77.9 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173738",
+   "reason": "frontage 80.6 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173739",
+   "reason": "frontage 83.6 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173740",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173741",
+   "reason": "frontage 73.5 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173742",
+   "reason": "no frontage on Kromme Palmstraat: No footprint edge faces Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012173745",
+   "reason": "frontage 75.6 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176775",
+   "reason": "frontage 61.0 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176776",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012176874"
+  },
+  {
+   "pandId": "0363100012176777",
+   "reason": "frontage 39.7 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176781",
+   "reason": "frontage 66.8 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176782",
+   "reason": "frontage 64.9 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176783",
+   "reason": "frontage 37.5 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176784",
+   "reason": "frontage 37.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176785",
+   "reason": "frontage 54.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176786",
+   "reason": "frontage 54.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176788",
+   "reason": "sightline to Kromme Palmstraat crosses 0363100012176875"
+  },
+  {
+   "pandId": "0363100012176789",
+   "reason": "frontage 37.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176791",
+   "reason": "frontage 43.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176795",
+   "reason": "frontage 66.6 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176796",
+   "reason": "frontage 54.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176797",
+   "reason": "frontage 66.6 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176798",
+   "reason": "frontage 71.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176868",
+   "reason": "frontage 37.7 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176869",
+   "reason": "frontage 40.3 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176870",
+   "reason": "frontage 37.9 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176872",
+   "reason": "frontage 49.5 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176873",
+   "reason": "frontage 46.6 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176876",
+   "reason": "frontage 66.8 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176877",
+   "reason": "frontage 74.2 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176878",
+   "reason": "frontage 68.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176879",
+   "reason": "frontage 58.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176880",
+   "reason": "frontage 71.4 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012176881",
+   "reason": "frontage 130.7 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012184744",
+   "reason": "frontage 62.1 m from Kromme Palmstraat"
+  },
+  {
+   "pandId": "0363100012168716",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172525",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168712",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172073",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172526",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172531",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172535",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172536",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172540",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172541",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172542",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172597",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172598",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176772",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176778",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176866",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176871",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176875",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176787",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012168717",
+   "alongM": 0,
+   "widthM": 8.52,
+   "eavesM": 9.82,
+   "roofMaxM": 11.39,
+   "storeys3dbag": 4,
+   "builtYear": 1895,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176780",
+   "alongM": 6.48,
+   "widthM": 4.46,
+   "eavesM": 2.71,
+   "roofMaxM": 3.18,
+   "storeys3dbag": 0,
+   "builtYear": 1881,
+   "uncertainty": []
+  }
+ ]
+}

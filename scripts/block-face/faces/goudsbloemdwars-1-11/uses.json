@@ -1,0 +1,232 @@
+{
+ "street": "Eerste Goudsbloemdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173095",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 1A",
+    "Eerste Goudsbloemdwarsstraat 1B",
+    "Eerste Goudsbloemdwarsstraat 1C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000544445"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000544446"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000544447"
+    },
+    {
+     "address": "Willemsstraat 29A",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000873373"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2300261652,
+     "lngLat": [
+      4.8855063,
+      52.3813021
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29A",
+      "addr:postcode": "1015HW",
+      "addr:street": "Willemsstraat",
+      "amenity": "restaurant",
+      "brand": "Basilico",
+      "cuisine": "italian",
+      "name": "Basilico",
+      "opening_hours": "We-Mo 12:30-21:30",
+      "phone": "+31 20 627 2685",
+      "shop": "deli",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.basilico.nl/chi-siamo_nl.htm",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169123",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 3-H",
+     "use": "industriefunctie",
+     "areaM2": 28,
+     "bagId": "0363010000544450"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720813349,
+     "lngLat": [
+      4.8855339,
+      52.3812252
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3-H",
+      "addr:postcode": "1015JV",
+      "addr:street": "Eerste Goudsbloemdwarsstraat",
+      "amenity": "fast_food",
+      "cuisine": "indonesian",
+      "drive_through": "no",
+      "name": "Bayu Jordaan",
+      "opening_hours": "Tu-Su 16:00-21:00",
+      "phone": "+31 20 6230181",
+      "source": "BAG;survey",
+      "source:date": "2016-08-07",
+      "website": "https://www.bayufoodandart.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169122",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000544454"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2300280777,
+     "lngLat": [
+      4.8854385,
+      52.3811427
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1015JW",
+      "addr:street": "Eerste Goudsbloemdwarsstraat",
+      "name": "Sterrenstof",
+      "phone": "+31 6 49107622",
+      "shop": "clothes",
+      "website": "http://sterrenstof.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169119",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 7B",
+    "Eerste Goudsbloemdwarsstraat 7A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001015672"
+    },
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001015673"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2300280777,
+     "lngLat": [
+      4.8854385,
+      52.3811427
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1015JW",
+      "addr:street": "Eerste Goudsbloemdwarsstraat",
+      "name": "Sterrenstof",
+      "phone": "+31 6 49107622",
+      "shop": "clothes",
+      "website": "http://sterrenstof.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169139",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000544461"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169120",
+   "addresses": [
+    "Eerste Goudsbloemdwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Goudsbloemdwarsstraat 11-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000544466"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

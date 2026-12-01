@@ -1,0 +1,104 @@
+{
+ "face": "driehoek-20-28",
+ "image": "staging/block-face/driehoek-20-28/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1008,
+ "height": 534,
+ "groundNAP": 0.647,
+ "heightM": 13.34,
+ "frame": {
+  "midRD": [
+   120690.07052083332,
+   488402.31733333337
+  ],
+  "uRD": [
+   -0.22752395327141234,
+   0.9737724840473507
+  ],
+  "nRD": [
+   0.9737724840473507,
+   0.22752395327141234
+  ]
+ },
+ "x0M": -11.44,
+ "x1M": 13.77,
+ "date": "2024-12-16",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012176788",
+   "x0M": -11.44,
+   "x1M": -6.95,
+   "px": [
+    0,
+    180
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012176787",
+   "x0M": -6.95,
+   "x1M": 5.78,
+   "px": [
+    180,
+    689
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012176776",
+   "x0M": 5.78,
+   "x1M": 13.77,
+   "px": [
+    689,
+    1008
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2022-04-29": 0,
+  "2020-04-24": 0,
+  "2019-01-15": 0,
+  "2016-08-15": 0,
+  "2021-03-11": 0,
+  "2025-07-03": 0,
+  "2019-05-13": 0,
+  "2018-05-02": 0,
+  "2024-12-16": 0,
+  "2016-11-22": 0,
+  "2021-09-15": 0,
+  "2020-01-10": 0,
+  "2018-05-03": 0,
+  "2023-02-13": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012176776": [
+    "TMX7316010203-002549_pano_0000_001444 2022-04-29 0/5",
+    "TMX7316010203-002549_pano_0000_001443 2022-04-29 0/5",
+    "TMX7316010203-002549_pano_0000_001442 2022-04-29 0/5",
+    "TMX7316010203-002549_pano_0000_001441 2022-04-29 0/5"
+   ]
+  },
+  "unseen": [
+   "0363100012176788",
+   "0363100012176787",
+   "0363100012176776"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 176788, 176787, 176776"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

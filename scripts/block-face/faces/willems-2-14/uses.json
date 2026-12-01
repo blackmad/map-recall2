@@ -1,0 +1,100 @@
+{
+ "street": "Nieuwe Willemsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173361",
+   "addresses": [
+    "Nieuwe Willemsstraat 4",
+    "Nieuwe Willemsstraat 6",
+    "Nieuwe Willemsstraat 8",
+    "Nieuwe Willemsstraat 12",
+    "Nieuwe Willemsstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Willemsstraat 14",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010001012904"
+    },
+    {
+     "address": "Nieuwe Willemsstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001012901"
+    },
+    {
+     "address": "Nieuwe Willemsstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001012900"
+    },
+    {
+     "address": "Nieuwe Willemsstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001012903"
+    },
+    {
+     "address": "Nieuwe Willemsstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001012899"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11191709452,
+     "lngLat": [
+      4.88087,
+      52.3809246
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1015JH",
+      "addr:street": "Nieuwe Willemsstraat",
+      "male": "yes",
+      "name": "Porem",
+      "opening_hours": "Mo-Su 10:00-19:00",
+      "phone": "+31 20 786 4326",
+      "shop": "hairdresser",
+      "website": "https://porembarbershop.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173364",
+   "addresses": [
+    "Nieuwe Willemsstraat 2",
+    "Nieuwe Willemsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Willemsstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010001012898"
+    },
+    {
+     "address": "Nieuwe Willemsstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001012902"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

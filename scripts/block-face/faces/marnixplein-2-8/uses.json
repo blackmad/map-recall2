@@ -1,0 +1,335 @@
+{
+ "street": "Marnixplein",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168305",
+   "addresses": [
+    "Marnixplein 8A",
+    "Marnixplein 8B",
+    "Marnixplein 8C",
+    "Marnixplein 8D",
+    "Marnixplein 8E",
+    "Marnixplein 8F",
+    "Marnixplein 8G",
+    "Marnixplein 8H",
+    "Marnixplein 8K",
+    "Marnixplein 8L",
+    "Marnixplein 8M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixplein 8A",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000736522"
+    },
+    {
+     "address": "Marnixplein 8B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000736523"
+    },
+    {
+     "address": "Marnixplein 8C",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000736524"
+    },
+    {
+     "address": "Marnixplein 8D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000736525"
+    },
+    {
+     "address": "Marnixplein 8E",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000736526"
+    },
+    {
+     "address": "Marnixplein 8F",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000736527"
+    },
+    {
+     "address": "Marnixplein 8G",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000736528"
+    },
+    {
+     "address": "Marnixplein 8H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000736529"
+    },
+    {
+     "address": "Marnixplein 8K",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000736530"
+    },
+    {
+     "address": "Marnixplein 8L",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000736531"
+    },
+    {
+     "address": "Marnixplein 8M",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000736532"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2743658474,
+     "lngLat": [
+      4.8793344,
+      52.3784859
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "213D",
+      "addr:postcode": "1015VS",
+      "addr:street": "Marnixstraat",
+      "check_date": "2023-06-11",
+      "currency:EUR": "yes",
+      "email": "info@arigato.nl",
+      "name": "Arigato",
+      "opening_hours": "Mo 09:00-21:00; Tu-Fr 09:00-21:30; Sa 09:00-18:00; Su 10:00-19:00",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "shop": "massage",
+      "source": "local knowledge;survey;BAG",
+      "source:date": "2014-03-24",
+      "website": "https://arigato.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168300",
+   "addresses": [
+    "Marnixplein 6A",
+    "Marnixplein 6B",
+    "Marnixplein 6C",
+    "Marnixplein 6D",
+    "Marnixplein 6E",
+    "Marnixplein 6F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixplein 6A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736515"
+    },
+    {
+     "address": "Marnixplein 6B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736516"
+    },
+    {
+     "address": "Marnixplein 6C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736517"
+    },
+    {
+     "address": "Marnixplein 6D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736518"
+    },
+    {
+     "address": "Marnixplein 6E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736519"
+    },
+    {
+     "address": "Marnixplein 6F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736520"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174907",
+   "addresses": [
+    "Marnixplein 4A",
+    "Marnixplein 4B",
+    "Marnixplein 4C",
+    "Marnixplein 4D",
+    "Marnixplein 4E",
+    "Marnixplein 4F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixplein 4A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736508"
+    },
+    {
+     "address": "Marnixplein 4B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736509"
+    },
+    {
+     "address": "Marnixplein 4C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736510"
+    },
+    {
+     "address": "Marnixplein 4D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736511"
+    },
+    {
+     "address": "Marnixplein 4E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736512"
+    },
+    {
+     "address": "Marnixplein 4F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000736513"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174906",
+   "addresses": [
+    "Marnixplein 2C",
+    "Marnixplein 2D",
+    "Marnixplein 2E",
+    "Marnixplein 2F",
+    "Marnixplein 2G",
+    "Marnixplein 2H",
+    "Marnixplein 2K",
+    "Marnixplein 2L",
+    "Marnixplein 2M",
+    "Marnixplein 2N",
+    "Marnixplein 2S"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixplein 2C",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000736494"
+    },
+    {
+     "address": "Marnixplein 2D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000736495"
+    },
+    {
+     "address": "Marnixplein 2E",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000736496"
+    },
+    {
+     "address": "Marnixplein 2F",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000736497"
+    },
+    {
+     "address": "Marnixplein 2G",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000736498"
+    },
+    {
+     "address": "Marnixplein 2H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000736499"
+    },
+    {
+     "address": "Marnixplein 2K",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000736503"
+    },
+    {
+     "address": "Marnixplein 2L",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000736504"
+    },
+    {
+     "address": "Marnixplein 2M",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000736505"
+    },
+    {
+     "address": "Marnixplein 2N",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000736506"
+    },
+    {
+     "address": "Marnixplein 2S",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000736507"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11215486965,
+     "lngLat": [
+      4.8790234,
+      52.3780043
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2",
+      "addr:postcode": "1015ZN",
+      "addr:street": "Marnixplein",
+      "name": "Bockting Piano's en Vleugels",
+      "opening_hours": "Fr-Sa 10:00-17:00",
+      "phone": "+31 20 623 9157",
+      "shop": "musical_instrument",
+      "website": "https://bocktingpianos.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  }
+ ]
+}

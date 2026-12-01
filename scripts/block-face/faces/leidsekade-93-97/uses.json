@@ -1,0 +1,166 @@
+{
+ "street": "Leidsekade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169470",
+   "addresses": [
+    "Leidsekade 93A",
+    "Leidsekade 93B",
+    "Leidsekade 93C",
+    "Leidsekade 93D",
+    "Leidsekade 93F",
+    "Leidsekade 93E",
+    "Leidsekade 93K",
+    "Leidsekade 93L",
+    "Leidsekade 93H",
+    "Leidsekade 93G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekade 93F",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000721529"
+    },
+    {
+     "address": "Leidsekade 93E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000721528"
+    },
+    {
+     "address": "Leidsekade 93K",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000721533"
+    },
+    {
+     "address": "Leidsekade 93L",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000721534"
+    },
+    {
+     "address": "Leidsekade 93H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000721531"
+    },
+    {
+     "address": "Leidsekade 93G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000721530"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168734",
+   "addresses": [
+    "Leidsekade 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekade 97",
+     "use": "logiesfunctie",
+     "areaM2": 10300,
+     "bagId": "0363010003695358"
+    },
+    {
+     "address": "Leidseplein 28",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003695359"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 154798750,
+     "lngLat": [
+      4.88117,
+      52.3637964
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97",
+      "addr:postcode": "1017PN",
+      "addr:street": "Leidsekade",
+      "brand": "Hard Rock Hotel",
+      "brand:wikidata": "Q109275902",
+      "check_date": "2025-03-14",
+      "email": "info.amsterdam@claytonhotels.com",
+      "name": "Clayton Hotel Amsterdam American",
+      "phone": "+31 20 556 3000",
+      "stars": "4s",
+      "toilets:wheelchair": "yes",
+      "tourism": "hotel",
+      "website": "https://claytonhotelamsterdam.com/",
+      "wheelchair": "yes",
+      "wheelchair:description": "entrance at the side!"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 355177738,
+     "lngLat": [
+      4.8813718,
+      52.3638967
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2025-03-17",
+      "indoor_seating": "yes",
+      "name": "Café Americain",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes",
+      "wheelchair:description": "entrance at the side!"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 7012848450,
+     "lngLat": [
+      4.8812222,
+      52.3637541
+     ],
+     "tags": {
+      "amenity": "bar",
+      "brewery": "various",
+      "check_date": "2025-03-14",
+      "indoor_seating": "yes",
+      "microbrewery": "no",
+      "name": "Bar American",
+      "opening_hours": "Mo-Su 17:00-01:00",
+      "outdoor_seating": "yes",
+      "payment:american_express": "yes",
+      "payment:coins": "yes",
+      "payment:debit_cards": "yes",
+      "payment:maestro": "yes",
+      "payment:mastercard": "yes",
+      "payment:notes": "yes",
+      "payment:telephone_cards": "no",
+      "payment:visa": "yes",
+      "website": "https://www.amsterdamamericanhotel.com/en/food-beverages/bar-americain/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,644 @@
+{
+ "street": "Driehoekstraat",
+ "seed": "0363100012176776",
+ "members": [
+  "0363100012176788",
+  "0363100012176787",
+  "0363100012176776"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012176788 (face continues: 172572)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168675",
+   "reason": "frontage 66.2 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012168715",
+   "reason": "frontage 58.6 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012168716",
+   "reason": "frontage 35.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012168720",
+   "reason": "frontage 46.3 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169309",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169310",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169311",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169316",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169317",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169318",
+   "reason": "frontage 47.3 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169322",
+   "reason": "frontage 71.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169323",
+   "reason": "frontage 52.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172062",
+   "reason": "frontage 82.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172063",
+   "reason": "frontage 80.8 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172064",
+   "reason": "frontage 100.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172065",
+   "reason": "frontage 87.2 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172066",
+   "reason": "frontage 72.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172068",
+   "reason": "frontage 75.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172074",
+   "reason": "frontage 49.7 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172076",
+   "reason": "frontage 54.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172077",
+   "reason": "frontage 55.1 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172078",
+   "reason": "frontage 50.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172079",
+   "reason": "frontage 59.4 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172090",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172094",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172525",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172526",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012165067",
+   "reason": "sightline to Driehoekstraat crosses 0363100012165066"
+  },
+  {
+   "pandId": "0363100012165068",
+   "reason": "sightline to Driehoekstraat crosses 0363100012165066"
+  },
+  {
+   "pandId": "0363100012165069",
+   "reason": "frontage 41.1 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012168712",
+   "reason": "frontage 36.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012168717",
+   "reason": "sightline to Driehoekstraat crosses 0363100012168718"
+  },
+  {
+   "pandId": "0363100012168721",
+   "reason": "sightline to Driehoekstraat crosses 0363100012168719"
+  },
+  {
+   "pandId": "0363100012169313",
+   "reason": "frontage 46.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169314",
+   "reason": "frontage 35.4 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169319",
+   "reason": "frontage 43.1 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012169375",
+   "reason": "frontage 52.4 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172071",
+   "reason": "frontage 41.6 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172072",
+   "reason": "frontage 36.3 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172073",
+   "reason": "frontage 36.1 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172075",
+   "reason": "frontage 45.6 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172080",
+   "reason": "frontage 58.2 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172531",
+   "reason": "frontage 54.6 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172532",
+   "reason": "frontage 33.4 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172533",
+   "reason": "frontage 37.6 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172534",
+   "reason": "sightline to Driehoekstraat crosses 0363100012165063"
+  },
+  {
+   "pandId": "0363100012172535",
+   "reason": "frontage 53.1 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172536",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172540",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172541",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172542",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172543",
+   "reason": "frontage 41.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172547",
+   "reason": "frontage 56.3 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172548",
+   "reason": "frontage 52.8 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172549",
+   "reason": "frontage 46.6 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172552",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172553",
+   "reason": "frontage 47.6 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172554",
+   "reason": "frontage 50.1 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172567",
+   "reason": "frontage 50.4 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172569",
+   "reason": "frontage 43.3 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172571",
+   "reason": "sightline to Driehoekstraat crosses 0363100012172572"
+  },
+  {
+   "pandId": "0363100012172573",
+   "reason": "frontage 41.8 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172599",
+   "reason": "frontage 68.8 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173011",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173012",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173089",
+   "reason": "frontage 73.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173091",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173092",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173093",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173096",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173248",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172600",
+   "reason": "frontage 63.3 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172787",
+   "reason": "frontage 85.6 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172788",
+   "reason": "frontage 79.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172789",
+   "reason": "frontage 74.3 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172808",
+   "reason": "frontage 54.1 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172597",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172598",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172651",
+   "reason": "frontage 43.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172656",
+   "reason": "frontage 58.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172657",
+   "reason": "frontage 40.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172795",
+   "reason": "sightline to Driehoekstraat crosses 0363100012168718"
+  },
+  {
+   "pandId": "0363100012172796",
+   "reason": "sightline to Driehoekstraat crosses 0363100012168718"
+  },
+  {
+   "pandId": "0363100012172797",
+   "reason": "sightline to Driehoekstraat crosses 0363100012168718"
+  },
+  {
+   "pandId": "0363100012172798",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172799",
+   "reason": "frontage 57.2 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172800",
+   "reason": "frontage 62.3 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172804",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012172807",
+   "reason": "frontage 59.3 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173282",
+   "reason": "frontage 70.2 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173285",
+   "reason": "frontage 57.4 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173290",
+   "reason": "frontage 56.6 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173291",
+   "reason": "frontage 61.9 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173292",
+   "reason": "frontage 66.8 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012176772",
+   "reason": "frontage 36.5 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012176774",
+   "reason": "sightline to Driehoekstraat crosses 0363100012176790"
+  },
+  {
+   "pandId": "0363100012176778",
+   "reason": "sightline to Driehoekstraat crosses 0363100012172571"
+  },
+  {
+   "pandId": "0363100012176792",
+   "reason": "sightline to Driehoekstraat crosses 0363100012176774"
+  },
+  {
+   "pandId": "0363100012176793",
+   "reason": "frontage 33.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012176794",
+   "reason": "sightline to Driehoekstraat crosses 0363100012176790"
+  },
+  {
+   "pandId": "0363100012176866",
+   "reason": "sightline to Driehoekstraat crosses 0363100012176875"
+  },
+  {
+   "pandId": "0363100012176867",
+   "reason": "sightline to Driehoekstraat crosses 0363100012172571"
+  },
+  {
+   "pandId": "0363100012176871",
+   "reason": "frontage 36.7 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012176875",
+   "reason": "sightline to Driehoekstraat crosses 0363100012172571"
+  },
+  {
+   "pandId": "0363100012173735",
+   "reason": "frontage 53.5 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173286",
+   "reason": "frontage 60.1 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173474",
+   "reason": "frontage 51.7 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173478",
+   "reason": "frontage 39.4 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012173745",
+   "reason": "frontage 44.4 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012176775",
+   "reason": "sightline to Driehoekstraat crosses 0363100012169315"
+  },
+  {
+   "pandId": "0363100012176780",
+   "reason": "sightline to Driehoekstraat crosses 0363100012168718"
+  },
+  {
+   "pandId": "0363100012176781",
+   "reason": "sightline to Driehoekstraat crosses 0363100012169315"
+  },
+  {
+   "pandId": "0363100012176782",
+   "reason": "sightline to Driehoekstraat crosses 0363100012169315"
+  },
+  {
+   "pandId": "0363100012176785",
+   "reason": "sightline to Driehoekstraat crosses 0363100012176868"
+  },
+  {
+   "pandId": "0363100012176786",
+   "reason": "sightline to Driehoekstraat crosses 0363100012176784"
+  },
+  {
+   "pandId": "0363100012176791",
+   "reason": "sightline to Driehoekstraat crosses 0363100012176790"
+  },
+  {
+   "pandId": "0363100012176795",
+   "reason": "frontage 33.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012176796",
+   "reason": "sightline to Driehoekstraat crosses 0363100012176789"
+  },
+  {
+   "pandId": "0363100012176797",
+   "reason": "frontage 33.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012176798",
+   "reason": "frontage 37.4 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012176876",
+   "reason": "frontage 33.1 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012176877",
+   "reason": "sightline to Driehoekstraat crosses 0363100012165066"
+  },
+  {
+   "pandId": "0363100012176878",
+   "reason": "sightline to Driehoekstraat crosses 0363100012165066"
+  },
+  {
+   "pandId": "0363100012176879",
+   "reason": "sightline to Driehoekstraat crosses 0363100012168719"
+  },
+  {
+   "pandId": "0363100012176880",
+   "reason": "frontage 37.0 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012176881",
+   "reason": "frontage 44.4 m from Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012184744",
+   "reason": "no frontage on Driehoekstraat: No footprint edge faces Driehoekstraat"
+  },
+  {
+   "pandId": "0363100012165063",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169312",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165064",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165066",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168718",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168719",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168722",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169315",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176773",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176790",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176777",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176783",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176784",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176789",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176868",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176869",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176870",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176872",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176873",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176874",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176788",
+   "alongM": -18.97,
+   "widthM": 4.49,
+   "eavesM": 9.8,
+   "roofMaxM": 11.34,
+   "storeys3dbag": 2,
+   "builtYear": 1929,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176787",
+   "alongM": -10.36,
+   "widthM": 12.73,
+   "eavesM": 7.17,
+   "roofMaxM": 9.28,
+   "storeys3dbag": 0,
+   "builtYear": 1949,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176776",
+   "alongM": 0,
+   "widthM": 7.98,
+   "eavesM": 8.55,
+   "roofMaxM": 11.21,
+   "storeys3dbag": 3,
+   "builtYear": 1726,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

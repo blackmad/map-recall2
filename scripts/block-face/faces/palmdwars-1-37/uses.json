@@ -1,0 +1,207 @@
+{
+ "street": "Palmdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169312",
+   "addresses": [
+    "Palmdwarsstraat 1",
+    "Palmdwarsstraat 3",
+    "Palmdwarsstraat 5",
+    "Palmdwarsstraat 7",
+    "Palmdwarsstraat 9",
+    "Palmdwarsstraat 11",
+    "Palmdwarsstraat 13",
+    "Palmdwarsstraat 15",
+    "Palmdwarsstraat 17",
+    "Palmdwarsstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmdwarsstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000770730"
+    },
+    {
+     "address": "Palmdwarsstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770732"
+    },
+    {
+     "address": "Palmdwarsstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770735"
+    },
+    {
+     "address": "Palmdwarsstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770737"
+    },
+    {
+     "address": "Palmdwarsstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770739"
+    },
+    {
+     "address": "Palmdwarsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770742"
+    },
+    {
+     "address": "Palmdwarsstraat 13",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000770743"
+    },
+    {
+     "address": "Palmdwarsstraat 15",
+     "use": "industriefunctie",
+     "areaM2": 82,
+     "bagId": "0363010000770745"
+    },
+    {
+     "address": "Palmdwarsstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000770747"
+    },
+    {
+     "address": "Palmdwarsstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000770749"
+    },
+    {
+     "address": "Palmgracht 37",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000770879"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4263250392,
+     "lngLat": [
+      4.883665,
+      52.3819342
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39",
+      "addr:postcode": "1015HK",
+      "addr:street": "Palmgracht",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "Rafi",
+      "outdoor_seating": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172569",
+   "addresses": [
+    "Palmdwarsstraat 21",
+    "Palmdwarsstraat 23",
+    "Palmdwarsstraat 25",
+    "Palmdwarsstraat 27",
+    "Palmdwarsstraat 29",
+    "Palmdwarsstraat 31",
+    "Palmdwarsstraat 33",
+    "Palmdwarsstraat 35",
+    "Palmdwarsstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 48",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771008"
+    },
+    {
+     "address": "Palmdwarsstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000770752"
+    },
+    {
+     "address": "Palmdwarsstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000770762"
+    },
+    {
+     "address": "Palmdwarsstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000770764"
+    },
+    {
+     "address": "Palmdwarsstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000770766"
+    },
+    {
+     "address": "Palmdwarsstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770768"
+    },
+    {
+     "address": "Palmdwarsstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770770"
+    },
+    {
+     "address": "Palmdwarsstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770771"
+    },
+    {
+     "address": "Palmdwarsstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000770773"
+    },
+    {
+     "address": "Palmstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000771006"
+    },
+    {
+     "address": "Palmstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000771007"
+    },
+    {
+     "address": "Palmdwarsstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012142111"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

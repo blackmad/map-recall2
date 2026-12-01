@@ -1,0 +1,83 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168620",
+   "addresses": [
+    "Lijnbaansgracht 29B",
+    "Lijnbaansgracht 29D",
+    "Lijnbaansgracht 29C",
+    "Lijnbaansgracht 29A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 29B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000723724"
+    },
+    {
+     "address": "Lijnbaansgracht 29D",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000723726"
+    },
+    {
+     "address": "Lijnbaansgracht 29C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000723725"
+    },
+    {
+     "address": "Lijnbaansgracht 29A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000723723"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168624",
+   "addresses": [
+    "Lijnbaansgracht 31",
+    "Lijnbaansgracht 31A",
+    "Lijnbaansgracht 31B",
+    "Lijnbaansgracht 31C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 31",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 222,
+     "bagId": "0363010000723727"
+    },
+    {
+     "address": "Lijnbaansgracht 31A",
+     "use": "winkelfunctie",
+     "areaM2": 366,
+     "bagId": "0363010012151115"
+    },
+    {
+     "address": "Lijnbaansgracht 31B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012151116"
+    },
+    {
+     "address": "Lijnbaansgracht 31C",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010012151117"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

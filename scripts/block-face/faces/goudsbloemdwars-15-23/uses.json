@@ -1,0 +1,139 @@
+{
+ "street": "Tweede Goudsbloemdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169434",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001988076"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169663",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 17",
+    "Tweede Goudsbloemdwarsstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 19",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010003720402"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11733818954,
+     "lngLat": [
+      4.8841898,
+      52.380534
+     ],
+     "tags": {
+      "amenity": "veterinary",
+      "name": "Dierenkliniek de Jordaan",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169662",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 21-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000550396"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720812887,
+     "lngLat": [
+      4.8841998,
+      52.3804925
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1015JX",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "name": "J&J Law",
+      "office": "lawyer",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173313",
+   "addresses": [
+    "Tweede Goudsbloemdwarsstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 23-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000550402"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720812996,
+     "lngLat": [
+      4.8842331,
+      52.3804455
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23-H",
+      "addr:postcode": "1015JX",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "amenity": "fast_food",
+      "indoor_seating": "yes",
+      "name": "Snackbar Aggie",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

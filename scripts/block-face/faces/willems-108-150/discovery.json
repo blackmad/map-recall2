@@ -1,0 +1,801 @@
+{
+ "street": "Willemsstraat",
+ "seed": "0363100012173279",
+ "members": [
+  "0363100012169140",
+  "0363100012173088",
+  "0363100012173279"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012169140 (face continues: 172570)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012173085 13.6 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165063",
+   "reason": "frontage 88.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169119",
+   "reason": "sightline to Willemsstraat crosses 0363100012169122"
+  },
+  {
+   "pandId": "0363100012169120",
+   "reason": "frontage 34.7 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169121",
+   "reason": "frontage 34.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169122",
+   "reason": "sightline to Willemsstraat crosses 0363100012169123"
+  },
+  {
+   "pandId": "0363100012169123",
+   "reason": "sightline to Willemsstraat crosses 0363100012173095"
+  },
+  {
+   "pandId": "0363100012169128",
+   "reason": "frontage 38.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169129",
+   "reason": "frontage 38.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169133",
+   "reason": "frontage 39.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169139",
+   "reason": "sightline to Willemsstraat crosses 0363100012169119"
+  },
+  {
+   "pandId": "0363100012169309",
+   "reason": "frontage 74.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169310",
+   "reason": "frontage 60.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169311",
+   "reason": "frontage 78.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169312",
+   "reason": "frontage 73.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169316",
+   "reason": "frontage 78.8 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169317",
+   "reason": "frontage 80.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169318",
+   "reason": "frontage 82.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169320",
+   "reason": "frontage 74.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169321",
+   "reason": "sightline to Willemsstraat crosses 0363100012173008"
+  },
+  {
+   "pandId": "0363100012169322",
+   "reason": "frontage 38.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169323",
+   "reason": "frontage 82.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169434",
+   "reason": "frontage 57.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169518",
+   "reason": "frontage 59.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169526",
+   "reason": "sightline to Willemsstraat crosses 0363100012249435"
+  },
+  {
+   "pandId": "0363100012169527",
+   "reason": "sightline to Willemsstraat crosses 0363100012173009"
+  },
+  {
+   "pandId": "0363100012169588",
+   "reason": "sightline to Willemsstraat crosses 0363100012169140"
+  },
+  {
+   "pandId": "0363100012169660",
+   "reason": "frontage 34.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169662",
+   "reason": "frontage 71.8 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169663",
+   "reason": "frontage 63.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169664",
+   "reason": "frontage 75.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169665",
+   "reason": "sightline to Willemsstraat crosses 0363100012173094"
+  },
+  {
+   "pandId": "0363100012169666",
+   "reason": "frontage 86.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169668",
+   "reason": "frontage 37.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169669",
+   "reason": "frontage 30.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172081",
+   "reason": "frontage 57.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172082",
+   "reason": "frontage 57.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172083",
+   "reason": "frontage 37.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172084",
+   "reason": "frontage 39.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172085",
+   "reason": "frontage 81.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172086",
+   "reason": "frontage 79.8 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172087",
+   "reason": "frontage 57.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172088",
+   "reason": "frontage 57.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172090",
+   "reason": "frontage 38.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172092",
+   "reason": "sightline to Willemsstraat crosses 0363100012172091"
+  },
+  {
+   "pandId": "0363100012172093",
+   "reason": "sightline to Willemsstraat crosses 0363100012172091"
+  },
+  {
+   "pandId": "0363100012172094",
+   "reason": "frontage 60.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172095",
+   "reason": "frontage 60.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172096",
+   "reason": "frontage 60.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172098",
+   "reason": "frontage 59.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172099",
+   "reason": "frontage 59.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172462",
+   "reason": "frontage 57.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172464",
+   "reason": "frontage 57.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172471",
+   "reason": "sightline to Willemsstraat crosses 0363100012172473"
+  },
+  {
+   "pandId": "0363100012172472",
+   "reason": "frontage 34.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172473",
+   "reason": "sightline to Willemsstraat crosses 0363100012570738"
+  },
+  {
+   "pandId": "0363100012172474",
+   "reason": "sightline to Willemsstraat crosses 0363100012172473"
+  },
+  {
+   "pandId": "0363100012172475",
+   "reason": "sightline to Willemsstraat crosses 0363100012169433"
+  },
+  {
+   "pandId": "0363100012172476",
+   "reason": "sightline to Willemsstraat crosses 0363100012169431"
+  },
+  {
+   "pandId": "0363100012172477",
+   "reason": "sightline to Willemsstraat crosses 0363100012172473"
+  },
+  {
+   "pandId": "0363100012172478",
+   "reason": "sightline to Willemsstraat crosses 0363100012172513"
+  },
+  {
+   "pandId": "0363100012172479",
+   "reason": "frontage 36.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172480",
+   "reason": "frontage 34.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172481",
+   "reason": "frontage 33.7 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172482",
+   "reason": "frontage 34.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172487",
+   "reason": "frontage 36.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172488",
+   "reason": "frontage 33.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172489",
+   "reason": "frontage 57.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172490",
+   "reason": "frontage 62.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172491",
+   "reason": "frontage 57.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172492",
+   "reason": "frontage 57.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172493",
+   "reason": "frontage 67.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172513",
+   "reason": "sightline to Willemsstraat crosses 0363100012169431"
+  },
+  {
+   "pandId": "0363100012172516",
+   "reason": "frontage 34.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172518",
+   "reason": "frontage 35.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172519",
+   "reason": "frontage 35.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172520",
+   "reason": "frontage 35.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172525",
+   "reason": "frontage 80.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172526",
+   "reason": "frontage 80.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172532",
+   "reason": "frontage 79.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172533",
+   "reason": "frontage 74.7 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172534",
+   "reason": "frontage 83.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172538",
+   "reason": "sightline to Willemsstraat crosses 0363100012172539"
+  },
+  {
+   "pandId": "0363100012172540",
+   "reason": "frontage 74.7 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172541",
+   "reason": "frontage 82.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172542",
+   "reason": "frontage 80.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172543",
+   "reason": "frontage 66.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172544",
+   "reason": "sightline to Willemsstraat crosses 0363100012172517"
+  },
+  {
+   "pandId": "0363100012172547",
+   "reason": "frontage 60.8 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172548",
+   "reason": "frontage 60.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172549",
+   "reason": "frontage 60.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172553",
+   "reason": "frontage 60.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172554",
+   "reason": "frontage 60.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172556",
+   "reason": "frontage 42.7 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172557",
+   "reason": "frontage 35.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172558",
+   "reason": "frontage 35.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172559",
+   "reason": "frontage 35.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172560",
+   "reason": "frontage 35.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172563",
+   "reason": "frontage 36.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172564",
+   "reason": "frontage 40.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172565",
+   "reason": "frontage 38.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172567",
+   "reason": "frontage 60.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172568",
+   "reason": "frontage 38.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172569",
+   "reason": "frontage 60.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173002",
+   "reason": "frontage 59.8 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173011",
+   "reason": "frontage 73.8 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173012",
+   "reason": "frontage 74.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173089",
+   "reason": "frontage 74.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173090",
+   "reason": "frontage 72.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173091",
+   "reason": "frontage 60.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173092",
+   "reason": "frontage 60.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173093",
+   "reason": "frontage 74.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173096",
+   "reason": "frontage 32.7 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173122",
+   "reason": "frontage 71.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173123",
+   "reason": "frontage 37.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173124",
+   "reason": "frontage 34.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173206",
+   "reason": "frontage 37.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173227",
+   "reason": "frontage 57.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173228",
+   "reason": "frontage 57.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173229",
+   "reason": "frontage 57.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173230",
+   "reason": "frontage 33.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173231",
+   "reason": "frontage 37.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173232",
+   "reason": "frontage 35.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173280",
+   "reason": "frontage 83.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173281",
+   "reason": "frontage 84.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173283",
+   "reason": "frontage 76.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173284",
+   "reason": "frontage 79.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173287",
+   "reason": "frontage 83.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173288",
+   "reason": "frontage 74.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173290",
+   "reason": "frontage 82.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173291",
+   "reason": "frontage 82.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173292",
+   "reason": "frontage 82.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173306",
+   "reason": "frontage 57.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173307",
+   "reason": "frontage 57.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173308",
+   "reason": "frontage 71.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173309",
+   "reason": "frontage 79.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173314",
+   "reason": "frontage 37.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173315",
+   "reason": "frontage 33.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173316",
+   "reason": "frontage 57.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173317",
+   "reason": "frontage 57.1 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173318",
+   "reason": "frontage 33.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173319",
+   "reason": "frontage 33.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173320",
+   "reason": "frontage 41.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173321",
+   "reason": "frontage 57.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173322",
+   "reason": "frontage 57.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173405",
+   "reason": "frontage 82.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173406",
+   "reason": "frontage 82.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173407",
+   "reason": "frontage 82.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173408",
+   "reason": "frontage 82.2 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173462",
+   "reason": "frontage 67.7 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173463",
+   "reason": "frontage 74.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173464",
+   "reason": "frontage 57.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173465",
+   "reason": "frontage 57.4 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012176375",
+   "reason": "frontage 88.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012176376",
+   "reason": "frontage 57.3 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012177556",
+   "reason": "frontage 66.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012177557",
+   "reason": "frontage 72.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012177558",
+   "reason": "frontage 76.6 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012177561",
+   "reason": "frontage 80.9 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012177562",
+   "reason": "frontage 57.5 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012249611",
+   "reason": "frontage 74.0 m from Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169075",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169138",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169431",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169432",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169433",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169435",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169661",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169670",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169671",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169672",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172091",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172097",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172483",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172484",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172485",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172486",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172497",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173010",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173094",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173095",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176431",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176432",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176438",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012255060",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012570738",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169140",
+   "alongM": -21.72,
+   "widthM": 13.14,
+   "eavesM": 13.12,
+   "roofMaxM": 17.3,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173088",
+   "alongM": -9.92,
+   "widthM": 10.47,
+   "eavesM": 9.17,
+   "roofMaxM": 11.87,
+   "storeys3dbag": 4,
+   "builtYear": 1991,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173279",
+   "alongM": 0,
+   "widthM": 9.37,
+   "eavesM": 12.21,
+   "roofMaxM": 15.73,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

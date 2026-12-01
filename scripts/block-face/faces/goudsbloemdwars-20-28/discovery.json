@@ -1,0 +1,786 @@
+{
+ "street": "Tweede Goudsbloemdwarsstraat",
+ "seed": "0363100012172490",
+ "members": [
+  "0363100012172503",
+  "0363100012172494",
+  "0363100012172495",
+  "0363100012172493",
+  "0363100012172490"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012172503 (face continues: 172515)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012172490 (face continues: 172491)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168625",
+   "reason": "frontage 104.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168626",
+   "reason": "frontage 99.8 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168627",
+   "reason": "frontage 82.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168635",
+   "reason": "frontage 82.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168658",
+   "reason": "frontage 75.1 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168660",
+   "reason": "frontage 110.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168661",
+   "reason": "frontage 98.8 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168662",
+   "reason": "frontage 93.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168663",
+   "reason": "frontage 87.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168664",
+   "reason": "frontage 70.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168665",
+   "reason": "frontage 64.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168666",
+   "reason": "frontage 81.8 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168667",
+   "reason": "frontage 76.1 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168668",
+   "reason": "frontage 94.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168669",
+   "reason": "frontage 77.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168670",
+   "reason": "frontage 62.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169075",
+   "reason": "frontage 34.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169121",
+   "reason": "frontage 67.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169140",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172570"
+  },
+  {
+   "pandId": "0363100012169432",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012169431"
+  },
+  {
+   "pandId": "0363100012169433",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012169431"
+  },
+  {
+   "pandId": "0363100012169435",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012570738"
+  },
+  {
+   "pandId": "0363100012169589",
+   "reason": "frontage 49.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169590",
+   "reason": "frontage 74.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169591",
+   "reason": "frontage 36.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169592",
+   "reason": "frontage 49.0 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169658",
+   "reason": "frontage 68.5 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169661",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172473"
+  },
+  {
+   "pandId": "0363100012169665",
+   "reason": "frontage 48.0 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169670",
+   "reason": "frontage 54.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169671",
+   "reason": "frontage 77.5 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169672",
+   "reason": "frontage 43.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172083",
+   "reason": "frontage 77.8 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172084",
+   "reason": "frontage 82.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172085",
+   "reason": "frontage 48.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172086",
+   "reason": "frontage 54.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172087",
+   "reason": "frontage 49.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172088",
+   "reason": "frontage 60.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172091",
+   "reason": "frontage 99.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172097",
+   "reason": "frontage 55.0 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172462",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172489"
+  },
+  {
+   "pandId": "0363100012172463",
+   "reason": "frontage 56.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172464",
+   "reason": "frontage 47.0 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172465",
+   "reason": "frontage 58.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172466",
+   "reason": "frontage 83.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172467",
+   "reason": "frontage 78.1 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172468",
+   "reason": "frontage 72.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172469",
+   "reason": "frontage 67.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172470",
+   "reason": "frontage 89.0 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172479",
+   "reason": "frontage 42.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172480",
+   "reason": "frontage 38.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172481",
+   "reason": "frontage 33.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172482",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172516"
+  },
+  {
+   "pandId": "0363100012172483",
+   "reason": "frontage 42.8 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172484",
+   "reason": "frontage 32.5 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172485",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012169431"
+  },
+  {
+   "pandId": "0363100012172486",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012169431"
+  },
+  {
+   "pandId": "0363100012172487",
+   "reason": "frontage 59.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172488",
+   "reason": "frontage 53.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172489",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172491"
+  },
+  {
+   "pandId": "0363100012172492",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172489"
+  },
+  {
+   "pandId": "0363100012172497",
+   "reason": "frontage 54.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172498",
+   "reason": "frontage 76.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172499",
+   "reason": "frontage 70.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172500",
+   "reason": "frontage 64.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172501",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172502"
+  },
+  {
+   "pandId": "0363100012172502",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172515"
+  },
+  {
+   "pandId": "0363100012172504",
+   "reason": "frontage 31.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172506",
+   "reason": "frontage 80.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172507",
+   "reason": "frontage 74.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172509",
+   "reason": "frontage 64.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172510",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172501"
+  },
+  {
+   "pandId": "0363100012172511",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172501"
+  },
+  {
+   "pandId": "0363100012172512",
+   "reason": "frontage 43.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172514",
+   "reason": "frontage 61.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172521",
+   "reason": "frontage 74.1 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172522",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172524",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172528",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172529",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172530",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172537",
+   "reason": "frontage 56.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172538",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172517"
+  },
+  {
+   "pandId": "0363100012172539",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172544",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172517"
+  },
+  {
+   "pandId": "0363100012172545",
+   "reason": "frontage 50.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172546",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172539"
+  },
+  {
+   "pandId": "0363100012172682",
+   "reason": "frontage 87.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172745",
+   "reason": "frontage 31.0 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172746",
+   "reason": "frontage 41.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172748",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172750",
+   "reason": "frontage 59.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172751",
+   "reason": "frontage 61.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172850",
+   "reason": "frontage 66.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172851",
+   "reason": "frontage 71.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172852",
+   "reason": "frontage 57.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172931",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173031",
+   "reason": "frontage 41.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173032",
+   "reason": "frontage 46.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173033",
+   "reason": "frontage 52.5 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173034",
+   "reason": "frontage 48.8 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173035",
+   "reason": "frontage 36.8 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173085",
+   "reason": "frontage 52.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173087",
+   "reason": "frontage 66.6 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173088",
+   "reason": "frontage 31.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173094",
+   "reason": "frontage 48.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173112",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173113",
+   "reason": "frontage 40.0 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173115",
+   "reason": "frontage 54.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173116",
+   "reason": "frontage 32.1 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173122",
+   "reason": "frontage 66.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173124",
+   "reason": "frontage 87.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173226",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172089"
+  },
+  {
+   "pandId": "0363100012173227",
+   "reason": "frontage 65.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173228",
+   "reason": "frontage 71.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173229",
+   "reason": "frontage 76.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173230",
+   "reason": "frontage 50.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173231",
+   "reason": "frontage 55.8 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173232",
+   "reason": "frontage 62.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173279",
+   "reason": "frontage 41.5 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173306",
+   "reason": "frontage 40.5 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173307",
+   "reason": "frontage 44.5 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173308",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012169662"
+  },
+  {
+   "pandId": "0363100012173309",
+   "reason": "frontage 31.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173310",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172089"
+  },
+  {
+   "pandId": "0363100012173311",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172089"
+  },
+  {
+   "pandId": "0363100012173312",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012172089"
+  },
+  {
+   "pandId": "0363100012173314",
+   "reason": "frontage 35.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173315",
+   "reason": "frontage 45.0 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173316",
+   "reason": "frontage 30.8 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173317",
+   "reason": "frontage 36.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173318",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012169668"
+  },
+  {
+   "pandId": "0363100012173319",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012169668"
+  },
+  {
+   "pandId": "0363100012173320",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012169668"
+  },
+  {
+   "pandId": "0363100012173321",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012169434"
+  },
+  {
+   "pandId": "0363100012173322",
+   "reason": "sightline to Tweede Goudsbloemdwarsstraat crosses 0363100012169663"
+  },
+  {
+   "pandId": "0363100012173463",
+   "reason": "frontage 60.5 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173464",
+   "reason": "frontage 81.0 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173465",
+   "reason": "frontage 85.7 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173589",
+   "reason": "frontage 74.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173590",
+   "reason": "frontage 50.9 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173656",
+   "reason": "frontage 93.5 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173657",
+   "reason": "frontage 102.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173658",
+   "reason": "frontage 97.8 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173659",
+   "reason": "frontage 87.3 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173714",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173715",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173717",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173718",
+   "reason": "frontage 79.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173719",
+   "reason": "frontage 74.1 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173725",
+   "reason": "frontage 83.1 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173728",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173729",
+   "reason": "no frontage on Tweede Goudsbloemdwarsstraat: No footprint edge faces Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173731",
+   "reason": "frontage 35.4 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012238992",
+   "reason": "frontage 68.1 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012240310",
+   "reason": "frontage 69.2 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012246198",
+   "reason": "frontage 63.5 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012246479",
+   "reason": "frontage 58.1 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012255060",
+   "reason": "frontage 66.0 m from Tweede Goudsbloemdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169430",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169434",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169662",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169663",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169668",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172089",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172471",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172472",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172473",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172477",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172517",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172570",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172744",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173111",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173313",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012570738",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172503",
+   "alongM": -20.24,
+   "widthM": 4.28,
+   "eavesM": 12.1,
+   "roofMaxM": 13.75,
+   "storeys3dbag": 4,
+   "builtYear": 2003,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172494",
+   "alongM": -15.75,
+   "widthM": 4.72,
+   "eavesM": 8.33,
+   "roofMaxM": 11.6,
+   "storeys3dbag": 4,
+   "builtYear": 1854,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172495",
+   "alongM": -10.14,
+   "widthM": 6.51,
+   "eavesM": 7.55,
+   "roofMaxM": 12.29,
+   "storeys3dbag": 3,
+   "builtYear": 1936,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172493",
+   "alongM": -4.59,
+   "widthM": 4.59,
+   "eavesM": 9.66,
+   "roofMaxM": 12.97,
+   "storeys3dbag": 4,
+   "builtYear": 1928,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172490",
+   "alongM": 0,
+   "widthM": 4.59,
+   "eavesM": 9.47,
+   "roofMaxM": 12.89,
+   "storeys3dbag": 4,
+   "builtYear": 1928,
+   "uncertainty": []
+  }
+ ]
+}

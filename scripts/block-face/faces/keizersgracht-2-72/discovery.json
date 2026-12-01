@@ -1,0 +1,1099 @@
+{
+ "street": "Nieuwe Keizersgracht",
+ "seed": "0363100012181762",
+ "members": [
+  "0363100012180922",
+  "0363100012181961",
+  "0363100012181962",
+  "0363100012180909",
+  "0363100012180910",
+  "0363100012181974",
+  "0363100012180912",
+  "0363100012180915",
+  "0363100012171685",
+  "0363100012181755",
+  "0363100100092375",
+  "0363100012181754",
+  "0363100012181756",
+  "0363100012181762"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012180922 (face continues: 181841 181842 181844 169737 170856 180919 180918 180917 180920 180916)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165493",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171411",
+   "reason": "frontage 140.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171506",
+   "reason": "frontage 120.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171508",
+   "reason": "frontage 135.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171509",
+   "reason": "frontage 117.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171569",
+   "reason": "frontage 204.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171575",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012165498",
+   "reason": "frontage 137.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012165499",
+   "reason": "frontage 68.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012165500",
+   "reason": "frontage 68.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012165501",
+   "reason": "frontage 127.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169732",
+   "reason": "frontage 93.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169733",
+   "reason": "frontage 93.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169734",
+   "reason": "frontage 93.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169735",
+   "reason": "frontage 93.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012169736",
+   "reason": "frontage 60.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170770",
+   "reason": "frontage 201.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170840",
+   "reason": "frontage 217.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170847",
+   "reason": "frontage 137.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170853",
+   "reason": "frontage 70.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170854",
+   "reason": "frontage 67.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170855",
+   "reason": "frontage 67.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170857",
+   "reason": "frontage 67.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012165494",
+   "reason": "frontage 107.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012165495",
+   "reason": "frontage 101.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012165496",
+   "reason": "frontage 107.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012165497",
+   "reason": "frontage 112.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170918",
+   "reason": "frontage 191.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170919",
+   "reason": "frontage 188.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170928",
+   "reason": "frontage 196.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170930",
+   "reason": "frontage 177.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012170931",
+   "reason": "frontage 174.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171340",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171341",
+   "reason": "frontage 186.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171342",
+   "reason": "frontage 180.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171415",
+   "reason": "frontage 122.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171416",
+   "reason": "frontage 153.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171417",
+   "reason": "frontage 136.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171418",
+   "reason": "frontage 132.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171419",
+   "reason": "frontage 127.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171420",
+   "reason": "frontage 117.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171507",
+   "reason": "frontage 107.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171611",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171612",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171614",
+   "reason": "frontage 139.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171615",
+   "reason": "frontage 135.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171687",
+   "reason": "frontage 110.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171827",
+   "reason": "frontage 91.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171837",
+   "reason": "frontage 82.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012180907",
+   "reason": "sightline to Nieuwe Keizersgracht crosses 0363100012181962"
+  },
+  {
+   "pandId": "0363100012180903",
+   "reason": "frontage 93.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012180905",
+   "reason": "frontage 93.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012180906",
+   "reason": "frontage 93.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012180908",
+   "reason": "frontage 42.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012180911",
+   "reason": "frontage 55.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171616",
+   "reason": "frontage 145.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171617",
+   "reason": "frontage 150.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171618",
+   "reason": "frontage 51.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171619",
+   "reason": "frontage 69.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171620",
+   "reason": "frontage 96.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171621",
+   "reason": "frontage 92.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171622",
+   "reason": "frontage 46.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171623",
+   "reason": "frontage 62.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171624",
+   "reason": "frontage 61.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171680",
+   "reason": "frontage 61.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171681",
+   "reason": "frontage 69.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171682",
+   "reason": "frontage 58.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171683",
+   "reason": "frontage 58.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171684",
+   "reason": "frontage 92.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012171686",
+   "reason": "sightline to Nieuwe Keizersgracht crosses 0363100012181755"
+  },
+  {
+   "pandId": "0363100012172016",
+   "reason": "frontage 241.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172017",
+   "reason": "frontage 221.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172018",
+   "reason": "frontage 217.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012172019",
+   "reason": "frontage 207.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012178087",
+   "reason": "frontage 163.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012178090",
+   "reason": "frontage 209.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012180913",
+   "reason": "frontage 40.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181753",
+   "reason": "frontage 40.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181757",
+   "reason": "frontage 34.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181758",
+   "reason": "sightline to Nieuwe Keizersgracht crosses 0363100012181759"
+  },
+  {
+   "pandId": "0363100012181759",
+   "reason": "sightline to Nieuwe Keizersgracht crosses 0363100012181762"
+  },
+  {
+   "pandId": "0363100012180921",
+   "reason": "frontage 30.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181821",
+   "reason": "frontage 201.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181831",
+   "reason": "frontage 122.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181832",
+   "reason": "frontage 164.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181833",
+   "reason": "frontage 135.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181835",
+   "reason": "frontage 142.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181836",
+   "reason": "frontage 135.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181839",
+   "reason": "frontage 144.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181840",
+   "reason": "frontage 142.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181845",
+   "reason": "frontage 56.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181846",
+   "reason": "frontage 70.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181847",
+   "reason": "frontage 70.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181848",
+   "reason": "frontage 70.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181849",
+   "reason": "frontage 68.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181963",
+   "reason": "frontage 56.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181964",
+   "reason": "frontage 53.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181965",
+   "reason": "frontage 67.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181966",
+   "reason": "frontage 67.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181969",
+   "reason": "frontage 55.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182020",
+   "reason": "frontage 223.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182021",
+   "reason": "frontage 218.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182031",
+   "reason": "frontage 229.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182032",
+   "reason": "frontage 229.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182035",
+   "reason": "frontage 223.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182174",
+   "reason": "frontage 200.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182175",
+   "reason": "frontage 200.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182179",
+   "reason": "frontage 92.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182180",
+   "reason": "frontage 93.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182183",
+   "reason": "frontage 93.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182184",
+   "reason": "frontage 118.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181760",
+   "reason": "sightline to Nieuwe Keizersgracht crosses 0363100012181762"
+  },
+  {
+   "pandId": "0363100012181761",
+   "reason": "sightline to Nieuwe Keizersgracht crosses 0363100012181762"
+  },
+  {
+   "pandId": "0363100012181967",
+   "reason": "frontage 55.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181968",
+   "reason": "frontage 55.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181971",
+   "reason": "frontage 55.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181973",
+   "reason": "frontage 55.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182173",
+   "reason": "frontage 200.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182177",
+   "reason": "frontage 206.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182181",
+   "reason": "frontage 92.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182182",
+   "reason": "frontage 92.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181975",
+   "reason": "frontage 32.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012181981",
+   "reason": "frontage 88.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182425",
+   "reason": "frontage 155.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182429",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182430",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182185",
+   "reason": "frontage 118.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182208",
+   "reason": "frontage 131.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182209",
+   "reason": "frontage 131.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182210",
+   "reason": "frontage 136.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182211",
+   "reason": "frontage 138.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182212",
+   "reason": "frontage 139.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182213",
+   "reason": "frontage 139.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182214",
+   "reason": "frontage 139.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182217",
+   "reason": "frontage 93.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182218",
+   "reason": "frontage 139.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182219",
+   "reason": "frontage 136.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182220",
+   "reason": "frontage 93.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182196",
+   "reason": "frontage 92.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182197",
+   "reason": "frontage 145.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182199",
+   "reason": "frontage 129.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182200",
+   "reason": "frontage 92.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182201",
+   "reason": "frontage 92.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182202",
+   "reason": "frontage 92.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182203",
+   "reason": "frontage 70.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182204",
+   "reason": "frontage 70.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182205",
+   "reason": "frontage 140.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182206",
+   "reason": "frontage 135.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182207",
+   "reason": "frontage 129.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182456",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182457",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182458",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182459",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182460",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182461",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182462",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182463",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182464",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182465",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182466",
+   "reason": "frontage 223.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182467",
+   "reason": "frontage 214.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182468",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182552",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182553",
+   "reason": "frontage 192.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182554",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182617",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182618",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182619",
+   "reason": "frontage 140.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182620",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182621",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182622",
+   "reason": "frontage 113.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182623",
+   "reason": "frontage 112.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182624",
+   "reason": "frontage 109.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182759",
+   "reason": "frontage 199.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182814",
+   "reason": "frontage 118.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182815",
+   "reason": "frontage 107.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182816",
+   "reason": "frontage 131.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182817",
+   "reason": "frontage 127.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182818",
+   "reason": "frontage 108.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182819",
+   "reason": "frontage 109.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182896",
+   "reason": "frontage 111.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182897",
+   "reason": "frontage 114.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012185998",
+   "reason": "frontage 125.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183081",
+   "reason": "frontage 223.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183082",
+   "reason": "frontage 223.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183087",
+   "reason": "frontage 201.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183088",
+   "reason": "frontage 201.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183089",
+   "reason": "frontage 201.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183090",
+   "reason": "frontage 201.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012186194",
+   "reason": "frontage 67.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182625",
+   "reason": "frontage 108.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182626",
+   "reason": "frontage 147.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182627",
+   "reason": "frontage 141.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182628",
+   "reason": "frontage 110.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182629",
+   "reason": "frontage 149.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182630",
+   "reason": "frontage 146.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182631",
+   "reason": "frontage 139.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182632",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182633",
+   "reason": "frontage 130.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182634",
+   "reason": "frontage 126.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182635",
+   "reason": "frontage 122.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182725",
+   "reason": "frontage 120.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182726",
+   "reason": "frontage 117.8 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182727",
+   "reason": "frontage 167.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182728",
+   "reason": "frontage 162.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182729",
+   "reason": "frontage 158.5 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182730",
+   "reason": "frontage 157.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182802",
+   "reason": "frontage 153.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182803",
+   "reason": "frontage 152.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182804",
+   "reason": "frontage 186.0 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182805",
+   "reason": "frontage 178.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182806",
+   "reason": "frontage 172.4 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182807",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182808",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182809",
+   "reason": "frontage 183.2 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182810",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182811",
+   "reason": "frontage 115.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012182812",
+   "reason": "frontage 106.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183110",
+   "reason": "frontage 69.1 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183111",
+   "reason": "frontage 63.3 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183112",
+   "reason": "frontage 57.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183113",
+   "reason": "frontage 73.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012183114",
+   "reason": "frontage 73.6 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012571333",
+   "reason": "no frontage on Nieuwe Keizersgracht: No footprint edge faces Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012186195",
+   "reason": "frontage 67.9 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012571473",
+   "reason": "frontage 112.7 m from Nieuwe Keizersgracht"
+  },
+  {
+   "pandId": "0363100012165553",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169740",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181976",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181977",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012180922",
+   "alongM": -93.01,
+   "widthM": 5.7,
+   "eavesM": 15.45,
+   "roofMaxM": 19.29,
+   "storeys3dbag": 5,
+   "builtYear": 1776,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181961",
+   "alongM": -81.56,
+   "widthM": 17.21,
+   "eavesM": 15.9,
+   "roofMaxM": 19,
+   "storeys3dbag": 4,
+   "builtYear": 1732,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012181962",
+   "alongM": -70.09,
+   "widthM": 5.71,
+   "eavesM": 15.31,
+   "roofMaxM": 18.49,
+   "storeys3dbag": 0,
+   "builtYear": 1778,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180909",
+   "alongM": -64.38,
+   "widthM": 5.71,
+   "eavesM": 12.3,
+   "roofMaxM": 16.53,
+   "storeys3dbag": 5,
+   "builtYear": 1776,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180910",
+   "alongM": -58.66,
+   "widthM": 5.75,
+   "eavesM": 15.52,
+   "roofMaxM": 17.55,
+   "storeys3dbag": 5,
+   "builtYear": 1615,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181974",
+   "alongM": -52.93,
+   "widthM": 5.72,
+   "eavesM": 15.65,
+   "roofMaxM": 17.67,
+   "storeys3dbag": 5,
+   "builtYear": 1979,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180912",
+   "alongM": -47.2,
+   "widthM": 5.74,
+   "eavesM": 15.79,
+   "roofMaxM": 18.36,
+   "storeys3dbag": 5,
+   "builtYear": 1764,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012180915",
+   "alongM": -41.49,
+   "widthM": 5.69,
+   "eavesM": 15.13,
+   "roofMaxM": 19.58,
+   "storeys3dbag": 0,
+   "builtYear": 1733,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171685",
+   "alongM": -35.77,
+   "widthM": 5.73,
+   "eavesM": 14.33,
+   "roofMaxM": 14.36,
+   "storeys3dbag": 4,
+   "builtYear": 1793,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181755",
+   "alongM": -30.63,
+   "widthM": 4.56,
+   "eavesM": 11.87,
+   "roofMaxM": 11.91,
+   "storeys3dbag": 4,
+   "builtYear": 1814,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100100092375",
+   "alongM": -25.9,
+   "widthM": 4.89,
+   "eavesM": 12.12,
+   "roofMaxM": 12.35,
+   "storeys3dbag": 4,
+   "builtYear": 1843,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181754",
+   "alongM": -19.08,
+   "widthM": 8.76,
+   "eavesM": 11.77,
+   "roofMaxM": 11.79,
+   "storeys3dbag": 4,
+   "builtYear": 1843,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181756",
+   "alongM": -12.4,
+   "widthM": 4.61,
+   "eavesM": 10.11,
+   "roofMaxM": 13.91,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181762",
+   "alongM": 0,
+   "widthM": 20.18,
+   "eavesM": 16.59,
+   "roofMaxM": 20.17,
+   "storeys3dbag": 5,
+   "builtYear": 1800,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

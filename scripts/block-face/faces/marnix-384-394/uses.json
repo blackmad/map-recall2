@@ -1,0 +1,196 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169854",
+   "addresses": [
+    "Marnixstraat 394"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 394-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000738184"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169851",
+   "addresses": [
+    "Marnixstraat 392"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 392-H",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000947492"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169855",
+   "addresses": [
+    "Marnixstraat 390A",
+    "Marnixstraat 390B",
+    "Marnixstraat 390C",
+    "Marnixstraat 390D",
+    "Marnixstraat 390E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 390A",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010003763539"
+    },
+    {
+     "address": "Marnixstraat 390B",
+     "use": "logiesfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003763540"
+    },
+    {
+     "address": "Marnixstraat 390C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012077501"
+    },
+    {
+     "address": "Marnixstraat 390D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012077502"
+    },
+    {
+     "address": "Marnixstraat 390E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012077503"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168522",
+   "addresses": [
+    "Marnixstraat 388",
+    "Marnixstraat 388A",
+    "Marnixstraat 388B",
+    "Marnixstraat 388C",
+    "Marnixstraat 388D",
+    "Marnixstraat 388E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 388",
+     "use": "woonfunctie",
+     "areaM2": 255,
+     "bagId": "0363010001040412"
+    },
+    {
+     "address": "Marnixstraat 388A",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012086330"
+    },
+    {
+     "address": "Marnixstraat 388B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012086331"
+    },
+    {
+     "address": "Marnixstraat 388C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012086332"
+    },
+    {
+     "address": "Marnixstraat 388D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012086333"
+    },
+    {
+     "address": "Marnixstraat 388E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012086334"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167458",
+   "addresses": [
+    "Marnixstraat 386"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 386",
+     "use": "logiesfunctie",
+     "areaM2": 426,
+     "bagId": "0363010001031093"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036689,
+     "lngLat": [
+      4.8802704,
+      52.3648843
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "386",
+      "addr:postcode": "1017PL",
+      "addr:street": "Marnixstraat",
+      "contact:instagram": "weberhotels",
+      "email": "info@weberhotel.nl",
+      "name": "Weber Hotel",
+      "old_name": "freeland",
+      "phone": "+31 6 38578510",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "stars": "2",
+      "tourism": "hotel",
+      "website": "https://www.weberhotel.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169874",
+   "addresses": [
+    "Marnixstraat 384"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsekade 73",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000989163"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

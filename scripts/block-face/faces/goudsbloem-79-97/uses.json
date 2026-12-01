@@ -1,0 +1,153 @@
+{
+ "street": "Goudsbloemstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173307",
+   "addresses": [
+    "Goudsbloemstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000647981"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173306",
+   "addresses": [
+    "Goudsbloemstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000647997"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173317",
+   "addresses": [
+    "Goudsbloemstraat 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 83-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000647998"
+    },
+    {
+     "address": "Goudsbloemstraat 83-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000647999"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173316",
+   "addresses": [
+    "Goudsbloemstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 85-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000648000"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173322",
+   "addresses": [
+    "Goudsbloemstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 91-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000648014"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173321",
+   "addresses": [
+    "Goudsbloemstraat 95B",
+    "Goudsbloemstraat 95C",
+    "Goudsbloemstraat 95A",
+    "Goudsbloemstraat 95D",
+    "Goudsbloemstraat 97A",
+    "Goudsbloemstraat 97B",
+    "Goudsbloemstraat 97C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 95B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000648018"
+    },
+    {
+     "address": "Goudsbloemstraat 95C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000648019"
+    },
+    {
+     "address": "Goudsbloemstraat 97A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000648031"
+    },
+    {
+     "address": "Goudsbloemstraat 97B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000648032"
+    },
+    {
+     "address": "Goudsbloemstraat 97C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000648033"
+    },
+    {
+     "address": "Goudsbloemstraat 95A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000648017"
+    },
+    {
+     "address": "Goudsbloemstraat 95D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000648025"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

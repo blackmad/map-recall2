@@ -1,0 +1,159 @@
+{
+ "street": "Derde Goudsbloemdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168616",
+   "addresses": [
+    "Derde Goudsbloemdwarsstraat 10",
+    "Derde Goudsbloemdwarsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Goudsbloemdwarsstraat 10-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000555052"
+    },
+    {
+     "address": "Lindengracht 252",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000725052"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12061328450,
+     "lngLat": [
+      4.8823843,
+      52.3799836
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172971",
+   "addresses": [
+    "Derde Goudsbloemdwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Goudsbloemdwarsstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001976412"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172969",
+   "addresses": [
+    "Derde Goudsbloemdwarsstraat 6B",
+    "Derde Goudsbloemdwarsstraat 6A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Goudsbloemdwarsstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001016315"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001016314"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172970",
+   "addresses": [
+    "Derde Goudsbloemdwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Goudsbloemdwarsstraat 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000555041"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172972",
+   "addresses": [
+    "Derde Goudsbloemdwarsstraat 2",
+    "Derde Goudsbloemdwarsstraat 2A",
+    "Derde Goudsbloemdwarsstraat 2B",
+    "Derde Goudsbloemdwarsstraat 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Goudsbloemdwarsstraat 2",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001013019"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001994432"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010001994433"
+    },
+    {
+     "address": "Derde Goudsbloemdwarsstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001994434"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 500841757,
+     "lngLat": [
+      4.8822843,
+      52.3803326
+     ],
+     "tags": {
+      "amenity": "pub",
+      "check_date": "2024-05-20",
+      "name": "Café Lowietje",
+      "opening_hours": "Fr 14:00-01:00, Sa 15:00-24:00, Su 14:00-24:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

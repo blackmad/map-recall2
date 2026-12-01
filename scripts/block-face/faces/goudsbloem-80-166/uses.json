@@ -1,0 +1,482 @@
+{
+ "street": "Goudsbloemstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172680",
+   "addresses": [
+    "Goudsbloemstraat 126",
+    "Goudsbloemstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000648113"
+    },
+    {
+     "address": "Goudsbloemstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 232,
+     "bagId": "0363010000648104"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172681",
+   "addresses": [
+    "Goudsbloemstraat 122A",
+    "Goudsbloemstraat 122B",
+    "Goudsbloemstraat 122C",
+    "Goudsbloemstraat 122D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 122A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000996958"
+    },
+    {
+     "address": "Goudsbloemstraat 122B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000996959"
+    },
+    {
+     "address": "Goudsbloemstraat 122C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000996960"
+    },
+    {
+     "address": "Goudsbloemstraat 122D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000996961"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168669",
+   "addresses": [
+    "Goudsbloemstraat 118A",
+    "Goudsbloemstraat 118B",
+    "Goudsbloemstraat 118C",
+    "Goudsbloemstraat 118D",
+    "Goudsbloemstraat 118E",
+    "Goudsbloemstraat 118F",
+    "Goudsbloemstraat 118G",
+    "Goudsbloemstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 118A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001020545"
+    },
+    {
+     "address": "Goudsbloemstraat 118B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001020546"
+    },
+    {
+     "address": "Goudsbloemstraat 118C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001020547"
+    },
+    {
+     "address": "Goudsbloemstraat 118D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001020548"
+    },
+    {
+     "address": "Goudsbloemstraat 118E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001020549"
+    },
+    {
+     "address": "Goudsbloemstraat 118F",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001020550"
+    },
+    {
+     "address": "Goudsbloemstraat 118G",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001020551"
+    },
+    {
+     "address": "Goudsbloemstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 210,
+     "bagId": "0363010001020552"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172506",
+   "addresses": [
+    "Goudsbloemstraat 112"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 112-H",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000648071"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172507",
+   "addresses": [
+    "Goudsbloemstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 110-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000648062"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012240310",
+   "addresses": [
+    "Goudsbloemstraat 108",
+    "Goudsbloemstraat 108A",
+    "Goudsbloemstraat 108C",
+    "Goudsbloemstraat 108B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 108",
+     "use": "industriefunctie",
+     "areaM2": 131,
+     "bagId": "0363010000648056"
+    },
+    {
+     "address": "Goudsbloemstraat 108A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012068038"
+    },
+    {
+     "address": "Goudsbloemstraat 108C",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012068039"
+    },
+    {
+     "address": "Goudsbloemstraat 108B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010012068040"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172509",
+   "addresses": [
+    "Goudsbloemstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 106-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000648045"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172487",
+   "addresses": [
+    "Goudsbloemstraat 104A",
+    "Goudsbloemstraat 104B",
+    "Goudsbloemstraat 104C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 104A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000891533"
+    },
+    {
+     "address": "Goudsbloemstraat 104B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000891534"
+    },
+    {
+     "address": "Goudsbloemstraat 104C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000891535"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172488",
+   "addresses": [
+    "Goudsbloemstraat 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 102-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000648034"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172479",
+   "addresses": [
+    "Goudsbloemstraat 96A",
+    "Goudsbloemstraat 96E",
+    "Goudsbloemstraat 96C",
+    "Goudsbloemstraat 96B",
+    "Goudsbloemstraat 96D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 96A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000648026"
+    },
+    {
+     "address": "Goudsbloemstraat 96E",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000648030"
+    },
+    {
+     "address": "Goudsbloemstraat 96C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000648028"
+    },
+    {
+     "address": "Goudsbloemstraat 96B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000648027"
+    },
+    {
+     "address": "Goudsbloemstraat 96D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000648029"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172480",
+   "addresses": [
+    "Goudsbloemstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 90-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000648010"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172481",
+   "addresses": [
+    "Goudsbloemstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 88-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000648006"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172482",
+   "addresses": [
+    "Goudsbloemstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 220,
+     "bagId": "0363010001019696"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172516",
+   "addresses": [
+    "Goudsbloemstraat 80C",
+    "Goudsbloemstraat 80E",
+    "Goudsbloemstraat 80F",
+    "Goudsbloemstraat 80K",
+    "Goudsbloemstraat 80L",
+    "Goudsbloemstraat 80D",
+    "Goudsbloemstraat 80H",
+    "Goudsbloemstraat 80B",
+    "Goudsbloemstraat 80G",
+    "Goudsbloemstraat 80A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 14",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000550386"
+    },
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 16",
+     "use": "winkelfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000550389"
+    },
+    {
+     "address": "Goudsbloemstraat 80C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000647984"
+    },
+    {
+     "address": "Goudsbloemstraat 80E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000647986"
+    },
+    {
+     "address": "Goudsbloemstraat 80F",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000647987"
+    },
+    {
+     "address": "Goudsbloemstraat 80K",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000647995"
+    },
+    {
+     "address": "Goudsbloemstraat 80L",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000647996"
+    },
+    {
+     "address": "Goudsbloemstraat 80D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000647985"
+    },
+    {
+     "address": "Goudsbloemstraat 80H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000647994"
+    },
+    {
+     "address": "Goudsbloemstraat 80B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000647983"
+    },
+    {
+     "address": "Goudsbloemstraat 80G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000647988"
+    },
+    {
+     "address": "Goudsbloemstraat 80A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000647982"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8873520662,
+     "lngLat": [
+      4.8839387,
+      52.3807336
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14-16",
+      "addr:postcode": "1015JZ",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "check_date": "2026-05-16",
+      "email": "jordaan@bbrood.nl",
+      "indoor_seating": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "level": "0",
+      "name": "Bbrood",
+      "opening_hours": "Mo-Fr 07:30-17:00; Sa 08:00-17:00",
+      "outdoor_seating": "no",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 244 3864",
+      "shop": "bakery",
+      "website": "https://www.bbrood.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

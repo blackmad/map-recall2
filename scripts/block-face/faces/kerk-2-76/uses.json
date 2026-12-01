@@ -1,0 +1,565 @@
+{
+ "street": "Nieuwe Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182220",
+   "addresses": [
+    "Nieuwe Kerkstraat 46A",
+    "Nieuwe Kerkstraat 46D",
+    "Nieuwe Kerkstraat 46B",
+    "Nieuwe Kerkstraat 46C",
+    "Nieuwe Kerkstraat 48A",
+    "Nieuwe Kerkstraat 48D",
+    "Nieuwe Kerkstraat 48C",
+    "Nieuwe Kerkstraat 48B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 46A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000756383"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000756391"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 46D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000756386"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 48D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000756394"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000756393"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 46B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000756384"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 46C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000756385"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000756392"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180906",
+   "addresses": [
+    "Nieuwe Kerkstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001018647"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180905",
+   "addresses": [
+    "Nieuwe Kerkstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000756373"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182183",
+   "addresses": [
+    "Nieuwe Kerkstraat 32A",
+    "Nieuwe Kerkstraat 32B",
+    "Nieuwe Kerkstraat 32C",
+    "Nieuwe Kerkstraat 32D",
+    "Nieuwe Kerkstraat 34A",
+    "Nieuwe Kerkstraat 34B",
+    "Nieuwe Kerkstraat 34C",
+    "Nieuwe Kerkstraat 34D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000756355"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000756358"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000756359"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 32D",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000756360"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000756369"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000756370"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000756371"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000756372"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182180",
+   "addresses": [
+    "Nieuwe Kerkstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 30-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000848961"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182179",
+   "addresses": [
+    "Nieuwe Kerkstraat 22",
+    "Nieuwe Kerkstraat 22A",
+    "Nieuwe Kerkstraat 22B",
+    "Nieuwe Kerkstraat 22C",
+    "Nieuwe Kerkstraat 22D",
+    "Nieuwe Kerkstraat 26",
+    "Nieuwe Kerkstraat 26A",
+    "Nieuwe Kerkstraat 26B",
+    "Nieuwe Kerkstraat 26D",
+    "Nieuwe Kerkstraat 26C",
+    "Nieuwe Kerkstraat 28",
+    "Nieuwe Kerkstraat 28A",
+    "Nieuwe Kerkstraat 28B",
+    "Nieuwe Kerkstraat 28C",
+    "Nieuwe Kerkstraat 28D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 22-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000756330"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 22A",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010012082847"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012082848"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012082849"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012082850"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 26A",
+     "use": "kantoorfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012082851"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012082852"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012082854"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 28A",
+     "use": "kantoorfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012082855"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012082856"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012082857"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 28D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012082858"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012082853"
+    }
+   ],
+   "units": 23,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182182",
+   "addresses": [
+    "Nieuwe Kerkstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000753876"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182181",
+   "addresses": [
+    "Nieuwe Kerkstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 18-H",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000756310"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182196",
+   "addresses": [
+    "Nieuwe Kerkstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000756308"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182200",
+   "addresses": [
+    "Nieuwe Kerkstraat 10A",
+    "Nieuwe Kerkstraat 10B",
+    "Nieuwe Kerkstraat 12",
+    "Nieuwe Kerkstraat 14A",
+    "Nieuwe Kerkstraat 14B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000953905"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000953906"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000953907"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000953910"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 289,
+     "bagId": "0363010000995553"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182202",
+   "addresses": [
+    "Nieuwe Kerkstraat 8D",
+    "Nieuwe Kerkstraat 8A",
+    "Nieuwe Kerkstraat 8B",
+    "Nieuwe Kerkstraat 8C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 8D",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000756293"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000756295"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000756296"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000756297"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4997776944,
+     "lngLat": [
+      4.9036554,
+      52.3637621
+     ],
+     "tags": {
+      "amenity": "chiropractic",
+      "check_date": "2024-08-18",
+      "name": "Glow"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182201",
+   "addresses": [
+    "Nieuwe Kerkstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 6-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000756286"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742811846,
+     "lngLat": [
+      4.9035731,
+      52.3637407
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-H",
+      "addr:postcode": "1018EA",
+      "addr:street": "Nieuwe Kerkstraat",
+      "check_date": "2025-04-10",
+      "clothes": "women;men",
+      "email": "info@mhoom.com",
+      "name": "MHOOM",
+      "opening_hours": "We-Sa 11:00-17:00",
+      "operator": "MHOOM",
+      "payment:american_express": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 6 24 76 73 81",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "website": "https://www.mhoom.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171684",
+   "addresses": [
+    "Nieuwe Kerkstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Kerkstraat 4-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001172579"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4997776931,
+     "lngLat": [
+      4.9034977,
+      52.3637247
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2024-08-18",
+      "name": "Ponte Magro",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171621",
+   "addresses": [
+    "Nieuwe Kerkstraat 2",
+    "Nieuwe Kerkstraat 2A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 81",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000566626"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000756273"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 261633545,
+     "lngLat": [
+      4.9032166,
+      52.3636562
+     ],
+     "tags": {
+      "amenity": "pub",
+      "brewery": "Amstel",
+      "check_date": "2024-08-18",
+      "level": "0",
+      "name": "De Magere Brug",
+      "opening_hours": "Mo-Th 11:00-01:00, Fr,Sa 11:00-03:00, Su 11:00-24:00",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

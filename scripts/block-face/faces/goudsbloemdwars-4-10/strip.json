@@ -1,0 +1,149 @@
+{
+ "face": "goudsbloemdwars-4-10",
+ "image": "staging/block-face/goudsbloemdwars-4-10/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 815,
+ "height": 714,
+ "groundNAP": 0.122,
+ "heightM": 17.84,
+ "frame": {
+  "midRD": [
+   120731.4484375,
+   488236.0695
+  ],
+  "uRD": [
+   -0.24701423159803462,
+   0.9690118520369255
+  ],
+  "nRD": [
+   0.9690118520369255,
+   0.24701423159803462
+  ]
+ },
+ "x0M": -10.28,
+ "x1M": 10.1,
+ "date": "2024-12-16",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012172475",
+   "x0M": -10.28,
+   "x1M": -5.37,
+   "px": [
+    0,
+    196
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012172476",
+   "x0M": -5.37,
+   "x1M": 0.03,
+   "px": [
+    196,
+    412
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012172478",
+   "x0M": 0.03,
+   "x1M": 5.43,
+   "px": [
+    412,
+    628
+   ],
+   "date": "2021-03-11",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-002037_pano_0000_001636",
+     "timestamp": "2021-03-11T08:56:11.756730Z",
+     "distanceM": 5.1,
+     "obliquityDeg": 43.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172513",
+   "x0M": 5.43,
+   "x1M": 10.1,
+   "px": [
+    628,
+    815
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2023-01-16": 0,
+  "2019-05-13": 0,
+  "2024-12-16": 0,
+  "2022-04-29": 0,
+  "2016-08-15": 0,
+  "2025-07-03": 0,
+  "2018-05-02": 0,
+  "2020-04-24": 0,
+  "2021-03-11": 0,
+  "2021-03-17": 0,
+  "2020-01-10": 0,
+  "2025-06-16": 0,
+  "2023-03-06": 0,
+  "2019-01-15": 0,
+  "2018-05-03": 0,
+  "2016-11-22": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012172478": [
+    "TMX7316010203-001054_pano_0000_003065 2019-01-15 0/5"
+   ],
+   "0363100012172513": [
+    "TMX7316010203-002549_pano_0000_002266 2022-04-29 0/5",
+    "TMX7316010203-001179_pano_0000_000643 2019-05-13 0/5",
+    "b_20241216_0911_Track39_Sphere_00125 2024-12-16 0/5",
+    "TMX7316010203-000703_pano_0000_006542 2018-05-02 0/5",
+    "TMX7316010203-000188_pano_0000_001850 2016-11-22 0/5",
+    "TMX7316010203-002037_pano_0000_001428 2021-03-11 0/5",
+    "recording_2025-06-16_03-46-32_00237 2025-06-16 0/5",
+    "TMX7316010203-001054_pano_0000_003065 2019-01-15 0/5",
+    "TMX7316010203-000704_pano_0001_000235 2018-05-03 0/5",
+    "TMX7316060226-000020_pano_0007_000529 2016-08-15 0/5",
+    "TMX7316010203-002549_pano_0000_002267 2022-04-29 0/5",
+    "TMX7316010203-001551_pano_0000_000317 2020-01-10 0/5",
+    "TMX7316010203-001673_pano_0000_002639 2020-04-24 0/5",
+    "TMX7316010203-001179_pano_0000_000644 2019-05-13 0/5",
+    "TMX7316010203-000703_pano_0000_004473 2018-05-02 0/5",
+    "b_20241216_0911_Track39_Sphere_00126 2024-12-16 0/5",
+    "TMX7316010203-000703_pano_0000_006541 2018-05-02 0/5",
+    "TMX7316010203-000188_pano_0000_001851 2016-11-22 0/5",
+    "TMX7316010203-002037_pano_0000_001429 2021-03-11 0/5",
+    "TMX7316060226-000020_pano_0007_000530 2016-08-15 0/5",
+    "recording_2025-06-16_03-46-32_00236 2025-06-16 0/5",
+    "TMX7316010203-000704_pano_0001_000236 2018-05-03 0/5",
+    "TMX7316010203-001054_pano_0000_003066 2019-01-15 0/5"
+   ]
+  },
+  "unseen": [
+   "0363100012172475",
+   "0363100012172476",
+   "0363100012172513"
+  ],
+  "seen": 0.25
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 172475, 172476, 172513"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

@@ -1,0 +1,603 @@
+{
+ "street": "Nieuwe Willemsstraat",
+ "seed": "0363100012173364",
+ "members": [
+  "0363100012173361",
+  "0363100012173364"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168614",
+   "reason": "frontage 86.6 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168616",
+   "reason": "frontage 99.4 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168628",
+   "reason": "frontage 52.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168629",
+   "reason": "frontage 63.4 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168630",
+   "reason": "frontage 72.6 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169698",
+   "reason": "frontage 85.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172062",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172064",
+   "reason": "frontage 109.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172065",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172680",
+   "reason": "frontage 78.5 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172683",
+   "reason": "frontage 61.4 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172684",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172685",
+   "reason": "frontage 74.6 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172686",
+   "reason": "frontage 59.3 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172687",
+   "reason": "frontage 53.5 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172688",
+   "reason": "frontage 55.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172689",
+   "reason": "frontage 56.7 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168357",
+   "reason": "frontage 100.5 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168358",
+   "reason": "frontage 95.1 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168359",
+   "reason": "frontage 106.3 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168361",
+   "reason": "frontage 89.4 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168362",
+   "reason": "frontage 84.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168363",
+   "reason": "frontage 78.6 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168364",
+   "reason": "frontage 73.3 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168365",
+   "reason": "frontage 90.3 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168619",
+   "reason": "frontage 58.3 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168620",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012168618"
+  },
+  {
+   "pandId": "0363100012168621",
+   "reason": "frontage 60.5 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168622",
+   "reason": "frontage 58.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168623",
+   "reason": "frontage 35.7 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168624",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012168618"
+  },
+  {
+   "pandId": "0363100012168631",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168632",
+   "reason": "frontage 58.2 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168633",
+   "reason": "frontage 60.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168634",
+   "reason": "frontage 66.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169398",
+   "reason": "frontage 84.1 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169399",
+   "reason": "frontage 69.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169467",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012173360"
+  },
+  {
+   "pandId": "0363100012169468",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169469",
+   "reason": "frontage 72.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169692",
+   "reason": "frontage 66.3 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169693",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012173361"
+  },
+  {
+   "pandId": "0363100012169694",
+   "reason": "frontage 62.9 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169695",
+   "reason": "frontage 48.7 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169696",
+   "reason": "frontage 54.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012169697",
+   "reason": "frontage 42.7 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172677",
+   "reason": "frontage 39.4 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172678",
+   "reason": "frontage 43.7 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172679",
+   "reason": "frontage 59.7 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172690",
+   "reason": "frontage 58.9 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172697",
+   "reason": "frontage 101.3 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172712",
+   "reason": "frontage 67.1 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172713",
+   "reason": "frontage 36.3 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172761",
+   "reason": "frontage 43.6 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172762",
+   "reason": "frontage 48.5 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172782",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172784",
+   "reason": "frontage 65.7 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172785",
+   "reason": "frontage 70.2 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172962",
+   "reason": "frontage 79.1 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172963",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172965",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172966",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172967",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172968",
+   "reason": "frontage 56.7 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172969",
+   "reason": "frontage 87.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172970",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172971",
+   "reason": "frontage 95.1 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172972",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173036",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173037",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173038",
+   "reason": "frontage 112.2 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173041",
+   "reason": "frontage 93.3 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173042",
+   "reason": "frontage 98.4 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173238",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173239",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173240",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173241",
+   "reason": "frontage 75.4 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173242",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173243",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173247",
+   "reason": "frontage 68.9 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173248",
+   "reason": "frontage 102.2 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172691",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172703",
+   "reason": "frontage 87.1 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172758",
+   "reason": "frontage 31.5 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172759",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012172960"
+  },
+  {
+   "pandId": "0363100012172760",
+   "reason": "frontage 39.5 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172763",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012172711"
+  },
+  {
+   "pandId": "0363100012172764",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012172763"
+  },
+  {
+   "pandId": "0363100012172765",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012172711"
+  },
+  {
+   "pandId": "0363100012172766",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172783",
+   "reason": "frontage 62.2 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012172957",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012168618"
+  },
+  {
+   "pandId": "0363100012172958",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012172711"
+  },
+  {
+   "pandId": "0363100012172959",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012172711"
+  },
+  {
+   "pandId": "0363100012172961",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012168618"
+  },
+  {
+   "pandId": "0363100012172964",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173244",
+   "reason": "frontage 57.3 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173246",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173250",
+   "reason": "frontage 76.9 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173251",
+   "reason": "frontage 84.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173252",
+   "reason": "frontage 91.4 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173253",
+   "reason": "frontage 98.9 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012239611",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012239867",
+   "reason": "frontage 77.2 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173249",
+   "reason": "frontage 42.9 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173254",
+   "reason": "frontage 96.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173257",
+   "reason": "frontage 102.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173258",
+   "reason": "frontage 75.6 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173275",
+   "reason": "frontage 78.6 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173276",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012173278"
+  },
+  {
+   "pandId": "0363100012173277",
+   "reason": "frontage 33.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173332",
+   "reason": "frontage 102.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173336",
+   "reason": "frontage 78.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173337",
+   "reason": "frontage 84.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173338",
+   "reason": "frontage 90.8 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173356",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012173359"
+  },
+  {
+   "pandId": "0363100012173357",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173358",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173359",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173362",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012173361"
+  },
+  {
+   "pandId": "0363100012173363",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173365",
+   "reason": "frontage 68.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173366",
+   "reason": "frontage 63.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173367",
+   "reason": "frontage 57.9 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173368",
+   "reason": "frontage 53.2 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173369",
+   "reason": "no frontage on Nieuwe Willemsstraat: No footprint edge faces Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173370",
+   "reason": "frontage 67.0 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173371",
+   "reason": "frontage 55.5 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173372",
+   "reason": "frontage 53.9 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173373",
+   "reason": "frontage 38.9 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173374",
+   "reason": "frontage 44.2 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173375",
+   "reason": "frontage 43.9 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173376",
+   "reason": "sightline to Nieuwe Willemsstraat crosses 0363100012169693"
+  },
+  {
+   "pandId": "0363100012173377",
+   "reason": "frontage 30.7 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012173378",
+   "reason": "frontage 36.6 m from Nieuwe Willemsstraat"
+  },
+  {
+   "pandId": "0363100012168618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172711",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172960",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173278",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173360",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173361",
+   "alongM": -7.94,
+   "widthM": 10.05,
+   "eavesM": 13.64,
+   "roofMaxM": 15.8,
+   "storeys3dbag": 5,
+   "builtYear": 1883,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173364",
+   "alongM": 0,
+   "widthM": 5.82,
+   "eavesM": 15,
+   "roofMaxM": 17.09,
+   "storeys3dbag": 5,
+   "builtYear": 1877,
+   "uncertainty": []
+  }
+ ]
+}

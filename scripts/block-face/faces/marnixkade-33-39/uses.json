@@ -1,0 +1,183 @@
+{
+ "street": "Marnixkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169467",
+   "addresses": [
+    "Marnixkade 33",
+    "Marnixkade 34",
+    "Marnixkade 35",
+    "Marnixkade 36",
+    "Marnixkade 37",
+    "Marnixkade 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixkade 34-H",
+     "use": "industriefunctie",
+     "areaM2": 476,
+     "bagId": "0363010000736129"
+    },
+    {
+     "address": "Marnixkade 35-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000736132"
+    },
+    {
+     "address": "Marnixkade 35-H",
+     "use": "kantoorfunctie",
+     "areaM2": 264,
+     "bagId": "0363010000966014"
+    },
+    {
+     "address": "Marnixkade 38-H",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000979961"
+    },
+    {
+     "address": "Marnixkade 36-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000990638"
+    },
+    {
+     "address": "Eerste Marnixplantsoen 1",
+     "use": "sportfunctie",
+     "areaM2": 1,
+     "bagId": "0363010003684990"
+    },
+    {
+     "address": "Eerste Marnixplantsoen 3",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010003684991"
+    },
+    {
+     "address": "Marnixkade 37-H",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012066366"
+    },
+    {
+     "address": "Marnixkade 35-H",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012066367"
+    },
+    {
+     "address": "Marnixkade 33-H",
+     "use": "woonfunctie",
+     "areaM2": 162,
+     "bagId": "0363010012066368"
+    },
+    {
+     "address": "Marnixkade 34-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012066369"
+    },
+    {
+     "address": "Marnixkade 36-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012066365"
+    }
+   ],
+   "units": 28,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11775494942,
+     "lngLat": [
+      4.8800708,
+      52.3810975
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-3975"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    },
+    {
+     "type": "node",
+     "id": 12137377659,
+     "lngLat": [
+      4.8799686,
+      52.3809156
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    },
+    {
+     "type": "node",
+     "id": 12137471629,
+     "lngLat": [
+      4.8801338,
+      52.3811735
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    },
+    {
+     "type": "node",
+     "id": 12137481307,
+     "lngLat": [
+      4.8800369,
+      52.3810218
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173358",
+   "addresses": [
+    "Marnixkade 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixkade 39-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000736141"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

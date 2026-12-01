@@ -1,0 +1,195 @@
+{
+ "street": "Driehoekstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176874",
+   "addresses": [
+    "Driehoekstraat 14",
+    "Driehoekstraat 16",
+    "Driehoekstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 18",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000626675"
+    },
+    {
+     "address": "Driehoekstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000788082"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168718",
+   "addresses": [
+    "Driehoekstraat 90",
+    "Driehoekstraat 92",
+    "Driehoekstraat 94",
+    "Driehoekstraat 96",
+    "Driehoekstraat 98",
+    "Driehoekstraat 100",
+    "Driehoekstraat 102",
+    "Driehoekstraat 104",
+    "Driehoekstraat 106",
+    "Driehoekstraat 108",
+    "Driehoekstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000626715"
+    },
+    {
+     "address": "Driehoekstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000626716"
+    },
+    {
+     "address": "Driehoekstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000626717"
+    },
+    {
+     "address": "Driehoekstraat 96",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000626718"
+    },
+    {
+     "address": "Driehoekstraat 98",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000626719"
+    },
+    {
+     "address": "Driehoekstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000626720"
+    },
+    {
+     "address": "Driehoekstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000626721"
+    },
+    {
+     "address": "Driehoekstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000626722"
+    },
+    {
+     "address": "Driehoekstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000626723"
+    },
+    {
+     "address": "Driehoekstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000626724"
+    },
+    {
+     "address": "Driehoekstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000626725"
+    },
+    {
+     "address": "Lijnbaansgracht 8-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000969500"
+    },
+    {
+     "address": "Lijnbaansgracht 8-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000969501"
+    },
+    {
+     "address": "Lijnbaansgracht 10-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000969503"
+    },
+    {
+     "address": "Lijnbaansgracht 9-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000978183"
+    },
+    {
+     "address": "Lijnbaansgracht 8-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000978184"
+    },
+    {
+     "address": "Lijnbaansgracht 9",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010012136866"
+    },
+    {
+     "address": "Lijnbaansgracht 10A",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010012136867"
+    },
+    {
+     "address": "Lijnbaansgracht 10B",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012136868"
+    },
+    {
+     "address": "Lijnbaansgracht 10C",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010012136869"
+    }
+   ],
+   "units": 25,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10843576924,
+     "lngLat": [
+      4.8832356,
+      52.3826376
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10",
+      "addr:postcode": "1015GL",
+      "addr:street": "Driehoekstraat",
+      "craft": "distillery",
+      "name": "A. van Wees Distilleerderij de Ooievaar",
+      "phone": "+31 20 626 7752",
+      "website": "https://www.de-ooievaar.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 13.3
+    }
+   ]
+  }
+ ]
+}

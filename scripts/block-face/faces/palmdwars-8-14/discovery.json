@@ -1,0 +1,804 @@
+{
+ "street": "Palmdwarsstraat",
+ "seed": "0363100012172533",
+ "members": [
+  "0363100012172567",
+  "0363100012172543",
+  "0363100012172533"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012172568 19.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012172533 (face continues: 172532 172534 165063)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168628",
+   "reason": "frontage 117.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168629",
+   "reason": "frontage 108.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168630",
+   "reason": "frontage 103.9 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168635",
+   "reason": "frontage 68.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168658",
+   "reason": "frontage 74.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168659",
+   "reason": "frontage 83.9 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168670",
+   "reason": "frontage 61.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168675",
+   "reason": "frontage 59.3 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168676",
+   "reason": "frontage 64.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168715",
+   "reason": "frontage 53.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168716",
+   "reason": "frontage 61.3 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168720",
+   "reason": "frontage 55.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169075",
+   "reason": "frontage 37.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169140",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172570"
+  },
+  {
+   "pandId": "0363100012169309",
+   "reason": "frontage 36.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169310",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172569"
+  },
+  {
+   "pandId": "0363100012169311",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012169312"
+  },
+  {
+   "pandId": "0363100012169316",
+   "reason": "frontage 31.9 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169317",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012169311"
+  },
+  {
+   "pandId": "0363100012169318",
+   "reason": "frontage 36.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169320",
+   "reason": "frontage 65.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169322",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172570"
+  },
+  {
+   "pandId": "0363100012169323",
+   "reason": "frontage 42.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169431",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169432",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169433",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169435",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012570738"
+  },
+  {
+   "pandId": "0363100012169588",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172570"
+  },
+  {
+   "pandId": "0363100012169661",
+   "reason": "frontage 35.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169665",
+   "reason": "frontage 55.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169670",
+   "reason": "frontage 59.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169672",
+   "reason": "frontage 45.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172062",
+   "reason": "frontage 79.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172063",
+   "reason": "frontage 72.3 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172064",
+   "reason": "frontage 98.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172065",
+   "reason": "frontage 83.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172066",
+   "reason": "frontage 65.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172067",
+   "reason": "frontage 69.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172068",
+   "reason": "frontage 72.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168712",
+   "reason": "frontage 66.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168717",
+   "reason": "frontage 72.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168718",
+   "reason": "frontage 70.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169313",
+   "reason": "frontage 57.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169314",
+   "reason": "frontage 56.3 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169319",
+   "reason": "frontage 51.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169375",
+   "reason": "frontage 68.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172071",
+   "reason": "frontage 74.9 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172072",
+   "reason": "frontage 83.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172074",
+   "reason": "frontage 74.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172076",
+   "reason": "frontage 70.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172077",
+   "reason": "frontage 63.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172078",
+   "reason": "frontage 59.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172079",
+   "reason": "frontage 67.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172090",
+   "reason": "frontage 54.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172094",
+   "reason": "frontage 55.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172095",
+   "reason": "frontage 60.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172096",
+   "reason": "frontage 65.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172097",
+   "reason": "frontage 56.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172098",
+   "reason": "frontage 71.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172099",
+   "reason": "frontage 76.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172473",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012570738"
+  },
+  {
+   "pandId": "0363100012172474",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172473"
+  },
+  {
+   "pandId": "0363100012172483",
+   "reason": "frontage 44.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172484",
+   "reason": "frontage 34.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172485",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012169432"
+  },
+  {
+   "pandId": "0363100012172486",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012169432"
+  },
+  {
+   "pandId": "0363100012172513",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012169431"
+  },
+  {
+   "pandId": "0363100012172518",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172519"
+  },
+  {
+   "pandId": "0363100012172519",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172520"
+  },
+  {
+   "pandId": "0363100012172520",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172538"
+  },
+  {
+   "pandId": "0363100012172521",
+   "reason": "frontage 59.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172522",
+   "reason": "frontage 52.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172524",
+   "reason": "frontage 45.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172525",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012165063"
+  },
+  {
+   "pandId": "0363100012172526",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172534"
+  },
+  {
+   "pandId": "0363100012172527",
+   "reason": "frontage 45.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172528",
+   "reason": "frontage 49.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172529",
+   "reason": "frontage 49.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172530",
+   "reason": "frontage 47.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172531",
+   "reason": "frontage 48.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172535",
+   "reason": "frontage 43.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172536",
+   "reason": "frontage 36.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172537",
+   "reason": "frontage 55.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172539",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172517"
+  },
+  {
+   "pandId": "0363100012172540",
+   "reason": "frontage 32.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172541",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012165063"
+  },
+  {
+   "pandId": "0363100012172542",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172525"
+  },
+  {
+   "pandId": "0363100012172545",
+   "reason": "frontage 48.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172546",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172517"
+  },
+  {
+   "pandId": "0363100012172073",
+   "reason": "frontage 76.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172075",
+   "reason": "frontage 74.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172547",
+   "reason": "frontage 31.3 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172548",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172549"
+  },
+  {
+   "pandId": "0363100012172549",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172543"
+  },
+  {
+   "pandId": "0363100012172551",
+   "reason": "frontage 50.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172552",
+   "reason": "frontage 35.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172553",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172554"
+  },
+  {
+   "pandId": "0363100012172554",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172567"
+  },
+  {
+   "pandId": "0363100012172555",
+   "reason": "frontage 59.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172556",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172568"
+  },
+  {
+   "pandId": "0363100012172557",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172538"
+  },
+  {
+   "pandId": "0363100012172558",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172538"
+  },
+  {
+   "pandId": "0363100012172559",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172538"
+  },
+  {
+   "pandId": "0363100012172560",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172538"
+  },
+  {
+   "pandId": "0363100012172562",
+   "reason": "frontage 40.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172563",
+   "reason": "frontage 35.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172564",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172556"
+  },
+  {
+   "pandId": "0363100012172565",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012172556"
+  },
+  {
+   "pandId": "0363100012172566",
+   "reason": "frontage 48.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172573",
+   "reason": "frontage 51.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173011",
+   "reason": "frontage 42.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173012",
+   "reason": "frontage 48.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173036",
+   "reason": "frontage 93.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173037",
+   "reason": "frontage 88.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173038",
+   "reason": "frontage 83.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173039",
+   "reason": "frontage 79.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173040",
+   "reason": "frontage 74.3 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173085",
+   "reason": "frontage 47.9 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173087",
+   "reason": "frontage 65.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173088",
+   "reason": "sightline to Palmdwarsstraat crosses 0363100012169140"
+  },
+  {
+   "pandId": "0363100012173089",
+   "reason": "frontage 59.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173090",
+   "reason": "frontage 71.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173091",
+   "reason": "frontage 46.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173092",
+   "reason": "frontage 51.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173093",
+   "reason": "frontage 53.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173094",
+   "reason": "frontage 50.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173096",
+   "reason": "frontage 39.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173239",
+   "reason": "frontage 103.9 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173240",
+   "reason": "frontage 98.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173250",
+   "reason": "frontage 108.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173251",
+   "reason": "frontage 100.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173252",
+   "reason": "frontage 91.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172795",
+   "reason": "frontage 79.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172796",
+   "reason": "frontage 83.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172797",
+   "reason": "frontage 81.8 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173253",
+   "reason": "frontage 80.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173279",
+   "reason": "frontage 39.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173288",
+   "reason": "frontage 76.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173290",
+   "reason": "frontage 48.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173291",
+   "reason": "frontage 53.9 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173292",
+   "reason": "frontage 59.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173405",
+   "reason": "frontage 82.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173406",
+   "reason": "frontage 65.3 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173407",
+   "reason": "frontage 71.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173408",
+   "reason": "frontage 76.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176772",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176774",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176778",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176792",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176793",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176794",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176866",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176871",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176875",
+   "reason": "frontage 45.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012239867",
+   "reason": "frontage 93.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012570738",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173282",
+   "reason": "frontage 74.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173285",
+   "reason": "frontage 63.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173286",
+   "reason": "frontage 74.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176776",
+   "reason": "frontage 55.1 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176780",
+   "reason": "frontage 68.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176781",
+   "reason": "frontage 63.0 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176783",
+   "reason": "frontage 41.9 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176784",
+   "reason": "frontage 37.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176785",
+   "reason": "frontage 48.7 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176786",
+   "reason": "frontage 44.2 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176787",
+   "reason": "frontage 41.9 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176788",
+   "reason": "frontage 38.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176789",
+   "reason": "frontage 32.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176795",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176796",
+   "reason": "frontage 39.9 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176797",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176798",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176868",
+   "reason": "frontage 47.5 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176869",
+   "reason": "frontage 55.6 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176872",
+   "reason": "frontage 53.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176874",
+   "reason": "frontage 57.4 m from Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176876",
+   "reason": "no frontage on Palmdwarsstraat: No footprint edge faces Palmdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169312",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172569",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172570",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172571",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172572",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176773",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176790",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176867",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176791",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172567",
+   "alongM": -13.79,
+   "widthM": 5.86,
+   "eavesM": 6.34,
+   "roofMaxM": 10.28,
+   "storeys3dbag": 3,
+   "builtYear": 1891,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172543",
+   "alongM": -6.52,
+   "widthM": 8.69,
+   "eavesM": 9.89,
+   "roofMaxM": 13.08,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172533",
+   "alongM": 0,
+   "widthM": 4.34,
+   "eavesM": 10.43,
+   "roofMaxM": 11.47,
+   "storeys3dbag": 3,
+   "builtYear": 1914,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,662 @@
+{
+ "street": "Palmgracht",
+ "seed": "0363100012173285",
+ "members": [
+  "0363100012176793",
+  "0363100012176798",
+  "0363100012169319",
+  "0363100012173285"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012176792 6.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012173285 (face continues: 173282)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169309",
+   "reason": "sightline to Palmgracht crosses 0363100012169318"
+  },
+  {
+   "pandId": "0363100012169310",
+   "reason": "sightline to Palmgracht crosses 0363100012169316"
+  },
+  {
+   "pandId": "0363100012169320",
+   "reason": "sightline to Palmgracht crosses 0363100012173406"
+  },
+  {
+   "pandId": "0363100012169321",
+   "reason": "frontage 65.0 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169322",
+   "reason": "frontage 46.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169518",
+   "reason": "sightline to Palmgracht crosses 0363100012173280"
+  },
+  {
+   "pandId": "0363100012169526",
+   "reason": "frontage 86.4 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169527",
+   "reason": "frontage 76.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012172090",
+   "reason": "frontage 46.3 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012172094",
+   "reason": "sightline to Palmgracht crosses 0363100012173093"
+  },
+  {
+   "pandId": "0363100012165064",
+   "reason": "frontage 62.6 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012165066",
+   "reason": "frontage 71.8 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012165067",
+   "reason": "frontage 83.8 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012165068",
+   "reason": "frontage 77.7 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012165069",
+   "reason": "frontage 106.0 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012165070",
+   "reason": "frontage 102.0 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012168718",
+   "reason": "frontage 59.5 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012168719",
+   "reason": "no frontage on Palmgracht: No footprint edge faces Palmgracht"
+  },
+  {
+   "pandId": "0363100012168721",
+   "reason": "frontage 74.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169313",
+   "reason": "sightline to Palmgracht crosses 0363100012169319"
+  },
+  {
+   "pandId": "0363100012169314",
+   "reason": "sightline to Palmgracht crosses 0363100012176798"
+  },
+  {
+   "pandId": "0363100012169315",
+   "reason": "frontage 60.8 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169324",
+   "reason": "frontage 67.7 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169325",
+   "reason": "frontage 56.3 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169326",
+   "reason": "frontage 44.8 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169327",
+   "reason": "frontage 68.0 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169328",
+   "reason": "frontage 41.8 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169329",
+   "reason": "frontage 40.9 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169330",
+   "reason": "frontage 43.5 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169375",
+   "reason": "sightline to Palmgracht crosses 0363100012173285"
+  },
+  {
+   "pandId": "0363100012169519",
+   "reason": "frontage 95.9 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169520",
+   "reason": "frontage 51.1 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169521",
+   "reason": "no frontage on Palmgracht: No footprint edge faces Palmgracht"
+  },
+  {
+   "pandId": "0363100012169522",
+   "reason": "frontage 77.7 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169523",
+   "reason": "frontage 72.7 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169524",
+   "reason": "frontage 63.4 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169525",
+   "reason": "frontage 47.5 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169528",
+   "reason": "frontage 49.1 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169529",
+   "reason": "frontage 45.7 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169530",
+   "reason": "frontage 76.5 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169531",
+   "reason": "frontage 68.1 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012169532",
+   "reason": "frontage 76.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012172095",
+   "reason": "sightline to Palmgracht crosses 0363100012173089"
+  },
+  {
+   "pandId": "0363100012172096",
+   "reason": "sightline to Palmgracht crosses 0363100012169320"
+  },
+  {
+   "pandId": "0363100012172098",
+   "reason": "frontage 30.5 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012172099",
+   "reason": "sightline to Palmgracht crosses 0363100012173288"
+  },
+  {
+   "pandId": "0363100012172532",
+   "reason": "sightline to Palmgracht crosses 0363100012165063"
+  },
+  {
+   "pandId": "0363100012172533",
+   "reason": "sightline to Palmgracht crosses 0363100012165063"
+  },
+  {
+   "pandId": "0363100012172534",
+   "reason": "sightline to Palmgracht crosses 0363100012165063"
+  },
+  {
+   "pandId": "0363100012172543",
+   "reason": "sightline to Palmgracht crosses 0363100012165063"
+  },
+  {
+   "pandId": "0363100012172547",
+   "reason": "sightline to Palmgracht crosses 0363100012172540"
+  },
+  {
+   "pandId": "0363100012172548",
+   "reason": "sightline to Palmgracht crosses 0363100012172542"
+  },
+  {
+   "pandId": "0363100012172549",
+   "reason": "sightline to Palmgracht crosses 0363100012172525"
+  },
+  {
+   "pandId": "0363100012172553",
+   "reason": "sightline to Palmgracht crosses 0363100012172526"
+  },
+  {
+   "pandId": "0363100012172554",
+   "reason": "frontage 32.1 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012172567",
+   "reason": "frontage 33.4 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012172569",
+   "reason": "sightline to Palmgracht crosses 0363100012169312"
+  },
+  {
+   "pandId": "0363100012172570",
+   "reason": "frontage 46.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173002",
+   "reason": "sightline to Palmgracht crosses 0363100012173405"
+  },
+  {
+   "pandId": "0363100012173011",
+   "reason": "sightline to Palmgracht crosses 0363100012169323"
+  },
+  {
+   "pandId": "0363100012173012",
+   "reason": "sightline to Palmgracht crosses 0363100012173290"
+  },
+  {
+   "pandId": "0363100012173089",
+   "reason": "sightline to Palmgracht crosses 0363100012173292"
+  },
+  {
+   "pandId": "0363100012173090",
+   "reason": "sightline to Palmgracht crosses 0363100012173407"
+  },
+  {
+   "pandId": "0363100012173091",
+   "reason": "sightline to Palmgracht crosses 0363100012173012"
+  },
+  {
+   "pandId": "0363100012173092",
+   "reason": "sightline to Palmgracht crosses 0363100012173012"
+  },
+  {
+   "pandId": "0363100012173093",
+   "reason": "sightline to Palmgracht crosses 0363100012173291"
+  },
+  {
+   "pandId": "0363100012173096",
+   "reason": "frontage 46.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173206",
+   "reason": "frontage 53.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173283",
+   "reason": "sightline to Palmgracht crosses 0363100012173281"
+  },
+  {
+   "pandId": "0363100012173284",
+   "reason": "sightline to Palmgracht crosses 0363100012173281"
+  },
+  {
+   "pandId": "0363100012173287",
+   "reason": "sightline to Palmgracht crosses 0363100012173281"
+  },
+  {
+   "pandId": "0363100012173288",
+   "reason": "sightline to Palmgracht crosses 0363100012173408"
+  },
+  {
+   "pandId": "0363100012172651",
+   "reason": "frontage 84.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012172657",
+   "reason": "frontage 97.3 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173286",
+   "reason": "sightline to Palmgracht crosses 0363100012173282"
+  },
+  {
+   "pandId": "0363100012173293",
+   "reason": "frontage 42.6 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176794",
+   "reason": "sightline to Palmgracht crosses 0363100012176774"
+  },
+  {
+   "pandId": "0363100012173294",
+   "reason": "frontage 52.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173295",
+   "reason": "frontage 63.1 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173296",
+   "reason": "frontage 57.6 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173297",
+   "reason": "frontage 68.4 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173298",
+   "reason": "frontage 40.3 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173299",
+   "reason": "frontage 40.5 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173300",
+   "reason": "frontage 52.6 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173301",
+   "reason": "frontage 40.7 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173302",
+   "reason": "frontage 41.5 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173466",
+   "reason": "no frontage on Palmgracht: No footprint edge faces Palmgracht"
+  },
+  {
+   "pandId": "0363100012173467",
+   "reason": "no frontage on Palmgracht: No footprint edge faces Palmgracht"
+  },
+  {
+   "pandId": "0363100012173470",
+   "reason": "frontage 82.8 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173471",
+   "reason": "frontage 76.3 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173472",
+   "reason": "frontage 79.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173473",
+   "reason": "frontage 77.8 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173474",
+   "reason": "no frontage on Palmgracht: No footprint edge faces Palmgracht"
+  },
+  {
+   "pandId": "0363100012173475",
+   "reason": "frontage 83.7 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173476",
+   "reason": "frontage 71.6 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173477",
+   "reason": "frontage 73.9 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012173478",
+   "reason": "frontage 98.9 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176584",
+   "reason": "frontage 94.7 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176775",
+   "reason": "frontage 56.2 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176776",
+   "reason": "frontage 37.4 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176777",
+   "reason": "frontage 55.6 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176781",
+   "reason": "no frontage on Palmgracht: No footprint edge faces Palmgracht"
+  },
+  {
+   "pandId": "0363100012176782",
+   "reason": "no frontage on Palmgracht: No footprint edge faces Palmgracht"
+  },
+  {
+   "pandId": "0363100012176783",
+   "reason": "sightline to Palmgracht crosses 0363100012176790"
+  },
+  {
+   "pandId": "0363100012176784",
+   "reason": "sightline to Palmgracht crosses 0363100012176790"
+  },
+  {
+   "pandId": "0363100012176785",
+   "reason": "sightline to Palmgracht crosses 0363100012176774"
+  },
+  {
+   "pandId": "0363100012176786",
+   "reason": "sightline to Palmgracht crosses 0363100012176774"
+  },
+  {
+   "pandId": "0363100012176787",
+   "reason": "sightline to Palmgracht crosses 0363100012172572"
+  },
+  {
+   "pandId": "0363100012176788",
+   "reason": "sightline to Palmgracht crosses 0363100012172571"
+  },
+  {
+   "pandId": "0363100012176789",
+   "reason": "sightline to Palmgracht crosses 0363100012176790"
+  },
+  {
+   "pandId": "0363100012176795",
+   "reason": "sightline to Palmgracht crosses 0363100012176793"
+  },
+  {
+   "pandId": "0363100012176796",
+   "reason": "sightline to Palmgracht crosses 0363100012176774"
+  },
+  {
+   "pandId": "0363100012176797",
+   "reason": "sightline to Palmgracht crosses 0363100012176793"
+  },
+  {
+   "pandId": "0363100012249611",
+   "reason": "sightline to Palmgracht crosses 0363100012173280"
+  },
+  {
+   "pandId": "0363100012176868",
+   "reason": "sightline to Palmgracht crosses 0363100012176783"
+  },
+  {
+   "pandId": "0363100012176869",
+   "reason": "frontage 37.9 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176870",
+   "reason": "no frontage on Palmgracht: No footprint edge faces Palmgracht"
+  },
+  {
+   "pandId": "0363100012176872",
+   "reason": "sightline to Palmgracht crosses 0363100012176792"
+  },
+  {
+   "pandId": "0363100012176873",
+   "reason": "frontage 58.0 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176874",
+   "reason": "frontage 37.5 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176876",
+   "reason": "sightline to Palmgracht crosses 0363100012176793"
+  },
+  {
+   "pandId": "0363100012176877",
+   "reason": "frontage 92.6 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176878",
+   "reason": "frontage 82.3 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012176880",
+   "reason": "frontage 104.9 m from Palmgracht"
+  },
+  {
+   "pandId": "0363100012165063",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169311",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169312",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169316",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169317",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169318",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169323",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172525",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172526",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172536",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172540",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172541",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172542",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172552",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173280",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173281",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173290",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173291",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173292",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173405",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173406",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173407",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173408",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176773",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176793",
+   "alongM": -28.65,
+   "widthM": 4.46,
+   "eavesM": 7.28,
+   "roofMaxM": 10.79,
+   "storeys3dbag": 3,
+   "builtYear": 1648,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012176798",
+   "alongM": -23.54,
+   "widthM": 5.77,
+   "eavesM": 9.69,
+   "roofMaxM": 14.39,
+   "storeys3dbag": 4,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169319",
+   "alongM": -13.51,
+   "widthM": 14.29,
+   "eavesM": 12.21,
+   "roofMaxM": 17.11,
+   "storeys3dbag": 5,
+   "builtYear": 1938,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173285",
+   "alongM": 0,
+   "widthM": 12.73,
+   "eavesM": 12.26,
+   "roofMaxM": 12.28,
+   "storeys3dbag": 4,
+   "builtYear": 1971,
+   "uncertainty": []
+  }
+ ]
+}

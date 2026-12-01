@@ -1,0 +1,691 @@
+{
+ "street": "Goudsbloemstraat",
+ "seed": "0363100012172491",
+ "members": [
+  "0363100012172491",
+  "0363100012172489"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012169434 13.5 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012172501 4.1 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168627",
+   "reason": "frontage 30.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168635",
+   "reason": "frontage 90.8 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168658",
+   "reason": "frontage 58.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168660",
+   "reason": "frontage 73.8 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168661",
+   "reason": "frontage 35.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168662",
+   "reason": "frontage 35.5 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168663",
+   "reason": "frontage 35.5 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168664",
+   "reason": "frontage 35.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168665",
+   "reason": "frontage 35.2 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168666",
+   "reason": "frontage 35.4 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168667",
+   "reason": "frontage 35.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168670",
+   "reason": "frontage 58.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169075",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012173314"
+  },
+  {
+   "pandId": "0363100012169140",
+   "reason": "frontage 59.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169430",
+   "reason": "frontage 72.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169431",
+   "reason": "frontage 38.9 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169432",
+   "reason": "frontage 40.2 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169433",
+   "reason": "frontage 36.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169435",
+   "reason": "frontage 37.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169589",
+   "reason": "frontage 72.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169590",
+   "reason": "frontage 72.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169591",
+   "reason": "frontage 85.8 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169592",
+   "reason": "frontage 99.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169658",
+   "reason": "frontage 72.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012169661",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012173320"
+  },
+  {
+   "pandId": "0363100012169662",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012169663"
+  },
+  {
+   "pandId": "0363100012169663",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012169434"
+  },
+  {
+   "pandId": "0363100012169665",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012173230"
+  },
+  {
+   "pandId": "0363100012169670",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012173231"
+  },
+  {
+   "pandId": "0363100012169671",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012173124"
+  },
+  {
+   "pandId": "0363100012169672",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012173315"
+  },
+  {
+   "pandId": "0363100012172085",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172087"
+  },
+  {
+   "pandId": "0363100012172086",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172087"
+  },
+  {
+   "pandId": "0363100012172089",
+   "reason": "frontage 30.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172097",
+   "reason": "frontage 39.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172465",
+   "reason": "frontage 35.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172471",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012169668"
+  },
+  {
+   "pandId": "0363100012172472",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012169668"
+  },
+  {
+   "pandId": "0363100012172473",
+   "reason": "frontage 32.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172474",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012169668"
+  },
+  {
+   "pandId": "0363100012172475",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172516"
+  },
+  {
+   "pandId": "0363100012172476",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172475"
+  },
+  {
+   "pandId": "0363100012172477",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012169668"
+  },
+  {
+   "pandId": "0363100012172478",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172475"
+  },
+  {
+   "pandId": "0363100012172483",
+   "reason": "frontage 31.4 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172484",
+   "reason": "frontage 31.5 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172485",
+   "reason": "frontage 31.5 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172486",
+   "reason": "frontage 34.0 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172490",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172491"
+  },
+  {
+   "pandId": "0363100012172493",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172490"
+  },
+  {
+   "pandId": "0363100012172494",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172489"
+  },
+  {
+   "pandId": "0363100012172495",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172490"
+  },
+  {
+   "pandId": "0363100012172497",
+   "reason": "frontage 31.2 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172498",
+   "reason": "frontage 33.9 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172499",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172507"
+  },
+  {
+   "pandId": "0363100012172500",
+   "reason": "frontage 31.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172502",
+   "reason": "frontage 30.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172503",
+   "reason": "frontage 30.2 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172504",
+   "reason": "frontage 34.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172510",
+   "reason": "frontage 34.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172511",
+   "reason": "frontage 33.2 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172512",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172464"
+  },
+  {
+   "pandId": "0363100012172513",
+   "reason": "frontage 34.2 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172515",
+   "reason": "frontage 34.5 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172517",
+   "reason": "frontage 59.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172518",
+   "reason": "frontage 87.9 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172519",
+   "reason": "frontage 87.9 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172520",
+   "reason": "frontage 88.0 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172521",
+   "reason": "frontage 91.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172522",
+   "reason": "frontage 91.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172524",
+   "reason": "frontage 89.0 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172527",
+   "reason": "frontage 94.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172528",
+   "reason": "frontage 87.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172529",
+   "reason": "frontage 85.2 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172530",
+   "reason": "frontage 88.9 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172537",
+   "reason": "frontage 58.8 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172538",
+   "reason": "frontage 74.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172539",
+   "reason": "frontage 59.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172544",
+   "reason": "frontage 69.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172545",
+   "reason": "frontage 58.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172546",
+   "reason": "frontage 58.9 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172557",
+   "reason": "frontage 88.0 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172558",
+   "reason": "frontage 88.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172559",
+   "reason": "frontage 88.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172560",
+   "reason": "frontage 88.2 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172563",
+   "reason": "frontage 89.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172566",
+   "reason": "frontage 94.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172570",
+   "reason": "frontage 59.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172682",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012168669"
+  },
+  {
+   "pandId": "0363100012172744",
+   "reason": "frontage 72.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172745",
+   "reason": "frontage 81.4 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172746",
+   "reason": "frontage 91.9 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172851",
+   "reason": "frontage 110.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012172931",
+   "reason": "frontage 110.5 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173004",
+   "reason": "frontage 61.9 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173005",
+   "reason": "frontage 58.8 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173031",
+   "reason": "frontage 90.5 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173032",
+   "reason": "frontage 96.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173033",
+   "reason": "frontage 102.0 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173034",
+   "reason": "frontage 96.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173035",
+   "reason": "frontage 84.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173085",
+   "reason": "frontage 62.0 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173087",
+   "reason": "frontage 61.9 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173088",
+   "reason": "frontage 59.2 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173094",
+   "reason": "frontage 36.0 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173111",
+   "reason": "frontage 72.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173112",
+   "reason": "frontage 72.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173113",
+   "reason": "frontage 72.5 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173116",
+   "reason": "frontage 82.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173119",
+   "reason": "frontage 72.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173122",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012173227"
+  },
+  {
+   "pandId": "0363100012173226",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012173321"
+  },
+  {
+   "pandId": "0363100012173279",
+   "reason": "frontage 59.2 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173308",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012173321"
+  },
+  {
+   "pandId": "0363100012173309",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012173307"
+  },
+  {
+   "pandId": "0363100012173310",
+   "reason": "frontage 32.6 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173311",
+   "reason": "frontage 32.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173312",
+   "reason": "frontage 37.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173313",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012169662"
+  },
+  {
+   "pandId": "0363100012173463",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172088"
+  },
+  {
+   "pandId": "0363100012173590",
+   "reason": "frontage 73.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173656",
+   "reason": "frontage 73.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173657",
+   "reason": "frontage 73.5 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173658",
+   "reason": "frontage 73.4 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173659",
+   "reason": "frontage 72.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173715",
+   "reason": "frontage 88.4 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173717",
+   "reason": "frontage 88.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173718",
+   "reason": "frontage 72.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173719",
+   "reason": "frontage 73.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173725",
+   "reason": "frontage 72.1 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173728",
+   "reason": "frontage 72.9 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173729",
+   "reason": "frontage 72.8 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012173731",
+   "reason": "frontage 34.7 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012246198",
+   "reason": "frontage 72.3 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012246479",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012172463"
+  },
+  {
+   "pandId": "0363100012255060",
+   "reason": "sightline to Goudsbloemstraat crosses 0363100012169121"
+  },
+  {
+   "pandId": "0363100012570738",
+   "reason": "frontage 36.4 m from Goudsbloemstraat"
+  },
+  {
+   "pandId": "0363100012168669",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169121",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169668",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172083",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172084",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172479",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172480",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172481",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172482",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172488",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172506",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172507",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172509",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172516",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173124",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173230",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173231",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173232",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173314",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173315",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173318",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173319",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173320",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012240310",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172491",
+   "alongM": 0,
+   "widthM": 7.98,
+   "eavesM": 12.4,
+   "roofMaxM": 16.2,
+   "storeys3dbag": 5,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172489",
+   "alongM": 6.55,
+   "widthM": 5.13,
+   "eavesM": 11.26,
+   "roofMaxM": 11.38,
+   "storeys3dbag": 4,
+   "builtYear": 1885,
+   "uncertainty": []
+  }
+ ]
+}

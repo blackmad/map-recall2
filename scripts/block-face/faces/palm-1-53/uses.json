@@ -1,0 +1,188 @@
+{
+ "street": "Palmstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173206",
+   "addresses": [
+    "Palmstraat 1",
+    "Palmstraat 3",
+    "Palmstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 161-H",
+     "use": "winkelfunctie",
+     "areaM2": 247,
+     "bagId": "0363010000597060"
+    },
+    {
+     "address": "Palmstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000976272"
+    },
+    {
+     "address": "Palmstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000966596"
+    },
+    {
+     "address": "Palmstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001028017"
+    }
+   ],
+   "units": 20,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11416885052,
+     "lngLat": [
+      4.885505,
+      52.3818358
+     ],
+     "tags": {
+      "name": "Van Zijll Langhout",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172090",
+   "addresses": [
+    "Palmstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 11",
+     "use": "onderwijsfunctie",
+     "areaM2": 1117,
+     "bagId": "0363010000770972"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720810873,
+     "lngLat": [
+      4.8846203,
+      52.3817207
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1015HP",
+      "addr:street": "Palmstraat",
+      "amenity": "school",
+      "name": "Vinseschool",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://vinseschool.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12041127148,
+     "lngLat": [
+      4.8847255,
+      52.3817644
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173096",
+   "addresses": [
+    "Palmstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 13",
+     "use": "sportfunctie",
+     "areaM2": 365,
+     "bagId": "0363010000770973"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169322",
+   "addresses": [
+    "Palmstraat 51",
+    "Palmstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 51-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000771009"
+    },
+    {
+     "address": "Palmstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000771013"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12041144834,
+     "lngLat": [
+      4.8840775,
+      52.3816625
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.7
+    },
+    {
+     "type": "node",
+     "id": 12041169217,
+     "lngLat": [
+      4.8842184,
+      52.3816841
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.5
+    }
+   ]
+  }
+ ]
+}

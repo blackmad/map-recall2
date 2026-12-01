@@ -1,0 +1,186 @@
+{
+ "street": "Nieuwe Achtergracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170297",
+   "addresses": [
+    "Nieuwe Achtergracht 51",
+    "Nieuwe Achtergracht 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 51-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000755100"
+    },
+    {
+     "address": "Nieuwe Achtergracht 53-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000755105"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170302",
+   "addresses": [
+    "Nieuwe Achtergracht 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 55-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000755109"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5484577132,
+     "lngLat": [
+      4.9079724,
+      52.3627676
+     ],
+     "tags": {
+      "name": "Alive Cosmetica",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012180460",
+   "addresses": [
+    "Nieuwe Achtergracht 61",
+    "Nieuwe Achtergracht 61A",
+    "Nieuwe Achtergracht 61C",
+    "Nieuwe Achtergracht 61B",
+    "Nieuwe Achtergracht 61D",
+    "Nieuwe Achtergracht 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 61-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000755118"
+    },
+    {
+     "address": "Nieuwe Achtergracht 63-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000755126"
+    },
+    {
+     "address": "Nieuwe Achtergracht 61-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012108614"
+    },
+    {
+     "address": "Nieuwe Achtergracht 61A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012163846"
+    },
+    {
+     "address": "Nieuwe Achtergracht 61C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012163848"
+    },
+    {
+     "address": "Nieuwe Achtergracht 61B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012163847"
+    },
+    {
+     "address": "Nieuwe Achtergracht 61D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012163849"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180465",
+   "addresses": [
+    "Nieuwe Achtergracht 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 65-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000755131"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180461",
+   "addresses": [
+    "Nieuwe Achtergracht 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 67-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000755136"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180464",
+   "addresses": [
+    "Nieuwe Achtergracht 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 69-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000755141"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180463",
+   "addresses": [
+    "Nieuwe Achtergracht 71",
+    "Nieuwe Achtergracht 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Achtergracht 73-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000755152"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

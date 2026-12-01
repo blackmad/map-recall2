@@ -1,0 +1,838 @@
+{
+ "street": "Lindengracht",
+ "seed": "0363100012172515",
+ "members": [
+  "0363100012173731",
+  "0363100012172504",
+  "0363100012172510",
+  "0363100012172511",
+  "0363100012172501",
+  "0363100012172502",
+  "0363100012172515"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012172512 13.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012172089 13.0 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165034",
+   "reason": "sightline to Lindengracht crosses 0363100012168660"
+  },
+  {
+   "pandId": "0363100012168658",
+   "reason": "frontage 110.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012168668",
+   "reason": "sightline to Lindengracht crosses 0363100012168662"
+  },
+  {
+   "pandId": "0363100012168669",
+   "reason": "frontage 55.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012168670",
+   "reason": "frontage 110.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169075",
+   "reason": "frontage 75.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169121",
+   "reason": "frontage 55.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169183",
+   "reason": "frontage 45.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169431",
+   "reason": "frontage 90.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169432",
+   "reason": "frontage 91.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169433",
+   "reason": "frontage 87.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169434",
+   "reason": "frontage 40.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169435",
+   "reason": "frontage 88.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169591",
+   "reason": "sightline to Lindengracht crosses 0363100012169430"
+  },
+  {
+   "pandId": "0363100012169592",
+   "reason": "frontage 33.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169660",
+   "reason": "frontage 54.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169661",
+   "reason": "frontage 65.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169662",
+   "reason": "sightline to Lindengracht crosses 0363100012172089"
+  },
+  {
+   "pandId": "0363100012169663",
+   "reason": "frontage 32.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169665",
+   "reason": "frontage 70.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169668",
+   "reason": "frontage 55.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169669",
+   "reason": "frontage 69.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169670",
+   "reason": "frontage 75.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169671",
+   "reason": "frontage 69.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012169672",
+   "reason": "frontage 75.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172081",
+   "reason": "frontage 33.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172082",
+   "reason": "frontage 36.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172083",
+   "reason": "frontage 55.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172084",
+   "reason": "frontage 54.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172087",
+   "reason": "frontage 35.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172088",
+   "reason": "frontage 30.6 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172093",
+   "reason": "frontage 73.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172462",
+   "reason": "sightline to Lindengracht crosses 0363100012172504"
+  },
+  {
+   "pandId": "0363100012172463",
+   "reason": "frontage 35.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172464",
+   "reason": "frontage 34.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172466",
+   "reason": "sightline to Lindengracht crosses 0363100012168666"
+  },
+  {
+   "pandId": "0363100012172467",
+   "reason": "sightline to Lindengracht crosses 0363100012168667"
+  },
+  {
+   "pandId": "0363100012172468",
+   "reason": "sightline to Lindengracht crosses 0363100012168664"
+  },
+  {
+   "pandId": "0363100012172469",
+   "reason": "sightline to Lindengracht crosses 0363100012168665"
+  },
+  {
+   "pandId": "0363100012172470",
+   "reason": "sightline to Lindengracht crosses 0363100012168663"
+  },
+  {
+   "pandId": "0363100012172471",
+   "reason": "frontage 69.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172472",
+   "reason": "frontage 64.6 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172473",
+   "reason": "frontage 83.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172474",
+   "reason": "frontage 79.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172475",
+   "reason": "frontage 69.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172476",
+   "reason": "frontage 74.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172477",
+   "reason": "frontage 74.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172478",
+   "reason": "frontage 79.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172479",
+   "reason": "frontage 55.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172480",
+   "reason": "frontage 55.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172481",
+   "reason": "frontage 55.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172482",
+   "reason": "frontage 55.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172483",
+   "reason": "frontage 82.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172484",
+   "reason": "frontage 82.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172485",
+   "reason": "frontage 82.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172486",
+   "reason": "frontage 85.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172487",
+   "reason": "frontage 55.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172488",
+   "reason": "frontage 55.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172489",
+   "reason": "frontage 36.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172490",
+   "reason": "frontage 36.6 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172491",
+   "reason": "frontage 41.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172492",
+   "reason": "frontage 33.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172493",
+   "reason": "frontage 32.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172494",
+   "reason": "sightline to Lindengracht crosses 0363100012172502"
+  },
+  {
+   "pandId": "0363100012172495",
+   "reason": "sightline to Lindengracht crosses 0363100012172494"
+  },
+  {
+   "pandId": "0363100012172497",
+   "reason": "frontage 82.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172498",
+   "reason": "frontage 85.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172499",
+   "reason": "frontage 76.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172500",
+   "reason": "frontage 82.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172503",
+   "reason": "sightline to Lindengracht crosses 0363100012172515"
+  },
+  {
+   "pandId": "0363100012172506",
+   "reason": "frontage 55.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172507",
+   "reason": "frontage 55.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172509",
+   "reason": "frontage 55.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172513",
+   "reason": "frontage 85.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172514",
+   "reason": "sightline to Lindengracht crosses 0363100012168665"
+  },
+  {
+   "pandId": "0363100012172516",
+   "reason": "frontage 55.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172537",
+   "reason": "frontage 110.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172545",
+   "reason": "frontage 110.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172546",
+   "reason": "frontage 110.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172745",
+   "reason": "sightline to Lindengracht crosses 0363100012172744"
+  },
+  {
+   "pandId": "0363100012172746",
+   "reason": "sightline to Lindengracht crosses 0363100012169591"
+  },
+  {
+   "pandId": "0363100012172747",
+   "reason": "frontage 47.6 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172748",
+   "reason": "frontage 42.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172750",
+   "reason": "frontage 41.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172751",
+   "reason": "frontage 41.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172850",
+   "reason": "frontage 46.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172851",
+   "reason": "frontage 44.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172852",
+   "reason": "frontage 42.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172854",
+   "reason": "frontage 79.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172929",
+   "reason": "frontage 64.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172931",
+   "reason": "frontage 44.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172932",
+   "reason": "frontage 65.6 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172933",
+   "reason": "frontage 65.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172934",
+   "reason": "frontage 65.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012172939",
+   "reason": "frontage 66.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173031",
+   "reason": "sightline to Lindengracht crosses 0363100012173035"
+  },
+  {
+   "pandId": "0363100012173032",
+   "reason": "frontage 30.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173033",
+   "reason": "frontage 36.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173034",
+   "reason": "frontage 30.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173035",
+   "reason": "sightline to Lindengracht crosses 0363100012173111"
+  },
+  {
+   "pandId": "0363100012173094",
+   "reason": "frontage 86.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173114",
+   "reason": "frontage 43.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173115",
+   "reason": "frontage 38.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173116",
+   "reason": "sightline to Lindengracht crosses 0363100012173119"
+  },
+  {
+   "pandId": "0363100012173118",
+   "reason": "frontage 52.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173120",
+   "reason": "frontage 48.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173121",
+   "reason": "frontage 67.6 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173123",
+   "reason": "frontage 54.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173124",
+   "reason": "frontage 54.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173227",
+   "reason": "frontage 32.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173228",
+   "reason": "frontage 35.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173229",
+   "reason": "frontage 32.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173230",
+   "reason": "frontage 55.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173231",
+   "reason": "frontage 55.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173232",
+   "reason": "frontage 55.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173306",
+   "reason": "frontage 39.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173307",
+   "reason": "frontage 39.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173308",
+   "reason": "sightline to Lindengracht crosses 0363100012173311"
+  },
+  {
+   "pandId": "0363100012173313",
+   "reason": "sightline to Lindengracht crosses 0363100012172089"
+  },
+  {
+   "pandId": "0363100012173314",
+   "reason": "frontage 55.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173315",
+   "reason": "frontage 55.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173316",
+   "reason": "frontage 32.6 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173317",
+   "reason": "frontage 39.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173318",
+   "reason": "frontage 55.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173319",
+   "reason": "frontage 55.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173320",
+   "reason": "frontage 55.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173321",
+   "reason": "frontage 34.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173322",
+   "reason": "frontage 31.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173464",
+   "reason": "frontage 34.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173465",
+   "reason": "frontage 34.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173640",
+   "reason": "frontage 51.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173642",
+   "reason": "frontage 40.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173643",
+   "reason": "frontage 45.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173644",
+   "reason": "frontage 50.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173645",
+   "reason": "frontage 51.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173646",
+   "reason": "frontage 50.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173647",
+   "reason": "frontage 47.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173648",
+   "reason": "frontage 43.6 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173649",
+   "reason": "frontage 41.0 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173650",
+   "reason": "frontage 39.7 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173651",
+   "reason": "sightline to Lindengracht crosses 0363100012165034"
+  },
+  {
+   "pandId": "0363100012173652",
+   "reason": "frontage 31.6 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173710",
+   "reason": "frontage 50.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173711",
+   "reason": "frontage 50.1 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173712",
+   "reason": "frontage 49.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173713",
+   "reason": "frontage 46.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173714",
+   "reason": "sightline to Lindengracht crosses 0363100012173590"
+  },
+  {
+   "pandId": "0363100012173715",
+   "reason": "sightline to Lindengracht crosses 0363100012173590"
+  },
+  {
+   "pandId": "0363100012173716",
+   "reason": "frontage 34.3 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173717",
+   "reason": "sightline to Lindengracht crosses 0363100012173590"
+  },
+  {
+   "pandId": "0363100012173720",
+   "reason": "frontage 30.6 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173721",
+   "reason": "frontage 33.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173722",
+   "reason": "frontage 35.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173723",
+   "reason": "sightline to Lindengracht crosses 0363100012173589"
+  },
+  {
+   "pandId": "0363100012173724",
+   "reason": "frontage 38.4 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173726",
+   "reason": "frontage 31.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012173727",
+   "reason": "frontage 35.8 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012238992",
+   "reason": "frontage 44.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012240310",
+   "reason": "frontage 55.2 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012246479",
+   "reason": "sightline to Lindengracht crosses 0363100012172465"
+  },
+  {
+   "pandId": "0363100012255060",
+   "reason": "frontage 69.9 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012570738",
+   "reason": "frontage 87.5 m from Lindengracht"
+  },
+  {
+   "pandId": "0363100012168660",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169430",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169589",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169590",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169657",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169658",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172744",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173111",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173112",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173113",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173119",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173589",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173590",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173656",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173657",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173658",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173659",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173718",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173719",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173725",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173728",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173729",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012246198",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173731",
+   "alongM": -30.67,
+   "widthM": 4.33,
+   "eavesM": 6.95,
+   "roofMaxM": 11.85,
+   "storeys3dbag": 3,
+   "builtYear": 1903,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172504",
+   "alongM": -26.51,
+   "widthM": 3.98,
+   "eavesM": 6.91,
+   "roofMaxM": 11.86,
+   "storeys3dbag": 4,
+   "builtYear": 1894,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172510",
+   "alongM": -22.53,
+   "widthM": 3.98,
+   "eavesM": 6.98,
+   "roofMaxM": 16.02,
+   "storeys3dbag": 3,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172511",
+   "alongM": -17.76,
+   "widthM": 5.57,
+   "eavesM": 15.96,
+   "roofMaxM": 18.5,
+   "storeys3dbag": 5,
+   "builtYear": 1913,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172501",
+   "alongM": -11.74,
+   "widthM": 6.48,
+   "eavesM": 13.58,
+   "roofMaxM": 18.47,
+   "storeys3dbag": 5,
+   "builtYear": 1931,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172502",
+   "alongM": -7,
+   "widthM": 3.02,
+   "eavesM": 4.86,
+   "roofMaxM": 7.62,
+   "storeys3dbag": 2,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172515",
+   "alongM": 0,
+   "widthM": 6.73,
+   "eavesM": 9.55,
+   "roofMaxM": 14.74,
+   "storeys3dbag": 4,
+   "builtYear": 1938,
+   "uncertainty": []
+  }
+ ]
+}

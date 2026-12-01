@@ -1,0 +1,509 @@
+{
+ "street": "Brouwersgracht",
+ "seed": "0363100012165068",
+ "members": [
+  "0363100012165068",
+  "0363100012176878",
+  "0363100012165067",
+  "0363100012176877"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012165068 (face continues: 165066)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012176877 (face continues: 176880)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168716",
+   "reason": "frontage 93.5 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012168720",
+   "reason": "frontage 111.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172074",
+   "reason": "frontage 112.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172076",
+   "reason": "frontage 116.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172077",
+   "reason": "frontage 118.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172078",
+   "reason": "frontage 114.5 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172079",
+   "reason": "frontage 118.2 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172571",
+   "reason": "frontage 80.2 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172572",
+   "reason": "frontage 74.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172573",
+   "reason": "frontage 106.5 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012165064",
+   "reason": "sightline to Brouwersgracht crosses 0363100012165066"
+  },
+  {
+   "pandId": "0363100012168712",
+   "reason": "frontage 96.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012168717",
+   "reason": "frontage 78.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012168718",
+   "reason": "frontage 65.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012168719",
+   "reason": "frontage 48.4 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012168721",
+   "reason": "frontage 36.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012168722",
+   "reason": "frontage 57.9 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012168723",
+   "reason": "frontage 46.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012169319",
+   "reason": "sightline to Brouwersgracht crosses 0363100012169375"
+  },
+  {
+   "pandId": "0363100012169534",
+   "reason": "frontage 30.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012171279",
+   "reason": "frontage 70.2 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012171280",
+   "reason": "frontage 58.5 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012171281",
+   "reason": "frontage 58.6 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012171282",
+   "reason": "frontage 30.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012171283",
+   "reason": "sightline to Brouwersgracht crosses 0363100012165069"
+  },
+  {
+   "pandId": "0363100012171348",
+   "reason": "frontage 58.6 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172071",
+   "reason": "frontage 105.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172072",
+   "reason": "frontage 101.7 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172073",
+   "reason": "frontage 99.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172075",
+   "reason": "frontage 109.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172126",
+   "reason": "frontage 41.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172127",
+   "reason": "frontage 41.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172128",
+   "reason": "frontage 36.2 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172645",
+   "reason": "frontage 36.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172646",
+   "reason": "frontage 58.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172647",
+   "reason": "frontage 58.7 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172648",
+   "reason": "frontage 58.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012173405",
+   "reason": "sightline to Brouwersgracht crosses 0363100012173280"
+  },
+  {
+   "pandId": "0363100012173406",
+   "reason": "frontage 33.5 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012173407",
+   "reason": "sightline to Brouwersgracht crosses 0363100012173405"
+  },
+  {
+   "pandId": "0363100012173408",
+   "reason": "sightline to Brouwersgracht crosses 0363100012173280"
+  },
+  {
+   "pandId": "0363100012176772",
+   "reason": "frontage 101.9 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176773",
+   "reason": "frontage 55.9 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176774",
+   "reason": "frontage 53.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176778",
+   "reason": "frontage 91.4 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176790",
+   "reason": "frontage 64.6 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176792",
+   "reason": "frontage 47.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176793",
+   "reason": "frontage 42.9 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176794",
+   "reason": "frontage 49.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172649",
+   "reason": "frontage 30.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172650",
+   "reason": "frontage 38.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172652",
+   "reason": "frontage 30.4 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172653",
+   "reason": "frontage 30.4 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172654",
+   "reason": "frontage 43.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172656",
+   "reason": "sightline to Brouwersgracht crosses 0363100012173478"
+  },
+  {
+   "pandId": "0363100012172658",
+   "reason": "frontage 34.9 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172795",
+   "reason": "frontage 87.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172796",
+   "reason": "frontage 92.9 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172797",
+   "reason": "frontage 83.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172798",
+   "reason": "frontage 87.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012172806",
+   "reason": "frontage 56.5 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012173285",
+   "reason": "sightline to Brouwersgracht crosses 0363100012173286"
+  },
+  {
+   "pandId": "0363100012173467",
+   "reason": "frontage 35.6 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012173468",
+   "reason": "frontage 36.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012173745",
+   "reason": "frontage 38.7 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176776",
+   "reason": "frontage 58.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176777",
+   "reason": "frontage 44.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176780",
+   "reason": "frontage 76.4 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176783",
+   "reason": "frontage 51.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176784",
+   "reason": "frontage 57.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176785",
+   "reason": "frontage 41.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176786",
+   "reason": "frontage 44.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176787",
+   "reason": "frontage 64.5 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176788",
+   "reason": "frontage 69.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176789",
+   "reason": "frontage 60.5 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176791",
+   "reason": "frontage 54.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176866",
+   "reason": "frontage 90.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176867",
+   "reason": "frontage 83.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176871",
+   "reason": "frontage 92.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176875",
+   "reason": "frontage 79.5 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176795",
+   "reason": "frontage 40.1 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176796",
+   "reason": "frontage 47.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176797",
+   "reason": "frontage 37.2 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176798",
+   "reason": "frontage 32.5 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176868",
+   "reason": "frontage 42.8 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176869",
+   "reason": "frontage 43.3 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176870",
+   "reason": "frontage 41.9 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176872",
+   "reason": "frontage 30.4 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176873",
+   "reason": "frontage 39.6 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176874",
+   "reason": "frontage 57.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176876",
+   "reason": "frontage 35.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176879",
+   "reason": "frontage 32.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176883",
+   "reason": "frontage 30.2 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012176884",
+   "reason": "frontage 30.2 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012184744",
+   "reason": "frontage 45.7 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012571546",
+   "reason": "frontage 41.0 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012571547",
+   "reason": "frontage 35.7 m from Brouwersgracht"
+  },
+  {
+   "pandId": "0363100012165065",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165069",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168724",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168725",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169520",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169521",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173280",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172651",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172657",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172807",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173474",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173478",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176881",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176882",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012165068",
+   "alongM": 0,
+   "widthM": 5.92,
+   "eavesM": 11.49,
+   "roofMaxM": 15.43,
+   "storeys3dbag": 5,
+   "builtYear": 1966,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176878",
+   "alongM": 5.81,
+   "widthM": 5.71,
+   "eavesM": 11.78,
+   "roofMaxM": 16.32,
+   "storeys3dbag": 5,
+   "builtYear": 1966,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165067",
+   "alongM": 11.56,
+   "widthM": 5.8,
+   "eavesM": 17.68,
+   "roofMaxM": 23.09,
+   "storeys3dbag": 5,
+   "builtYear": 1948,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012176877",
+   "alongM": 21.2,
+   "widthM": 13.48,
+   "eavesM": 14.01,
+   "roofMaxM": 19.32,
+   "storeys3dbag": 0,
+   "builtYear": 1991,
+   "uncertainty": []
+  }
+ ]
+}

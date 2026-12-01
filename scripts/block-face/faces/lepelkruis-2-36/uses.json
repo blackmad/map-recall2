@@ -1,0 +1,118 @@
+{
+ "street": "Lepelkruisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012180935",
+   "addresses": [
+    "Lepelkruisstraat 14",
+    "Lepelkruisstraat 16",
+    "Lepelkruisstraat 18",
+    "Lepelkruisstraat 20",
+    "Lepelkruisstraat 22",
+    "Lepelkruisstraat 24",
+    "Lepelkruisstraat 26",
+    "Lepelkruisstraat 28",
+    "Lepelkruisstraat 30",
+    "Lepelkruisstraat 32",
+    "Lepelkruisstraat 34",
+    "Lepelkruisstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lepelkruisstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722581"
+    },
+    {
+     "address": "Lepelkruisstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722586"
+    },
+    {
+     "address": "Lepelkruisstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722587"
+    },
+    {
+     "address": "Lepelkruisstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722588"
+    },
+    {
+     "address": "Lepelkruisstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722589"
+    },
+    {
+     "address": "Lepelkruisstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722590"
+    },
+    {
+     "address": "Lepelkruisstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722591"
+    },
+    {
+     "address": "Lepelkruisstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722592"
+    },
+    {
+     "address": "Lepelkruisstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722593"
+    },
+    {
+     "address": "Lepelkruisstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722594"
+    },
+    {
+     "address": "Lepelkruisstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722595"
+    },
+    {
+     "address": "Lepelkruisstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000722596"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180938",
+   "addresses": [
+    "Lepelkruisstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lepelkruisstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000722570"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

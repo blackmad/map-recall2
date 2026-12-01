@@ -1,0 +1,131 @@
+{
+ "street": "Palmgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176778",
+   "addresses": [
+    "Palmgracht 56",
+    "Palmgracht 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 56-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000770902"
+    },
+    {
+     "address": "Palmgracht 58-H",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010000954234"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176875",
+   "addresses": [
+    "Palmgracht 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 54-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000770896"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176867",
+   "addresses": [
+    "Palmgracht 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 52-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000770891"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172571",
+   "addresses": [
+    "Palmgracht 50A",
+    "Palmgracht 50B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 50A",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010000980755"
+    },
+    {
+     "address": "Palmgracht 50B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001016311"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172572",
+   "addresses": [
+    "Palmgracht 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000626688"
+    },
+    {
+     "address": "Palmgracht 48-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000770885"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720814345,
+     "lngLat": [
+      4.8833269,
+      52.3822033
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "48-1",
+      "addr:postcode": "1015HN",
+      "addr:street": "Palmgracht",
+      "amenity": "bar",
+      "name": "Palm Springs",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

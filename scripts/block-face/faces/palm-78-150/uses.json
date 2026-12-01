@@ -1,0 +1,364 @@
+{
+ "street": "Palmstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173241",
+   "addresses": [
+    "Palmstraat 110",
+    "Palmstraat 112",
+    "Palmstraat 114",
+    "Palmstraat 116",
+    "Palmstraat 118",
+    "Palmstraat 120",
+    "Palmstraat 122",
+    "Palmstraat 124",
+    "Palmstraat 124A",
+    "Palmstraat 126",
+    "Palmstraat 128",
+    "Palmstraat 130",
+    "Palmstraat 132",
+    "Palmstraat 134",
+    "Palmstraat 136",
+    "Palmstraat 138",
+    "Palmstraat 140",
+    "Palmstraat 142",
+    "Palmstraat 144",
+    "Palmstraat 146",
+    "Palmstraat 148",
+    "Palmstraat 150"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000771153"
+    },
+    {
+     "address": "Palmstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771154"
+    },
+    {
+     "address": "Palmstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771155"
+    },
+    {
+     "address": "Palmstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000771156"
+    },
+    {
+     "address": "Palmstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000771157"
+    },
+    {
+     "address": "Palmstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771158"
+    },
+    {
+     "address": "Palmstraat 122",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771159"
+    },
+    {
+     "address": "Palmstraat 124",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771160"
+    },
+    {
+     "address": "Palmstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000771161"
+    },
+    {
+     "address": "Palmstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771162"
+    },
+    {
+     "address": "Palmstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771163"
+    },
+    {
+     "address": "Palmstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000771164"
+    },
+    {
+     "address": "Palmstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000771165"
+    },
+    {
+     "address": "Palmstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771166"
+    },
+    {
+     "address": "Palmstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771167"
+    },
+    {
+     "address": "Palmstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000771168"
+    },
+    {
+     "address": "Palmstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000771170"
+    },
+    {
+     "address": "Palmstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771171"
+    },
+    {
+     "address": "Palmstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000771172"
+    },
+    {
+     "address": "Palmstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000771173"
+    },
+    {
+     "address": "Palmstraat 124A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000994945"
+    },
+    {
+     "address": "Palmstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001015751"
+    }
+   ],
+   "units": 22,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173242",
+   "addresses": [
+    "Palmstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 96-H",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000771138"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173243",
+   "addresses": [
+    "Palmstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 94-H",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000771130"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173238",
+   "addresses": [
+    "Palmstraat 92B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 92B-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000771123"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173239",
+   "addresses": [
+    "Palmstraat 92A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 92A-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000771120"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173240",
+   "addresses": [
+    "Palmstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 92-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000771116"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173036",
+   "addresses": [
+    "Palmstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 90-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000771106"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173037",
+   "addresses": [
+    "Palmstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 88-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000771095"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173038",
+   "addresses": [
+    "Palmstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000771085"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173039",
+   "addresses": [
+    "Palmstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 84-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000771072"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173040",
+   "addresses": [
+    "Palmstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 82-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000771065"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172067",
+   "addresses": [
+    "Palmstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 80-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000771059"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168676",
+   "addresses": [
+    "Palmstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmstraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000771051"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

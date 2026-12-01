@@ -1,0 +1,220 @@
+{
+ "street": "Lepelkruisstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170304",
+   "addresses": [
+    "Lepelkruisstraat 1A",
+    "Lepelkruisstraat 1B",
+    "Lepelkruisstraat 1C",
+    "Lepelkruisstraat 1D",
+    "Lepelkruisstraat 3D",
+    "Lepelkruisstraat 3C",
+    "Lepelkruisstraat 3B",
+    "Lepelkruisstraat 3A",
+    "Lepelkruisstraat 3E",
+    "Lepelkruisstraat 5B",
+    "Lepelkruisstraat 5A",
+    "Lepelkruisstraat 5C",
+    "Lepelkruisstraat 5D",
+    "Lepelkruisstraat 5E",
+    "Lepelkruisstraat 7D",
+    "Lepelkruisstraat 7B",
+    "Lepelkruisstraat 7C",
+    "Lepelkruisstraat 7A",
+    "Lepelkruisstraat 7E",
+    "Lepelkruisstraat 9A",
+    "Lepelkruisstraat 9B",
+    "Lepelkruisstraat 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lepelkruisstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000585640"
+    },
+    {
+     "address": "Lepelkruisstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000591773"
+    },
+    {
+     "address": "Lepelkruisstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000591774"
+    },
+    {
+     "address": "Lepelkruisstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000591775"
+    },
+    {
+     "address": "Lepelkruisstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000591812"
+    },
+    {
+     "address": "Lepelkruisstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000650191"
+    },
+    {
+     "address": "Lepelkruisstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000650192"
+    },
+    {
+     "address": "Lepelkruisstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000650193"
+    },
+    {
+     "address": "Lepelkruisstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000650217"
+    },
+    {
+     "address": "Lepelkruisstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000650218"
+    },
+    {
+     "address": "Lepelkruisstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000650219"
+    },
+    {
+     "address": "Lepelkruisstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000650220"
+    },
+    {
+     "address": "Lepelkruisstraat 1A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000650248"
+    },
+    {
+     "address": "Lepelkruisstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000650249"
+    },
+    {
+     "address": "Lepelkruisstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000650250"
+    },
+    {
+     "address": "Lepelkruisstraat 1D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000650251"
+    },
+    {
+     "address": "Lepelkruisstraat 3E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000650223"
+    },
+    {
+     "address": "Lepelkruisstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000591806"
+    },
+    {
+     "address": "Lepelkruisstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000591813"
+    },
+    {
+     "address": "Lepelkruisstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000650190"
+    },
+    {
+     "address": "Lepelkruisstraat 5E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000650222"
+    },
+    {
+     "address": "Lepelkruisstraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000650221"
+    }
+   ],
+   "units": 22,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180453",
+   "addresses": [
+    "Lepelkruisstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lepelkruisstraat 11-H",
+     "use": "industriefunctie",
+     "areaM2": 53,
+     "bagId": "0363010000722575"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180454",
+   "addresses": [
+    "Lepelkruisstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lepelkruisstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000722579"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012180462",
+   "addresses": [
+    "Lepelkruisstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lepelkruisstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000722582"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

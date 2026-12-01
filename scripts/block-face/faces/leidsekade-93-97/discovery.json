@@ -1,0 +1,179 @@
+{
+ "street": "Leidsekade",
+ "seed": "0363100012169470",
+ "members": [
+  "0363100012169470",
+  "0363100012168734"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012169470 (face continues: 168512 169852 169857 169856)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012165488 123.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012149855",
+   "reason": "frontage 39.6 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012169858",
+   "reason": "frontage 30.1 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012243136",
+   "reason": "frontage 37.3 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012253734",
+   "reason": "sightline to Leidsekade crosses 0363100012249036"
+  },
+  {
+   "pandId": "0363100012254560",
+   "reason": "frontage 36.8 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012168522",
+   "reason": "sightline to Leidsekade crosses 0363100012167458"
+  },
+  {
+   "pandId": "0363100012168735",
+   "reason": "frontage 46.2 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012168741",
+   "reason": "no frontage on Leidsekade: No footprint edge faces Leidsekade"
+  },
+  {
+   "pandId": "0363100012169542",
+   "reason": "frontage 34.1 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012169851",
+   "reason": "frontage 36.7 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012169853",
+   "reason": "frontage 48.4 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012169854",
+   "reason": "frontage 42.4 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012169855",
+   "reason": "frontage 31.0 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012169859",
+   "reason": "frontage 74.1 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012169860",
+   "reason": "frontage 71.6 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012173457",
+   "reason": "frontage 93.5 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012571556",
+   "reason": "sightline to Leidsekade crosses 0363100012168512"
+  },
+  {
+   "pandId": "0363100012168738",
+   "reason": "frontage 67.2 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012168737",
+   "reason": "frontage 123.5 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012173456",
+   "reason": "frontage 121.6 m from Leidsekade"
+  },
+  {
+   "pandId": "0363100012249036",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167458",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168513",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168514",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168515",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168516",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168517",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168518",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168519",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168520",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168521",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168523",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168524",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174361",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169470",
+   "alongM": 0,
+   "widthM": 5.14,
+   "eavesM": 16.55,
+   "roofMaxM": 20.21,
+   "storeys3dbag": 0,
+   "builtYear": 1888,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168734",
+   "alongM": 12.07,
+   "widthM": 16.69,
+   "eavesM": 18.04,
+   "roofMaxM": 39.51,
+   "storeys3dbag": 0,
+   "builtYear": 1900,
+   "uncertainty": []
+  }
+ ]
+}

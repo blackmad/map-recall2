@@ -1,0 +1,515 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173270",
+   "addresses": [
+    "Lindengracht 326",
+    "Lindengracht 328",
+    "Lindengracht 330",
+    "Lindengracht 332",
+    "Lindengracht 334"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 326",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000725107"
+    },
+    {
+     "address": "Lindengracht 328",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000725108"
+    },
+    {
+     "address": "Lindengracht 330",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000725109"
+    },
+    {
+     "address": "Lindengracht 332",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000725110"
+    },
+    {
+     "address": "Lindengracht 334",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000725111"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173271",
+   "addresses": [
+    "Lindengracht 304",
+    "Lindengracht 306"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 304-H",
+     "use": "industriefunctie",
+     "areaM2": 180,
+     "bagId": "0363010000725100"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168617",
+   "addresses": [
+    "Lindengracht 302C",
+    "Lindengracht 302D",
+    "Lindengracht 302F",
+    "Lindengracht 302G",
+    "Lindengracht 302H",
+    "Lindengracht 302K",
+    "Lindengracht 302L",
+    "Lindengracht 302M",
+    "Lindengracht 302N",
+    "Lindengracht 302E",
+    "Lindengracht 302A",
+    "Lindengracht 302B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 302C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000725090"
+    },
+    {
+     "address": "Lindengracht 302D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000725091"
+    },
+    {
+     "address": "Lindengracht 302F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000725092"
+    },
+    {
+     "address": "Lindengracht 302G",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000725093"
+    },
+    {
+     "address": "Lindengracht 302H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000725094"
+    },
+    {
+     "address": "Lindengracht 302K",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000725096"
+    },
+    {
+     "address": "Lindengracht 302L",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000725097"
+    },
+    {
+     "address": "Lindengracht 302M",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000725098"
+    },
+    {
+     "address": "Lindengracht 302N",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000725099"
+    },
+    {
+     "address": "Lindengracht 302E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000984493"
+    },
+    {
+     "address": "Lindengracht 302A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000725088"
+    },
+    {
+     "address": "Lindengracht 302B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000725089"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172060",
+   "addresses": [
+    "Lindengracht 300"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 300-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000725084"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720813449,
+     "lngLat": [
+      4.8815991,
+      52.37991
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "300-H",
+      "addr:postcode": "1015KN",
+      "addr:street": "Lindengracht",
+      "craft": "atelier",
+      "name": "Anna-Art",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://anna-art.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172695",
+   "addresses": [
+    "Lindengracht 280",
+    "Lindengracht 282",
+    "Lindengracht 284",
+    "Lindengracht 286",
+    "Lindengracht 288"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 280",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001041850"
+    },
+    {
+     "address": "Lindengracht 282",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001041851"
+    },
+    {
+     "address": "Lindengracht 284",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001041852"
+    },
+    {
+     "address": "Lindengracht 286",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001041853"
+    },
+    {
+     "address": "Lindengracht 288",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001041854"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172061",
+   "addresses": [
+    "Lindengracht 278"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 278-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000725079"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172703",
+   "addresses": [
+    "Lindengracht 276"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 276-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000725075"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172696",
+   "addresses": [
+    "Lindengracht 262",
+    "Lindengracht 264",
+    "Lindengracht 266A",
+    "Lindengracht 266B",
+    "Lindengracht 268A",
+    "Lindengracht 268B",
+    "Lindengracht 270",
+    "Lindengracht 272",
+    "Lindengracht 274A",
+    "Lindengracht 274B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 262",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000725065"
+    },
+    {
+     "address": "Lindengracht 264",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000725066"
+    },
+    {
+     "address": "Lindengracht 266A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000725067"
+    },
+    {
+     "address": "Lindengracht 266B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000725068"
+    },
+    {
+     "address": "Lindengracht 268A",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000725069"
+    },
+    {
+     "address": "Lindengracht 268B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000725070"
+    },
+    {
+     "address": "Lindengracht 270",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000725071"
+    },
+    {
+     "address": "Lindengracht 272",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000725072"
+    },
+    {
+     "address": "Lindengracht 274A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000725073"
+    },
+    {
+     "address": "Lindengracht 274B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000725074"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763386337,
+     "lngLat": [
+      4.8820163,
+      52.3799289
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-3972"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168614",
+   "addresses": [
+    "Lindengracht 258B",
+    "Lindengracht 258A",
+    "Lindengracht 258C",
+    "Lindengracht 260A",
+    "Lindengracht 260B",
+    "Lindengracht 260C",
+    "Lindengracht 260D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 258B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000725062"
+    },
+    {
+     "address": "Lindengracht 258A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000958418"
+    },
+    {
+     "address": "Lindengracht 260A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001034724"
+    },
+    {
+     "address": "Lindengracht 260B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001034726"
+    },
+    {
+     "address": "Lindengracht 260C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001983156"
+    },
+    {
+     "address": "Lindengracht 260D",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001983157"
+    },
+    {
+     "address": "Lindengracht 258C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000725063"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12061328451,
+     "lngLat": [
+      4.8821939,
+      52.3799512
+     ],
+     "tags": {
+      "amenity": "bicycle_parking"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169698",
+   "addresses": [
+    "Lindengracht 256"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 256-H",
+     "use": "industriefunctie",
+     "areaM2": 92,
+     "bagId": "0363010000725057"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226687811,
+     "lngLat": [
+      4.8822634,
+      52.3800237
+     ],
+     "tags": {
+      "name": "Jouw Groenteman",
+      "shop": "greengrocer"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172697",
+   "addresses": [
+    "Lindengracht 254"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 254-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000725053"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12061328450,
+     "lngLat": [
+      4.8823843,
+      52.3799836
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "street": "Marnixkade",
+ "seed": "0363100012173506",
+ "members": [
+  "0363100012173506",
+  "0363100012173509"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012174069 19.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012173509 (face continues: 571346 173511 173510 168307 168302 174909 174984 174910 173504)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012068608",
+   "reason": "frontage 65.8 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012098354",
+   "reason": "no frontage on Marnixkade: No footprint edge faces Marnixkade"
+  },
+  {
+   "pandId": "0363100012106140",
+   "reason": "frontage 65.0 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012128348",
+   "reason": "frontage 65.3 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012133347",
+   "reason": "no frontage on Marnixkade: No footprint edge faces Marnixkade"
+  },
+  {
+   "pandId": "0363100012168303",
+   "reason": "sightline to Marnixkade crosses 0363100012168307"
+  },
+  {
+   "pandId": "0363100012168304",
+   "reason": "frontage 53.5 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012168306",
+   "reason": "sightline to Marnixkade crosses 0363100012173510"
+  },
+  {
+   "pandId": "0363100012168313",
+   "reason": "frontage 53.5 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012168354",
+   "reason": "frontage 53.5 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012168356",
+   "reason": "sightline to Marnixkade crosses 0363100012174070"
+  },
+  {
+   "pandId": "0363100012168360",
+   "reason": "sightline to Marnixkade crosses 0363100012174072"
+  },
+  {
+   "pandId": "0363100012168365",
+   "reason": "sightline to Marnixkade crosses 0363100012168357"
+  },
+  {
+   "pandId": "0363100012169397",
+   "reason": "frontage 89.6 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012169398",
+   "reason": "frontage 53.5 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012169399",
+   "reason": "frontage 53.4 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173063",
+   "reason": "frontage 120.9 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173064",
+   "reason": "frontage 125.7 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173073",
+   "reason": "frontage 89.6 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173074",
+   "reason": "frontage 89.5 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173080",
+   "reason": "frontage 111.2 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173157",
+   "reason": "frontage 89.6 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173169",
+   "reason": "no frontage on Marnixkade: No footprint edge faces Marnixkade"
+  },
+  {
+   "pandId": "0363100012173172",
+   "reason": "frontage 104.1 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173173",
+   "reason": "no frontage on Marnixkade: No footprint edge faces Marnixkade"
+  },
+  {
+   "pandId": "0363100012173174",
+   "reason": "frontage 53.6 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173175",
+   "reason": "frontage 53.6 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173176",
+   "reason": "frontage 53.6 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173177",
+   "reason": "frontage 53.6 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173178",
+   "reason": "frontage 53.6 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173179",
+   "reason": "frontage 53.6 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173180",
+   "reason": "frontage 89.7 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173181",
+   "reason": "frontage 89.8 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173182",
+   "reason": "frontage 89.6 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173255",
+   "reason": "frontage 53.5 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173256",
+   "reason": "sightline to Marnixkade crosses 0363100012174067"
+  },
+  {
+   "pandId": "0363100012173257",
+   "reason": "sightline to Marnixkade crosses 0363100012168359"
+  },
+  {
+   "pandId": "0363100012173263",
+   "reason": "no frontage on Marnixkade: No footprint edge faces Marnixkade"
+  },
+  {
+   "pandId": "0363100012173264",
+   "reason": "no frontage on Marnixkade: No footprint edge faces Marnixkade"
+  },
+  {
+   "pandId": "0363100012173266",
+   "reason": "frontage 90.0 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173273",
+   "reason": "no frontage on Marnixkade: No footprint edge faces Marnixkade"
+  },
+  {
+   "pandId": "0363100012173274",
+   "reason": "no frontage on Marnixkade: No footprint edge faces Marnixkade"
+  },
+  {
+   "pandId": "0363100012173275",
+   "reason": "sightline to Marnixkade crosses 0363100012168361"
+  },
+  {
+   "pandId": "0363100012173370",
+   "reason": "sightline to Marnixkade crosses 0363100012168363"
+  },
+  {
+   "pandId": "0363100012173372",
+   "reason": "frontage 53.3 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173373",
+   "reason": "frontage 53.3 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173497",
+   "reason": "sightline to Marnixkade crosses 0363100012173502"
+  },
+  {
+   "pandId": "0363100012173503",
+   "reason": "frontage 53.3 m from Marnixkade"
+  },
+  {
+   "pandId": "0363100012173505",
+   "reason": "sightline to Marnixkade crosses 0363100012173504"
+  },
+  {
+   "pandId": "0363100012173507",
+   "reason": "sightline to Marnixkade crosses 0363100012173511"
+  },
+  {
+   "pandId": "0363100012173508",
+   "reason": "sightline to Marnixkade crosses 0363100012173511"
+  },
+  {
+   "pandId": "0363100012173512",
+   "reason": "sightline to Marnixkade crosses 0363100012173511"
+  },
+  {
+   "pandId": "0363100012174066",
+   "reason": "sightline to Marnixkade crosses 0363100012173511"
+  },
+  {
+   "pandId": "0363100012174073",
+   "reason": "sightline to Marnixkade crosses 0363100012174069"
+  },
+  {
+   "pandId": "0363100012174170",
+   "reason": "sightline to Marnixkade crosses 0363100012173506"
+  },
+  {
+   "pandId": "0363100012174171",
+   "reason": "sightline to Marnixkade crosses 0363100012571346"
+  },
+  {
+   "pandId": "0363100012174172",
+   "reason": "sightline to Marnixkade crosses 0363100012173506"
+  },
+  {
+   "pandId": "0363100012174985",
+   "reason": "sightline to Marnixkade crosses 0363100012174910"
+  },
+  {
+   "pandId": "0363100012174986",
+   "reason": "sightline to Marnixkade crosses 0363100012174984"
+  },
+  {
+   "pandId": "0363100012174987",
+   "reason": "sightline to Marnixkade crosses 0363100012174909"
+  },
+  {
+   "pandId": "0363100012174988",
+   "reason": "sightline to Marnixkade crosses 0363100012168302"
+  },
+  {
+   "pandId": "0363100012174989",
+   "reason": "sightline to Marnixkade crosses 0363100012173497"
+  },
+  {
+   "pandId": "0363100012124441",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012207164",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173506",
+   "alongM": 0,
+   "widthM": 12.68,
+   "eavesM": 13.49,
+   "roofMaxM": 16.79,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173509",
+   "alongM": 9.33,
+   "widthM": 5.99,
+   "eavesM": 13.52,
+   "roofMaxM": 16.79,
+   "storeys3dbag": 5,
+   "builtYear": 1881,
+   "uncertainty": []
+  }
+ ]
+}

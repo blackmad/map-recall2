@@ -1,0 +1,133 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172805",
+   "addresses": [
+    "Marnixstraat 8"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11992034040,
+     "lngLat": [
+      4.8822247,
+      52.3834378
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    },
+    {
+     "type": "way",
+     "id": 1219050317,
+     "lngLat": [
+      4.8820094,
+      52.3834397
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "22",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    },
+    {
+     "type": "way",
+     "id": 1219050317,
+     "lngLat": [
+      4.8820094,
+      52.3834397
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "22",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172806",
+   "addresses": [
+    "Marnixstraat 4",
+    "Marnixstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000650348"
+    },
+    {
+     "address": "Marnixstraat 4-H",
+     "use": "kantoorfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000736545"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11992034040,
+     "lngLat": [
+      4.8822247,
+      52.3834378
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168723",
+   "addresses": [
+    "Marnixstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 2",
+     "use": "logiesfunctie",
+     "areaM2": 1013,
+     "bagId": "0363010012153363"
+    },
+    {
+     "address": "Marnixkade 1",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012153364"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

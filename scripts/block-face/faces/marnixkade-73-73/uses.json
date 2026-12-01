@@ -1,0 +1,41 @@
+{
+ "street": "Marnixkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173501",
+   "addresses": [
+    "Marnixkade 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixkade 73-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000736276"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173500",
+   "addresses": [
+    "Marnixkade 73A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixkade 73A-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000736280"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

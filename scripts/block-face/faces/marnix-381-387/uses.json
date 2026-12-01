@@ -1,0 +1,108 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169936",
+   "addresses": [
+    "Marnixstraat 381"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 381-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000738155"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722147092,
+     "lngLat": [
+      4.8801008,
+      52.3657975
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "381-H",
+      "addr:postcode": "1016XR",
+      "addr:street": "Marnixstraat",
+      "amenity": "cafe",
+      "name": "De Koe",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167463",
+   "addresses": [
+    "Marnixstraat 383"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 383-O",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000738163"
+    },
+    {
+     "address": "Marnixstraat 383-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000738162"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169867",
+   "addresses": [
+    "Marnixstraat 385"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 385-O",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012096082"
+    },
+    {
+     "address": "Marnixstraat 385-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012096083"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169861",
+   "addresses": [
+    "Marnixstraat 387"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 387-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000738172"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,407 @@
+{
+ "street": "Willemsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173085",
+   "addresses": [
+    "Willemsstraat 28A",
+    "Willemsstraat 28",
+    "Willemsstraat 30",
+    "Willemsstraat 32",
+    "Willemsstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 32",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 448,
+     "bagId": "0363010000873377"
+    },
+    {
+     "address": "Willemsstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001025411"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11428833731,
+     "lngLat": [
+      4.884489,
+      52.3813341
+     ],
+     "tags": {
+      "healthcare": "speech_therapist",
+      "name": "Logopediepraktijk Jordaan",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    },
+    {
+     "type": "node",
+     "id": 11486850890,
+     "lngLat": [
+      4.884604,
+      52.3812901
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "TotalEnergies",
+      "brand:wikidata": "Q154037",
+      "capacity": "2",
+      "fee": "yes",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010352",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173087",
+   "addresses": [
+    "Willemsstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000873354"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173004",
+   "addresses": [
+    "Willemsstraat 24B",
+    "Willemsstraat 24C",
+    "Willemsstraat 24A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 24B",
+     "use": "kantoorfunctie",
+     "areaM2": 146,
+     "bagId": "0363010001044268"
+    },
+    {
+     "address": "Willemsstraat 24C",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001044269"
+    },
+    {
+     "address": "Willemsstraat 24A-3",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 440,
+     "bagId": "0363010001045130"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220104280,
+     "lngLat": [
+      4.8850613,
+      52.3814499
+     ],
+     "tags": {
+      "amenity": "dentist",
+      "healthcare": "dentist",
+      "name": "Qyom",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11486774935,
+     "lngLat": [
+      4.8849747,
+      52.3813365
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11021",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173005",
+   "addresses": [
+    "Willemsstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 22-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000873343"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720812936,
+     "lngLat": [
+      4.8852774,
+      52.3814204
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1015JD",
+      "addr:street": "Willemsstraat",
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "name": "Lucky House",
+      "opening_hours": "Th-Tu 12:00-21:30; We off",
+      "phone": "+31 20 620 9295",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://lucky-house.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173006",
+   "addresses": [
+    "Willemsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 20-H",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000873335"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173007",
+   "addresses": [
+    "Willemsstraat 18A",
+    "Willemsstraat 18B",
+    "Willemsstraat 18C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001020516"
+    },
+    {
+     "address": "Willemsstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001020517"
+    },
+    {
+     "address": "Willemsstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001020518"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173008",
+   "addresses": [
+    "Willemsstraat 14C",
+    "Willemsstraat 14A",
+    "Willemsstraat 14E",
+    "Willemsstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 16-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000873327"
+    },
+    {
+     "address": "Willemsstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010011872154"
+    },
+    {
+     "address": "Willemsstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010011872155"
+    },
+    {
+     "address": "Willemsstraat 14E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010011872156"
+    },
+    {
+     "address": "Willemsstraat 16",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 83,
+     "bagId": "0363010011872158"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220143538,
+     "lngLat": [
+      4.8854865,
+      52.3814551
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "name": "Chok Dee",
+      "opening_hours": "Th-Tu 17:00-22:00",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173009",
+   "addresses": [
+    "Willemsstraat 12",
+    "Willemsstraat 14",
+    "Willemsstraat 14B",
+    "Willemsstraat 14F",
+    "Willemsstraat 14D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 14-H",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000873316"
+    },
+    {
+     "address": "Willemsstraat 12",
+     "use": "winkelfunctie",
+     "areaM2": 37,
+     "bagId": "0363010011872152"
+    },
+    {
+     "address": "Willemsstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010011872153"
+    },
+    {
+     "address": "Willemsstraat 14F",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010011872157"
+    },
+    {
+     "address": "Willemsstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012080570"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249435",
+   "addresses": [
+    "Willemsstraat 4",
+    "Willemsstraat 6",
+    "Willemsstraat 8",
+    "Willemsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Willemsstraat 4",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012119006"
+    },
+    {
+     "address": "Willemsstraat 6",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 13,
+     "bagId": "0363010012119007"
+    },
+    {
+     "address": "Willemsstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012119008"
+    },
+    {
+     "address": "Willemsstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 163,
+     "bagId": "0363010012119009"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11416872418,
+     "lngLat": [
+      4.8857973,
+      52.3814974
+     ],
+     "tags": {
+      "female:signed": "no",
+      "male:signed": "no",
+      "name": "Coup d'état",
+      "shop": "hairdresser",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

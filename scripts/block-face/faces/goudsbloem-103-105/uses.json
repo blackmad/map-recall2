@@ -1,0 +1,109 @@
+{
+ "street": "Goudsbloemstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172491",
+   "addresses": [
+    "Goudsbloemstraat 103A",
+    "Goudsbloemstraat 103B",
+    "Goudsbloemstraat 103C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Goudsbloemdwarsstraat 18",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000550392"
+    },
+    {
+     "address": "Goudsbloemstraat 103B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000648039"
+    },
+    {
+     "address": "Goudsbloemstraat 103C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000648040"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720812326,
+     "lngLat": [
+      4.8840014,
+      52.3806036
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18",
+      "addr:postcode": "1015JZ",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "amenity": "fast_food",
+      "check_date": "2026-05-16",
+      "cuisine": "bagel",
+      "internet_access": "no",
+      "level": "0",
+      "name": "Bagelboy",
+      "opening_hours": "Mo-Fr 10:30-15:00; Sa,Su 10:00-15:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.bagelboyshop.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2720812842,
+     "lngLat": [
+      4.8840232,
+      52.3805566
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20-H",
+      "addr:postcode": "1015JZ",
+      "addr:street": "Tweede Goudsbloemdwarsstraat",
+      "name": "Saint-jean",
+      "office": "company",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172489",
+   "addresses": [
+    "Goudsbloemstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 105-H",
+     "use": "kantoorfunctie",
+     "areaM2": 17,
+     "bagId": "0363010000648041"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

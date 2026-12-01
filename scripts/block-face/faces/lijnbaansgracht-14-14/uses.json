@@ -1,0 +1,79 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172072",
+   "addresses": [
+    "Lijnbaansgracht 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 14-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000723667"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172071",
+   "addresses": [
+    "Lijnbaansgracht 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 14A-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000723671"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172075",
+   "addresses": [
+    "Lijnbaansgracht 14B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 14B-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000723675"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172074",
+   "addresses": [
+    "Lijnbaansgracht 14C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 14C-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000723679"
+    },
+    {
+     "address": "Lijnbaansgracht 14C-H",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012164298"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

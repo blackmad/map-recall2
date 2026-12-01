@@ -1,0 +1,48 @@
+{
+ "street": "Driehoekstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176872",
+   "addresses": [
+    "Driehoekstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 5",
+     "use": "industriefunctie",
+     "areaM2": 162,
+     "bagId": "0363010000626660"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176869",
+   "addresses": [
+    "Driehoekstraat 7",
+    "Driehoekstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Driehoekstraat 9",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000626661"
+    },
+    {
+     "address": "Driehoekstraat 7",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012156297"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

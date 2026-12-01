@@ -1,0 +1,381 @@
+{
+ "street": "Goudsbloemstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169668",
+   "addresses": [
+    "Goudsbloemstraat 74A",
+    "Goudsbloemstraat 74B",
+    "Goudsbloemstraat 74C",
+    "Goudsbloemstraat 74D",
+    "Goudsbloemstraat 74E",
+    "Goudsbloemstraat 74F",
+    "Goudsbloemstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 74A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000647974"
+    },
+    {
+     "address": "Goudsbloemstraat 74B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000647975"
+    },
+    {
+     "address": "Goudsbloemstraat 74C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000647976"
+    },
+    {
+     "address": "Goudsbloemstraat 74D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000647977"
+    },
+    {
+     "address": "Goudsbloemstraat 74E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000647978"
+    },
+    {
+     "address": "Goudsbloemstraat 74F",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000647979"
+    },
+    {
+     "address": "Goudsbloemstraat 76",
+     "use": "winkelfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000647980"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1584634753,
+     "lngLat": [
+      4.8841792,
+      52.380775
+     ],
+     "tags": {
+      "addr:housenumber": "76",
+      "addr:street": "Goudsbloemstraat",
+      "check_date": "2026-05-16",
+      "check_date:opening_hours": "2026-01-11",
+      "email": "Info@louman-jordaan.nl",
+      "internet_access": "no",
+      "name": "Louman",
+      "opening_hours": "Tu-Fr 09:00-17:30; Sa 08:00-16:00; Su,Mo off",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 622 0771",
+      "shop": "butcher",
+      "website": "https://www.louman-jordaan.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173319",
+   "addresses": [
+    "Goudsbloemstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000647970"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173318",
+   "addresses": [
+    "Goudsbloemstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000647966"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173320",
+   "addresses": [
+    "Goudsbloemstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001030387"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173314",
+   "addresses": [
+    "Goudsbloemstraat 60A",
+    "Goudsbloemstraat 60B",
+    "Goudsbloemstraat 60C",
+    "Goudsbloemstraat 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 60A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000647950"
+    },
+    {
+     "address": "Goudsbloemstraat 60B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000647951"
+    },
+    {
+     "address": "Goudsbloemstraat 60C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000647952"
+    },
+    {
+     "address": "Goudsbloemstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000647957"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173315",
+   "addresses": [
+    "Goudsbloemstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 58-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000647942"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173230",
+   "addresses": [
+    "Goudsbloemstraat 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 56-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000647934"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173231",
+   "addresses": [
+    "Goudsbloemstraat 52B",
+    "Goudsbloemstraat 52C",
+    "Goudsbloemstraat 52A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 52B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000647914"
+    },
+    {
+     "address": "Goudsbloemstraat 52C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000647915"
+    },
+    {
+     "address": "Goudsbloemstraat 52A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000647913"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173232",
+   "addresses": [
+    "Goudsbloemstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000647907"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169121",
+   "addresses": [
+    "Goudsbloemstraat 46",
+    "Goudsbloemstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 48-H",
+     "use": "industriefunctie,overige gebruiksfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012171791"
+    },
+    {
+     "address": "Goudsbloemstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010001039138"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172083",
+   "addresses": [
+    "Goudsbloemstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000647892"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172084",
+   "addresses": [
+    "Goudsbloemstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000647887"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173124",
+   "addresses": [
+    "Goudsbloemstraat 38C",
+    "Goudsbloemstraat 38",
+    "Goudsbloemstraat 38A",
+    "Goudsbloemstraat 38B",
+    "Goudsbloemstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012571300"
+    },
+    {
+     "address": "Goudsbloemstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001026113"
+    },
+    {
+     "address": "Goudsbloemstraat 38",
+     "use": "kantoorfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001026112"
+    },
+    {
+     "address": "Goudsbloemstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012571298"
+    },
+    {
+     "address": "Goudsbloemstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012571299"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173123",
+   "addresses": [
+    "Goudsbloemstraat 36B",
+    "Goudsbloemstraat 36A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000548058"
+    },
+    {
+     "address": "Goudsbloemstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000647876"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

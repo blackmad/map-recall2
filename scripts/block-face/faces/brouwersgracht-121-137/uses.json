@@ -1,0 +1,182 @@
+{
+ "street": "Brouwersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176444",
+   "addresses": [
+    "Brouwersgracht 121"
+   ],
+   "groundUnits": [
+    {
+     "address": "Goudsbloemstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000647787"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176380",
+   "addresses": [
+    "Brouwersgracht 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 123-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010010914366"
+    },
+    {
+     "address": "Brouwersgracht 123-H",
+     "use": "kantoorfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012157284"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176382",
+   "addresses": [
+    "Brouwersgracht 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 125-H",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000596987"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176381",
+   "addresses": [
+    "Brouwersgracht 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 127-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000947516"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176383",
+   "addresses": [
+    "Brouwersgracht 129"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 129-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000597003"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176384",
+   "addresses": [
+    "Brouwersgracht 131"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 131-O",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010003696130"
+    },
+    {
+     "address": "Brouwersgracht 131-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010003696131"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176430",
+   "addresses": [
+    "Brouwersgracht 133"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 133",
+     "use": "woonfunctie",
+     "areaM2": 154,
+     "bagId": "0363010001994269"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176387",
+   "addresses": [
+    "Brouwersgracht 135"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 135-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000944600"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176442",
+   "addresses": [
+    "Brouwersgracht 137"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 137-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000597021"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11237949044,
+     "lngLat": [
+      4.8862682,
+      52.3814098
+     ],
+     "tags": {
+      "name": "7th heaven",
+      "shop": "cannabis",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

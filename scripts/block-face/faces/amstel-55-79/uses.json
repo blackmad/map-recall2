@@ -1,0 +1,328 @@
+{
+ "street": "Amstel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181761",
+   "addresses": [
+    "Amstel 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 55-H",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010001001830"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181760",
+   "addresses": [
+    "Amstel 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 57",
+     "use": "woonfunctie",
+     "areaM2": 444,
+     "bagId": "0363010000818718"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181759",
+   "addresses": [
+    "Amstel 59",
+    "Amstel 59C",
+    "Amstel 59B",
+    "Amstel 59A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 59",
+     "use": "woonfunctie",
+     "areaM2": 470,
+     "bagId": "0363010000566587"
+    },
+    {
+     "address": "Amstel 59C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012607744"
+    },
+    {
+     "address": "Amstel 59B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012607743"
+    },
+    {
+     "address": "Amstel 59A",
+     "use": "woonfunctie",
+     "areaM2": 226,
+     "bagId": "0363010012607742"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181758",
+   "addresses": [
+    "Amstel 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 61-H",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010000994543"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181757",
+   "addresses": [
+    "Amstel 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 63-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000566592"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181753",
+   "addresses": [
+    "Amstel 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 65",
+     "use": "woonfunctie",
+     "areaM2": 290,
+     "bagId": "0363010000566596"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171622",
+   "addresses": [
+    "Amstel 67A",
+    "Amstel 67B",
+    "Amstel 67C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 67A",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000566597"
+    },
+    {
+     "address": "Amstel 67B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000566598"
+    },
+    {
+     "address": "Amstel 67C",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000566599"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171618",
+   "addresses": [
+    "Amstel 69B",
+    "Amstel 69C",
+    "Amstel 69D",
+    "Amstel 69A",
+    "Amstel 69E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 69B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000566603"
+    },
+    {
+     "address": "Amstel 69C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000566612"
+    },
+    {
+     "address": "Amstel 69D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000566613"
+    },
+    {
+     "address": "Amstel 69A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001001828"
+    },
+    {
+     "address": "Amstel 69E",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001001829"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183112",
+   "addresses": [
+    "Amstel 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 71-O",
+     "use": "kantoorfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000566615"
+    },
+    {
+     "address": "Amstel 71-H",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000566614"
+    },
+    {
+     "address": "Amstel 71-H",
+     "use": "woonfunctie",
+     "areaM2": 212,
+     "bagId": "0363010012587386"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183111",
+   "addresses": [
+    "Amstel 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 73-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000566619"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2742812455,
+     "lngLat": [
+      4.9031156,
+      52.3639124
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73-H",
+      "addr:postcode": "1018EK",
+      "addr:street": "Amstel",
+      "name": "Skinny Bridge",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "tourism": "guest_house",
+      "website": "https://eatbu.nl/skinny-bridge-boutique-stay-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012183110",
+   "addresses": [
+    "Amstel 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 75-H",
+     "use": "woonfunctie",
+     "areaM2": 244,
+     "bagId": "0363010000944692"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183114",
+   "addresses": [
+    "Amstel 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 77",
+     "use": "woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010001021791"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183113",
+   "addresses": [
+    "Amstel 79B",
+    "Amstel 79A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 79B",
+     "use": "woonfunctie",
+     "areaM2": 175,
+     "bagId": "0363010001021789"
+    },
+    {
+     "address": "Amstel 79A",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010010953740"
+    },
+    {
+     "address": "Nieuwe Kerkstraat 1-H",
+     "use": "kantoorfunctie",
+     "areaM2": 49,
+     "bagId": "0363010010953741"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

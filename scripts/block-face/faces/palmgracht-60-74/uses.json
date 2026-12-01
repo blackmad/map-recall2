@@ -1,0 +1,205 @@
+{
+ "street": "Palmgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172079",
+   "addresses": [
+    "Palmgracht 74G",
+    "Palmgracht 74H",
+    "Palmgracht 74K",
+    "Palmgracht 74A",
+    "Palmgracht 74B",
+    "Palmgracht 74C",
+    "Palmgracht 74D",
+    "Palmgracht 74E",
+    "Palmgracht 74F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 74G",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993424"
+    },
+    {
+     "address": "Palmgracht 74H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993425"
+    },
+    {
+     "address": "Palmgracht 74K",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993426"
+    },
+    {
+     "address": "Lijnbaansgracht 15A",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000993341"
+    },
+    {
+     "address": "Lijnbaansgracht 15B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000993342"
+    },
+    {
+     "address": "Lijnbaansgracht 15C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000993343"
+    },
+    {
+     "address": "Palmgracht 74A",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993359"
+    },
+    {
+     "address": "Palmgracht 74B",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993364"
+    },
+    {
+     "address": "Palmgracht 74C",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993367"
+    },
+    {
+     "address": "Palmgracht 74D",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993369"
+    },
+    {
+     "address": "Palmgracht 74E",
+     "use": "industriefunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993372"
+    },
+    {
+     "address": "Palmgracht 74F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000993375"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172077",
+   "addresses": [
+    "Palmgracht 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 68",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000992457"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172078",
+   "addresses": [
+    "Palmgracht 66A",
+    "Palmgracht 66B",
+    "Palmgracht 66C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 66A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001024652"
+    },
+    {
+     "address": "Palmgracht 66B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001024653"
+    },
+    {
+     "address": "Palmgracht 66C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001024654"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168720",
+   "addresses": [
+    "Palmgracht 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 64-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000770928"
+    },
+    {
+     "address": "Palmgracht 64-H",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012120485"
+    },
+    {
+     "address": "Palmgracht 64-H",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010012581824"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172573",
+   "addresses": [
+    "Palmgracht 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 62-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000770922"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176772",
+   "addresses": [
+    "Palmgracht 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Palmgracht 60-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000770910"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

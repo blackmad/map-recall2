@@ -1,0 +1,395 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169919",
+   "addresses": [
+    "Marnixstraat 397"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 397-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000738198"
+    },
+    {
+     "address": "Marnixstraat 397-1",
+     "use": "logiesfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000738199"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1297124289,
+     "lngLat": [
+      4.8805861,
+      52.364967
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "397-H",
+      "addr:postcode": "1017PJ",
+      "addr:street": "Marnixstraat",
+      "name": "Weber Studios",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "stars": "2",
+      "tourism": "hotel",
+      "website": "https://www.hotelweber.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10840187866,
+     "lngLat": [
+      4.8805901,
+      52.3649575
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "397-H",
+      "addr:postcode": "1017PJ",
+      "addr:street": "Marnixstraat",
+      "amenity": "bar",
+      "contact:facebook": "https://www.facebook.com/weberLux/",
+      "contact:instagram": "https://www.instagram.com/weber_lux/",
+      "name": "Bar Weber",
+      "opening_hours": "Su-Th 16:00-03:00; Fr-Sa 16:00-04:00",
+      "website": "https://www.barweber.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169873",
+   "addresses": [
+    "Marnixstraat 399C",
+    "Marnixstraat 399D",
+    "Marnixstraat 399E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 399C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000941434"
+    },
+    {
+     "address": "Marnixstraat 399D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000941435"
+    },
+    {
+     "address": "Marnixstraat 399E",
+     "use": "woonfunctie",
+     "areaM2": 221,
+     "bagId": "0363010011048055"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169542",
+   "addresses": [
+    "Marnixstraat 401",
+    "Marnixstraat 401A",
+    "Marnixstraat 401B",
+    "Marnixstraat 401C",
+    "Marnixstraat 401D",
+    "Marnixstraat 403"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 401-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000738204"
+    },
+    {
+     "address": "Marnixstraat 403-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000738207"
+    },
+    {
+     "address": "Marnixstraat 403-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 219,
+     "bagId": "0363010003692110"
+    },
+    {
+     "address": "Marnixstraat 401A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012081377"
+    },
+    {
+     "address": "Marnixstraat 401B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012081378"
+    },
+    {
+     "address": "Marnixstraat 401C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012081379"
+    },
+    {
+     "address": "Marnixstraat 401D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012081380"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036819,
+     "lngLat": [
+      4.8807152,
+      52.3648521
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "403-H",
+      "addr:postcode": "1017PJ",
+      "addr:street": "Marnixstraat",
+      "amenity": "bar",
+      "contact:facebook": "WeberLUX",
+      "contact:instagram": "weber_lux",
+      "email": "info@weberlux.nl",
+      "name": "Lux",
+      "opening_hours": "Su-Th 15:00-03:00, Fr,Sa 15:00-04:00",
+      "phone": "+31 6 34142337",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.barlux.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168735",
+   "addresses": [
+    "Marnixstraat 405",
+    "Marnixstraat 407",
+    "Marnixstraat 409",
+    "Marnixstraat 411",
+    "Marnixstraat 413"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 234A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1961,
+     "bagId": "0363010000724220"
+    },
+    {
+     "address": "Lijnbaansgracht 235A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000724222"
+    },
+    {
+     "address": "Marnixstraat 411",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 85,
+     "bagId": "0363010003696751"
+    },
+    {
+     "address": "Marnixstraat 413",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 2655,
+     "bagId": "0363010003696752"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10796854092,
+     "lngLat": [
+      4.8808832,
+      52.3646981
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "description": "Opens until 23:00 on days on which there is an evening event at Melkweg",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Milk",
+      "opening_hours": "Tu-Su 11:00-19:00",
+      "website": "https://www.melkweg.nl/nl/milk/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 267565714,
+     "lngLat": [
+      4.8811238,
+      52.3647924
+     ],
+     "tags": {
+      "addr:housenumber": "234a",
+      "addr:postcode": "1017PH",
+      "addr:street": "Lijnbaansgracht",
+      "amenity": "theatre",
+      "building": "yes",
+      "contact:facebook": "melkwegamsterdam",
+      "contact:instagram": "melkwegamsterdam",
+      "contact:twitter": "melkweg",
+      "email": "info@melkweg.nl",
+      "name": "Melkweg",
+      "name:en": "Melkweg",
+      "name:ko": "밀키웨이",
+      "name:nl": "Melkweg",
+      "phone": "+31 20 531 8181",
+      "ref:bag": "0363100012168735",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1905",
+      "website": "https://www.melkweg.nl",
+      "wikidata": "Q60481",
+      "wikimedia_commons": "Category:Melkweg",
+      "wikipedia": "nl:Melkweg (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 267565714,
+     "lngLat": [
+      4.8811238,
+      52.3647924
+     ],
+     "tags": {
+      "addr:housenumber": "234a",
+      "addr:postcode": "1017PH",
+      "addr:street": "Lijnbaansgracht",
+      "amenity": "theatre",
+      "building": "yes",
+      "contact:facebook": "melkwegamsterdam",
+      "contact:instagram": "melkwegamsterdam",
+      "contact:twitter": "melkweg",
+      "email": "info@melkweg.nl",
+      "name": "Melkweg",
+      "name:en": "Melkweg",
+      "name:ko": "밀키웨이",
+      "name:nl": "Melkweg",
+      "phone": "+31 20 531 8181",
+      "ref:bag": "0363100012168735",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1905",
+      "website": "https://www.melkweg.nl",
+      "wikidata": "Q60481",
+      "wikimedia_commons": "Category:Melkweg",
+      "wikipedia": "nl:Melkweg (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169859",
+   "addresses": [
+    "Marnixstraat 415",
+    "Marnixstraat 417"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 415",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 420,
+     "bagId": "0363010000738228"
+    },
+    {
+     "address": "Marnixstraat 417-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000738229"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2730036868,
+     "lngLat": [
+      4.8811004,
+      52.3645482
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "415",
+      "addr:postcode": "1017PK",
+      "addr:street": "Marnixstraat",
+      "name": "La Bohème",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.la-boheme-amsterdam.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2730036871,
+     "lngLat": [
+      4.8811616,
+      52.3645128
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "417-H",
+      "addr:postcode": "1017PK",
+      "addr:street": "Marnixstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "delivery": "no",
+      "diet:vegetarian": "yes",
+      "drive_through": "no",
+      "indoor_seating": "yes",
+      "name": "Fantasia Trattoria",
+      "outdoor_seating": "no",
+      "website": "https://www.trattoriafantasia.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

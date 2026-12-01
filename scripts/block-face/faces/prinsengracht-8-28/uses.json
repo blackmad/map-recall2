@@ -1,0 +1,185 @@
+{
+ "street": "Nieuwe Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170848",
+   "addresses": [
+    "Nieuwe Prinsengracht 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 28-H",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000757617"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170841",
+   "addresses": [
+    "Nieuwe Prinsengracht 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 26-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000757612"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170842",
+   "addresses": [
+    "Nieuwe Prinsengracht 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 24-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000757606"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183085",
+   "addresses": [
+    "Nieuwe Prinsengracht 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 22-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000757601"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183084",
+   "addresses": [
+    "Nieuwe Prinsengracht 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 20-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000757594"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183088",
+   "addresses": [
+    "Nieuwe Prinsengracht 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 18-H",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000757585"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183087",
+   "addresses": [
+    "Nieuwe Prinsengracht 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 16-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000757580"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183089",
+   "addresses": [
+    "Nieuwe Prinsengracht 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 14-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000757573"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181821",
+   "addresses": [
+    "Nieuwe Prinsengracht 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 12-H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000757565"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012183090",
+   "addresses": [
+    "Nieuwe Prinsengracht 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 10-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000757559"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170770",
+   "addresses": [
+    "Nieuwe Prinsengracht 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Prinsengracht 8-H",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000757552"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

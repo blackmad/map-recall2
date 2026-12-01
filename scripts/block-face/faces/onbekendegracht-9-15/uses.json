@@ -1,0 +1,73 @@
+{
+ "street": "Onbekendegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181826",
+   "addresses": [
+    "Onbekendegracht 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Onbekendegracht 9-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000761446"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181824",
+   "addresses": [
+    "Onbekendegracht 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Onbekendegracht 11-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000761450"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181827",
+   "addresses": [
+    "Onbekendegracht 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Onbekendegracht 13-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000992652"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170846",
+   "addresses": [
+    "Onbekendegracht 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Onbekendegracht 15-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000761458"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

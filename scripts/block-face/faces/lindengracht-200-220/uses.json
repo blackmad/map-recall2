@@ -1,0 +1,190 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168661",
+   "addresses": [
+    "Lindengracht 220"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 220-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001172167"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168662",
+   "addresses": [
+    "Lindengracht 218"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 218-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000725001"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168663",
+   "addresses": [
+    "Lindengracht 216"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 216-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000724996"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168666",
+   "addresses": [
+    "Lindengracht 214"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 214-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724990"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168667",
+   "addresses": [
+    "Lindengracht 212"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 212-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000724984"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168664",
+   "addresses": [
+    "Lindengracht 210"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 210-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000724979"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168665",
+   "addresses": [
+    "Lindengracht 208"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 208-H",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010000965910"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172465",
+   "addresses": [
+    "Lindengracht 206"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 206-H",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000724952"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172512",
+   "addresses": [
+    "Lindengracht 200",
+    "Lindengracht 204A",
+    "Lindengracht 204"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 200",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 162,
+     "bagId": "0363010003701547"
+    },
+    {
+     "address": "Lindengracht 204A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 311,
+     "bagId": "0363010003701548"
+    },
+    {
+     "address": "Lindengracht 204",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010003701549"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11239893769,
+     "lngLat": [
+      4.8835014,
+      52.3801918
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "204",
+      "addr:postcode": "1015KL",
+      "addr:street": "Lindengracht",
+      "amenity": "community_centre",
+      "community_centre:for": "child;juvenile",
+      "name": "Ouder- en Kindteam Centrum West",
+      "opening_hours": "Mo-Fr 08:30-17:00",
+      "website": "https://oktamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}
