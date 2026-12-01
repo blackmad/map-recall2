@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {corniceProfile, festoonPoints, quoinBlocks, stoopSteps} from './canal-front-kit';
+import {corniceProfile, dropOutline, festoonPoints, quoinBlocks, scrollOutline, stoopSteps, swagOutline} from './canal-front-kit';
 
 test('cornice layers stack to the full height and reach the projection at the corona', () => {
   const L = corniceProfile(0.9, 0.7);
@@ -47,4 +47,19 @@ test('splitWallsAt cuts a wall crossing the plane into two that share the cut', 
   const xs = out.filter(s => s.type === 'WallSurface').map(s => s.rings[0].map(p => p[0]));
   assert.deepEqual(xs.map(x => [Math.min(...x), Math.max(...x)]), [[0, 4], [4, 10]]);
   assert.deepEqual(splitWallsAt([wall], F, 12), [wall]);
+});
+
+test('relief outlines: scroll band spans its box, swag sags in the middle, drop tapers to a point', () => {
+  const s = scrollOutline(0.4, 1.0, 0.12);
+  const xs = s.band.map(p => p[0]), ys = s.band.map(p => p[1]);
+  assert.ok(Math.min(...ys) < 0 && Math.max(...ys) > 1.0 - 1e-9, 'band covers the rise');
+  assert.ok(Math.min(...xs) > -0.1 && Math.max(...xs) < 0.5);
+  assert.deepEqual(s.volutes.map(v => [v[0], v[1]]), [[0, 0], [0.4, 1.0]]);
+  const w = swagOutline(1.5, 0.3, 0.14);
+  const mid = w[6], end = w[0];
+  assert.ok(mid[1] < end[1] - 0.29, 'sags by the drop');
+  assert.ok(w.every(p => p[0] >= 0 && p[0] <= 1.5));
+  const d = dropOutline(0.4, 1.0);
+  assert.equal(Math.min(...d.map(p => p[1])), -1);
+  assert.ok(Math.abs(Math.max(...d.map(p => p[0])) - 0.2) < 1e-9 && Math.abs(Math.min(...d.map(p => p[0])) + 0.2) < 1e-9, 'symmetric');
 });

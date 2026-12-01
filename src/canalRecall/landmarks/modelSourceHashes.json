@@ -1,5 +1,5 @@
 {
-  "toolchain": "67167ab8f24da18006ea77d130ef5b95794db5756603d05485a18f837e3a09bd",
+  "toolchain": "1d96ee7e82f18bb791cbcd012319693ca4c0027ef7e22772a2c01fbc52f2b7f0",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -223,8 +223,8 @@
     "hemp-gallery": "90e91c597bd63087c77ab5c6efb17b417477cd9bac291b95909faa4f4152ed8d",
     "henrick-de-keijser-buurtgebouw": "b5f768b9150c9fbf908208921c1525b1ff78313d827ef856575fcf8992f9db9a",
     "herengracht-179": "d9685c9289906e412a9454acbafc3c88fde95c774d568cbb3fe19953f5b01134",
-    "herengracht-475": "178ec325709f48d713ee98fd22c2135f056d503b3cc2570c9263a93a7582c790",
-    "herengracht-476": "86fb2d0b1b26cc6f45f5f70747bef5ea912a55c334a66f675752e7feeda9cd82",
+    "herengracht-475": "47ee3ebc606498d2c18dacafd5c12eec417377067b039b289e65c9cf4ba262a6",
+    "herengracht-476": "d7b30c512708ce2fa98b7337e71f4edea87ab905a1ffe5ccfeee544a5ed45208",
     "herepoort-bergpoort": "c4f3722a9a678c28dad02071480e8f26ed4e51c13a4319c451a9cd0248c41896",
     "het-nieuwe-huis": "3e0db2467e0a149ee7970d34e936497250bd4b9b11eec22bdcd38d1b39731e7f",
     "het-schip": "d6f8ab26bae6ba001ec7c1ce1f666f73d18ea0d60bea7f2c7ab32bdfb3f720d6",
@@ -298,7 +298,7 @@
     "kiosk-stubbes-haring": "8e674ed0e5462d5a8a862d7cddf8f5cc03076f862bfd1f14abf51e4529a764e7",
     "klapmutsenveem-30": "c56da98139a982672690be0dcbfe6b0919dff9f14cc29fe7fa0d0ffca4df308a",
     "kleine-komedie": "16473f70d1d50b983a8224e31b548a90e4d9e2c734c838169916d0dc72739201",
-    "kleine-trippenhuis": "293de1caf5f40c96a08fdfa1813cd9f2230ced40fa2b069930d0e7f4197e6a51",
+    "kleine-trippenhuis": "125da76dd3c5c934dd58ad0535c791670f79dba0f722998c3d7d03be0d8a6caf",
     "klimhal": "89258deb527433831fb024c9d94858c253b80e599dd34c205d416e30c2a4f4f8",
     "klimmuur-centraal": "2c0cefcce838634d7f8180fa235d0f998443b4a5d242d497a2637ab3277036c7",
     "koetshuis-keizersgracht-607": "8d9256dc052de8545e253839776fbf251b89d0e129f15e4a9e151fb32c4ff49f",

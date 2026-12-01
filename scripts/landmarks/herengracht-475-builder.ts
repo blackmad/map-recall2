@@ -3,7 +3,7 @@ import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
 import {getSink, poly, put, ringFrame, setSink, slab, disc, type Frame} from './nearbar-kit';
 import {reshapeShell} from './shell-gable-fit';
-import {splitWallsAt, balustradeRun, cartouche, cornice, festoon, lumps, quoins, sash, stoop, urn} from './canal-front-kit';
+import {splitWallsAt, balustradeRun, cartouche, cornice, dropPlate, quoins, sash, scrollPlate, stoop, swagPlate, urn} from './canal-front-kit';
 import source from './herengracht-475-footprints.json';
 
 /**
@@ -105,9 +105,9 @@ function front475(b: BuildingTools) {
   }
   // ---- windows: tall sashes of small panes, diminishing upward ----
   for (const t of BAYS) {
-    const o = outAt(t), opt = {frame: 'white', surround: 'stone', surW: 0.14, surD: 0.07, out: o} as const;
+    const o = outAt(t), opt = {frame: 'white', surround: 'stone', surW: 0.14, surD: 0.07, out: o, bar: 0.045} as const;
     if (t !== C) sash(b, F, t, Y.bel[0], Y.bel[1], 1.45, {...opt, cols: 3, rows: 7, meeting: 4});
-    sash(b, F, t, Y.first[0], Y.first[1], 1.45, {...opt, cols: 3, rows: 6, meeting: 3});
+    sash(b, F, t, Y.first[0], Y.first[1], 1.45, t === C ? {...opt, surW: 0.22, surD: 0.1, ears: true, cols: 3, rows: 6, meeting: 3} : {...opt, cols: 3, rows: 6, meeting: 3});
     sash(b, F, t, Y.second[0], Y.second[1], 1.45, {...opt, cols: 3, rows: 4, ears: t === C, sill: t === C ? 'stone' : false});
     if (t !== C) S(t, Y.second[0] - 0.12, 1.75, 0.12, 0.16, 'stone', o);
     if (t !== C) sash(b, F, t, Y.friezeWin[0], Y.friezeWin[1], 0.8, {frame: 'white', cols: 3, rows: 1, sill: false, surround: 'stone', surW: 0.08, surD: 0.05});
@@ -122,14 +122,21 @@ function front475(b: BuildingTools) {
     // door pilasters on pedestals, a scroll console for a capital
     S(C + s * 1.2, Y.landing, 0.5, 4.05, 0.18, 'stone', ROUT);
     S(C + s * 1.2, Y.landing, 0.62, 0.45, 0.24, 'stone', ROUT);
-    lumps(b, F, C + s * 1.2, 6.55, ROUT + 0.1, [[0, 0.1, 0.24, 1, 1.4, 0.7], [s * 0.05, -0.25, 0.16, 1, 1, 0.8]], 'stone');
-    // hanging trophies (drapery, shields and leafwork) flanking the first-floor middle window
-    S(C + s * 1.18, Y.first[0] + 0.1, 0.42, 2.75, 0.06, 'stone', ROUT);
-    lumps(b, F, C + s * 1.18, Y.first[0], ROUT + 0.02, [[0, 0.75, 0.26, 0.9, 2.4, 0.4], [0, 2.05, 0.24, 1.1, 1.8, 0.45]], 'stone');
+    // scroll console carrying the door hood
+    S(C + s * 1.2, 6.0, 0.4, 0.82, 0.2, 'stone', ROUT);
+    scrollPlate(b, F, C + s * 1.32, 6.05, 0.24, 0.72, 0.16, -s as -1 | 1, 0.1, 'stone', ROUT + 0.2);
+    // hanging trophies flanking the first-floor middle window: a mask-and-ribbon drop from the window head, a second
+    // smaller drop under it, on a sunk panel (photo: 8.1-10.8 m)
+    S(C + s * 1.2, Y.first[0] + 0.1, 0.46, 2.75, 0.06, 'stone', ROUT);
+    dropPlate(b, F, C + s * 1.2, 10.8, 0.5, 1.75, 0.09, 'stone', ROUT + 0.06);
+    dropPlate(b, F, C + s * 1.2, 8.95, 0.36, 0.8, 0.08, 'stone', ROUT + 0.06);
   }
   // hood over the door: a cornice on the consoles, a scrolled cartouche over it, under the first-floor window
   S(C, 6.82, 3.1, 0.24, 0.42, 'stone', ROUT);
   cartouche(b, F, C, 7.55, 1.5, 0.75, 'stone', ROUT + 0.05);
+  swagPlate(b, F, C - 0.9, C + 0.9, 7.2, 0.18, 0.12, 0.07, 'stone', ROUT + 0.05);
+  // the moulded hood over the first-floor middle window
+  S(C, Y.first[1] + 0.22, 2.0, 0.2, 0.3, 'stone', ROUT);
   // the second-floor middle window's head: a small cartouche in the frieze
   cartouche(b, F, C, Y.architrave + 0.45, 1.0, 0.62, 'stone', 0.05);
   // ---- entablature: architrave, triglyph frieze with consoles, the crowning cornice ----
@@ -171,16 +178,16 @@ function crest(b: BuildingTools) {
   poly(b, F, C, y0 + 0.9, [[-2.8, 0], [2.8, 0], [2.6, 0.55], [2.05, 0.75], [1.75, 2.0], [1.35, 2.15], [1.1, 2.75], [0.55, 3.05], [0.3, 3.95], [-0.3, 3.95], [-0.55, 3.05], [-1.1, 2.75], [-1.35, 2.15], [-1.75, 2.0], [-2.05, 0.75], [-2.6, 0.55]], 0.32, 'stone', -0.05);
   // relief layer: the arms cartouche and its frame
   cartouche(b, F, C, y0 + 2.0, 1.7, 2.1, 'stone', 0.27);
-  for (const s of [-1, 1]) {
-    // C-scrolls rolling out from the cartouche foot
-    put(b, F, new T.CylinderGeometry(0.4, 0.4, 0.4, 10).rotateX(Math.PI / 2), C + s * 1.35, y0 + 1.3, 0.47, 'stone');
+  for (const s of [-1, 1] as const) {
+    // C-scrolls rolling out from the cartouche foot, as flat plates
+    scrollPlate(b, F, C + s * 0.85, y0 + 1.0, 0.95, 0.9, 0.3, s, 0.12, 'stone', 0.27);
     poly(b, F, C + s * 1.9, y0 + 0.9, [[-0.7, 0], [0.7, 0], [0.45, 0.9], [0.1, 1.15], [-0.35, 0.8]].map(([x, y]) => [s * x, y]) as [number, number][], 0.22, 'stone', 0.27);
-    // side peaks: a flattened trophy and a small urn
-    lumps(b, F, C + s * 1.45, y0 + 2.55, 0.27, [[0, 0, 0.36, 1, 1.4, 0.4]], 'stone', 8);
+    // side peaks: a trophy of flags and a shield as one shaped plate, and a small urn
+    poly(b, F, C + s * 1.45, y0 + 2.1, ([[-0.35, 0], [0.35, 0], [0.42, 0.35], [0.25, 0.55], [0.3, 0.85], [0.05, 0.95], [-0.15, 0.8], [-0.4, 0.6], [-0.3, 0.3]] as [number, number][]).map(([x, y]) => [s * x, y] as [number, number]), 0.12, 'stone', 0.27);
     urn(b, F, C + s * 1.45, y0 + 3.0, 0.55, 'stone', 0.1);
   }
-  // top: leafwork crown and the flame finial
-  lumps(b, F, C, y0 + 3.6, 0.27, [[0, 0, 0.42, 1.1, 1.0, 0.4]], 'stone', 8);
+  // top: a leafwork crown plate and the flame finial
+  poly(b, F, C, y0 + 3.35, [[-0.5, 0], [0.5, 0], [0.42, 0.25], [0.22, 0.4], [0.28, 0.6], [0, 0.7], [-0.28, 0.6], [-0.22, 0.4], [-0.42, 0.25]], 0.14, 'stone', 0.27);
   urn(b, F, C, y0 + 4.0, 0.9, 'stone', 0.0, true);
 }
 

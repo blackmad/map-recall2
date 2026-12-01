@@ -117391,6 +117391,7 @@
   },
   "bagYear": 1696,
   "materialOverrides": {
+   "stone": "#e9e6dc",
    "white": "#e9e6dc",
    "brick": "#7a4a3c",
    "glass": "#2f3a44",

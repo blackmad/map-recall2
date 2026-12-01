@@ -182,8 +182,8 @@ export function lumps(b: BuildingTools, F: Frame, t: number, y: number, out: num
 }
 
 /**
- * Cartouche: an oval shield (coat of arms field) in a scrolled frame, centred at (t, y), w x h. The field stands 8 cm
- * proud of a frame ring; leaf lumps round the ring and a small crown on top.
+ * Cartouche: an oval shield (coat of arms field) in a scrolled frame, centred at (t, y), w x h: a frame ring 16 cm deep,
+ * the field 10 cm, flat C-scroll plates rolling out of both sides and a shell plate on top.
  */
 export function cartouche(b: BuildingTools, F: Frame, t: number, y: number, w: number, h: number, col: Col, out: number, field: Col = col) {
   const ring = new T.Shape(); ring.absellipse(0, 0, w / 2, h / 2, 0, Math.PI * 2, false, 0);
@@ -191,9 +191,9 @@ export function cartouche(b: BuildingTools, F: Frame, t: number, y: number, w: n
   put(b, F, new T.ExtrudeGeometry(ring, {depth: 0.16, bevelEnabled: false, curveSegments: 8}), t, y, out, col);
   const sh = new T.Shape(); sh.absellipse(0, 0, w * 0.36, h * 0.38, 0, Math.PI * 2, false, 0);
   put(b, F, new T.ExtrudeGeometry(sh, {depth: 0.1, bevelEnabled: false, curveSegments: 8}), t, y, out, field);
-  const k = Math.min(w, h);
-  lumps(b, F, t, y, out + 0.05, [[-w * 0.52, h * 0.25, k * 0.16, 1, 1.4, 0.6], [w * 0.52, h * 0.25, k * 0.16, 1, 1.4, 0.6], [-w * 0.5, -h * 0.3, k * 0.14, 1, 1.2, 0.6], [w * 0.5, -h * 0.3, k * 0.14, 1, 1.2, 0.6], [0, -h * 0.55, k * 0.13, 1.4, 1, 0.6]], col);
-  poly(b, F, t, y + h * 0.46, [[-w * 0.2, 0], [w * 0.2, 0], [w * 0.24, h * 0.16], [w * 0.1, h * 0.1], [0, h * 0.2], [-w * 0.1, h * 0.1], [-w * 0.24, h * 0.16]], 0.12, col, out + 0.02);
+  // C-scrolls rolling out of the frame on both sides (flat plates), a shell plate on top
+  for (const s of [-1, 1] as const) scrollPlate(b, F, t + s * w * 0.42, y - h * 0.42, w * 0.22, h * 0.7, Math.min(w, h) * 0.13, s, 0.08, col, out + 0.02);
+  poly(b, F, t, y + h * 0.42, [[-w * 0.24, 0], [w * 0.24, 0], [w * 0.2, h * 0.12], [w * 0.1, h * 0.2], [0, h * 0.24], [-w * 0.1, h * 0.2], [-w * 0.2, h * 0.12]], 0.12, col, out + 0.02);
 }
 
 /** Round window (oeil-de-boeuf / oculus) with radial glazing bars and a moulded ring. */
@@ -231,4 +231,61 @@ export function splitWallsAt(surfaces: Surf[], F: Frame, t: number): Surf[] {
     }
   }
   return out;
+}
+
+/*
+ * Low-relief carving as shaped plates (2026-12-01 review: ellipsoid clusters read as eggs or beads at street distance).
+ * Carved stone on these fronts reads as a silhouette with one or two depth steps, so each ornament is an outline
+ * extruded a few centimetres, with at most a raised inner plate. Outlines are pure and unit-tested.
+ */
+type P2 = [number, number];
+
+/**
+ * S-scroll band from (0, 0) to (w, h): a smoothstep centreline, the band `th` thick at the foot tapering to half at the
+ * head, as one closed outline; `volutes` are the rolled ends [x, y, r]. Mirror x for the other side. Pure.
+ */
+export function scrollOutline(w: number, h: number, th: number, n = 12): {band: P2[]; volutes: [number, number, number][]} {
+  const c = (u: number): P2 => [w * u, h * (3 * u * u - 2 * u * u * u)];
+  const left: P2[] = [], right: P2[] = [];
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, [x, y] = c(u), [x2, y2] = c(Math.min(1, u + 1e-3)), [x1, y1] = c(Math.max(0, u - 1e-3));
+    const tx = x2 - x1, ty = y2 - y1, L = Math.hypot(tx, ty) || 1, nx = -ty / L, ny = tx / L, k = th * (1 - 0.5 * u) / 2;
+    left.push([x + nx * k, y + ny * k]); right.push([x - nx * k, y - ny * k]);
+  }
+  return {band: [...left, ...right.reverse()], volutes: [[0, 0, th * 0.8], [w, h, th * 0.5]]};
+}
+
+/** Crescent swag (carved garland) hanging from t0 to t1 (local x 0..span) with sag `drop`, `th` thick at the middle. Pure. */
+export function swagOutline(span: number, drop: number, th: number, n = 12): P2[] {
+  const top: P2[] = [], bot: P2[] = [];
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, x = span * u, s = 1 - (2 * u - 1) ** 2;
+    top.push([x, -drop * s]); bot.push([x, -drop * s - th * s - 0.02]);
+  }
+  return [...top, ...bot.reverse()];
+}
+
+/** Pendant drop (hanging trophy, acanthus drop): knot of width w at the top (y 0) tapering to a point at -h. Pure. */
+export function dropOutline(w: number, h: number): P2[] {
+  const k: [number, number][] = [[0.5, 0], [0.5, -0.08], [0.32, -0.14], [0.42, -0.3], [0.36, -0.55], [0.22, -0.8], [0.06, -1]];
+  return [...k.map(([x, y]) => [x * w, y * h] as P2), ...k.slice().reverse().map(([x, y]) => [-x * w, y * h] as P2)];
+}
+
+/** An S-scroll plate at (t, y) rising to (t + side * w, y + h), `d` deep, its volutes as discs 3 cm proud. */
+export function scrollPlate(b: BuildingTools, F: Frame, t: number, y: number, w: number, h: number, th: number, side: -1 | 1, d: number, col: Col, out: number) {
+  const s = scrollOutline(w, h, th);
+  poly(b, F, t, y, s.band.map(([x, yy]) => [side * x, yy] as [number, number]), d, col, out);
+  for (const [x, yy, r] of s.volutes) put(b, F, new T.CylinderGeometry(r, r, d + 0.03, 12).rotateX(Math.PI / 2).translate(0, 0, (d + 0.03) / 2), t + side * x, y + yy, out, col);
+}
+
+/** A carved swag plate from t0 to t1 hanging from y, with drop plates at both ends. */
+export function swagPlate(b: BuildingTools, F: Frame, t0: number, t1: number, y: number, drop: number, th: number, d: number, col: Col, out: number) {
+  poly(b, F, t0, y, swagOutline(t1 - t0, drop, th), d, col, out);
+  for (const t of [t0, t1]) poly(b, F, t, y + 0.04, dropOutline(th * 1.1, drop * 1.6), d * 0.8, col, out);
+}
+
+/** Pendant drop plate at (t, y) hanging down by h, with a raised inner plate. */
+export function dropPlate(b: BuildingTools, F: Frame, t: number, y: number, w: number, h: number, d: number, col: Col, out: number) {
+  poly(b, F, t, y, dropOutline(w, h), d, col, out);
+  poly(b, F, t, y - h * 0.12, dropOutline(w * 0.6, h * 0.7), d * 0.6, col, out + d - 0.01);
 }

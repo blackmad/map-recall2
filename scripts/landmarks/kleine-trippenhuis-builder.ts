@@ -1,8 +1,8 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {getSink, put, ringFrame, setSink, slab, type Frame} from './nearbar-kit';
-import {cornice, festoon, lumps, oculus, sash} from './canal-front-kit';
+import {getSink, poly, put, ringFrame, setSink, slab, type Frame} from './nearbar-kit';
+import {cornice, dropPlate, oculus, sash, scrollPlate, swagPlate} from './canal-front-kit';
 import source from './kleine-trippenhuis-footprints.json';
 
 /**
@@ -11,7 +11,8 @@ import source from './kleine-trippenhuis-footprints.json';
  * line) facing the Trippenhuis across the canal: two pilaster strips (lisenen) from the shop entablature to a ledge,
  * acanthus drops for capitals, between them two tall sash windows of small panes; over the ledge a round arch with the
  * year 1696 framing an oculus with radial bars over a carved garland, two crouching sphinxes on the shoulders and a
- * sculpted group on the crown. Painted white; a shop front below.
+ * sculpted group on the crown. Carving is drawn as shaped low-relief plates (canal-front-kit scrollPlate / swagPlate /
+ * dropPlate), not clusters of ellipsoids. Painted white; a shop front below.
  *
  * Massing: the 3DBAG LoD2.2 shell (footprints.json); the pand runs back behind its neighbours under a ridge at right angles
  * to the canal (11.95 m at the front, 12.1 m behind). The crown is drawn in front of the shell's gable, which it hides.
@@ -45,7 +46,7 @@ export function buildKleineTrippenhuis(_w: number, _d: number, b: BuildingTools)
   };
   addShell(b, {...src, surfaces: flat} as never, {
     wall: 'brick', roof: 'slate',
-    wallFor: s => (onFront(s) ? 'white' : 'brick'),
+    wallFor: s => (onFront(s) ? 'stone' : 'brick'),
     roofFor: s => { const ys = s.rings[0].map(p => p[1]); return Math.max(...ys) - Math.min(...ys) < 0.15 ? 'concrete' : 'slate'; },
   });
   const sink0 = getSink();
@@ -58,29 +59,31 @@ export function buildKleineTrippenhuis(_w: number, _d: number, b: BuildingTools)
 function front(b: BuildingTools) {
   const S = (t: number, y: number, w: number, h: number, d: number, c: string, out = 0) => slab(b, F, t, y, w, h, d, c, out);
   // ---- the shop front: white piers, a glazed window on the left, the shop door on the right, a fascia over ----
-  for (const t of [0.18, W - 0.18]) S(t, 0, 0.24, Y.shop, 0.12, 'white');
-  S(0.95, 0, 1.3, 0.55, 0.08, 'white'); // stall riser
+  for (const t of [0.18, W - 0.18]) S(t, 0, 0.24, Y.shop, 0.12, 'stone');
+  S(0.95, 0, 1.3, 0.55, 0.08, 'stone'); // stall riser
   S(0.95, 0.55, 1.3, Y.shop - 0.85, 0.06, 'glass');
-  S(0.95, Y.shop - 0.3, 1.3, 0.06, 0.1, 'white');
-  S(1.6, 0.55, 0.08, Y.shop - 0.55, 0.11, 'white');
+  S(0.95, Y.shop - 0.3, 1.3, 0.06, 0.1, 'stone');
+  S(1.6, 0.55, 0.08, Y.shop - 0.55, 0.11, 'stone');
   S(1.97, 0.02, 0.66, Y.shop - 0.32, 0.06, 'dark'); // shop door
   S(1.97, Y.shop - 0.3, 0.66, 0.26, 0.06, 'glass');
-  S(C, Y.shop, W - 0.04, Y.shopTop - Y.shop, 0.2, 'white'); // fascia / entablature
-  S(C, Y.shopTop, W + 0.02, 0.1, 0.3, 'white');
+  S(C, Y.shop, W - 0.04, Y.shopTop - Y.shop, 0.2, 'stone'); // fascia / entablature
+  S(C, Y.shopTop, W + 0.02, 0.1, 0.3, 'stone');
   // ---- the pilaster strips (lisenen) with acanthus drops for capitals ----
   for (const t of [LW / 2 + 0.07, W - LW / 2 - 0.07]) {
-    S(t, Y.shopTop + 0.1, LW, Y.ledge - Y.shopTop - 0.1, LD, 'white');
-    // the drop: a stack of leaf lumps narrowing downwards
-    lumps(b, F, t, Y.cap, LD, [[0, 0.75, 0.15, 1.05, 0.9, 0.5], [0, 0.45, 0.14, 1, 1, 0.5], [0, 0.15, 0.12, 0.95, 1, 0.5], [0, -0.12, 0.09, 0.9, 1.1, 0.5]], 'white');
+    S(t, Y.shopTop + 0.1, LW, Y.ledge - Y.shopTop - 0.1, LD, 'stone');
+    // the acanthus drop hanging from the pilaster head, as a carved plate with a raised inner leaf
+    dropPlate(b, F, t, Y.ledge - 0.02, 0.3, 1.0, 0.09, 'stone', LD);
   }
   // ---- the two windows: sashes of small panes, a moulded lintel over each ----
-  const o = {frame: 'white', sill: 'white', surround: 'white', surW: 0.08, surD: 0.07} as const;
+  const o = {frame: 'white', sill: 'stone', surround: 'stone', surW: 0.08, surD: 0.07, bar: 0.045} as const;
   sash(b, F, C, Y.win1[0], Y.win1[1], 1.18, {...o, cols: 4, rows: 6, meeting: 3});
   sash(b, F, C, Y.win2[0], Y.win2[1], 1.18, {...o, cols: 4, rows: 5, meeting: 3});
-  for (const y of [Y.win1[1] + 0.08, Y.win2[1] + 0.08]) S(C, y, 1.5, 0.16, 0.16, 'white');
+  for (const y of [Y.win1[1] + 0.08, Y.win2[1] + 0.08]) S(C, y, 1.5, 0.16, 0.16, 'stone');
+  // the painted front continues square up to the ledge (the 3DBAG gable drops to 9.4 m at the party walls)
+  S(C, 9.2, W - 0.06, Y.ledge - 9.2, 0.03, 'stone');
   // ---- the ledge: the entablature block the crown stands on, broken forward over the pilasters ----
-  S(C, Y.ledge, W - 0.04, Y.ledgeTop - Y.ledge, 0.18, 'white');
-  for (const t of [LW / 2 + 0.07, W - LW / 2 - 0.07]) cornice(b, F, t - LW / 2 - 0.04, t + LW / 2 + 0.04, Y.ledge - 0.05, {h: 0.27, proj: 0.3, col: 'white'});
+  S(C, Y.ledge, W - 0.04, Y.ledgeTop - Y.ledge, 0.18, 'stone');
+  for (const t of [LW / 2 + 0.07, W - LW / 2 - 0.07]) cornice(b, F, t - LW / 2 - 0.04, t + LW / 2 + 0.04, Y.ledge - 0.05, {h: 0.27, proj: 0.3, col: 'stone'});
 }
 
 /** The curved crown: the arch with the year, the oculus, the garland, the sphinxes, the crowning group. */
@@ -89,24 +92,27 @@ function crown(b: BuildingTools) {
   const R = 0.88;
   // the niche plate filling the arch, standing on the ledge
   const plate = new T.Shape(); plate.absarc(0, 0, R, 0, Math.PI, false); plate.lineTo(R, 0);
-  put(b, F, new T.ExtrudeGeometry(plate, {depth: 0.16, bevelEnabled: false, curveSegments: 14}), C, Y.ledgeTop, -0.05, 'white');
+  put(b, F, new T.ExtrudeGeometry(plate, {depth: 0.16, bevelEnabled: false, curveSegments: 14}), C, Y.ledgeTop, -0.05, 'stone');
   // the arch moulding round it, with the year in the keystone field
   const ring = new T.Shape(); ring.absarc(0, 0, R + 0.12, 0, Math.PI, false); ring.lineTo(-R + 0.12, 0); ring.absarc(0, 0, R - 0.12, Math.PI, 0, true); ring.lineTo(R + 0.12, 0);
-  put(b, F, new T.ExtrudeGeometry(ring, {depth: 0.24, bevelEnabled: false, curveSegments: 14}), C, Y.ledgeTop, 0, 'white');
-  S(C, Y.ledgeTop + R - 0.08, 0.5, 0.12, 0.27, 'white'); // year tablet ("1696"; lettering not drawn)
+  put(b, F, new T.ExtrudeGeometry(ring, {depth: 0.24, bevelEnabled: false, curveSegments: 14}), C, Y.ledgeTop, 0, 'stone');
+  S(C, Y.ledgeTop + R - 0.08, 0.5, 0.12, 0.27, 'stone'); // year tablet ("1696"; lettering not drawn)
   // the round recess with the oculus, under the arch in the wall plane
   const rec = new T.Shape(); rec.absarc(0, 0, 0.55, 0, Math.PI * 2, false);
   const hole = new T.Path(); hole.absarc(0, 0, 0.44, 0, Math.PI * 2, true); rec.holes.push(hole);
-  put(b, F, new T.ExtrudeGeometry(rec, {depth: 0.1, bevelEnabled: false, curveSegments: 14}), C, 10.1, 0, 'white');
-  oculus(b, F, C, 10.1, 0.28, {ring: 'white', frame: 'white', out: 0.02, spokes: 8});
-  // the garland hanging under the oculus, with ribbon drops
-  festoon(b, F, C - 0.78, C + 0.78, 9.72, 0.22, 'white', 0.04, 7);
-  for (const s of [-1, 1]) lumps(b, F, C + s * 0.55, 9.25, 0.04, [[0, 0, 0.09, 0.9, 1.8, 0.5]], 'white');
-  // the crouching sphinxes on the ledge ends: haunch, chest, head
-  for (const s of [-1, 1]) {
-    const t = s < 0 ? 0.22 : W - 0.22;
-    lumps(b, F, t, Y.ledgeTop, -0.25, [[0, 0.22, 0.2, 1, 1.1, 1.6], [s * 0.03, 0.55, 0.16, 0.9, 1.3, 1], [s * 0.04, 0.85, 0.1, 1, 1.1, 1]], 'white');
+  put(b, F, new T.ExtrudeGeometry(rec, {depth: 0.1, bevelEnabled: false, curveSegments: 14}), C, 10.1, 0, 'stone');
+  oculus(b, F, C, 10.1, 0.28, {ring: 'stone', frame: 'white', out: 0.02, spokes: 8});
+  // the garland hanging under the oculus, with its ribbon ends
+  swagPlate(b, F, C - 0.78, C + 0.78, 9.8, 0.22, 0.13, 0.08, 'stone', 0.04);
+  // the shoulders: the crouching sphinxes read from the street as claw scrolls rising from the ledge ends to the arch;
+  // drawn as S-scroll plates with the paw block they rest on
+  for (const s of [1, -1] as const) {
+    const t = s > 0 ? 0.04 : W - 0.04;
+    S(t + s * 0.17, Y.ledgeTop, 0.34, 0.16, 0.36, 'stone', -0.1);
+    scrollPlate(b, F, t + s * 0.1, Y.ledgeTop + 0.16, 0.36, 0.78, 0.24, s, 0.22, 'stone', -0.02);
   }
-  // the crowning group over the arch: a mound of figures and drapery
-  lumps(b, F, C, Y.ledgeTop + R, -0.1, [[0, 0.2, 0.3, 1.5, 0.9, 0.9], [-0.25, 0.42, 0.17, 1, 1.4, 0.9], [0.25, 0.42, 0.17, 1, 1.4, 0.9], [0, 0.55, 0.13, 1, 1.2, 0.9]], 'white');
+  // the crowning group over the arch: one shaped silhouette (two seated figures about a shield) with a raised inner plate
+  const top = Y.ledgeTop + R + 0.1;
+  poly(b, F, C, top, [[-0.55, 0], [0.55, 0], [0.5, 0.18], [0.3, 0.26], [0.24, 0.42], [0.08, 0.46], [0, 0.55], [-0.08, 0.46], [-0.24, 0.42], [-0.3, 0.26], [-0.5, 0.18]], 0.3, 'stone', -0.12);
+  poly(b, F, C, top + 0.08, [[-0.22, 0], [0.22, 0], [0.18, 0.25], [0, 0.32], [-0.18, 0.25]], 0.08, 'stone', 0.17);
 }

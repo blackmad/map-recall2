@@ -144518,8 +144518,8 @@
         "depthMetres": 29.443570137023926,
         "depthCoverage": 0.884191295406124
       },
-      "triangles": 12882,
-      "bytes": 161280,
+      "triangles": 14470,
+      "bytes": 182280,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     },
     "herengracht-476": {
@@ -144723,6 +144723,7 @@
       },
       "bagYear": 1696,
       "materialOverrides": {
+        "stone": "#e9e6dc",
         "white": "#e9e6dc",
         "brick": "#7a4a3c",
         "glass": "#2f3a44",
@@ -144798,8 +144799,8 @@
         ],
         "max": [
           5.973775863647461,
-          12.206000328063965,
-          6.285048961639404
+          12.149999618530273,
+          6.287573337554932
         ]
       },
       "placement": {
@@ -144813,13 +144814,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 11.633049011230469,
-        "heightMetres": 12.206000334024429,
+        "widthMetres": 11.635573387145996,
+        "heightMetres": 12.149999624490738,
         "depthMetres": 11.498775959014893,
         "depthCoverage": 1.0266764249120441
       },
-      "triangles": 2732,
-      "bytes": 36700,
+      "triangles": 2560,
+      "bytes": 41648,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
