@@ -771,7 +771,10 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     // The highest drawn dormer top on the street fronts beside the roof top it stands on (a front roof's crown line, else
     // the 3DBAG max): reported only, for the lean self-check `dormers-on-roof` (hals-69-79's dormers stood in the sky).
     const dormerTops = fit.recipe.elevations.filter(el => intent.fronts.some(fr => fr.id === el.id && fr.street === intent.fronts[0].street)).flatMap(el => (el.dormers?.value ?? []).map(d => d.bottomM + d.heightM + (d.roofRiseM ?? 0)));
-    const dormers = dormerTops.length ? {topM: cm(Math.max(...dormerTops)), roofTopM: cm(recipe?.kind === 'front' ? recipe.crownTopM ?? factsMax : factsMax)} : undefined;
+    // A stated roof (pitch, rise, dormerFloor) rides along so the self-check can tell an author's low roof under proud
+    // dormers (lennepkade-1-17) from a roof drawn too low; absent fields are left out, so other reports are unchanged.
+    const said = intent.roof && (intent.roof.pitchDeg !== undefined || intent.roof.rise !== undefined) ? {statedRoof: {...(intent.roof.pitchDeg !== undefined ? {pitchDeg: intent.roof.pitchDeg} : {}), ...(intent.roof.rise !== undefined ? {rise: intent.roof.rise} : {}), ...(intent.roof.dormerFloor ? {dormerFloor: true} : {})}, factsMaxM: cm(factsMax)} : {};
+    const dormers = dormerTops.length ? {topM: cm(Math.max(...dormerTops)), roofTopM: cm(recipe?.kind === 'front' ? recipe.crownTopM ?? factsMax : factsMax), ...said} : undefined;
     perPand.push({pand: intent.pandId, slug: intent.id, triangles: t.length, eavesM: f0.eavesM, roofMaxM: cm(roofMax), roofMaxFactsM: cm(factsMax), storeyHeightsM: f0.storeyHeightsM, fronts: fit.report.fronts.map(f => ({id: f.id, widthM: f.widthM, eavesM: f.eavesM, storeyHeightsM: f.storeyHeightsM})), ...(dormers ? {dormers} : {})});
   }
   // Interference along each party line.

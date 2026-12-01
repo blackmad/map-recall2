@@ -9,6 +9,7 @@ import {brickStripeBlocks, crownSpansAt, GABLE_STRIPE} from '../../buildingRecip
 import {LOW_DORMER_ROOF, measuredFixes, type ReadPlot} from './reconcile.ts';
 import {patchPrompt, REVISE, reviseFocus} from './comparePatch.ts';
 import type {AuthorAnswer} from './author.ts';
+import {dormersOnRoofCheck} from './selfCheck.ts';
 
 test('a wall ground front with a colour paints the ground storey; other ground fronts and paintedStoreys are unchanged', () => {
   assert.deepEqual(groundPaint({groundFront: {kind: 'wall', bays: ['window', 'door'], colour: 'cream-painted'}}), {storeys: [0], colour: '#d9ccaa'});
@@ -69,4 +70,15 @@ test('the revision pass prompt names the pass and the feel; the compare prompt i
   assert.ok(rev.includes(reviseFocus(2, 3)));
   assert.match(rev, /entablature/); assert.match(rev, /pitchDeg 25-35/);
   assert.equal(REVISE.passes, 3);
+});
+
+test('a dormer proud over a stated low roof passes within the 3DBAG max; unstated, steep or beyond the max still holds', () => {
+  // lennepkade-1-17 plot 2 (158679): dormer top 17.01 m over a 15.33 m crown, 3DBAG max 16.48 m.
+  const d = (statedRoof: Record<string, unknown> | undefined, factsMaxM = 16.48) => [{pand: '0363100012158679', dormers: {topM: 17.01, roofTopM: 15.33, factsMaxM, ...(statedRoof ? {statedRoof} : {})}}];
+  assert.equal(dormersOnRoofCheck(d({pitchDeg: 30, rise: 0.3})).pass, true);
+  assert.match(dormersOnRoofCheck(d({pitchDeg: 30, rise: 0.3})).detail, /proud over a stated low roof/);
+  assert.equal(dormersOnRoofCheck(d(undefined)).pass, false, 'hals-69-79: no stated pitch');
+  assert.equal(dormersOnRoofCheck(d({pitchDeg: 50, rise: 0.3})).pass, false);
+  assert.equal(dormersOnRoofCheck(d({pitchDeg: 30, rise: 0.3, dormerFloor: true})).pass, false);
+  assert.equal(dormersOnRoofCheck(d({pitchDeg: 30, rise: 0.3}, 15.5)).pass, false, 'over the measured building: air');
 });
