@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## The publish wave is split across frames (2026-12-01)
+
+- **Ranked cause:** features-set (10–26 ms) and tiles-publish (3–9 ms) ran in one frame. They were in 31 of David's 84 long load frames (37 %).
+- **Lane publish-wave (0c5d3ca8f3, 708c1965e5):** `engine/publishStages.ts` (`StagedPublish`) runs one listener stage per frame:
+  1. a 3 ms cache warm (`warmFeatures`, `SegmentedGrouper.warm`);
+  2. the facade regroup;
+  3. the roofs;
+  4. the overview.
+
+  While something waits on the view, every stage runs at once. `worldSettled()` waits for the stages. It is on by default as `?loadSlice=publish`; `?loadSlice=ground,trees` turns it off.
+- **Measured (real-pose harness at David's pose, 3 quiet A/B pairs):**
+  - Wave ms per load frame, p90: 12–14 → 5.4–6.3.
+  - Long frames holding both: 45–85 → 10–13 per ride.
+  - No added main-thread time.
+  - Frame counts per minute stayed inside the noise, so no frame gain is claimed until a ride shows it.
+  - Settled frames look the same.
+- **Left:** a single `features-set` regroup of the whole resident set still takes 20–67 ms.
+
 ## Tuschinski rebuilt from the panoramas (2026-12-01)
 
 - **Found by:** the stone-tone lane's frame showed Tuschinski as a flat box with a red door box and garbled letters.
