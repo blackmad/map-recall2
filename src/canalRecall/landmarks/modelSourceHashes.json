@@ -1,5 +1,5 @@
 {
-  "toolchain": "89aa76b35738cf49a00f23a93906c0b432ecbb7d6613c116e402b281d1d40db9",
+  "toolchain": "3f094f0839134d7d6a6e1997577e9e767228e61dbcffbd9dc82a088292cd8382",
   "models": {
     "abn-amro-hoofdkantoor": "ed14dd75b396a1b18efebd25a1173b040a761fdb0e74b982f197c01eaa69b5ab",
     "academie-theater-dans": "6dd471231c2e29efefb4668a2ce92430492e91afde41ef71b2993eb9331b6f0e",
@@ -171,7 +171,7 @@
     "eye-filmmuseum": "7dcc83564119d10ba8907328f5f4b1aba293c228ac409c9426458665cbc8b62f",
     "faralda-crane-hotel": "517a066d8af0e6f0dd86799e3392e7ad7ce48277a8c5a828c2cecb48392a1dc9",
     "fatih-moskee": "d64c51a50c2f6c839b64bce36140fef3f1bc75a9b0293e5dadd66fa123fc45af",
-    "felix-meritis": "af1ade1246a52510f1770b3ca1742ff54e11f8d5920970c3fc4af5ab129b7718",
+    "felix-meritis": "a986db6d5a7545408b3bedb82b2c8851dd4f0012079a71ea8f12e198f3748dec",
     "figure-decoupee": "255258612e4a7e739e79e98a379f0db699cb43a8634bf603f5074646ee27423a",
     "fire-station-anton": "02d89b3e330c02b4b09749e3e8ada23e34a6b44afc77221bdca57e0a084a6c50",
     "fire-station-dirk": "921f32634e151c8b41e2640cfac97ee2fb14e3ba53732635f5367e74a5c5dcec",
