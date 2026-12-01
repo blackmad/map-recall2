@@ -1,0 +1,306 @@
+{
+ "street": "Reguliersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178589",
+   "addresses": [
+    "Reguliersgracht 41",
+    "Reguliersgracht 41A",
+    "Reguliersgracht 41B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 41-H",
+     "use": "woonfunctie",
+     "areaM2": 21,
+     "bagId": "0363010003684081"
+    },
+    {
+     "address": "Reguliersgracht 41A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012146382"
+    },
+    {
+     "address": "Reguliersgracht 41B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012146383"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178588",
+   "addresses": [
+    "Reguliersgracht 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 43",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010000789297"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178587",
+   "addresses": [
+    "Reguliersgracht 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 45",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000789298"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178586",
+   "addresses": [
+    "Reguliersgracht 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 47-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000993108"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178585",
+   "addresses": [
+    "Reguliersgracht 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 49-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000789308"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178584",
+   "addresses": [
+    "Reguliersgracht 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 51",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000789312"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178583",
+   "addresses": [
+    "Reguliersgracht 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 53-H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000789314"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178582",
+   "addresses": [
+    "Reguliersgracht 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 55-H",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000789317"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178581",
+   "addresses": [
+    "Reguliersgracht 57",
+    "Reguliersgracht 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 57",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000789320"
+    },
+    {
+     "address": "Reguliersgracht 59",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000789322"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13254550016,
+     "lngLat": [
+      4.8961794,
+      52.3626581
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178580",
+   "addresses": [
+    "Reguliersgracht 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 61",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010000789324"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13254550016,
+     "lngLat": [
+      4.8961794,
+      52.3626581
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178579",
+   "addresses": [
+    "Reguliersgracht 63A",
+    "Reguliersgracht 63B",
+    "Reguliersgracht 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 63A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001033476"
+    },
+    {
+     "address": "Reguliersgracht 63B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001033477"
+    },
+    {
+     "address": "Reguliersgracht 63",
+     "use": "woonfunctie",
+     "areaM2": 228,
+     "bagId": "0363010012074793"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178592",
+   "addresses": [
+    "Reguliersgracht 65A",
+    "Reguliersgracht 65B",
+    "Reguliersgracht 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 67",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000767616"
+    },
+    {
+     "address": "Reguliersgracht 65A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000789330"
+    },
+    {
+     "address": "Reguliersgracht 65B",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000789331"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9791301972,
+     "lngLat": [
+      4.8962933,
+      52.3625069
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "67",
+      "addr:street": "Reguliersgracht",
+      "email": "winkeltje@stadsherstel.nl",
+      "name": "Stadsherstel WInkeltje",
+      "opening_hours": "Tu-Fr 13:00-16:30",
+      "operator": "Stadsherstel",
+      "phone": "+31 20 520 0075",
+      "shop": "gift",
+      "website": "https://www.stadsherstel.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

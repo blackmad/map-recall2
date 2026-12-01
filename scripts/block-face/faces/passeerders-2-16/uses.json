@@ -1,0 +1,141 @@
+{
+ "street": "Passeerdersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173826",
+   "addresses": [
+    "Passeerdersstraat 12A",
+    "Passeerdersstraat 12B",
+    "Passeerdersstraat 14A",
+    "Passeerdersstraat 14B",
+    "Passeerdersstraat 16A",
+    "Passeerdersstraat 16B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000772171"
+    },
+    {
+     "address": "Passeerdersstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000989277"
+    },
+    {
+     "address": "Passeerdersstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000989278"
+    },
+    {
+     "address": "Passeerdersstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000989279"
+    },
+    {
+     "address": "Passeerdersstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000989280"
+    },
+    {
+     "address": "Passeerdersstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000989281"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173827",
+   "addresses": [
+    "Passeerdersstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 6-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000772155"
+    },
+    {
+     "address": "Passeerdersstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010012134874"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173823",
+   "addresses": [
+    "Passeerdersstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 4-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000772151"
+    },
+    {
+     "address": "Passeerdersstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012134877"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173824",
+   "addresses": [
+    "Passeerdersstraat 2A",
+    "Passeerdersstraat 2B",
+    "Passeerdersstraat 2D",
+    "Passeerdersstraat 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000772146"
+    },
+    {
+     "address": "Passeerdersstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000772147"
+    },
+    {
+     "address": "Passeerdersstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000772149"
+    },
+    {
+     "address": "Passeerdersstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000772148"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

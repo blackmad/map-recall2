@@ -1,0 +1,128 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174934",
+   "addresses": [
+    "Marnixstraat 233"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 233-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001171549"
+    },
+    {
+     "address": "Westerkade 10-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001171550"
+    },
+    {
+     "address": "Nieuwe Tuinstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010003720326"
+    },
+    {
+     "address": "Nieuwe Tuinstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010003720374"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173526",
+   "addresses": [
+    "Marnixstraat 235",
+    "Marnixstraat 235B",
+    "Marnixstraat 235D",
+    "Marnixstraat 235E",
+    "Marnixstraat 235F",
+    "Marnixstraat 235G",
+    "Marnixstraat 235C",
+    "Marnixstraat 235L",
+    "Marnixstraat 235A",
+    "Marnixstraat 235K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 235-HL",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000737682"
+    },
+    {
+     "address": "Marnixstraat 235-HR",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000737683"
+    },
+    {
+     "address": "Marnixstraat 235B",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000737684"
+    },
+    {
+     "address": "Marnixstraat 235D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000737685"
+    },
+    {
+     "address": "Marnixstraat 235E",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000737686"
+    },
+    {
+     "address": "Marnixstraat 235F",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000737687"
+    },
+    {
+     "address": "Marnixstraat 235G",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000737688"
+    },
+    {
+     "address": "Marnixstraat 235C",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000975361"
+    },
+    {
+     "address": "Marnixstraat 235L",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010011909644"
+    },
+    {
+     "address": "Marnixstraat 235A",
+     "use": "industriefunctie",
+     "areaM2": 52,
+     "bagId": "0363010012061615"
+    },
+    {
+     "address": "Marnixstraat 235K",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012061619"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  }
+ ]
+}

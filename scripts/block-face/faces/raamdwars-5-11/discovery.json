@@ -1,0 +1,478 @@
+{
+ "street": "Raamdwarsstraat",
+ "seed": "0363100012169928",
+ "members": [
+  "0363100012169928",
+  "0363100012169933",
+  "0363100012168778"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012169928 (face continues: 169927)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167459",
+   "reason": "frontage 63.1 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167460",
+   "reason": "frontage 56.4 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167461",
+   "reason": "frontage 71.1 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167462",
+   "reason": "frontage 70.8 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168779",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012168778"
+  },
+  {
+   "pandId": "0363100012168781",
+   "reason": "frontage 86.0 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168782",
+   "reason": "frontage 57.8 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168783",
+   "reason": "frontage 44.8 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168784",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012168778"
+  },
+  {
+   "pandId": "0363100012168785",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012168778"
+  },
+  {
+   "pandId": "0363100012168786",
+   "reason": "frontage 78.4 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168787",
+   "reason": "frontage 116.1 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168788",
+   "reason": "frontage 92.5 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168789",
+   "reason": "frontage 91.2 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168790",
+   "reason": "frontage 58.1 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168791",
+   "reason": "frontage 64.2 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168792",
+   "reason": "frontage 53.3 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169471",
+   "reason": "frontage 30.7 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169472",
+   "reason": "frontage 35.9 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169614",
+   "reason": "frontage 76.1 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169861",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012169866"
+  },
+  {
+   "pandId": "0363100012169863",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169864",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169865",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012169866"
+  },
+  {
+   "pandId": "0363100012169868",
+   "reason": "frontage 35.6 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169869",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012169865"
+  },
+  {
+   "pandId": "0363100012169870",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169920",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169922",
+   "reason": "frontage 64.3 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169923",
+   "reason": "frontage 32.2 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169924",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012169927"
+  },
+  {
+   "pandId": "0363100012169925",
+   "reason": "frontage 43.5 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169926",
+   "reason": "frontage 30.1 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169929",
+   "reason": "frontage 40.1 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169930",
+   "reason": "frontage 50.5 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169931",
+   "reason": "frontage 34.3 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169932",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012168778"
+  },
+  {
+   "pandId": "0363100012169934",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012169927"
+  },
+  {
+   "pandId": "0363100012169936",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012169937"
+  },
+  {
+   "pandId": "0363100012173458",
+   "reason": "frontage 74.1 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168793",
+   "reason": "frontage 116.0 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173459",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173460",
+   "reason": "frontage 59.9 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173461",
+   "reason": "frontage 62.9 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173755",
+   "reason": "frontage 70.4 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173756",
+   "reason": "frontage 57.5 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173757",
+   "reason": "frontage 64.3 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173758",
+   "reason": "frontage 67.1 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173759",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173760",
+   "reason": "frontage 71.5 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173761",
+   "reason": "frontage 82.7 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173762",
+   "reason": "frontage 77.0 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173763",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173764",
+   "reason": "frontage 79.8 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173766",
+   "reason": "frontage 75.5 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173767",
+   "reason": "frontage 78.6 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173768",
+   "reason": "frontage 75.7 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173776",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173779",
+   "reason": "frontage 112.3 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173781",
+   "reason": "frontage 94.5 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173782",
+   "reason": "frontage 101.0 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173785",
+   "reason": "frontage 89.2 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173786",
+   "reason": "frontage 84.0 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173787",
+   "reason": "frontage 71.3 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173788",
+   "reason": "frontage 81.6 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173789",
+   "reason": "frontage 77.8 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173790",
+   "reason": "frontage 96.5 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173793",
+   "reason": "frontage 108.0 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174362",
+   "reason": "frontage 82.2 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174363",
+   "reason": "frontage 58.4 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174364",
+   "reason": "frontage 59.6 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174365",
+   "reason": "frontage 75.7 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174366",
+   "reason": "frontage 69.7 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174367",
+   "reason": "frontage 61.9 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174368",
+   "reason": "frontage 60.8 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174369",
+   "reason": "frontage 78.0 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174370",
+   "reason": "frontage 77.8 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174371",
+   "reason": "frontage 77.2 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174372",
+   "reason": "frontage 76.4 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174373",
+   "reason": "frontage 76.3 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174374",
+   "reason": "frontage 86.7 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174443",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174446",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174447",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174448",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174449",
+   "reason": "frontage 53.8 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174450",
+   "reason": "frontage 53.8 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173765",
+   "reason": "frontage 90.5 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173775",
+   "reason": "no frontage on Raamdwarsstraat: No footprint edge faces Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173780",
+   "reason": "frontage 115.5 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173791",
+   "reason": "frontage 102.7 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174451",
+   "reason": "frontage 54.6 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174452",
+   "reason": "frontage 56.1 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174453",
+   "reason": "frontage 54.4 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174454",
+   "reason": "frontage 58.3 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174456",
+   "reason": "frontage 77.4 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174457",
+   "reason": "frontage 61.3 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174459",
+   "reason": "frontage 76.0 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174460",
+   "reason": "frontage 77.8 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012241757",
+   "reason": "frontage 84.9 m from Raamdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253916",
+   "reason": "sightline to Raamdwarsstraat crosses 0363100012168778"
+  },
+  {
+   "pandId": "0363100012165430",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167463",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169866",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169867",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169937",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169928",
+   "alongM": 0,
+   "widthM": 8.03,
+   "eavesM": 14.28,
+   "roofMaxM": 14.65,
+   "storeys3dbag": 5,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169933",
+   "alongM": 7.19,
+   "widthM": 6.34,
+   "eavesM": 14.22,
+   "roofMaxM": 17.08,
+   "storeys3dbag": 5,
+   "builtYear": 1886,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168778",
+   "alongM": 19.9,
+   "widthM": 19.08,
+   "eavesM": 7.87,
+   "roofMaxM": 11.99,
+   "storeys3dbag": 3,
+   "builtYear": 1999,
+   "uncertainty": []
+  }
+ ]
+}

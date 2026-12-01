@@ -1,0 +1,64 @@
+{
+ "street": "Reguliersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178770",
+   "addresses": [
+    "Reguliersgracht 1"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178771",
+   "addresses": [
+    "Reguliersgracht 3",
+    "Reguliersgracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 3",
+     "use": "logiesfunctie",
+     "areaM2": 501,
+     "bagId": "0363010002005745"
+    },
+    {
+     "address": "Reguliersgracht 5",
+     "use": "logiesfunctie,woonfunctie",
+     "areaM2": 501,
+     "bagId": "0363010012083285"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737808117,
+     "lngLat": [
+      4.8961624,
+      52.3644987
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1017LJ",
+      "addr:street": "Reguliersgracht",
+      "name": "Hotel de la Poste",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

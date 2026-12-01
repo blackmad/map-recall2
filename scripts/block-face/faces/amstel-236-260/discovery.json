@@ -1,0 +1,407 @@
+{
+ "street": "Amstel",
+ "seed": "0363100012171507",
+ "members": [
+  "0363100012182632",
+  "0363100012182633",
+  "0363100012182634",
+  "0363100012182635",
+  "0363100012182725",
+  "0363100012182726",
+  "0363100012182811",
+  "0363100012182622",
+  "0363100012182623",
+  "0363100012182628",
+  "0363100012182624",
+  "0363100012182625",
+  "0363100012165494",
+  "0363100012171507"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012182619 15.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012171507 (face continues: 182812)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012171411",
+   "reason": "frontage 38.3 m from Amstel"
+  },
+  {
+   "pandId": "0363100012171508",
+   "reason": "frontage 34.1 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178141",
+   "reason": "frontage 69.6 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178162",
+   "reason": "frontage 65.1 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178163",
+   "reason": "frontage 78.4 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178164",
+   "reason": "frontage 82.9 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182221",
+   "reason": "frontage 69.9 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182222",
+   "reason": "frontage 65.1 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182226",
+   "reason": "frontage 67.9 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182424",
+   "reason": "frontage 60.6 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182425",
+   "reason": "frontage 53.2 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182426",
+   "reason": "frontage 74.0 m from Amstel"
+  },
+  {
+   "pandId": "0363100012170918",
+   "reason": "frontage 80.3 m from Amstel"
+  },
+  {
+   "pandId": "0363100012170919",
+   "reason": "frontage 76.0 m from Amstel"
+  },
+  {
+   "pandId": "0363100012170930",
+   "reason": "frontage 47.4 m from Amstel"
+  },
+  {
+   "pandId": "0363100012170931",
+   "reason": "frontage 43.5 m from Amstel"
+  },
+  {
+   "pandId": "0363100012171340",
+   "reason": "frontage 37.8 m from Amstel"
+  },
+  {
+   "pandId": "0363100012171342",
+   "reason": "frontage 51.6 m from Amstel"
+  },
+  {
+   "pandId": "0363100012171415",
+   "reason": "sightline to Amstel crosses 0363100012171420"
+  },
+  {
+   "pandId": "0363100012171416",
+   "reason": "frontage 53.5 m from Amstel"
+  },
+  {
+   "pandId": "0363100012171417",
+   "reason": "frontage 37.7 m from Amstel"
+  },
+  {
+   "pandId": "0363100012171418",
+   "reason": "frontage 33.0 m from Amstel"
+  },
+  {
+   "pandId": "0363100012171419",
+   "reason": "sightline to Amstel crosses 0363100012165494"
+  },
+  {
+   "pandId": "0363100012171420",
+   "reason": "sightline to Amstel crosses 0363100012171507"
+  },
+  {
+   "pandId": "0363100012178087",
+   "reason": "frontage 64.8 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178088",
+   "reason": "frontage 79.2 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178089",
+   "reason": "frontage 104.4 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178090",
+   "reason": "frontage 98.3 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178091",
+   "reason": "frontage 120.4 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178092",
+   "reason": "frontage 116.8 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178093",
+   "reason": "frontage 110.6 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178094",
+   "reason": "frontage 116.6 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178120",
+   "reason": "frontage 104.9 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178121",
+   "reason": "frontage 94.5 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178128",
+   "reason": "frontage 109.2 m from Amstel"
+  },
+  {
+   "pandId": "0363100012178140",
+   "reason": "frontage 124.2 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182621",
+   "reason": "sightline to Amstel crosses 0363100012182619"
+  },
+  {
+   "pandId": "0363100012182626",
+   "reason": "frontage 47.9 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182627",
+   "reason": "frontage 42.3 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182814",
+   "reason": "sightline to Amstel crosses 0363100012182815"
+  },
+  {
+   "pandId": "0363100012182816",
+   "reason": "frontage 30.0 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182817",
+   "reason": "sightline to Amstel crosses 0363100012182818"
+  },
+  {
+   "pandId": "0363100012182629",
+   "reason": "frontage 30.3 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182630",
+   "reason": "sightline to Amstel crosses 0363100012182631"
+  },
+  {
+   "pandId": "0363100012182631",
+   "reason": "sightline to Amstel crosses 0363100012182632"
+  },
+  {
+   "pandId": "0363100012182727",
+   "reason": "frontage 53.6 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182728",
+   "reason": "frontage 47.9 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182729",
+   "reason": "frontage 42.6 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182730",
+   "reason": "frontage 38.4 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182802",
+   "reason": "frontage 34.3 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182803",
+   "reason": "frontage 42.4 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182804",
+   "reason": "frontage 72.2 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182805",
+   "reason": "frontage 65.5 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182806",
+   "reason": "frontage 59.5 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182807",
+   "reason": "frontage 33.6 m from Amstel"
+  },
+  {
+   "pandId": "0363100012182808",
+   "reason": "sightline to Amstel crosses 0363100012182619"
+  },
+  {
+   "pandId": "0363100012182809",
+   "reason": "frontage 57.0 m from Amstel"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012182632",
+   "alongM": -67.17,
+   "widthM": 4.05,
+   "eavesM": 14.61,
+   "roofMaxM": 17.6,
+   "storeys3dbag": 5,
+   "builtYear": 1941,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182633",
+   "alongM": -63.06,
+   "widthM": 4.15,
+   "eavesM": 14.34,
+   "roofMaxM": 14.36,
+   "storeys3dbag": 5,
+   "builtYear": 1943,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182634",
+   "alongM": -57.29,
+   "widthM": 7.4,
+   "eavesM": 10.69,
+   "roofMaxM": 15.14,
+   "storeys3dbag": 4,
+   "builtYear": 1694,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012182635",
+   "alongM": -49.9,
+   "widthM": 7.38,
+   "eavesM": 10.55,
+   "roofMaxM": 15.22,
+   "storeys3dbag": 4,
+   "builtYear": 1694,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012182725",
+   "alongM": -43.71,
+   "widthM": 4.99,
+   "eavesM": 12.01,
+   "roofMaxM": 15.53,
+   "storeys3dbag": 4,
+   "builtYear": 1750,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182726",
+   "alongM": -38.73,
+   "widthM": 4.99,
+   "eavesM": 12.04,
+   "roofMaxM": 15.6,
+   "storeys3dbag": 5,
+   "builtYear": 1750,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182811",
+   "alongM": -33.8,
+   "widthM": 4.86,
+   "eavesM": 16.46,
+   "roofMaxM": 17.01,
+   "storeys3dbag": 4,
+   "builtYear": 1721,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182622",
+   "alongM": -28.85,
+   "widthM": 5.04,
+   "eavesM": 14.65,
+   "roofMaxM": 15.79,
+   "storeys3dbag": 4,
+   "builtYear": 1715,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182623",
+   "alongM": -23.84,
+   "widthM": 4.99,
+   "eavesM": 12.02,
+   "roofMaxM": 14.6,
+   "storeys3dbag": 4,
+   "builtYear": 1746,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182628",
+   "alongM": -18.85,
+   "widthM": 4.98,
+   "eavesM": 14.62,
+   "roofMaxM": 16.89,
+   "storeys3dbag": 4,
+   "builtYear": 1738,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182624",
+   "alongM": -13.94,
+   "widthM": 4.85,
+   "eavesM": 13.88,
+   "roofMaxM": 14.23,
+   "storeys3dbag": 4,
+   "builtYear": 1712,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182625",
+   "alongM": -9.12,
+   "widthM": 4.78,
+   "eavesM": 12.47,
+   "roofMaxM": 15.73,
+   "storeys3dbag": 4,
+   "builtYear": 1672,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165494",
+   "alongM": -4.5,
+   "widthM": 4.47,
+   "eavesM": 10.27,
+   "roofMaxM": 14.19,
+   "storeys3dbag": 4,
+   "builtYear": 1672,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012171507",
+   "alongM": 0,
+   "widthM": 4.54,
+   "eavesM": 11.85,
+   "roofMaxM": 14.49,
+   "storeys3dbag": 5,
+   "builtYear": 1672,
+   "uncertainty": []
+  }
+ ]
+}

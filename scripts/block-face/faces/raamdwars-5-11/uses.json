@@ -1,0 +1,77 @@
+{
+ "street": "Raamdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169928",
+   "addresses": [
+    "Raamdwarsstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamdwarsstraat 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000787483"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169933",
+   "addresses": [
+    "Raamdwarsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamdwarsstraat 7-H",
+     "use": "industriefunctie",
+     "areaM2": 66,
+     "bagId": "0363010000787488"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168778",
+   "addresses": [
+    "Raamdwarsstraat 9A",
+    "Raamdwarsstraat 9B",
+    "Raamdwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamdwarsstraat 9A",
+     "use": "kantoorfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000986991"
+    },
+    {
+     "address": "Leidsegracht 106",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000986993"
+    },
+    {
+     "address": "Raamdwarsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000993831"
+    },
+    {
+     "address": "Raamdwarsstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000993830"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

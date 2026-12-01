@@ -1,0 +1,133 @@
+{
+ "street": "De Ruijterkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181307",
+   "addresses": [
+    "De Ruijterkade 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Ruijterkade 144",
+     "use": "industriefunctie",
+     "areaM2": 202,
+     "bagId": "0363010000618817"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181306",
+   "addresses": [
+    "De Ruijterkade 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Ruijterkade 142",
+     "use": "kantoorfunctie",
+     "areaM2": 600,
+     "bagId": "0363010012077386"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 296044226,
+     "lngLat": [
+      4.9080895,
+      52.3774607
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "143",
+      "addr:postcode": "1011AC",
+      "addr:street": "De Ruijterkade",
+      "amenity": "bicycle_rental",
+      "bicycle_rental": "shop",
+      "check_date:opening_hours": "2025-11-27",
+      "contact:facebook": "https://www.facebook.com/people/Starbikes-Rental-Amsterdam/100063724085748/",
+      "email": "info@starbikesrental.com",
+      "name": "Starbikes",
+      "opening_hours": "Mo-Fr 08:00-19:00; Sa,Su 09:00-19:00",
+      "operator": "Linda",
+      "phone": "+31 20 6203215",
+      "shop": "rental",
+      "toilets:wheelchair": "no",
+      "website": "https://www.starbikesrental.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11462709675,
+     "lngLat": [
+      4.9081759,
+      52.3774524
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "143",
+      "addr:postcode": "1011AC",
+      "addr:street": "De Ruijterkade",
+      "email": "info@goudappel.nl",
+      "name": "Goudappel",
+      "office": "consulting",
+      "old_name": "Goudappel Cofeng",
+      "phone": "+31 570 666 222",
+      "website": "https://www.goudappel.nl/",
+      "wikidata": "Q2520532",
+      "wikipedia": "nl:Goudappel"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170695",
+   "addresses": [
+    "De Ruijterkade 140",
+    "De Ruijterkade 140A",
+    "De Ruijterkade 140B"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Ruijterkade 140",
+     "use": "industriefunctie",
+     "areaM2": 409,
+     "bagId": "0363010000964975"
+    },
+    {
+     "address": "De Ruijterkade 140",
+     "use": "kantoorfunctie",
+     "areaM2": 409,
+     "bagId": "0363010012062404"
+    },
+    {
+     "address": "De Ruijterkade 140A",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 1015,
+     "bagId": "0363010012569284"
+    },
+    {
+     "address": "De Ruijterkade 140B",
+     "use": "woonfunctie",
+     "areaM2": 312,
+     "bagId": "0363010012569285"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

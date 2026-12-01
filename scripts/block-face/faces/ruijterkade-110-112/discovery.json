@@ -1,0 +1,51 @@
+{
+ "street": "De Ruijterkade",
+ "seed": "0363100012181959",
+ "members": [
+  "0363100012181957",
+  "0363100012181959"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012181957 (face continues: 243514 170286 170252 170287 170251)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012181959 (face continues: 181958 181960)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012181304",
+   "reason": "frontage 81.6 m from De Ruijterkade"
+  },
+  {
+   "pandId": "0363100012237484",
+   "reason": "frontage 102.9 m from De Ruijterkade"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012181957",
+   "alongM": -12.48,
+   "widthM": 15.75,
+   "eavesM": 21.5,
+   "roofMaxM": 27.79,
+   "storeys3dbag": 0,
+   "builtYear": 2002,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181959",
+   "alongM": 0,
+   "widthM": 9.05,
+   "eavesM": 13.66,
+   "roofMaxM": 23.77,
+   "storeys3dbag": 0,
+   "builtYear": 1916,
+   "uncertainty": []
+  }
+ ]
+}

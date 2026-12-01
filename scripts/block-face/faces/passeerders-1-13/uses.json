@@ -1,0 +1,266 @@
+{
+ "street": "Passeerdersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173821",
+   "addresses": [
+    "Passeerdersstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 1-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000772144"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173819",
+   "addresses": [
+    "Passeerdersstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000772150"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173818",
+   "addresses": [
+    "Passeerdersstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 5",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000772154"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173825",
+   "addresses": [
+    "Passeerdersstraat 7A",
+    "Passeerdersstraat 7D",
+    "Passeerdersstraat 7B",
+    "Passeerdersstraat 7C",
+    "Passeerdersstraat 9A",
+    "Passeerdersstraat 9C",
+    "Passeerdersstraat 9E",
+    "Passeerdersstraat 9G",
+    "Passeerdersstraat 9B",
+    "Passeerdersstraat 9D",
+    "Passeerdersstraat 9F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000772159"
+    },
+    {
+     "address": "Passeerdersstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000772163"
+    },
+    {
+     "address": "Passeerdersstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000772164"
+    },
+    {
+     "address": "Passeerdersstraat 9E",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000772165"
+    },
+    {
+     "address": "Passeerdersstraat 9G",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000772166"
+    },
+    {
+     "address": "Passeerdersstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000989268"
+    },
+    {
+     "address": "Passeerdersstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000989269"
+    },
+    {
+     "address": "Passeerdersstraat 9F",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000989270"
+    },
+    {
+     "address": "Passeerdersstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000772162"
+    },
+    {
+     "address": "Passeerdersstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000772160"
+    },
+    {
+     "address": "Passeerdersstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000772161"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173828",
+   "addresses": [
+    "Passeerdersstraat 11A",
+    "Passeerdersstraat 11C",
+    "Passeerdersstraat 11F",
+    "Passeerdersstraat 11K",
+    "Passeerdersstraat 11B",
+    "Passeerdersstraat 11D",
+    "Passeerdersstraat 11E",
+    "Passeerdersstraat 11G",
+    "Passeerdersstraat 11H",
+    "Passeerdersstraat 11L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000772167"
+    },
+    {
+     "address": "Passeerdersstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000772168"
+    },
+    {
+     "address": "Passeerdersstraat 11F",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000772169"
+    },
+    {
+     "address": "Passeerdersstraat 11K",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000772170"
+    },
+    {
+     "address": "Passeerdersstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000989271"
+    },
+    {
+     "address": "Passeerdersstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989272"
+    },
+    {
+     "address": "Passeerdersstraat 11E",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989273"
+    },
+    {
+     "address": "Passeerdersstraat 11G",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989274"
+    },
+    {
+     "address": "Passeerdersstraat 11H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000989275"
+    },
+    {
+     "address": "Passeerdersstraat 11L",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000989276"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168837",
+   "addresses": [
+    "Passeerdersstraat 13A",
+    "Passeerdersstraat 13B",
+    "Passeerdersstraat 13E",
+    "Passeerdersstraat 13C",
+    "Passeerdersstraat 13D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000772172"
+    },
+    {
+     "address": "Passeerdersstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000772173"
+    },
+    {
+     "address": "Passeerdersstraat 13E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000772176"
+    },
+    {
+     "address": "Passeerdersstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000772174"
+    },
+    {
+     "address": "Passeerdersstraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000772175"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

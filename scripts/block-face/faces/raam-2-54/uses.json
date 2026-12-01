@@ -1,0 +1,346 @@
+{
+ "street": "Raamstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168782",
+   "addresses": [
+    "Raamstraat 28",
+    "Raamstraat 30",
+    "Raamstraat 32",
+    "Raamstraat 34",
+    "Raamstraat 36",
+    "Raamstraat 38",
+    "Raamstraat 40",
+    "Raamstraat 42",
+    "Raamstraat 44",
+    "Raamstraat 46",
+    "Raamstraat 48",
+    "Raamstraat 50",
+    "Raamstraat 52",
+    "Raamstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787654"
+    },
+    {
+     "address": "Raamstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787658"
+    },
+    {
+     "address": "Raamstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787662"
+    },
+    {
+     "address": "Raamstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787663"
+    },
+    {
+     "address": "Raamstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787667"
+    },
+    {
+     "address": "Raamstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787668"
+    },
+    {
+     "address": "Raamstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787669"
+    },
+    {
+     "address": "Raamstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787670"
+    },
+    {
+     "address": "Raamstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787671"
+    },
+    {
+     "address": "Raamstraat 46",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787672"
+    },
+    {
+     "address": "Raamstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787673"
+    },
+    {
+     "address": "Raamstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000787674"
+    },
+    {
+     "address": "Raamstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787675"
+    },
+    {
+     "address": "Raamstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000787676"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168786",
+   "addresses": [
+    "Raamstraat 16A",
+    "Raamstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000787641"
+    },
+    {
+     "address": "Raamstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010012064108"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012241757",
+   "addresses": [
+    "Raamstraat 16",
+    "Raamstraat 16A",
+    "Raamstraat 16B",
+    "Raamstraat 16D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 16-H",
+     "use": "kantoorfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012085323"
+    },
+    {
+     "address": "Raamstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012109395"
+    },
+    {
+     "address": "Raamstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012109396"
+    },
+    {
+     "address": "Raamstraat 16D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012109397"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168789",
+   "addresses": [
+    "Raamstraat 14B",
+    "Raamstraat 14C",
+    "Raamstraat 14A",
+    "Raamstraat 14D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000787637"
+    },
+    {
+     "address": "Raamstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000787638"
+    },
+    {
+     "address": "Raamstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000960496"
+    },
+    {
+     "address": "Raamstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000960502"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168788",
+   "addresses": [
+    "Raamstraat 8",
+    "Raamstraat 10",
+    "Raamstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 10",
+     "use": "industriefunctie",
+     "areaM2": 223,
+     "bagId": "0363010000787628"
+    },
+    {
+     "address": "Raamstraat 10",
+     "use": "kantoorfunctie,overige gebruiksfunctie,woonfunctie",
+     "areaM2": 510,
+     "bagId": "0363010012158715"
+    },
+    {
+     "address": "Raamstraat 12-H",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 526,
+     "bagId": "0363010000787633"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173793",
+   "addresses": [
+    "Raamstraat 6",
+    "Raamstraat 6A",
+    "Raamstraat 6B",
+    "Raamstraat 6C",
+    "Raamstraat 6D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 222,
+     "bagId": "0363010000787624"
+    },
+    {
+     "address": "Raamstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012086172"
+    },
+    {
+     "address": "Raamstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012086173"
+    },
+    {
+     "address": "Raamstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012086174"
+    },
+    {
+     "address": "Raamstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012086175"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173779",
+   "addresses": [
+    "Raamstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000787623"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173780",
+   "addresses": [
+    "Raamstraat 2",
+    "Raamstraat 2A",
+    "Raamstraat 2B",
+    "Raamstraat 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 410",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000784763"
+    },
+    {
+     "address": "Raamstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000787619"
+    },
+    {
+     "address": "Raamstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000787620"
+    },
+    {
+     "address": "Raamstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000787621"
+    },
+    {
+     "address": "Raamstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000787622"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

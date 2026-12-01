@@ -1,0 +1,72 @@
+{
+ "street": "Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012571533",
+   "addresses": [
+    "Kerkstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 48",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001020123"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3373135293,
+     "lngLat": [
+      4.88551,
+      52.36527
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "46-48",
+      "addr:postcode": "1017GP",
+      "addr:street": "Kerkstraat",
+      "amenity": "restaurant",
+      "cuisine": "breakfast;lunch",
+      "name": "Brunchie",
+      "opening_hours": "09:00-17:00",
+      "phone": "+31 20 622 3660",
+      "website": "https://brunchie.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012571532",
+   "addresses": [
+    "Kerkstraat 46A",
+    "Kerkstraat 46B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 46A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001020121"
+    },
+    {
+     "address": "Kerkstraat 46B",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001020122"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "street": "Amstelveld",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178696",
+   "addresses": [
+    "Amstelveld 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 3-H",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000569132"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178617",
+   "addresses": [
+    "Amstelveld 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 7-H",
+     "use": "kantoorfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000569135"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10769307732,
+     "lngLat": [
+      4.8980901,
+      52.3625768
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1017JD",
+      "addr:street": "Amstelveld",
+      "name": "Van Gessel Advocaten",
+      "office": "lawyer",
+      "phone": "+31 20 627 6684",
+      "website": "https://www.vangesseladvocaten.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178618",
+   "addresses": [
+    "Amstelveld 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 9-H",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000569140"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178687",
+   "addresses": [
+    "Amstelveld 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 11-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000569144"
+    },
+    {
+     "address": "Amstelveld 11-H",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012069597"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178708",
+   "addresses": [
+    "Amstelveld 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 13-H",
+     "use": "kantoorfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000569147"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178780",
+   "addresses": [
+    "Amstelveld 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 15-H",
+     "use": "kantoorfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000775160"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178781",
+   "addresses": [
+    "Amstelveld 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 17-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000569150"
+    },
+    {
+     "address": "Amstelveld 17-O",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000809856"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178608",
+   "addresses": [
+    "Amstelveld 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 19-H",
+     "use": "industriefunctie",
+     "areaM2": 63,
+     "bagId": "0363010000569154"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

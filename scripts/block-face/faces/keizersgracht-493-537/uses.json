@@ -1,0 +1,763 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177438",
+   "addresses": [
+    "Keizersgracht 493"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 493",
+     "use": "winkelfunctie",
+     "areaM2": 1888,
+     "bagId": "0363010000701200"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177443",
+   "addresses": [
+    "Keizersgracht 495A",
+    "Keizersgracht 495B",
+    "Keizersgracht 495C",
+    "Keizersgracht 495D",
+    "Keizersgracht 495E",
+    "Keizersgracht 495F",
+    "Keizersgracht 495G",
+    "Keizersgracht 495H",
+    "Keizersgracht 495K",
+    "Keizersgracht 495L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 495A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000701203"
+    },
+    {
+     "address": "Keizersgracht 495B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000701204"
+    },
+    {
+     "address": "Keizersgracht 495C",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000701205"
+    },
+    {
+     "address": "Keizersgracht 495D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000701206"
+    },
+    {
+     "address": "Keizersgracht 495E",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000701207"
+    },
+    {
+     "address": "Keizersgracht 495F",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000701208"
+    },
+    {
+     "address": "Keizersgracht 495G",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000701209"
+    },
+    {
+     "address": "Keizersgracht 495H",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000701210"
+    },
+    {
+     "address": "Keizersgracht 495K",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000701211"
+    },
+    {
+     "address": "Keizersgracht 495L",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000701212"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177442",
+   "addresses": [
+    "Keizersgracht 497",
+    "Keizersgracht 497A",
+    "Keizersgracht 497B",
+    "Keizersgracht 497C",
+    "Keizersgracht 497D",
+    "Keizersgracht 497E",
+    "Keizersgracht 497F",
+    "Keizersgracht 497G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 497",
+     "use": "kantoorfunctie",
+     "areaM2": 996,
+     "bagId": "0363010000701223"
+    },
+    {
+     "address": "Keizersgracht 497A",
+     "use": "kantoorfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012084538"
+    },
+    {
+     "address": "Keizersgracht 497B",
+     "use": "kantoorfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012084539"
+    },
+    {
+     "address": "Keizersgracht 497C",
+     "use": "woonfunctie",
+     "areaM2": 188,
+     "bagId": "0363010012084540"
+    },
+    {
+     "address": "Keizersgracht 497D",
+     "use": "woonfunctie",
+     "areaM2": 233,
+     "bagId": "0363010012084541"
+    },
+    {
+     "address": "Keizersgracht 497E",
+     "use": "woonfunctie",
+     "areaM2": 238,
+     "bagId": "0363010012084542"
+    },
+    {
+     "address": "Keizersgracht 497F",
+     "use": "woonfunctie",
+     "areaM2": 234,
+     "bagId": "0363010012084543"
+    },
+    {
+     "address": "Keizersgracht 497G",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012084544"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12154034482,
+     "lngLat": [
+      4.8882251,
+      52.3651517
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "covered": "no",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-4391",
+      "website": "https://www.laad-elektrisch.nl/ams/chargepointId/AMS-4391"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177441",
+   "addresses": [
+    "Keizersgracht 499"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 499-H",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000701224"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12154034482,
+     "lngLat": [
+      4.8882251,
+      52.3651517
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "covered": "no",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-4391",
+      "website": "https://www.laad-elektrisch.nl/ams/chargepointId/AMS-4391"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177445",
+   "addresses": [
+    "Keizersgracht 501"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 501",
+     "use": "woonfunctie",
+     "areaM2": 189,
+     "bagId": "0363010000994526"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171441",
+   "addresses": [
+    "Keizersgracht 503"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 503",
+     "use": "woonfunctie",
+     "areaM2": 414,
+     "bagId": "0363010000701233"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171442",
+   "addresses": [
+    "Keizersgracht 505",
+    "Keizersgracht 505C",
+    "Keizersgracht 505D",
+    "Keizersgracht 505E",
+    "Keizersgracht 505F",
+    "Keizersgracht 505G",
+    "Keizersgracht 505H",
+    "Keizersgracht 505K",
+    "Keizersgracht 505L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 505",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010000701235"
+    },
+    {
+     "address": "Keizersgracht 505C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012124657"
+    },
+    {
+     "address": "Keizersgracht 505D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012124658"
+    },
+    {
+     "address": "Keizersgracht 505E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012124659"
+    },
+    {
+     "address": "Keizersgracht 505F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012124660"
+    },
+    {
+     "address": "Keizersgracht 505G",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012124661"
+    },
+    {
+     "address": "Keizersgracht 505H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012124662"
+    },
+    {
+     "address": "Keizersgracht 505K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012124663"
+    },
+    {
+     "address": "Keizersgracht 505L",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012124664"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171587",
+   "addresses": [
+    "Keizersgracht 515B",
+    "Keizersgracht 515A",
+    "Keizersgracht 515D",
+    "Keizersgracht 515C",
+    "Keizersgracht 515E",
+    "Keizersgracht 515F",
+    "Keizersgracht 515G",
+    "Keizersgracht 515H",
+    "Keizersgracht 515K",
+    "Keizersgracht 515L",
+    "Keizersgracht 515M",
+    "Keizersgracht 515N",
+    "Keizersgracht 515R",
+    "Keizersgracht 515S",
+    "Keizersgracht 515T",
+    "Keizersgracht 515U",
+    "Keizersgracht 515V",
+    "Keizersgracht 515W",
+    "Keizersgracht 515P",
+    "Keizersgracht 517A",
+    "Keizersgracht 517C",
+    "Keizersgracht 517D",
+    "Keizersgracht 517E",
+    "Keizersgracht 517F",
+    "Keizersgracht 517G",
+    "Keizersgracht 517H",
+    "Keizersgracht 517K",
+    "Keizersgracht 517L",
+    "Keizersgracht 517M",
+    "Keizersgracht 517P",
+    "Keizersgracht 517R",
+    "Keizersgracht 517N",
+    "Keizersgracht 517B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 515B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000700698"
+    },
+    {
+     "address": "Keizersgracht 515A",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000954064"
+    },
+    {
+     "address": "Keizersgracht 515D",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000954065"
+    },
+    {
+     "address": "Keizersgracht 515E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000954067"
+    },
+    {
+     "address": "Keizersgracht 515F",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000954068"
+    },
+    {
+     "address": "Keizersgracht 515G",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000954069"
+    },
+    {
+     "address": "Keizersgracht 515H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000954070"
+    },
+    {
+     "address": "Keizersgracht 515K",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000954071"
+    },
+    {
+     "address": "Keizersgracht 515L",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000954072"
+    },
+    {
+     "address": "Keizersgracht 515M",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000954073"
+    },
+    {
+     "address": "Keizersgracht 515N",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000954074"
+    },
+    {
+     "address": "Keizersgracht 515R",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000954076"
+    },
+    {
+     "address": "Keizersgracht 515S",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000954077"
+    },
+    {
+     "address": "Keizersgracht 515T",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000954078"
+    },
+    {
+     "address": "Keizersgracht 515U",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000954079"
+    },
+    {
+     "address": "Keizersgracht 515V",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000954080"
+    },
+    {
+     "address": "Keizersgracht 515W",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000954081"
+    },
+    {
+     "address": "Keizersgracht 517A",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000954082"
+    },
+    {
+     "address": "Keizersgracht 517C",
+     "use": "woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000954086"
+    },
+    {
+     "address": "Keizersgracht 517D",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000954087"
+    },
+    {
+     "address": "Keizersgracht 517E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000954088"
+    },
+    {
+     "address": "Keizersgracht 517F",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000954090"
+    },
+    {
+     "address": "Keizersgracht 517G",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000954092"
+    },
+    {
+     "address": "Keizersgracht 517H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000954093"
+    },
+    {
+     "address": "Keizersgracht 517K",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000954094"
+    },
+    {
+     "address": "Keizersgracht 517L",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000954095"
+    },
+    {
+     "address": "Keizersgracht 517M",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000954096"
+    },
+    {
+     "address": "Keizersgracht 517P",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000954097"
+    },
+    {
+     "address": "Keizersgracht 517R",
+     "use": "woonfunctie",
+     "areaM2": 217,
+     "bagId": "0363010000954098"
+    },
+    {
+     "address": "Keizersgracht 517N",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000954109"
+    },
+    {
+     "address": "Keizersgracht 515P",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000954075"
+    },
+    {
+     "address": "Keizersgracht 517B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000954085"
+    }
+   ],
+   "units": 34,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171589",
+   "addresses": [
+    "Keizersgracht 519A",
+    "Keizersgracht 519B",
+    "Keizersgracht 519C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 519A",
+     "use": "woonfunctie",
+     "areaM2": 225,
+     "bagId": "0363010000954111"
+    },
+    {
+     "address": "Keizersgracht 519B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000954112"
+    },
+    {
+     "address": "Keizersgracht 519C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000954113"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171588",
+   "addresses": [
+    "Keizersgracht 521"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 521-H",
+     "use": "woonfunctie",
+     "areaM2": 330,
+     "bagId": "0363010001001683"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171585",
+   "addresses": [
+    "Keizersgracht 523"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 523-H",
+     "use": "kantoorfunctie",
+     "areaM2": 200,
+     "bagId": "0363010001029815"
+    },
+    {
+     "address": "Keizersgracht 523-H",
+     "use": "kantoorfunctie",
+     "areaM2": 177,
+     "bagId": "0363010012102110"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171586",
+   "addresses": [
+    "Keizersgracht 525"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 525",
+     "use": "woonfunctie",
+     "areaM2": 808,
+     "bagId": "0363010003684606"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176166",
+   "addresses": [
+    "Keizersgracht 527"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 527-H",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000701007"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176167",
+   "addresses": [
+    "Keizersgracht 529"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 529",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 184,
+     "bagId": "0363010001002080"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2323985108,
+     "lngLat": [
+      4.8892384,
+      52.364698
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "name": "L'Échappée Belle",
+      "website": "https://echappeebelle.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2729940946,
+     "lngLat": [
+      4.8892618,
+      52.3646907
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "529",
+      "addr:postcode": "1017DP",
+      "addr:street": "Keizersgracht",
+      "name": "Le temps retrouve",
+      "phone": "+31 6 11380291",
+      "shop": "books",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://letempsretrouve.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176168",
+   "addresses": [
+    "Keizersgracht 531",
+    "Keizersgracht 531A",
+    "Keizersgracht 531B",
+    "Keizersgracht 531C",
+    "Keizersgracht 533"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 531",
+     "use": "kantoorfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000701262"
+    },
+    {
+     "address": "Keizersgracht 531A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012135557"
+    },
+    {
+     "address": "Keizersgracht 531B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012135558"
+    },
+    {
+     "address": "Keizersgracht 531C",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012135559"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

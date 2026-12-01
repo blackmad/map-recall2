@@ -1,0 +1,401 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174932",
+   "addresses": [
+    "Marnixstraat 263"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 263-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000737772"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174926",
+   "addresses": [
+    "Marnixstraat 265"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerkade 18",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000990921"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174924",
+   "addresses": [
+    "Marnixstraat 267"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 267-H",
+     "use": "kantoorfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000737788"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220412732,
+     "lngLat": [
+      4.8771613,
+      52.3751318
+     ],
+     "tags": {
+      "name": "Alferdoos Reizen",
+      "shop": "travel_agency"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174916",
+   "addresses": [
+    "Marnixstraat 269"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 269-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000737800"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174915",
+   "addresses": [
+    "Marnixstraat 271"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerkade 19A",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000737809"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174930",
+   "addresses": [
+    "Marnixstraat 273"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 273-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000737817"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174929",
+   "addresses": [
+    "Marnixstraat 275"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerkade 19B",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000737827"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11941607135,
+     "lngLat": [
+      4.8769679,
+      52.3749493
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11050",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174928",
+   "addresses": [
+    "Marnixstraat 277B",
+    "Marnixstraat 277A",
+    "Marnixstraat 277",
+    "Marnixstraat 277E",
+    "Marnixstraat 277F",
+    "Marnixstraat 277C",
+    "Marnixstraat 277D",
+    "Marnixstraat 277G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 277B",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000737838"
+    },
+    {
+     "address": "Marnixstraat 277A",
+     "use": "woonfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000737839"
+    },
+    {
+     "address": "Westerkade 20",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001007192"
+    },
+    {
+     "address": "Marnixstraat 277E",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010012109369"
+    },
+    {
+     "address": "Marnixstraat 277F",
+     "use": "woonfunctie",
+     "areaM2": 25,
+     "bagId": "0363010012109370"
+    },
+    {
+     "address": "Marnixstraat 277C",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012120179"
+    },
+    {
+     "address": "Marnixstraat 277D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012120180"
+    },
+    {
+     "address": "Marnixstraat 277G",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010012162779"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11941607135,
+     "lngLat": [
+      4.8769679,
+      52.3749493
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11050",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    },
+    {
+     "type": "node",
+     "id": 11941612691,
+     "lngLat": [
+      4.8769181,
+      52.3749043
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-4418"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174927",
+   "addresses": [
+    "Marnixstraat 279"
+   ],
+   "groundUnits": [],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11941612691,
+     "lngLat": [
+      4.8769181,
+      52.3749043
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-4418"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168505",
+   "addresses": [
+    "Marnixstraat 281"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 281",
+     "use": "woonfunctie",
+     "areaM2": 1337,
+     "bagId": "0363010000737857"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11989994076,
+     "lngLat": [
+      4.8768092,
+      52.3747598
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-0574"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168445",
+   "addresses": [
+    "Marnixstraat 283",
+    "Marnixstraat 285",
+    "Marnixstraat 285A",
+    "Marnixstraat 285D",
+    "Marnixstraat 285C",
+    "Marnixstraat 285B",
+    "Marnixstraat 285E",
+    "Marnixstraat 285F",
+    "Marnixstraat 287A",
+    "Marnixstraat 287B",
+    "Marnixstraat 287C",
+    "Marnixstraat 287D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 285",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010010953654"
+    },
+    {
+     "address": "Marnixstraat 287C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010010953657"
+    },
+    {
+     "address": "Marnixstraat 287D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010010953658"
+    },
+    {
+     "address": "Marnixstraat 285A",
+     "use": "kantoorfunctie",
+     "areaM2": 235,
+     "bagId": "0363010012066837"
+    },
+    {
+     "address": "Marnixstraat 283",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012066838"
+    },
+    {
+     "address": "Marnixstraat 285D",
+     "use": "kantoorfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012066839"
+    },
+    {
+     "address": "Marnixstraat 285C",
+     "use": "kantoorfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012066840"
+    },
+    {
+     "address": "Marnixstraat 285B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010012066841"
+    },
+    {
+     "address": "Marnixstraat 285E",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012151070"
+    },
+    {
+     "address": "Marnixstraat 285F",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012151073"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  }
+ ]
+}

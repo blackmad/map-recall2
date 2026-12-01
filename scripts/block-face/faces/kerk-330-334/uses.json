@@ -1,0 +1,119 @@
+{
+ "street": "Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178697",
+   "addresses": [
+    "Kerkstraat 332",
+    "Kerkstraat 334A",
+    "Kerkstraat 334B",
+    "Kerkstraat 334C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 332",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000703261"
+    },
+    {
+     "address": "Kerkstraat 334A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000703269"
+    },
+    {
+     "address": "Kerkstraat 334B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000703270"
+    },
+    {
+     "address": "Kerkstraat 334C",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000703271"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737859141,
+     "lngLat": [
+      4.8982247,
+      52.3627238
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "332",
+      "addr:postcode": "1017JA",
+      "addr:street": "Kerkstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-08-18",
+      "contact:facebook": "https://www.facebook.com/bhattipasalamsterdam",
+      "contact:instagram": "https://www.instagram.com/bhattipasal/",
+      "cuisine": "nepali",
+      "name": "Bhatti Pasal",
+      "phone": "+31 20 421 0505",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.bhattipasal.nl/klinkers"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178607",
+   "addresses": [
+    "Kerkstraat 330"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 1",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000569130"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11010853927,
+     "lngLat": [
+      4.8980597,
+      52.3627495
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    },
+    {
+     "type": "node",
+     "id": 11010853928,
+     "lngLat": [
+      4.8980797,
+      52.3627532
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    }
+   ]
+  }
+ ]
+}

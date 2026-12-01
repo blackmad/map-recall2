@@ -1,0 +1,180 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168506",
+   "addresses": [
+    "Marnixstraat 253"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 253-H",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000700264"
+    },
+    {
+     "address": "Marnixstraat 253-H",
+     "use": "winkelfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012156862"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11220450236,
+     "lngLat": [
+      4.8774809,
+      52.3756007
+     ],
+     "tags": {
+      "name": "The Phone Lab",
+      "opening_hours": "Mo-Fr 09:00-18:00; Sa 10:00-17:00; Su 12:00-17:00",
+      "shop": "mobile_phone"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174918",
+   "addresses": [
+    "Marnixstraat 255"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 255-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001019714"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174919",
+   "addresses": [
+    "Marnixstraat 257"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 257-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001019721"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11989985450,
+     "lngLat": [
+      4.8772995,
+      52.375544
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174838",
+   "addresses": [
+    "Marnixstraat 259",
+    "Marnixstraat 261"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 261-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000980176"
+    },
+    {
+     "address": "Marnixstraat 261",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012064112"
+    },
+    {
+     "address": "Nieuwe Egelantiersstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012064113"
+    },
+    {
+     "address": "Nieuwe Egelantiersstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012064114"
+    },
+    {
+     "address": "Nieuwe Egelantiersstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012064115"
+    },
+    {
+     "address": "Nieuwe Egelantiersstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012064116"
+    },
+    {
+     "address": "Westerkade 17D",
+     "use": "industriefunctie",
+     "areaM2": 48,
+     "bagId": "0363010012094234"
+    }
+   ],
+   "units": 19,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3484032582,
+     "lngLat": [
+      4.8773404,
+      52.3754261
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "259-261",
+      "addr:postcode": "1015WH",
+      "addr:street": "Marnixstraat",
+      "amenity": "restaurant",
+      "check_date": "2023-06-18",
+      "cuisine": "ethiopian",
+      "email": "info@semhar.nl",
+      "name": "Semhar",
+      "opening_hours": "Tu-Su 16:00-22:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 638 1634",
+      "takeaway": "yes",
+      "website": "https://semhar.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

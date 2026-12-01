@@ -1,0 +1,56 @@
+{
+ "street": "De Ruijterkade",
+ "seed": "0363100012170286",
+ "members": [
+  "0363100012243514",
+  "0363100012170286"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012243514 (face continues: 170693)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012170286 (face continues: 170252 170287 170251 181957 181959 181958)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012181304",
+   "reason": "frontage 81.6 m from De Ruijterkade"
+  },
+  {
+   "pandId": "0363100012237484",
+   "reason": "frontage 102.9 m from De Ruijterkade"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012243514",
+   "alongM": -15.05,
+   "widthM": 19.06,
+   "eavesM": 20.18,
+   "roofMaxM": 25.51,
+   "storeys3dbag": 0,
+   "builtYear": 2016,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012170286",
+   "alongM": 0,
+   "widthM": 11.03,
+   "eavesM": 13.55,
+   "roofMaxM": 17.92,
+   "storeys3dbag": 0,
+   "builtYear": 1891,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

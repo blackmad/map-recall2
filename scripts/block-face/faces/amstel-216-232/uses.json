@@ -1,0 +1,355 @@
+{
+ "street": "Amstel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182815",
+   "addresses": [
+    "Amstel 232"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 232",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001166521"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182818",
+   "addresses": [
+    "Amstel 230A",
+    "Amstel 230B",
+    "Amstel 230C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 230A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000941564"
+    },
+    {
+     "address": "Amstel 230B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000941565"
+    },
+    {
+     "address": "Amstel 230C",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000941566"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182819",
+   "addresses": [
+    "Amstel 228",
+    "Amstel 228A",
+    "Amstel 228B",
+    "Amstel 228C",
+    "Amstel 228D",
+    "Amstel 228E",
+    "Amstel 228F",
+    "Amstel 228G",
+    "Amstel 228H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 228-H",
+     "use": "kantoorfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000566926"
+    },
+    {
+     "address": "Amstel 228-O",
+     "use": "kantoorfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000966694"
+    },
+    {
+     "address": "Amstel 228A",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010012087160"
+    },
+    {
+     "address": "Amstel 228B",
+     "use": "kantoorfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012087161"
+    },
+    {
+     "address": "Amstel 228C",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012087162"
+    },
+    {
+     "address": "Amstel 228D",
+     "use": "kantoorfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012087163"
+    },
+    {
+     "address": "Amstel 228E",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012087164"
+    },
+    {
+     "address": "Amstel 228F",
+     "use": "kantoorfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012087165"
+    },
+    {
+     "address": "Amstel 228G",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012087166"
+    },
+    {
+     "address": "Amstel 228H",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012087167"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182896",
+   "addresses": [
+    "Amstel 226"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 226-H",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000566914"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182897",
+   "addresses": [
+    "Amstel 224"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 224-H",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000566909"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10911546308,
+     "lngLat": [
+      4.9009009,
+      52.3648327
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "Equans",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-3961"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171509",
+   "addresses": [
+    "Amstel 222A",
+    "Amstel 222B",
+    "Amstel 222C",
+    "Amstel 222D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 222A",
+     "use": "woonfunctie",
+     "areaM2": 360,
+     "bagId": "0363010000959861"
+    },
+    {
+     "address": "Amstel 222B",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010000959870"
+    },
+    {
+     "address": "Amstel 222C",
+     "use": "woonfunctie",
+     "areaM2": 185,
+     "bagId": "0363010000959871"
+    },
+    {
+     "address": "Amstel 222D",
+     "use": "woonfunctie",
+     "areaM2": 164,
+     "bagId": "0363010000959874"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171506",
+   "addresses": [
+    "Amstel 220"
+   ],
+   "groundUnits": [],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012185998",
+   "addresses": [
+    "Amstel 218"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 218",
+     "use": "woonfunctie",
+     "areaM2": 1001,
+     "bagId": "0363010000566905"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805178,
+     "lngLat": [
+      4.9006803,
+      52.3650527
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "218",
+      "addr:postcode": "1017AJ",
+      "addr:street": "Amstel",
+      "fee": "no",
+      "museum": "art",
+      "name": "Collectie Six",
+      "opening_hours": "\"only after reservation\"",
+      "operator:type": "private",
+      "phone": "+31 20 642 7777",
+      "reservation": "required",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "museum",
+      "website": "https://collectiesix.nl",
+      "wikidata": "Q2370540",
+      "wikimedia_commons": "Category:Six Collection, Amsterdam",
+      "wikipedia": "nl:Collectie Six"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165493",
+   "addresses": [
+    "Amstel 216",
+    "Amstel 216C",
+    "Amstel 216D",
+    "Amstel 216A",
+    "Amstel 216E",
+    "Amstel 216F",
+    "Amstel 216G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 216C",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010012086197"
+    },
+    {
+     "address": "Amstel 216D",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012086198"
+    },
+    {
+     "address": "Amstel 216A",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012086199"
+    },
+    {
+     "address": "Amstel 216E",
+     "use": "woonfunctie",
+     "areaM2": 263,
+     "bagId": "0363010012086200"
+    },
+    {
+     "address": "Amstel 216F",
+     "use": "woonfunctie",
+     "areaM2": 250,
+     "bagId": "0363010012086201"
+    },
+    {
+     "address": "Amstel 216G",
+     "use": "woonfunctie",
+     "areaM2": 312,
+     "bagId": "0363010012086202"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10911546309,
+     "lngLat": [
+      4.9006728,
+      52.3652822
+     ],
+     "tags": {
+      "access": "yes",
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "brand": "Equans",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-3960"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "street": "Passeerdersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169940",
+   "addresses": [
+    "Passeerdersgracht 21A",
+    "Passeerdersgracht 21B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersgracht 21A",
+     "use": "woonfunctie",
+     "areaM2": 250,
+     "bagId": "0363010001025144"
+    },
+    {
+     "address": "Passeerdersgracht 21B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001025145"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169614",
+   "addresses": [
+    "Passeerdersgracht 23",
+    "Passeerdersgracht 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersgracht 23",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000772106"
+    },
+    {
+     "address": "Passeerdersgracht 25",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000772130"
+    },
+    {
+     "address": "Passeerdersgracht 25",
+     "use": "onderwijsfunctie",
+     "areaM2": 2890,
+     "bagId": "0363010012079800"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165430",
+   "addresses": [
+    "Passeerdersgracht 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersgracht 27",
+     "use": "woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000772132"
+    },
+    {
+     "address": "Raamplein 1",
+     "use": "kantoorfunctie",
+     "areaM2": 3359,
+     "bagId": "0363010000787589"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

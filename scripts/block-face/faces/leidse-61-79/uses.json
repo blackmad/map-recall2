@@ -1,0 +1,508 @@
+{
+ "street": "Leidsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172455",
+   "addresses": [
+    "Leidsestraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 61",
+     "use": "kantoorfunctie",
+     "areaM2": 239,
+     "bagId": "0363010000721744"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729942058,
+     "lngLat": [
+      4.8853343,
+      52.3653482
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "61",
+      "addr:postcode": "1017NX",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-06-09",
+      "check_date:opening_hours": "2025-06-09",
+      "name": "Candy Pirates",
+      "opening_hours:signed": "no",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 3736233373,
+     "lngLat": [
+      4.8853818,
+      52.3653351
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "61",
+      "addr:postcode": "1017NX",
+      "addr:street": "Leidsestraat",
+      "ele": "1",
+      "name": "One People Services",
+      "note": "One People Services - Professional Backoffice",
+      "office": "company",
+      "phone": "+31 20 845 1074",
+      "website": "https://www.oneps.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172461",
+   "addresses": [
+    "Leidsestraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 63",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010001031091"
+    },
+    {
+     "address": "Leidsestraat 63",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012172587"
+    },
+    {
+     "address": "Kerkstraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012172588"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729942285,
+     "lngLat": [
+      4.8852906,
+      52.365321
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63",
+      "addr:postcode": "1017NX",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-06-09",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172460",
+   "addresses": [
+    "Leidsestraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 65",
+     "use": "winkelfunctie",
+     "areaM2": 238,
+     "bagId": "0363010011211678"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729942353,
+     "lngLat": [
+      4.8852469,
+      52.3652939
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65",
+      "addr:postcode": "1017NX",
+      "addr:street": "Leidsestraat",
+      "name": "Pampling & Wituka",
+      "opening_hours": "Fr-We 10:00-20:30; Th 10:00-21:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172459",
+   "addresses": [
+    "Leidsestraat 67",
+    "Leidsestraat 69",
+    "Leidsestraat 69G",
+    "Leidsestraat 69F",
+    "Leidsestraat 69L",
+    "Leidsestraat 69K",
+    "Leidsestraat 69E",
+    "Leidsestraat 69B",
+    "Leidsestraat 69A",
+    "Leidsestraat 69D",
+    "Leidsestraat 69C",
+    "Leidsestraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 67",
+     "use": "winkelfunctie",
+     "areaM2": 1024,
+     "bagId": "0363010000721751"
+    },
+    {
+     "address": "Kerkstraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001039263"
+    },
+    {
+     "address": "Kerkstraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001039264"
+    },
+    {
+     "address": "Kerkstraat 52",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 171,
+     "bagId": "0363010001039270"
+    },
+    {
+     "address": "Leidsestraat 69-1",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001164780"
+    },
+    {
+     "address": "Leidsestraat 71",
+     "use": "winkelfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001164783"
+    },
+    {
+     "address": "Leidsestraat 69G",
+     "use": "kantoorfunctie",
+     "areaM2": 30,
+     "bagId": "0363010012072881"
+    },
+    {
+     "address": "Leidsestraat 69F",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012072882"
+    },
+    {
+     "address": "Leidsestraat 69L",
+     "use": "woonfunctie",
+     "areaM2": 232,
+     "bagId": "0363010012072883"
+    },
+    {
+     "address": "Leidsestraat 69K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012072884"
+    },
+    {
+     "address": "Leidsestraat 69E",
+     "use": "kantoorfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012072885"
+    },
+    {
+     "address": "Leidsestraat 69B",
+     "use": "kantoorfunctie",
+     "areaM2": 60,
+     "bagId": "0363010012072886"
+    },
+    {
+     "address": "Leidsestraat 69A",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012072887"
+    },
+    {
+     "address": "Leidsestraat 69D",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012072888"
+    },
+    {
+     "address": "Leidsestraat 69C",
+     "use": "kantoorfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012072889"
+    },
+    {
+     "address": "Leidsestraat 67",
+     "use": "winkelfunctie",
+     "areaM2": 397,
+     "bagId": "0363010012594733"
+    }
+   ],
+   "units": 18,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1760114383,
+     "lngLat": [
+      4.8856002,
+      52.3652055
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "52",
+      "addr:postcode": "1017GM",
+      "addr:street": "Kerkstraat",
+      "amenity": "nightclub",
+      "check_date": "2026-04-05",
+      "description": "Sex club with various theme nights throughout the week.",
+      "fetish:bdsm": "yes",
+      "lgbtq": "primary",
+      "lgtbq:cruising": "yes",
+      "name": "Club Church",
+      "opening_hours": "Mo off",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.clubchurch.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172458",
+   "addresses": [
+    "Leidsestraat 73",
+    "Leidsestraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 73",
+     "use": "winkelfunctie",
+     "areaM2": 233,
+     "bagId": "0363010000721755"
+    },
+    {
+     "address": "Leidsestraat 75",
+     "use": "winkelfunctie",
+     "areaM2": 233,
+     "bagId": "0363010001031092"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729943257,
+     "lngLat": [
+      4.8850423,
+      52.3652031
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73",
+      "addr:postcode": "1017NX",
+      "addr:street": "Leidsestraat",
+      "brand": "Subdued",
+      "check_date": "2025-06-09",
+      "check_date:opening_hours": "2025-06-09",
+      "name": "Subdued",
+      "opening_hours:signed": "no",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2729943438,
+     "lngLat": [
+      4.884984,
+      52.3651669
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "75",
+      "addr:postcode": "1017NX",
+      "addr:street": "Leidsestraat",
+      "check_date": "2026-08-26",
+      "check_date:opening_hours": "2026-08-26",
+      "name": "De Amsterdammer",
+      "opening_hours": "Mo-Su 10:00-22:00",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13190589051,
+     "lngLat": [
+      4.884948,
+      52.3651983
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "charge": "1 EUR",
+      "check_date": "2025-10-03",
+      "coin:design_count": "3",
+      "coin:type": "5cent",
+      "indoor": "no",
+      "panoramax": "b026228e-3813-4ff9-9342-ce95f10035b5",
+      "payment:coins": "yes",
+      "payment:coins:denominations": "1 EUR",
+      "vending": "elongated_coin",
+      "website": "http://www.elongated-coin.de/phpBB3/viewtopic.php?t=13535"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172457",
+   "addresses": [
+    "Leidsestraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 77",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000944353"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729943508,
+     "lngLat": [
+      4.8849107,
+      52.3651576
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "77",
+      "addr:postcode": "1017NX",
+      "addr:street": "Leidsestraat",
+      "brand": "Miniso",
+      "brand:wikidata": "Q20732498",
+      "name": "Miniso",
+      "opening_hours": "Mo 11:00-19:00; Tu,We,Fr 10:00-19:00; Th 10:00-21:00; Sa 10:00-18:00; Su 12:00-18:00",
+      "shop": "variety_store",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172443",
+   "addresses": [
+    "Leidsestraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 79",
+     "use": "winkelfunctie",
+     "areaM2": 320,
+     "bagId": "0363010012105826"
+    },
+    {
+     "address": "Leidsestraat 79",
+     "use": "winkelfunctie",
+     "areaM2": 160,
+     "bagId": "0363010000721762"
+    },
+    {
+     "address": "Prinsengracht 707A",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000785252"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729943715,
+     "lngLat": [
+      4.8848585,
+      52.365098
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "79",
+      "addr:postcode": "1017NX",
+      "addr:street": "Leidsestraat",
+      "brand": "MAC Cosmetics",
+      "brand:wikidata": "Q2624442",
+      "brand:wikipedia": "en:MAC Cosmetics",
+      "check_date": "2025-09-12",
+      "check_date:opening_hours": "2025-09-12",
+      "name": "MAC Cosmetics",
+      "opening_hours": "Su,Mo 12:00-18:00; Tu-Sa 10:00-18:00",
+      "phone": "+31 20 363 9792",
+      "shop": "cosmetics",
+      "short_name": "M·A·C",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

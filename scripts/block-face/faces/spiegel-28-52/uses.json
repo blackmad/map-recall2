@@ -1,0 +1,381 @@
+{
+ "street": "Nieuwe Spiegelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177098",
+   "addresses": [
+    "Nieuwe Spiegelstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 52",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000757914"
+    },
+    {
+     "address": "Kerkstraat 153A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000978625"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1354632439,
+     "lngLat": [
+      4.8886731,
+      52.3635108
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "52",
+      "addr:postcode": "1017DG",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "brand": "STACH",
+      "brand:wikidata": "Q124807442",
+      "check_date": "2025-11-15",
+      "name": "STACH",
+      "opening_hours": "Mo-Sa 08:00-21:00; Su 09:00-21:00",
+      "phone": "+31 20 2263240",
+      "shop": "deli",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://stach-food.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177099",
+   "addresses": [
+    "Nieuwe Spiegelstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 50",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000757912"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729940406,
+     "lngLat": [
+      4.8887021,
+      52.3635469
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "50",
+      "addr:postcode": "1017DG",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "amenity": "restaurant",
+      "check_date": "2023-10-31",
+      "cuisine": "burger;sandwich",
+      "diet:halal": "yes",
+      "diet:vegetarian": "yes",
+      "name": "Lombardo's",
+      "opening_hours": "Mo-Th,Su 12:00-21:00; Fr-Sa 12:00-22:00",
+      "payment:cash": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://lombardos.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177100",
+   "addresses": [
+    "Nieuwe Spiegelstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 48-H",
+     "use": "winkelfunctie",
+     "areaM2": 18,
+     "bagId": "0363010000975247"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763546433,
+     "lngLat": [
+      4.88871,
+      52.363573
+     ],
+     "tags": {
+      "addr:housenumber": "48-H",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "check_date": "2024-03-26",
+      "craft": "shoemaker",
+      "name": "Jacob Lesman"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177097",
+   "addresses": [
+    "Nieuwe Spiegelstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 46-H",
+     "use": "winkelfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000757900"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763623614,
+     "lngLat": [
+      4.888729,
+      52.3636068
+     ],
+     "tags": {
+      "addr:housenumber": "46-H",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "check_date": "2024-03-26",
+      "name": "Eyemazy Iris Photography",
+      "payment:cash": "no",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "shop": "photo",
+      "website": "https://eyemazy.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171428",
+   "addresses": [
+    "Nieuwe Spiegelstraat 42",
+    "Nieuwe Spiegelstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 44",
+     "use": "winkelfunctie",
+     "areaM2": 169,
+     "bagId": "0363010003684970"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171431",
+   "addresses": [
+    "Nieuwe Spiegelstraat 34",
+    "Nieuwe Spiegelstraat 36",
+    "Nieuwe Spiegelstraat 38",
+    "Nieuwe Spiegelstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 34",
+     "use": "winkelfunctie",
+     "areaM2": 152,
+     "bagId": "0363010001030837"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 36",
+     "use": "kantoorfunctie",
+     "areaM2": 606,
+     "bagId": "0363010001030846"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 38",
+     "use": "winkelfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001030866"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 40",
+     "use": "winkelfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001030884"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10891588070,
+     "lngLat": [
+      4.888914,
+      52.3638055
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:postcode": "1017DG",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "check_date": "2023-10-14",
+      "fee": "no",
+      "name": "Villa del Arte",
+      "opening_hours": "10:30-18:30",
+      "phone": "+31 20 716 9726",
+      "toilets": "no",
+      "tourism": "gallery",
+      "website": "https://villadelarte.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13308416113,
+     "lngLat": [
+      4.8888025,
+      52.363706
+     ],
+     "tags": {
+      "brand": "Ace & Tate",
+      "brand:wikidata": "Q110516413",
+      "name": "Ace & Tate",
+      "shop": "optician"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176073",
+   "addresses": [
+    "Nieuwe Spiegelstraat 32",
+    "Nieuwe Spiegelstraat 32B",
+    "Nieuwe Spiegelstraat 32A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 32",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000757887"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 32B",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012072204"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012072205"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176070",
+   "addresses": [
+    "Nieuwe Spiegelstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 329,
+     "bagId": "0363010000757884"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171582",
+   "addresses": [
+    "Nieuwe Spiegelstraat 28",
+    "Nieuwe Spiegelstraat 28B",
+    "Nieuwe Spiegelstraat 28A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001004568"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 28B",
+     "use": "winkelfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012161628"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012161629"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10891616036,
+     "lngLat": [
+      4.8890798,
+      52.363971
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28",
+      "addr:postcode": "1017DG",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "check_date": "2025-03-15",
+      "name": "Flower Loves Me",
+      "opening_hours": "Tu-Sa 10:00-18:30",
+      "shop": "florist",
+      "website": "https://flowerlovesme.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

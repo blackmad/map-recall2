@@ -1,0 +1,347 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165047",
+   "addresses": [
+    "Herengracht 448",
+    "Herengracht 450",
+    "Herengracht 452",
+    "Herengracht 454",
+    "Herengracht 456"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 454",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001030829"
+    },
+    {
+     "address": "Herengracht 450",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001172370"
+    },
+    {
+     "address": "Herengracht 448",
+     "use": "kantoorfunctie",
+     "areaM2": 1213,
+     "bagId": "0363010012076514"
+    },
+    {
+     "address": "Herengracht 452",
+     "use": "kantoorfunctie",
+     "areaM2": 946,
+     "bagId": "0363010012076515"
+    },
+    {
+     "address": "Herengracht 450",
+     "use": "kantoorfunctie",
+     "areaM2": 2011,
+     "bagId": "0363010012076516"
+    },
+    {
+     "address": "Herengracht 456",
+     "use": "kantoorfunctie",
+     "areaM2": 1337,
+     "bagId": "0363010012076517"
+    },
+    {
+     "address": "Herengracht 454",
+     "use": "kantoorfunctie",
+     "areaM2": 661,
+     "bagId": "0363010012076518"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171670",
+   "addresses": [
+    "Herengracht 444",
+    "Herengracht 446",
+    "Herengracht 446A",
+    "Herengracht 446B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 444-5",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010001005100"
+    },
+    {
+     "address": "Herengracht 444-H",
+     "use": "kantoorfunctie",
+     "areaM2": 268,
+     "bagId": "0363010001005101"
+    },
+    {
+     "address": "Herengracht 444-H",
+     "use": "kantoorfunctie",
+     "areaM2": 680,
+     "bagId": "0363010012090631"
+    },
+    {
+     "address": "Herengracht 444-3",
+     "use": "kantoorfunctie",
+     "areaM2": 157,
+     "bagId": "0363010012158733"
+    },
+    {
+     "address": "Herengracht 446",
+     "use": "kantoorfunctie",
+     "areaM2": 427,
+     "bagId": "0363010012165924"
+    },
+    {
+     "address": "Herengracht 446A",
+     "use": "woonfunctie",
+     "areaM2": 319,
+     "bagId": "0363010012165925"
+    },
+    {
+     "address": "Herengracht 446B",
+     "use": "woonfunctie",
+     "areaM2": 220,
+     "bagId": "0363010012165926"
+    },
+    {
+     "address": "Herengracht 444-H",
+     "use": "kantoorfunctie",
+     "areaM2": 185,
+     "bagId": "0363010012158732"
+    },
+    {
+     "address": "Herengracht 444-1",
+     "use": "kantoorfunctie",
+     "areaM2": 166,
+     "bagId": "0363010012609424"
+    },
+    {
+     "address": "Herengracht 444-2",
+     "use": "kantoorfunctie",
+     "areaM2": 172,
+     "bagId": "0363010012609425"
+    }
+   ],
+   "units": 12,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171661",
+   "addresses": [
+    "Herengracht 434",
+    "Herengracht 436",
+    "Herengracht 438",
+    "Herengracht 440",
+    "Herengracht 440E",
+    "Herengracht 440B",
+    "Herengracht 440A",
+    "Herengracht 440D",
+    "Herengracht 440C",
+    "Herengracht 442",
+    "Herengracht 442B",
+    "Herengracht 442A",
+    "Herengracht 442D",
+    "Herengracht 442C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 434",
+     "use": "kantoorfunctie",
+     "areaM2": 1794,
+     "bagId": "0363010000665049"
+    },
+    {
+     "address": "Herengracht 442",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000665050"
+    },
+    {
+     "address": "Herengracht 440",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965352"
+    },
+    {
+     "address": "Herengracht 436",
+     "use": "kantoorfunctie",
+     "areaM2": 6089,
+     "bagId": "0363010000968900"
+    },
+    {
+     "address": "Herengracht 438",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001030827"
+    },
+    {
+     "address": "Herengracht 442B",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012067279"
+    },
+    {
+     "address": "Herengracht 442A",
+     "use": "kantoorfunctie",
+     "areaM2": 449,
+     "bagId": "0363010012067280"
+    },
+    {
+     "address": "Herengracht 442D",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012067281"
+    },
+    {
+     "address": "Herengracht 442C",
+     "use": "kantoorfunctie",
+     "areaM2": 259,
+     "bagId": "0363010012067282"
+    },
+    {
+     "address": "Herengracht 440E",
+     "use": "kantoorfunctie",
+     "areaM2": 354,
+     "bagId": "0363010012067283"
+    },
+    {
+     "address": "Herengracht 440B",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010012067284"
+    },
+    {
+     "address": "Herengracht 440A",
+     "use": "kantoorfunctie",
+     "areaM2": 279,
+     "bagId": "0363010012067285"
+    },
+    {
+     "address": "Herengracht 440D",
+     "use": "kantoorfunctie",
+     "areaM2": 173,
+     "bagId": "0363010012067286"
+    },
+    {
+     "address": "Herengracht 440C",
+     "use": "kantoorfunctie",
+     "areaM2": 173,
+     "bagId": "0363010012067287"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13308363000,
+     "lngLat": [
+      4.8887653,
+      52.3662901
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177446",
+   "addresses": [
+    "Herengracht 430"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 430-2",
+     "use": "kantoorfunctie",
+     "areaM2": 253,
+     "bagId": "0363010000996007"
+    },
+    {
+     "address": "Herengracht 430-3",
+     "use": "kantoorfunctie",
+     "areaM2": 433,
+     "bagId": "0363010000996008"
+    },
+    {
+     "address": "Leidsestraat 1",
+     "use": "winkelfunctie",
+     "areaM2": 706,
+     "bagId": "0363010000996009"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2533391366,
+     "lngLat": [
+      4.8881079,
+      52.3665346
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "430",
+      "addr:postcode": "1017BZ",
+      "addr:street": "Herengracht",
+      "brand": "Hugo Boss",
+      "brand:wikidata": "Q491627",
+      "brand:wikipedia": "en:Hugo Boss",
+      "check_date": "2025-02-23",
+      "name": "Hugo Boss",
+      "phone": "+31 20 422 1511",
+      "shop": "clothes",
+      "short_name": "Boss",
+      "website": "https://www.hugoboss.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2729937149,
+     "lngLat": [
+      4.887905,
+      52.3665364
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1",
+      "addr:postcode": "1017NS",
+      "addr:street": "Leidsestraat",
+      "brand": "Hugo Boss",
+      "brand:wikidata": "Q491627",
+      "brand:wikipedia": "en:Hugo Boss",
+      "check_date": "2025-11-15",
+      "name": "Hugo Boss",
+      "opening_hours": "Mo-Sa 10:00-17:00; Su 12:00-17:00",
+      "phone": "+31 20 422 1511",
+      "shop": "clothes",
+      "short_name": "Boss",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.hugoboss.com/nl/storedetail?storeid=9926460",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

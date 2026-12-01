@@ -1,0 +1,81 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173790",
+   "addresses": [
+    "Leidsegracht 74A",
+    "Leidsegracht 74B",
+    "Leidsegracht 74C",
+    "Leidsegracht 74D",
+    "Leidsegracht 74E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 74A",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010001035698"
+    },
+    {
+     "address": "Leidsegracht 74B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001035699"
+    },
+    {
+     "address": "Leidsegracht 74C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001035700"
+    },
+    {
+     "address": "Leidsegracht 74D",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001035701"
+    },
+    {
+     "address": "Leidsegracht 74E",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001035702"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173791",
+   "addresses": [
+    "Leidsegracht 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 72-H",
+     "use": "woonfunctie",
+     "areaM2": 273,
+     "bagId": "0363010000721289"
+    },
+    {
+     "address": "Leidsegracht 72-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000721290"
+    },
+    {
+     "address": "Leidsegracht 72-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000721291"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

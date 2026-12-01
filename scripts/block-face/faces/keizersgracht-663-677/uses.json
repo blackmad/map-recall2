@@ -1,0 +1,194 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178682",
+   "addresses": [
+    "Keizersgracht 663"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 663",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000701439"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178665",
+   "addresses": [
+    "Keizersgracht 665"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 665",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010001014490"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178666",
+   "addresses": [
+    "Keizersgracht 667"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 667",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000701128"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178667",
+   "addresses": [
+    "Keizersgracht 669A",
+    "Keizersgracht 669C",
+    "Keizersgracht 669B",
+    "Keizersgracht 669D",
+    "Keizersgracht 669E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 669A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000962980"
+    },
+    {
+     "address": "Keizersgracht 669C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000976896"
+    },
+    {
+     "address": "Keizersgracht 669B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000968371"
+    },
+    {
+     "address": "Keizersgracht 669D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000968372"
+    },
+    {
+     "address": "Keizersgracht 669E",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010012076228"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178670",
+   "addresses": [
+    "Keizersgracht 671"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 671",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000701443"
+    },
+    {
+     "address": "Reguliersgracht 31",
+     "use": "logiesfunctie",
+     "areaM2": 402,
+     "bagId": "0363010001007987"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805771,
+     "lngLat": [
+      4.8962158,
+      52.3638299
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1017LK",
+      "addr:street": "Reguliersgracht",
+      "name": "Seven Bridges",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178668",
+   "addresses": [
+    "Keizersgracht 673"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 673",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000701444"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178675",
+   "addresses": [
+    "Keizersgracht 675"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 675",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000701446"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178676",
+   "addresses": [
+    "Keizersgracht 677"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 677",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000701448"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

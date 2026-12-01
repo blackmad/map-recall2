@@ -1,0 +1,117 @@
+{
+ "face": "amstelveld-2-6",
+ "image": "staging/block-face/amstelveld-2-6/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 497,
+ "height": 552,
+ "groundNAP": 1.259,
+ "heightM": 13.81,
+ "frame": {
+  "midRD": [
+   121608.39925,
+   486176.5185
+  ],
+  "uRD": [
+   -0.2886049653300546,
+   0.957448261780676
+  ],
+  "nRD": [
+   0.957448261780676,
+   0.2886049653300546
+  ]
+ },
+ "x0M": -6.81,
+ "x1M": 5.61,
+ "date": "2024-12-03",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012178570",
+   "x0M": -6.81,
+   "x1M": 0.6,
+   "px": [
+    0,
+    297
+   ],
+   "date": "2024-12-03",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241203_1333_Track07_Sphere_00026",
+     "timestamp": "2024-12-03T13:15:24Z",
+     "distanceM": 26.2,
+     "obliquityDeg": 33.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241203_1333_Track07_Sphere_00027",
+     "timestamp": "2024-12-03T13:15:25Z",
+     "distanceM": 22.3,
+     "obliquityDeg": 40.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178505",
+   "x0M": 0.6,
+   "x1M": 5.61,
+   "px": [
+    297,
+    497
+   ],
+   "date": "2024-12-03",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241203_1333_Track07_Sphere_00025",
+     "timestamp": "2024-12-03T13:15:23Z",
+     "distanceM": 28,
+     "obliquityDeg": 16.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241203_1333_Track07_Sphere_00026",
+     "timestamp": "2024-12-03T13:15:24Z",
+     "distanceM": 23.3,
+     "obliquityDeg": 20.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241203_1333_Track07_Sphere_00027",
+     "timestamp": "2024-12-03T13:15:25Z",
+     "distanceM": 18.8,
+     "obliquityDeg": 26,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2017-03-31": 2,
+  "2021-12-29": 2,
+  "2019-01-11": 2,
+  "2025-06-19": 2,
+  "2018-05-11": 2,
+  "2019-11-11": 2,
+  "2021-03-15": 2,
+  "2016-08-15": 2,
+  "2020-02-14": 2,
+  "2020-04-22": 2,
+  "2024-12-03": 2,
+  "2022-04-25": 2
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

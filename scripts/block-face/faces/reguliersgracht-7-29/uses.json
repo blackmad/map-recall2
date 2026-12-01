@@ -1,0 +1,350 @@
+{
+ "street": "Reguliersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178773",
+   "addresses": [
+    "Reguliersgracht 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 7",
+     "use": "woonfunctie",
+     "areaM2": 290,
+     "bagId": "0363010000961929"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178685",
+   "addresses": [
+    "Reguliersgracht 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 9",
+     "use": "woonfunctie",
+     "areaM2": 271,
+     "bagId": "0363010000957081"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178686",
+   "addresses": [
+    "Reguliersgracht 11",
+    "Reguliersgracht 13A",
+    "Reguliersgracht 13B",
+    "Reguliersgracht 13E",
+    "Reguliersgracht 13C",
+    "Reguliersgracht 13F",
+    "Reguliersgracht 13G",
+    "Reguliersgracht 13D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 11",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000789224"
+    },
+    {
+     "address": "Reguliersgracht 13A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000789230"
+    },
+    {
+     "address": "Reguliersgracht 13B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000789231"
+    },
+    {
+     "address": "Reguliersgracht 13E",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000789234"
+    },
+    {
+     "address": "Reguliersgracht 13C",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000789232"
+    },
+    {
+     "address": "Reguliersgracht 13F",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000789235"
+    },
+    {
+     "address": "Reguliersgracht 13G",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000789236"
+    },
+    {
+     "address": "Reguliersgracht 13D",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000789233"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737804840,
+     "lngLat": [
+      4.8961961,
+      52.3642882
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1017LJ",
+      "addr:street": "Reguliersgracht",
+      "amenity": "restaurant",
+      "check_date": "2023-04-12",
+      "cuisine": "tapas",
+      "name": "Tia Rosa",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178756",
+   "addresses": [
+    "Reguliersgracht 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 15-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000995549"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178758",
+   "addresses": [
+    "Reguliersgracht 17A",
+    "Reguliersgracht 17B",
+    "Reguliersgracht 17C",
+    "Reguliersgracht 17D",
+    "Reguliersgracht 17E",
+    "Reguliersgracht 17F",
+    "Reguliersgracht 17G",
+    "Reguliersgracht 17H",
+    "Reguliersgracht 17K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 17A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000789241"
+    },
+    {
+     "address": "Reguliersgracht 17B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000789242"
+    },
+    {
+     "address": "Reguliersgracht 17C",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000789243"
+    },
+    {
+     "address": "Reguliersgracht 17D",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000789244"
+    },
+    {
+     "address": "Reguliersgracht 17E",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000789245"
+    },
+    {
+     "address": "Reguliersgracht 17F",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000789246"
+    },
+    {
+     "address": "Reguliersgracht 17G",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000789247"
+    },
+    {
+     "address": "Reguliersgracht 17H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000789248"
+    },
+    {
+     "address": "Reguliersgracht 17K",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000789249"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178759",
+   "addresses": [
+    "Reguliersgracht 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 19-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000789252"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178760",
+   "addresses": [
+    "Reguliersgracht 21C",
+    "Reguliersgracht 21D",
+    "Reguliersgracht 21A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 21D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000789264"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171061",
+   "addresses": [
+    "Reguliersgracht 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 25",
+     "use": "woonfunctie",
+     "areaM2": 488,
+     "bagId": "0363010001007986"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805530,
+     "lngLat": [
+      4.8961995,
+      52.3639827
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "25",
+      "addr:postcode": "1017LJ",
+      "addr:street": "Reguliersgracht",
+      "name": "Nyingma Tibetaans Boeddhistisch Meditatiecentrum",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.nyingma.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178678",
+   "addresses": [
+    "Reguliersgracht 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 27-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000789270"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805640,
+     "lngLat": [
+      4.8962294,
+      52.3639288
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27-1",
+      "addr:postcode": "1017LK",
+      "addr:street": "Reguliersgracht",
+      "check_date": "2023-04-12",
+      "name": "Barney's Lounge coffee shop",
+      "name:en": "Barney's Lounge coffee shop",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178679",
+   "addresses": [
+    "Reguliersgracht 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 29",
+     "use": "woonfunctie",
+     "areaM2": 227,
+     "bagId": "0363010001008058"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

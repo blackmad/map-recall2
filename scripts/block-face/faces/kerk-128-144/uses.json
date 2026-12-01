@@ -1,0 +1,287 @@
+{
+ "street": "Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177093",
+   "addresses": [
+    "Kerkstraat 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 144-H",
+     "use": "winkelfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000702900"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177104",
+   "addresses": [
+    "Kerkstraat 142"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 142-H",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010003702174"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177103",
+   "addresses": [
+    "Kerkstraat 140",
+    "Kerkstraat 140C",
+    "Kerkstraat 140A",
+    "Kerkstraat 140B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 140",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000702888"
+    },
+    {
+     "address": "Kerkstraat 140C",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012085752"
+    },
+    {
+     "address": "Kerkstraat 140A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010012085753"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11023160475,
+     "lngLat": [
+      4.8883977,
+      52.3634923
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "140",
+      "addr:postcode": "1017GR",
+      "addr:street": "Kerkstraat",
+      "name": "Ready & Fresh",
+      "shop": "convenience"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13081350409,
+     "lngLat": [
+      4.8884106,
+      52.3634864
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "Euronet",
+      "brand:wikidata": "Q5412010",
+      "description": "Inside Ready & Fresh",
+      "indoor": "yes",
+      "operator": "Euronet",
+      "operator:wikidata": "Q5412010",
+      "source": "survey",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177101",
+   "addresses": [
+    "Kerkstraat 136"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 136",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 2690,
+     "bagId": "0363010000702883"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2946586825,
+     "lngLat": [
+      4.8881693,
+      52.3636183
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "138",
+      "addr:postcode": "1017GR",
+      "addr:street": "Kerkstraat",
+      "alt_name": "Hans Brinker Budget Hotel",
+      "contact:facebook": "https://www.facebook.com/hansbrinkerhostelamsterdam/",
+      "contact:instagram": "https://www.instagram.com/hansbrinkerhostelamsterdam/",
+      "email": "reception@hans-brinker.com",
+      "internet_access": "wlan",
+      "name": "Hans Brinker",
+      "phone": "+31 20 622 0687",
+      "tourism": "hostel",
+      "website": "https://hansbrinker.com/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13230602283,
+     "lngLat": [
+      4.8880834,
+      52.3636609
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "136",
+      "addr:postcode": "1017GR",
+      "addr:street": "Kerkstraat",
+      "amenity": "restaurant",
+      "name": "Ms. Chelin"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177090",
+   "addresses": [
+    "Kerkstraat 134",
+    "Kerkstraat 134A",
+    "Kerkstraat 134B",
+    "Kerkstraat 134C",
+    "Kerkstraat 134D",
+    "Kerkstraat 134E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 134-H",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012087394"
+    },
+    {
+     "address": "Kerkstraat 134A",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010012124704"
+    },
+    {
+     "address": "Kerkstraat 134B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012124705"
+    },
+    {
+     "address": "Kerkstraat 134C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012124706"
+    },
+    {
+     "address": "Kerkstraat 134D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012124707"
+    },
+    {
+     "address": "Kerkstraat 134E",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012124708"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177089",
+   "addresses": [
+    "Kerkstraat 132",
+    "Kerkstraat 132A",
+    "Kerkstraat 132B",
+    "Kerkstraat 132C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 132",
+     "use": "industriefunctie",
+     "areaM2": 301,
+     "bagId": "0363010000702876"
+    },
+    {
+     "address": "Kerkstraat 132C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012161834"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571501",
+   "addresses": [
+    "Kerkstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010000702869"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177162",
+   "addresses": [
+    "Kerkstraat 128B",
+    "Kerkstraat 128A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 128B",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767681"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

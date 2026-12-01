@@ -1,0 +1,447 @@
+{
+ "street": "Passeerdersgracht",
+ "seed": "0363100012173814",
+ "members": [
+  "0363100012173813",
+  "0363100012173804",
+  "0363100012173805",
+  "0363100012173815",
+  "0363100012173814"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012173813 (face continues: 168834)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012173814 (face continues: 168835)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168787",
+   "reason": "frontage 59.1 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168788",
+   "reason": "frontage 39.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168825",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012168824"
+  },
+  {
+   "pandId": "0363100012168826",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012169990"
+  },
+  {
+   "pandId": "0363100012168827",
+   "reason": "frontage 56.1 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168828",
+   "reason": "frontage 97.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168829",
+   "reason": "frontage 99.7 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168830",
+   "reason": "frontage 32.5 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168833",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012168834"
+  },
+  {
+   "pandId": "0363100012168836",
+   "reason": "frontage 98.8 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168837",
+   "reason": "frontage 42.3 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168859",
+   "reason": "frontage 57.5 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168860",
+   "reason": "frontage 100.5 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012169616",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012169990"
+  },
+  {
+   "pandId": "0363100012169617",
+   "reason": "frontage 58.6 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012169938",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012168824"
+  },
+  {
+   "pandId": "0363100012169939",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012168824"
+  },
+  {
+   "pandId": "0363100012170000",
+   "reason": "frontage 85.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012170001",
+   "reason": "frontage 97.3 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012170003",
+   "reason": "frontage 56.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173794",
+   "reason": "frontage 37.1 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173795",
+   "reason": "frontage 31.5 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173796",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012173806"
+  },
+  {
+   "pandId": "0363100012168793",
+   "reason": "frontage 45.9 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168795",
+   "reason": "frontage 67.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168817",
+   "reason": "frontage 103.4 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168821",
+   "reason": "frontage 84.7 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168822",
+   "reason": "frontage 53.0 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168823",
+   "reason": "frontage 68.6 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168861",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012168835"
+  },
+  {
+   "pandId": "0363100012168864",
+   "reason": "frontage 39.8 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168865",
+   "reason": "frontage 39.3 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168866",
+   "reason": "frontage 38.8 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168867",
+   "reason": "frontage 58.9 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168869",
+   "reason": "frontage 49.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168870",
+   "reason": "frontage 42.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168871",
+   "reason": "frontage 63.6 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168872",
+   "reason": "frontage 42.0 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168873",
+   "reason": "frontage 43.7 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012169704",
+   "reason": "frontage 54.3 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012169705",
+   "reason": "frontage 45.5 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173797",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012173799"
+  },
+  {
+   "pandId": "0363100012173799",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012173802"
+  },
+  {
+   "pandId": "0363100012173801",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012173803"
+  },
+  {
+   "pandId": "0363100012173802",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012173816"
+  },
+  {
+   "pandId": "0363100012173808",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012173806"
+  },
+  {
+   "pandId": "0363100012173812",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012173806"
+  },
+  {
+   "pandId": "0363100012173818",
+   "reason": "frontage 40.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173819",
+   "reason": "frontage 40.5 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173821",
+   "reason": "frontage 45.8 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173823",
+   "reason": "frontage 56.4 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173825",
+   "reason": "frontage 37.7 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173826",
+   "reason": "frontage 55.8 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173827",
+   "reason": "frontage 56.0 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173828",
+   "reason": "frontage 37.8 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173829",
+   "reason": "frontage 99.6 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173837",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012168861"
+  },
+  {
+   "pandId": "0363100012173798",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012173799"
+  },
+  {
+   "pandId": "0363100012173817",
+   "reason": "frontage 35.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173820",
+   "reason": "frontage 42.0 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173822",
+   "reason": "frontage 47.7 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173824",
+   "reason": "frontage 57.1 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173832",
+   "reason": "frontage 79.3 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173833",
+   "reason": "frontage 63.8 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173834",
+   "reason": "frontage 68.9 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173835",
+   "reason": "frontage 74.4 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173836",
+   "reason": "frontage 87.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173838",
+   "reason": "sightline to Passeerdersgracht crosses 0363100012168835"
+  },
+  {
+   "pandId": "0363100012173839",
+   "reason": "frontage 31.7 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012173840",
+   "reason": "frontage 59.2 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012174678",
+   "reason": "frontage 68.5 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012174755",
+   "reason": "frontage 68.9 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012174765",
+   "reason": "frontage 101.8 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012174767",
+   "reason": "frontage 56.6 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012174845",
+   "reason": "frontage 92.0 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012174846",
+   "reason": "frontage 96.0 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012174847",
+   "reason": "frontage 100.5 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012174848",
+   "reason": "frontage 104.1 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012174850",
+   "reason": "frontage 78.3 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012174851",
+   "reason": "frontage 92.9 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012253896",
+   "reason": "no frontage on Passeerdersgracht: No footprint edge faces Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012253957",
+   "reason": "frontage 59.0 m from Passeerdersgracht"
+  },
+  {
+   "pandId": "0363100012168794",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169614",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169940",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173800",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173803",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173806",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173807",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173809",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173811",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173816",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173813",
+   "alongM": -26.48,
+   "widthM": 8.49,
+   "eavesM": 9.6,
+   "roofMaxM": 15.03,
+   "storeys3dbag": 4,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173804",
+   "alongM": -16.3,
+   "widthM": 11.86,
+   "eavesM": 11.46,
+   "roofMaxM": 14.01,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173805",
+   "alongM": -8.1,
+   "widthM": 4.56,
+   "eavesM": 9.07,
+   "roofMaxM": 10.66,
+   "storeys3dbag": 3,
+   "builtYear": 1765,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173815",
+   "alongM": -4.07,
+   "widthM": 3.5,
+   "eavesM": 9.96,
+   "roofMaxM": 11.72,
+   "storeys3dbag": 3,
+   "builtYear": 1846,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173814",
+   "alongM": 0,
+   "widthM": 3.56,
+   "eavesM": 10.91,
+   "roofMaxM": 13.16,
+   "storeys3dbag": 3,
+   "builtYear": 1861,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

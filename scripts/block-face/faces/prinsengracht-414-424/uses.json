@@ -1,0 +1,229 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173792",
+   "addresses": [
+    "Prinsengracht 424"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 70",
+     "use": "kantoorfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000721288"
+    },
+    {
+     "address": "Prinsengracht 424-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000784780"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310911746,
+     "lngLat": [
+      4.8823021,
+      52.3662007
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "424",
+      "addr:street": "Prinsengracht",
+      "amenity": "pub",
+      "check_date": "2023-04-21",
+      "contact:facebook": "https://facebook.com/CafePieper",
+      "contact:instagram": "https://instagram.com/cafepieper",
+      "name": "Café Pieper",
+      "opening_hours": "Su-Th 09:00-01:00; Fr-Sa 09:00-02:00",
+      "phone": "+31 20 626 4775",
+      "website": "https://cafepieper.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173784",
+   "addresses": [
+    "Prinsengracht 422"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 422-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000784778"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5206799421,
+     "lngLat": [
+      4.8822822,
+      52.3662528
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "422",
+      "addr:street": "Prinsengracht",
+      "amenity": "restaurant",
+      "check_date": "2023-05-08",
+      "name": "Sinck"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173783",
+   "addresses": [
+    "Prinsengracht 420B",
+    "Prinsengracht 420A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 420B",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010001002036"
+    },
+    {
+     "address": "Prinsengracht 420A",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001002035"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173782",
+   "addresses": [
+    "Prinsengracht 414",
+    "Prinsengracht 416A",
+    "Prinsengracht 416B",
+    "Prinsengracht 416C",
+    "Prinsengracht 416D",
+    "Prinsengracht 416E",
+    "Prinsengracht 416F",
+    "Prinsengracht 416G",
+    "Prinsengracht 416H",
+    "Prinsengracht 418A",
+    "Prinsengracht 418B",
+    "Prinsengracht 418C",
+    "Prinsengracht 418D",
+    "Prinsengracht 418E",
+    "Prinsengracht 418F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 414",
+     "use": "kantoorfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000784769"
+    },
+    {
+     "address": "Prinsengracht 416A",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010001005918"
+    },
+    {
+     "address": "Prinsengracht 416B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001005919"
+    },
+    {
+     "address": "Prinsengracht 416C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001005920"
+    },
+    {
+     "address": "Prinsengracht 416D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001005921"
+    },
+    {
+     "address": "Prinsengracht 416E",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010001005922"
+    },
+    {
+     "address": "Prinsengracht 416F",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001005923"
+    },
+    {
+     "address": "Prinsengracht 416G",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001005924"
+    },
+    {
+     "address": "Prinsengracht 416H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001005925"
+    },
+    {
+     "address": "Prinsengracht 418A",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001005926"
+    },
+    {
+     "address": "Prinsengracht 418B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001005927"
+    },
+    {
+     "address": "Prinsengracht 418C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001005928"
+    },
+    {
+     "address": "Prinsengracht 418D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001005929"
+    },
+    {
+     "address": "Prinsengracht 418E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001005930"
+    },
+    {
+     "address": "Prinsengracht 418F",
+     "use": "woonfunctie",
+     "areaM2": 463,
+     "bagId": "0363010001005931"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  }
+ ]
+}

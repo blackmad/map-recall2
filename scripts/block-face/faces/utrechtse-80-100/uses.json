@@ -1,0 +1,501 @@
+{
+ "street": "Utrechtsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178779",
+   "addresses": [
+    "Utrechtsestraat 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 100-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000834602"
+    },
+    {
+     "address": "Utrechtsestraat 100-1",
+     "use": "kantoorfunctie",
+     "areaM2": 19,
+     "bagId": "0363010001007545"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5494122722,
+     "lngLat": [
+      4.8987379,
+      52.362338
+     ],
+     "tags": {
+      "check_date": "2023-04-11",
+      "name": "Van Apeldoorn & Faber Hout",
+      "shop": "flooring"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178710",
+   "addresses": [
+    "Utrechtsestraat 98A",
+    "Utrechtsestraat 98B",
+    "Utrechtsestraat 98C",
+    "Utrechtsestraat 98D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 98A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001036350"
+    },
+    {
+     "address": "Utrechtsestraat 98B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001034758"
+    },
+    {
+     "address": "Utrechtsestraat 98C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001034760"
+    },
+    {
+     "address": "Utrechtsestraat 98D",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001034761"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737865206,
+     "lngLat": [
+      4.8987503,
+      52.3623758
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "98A",
+      "addr:postcode": "1017VS",
+      "addr:street": "Utrechtsestraat",
+      "contact:instagram": "babycakesamsterdam",
+      "name": "Babycakes",
+      "opening_hours": "Tu-We 10:00-19:00; We 12:00-21:00; Fr-Sa 10:00-19:00",
+      "phone": "+31 6 81965900",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.babycakes.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178709",
+   "addresses": [
+    "Utrechtsestraat 96A",
+    "Utrechtsestraat 96B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 96A",
+     "use": "gezondheidszorgfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000834590"
+    },
+    {
+     "address": "Utrechtsestraat 96B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000834591"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5494121020,
+     "lngLat": [
+      4.8987279,
+      52.3624125
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "96",
+      "addr:postcode": "1017VS",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2023-04-11",
+      "contact:facebook": "https://www.facebook.com/segugio.nl/",
+      "cuisine": "italian",
+      "name": "Segugio",
+      "phone": "+31 20 330 1503",
+      "website": "https://segugio.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178698",
+   "addresses": [
+    "Utrechtsestraat 92",
+    "Utrechtsestraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 92-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000834580"
+    },
+    {
+     "address": "Utrechtsestraat 94-H",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000834584"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737865120,
+     "lngLat": [
+      4.898725,
+      52.3624465
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "94-H",
+      "addr:postcode": "1017VS",
+      "addr:street": "Utrechtsestraat",
+      "name": "de Gouden ton",
+      "shop": "wine",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.degoudenton.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5071055281,
+     "lngLat": [
+      4.8987074,
+      52.3624771
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "92",
+      "addr:postcode": "1017VS",
+      "addr:street": "Utrechtsestraat",
+      "check_date:opening_hours": "2022-02-21",
+      "name": "Slagerij de Leeuw",
+      "opening_hours": "Tu-Fr 08:00-18:00; Sa 08:00-17:00",
+      "phone": "+31 20 623 0235",
+      "shop": "butcher",
+      "website": "https://www.slagerijdeleeuw.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178689",
+   "addresses": [
+    "Utrechtsestraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 90-H",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001007542"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737864979,
+     "lngLat": [
+      4.898688,
+      52.362521
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "90-H",
+      "addr:postcode": "1017VS",
+      "addr:street": "Utrechtsestraat",
+      "alt_name": "Kaashuis Tromp",
+      "branch": "Amsterdam Utrechtsestraat",
+      "brand": "Zuivelhoeve",
+      "brand:website": "https://www.zuivelhoeve.nl",
+      "brand:wikidata": "Q106581549",
+      "check_date": "2024-08-29",
+      "email": "utrechtsestraat@kaashuistromp.nl",
+      "level": "0",
+      "name": "Zuivelhoeve by Kaashuis Tromp",
+      "opening_hours": "Mo 10:00-19:00; Tu-Fr 09:00-19:00; Sa 08:00-18:00; Su 09:00-18:00",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 624 1399",
+      "shop": "cheese",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://winkels.zuivelhoeve.nl/zuivelhoeve-by-kaashuis-tromp-amsterdam-utrechtsestraat/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178690",
+   "addresses": [
+    "Utrechtsestraat 88D",
+    "Utrechtsestraat 88A",
+    "Utrechtsestraat 88B",
+    "Utrechtsestraat 88C",
+    "Utrechtsestraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 88D",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012114800"
+    },
+    {
+     "address": "Utrechtsestraat 88A",
+     "use": "winkelfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012114797"
+    },
+    {
+     "address": "Utrechtsestraat 88B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012114798"
+    },
+    {
+     "address": "Utrechtsestraat 88C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012114799"
+    },
+    {
+     "address": "Utrechtsestraat 88",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001022568"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737864910,
+     "lngLat": [
+      4.898667,
+      52.3625548
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "88",
+      "addr:postcode": "1017VR",
+      "addr:street": "Utrechtsestraat",
+      "name": "Pastificio Luzzi",
+      "shop": "pasta",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178688",
+   "addresses": [
+    "Utrechtsestraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 86-H",
+     "use": "winkelfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000834568"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737864835,
+     "lngLat": [
+      4.898658,
+      52.3626107
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "86-H",
+      "addr:postcode": "1017VR",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "pharmacy",
+      "dispensing": "yes",
+      "healthcare": "pharmacy",
+      "name": "MedicijnMan Apotheek",
+      "opening_hours": "Mo-Sa 08:30-18:00; Su 10:00-17:00",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "toilets:wheelchair": "no",
+      "website": "https://www.medicijnmanapotheek.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178785",
+   "addresses": [
+    "Utrechtsestraat 80",
+    "Utrechtsestraat 82",
+    "Utrechtsestraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 80-H",
+     "use": "winkelfunctie",
+     "areaM2": 430,
+     "bagId": "0363010001009087"
+    },
+    {
+     "address": "Kerkstraat 336-H",
+     "use": "winkelfunctie",
+     "areaM2": 10,
+     "bagId": "0363010011266467"
+    },
+    {
+     "address": "Utrechtsestraat 84",
+     "use": "winkelfunctie",
+     "areaM2": 205,
+     "bagId": "0363010012096383"
+    },
+    {
+     "address": "Utrechtsestraat 82",
+     "use": "winkelfunctie",
+     "areaM2": 205,
+     "bagId": "0363010012096384"
+    },
+    {
+     "address": "Utrechtsestraat 80",
+     "use": "winkelfunctie",
+     "areaM2": 265,
+     "bagId": "0363010012096385"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5494034321,
+     "lngLat": [
+      4.8985378,
+      52.3627634
+     ],
+     "tags": {
+      "check_date": "2023-04-11",
+      "name": "Bolia.com",
+      "shop": "interior_decoration",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5494121019,
+     "lngLat": [
+      4.898613,
+      52.362731
+     ],
+     "tags": {
+      "brand": "Holland & Barrett",
+      "brand:wikidata": "Q5880870",
+      "check_date": "2023-04-11",
+      "name": "Holland & Barrett",
+      "shop": "health_food",
+      "toilets:wheelchair": "no",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5494122721,
+     "lngLat": [
+      4.8986271,
+      52.3626696
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "84",
+      "addr:postcode": "1017VR",
+      "addr:street": "Utrechtsestraat",
+      "brand": "Rituals",
+      "brand:wikidata": "Q62874140",
+      "name": "Rituals",
+      "opening_hours": "Su-Mo 12:00-18:00; Tu-Sa 10:00-18:00",
+      "phone": "+31 20 626 1760",
+      "shop": "cosmetics",
+      "website": "https://www.rituals.com/nl-nl/store-detail?store=Amsterdam-Utrechtsestraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

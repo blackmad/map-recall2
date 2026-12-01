@@ -1,0 +1,402 @@
+{
+ "street": "Nieuwe Spiegelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176162",
+   "addresses": [
+    "Nieuwe Spiegelstraat 22A",
+    "Nieuwe Spiegelstraat 22B",
+    "Nieuwe Spiegelstraat 22D",
+    "Nieuwe Spiegelstraat 22E",
+    "Nieuwe Spiegelstraat 22C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 539",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000701275"
+    },
+    {
+     "address": "Keizersgracht 543",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000701280"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000757868"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000757869"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000757875"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 22E",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000757876"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000757870"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4067561114,
+     "lngLat": [
+      4.8894985,
+      52.36454
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "541",
+      "addr:postcode": "1017DP",
+      "addr:street": "Keizersgracht",
+      "name": "Zebreg & Röell",
+      "note": "skeletons - scientific instruments -- Skelette",
+      "shop": "antiques"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11010891192,
+     "lngLat": [
+      4.8894634,
+      52.3645597
+     ],
+     "tags": {
+      "name": "Dick Meyer",
+      "shop": "antiques"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11010891193,
+     "lngLat": [
+      4.8895504,
+      52.3645078
+     ],
+     "tags": {
+      "check_date": "2025-03-15",
+      "name": "Zebregs&Roell",
+      "shop": "antiques"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176165",
+   "addresses": [
+    "Nieuwe Spiegelstraat 20B",
+    "Nieuwe Spiegelstraat 20C",
+    "Nieuwe Spiegelstraat 20A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000603279"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000603280"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 20A",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000603281"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11898704281,
+     "lngLat": [
+      4.8896623,
+      52.364653
+     ],
+     "tags": {
+      "fee": "no",
+      "name": "Umbria",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176161",
+   "addresses": [
+    "Nieuwe Spiegelstraat 12",
+    "Nieuwe Spiegelstraat 14",
+    "Nieuwe Spiegelstraat 16",
+    "Nieuwe Spiegelstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000938311"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000938313"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000938314"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000957398"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165046",
+   "addresses": [
+    "Nieuwe Spiegelstraat 8",
+    "Nieuwe Spiegelstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 330,
+     "bagId": "0363010000938309"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 10",
+     "use": "kantoorfunctie",
+     "areaM2": 1543,
+     "bagId": "0363010000938312"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 300146669,
+     "lngLat": [
+      4.8897178,
+      52.3648025
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "name": "de Appel",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2248089003,
+     "lngLat": [
+      4.8897795,
+      52.3648567
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "8-BG",
+      "addr:postcode": "1017DE",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-15",
+      "cuisine": "italian",
+      "indoor_seating": "yes",
+      "name": "Pasta e Basta",
+      "outdoor_seating": "yes",
+      "source": "020-4222222",
+      "website": "https://www.pastaebasta.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176237",
+   "addresses": [
+    "Nieuwe Spiegelstraat 6A",
+    "Nieuwe Spiegelstraat 6B",
+    "Nieuwe Spiegelstraat 6C",
+    "Nieuwe Spiegelstraat 6D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 234,
+     "bagId": "0363010000757864"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000757865"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000757866"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 418,
+     "bagId": "0363010000757867"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176169",
+   "addresses": [
+    "Nieuwe Spiegelstraat 4A",
+    "Nieuwe Spiegelstraat 4B",
+    "Nieuwe Spiegelstraat 4C",
+    "Nieuwe Spiegelstraat 4D",
+    "Nieuwe Spiegelstraat 4E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000603282"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000603283"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000603284"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000603285"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 4E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000603286"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176170",
+   "addresses": [
+    "Nieuwe Spiegelstraat 2A",
+    "Nieuwe Spiegelstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 2A-H",
+     "use": "winkelfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000966369"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010001045063"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938411,
+     "lngLat": [
+      4.8900916,
+      52.3651234
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2A-H",
+      "addr:postcode": "1017DE",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "check_date": "2026-06-25",
+      "check_date:opening_hours": "2026-06-25",
+      "contact:instagram": "spiegelamsterdam",
+      "email": "info@spiegelamsterdam.com",
+      "level": "0",
+      "name": "Spiegel",
+      "opening_hours": "Mo-Su 12:00-18:30",
+      "phone": "+31 20 3639795;+31 6 2475 6823",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.spiegelamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

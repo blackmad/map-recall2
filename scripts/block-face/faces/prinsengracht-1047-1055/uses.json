@@ -1,0 +1,247 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169153",
+   "addresses": [
+    "Prinsengracht 1047A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 21",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 39,
+     "bagId": "0363010002005718"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737856306,
+     "lngLat": [
+      4.8982742,
+      52.3622296
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1017JD",
+      "addr:street": "Amstelveld",
+      "alt_name": "Bruincafé Marcella",
+      "amenity": "pub",
+      "check_date": "2024-07-26",
+      "name": "Café Marcella",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "http://cafe-marcella.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171932",
+   "addresses": [
+    "Prinsengracht 1049"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 1049",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000785699"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737853812,
+     "lngLat": [
+      4.8984063,
+      52.3622302
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1049",
+      "addr:postcode": "1017JE",
+      "addr:street": "Prinsengracht",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "guest_house"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171933",
+   "addresses": [
+    "Prinsengracht 1051"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 1051",
+     "use": "logiesfunctie",
+     "areaM2": 470,
+     "bagId": "0363010000785700"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737853835,
+     "lngLat": [
+      4.8984649,
+      52.3622484
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1051",
+      "addr:postcode": "1017JE",
+      "addr:street": "Prinsengracht",
+      "check_date": "2024-07-26",
+      "name": "ITC Hotel",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "wheelchair": "no",
+      "wikidata": "Q111127596"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178609",
+   "addresses": [
+    "Prinsengracht 1053"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 1053",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000785701"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178777",
+   "addresses": [
+    "Prinsengracht 1055"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 1055-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000785702"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737853839,
+     "lngLat": [
+      4.8986103,
+      52.3622598
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "1053",
+      "addr:postcode": "1017JE",
+      "addr:street": "Prinsengracht",
+      "check_date": "2024-07-26",
+      "name": "Ciao Bella",
+      "shop": "deli",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178778",
+   "addresses": [
+    "Prinsengracht 1055A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 102",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000834609"
+    },
+    {
+     "address": "Prinsengracht 1055A",
+     "use": "logiesfunctie",
+     "areaM2": 190,
+     "bagId": "0363010012135042"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3855495642,
+     "lngLat": [
+      4.8987405,
+      52.3622987
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "102",
+      "addr:postcode": "1017VS",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "pub",
+      "check_date": "2024-07-26",
+      "name": "Café Bouwman",
+      "toilets:wheelchair": "no",
+      "website": "https://cafebouwman.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5494122722,
+     "lngLat": [
+      4.8987379,
+      52.362338
+     ],
+     "tags": {
+      "check_date": "2023-04-11",
+      "name": "Van Apeldoorn & Faber Hout",
+      "shop": "flooring"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    }
+   ]
+  }
+ ]
+}

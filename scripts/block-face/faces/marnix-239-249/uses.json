@@ -1,0 +1,98 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174936",
+   "addresses": [
+    "Marnixstraat 239"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 239-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012132634"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173521",
+   "addresses": [
+    "Marnixstraat 241A",
+    "Marnixstraat 241"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 241A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000784266"
+    },
+    {
+     "address": "Marnixstraat 241-H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012132635"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173520",
+   "addresses": [
+    "Marnixstraat 243"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 243-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010001988769"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173518",
+   "addresses": [
+    "Marnixstraat 245"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 245-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000737700"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173517",
+   "addresses": [
+    "Marnixstraat 247"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173516",
+   "addresses": [
+    "Marnixstraat 249"
+   ],
+   "groundUnits": [],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

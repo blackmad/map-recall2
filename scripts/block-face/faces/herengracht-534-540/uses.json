@@ -1,0 +1,121 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171082",
+   "addresses": [
+    "Herengracht 540"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 540",
+     "use": "kantoorfunctie",
+     "areaM2": 741,
+     "bagId": "0363010000616969"
+    },
+    {
+     "address": "Keizersgracht 679",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000701449"
+    },
+    {
+     "address": "Keizersgracht 683",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000701451"
+    },
+    {
+     "address": "Keizersgracht 685",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962981"
+    },
+    {
+     "address": "Keizersgracht 689",
+     "use": "kantoorfunctie",
+     "areaM2": 2958,
+     "bagId": "0363010000976894"
+    },
+    {
+     "address": "Keizersgracht 689",
+     "use": "kantoorfunctie",
+     "areaM2": 4800,
+     "bagId": "0363010012112913"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178767",
+   "addresses": [
+    "Herengracht 538"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 538",
+     "use": "woonfunctie",
+     "areaM2": 266,
+     "bagId": "0363010000665144"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178768",
+   "addresses": [
+    "Herengracht 536"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 536-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000665142"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178769",
+   "addresses": [
+    "Herengracht 534"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 534",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000665011"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 604435945,
+     "lngLat": [
+      4.8961886,
+      52.3645714
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2023-04-12",
+      "name": "Ponte Arcari",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

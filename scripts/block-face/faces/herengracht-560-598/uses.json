@@ -1,0 +1,492 @@
+{
+ "street": "Herengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171414",
+   "addresses": [
+    "Herengracht 574",
+    "Herengracht 574A",
+    "Herengracht 574B",
+    "Herengracht 574D",
+    "Herengracht 574C",
+    "Herengracht 576",
+    "Herengracht 576A",
+    "Herengracht 576B",
+    "Herengracht 580",
+    "Herengracht 582",
+    "Herengracht 584"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 574",
+     "use": "kantoorfunctie",
+     "areaM2": 680,
+     "bagId": "0363010000665177"
+    },
+    {
+     "address": "Herengracht 582",
+     "use": "kantoorfunctie",
+     "areaM2": 1506,
+     "bagId": "0363010000976000"
+    },
+    {
+     "address": "Herengracht 576",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962916"
+    },
+    {
+     "address": "Herengracht 580",
+     "use": "kantoorfunctie",
+     "areaM2": 1619,
+     "bagId": "0363010000960876"
+    },
+    {
+     "address": "Herengracht 576A",
+     "use": "kantoorfunctie",
+     "areaM2": 1130,
+     "bagId": "0363010012077139"
+    },
+    {
+     "address": "Herengracht 576B",
+     "use": "woonfunctie",
+     "areaM2": 520,
+     "bagId": "0363010012077140"
+    },
+    {
+     "address": "Herengracht 574",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012102288"
+    },
+    {
+     "address": "Herengracht 574D",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010012155739"
+    },
+    {
+     "address": "Herengracht 584",
+     "use": "kantoorfunctie",
+     "areaM2": 530,
+     "bagId": "0363010000665182"
+    },
+    {
+     "address": "Herengracht 574C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012155738"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737808699,
+     "lngLat": [
+      4.8996467,
+      52.3652307
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "584",
+      "addr:postcode": "1017CJ",
+      "addr:street": "Herengracht",
+      "email": "info@slotenmaker-expert.nl",
+      "name": "Slotenmaker Expert Amsterdam",
+      "opening_hours": "24/7",
+      "payment:account_cards": "yes",
+      "payment:cards": "yes",
+      "payment:contactless": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 244 0293",
+      "ref:vatin": "NL855315283B01",
+      "shop": "locksmith",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://slotenmaker-expert.nl/slotenmaker-amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 9576126316,
+     "lngLat": [
+      4.8990699,
+      52.365149
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "576",
+      "addr:postcode": "1017CJ",
+      "addr:street": "Herengracht",
+      "name": "ClickHouse BV",
+      "office": "it",
+      "opening_hours": "24/7",
+      "website": "https://clickhouse.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10924947801,
+     "lngLat": [
+      4.8995169,
+      52.3652215
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "582",
+      "addr:postcode": "1017CJ",
+      "addr:street": "Herengracht",
+      "name": "van der Steenhoven advocaten",
+      "office": "lawyer",
+      "phone": "+31 20 607 7979",
+      "website": "https://www.vandersteenhoven.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10924947802,
+     "lngLat": [
+      4.8996084,
+      52.3652304
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "584",
+      "addr:postcode": "1017CJ",
+      "addr:street": "Herengracht",
+      "name": "Vestius advocaten",
+      "office": "lawyer",
+      "phone": "+31 20 521 0690",
+      "website": "https://www.vestius.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10924947803,
+     "lngLat": [
+      4.8996375,
+      52.3652368
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "584",
+      "addr:postcode": "1017CJ",
+      "addr:street": "Herengracht",
+      "name": "Croon Davidovich",
+      "office": "lawyer",
+      "phone": "+31 20 535 3370",
+      "website": "https://croondavidovich.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171410",
+   "addresses": [
+    "Herengracht 572A",
+    "Herengracht 572B",
+    "Herengracht 572C",
+    "Herengracht 572D",
+    "Herengracht 572E",
+    "Herengracht 572F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 572A",
+     "use": "kantoorfunctie",
+     "areaM2": 398,
+     "bagId": "0363010000665175"
+    },
+    {
+     "address": "Herengracht 572B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001007390"
+    },
+    {
+     "address": "Herengracht 572C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001007391"
+    },
+    {
+     "address": "Herengracht 572D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001007392"
+    },
+    {
+     "address": "Herengracht 572E",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001007393"
+    },
+    {
+     "address": "Herengracht 572F",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001007394"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171409",
+   "addresses": [
+    "Herengracht 570A",
+    "Herengracht 570C",
+    "Herengracht 570B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 570A",
+     "use": "woonfunctie",
+     "areaM2": 276,
+     "bagId": "0363010000626761"
+    },
+    {
+     "address": "Herengracht 570C",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000628066"
+    },
+    {
+     "address": "Herengracht 570B",
+     "use": "woonfunctie",
+     "areaM2": 254,
+     "bagId": "0363010000627973"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171408",
+   "addresses": [
+    "Herengracht 568"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 568-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000955048"
+    },
+    {
+     "address": "Herengracht 568-H",
+     "use": "woonfunctie",
+     "areaM2": 603,
+     "bagId": "0363010011291331"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171345",
+   "addresses": [
+    "Herengracht 566"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 566",
+     "use": "kantoorfunctie",
+     "areaM2": 1029,
+     "bagId": "0363010000665171"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169211",
+   "addresses": [
+    "Herengracht 564"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 564",
+     "use": "kantoorfunctie",
+     "areaM2": 488,
+     "bagId": "0363010000665170"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171096",
+   "addresses": [
+    "Herengracht 562"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 562-1",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001019805"
+    },
+    {
+     "address": "Herengracht 562-2",
+     "use": "kantoorfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001019806"
+    },
+    {
+     "address": "Herengracht 562-3A",
+     "use": "kantoorfunctie",
+     "areaM2": 22,
+     "bagId": "0363010001019807"
+    },
+    {
+     "address": "Herengracht 562-3V",
+     "use": "kantoorfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001019810"
+    },
+    {
+     "address": "Herengracht 562-HV",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001019812"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6190895786,
+     "lngLat": [
+      4.8981791,
+      52.3649692
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "562",
+      "addr:street": "Herengracht",
+      "consulate": "honorary_consul",
+      "country": "NP",
+      "diplomatic": "consulate",
+      "name": "Honorair Consulaat van Nepal",
+      "name:en": "Honorary Consulate of Nepal",
+      "name:nl": "Honorair Consulaat van Nepal",
+      "office": "diplomatic",
+      "official_name": "Honorair Consulaat van de Federale Democratische Republiek Nepal",
+      "official_name:en": "Honorary Consulate of The Federal Democratic Republic of Nepal",
+      "phone": "+31 20 624 1530",
+      "target": "NL",
+      "website": "https://www.nepal.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171095",
+   "addresses": [
+    "Herengracht 560"
+   ],
+   "groundUnits": [
+    {
+     "address": "Herengracht 560",
+     "use": "kantoorfunctie",
+     "areaM2": 655,
+     "bagId": "0363010000665156"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171094",
+   "addresses": [
+    "Herengracht 560A",
+    "Herengracht 560B",
+    "Herengracht 560C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 19",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000994060"
+    },
+    {
+     "address": "Herengracht 560A",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000994061"
+    },
+    {
+     "address": "Herengracht 560C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012099481"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2574351950,
+     "lngLat": [
+      4.8979951,
+      52.3649068
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "pub",
+      "bar": "yes",
+      "capacity": "22",
+      "check_date": "2025-02-12",
+      "description": "LGBTQ friendly café. Recently under new ownership.",
+      "internet_access": "yes",
+      "level": "0",
+      "lgbtq": "primary",
+      "name": "Brug34",
+      "note": "Also LGBTs-friendly, as evidenced by outdoor flag on 2022-04-07.",
+      "opening_hours": "Mo-We 08:00-21:00; Th 08:00-24:00; Fr 08:00-02:00; Sa 09:00-02:00; Su 09:00-21:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 223 6793",
+      "source": "BAG;local knowledge",
+      "source:date": "2014-04-07",
+      "toilets:wheelchair": "no",
+      "website": "https://www.brug34.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

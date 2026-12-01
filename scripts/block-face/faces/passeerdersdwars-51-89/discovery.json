@@ -1,0 +1,421 @@
+{
+ "street": "Eerste Passeerdersdwarsstraat",
+ "seed": "0363100012168830",
+ "members": [
+  "0363100012168830",
+  "0363100012168833",
+  "0363100012168834"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012170003 41.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012167465",
+   "reason": "frontage 64.4 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167466",
+   "reason": "frontage 36.8 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167887",
+   "reason": "frontage 60.5 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167888",
+   "reason": "frontage 89.6 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167889",
+   "reason": "no frontage on Eerste Passeerdersdwarsstraat: No footprint edge faces Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168827",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012170003"
+  },
+  {
+   "pandId": "0363100012168828",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012170001"
+  },
+  {
+   "pandId": "0363100012168829",
+   "reason": "frontage 42.8 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168836",
+   "reason": "frontage 58.3 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168837",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012168830"
+  },
+  {
+   "pandId": "0363100012168859",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012168827"
+  },
+  {
+   "pandId": "0363100012168860",
+   "reason": "frontage 48.0 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168917",
+   "reason": "frontage 50.5 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169614",
+   "reason": "frontage 50.4 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169615",
+   "reason": "frontage 97.0 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169616",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012168826"
+  },
+  {
+   "pandId": "0363100012169940",
+   "reason": "frontage 46.8 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169990",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012168825"
+  },
+  {
+   "pandId": "0363100012169991",
+   "reason": "frontage 51.4 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169992",
+   "reason": "frontage 59.8 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169993",
+   "reason": "frontage 58.6 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169994",
+   "reason": "frontage 69.7 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169995",
+   "reason": "frontage 85.5 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169996",
+   "reason": "frontage 64.9 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169997",
+   "reason": "frontage 64.3 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169998",
+   "reason": "frontage 42.4 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169999",
+   "reason": "no frontage on Eerste Passeerdersdwarsstraat: No footprint edge faces Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170001",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012170003"
+  },
+  {
+   "pandId": "0363100012170002",
+   "reason": "no frontage on Eerste Passeerdersdwarsstraat: No footprint edge faces Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173794",
+   "reason": "frontage 52.7 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173795",
+   "reason": "frontage 47.2 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168793",
+   "reason": "frontage 60.1 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168835",
+   "reason": "frontage 47.3 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168861",
+   "reason": "frontage 46.5 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168863",
+   "reason": "frontage 100.8 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173796",
+   "reason": "frontage 41.2 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173799",
+   "reason": "frontage 36.9 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173800",
+   "reason": "no frontage on Eerste Passeerdersdwarsstraat: No footprint edge faces Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173801",
+   "reason": "no frontage on Eerste Passeerdersdwarsstraat: No footprint edge faces Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173802",
+   "reason": "no frontage on Eerste Passeerdersdwarsstraat: No footprint edge faces Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173803",
+   "reason": "no frontage on Eerste Passeerdersdwarsstraat: No footprint edge faces Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173804",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012168834"
+  },
+  {
+   "pandId": "0363100012173805",
+   "reason": "frontage 35.2 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173808",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012173806"
+  },
+  {
+   "pandId": "0363100012173811",
+   "reason": "frontage 42.1 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173812",
+   "reason": "frontage 33.3 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173813",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012168834"
+  },
+  {
+   "pandId": "0363100012173815",
+   "reason": "frontage 39.7 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173818",
+   "reason": "frontage 54.5 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173819",
+   "reason": "frontage 58.2 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173821",
+   "reason": "frontage 61.8 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173823",
+   "reason": "frontage 60.2 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173825",
+   "reason": "frontage 37.1 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173826",
+   "reason": "frontage 47.1 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173827",
+   "reason": "frontage 55.8 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173828",
+   "reason": "sightline to Eerste Passeerdersdwarsstraat crosses 0363100012168830"
+  },
+  {
+   "pandId": "0363100012173829",
+   "reason": "frontage 53.3 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173837",
+   "reason": "frontage 49.5 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012240264",
+   "reason": "no frontage on Eerste Passeerdersdwarsstraat: No footprint edge faces Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173797",
+   "reason": "frontage 44.6 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173798",
+   "reason": "frontage 40.7 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173814",
+   "reason": "frontage 43.7 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173816",
+   "reason": "no frontage on Eerste Passeerdersdwarsstraat: No footprint edge faces Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173817",
+   "reason": "frontage 54.8 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173820",
+   "reason": "frontage 61.8 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173822",
+   "reason": "frontage 66.2 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173824",
+   "reason": "frontage 64.5 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173830",
+   "reason": "frontage 95.1 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173831",
+   "reason": "frontage 97.5 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173832",
+   "reason": "frontage 76.4 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173833",
+   "reason": "frontage 73.1 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173834",
+   "reason": "frontage 76.0 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173835",
+   "reason": "frontage 81.0 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173836",
+   "reason": "frontage 83.3 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173838",
+   "reason": "frontage 47.6 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173839",
+   "reason": "frontage 54.8 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173840",
+   "reason": "frontage 73.0 m from Eerste Passeerdersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012167890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168794",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168824",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168825",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168826",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168916",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169617",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169938",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169939",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170000",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173806",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173807",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173809",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012168830",
+   "alongM": 0,
+   "widthM": 19.02,
+   "eavesM": 10.09,
+   "roofMaxM": 12.63,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012168833",
+   "alongM": 12.01,
+   "widthM": 5.01,
+   "eavesM": 9.57,
+   "roofMaxM": 9.57,
+   "storeys3dbag": 3,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168834",
+   "alongM": 26.29,
+   "widthM": 23.55,
+   "eavesM": 8.54,
+   "roofMaxM": 13.9,
+   "storeys3dbag": 5,
+   "builtYear": 1990,
+   "uncertainty": []
+  }
+ ]
+}

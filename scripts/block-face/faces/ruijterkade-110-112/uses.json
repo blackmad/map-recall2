@@ -1,0 +1,131 @@
+{
+ "street": "De Ruijterkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181957",
+   "addresses": [
+    "De Ruijterkade 112",
+    "De Ruijterkade 112A",
+    "De Ruijterkade 112B",
+    "De Ruijterkade 112C",
+    "De Ruijterkade 112D",
+    "De Ruijterkade 112E",
+    "De Ruijterkade 112F",
+    "De Ruijterkade 112G",
+    "De Ruijterkade 112M",
+    "De Ruijterkade 112N",
+    "De Ruijterkade 112P",
+    "De Ruijterkade 112U",
+    "De Ruijterkade 112K"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Ruijterkade 112",
+     "use": "kantoorfunctie",
+     "areaM2": 2416,
+     "bagId": "0363010000618805"
+    },
+    {
+     "address": "De Ruijterkade 112A",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012086784"
+    },
+    {
+     "address": "De Ruijterkade 112B",
+     "use": "kantoorfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012086785"
+    },
+    {
+     "address": "De Ruijterkade 112C",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012086786"
+    },
+    {
+     "address": "De Ruijterkade 112D",
+     "use": "kantoorfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012086787"
+    },
+    {
+     "address": "De Ruijterkade 112E",
+     "use": "kantoorfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012086788"
+    },
+    {
+     "address": "De Ruijterkade 112F",
+     "use": "kantoorfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012086789"
+    },
+    {
+     "address": "De Ruijterkade 112G",
+     "use": "kantoorfunctie",
+     "areaM2": 469,
+     "bagId": "0363010012086790"
+    },
+    {
+     "address": "De Ruijterkade 112M",
+     "use": "kantoorfunctie",
+     "areaM2": 173,
+     "bagId": "0363010012086791"
+    },
+    {
+     "address": "De Ruijterkade 112N",
+     "use": "kantoorfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012086792"
+    },
+    {
+     "address": "De Ruijterkade 112P",
+     "use": "kantoorfunctie",
+     "areaM2": 173,
+     "bagId": "0363010012086793"
+    },
+    {
+     "address": "De Ruijterkade 112U",
+     "use": "kantoorfunctie",
+     "areaM2": 250,
+     "bagId": "0363010012086794"
+    },
+    {
+     "address": "De Ruijterkade 112G",
+     "use": "kantoorfunctie",
+     "areaM2": 235,
+     "bagId": "0363010012124573"
+    },
+    {
+     "address": "De Ruijterkade 112K",
+     "use": "kantoorfunctie",
+     "areaM2": 235,
+     "bagId": "0363010012124574"
+    }
+   ],
+   "units": 14,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181959",
+   "addresses": [
+    "De Ruijterkade 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Ruijterkade 110-H",
+     "use": "bijeenkomstfunctie,sportfunctie",
+     "areaM2": 286,
+     "bagId": "0363010000618802"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

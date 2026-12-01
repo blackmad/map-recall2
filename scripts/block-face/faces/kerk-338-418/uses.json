@@ -1,0 +1,498 @@
+{
+ "street": "Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172017",
+   "addresses": [
+    "Kerkstraat 380",
+    "Kerkstraat 382"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 382-H",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010003684150"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178078",
+   "addresses": [
+    "Kerkstraat 378"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 378",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000703368"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178077",
+   "addresses": [
+    "Kerkstraat 376"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 376-H",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010000703365"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178076",
+   "addresses": [
+    "Kerkstraat 374A",
+    "Kerkstraat 374B",
+    "Kerkstraat 374D",
+    "Kerkstraat 374F",
+    "Kerkstraat 374C",
+    "Kerkstraat 374E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 374A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000703350"
+    },
+    {
+     "address": "Kerkstraat 374B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000703351"
+    },
+    {
+     "address": "Kerkstraat 374D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000703353"
+    },
+    {
+     "address": "Kerkstraat 374F",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000703355"
+    },
+    {
+     "address": "Kerkstraat 374C",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000703352"
+    },
+    {
+     "address": "Kerkstraat 374E",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000703354"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178075",
+   "addresses": [
+    "Kerkstraat 366",
+    "Kerkstraat 366C",
+    "Kerkstraat 366A",
+    "Kerkstraat 366B",
+    "Kerkstraat 366D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 366",
+     "use": "woonfunctie",
+     "areaM2": 202,
+     "bagId": "0363010000703336"
+    },
+    {
+     "address": "Kerkstraat 366C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012134194"
+    },
+    {
+     "address": "Kerkstraat 366A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012134192"
+    },
+    {
+     "address": "Kerkstraat 366B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012134193"
+    },
+    {
+     "address": "Kerkstraat 366D",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012134195"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178074",
+   "addresses": [
+    "Kerkstraat 364"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 364",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000959656"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178073",
+   "addresses": [
+    "Kerkstraat 362"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 362",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000960130"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182950",
+   "addresses": [
+    "Kerkstraat 360A",
+    "Kerkstraat 360B",
+    "Kerkstraat 360C",
+    "Kerkstraat 360D",
+    "Kerkstraat 360E",
+    "Kerkstraat 360F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 360B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000703320"
+    },
+    {
+     "address": "Kerkstraat 360C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000703321"
+    },
+    {
+     "address": "Kerkstraat 360D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000703322"
+    },
+    {
+     "address": "Kerkstraat 360E",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000703323"
+    },
+    {
+     "address": "Kerkstraat 360F",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000703324"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182949",
+   "addresses": [
+    "Kerkstraat 354",
+    "Kerkstraat 356A",
+    "Kerkstraat 356B",
+    "Kerkstraat 356C",
+    "Kerkstraat 356D",
+    "Kerkstraat 356E",
+    "Kerkstraat 356F",
+    "Kerkstraat 383E",
+    "Kerkstraat 383D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 354",
+     "use": "kantoorfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000703304"
+    },
+    {
+     "address": "Kerkstraat 356A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000703307"
+    },
+    {
+     "address": "Kerkstraat 356B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000703308"
+    },
+    {
+     "address": "Kerkstraat 356C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000703309"
+    },
+    {
+     "address": "Kerkstraat 356D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000703310"
+    },
+    {
+     "address": "Kerkstraat 356E",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000703311"
+    },
+    {
+     "address": "Kerkstraat 356F",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000703312"
+    },
+    {
+     "address": "Kerkstraat 383E",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001994240"
+    },
+    {
+     "address": "Kerkstraat 383D",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001994242"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12118891412,
+     "lngLat": [
+      4.8994996,
+      52.3629643
+     ],
+     "tags": {
+      "addr:housenumber": "354",
+      "addr:street": "Kerkstraat",
+      "check_date": "2025-02-22",
+      "contact:instagram": "https://www.instagram.com/kringloop_amsterdam",
+      "name": "Kringloop",
+      "opening_hours": "Mo-Sa 10:00-18:00; Su 12:00-18:00",
+      "second_hand": "only",
+      "shop": "second_hand"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182948",
+   "addresses": [
+    "Kerkstraat 348A",
+    "Kerkstraat 348B",
+    "Kerkstraat 350A",
+    "Kerkstraat 350B",
+    "Kerkstraat 352A",
+    "Kerkstraat 352B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 348A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000703295"
+    },
+    {
+     "address": "Kerkstraat 348B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000703296"
+    },
+    {
+     "address": "Kerkstraat 350A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000703297"
+    },
+    {
+     "address": "Kerkstraat 350B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000703299"
+    },
+    {
+     "address": "Kerkstraat 352A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000703300"
+    },
+    {
+     "address": "Kerkstraat 352B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000703301"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178081",
+   "addresses": [
+    "Kerkstraat 346",
+    "Kerkstraat 346E",
+    "Kerkstraat 346D",
+    "Kerkstraat 346C",
+    "Kerkstraat 346B",
+    "Kerkstraat 346A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 346-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000703288"
+    },
+    {
+     "address": "Kerkstraat 346E",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012609318"
+    },
+    {
+     "address": "Kerkstraat 346D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012609317"
+    },
+    {
+     "address": "Kerkstraat 346C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010012609316"
+    },
+    {
+     "address": "Kerkstraat 346B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012609315"
+    },
+    {
+     "address": "Kerkstraat 346A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012609314"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737859502,
+     "lngLat": [
+      4.8992651,
+      52.3629166
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "346-H",
+      "addr:postcode": "1017JA",
+      "addr:street": "Kerkstraat",
+      "amenity": "pub",
+      "name": "De Biecht",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170917",
+   "addresses": [
+    "Kerkstraat 342",
+    "Kerkstraat 344"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 342-H",
+     "use": "kantoorfunctie",
+     "areaM2": 604,
+     "bagId": "0363010000703277"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171936",
+   "addresses": [
+    "Kerkstraat 340"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 340",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000703276"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178612",
+   "addresses": [
+    "Kerkstraat 338"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 338",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000703275"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

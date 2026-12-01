@@ -1,0 +1,339 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168835",
+   "addresses": [
+    "Prinsengracht 378"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 378",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000784681"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168861",
+   "addresses": [
+    "Prinsengracht 370A",
+    "Prinsengracht 370B",
+    "Prinsengracht 370C",
+    "Prinsengracht 370D",
+    "Prinsengracht 370E",
+    "Prinsengracht 372A",
+    "Prinsengracht 372B",
+    "Prinsengracht 372C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 370A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000784656"
+    },
+    {
+     "address": "Prinsengracht 370B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000784657"
+    },
+    {
+     "address": "Prinsengracht 370C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000784658"
+    },
+    {
+     "address": "Prinsengracht 370D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000784659"
+    },
+    {
+     "address": "Prinsengracht 370E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000784660"
+    },
+    {
+     "address": "Prinsengracht 372A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000784666"
+    },
+    {
+     "address": "Prinsengracht 372B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000784667"
+    },
+    {
+     "address": "Prinsengracht 372C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000784668"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173838",
+   "addresses": [
+    "Prinsengracht 366",
+    "Prinsengracht 368A",
+    "Prinsengracht 368B",
+    "Prinsengracht 368C",
+    "Prinsengracht 368D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 366",
+     "use": "kantoorfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000784651"
+    },
+    {
+     "address": "Prinsengracht 368A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000784652"
+    },
+    {
+     "address": "Prinsengracht 368B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000784653"
+    },
+    {
+     "address": "Prinsengracht 368C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000784654"
+    },
+    {
+     "address": "Prinsengracht 368D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000953404"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722146877,
+     "lngLat": [
+      4.8821361,
+      52.3677163
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "366",
+      "addr:postcode": "1016JA",
+      "addr:street": "Prinsengracht",
+      "email": "info@secondlifemusic.nl",
+      "level": "0",
+      "name": "Second Life Music",
+      "opening_hours": "Tu-Sa 13:00-17:00",
+      "phone": "+31 20 6205200",
+      "phone:mobile": "+31 6 45426344",
+      "shop": "music",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://secondlifemusic.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173837",
+   "addresses": [
+    "Prinsengracht 364"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 364-H",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010000784646"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173839",
+   "addresses": [
+    "Prinsengracht 362A",
+    "Prinsengracht 362B",
+    "Prinsengracht 362C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 362A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001167618"
+    },
+    {
+     "address": "Prinsengracht 362B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001167619"
+    },
+    {
+     "address": "Prinsengracht 362C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001167620"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173817",
+   "addresses": [
+    "Prinsengracht 360A",
+    "Prinsengracht 360B",
+    "Prinsengracht 360C",
+    "Prinsengracht 360D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 360A",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000784636"
+    },
+    {
+     "address": "Prinsengracht 360B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000784637"
+    },
+    {
+     "address": "Prinsengracht 360C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000784638"
+    },
+    {
+     "address": "Prinsengracht 360D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000784639"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173820",
+   "addresses": [
+    "Prinsengracht 358A",
+    "Prinsengracht 358B",
+    "Prinsengracht 358C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 358A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001025238"
+    },
+    {
+     "address": "Prinsengracht 358B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010001025239"
+    },
+    {
+     "address": "Prinsengracht 358C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001025240"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4544255992,
+     "lngLat": [
+      4.8821546,
+      52.3678876
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "358",
+      "addr:postcode": "1016JA",
+      "addr:street": "Prinsengracht",
+      "amenity": "restaurant",
+      "check_date": "2026-01-02",
+      "check_date:opening_hours": "2026-01-02",
+      "cuisine": "thai",
+      "email": "info@billythai.nl",
+      "name": "Billy's Thai Restaurant",
+      "opening_hours": "Tu-Su,PH 17:00-23:00; Mo off; Jan 01 off; Dec 25,26 off",
+      "opening_hours:kitchen": "17:00-22:00",
+      "phone": "+31 20 330 4220",
+      "website": "http://www.billythai.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173822",
+   "addresses": [
+    "Prinsengracht 356",
+    "Prinsengracht 356K",
+    "Prinsengracht 356L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 356-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000784620"
+    },
+    {
+     "address": "Prinsengracht 356-O",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000784621"
+    },
+    {
+     "address": "Prinsengracht 356K",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010012582937"
+    },
+    {
+     "address": "Prinsengracht 356L",
+     "use": "woonfunctie",
+     "areaM2": 24,
+     "bagId": "0363010012582938"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

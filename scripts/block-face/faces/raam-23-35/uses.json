@@ -1,0 +1,213 @@
+{
+ "street": "Raamstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169930",
+   "addresses": [
+    "Raamstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 23-H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000787644"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169925",
+   "addresses": [
+    "Raamstraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 25-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000787646"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169923",
+   "addresses": [
+    "Raamstraat 27",
+    "Raamstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 27-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 85,
+     "bagId": "0363010011943903"
+    },
+    {
+     "address": "Raamstraat 29-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 85,
+     "bagId": "0363010011943904"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2722146244,
+     "lngLat": [
+      4.8810971,
+      52.3661115
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27-H",
+      "addr:postcode": "1016XL",
+      "addr:street": "Raamstraat",
+      "amenity": "bar",
+      "brewery": "no",
+      "contact:instagram": "https://www.instagram.com/bar_tancek_amsterdam?igsh=MXQxYjAzNXZzZ3Jlaw==",
+      "min_age": "18",
+      "name": "Bar Tanček",
+      "payment:american_express": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "payment:maestro": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169924",
+   "addresses": [
+    "Raamstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 31-H",
+     "use": "industriefunctie",
+     "areaM2": 34,
+     "bagId": "0363010000787659"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169934",
+   "addresses": [
+    "Raamstraat 33",
+    "Raamstraat 33A",
+    "Raamstraat 33B",
+    "Raamstraat 33C",
+    "Raamstraat 33D",
+    "Raamstraat 33E",
+    "Raamstraat 33F",
+    "Raamstraat 33G",
+    "Raamstraat 33H",
+    "Raamstraat 33K",
+    "Raamstraat 33L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 33",
+     "use": "kantoorfunctie",
+     "areaM2": 946,
+     "bagId": "0363010010953691"
+    },
+    {
+     "address": "Raamstraat 33A",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010012126693"
+    },
+    {
+     "address": "Raamstraat 33B",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012126694"
+    },
+    {
+     "address": "Raamstraat 33C",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012126695"
+    },
+    {
+     "address": "Raamstraat 33D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012126696"
+    },
+    {
+     "address": "Raamstraat 33E",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010012126697"
+    },
+    {
+     "address": "Raamstraat 33F",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010012126698"
+    },
+    {
+     "address": "Raamstraat 33G",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012126699"
+    },
+    {
+     "address": "Raamstraat 33H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012126700"
+    },
+    {
+     "address": "Raamstraat 33K",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012126701"
+    },
+    {
+     "address": "Raamstraat 33L",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012126702"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169927",
+   "addresses": [
+    "Raamstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamdwarsstraat 3",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000787481"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

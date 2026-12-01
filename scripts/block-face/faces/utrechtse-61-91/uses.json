@@ -1,0 +1,810 @@
+{
+ "street": "Utrechtsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178799",
+   "addresses": [
+    "Utrechtsestraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 61",
+     "use": "winkelfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000834528"
+    },
+    {
+     "address": "Utrechtsestraat 61",
+     "use": "winkelfunctie",
+     "areaM2": 135,
+     "bagId": "0363010012598314"
+    },
+    {
+     "address": "Keizersgracht 766E",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012598316"
+    },
+    {
+     "address": "Keizersgracht 766F",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012598315"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737808863,
+     "lngLat": [
+      4.8985088,
+      52.3635878
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "61",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "name": "Bakkerij Verhagen",
+      "opening_hours": "Mo-Sa 07:00-17:30; Su 11:00-17:00",
+      "shop": "bakery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178797",
+   "addresses": [
+    "Utrechtsestraat 63E",
+    "Utrechtsestraat 63A",
+    "Utrechtsestraat 63B",
+    "Utrechtsestraat 63C",
+    "Utrechtsestraat 63D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 63E",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000834530"
+    },
+    {
+     "address": "Utrechtsestraat 63A",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000834531"
+    },
+    {
+     "address": "Utrechtsestraat 63B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000987083"
+    },
+    {
+     "address": "Utrechtsestraat 63C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000987084"
+    },
+    {
+     "address": "Utrechtsestraat 63D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000987085"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5494129380,
+     "lngLat": [
+      4.8985113,
+      52.3635332
+     ],
+     "tags": {
+      "addr:housenumber": "63",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "fast_food",
+      "check_date": "2025-10-09",
+      "name": "Vicino Italiaanse Delicatessen",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178796",
+   "addresses": [
+    "Utrechtsestraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 65-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000834532"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 461796303,
+     "lngLat": [
+      4.8985572,
+      52.3634907
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "65",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "cuisine": "tibetan;indonesian",
+      "name": "Tashi Deleg",
+      "opening_hours": "Mo-Su 14:00-22:30",
+      "phone": "+31 20 620 6624",
+      "website": "http://tashideleg.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178795",
+   "addresses": [
+    "Utrechtsestraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 67-H",
+     "use": "winkelfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000834536"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 483553142,
+     "lngLat": [
+      4.8986091,
+      52.3634465
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "67",
+      "addr:street": "Utrechtsestraat",
+      "brand": "Gall & Gall",
+      "brand:wikidata": "Q13639185",
+      "brand:wikipedia": "nl:Gall & Gall",
+      "check_date": "2023-04-11",
+      "name": "Gall & Gall",
+      "opening_hours": "Mo-We 11:00-19:00; Th-Sa 10:00-20:00",
+      "ref": "6557",
+      "shop": "alcohol",
+      "website": "https://www.gall.nl/winkels/details/?storeId=6557",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178794",
+   "addresses": [
+    "Utrechtsestraat 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 69",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010001008146"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737809054,
+     "lngLat": [
+      4.8985843,
+      52.3633993
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "69",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2024-06-03",
+      "check_date:opening_hours": "2022-02-20",
+      "cuisine": "lebanese",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "level": "0",
+      "name": "The Lebanese Sajeria",
+      "opening_hours": "Mo-Su 11:30-20:30",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 737 1814",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://thesajeria.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178793",
+   "addresses": [
+    "Utrechtsestraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 71",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 165,
+     "bagId": "0363010000834542"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737809167,
+     "lngLat": [
+      4.8985995,
+      52.3633545
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "71",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-11",
+      "name": "W. de Graaf",
+      "shop": "shop_supplies",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178792",
+   "addresses": [
+    "Utrechtsestraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 73",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000834544"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737809459,
+     "lngLat": [
+      4.8986292,
+      52.3633186
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "73",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2023-04-11",
+      "cuisine": "indonesian",
+      "email": "admin@tujuhmaret.nl",
+      "lunch": "Mo-Sa 12:00-15:30",
+      "name": "Tujuh Maret",
+      "opening_hours": "Mo-Su 12:00-23:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.tujuhmaret.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178866",
+   "addresses": [
+    "Utrechtsestraat 75",
+    "Utrechtsestraat 75A",
+    "Utrechtsestraat 75B",
+    "Utrechtsestraat 75C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 75",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000834546"
+    },
+    {
+     "address": "Utrechtsestraat 75A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 123,
+     "bagId": "0363010012569954"
+    },
+    {
+     "address": "Utrechtsestraat 75B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012569955"
+    },
+    {
+     "address": "Utrechtsestraat 75C",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010012569956"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 447561379,
+     "lngLat": [
+      4.8986443,
+      52.3632827
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "75",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "cafe",
+      "check_date": "2023-11-20",
+      "cuisine": "coffee_shop",
+      "diet:vegetarian": "yes",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "name": "Screaming Beans",
+      "opening_hours": "Mo-Su 09:00-16:00",
+      "outdoor_seating": "no",
+      "payment:cash": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "reusable_packaging:accept": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://screamingbeans.bl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178867",
+   "addresses": [
+    "Utrechtsestraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 77-H",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000834548"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10751153156,
+     "lngLat": [
+      4.8986256,
+      52.3632434
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "77",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "name": "Choose Happiness",
+      "shop": "gift",
+      "website": "https://choosehappiness77.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178787",
+   "addresses": [
+    "Utrechtsestraat 79",
+    "Utrechtsestraat 79A",
+    "Utrechtsestraat 79B",
+    "Utrechtsestraat 79C",
+    "Utrechtsestraat 79D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 79",
+     "use": "winkelfunctie",
+     "areaM2": 247,
+     "bagId": "0363010000834556"
+    },
+    {
+     "address": "Utrechtsestraat 79A",
+     "use": "winkelfunctie",
+     "areaM2": 122,
+     "bagId": "0363010012101804"
+    },
+    {
+     "address": "Utrechtsestraat 79B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012101805"
+    },
+    {
+     "address": "Utrechtsestraat 79C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012101806"
+    },
+    {
+     "address": "Utrechtsestraat 79D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012101807"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737809977,
+     "lngLat": [
+      4.8986746,
+      52.363202
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "79",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "contact:facebook": "https://www.facebook.com/schoenmakerijrikvanhouten/",
+      "contact:instagram": "cobblerrikvanhouten",
+      "craft": "shoemaker",
+      "name": "Rik van Houten",
+      "opening_hours": "We-Sa 12:00-17:00",
+      "phone": "+31 20 330 6811",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178786",
+   "addresses": [
+    "Utrechtsestraat 81",
+    "Utrechtsestraat 81B",
+    "Utrechtsestraat 81C",
+    "Utrechtsestraat 83A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 81",
+     "use": "winkelfunctie",
+     "areaM2": 247,
+     "bagId": "0363010000648292"
+    },
+    {
+     "address": "Utrechtsestraat 81B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012149428"
+    },
+    {
+     "address": "Utrechtsestraat 81C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012149429"
+    },
+    {
+     "address": "Utrechtsestraat 83A",
+     "use": "winkelfunctie",
+     "areaM2": 195,
+     "bagId": "0363010012149430"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737810151,
+     "lngLat": [
+      4.8986896,
+      52.3631661
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "81",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "branch": "Amsterdam Utrechtsestraat",
+      "brand": "Sissy-Boy",
+      "brand:website": "https://www.sissy-boy.com",
+      "brand:wikidata": "Q17125357",
+      "clothes": "unisex",
+      "name": "Sissy-Boy",
+      "phone": "+31 20 6205238",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.sissy-boy.com/winkels/sissy-boy-amsterdam-utrechtsestraat-81-83/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171944",
+   "addresses": [
+    "Utrechtsestraat 83",
+    "Utrechtsestraat 83B",
+    "Utrechtsestraat 83C",
+    "Utrechtsestraat 83D",
+    "Utrechtsestraat 85B",
+    "Utrechtsestraat 85A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 83-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000962308"
+    },
+    {
+     "address": "Utrechtsestraat 85B",
+     "use": "woonfunctie",
+     "areaM2": 248,
+     "bagId": "0363010012076393"
+    },
+    {
+     "address": "Utrechtsestraat 85A",
+     "use": "winkelfunctie",
+     "areaM2": 572,
+     "bagId": "0363010012087732"
+    },
+    {
+     "address": "Utrechtsestraat 83B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012087733"
+    },
+    {
+     "address": "Utrechtsestraat 83C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012087734"
+    },
+    {
+     "address": "Utrechtsestraat 83D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012087735"
+    },
+    {
+     "address": "Utrechtsestraat 85A-2",
+     "use": "winkelfunctie",
+     "areaM2": 148,
+     "bagId": "0363010012598950"
+    },
+    {
+     "address": "Utrechtsestraat 85A",
+     "use": "winkelfunctie",
+     "areaM2": 229,
+     "bagId": "0363010012598948"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737810264,
+     "lngLat": [
+      4.8987052,
+      52.3631032
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "85",
+      "addr:postcode": "1017VK",
+      "addr:street": "Utrechtsestraat",
+      "name": "Filippa K",
+      "opening_hours": "Tu-Sa 10:00-18:30; Su,Mo 11:00-18:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.filippa-k.com/nl/winkels",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178616",
+   "addresses": [
+    "Utrechtsestraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 87-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001027821"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737810273,
+     "lngLat": [
+      4.898729,
+      52.3630399
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "87-H",
+      "addr:postcode": "1017VK",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "cuisine": "japanese",
+      "name": "Tomodachi",
+      "opening_hours": "We-Mo 18:00-22:00",
+      "phone": "+31 20 785 7055",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://restaurant-tomodachi.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178614",
+   "addresses": [
+    "Utrechtsestraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 89-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000834573"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 447561385,
+     "lngLat": [
+      4.8987669,
+      52.3630054
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "89-H",
+      "addr:postcode": "1017VK",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "cuisine": "indonesian",
+      "name": "Soenda Kelapa",
+      "opening_hours": "We-Mo 18:00-23:00",
+      "phone": "+31 20 627 9416",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.soendakelapa.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178613",
+   "addresses": [
+    "Utrechtsestraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 91",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001007904"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3898997825,
+     "lngLat": [
+      4.8987843,
+      52.3629711
+     ],
+     "tags": {
+      "addr:housenumber": "91",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2025-02-22",
+      "name": "Loft Optiek Amsterdam",
+      "opening_hours": "Tu-Fr 10:30-18:00; Sa 10:00-18:00",
+      "shop": "optician",
+      "website": "https://www.loftoptiek.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

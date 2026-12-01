@@ -1,0 +1,630 @@
+{
+ "street": "Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172453",
+   "addresses": [
+    "Kerkstraat 41",
+    "Kerkstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 41-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 139,
+     "bagId": "0363010001004760"
+    },
+    {
+     "address": "Kerkstraat 43-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001004762"
+    },
+    {
+     "address": "Kerkstraat 41-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012106882"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2626432820,
+     "lngLat": [
+      4.8856662,
+      52.3653542
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41-43",
+      "addr:postcode": "1017GB",
+      "addr:street": "Kerkstraat",
+      "amenity": "restaurant",
+      "check_date": "2023-04-10",
+      "cuisine": "barbecue",
+      "name": "Café De Klos",
+      "opening_hours": "Mo-Th 16:00-23:00; Fr,Sa 14:00-23:00; Su 14:00-22:00",
+      "phone": "+31 20 625 3730",
+      "website": "https://dekloscafe.wordpress.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169630",
+   "addresses": [
+    "Kerkstraat 45",
+    "Kerkstraat 47",
+    "Kerkstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 45",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 360,
+     "bagId": "0363010000702678"
+    },
+    {
+     "address": "Kerkstraat 47",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000702688"
+    },
+    {
+     "address": "Kerkstraat 49",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 389,
+     "bagId": "0363010000968385"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729939216,
+     "lngLat": [
+      4.885756,
+      52.365306
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45",
+      "addr:postcode": "1017GB",
+      "addr:street": "Kerkstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Las Estrellas",
+      "opening_hours": "Mo-Su 12:00-23:00",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2729940121,
+     "lngLat": [
+      4.8858112,
+      52.3652633
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49",
+      "addr:postcode": "1017GB",
+      "addr:street": "Kerkstraat",
+      "name": "Acostar Hotel",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hotel",
+      "website": "https://www.acostarhotel.com",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169629",
+   "addresses": [
+    "Kerkstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 51-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000702692"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729940481,
+     "lngLat": [
+      4.8858548,
+      52.3652408
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51-H",
+      "addr:postcode": "1017GC",
+      "addr:street": "Kerkstraat",
+      "check_date": "2025-12-29",
+      "check_date:opening_hours": "2025-12-29",
+      "name": "Happy Feelings",
+      "name:nl": "Happy Feelings",
+      "opening_hours": "Mo-Su 09:00-01:00",
+      "shop": "cannabis",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177642",
+   "addresses": [
+    "Kerkstraat 53",
+    "Kerkstraat 53A",
+    "Kerkstraat 53B",
+    "Kerkstraat 53C",
+    "Kerkstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 53-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000702694"
+    },
+    {
+     "address": "Kerkstraat 55-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000711848"
+    },
+    {
+     "address": "Kerkstraat 53A",
+     "use": "winkelfunctie",
+     "areaM2": 188,
+     "bagId": "0363010012100179"
+    },
+    {
+     "address": "Kerkstraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012100180"
+    },
+    {
+     "address": "Kerkstraat 53C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010012100181"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12650158385,
+     "lngLat": [
+      4.885924,
+      52.3651993
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53-55A",
+      "addr:postcode": "1017GC",
+      "addr:street": "Kerkstraat",
+      "lgbtq": "welcome",
+      "lgbtq:signed": "yes",
+      "name": "The Bronx",
+      "opening_hours": "Mo-Fr 12:00-20:00; Sa 10:00-22:00; Su 12:00-20:00",
+      "shop": "erotic",
+      "website": "https://bronx.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177643",
+   "addresses": [
+    "Kerkstraat 57",
+    "Kerkstraat 57A",
+    "Kerkstraat 57B",
+    "Kerkstraat 57C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 220,
+     "bagId": "0363010000702710"
+    },
+    {
+     "address": "Kerkstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010012151317"
+    },
+    {
+     "address": "Kerkstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012151318"
+    },
+    {
+     "address": "Kerkstraat 57C",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012151319"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177647",
+   "addresses": [
+    "Kerkstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 59-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 207,
+     "bagId": "0363010000702712"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729941836,
+     "lngLat": [
+      4.886092,
+      52.365106
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59-H",
+      "addr:postcode": "1017GC",
+      "addr:street": "Kerkstraat",
+      "amenity": "restaurant",
+      "cuisine": "japanese",
+      "name": "Yuzu Dining Bar",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.yuzu-diningbar.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177645",
+   "addresses": [
+    "Kerkstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 61-H",
+     "use": "kantoorfunctie",
+     "areaM2": 312,
+     "bagId": "0363010000702714"
+    },
+    {
+     "address": "Kerkstraat 61-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000702715"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177644",
+   "addresses": [
+    "Kerkstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 63-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000702719"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729942317,
+     "lngLat": [
+      4.8862655,
+      52.3649905
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "63-H",
+      "addr:postcode": "1017GC",
+      "addr:street": "Kerkstraat",
+      "amenity": "restaurant",
+      "cuisine": "mexican",
+      "delivery": "no",
+      "name": "Los Pilones",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177648",
+   "addresses": [
+    "Kerkstraat 65",
+    "Kerkstraat 65A",
+    "Kerkstraat 65B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000702724"
+    },
+    {
+     "address": "Kerkstraat 65A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012569472"
+    },
+    {
+     "address": "Kerkstraat 65B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012569473"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169631",
+   "addresses": [
+    "Kerkstraat 67A",
+    "Kerkstraat 67B",
+    "Kerkstraat 69A",
+    "Kerkstraat 69B",
+    "Kerkstraat 69C",
+    "Kerkstraat 69D",
+    "Kerkstraat 69E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 67A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000702728"
+    },
+    {
+     "address": "Kerkstraat 69A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000702733"
+    },
+    {
+     "address": "Kerkstraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000702734"
+    },
+    {
+     "address": "Kerkstraat 69C",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000702735"
+    },
+    {
+     "address": "Kerkstraat 69D",
+     "use": "woonfunctie",
+     "areaM2": 194,
+     "bagId": "0363010000702736"
+    },
+    {
+     "address": "Kerkstraat 69E",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000702737"
+    },
+    {
+     "address": "Kerkstraat 67B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000702729"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169628",
+   "addresses": [
+    "Kerkstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 75-H",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000702751"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177470",
+   "addresses": [
+    "Kerkstraat 77",
+    "Kerkstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000702755"
+    },
+    {
+     "address": "Kerkstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010001171369"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177408",
+   "addresses": [
+    "Kerkstraat 81"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 81-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001004567"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177388",
+   "addresses": [
+    "Kerkstraat 83A",
+    "Kerkstraat 83B",
+    "Kerkstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 83A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000702767"
+    },
+    {
+     "address": "Kerkstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000702778"
+    },
+    {
+     "address": "Kerkstraat 83B",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000702768"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177149",
+   "addresses": [
+    "Kerkstraat 87"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000702780"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177143",
+   "addresses": [
+    "Kerkstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000702785"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177471",
+   "addresses": [
+    "Kerkstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000702792"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177394",
+   "addresses": [
+    "Kerkstraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 93-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000702805"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

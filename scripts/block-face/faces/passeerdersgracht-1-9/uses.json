@@ -1,0 +1,82 @@
+{
+ "street": "Passeerdersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173803",
+   "addresses": [
+    "Passeerdersgracht 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersgracht 1-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000772064"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173800",
+   "addresses": [
+    "Passeerdersgracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersgracht 3-H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000772067"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173809",
+   "addresses": [
+    "Passeerdersgracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersgracht 5-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000772070"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173807",
+   "addresses": [
+    "Passeerdersgracht 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersgracht 7",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000941574"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173806",
+   "addresses": [
+    "Passeerdersgracht 9"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

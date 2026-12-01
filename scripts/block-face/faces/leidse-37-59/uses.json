@@ -1,0 +1,470 @@
+{
+ "street": "Leidsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176338",
+   "addresses": [
+    "Leidsestraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 37",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000721712"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938495,
+     "lngLat": [
+      4.8861669,
+      52.3657292
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37",
+      "addr:postcode": "1017NV",
+      "addr:street": "Leidsestraat",
+      "check_date": "2026-07-15",
+      "name": "Mag Bag",
+      "shop": "bag",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176341",
+   "addresses": [
+    "Leidsestraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 39-H",
+     "use": "winkelfunctie",
+     "areaM2": 203,
+     "bagId": "0363010000721719"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176340",
+   "addresses": [
+    "Leidsestraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 41",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000721723"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938599,
+     "lngLat": [
+      4.8860354,
+      52.3656747
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "41",
+      "addr:postcode": "1017NV",
+      "addr:street": "Leidsestraat",
+      "name": "Paul Warmer",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176339",
+   "addresses": [
+    "Leidsestraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 43",
+     "use": "kantoorfunctie",
+     "areaM2": 388,
+     "bagId": "0363010000721725"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938814,
+     "lngLat": [
+      4.8859624,
+      52.3656384
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "43",
+      "addr:postcode": "1017NV",
+      "addr:street": "Leidsestraat",
+      "brand": "Brandy Melville",
+      "brand:wikidata": "Q25387414",
+      "clothes": "women",
+      "name": "Brandy Melville",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176391",
+   "addresses": [
+    "Leidsestraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 45",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 242,
+     "bagId": "0363010001029880"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729939222,
+     "lngLat": [
+      4.8859039,
+      52.3656202
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45",
+      "addr:postcode": "1017NV",
+      "addr:street": "Leidsestraat",
+      "amenity": "cafe",
+      "name": "Cinnamood",
+      "opening_hours": "Mo-Su 09:30-22:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "toilets:wheelchair": "no",
+      "website": "https://cinnamoodrolls.com/?lang=nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169292",
+   "addresses": [
+    "Leidsestraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 47",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000721729"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169291",
+   "addresses": [
+    "Leidsestraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 49",
+     "use": "winkelfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000721731"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729940131,
+     "lngLat": [
+      4.8858163,
+      52.3655749
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49",
+      "addr:postcode": "1017NV",
+      "addr:street": "Leidsestraat",
+      "check_date": "2024-01-28",
+      "name": "Holland Huis",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169290",
+   "addresses": [
+    "Leidsestraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 51",
+     "use": "winkelfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000721733"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729940478,
+     "lngLat": [
+      4.8857724,
+      52.3655567
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51",
+      "addr:postcode": "1017NV",
+      "addr:street": "Leidsestraat",
+      "brand": "Pandora",
+      "brand:wikidata": "Q2241604",
+      "brand:wikipedia": "en:Pandora (jewelry)",
+      "name": "Pandora",
+      "opening_hours": "Su-Mo 12:00-17:00; Tu-Sa 10:00-17:00",
+      "phone": "+31 88 015 6502",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://nl.pandora.net/nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169106",
+   "addresses": [
+    "Leidsestraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 53",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000721735"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729941014,
+     "lngLat": [
+      4.885714,
+      52.3655295
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53",
+      "addr:postcode": "1017NV",
+      "addr:street": "Leidsestraat",
+      "branch": "Amsterdam Leidsestraat",
+      "brand": "Jamin",
+      "brand:website": "https://jamin.nl",
+      "brand:wikidata": "Q2291848",
+      "email": "jaminleidse53@outlook.com",
+      "name": "Jamin",
+      "opening_hours": "Mo-Sa 09:00-17:00",
+      "phone": "+31 20 8200674",
+      "shop": "confectionery",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://jamin.nl/winkel/amsterdam-leidsestraat/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172450",
+   "addresses": [
+    "Leidsestraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 55",
+     "use": "winkelfunctie",
+     "areaM2": 260,
+     "bagId": "0363010000721737"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729941324,
+     "lngLat": [
+      4.8856703,
+      52.3655024
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55",
+      "addr:postcode": "1017NV",
+      "addr:street": "Leidsestraat",
+      "name": "Mag Bag",
+      "shop": "bag",
+      "source": "survey",
+      "source:date": "2025-04-13",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172449",
+   "addresses": [
+    "Leidsestraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 57",
+     "use": "winkelfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000721739"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729941537,
+     "lngLat": [
+      4.8855972,
+      52.3654751
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57",
+      "addr:postcode": "1017NV",
+      "addr:street": "Leidsestraat",
+      "name": "No. 57",
+      "shop": "gift",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172448",
+   "addresses": [
+    "Leidsestraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 59-H",
+     "use": "winkelfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000721741"
+    },
+    {
+     "address": "Leidsestraat 59-2",
+     "use": "kantoorfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000721742"
+    },
+    {
+     "address": "Leidsestraat 59-1",
+     "use": "kantoorfunctie",
+     "areaM2": 293,
+     "bagId": "0363010000965820"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3459827583,
+     "lngLat": [
+      4.8855412,
+      52.3654539
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59",
+      "addr:postcode": "1017NV",
+      "addr:street": "Leidsestraat",
+      "brand": "Camper",
+      "brand:wikidata": "Q1030922",
+      "brand:wikipedia": "en:Camper (company)",
+      "check_date": "2025-01-04",
+      "name": "Camper",
+      "opening_hours": "Su-Mo 12:00-17:00; Tu 10:00-13:00,13:30-17:00; We-Fr 10:00-17:00",
+      "phone": "+31 6 10984377",
+      "shop": "shoes",
+      "website": "https://www.camper.com/en_NL/shops/netherlands/amsterdam/store_shoes_leidsestraat_59-T100",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

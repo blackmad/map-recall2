@@ -1,0 +1,515 @@
+{
+ "street": "Utrechtsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178783",
+   "addresses": [
+    "Utrechtsestraat 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 93-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000834582"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737865098,
+     "lngLat": [
+      4.8987816,
+      52.3628339
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "93-H",
+      "addr:postcode": "1017VK",
+      "addr:street": "Utrechtsestraat",
+      "brand": "Aesop",
+      "brand:wikidata": "Q4688560",
+      "email": "utrechtsestraat@aesop.com",
+      "name": "Aesop",
+      "opening_hours": "Mo 11:00-18:00; Tu-We 10:00-18:00; Th 10:00-18:30; Fr-Sa 10:00-18:00; Su 11:00-18:00",
+      "phone": "+31 20 228 3043",
+      "shop": "cosmetics",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.aesop.com/au/r/aesop-utrechtsestraat/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178611",
+   "addresses": [
+    "Utrechtsestraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 95-H",
+     "use": "winkelfunctie",
+     "areaM2": 132,
+     "bagId": "0363010000834587"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5494117149,
+     "lngLat": [
+      4.8988141,
+      52.3627949
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "95",
+      "addr:postcode": "1017VK",
+      "addr:street": "Utrechtsestraat",
+      "brand": "Kinki Kappers",
+      "brand:wikidata": "Q124152910",
+      "name": "Kinki Kappers",
+      "opening_hours": "Mo-Sa 09:30-18:00",
+      "phone": "+31 20 625 7793",
+      "shop": "hairdresser",
+      "website": "https://www.kinki.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178610",
+   "addresses": [
+    "Utrechtsestraat 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 97-H",
+     "use": "winkelfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000834592"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737865199,
+     "lngLat": [
+      4.898823,
+      52.3627459
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "97-H",
+      "addr:postcode": "1017VK",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-11",
+      "name": "Oorbeek",
+      "shop": "chemist",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171935",
+   "addresses": [
+    "Utrechtsestraat 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 99-H",
+     "use": "winkelfunctie",
+     "areaM2": 187,
+     "bagId": "0363010000834599"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737865246,
+     "lngLat": [
+      4.8988383,
+      52.362702
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "99-H",
+      "addr:postcode": "1017VK",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2024-12-18",
+      "level": "0",
+      "name": "Carhartt",
+      "opening_hours": "Mo,Su 12:00-18:00; Tu-Sa 10:00-18:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171934",
+   "addresses": [
+    "Utrechtsestraat 101",
+    "Utrechtsestraat 101A",
+    "Utrechtsestraat 101B",
+    "Utrechtsestraat 101C",
+    "Utrechtsestraat 101D",
+    "Utrechtsestraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 101",
+     "use": "winkelfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000834604"
+    },
+    {
+     "address": "Utrechtsestraat 101A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000834605"
+    },
+    {
+     "address": "Utrechtsestraat 101B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000834606"
+    },
+    {
+     "address": "Utrechtsestraat 101C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000834607"
+    },
+    {
+     "address": "Utrechtsestraat 101D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000834608"
+    },
+    {
+     "address": "Utrechtsestraat 103",
+     "use": "winkelfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000834610"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737853710,
+     "lngLat": [
+      4.8988765,
+      52.3626483
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "101",
+      "addr:postcode": "1017VK",
+      "addr:street": "Utrechtsestraat",
+      "name": "Daniele Dentici",
+      "shop": "shoes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2737853759,
+     "lngLat": [
+      4.8989015,
+      52.3625917
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "103",
+      "addr:postcode": "1017VK",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2024-10-22",
+      "name": "Tenue",
+      "opening_hours": "Mo 12:00-19:00; Tu-Fr 11:00-19:00; Sa 10:00-18:00; Su 12:00-18:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://tenuejeans.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171931",
+   "addresses": [
+    "Utrechtsestraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 105-H",
+     "use": "winkelfunctie",
+     "areaM2": 227,
+     "bagId": "0363010003720236"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737853831,
+     "lngLat": [
+      4.8989167,
+      52.3625649
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "105-H",
+      "addr:postcode": "1017VK",
+      "addr:street": "Utrechtsestraat",
+      "name": "Rain couture",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171938",
+   "addresses": [
+    "Utrechtsestraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 107-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000980325"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737853970,
+     "lngLat": [
+      4.8989173,
+      52.362511
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "107-H",
+      "addr:postcode": "1017VL",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-11",
+      "name": "Cowboys to Catwalk",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171939",
+   "addresses": [
+    "Utrechtsestraat 109A",
+    "Utrechtsestraat 109B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 109A",
+     "use": "winkelfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000980159"
+    },
+    {
+     "address": "Utrechtsestraat 109B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000980160"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171940",
+   "addresses": [
+    "Utrechtsestraat 111A",
+    "Utrechtsestraat 111B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 111A",
+     "use": "industriefunctie",
+     "areaM2": 207,
+     "bagId": "0363010000941696"
+    },
+    {
+     "address": "Utrechtsestraat 111B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000941697"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5494117152,
+     "lngLat": [
+      4.8989351,
+      52.3624454
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "109-111",
+      "addr:postcode": "1017VL",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-11",
+      "contact:facebook": "https://www.facebook.com/pages/Patisserie-Kuyt/202319463139494",
+      "name": "Patisserie Kuyt",
+      "opening_hours": "Mo 08:00-13:00, Tu-Fr 08:00-17:30, Sa 08:00-17:00",
+      "phone": "+31 20 623 4833",
+      "shop": "pastry",
+      "website": "http://www.patisseriekuyt.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171943",
+   "addresses": [
+    "Utrechtsestraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 113",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000834625"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854489,
+     "lngLat": [
+      4.8989544,
+      52.3624113
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "113",
+      "addr:postcode": "1017VL",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "fast_food",
+      "check_date": "2024-07-26",
+      "cuisine": "greek",
+      "level": "0",
+      "name": "Meat & Greek",
+      "opening_hours": "12:00-22:00",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 737 1610",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://www.meat-and-greek.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171941",
+   "addresses": [
+    "Utrechtsestraat 115"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 115",
+     "use": "winkelfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000834626"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854547,
+     "lngLat": [
+      4.8989693,
+      52.3623789
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "115",
+      "addr:postcode": "1017VL",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2024-07-26",
+      "name": "Goudsmid",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

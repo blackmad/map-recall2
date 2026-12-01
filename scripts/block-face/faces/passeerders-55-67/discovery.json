@@ -1,0 +1,241 @@
+{
+ "street": "Passeerdersstraat",
+ "seed": "0363100012169992",
+ "members": [
+  "0363100012169992",
+  "0363100012169996",
+  "0363100012169994",
+  "0363100012169995"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012169991 7.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012169995 (face continues: 167888)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165430",
+   "reason": "frontage 73.0 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012167465",
+   "reason": "frontage 45.1 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012167469",
+   "reason": "frontage 86.0 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012168781",
+   "reason": "frontage 115.7 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012168788",
+   "reason": "frontage 107.6 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012168789",
+   "reason": "frontage 112.9 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012168794",
+   "reason": "frontage 71.5 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012168824",
+   "reason": "frontage 45.6 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012168825",
+   "reason": "frontage 41.7 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012168828",
+   "reason": "frontage 44.2 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012168833",
+   "reason": "sightline to Passeerdersstraat crosses 0363100012168830"
+  },
+  {
+   "pandId": "0363100012168834",
+   "reason": "sightline to Passeerdersstraat crosses 0363100012168830"
+  },
+  {
+   "pandId": "0363100012169614",
+   "reason": "frontage 72.2 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012169938",
+   "reason": "frontage 37.8 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012169939",
+   "reason": "frontage 34.0 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012169940",
+   "reason": "frontage 71.9 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012169990",
+   "reason": "frontage 36.4 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012169993",
+   "reason": "frontage 39.4 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012169997",
+   "reason": "sightline to Passeerdersstraat crosses 0363100012169994"
+  },
+  {
+   "pandId": "0363100012169998",
+   "reason": "frontage 36.9 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012170000",
+   "reason": "frontage 32.1 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012170001",
+   "reason": "frontage 44.1 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012173804",
+   "reason": "frontage 34.8 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012173806",
+   "reason": "frontage 71.1 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012173807",
+   "reason": "frontage 71.1 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012173811",
+   "reason": "frontage 95.7 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012173813",
+   "reason": "frontage 38.6 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012174374",
+   "reason": "frontage 69.0 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012174463",
+   "reason": "frontage 85.5 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012174464",
+   "reason": "frontage 85.6 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012174465",
+   "reason": "frontage 92.5 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012174466",
+   "reason": "frontage 96.9 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012174467",
+   "reason": "frontage 100.8 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012174468",
+   "reason": "frontage 107.8 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012174545",
+   "reason": "frontage 85.9 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012241757",
+   "reason": "frontage 121.5 m from Passeerdersstraat"
+  },
+  {
+   "pandId": "0363100012167466",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167887",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168827",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168859",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169617",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170003",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173826",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012242951",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169992",
+   "alongM": 0,
+   "widthM": 5.07,
+   "eavesM": 6.4,
+   "roofMaxM": 10.3,
+   "storeys3dbag": 3,
+   "builtYear": 1871,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169996",
+   "alongM": 4.84,
+   "widthM": 4.6,
+   "eavesM": 6.38,
+   "roofMaxM": 10.28,
+   "storeys3dbag": 3,
+   "builtYear": 1883,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169994",
+   "alongM": 15.13,
+   "widthM": 15.99,
+   "eavesM": 12.32,
+   "roofMaxM": 21.5,
+   "storeys3dbag": 4,
+   "builtYear": 1999,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169995",
+   "alongM": 26.94,
+   "widthM": 7.62,
+   "eavesM": 8.53,
+   "roofMaxM": 13.08,
+   "storeys3dbag": 4,
+   "builtYear": 1935,
+   "uncertainty": []
+  }
+ ]
+}

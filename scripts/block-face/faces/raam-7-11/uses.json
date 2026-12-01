@@ -1,0 +1,137 @@
+{
+ "street": "Raamstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173781",
+   "addresses": [
+    "Raamstraat 7",
+    "Raamstraat 7D",
+    "Raamstraat 7C",
+    "Raamstraat 7B",
+    "Raamstraat 7A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 7",
+     "use": "kantoorfunctie",
+     "areaM2": 260,
+     "bagId": "0363010001164236"
+    },
+    {
+     "address": "Raamstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012611678"
+    },
+    {
+     "address": "Raamstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012611677"
+    },
+    {
+     "address": "Raamstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010012611676"
+    },
+    {
+     "address": "Raamstraat 7A",
+     "use": "kantoorfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012611675"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173785",
+   "addresses": [
+    "Raamstraat 9A",
+    "Raamstraat 9B",
+    "Raamstraat 9D",
+    "Raamstraat 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 76",
+     "use": "logiesfunctie",
+     "areaM2": 652,
+     "bagId": "0363010000721294"
+    },
+    {
+     "address": "Raamstraat 9A",
+     "use": "kantoorfunctie",
+     "areaM2": 65,
+     "bagId": "0363010003696188"
+    },
+    {
+     "address": "Raamstraat 9B",
+     "use": "kantoorfunctie",
+     "areaM2": 65,
+     "bagId": "0363010003696190"
+    },
+    {
+     "address": "Raamstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010003696189"
+    },
+    {
+     "address": "Raamstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010003696191"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310974788,
+     "lngLat": [
+      4.8819638,
+      52.3660798
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "76",
+      "addr:postcode": "1016CR",
+      "addr:street": "Leidsegracht",
+      "email": "info@internationalbudgethostel.com",
+      "name": "International Budget Hostel",
+      "phone": "+31 20 6242784",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "hostel",
+      "website": "https://www.internationalbudgethostel.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173788",
+   "addresses": [
+    "Raamstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Raamstraat 11-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000787629"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

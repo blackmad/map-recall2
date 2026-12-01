@@ -1,0 +1,125 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171942",
+   "addresses": [
+    "Prinsengracht 1055B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 117",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000834628"
+    },
+    {
+     "address": "Prinsengracht 1055B-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001019871"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737854547,
+     "lngLat": [
+      4.8989693,
+      52.3623789
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "115",
+      "addr:postcode": "1017VL",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2024-07-26",
+      "name": "Goudsmid",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.7
+    },
+    {
+     "type": "node",
+     "id": 2737854574,
+     "lngLat": [
+      4.8989924,
+      52.3623405
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "117",
+      "addr:postcode": "1017VL",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2024-07-26",
+      "name": "Zielinski & Rozen",
+      "shop": "perfumery",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182866",
+   "addresses": [
+    "Prinsengracht 1057"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 1057",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 205,
+     "bagId": "0363010000785709"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178086",
+   "addresses": [
+    "Prinsengracht 1059"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 1059-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000785710"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178082",
+   "addresses": [
+    "Prinsengracht 1061"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 1061-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010001008059"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

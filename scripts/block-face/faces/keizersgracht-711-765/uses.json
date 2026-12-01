@@ -1,0 +1,559 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178976",
+   "addresses": [
+    "Keizersgracht 711"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 711",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000701517"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737809168,
+     "lngLat": [
+      4.8983201,
+      52.3640685
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "711",
+      "addr:postcode": "1017DX",
+      "addr:street": "Keizersgracht",
+      "amenity": "cafe",
+      "cuisine": "breakfast;lunch;french;regional;dutch",
+      "name": "Van Leeuwen",
+      "opening_hours": "Su-Th 08:30-01:00, Fr,Sa 08:30-03:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 625 8215",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cafevanleeuwen.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177683",
+   "addresses": [
+    "Keizersgracht 713"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 713",
+     "use": "logiesfunctie",
+     "areaM2": 700,
+     "bagId": "0363010000701519"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1310911724,
+     "lngLat": [
+      4.8985067,
+      52.3641021
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "713-715",
+      "addr:postcode": "1017DX",
+      "addr:street": "Keizersgracht",
+      "email": "info@armadahotel.nl",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "name": "Hotel Armada",
+      "note": "No dogs",
+      "phone": "+31 20 623 5829",
+      "stars": "2",
+      "tourism": "hotel",
+      "website": "https://www.ozo-hotels.com/hotels/ozo-hotels-armada-amsterdam",
+      "wheelchair": "no",
+      "wikidata": "Q111875734"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177680",
+   "addresses": [
+    "Keizersgracht 717D",
+    "Keizersgracht 717E",
+    "Keizersgracht 717F",
+    "Keizersgracht 717G",
+    "Keizersgracht 717H",
+    "Keizersgracht 717A",
+    "Keizersgracht 717C",
+    "Keizersgracht 719E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 717D",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000701534"
+    },
+    {
+     "address": "Keizersgracht 717E",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000701535"
+    },
+    {
+     "address": "Keizersgracht 717F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000701536"
+    },
+    {
+     "address": "Keizersgracht 717G",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000701537"
+    },
+    {
+     "address": "Keizersgracht 717A",
+     "use": "woonfunctie",
+     "areaM2": 278,
+     "bagId": "0363010002005574"
+    },
+    {
+     "address": "Keizersgracht 717C",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000701533"
+    },
+    {
+     "address": "Keizersgracht 719E",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012583939"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571503",
+   "addresses": [
+    "Keizersgracht 719A",
+    "Keizersgracht 719B",
+    "Keizersgracht 719C",
+    "Keizersgracht 719D",
+    "Keizersgracht 719E",
+    "Keizersgracht 719F",
+    "Keizersgracht 719G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 719A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000701540"
+    },
+    {
+     "address": "Keizersgracht 719B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000701541"
+    },
+    {
+     "address": "Keizersgracht 719C",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000701542"
+    },
+    {
+     "address": "Keizersgracht 719D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000701543"
+    },
+    {
+     "address": "Keizersgracht 719E",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000701544"
+    },
+    {
+     "address": "Keizersgracht 719F",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000701545"
+    },
+    {
+     "address": "Keizersgracht 719G",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000701546"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177681",
+   "addresses": [
+    "Keizersgracht 721A",
+    "Keizersgracht 721B",
+    "Keizersgracht 721C",
+    "Keizersgracht 721D",
+    "Keizersgracht 721E",
+    "Keizersgracht 721F",
+    "Keizersgracht 721G",
+    "Keizersgracht 721H",
+    "Keizersgracht 721K",
+    "Keizersgracht 721L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 721A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000701554"
+    },
+    {
+     "address": "Keizersgracht 721B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000701555"
+    },
+    {
+     "address": "Keizersgracht 721C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000701556"
+    },
+    {
+     "address": "Keizersgracht 721D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000701557"
+    },
+    {
+     "address": "Keizersgracht 721E",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000701558"
+    },
+    {
+     "address": "Keizersgracht 721F",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000701559"
+    },
+    {
+     "address": "Keizersgracht 721G",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000701560"
+    },
+    {
+     "address": "Keizersgracht 721H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000701561"
+    },
+    {
+     "address": "Keizersgracht 721K",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000701562"
+    },
+    {
+     "address": "Keizersgracht 721L",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000701563"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178879",
+   "addresses": [
+    "Keizersgracht 723"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 723-H",
+     "use": "woonfunctie",
+     "areaM2": 350,
+     "bagId": "0363010000701564"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171412",
+   "addresses": [
+    "Keizersgracht 725"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 725",
+     "use": "woonfunctie",
+     "areaM2": 385,
+     "bagId": "0363010000701571"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171413",
+   "addresses": [
+    "Keizersgracht 727A",
+    "Keizersgracht 727B",
+    "Keizersgracht 727C",
+    "Keizersgracht 727D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 727A",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000952394"
+    },
+    {
+     "address": "Keizersgracht 727C",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000952396"
+    },
+    {
+     "address": "Keizersgracht 727D",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000952397"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182233",
+   "addresses": [
+    "Keizersgracht 729"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 729",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000701187"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182234",
+   "addresses": [
+    "Keizersgracht 731"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 731",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000701188"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182235",
+   "addresses": [
+    "Keizersgracht 733"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 733",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000701189"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3373237626,
+     "lngLat": [
+      4.899353,
+      52.364258
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "733",
+      "addr:postcode": "1017DZ",
+      "addr:street": "Keizersgracht",
+      "email": "rezeption@seemannsheim.amsterdam",
+      "guest_house": "guest_house",
+      "internet_access": "wlan",
+      "name": "Deutsche Seemannsheim Amsterdam Guesthouse Keizersgracht",
+      "operator": "Deutsche Seemannsmission",
+      "phone": "+31 20 622 0842",
+      "religion": "christian",
+      "rooms": "6",
+      "tourism": "guest_house",
+      "website": "https://www.seemannsheim.amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182231",
+   "addresses": [
+    "Keizersgracht 735"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 735-H",
+     "use": "kantoorfunctie",
+     "areaM2": 75,
+     "bagId": "0363010002005122"
+    },
+    {
+     "address": "Keizersgracht 735-H",
+     "use": "woonfunctie",
+     "areaM2": 255,
+     "bagId": "0363010012601213"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182232",
+   "addresses": [
+    "Keizersgracht 737"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 737",
+     "use": "woonfunctie",
+     "areaM2": 300,
+     "bagId": "0363010000701611"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182224",
+   "addresses": [
+    "Keizersgracht 739"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 739",
+     "use": "woonfunctie",
+     "areaM2": 361,
+     "bagId": "0363010000701616"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9792672120,
+     "lngLat": [
+      4.8996254,
+      52.3642338
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "10104",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182225",
+   "addresses": [
+    "Keizersgracht 741"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 741",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000701617"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178164",
+   "addresses": [
+    "Keizersgracht 743"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 743",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000701190"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178163",
+   "addresses": [
+    "Keizersgracht 747B",
+    "Keizersgracht 747C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 747B",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010012077517"
+    },
+    {
+     "address": "Keizersgracht 747C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012090095"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

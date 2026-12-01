@@ -1,0 +1,41 @@
+{
+ "street": "De Ruijterkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170252",
+   "addresses": [
+    "De Ruijterkade 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Ruijterkade 124",
+     "use": "kantoorfunctie",
+     "areaM2": 287,
+     "bagId": "0363010000618809"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170287",
+   "addresses": [
+    "De Ruijterkade 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Ruijterkade 120-H",
+     "use": "kantoorfunctie",
+     "areaM2": 1680,
+     "bagId": "0363010000618807"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

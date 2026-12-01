@@ -1,0 +1,55 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168446",
+   "addresses": [
+    "Marnixstraat 291B",
+    "Marnixstraat 291A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 291B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000737912"
+    },
+    {
+     "address": "Marnixstraat 291A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000737911"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169798",
+   "addresses": [
+    "Marnixstraat 293A",
+    "Marnixstraat 293B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 293A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000737919"
+    },
+    {
+     "address": "Marnixstraat 293B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000737920"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "street": "Passeerdersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169998",
+   "addresses": [
+    "Passeerdersgracht 24A",
+    "Passeerdersgracht 24B",
+    "Passeerdersgracht 24C",
+    "Passeerdersgracht 24D",
+    "Passeerdersgracht 24E",
+    "Passeerdersgracht 24F",
+    "Passeerdersgracht 24H",
+    "Passeerdersgracht 24G",
+    "Passeerdersgracht 24K",
+    "Passeerdersgracht 24M",
+    "Passeerdersgracht 24L"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersgracht 24A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000772107"
+    },
+    {
+     "address": "Passeerdersgracht 24B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000772108"
+    },
+    {
+     "address": "Passeerdersgracht 24C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000772109"
+    },
+    {
+     "address": "Passeerdersgracht 24D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000772110"
+    },
+    {
+     "address": "Passeerdersgracht 24E",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000772111"
+    },
+    {
+     "address": "Passeerdersgracht 24F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000772112"
+    },
+    {
+     "address": "Passeerdersgracht 24H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000772126"
+    },
+    {
+     "address": "Passeerdersgracht 24G",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000772113"
+    },
+    {
+     "address": "Passeerdersgracht 24K",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000772127"
+    },
+    {
+     "address": "Passeerdersgracht 24M",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000772129"
+    },
+    {
+     "address": "Passeerdersgracht 24L",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000772128"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169990",
+   "addresses": [
+    "Passeerdersgracht 18",
+    "Passeerdersgracht 20A",
+    "Passeerdersgracht 20K",
+    "Passeerdersgracht 20B",
+    "Passeerdersgracht 20C",
+    "Passeerdersgracht 20D",
+    "Passeerdersgracht 20E",
+    "Passeerdersgracht 20F",
+    "Passeerdersgracht 20G",
+    "Passeerdersgracht 20H",
+    "Passeerdersgracht 20L",
+    "Passeerdersgracht 20M",
+    "Passeerdersgracht 20N",
+    "Passeerdersgracht 20P",
+    "Passeerdersgracht 20R",
+    "Passeerdersgracht 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersgracht 18",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000772099"
+    },
+    {
+     "address": "Passeerdersgracht 20K",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000772103"
+    },
+    {
+     "address": "Passeerdersgracht 22",
+     "use": "industriefunctie",
+     "areaM2": 231,
+     "bagId": "0363010000772105"
+    },
+    {
+     "address": "Passeerdersgracht 20B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000990386"
+    },
+    {
+     "address": "Passeerdersgracht 20C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000990387"
+    },
+    {
+     "address": "Passeerdersgracht 20D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000990388"
+    },
+    {
+     "address": "Passeerdersgracht 20E",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000990389"
+    },
+    {
+     "address": "Passeerdersgracht 20F",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000990390"
+    },
+    {
+     "address": "Passeerdersgracht 20G",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000990391"
+    },
+    {
+     "address": "Passeerdersgracht 20H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000990392"
+    },
+    {
+     "address": "Passeerdersgracht 20L",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000990393"
+    },
+    {
+     "address": "Passeerdersgracht 20M",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000990394"
+    },
+    {
+     "address": "Passeerdersgracht 20N",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000990395"
+    },
+    {
+     "address": "Passeerdersgracht 20P",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000990396"
+    },
+    {
+     "address": "Passeerdersgracht 20R",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000990397"
+    },
+    {
+     "address": "Passeerdersgracht 22",
+     "use": "kantoorfunctie",
+     "areaM2": 288,
+     "bagId": "0363010012061411"
+    },
+    {
+     "address": "Passeerdersgracht 18",
+     "use": "kantoorfunctie",
+     "areaM2": 430,
+     "bagId": "0363010012085650"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  }
+ ]
+}

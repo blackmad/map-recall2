@@ -1,0 +1,1823 @@
+{
+ "street": "Looiersgracht",
+ "seed": "0363100012173846",
+ "members": [
+  "0363100012173846",
+  "0363100012173844",
+  "0363100012168836",
+  "0363100012173829",
+  "0363100012168860",
+  "0363100012168829",
+  "0363100012168828",
+  "0363100012170001"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012173846 (face continues: 173847)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012170001 (face continues: 170003)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165428",
+   "reason": "frontage 135.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168877",
+   "reason": "frontage 67.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168878",
+   "reason": "frontage 67.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012167468",
+   "reason": "sightline to Looiersgracht crosses 0363100012167469"
+  },
+  {
+   "pandId": "0363100012167470",
+   "reason": "frontage 37.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012167471",
+   "reason": "frontage 38.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012167887",
+   "reason": "frontage 43.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012167888",
+   "reason": "frontage 62.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168794",
+   "reason": "frontage 133.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168824",
+   "reason": "frontage 107.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168825",
+   "reason": "frontage 103.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168826",
+   "reason": "frontage 63.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168827",
+   "reason": "frontage 44.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168830",
+   "reason": "frontage 64.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168831",
+   "reason": "sightline to Looiersgracht crosses 0363100012168862"
+  },
+  {
+   "pandId": "0363100012168832",
+   "reason": "sightline to Looiersgracht crosses 0363100012168831"
+  },
+  {
+   "pandId": "0363100012168833",
+   "reason": "frontage 83.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168834",
+   "reason": "frontage 88.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168837",
+   "reason": "frontage 64.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168859",
+   "reason": "frontage 44.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168556",
+   "reason": "frontage 135.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168576",
+   "reason": "frontage 99.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168577",
+   "reason": "frontage 172.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168555",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168822",
+   "reason": "frontage 177.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168835",
+   "reason": "frontage 105.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168861",
+   "reason": "frontage 94.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168863",
+   "reason": "sightline to Looiersgracht crosses 0363100012173847"
+  },
+  {
+   "pandId": "0363100012168864",
+   "reason": "frontage 128.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168865",
+   "reason": "frontage 148.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168866",
+   "reason": "frontage 132.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168867",
+   "reason": "frontage 135.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168869",
+   "reason": "frontage 132.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168870",
+   "reason": "frontage 159.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168871",
+   "reason": "frontage 126.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168872",
+   "reason": "frontage 121.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168873",
+   "reason": "frontage 115.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168874",
+   "reason": "frontage 45.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168875",
+   "reason": "frontage 43.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168876",
+   "reason": "frontage 58.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168879",
+   "reason": "frontage 67.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168880",
+   "reason": "frontage 79.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168881",
+   "reason": "frontage 136.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168927",
+   "reason": "frontage 92.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168931",
+   "reason": "frontage 212.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168933",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168936",
+   "reason": "frontage 135.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168949",
+   "reason": "frontage 93.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168950",
+   "reason": "frontage 89.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168951",
+   "reason": "frontage 86.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168952",
+   "reason": "frontage 93.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168953",
+   "reason": "frontage 93.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168954",
+   "reason": "frontage 135.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168955",
+   "reason": "frontage 182.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168956",
+   "reason": "frontage 93.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168957",
+   "reason": "frontage 186.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168964",
+   "reason": "frontage 193.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169356",
+   "reason": "frontage 67.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169357",
+   "reason": "frontage 88.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169358",
+   "reason": "frontage 96.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169401",
+   "reason": "frontage 94.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169403",
+   "reason": "frontage 36.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169405",
+   "reason": "frontage 47.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169407",
+   "reason": "frontage 93.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169408",
+   "reason": "frontage 88.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169410",
+   "reason": "frontage 138.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169411",
+   "reason": "frontage 140.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169412",
+   "reason": "frontage 52.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169414",
+   "reason": "frontage 139.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169415",
+   "reason": "frontage 142.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169552",
+   "reason": "frontage 78.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169620",
+   "reason": "frontage 67.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169621",
+   "reason": "frontage 93.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169622",
+   "reason": "frontage 36.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012168917",
+   "reason": "sightline to Looiersgracht crosses 0363100012169999"
+  },
+  {
+   "pandId": "0363100012169614",
+   "reason": "frontage 132.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169615",
+   "reason": "frontage 62.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169616",
+   "reason": "frontage 63.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169617",
+   "reason": "sightline to Looiersgracht crosses 0363100012170000"
+  },
+  {
+   "pandId": "0363100012169404",
+   "reason": "frontage 43.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169406",
+   "reason": "frontage 49.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169674",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169675",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169057",
+   "reason": "frontage 228.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169100",
+   "reason": "frontage 234.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169438",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169439",
+   "reason": "frontage 94.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169704",
+   "reason": "frontage 172.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170007",
+   "reason": "frontage 71.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170008",
+   "reason": "frontage 77.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170009",
+   "reason": "frontage 78.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170054",
+   "reason": "frontage 93.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170055",
+   "reason": "frontage 67.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170056",
+   "reason": "frontage 67.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170057",
+   "reason": "sightline to Looiersgracht crosses 0363100012168831"
+  },
+  {
+   "pandId": "0363100012170060",
+   "reason": "frontage 45.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170061",
+   "reason": "frontage 36.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170062",
+   "reason": "frontage 30.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170065",
+   "reason": "frontage 41.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170066",
+   "reason": "frontage 45.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170069",
+   "reason": "sightline to Looiersgracht crosses 0363100012168831"
+  },
+  {
+   "pandId": "0363100012170070",
+   "reason": "frontage 32.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170071",
+   "reason": "frontage 36.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170072",
+   "reason": "frontage 73.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170073",
+   "reason": "frontage 67.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170074",
+   "reason": "frontage 67.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170075",
+   "reason": "frontage 50.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169938",
+   "reason": "frontage 99.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169939",
+   "reason": "frontage 96.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169940",
+   "reason": "frontage 133.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169990",
+   "reason": "frontage 98.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169991",
+   "reason": "frontage 63.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169992",
+   "reason": "frontage 63.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169993",
+   "reason": "frontage 100.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169994",
+   "reason": "frontage 62.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169995",
+   "reason": "frontage 62.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169996",
+   "reason": "frontage 63.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169997",
+   "reason": "frontage 77.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169998",
+   "reason": "frontage 97.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170004",
+   "reason": "sightline to Looiersgracht crosses 0363100012167890"
+  },
+  {
+   "pandId": "0363100012170005",
+   "reason": "frontage 37.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170006",
+   "reason": "frontage 45.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170059",
+   "reason": "frontage 36.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170063",
+   "reason": "sightline to Looiersgracht crosses 0363100012170058"
+  },
+  {
+   "pandId": "0363100012170064",
+   "reason": "frontage 36.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170067",
+   "reason": "sightline to Looiersgracht crosses 0363100012170068"
+  },
+  {
+   "pandId": "0363100012169706",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012169705",
+   "reason": "frontage 166.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170076",
+   "reason": "frontage 44.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170077",
+   "reason": "frontage 40.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170078",
+   "reason": "frontage 44.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170118",
+   "reason": "frontage 49.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170119",
+   "reason": "frontage 47.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170120",
+   "reason": "frontage 36.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170121",
+   "reason": "frontage 67.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170122",
+   "reason": "frontage 81.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170123",
+   "reason": "frontage 75.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170124",
+   "reason": "frontage 93.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170125",
+   "reason": "frontage 92.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170126",
+   "reason": "frontage 89.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170127",
+   "reason": "frontage 97.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170128",
+   "reason": "frontage 89.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170129",
+   "reason": "frontage 93.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170130",
+   "reason": "frontage 67.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170131",
+   "reason": "frontage 67.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170132",
+   "reason": "frontage 67.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170133",
+   "reason": "frontage 186.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170134",
+   "reason": "frontage 186.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170135",
+   "reason": "frontage 177.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170136",
+   "reason": "frontage 181.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170137",
+   "reason": "frontage 167.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170138",
+   "reason": "frontage 151.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170139",
+   "reason": "frontage 186.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170182",
+   "reason": "frontage 167.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170183",
+   "reason": "frontage 163.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170184",
+   "reason": "frontage 155.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170185",
+   "reason": "frontage 135.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170186",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170187",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170188",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170189",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170190",
+   "reason": "frontage 136.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170191",
+   "reason": "frontage 136.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170192",
+   "reason": "frontage 94.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170193",
+   "reason": "frontage 94.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170194",
+   "reason": "frontage 89.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170195",
+   "reason": "frontage 93.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170196",
+   "reason": "frontage 97.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170197",
+   "reason": "frontage 136.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170198",
+   "reason": "frontage 136.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170199",
+   "reason": "frontage 162.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170200",
+   "reason": "frontage 185.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170202",
+   "reason": "frontage 136.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012170203",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173542",
+   "reason": "frontage 94.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173543",
+   "reason": "frontage 105.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173544",
+   "reason": "frontage 105.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173545",
+   "reason": "frontage 106.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173795",
+   "reason": "frontage 161.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173796",
+   "reason": "frontage 156.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173799",
+   "reason": "frontage 145.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173800",
+   "reason": "frontage 133.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173801",
+   "reason": "frontage 139.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173802",
+   "reason": "frontage 139.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173803",
+   "reason": "frontage 133.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173804",
+   "reason": "frontage 97.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173805",
+   "reason": "frontage 105.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173806",
+   "reason": "frontage 133.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173807",
+   "reason": "frontage 133.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173808",
+   "reason": "frontage 144.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173809",
+   "reason": "frontage 133.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173811",
+   "reason": "frontage 158.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173812",
+   "reason": "frontage 148.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173813",
+   "reason": "frontage 100.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173815",
+   "reason": "frontage 105.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173818",
+   "reason": "frontage 63.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173819",
+   "reason": "frontage 63.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173821",
+   "reason": "frontage 63.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173823",
+   "reason": "frontage 51.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173825",
+   "reason": "frontage 65.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173826",
+   "reason": "frontage 51.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173827",
+   "reason": "frontage 51.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173547",
+   "reason": "frontage 51.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173548",
+   "reason": "frontage 55.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173550",
+   "reason": "frontage 110.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173551",
+   "reason": "frontage 106.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173552",
+   "reason": "frontage 102.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173553",
+   "reason": "frontage 40.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173554",
+   "reason": "frontage 41.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173555",
+   "reason": "frontage 44.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173556",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173557",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173558",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173559",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173560",
+   "reason": "frontage 48.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173561",
+   "reason": "frontage 89.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173562",
+   "reason": "frontage 38.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173563",
+   "reason": "frontage 46.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173546",
+   "reason": "frontage 41.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173549",
+   "reason": "frontage 39.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173797",
+   "reason": "frontage 156.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173798",
+   "reason": "frontage 151.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173814",
+   "reason": "frontage 105.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173816",
+   "reason": "frontage 133.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173817",
+   "reason": "frontage 74.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173820",
+   "reason": "frontage 69.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173822",
+   "reason": "frontage 63.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173824",
+   "reason": "frontage 51.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173842",
+   "reason": "frontage 46.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173843",
+   "reason": "frontage 36.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173852",
+   "reason": "frontage 44.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173860",
+   "reason": "frontage 67.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173863",
+   "reason": "frontage 69.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173864",
+   "reason": "frontage 90.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173865",
+   "reason": "frontage 98.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173866",
+   "reason": "frontage 67.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173867",
+   "reason": "frontage 67.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173868",
+   "reason": "frontage 67.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173869",
+   "reason": "frontage 97.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173870",
+   "reason": "frontage 67.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173871",
+   "reason": "frontage 67.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173872",
+   "reason": "frontage 89.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173873",
+   "reason": "frontage 137.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173874",
+   "reason": "frontage 138.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173828",
+   "reason": "frontage 65.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173837",
+   "reason": "frontage 83.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173848",
+   "reason": "sightline to Looiersgracht crosses 0363100012173854"
+  },
+  {
+   "pandId": "0363100012173849",
+   "reason": "frontage 37.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173853",
+   "reason": "frontage 32.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173854",
+   "reason": "sightline to Looiersgracht crosses 0363100012173841"
+  },
+  {
+   "pandId": "0363100012173857",
+   "reason": "frontage 107.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173858",
+   "reason": "frontage 83.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173859",
+   "reason": "frontage 71.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173861",
+   "reason": "frontage 102.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173862",
+   "reason": "frontage 102.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173875",
+   "reason": "frontage 108.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173876",
+   "reason": "frontage 112.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173877",
+   "reason": "frontage 115.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173830",
+   "reason": "sightline to Looiersgracht crosses 0363100012168863"
+  },
+  {
+   "pandId": "0363100012173831",
+   "reason": "sightline to Looiersgracht crosses 0363100012168863"
+  },
+  {
+   "pandId": "0363100012173832",
+   "reason": "frontage 34.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173833",
+   "reason": "frontage 51.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173834",
+   "reason": "frontage 46.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173835",
+   "reason": "frontage 41.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173836",
+   "reason": "frontage 30.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173838",
+   "reason": "frontage 88.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173839",
+   "reason": "frontage 80.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173840",
+   "reason": "frontage 55.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174146",
+   "reason": "frontage 91.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174160",
+   "reason": "frontage 75.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174161",
+   "reason": "frontage 98.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174162",
+   "reason": "frontage 168.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174163",
+   "reason": "frontage 178.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174164",
+   "reason": "frontage 168.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174334",
+   "reason": "frontage 213.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174339",
+   "reason": "frontage 168.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174341",
+   "reason": "frontage 154.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174342",
+   "reason": "frontage 154.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174343",
+   "reason": "frontage 154.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174344",
+   "reason": "frontage 153.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174345",
+   "reason": "frontage 151.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174346",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174347",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174348",
+   "reason": "frontage 154.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174349",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174350",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174351",
+   "reason": "frontage 135.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174352",
+   "reason": "frontage 135.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174151",
+   "reason": "frontage 74.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174154",
+   "reason": "frontage 79.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173879",
+   "reason": "frontage 78.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173880",
+   "reason": "frontage 59.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012173881",
+   "reason": "frontage 74.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174123",
+   "reason": "frontage 78.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174124",
+   "reason": "frontage 67.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174125",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174126",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174127",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174321",
+   "reason": "frontage 152.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174322",
+   "reason": "frontage 137.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174323",
+   "reason": "frontage 102.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174324",
+   "reason": "frontage 106.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174325",
+   "reason": "frontage 99.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174326",
+   "reason": "frontage 115.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174327",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174328",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174329",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174330",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174331",
+   "reason": "frontage 123.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174332",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174395",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174396",
+   "reason": "frontage 85.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174397",
+   "reason": "frontage 91.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174398",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174399",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174400",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174401",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174402",
+   "reason": "frontage 144.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174122",
+   "reason": "frontage 77.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174549",
+   "reason": "frontage 91.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174550",
+   "reason": "frontage 98.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174556",
+   "reason": "frontage 90.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174557",
+   "reason": "frontage 82.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174558",
+   "reason": "frontage 89.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174559",
+   "reason": "frontage 96.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174560",
+   "reason": "frontage 85.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174561",
+   "reason": "frontage 93.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174546",
+   "reason": "frontage 53.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174547",
+   "reason": "frontage 60.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174548",
+   "reason": "frontage 52.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174852",
+   "reason": "frontage 77.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174853",
+   "reason": "frontage 72.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174854",
+   "reason": "frontage 61.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174860",
+   "reason": "frontage 66.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174861",
+   "reason": "frontage 99.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174678",
+   "reason": "frontage 161.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174679",
+   "reason": "frontage 222.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174680",
+   "reason": "frontage 215.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174755",
+   "reason": "frontage 142.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174757",
+   "reason": "frontage 175.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174758",
+   "reason": "frontage 167.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174759",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174760",
+   "reason": "frontage 209.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174763",
+   "reason": "frontage 209.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174766",
+   "reason": "frontage 210.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174767",
+   "reason": "frontage 177.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174768",
+   "reason": "frontage 208.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174769",
+   "reason": "frontage 177.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174770",
+   "reason": "frontage 112.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174771",
+   "reason": "frontage 92.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174772",
+   "reason": "frontage 97.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174773",
+   "reason": "frontage 122.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174774",
+   "reason": "frontage 111.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174842",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174843",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174845",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174846",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174847",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174848",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174849",
+   "reason": "frontage 48.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174850",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174851",
+   "reason": "frontage 65.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174855",
+   "reason": "frontage 105.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174856",
+   "reason": "frontage 117.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174857",
+   "reason": "frontage 113.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174858",
+   "reason": "frontage 109.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174859",
+   "reason": "frontage 105.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174937",
+   "reason": "frontage 55.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012239392",
+   "reason": "frontage 191.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012239393",
+   "reason": "frontage 167.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012241680",
+   "reason": "frontage 168.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012241681",
+   "reason": "frontage 168.0 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012241682",
+   "reason": "frontage 191.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012241764",
+   "reason": "frontage 67.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012241810",
+   "reason": "frontage 135.7 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012242759",
+   "reason": "frontage 168.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012253731",
+   "reason": "frontage 89.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012254021",
+   "reason": "frontage 93.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012571515",
+   "reason": "frontage 36.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012240264",
+   "reason": "sightline to Looiersgracht crosses 0363100012167889"
+  },
+  {
+   "pandId": "0363100012174947",
+   "reason": "frontage 106.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174948",
+   "reason": "frontage 114.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174949",
+   "reason": "frontage 111.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174950",
+   "reason": "frontage 112.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174951",
+   "reason": "frontage 115.5 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012249465",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012253891",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012253892",
+   "reason": "sightline to Looiersgracht crosses 0363100012173841"
+  },
+  {
+   "pandId": "0363100012253893",
+   "reason": "sightline to Looiersgracht crosses 0363100012173841"
+  },
+  {
+   "pandId": "0363100012253905",
+   "reason": "frontage 84.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174938",
+   "reason": "frontage 51.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174939",
+   "reason": "frontage 71.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174940",
+   "reason": "frontage 41.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174941",
+   "reason": "frontage 46.9 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174942",
+   "reason": "frontage 43.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174944",
+   "reason": "frontage 60.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174945",
+   "reason": "frontage 39.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174946",
+   "reason": "frontage 39.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174952",
+   "reason": "frontage 89.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174953",
+   "reason": "frontage 94.6 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174954",
+   "reason": "frontage 40.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174955",
+   "reason": "frontage 97.3 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174956",
+   "reason": "frontage 97.2 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174957",
+   "reason": "frontage 83.1 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174958",
+   "reason": "frontage 99.8 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012174959",
+   "reason": "frontage 88.4 m from Looiersgracht"
+  },
+  {
+   "pandId": "0363100012253896",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012253957",
+   "reason": "no frontage on Looiersgracht: No footprint edge faces Looiersgracht"
+  },
+  {
+   "pandId": "0363100012167469",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167889",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167890",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168862",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168916",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169619",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169710",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169999",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170002",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170058",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170068",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173850",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173851",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173856",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173845",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173841",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173855",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174545",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253930",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012173846",
+   "alongM": 0,
+   "widthM": 5.68,
+   "eavesM": 11.4,
+   "roofMaxM": 16.18,
+   "storeys3dbag": 5,
+   "builtYear": 1867,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173844",
+   "alongM": 5.89,
+   "widthM": 6.1,
+   "eavesM": 11.3,
+   "roofMaxM": 16.71,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168836",
+   "alongM": 25.95,
+   "widthM": 34.03,
+   "eavesM": 11.4,
+   "roofMaxM": 14.9,
+   "storeys3dbag": 4,
+   "builtYear": 1980,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173829",
+   "alongM": 45.47,
+   "widthM": 5.02,
+   "eavesM": 11.62,
+   "roofMaxM": 15.37,
+   "storeys3dbag": 4,
+   "builtYear": 1864,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168860",
+   "alongM": 50.61,
+   "widthM": 5.26,
+   "eavesM": 13,
+   "roofMaxM": 16.85,
+   "storeys3dbag": 5,
+   "builtYear": 1700,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168829",
+   "alongM": 55.8,
+   "widthM": 5.16,
+   "eavesM": 12.14,
+   "roofMaxM": 13.97,
+   "storeys3dbag": 4,
+   "builtYear": 1825,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168828",
+   "alongM": 66.18,
+   "widthM": 15.61,
+   "eavesM": 13.21,
+   "roofMaxM": 15.16,
+   "storeys3dbag": 5,
+   "builtYear": 1985,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170001",
+   "alongM": 81.77,
+   "widthM": 15.56,
+   "eavesM": 13.28,
+   "roofMaxM": 15.17,
+   "storeys3dbag": 5,
+   "builtYear": 1985,
+   "uncertainty": []
+  }
+ ]
+}

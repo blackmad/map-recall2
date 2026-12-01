@@ -1,0 +1,198 @@
+{
+ "street": "Eerste Passeerdersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168830",
+   "addresses": [
+    "Eerste Passeerdersdwarsstraat 51",
+    "Eerste Passeerdersdwarsstraat 53",
+    "Eerste Passeerdersdwarsstraat 55",
+    "Eerste Passeerdersdwarsstraat 57",
+    "Eerste Passeerdersdwarsstraat 59",
+    "Eerste Passeerdersdwarsstraat 61",
+    "Eerste Passeerdersdwarsstraat 63",
+    "Eerste Passeerdersdwarsstraat 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Passeerdersdwarsstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000548310"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000548312"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000548314"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000548316"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000548318"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000548321"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000548320"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000548319"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168833",
+   "addresses": [
+    "Eerste Passeerdersdwarsstraat 67",
+    "Eerste Passeerdersdwarsstraat 67A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Passeerdersdwarsstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000548322"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 67A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 35,
+     "bagId": "0363010012572928"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168834",
+   "addresses": [
+    "Eerste Passeerdersdwarsstraat 69",
+    "Eerste Passeerdersdwarsstraat 71",
+    "Eerste Passeerdersdwarsstraat 73",
+    "Eerste Passeerdersdwarsstraat 75",
+    "Eerste Passeerdersdwarsstraat 77",
+    "Eerste Passeerdersdwarsstraat 79",
+    "Eerste Passeerdersdwarsstraat 81",
+    "Eerste Passeerdersdwarsstraat 83",
+    "Eerste Passeerdersdwarsstraat 85",
+    "Eerste Passeerdersdwarsstraat 87",
+    "Eerste Passeerdersdwarsstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Passeerdersdwarsstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000548325"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000548326"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000548328"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000548329"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000548330"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000548331"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000548333"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000548323"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000548324"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000548332"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000548327"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13110322280,
+     "lngLat": [
+      4.8815289,
+      52.3672453
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  }
+ ]
+}

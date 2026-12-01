@@ -1,0 +1,606 @@
+{
+ "street": "Amstelveld",
+ "seed": "0363100012178696",
+ "members": [
+  "0363100012178696",
+  "0363100012178617",
+  "0363100012178618",
+  "0363100012178687",
+  "0363100012178708",
+  "0363100012178780",
+  "0363100012178781",
+  "0363100012178608"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012178696 (face continues: 178607)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012178608 (face continues: 169153)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169207",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012169208",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012169209",
+   "reason": "frontage 120.2 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012170915",
+   "reason": "frontage 90.2 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012170916",
+   "reason": "frontage 103.0 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012170917",
+   "reason": "frontage 74.8 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012170920",
+   "reason": "frontage 111.5 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012170921",
+   "reason": "frontage 98.4 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171049",
+   "reason": "frontage 32.6 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171053",
+   "reason": "frontage 51.6 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171054",
+   "reason": "frontage 53.9 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171055",
+   "reason": "frontage 55.9 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171056",
+   "reason": "frontage 51.3 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171057",
+   "reason": "frontage 49.6 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171058",
+   "reason": "frontage 67.1 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171931",
+   "reason": "frontage 53.1 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171932",
+   "reason": "sightline to Amstelveld crosses 0363100012169153"
+  },
+  {
+   "pandId": "0363100012171933",
+   "reason": "sightline to Amstelveld crosses 0363100012178608"
+  },
+  {
+   "pandId": "0363100012171934",
+   "reason": "frontage 53.6 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171935",
+   "reason": "frontage 54.0 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171936",
+   "reason": "frontage 70.7 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171937",
+   "reason": "frontage 78.1 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171938",
+   "reason": "frontage 52.9 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171939",
+   "reason": "frontage 52.6 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171940",
+   "reason": "frontage 52.4 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171941",
+   "reason": "frontage 52.0 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171942",
+   "reason": "frontage 51.8 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171943",
+   "reason": "frontage 52.2 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171944",
+   "reason": "frontage 63.6 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012172020",
+   "reason": "frontage 82.0 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012172021",
+   "reason": "frontage 86.2 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178079",
+   "reason": "frontage 68.3 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178080",
+   "reason": "frontage 78.1 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178081",
+   "reason": "frontage 88.0 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178082",
+   "reason": "frontage 72.9 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178084",
+   "reason": "frontage 81.8 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178085",
+   "reason": "frontage 86.5 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178086",
+   "reason": "frontage 67.8 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178136",
+   "reason": "frontage 106.1 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178137",
+   "reason": "frontage 117.3 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178524",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178525",
+   "reason": "frontage 46.3 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178528",
+   "reason": "frontage 48.5 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178590",
+   "reason": "sightline to Amstelveld crosses 0363100012178567"
+  },
+  {
+   "pandId": "0363100012178596",
+   "reason": "frontage 56.3 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178599",
+   "reason": "frontage 44.2 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178609",
+   "reason": "sightline to Amstelveld crosses 0363100012169153"
+  },
+  {
+   "pandId": "0363100012178610",
+   "reason": "frontage 54.2 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178611",
+   "reason": "frontage 54.5 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178612",
+   "reason": "frontage 66.2 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178613",
+   "reason": "frontage 57.4 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178614",
+   "reason": "frontage 58.5 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178615",
+   "reason": "frontage 70.9 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178616",
+   "reason": "frontage 60.2 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178664",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178673",
+   "reason": "frontage 58.9 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178674",
+   "reason": "frontage 62.0 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178683",
+   "reason": "frontage 89.5 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178684",
+   "reason": "frontage 63.1 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178688",
+   "reason": "sightline to Amstelveld crosses 0363100012178618"
+  },
+  {
+   "pandId": "0363100012178689",
+   "reason": "sightline to Amstelveld crosses 0363100012178708"
+  },
+  {
+   "pandId": "0363100012178690",
+   "reason": "sightline to Amstelveld crosses 0363100012178687"
+  },
+  {
+   "pandId": "0363100012178692",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178693",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178694",
+   "reason": "sightline to Amstelveld crosses 0363100012178691"
+  },
+  {
+   "pandId": "0363100012178695",
+   "reason": "sightline to Amstelveld crosses 0363100012178691"
+  },
+  {
+   "pandId": "0363100012178697",
+   "reason": "sightline to Amstelveld crosses 0363100012178607"
+  },
+  {
+   "pandId": "0363100012178698",
+   "reason": "sightline to Amstelveld crosses 0363100012178708"
+  },
+  {
+   "pandId": "0363100012178700",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178701",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178702",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178703",
+   "reason": "sightline to Amstelveld crosses 0363100012178701"
+  },
+  {
+   "pandId": "0363100012178704",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178705",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178706",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178707",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178709",
+   "reason": "sightline to Amstelveld crosses 0363100012171933"
+  },
+  {
+   "pandId": "0363100012178710",
+   "reason": "sightline to Amstelveld crosses 0363100012171933"
+  },
+  {
+   "pandId": "0363100012178777",
+   "reason": "sightline to Amstelveld crosses 0363100012169153"
+  },
+  {
+   "pandId": "0363100012178778",
+   "reason": "sightline to Amstelveld crosses 0363100012169153"
+  },
+  {
+   "pandId": "0363100012178779",
+   "reason": "sightline to Amstelveld crosses 0363100012171933"
+  },
+  {
+   "pandId": "0363100012178782",
+   "reason": "frontage 64.6 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178783",
+   "reason": "frontage 54.8 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178784",
+   "reason": "frontage 36.0 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178785",
+   "reason": "sightline to Amstelveld crosses 0363100012178696"
+  },
+  {
+   "pandId": "0363100012178786",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178787",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178788",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178792",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178793",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178794",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178795",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178866",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178867",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012178868",
+   "reason": "frontage 58.0 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178869",
+   "reason": "frontage 58.6 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178870",
+   "reason": "frontage 59.7 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178871",
+   "reason": "frontage 56.0 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178872",
+   "reason": "frontage 59.4 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178873",
+   "reason": "frontage 75.3 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178874",
+   "reason": "frontage 82.5 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178875",
+   "reason": "frontage 59.2 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178876",
+   "reason": "frontage 78.7 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012178877",
+   "reason": "frontage 93.9 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012182422",
+   "reason": "frontage 90.1 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012182593",
+   "reason": "frontage 60.0 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012182594",
+   "reason": "frontage 65.1 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012182663",
+   "reason": "frontage 82.5 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012182664",
+   "reason": "no frontage on Amstelveld: No footprint edge faces Amstelveld"
+  },
+  {
+   "pandId": "0363100012182866",
+   "reason": "frontage 63.1 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012182947",
+   "reason": "frontage 94.1 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012182948",
+   "reason": "frontage 92.4 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012182949",
+   "reason": "frontage 104.7 m from Amstelveld"
+  },
+  {
+   "pandId": "0363100012171048",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171059",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178505",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178567",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178570",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178573",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178574",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178575",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178691",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178699",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012178696",
+   "alongM": 0,
+   "widthM": 5.53,
+   "eavesM": 13.5,
+   "roofMaxM": 16.05,
+   "storeys3dbag": 5,
+   "builtYear": 1790,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178617",
+   "alongM": 6.04,
+   "widthM": 6.55,
+   "eavesM": 14.12,
+   "roofMaxM": 17.42,
+   "storeys3dbag": 5,
+   "builtYear": 1989,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178618",
+   "alongM": 12.29,
+   "widthM": 5.94,
+   "eavesM": 13.67,
+   "roofMaxM": 17.07,
+   "storeys3dbag": 5,
+   "builtYear": 1892,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178687",
+   "alongM": 18.24,
+   "widthM": 5.95,
+   "eavesM": 10.85,
+   "roofMaxM": 13.95,
+   "storeys3dbag": 4,
+   "builtYear": 1774,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178708",
+   "alongM": 24.18,
+   "widthM": 5.94,
+   "eavesM": 11.73,
+   "roofMaxM": 12.98,
+   "storeys3dbag": 4,
+   "builtYear": 1871,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178780",
+   "alongM": 30.11,
+   "widthM": 5.91,
+   "eavesM": 10.89,
+   "roofMaxM": 14.15,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012178781",
+   "alongM": 36.04,
+   "widthM": 5.95,
+   "eavesM": 12.71,
+   "roofMaxM": 12.85,
+   "storeys3dbag": 4,
+   "builtYear": 1814,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012178608",
+   "alongM": 42,
+   "widthM": 5.98,
+   "eavesM": 10.92,
+   "roofMaxM": 14,
+   "storeys3dbag": 4,
+   "builtYear": 1806,
+   "uncertainty": []
+  }
+ ]
+}

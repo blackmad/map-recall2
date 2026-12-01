@@ -1,0 +1,260 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168787",
+   "addresses": [
+    "Prinsengracht 408"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 408-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000784752"
+    },
+    {
+     "address": "Prinsengracht 408-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000784753"
+    },
+    {
+     "address": "Prinsengracht 408-1",
+     "use": "kantoorfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000784754"
+    },
+    {
+     "address": "Prinsengracht 408",
+     "use": "kantoorfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000784751"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168793",
+   "addresses": [
+    "Prinsengracht 400"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 400",
+     "use": "onderwijsfunctie",
+     "areaM2": 770,
+     "bagId": "0363010000784730"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 8538683790,
+     "lngLat": [
+      4.8819927,
+      52.3667409
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "brand": "Coffeemania",
+      "name": "Coffeemania Artemis",
+      "website": "https://www.coffeemania.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173794",
+   "addresses": [
+    "Prinsengracht 396A",
+    "Prinsengracht 396B",
+    "Prinsengracht 396C",
+    "Prinsengracht 396D",
+    "Prinsengracht 396E",
+    "Prinsengracht 398A",
+    "Prinsengracht 398B",
+    "Prinsengracht 398C",
+    "Prinsengracht 398D",
+    "Prinsengracht 398E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 396A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000784712"
+    },
+    {
+     "address": "Prinsengracht 396B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000784713"
+    },
+    {
+     "address": "Prinsengracht 396C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000784714"
+    },
+    {
+     "address": "Prinsengracht 396D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000784715"
+    },
+    {
+     "address": "Prinsengracht 396E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000784716"
+    },
+    {
+     "address": "Prinsengracht 398A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000784720"
+    },
+    {
+     "address": "Prinsengracht 398B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000784721"
+    },
+    {
+     "address": "Prinsengracht 398C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000784722"
+    },
+    {
+     "address": "Prinsengracht 398D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000784723"
+    },
+    {
+     "address": "Prinsengracht 398E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000784724"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173795",
+   "addresses": [
+    "Prinsengracht 394A",
+    "Prinsengracht 394B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 394A",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000545487"
+    },
+    {
+     "address": "Prinsengracht 394B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000545735"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173797",
+   "addresses": [
+    "Prinsengracht 392"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 392-H",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000784706"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173798",
+   "addresses": [
+    "Prinsengracht 390"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 390-H",
+     "use": "woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010000784700"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173799",
+   "addresses": [
+    "Prinsengracht 384",
+    "Prinsengracht 386"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 384",
+     "use": "kantoorfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012097436"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173802",
+   "addresses": [
+    "Prinsengracht 382"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 382-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000784691"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173816",
+   "addresses": [
+    "Prinsengracht 380"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 380-H",
+     "use": "industriefunctie",
+     "areaM2": 97,
+     "bagId": "0363010000784683"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

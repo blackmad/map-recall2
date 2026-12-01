@@ -1,0 +1,605 @@
+{
+ "street": "Kerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178782",
+   "addresses": [
+    "Kerkstraat 383A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 383A",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001007901"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178615",
+   "addresses": [
+    "Kerkstraat 383B",
+    "Kerkstraat 383C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 383B",
+     "use": "winkelfunctie",
+     "areaM2": 31,
+     "bagId": "0363010001007902"
+    },
+    {
+     "address": "Kerkstraat 383C",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010001007903"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737806751,
+     "lngLat": [
+      4.8989549,
+      52.3630125
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "383B",
+      "addr:postcode": "1017HX",
+      "addr:street": "Kerkstraat",
+      "check_date": "2024-08-18",
+      "drink:wine": "yes",
+      "drive_through": "no",
+      "name": "Van Bakel & Cavé",
+      "opening_hours": "Tu-Sa 11:00-18:00",
+      "phone": "+31 20 620 7417",
+      "shop": "wine",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171937",
+   "addresses": [
+    "Kerkstraat 385"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 385",
+     "use": "woonfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000703387"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172020",
+   "addresses": [
+    "Kerkstraat 387"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 387",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010000834564"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172021",
+   "addresses": [
+    "Kerkstraat 389"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 389-H",
+     "use": "winkelfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000703399"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170915",
+   "addresses": [
+    "Kerkstraat 391A",
+    "Kerkstraat 391B",
+    "Kerkstraat 391C",
+    "Kerkstraat 391D",
+    "Kerkstraat 391E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 391A",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000982985"
+    },
+    {
+     "address": "Kerkstraat 391B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000982986"
+    },
+    {
+     "address": "Kerkstraat 391C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000982987"
+    },
+    {
+     "address": "Kerkstraat 391D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000982988"
+    },
+    {
+     "address": "Kerkstraat 391E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000982989"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5494117150,
+     "lngLat": [
+      4.8992285,
+      52.3630669
+     ],
+     "tags": {
+      "check_date": "2023-04-24",
+      "name": "Kenza Hair",
+      "shop": "hairdresser",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170921",
+   "addresses": [
+    "Kerkstraat 393"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 393-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000703413"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170916",
+   "addresses": [
+    "Kerkstraat 399A",
+    "Kerkstraat 399B",
+    "Kerkstraat 399C",
+    "Kerkstraat 399D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 399A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000703418"
+    },
+    {
+     "address": "Kerkstraat 399B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000703419"
+    },
+    {
+     "address": "Kerkstraat 399C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000703423"
+    },
+    {
+     "address": "Kerkstraat 399D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000703424"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170920",
+   "addresses": [
+    "Kerkstraat 401A",
+    "Kerkstraat 401B",
+    "Kerkstraat 401C",
+    "Kerkstraat 401D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 401A",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000703426"
+    },
+    {
+     "address": "Kerkstraat 401B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000703427"
+    },
+    {
+     "address": "Kerkstraat 401C",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000703428"
+    },
+    {
+     "address": "Kerkstraat 401D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000703429"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012251285",
+   "addresses": [
+    "Kerkstraat 403"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 403",
+     "use": "industriefunctie",
+     "areaM2": 126,
+     "bagId": "0363010000703432"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170923",
+   "addresses": [
+    "Kerkstraat 405"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 405-H",
+     "use": "woonfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000994844"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178139",
+   "addresses": [
+    "Kerkstraat 407"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 407",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000953658"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178140",
+   "addresses": [
+    "Kerkstraat 409B",
+    "Kerkstraat 409C",
+    "Kerkstraat 409A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 409B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000703451"
+    },
+    {
+     "address": "Kerkstraat 409C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001044226"
+    },
+    {
+     "address": "Kerkstraat 409A",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001044003"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178091",
+   "addresses": [
+    "Kerkstraat 411"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 411-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000703456"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2280697439,
+     "lngLat": [
+      4.8999321,
+      52.3631984
+     ],
+     "tags": {
+      "name": "Galerie Artacasa",
+      "tourism": "artwork",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178092",
+   "addresses": [
+    "Kerkstraat 413"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 413-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000703462"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737807237,
+     "lngLat": [
+      4.899981,
+      52.3631989
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "413-H",
+      "addr:postcode": "1017HX",
+      "addr:street": "Kerkstraat",
+      "amenity": "events_venue",
+      "name": "The Location",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.thelocationamsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178093",
+   "addresses": [
+    "Kerkstraat 415",
+    "Kerkstraat 417A",
+    "Kerkstraat 417B",
+    "Kerkstraat 417C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 415",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000703467"
+    },
+    {
+     "address": "Kerkstraat 417A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000703468"
+    },
+    {
+     "address": "Kerkstraat 417B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000703469"
+    },
+    {
+     "address": "Kerkstraat 417C",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000703470"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178089",
+   "addresses": [
+    "Kerkstraat 419A",
+    "Kerkstraat 419B",
+    "Kerkstraat 419C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 419A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000703473"
+    },
+    {
+     "address": "Kerkstraat 419B",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000703474"
+    },
+    {
+     "address": "Kerkstraat 419C",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000703475"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178090",
+   "addresses": [
+    "Kerkstraat 421",
+    "Kerkstraat 423A",
+    "Kerkstraat 423B",
+    "Kerkstraat 423C",
+    "Kerkstraat 423D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 421",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000703476"
+    },
+    {
+     "address": "Kerkstraat 423A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000703477"
+    },
+    {
+     "address": "Kerkstraat 423B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000703478"
+    },
+    {
+     "address": "Kerkstraat 423C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000703479"
+    },
+    {
+     "address": "Kerkstraat 423D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000703480"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170918",
+   "addresses": [
+    "Kerkstraat 425",
+    "Kerkstraat 427"
+   ],
+   "groundUnits": [
+    {
+     "address": "Kerkstraat 425-H",
+     "use": "industriefunctie",
+     "areaM2": 69,
+     "bagId": "0363010000703481"
+    },
+    {
+     "address": "Kerkstraat 427-H",
+     "use": "winkelfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000942334"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737807381,
+     "lngLat": [
+      4.9004629,
+      52.3632982
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "427-H",
+      "addr:postcode": "1017HX",
+      "addr:street": "Kerkstraat",
+      "amenity": "events_venue",
+      "email": "merlijn@flex427.nl",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Flex427",
+      "note": "Great space for training or meetings upto 25 persons",
+      "operator": "Merlijn Müller",
+      "phone": "+31 6 50549424",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.flex427.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5494117151,
+     "lngLat": [
+      4.9003937,
+      52.3632928
+     ],
+     "tags": {
+      "name": "Garage Kerkstraat BV",
+      "shop": "car_repair",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

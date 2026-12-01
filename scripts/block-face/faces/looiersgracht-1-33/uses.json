@@ -1,0 +1,417 @@
+{
+ "street": "Looiersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173846",
+   "addresses": [
+    "Looiersgracht 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Looiersgracht 1-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000727859"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173844",
+   "addresses": [
+    "Looiersgracht 11",
+    "Looiersgracht 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Looiersgracht 11",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000727864"
+    },
+    {
+     "address": "Looiersgracht 13",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000727869"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168836",
+   "addresses": [
+    "Looiersgracht 15A",
+    "Looiersgracht 15B",
+    "Looiersgracht 15C",
+    "Looiersgracht 15D",
+    "Looiersgracht 15E",
+    "Looiersgracht 15F",
+    "Looiersgracht 15G",
+    "Looiersgracht 17A",
+    "Looiersgracht 17B",
+    "Looiersgracht 17C",
+    "Looiersgracht 17D",
+    "Looiersgracht 17E",
+    "Looiersgracht 19A",
+    "Looiersgracht 19B",
+    "Looiersgracht 19C",
+    "Looiersgracht 19D",
+    "Looiersgracht 19E",
+    "Looiersgracht 19F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Looiersgracht 15A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000727873"
+    },
+    {
+     "address": "Looiersgracht 15B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000727874"
+    },
+    {
+     "address": "Looiersgracht 15C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000727875"
+    },
+    {
+     "address": "Looiersgracht 15D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000727876"
+    },
+    {
+     "address": "Looiersgracht 15E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000727877"
+    },
+    {
+     "address": "Looiersgracht 15F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000727878"
+    },
+    {
+     "address": "Looiersgracht 15G",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000727879"
+    },
+    {
+     "address": "Looiersgracht 17A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000727880"
+    },
+    {
+     "address": "Looiersgracht 17B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000727881"
+    },
+    {
+     "address": "Looiersgracht 17C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000727885"
+    },
+    {
+     "address": "Looiersgracht 17D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000727886"
+    },
+    {
+     "address": "Looiersgracht 17E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000727887"
+    },
+    {
+     "address": "Looiersgracht 19A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000727888"
+    },
+    {
+     "address": "Looiersgracht 19B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000727889"
+    },
+    {
+     "address": "Looiersgracht 19C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000727890"
+    },
+    {
+     "address": "Looiersgracht 19D",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000727891"
+    },
+    {
+     "address": "Looiersgracht 19E",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000727892"
+    },
+    {
+     "address": "Looiersgracht 19F",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000727893"
+    }
+   ],
+   "units": 18,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173829",
+   "addresses": [
+    "Looiersgracht 21A",
+    "Looiersgracht 21B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Looiersgracht 21A",
+     "use": "woonfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000545797"
+    },
+    {
+     "address": "Looiersgracht 21B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000727913"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168860",
+   "addresses": [
+    "Looiersgracht 23C",
+    "Looiersgracht 23A",
+    "Looiersgracht 23B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Looiersgracht 23C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000727896"
+    },
+    {
+     "address": "Looiersgracht 23A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000727894"
+    },
+    {
+     "address": "Looiersgracht 23B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000727895"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168829",
+   "addresses": [
+    "Looiersgracht 25B",
+    "Looiersgracht 25A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Looiersgracht 25B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000727898"
+    },
+    {
+     "address": "Looiersgracht 25A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000727897"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168828",
+   "addresses": [
+    "Looiersgracht 27D",
+    "Looiersgracht 27B",
+    "Looiersgracht 27A",
+    "Looiersgracht 27C",
+    "Looiersgracht 29E",
+    "Looiersgracht 29B",
+    "Looiersgracht 29D",
+    "Looiersgracht 29A",
+    "Looiersgracht 29C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Looiersgracht 27D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000727906"
+    },
+    {
+     "address": "Looiersgracht 29E",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000988701"
+    },
+    {
+     "address": "Looiersgracht 29B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000727911"
+    },
+    {
+     "address": "Looiersgracht 29D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000988700"
+    },
+    {
+     "address": "Looiersgracht 27B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000727904"
+    },
+    {
+     "address": "Looiersgracht 27A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000727903"
+    },
+    {
+     "address": "Looiersgracht 27C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000727905"
+    },
+    {
+     "address": "Looiersgracht 29A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000727910"
+    },
+    {
+     "address": "Looiersgracht 29C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000988699"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170001",
+   "addresses": [
+    "Looiersgracht 31E",
+    "Looiersgracht 31C",
+    "Looiersgracht 31A",
+    "Looiersgracht 31D",
+    "Looiersgracht 31F",
+    "Looiersgracht 31B",
+    "Looiersgracht 33E",
+    "Looiersgracht 33B",
+    "Looiersgracht 33A",
+    "Looiersgracht 33C",
+    "Looiersgracht 33D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Looiersgracht 33E",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000727932"
+    },
+    {
+     "address": "Looiersgracht 31E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000727922"
+    },
+    {
+     "address": "Looiersgracht 31C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000727920"
+    },
+    {
+     "address": "Looiersgracht 33B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000727929"
+    },
+    {
+     "address": "Looiersgracht 33A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000727928"
+    },
+    {
+     "address": "Looiersgracht 31A",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000727918"
+    },
+    {
+     "address": "Looiersgracht 31D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000727921"
+    },
+    {
+     "address": "Looiersgracht 33C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000727930"
+    },
+    {
+     "address": "Looiersgracht 31F",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000727923"
+    },
+    {
+     "address": "Looiersgracht 33D",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000727931"
+    },
+    {
+     "address": "Looiersgracht 31B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000727919"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  }
+ ]
+}

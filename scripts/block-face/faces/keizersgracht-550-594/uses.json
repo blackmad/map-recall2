@@ -1,0 +1,614 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171583",
+   "addresses": [
+    "Keizersgracht 590A",
+    "Keizersgracht 590B",
+    "Keizersgracht 590C",
+    "Keizersgracht 590D",
+    "Keizersgracht 590E",
+    "Keizersgracht 590F",
+    "Keizersgracht 590G",
+    "Keizersgracht 590H",
+    "Keizersgracht 590K",
+    "Keizersgracht 590L",
+    "Keizersgracht 590M"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 590A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000701339"
+    },
+    {
+     "address": "Keizersgracht 590B",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000701340"
+    },
+    {
+     "address": "Keizersgracht 590C",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000701341"
+    },
+    {
+     "address": "Keizersgracht 590D",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000701346"
+    },
+    {
+     "address": "Keizersgracht 590E",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000701347"
+    },
+    {
+     "address": "Keizersgracht 590F",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000701348"
+    },
+    {
+     "address": "Keizersgracht 590G",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000701349"
+    },
+    {
+     "address": "Keizersgracht 590H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000701350"
+    },
+    {
+     "address": "Keizersgracht 590K",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000701351"
+    },
+    {
+     "address": "Keizersgracht 590L",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000701352"
+    },
+    {
+     "address": "Keizersgracht 590M",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000701353"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171440",
+   "addresses": [
+    "Keizersgracht 586"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 586",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000701100"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171436",
+   "addresses": [
+    "Keizersgracht 584"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 584",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000701338"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171435",
+   "addresses": [
+    "Keizersgracht 582"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 582",
+     "use": "woonfunctie",
+     "areaM2": 633,
+     "bagId": "0363010000976898"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100100092426",
+   "addresses": [
+    "Keizersgracht 580E",
+    "Keizersgracht 580G",
+    "Keizersgracht 580D",
+    "Keizersgracht 580C",
+    "Keizersgracht 580B",
+    "Keizersgracht 580K",
+    "Keizersgracht 580L",
+    "Keizersgracht 580F",
+    "Keizersgracht 580A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 580G",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010001166060"
+    },
+    {
+     "address": "Keizersgracht 580D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010001166002"
+    },
+    {
+     "address": "Keizersgracht 580C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001165925"
+    },
+    {
+     "address": "Keizersgracht 580B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001165924"
+    },
+    {
+     "address": "Keizersgracht 580K",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001166062"
+    },
+    {
+     "address": "Keizersgracht 580L",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001166064"
+    },
+    {
+     "address": "Keizersgracht 580F",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001166059"
+    },
+    {
+     "address": "Keizersgracht 580A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001165923"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177436",
+   "addresses": [
+    "Keizersgracht 578"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 578-H",
+     "use": "kantoorfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000701318"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177435",
+   "addresses": [
+    "Keizersgracht 576"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 576",
+     "use": "woonfunctie",
+     "areaM2": 402,
+     "bagId": "0363010000701317"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177434",
+   "addresses": [
+    "Keizersgracht 574"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 574-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000701301"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177269",
+   "addresses": [
+    "Keizersgracht 572"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 572",
+     "use": "kantoorfunctie",
+     "areaM2": 1720,
+     "bagId": "0363010000701099"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177270",
+   "addresses": [
+    "Keizersgracht 570A",
+    "Keizersgracht 570B",
+    "Keizersgracht 570C",
+    "Keizersgracht 570D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 570A",
+     "use": "woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010000701296"
+    },
+    {
+     "address": "Keizersgracht 570B",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000701297"
+    },
+    {
+     "address": "Keizersgracht 570C",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000701298"
+    },
+    {
+     "address": "Keizersgracht 570D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000701299"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177271",
+   "addresses": [
+    "Keizersgracht 568B",
+    "Keizersgracht 568C",
+    "Keizersgracht 568D",
+    "Keizersgracht 568A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 568B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000952764"
+    },
+    {
+     "address": "Keizersgracht 568C",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000952765"
+    },
+    {
+     "address": "Keizersgracht 568D",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000952766"
+    },
+    {
+     "address": "Keizersgracht 568A",
+     "use": "woonfunctie",
+     "areaM2": 280,
+     "bagId": "0363010000993682"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177272",
+   "addresses": [
+    "Keizersgracht 566"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 566",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 857,
+     "bagId": "0363010000701294"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 267556663,
+     "lngLat": [
+      4.8880199,
+      52.3645752
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "protestant",
+      "height": "25.7",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "name": "Keizersgrachtkerk",
+      "note": "wijkgemeente van PKA",
+      "ref:bag": "0363100012177272",
+      "ref:rce": "518347",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1888",
+      "website": "https://www.keizersgrachtkerk.nl",
+      "wikidata": "Q1972543",
+      "wikimedia_commons": "Category:Keizersgrachtkerk",
+      "wikipedia": "nl:Keizersgrachtkerk"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 267556663,
+     "lngLat": [
+      4.8880199,
+      52.3645752
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "church",
+      "denomination": "protestant",
+      "height": "25.7",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "name": "Keizersgrachtkerk",
+      "note": "wijkgemeente van PKA",
+      "ref:bag": "0363100012177272",
+      "ref:rce": "518347",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1888",
+      "website": "https://www.keizersgrachtkerk.nl",
+      "wikidata": "Q1972543",
+      "wikimedia_commons": "Category:Keizersgrachtkerk",
+      "wikipedia": "nl:Keizersgrachtkerk"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177273",
+   "addresses": [
+    "Keizersgracht 564"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 564",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 917,
+     "bagId": "0363010000701068"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177437",
+   "addresses": [
+    "Keizersgracht 560K",
+    "Keizersgracht 560H",
+    "Keizersgracht 560G",
+    "Keizersgracht 560F",
+    "Keizersgracht 560E",
+    "Keizersgracht 560D",
+    "Keizersgracht 560B",
+    "Keizersgracht 560C",
+    "Keizersgracht 560A",
+    "Keizersgracht 562"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 560K",
+     "use": "woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010012589217"
+    },
+    {
+     "address": "Keizersgracht 560H",
+     "use": "woonfunctie",
+     "areaM2": 215,
+     "bagId": "0363010012589216"
+    },
+    {
+     "address": "Keizersgracht 560G",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012589215"
+    },
+    {
+     "address": "Keizersgracht 560F",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010012589214"
+    },
+    {
+     "address": "Keizersgracht 560E",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010012589213"
+    },
+    {
+     "address": "Keizersgracht 560D",
+     "use": "woonfunctie",
+     "areaM2": 181,
+     "bagId": "0363010012589212"
+    },
+    {
+     "address": "Keizersgracht 560B",
+     "use": "woonfunctie",
+     "areaM2": 333,
+     "bagId": "0363010012589210"
+    },
+    {
+     "address": "Keizersgracht 560C",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010012589211"
+    },
+    {
+     "address": "Keizersgracht 562",
+     "use": "kantoorfunctie",
+     "areaM2": 908,
+     "bagId": "0363010000701293"
+    },
+    {
+     "address": "Keizersgracht 560A",
+     "use": "woonfunctie",
+     "areaM2": 318,
+     "bagId": "0363010012589209"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171437",
+   "addresses": [
+    "Keizersgracht 558"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 558-H",
+     "use": "logiesfunctie",
+     "areaM2": 420,
+     "bagId": "0363010001162837"
+    },
+    {
+     "address": "Keizersgracht 558-H",
+     "use": "woonfunctie",
+     "areaM2": 248,
+     "bagId": "0363010012101495"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171438",
+   "addresses": [
+    "Keizersgracht 556"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 556",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000567509"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171439",
+   "addresses": [
+    "Keizersgracht 554"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 554-H",
+     "use": "kantoorfunctie",
+     "areaM2": 223,
+     "bagId": "0363010000701289"
+    },
+    {
+     "address": "Keizersgracht 554-2V",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 150,
+     "bagId": "0363010001006817"
+    },
+    {
+     "address": "Keizersgracht 554-3V",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001006818"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171444",
+   "addresses": [
+    "Keizersgracht 550",
+    "Keizersgracht 552"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 552-H",
+     "use": "woonfunctie",
+     "areaM2": 191,
+     "bagId": "0363010001001712"
+    },
+    {
+     "address": "Keizersgracht 550",
+     "use": "woonfunctie",
+     "areaM2": 295,
+     "bagId": "0363010001029818"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

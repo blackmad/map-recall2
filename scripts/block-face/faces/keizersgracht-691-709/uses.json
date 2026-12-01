@@ -1,0 +1,372 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178677",
+   "addresses": [
+    "Keizersgracht 691B",
+    "Keizersgracht 691D",
+    "Keizersgracht 691F",
+    "Keizersgracht 691G",
+    "Keizersgracht 691H",
+    "Keizersgracht 691A",
+    "Keizersgracht 691C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 691B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000701471"
+    },
+    {
+     "address": "Keizersgracht 691D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000701473"
+    },
+    {
+     "address": "Keizersgracht 691F",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000701475"
+    },
+    {
+     "address": "Keizersgracht 691G",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000701476"
+    },
+    {
+     "address": "Keizersgracht 691H",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000701477"
+    },
+    {
+     "address": "Keizersgracht 691A",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001171271"
+    },
+    {
+     "address": "Keizersgracht 691C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000701472"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171060",
+   "addresses": [
+    "Keizersgracht 693A",
+    "Keizersgracht 693B",
+    "Keizersgracht 693C",
+    "Keizersgracht 693D",
+    "Keizersgracht 693E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 693B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000701480"
+    },
+    {
+     "address": "Keizersgracht 693C",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000701481"
+    },
+    {
+     "address": "Keizersgracht 693D",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000701482"
+    },
+    {
+     "address": "Keizersgracht 693E",
+     "use": "kantoorfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012074105"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171084",
+   "addresses": [
+    "Keizersgracht 695",
+    "Keizersgracht 697B",
+    "Keizersgracht 697E",
+    "Keizersgracht 697C",
+    "Keizersgracht 697A",
+    "Keizersgracht 697D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 695",
+     "use": "kantoorfunctie",
+     "areaM2": 530,
+     "bagId": "0363010000701484"
+    },
+    {
+     "address": "Keizersgracht 697B",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000701486"
+    },
+    {
+     "address": "Keizersgracht 697E",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010000701489"
+    },
+    {
+     "address": "Keizersgracht 697C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000701487"
+    },
+    {
+     "address": "Keizersgracht 697A",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010000701485"
+    },
+    {
+     "address": "Keizersgracht 697D",
+     "use": "woonfunctie",
+     "areaM2": 209,
+     "bagId": "0363010000701488"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10126213607,
+     "lngLat": [
+      4.8975315,
+      52.3639185
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "695-699",
+      "addr:postcode": "1017DW",
+      "addr:street": "Keizersgracht",
+      "name": "Meijer Notarissen",
+      "office": "notary",
+      "phone": "+31 20 531 7070",
+      "website": "https://www.meijernotariisen.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171093",
+   "addresses": [
+    "Keizersgracht 699",
+    "Keizersgracht 699D",
+    "Keizersgracht 699C",
+    "Keizersgracht 699B",
+    "Keizersgracht 699A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 699-H",
+     "use": "kantoorfunctie",
+     "areaM2": 492,
+     "bagId": "0363010001019818"
+    },
+    {
+     "address": "Keizersgracht 699D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012586741"
+    },
+    {
+     "address": "Keizersgracht 699C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012586740"
+    },
+    {
+     "address": "Keizersgracht 699B",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012586739"
+    },
+    {
+     "address": "Keizersgracht 699A",
+     "use": "woonfunctie",
+     "areaM2": 269,
+     "bagId": "0363010012586738"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3373237629,
+     "lngLat": [
+      4.8977549,
+      52.3639468
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "699 sous",
+      "addr:postcode": "1017DW",
+      "addr:street": "Keizersgracht",
+      "amenity": "kindergarten",
+      "name": "Klein & Co",
+      "opening_hours": "Mo-Fr 07:30-18:30",
+      "website": "https://www.kleinenco.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171088",
+   "addresses": [
+    "Keizersgracht 701"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 701-H",
+     "use": "kantoorfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000701492"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171087",
+   "addresses": [
+    "Keizersgracht 703"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 703-H",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000701495"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3373237627,
+     "lngLat": [
+      4.897892,
+      52.3639783
+     ],
+     "tags": {
+      "check_date": "2023-04-11",
+      "name": "Frank Vork's Groenten en Fruit",
+      "shop": "greengrocer",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171091",
+   "addresses": [
+    "Keizersgracht 705",
+    "Keizersgracht 705A",
+    "Keizersgracht 705B",
+    "Keizersgracht 705C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 705-H",
+     "use": "woonfunctie",
+     "areaM2": 254,
+     "bagId": "0363010000995127"
+    },
+    {
+     "address": "Keizersgracht 705A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012149142"
+    },
+    {
+     "address": "Keizersgracht 705B",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012149143"
+    },
+    {
+     "address": "Keizersgracht 705C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012149144"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171092",
+   "addresses": [
+    "Keizersgracht 707",
+    "Keizersgracht 709"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 709-H",
+     "use": "winkelfunctie",
+     "areaM2": 177,
+     "bagId": "0363010001007580"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737809150,
+     "lngLat": [
+      4.8980928,
+      52.3640354
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "709-1",
+      "addr:postcode": "1017DW",
+      "addr:street": "Keizersgracht",
+      "name": "Studio Bazar",
+      "opening_hours": "Mo 13:00-18:00; Tu-Sa 10:00-18:00; Su 12:00-17:00",
+      "shop": "houseware",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

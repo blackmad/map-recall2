@@ -1,0 +1,671 @@
+{
+ "street": "Utrechtsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178975",
+   "addresses": [
+    "Utrechtsestraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 46",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000834503"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737807913,
+     "lngLat": [
+      4.8980629,
+      52.3640892
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "46",
+      "addr:postcode": "1017VP",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-11",
+      "name": "Cleo",
+      "note": "Also a hairdresser",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178974",
+   "addresses": [
+    "Utrechtsestraat 44",
+    "Utrechtsestraat 44A",
+    "Utrechtsestraat 44B",
+    "Utrechtsestraat 44C",
+    "Utrechtsestraat 44D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 44",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 227,
+     "bagId": "0363010000991299"
+    },
+    {
+     "address": "Utrechtsestraat 44A",
+     "use": "winkelfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012150327"
+    },
+    {
+     "address": "Utrechtsestraat 44B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012150328"
+    },
+    {
+     "address": "Utrechtsestraat 44C",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010012150329"
+    },
+    {
+     "address": "Utrechtsestraat 44D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012150330"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10940140722,
+     "lngLat": [
+      4.8980717,
+      52.3641344
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "44-H",
+      "addr:postcode": "1017VP",
+      "addr:street": "Utrechtsestraat",
+      "contact:instagram": "https://www.instagram.com/enari.gallery/",
+      "name": "Enari Gallery",
+      "opening_hours": "We-Sa 12:00-18:00",
+      "phone": "+31 20 779 5899",
+      "tourism": "gallery",
+      "website": "https://www.enari.gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178887",
+   "addresses": [
+    "Utrechtsestraat 42A",
+    "Utrechtsestraat 42B",
+    "Utrechtsestraat 42C",
+    "Utrechtsestraat 42D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 42A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000834497"
+    },
+    {
+     "address": "Utrechtsestraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000834498"
+    },
+    {
+     "address": "Utrechtsestraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000834499"
+    },
+    {
+     "address": "Utrechtsestraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000834500"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737807388,
+     "lngLat": [
+      4.8980326,
+      52.36417
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "42A",
+      "addr:postcode": "1017VP",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2025-08-24",
+      "cuisine": "argentinian",
+      "email": "info@lacasonarestaurant.nl",
+      "internet_access": "wlan",
+      "internet_access:fee": "customers",
+      "name": "La Casona",
+      "opening_hours": "Mo-Su 16:00-22:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 7860 418",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.lacasonarestaurant.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178957",
+   "addresses": [
+    "Utrechtsestraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 40-H",
+     "use": "kantoorfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000834494"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737806975,
+     "lngLat": [
+      4.8980229,
+      52.3642157
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "40-H",
+      "addr:postcode": "1017VP",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "name": "Social Coffee",
+      "opening_hours": "Mo-Su 08:30-16:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.socialcoffee.amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178962",
+   "addresses": [
+    "Utrechtsestraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 38-H",
+     "use": "winkelfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001172310"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737806668,
+     "lngLat": [
+      4.898019,
+      52.3642552
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "38-1",
+      "addr:postcode": "1017VP",
+      "addr:street": "Utrechtsestraat",
+      "email": "contact@salondelingerie.nl",
+      "name": "Salon de Lingerie",
+      "note": "Lingerie en badmode",
+      "opening_hours": "Mo 13:00-18:00; Tu-Fr 10:00-18:00; Sa 10:00-17:00",
+      "phone": "+31 20 428 9692",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.salondelingerie.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178963",
+   "addresses": [
+    "Utrechtsestraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 36",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000947747"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737806147,
+     "lngLat": [
+      4.8980019,
+      52.3642867
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1017VP",
+      "addr:street": "Utrechtsestraat",
+      "name": "We Are Labels",
+      "not:brand:wikidata": "Q1987861",
+      "note": "for men",
+      "opening_hours": "Mo-Fr 10:00-17:00",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.wearelabels.com/man/stores",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178964",
+   "addresses": [
+    "Utrechtsestraat 34",
+    "Utrechtsestraat 34B",
+    "Utrechtsestraat 34A",
+    "Utrechtsestraat 34C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 34",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000834480"
+    },
+    {
+     "address": "Utrechtsestraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012076973"
+    },
+    {
+     "address": "Utrechtsestraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012076974"
+    },
+    {
+     "address": "Utrechtsestraat 34C",
+     "use": "winkelfunctie",
+     "areaM2": 142,
+     "bagId": "0363010012076975"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805932,
+     "lngLat": [
+      4.8979573,
+      52.3643404
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:postcode": "1017VP",
+      "addr:street": "Utrechtsestraat",
+      "brand": "Samsøe Samsøe",
+      "brand:wikidata": "Q12334460",
+      "name": "Samsøe Samsøe",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.samsoe.com/en/stores#!/l/amsterdam/utrechtsestraat-34/nl%2018",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178965",
+   "addresses": [
+    "Utrechtsestraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 32",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 265,
+     "bagId": "0363010000834479"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178966",
+   "addresses": [
+    "Utrechtsestraat 30A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 30A",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000834476"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805764,
+     "lngLat": [
+      4.897927,
+      52.3644302
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "name": "The Amsterdam Basement",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178967",
+   "addresses": [
+    "Utrechtsestraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 30-H",
+     "use": "winkelfunctie",
+     "areaM2": 196,
+     "bagId": "0363010000834473"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3410722993,
+     "lngLat": [
+      4.8979254,
+      52.3644789
+     ],
+     "tags": {
+      "name": "Sézane",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178969",
+   "addresses": [
+    "Utrechtsestraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 28-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000834467"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805688,
+     "lngLat": [
+      4.8978962,
+      52.3645379
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28-2",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "cuisine": "indian",
+      "diet:vegetarian": "yes",
+      "internet_access": "no",
+      "name": "Meghna",
+      "opening_hours": "17:00-23:00",
+      "phone": "+31 20 625 1392",
+      "smoking": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://meghna.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178971",
+   "addresses": [
+    "Utrechtsestraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 26",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000983355"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805626,
+     "lngLat": [
+      4.8978811,
+      52.3645918
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "name": "Mochi",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178970",
+   "addresses": [
+    "Utrechtsestraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 24",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000834461"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805454,
+     "lngLat": [
+      4.8978512,
+      52.3646456
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-11",
+      "name": "Wolf Ware",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178886",
+   "addresses": [
+    "Utrechtsestraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 22",
+     "use": "winkelfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000834459"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805203,
+     "lngLat": [
+      4.8978211,
+      52.3647084
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "22",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2023-06-27",
+      "cuisine": "juice;soup",
+      "name": "The Healthy Spot",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178958",
+   "addresses": [
+    "Utrechtsestraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 20",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000834457"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805062,
+     "lngLat": [
+      4.8978056,
+      52.3647802
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "20",
+      "addr:postcode": "1017VN",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-11",
+      "name": "Naturel",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

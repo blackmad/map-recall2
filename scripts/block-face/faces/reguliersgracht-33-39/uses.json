@@ -1,0 +1,79 @@
+{
+ "street": "Reguliersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178671",
+   "addresses": [
+    "Reguliersgracht 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 33-H",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012589854"
+    },
+    {
+     "address": "Reguliersgracht 33-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000789278"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178669",
+   "addresses": [
+    "Reguliersgracht 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 35",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000789283"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178672",
+   "addresses": [
+    "Reguliersgracht 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 37",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000979885"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178681",
+   "addresses": [
+    "Reguliersgracht 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Reguliersgracht 39",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000979882"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

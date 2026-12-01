@@ -1,0 +1,263 @@
+{
+ "street": "Amstel",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182459",
+   "addresses": [
+    "Amstel 284"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 284",
+     "use": "woonfunctie",
+     "areaM2": 277,
+     "bagId": "0363010000566981"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182463",
+   "addresses": [
+    "Amstel 282"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 282-H",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000989580"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182464",
+   "addresses": [
+    "Amstel 280A",
+    "Amstel 280B",
+    "Amstel 280C",
+    "Amstel 280D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 280A",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000566973"
+    },
+    {
+     "address": "Amstel 280B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000566974"
+    },
+    {
+     "address": "Amstel 280C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000566975"
+    },
+    {
+     "address": "Amstel 280D",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000566976"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182460",
+   "addresses": [
+    "Amstel 278A",
+    "Amstel 278B",
+    "Amstel 278C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 278A",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010000947676"
+    },
+    {
+     "address": "Amstel 278B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000947677"
+    },
+    {
+     "address": "Amstel 278C",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000947678"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182461",
+   "addresses": [
+    "Amstel 276"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 276",
+     "use": "woonfunctie",
+     "areaM2": 285,
+     "bagId": "0363010000566969"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182465",
+   "addresses": [
+    "Amstel 274"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 274",
+     "use": "woonfunctie",
+     "areaM2": 320,
+     "bagId": "0363010000566968"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171611",
+   "addresses": [
+    "Amstel 272A",
+    "Amstel 272B",
+    "Amstel 272C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 272A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000566965"
+    },
+    {
+     "address": "Amstel 272B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000566966"
+    },
+    {
+     "address": "Amstel 272C",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000566967"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171612",
+   "addresses": [
+    "Amstel 270A",
+    "Amstel 270B",
+    "Amstel 270E",
+    "Amstel 270C",
+    "Amstel 270D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 270A",
+     "use": "kantoorfunctie",
+     "areaM2": 242,
+     "bagId": "0363010000566963"
+    },
+    {
+     "address": "Amstel 270E",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012121987"
+    },
+    {
+     "address": "Amstel 270C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012121990"
+    },
+    {
+     "address": "Amstel 270D",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010012121991"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182810",
+   "addresses": [
+    "Amstel 268"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 268-H",
+     "use": "kantoorfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001007351"
+    },
+    {
+     "address": "Amstel 268-O",
+     "use": "kantoorfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001007352"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182620",
+   "addresses": [
+    "Amstel 264",
+    "Amstel 266"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 266",
+     "use": "kantoorfunctie",
+     "areaM2": 158,
+     "bagId": "0363010000566961"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182619",
+   "addresses": [
+    "Amstel 262"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstel 262-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000566956"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

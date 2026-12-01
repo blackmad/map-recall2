@@ -1,0 +1,566 @@
+{
+ "street": "Leidsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177592",
+   "addresses": [
+    "Leidsestraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 5",
+     "use": "winkelfunctie",
+     "areaM2": 190,
+     "bagId": "0363010000721679"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729940398,
+     "lngLat": [
+      4.8877588,
+      52.3664819
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5",
+      "addr:postcode": "1017NS",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-11-15",
+      "name": "zadig & voltaire",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177509",
+   "addresses": [
+    "Leidsestraat 7",
+    "Leidsestraat 7D",
+    "Leidsestraat 7C",
+    "Leidsestraat 7A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 7",
+     "use": "winkelfunctie",
+     "areaM2": 380,
+     "bagId": "0363010000721681"
+    },
+    {
+     "address": "Leidsestraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010012593741"
+    },
+    {
+     "address": "Leidsestraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012593740"
+    },
+    {
+     "address": "Leidsestraat 7A",
+     "use": "winkelfunctie",
+     "areaM2": 281,
+     "bagId": "0363010012593739"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729942808,
+     "lngLat": [
+      4.8876857,
+      52.3664546
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1017NS",
+      "addr:street": "Leidsestraat",
+      "brand": "Adidas",
+      "brand:wikidata": "Q3895",
+      "brand:wikipedia": "en:Adidas",
+      "check_date": "2025-11-15",
+      "name": "Adidas",
+      "opening_hours": "Mo,Su 12:00-18:00; Tu-Sa 10:00-18:00",
+      "phone": "+31 70 700 6716",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.adidas.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177449",
+   "addresses": [
+    "Leidsestraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 9-H",
+     "use": "winkelfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000721689"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13319225421,
+     "lngLat": [
+      4.8876142,
+      52.3664135
+     ],
+     "tags": {
+      "addr:housenumber": "9-H",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-11-15",
+      "name": "Fjäll Raven",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13325981012,
+     "lngLat": [
+      4.8876142,
+      52.3664135
+     ],
+     "tags": {
+      "addr:housenumber": "9-H",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-11-15",
+      "name": "Fjäll Raven",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13384452472,
+     "lngLat": [
+      4.8876142,
+      52.3664135
+     ],
+     "tags": {
+      "addr:housenumber": "9-H",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-11-15",
+      "name": "Fjäll Raven",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177596",
+   "addresses": [
+    "Leidsestraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 11",
+     "use": "winkelfunctie",
+     "areaM2": 265,
+     "bagId": "0363010000721692"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729937350,
+     "lngLat": [
+      4.8875543,
+      52.3663911
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1017NS",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-11-15",
+      "name": "Sandro",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177597",
+   "addresses": [
+    "Leidsestraat 13A",
+    "Leidsestraat 13B",
+    "Leidsestraat 13C",
+    "Leidsestraat 13D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 13A",
+     "use": "winkelfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000767617"
+    },
+    {
+     "address": "Leidsestraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000936762"
+    },
+    {
+     "address": "Leidsestraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012169896"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3459827589,
+     "lngLat": [
+      4.887463,
+      52.3663478
+     ],
+     "tags": {
+      "brand": "Maje",
+      "brand:wikidata": "Q3280458",
+      "check_date": "2025-03-16",
+      "clothes": "women",
+      "name": "Maje",
+      "shop": "clothes",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177450",
+   "addresses": [
+    "Leidsestraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 15",
+     "use": "winkelfunctie",
+     "areaM2": 329,
+     "bagId": "0363010000721695"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729937968,
+     "lngLat": [
+      4.8873936,
+      52.3663186
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1017NT",
+      "addr:street": "Leidsestraat",
+      "brand": "Rituals",
+      "brand:wikidata": "Q62874140",
+      "check_date": "2025-03-14",
+      "name": "Rituals",
+      "opening_hours": "Su-Mo 12:00-18:00; Tu-We,Fr-Sa 10:00-18:00; Th 10:00-21:00",
+      "phone": "+31 20 422 3754",
+      "shop": "cosmetics",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.rituals.com/nl-nl/store-detail?store=Amsterdam-Leidsestraat"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171659",
+   "addresses": [
+    "Leidsestraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 17",
+     "use": "kantoorfunctie",
+     "areaM2": 326,
+     "bagId": "0363010000721697"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171606",
+   "addresses": [
+    "Leidsestraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 19",
+     "use": "winkelfunctie",
+     "areaM2": 266,
+     "bagId": "0363010000721699"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938103,
+     "lngLat": [
+      4.8872767,
+      52.3662641
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1017NT",
+      "addr:street": "Leidsestraat",
+      "name": "Komono",
+      "shop": "fashion_accessories",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171594",
+   "addresses": [
+    "Leidsestraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 21-H",
+     "use": "winkelfunctie",
+     "areaM2": 138,
+     "bagId": "0363010000721701"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938229,
+     "lngLat": [
+      4.8872038,
+      52.3662368
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21-H",
+      "addr:postcode": "1017NT",
+      "addr:street": "Leidsestraat",
+      "brand": "FALKE",
+      "brand:website": "https://www.falke.com/",
+      "brand:wikidata": "Q1394122",
+      "brand:wikipedia": "nl:Falke (bedrijf)",
+      "name": "FALKE",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.falke.com/uk_en/store/nl/amsterdam/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171595",
+   "addresses": [
+    "Leidsestraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 23",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000721703"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938274,
+     "lngLat": [
+      4.8871599,
+      52.3662097
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1017NT",
+      "addr:street": "Leidsestraat",
+      "check_date": "2025-03-16",
+      "name": "C.P. Company",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 12670472425,
+     "lngLat": [
+      4.8870982,
+      52.3662351
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176456",
+   "addresses": [
+    "Leidsestraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 25-H",
+     "use": "winkelfunctie",
+     "areaM2": 270,
+     "bagId": "0363010001001872"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12902355206,
+     "lngLat": [
+      4.887095,
+      52.3661791
+     ],
+     "tags": {
+      "name": "Ganni",
+      "shop": "clothes",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176457",
+   "addresses": [
+    "Leidsestraat 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsestraat 27",
+     "use": "winkelfunctie",
+     "areaM2": 475,
+     "bagId": "0363010000954125"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938377,
+     "lngLat": [
+      4.8870138,
+      52.3661462
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "27",
+      "addr:postcode": "1017NT",
+      "addr:street": "Leidsestraat",
+      "name": "Daily Paper",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2729938437,
+     "lngLat": [
+      4.8869116,
+      52.3660918
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1017NT",
+      "addr:street": "Leidsestraat",
+      "name": "Nude Project",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  }
+ ]
+}

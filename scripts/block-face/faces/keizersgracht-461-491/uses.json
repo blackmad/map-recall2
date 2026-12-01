@@ -1,0 +1,505 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176394",
+   "addresses": [
+    "Keizersgracht 461",
+    "Keizersgracht 461B",
+    "Keizersgracht 461A",
+    "Keizersgracht 461C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 461-2",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000993966"
+    },
+    {
+     "address": "Keizersgracht 461-3",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000993969"
+    },
+    {
+     "address": "Leidsestraat 31",
+     "use": "winkelfunctie",
+     "areaM2": 607,
+     "bagId": "0363010000993916"
+    },
+    {
+     "address": "Keizersgracht 461-1",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000993964"
+    },
+    {
+     "address": "Leidsestraat 31",
+     "use": "winkelfunctie",
+     "areaM2": 314,
+     "bagId": "0363010012097622"
+    },
+    {
+     "address": "Keizersgracht 461B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012097623"
+    },
+    {
+     "address": "Keizersgracht 461A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010012097624"
+    },
+    {
+     "address": "Keizersgracht 461C",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010012097625"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729938437,
+     "lngLat": [
+      4.8869116,
+      52.3660918
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1017NT",
+      "addr:street": "Leidsestraat",
+      "name": "Nude Project",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176400",
+   "addresses": [
+    "Keizersgracht 463",
+    "Keizersgracht 463A",
+    "Keizersgracht 463B",
+    "Keizersgracht 463C",
+    "Keizersgracht 463D",
+    "Keizersgracht 463E",
+    "Keizersgracht 463F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 463",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 216,
+     "bagId": "0363010000701168"
+    },
+    {
+     "address": "Keizersgracht 463D",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012165284"
+    },
+    {
+     "address": "Keizersgracht 463E",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012165285"
+    },
+    {
+     "address": "Keizersgracht 463F",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010012165286"
+    }
+   ],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176401",
+   "addresses": [
+    "Keizersgracht 465A",
+    "Keizersgracht 465D",
+    "Keizersgracht 465C",
+    "Keizersgracht 465B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 465A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000701170"
+    },
+    {
+     "address": "Keizersgracht 465D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000701172"
+    },
+    {
+     "address": "Keizersgracht 465C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000981357"
+    },
+    {
+     "address": "Keizersgracht 465B",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000986070"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729939475,
+     "lngLat": [
+      4.8869944,
+      52.3659632
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "465",
+      "addr:postcode": "1017DK",
+      "addr:street": "Keizersgracht",
+      "amenity": "restaurant",
+      "branch": "Amsterdam Keizersgracht",
+      "brand": "Pizza Beppe",
+      "brand:website": "https://www.pizzabeppe.nl",
+      "brand:wikidata": "Q138975625",
+      "cuisine": "pizza",
+      "name": "Pizza Beppe",
+      "opening_hours": "Mo-Th,Su 12:00-21:30; Fr-Sa 12:00-22:00",
+      "phone": "+31 20 7870195",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.pizzabeppe.nl/locaties/amsterdam/keizersgracht"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171596",
+   "addresses": [
+    "Keizersgracht 467",
+    "Keizersgracht 469"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 469",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 746,
+     "bagId": "0363010000701174"
+    },
+    {
+     "address": "Keizersgracht 467",
+     "use": "kantoorfunctie",
+     "areaM2": 740,
+     "bagId": "0363010012120378"
+    },
+    {
+     "address": "Keizersgracht 469",
+     "use": "winkelfunctie",
+     "areaM2": 104,
+     "bagId": "0363010012120379"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171660",
+   "addresses": [
+    "Keizersgracht 471A",
+    "Keizersgracht 471B",
+    "Keizersgracht 471C",
+    "Keizersgracht 471D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 471A",
+     "use": "industriefunctie",
+     "areaM2": 130,
+     "bagId": "0363010001166214"
+    },
+    {
+     "address": "Keizersgracht 471B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010001166215"
+    },
+    {
+     "address": "Keizersgracht 471D",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001166237"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2729939654,
+     "lngLat": [
+      4.8871782,
+      52.3658862
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "471A",
+      "addr:postcode": "1017DK",
+      "addr:street": "Keizersgracht",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "guest_house",
+      "website": "https://eatbu.nl/keizersgracht-suite-netherlands"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012171663",
+   "addresses": [
+    "Keizersgracht 475",
+    "Keizersgracht 477A",
+    "Keizersgracht 477B",
+    "Keizersgracht 477C",
+    "Keizersgracht 477D",
+    "Keizersgracht 477E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 475",
+     "use": "kantoorfunctie",
+     "areaM2": 530,
+     "bagId": "0363010001168960"
+    },
+    {
+     "address": "Keizersgracht 477A",
+     "use": "kantoorfunctie",
+     "areaM2": 488,
+     "bagId": "0363010001168961"
+    },
+    {
+     "address": "Keizersgracht 477B",
+     "use": "kantoorfunctie",
+     "areaM2": 419,
+     "bagId": "0363010001168962"
+    },
+    {
+     "address": "Keizersgracht 477C",
+     "use": "kantoorfunctie",
+     "areaM2": 488,
+     "bagId": "0363010001168963"
+    },
+    {
+     "address": "Keizersgracht 477D",
+     "use": "kantoorfunctie",
+     "areaM2": 488,
+     "bagId": "0363010001168964"
+    },
+    {
+     "address": "Keizersgracht 477E",
+     "use": "kantoorfunctie",
+     "areaM2": 475,
+     "bagId": "0363010001168965"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171662",
+   "addresses": [
+    "Keizersgracht 481"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 481-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001029803"
+    },
+    {
+     "address": "Keizersgracht 481-H",
+     "use": "woonfunctie",
+     "areaM2": 382,
+     "bagId": "0363010012593134"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171600",
+   "addresses": [
+    "Keizersgracht 483D",
+    "Keizersgracht 483A",
+    "Keizersgracht 483B",
+    "Keizersgracht 483C",
+    "Keizersgracht 485A",
+    "Keizersgracht 485B",
+    "Keizersgracht 485C",
+    "Keizersgracht 485D",
+    "Keizersgracht 485E",
+    "Keizersgracht 485F",
+    "Keizersgracht 485G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 483D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000604651"
+    },
+    {
+     "address": "Keizersgracht 485B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000604654"
+    },
+    {
+     "address": "Keizersgracht 485C",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000604655"
+    },
+    {
+     "address": "Keizersgracht 485D",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000604656"
+    },
+    {
+     "address": "Keizersgracht 485E",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000604657"
+    },
+    {
+     "address": "Keizersgracht 485F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 506,
+     "bagId": "0363010000604658"
+    },
+    {
+     "address": "Keizersgracht 485G",
+     "use": "sportfunctie",
+     "areaM2": 258,
+     "bagId": "0363010000604659"
+    },
+    {
+     "address": "Keizersgracht 483B",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010001029810"
+    },
+    {
+     "address": "Keizersgracht 483C",
+     "use": "woonfunctie",
+     "areaM2": 135,
+     "bagId": "0363010001029811"
+    },
+    {
+     "address": "Keizersgracht 485F",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 227,
+     "bagId": "0363010012593135"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012171599",
+   "addresses": [
+    "Keizersgracht 487"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 487-H",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010001001690"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177440",
+   "addresses": [
+    "Keizersgracht 489A",
+    "Keizersgracht 489B",
+    "Keizersgracht 489C",
+    "Keizersgracht 489D",
+    "Keizersgracht 489E",
+    "Keizersgracht 489F"
+   ],
+   "groundUnits": [],
+   "units": 25,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11898674983,
+     "lngLat": [
+      4.8876541,
+      52.3654904
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "10212",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177439",
+   "addresses": [
+    "Keizersgracht 491A",
+    "Keizersgracht 491B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 491A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000989286"
+    },
+    {
+     "address": "Keizersgracht 491B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000989287"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

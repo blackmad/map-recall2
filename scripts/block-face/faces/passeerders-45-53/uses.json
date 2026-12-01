@@ -1,0 +1,133 @@
+{
+ "street": "Passeerdersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169616",
+   "addresses": [
+    "Passeerdersstraat 45",
+    "Passeerdersstraat 47A",
+    "Passeerdersstraat 47B",
+    "Passeerdersstraat 47C",
+    "Passeerdersstraat 47D",
+    "Passeerdersstraat 47E",
+    "Passeerdersstraat 47F",
+    "Passeerdersstraat 49A",
+    "Passeerdersstraat 49B",
+    "Passeerdersstraat 49C",
+    "Passeerdersstraat 51D",
+    "Passeerdersstraat 51A",
+    "Passeerdersstraat 51B",
+    "Passeerdersstraat 51C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 45",
+     "use": "industriefunctie",
+     "areaM2": 150,
+     "bagId": "0363010000984547"
+    },
+    {
+     "address": "Passeerdersstraat 51D",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010000984550"
+    },
+    {
+     "address": "Passeerdersstraat 49A",
+     "use": "industriefunctie",
+     "areaM2": 29,
+     "bagId": "0363010000986986"
+    },
+    {
+     "address": "Passeerdersstraat 49B",
+     "use": "industriefunctie",
+     "areaM2": 54,
+     "bagId": "0363010000986987"
+    },
+    {
+     "address": "Passeerdersstraat 49C",
+     "use": "industriefunctie",
+     "areaM2": 30,
+     "bagId": "0363010000986988"
+    },
+    {
+     "address": "Passeerdersstraat 47B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000994998"
+    },
+    {
+     "address": "Passeerdersstraat 47C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000994999"
+    },
+    {
+     "address": "Passeerdersstraat 47D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000995000"
+    },
+    {
+     "address": "Passeerdersstraat 47E",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000995001"
+    },
+    {
+     "address": "Passeerdersstraat 47F",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000995002"
+    },
+    {
+     "address": "Passeerdersstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000995003"
+    },
+    {
+     "address": "Passeerdersstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000995004"
+    },
+    {
+     "address": "Passeerdersstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000995005"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169991",
+   "addresses": [
+    "Passeerdersstraat 53A",
+    "Passeerdersstraat 53B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 53A",
+     "use": "industriefunctie",
+     "areaM2": 95,
+     "bagId": "0363010000772212"
+    },
+    {
+     "address": "Passeerdersstraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000986396"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

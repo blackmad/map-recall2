@@ -1,0 +1,48 @@
+{
+ "street": "Amstelveld",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178570",
+   "addresses": [
+    "Amstelveld 2",
+    "Amstelveld 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 2",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000569131"
+    },
+    {
+     "address": "Amstelveld 4",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000569134"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178505",
+   "addresses": [
+    "Amstelveld 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Amstelveld 6",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000681711"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

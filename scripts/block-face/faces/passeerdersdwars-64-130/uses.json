@@ -1,0 +1,269 @@
+{
+ "street": "Eerste Passeerdersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168824",
+   "addresses": [
+    "Eerste Passeerdersdwarsstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Passeerdersdwarsstraat 130-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000548340"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13110322280,
+     "lngLat": [
+      4.8815289,
+      52.3672453
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168825",
+   "addresses": [
+    "Eerste Passeerdersdwarsstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Passeerdersdwarsstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000548338"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169938",
+   "addresses": [
+    "Eerste Passeerdersdwarsstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Passeerdersdwarsstraat 126-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000548336"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169939",
+   "addresses": [
+    "Eerste Passeerdersdwarsstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Passeerdersdwarsstraat 124-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000548334"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168826",
+   "addresses": [
+    "Eerste Passeerdersdwarsstraat 62",
+    "Eerste Passeerdersdwarsstraat 64",
+    "Eerste Passeerdersdwarsstraat 66",
+    "Eerste Passeerdersdwarsstraat 68",
+    "Eerste Passeerdersdwarsstraat 70",
+    "Eerste Passeerdersdwarsstraat 72",
+    "Eerste Passeerdersdwarsstraat 74",
+    "Eerste Passeerdersdwarsstraat 76",
+    "Eerste Passeerdersdwarsstraat 78",
+    "Eerste Passeerdersdwarsstraat 80",
+    "Eerste Passeerdersdwarsstraat 82",
+    "Eerste Passeerdersdwarsstraat 84",
+    "Eerste Passeerdersdwarsstraat 86",
+    "Eerste Passeerdersdwarsstraat 88",
+    "Eerste Passeerdersdwarsstraat 90",
+    "Eerste Passeerdersdwarsstraat 92",
+    "Eerste Passeerdersdwarsstraat 94",
+    "Eerste Passeerdersdwarsstraat 96",
+    "Eerste Passeerdersdwarsstraat 98",
+    "Eerste Passeerdersdwarsstraat 100",
+    "Eerste Passeerdersdwarsstraat 102",
+    "Eerste Passeerdersdwarsstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Passeerdersstraat 43",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000772204"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 62",
+     "use": "kantoorfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000962824"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 86",
+     "use": "industriefunctie",
+     "areaM2": 30,
+     "bagId": "0363010000962825"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000962827"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 70",
+     "use": "industriefunctie",
+     "areaM2": 78,
+     "bagId": "0363010000977936"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 82",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010000977938"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 80",
+     "use": "industriefunctie",
+     "areaM2": 18,
+     "bagId": "0363010000977939"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 104",
+     "use": "kantoorfunctie",
+     "areaM2": 245,
+     "bagId": "0363010000977940"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 96",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000977941"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 94",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010000977942"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 68",
+     "use": "industriefunctie",
+     "areaM2": 80,
+     "bagId": "0363010000977943"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 64",
+     "use": "industriefunctie",
+     "areaM2": 96,
+     "bagId": "0363010000968165"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 66",
+     "use": "industriefunctie",
+     "areaM2": 59,
+     "bagId": "0363010000968166"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 72",
+     "use": "industriefunctie",
+     "areaM2": 298,
+     "bagId": "0363010000968167"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 76",
+     "use": "industriefunctie",
+     "areaM2": 69,
+     "bagId": "0363010000968168"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 78",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010000968169"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 84",
+     "use": "industriefunctie",
+     "areaM2": 30,
+     "bagId": "0363010000968170"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 88",
+     "use": "kantoorfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000968171"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 90",
+     "use": "industriefunctie",
+     "areaM2": 29,
+     "bagId": "0363010000968172"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 92",
+     "use": "industriefunctie",
+     "areaM2": 29,
+     "bagId": "0363010000968173"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 98",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000968174"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000968175"
+    },
+    {
+     "address": "Passeerdersstraat 43",
+     "use": "kantoorfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012576415"
+    },
+    {
+     "address": "Eerste Passeerdersdwarsstraat 74",
+     "use": "kantoorfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000977937"
+    },
+    {
+     "address": "Passeerdersstraat 43B",
+     "use": "winkelfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012582909"
+    }
+   ],
+   "units": 25,
+   "osm": []
+  }
+ ]
+}

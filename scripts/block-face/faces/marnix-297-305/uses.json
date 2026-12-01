@@ -1,0 +1,119 @@
+{
+ "street": "Marnixstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169797",
+   "addresses": [
+    "Marnixstraat 297"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 297-H",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000737934"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169801",
+   "addresses": [
+    "Marnixstraat 299"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169800",
+   "addresses": [
+    "Marnixstraat 301"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 301-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010010953794"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169799",
+   "addresses": [
+    "Marnixstraat 303"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 303-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000737963"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169802",
+   "addresses": [
+    "Marnixstraat 305"
+   ],
+   "groundUnits": [
+    {
+     "address": "Marnixstraat 305-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000737968"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11434624774,
+     "lngLat": [
+      4.8765109,
+      52.3740631
+     ],
+     "tags": {
+      "name": "Marnix",
+      "shop": "tobacco"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11486868830,
+     "lngLat": [
+      4.8765111,
+      52.3740619
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "Euronet",
+      "brand:wikidata": "Q5412010",
+      "drive_through": "no",
+      "network": "Euronet",
+      "note": "Inside tobacconist Marnix",
+      "operator": "Euronet",
+      "operator:wikidata": "Q5412010"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

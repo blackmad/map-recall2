@@ -1,0 +1,89 @@
+{
+ "face": "passeerders-45-53",
+ "image": "staging/block-face/passeerders-45-53/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1417,
+ "height": 561,
+ "groundNAP": 0.204,
+ "heightM": 14.02,
+ "frame": {
+  "midRD": [
+   120492.98381250001,
+   486741.42575
+  ],
+  "uRD": [
+   -0.8793795146262117,
+   -0.4761214858161392
+  ],
+  "nRD": [
+   -0.4761214858161392,
+   0.8793795146262117
+  ]
+ },
+ "x0M": -22.83,
+ "x1M": 12.59,
+ "date": "2024-12-16",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012169616",
+   "x0M": -22.83,
+   "x1M": 5.12,
+   "px": [
+    0,
+    1118
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012169991",
+   "x0M": 5.12,
+   "x1M": 12.59,
+   "px": [
+    1118,
+    1417
+   ],
+   "date": "2019-01-11",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001048_pano_0000_003382",
+     "timestamp": "2019-01-11T09:00:45.935630Z",
+     "distanceM": 5.4,
+     "obliquityDeg": 39.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2020-04-24": 0,
+  "2018-05-03": 0,
+  "2022-04-29": 0,
+  "2024-12-16": 0,
+  "2020-08-31": 0,
+  "2025-07-03": 0,
+  "2016-08-17": 0,
+  "2021-09-09": 0,
+  "2019-05-13": 0,
+  "2019-01-11": 0,
+  "2018-05-11": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012169616"
+  ],
+  "seen": 0.5
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "1 plot(s) have no panorama with a clear sight line: 169616"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

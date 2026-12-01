@@ -1,0 +1,398 @@
+{
+ "street": "Nieuwe Spiegelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170890",
+   "addresses": [
+    "Nieuwe Spiegelstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 74",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000757948"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2323982767,
+     "lngLat": [
+      4.8882364,
+      52.3630464
+     ],
+     "tags": {
+      "check_date": "2024-05-11",
+      "name": "Kramer Kunst & Antiek",
+      "opening_hours": "Mo,Sa 13:00-18:00, Tu-Sa 10:00-18:00",
+      "shop": "art",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170891",
+   "addresses": [
+    "Nieuwe Spiegelstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 72",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000757947"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5199660749,
+     "lngLat": [
+      4.8882354,
+      52.3630855
+     ],
+     "tags": {
+      "check_date": "2024-05-11",
+      "name": "van Roselen",
+      "shop": "chocolate"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167603",
+   "addresses": [
+    "Nieuwe Spiegelstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 70-H",
+     "use": "winkelfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000757944"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13043004810,
+     "lngLat": [
+      4.8883244,
+      52.363117
+     ],
+     "tags": {
+      "addr:housenumber": "70",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "name": "Sweet Art",
+      "shop": "coffee",
+      "website": "http://alnyhaya.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177261",
+   "addresses": [
+    "Nieuwe Spiegelstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 68-H",
+     "use": "winkelfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000757940"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177262",
+   "addresses": [
+    "Nieuwe Spiegelstraat 66"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 66",
+     "use": "winkelfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000757934"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2323982764,
+     "lngLat": [
+      4.8882993,
+      52.3631817
+     ],
+     "tags": {
+      "name": "Bruil & Brandsma",
+      "opening_hours": "Tu-Sa 11:00-18:00",
+      "shop": "art",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177256",
+   "addresses": [
+    "Nieuwe Spiegelstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 64",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000757932"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2323982765,
+     "lngLat": [
+      4.888352,
+      52.3632377
+     ],
+     "tags": {
+      "check_date": "2025-11-16",
+      "name": "Gasseling",
+      "opening_hours:signed": "no",
+      "shop": "antiques",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177257",
+   "addresses": [
+    "Nieuwe Spiegelstraat 62",
+    "Nieuwe Spiegelstraat 62B",
+    "Nieuwe Spiegelstraat 62A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 62",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001007358"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 62B",
+     "use": "winkelfunctie",
+     "areaM2": 53,
+     "bagId": "0363010012087921"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 62A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012087922"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5199660748,
+     "lngLat": [
+      4.8883856,
+      52.3632554
+     ],
+     "tags": {
+      "kids_area": "no",
+      "level": "0",
+      "name": "Stefs",
+      "opening_hours": "Mo-Sa 09:00-17:30; Su 09:00-17:00",
+      "opening_hours:signed": "no",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:maestro": "yes",
+      "payment:mastercard": "yes",
+      "payment:v_pay": "yes",
+      "payment:visa": "yes",
+      "shop": "bakery",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177105",
+   "addresses": [
+    "Nieuwe Spiegelstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 60",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000757926"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177102",
+   "addresses": [
+    "Nieuwe Spiegelstraat 56",
+    "Nieuwe Spiegelstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 56-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000757921"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 58",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001045087"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1339080772,
+     "lngLat": [
+      4.8884773,
+      52.3633548
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56",
+      "addr:postcode": "1018LP",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "amenity": "ice_cream",
+      "name": "Fior di Gelato",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2729941477,
+     "lngLat": [
+      4.8884963,
+      52.3633369
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "56-H",
+      "addr:postcode": "1017DH",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "amenity": "cafe",
+      "brand": "STACH",
+      "brand:wikidata": "Q124807442",
+      "check_date": "2025-01-04",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "name": "STACH",
+      "opening_hours": "Mo-Su 09:00-17:00",
+      "phone": "+31 20 2263240",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://stach-food.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177094",
+   "addresses": [
+    "Nieuwe Spiegelstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Spiegelstraat 54-H",
+     "use": "winkelfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000757918"
+    },
+    {
+     "address": "Nieuwe Spiegelstraat 54-1",
+     "use": "kantoorfunctie",
+     "areaM2": 29,
+     "bagId": "0363010012156103"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1354632442,
+     "lngLat": [
+      4.8885351,
+      52.363388
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "54",
+      "addr:street": "Nieuwe Spiegelstraat",
+      "amenity": "fast_food",
+      "check_date": "2025-11-15",
+      "check_date:opening_hours": "2023-11-20",
+      "cuisine": "soup",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Soup en zo",
+      "opening_hours": "Mo-Fr 11:00-20:00; Sa-Su 12:00-19:00",
+      "outdoor_seating": "yes",
+      "payment:cash": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 330 7781",
+      "website": "https://soupenzo.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

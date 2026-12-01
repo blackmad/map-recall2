@@ -1,0 +1,770 @@
+{
+ "street": "Utrechtsestraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178961",
+   "addresses": [
+    "Utrechtsestraat 21",
+    "Utrechtsestraat 21A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 21",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000834458"
+    },
+    {
+     "address": "Utrechtsestraat 21A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963602"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9039135755,
+     "lngLat": [
+      4.8980251,
+      52.364853
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "21",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "cuisine": "coffee_shop",
+      "min_age": "18",
+      "name": "Boerejongens",
+      "opening_hours": "Mo-We 07:00-00:45; Th-Fr 07:00-01:00; Sa 09:00-01:00; Su 09:00-00:45",
+      "shop": "cannabis",
+      "smoking": "separated",
+      "source": "BAG",
+      "source:date": "2021-08-08",
+      "website": "https://www.boerejongens.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178960",
+   "addresses": [
+    "Utrechtsestraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 23",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000834460"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805364,
+     "lngLat": [
+      4.8980185,
+      52.3648221
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "23",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-11",
+      "name": "The Preacher's son tatoo shop",
+      "shop": "tattoo",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178959",
+   "addresses": [
+    "Utrechtsestraat 25"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 25",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000834463"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178885",
+   "addresses": [
+    "Utrechtsestraat 27",
+    "Utrechtsestraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 29-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000834470"
+    },
+    {
+     "address": "Utrechtsestraat 27-H",
+     "use": "winkelfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001009459"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4487248060,
+     "lngLat": [
+      4.8980944,
+      52.3647087
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "check_date": "2023-04-11",
+      "name": "Alfonso",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178884",
+   "addresses": [
+    "Utrechtsestraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 31-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000834477"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805789,
+     "lngLat": [
+      4.8980902,
+      52.3646631
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31-H",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-04-11",
+      "name": "Es",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178883",
+   "addresses": [
+    "Utrechtsestraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 33-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000680440"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737805843,
+     "lngLat": [
+      4.8981005,
+      52.3646206
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "33-2",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "name": "Ace",
+      "opening_hours": "We-Th 18:00-22:00; Fr-Sa 12:00-22:00; Su 13:00-22:00",
+      "phone": "+31 20 626 9139",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://restaurantace.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178882",
+   "addresses": [
+    "Utrechtsestraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 35-H",
+     "use": "winkelfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000945293"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737806061,
+     "lngLat": [
+      4.8981573,
+      52.3645802
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35-H",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "check_date": "2023-05-23",
+      "shop": "vacant",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10940111043,
+     "lngLat": [
+      4.8980971,
+      52.3645496
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "material": "metal"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178981",
+   "addresses": [
+    "Utrechtsestraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 37-H",
+     "use": "winkelfunctie",
+     "areaM2": 177,
+     "bagId": "0363010003763589"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737806361,
+     "lngLat": [
+      4.8981316,
+      52.3645305
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "37-H",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "contact:instagram": "https://www.instagram.com/guneysdelights_/",
+      "email": "info@guneysdelights.com",
+      "name": "Güney's Delights",
+      "shop": "wine",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.guneysdelights.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178880",
+   "addresses": [
+    "Utrechtsestraat 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 39",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000834493"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737806822,
+     "lngLat": [
+      4.8981511,
+      52.3644899
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "39",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "cafe",
+      "name": "Zuivere Koffie",
+      "opening_hours": "Mo-Fr 08:00-17:00; Sa 09:00-17:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178881",
+   "addresses": [
+    "Utrechtsestraat 41",
+    "Utrechtsestraat 43C",
+    "Utrechtsestraat 43B",
+    "Utrechtsestraat 43A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 41",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 739,
+     "bagId": "0363010000834496"
+    },
+    {
+     "address": "Utrechtsestraat 43C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012591781"
+    },
+    {
+     "address": "Utrechtsestraat 43B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010012591780"
+    },
+    {
+     "address": "Utrechtsestraat 41",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 707,
+     "bagId": "0363010012591778"
+    },
+    {
+     "address": "Utrechtsestraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012591779"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10766308132,
+     "lngLat": [
+      4.8981846,
+      52.3644159
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "45",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "cuisine": "asian;seafood",
+      "name": "Wowcrab",
+      "opening_hours": "Mo-Fr 16:00-23:00; Sa-Su 12:00-23:00",
+      "website": "https://www.wowcrab.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178983",
+   "addresses": [
+    "Utrechtsestraat 45"
+   ],
+   "groundUnits": [],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177676",
+   "addresses": [
+    "Utrechtsestraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 47",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000834504"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737807937,
+     "lngLat": [
+      4.8982241,
+      52.3643171
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "47",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "name": "Kindred Spirits",
+      "opening_hours": "Tu-Sa 11:00-18:00; Su 12:00-17:00; PH unknown",
+      "organic": "yes",
+      "phone": "+31 20 772 2942",
+      "shop": "clothes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.thekindreds.com/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177677",
+   "addresses": [
+    "Utrechtsestraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 49-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000834505"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737808099,
+     "lngLat": [
+      4.8982191,
+      52.3642805
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "49-H",
+      "addr:postcode": "1017VH",
+      "addr:street": "Utrechtsestraat",
+      "alt_name": "QL",
+      "amenity": "restaurant",
+      "cuisine": "french",
+      "name": "Quartier Latin",
+      "opening_hours": "We-Su 17:30-23:00",
+      "phone": "+31 20 622 7419",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.restaurantquartierlatin.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177678",
+   "addresses": [
+    "Utrechtsestraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 51-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000834509"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9152828410,
+     "lngLat": [
+      4.8982758,
+      52.3642561
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "51-H",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "award:michelin": "1",
+      "check_date": "2022-09-28",
+      "contact:instagram": "de_juwelier_amsterdam",
+      "cuisine": "french",
+      "description": "à la carte-restaurant",
+      "email": "info@restaurant-dejuwelier.nl",
+      "name": "De Juwelier",
+      "opening_hours": "Mo-Su 12:00-13:30, 18:00-22:00",
+      "operator": "212",
+      "operator:website": "https://www.212.amsterdam",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 247 1007",
+      "source": "BAG",
+      "source:date": "2021-10-03",
+      "stars": "1",
+      "website": "https://www.restaurant-dejuwelier.nl/restaurantdejuwelier",
+      "wheelchair": "limited",
+      "wikidata": "Q124477482",
+      "wikipedia": "nl:De Juwelier (restaurant)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177679",
+   "addresses": [
+    "Utrechtsestraat 53",
+    "Utrechtsestraat 53A",
+    "Utrechtsestraat 53B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 53",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010000834514"
+    },
+    {
+     "address": "Utrechtsestraat 53A",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012152073"
+    },
+    {
+     "address": "Utrechtsestraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010012152074"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737808246,
+     "lngLat": [
+      4.8982602,
+      52.3642039
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "53 HS",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "name": "Leonore Sieraden",
+      "opening_hours": "Tu-Fr 11:00-18:00; Sa 11:00-17:00",
+      "shop": "jewelry",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177682",
+   "addresses": [
+    "Utrechtsestraat 55",
+    "Utrechtsestraat 55A",
+    "Utrechtsestraat 55B",
+    "Utrechtsestraat 55C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 55",
+     "use": "winkelfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000834520"
+    },
+    {
+     "address": "Utrechtsestraat 55A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 55,
+     "bagId": "0363010012139637"
+    },
+    {
+     "address": "Utrechtsestraat 55B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012139638"
+    },
+    {
+     "address": "Utrechtsestraat 55C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010012139639"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737808462,
+     "lngLat": [
+      4.8982716,
+      52.3641675
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "55 HS",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "fast_food",
+      "check_date": "2024-08-03",
+      "cuisine": "middle_eastern",
+      "drive_through": "no",
+      "internet_access": "no",
+      "name": "Laffa Middle Eastern Street Food",
+      "opening_hours": "Mo-Su 11:30-23:00",
+      "payment:cash": "yes",
+      "payment:contactless": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.laffa.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177684",
+   "addresses": [
+    "Utrechtsestraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Utrechtsestraat 57-H",
+     "use": "winkelfunctie",
+     "areaM2": 194,
+     "bagId": "0363010000834522"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2737808629,
+     "lngLat": [
+      4.8982919,
+      52.3641316
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "57-H",
+      "addr:postcode": "1017VJ",
+      "addr:street": "Utrechtsestraat",
+      "amenity": "restaurant",
+      "award:michelin": "1",
+      "contact:instagram": "bistrodelamerams",
+      "cuisine": "fish;french",
+      "email": "info@bistrodelamer.nl",
+      "name": "Bistro de la Mer",
+      "opening_hours": "Mo-Su 12:00-14:30,18:00-22:00",
+      "operator": "212",
+      "operator:website": "https://www.212.amsterdam",
+      "phone": "+31 20 237 4790",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "stars": "1",
+      "website": "https://www.bistrodelamer.com/bistrodelamer",
+      "wikidata": "Q122459927",
+      "wikipedia": "nl:Bistro de la Mer"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

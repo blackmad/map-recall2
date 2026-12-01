@@ -1,0 +1,505 @@
+{
+ "street": "Keizersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012178121",
+   "addresses": [
+    "Keizersgracht 802A",
+    "Keizersgracht 802B",
+    "Keizersgracht 802C",
+    "Keizersgracht 802E",
+    "Keizersgracht 802F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 802A",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000701718"
+    },
+    {
+     "address": "Keizersgracht 802B",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000701719"
+    },
+    {
+     "address": "Keizersgracht 802C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000701720"
+    },
+    {
+     "address": "Keizersgracht 802E",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000701722"
+    },
+    {
+     "address": "Keizersgracht 802F",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000701723"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178120",
+   "addresses": [
+    "Keizersgracht 800"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 800",
+     "use": "woonfunctie",
+     "areaM2": 284,
+     "bagId": "0363010000701714"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178128",
+   "addresses": [
+    "Keizersgracht 798"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 798",
+     "use": "woonfunctie",
+     "areaM2": 244,
+     "bagId": "0363010000701713"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178129",
+   "addresses": [
+    "Keizersgracht 796"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 796",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000701219"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178126",
+   "addresses": [
+    "Keizersgracht 794"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 794",
+     "use": "woonfunctie",
+     "areaM2": 520,
+     "bagId": "0363010000991169"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178127",
+   "addresses": [
+    "Keizersgracht 792"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 792-H",
+     "use": "kantoorfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000952770"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178125",
+   "addresses": [
+    "Keizersgracht 790",
+    "Keizersgracht 790A",
+    "Keizersgracht 790C",
+    "Keizersgracht 790B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 790",
+     "use": "onderwijsfunctie",
+     "areaM2": 445,
+     "bagId": "0363010000701710"
+    },
+    {
+     "address": "Keizersgracht 790A",
+     "use": "woonfunctie",
+     "areaM2": 227,
+     "bagId": "0363010012098863"
+    },
+    {
+     "address": "Keizersgracht 790C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010012098865"
+    },
+    {
+     "address": "Keizersgracht 790B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012098864"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178134",
+   "addresses": [
+    "Keizersgracht 788"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 788-H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000701707"
+    },
+    {
+     "address": "Keizersgracht 788-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000701708"
+    },
+    {
+     "address": "Keizersgracht 788-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000944697"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178133",
+   "addresses": [
+    "Keizersgracht 786"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 786",
+     "use": "woonfunctie",
+     "areaM2": 266,
+     "bagId": "0363010000701706"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178131",
+   "addresses": [
+    "Keizersgracht 784"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 784",
+     "use": "woonfunctie",
+     "areaM2": 347,
+     "bagId": "0363010000701705"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178132",
+   "addresses": [
+    "Keizersgracht 782"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 782-H",
+     "use": "kantoorfunctie",
+     "areaM2": 210,
+     "bagId": "0363010000701703"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169279",
+   "addresses": [
+    "Keizersgracht 780"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 780",
+     "use": "woonfunctie",
+     "areaM2": 400,
+     "bagId": "0363010011118225"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169209",
+   "addresses": [
+    "Keizersgracht 778"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 778-H",
+     "use": "woonfunctie",
+     "areaM2": 180,
+     "bagId": "0363010000701694"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169210",
+   "addresses": [
+    "Keizersgracht 776"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 776",
+     "use": "woonfunctie",
+     "areaM2": 263,
+     "bagId": "0363010000701693"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178790",
+   "addresses": [
+    "Keizersgracht 774",
+    "Keizersgracht 774B",
+    "Keizersgracht 774D",
+    "Keizersgracht 774A",
+    "Keizersgracht 774C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 774",
+     "use": "woonfunctie",
+     "areaM2": 202,
+     "bagId": "0363010000701692"
+    },
+    {
+     "address": "Keizersgracht 774B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012158915"
+    },
+    {
+     "address": "Keizersgracht 774D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012158917"
+    },
+    {
+     "address": "Keizersgracht 774A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010012158914"
+    },
+    {
+     "address": "Keizersgracht 774C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012158916"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178789",
+   "addresses": [
+    "Keizersgracht 772A",
+    "Keizersgracht 772B",
+    "Keizersgracht 772C",
+    "Keizersgracht 772D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 772A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001007236"
+    },
+    {
+     "address": "Keizersgracht 772B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001007237"
+    },
+    {
+     "address": "Keizersgracht 772C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010001007238"
+    },
+    {
+     "address": "Keizersgracht 772D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001007239"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178788",
+   "addresses": [
+    "Keizersgracht 770B",
+    "Keizersgracht 770A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 770B",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 204,
+     "bagId": "0363010011122478"
+    },
+    {
+     "address": "Keizersgracht 770A",
+     "use": "woonfunctie",
+     "areaM2": 197,
+     "bagId": "0363010011122479"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 3112846065,
+     "lngLat": [
+      4.8987739,
+      52.3636544
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "770",
+      "addr:postcode": "1017EB",
+      "addr:street": "Keizersgracht",
+      "amenity": "restaurant",
+      "check_date": "2023-04-12",
+      "cuisine": "french",
+      "internet_access": "wlan",
+      "name": "Restaurant Bonjour",
+      "opening_hours": "Mo-Su 17:00-24:00",
+      "phone": "+31 20 626 6040",
+      "website": "https://www.bistrobonjour.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012178798",
+   "addresses": [
+    "Keizersgracht 768",
+    "Keizersgracht 768A",
+    "Keizersgracht 768B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 768",
+     "use": "woonfunctie",
+     "areaM2": 212,
+     "bagId": "0363010000701687"
+    },
+    {
+     "address": "Keizersgracht 768A",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012078505"
+    },
+    {
+     "address": "Keizersgracht 768B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012078506"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012178800",
+   "addresses": [
+    "Keizersgracht 766",
+    "Keizersgracht 766A",
+    "Keizersgracht 766B",
+    "Keizersgracht 766C",
+    "Keizersgracht 766D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Keizersgracht 766-1",
+     "use": "kantoorfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000701681"
+    },
+    {
+     "address": "Keizersgracht 766-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001029820"
+    },
+    {
+     "address": "Keizersgracht 766A",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010012146827"
+    },
+    {
+     "address": "Keizersgracht 766B",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012146828"
+    },
+    {
+     "address": "Keizersgracht 766C",
+     "use": "woonfunctie",
+     "areaM2": 26,
+     "bagId": "0363010012146829"
+    },
+    {
+     "address": "Keizersgracht 766D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012146830"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

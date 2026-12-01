@@ -1,0 +1,464 @@
+{
+ "street": "Leidsegracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168779",
+   "addresses": [
+    "Leidsegracht 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 104-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000721363"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168785",
+   "addresses": [
+    "Leidsegracht 102"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 102",
+     "use": "woonfunctie",
+     "areaM2": 300,
+     "bagId": "0363010010953690"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168784",
+   "addresses": [
+    "Leidsegracht 100"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 100",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000721358"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253916",
+   "addresses": [
+    "Leidsegracht 98"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 98",
+     "use": "woonfunctie",
+     "areaM2": 270,
+     "bagId": "0363010000981504"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169932",
+   "addresses": [
+    "Leidsegracht 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 96-H",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000979428"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169931",
+   "addresses": [
+    "Leidsegracht 94A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 94A-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000721345"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169929",
+   "addresses": [
+    "Leidsegracht 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 94-H",
+     "use": "kantoorfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000721340"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168783",
+   "addresses": [
+    "Leidsegracht 92B",
+    "Leidsegracht 92C",
+    "Leidsegracht 92A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 92B",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000721337"
+    },
+    {
+     "address": "Leidsegracht 92C",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000721338"
+    },
+    {
+     "address": "Leidsegracht 92A",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000721335"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168792",
+   "addresses": [
+    "Leidsegracht 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 90",
+     "use": "woonfunctie",
+     "areaM2": 170,
+     "bagId": "0363010000721334"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168790",
+   "addresses": [
+    "Leidsegracht 86A",
+    "Leidsegracht 86B",
+    "Leidsegracht 86C",
+    "Leidsegracht 86D",
+    "Leidsegracht 88A",
+    "Leidsegracht 88B",
+    "Leidsegracht 88C",
+    "Leidsegracht 88D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 86A",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000721322"
+    },
+    {
+     "address": "Leidsegracht 86B",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010000721323"
+    },
+    {
+     "address": "Leidsegracht 86C",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000721324"
+    },
+    {
+     "address": "Leidsegracht 86D",
+     "use": "woonfunctie",
+     "areaM2": 137,
+     "bagId": "0363010000721325"
+    },
+    {
+     "address": "Leidsegracht 88A",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000721330"
+    },
+    {
+     "address": "Leidsegracht 88B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000721331"
+    },
+    {
+     "address": "Leidsegracht 88C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000721332"
+    },
+    {
+     "address": "Leidsegracht 88D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000721333"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168791",
+   "addresses": [
+    "Leidsegracht 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 84-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 237,
+     "bagId": "0363010000721313"
+    },
+    {
+     "address": "Raamstraat 17",
+     "use": "kantoorfunctie",
+     "areaM2": 173,
+     "bagId": "0363010001162821"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1803859899,
+     "lngLat": [
+      4.8813746,
+      52.366213
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "29",
+      "addr:postcode": "1016XL",
+      "addr:street": "Raamstraat",
+      "amenity": "pub",
+      "name": "De Zotte",
+      "opening_hours": "Su-Th 16:00-01:00; Fr-Sa 16:00-04:00",
+      "phone": "+31 20 626 8694",
+      "website": "http://www.dezotte.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2722148892,
+     "lngLat": [
+      4.8816316,
+      52.3659956
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "84",
+      "addr:postcode": "1016CR",
+      "addr:street": "Leidsegracht",
+      "amenity": "cafe",
+      "contact:facebook": "https://facebook.com/pages/category/Restaurant/George-Amsterdam-412659492610617",
+      "contact:instagram": "georgeamsterdam",
+      "email": "contact@cafegeorge.nl",
+      "name": "Café George",
+      "outdoor_seating": "sidewalk",
+      "phone": "+31 20 737 1068",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.cafegeorge.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173787",
+   "addresses": [
+    "Leidsegracht 82A",
+    "Leidsegracht 82B",
+    "Leidsegracht 82C",
+    "Leidsegracht 82D",
+    "Leidsegracht 82E",
+    "Leidsegracht 82G",
+    "Leidsegracht 82H",
+    "Leidsegracht 82K",
+    "Leidsegracht 82L",
+    "Leidsegracht 82N",
+    "Leidsegracht 82P",
+    "Leidsegracht 82M",
+    "Leidsegracht 82F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 82A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000721299"
+    },
+    {
+     "address": "Leidsegracht 82B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000721300"
+    },
+    {
+     "address": "Leidsegracht 82C",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000721301"
+    },
+    {
+     "address": "Leidsegracht 82D",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000721302"
+    },
+    {
+     "address": "Leidsegracht 82E",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000721303"
+    },
+    {
+     "address": "Leidsegracht 82G",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000721305"
+    },
+    {
+     "address": "Leidsegracht 82H",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000721306"
+    },
+    {
+     "address": "Leidsegracht 82K",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000721307"
+    },
+    {
+     "address": "Leidsegracht 82L",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000721308"
+    },
+    {
+     "address": "Leidsegracht 82N",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000721310"
+    },
+    {
+     "address": "Leidsegracht 82P",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000721311"
+    },
+    {
+     "address": "Leidsegracht 82M",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000721309"
+    },
+    {
+     "address": "Leidsegracht 82F",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000721304"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173789",
+   "addresses": [
+    "Leidsegracht 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 80",
+     "use": "woonfunctie",
+     "areaM2": 275,
+     "bagId": "0363010000721297"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173786",
+   "addresses": [
+    "Leidsegracht 78",
+    "Leidsegracht 78A",
+    "Leidsegracht 78B",
+    "Leidsegracht 78C",
+    "Leidsegracht 78D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Leidsegracht 78-H",
+     "use": "kantoorfunctie",
+     "areaM2": 230,
+     "bagId": "0363010003696171"
+    },
+    {
+     "address": "Leidsegracht 78A",
+     "use": "woonfunctie",
+     "areaM2": 159,
+     "bagId": "0363010012122489"
+    },
+    {
+     "address": "Leidsegracht 78B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012122490"
+    },
+    {
+     "address": "Leidsegracht 78C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010012122491"
+    },
+    {
+     "address": "Leidsegracht 78D",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010012122492"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

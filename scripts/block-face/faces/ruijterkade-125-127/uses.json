@@ -1,0 +1,101 @@
+{
+ "street": "De Ruijterkade",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012243514",
+   "addresses": [
+    "De Ruijterkade 126D",
+    "De Ruijterkade 126E",
+    "De Ruijterkade 126A",
+    "De Ruijterkade 126B",
+    "De Ruijterkade 126C",
+    "De Ruijterkade 127"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Ruijterkade 127",
+     "use": "industriefunctie",
+     "areaM2": 561,
+     "bagId": "0363010000618811"
+    },
+    {
+     "address": "De Ruijterkade 126D",
+     "use": "kantoorfunctie",
+     "areaM2": 365,
+     "bagId": "0363010012086223"
+    },
+    {
+     "address": "De Ruijterkade 126E",
+     "use": "kantoorfunctie",
+     "areaM2": 221,
+     "bagId": "0363010012086224"
+    },
+    {
+     "address": "De Ruijterkade 127",
+     "use": "logiesfunctie",
+     "areaM2": 2078,
+     "bagId": "0363010012086219"
+    },
+    {
+     "address": "De Ruijterkade 126A",
+     "use": "kantoorfunctie",
+     "areaM2": 372,
+     "bagId": "0363010012086220"
+    },
+    {
+     "address": "De Ruijterkade 126B",
+     "use": "kantoorfunctie",
+     "areaM2": 367,
+     "bagId": "0363010012086221"
+    },
+    {
+     "address": "De Ruijterkade 126C",
+     "use": "kantoorfunctie",
+     "areaM2": 365,
+     "bagId": "0363010012086222"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170286",
+   "addresses": [
+    "De Ruijterkade 125"
+   ],
+   "groundUnits": [
+    {
+     "address": "De Ruijterkade 125",
+     "use": "kantoorfunctie",
+     "areaM2": 559,
+     "bagId": "0363010011258949"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12049591615,
+     "lngLat": [
+      4.9066635,
+      52.3777096
+     ],
+     "tags": {
+      "amenity": "waste_basket",
+      "covered": "yes",
+      "indoor": "no",
+      "panoramax": "504dba35-86c1-473d-9b46-0dd45ca28c71",
+      "waste": "trash"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    }
+   ]
+  }
+ ]
+}
