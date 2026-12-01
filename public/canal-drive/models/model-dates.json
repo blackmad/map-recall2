@@ -1652,18 +1652,18 @@
       "dateSource": "asset-update"
     },
     "de-balie": {
-      "updatedAt": "2026-12-01T20:37:48.045Z",
-      "version": "2aa3ea6a14b56341",
+      "updatedAt": "2026-12-01T21:15:34.786Z",
+      "version": "7a9455fe4949ac04",
       "dateSource": "asset-update"
     },
     "de-balie.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.337Z",
-      "version": "99e262d537a03c36",
+      "updatedAt": "2026-12-01T21:06:58.020Z",
+      "version": "ac8c9b0fb08460f8",
       "dateSource": "asset-update"
     },
     "de-balie.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.143Z",
-      "version": "8449d371cc97d7e6",
+      "updatedAt": "2026-12-01T21:06:58.021Z",
+      "version": "e0a153d6534c7233",
       "dateSource": "asset-update"
     },
     "de-bazel": {
@@ -1697,18 +1697,18 @@
       "dateSource": "asset-update"
     },
     "de-bijenkorf": {
-      "updatedAt": "2026-10-29T12:16:40.039Z",
-      "version": "3997d133fbb0e19a",
+      "updatedAt": "2026-12-01T21:06:58.023Z",
+      "version": "e208c26e9c9a46b1",
       "dateSource": "asset-update"
     },
     "de-bijenkorf.lod1": {
-      "updatedAt": "2026-10-29T12:26:31.047Z",
-      "version": "14084965540c6b84",
+      "updatedAt": "2026-12-01T21:06:58.023Z",
+      "version": "ef6693ca4eaf77b7",
       "dateSource": "asset-update"
     },
     "de-bijenkorf.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.143Z",
-      "version": "700f4c62b5912c4a",
+      "updatedAt": "2026-12-01T21:06:58.023Z",
+      "version": "73cae3ce5d785696",
       "dateSource": "asset-update"
     },
     "de-bloem": {
@@ -3042,58 +3042,58 @@
       "dateSource": "asset-update"
     },
     "haparandaweg-65": {
-      "updatedAt": "2026-12-01T20:24:12.971Z",
-      "version": "4732077c3090f256",
+      "updatedAt": "2026-12-01T21:06:58.107Z",
+      "version": "98edd4b045ac2c7e",
       "dateSource": "asset-update"
     },
     "haparandaweg-65.lod2": {
-      "updatedAt": "2026-12-01T20:24:12.971Z",
-      "version": "ad19f96402b8f8c9",
+      "updatedAt": "2026-12-01T21:06:58.107Z",
+      "version": "91f03fdcd974b273",
       "dateSource": "asset-update"
     },
     "haparandaweg-650-706": {
-      "updatedAt": "2026-12-01T20:24:12.972Z",
-      "version": "3c7b2842748e1793",
+      "updatedAt": "2026-12-01T21:06:58.108Z",
+      "version": "0238fd0b70e128ff",
       "dateSource": "asset-update"
     },
     "haparandaweg-650-706.lod1": {
-      "updatedAt": "2026-12-01T20:24:12.972Z",
-      "version": "c5c6e2ec5d9647ea",
+      "updatedAt": "2026-12-01T21:06:58.108Z",
+      "version": "d6c96a6ea95f00fc",
       "dateSource": "asset-update"
     },
     "haparandaweg-650-706.lod2": {
-      "updatedAt": "2026-12-01T20:24:12.972Z",
-      "version": "04c72ba320d94fc9",
+      "updatedAt": "2026-12-01T21:06:58.108Z",
+      "version": "f318b55a851e7010",
       "dateSource": "asset-update"
     },
     "haparandaweg-708-744": {
-      "updatedAt": "2026-12-01T20:24:12.972Z",
-      "version": "477cfeea16a6b93f",
+      "updatedAt": "2026-12-01T21:06:58.108Z",
+      "version": "93161a2fea7eaaed",
       "dateSource": "asset-update"
     },
     "haparandaweg-708-744.lod2": {
-      "updatedAt": "2026-12-01T20:24:12.972Z",
-      "version": "d4b1e747767b133a",
+      "updatedAt": "2026-12-01T21:06:58.108Z",
+      "version": "dfe46e1b2d957d7e",
       "dateSource": "asset-update"
     },
     "haparandaweg-746-786": {
-      "updatedAt": "2026-12-01T20:24:12.973Z",
-      "version": "a3e2d9100feb1883",
+      "updatedAt": "2026-12-01T21:06:58.109Z",
+      "version": "0a203537f621bc8f",
       "dateSource": "asset-update"
     },
     "haparandaweg-746-786.lod2": {
-      "updatedAt": "2026-12-01T20:24:12.973Z",
-      "version": "b3ea0a77cb230e75",
+      "updatedAt": "2026-12-01T21:06:58.109Z",
+      "version": "99da1b0e7235bcbf",
       "dateSource": "asset-update"
     },
     "haparandaweg-788-868": {
-      "updatedAt": "2026-12-01T20:24:12.973Z",
-      "version": "23e8aa8175b7e9b1",
+      "updatedAt": "2026-12-01T21:06:58.109Z",
+      "version": "8073532d86b175be",
       "dateSource": "asset-update"
     },
     "haparandaweg-788-868.lod2": {
-      "updatedAt": "2026-12-01T20:24:12.973Z",
-      "version": "895593b7083e5e59",
+      "updatedAt": "2026-12-01T21:06:58.109Z",
+      "version": "7f95246ce6827df8",
       "dateSource": "asset-update"
     },
     "haparandaweg-8-338": {
@@ -3112,18 +3112,18 @@
       "dateSource": "asset-update"
     },
     "haparandaweg-870-900": {
-      "updatedAt": "2026-12-01T20:24:12.974Z",
-      "version": "88b60ba1f6400909",
+      "updatedAt": "2026-12-01T21:06:58.110Z",
+      "version": "096faadbd3087afa",
       "dateSource": "asset-update"
     },
     "haparandaweg-870-900.lod1": {
-      "updatedAt": "2026-12-01T20:24:12.974Z",
-      "version": "6ff554e13ecddfc7",
+      "updatedAt": "2026-12-01T21:06:58.110Z",
+      "version": "34b3b1d17dc16214",
       "dateSource": "asset-update"
     },
     "haparandaweg-870-900.lod2": {
-      "updatedAt": "2026-12-01T20:24:12.974Z",
-      "version": "b87268d5e87617b4",
+      "updatedAt": "2026-12-01T21:06:58.110Z",
+      "version": "b36e841272a5bec9",
       "dateSource": "asset-update"
     },
     "haparandaweg-9": {
@@ -3137,28 +3137,28 @@
       "dateSource": "asset-update"
     },
     "haparandaweg-902-950": {
-      "updatedAt": "2026-12-01T20:24:12.975Z",
-      "version": "312e1026c3cb3f11",
+      "updatedAt": "2026-12-01T21:06:58.111Z",
+      "version": "08bbb5afa02a6771",
       "dateSource": "asset-update"
     },
     "haparandaweg-902-950.lod2": {
-      "updatedAt": "2026-12-01T20:24:12.975Z",
-      "version": "f862eafce5e69dd2",
+      "updatedAt": "2026-12-01T21:06:58.111Z",
+      "version": "465527620b6d1889",
       "dateSource": "asset-update"
     },
     "haparandaweg-952-1002": {
-      "updatedAt": "2026-12-01T20:24:12.975Z",
-      "version": "5de4b14e68fd6d6a",
+      "updatedAt": "2026-12-01T21:06:58.111Z",
+      "version": "d0c351045d289a86",
       "dateSource": "asset-update"
     },
     "haparandaweg-952-1002.lod1": {
-      "updatedAt": "2026-12-01T20:24:12.976Z",
-      "version": "84e60d6ae86ed06b",
+      "updatedAt": "2026-12-01T21:06:58.111Z",
+      "version": "e37f367981592d51",
       "dateSource": "asset-update"
     },
     "haparandaweg-952-1002.lod2": {
-      "updatedAt": "2026-12-01T20:24:12.979Z",
-      "version": "962343acb2e2eb49",
+      "updatedAt": "2026-12-01T21:06:58.111Z",
+      "version": "a294dca92b24c655",
       "dateSource": "asset-update"
     },
     "hart-museum": {
@@ -4097,18 +4097,18 @@
       "dateSource": "asset-update"
     },
     "keizersgrachtkerk": {
-      "updatedAt": "2026-10-20T10:16:05.451Z",
-      "version": "bd8bb0b02bd4575d",
+      "updatedAt": "2026-12-01T21:06:58.173Z",
+      "version": "096f85959e2ed030",
       "dateSource": "asset-update"
     },
     "keizersgrachtkerk.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.393Z",
-      "version": "15e73065a6de8bad",
+      "updatedAt": "2026-12-01T21:06:58.173Z",
+      "version": "3813b103bf41d6a6",
       "dateSource": "asset-update"
     },
     "keizersgrachtkerk.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.163Z",
-      "version": "b94a523c936f14cd",
+      "updatedAt": "2026-12-01T21:06:58.173Z",
+      "version": "67828edd912ee248",
       "dateSource": "asset-update"
     },
     "kesbeke-shop": {
@@ -6112,18 +6112,18 @@
       "dateSource": "asset-update"
     },
     "palace-on-the-dam": {
-      "updatedAt": "2026-12-01T12:22:51.558Z",
-      "version": "2eaffc75de118384",
+      "updatedAt": "2026-12-01T21:06:58.906Z",
+      "version": "c03bd7db5cc018f4",
       "dateSource": "asset-update"
     },
     "palace-on-the-dam.lod1": {
-      "updatedAt": "2026-12-01T12:22:51.559Z",
-      "version": "824301793592726a",
+      "updatedAt": "2026-12-01T21:06:58.907Z",
+      "version": "b75528afb62615a4",
       "dateSource": "asset-update"
     },
     "palace-on-the-dam.lod2": {
-      "updatedAt": "2026-12-01T12:23:36.214Z",
-      "version": "6110c62085f95b8f",
+      "updatedAt": "2026-12-01T21:06:58.907Z",
+      "version": "825a50ec674e8adc",
       "dateSource": "asset-update"
     },
     "panamalaan-10": {
@@ -7187,18 +7187,18 @@
       "dateSource": "asset-update"
     },
     "singelkerk": {
-      "updatedAt": "2026-10-20T10:13:42.553Z",
-      "version": "fdb4667127c0d7fe",
+      "updatedAt": "2026-12-01T21:06:58.998Z",
+      "version": "4f85747fab44a9cf",
       "dateSource": "asset-update"
     },
     "singelkerk.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.715Z",
-      "version": "bbe7aca24760498b",
+      "updatedAt": "2026-12-01T21:06:58.999Z",
+      "version": "c00e616c1a4ad276",
       "dateSource": "asset-update"
     },
     "singelkerk.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.187Z",
-      "version": "0e01ec2fea7d3b26",
+      "updatedAt": "2026-12-01T21:06:58.999Z",
+      "version": "93ebc6db9eb0de82",
       "dateSource": "asset-update"
     },
     "sint-agneskerk": {

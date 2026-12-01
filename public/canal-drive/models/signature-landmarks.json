@@ -4051,45 +4051,45 @@
       "bounds": {
         "min": [
           -21.9244441986084,
-          -1.9073486612342094e-7,
-          -16.695613861083984
+          -9.536743306171047e-8,
+          -16.75
         ],
         "max": [
-          22.89444351196289,
-          19.899999618530273,
-          16.695613861083984
+          22.76444435119629,
+          21.100000381469727,
+          16.75
         ]
       },
       "placement": {
         "anchor": [
-          4.882895199795702,
-          52.362998869890596
+          4.882894448346192,
+          52.362999672710885
         ],
         "altitudeMetres": 0,
         "modelRotationDegrees": 60.24849035185457,
         "facadeBearingDegrees": 150.24849035185457,
-        "scale": 0.9983238153490966
+        "scale": 1.0012279210984274
       },
       "extent": {
-        "widthMetres": 44.81888771057129,
-        "heightMetres": 19.89999980926514,
-        "depthMetres": 33.39122772216797,
-        "depthCoverage": 0.9918819608599269
+        "widthMetres": 44.68888854980469,
+        "heightMetres": 21.10000047683716,
+        "depthMetres": 33.5,
+        "depthCoverage": 0.9951130268489025
       },
-      "triangles": 3656,
-      "bytes": 46908,
+      "triangles": 6896,
+      "bytes": 85728,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2aa3ea6a14b56341",
+        "sourceHash": "7a9455fe4949ac04",
         "buildVersion": 2,
-        "bytes": 25400,
-        "triangles": 1302
+        "bytes": 32656,
+        "triangles": 1788
       },
       "lod2": {
-        "sourceHash": "2aa3ea6a14b56341",
+        "sourceHash": "7a9455fe4949ac04",
         "buildVersion": 6,
-        "bytes": 4504,
-        "triangles": 72
+        "bytes": 6032,
+        "triangles": 136
       }
     },
     "anne-frank-house": {
