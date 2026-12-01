@@ -2457,8 +2457,8 @@
       "dateSource": "asset-update"
     },
     "felix-meritis": {
-      "updatedAt": "2026-10-13T19:27:09.913Z",
-      "version": "d128fa40815d1320",
+      "updatedAt": "2026-12-01T07:21:55.027Z",
+      "version": "0a5d571ffb1f304c",
       "dateSource": "asset-update"
     },
     "felix-meritis.lod1": {
@@ -8122,13 +8122,13 @@
       "dateSource": "asset-update"
     },
     "victoria-hotel.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.740Z",
-      "version": "616d0651a4291a90",
+      "updatedAt": "2026-12-01T06:46:12.203Z",
+      "version": "a460019c6f6ddf20",
       "dateSource": "asset-update"
     },
     "victoria-hotel.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.196Z",
-      "version": "54eb100d5c845b1b",
+      "updatedAt": "2026-12-01T06:46:12.203Z",
+      "version": "6198f9d5ef6a8726",
       "dateSource": "asset-update"
     },
     "victoriabad": {

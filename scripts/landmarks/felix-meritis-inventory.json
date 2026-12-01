@@ -1,0 +1,445 @@
+{
+ "schemaVersion": 1,
+ "id": "felix-meritis",
+ "pand": "0363100012168556",
+ "brief": "scripts/landmarks/felix-meritis-brief.md",
+ "signature": [
+  "hall-drum",
+  "pediment",
+  "half-columns",
+  "hall-bell-roof",
+  "frieze-lettering",
+  "roof-balustrades"
+ ],
+ "walls": [
+  {
+   "tag": "w01-93",
+   "bearing": 93,
+   "lengthM": 18.6,
+   "centre": [
+    4.8843,
+    52.3699955
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0001_000085",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "half-columns",
+     "kind": "colonnade",
+     "where": "four Corinthian half-columns over the two upper storeys, between the five bays",
+     "approxSizeM": [
+      0.9,
+      11
+     ],
+     "plan": "simplified",
+     "how": "12-sided half-cylinders on the stone face with white bases and capitals; the Corinthian leaves are not carved",
+     "seenIn": "TMX7316010203-001975_pano_0000_000177"
+    },
+    {
+     "id": "pediment",
+     "kind": "other",
+     "where": "triangular pediment over the middle three bays, apex about 23 m",
+     "approxSizeM": [
+      13,
+      2.8
+     ],
+     "plan": "simplified",
+     "how": "stone gable 13.0 x 2.8 m with a white tympanum and a stone cartouche; the carved group in the tympanum is a flat panel",
+     "seenIn": "TMX7316010203-001975_pano_0000_000177"
+    },
+    {
+     "id": "frieze-lettering",
+     "kind": "lettering",
+     "where": "'FELIX MERITIS' in the frieze under the cornice, centre",
+     "approxSizeM": [
+      6,
+      0.6
+     ],
+     "plan": "simplified",
+     "how": "block letters from boxes in the frieze band",
+     "seenIn": "TMX7316010203-001975_pano_0000_000177"
+    },
+    {
+     "id": "roof-balustrades",
+     "kind": "other",
+     "where": "balustrades over the two outer bays either side of the pediment",
+     "approxSizeM": [
+      2.8,
+      1.0
+     ],
+     "plan": "modelled",
+     "how": "kit balustrade (stone) over t 0-2.8 and 15.8-18.63",
+     "seenIn": "TMX7316010203-001975_pano_0000_000177"
+    },
+    {
+     "id": "relief-panels",
+     "kind": "relief",
+     "where": "panels between the first- and second-floor windows",
+     "approxSizeM": [
+      1.5,
+      0.8
+     ],
+     "plan": "simplified",
+     "how": "flat white panels; the carved reliefs are not modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000177"
+    },
+    {
+     "id": "arched-bel-etage",
+     "kind": "window-shape",
+     "where": "five round-headed windows on the first floor, 6.6-10.9 m",
+     "approxSizeM": [
+      1.5,
+      4.3
+     ],
+     "plan": "modelled",
+     "how": "archOpeningWall arched openings cut into the stone face, stone sills",
+     "seenIn": "TMX7316010203-001975_pano_0000_000177"
+    },
+    {
+     "id": "arched-door",
+     "kind": "window-shape",
+     "where": "round-headed door in the centre bay with a keystone",
+     "approxSizeM": [
+      1.55,
+      4.3
+     ],
+     "plan": "modelled",
+     "how": "arched opening to the ground with a white keystone",
+     "seenIn": "TMX7316010203-001975_pano_0000_000177"
+    }
+   ]
+  },
+  {
+   "tag": "w02-273",
+   "bearing": 273,
+   "lengthM": 11.4,
+   "centre": [
+    4.883032,
+    52.369974
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02288",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p471-corner-bay",
+     "kind": "other",
+     "where": "Prinsengracht 471: white modern front with a rounded bay, blue steel column and balconies",
+     "approxSizeM": [
+      5.7,
+      17.8
+     ],
+     "plan": "simplified",
+     "how": "flat white wall with two lights per storey, a blue column and two dark balconies; the curved bay is drawn flat",
+     "seenIn": "recording_2025-06-16_04-42-37_02288"
+    },
+    {
+     "id": "p473-shop-front",
+     "kind": "other",
+     "where": "Prinsengracht 473: dark brick, three bays, white shop surround and cornice",
+     "approxSizeM": [
+      5.7,
+      17.8
+     ],
+     "plan": "simplified",
+     "how": "greyBrick wall with three window bays, white shop band, pilaster and cornice",
+     "seenIn": "recording_2025-06-16_04-42-37_02288"
+    }
+   ]
+  },
+  {
+   "tag": "w03-273",
+   "bearing": 273,
+   "lengthM": 5.5,
+   "centre": [
+    4.883567,
+    52.3700315
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "inner or party segment, not visible from a street"
+  },
+  {
+   "tag": "s01-3",
+   "bearing": 3,
+   "lengthM": 15,
+   "centre": [
+    4.8833293,
+    52.3699641
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02292",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "crop shows the neighbour or scaffolding: this pand edge is a party or inner segment with nothing of its own at street height"
+  },
+  {
+   "tag": "s02-183",
+   "bearing": 183,
+   "lengthM": 13.9,
+   "centre": [
+    4.8835511,
+    52.3699486
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "hall-drum",
+     "kind": "dome",
+     "where": "oval concert hall inside the block: brick drum above the 16 m wings, twelve round-headed windows, white cornice at 20.2-20.8 m",
+     "approxSizeM": [
+      17.5,
+      4.8
+     ],
+     "plan": "modelled",
+     "how": "ovalDrum facets (36) with archOpeningWall windows, stone sill course, keystones, white cornice; 3DBAG eaves 20.8 m",
+     "seenIn": "Stadsarchief Beeldbank: rear elevation 1800 (Blad 8) and 1932 photo from a Prinsengracht roof; PDOK aerial"
+    },
+    {
+     "id": "hall-bell-roof",
+     "kind": "dome",
+     "where": "concave oval slate roof with two tiers of dormers, flat top with a white rim and a roof light at 29.5 m",
+     "approxSizeM": [
+      18.5,
+      7.2
+     ],
+     "plan": "modelled",
+     "how": "bellRoofRings (6 rings, exponent 1.5) to the 28.0 m flat top; 12 + 6 dormers; white rim; roof light",
+     "seenIn": "Stadsarchief Beeldbank: rear elevation 1800 (Blad 8) and 1932 photo from a Prinsengracht roof; PDOK aerial"
+    }
+   ]
+  },
+  {
+   "tag": "s03-104",
+   "bearing": 104,
+   "lengthM": 11.5,
+   "centre": [
+    4.8834144,
+    52.3699586
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "inner or party segment, not visible from a street"
+  },
+  {
+   "tag": "s04-274",
+   "bearing": 274,
+   "lengthM": 11,
+   "centre": [
+    4.8836532,
+    52.3699487
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "inner or party segment, not visible from a street"
+  },
+  {
+   "tag": "s05-6",
+   "bearing": 6,
+   "lengthM": 10.1,
+   "centre": [
+    4.8831027,
+    52.3699727
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02292",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "crop shows the neighbour or scaffolding: this pand edge is a party or inner segment with nothing of its own at street height"
+  },
+  {
+   "tag": "s06-49",
+   "bearing": 49,
+   "lengthM": 8.5,
+   "centre": [
+    4.8839615,
+    52.3700621
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00755",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "crop shows the neighbour or scaffolding: this pand edge is a party or inner segment with nothing of its own at street height"
+  },
+  {
+   "tag": "s07-325",
+   "bearing": 325,
+   "lengthM": 6.5,
+   "centre": [
+    4.8840105,
+    52.3700371
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "inner or party segment, not visible from a street"
+  },
+  {
+   "tag": "s08-218",
+   "bearing": 218,
+   "lengthM": 6,
+   "centre": [
+    4.8836702,
+    52.3699926
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "inner or party segment, not visible from a street"
+  },
+  {
+   "tag": "s09-279",
+   "bearing": 279,
+   "lengthM": 5.3,
+   "centre": [
+    4.8836403,
+    52.3700275
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "inner or party segment, not visible from a street"
+  },
+  {
+   "tag": "s10-96",
+   "bearing": 96,
+   "lengthM": 5,
+   "centre": [
+    4.8834461,
+    52.3699291
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "inner or party segment, not visible from a street"
+  },
+  {
+   "tag": "s11-1",
+   "bearing": 1,
+   "lengthM": 4.9,
+   "centre": [
+    4.8835982,
+    52.3700043
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "inner or party segment, not visible from a street"
+  },
+  {
+   "tag": "s12-218",
+   "bearing": 218,
+   "lengthM": 4.8,
+   "centre": [
+    4.8837575,
+    52.3699514
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "inner or party segment, not visible from a street"
+  },
+  {
+   "tag": "s13-162",
+   "bearing": 162,
+   "lengthM": 4.7,
+   "centre": [
+    4.8839674,
+    52.3699374
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00766",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "crop shows the neighbour or scaffolding: this pand edge is a party or inner segment with nothing of its own at street height"
+  },
+  {
+   "tag": "s14-276",
+   "bearing": 276,
+   "lengthM": 4.7,
+   "centre": [
+    4.8832666,
+    52.3699868
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02288",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [],
+   "note": "crop shows the neighbour or scaffolding: this pand edge is a party or inner segment with nothing of its own at street height"
+  },
+  {
+   "tag": "s15-208",
+   "bearing": 208,
+   "lengthM": 4.5,
+   "centre": [
+    4.8837923,
+    52.3699909
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "inner or party segment, not visible from a street"
+  },
+  {
+   "tag": "s16-162",
+   "bearing": 162,
+   "lengthM": 4.4,
+   "centre": [
+    4.8838529,
+    52.3699144
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000707_pano_0000_000270",
+   "capturedAt": "2018-05-04",
+   "checked": true,
+   "items": [],
+   "note": "crop shows the neighbour or scaffolding: this pand edge is a party or inner segment with nothing of its own at street height"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Stadsarchief Amsterdam Beeldbank: Felix Meritis rear elevation 1800 and 1932 roof photo",
+   "url": "https://archief.amsterdam/beeldbank/",
+   "licence": "public domain / CC0 (Stadsarchief open images)"
+  }
+ ]
+}
