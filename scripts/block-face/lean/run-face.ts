@@ -35,12 +35,13 @@ import {authorFace} from './author.ts';
 import {selfCheck, type SelfCheckRun} from './selfCheck.ts';
 import {judgeFace} from './judge.ts';
 import {leanContinuity, rowLineOf} from '../../../src/canalRecall/blockFace/lean/continuity.ts';
-import {compareRoundFits, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
+import {compareRoundFits, flaggedPlots, judgeMayRun} from '../../../src/canalRecall/blockFace/lean/tokenReserve.ts';
 import {exposureUnread, PARAPET_KIT_GAP, STAGE_RULES, stageVerdict, type StageVerdict} from '../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
 import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts';
 import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
 import {settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
+import {settleGuardRails} from '../../../src/canalRecall/blockFace/lean/guardRails.ts';
 import {measureSplits, readRaw} from './windowSize.ts';
 import {recordedStripHold, spanGreyShare} from '../../../src/canalRecall/blockFace/strip.ts';
 import {frontageRefusal, probeIntent} from '../../../src/canalRecall/blockFace/lean/frontageProbe.ts';
@@ -183,12 +184,12 @@ export async function runFace(face: string, o: RunOptions = {}) {
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
   const rounds: SelfCheckRun[] = [];
-  let intent = expandToIntent(fd), windowsSettled = false, splitSettled = false, splits = new Map<string, number>(), baseChanged = false, baseWindowsSettled = false;
+  let intent = expandToIntent(fd), windowsSettled = false, splitSettled = false, splits = new Map<string, number>(), baseChanged = false, baseWindowsSettled = false, guardSettled = false;
   for (let k = 0; k <= (o.patchRounds ?? 2); k++) {
     let run: SelfCheckRun;
     // A compile the kit refuses (ceintuurbaan-157-191: pand 163860's BAG front is no straight wall) ends the run as
     // `failed` with the reason, after the tokens are spent; the page shows it rather than a stack trace.
-    try { run = await selfCheck(ff, intent, designOf, k === 0 && splitSettled ? 'r0s' : k === 0 && windowsSettled ? 'r0w' : `r${k}`, rowEaves, splits); }
+    try { run = await selfCheck(ff, intent, designOf, k === 0 && splitSettled ? 'r0s' : k === 0 && windowsSettled ? 'r0w' : k === 0 && guardSettled ? 'r0g' : `r${k}`, rowEaves, splits); }
     catch (e) {
       // Round 5 (bilder-236022-167243 162572): a projecting balcony platform the canal-house kit refuses ends the first
       // compile; the plot's design drops `projecting` (a flush balcony on the same storeys and bays) and recompiles once,
@@ -209,6 +210,20 @@ export async function runFace(face: string, o: RunOptions = {}) {
     // Window size (windowSize.ts, David 2026-12-01): after the first compile, the strip's window width, height and head
     // line per design front are written into the design's window fields (with a receipt in its notes) and the face
     // recompiled once (round r0w). What the vocabulary cannot settle (a `piers: margin` front's width) is a schema limit.
+    // Guard rails (guardRails.ts, face round 7): `guard` balconies whose windows the strip shows on a sill are a window
+    // guard, not a French window; dropped and recompiled before the window size is read off a render that drew them.
+    if (k === 0 && !guardSettled) {
+      guardSettled = true;
+      const g = settleGuardRails(fd, run.windows);
+      if (g.length) {
+        state.stages.guardRails = g;
+        for (const a of g) schemaLimits.push({component: 'balconies', what: `read, not drawn: ${a.design}${a.front ? ' front ' + a.front : ''}: a low iron window guard across the sash at sill height on storeys ${a.storeys.join(',')} (the kit's balcony is a French window to the floor; strip sill ${a.sillShare} up the storey)`});
+        keepFamilies();
+        intent = expandToIntent(fd);
+        console.log(`${face}: guard balconies dropped on ${g.map(a => `${a.design}${a.front ? '#' + a.front : ''} (sill ${a.sillShare}, ${a.readings} readings)`).join('; ')}; recompiling`);
+        k--; continue;
+      }
+    }
     if (k === 0 && !windowsSettled) {
       windowsSettled = true;
       const applied = settleFaceWindows(fd, houseIntents(intent), run.windows);
@@ -329,7 +344,7 @@ export async function runFace(face: string, o: RunOptions = {}) {
     const prev = rounds.at(-1)!;
     const fits = compareRoundFits({spent: tokens(), cap: faceCapTokens(), lastRound: revise.filter(c => c.tokens).at(-1)?.tokens});
     if (!fits.ok) { revise.push({pass, stopped: 'reserve', why: fits.why}); break; }
-    const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: prev.modelOrtho, overlay: prev.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(prev.dir, 'revise'), round: pass, revise: {pass, of: passes, skyPlots}},
+    const cr = await compareRound(fd, {street: ff.street, strip: ff.strip.image, modelOrtho: prev.modelOrtho, overlay: prev.overlay, spans: ff.plots.map(p => p.px), outDir: path.join(prev.dir, 'revise'), round: pass, revise: {pass, of: passes, skyPlots}, focus: flaggedPlots(prev.checks, ff.plots.map(p => ({pandId: p.pandId, design: designOf.get(p.pandId) ?? ''})))},
       {model: o.authorModel, ledgerFace});
     const applied = cr.outcomes.filter(x => x.applied).map(x => x.patch), refused = cr.outcomes.filter(x => !x.applied);
     revise.push({pass, tokens: cr.usage.total, error: cr.error, note: cr.answer?.note, applied, refused: refused.map(x => ({patch: x.patch, why: x.why}))});

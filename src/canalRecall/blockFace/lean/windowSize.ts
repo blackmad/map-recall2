@@ -221,15 +221,19 @@ export interface FrontWindowReading { pandId: string; design: string; front: num
 
 /** Width ratio (strip over drawn) and per storey height difference of one reading; null where either side is unread. */
 export function readingDeltas(r: FrontWindowReading): {width: number | null; heights: Map<number, {strip: StoreyReading; drawn: StoreyReading; d: number}>} {
-  // A reading counts only when the strip finds as many window columns as the model draws: a run of two windows merged
-  // (blasius 165397: 2.4x) or a window split by a tree or a balcony rail (nassau 157426: 0.33x) is no window size.
-  if (!r.strip || !r.drawn || r.strip.count !== r.drawn.count) return {width: null, heights: new Map()};
+  // A width counts only when the strip finds as many window columns as the model draws: a run of two windows merged
+  // (blasius 165397: 2.4x) or a window split by a tree or a balcony rail (nassau 157426: 0.33x) is no window width.
+  // The storey heights do not depend on the column count (face round 7, heije-40-56 147904: sash bars and white frames
+  // split three windows into six runs, and the strip's 0.44-of-the-storey windows never reached the settle): a row run is
+  // read inside whatever window columns the strip found, and the plausibility bounds below still apply.
+  if (!r.strip || !r.drawn) return {width: null, heights: new Map()};
+  const sameCount = r.strip.count === r.drawn.count;
   // Plausibility (bilder-236022-167243 162572: 0.33x from a balcony rail's posts; 236022 heads at 0.57 of the storey from a
   // frieze row): a ratio outside `plausibleWidth`, a window under `plausibleHeight[0]` of its storey or a head under
   // `plausibleHead` is a misread, not a window size.
   const P = WINDOW_RULES;
   const w0 = r.strip.windowM && r.drawn.windowM ? r2(r.strip.windowM / r.drawn.windowM) : null;
-  const width = w0 !== null && w0 >= P.plausibleWidth[0] && w0 <= P.plausibleWidth[1] ? w0 : null;
+  const width = sameCount && w0 !== null && w0 >= P.plausibleWidth[0] && w0 <= P.plausibleWidth[1] ? w0 : null;
   const heights = new Map<number, {strip: StoreyReading; drawn: StoreyReading; d: number}>();
   for (const s of r.strip.storeys) {
     const d = s && r.drawn.storeys.find(x => x?.storey === s.storey);
