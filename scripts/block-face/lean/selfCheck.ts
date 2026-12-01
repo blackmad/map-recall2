@@ -60,7 +60,7 @@ const drawnBaysOf = (h: any): number | undefined => {
   return undefined;
 };
 
-export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf: Map<string, string>, round: string, rowEaves: Set<string> = new Set()): Promise<SelfCheckRun> {
+export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf: Map<string, string>, round: string, rowEaves: Set<string> = new Set(), measuredSplits: Map<string, number> = new Map()): Promise<SelfCheckRun> {
   // A plot the author marked `eaves: row` is held to the face's row line (continuity.ts), not its skyline shoulders.
   const rowLine = rowLineOf(ff.plots);
   const dir = path.resolve(LEAN_OUT, ff.face, round);
@@ -146,7 +146,7 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
     modelOrtho: path.join(dir, 'review', 'model-ortho.png'), perPand: report.perPand ?? [], intent});
   // Window size (David 2026-12-01): per plot front the strip's windows against the drawn ones, per design.
   const windows = frontReadings({rgb, width: info.width, height: info.height}, {spans: ff.plots.map(p => ({pandId: p.pandId, px: p.px})), ppm: ff.pixelsPerMetre,
-    heightM: info.height / ff.pixelsPerMetre, fc, intent, designOf: p => designOf.get(p) ?? '?'});
+    heightM: info.height / ff.pixelsPerMetre, fc, intent, designOf: p => designOf.get(p) ?? '?', measured: measuredSplits});
   const checks: CheckResult[] = [
     {id: 'compile-gates', pass: !gates.length && !inter.length, detail: gates.length || inter.length ? `${gates.map((g: any) => `${g.pand}/${g.id}`).join(', ')}${inter.length ? ` | interference ${inter.map((x: any) => `${x.left.slice(-6)}|${x.right.slice(-6)}`).join(', ')}` : ''}` : 'all compile gates and interference pass'},
     ...openingChecks(readings), colour, ...eavesChecks(readings), dormersOnRoofCheck(report.perPand ?? []),

@@ -40,6 +40,7 @@ import type {JudgeAnswer} from '../../../src/canalRecall/blockFace/lean/judge.ts
 import {isParapetFront, RECAL_CHECKS} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {houseIntents} from '../../../src/canalRecall/blockFace/intent.ts';
 import {settleFaceWindows} from '../../../src/canalRecall/blockFace/lean/windowSize.ts';
+import {measureSplits, readRaw} from './windowSize.ts';
 import {courseStoreysTowardPhoto} from '../../../src/canalRecall/blockFace/lean/courseWall.ts';
 
 export {leanContinuity};
@@ -151,12 +152,12 @@ export async function runFace(face: string, o: RunOptions = {}) {
 
   // 5. Self-check, with at most `patchRounds` code patches (colour by the measured ratio).
   const rounds: SelfCheckRun[] = [];
-  let intent = expandToIntent(fd), windowsSettled = false;
+  let intent = expandToIntent(fd), windowsSettled = false, splitSettled = false, splits = new Map<string, number>();
   for (let k = 0; k <= (o.patchRounds ?? 2); k++) {
     let run: SelfCheckRun;
     // A compile the kit refuses (ceintuurbaan-157-191: pand 163860's BAG front is no straight wall) ends the run as
     // `failed` with the reason, after the tokens are spent; the page shows it rather than a stack trace.
-    try { run = await selfCheck(ff, intent, designOf, k === 0 && windowsSettled ? 'r0w' : `r${k}`, rowEaves); }
+    try { run = await selfCheck(ff, intent, designOf, k === 0 && splitSettled ? 'r0s' : k === 0 && windowsSettled ? 'r0w' : `r${k}`, rowEaves, splits); }
     catch (e) {
       // Round 5 (bilder-236022-167243 162572): a projecting balcony platform the canal-house kit refuses ends the first
       // compile; the plot's design drops `projecting` (a flush balcony on the same storeys and bays) and recompiles once,
@@ -185,10 +186,27 @@ export async function runFace(face: string, o: RunOptions = {}) {
       // Band-brick storeys the photo does not show (courseWall.ts, bilder-236022-167243 plot 1 drawn buff over brown).
       const courses = courseStoreysTowardPhoto(fd, run.walls.map(w => w?.photo ?? null));
       if (courses.length) state.stages.courseStoreys = courses;
-      if (applied.some(a => Object.keys(a.changes).length) || courses.length) {
+      // Multi-front own designs: the front split measured on the strip (windowSize.ts fitFrontSplit); their fronts' windows
+      // are settled on the next round (r0s), once the render draws the measured split.
+      const ms = measureSplits(await readRaw(ff.strip.image), {face, strip: JSON.parse(fs.readFileSync(path.join(FACES, face, 'strip.json'), 'utf8')),
+        fc: JSON.parse(fs.readFileSync(path.join(run.dir, 'review', 'facade-compare.json'), 'utf8')), fd, intent});
+      splits = ms.measured;
+      if (ms.log.length) state.stages.frontSplits = ms.log.map(l => ({design: l.design, pand: l.pand, receipt: l.receipt}));
+      if (applied.some(a => Object.keys(a.changes).length) || courses.length || ms.measured.size) {
         keepFamilies();
         intent = expandToIntent(fd);
         console.log(`${face}: window size settled on ${applied.filter(a => Object.keys(a.changes).length).map(a => `${a.design}${a.front ? '#' + a.front : ''} (${Object.keys(a.changes).join(', ')})`).join('; ') || 'none'}${courses.length ? `; course storeys dropped on ${courses.map(c => c.design).join(', ')}` : ''}; recompiling`);
+        k--; continue;
+      }
+    }
+    if (k === 0 && windowsSettled && !splitSettled && splits.size) {
+      splitSettled = true;
+      const sa = settleFaceWindows(fd, houseIntents(intent), run.windows.filter(r => splits.has(r.pandId)));
+      state.stages.windows = [...(state.stages.windows ?? []), ...sa.map(a => ({design: a.design, front: a.front, where: a.where, changes: a.changes, receipt: a.receipt, unsettled: a.unsettled}))];
+      if (sa.some(a => Object.keys(a.changes).length)) {
+        keepFamilies();
+        intent = expandToIntent(fd);
+        console.log(`${face}: window size settled on the measured front splits (${sa.filter(a => Object.keys(a.changes).length).map(a => `${a.design}#${a.front}`).join(', ')}); recompiling`);
         k--; continue;
       }
     }

@@ -68,6 +68,8 @@ export const WINDOW_RULES = {
   plausibleWidth: [0.6, 1.8] as const,
   plausibleHeight: [0.35, 0.95] as const,
   plausibleHead: 0.62,
+  /** A single plot's windows this unequal (widest over narrowest) are settled per cell (`bayWidths` + `bayFill`). */
+  unequalRatio: 1.6,
   /** The kit's limits: `windowShare` 0.3..0.8 of the front; `bayFill` 0.3..1; heights 0.15..0.9; heads 0.4..0.98 (0.9 here). */
   share: [0.3, 0.8] as const,
   fill: [0.3, 0.92] as const,
@@ -120,7 +122,11 @@ export function clusterOpen(clusterMask: ArrayLike<number>): Float32Array {
  * given to the drawn storey band holding its middle. `windowM` is the median width of the interior runs (a run touching
  * the span edge is often cut by a span a few decimetres off). Null when too occluded or no window columns show.
  */
-export function stripWindows(a: {open: ArrayLike<number>; cols: number; rows: number; cell: number; topM: number; bands: StoreyBand[]}): WindowsReading | null {
+export function stripWindows(a: {open: ArrayLike<number>; cols: number; rows: number; cell: number; topM: number; bands: StoreyBand[];
+  /** Join window runs closer than this (m) into one window group (a French pair with its narrow pier; default `mergeM`). */
+  groupM?: number;
+  /** Window columns over this opening share, fixed (default: `minColumnShare` or the p10..p90 midpoint, the higher). */
+  minColumnShare?: number}): WindowsReading | null {
   const {cols, rows, cell} = a, W = WINDOW_SIZE;
   if (!a.bands.length) return null;
   const rowOf = (v: number) => Math.floor((a.topM - v) / cell);
@@ -140,13 +146,14 @@ export function stripWindows(a: {open: ArrayLike<number>; cols: number; rows: nu
   if (!total || usable / total < W.minUsable) return null;
   const ok = share.filter(v => !Number.isNaN(v)).sort((x, y) => x - y);
   if (ok.length < 4) return null;
-  const thr = Math.max(W.minColumnShare, (q(ok, 0.1) + q(ok, 0.9)) / 2);
+  // A reading with the frames counted (stated `minColumnShare`) takes that threshold as is: its wall columns read near 0.
+  const thr = a.minColumnShare ?? Math.max(W.minColumnShare, (q(ok, 0.1) + q(ok, 0.9)) / 2);
   const runs: [number, number][] = [];
   let s = -1;
   for (let i = 0; i <= cols; i++) {
     const on = i < cols && share[i] > thr;
     if (on && s < 0) s = i;
-    if (!on && s >= 0) { const l = runs.at(-1); if (l && (s - l[1]) * cell < W.mergeM) l[1] = i; else runs.push([s, i]); s = -1; }
+    if (!on && s >= 0) { const l = runs.at(-1); if (l && (s - l[1]) * cell < (a.groupM ?? W.mergeM)) l[1] = i; else runs.push([s, i]); s = -1; }
   }
   const wide = runs.filter(r => (r[1] - r[0]) * cell >= W.minRunM);
   const edge = (r: [number, number]) => r[0] <= 1 || r[1] >= cols - 1;
@@ -248,7 +255,7 @@ export function defaultWindowLine(f: Pick<WindowFields, 'windowProportion' | 'wi
 
 export interface WindowSettlement {
   /** Fields to set on the design front (absent = unchanged). */
-  changes: Partial<Pick<WindowFields, 'windowShare' | 'windowHeights' | 'headLines' | 'bayFill'>>;
+  changes: Partial<Pick<WindowFields, 'windowShare' | 'windowHeights' | 'headLines' | 'bayFill' | 'bayWidths'>>;
   /** The receipt: what was measured on which plots, and why a field was or was not written. */
   receipt: string;
   /** What the vocabulary or the reading could not settle. */
@@ -271,9 +278,19 @@ export function settleWindows(rs: FrontWindowReading[], f: WindowFields, rules =
     return v.length && up / v.length >= rules.consensus ? 1 : v.length >= rules.shrinkPlots && down / v.length >= rules.consensus ? -1 : 0;
   };
   const plots = (xs: typeof deltas) => xs.map(x => x.r.pandId.slice(-6)).join(', ');
-  // Width.
+  // Width. One plot whose windows differ in width (schuyt-18-34 237370 h3: a 2.5 m French window and a 0.8 m sash in one
+  // front) cannot be said with one share: its cells (`bayWidths`, split at the middle of the wall between the windows)
+  // each take their window's share (`bayFill`), when the widest of them is wider than the drawn windows.
+  const uneq = rs.length === 1 && !f.bayWidths && f.piers !== 'margin' && rs[0].strip && rs[0].drawn && rs[0].strip.count === rs[0].drawn.count && rs[0].strip.count >= 2 ? rs[0] : null;
+  const uw = uneq ? uneq.strip!.runsM.map(r => r[1] - r[0]) : [];
   const wr = deltas.filter(d => d.width !== null);
-  if (!wr.length) notes.push('width: no plot read');
+  if (uneq && Math.max(...uw) / Math.min(...uw) >= rules.unequalRatio && Math.max(...uw) > (1 + rules.widthTol) * uneq.drawn!.windowM!) {
+    const runs = uneq.strip!.runsM, edges = [0, ...runs.slice(1).map((r, k) => (runs[k][1] + r[0]) / 2), uneq.widthM];
+    const cells = edges.slice(1).map((e, k) => e - edges[k]);
+    changes.bayWidths = cells.map(r2);
+    changes.bayFill = uw.map((w, k) => r2(clamp(w / cells[k], rules.fill)));
+    notes.push(`bayWidths ${changes.bayWidths.join('/')} with bayFill ${changes.bayFill.join('/')}: the strip's windows ${uw.map(r2).join(' m, ')} m on one plot (${uneq.pandId.slice(-6)}) vs drawn ${uneq.drawn!.windowM} m each`);
+  } else if (!wr.length) notes.push('width: no plot read');
   else {
     const ratio = median(wr.map(d => d.width!)), dir = agree(wr.map(d => d.width! - 1), rules.widthTol);
     const stripW = median(wr.map(d => d.r.strip!.windowM!)), drawnW = median(wr.map(d => d.r.drawn!.windowM!));
@@ -348,7 +365,7 @@ export interface AppliedWindows { design: string; front: number; where: string; 
  * `houseIntents`), whose fronts give each design's current fields and storeys.
  */
 export function settleFaceWindows(fd: FaceDesigns, resolved: {fronts: unknown[]}[], rs: FrontWindowReading[], rules = WINDOW_RULES): AppliedWindows[] {
-  const out: AppliedWindows[] = [];
+  const out: AppliedWindows[] = [], cleared = new Set<string>();
   const keys = [...new Set(rs.map(r => `${r.design}#${r.front}`))];
   for (const key of keys) {
     const group = rs.filter(r => `${r.design}#${r.front}` === key), {design, front} = group[0];
@@ -364,7 +381,9 @@ export function settleFaceWindows(fd: FaceDesigns, resolved: {fronts: unknown[]}
     if (d.design) {
       const fr = d.design.fronts[front] as unknown as Record<string, unknown>;
       Object.assign(fr, st.changes);
-      d.design.notes = [...(d.design.notes ?? []).filter(n => !n.startsWith('lean window size')), st.receipt];
+      // A multi-front design takes one receipt per front: earlier receipts of this call stay.
+      d.design.notes = [...(d.design.notes ?? []).filter(n => !n.startsWith('lean window size') || cleared.has(design)), front ? `lean window size, front ${front}${st.receipt.slice('lean window size'.length)}` : st.receipt];
+      cleared.add(design);
       out.push({design, front, where: `design front ${front}`, changes: st.changes, receipt: st.receipt, unsettled: st.unsettled});
       continue;
     }
@@ -387,6 +406,112 @@ export function settleFaceWindows(fd: FaceDesigns, resolved: {fronts: unknown[]}
     }
     d.type.notes = [...(d.type.notes ?? []).filter(n => !n.startsWith('lean window size')), st.receipt];
     out.push({design, front, where, changes: st.changes, receipt: st.receipt, unsettled: st.unsettled});
+  }
+  return out;
+}
+
+/**
+ * Front split of a multi-front own design, measured (schuyt-18-34 237370, integrator 2026-12-01: four fronts at the
+ * author's equal shares put the tower edge at 4.2 m and the French windows across two fronts). The design's fronts are
+ * kept (their bays, crowns and balconies are the author's read); only the edges move: each edge goes to a candidate (a
+ * vertex of the BAG front chain, where the facade steps or turns, or the middle of a wall gap between two window groups
+ * on the strip) so that each front holds as many window groups as it draws bays, the edges staying as near the author's
+ * as that allows. Returns the author's split marked `confirmed` when it already fits, null when no candidate split fits
+ * the bays better than the author's.
+ */
+export const FRONT_SPLIT = {
+  /** Window runs closer than this are one group (a French pair with its pier, a window cut by a balcony rail). */
+  groupM: 0.5,
+  /** The second try's grouping (windows close together read one by one). */
+  fineGroupM: 0.15,
+  /** Wall gaps at least this wide between groups are edge candidates; chain vertices within this of each other are one. */
+  minGapM: 0.4,
+  /** A front is at least this wide. */
+  minFrontM: 1.5,
+  /** Score: a bay-count miss costs this many metres of edge movement. */
+  missM: 10,
+  /** At most this many candidates are tried (nearest the author's edges first). */
+  maxCandidates: 14,
+} as const;
+
+/** Edge candidates: chain vertices (merged when close, not at the span ends) and wall-gap middles between groups. */
+export function splitCandidates(groupsM: [number, number][], chainM: number[], widthM: number, r = FRONT_SPLIT): number[] {
+  const out: number[] = [];
+  const inner = chainM.filter(v => v > r.minFrontM * 0.5 && v < widthM - r.minFrontM * 0.5).sort((x, y) => x - y);
+  for (let k = 0; k < inner.length; k++) {
+    let j = k;
+    while (j + 1 < inner.length && inner[j + 1] - inner[j] < r.minGapM) j++;
+    out.push(r2((inner[k] + inner[j]) / 2));
+    k = j;
+  }
+  for (let k = 0; k + 1 < groupsM.length; k++) if (groupsM[k + 1][0] - groupsM[k][1] >= r.minGapM) out.push(r2((groupsM[k][1] + groupsM[k + 1][0]) / 2));
+  return [...new Set(out)].sort((x, y) => x - y);
+}
+
+export interface FrontSplit { edgesM: number[]; shares: number[]; counts: number[]; authorCounts: number[]; score: number; /** The author's split, confirmed by the strip (shares unchanged). */ confirmed?: true }
+
+/** Window groups per front for the edges (a group belongs to the front holding its centre). */
+const countsFor = (groupsM: [number, number][], edges: number[]) => {
+  const c = Array.from({length: edges.length + 1}, () => 0);
+  for (const g of groupsM) { const m = (g[0] + g[1]) / 2; c[edges.filter(e => e <= m).length]++; }
+  return c;
+};
+
+export function fitFrontSplit(a: {groupsM: [number, number][]; candidatesM: number[]; widthM: number; bays: number[]; authorEdgesM: number[]}, r = FRONT_SPLIT): FrontSplit | null {
+  const n = a.bays.length, miss = (c: number[]) => c.reduce((s, x, k) => s + Math.abs(x - a.bays[k]), 0);
+  const authorCounts = countsFor(a.groupsM, a.authorEdgesM), authorMiss = miss(authorCounts);
+  if (n < 2) return null;
+  // The author's split already holds each front's bays (bilder-236022-167243 236022: 9 groups over 3/3/3): confirmed, kept.
+  if (!authorMiss) { const all = [0, ...a.authorEdgesM, a.widthM]; return {edgesM: a.authorEdgesM.map(r2), shares: all.slice(1).map((v, k) => +((v - all[k]) / a.widthM).toFixed(3)), counts: authorCounts, authorCounts, score: 0, confirmed: true}; }
+  const near = (x: number) => Math.min(...a.authorEdgesM.map(e => Math.abs(e - x)));
+  const cands = [...a.candidatesM].sort((x, y) => near(x) - near(y)).slice(0, r.maxCandidates).sort((x, y) => x - y);
+  let best: {edges: number[]; counts: number[]; score: number} | null = null;
+  const pick = (from: number, edges: number[]) => {
+    if (edges.length === n - 1) {
+      const all = [0, ...edges, a.widthM];
+      if (all.some((v, k) => k && v - all[k - 1] < r.minFrontM)) return;
+      const counts = countsFor(a.groupsM, edges), score = r.missM * miss(counts) + edges.reduce((s, e, k) => s + Math.abs(e - a.authorEdgesM[k]), 0);
+      if (!best || score < best.score) best = {edges: [...edges], counts, score};
+      return;
+    }
+    for (let k = from; k < cands.length; k++) pick(k + 1, [...edges, cands[k]]);
+  };
+  pick(0, []);
+  const b = best as {edges: number[]; counts: number[]; score: number} | null;
+  if (!b || miss(b.counts) >= authorMiss) return null;
+  const all = [0, ...b.edges, a.widthM];
+  return {edgesM: b.edges.map(r2), shares: all.slice(1).map((v, k) => +((v - all[k]) / a.widthM).toFixed(3)), counts: b.counts, authorCounts, score: r2(b.score)};
+}
+
+/** What `settleBaysFromRead` changed: one own design's drawn bays, set to the front read's sure count. */
+export interface AppliedBays { design: string; pandId: string; from: number; to: number; receipt: string }
+
+/**
+ * Bays from the front read. An own design (one plot, one front, a plain bay count) whose plot the self-check's
+ * `opening-cols` reads surely (`<pand6> read <n> vs model <m>`: one value, not a range, not strip-wide) at another count
+ * takes the read's count, whether or not the check failed (a shared design's check passes on consensus over its plots):
+ * blasius-74-110 163439 (Blasiusstraat 102E) draws the author's 3 bays where the photo shows 2 window columns on every
+ * upper storey (checked by eye on the strip, 2026-12-01). `doorBay` is kept inside the new count. Types and shared
+ * designs are left alone (their count is the series', read over plots), as are ranges and strip-only reads.
+ */
+export function settleBaysFromRead(fd: FaceDesigns, checks: {id: string; design?: string; pass: boolean; detail: string}[]): AppliedBays[] {
+  const out: AppliedBays[] = [];
+  for (const c of checks) {
+    if (c.id !== 'opening-cols') continue;
+    for (const m of c.detail.matchAll(/(\d{6}) (read|strip-wide|strip) (\d+)(?:-(\d+))? vs model (\d+(?:\.\d+)?)/g)) {
+      if (m[2] !== 'read' || m[4] !== undefined) continue;
+      const plot = fd.plots.find(p => p.pandId.endsWith(m[1]));
+      const d = plot && fd.designs.find(x => x.id === plot.design);
+      if (!plot || !d?.design || d.design.fronts.length !== 1 || fd.plots.filter(p => p.design === d.id).length !== 1) continue;
+      const fr = d.design.fronts[0] as unknown as Record<string, unknown>, to = Number(m[3]);
+      if (typeof fr.bays !== 'number' || to < 1 || to === fr.bays || out.some(o => o.design === d.id)) continue;
+      const from = fr.bays;
+      fr.bays = to;
+      if (typeof fr.doorBay === 'number' && fr.doorBay >= to) fr.doorBay = to - 1;
+      const receipt = `lean bays from the front read: ${to} (was the author's ${from}); the front read sees ${to} window columns on ${m[1]} (self-check opening-cols: ${m[0]})`;
+      d.design.notes = [...(d.design.notes ?? []).filter(n => !n.startsWith('lean bays from the front read')), receipt];
+      out.push({design: d.id, pandId: plot.pandId, from, to, receipt});
+    }
   }
   return out;
 }

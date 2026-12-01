@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {clusterOpen, defaultWindowLine, drawnWindows, readingDeltas, settleFaceWindows, settleWindows, storeyBands, stripWindows, windowSizeCheck, type FrontWindowReading, type WindowsReading} from './windowSize.ts';
+import {clusterOpen, defaultWindowLine, drawnWindows, fitFrontSplit, readingDeltas, settleBaysFromRead, settleFaceWindows, settleWindows, splitCandidates, storeyBands, stripWindows, windowSizeCheck, type FrontWindowReading, type WindowsReading} from './windowSize.ts';
 import {courseStoreysTowardPhoto, nearerWall} from './courseWall.ts';
 import {stageVerdict} from './stageVerdict.ts';
 import type {FaceDesigns} from './designs.ts';
@@ -135,4 +135,44 @@ test('settle: the share uses each plot\'s own window count (blasius-74-110 15976
   const three = ['b', 'c'].map(p => ({...reading(p, win(0.9, 0.5, 0.75, 3), win(0.7, 0.5, 0.75, 3)), widthM: 4.28}));
   // 0.9 x 3 / 4.28 = 0.63 on the three-bay plots, not 0.9 x 2 / 4.28 = 0.42 from the first plot's grid.
   assert.equal(settleWindows([two, ...three], {storeys: 4, bays: 2}).changes.windowShare, 0.63);
+});
+
+test('front split: schuyt-18-34 237370 (tower | 2 windows | French pair | French pair + sash) on BAG chain vertices and wall gaps', () => {
+  // Window groups measured on the strip (white frames counted, groups 0.5 m), BAG front chain vertices along the span.
+  const groupsM: [number, number][] = [[0.1, 5.1], [6.4, 7.5], [8.2, 10.4], [11.3, 13.8], [14.4, 15.2]];
+  const cands = splitCandidates(groupsM, [0, 0.07, 0.98, 3.57, 3.83, 10.58, 16.83], 16.83);
+  assert.ok(cands.includes(3.7) && cands.includes(7.85) && cands.includes(10.85));
+  const s = fitFrontSplit({groupsM, candidatesM: cands, widthM: 16.83, bays: [1, 2, 1, 2], authorEdgesM: [4.23, 8.41, 12.6]})!;
+  assert.deepEqual(s.edgesM, [3.7, 7.85, 10.85]);
+  assert.deepEqual(s.authorCounts, [1, 1, 2, 1]);
+  assert.equal(s.confirmed, undefined);
+  assert.ok(Math.abs(s.shares.reduce((a, b) => a + b, 0) - 1) < 0.01);
+  // A split that already holds the bays is confirmed, shares unchanged (bilder-236022-167243 236022).
+  const c = fitFrontSplit({groupsM: [[0.5, 1.8], [2.4, 3.6], [4.1, 5.3], [6.5, 7.6], [8.2, 9.4], [10, 11.2]], candidatesM: [], widthM: 12, bays: [3, 3], authorEdgesM: [6]})!;
+  assert.equal(c.confirmed, true);
+  assert.deepEqual(c.shares, [0.5, 0.5]);
+});
+
+test('settle: one plot with unequal windows takes bayWidths + bayFill (schuyt 237370 h3: 2.5 m French window, 0.8 m sash)', () => {
+  const r: FrontWindowReading = {pandId: '0363100012237370', design: 'own-237370', front: 3, widthM: 5.98,
+    strip: {windowM: 2.5, count: 2, runsM: [[0.5, 3], [3.6, 4.4]], storeys: []}, drawn: {windowM: 1.62, count: 2, runsM: [], storeys: []}};
+  const s = settleWindows([r], {storeys: 3, bays: 2});
+  assert.deepEqual(s.changes.bayWidths, [3.3, 2.68]);
+  assert.deepEqual(s.changes.bayFill, [0.76, 0.3]);
+  assert.equal(s.changes.windowShare, undefined);
+});
+
+test('bays from the front read: blasius-74-110 163439 draws 2 bays where the photo shows 2 columns, not the author\'s 3', () => {
+  const front: Record<string, unknown> = {storeys: 4, bays: 3, doorBay: 2};
+  const fd = faceOf([{id: 'own-163439', design: {fronts: [front]} as never}, {id: 'own-9', design: {fronts: [{storeys: 3, bays: 3}]} as never}],
+    [plot('0363100012163439', 'own-163439'), plot('0363100012000009', 'own-9')]);
+  const r = settleBaysFromRead(fd, [
+    // The source round's check was on a shared design and passed on consensus; the plot's own design still takes the read.
+    {id: 'opening-cols', design: 'd2', pass: true, detail: 'window columns: 155712 read 3 vs model 3; 163439 read 2 vs model 3'},
+    // A range or a strip-wide read is not sure: kept.
+    {id: 'opening-cols', design: 'own-9', pass: false, detail: 'window columns: 000009 read 4-5 vs model 3'},
+  ]);
+  assert.equal(r.length, 1);
+  assert.equal(front.bays, 2);
+  assert.equal(front.doorBay, 1);
 });

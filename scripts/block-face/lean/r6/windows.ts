@@ -17,10 +17,10 @@ import {faceFacts} from '../facts.ts';
 import {applyFrontRead, frontRead} from '../front-read.ts';
 import {selfCheck} from '../selfCheck.ts';
 import {judgeFace} from '../judge.ts';
-import {frontReadings, readRaw} from '../windowSize.ts';
+import {frontReadings, measureSplits, readRaw} from '../windowSize.ts';
 import {designsFromIntent, expandToIntent} from '../../../../src/canalRecall/blockFace/lean/designs.ts';
 import {courseStoreysTowardPhoto} from '../../../../src/canalRecall/blockFace/lean/courseWall.ts';
-import {settleFaceWindows, windowSizeCheck} from '../../../../src/canalRecall/blockFace/lean/windowSize.ts';
+import {settleBaysFromRead, settleFaceWindows, windowSizeCheck} from '../../../../src/canalRecall/blockFace/lean/windowSize.ts';
 import {houseIntents, type BlockFaceIntent} from '../../../../src/canalRecall/blockFace/intent.ts';
 import {isParapetFront} from '../../../../src/canalRecall/blockFace/lean/faceDefects.ts';
 import {STAGE_RULES, stageVerdict} from '../../../../src/canalRecall/blockFace/lean/stageVerdict.ts';
@@ -48,11 +48,30 @@ const before = frontReadings(raw, {spans, ppm: ff.pixelsPerMetre, heightM: raw.h
 console.log(`${face} before: ${windowSizeCheck(before).map(c => `${c.pass ? 'ok' : 'FAIL'} ${c.detail}`).join('\n  ')}`);
 const applied = settleFaceWindows(fd, houseIntents(intent0), before);
 for (const a of applied) console.log(`  ${a.design}#${a.front} -> ${a.where}: ${JSON.stringify(a.changes)}${a.unsettled.length ? ` | unsettled: ${a.unsettled.join('; ')}` : ''}\n    ${a.receipt}`);
+// Own designs whose sure front read disagrees with the author's bays (the source round's opening-cols) take the read.
+const srcChecks = fs.existsSync(path.join(from, 'self-check.json')) ? JSON.parse(fs.readFileSync(path.join(from, 'self-check.json'), 'utf8')).checks ?? [] : [];
+const bays = settleBaysFromRead(fd, srcChecks);
+for (const b of bays) console.log(`  ${b.design}: ${b.receipt}`);
 const courses = courseStoreysTowardPhoto(fd, fc0.map((x: any) => x?.wallColour?.photo ?? null));
 for (const c of courses) console.log(`  ${c.design}: ${c.receipt}`);
-const intent = expandToIntent(fd);
+// Multi-front own designs: measure the front split (BAG chain vertices, strip wall gaps), recompile, then settle their
+// fronts' windows on the measured split.
+const splits = measureSplits(raw, {face, strip: JSON.parse(fs.readFileSync(path.join('scripts/block-face/faces', face, 'strip.json'), 'utf8')), fc: fc0, fd, intent: intent0});
+for (const l of splits.log) console.log(`  ${l.design}: ${l.receipt}`);
+let intent = expandToIntent(fd);
 intent.continuity = intent0.continuity;
-const run = await selfCheck(ff, intent, designOf, round, rowEaves);
+const splitApplied: typeof applied = [];
+if (splits.measured.size) {
+  const mid = await selfCheck(ff, intent, designOf, `${round}-split`, rowEaves, splits.measured);
+  const rs = mid.windows.filter(r => splits.measured.has(r.pandId));
+  for (const r of rs) console.log(`  split ${r.pandId.slice(-6)}#${r.front} ${r.widthM} m: strip ${r.strip ? `runs ${JSON.stringify(r.strip.runsM)} w${r.strip.windowM} n${r.strip.count} h ${r.strip.storeys.map(x => x ? `${x.heightShare}/${x.headShare}` : '-').join(' ')}` : '-'} | drawn ${r.drawn ? `w${r.drawn.windowM} n${r.drawn.count} h ${r.drawn.storeys.map(x => x ? `${x.heightShare}/${x.headShare}` : '-').join(' ')}` : '-'}`);
+  splitApplied.push(...settleFaceWindows(fd, houseIntents(intent), rs));
+  for (const a of splitApplied) console.log(`  ${a.design}#${a.front} -> ${a.where}: ${JSON.stringify(a.changes)}${a.unsettled.length ? ` | unsettled: ${a.unsettled.join('; ')}` : ''}`);
+  intent = expandToIntent(fd);
+  intent.continuity = intent0.continuity;
+}
+applied.push(...splitApplied);
+const run = await selfCheck(ff, intent, designOf, round, rowEaves, splits.measured);
 console.log(`${face} ${round}: ${run.checks.map(c => `${c.pass ? 'ok' : 'FAIL'} ${c.id}${c.design ? '/' + c.design : ''}`).join(' | ')}`);
 for (const c of run.checks.filter(c => c.id === 'window-size')) console.log(`  ${c.pass ? 'ok  ' : 'FAIL'} ${c.detail}`);
 
@@ -70,7 +89,7 @@ const parapetPlots = houseIntents(intent).map((h, i) => isParapetFront((h.fronts
 const v = stageVerdict({plots: ff.plots.map((p, i) => ({n: i + 1, pandId: p.pandId})), checks: run.checks, judge: samples, exposure: run.exposure, colourRatios: run.colour.ratios, parapetPlots,
   eaves: run.readings.map(r => ({pandId: r.pandId, stripM: r.stripEavesM, modelM: r.modelEavesM, bagM: ff.plots.find(p => p.pandId === r.pandId)?.eaves.bagM ?? null}))});
 const tokens = readLedger().slice(ledger0).filter(r => !r.cached).reduce((s, r) => s + r.usage.total, 0);
-fs.writeFileSync(path.join(run.dir, 'verdict.json'), JSON.stringify({face, from, verdict: v.verdict, holds: v.holds, repairs: v.repairs, applied, courses, judge: samples, tokens}, null, 1) + '\n');
+fs.writeFileSync(path.join(run.dir, 'verdict.json'), JSON.stringify({face, from, verdict: v.verdict, holds: v.holds, repairs: v.repairs, applied, bays, courses, splits: splits.log, judge: samples, tokens}, null, 1) + '\n');
 console.log(`${face}: ${v.verdict}${v.holds.length ? ` holds: ${v.holds.map(h => `${h.id} [${h.rule}] ${h.what}`).join('; ')}` : ''}\n  repairs: ${v.repairs.map(h => `${h.id} [${h.rule}] ${h.what}`).join('; ') || '-'}\n  tokens ${tokens}`);
 
 // Sheets: the judge overview, and strip | before | after at the strip's scale.
