@@ -35,8 +35,10 @@ const renders = [] as Buffer[];
 for (const f of files) { const [img] = await renderModels([{file: f}], [view]); renders.push(img); }
 await closeRenderer();
 // The strip photo cut to the same span, scaled to the frame's width.
-const px0 = sel[0].px[0], px1 = sel.at(-1)!.px[1];
-const photo = await sharp(strip.image).extract({left: px0, top: 0, width: px1 - px0, height: strip.height}).resize({width: Math.round(W * 0.6)}).png().toBuffer();
+// Spans may run past the strip's ends (helmers-79-97, ruysch-307-393: the first or last plot partly off the picture).
+const sm = await sharp(strip.image).metadata();
+const px0 = Math.max(0, sel[0].px[0]), px1 = Math.min(sm.width!, sel.at(-1)!.px[1]);
+const photo = await sharp(strip.image).extract({left: px0, top: 0, width: px1 - px0, height: Math.min(strip.height, sm.height!)}).resize({width: Math.round(W * 0.6)}).png().toBuffer();
 const pm = await sharp(photo).metadata();
 const label = (t: string, w: number) => Buffer.from(`<svg width="${w}" height="34"><rect width="100%" height="34" fill="#1f2328"/><text x="10" y="24" font-size="20" font-family="Helvetica" fill="#fff">${t}</text></svg>`);
 const tiles: sharp.OverlayOptions[] = [{input: label(`photo (rectified strip), plots ${a}-${b || a}`, W), left: 0, top: 0}, {input: photo, left: Math.round((W - pm.width!) / 2), top: 34}];
