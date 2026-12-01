@@ -1,0 +1,387 @@
+{
+ "schemaVersion": 1,
+ "id": "tuschinski",
+ "pand": "0363100012168188",
+ "brief": "scripts/landmarks/tuschinski-brief.md",
+ "signature": [
+  "towers",
+  "domes",
+  "tower-crowns",
+  "fan-railing",
+  "bow-oriel",
+  "tusk-corbels",
+  "lettering",
+  "canopy",
+  "scale-frieze",
+  "tower-oriels"
+ ],
+ "walls": [
+  {
+   "tag": "w01-297",
+   "bearing": 297,
+   "lengthM": 39.5,
+   "centre": [
+    4.8943015,
+    52.366284
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall along the Reguliersbreestraat neighbours and the courtyard; no panorama, nothing claimed"
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 19.7,
+   "centre": [
+    4.894472,
+    52.3659855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01697",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "rear-diamonds",
+     "kind": "lettering",
+     "where": "two diamond panels of turquoise glazed tile crossed by lettered bands THEATER and TUSCHINSKI, centred about 11.9 m",
+     "approxSizeM": [
+      4.5,
+      6.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01697",
+     "how": "diamond poly and band in palette green (measured tile tag) with letters() in dark"
+    },
+    {
+     "id": "rear-windows",
+     "kind": "window-shape",
+     "where": "three small windows at 5.3-7.1 m",
+     "approxSizeM": [
+      0.9,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01697",
+     "how": "framed glass"
+    },
+    {
+     "id": "rear-doors",
+     "kind": "other",
+     "where": "four orange-brown doors at the foot of the wall, 0-2.3 m",
+     "approxSizeM": [
+      1.7,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01697",
+     "how": "door slabs in palette red (measured door tag)"
+    },
+    {
+     "id": "rear-band",
+     "kind": "other",
+     "where": "dark brick band over the ground storey at about 2.9 m",
+     "approxSizeM": [
+      19.4,
+      0.22
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_01697",
+     "how": "dark course"
+    }
+   ]
+  },
+  {
+   "tag": "w03-25",
+   "bearing": 25,
+   "lengthM": 14.5,
+   "centre": [
+    4.894714,
+    52.366528
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002858_pano_0000_000014",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "towers",
+     "kind": "tower",
+     "where": "two towers flanking the recessed centre, 4.0 and 3.9 m wide, 0.28 m proud of the centre, body to 21.4 m",
+     "approxSizeM": [
+      4.0,
+      21.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "solid shafts on the BAG tower plans, the body roof cut open under them"
+    },
+    {
+     "id": "tower-crowns",
+     "kind": "other",
+     "where": "a ring of pointed fins on front and sides of each tower top, rising to the corners, tips 22.0-23.1 m",
+     "approxSizeM": [
+      4.0,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "finCrown(): six fins per face, middle 1.6 m, corners 2.7 m, from 20.4 m"
+    },
+    {
+     "id": "domes",
+     "kind": "dome",
+     "where": "set-back copper helmet dome on a fluted drum on each tower: drum 21.4-23.6 m, dome to 27.0 m, about the tower's width",
+     "approxSizeM": [
+      3.3,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_01618",
+     "how": "drum with 12 flutes, domeProfile() lathe in copper with 8 bronze meridian ribs, gilt ring"
+    },
+    {
+     "id": "lanterns-spires",
+     "kind": "dome",
+     "where": "open lantern of four leaning ribs with a gilt ring over each dome, gilt spire to about 31 m",
+     "approxSizeM": [
+      0.9,
+      4.0
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-19_03-28-47_01602",
+     "how": "four copper ribs, a gilt torus, a gilt spire and ball; the small finial figure is drawn as the ball"
+    },
+    {
+     "id": "tower-oriels",
+     "kind": "window-shape",
+     "where": "two stacked canted oriels per tower with copper/turquoise frames: 8.3-12.4 m and 13.2-16.1 m",
+     "approxSizeM": [
+      2.4,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "cantedBay outline prisms with glazed facets, mullion and transom, stepped stone aprons"
+    },
+    {
+     "id": "tower-fin-bays",
+     "kind": "window-shape",
+     "where": "angled copper-and-glass prow under the top window, 16.3-18.4 m",
+     "approxSizeM": [
+      1.9,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "small canted glazed bay with three diagonal copper ribs"
+    },
+    {
+     "id": "wave-shelves",
+     "kind": "relief",
+     "where": "ribbed corbelled 'wave' shelves over the tower doors, 3.4-4.9 m, and the stepped aprons under the lower oriels, 7.5-8.3 m",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "five (three) stacked courses, each further out"
+    },
+    {
+     "id": "pilaster-bundles",
+     "kind": "relief",
+     "where": "ribbed pilaster bundles up the four tower corners from the plinth to the crown",
+     "approxSizeM": [
+      0.6,
+      21
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "a broad strip with two narrow ribs per corner"
+    },
+    {
+     "id": "canopy",
+     "kind": "canopy",
+     "where": "dark metal canopy over the entrance with PATHE in gilt letters on its fascia, 3.4-4.0 m, about 1.5 m deep",
+     "approxSizeM": [
+      5.4,
+      0.65
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "bronze deck and fascia, gilt edge strip, letters() PATHE"
+    },
+    {
+     "id": "lettering",
+     "kind": "lettering",
+     "where": "THEATER TUSCHINSKI in gilt capitals on a dark band over the canopy, 4.45-4.9 m, 5.0 m long",
+     "approxSizeM": [
+      5.0,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "letters() 5x7 capitals stretched to the measured height (approximate font match: the real face is a decorative art-deco display letter)"
+    },
+    {
+     "id": "tusk-corbels",
+     "kind": "relief",
+     "where": "five carved tusk corbels hanging under the bow oriel, 5.0-7.9 m, with small lights between them",
+     "approxSizeM": [
+      0.56,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "tuskCorbelProfile(): tapered ribbed profile, extruded 0.56 m; four framed lights between"
+    },
+    {
+     "id": "bow-oriel",
+     "kind": "window-shape",
+     "where": "four-light bow oriel in the centre, 7.6-12.9 m, 4.6 m wide, about 1 m out",
+     "approxSizeM": [
+      4.6,
+      5.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "bowBayOutline() prism with apron and cap, glazing on four facets"
+    },
+    {
+     "id": "balcony-arch",
+     "kind": "balcony-ironwork",
+     "where": "round-arched recess with a lunette over the bow, the bow's top a balcony with a copper rail, 12.9-15.8 m",
+     "approxSizeM": [
+      3.9,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "archSlab recess and lunette, archBand ring, rail posts and top rail along the bow"
+    },
+    {
+     "id": "mask",
+     "kind": "sculpture",
+     "where": "small sculpted mask at the frieze foot over the arch, about 15.7-16.3 m",
+     "approxSizeM": [
+      0.55,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "keystone block with a flattened sphere"
+    },
+    {
+     "id": "scale-frieze",
+     "kind": "relief",
+     "where": "corbelled frieze of hanging scale-like ornament across the centre, 16.0-18.9 m",
+     "approxSizeM": [
+      6.6,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "corbelled panel with six rows of downward-pointing stone teeth, offset row by row"
+    },
+    {
+     "id": "fan-railing",
+     "kind": "balcony-ironwork",
+     "where": "openwork copper railing of scalloped fans crowning the centre, 19.4-20.85 m, with gilt drops under it",
+     "approxSizeM": [
+      6.4,
+      1.45
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "fanRailing(): five fans of five ribs with rims, posts, top and foot rails; gilt cones at the joints"
+    },
+    {
+     "id": "lamp-standards",
+     "kind": "lamp",
+     "where": "four sculpted bronze lamp standards at the tower corners on stone poster pedestals, lamps of three globes at about 7.5 m",
+     "approxSizeM": [
+      0.7,
+      8.0
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002537_pano_0000_000577",
+     "how": "pedestal with poster panel, banded bronze column, arm and three globe lamps; the sculpted figures on the columns are not drawn as figures"
+    },
+    {
+     "id": "entrance-lanterns",
+     "kind": "lamp",
+     "where": "gilt lanterns either side of the entrance, about 2.7-3.8 m",
+     "approxSizeM": [
+      0.4,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "gilt cylinder with cone cap and drop on a bronze bracket"
+    },
+    {
+     "id": "entrance-gate",
+     "kind": "other",
+     "where": "wrought-iron gate across the recessed entrance, three steps up",
+     "approxSizeM": [
+      4.8,
+      2.85
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "dark recess with bronze bars and rails; three stone steps"
+    },
+    {
+     "id": "tower-doors",
+     "kind": "other",
+     "where": "a door in each tower foot with two steps",
+     "approxSizeM": [
+      1.3,
+      2.55
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "dark leaf in a stone surround"
+    },
+    {
+     "id": "poster-cases",
+     "kind": "sign",
+     "where": "framed poster cases at the foot of the lamp standards",
+     "approxSizeM": [
+      0.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002858_pano_0000_000014",
+     "how": "dark frame with a red panel on each pedestal"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "BAG pand 0363100012168188",
+   "url": "https://api.data.amsterdam.nl/",
+   "licence": "CC0"
+  },
+  {
+   "name": "3DBAG v20250903 (LoD2.2 heights over the towers)",
+   "url": "https://3dbag.nl/",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "OpenStreetMap w267116768",
+   "url": "https://www.openstreetmap.org/way/267116768",
+   "licence": "ODbL"
+  }
+ ]
+}

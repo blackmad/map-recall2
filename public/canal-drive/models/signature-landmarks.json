@@ -5333,7 +5333,7 @@
         "sourceUrl": "https://pers.pathe.nl/koninklijk-theater-tuschinski/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+        "modifications": "Original texture-free flat-colour geometry. The Reguliersbreestraat front is measured from Gemeente Amsterdam panoramas (CC BY 4.0) on the BAG front line (CC0): two towers with stacked canted oriels, ribbed corner pilasters, wave shelves, crowns of pointed fins and set-back fluted drums under copper helmet domes with open lanterns and gilt spires; the recessed centre with canopy and PATHE, the THEATER TUSCHINSKI lettering, five tusk corbels under a four-light bow oriel, the arched balcony recess with its mask, the corbelled frieze of hanging scales and the openwork copper fan railing with gilt drops; bronze lamp standards on poster pedestals. The auditorium body behind is approximate, on the OpenStreetMap footprint. No pixels or meshes imported."
       },
       "surveyed": {
         "anchor": [
@@ -5341,20 +5341,24 @@
           52.366265889625566
         ],
         "northOffsetDegrees": 0,
-        "source": "OSM w267116768 outline and repository measured Reguliersbreestraat front; local east/south metres"
+        "source": "OSM w267116768 outline (the auditorium body) and the BAG 0363100012168188 front: towers and centre read from rectified Gemeente Amsterdam panoramas (CC BY 4.0) TMX7316010203-002858_pano_0000_000014 (2022-12-15) and TMX7316010203-002537_pano_0000_000577 (2022-04-22), tower crowns from recording_2025-06-19_03-28-47_01618 and _01602; local east/south metres. Per element in scripts/landmarks/tuschinski-inventory.json."
       },
       "spatialSuppression": false,
       "bagYear": 1922,
+      "galleryView": {
+        "theta": 2.85,
+        "phi": 1.12
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
           -26.988590240478516,
-          0,
-          -32.63243865966797
+          -3.5762786065873797e-9,
+          -32.63932800292969
         ],
         "max": [
           21.387990951538086,
-          37,
+          30.899999618530273,
           36.400760650634766
         ]
       },
@@ -5369,25 +5373,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 69.03319931030273,
-        "heightMetres": 37,
+        "widthMetres": 69.04008865356445,
+        "heightMetres": 30.899999622106552,
         "depthMetres": 48.3765811920166,
         "depthCoverage": 1.3220687942778944
       },
-      "triangles": 5270,
-      "bytes": 85620,
+      "triangles": 15072,
+      "bytes": 193588,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a0e492c256a385ac",
+        "sourceHash": "ad6f31e557e3e1a4",
         "buildVersion": 2,
-        "bytes": 22844,
-        "triangles": 948
+        "bytes": 51596,
+        "triangles": 2328
       },
       "lod2": {
-        "sourceHash": "a0e492c256a385ac",
+        "sourceHash": "ad6f31e557e3e1a4",
         "buildVersion": 6,
-        "bytes": 5060,
-        "triangles": 154
+        "bytes": 9692,
+        "triangles": 301
       }
     },
     "pathe-city": {
