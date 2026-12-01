@@ -24,11 +24,10 @@ import type { WorldDraw } from './worldRaster.ts';
 import type { Atlas } from './atlas.ts';
 import type { WallExposure } from '../look/chunkWallExposure.ts';
 import { slotMaterial, slotPickFor } from './slotMaterial.ts';
+import { GLASS_NAME, GLASS_SKY_TINT } from '../landmarks/landmarkShading.ts';
 
 /** Earth's mean radius (maplibre's MercatorCoordinate). */
 const MEAN_RADIUS_M = 6371008.8;
-const GLASS_SKY_TINT: [number, number, number] = [0.035, 0.05, 0.07];
-const GLASS_NAME = /glass|glaz|window|vitr|ruit/i;
 /** Beyond this the lod1 file (when current) stands in for the full GLB. */
 export const LOD1_M = 250;
 
@@ -136,7 +135,7 @@ export function modelDraws(g: GlbScene, M: number[], env: SurfaceEnv, name: stri
     const glass = !m.unlit && GLASS_NAME.test(m.name);
     const spec: SurfaceSpec = {
       kind: m.unlit ? 'basic' : 'lambert', color: [m.baseColor[0], m.baseColor[1], m.baseColor[2]], map,
-      emissive: glass ? [m.emissive[0] + GLASS_SKY_TINT[0], m.emissive[1] + GLASS_SKY_TINT[1], m.emissive[2] + GLASS_SKY_TINT[2]] : m.emissive,
+      emissive: glass ? [m.emissive[0] + GLASS_SKY_TINT.r, m.emissive[1] + GLASS_SKY_TINT.g, m.emissive[2] + GLASS_SKY_TINT.b] : m.emissive,
       opacity: m.alphaMode === 'BLEND' ? m.baseColor[3] : 1, alphaTest: m.alphaMode === 'MASK' ? m.alphaCutoff : undefined,
     };
     draws.push({

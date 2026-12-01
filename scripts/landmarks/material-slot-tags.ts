@@ -36,7 +36,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     stone: {slot: 'stone', measured: '#93897d', why: 'the weathered grey-buff sandstone front of 475. White reference: the fresh white trim of 473 in the same crop (cornice and rosette frieze, 85th-percentile pixels: 2023-02-20 #a9a495, 2023-01-16 #9f9a8e, 2022-04-25 #adad9b), drawn #e6e1d4. Piers 0.67-0.73, rusticated corner strips 0.57-0.66, spandrels 0.47-0.59, frieze 0.57-0.71 over the three overcast crops (TMX…002976_pano_0006_000195, …002937_pano_0009_000051, …002542_pano_0000_002566); the area-weighted front is 0.64/0.61/0.59 times the anchor. Was #cbc2a8 (0.88 of the white), which read pale cream beside the photo'},
     sandstone: {slot: 'stone', measured: '#6b6761', why: 'palette name only: the attic balustrade, pedestals, urns and the crest, dark weathered stone in every crop (attic 0.36-0.48, crest 0.34-0.40 of the 473 trim; entablature 0.42-0.56); drawn at 0.47 so the carving still reads'},
     brick: {slot: 'brick', measured: '#826b62', why: 'the dull brown brick of 473 (0.55-0.57/0.47-0.49/0.46-0.47 of its own white trim in the three crops: #5d4d45, #5a4942, #625449). Was #8a5a45, redder than the photo'},
-    glass: {slot: 'glass', measured: '#1e2022', why: 'window glass: whole windows read 0.32-0.64 of the trim, panes alone 0.31-0.51 (dark interiors below, sky above); the renderer adds a constant sky tint to glass (landmarkShading.ts GLASS_SKY_TINT), so the base is near black to land the pane near 0.35 of the frames. Was #2f3a44, which read light blue'},
+    glass: {slot: 'glass', measured: '#5a6066', why: 'window glass: whole windows read 0.32-0.64 of the trim, panes alone 0.31-0.51 (dark interiors below, sky above); the renderer adds a constant sky tint to glass (landmarkShading.ts GLASS_SKY_TINT). #1e2022 drew 0.27 of the sunlit frames in game once measured glass lost its L 0.40 floor (lane dark-glass-20261202, house:frames pane / frame 25th / 95th percentile, photo 0.44), #2a2d30 drew 0.30; the in-game pane runs about 51 + 0.57 x the tint grey (of 247), so #5a6066 to meet the photo 0.44. Was #2f3a44, which read light blue'},
   },
   'herengracht-476': {
     stone: {slot: 'stone', measured: '#aa9e90', why: 'the grey stone pilasters, entablature, plinth and stoop. White reference: the broad white window frames and surrounds of 476 itself (80th-percentile stile pixels: 2023-02-13 TMX…002966_pano_0004_000123 #747068, 2024-12-03 b_20241203_0939_Track01_Sphere_00152 #738070), drawn #ece8dc. Pilasters 0.70-0.77/0.66-0.72/0.62-0.73, entablature 0.66-0.70/0.63-0.65/0.59-0.61, ground storey 0.71/0.66/0.62. Was #b9b5a6, with the red brick beside it read near white'},
@@ -1177,6 +1177,36 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   'tweede-hugo-de-grootstraat-43': {
     sandstone: {slot: 'stucco', measured: '#b7b2a7', why: 'palette name only: the pale blinds drawn behind the glazed storey (w01-114 2019 #847f76 overcast; 2022 and 2025 curtains), not sandstone (lane hand-blocks-e-20261123)'},
+  },
+  // Lane dark-glass-20261202: glass found only by its material name (no slot extras at all; scripts/haparandaweg/build.ts writes none), tagged so it can be reskinned. No measured tint: it keeps the stock pane it drew by name.
+  'haparandaweg-65': {
+    glass: {slot: 'glass', why: 'the window glass'},
+  },
+  'haparandaweg-650-706': {
+    glass: {slot: 'glass', why: 'the window glass'},
+  },
+  'haparandaweg-708-744': {
+    glass: {slot: 'glass', why: 'the window glass'},
+  },
+  'haparandaweg-746-786': {
+    glass: {slot: 'glass', why: 'the window glass'},
+    glassRail: {slot: 'glass', why: 'the glass balcony balustrades'},
+  },
+  'haparandaweg-788-868': {
+    glass: {slot: 'glass', why: 'the window glass'},
+    glassRail: {slot: 'glass', why: 'the glass balcony balustrades'},
+  },
+  'haparandaweg-870-900': {
+    glass: {slot: 'glass', why: 'the window glass'},
+    glassS: {slot: 'glass', why: 'the pale shop and plinth glazing'},
+  },
+  'haparandaweg-902-950': {
+    glass: {slot: 'glass', why: 'the window glass'},
+    glassRail: {slot: 'glass', why: 'the glass balcony balustrades'},
+  },
+  'haparandaweg-952-1002': {
+    glass: {slot: 'glass', why: 'the window glass'},
+    glassG: {slot: 'glass', why: 'the ground-storey glazing'},
   },
 };
 

@@ -1095,8 +1095,7 @@ export interface ShopfrontIntent {
   /**
    * Lit display (PC Hooftstraat 80-112, 2026-11-22): the shop glass's measured colour where the photo shows a lit,
    * furnished display through it (warm amber, white-lit, red-lit) instead of the stock dark pane. The display panes (not
-   * the door) export as a measured glass tint (look `cityMeasuredGlassTint`: the measured hue at the stock lightness or
-   * lighter). Absent = the stock glass, byte-identical.
+   * the door) export as a measured glass tint (look `cityMeasuredGlassTint`: drawn as measured since 2026-12-01). Absent = the stock glass, byte-identical.
    */
   display?: string;
   /**

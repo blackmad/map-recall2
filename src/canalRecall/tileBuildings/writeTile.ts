@@ -24,8 +24,8 @@ import {MeshoptEncoder, MeshoptDecoder} from 'meshoptimizer';
 import {slotLayerOf, slotTintBytes} from '../look/cityLook.ts';
 import {brickLiftOn} from '../look/brickLift.ts';
 import {ruledSlotSource} from '../look/wallRule.ts';
-import {inferMaterialSlot, isMaterialSlot, linearToSrgbHex} from '../look/materialSlotInference.ts';
-import type {MaterialSlot} from '../look/palette.ts';
+import {inferMaterialSlot, isMaterialSlot, linearToSrgbHex, INFERRED_SLOT_SOURCE} from '../look/materialSlotInference.ts';
+import {glassSlotTint, type MaterialSlot} from '../look/palette.ts';
 import {metreBoxUvs} from '../../../scripts/canalhouse-recipes/export-glb.ts';
 import {det3, type BucketMap, type Mat4} from './soup.ts';
 import type {MeshTileMeta} from './schema.ts';
@@ -214,7 +214,11 @@ export function gltfSlotIneligible(m: Material | null, prim: Primitive): string 
 /** Slot + tint of a glTF material: authored extras, else inferred from its name and colour (cityLook `slotForMaterial`). */
 export function gltfSlot(m: Material): {slot: MaterialSlot; tint: string; inferred: boolean; source?: 'measured'} {
   const ex = (m.getExtras() ?? {}) as any;
-  if (isMaterialSlot(ex.materialSlot) && typeof ex.tint === 'string') return {slot: ex.materialSlot, tint: ex.tint, inferred: false, ...(ruledSlotSource(ex.materialSlot, ex.tint, ex.tintSource === 'measured' ? 'measured' : undefined) === 'measured' ? {source: 'measured' as const} : {})};
+  if (isMaterialSlot(ex.materialSlot) && typeof ex.tint === 'string') {
+    // Glass: an authored kit glass colour is drawn like a measured one, never lighter than the stock pane (palette.ts `glassSlotTint`).
+    const ruled = glassSlotTint(ex.materialSlot, ex.tint, ruledSlotSource(ex.materialSlot, ex.tint, ex.tintSource === 'measured' ? 'measured' : undefined), ex.materialSlotSource === INFERRED_SLOT_SOURCE);
+    return {slot: ex.materialSlot, tint: ruled.tint, inferred: false, ...(ruled.source === 'measured' ? {source: 'measured' as const} : {})};
+  }
   const [r, g, b] = m.getBaseColorFactor(), tint = linearToSrgbHex(r, g, b), inf = inferMaterialSlot(m.getName(), tint);
   return {slot: inf.slot, tint: inf.tint, inferred: true};
 }

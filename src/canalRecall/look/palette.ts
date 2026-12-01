@@ -1,5 +1,6 @@
 import { roofFamilyFlag, snapRoofFamily } from './calmTones';
 import { measuredSingleGainOn } from './measuredSingleGain';
+import { oklabOf } from './busyness';
 /**
  * The one palette for Canal Recall's buildings (docs/LOOK.md).
  *
@@ -560,23 +561,62 @@ export const GLASS_TINT_CELL_MEAN = (() => {
   return sum / (GLASS_TINT_CELL_W * GLASS_TINT_CELL_H);
 })();
 /**
- * Lightness floor of a measured glass colour: about the stock pane's mean as the game draws it (85,102,113 ÷ shade,
- * L 0.39). Glass colour measured from a crop is the glass under that day's sky, not a material: an overcast crop reads
- * panes near-black (Waagdragerhof's #3a4650, L 0.27), while on a ride glass shows the sky like every other window. So
- * the measured hue and saturation are kept and the lightness is max(measured, 0.40); pale reflective glass
- * (Houthavenkade's columns #8e9ea4, L 0.60) keeps its own. A 0.5 blend with the stock mean was rejected: it still
- * draws half the overcast darkness, darker than every unmeasured window beside it, which is what the user objected to.
+ * The stock (unmeasured) pane's lightness as the game draws it (85,102,113 ÷ shade, L 0.39), the floor every unmeasured
+ * window keeps. Until 2026-12-01 it was also the floor of measured glass (2026-10-14: "glass colour measured from a crop
+ * is the glass under that day's sky", so the measured hue was lifted to L 0.40); David ruled on 2026-12-01 that
+ * measured glass draws as measured (lane dark-glass-20261202): in the street panoramas panes read 0.31-0.48 of the
+ * window frames' brightness (25th / 95th percentile luma in the window: Herengracht 476 0.31, Nassaukade 310 0.40,
+ * Herengracht 475 0.44, Schuytstraat 20 0.46, Bloemgracht 160 0.48 from 25 m, blurred), the lifted and stock panes drew
+ * 0.46-0.58 in game, washing out the white frames that carry the canal-house look; measured and kit glass now draw
+ * 0.27-0.48. The stock pane stays the floor of unmeasured glass: in game it reads 0.46-0.50 of its frames, at the top of
+ * the photo range, so a window without a colour never goes black. An authored kit glass colour (a face kit's or
+ * recipe's `#2a3a42`, not measured per pand) is drawn as authored only when it reads as glass (`isGlassColour`).
  */
-export const MEASURED_GLASS_MIN_L = 0.40;
+export const STOCK_GLASS_L = 0.40;
+/** Above this OKLab chroma a colour on a glass slot is a paint, not a pane (the kit glass #2a3a42 is 0.025). */
+export const GLASS_MAX_CHROMA = 0.04;
 /**
- * A measured glass colour: hue and saturation of the authored hex at L >= MEASURED_GLASS_MIN_L, divided by the
- * measured-glass cell mean so cell x tint lands on it. Beyond the palest the full-strength pane can reach (the cell
- * mean, ~0.62 per channel) the tint is scaled down as a whole, so the hue holds.
+ * A measured glass colour: the authored hex as measured, divided by the measured-glass cell mean so cell x tint lands
+ * on it. Beyond the palest the full-strength pane can reach (the cell mean, ~0.62 per channel) the tint is scaled down
+ * as a whole, so the hue holds.
  */
 export function cityMeasuredGlassTint(hex: string): string {
-  const [h, s, l] = rgbToHsl(hexToRgb(hex)), lifted = l >= MEASURED_GLASS_MIN_L ? hexToRgb(hex) : hslToRgb([h, s, MEASURED_GLASS_MIN_L]);
-  const raw = lifted.map(v => v / (GLASS_TINT_CELL_MEAN / 255)), over = Math.max(1, ...raw.map(v => v / 255));
+  const raw = hexToRgb(hex).map(v => v / (GLASS_TINT_CELL_MEAN / 255)), over = Math.max(1, ...raw.map(v => v / 255));
   return rgbToHex(raw.map(v => Math.min(255, Math.round(v / over))) as RGB);
+}
+/** OKLab chroma of a hex colour. */
+function oklabChroma(hex: string): number {
+  const rgb = hexToRgb(hex), [, a, b] = oklabOf(rgb[0], rgb[1], rgb[2]);
+  return Math.hypot(a, b);
+}
+/**
+ * Whether an authored (kit, unmeasured) glass colour reads as a pane: low OKLab chroma (<= GLASS_MAX_CHROMA) and no
+ * lighter than STOCK_GLASS_L (HSL). A pale low-chroma one (`#ece9e0`, a shopfront white) is not a pane.
+ */
+export function isGlassColour(hex: string): boolean {
+  return oklabChroma(hex) <= GLASS_MAX_CHROMA && rgbToHsl(hexToRgb(hex))[2] <= STOCK_GLASS_L;
+}
+/**
+ * Whether an authored glass-slot colour is a door leaf or joinery colour the kit put on the glass slot: OKLab chroma
+ * above GLASS_MAX_CHROMA (the orange and brown residential doors of the Van Baerlestraat faces, iittala #c05a28 and
+ * Pearle #7a5a38, solid wood in the panoramas). Integrator ruling 2026-12-01: these draw their own colour, unchanged,
+ * because the stock pane turned the photo's wooden doors blue-grey.
+ */
+export function isJoineryColour(hex: string): boolean {
+  return oklabChroma(hex) > GLASS_MAX_CHROMA;
+}
+/**
+ * The tint source a glass slot is drawn with. Measured glass stays measured; an explicit glass slot with an authored
+ * tint (a block face's or recipe's palette glass: `materialSlot: 'glass'`, `tint`, no `materialSlotSource: 'inferred'`)
+ * is drawn as measured, at its own colour, when it reads as glass (`isGlassColour`) or is a door/joinery colour
+ * (`isJoineryColour`). A pale low-chroma authored colour, and glass found from a material name (inferred, and the
+ * landmark builders' tags, which keep `materialSlotSource: 'inferred'`), keeps the stock pane: the floor for unmeasured
+ * glass. Off the glass slot the source is unchanged.
+ */
+export function glassSlotTint(slot: string, tint: string, source: TintSource | undefined, inferred: boolean): { tint: string; source: TintSource | undefined } {
+  if (slot !== 'glass' || source === MEASURED_TINT_SOURCE || inferred) return { tint, source };
+  if (!isGlassColour(tint) && !isJoineryColour(tint)) return { tint, source };
+  return { tint: rgbToHex(hexToRgb(tint)), source: MEASURED_TINT_SOURCE };
 }
 /** Mean of the stone cell (slotCells.ts `paintStoneCanvas`: 228 +- 8 noise) as a 0..1 multiplier. */
 export const STONE_CELL_MEAN = 228 / 255;

@@ -1,7 +1,7 @@
 // node --import tsx --test src/canalRecall/look/*.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BUILDING_LOOKS, CITY_ROOF, FLAT_ROOF_GREYS, LOOK_VARIANTS, PERIOD_FROM, PERIOD_PRIORS, PERIODS, PHOTO_WALL_CELL_MEAN, ROOF_TONES, foliageDisplayHex, GROUND_TONES, hexToRgb, periodForYear, rgbToHsl, roofTone, cityTint, cityWallTint, BRICK_CELL_MEAN, GLASS_TINT_CELL_H, GLASS_TINT_CELL_MEAN, GLASS_TINT_CELL_W, cityMeasuredGlassTint, glassTintCellValue, cityMeasuredStoneTint, cityStoneTint, isMeasuredTint, STONE_CELL_MEAN } from './palette.ts';
+import { BUILDING_LOOKS, CITY_ROOF, FLAT_ROOF_GREYS, LOOK_VARIANTS, PERIOD_FROM, PERIOD_PRIORS, PERIODS, PHOTO_WALL_CELL_MEAN, ROOF_TONES, foliageDisplayHex, GROUND_TONES, hexToRgb, periodForYear, rgbToHsl, roofTone, cityTint, cityWallTint, BRICK_CELL_MEAN, GLASS_TINT_CELL_H, GLASS_TINT_CELL_MEAN, GLASS_TINT_CELL_W, cityMeasuredGlassTint, glassTintCellValue, isGlassColour, isJoineryColour, glassSlotTint, STOCK_GLASS_L, GLASS_MAX_CHROMA, cityMeasuredStoneTint, cityStoneTint, isMeasuredTint, STONE_CELL_MEAN } from './palette.ts';
 import { PARITY_TOLERANCE, faceNormal, lumaSpread, meanLuma } from './lookParityMath.ts';
 
 test('one era scheme: 1860 / 1915 / 1945, a boundary belongs to the period it opens', () => {
@@ -74,7 +74,7 @@ test('measured walls bypass the brick clamp: cell mean x tint lands on the autho
   assert.ok(afterCell(cityTint('brick', '#0a0808', 'measured')) >= 0.17);
 });
 
-test('measured glass keeps the sky: the stock pane in grey x tint draws the measured hue at L >= 0.40; unmeasured glass stays white-tinted', () => {
+test('measured glass draws as measured (2026-12-01): the stock pane in grey x tint lands on the measured colour; unmeasured glass stays white-tinted', () => {
   // The pane cell: the stock pane's gradient and streak at full strength (head 255 with the streak, sill ~103).
   let lo = 255, hi = 0;
   for (let y = 0; y < GLASS_TINT_CELL_H; y++) for (let x = 0; x < GLASS_TINT_CELL_W; x++) { const v = glassTintCellValue(x, y); lo = Math.min(lo, v); hi = Math.max(hi, v); }
@@ -91,19 +91,43 @@ test('measured glass keeps the sky: the stock pane in grey x tint draws the meas
     assert.equal(cityTint('glass', hex, null), '#ffffff');
     const tint = cityMeasuredGlassTint(hex), [h, s, l] = rgbToHsl(hexToRgb(hex)), [dh, ds, dl] = rgbToHsl(onCell(tint));
     assert.equal(cityTint('glass', hex, 'measured'), tint);
-    // Lightness floored at the stock pane's (0.40); above it the glass keeps its own (the palest, #8e9ea4 at 0.60,
-    // is scaled down to the cell's reach, within 0.025).
-    assert.ok(Math.abs(dl - Math.max(l, 0.40)) <= 0.025, `${hex} L ${dl} vs ${Math.max(l, 0.40)}`);
+    // No floor since 2026-12-01: the measured lightness holds (the palest, #8e9ea4 at 0.60, is scaled down to the
+    // cell's reach, within 0.025).
+    assert.ok(Math.abs(dl - l) <= 0.025, `${hex} L ${dl} vs ${l}`);
     // The measured hue and saturation hold.
     assert.ok(Math.min(Math.abs(dh - h), 360 - Math.abs(dh - h)) <= 4, `${hex} hue ${dh} vs ${h}`);
     assert.ok(Math.abs(ds - s) <= 0.04, `${hex} sat ${ds} vs ${s}`);
   }
-  // Above the floor and inside the cell's reach, cell x tint lands on the authored hex.
-  onCell(cityMeasuredGlassTint('#6c7f8a')).forEach((v, i) => assert.ok(Math.abs(v - hexToRgb('#6c7f8a')[i]) <= 1.5, `channel ${i}: ${v}`));
-  // Overcast-dark measured glass (the user's Waagdragerhof #3a4650) draws as light as the stock pane, in its own hue.
-  assert.ok(Math.abs(rgbToHsl(onCell(cityMeasuredGlassTint('#3a4650')))[2] - 0.40) < 0.01);
+  // Inside the cell's reach, cell x tint lands on the authored hex, dark or not.
+  for (const hex of ['#6c7f8a', '#1e2022', '#3a4650']) onCell(cityMeasuredGlassTint(hex)).forEach((v, i) => assert.ok(Math.abs(v - hexToRgb(hex)[i]) <= 1.5, `${hex} channel ${i}: ${v}`));
   // Dark and reflective glass still draw different panes.
   assert.notEqual(cityTint('glass', '#1e262c', 'measured'), cityTint('glass', '#8e9ea4', 'measured'));
+});
+
+test('authored kit glass draws its colour when it reads as glass or is a door/joinery colour; pale low-chroma colours and inferred glass keep the stock pane', () => {
+  // The face kit's dark glass and the kits' grey glass are drawn as authored.
+  for (const hex of ['#2a3a42', '#2a2a2a', '#3b4249', '#2e302d', '#4b5a6b']) {
+    assert.ok(isGlassColour(hex) && !isJoineryColour(hex), hex);
+    assert.deepEqual(glassSlotTint('glass', hex, undefined, false), { tint: hex, source: 'measured' });
+  }
+  // Door leaf and joinery colours on a glass slot (chroma > 0.04: Van Baerlestraat iittala #c05a28, Pearle #7a5a38)
+  // draw their own colour, unchanged, light or dark.
+  for (const hex of ['#5a2a22', '#c05a28', '#7a5a38', '#6a3a22', '#2f5a3a', '#b02a2a']) {
+    assert.ok(isJoineryColour(hex) && !isGlassColour(hex), hex);
+    assert.deepEqual(glassSlotTint('glass', hex, undefined, false), { tint: hex, source: 'measured' });
+  }
+  // Pale low-chroma colours (a shopfront white, a light grey) keep the stock pane.
+  for (const hex of ['#ece9e0', '#8e9ea4', '#e6e4dc']) {
+    assert.ok(!isGlassColour(hex) && !isJoineryColour(hex), hex);
+    assert.deepEqual(glassSlotTint('glass', hex, undefined, false), { tint: hex, source: undefined });
+  }
+  assert.ok(STOCK_GLASS_L === 0.40 && GLASS_MAX_CHROMA === 0.04);
+  // Measured glass is untouched (no cap: pale reflective or warm lit glass keeps its own).
+  assert.deepEqual(glassSlotTint('glass', '#8e9ea4', 'measured', false), { tint: '#8e9ea4', source: 'measured' });
+  assert.deepEqual(glassSlotTint('glass', '#e0b070', 'measured', true), { tint: '#e0b070', source: 'measured' });
+  // Inferred (found by name; builder tags keep the inferred source) and non-glass slots are unchanged.
+  assert.deepEqual(glassSlotTint('glass', '#2a3a42', undefined, true), { tint: '#2a3a42', source: undefined });
+  assert.deepEqual(glassSlotTint('brick', '#2a3a42', undefined, false), { tint: '#2a3a42', source: undefined });
 });
 
 
