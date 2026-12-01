@@ -1,0 +1,708 @@
+{
+ "street": "Egelantiersgracht",
+ "seed": "0363100012172993",
+ "members": [
+  "0363100012173184",
+  "0363100012172993"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012173184 (face continues: 169452)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012172993 (face continues: 172996)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165024",
+   "reason": "frontage 92.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012165025",
+   "reason": "frontage 93.9 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012165030",
+   "reason": "frontage 84.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012168891",
+   "reason": "frontage 84.7 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169253",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012169252"
+  },
+  {
+   "pandId": "0363100012169254",
+   "reason": "frontage 69.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169255",
+   "reason": "frontage 84.7 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169256",
+   "reason": "frontage 85.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169257",
+   "reason": "frontage 55.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169258",
+   "reason": "frontage 51.9 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169259",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012169450"
+  },
+  {
+   "pandId": "0363100012169260",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012169259"
+  },
+  {
+   "pandId": "0363100012169261",
+   "reason": "frontage 86.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169262",
+   "reason": "frontage 88.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169263",
+   "reason": "frontage 85.4 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169264",
+   "reason": "frontage 92.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169265",
+   "reason": "frontage 83.5 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169266",
+   "reason": "frontage 40.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169268",
+   "reason": "frontage 41.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169269",
+   "reason": "frontage 60.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169307",
+   "reason": "frontage 45.5 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169445",
+   "reason": "frontage 88.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169446",
+   "reason": "frontage 70.7 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169447",
+   "reason": "frontage 73.7 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169448",
+   "reason": "frontage 76.9 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169449",
+   "reason": "frontage 73.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169450",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012169452"
+  },
+  {
+   "pandId": "0363100012169451",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012169450"
+  },
+  {
+   "pandId": "0363100012169453",
+   "reason": "frontage 93.0 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169454",
+   "reason": "frontage 85.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169455",
+   "reason": "frontage 89.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169456",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169457",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172917",
+   "reason": "frontage 71.4 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172918",
+   "reason": "frontage 70.5 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172919",
+   "reason": "frontage 83.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172921",
+   "reason": "frontage 40.2 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172922",
+   "reason": "frontage 56.4 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172924",
+   "reason": "frontage 62.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172925",
+   "reason": "frontage 61.7 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172926",
+   "reason": "frontage 48.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172990",
+   "reason": "frontage 70.9 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172991",
+   "reason": "frontage 46.7 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172992",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012172993"
+  },
+  {
+   "pandId": "0363100012172994",
+   "reason": "frontage 48.4 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172995",
+   "reason": "frontage 52.5 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172997",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012172998",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012172996"
+  },
+  {
+   "pandId": "0363100012173000",
+   "reason": "frontage 35.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173001",
+   "reason": "frontage 58.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173183",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012172993"
+  },
+  {
+   "pandId": "0363100012173185",
+   "reason": "frontage 78.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173186",
+   "reason": "frontage 83.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173187",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173188",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012172996"
+  },
+  {
+   "pandId": "0363100012173189",
+   "reason": "frontage 36.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173190",
+   "reason": "frontage 31.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173191",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173192",
+   "reason": "frontage 45.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173193",
+   "reason": "frontage 50.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173194",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173195",
+   "reason": "frontage 74.0 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173204",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173205",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173303",
+   "reason": "frontage 97.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173304",
+   "reason": "frontage 101.7 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173305",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173383",
+   "reason": "frontage 105.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173384",
+   "reason": "frontage 109.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173385",
+   "reason": "frontage 93.0 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173386",
+   "reason": "frontage 95.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173387",
+   "reason": "frontage 98.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173388",
+   "reason": "frontage 101.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173391",
+   "reason": "frontage 91.5 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173564",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174965"
+  },
+  {
+   "pandId": "0363100012173565",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174967"
+  },
+  {
+   "pandId": "0363100012173567",
+   "reason": "frontage 65.9 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173615",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012173688"
+  },
+  {
+   "pandId": "0363100012173617",
+   "reason": "frontage 67.0 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173618",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012168895"
+  },
+  {
+   "pandId": "0363100012173619",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012173686"
+  },
+  {
+   "pandId": "0363100012173620",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012173687"
+  },
+  {
+   "pandId": "0363100012173621",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012571518"
+  },
+  {
+   "pandId": "0363100012173622",
+   "reason": "frontage 68.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173623",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012571519"
+  },
+  {
+   "pandId": "0363100012173624",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012173625"
+  },
+  {
+   "pandId": "0363100012173625",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012173636"
+  },
+  {
+   "pandId": "0363100012173628",
+   "reason": "frontage 84.7 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173629",
+   "reason": "frontage 84.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173630",
+   "reason": "frontage 74.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173631",
+   "reason": "frontage 74.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173637",
+   "reason": "frontage 62.0 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173638",
+   "reason": "frontage 58.2 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173685",
+   "reason": "frontage 54.4 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173689",
+   "reason": "frontage 63.4 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173690",
+   "reason": "frontage 67.2 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173691",
+   "reason": "frontage 59.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173694",
+   "reason": "frontage 65.5 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173695",
+   "reason": "frontage 65.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173696",
+   "reason": "frontage 60.0 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173697",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012168894"
+  },
+  {
+   "pandId": "0363100012173699",
+   "reason": "frontage 43.9 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173700",
+   "reason": "frontage 43.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173701",
+   "reason": "frontage 44.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173702",
+   "reason": "frontage 43.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173703",
+   "reason": "frontage 44.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012173704",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012173624"
+  },
+  {
+   "pandId": "0363100012173705",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012173624"
+  },
+  {
+   "pandId": "0363100012173706",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012173634"
+  },
+  {
+   "pandId": "0363100012173707",
+   "reason": "frontage 44.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174227",
+   "reason": "frontage 43.9 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174228",
+   "reason": "frontage 68.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174229",
+   "reason": "frontage 73.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174230",
+   "reason": "frontage 43.4 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174232",
+   "reason": "frontage 116.4 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174233",
+   "reason": "frontage 112.9 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174234",
+   "reason": "frontage 107.3 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174235",
+   "reason": "frontage 102.2 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174236",
+   "reason": "frontage 101.7 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174237",
+   "reason": "frontage 96.4 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174311",
+   "reason": "frontage 86.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174312",
+   "reason": "frontage 87.5 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174313",
+   "reason": "frontage 91.2 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174315",
+   "reason": "frontage 101.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174595",
+   "reason": "frontage 107.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174596",
+   "reason": "frontage 117.6 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174598",
+   "reason": "frontage 117.5 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174599",
+   "reason": "frontage 107.0 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174601",
+   "reason": "frontage 123.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174691",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174704"
+  },
+  {
+   "pandId": "0363100012174699",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174780"
+  },
+  {
+   "pandId": "0363100012174700",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174691"
+  },
+  {
+   "pandId": "0363100012174701",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174775"
+  },
+  {
+   "pandId": "0363100012174702",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174775"
+  },
+  {
+   "pandId": "0363100012174776",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174778"
+  },
+  {
+   "pandId": "0363100012174777",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174779"
+  },
+  {
+   "pandId": "0363100012174966",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174968"
+  },
+  {
+   "pandId": "0363100012174969",
+   "reason": "sightline to Egelantiersgracht crosses 0363100012174775"
+  },
+  {
+   "pandId": "0363100012174970",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012174971",
+   "reason": "no frontage on Egelantiersgracht: No footprint edge faces Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012176482",
+   "reason": "frontage 97.9 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012176483",
+   "reason": "frontage 98.2 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012176486",
+   "reason": "frontage 83.1 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012176491",
+   "reason": "frontage 97.7 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012176492",
+   "reason": "frontage 100.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012239606",
+   "reason": "frontage 33.2 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012253842",
+   "reason": "frontage 111.8 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012253935",
+   "reason": "frontage 64.5 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012255142",
+   "reason": "frontage 97.2 m from Egelantiersgracht"
+  },
+  {
+   "pandId": "0363100012169252",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169267",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173110",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174703",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174704",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174775",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174778",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174779",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174780",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174781",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174965",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174967",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174968",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174975",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174976",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174977",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173184",
+   "alongM": -9.64,
+   "widthM": 5.91,
+   "eavesM": 11.55,
+   "roofMaxM": 15.89,
+   "storeys3dbag": 5,
+   "builtYear": 1649,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172993",
+   "alongM": 0,
+   "widthM": 13.39,
+   "eavesM": 15.97,
+   "roofMaxM": 16.8,
+   "storeys3dbag": 0,
+   "builtYear": 1918,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

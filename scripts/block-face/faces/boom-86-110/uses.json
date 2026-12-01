@@ -1,0 +1,139 @@
+{
+ "street": "Boomstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174787",
+   "addresses": [
+    "Boomstraat 98",
+    "Boomstraat 100",
+    "Boomstraat 102",
+    "Boomstraat 104",
+    "Boomstraat 106",
+    "Boomstraat 108",
+    "Boomstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 98",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000591394"
+    },
+    {
+     "address": "Boomstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000591395"
+    },
+    {
+     "address": "Boomstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000591396"
+    },
+    {
+     "address": "Boomstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000591397"
+    },
+    {
+     "address": "Boomstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000591398"
+    },
+    {
+     "address": "Boomstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000591399"
+    },
+    {
+     "address": "Boomstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000591400"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173577",
+   "addresses": [
+    "Boomstraat 94",
+    "Boomstraat 96"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000591391"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173574",
+   "addresses": [
+    "Boomstraat 92"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010011872159"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173575",
+   "addresses": [
+    "Boomstraat 90"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 90-H",
+     "use": "kantoorfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000992666"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173583",
+   "addresses": [
+    "Boomstraat 86",
+    "Boomstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001982793"
+    },
+    {
+     "address": "Boomstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010001982794"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

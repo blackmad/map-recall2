@@ -1,0 +1,902 @@
+{
+ "street": "Oudeschans",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170901",
+   "addresses": [
+    "Oudeschans 51B",
+    "Oudeschans 51C",
+    "Oudeschans 51A",
+    "Oudeschans 53A",
+    "Oudeschans 53D",
+    "Oudeschans 53C",
+    "Oudeschans 53B",
+    "Oudeschans 55A",
+    "Oudeschans 55B",
+    "Oudeschans 55D",
+    "Oudeschans 55E",
+    "Oudeschans 55G",
+    "Oudeschans 55C",
+    "Oudeschans 55F",
+    "Oudeschans 57A",
+    "Oudeschans 57B",
+    "Oudeschans 57D",
+    "Oudeschans 57E",
+    "Oudeschans 57G",
+    "Oudeschans 57C",
+    "Oudeschans 57F",
+    "Oudeschans 59A",
+    "Oudeschans 59B",
+    "Oudeschans 59D",
+    "Oudeschans 59E",
+    "Oudeschans 59G",
+    "Oudeschans 59C",
+    "Oudeschans 59F",
+    "Oudeschans 61A",
+    "Oudeschans 61B",
+    "Oudeschans 61E",
+    "Oudeschans 61D",
+    "Oudeschans 61G",
+    "Oudeschans 61C",
+    "Oudeschans 61F",
+    "Oudeschans 63B",
+    "Oudeschans 63C",
+    "Oudeschans 63D",
+    "Oudeschans 63A",
+    "Oudeschans 65A",
+    "Oudeschans 65B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 65A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000563781"
+    },
+    {
+     "address": "Oudeschans 51B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000758700"
+    },
+    {
+     "address": "Oudeschans 53A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758701"
+    },
+    {
+     "address": "Oudeschans 53D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758704"
+    },
+    {
+     "address": "Oudeschans 55A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758705"
+    },
+    {
+     "address": "Oudeschans 55B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000758706"
+    },
+    {
+     "address": "Oudeschans 55D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758707"
+    },
+    {
+     "address": "Oudeschans 55E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000758708"
+    },
+    {
+     "address": "Oudeschans 55G",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758710"
+    },
+    {
+     "address": "Oudeschans 57A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758729"
+    },
+    {
+     "address": "Oudeschans 57B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000758730"
+    },
+    {
+     "address": "Oudeschans 57D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758731"
+    },
+    {
+     "address": "Oudeschans 57E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000758732"
+    },
+    {
+     "address": "Oudeschans 57G",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758734"
+    },
+    {
+     "address": "Oudeschans 59A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758735"
+    },
+    {
+     "address": "Oudeschans 59B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000758736"
+    },
+    {
+     "address": "Oudeschans 59D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758737"
+    },
+    {
+     "address": "Oudeschans 59E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000758738"
+    },
+    {
+     "address": "Oudeschans 59G",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758892"
+    },
+    {
+     "address": "Oudeschans 61A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758893"
+    },
+    {
+     "address": "Oudeschans 61B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000772092"
+    },
+    {
+     "address": "Oudeschans 61E",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000777980"
+    },
+    {
+     "address": "Oudeschans 61D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000777733"
+    },
+    {
+     "address": "Oudeschans 61G",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000795766"
+    },
+    {
+     "address": "Oudeschans 63B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000834400"
+    },
+    {
+     "address": "Oudeschans 63C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000836783"
+    },
+    {
+     "address": "Oudeschans 51C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000984683"
+    },
+    {
+     "address": "Oudeschans 55C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000984684"
+    },
+    {
+     "address": "Oudeschans 57C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000984685"
+    },
+    {
+     "address": "Oudeschans 59C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000984686"
+    },
+    {
+     "address": "Oudeschans 61C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000984687"
+    },
+    {
+     "address": "Oudeschans 63D",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000984759"
+    },
+    {
+     "address": "Oudeschans 65B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000984761"
+    },
+    {
+     "address": "Oudeschans 55F",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000758709"
+    },
+    {
+     "address": "Oudeschans 53C",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000758703"
+    },
+    {
+     "address": "Oudeschans 63A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000834399"
+    },
+    {
+     "address": "Oudeschans 61F",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000778011"
+    },
+    {
+     "address": "Oudeschans 51A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000758699"
+    },
+    {
+     "address": "Oudeschans 57F",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000758733"
+    },
+    {
+     "address": "Oudeschans 59F",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000758891"
+    },
+    {
+     "address": "Oudeschans 53B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000758702"
+    }
+   ],
+   "units": 41,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170911",
+   "addresses": [
+    "Oudeschans 67A",
+    "Oudeschans 67B",
+    "Oudeschans 67C",
+    "Oudeschans 67D",
+    "Oudeschans 67E",
+    "Oudeschans 67F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 67A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000767769"
+    },
+    {
+     "address": "Oudeschans 67B",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000767770"
+    },
+    {
+     "address": "Oudeschans 67C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000767771"
+    },
+    {
+     "address": "Oudeschans 67D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000767772"
+    },
+    {
+     "address": "Oudeschans 67E",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000767773"
+    },
+    {
+     "address": "Oudeschans 67F",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000767774"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571642",
+   "addresses": [
+    "Oudeschans 69A",
+    "Oudeschans 69B",
+    "Oudeschans 69C",
+    "Oudeschans 69D",
+    "Oudeschans 69E",
+    "Oudeschans 69F",
+    "Oudeschans 69G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 69B",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000767781"
+    },
+    {
+     "address": "Oudeschans 69C",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000767782"
+    },
+    {
+     "address": "Oudeschans 69D",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000767783"
+    },
+    {
+     "address": "Oudeschans 69E",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000767787"
+    },
+    {
+     "address": "Oudeschans 69F",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000767788"
+    },
+    {
+     "address": "Oudeschans 69G",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000767789"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170900",
+   "addresses": [
+    "Oudeschans 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 71",
+     "use": "woonfunctie",
+     "areaM2": 131,
+     "bagId": "0363010012061389"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170897",
+   "addresses": [
+    "Oudeschans 73",
+    "Oudeschans 73A",
+    "Oudeschans 73B",
+    "Oudeschans 73C",
+    "Oudeschans 73D",
+    "Oudeschans 73E",
+    "Oudeschans 73F",
+    "Oudeschans 73G",
+    "Oudeschans 73K",
+    "Oudeschans 73L",
+    "Oudeschans 73M",
+    "Oudeschans 73N",
+    "Oudeschans 73P",
+    "Oudeschans 73R",
+    "Oudeschans 73S",
+    "Oudeschans 73T",
+    "Oudeschans 75",
+    "Oudeschans 75A",
+    "Oudeschans 75B",
+    "Oudeschans 75C",
+    "Oudeschans 75D",
+    "Oudeschans 75E",
+    "Oudeschans 75F",
+    "Oudeschans 75G",
+    "Oudeschans 75K",
+    "Oudeschans 75L",
+    "Oudeschans 75M",
+    "Oudeschans 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 73-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767790"
+    },
+    {
+     "address": "Oudeschans 73-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767791"
+    },
+    {
+     "address": "Oudeschans 77",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000961679"
+    },
+    {
+     "address": "Oudeschans 73",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 932,
+     "bagId": "0363010000966522"
+    },
+    {
+     "address": "Oudeschans 75",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000966523"
+    },
+    {
+     "address": "Oudeschans 73A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001993848"
+    },
+    {
+     "address": "Oudeschans 73B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001993849"
+    },
+    {
+     "address": "Oudeschans 73C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001993850"
+    },
+    {
+     "address": "Oudeschans 73D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001993851"
+    },
+    {
+     "address": "Oudeschans 73E",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001993852"
+    },
+    {
+     "address": "Oudeschans 73F",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001993853"
+    },
+    {
+     "address": "Oudeschans 73G",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001993854"
+    },
+    {
+     "address": "Oudeschans 73K",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001993855"
+    },
+    {
+     "address": "Oudeschans 73L",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001993856"
+    },
+    {
+     "address": "Oudeschans 73M",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001993857"
+    },
+    {
+     "address": "Oudeschans 73N",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001993858"
+    },
+    {
+     "address": "Oudeschans 73P",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001993859"
+    },
+    {
+     "address": "Oudeschans 73R",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001993860"
+    },
+    {
+     "address": "Oudeschans 73S",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001993861"
+    },
+    {
+     "address": "Oudeschans 73T",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001993862"
+    },
+    {
+     "address": "Oudeschans 75A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001993863"
+    },
+    {
+     "address": "Oudeschans 75B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001993864"
+    },
+    {
+     "address": "Oudeschans 75C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010001993865"
+    },
+    {
+     "address": "Oudeschans 75D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001993866"
+    },
+    {
+     "address": "Oudeschans 75E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001993867"
+    },
+    {
+     "address": "Oudeschans 75F",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001993868"
+    },
+    {
+     "address": "Oudeschans 75G",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001993869"
+    },
+    {
+     "address": "Oudeschans 75K",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001993870"
+    },
+    {
+     "address": "Oudeschans 75L",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001993871"
+    },
+    {
+     "address": "Oudeschans 75M",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001993873"
+    },
+    {
+     "address": "Oudeschans 77",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 205,
+     "bagId": "0363010001993874"
+    },
+    {
+     "address": "Oudeschans 75",
+     "use": "logiesfunctie",
+     "areaM2": 2167,
+     "bagId": "0363010012086370"
+    }
+   ],
+   "units": 32,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10983173339,
+     "lngLat": [
+      4.9031302,
+      52.3703187
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "75",
+      "addr:postcode": "1011KW",
+      "addr:street": "Oudeschans",
+      "email": "info@luxurysuitesamsterdam.com",
+      "name": "Luxury Suites Amsterdam",
+      "phone": "+31 20 723 8300",
+      "stars": "5",
+      "tourism": "hotel",
+      "website": "https://www.luxurysuitesamsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182524",
+   "addresses": [
+    "Oudeschans 79A",
+    "Oudeschans 79B",
+    "Oudeschans 79C",
+    "Oudeschans 79D",
+    "Oudeschans 79E",
+    "Oudeschans 79F",
+    "Oudeschans 79G",
+    "Oudeschans 79H",
+    "Oudeschans 79L",
+    "Oudeschans 79M",
+    "Oudeschans 79N",
+    "Oudeschans 79R",
+    "Oudeschans 79S",
+    "Oudeschans 79T",
+    "Oudeschans 79K",
+    "Oudeschans 81A",
+    "Oudeschans 81B",
+    "Oudeschans 81C",
+    "Oudeschans 81D",
+    "Oudeschans 81E",
+    "Oudeschans 81F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 79A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000953789"
+    },
+    {
+     "address": "Oudeschans 79B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000953790"
+    },
+    {
+     "address": "Oudeschans 79C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000953791"
+    },
+    {
+     "address": "Oudeschans 79D",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000953792"
+    },
+    {
+     "address": "Oudeschans 79E",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000953793"
+    },
+    {
+     "address": "Oudeschans 79F",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000953794"
+    },
+    {
+     "address": "Oudeschans 79G",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000953795"
+    },
+    {
+     "address": "Oudeschans 79H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000953796"
+    },
+    {
+     "address": "Oudeschans 79L",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000953798"
+    },
+    {
+     "address": "Oudeschans 79M",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000953799"
+    },
+    {
+     "address": "Oudeschans 79N",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000953800"
+    },
+    {
+     "address": "Oudeschans 79R",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000953802"
+    },
+    {
+     "address": "Oudeschans 79S",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000953803"
+    },
+    {
+     "address": "Oudeschans 79T",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000953804"
+    },
+    {
+     "address": "Oudeschans 81A",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000953805"
+    },
+    {
+     "address": "Oudeschans 81B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000953806"
+    },
+    {
+     "address": "Oudeschans 81C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000953807"
+    },
+    {
+     "address": "Oudeschans 81D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000953808"
+    },
+    {
+     "address": "Oudeschans 81E",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000953809"
+    },
+    {
+     "address": "Oudeschans 81F",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000953810"
+    },
+    {
+     "address": "Oudeschans 79K",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010002002042"
+    }
+   ],
+   "units": 21,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182527",
+   "addresses": [
+    "Oudeschans 83"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 83",
+     "use": "industriefunctie",
+     "areaM2": 895,
+     "bagId": "0363010000767794"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182526",
+   "addresses": [
+    "Oudeschans 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 85",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000767795"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182529",
+   "addresses": [
+    "Oudeschans 87",
+    "Oudeschans 87A",
+    "Oudeschans 87B",
+    "Oudeschans 87C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 87-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 275,
+     "bagId": "0363010000953497"
+    },
+    {
+     "address": "Oudeschans 87A",
+     "use": "woonfunctie",
+     "areaM2": 130,
+     "bagId": "0363010012133805"
+    },
+    {
+     "address": "Oudeschans 87B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010012133806"
+    },
+    {
+     "address": "Oudeschans 87C",
+     "use": "woonfunctie",
+     "areaM2": 109,
+     "bagId": "0363010012133807"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

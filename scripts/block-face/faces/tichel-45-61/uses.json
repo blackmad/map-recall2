@@ -1,0 +1,105 @@
+{
+ "street": "Tichelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169420",
+   "addresses": [
+    "Tichelstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 45-H",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000962257"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168903",
+   "addresses": [
+    "Tichelstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 47-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000827530"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168901",
+   "addresses": [
+    "Tichelstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000827533"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169488",
+   "addresses": [
+    "Tichelstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000827534"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169495",
+   "addresses": [
+    "Tichelstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 57-H",
+     "use": "kantoorfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001172308"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169485",
+   "addresses": [
+    "Tichelstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000967366"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

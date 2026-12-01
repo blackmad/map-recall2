@@ -1,0 +1,849 @@
+{
+ "street": "Tweede Egelantiersdwarsstraat",
+ "seed": "0363100012168838",
+ "members": [
+  "0363100012172622",
+  "0363100012172621",
+  "0363100012172609",
+  "0363100012168838"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012172622 (face continues: 172617)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012168838 (face continues: 168853)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165000",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172615"
+  },
+  {
+   "pandId": "0363100012168763",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168764",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168765",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172615"
+  },
+  {
+   "pandId": "0363100012168766",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012168765"
+  },
+  {
+   "pandId": "0363100012168799",
+   "reason": "frontage 64.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168800",
+   "reason": "frontage 54.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168803",
+   "reason": "frontage 56.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168804",
+   "reason": "frontage 59.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168805",
+   "reason": "frontage 34.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168814",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012168815"
+  },
+  {
+   "pandId": "0363100012168815",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012168838"
+  },
+  {
+   "pandId": "0363100012168840",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012168843"
+  },
+  {
+   "pandId": "0363100012168842",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012168840"
+  },
+  {
+   "pandId": "0363100012168847",
+   "reason": "frontage 56.5 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168849",
+   "reason": "frontage 33.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168851",
+   "reason": "frontage 39.0 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168886",
+   "reason": "frontage 46.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168887",
+   "reason": "frontage 35.3 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168888",
+   "reason": "frontage 41.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168889",
+   "reason": "frontage 30.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168890",
+   "reason": "frontage 75.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168891",
+   "reason": "frontage 97.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168892",
+   "reason": "frontage 54.3 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168893",
+   "reason": "frontage 52.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168894",
+   "reason": "frontage 61.3 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168895",
+   "reason": "frontage 69.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168657",
+   "reason": "frontage 90.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168690",
+   "reason": "frontage 116.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168691",
+   "reason": "frontage 113.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168692",
+   "reason": "frontage 104.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168693",
+   "reason": "frontage 101.0 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168694",
+   "reason": "frontage 95.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168750",
+   "reason": "frontage 66.0 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168760",
+   "reason": "frontage 80.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168761",
+   "reason": "frontage 84.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168762",
+   "reason": "frontage 63.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168808",
+   "reason": "frontage 64.3 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168809",
+   "reason": "frontage 64.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168810",
+   "reason": "frontage 54.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168811",
+   "reason": "frontage 51.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168839",
+   "reason": "frontage 51.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168841",
+   "reason": "frontage 57.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168845",
+   "reason": "frontage 42.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168846",
+   "reason": "frontage 34.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168852",
+   "reason": "frontage 36.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168896",
+   "reason": "frontage 35.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168897",
+   "reason": "frontage 37.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172585",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172879"
+  },
+  {
+   "pandId": "0363100012172594",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172588"
+  },
+  {
+   "pandId": "0363100012172595",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172587"
+  },
+  {
+   "pandId": "0363100012172596",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172585"
+  },
+  {
+   "pandId": "0363100012172602",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172603",
+   "reason": "frontage 32.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172604",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172605",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172606",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172607"
+  },
+  {
+   "pandId": "0363100012172607",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172611"
+  },
+  {
+   "pandId": "0363100012172610",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172611",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172613"
+  },
+  {
+   "pandId": "0363100012172613",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172891"
+  },
+  {
+   "pandId": "0363100012172615",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172616",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172615"
+  },
+  {
+   "pandId": "0363100012172618",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172610"
+  },
+  {
+   "pandId": "0363100012172620",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172610"
+  },
+  {
+   "pandId": "0363100012172666",
+   "reason": "frontage 50.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169089",
+   "reason": "frontage 73.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170048",
+   "reason": "frontage 98.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170051",
+   "reason": "frontage 93.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170052",
+   "reason": "frontage 78.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170099",
+   "reason": "frontage 108.0 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170100",
+   "reason": "frontage 120.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170162",
+   "reason": "frontage 103.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170163",
+   "reason": "frontage 83.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170164",
+   "reason": "frontage 82.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170165",
+   "reason": "frontage 78.5 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170167",
+   "reason": "frontage 79.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170173",
+   "reason": "frontage 69.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170180",
+   "reason": "frontage 58.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172589",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172586"
+  },
+  {
+   "pandId": "0363100012172593",
+   "reason": "frontage 35.0 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172608",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012168814"
+  },
+  {
+   "pandId": "0363100012172612",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012168814"
+  },
+  {
+   "pandId": "0363100012172614",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172617"
+  },
+  {
+   "pandId": "0363100012172619",
+   "reason": "frontage 44.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172667",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172879"
+  },
+  {
+   "pandId": "0363100012172668",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172667"
+  },
+  {
+   "pandId": "0363100012172669",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172667"
+  },
+  {
+   "pandId": "0363100012172670",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172667"
+  },
+  {
+   "pandId": "0363100012172671",
+   "reason": "frontage 34.5 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172693",
+   "reason": "frontage 32.3 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172866",
+   "reason": "frontage 36.5 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172873",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172585"
+  },
+  {
+   "pandId": "0363100012172877",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172875"
+  },
+  {
+   "pandId": "0363100012172879",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172881",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172692"
+  },
+  {
+   "pandId": "0363100012172885",
+   "reason": "frontage 41.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172890",
+   "reason": "frontage 35.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172891",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172892",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172900",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172875"
+  },
+  {
+   "pandId": "0363100012172902",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172875"
+  },
+  {
+   "pandId": "0363100012172672",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172878"
+  },
+  {
+   "pandId": "0363100012172673",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172672"
+  },
+  {
+   "pandId": "0363100012172674",
+   "reason": "frontage 32.3 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172675",
+   "reason": "frontage 41.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172676",
+   "reason": "frontage 37.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172694",
+   "reason": "frontage 38.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172864",
+   "reason": "frontage 45.3 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172865",
+   "reason": "frontage 38.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172867",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172586"
+  },
+  {
+   "pandId": "0363100012172868",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172586"
+  },
+  {
+   "pandId": "0363100012172869",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172586"
+  },
+  {
+   "pandId": "0363100012172870",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172871"
+  },
+  {
+   "pandId": "0363100012172871",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172878"
+  },
+  {
+   "pandId": "0363100012172876",
+   "reason": "frontage 43.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172878",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172882",
+   "reason": "frontage 50.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172883",
+   "reason": "frontage 47.0 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172884",
+   "reason": "frontage 43.0 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172886",
+   "reason": "frontage 77.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172887",
+   "reason": "frontage 73.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172888",
+   "reason": "frontage 68.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172889",
+   "reason": "frontage 58.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172893",
+   "reason": "frontage 30.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172895",
+   "reason": "frontage 31.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172896",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172589"
+  },
+  {
+   "pandId": "0363100012172898",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172878"
+  },
+  {
+   "pandId": "0363100012172901",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172874"
+  },
+  {
+   "pandId": "0363100012172903",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172953"
+  },
+  {
+   "pandId": "0363100012172954",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172953"
+  },
+  {
+   "pandId": "0363100012172974",
+   "reason": "frontage 32.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173355",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172617"
+  },
+  {
+   "pandId": "0363100012173423",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172610"
+  },
+  {
+   "pandId": "0363100012173424",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172610"
+  },
+  {
+   "pandId": "0363100012173616",
+   "reason": "frontage 59.5 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173617",
+   "reason": "frontage 65.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173618",
+   "reason": "frontage 70.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173619",
+   "reason": "frontage 79.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173620",
+   "reason": "frontage 84.5 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173621",
+   "reason": "frontage 89.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173626",
+   "reason": "frontage 66.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173627",
+   "reason": "frontage 73.5 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173628",
+   "reason": "frontage 90.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173629",
+   "reason": "frontage 103.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173686",
+   "reason": "frontage 79.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173687",
+   "reason": "frontage 84.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173692",
+   "reason": "frontage 46.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173693",
+   "reason": "frontage 56.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173694",
+   "reason": "frontage 85.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173695",
+   "reason": "frontage 90.3 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173697",
+   "reason": "frontage 66.0 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173698",
+   "reason": "frontage 51.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173702",
+   "reason": "frontage 74.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173703",
+   "reason": "frontage 79.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174230",
+   "reason": "frontage 56.0 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174502",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174503",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174690",
+   "reason": "frontage 35.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174692",
+   "reason": "frontage 34.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174693",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174694",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174695",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174696",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174781",
+   "reason": "frontage 62.0 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174965",
+   "reason": "frontage 66.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174966",
+   "reason": "frontage 61.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174968",
+   "reason": "frontage 57.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174972",
+   "reason": "frontage 35.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174974",
+   "reason": "frontage 40.7 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174975",
+   "reason": "frontage 44.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172952",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172872"
+  },
+  {
+   "pandId": "0363100012173421",
+   "reason": "frontage 61.9 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173422",
+   "reason": "frontage 54.3 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174044",
+   "reason": "frontage 82.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174045",
+   "reason": "frontage 79.1 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174051",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174062",
+   "reason": "frontage 60.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174976",
+   "reason": "frontage 47.6 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174977",
+   "reason": "frontage 52.8 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174978",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012165000"
+  },
+  {
+   "pandId": "0363100012174979",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012165000"
+  },
+  {
+   "pandId": "0363100012174981",
+   "reason": "no frontage on Tweede Egelantiersdwarsstraat: No footprint edge faces Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174982",
+   "reason": "frontage 61.3 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174983",
+   "reason": "frontage 67.2 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012243821",
+   "reason": "frontage 53.4 m from Tweede Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012252789",
+   "reason": "sightline to Tweede Egelantiersdwarsstraat crosses 0363100012172878"
+  },
+  {
+   "pandId": "0363100012168843",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168844",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172584",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172587",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172588",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172592",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172692",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172875",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172953",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172622",
+   "alongM": -14.53,
+   "widthM": 3.73,
+   "eavesM": 10.85,
+   "roofMaxM": 12.92,
+   "storeys3dbag": 3,
+   "builtYear": 1916,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172621",
+   "alongM": -9.99,
+   "widthM": 5.36,
+   "eavesM": 11.83,
+   "roofMaxM": 11.86,
+   "storeys3dbag": 4,
+   "builtYear": 1996,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172609",
+   "alongM": -5.43,
+   "widthM": 3.75,
+   "eavesM": 10.78,
+   "roofMaxM": 13.36,
+   "storeys3dbag": 4,
+   "builtYear": 1918,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168838",
+   "alongM": 0,
+   "widthM": 7.12,
+   "eavesM": 13.45,
+   "roofMaxM": 16.03,
+   "storeys3dbag": 5,
+   "builtYear": 1904,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,438 @@
+{
+ "street": "Egelantiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173706",
+   "addresses": [
+    "Egelantiersstraat 21",
+    "Egelantiersstraat 23A",
+    "Egelantiersstraat 23B",
+    "Egelantiersstraat 23C",
+    "Egelantiersstraat 23D",
+    "Egelantiersstraat 23E",
+    "Egelantiersstraat 23F",
+    "Egelantiersstraat 23G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000629405"
+    },
+    {
+     "address": "Egelantiersstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000629407"
+    },
+    {
+     "address": "Egelantiersstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000988506"
+    },
+    {
+     "address": "Egelantiersstraat 23C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000988507"
+    },
+    {
+     "address": "Egelantiersstraat 23D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000988508"
+    },
+    {
+     "address": "Egelantiersstraat 23E",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000988509"
+    },
+    {
+     "address": "Egelantiersstraat 23F",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000988510"
+    },
+    {
+     "address": "Egelantiersstraat 23G",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000988511"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13305096568,
+     "lngLat": [
+      4.8838797,
+      52.3769684
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173615",
+   "addresses": [
+    "Egelantiersstraat 25B",
+    "Egelantiersstraat 25C",
+    "Egelantiersstraat 25D",
+    "Egelantiersstraat 25A",
+    "Egelantiersstraat 27A",
+    "Egelantiersstraat 27B",
+    "Egelantiersstraat 27C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 25B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000629410"
+    },
+    {
+     "address": "Egelantiersstraat 25C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000629411"
+    },
+    {
+     "address": "Egelantiersstraat 25D",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000629412"
+    },
+    {
+     "address": "Egelantiersstraat 27A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000629414"
+    },
+    {
+     "address": "Egelantiersstraat 27B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000629415"
+    },
+    {
+     "address": "Egelantiersstraat 27C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000629416"
+    },
+    {
+     "address": "Egelantiersstraat 25A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000629409"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173623",
+   "addresses": [
+    "Egelantiersstraat 29"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 161,
+     "bagId": "0363010000629418"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173621",
+   "addresses": [
+    "Egelantiersstraat 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000629419"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173620",
+   "addresses": [
+    "Egelantiersstraat 33"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000629420"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173619",
+   "addresses": [
+    "Egelantiersstraat 35"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 35-H",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010000629421"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173618",
+   "addresses": [
+    "Egelantiersstraat 39",
+    "Egelantiersstraat 41"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 39",
+     "use": "industriefunctie",
+     "areaM2": 38,
+     "bagId": "0363010000629424"
+    },
+    {
+     "address": "Egelantiersstraat 41-H",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010000979168"
+    },
+    {
+     "address": "Egelantiersstraat 41-3",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000970693"
+    },
+    {
+     "address": "Egelantiersstraat 39",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012119398"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173697",
+   "addresses": [
+    "Egelantiersstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010002005040"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168894",
+   "addresses": [
+    "Egelantiersstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 36-H",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000628998"
+    },
+    {
+     "address": "Egelantiersstraat 49-H",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000965020"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173693",
+   "addresses": [
+    "Egelantiersstraat 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000629440"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173698",
+   "addresses": [
+    "Egelantiersstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000629442"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173692",
+   "addresses": [
+    "Egelantiersstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000629447"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168896",
+   "addresses": [
+    "Egelantiersstraat 57A",
+    "Egelantiersstraat 57B",
+    "Egelantiersstraat 59B",
+    "Egelantiersstraat 59A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 59B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000629455"
+    },
+    {
+     "address": "Egelantiersstraat 59A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000629454"
+    },
+    {
+     "address": "Egelantiersstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000629450"
+    },
+    {
+     "address": "Egelantiersstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000629451"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172877",
+   "addresses": [
+    "Egelantiersstraat 61A",
+    "Egelantiersstraat 61B",
+    "Egelantiersstraat 61C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000629458"
+    },
+    {
+     "address": "Egelantiersstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000629459"
+    },
+    {
+     "address": "Egelantiersstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000629462"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172900",
+   "addresses": [
+    "Egelantiersstraat 63A",
+    "Egelantiersstraat 63B",
+    "Egelantiersstraat 63C",
+    "Egelantiersstraat 63D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 63A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000629463"
+    },
+    {
+     "address": "Egelantiersstraat 63B",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000629464"
+    },
+    {
+     "address": "Egelantiersstraat 63C",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000629465"
+    },
+    {
+     "address": "Egelantiersstraat 63D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000629466"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

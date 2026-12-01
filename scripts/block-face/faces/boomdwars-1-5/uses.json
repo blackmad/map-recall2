@@ -1,0 +1,93 @@
+{
+ "street": "Eerste Boomdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173121",
+   "addresses": [
+    "Eerste Boomdwarsstraat 1B",
+    "Eerste Boomdwarsstraat 1C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 1B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000544027"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 1C",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000544028"
+    },
+    {
+     "address": "Lindenstraat 41",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 167,
+     "bagId": "0363010000725184"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172943",
+   "addresses": [
+    "Eerste Boomdwarsstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000544025"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172936",
+   "addresses": [
+    "Eerste Boomdwarsstraat 3B",
+    "Eerste Boomdwarsstraat 3A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000953322"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000953323"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172937",
+   "addresses": [
+    "Eerste Boomdwarsstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010001170215"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

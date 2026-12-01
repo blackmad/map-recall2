@@ -1,0 +1,199 @@
+{
+ "street": "Eerste Tuindwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169255",
+   "addresses": [
+    "Eerste Tuindwarsstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 16-H",
+     "use": "winkelfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000548621"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12620494348,
+     "lngLat": [
+      4.8837524,
+      52.3774101
+     ],
+     "tags": {
+      "name": "Smörgåsbord",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169264",
+   "addresses": [
+    "Eerste Tuindwarsstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 14-H",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000548611"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012255142",
+   "addresses": [
+    "Eerste Tuindwarsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000775875"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174235",
+   "addresses": [
+    "Eerste Tuindwarsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000548607"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174234",
+   "addresses": [
+    "Eerste Tuindwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000548601"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174233",
+   "addresses": [
+    "Eerste Tuindwarsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 6-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000548596"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174596",
+   "addresses": [
+    "Eerste Tuindwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 4-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000548592"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174601",
+   "addresses": [
+    "Eerste Tuindwarsstraat 2A",
+    "Eerste Tuindwarsstraat 2B",
+    "Eerste Tuindwarsstraat 2C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 2A",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000548572"
+    },
+    {
+     "address": "Eerste Tuindwarsstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001009543"
+    },
+    {
+     "address": "Eerste Tuindwarsstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001009544"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11237972779,
+     "lngLat": [
+      4.8835582,
+      52.3777643
+     ],
+     "tags": {
+      "addr:housenumber": "2A",
+      "addr:street": "Eerste Tuindwarsstraat",
+      "amenity": "cafe",
+      "check_date": "2025-09-28",
+      "check_date:diet:vegan": "2025-09-28",
+      "check_date:diet:vegetarian": "2025-09-28",
+      "check_date:opening_hours": "2025-09-28",
+      "cuisine": "coffee_shop",
+      "diet:vegan": "only",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "Margo's",
+      "opening_hours": "Mo-Fr 09:00-16:00; Sa,Su 09:00-17:00",
+      "outdoor_seating": "sidewalk",
+      "payment:cash": "no",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "website": "https://www.margosamsterdam.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

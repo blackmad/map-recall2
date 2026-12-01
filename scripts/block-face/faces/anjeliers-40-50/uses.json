@@ -1,0 +1,151 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173198",
+   "addresses": [
+    "Anjeliersstraat 50",
+    "Anjeliersstraat 50B",
+    "Anjeliersstraat 50F",
+    "Anjeliersstraat 50C",
+    "Anjeliersstraat 50D",
+    "Anjeliersstraat 50E",
+    "Anjeliersstraat 50A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 50-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000569821"
+    },
+    {
+     "address": "Anjeliersstraat 50-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000949677"
+    },
+    {
+     "address": "Anjeliersstraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010011910634"
+    },
+    {
+     "address": "Anjeliersstraat 50F",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010011910635"
+    },
+    {
+     "address": "Anjeliersstraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010011910636"
+    },
+    {
+     "address": "Anjeliersstraat 50D",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010011910637"
+    },
+    {
+     "address": "Anjeliersstraat 50E",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010011910638"
+    },
+    {
+     "address": "Anjeliersstraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010011915079"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173199",
+   "addresses": [
+    "Anjeliersstraat 48A",
+    "Anjeliersstraat 48B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000569818"
+    },
+    {
+     "address": "Anjeliersstraat 48B",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000569819"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173200",
+   "addresses": [
+    "Anjeliersstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 46-H",
+     "use": "industriefunctie",
+     "areaM2": 76,
+     "bagId": "0363010000569815"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173201",
+   "addresses": [
+    "Anjeliersstraat 42",
+    "Anjeliersstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000957752"
+    },
+    {
+     "address": "Anjeliersstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000978840"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173404",
+   "addresses": [
+    "Anjeliersstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000941580"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

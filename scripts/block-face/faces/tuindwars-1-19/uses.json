@@ -1,0 +1,162 @@
+{
+ "street": "Eerste Tuindwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174515",
+   "addresses": [
+    "Eerste Tuindwarsstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012067036"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11237978556,
+     "lngLat": [
+      4.8837025,
+      52.3777885
+     ],
+     "tags": {
+      "addr:housenumber": "1",
+      "addr:street": "Eerste Tuindwarsstraat",
+      "check_date": "2024-05-20",
+      "name": "Tableware",
+      "opening_hours": "Mo,Su off; Tu-Sa 11:00-17:00",
+      "shop": "houseware",
+      "website": "https://www.tableware.amsterdam/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174514",
+   "addresses": [
+    "Eerste Tuindwarsstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000992964"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174595",
+   "addresses": [
+    "Eerste Tuindwarsstraat 5",
+    "Eerste Tuindwarsstraat 7A",
+    "Eerste Tuindwarsstraat 7B",
+    "Eerste Tuindwarsstraat 9A",
+    "Eerste Tuindwarsstraat 9C",
+    "Eerste Tuindwarsstraat 9B",
+    "Eerste Tuindwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000548595"
+    },
+    {
+     "address": "Eerste Tuindwarsstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000548600"
+    },
+    {
+     "address": "Eerste Tuindwarsstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000548604"
+    },
+    {
+     "address": "Eerste Tuindwarsstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000548606"
+    },
+    {
+     "address": "Eerste Tuindwarsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000548610"
+    },
+    {
+     "address": "Eerste Tuindwarsstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000548605"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174236",
+   "addresses": [
+    "Eerste Tuindwarsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000548615"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174237",
+   "addresses": [
+    "Eerste Tuindwarsstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000548624"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174313",
+   "addresses": [
+    "Eerste Tuindwarsstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Tuindwarsstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000548626"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

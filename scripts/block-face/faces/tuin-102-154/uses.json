@@ -1,0 +1,224 @@
+{
+ "street": "Tuinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172585",
+   "addresses": [
+    "Tuinstraat 146",
+    "Tuinstraat 148",
+    "Tuinstraat 150",
+    "Tuinstraat 152",
+    "Tuinstraat 154"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 146",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000832142"
+    },
+    {
+     "address": "Tuinstraat 148",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000832143"
+    },
+    {
+     "address": "Tuinstraat 150",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000832144"
+    },
+    {
+     "address": "Tuinstraat 152",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000832145"
+    },
+    {
+     "address": "Tuinstraat 154",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000832147"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172873",
+   "addresses": [
+    "Tuinstraat 142",
+    "Tuinstraat 144"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 142-H",
+     "use": "industriefunctie",
+     "areaM2": 97,
+     "bagId": "0363010000832134"
+    },
+    {
+     "address": "Tuinstraat 144-H",
+     "use": "industriefunctie",
+     "areaM2": 92,
+     "bagId": "0363010000832138"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12271352104,
+     "lngLat": [
+      4.8823124,
+      52.377092
+     ],
+     "tags": {
+      "amenity": "arts_centre",
+      "name": "Studio Nelson Carrilho"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172596",
+   "addresses": [
+    "Tuinstraat 106",
+    "Tuinstraat 108",
+    "Tuinstraat 110",
+    "Tuinstraat 112",
+    "Tuinstraat 114",
+    "Tuinstraat 116",
+    "Tuinstraat 118",
+    "Tuinstraat 120"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000832085"
+    },
+    {
+     "address": "Tuinstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000832087"
+    },
+    {
+     "address": "Tuinstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000832098"
+    },
+    {
+     "address": "Tuinstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000832091"
+    },
+    {
+     "address": "Tuinstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000832092"
+    },
+    {
+     "address": "Tuinstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000832099"
+    },
+    {
+     "address": "Tuinstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000832089"
+    },
+    {
+     "address": "Tuinstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000832096"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172666",
+   "addresses": [
+    "Tuinstraat 104"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 104-H",
+     "use": "industriefunctie",
+     "areaM2": 84,
+     "bagId": "0363010000967434"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168847",
+   "addresses": [
+    "Tuinstraat 102A",
+    "Tuinstraat 102B",
+    "Tuinstraat 102C",
+    "Tuinstraat 102D",
+    "Tuinstraat 102E",
+    "Tuinstraat 102F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 102A",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001018424"
+    },
+    {
+     "address": "Tuinstraat 102B",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001018425"
+    },
+    {
+     "address": "Tuinstraat 102C",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001018426"
+    },
+    {
+     "address": "Tuinstraat 102D",
+     "use": "woonfunctie",
+     "areaM2": 23,
+     "bagId": "0363010001018427"
+    },
+    {
+     "address": "Tuinstraat 102E",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001018428"
+    },
+    {
+     "address": "Tuinstraat 102F",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010001018429"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

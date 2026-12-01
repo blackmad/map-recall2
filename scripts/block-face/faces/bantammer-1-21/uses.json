@@ -1,0 +1,176 @@
+{
+ "street": "Buiten Bantammerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182189",
+   "addresses": [
+    "Buiten Bantammerstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Bantammerstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010000597489"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182192",
+   "addresses": [
+    "Buiten Bantammerstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Bantammerstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 182,
+     "bagId": "0363010000597491"
+    },
+    {
+     "address": "Buiten Bantammerstraat 3-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000597492"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182191",
+   "addresses": [
+    "Buiten Bantammerstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Bantammerstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000597493"
+    },
+    {
+     "address": "Buiten Bantammerstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012604565"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170454",
+   "addresses": [
+    "Buiten Bantammerstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Bantammerstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 177,
+     "bagId": "0363010000597496"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170455",
+   "addresses": [
+    "Buiten Bantammerstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Bantammerstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012061212"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170449",
+   "addresses": [
+    "Buiten Bantammerstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Bantammerstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000954136"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170448",
+   "addresses": [
+    "Buiten Bantammerstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Buiten Bantammerstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 217,
+     "bagId": "0363010000597510"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165750",
+   "addresses": [
+    "Buiten Bantammerstraat 15",
+    "Buiten Bantammerstraat 17",
+    "Buiten Bantammerstraat 19",
+    "Buiten Bantammerstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnenkant 17",
+     "use": "woonfunctie",
+     "areaM2": 267,
+     "bagId": "0363010000586890"
+    },
+    {
+     "address": "Buiten Bantammerstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000597511"
+    },
+    {
+     "address": "Buiten Bantammerstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000597512"
+    },
+    {
+     "address": "Buiten Bantammerstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000597513"
+    },
+    {
+     "address": "Buiten Bantammerstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000597514"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

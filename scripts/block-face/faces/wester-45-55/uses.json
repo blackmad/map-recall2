@@ -1,0 +1,104 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172741",
+   "addresses": [
+    "Westerstraat 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 45-H",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010000866109"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11473282186,
+     "lngLat": [
+      4.8855634,
+      52.3787082
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11002",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.1
+    },
+    {
+     "type": "node",
+     "id": 11726997641,
+     "lngLat": [
+      4.885543,
+      52.3786967
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "10",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172117",
+   "addresses": [
+    "Westerstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 49-H",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010000866114"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172743",
+   "addresses": [
+    "Westerstraat 53",
+    "Westerstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 55",
+     "use": "winkelfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012162513"
+    },
+    {
+     "address": "Westerstraat 53-H",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000866121"
+    },
+    {
+     "address": "Westerstraat 55-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000866126"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,1168 @@
+{
+ "street": "Oudeschans",
+ "seed": "0363100012170901",
+ "members": [
+  "0363100012170901",
+  "0363100012170911",
+  "0363100012571642",
+  "0363100012170900",
+  "0363100012170897",
+  "0363100012182524",
+  "0363100012182527",
+  "0363100012182526",
+  "0363100012182529"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012170901 (face continues: 165625)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012182529 (face continues: 182528)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165554",
+   "reason": "frontage 118.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012164955",
+   "reason": "frontage 80.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012164957",
+   "reason": "frontage 70.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012165559",
+   "reason": "frontage 166.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012165615",
+   "reason": "frontage 97.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170308",
+   "reason": "frontage 171.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170309",
+   "reason": "frontage 71.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170310",
+   "reason": "sightline to Oudeschans crosses 0363100012182065"
+  },
+  {
+   "pandId": "0363100012170311",
+   "reason": "frontage 41.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170312",
+   "reason": "frontage 41.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170313",
+   "reason": "frontage 171.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170314",
+   "reason": "frontage 152.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170315",
+   "reason": "frontage 183.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170316",
+   "reason": "frontage 153.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170318",
+   "reason": "frontage 188.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170319",
+   "reason": "frontage 189.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170320",
+   "reason": "frontage 71.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170367",
+   "reason": "frontage 90.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170368",
+   "reason": "frontage 71.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170369",
+   "reason": "frontage 41.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170370",
+   "reason": "frontage 235.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170371",
+   "reason": "frontage 155.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170444",
+   "reason": "sightline to Oudeschans crosses 0363100012170446"
+  },
+  {
+   "pandId": "0363100012165555",
+   "reason": "frontage 108.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012165556",
+   "reason": "frontage 114.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012165623",
+   "reason": "frontage 31.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170898",
+   "reason": "frontage 86.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170912",
+   "reason": "frontage 75.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170913",
+   "reason": "frontage 32.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170914",
+   "reason": "frontage 70.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171306",
+   "reason": "frontage 85.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171307",
+   "reason": "frontage 136.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171308",
+   "reason": "frontage 79.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171309",
+   "reason": "frontage 122.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012165616",
+   "reason": "frontage 232.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171991",
+   "reason": "frontage 139.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181884",
+   "reason": "frontage 182.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181885",
+   "reason": "frontage 182.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181886",
+   "reason": "frontage 182.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181887",
+   "reason": "frontage 182.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181889",
+   "reason": "frontage 94.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181893",
+   "reason": "frontage 105.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181894",
+   "reason": "frontage 33.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181895",
+   "reason": "sightline to Oudeschans crosses 0363100012182065"
+  },
+  {
+   "pandId": "0363100012181896",
+   "reason": "sightline to Oudeschans crosses 0363100012182065"
+  },
+  {
+   "pandId": "0363100012181897",
+   "reason": "frontage 32.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181898",
+   "reason": "frontage 41.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181900",
+   "reason": "frontage 84.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181901",
+   "reason": "frontage 94.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181902",
+   "reason": "frontage 71.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181903",
+   "reason": "frontage 41.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181904",
+   "reason": "frontage 41.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171310",
+   "reason": "frontage 104.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171311",
+   "reason": "frontage 97.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171312",
+   "reason": "frontage 72.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171313",
+   "reason": "frontage 74.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171315",
+   "reason": "sightline to Oudeschans crosses 0363100012182612"
+  },
+  {
+   "pandId": "0363100012171316",
+   "reason": "frontage 34.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171318",
+   "reason": "frontage 30.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171319",
+   "reason": "frontage 30.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171320",
+   "reason": "frontage 77.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171321",
+   "reason": "frontage 80.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171323",
+   "reason": "frontage 31.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171387",
+   "reason": "frontage 50.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171391",
+   "reason": "sightline to Oudeschans crosses 0363100012171315"
+  },
+  {
+   "pandId": "0363100012171393",
+   "reason": "frontage 39.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171404",
+   "reason": "frontage 50.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171405",
+   "reason": "sightline to Oudeschans crosses 0363100012171406"
+  },
+  {
+   "pandId": "0363100012171407",
+   "reason": "frontage 40.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171472",
+   "reason": "frontage 51.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012171997",
+   "reason": "sightline to Oudeschans crosses 0363100012170899"
+  },
+  {
+   "pandId": "0363100012171998",
+   "reason": "sightline to Oudeschans crosses 0363100012182527"
+  },
+  {
+   "pandId": "0363100012181801",
+   "reason": "frontage 84.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181802",
+   "reason": "frontage 88.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181803",
+   "reason": "frontage 95.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181805",
+   "reason": "frontage 108.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012181905",
+   "reason": "frontage 41.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182045",
+   "reason": "frontage 71.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182046",
+   "reason": "frontage 83.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182053",
+   "reason": "sightline to Oudeschans crosses 0363100012182051"
+  },
+  {
+   "pandId": "0363100012182054",
+   "reason": "sightline to Oudeschans crosses 0363100012182051"
+  },
+  {
+   "pandId": "0363100012182055",
+   "reason": "sightline to Oudeschans crosses 0363100012182051"
+  },
+  {
+   "pandId": "0363100012182057",
+   "reason": "sightline to Oudeschans crosses 0363100012182051"
+  },
+  {
+   "pandId": "0363100012182058",
+   "reason": "sightline to Oudeschans crosses 0363100012182051"
+  },
+  {
+   "pandId": "0363100012182059",
+   "reason": "frontage 32.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182060",
+   "reason": "frontage 32.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182061",
+   "reason": "frontage 32.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182062",
+   "reason": "sightline to Oudeschans crosses 0363100012182065"
+  },
+  {
+   "pandId": "0363100012182063",
+   "reason": "sightline to Oudeschans crosses 0363100012182065"
+  },
+  {
+   "pandId": "0363100012182064",
+   "reason": "sightline to Oudeschans crosses 0363100012182065"
+  },
+  {
+   "pandId": "0363100012182066",
+   "reason": "frontage 32.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182067",
+   "reason": "frontage 41.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182068",
+   "reason": "sightline to Oudeschans crosses 0363100012182056"
+  },
+  {
+   "pandId": "0363100012182069",
+   "reason": "sightline to Oudeschans crosses 0363100012182056"
+  },
+  {
+   "pandId": "0363100012182070",
+   "reason": "frontage 42.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182071",
+   "reason": "sightline to Oudeschans crosses 0363100012182056"
+  },
+  {
+   "pandId": "0363100012182072",
+   "reason": "frontage 38.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182073",
+   "reason": "frontage 44.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182076",
+   "reason": "no frontage on Oudeschans: No footprint edge faces Oudeschans"
+  },
+  {
+   "pandId": "0363100012182077",
+   "reason": "no frontage on Oudeschans: No footprint edge faces Oudeschans"
+  },
+  {
+   "pandId": "0363100012182078",
+   "reason": "no frontage on Oudeschans: No footprint edge faces Oudeschans"
+  },
+  {
+   "pandId": "0363100012182079",
+   "reason": "sightline to Oudeschans crosses 0363100012182103"
+  },
+  {
+   "pandId": "0363100012182081",
+   "reason": "sightline to Oudeschans crosses 0363100012182079"
+  },
+  {
+   "pandId": "0363100012182086",
+   "reason": "sightline to Oudeschans crosses 0363100012182082"
+  },
+  {
+   "pandId": "0363100012182044",
+   "reason": "frontage 32.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182048",
+   "reason": "frontage 44.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182049",
+   "reason": "frontage 71.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182080",
+   "reason": "sightline to Oudeschans crosses 0363100012182085"
+  },
+  {
+   "pandId": "0363100012182518",
+   "reason": "no frontage on Oudeschans: No footprint edge faces Oudeschans"
+  },
+  {
+   "pandId": "0363100012182106",
+   "reason": "no frontage on Oudeschans: No footprint edge faces Oudeschans"
+  },
+  {
+   "pandId": "0363100012182659",
+   "reason": "sightline to Oudeschans crosses 0363100012182656"
+  },
+  {
+   "pandId": "0363100012182089",
+   "reason": "sightline to Oudeschans crosses 0363100012182087"
+  },
+  {
+   "pandId": "0363100012182090",
+   "reason": "sightline to Oudeschans crosses 0363100012182087"
+  },
+  {
+   "pandId": "0363100012182092",
+   "reason": "frontage 33.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182093",
+   "reason": "frontage 39.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182094",
+   "reason": "frontage 41.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182095",
+   "reason": "frontage 30.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182096",
+   "reason": "frontage 35.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182097",
+   "reason": "frontage 36.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182098",
+   "reason": "frontage 32.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182099",
+   "reason": "frontage 34.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182519",
+   "reason": "frontage 120.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182520",
+   "reason": "frontage 122.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182521",
+   "reason": "frontage 71.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182523",
+   "reason": "frontage 30.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182525",
+   "reason": "frontage 71.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182603",
+   "reason": "sightline to Oudeschans crosses 0363100012182526"
+  },
+  {
+   "pandId": "0363100012182607",
+   "reason": "sightline to Oudeschans crosses 0363100012182605"
+  },
+  {
+   "pandId": "0363100012182608",
+   "reason": "sightline to Oudeschans crosses 0363100012182604"
+  },
+  {
+   "pandId": "0363100012182609",
+   "reason": "frontage 31.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182614",
+   "reason": "sightline to Oudeschans crosses 0363100012182612"
+  },
+  {
+   "pandId": "0363100012182615",
+   "reason": "frontage 48.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182616",
+   "reason": "frontage 48.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182683",
+   "reason": "frontage 47.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182684",
+   "reason": "frontage 76.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182685",
+   "reason": "frontage 78.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182686",
+   "reason": "frontage 83.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182687",
+   "reason": "frontage 44.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182688",
+   "reason": "frontage 31.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182689",
+   "reason": "frontage 37.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182690",
+   "reason": "frontage 61.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182691",
+   "reason": "frontage 69.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182692",
+   "reason": "frontage 94.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182693",
+   "reason": "frontage 49.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182694",
+   "reason": "frontage 82.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182695",
+   "reason": "frontage 90.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182696",
+   "reason": "no frontage on Oudeschans: No footprint edge faces Oudeschans"
+  },
+  {
+   "pandId": "0363100012182697",
+   "reason": "no frontage on Oudeschans: No footprint edge faces Oudeschans"
+  },
+  {
+   "pandId": "0363100012182700",
+   "reason": "frontage 31.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182701",
+   "reason": "frontage 31.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182702",
+   "reason": "frontage 54.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182703",
+   "reason": "frontage 68.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182704",
+   "reason": "frontage 74.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182705",
+   "reason": "frontage 70.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182779",
+   "reason": "frontage 87.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182780",
+   "reason": "frontage 92.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182781",
+   "reason": "frontage 49.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182782",
+   "reason": "frontage 53.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182783",
+   "reason": "frontage 57.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182784",
+   "reason": "frontage 77.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182785",
+   "reason": "frontage 49.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182786",
+   "reason": "frontage 30.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182787",
+   "reason": "frontage 34.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182788",
+   "reason": "frontage 87.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182789",
+   "reason": "frontage 82.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182790",
+   "reason": "frontage 78.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182791",
+   "reason": "frontage 94.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182792",
+   "reason": "frontage 101.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182793",
+   "reason": "frontage 72.2 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182794",
+   "reason": "frontage 65.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182795",
+   "reason": "frontage 86.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182796",
+   "reason": "frontage 48.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182797",
+   "reason": "frontage 48.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182798",
+   "reason": "frontage 100.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182903",
+   "reason": "frontage 125.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182904",
+   "reason": "frontage 111.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182905",
+   "reason": "frontage 112.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182906",
+   "reason": "frontage 110.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182907",
+   "reason": "frontage 111.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182908",
+   "reason": "frontage 52.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182910",
+   "reason": "frontage 30.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182911",
+   "reason": "frontage 40.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182912",
+   "reason": "no frontage on Oudeschans: No footprint edge faces Oudeschans"
+  },
+  {
+   "pandId": "0363100012182913",
+   "reason": "frontage 56.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182983",
+   "reason": "frontage 47.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182984",
+   "reason": "frontage 39.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182985",
+   "reason": "no frontage on Oudeschans: No footprint edge faces Oudeschans"
+  },
+  {
+   "pandId": "0363100012182986",
+   "reason": "frontage 62.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012254451",
+   "reason": "frontage 173.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012254452",
+   "reason": "frontage 173.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012254453",
+   "reason": "frontage 173.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012254455",
+   "reason": "frontage 175.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012241366",
+   "reason": "frontage 153.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012253888",
+   "reason": "frontage 105.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182989",
+   "reason": "frontage 64.9 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182990",
+   "reason": "sightline to Oudeschans crosses 0363100012171996"
+  },
+  {
+   "pandId": "0363100012182991",
+   "reason": "frontage 33.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012182992",
+   "reason": "frontage 38.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012183051",
+   "reason": "sightline to Oudeschans crosses 0363100012182988"
+  },
+  {
+   "pandId": "0363100012183052",
+   "reason": "sightline to Oudeschans crosses 0363100012171996"
+  },
+  {
+   "pandId": "0363100012183053",
+   "reason": "frontage 33.6 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012183054",
+   "reason": "sightline to Oudeschans crosses 0363100012171996"
+  },
+  {
+   "pandId": "0363100012183055",
+   "reason": "frontage 33.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012183057",
+   "reason": "frontage 70.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012183058",
+   "reason": "sightline to Oudeschans crosses 0363100012182988"
+  },
+  {
+   "pandId": "0363100012183059",
+   "reason": "frontage 39.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012183060",
+   "reason": "frontage 30.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012183061",
+   "reason": "frontage 89.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012183064",
+   "reason": "frontage 116.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012185418",
+   "reason": "frontage 87.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012185844",
+   "reason": "frontage 41.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012186295",
+   "reason": "frontage 125.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012247577",
+   "reason": "frontage 63.0 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012251237",
+   "reason": "frontage 111.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012571628",
+   "reason": "frontage 34.1 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012571629",
+   "reason": "frontage 35.4 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012571630",
+   "reason": "frontage 37.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012571632",
+   "reason": "frontage 30.8 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012571645",
+   "reason": "frontage 32.5 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012571646",
+   "reason": "frontage 73.7 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012571647",
+   "reason": "frontage 72.3 m from Oudeschans"
+  },
+  {
+   "pandId": "0363100012170373",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170378",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165561",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165622",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170899",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171314",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171317",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171388",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171389",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171390",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171406",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171995",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171996",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181906",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181908",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182074",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182075",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182082",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182085",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182083",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182084",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182087",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182088",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182101",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182102",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182103",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182091",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182604",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182605",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182606",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182610",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182611",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182612",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182613",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182909",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012183056",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571631",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571633",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571634",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012571635",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012170901",
+   "alongM": 0,
+   "widthM": 14.76,
+   "eavesM": 15.92,
+   "roofMaxM": 19.73,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170911",
+   "alongM": 10.28,
+   "widthM": 5.8,
+   "eavesM": 15.69,
+   "roofMaxM": 19.2,
+   "storeys3dbag": 5,
+   "builtYear": 1900,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012571642",
+   "alongM": 16.81,
+   "widthM": 7.26,
+   "eavesM": 9.36,
+   "roofMaxM": 13.84,
+   "storeys3dbag": 4,
+   "builtYear": 1970,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170900",
+   "alongM": 24.25,
+   "widthM": 7.64,
+   "eavesM": 9.05,
+   "roofMaxM": 13.88,
+   "storeys3dbag": 3,
+   "builtYear": 1970,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170897",
+   "alongM": 36.67,
+   "widthM": 17.19,
+   "eavesM": 14.75,
+   "roofMaxM": 18.26,
+   "storeys3dbag": 0,
+   "builtYear": 1953,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182524",
+   "alongM": 54.03,
+   "widthM": 17.4,
+   "eavesM": 10.67,
+   "roofMaxM": 16.49,
+   "storeys3dbag": 4,
+   "builtYear": 1848,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182527",
+   "alongM": 65.86,
+   "widthM": 6.25,
+   "eavesM": 12.63,
+   "roofMaxM": 15.93,
+   "storeys3dbag": 0,
+   "builtYear": 1718,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182526",
+   "alongM": 71.65,
+   "widthM": 5.34,
+   "eavesM": 12.62,
+   "roofMaxM": 15.96,
+   "storeys3dbag": 0,
+   "builtYear": 1749,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182529",
+   "alongM": 77.27,
+   "widthM": 5.89,
+   "eavesM": 10.33,
+   "roofMaxM": 14.06,
+   "storeys3dbag": 4,
+   "builtYear": 1722,
+   "uncertainty": []
+  }
+ ]
+}

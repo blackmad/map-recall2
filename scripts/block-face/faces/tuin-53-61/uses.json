@@ -1,0 +1,80 @@
+{
+ "street": "Tuinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173622",
+   "addresses": [
+    "Tuinstraat 53",
+    "Tuinstraat 55"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000832002"
+    },
+    {
+     "address": "Tuinstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000832000"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174228",
+   "addresses": [
+    "Tuinstraat 57",
+    "Tuinstraat 59",
+    "Tuinstraat 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000832016"
+    },
+    {
+     "address": "Tuinstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000832004"
+    },
+    {
+     "address": "Tuinstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000832018"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12271185833,
+     "lngLat": [
+      4.8833955,
+      52.377244
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "14",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  }
+ ]
+}

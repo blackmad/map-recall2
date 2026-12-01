@@ -1,0 +1,111 @@
+{
+ "street": "Egelantiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170164",
+   "addresses": [
+    "Egelantiersstraat 101A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 101A",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010012064109"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170048",
+   "addresses": [
+    "Egelantiersstraat 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000629533"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170162",
+   "addresses": [
+    "Egelantiersstraat 105",
+    "Egelantiersstraat 105A",
+    "Egelantiersstraat 105C",
+    "Egelantiersstraat 105B",
+    "Egelantiersstraat 105D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 105-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000629535"
+    },
+    {
+     "address": "Egelantiersstraat 105C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010012583412"
+    },
+    {
+     "address": "Egelantiersstraat 105D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012583413"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170161",
+   "addresses": [
+    "Egelantiersstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 107-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000629540"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170160",
+   "addresses": [
+    "Egelantiersstraat 109"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 109-H",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000629543"
+    },
+    {
+     "address": "Egelantiersstraat 109-3",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965027"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

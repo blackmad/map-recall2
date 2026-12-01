@@ -1,0 +1,416 @@
+{
+ "street": "Schippersstraat",
+ "seed": "0363100012181937",
+ "members": [
+  "0363100012239268",
+  "0363100012571682",
+  "0363100012239608",
+  "0363100012181938",
+  "0363100012181937"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012239268 (face continues: 181950 181946 181924 181925 181929)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012181937 (face continues: 181936)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012170241",
+   "reason": "frontage 76.6 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170242",
+   "reason": "frontage 81.4 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170243",
+   "reason": "frontage 86.1 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170244",
+   "reason": "frontage 90.8 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170245",
+   "reason": "frontage 53.2 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170246",
+   "reason": "frontage 47.0 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170247",
+   "reason": "frontage 65.7 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170248",
+   "reason": "frontage 71.9 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170249",
+   "reason": "frontage 59.5 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170458",
+   "reason": "sightline to Schippersstraat crosses 0363100012170509"
+  },
+  {
+   "pandId": "0363100012170459",
+   "reason": "frontage 34.4 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170506",
+   "reason": "frontage 65.6 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170507",
+   "reason": "frontage 40.6 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170508",
+   "reason": "frontage 71.8 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170509",
+   "reason": "sightline to Schippersstraat crosses 0363100012170510"
+  },
+  {
+   "pandId": "0363100012170510",
+   "reason": "sightline to Schippersstraat crosses 0363100012170519"
+  },
+  {
+   "pandId": "0363100012170512",
+   "reason": "frontage 40.8 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170513",
+   "reason": "sightline to Schippersstraat crosses 0363100012181933"
+  },
+  {
+   "pandId": "0363100012170519",
+   "reason": "sightline to Schippersstraat crosses 0363100012181948"
+  },
+  {
+   "pandId": "0363100012181920",
+   "reason": "frontage 54.5 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012181921",
+   "reason": "frontage 49.9 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012181922",
+   "reason": "frontage 45.3 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012181923",
+   "reason": "frontage 59.2 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012181933",
+   "reason": "sightline to Schippersstraat crosses 0363100012181951"
+  },
+  {
+   "pandId": "0363100012170447",
+   "reason": "frontage 59.3 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170448",
+   "reason": "frontage 97.9 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170449",
+   "reason": "frontage 91.5 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170450",
+   "reason": "frontage 65.8 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170451",
+   "reason": "frontage 53.7 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170452",
+   "reason": "frontage 41.1 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170453",
+   "reason": "frontage 97.5 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170454",
+   "reason": "frontage 91.4 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170455",
+   "reason": "frontage 91.5 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170456",
+   "reason": "frontage 85.1 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170457",
+   "reason": "frontage 91.2 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170511",
+   "reason": "frontage 41.1 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170514",
+   "reason": "frontage 70.3 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170515",
+   "reason": "frontage 60.2 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170516",
+   "reason": "frontage 65.3 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170517",
+   "reason": "frontage 53.9 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170518",
+   "reason": "frontage 34.8 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170520",
+   "reason": "frontage 75.2 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012170521",
+   "reason": "frontage 80.1 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012181926",
+   "reason": "sightline to Schippersstraat crosses 0363100012181924"
+  },
+  {
+   "pandId": "0363100012181927",
+   "reason": "sightline to Schippersstraat crosses 0363100012181929"
+  },
+  {
+   "pandId": "0363100012181928",
+   "reason": "sightline to Schippersstraat crosses 0363100012181926"
+  },
+  {
+   "pandId": "0363100012181932",
+   "reason": "sightline to Schippersstraat crosses 0363100012181936"
+  },
+  {
+   "pandId": "0363100012181948",
+   "reason": "sightline to Schippersstraat crosses 0363100012181949"
+  },
+  {
+   "pandId": "0363100012181952",
+   "reason": "sightline to Schippersstraat crosses 0363100012181950"
+  },
+  {
+   "pandId": "0363100012181953",
+   "reason": "sightline to Schippersstraat crosses 0363100012181950"
+  },
+  {
+   "pandId": "0363100012182744",
+   "reason": "frontage 85.9 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182745",
+   "reason": "frontage 84.5 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182746",
+   "reason": "frontage 99.8 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182747",
+   "reason": "frontage 98.5 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182748",
+   "reason": "frontage 90.4 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182749",
+   "reason": "frontage 96.5 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182750",
+   "reason": "frontage 99.9 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182752",
+   "reason": "frontage 112.8 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182753",
+   "reason": "frontage 108.7 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182826",
+   "reason": "frontage 103.4 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182827",
+   "reason": "frontage 106.3 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182828",
+   "reason": "frontage 100.9 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182829",
+   "reason": "frontage 84.7 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182830",
+   "reason": "frontage 87.0 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012249136",
+   "reason": "frontage 78.1 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012570894",
+   "reason": "sightline to Schippersstraat crosses 0363100012181933"
+  },
+  {
+   "pandId": "0363100012181939",
+   "reason": "sightline to Schippersstraat crosses 0363100012181937"
+  },
+  {
+   "pandId": "0363100012181940",
+   "reason": "sightline to Schippersstraat crosses 0363100012181932"
+  },
+  {
+   "pandId": "0363100012181941",
+   "reason": "sightline to Schippersstraat crosses 0363100012181932"
+  },
+  {
+   "pandId": "0363100012181942",
+   "reason": "frontage 41.3 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012181943",
+   "reason": "frontage 35.0 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012181947",
+   "reason": "frontage 47.7 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182162",
+   "reason": "frontage 91.6 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182163",
+   "reason": "frontage 85.4 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182164",
+   "reason": "frontage 72.3 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182186",
+   "reason": "frontage 79.0 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182189",
+   "reason": "frontage 97.6 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182190",
+   "reason": "frontage 103.9 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182191",
+   "reason": "frontage 91.4 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012182192",
+   "reason": "frontage 97.6 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012244270",
+   "reason": "frontage 118.3 m from Schippersstraat"
+  },
+  {
+   "pandId": "0363100012181944",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181945",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181949",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012181951",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012239268",
+   "alongM": -16.19,
+   "widthM": 4.73,
+   "eavesM": 12.49,
+   "roofMaxM": 12.5,
+   "storeys3dbag": 4,
+   "builtYear": 2013,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012571682",
+   "alongM": -11.44,
+   "widthM": 4.79,
+   "eavesM": 12.76,
+   "roofMaxM": 14.72,
+   "storeys3dbag": 3,
+   "builtYear": 2013,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012239608",
+   "alongM": -7.19,
+   "widthM": 3.7,
+   "eavesM": 10.63,
+   "roofMaxM": 10.9,
+   "storeys3dbag": 4,
+   "builtYear": 2013,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181938",
+   "alongM": -3.55,
+   "widthM": 3.59,
+   "eavesM": 11.2,
+   "roofMaxM": 13.84,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012181937",
+   "alongM": 0,
+   "widthM": 3.51,
+   "eavesM": 11.48,
+   "roofMaxM": 14.12,
+   "storeys3dbag": 4,
+   "builtYear": 1784,
+   "uncertainty": []
+  }
+ ]
+}

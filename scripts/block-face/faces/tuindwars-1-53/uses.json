@@ -1,0 +1,338 @@
+{
+ "street": "Tweede Tuindwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172894",
+   "addresses": [
+    "Tweede Tuindwarsstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000553907"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11237972677,
+     "lngLat": [
+      4.8818187,
+      52.3773798
+     ],
+     "tags": {
+      "name": "Babylon Vintage",
+      "second_hand": "only",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172865",
+   "addresses": [
+    "Tweede Tuindwarsstraat 3A",
+    "Tweede Tuindwarsstraat 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 3A",
+     "use": "winkelfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000553913"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001019097"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747845442,
+     "lngLat": [
+      4.8818301,
+      52.3773424
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "name": "Smoked crispy bacon sandwich house"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172671",
+   "addresses": [
+    "Tweede Tuindwarsstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000553920"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5608687329,
+     "lngLat": [
+      4.8819029,
+      52.3773104
+     ],
+     "tags": {
+      "name": "Gems",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11747811654,
+     "lngLat": [
+      4.8817289,
+      52.3772494
+     ],
+     "tags": {
+      "name": "Kimzou",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172670",
+   "addresses": [
+    "Tweede Tuindwarsstraat 7",
+    "Tweede Tuindwarsstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 7-H",
+     "use": "winkelfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000553924"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 9-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000553928"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747811654,
+     "lngLat": [
+      4.8817289,
+      52.3772494
+     ],
+     "tags": {
+      "name": "Kimzou",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    },
+    {
+     "type": "node",
+     "id": 11747824635,
+     "lngLat": [
+      4.8818859,
+      52.3772602
+     ],
+     "tags": {
+      "name": "The Beauty Bar",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11747847752,
+     "lngLat": [
+      4.8818957,
+      52.3772302
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "cuisine": "fries",
+      "name": "t' Pareltje"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172668",
+   "addresses": [
+    "Tweede Tuindwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 11-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000759726"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5599304621,
+     "lngLat": [
+      4.8819268,
+      52.3772
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "11",
+      "addr:postcode": "1015",
+      "addr:street": "Tweede Tuindwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2023-08-27",
+      "cuisine": "sushi",
+      "name": "Tanoshii sushi",
+      "opening_hours": "Mo,Sa 14:00-21:30; Su,Tu-Fr 17:00-21:30",
+      "website": "https://www.tanoshiisushi.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172667",
+   "addresses": [
+    "Tweede Tuindwarsstraat 13",
+    "Tweede Tuindwarsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 13",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000553935"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720873941,
+     "lngLat": [
+      4.8819405,
+      52.3771526
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13",
+      "addr:postcode": "1015RX",
+      "addr:street": "Tweede Tuindwarsstraat",
+      "amenity": "pub",
+      "check_date": "2023-08-27",
+      "email": "info@cafedetuin.nl",
+      "name": "Café de Tuin",
+      "opening_hours": "Mo-Th 10:00-01:00; Fr,Sa 10:00-03:00; Su 11:00-01:00",
+      "phone": "+31 20 624 4559",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets:wheelchair": "no",
+      "website": "https://www.cafedetuin.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172879",
+   "addresses": [
+    "Tweede Tuindwarsstraat 47",
+    "Tweede Tuindwarsstraat 49",
+    "Tweede Tuindwarsstraat 51",
+    "Tweede Tuindwarsstraat 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000553951"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000553952"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000553953"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 53",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000553954"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11782494370,
+     "lngLat": [
+      4.8819975,
+      52.3770669
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "La Perla"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

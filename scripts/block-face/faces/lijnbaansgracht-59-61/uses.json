@@ -1,0 +1,76 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168309",
+   "addresses": [
+    "Lijnbaansgracht 59",
+    "Lijnbaansgracht 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 59-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000723793"
+    },
+    {
+     "address": "Lijnbaansgracht 60-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000723797"
+    },
+    {
+     "address": "Westerstraat 252-H",
+     "use": "kantoorfunctie",
+     "areaM2": 436,
+     "bagId": "0363010000866460"
+    },
+    {
+     "address": "Westerstraat 254-H",
+     "use": "kantoorfunctie",
+     "areaM2": 201,
+     "bagId": "0363010000977141"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226682102,
+     "lngLat": [
+      4.8800448,
+      52.3779803
+     ],
+     "tags": {
+      "name": "BKB",
+      "office": "advertising_agency"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174904",
+   "addresses": [
+    "Lijnbaansgracht 61"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 61",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 199,
+     "bagId": "0363010000723801"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

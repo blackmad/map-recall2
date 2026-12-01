@@ -1,0 +1,581 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172981",
+   "addresses": [
+    "Westerstraat 215",
+    "Westerstraat 217",
+    "Westerstraat 219"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 215",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000866384"
+    },
+    {
+     "address": "Westerstraat 217",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000866391"
+    },
+    {
+     "address": "Westerstraat 219",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000866394"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11998492663,
+     "lngLat": [
+      4.881106,
+      52.3779003
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172976",
+   "addresses": [
+    "Westerstraat 221",
+    "Westerstraat 223",
+    "Westerstraat 225",
+    "Westerstraat 227",
+    "Westerstraat 229",
+    "Westerstraat 231",
+    "Westerstraat 233",
+    "Westerstraat 235",
+    "Westerstraat 237",
+    "Westerstraat 239",
+    "Westerstraat 241",
+    "Westerstraat 243",
+    "Westerstraat 245",
+    "Westerstraat 247",
+    "Westerstraat 249"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 221",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000866396"
+    },
+    {
+     "address": "Westerstraat 223",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000866398"
+    },
+    {
+     "address": "Westerstraat 227",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000866404"
+    },
+    {
+     "address": "Westerstraat 229",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000866408"
+    },
+    {
+     "address": "Westerstraat 235",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000866419"
+    },
+    {
+     "address": "Westerstraat 243",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000866438"
+    },
+    {
+     "address": "Westerstraat 245",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000866445"
+    },
+    {
+     "address": "Westerstraat 247",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000866450"
+    },
+    {
+     "address": "Westerstraat 249",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000866455"
+    },
+    {
+     "address": "Westerstraat 233",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000866414"
+    },
+    {
+     "address": "Westerstraat 225",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000866400"
+    },
+    {
+     "address": "Westerstraat 237",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000866424"
+    },
+    {
+     "address": "Westerstraat 241",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000866433"
+    },
+    {
+     "address": "Westerstraat 239",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000866428"
+    },
+    {
+     "address": "Westerstraat 231",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000866413"
+    }
+   ],
+   "units": 15,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172984",
+   "addresses": [
+    "Westerstraat 291",
+    "Westerstraat 293",
+    "Westerstraat 295"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 291",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000866502"
+    },
+    {
+     "address": "Westerstraat 293",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000866503"
+    },
+    {
+     "address": "Westerstraat 295",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000866504"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172975",
+   "addresses": [
+    "Westerstraat 297"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 297",
+     "use": "onderwijsfunctie",
+     "areaM2": 1239,
+     "bagId": "0363010000866505"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11998631149,
+     "lngLat": [
+      4.880465,
+      52.3777845
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "floor",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.2
+    },
+    {
+     "type": "way",
+     "id": 1491595296,
+     "lngLat": [
+      4.8805398,
+      52.3775612
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "297",
+      "addr:postcode": "1015MH",
+      "addr:street": "Westerstraat",
+      "amenity": "school",
+      "check_date": "2026-01-13",
+      "description": "dependance",
+      "education": "school",
+      "isced:level": "0;1",
+      "landuse": "education",
+      "name": "Theo Thijssenschool",
+      "operator": "Openbaar Onderwijs aan de Amstel",
+      "operator:website": "https://www.ooada.nl",
+      "operator:wikidata": "Q138762720",
+      "phone": "+31 20 626 6674",
+      "school": "primary",
+      "website": "https://www.theothijssenschoolamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 1491595296,
+     "lngLat": [
+      4.8805398,
+      52.3775612
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "297",
+      "addr:postcode": "1015MH",
+      "addr:street": "Westerstraat",
+      "amenity": "school",
+      "check_date": "2026-01-13",
+      "description": "dependance",
+      "education": "school",
+      "isced:level": "0;1",
+      "landuse": "education",
+      "name": "Theo Thijssenschool",
+      "operator": "Openbaar Onderwijs aan de Amstel",
+      "operator:website": "https://www.ooada.nl",
+      "operator:wikidata": "Q138762720",
+      "phone": "+31 20 626 6674",
+      "school": "primary",
+      "website": "https://www.theothijssenschoolamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172983",
+   "addresses": [
+    "Westerstraat 311",
+    "Westerstraat 313",
+    "Westerstraat 315",
+    "Westerstraat 317"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 311",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000662110"
+    },
+    {
+     "address": "Westerstraat 313",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000662111"
+    },
+    {
+     "address": "Westerstraat 315",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000620937"
+    },
+    {
+     "address": "Westerstraat 317",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000662107"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11998623241,
+     "lngLat": [
+      4.8801948,
+      52.3777351
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "12",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172982",
+   "addresses": [
+    "Westerstraat 319",
+    "Westerstraat 321",
+    "Westerstraat 323",
+    "Westerstraat 325"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 321",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000673069"
+    },
+    {
+     "address": "Westerstraat 319",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000673068"
+    },
+    {
+     "address": "Westerstraat 325",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000662109"
+    },
+    {
+     "address": "Westerstraat 323",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000662108"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172987",
+   "addresses": [
+    "Westerstraat 327",
+    "Westerstraat 329",
+    "Westerstraat 331",
+    "Westerstraat 333",
+    "Westerstraat 335",
+    "Westerstraat 337",
+    "Westerstraat 339",
+    "Westerstraat 341"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 327",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000866509"
+    },
+    {
+     "address": "Westerstraat 337",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000866514"
+    },
+    {
+     "address": "Westerstraat 329",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000866510"
+    },
+    {
+     "address": "Westerstraat 333",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000866512"
+    },
+    {
+     "address": "Westerstraat 331",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000866511"
+    },
+    {
+     "address": "Westerstraat 341",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000866516"
+    },
+    {
+     "address": "Westerstraat 339",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000866515"
+    },
+    {
+     "address": "Westerstraat 335",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000866513"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168290",
+   "addresses": [
+    "Westerstraat 343",
+    "Westerstraat 345",
+    "Westerstraat 347",
+    "Westerstraat 349",
+    "Westerstraat 351",
+    "Westerstraat 383",
+    "Westerstraat 385",
+    "Westerstraat 387",
+    "Westerstraat 389",
+    "Westerstraat 391",
+    "Westerstraat 393",
+    "Westerstraat 395"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 343",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000866517"
+    },
+    {
+     "address": "Westerstraat 345",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000866518"
+    },
+    {
+     "address": "Westerstraat 347",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000866519"
+    },
+    {
+     "address": "Westerstraat 349",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000866520"
+    },
+    {
+     "address": "Westerstraat 351",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000866521"
+    },
+    {
+     "address": "Westerstraat 383",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000866537"
+    },
+    {
+     "address": "Westerstraat 387",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000866539"
+    },
+    {
+     "address": "Westerstraat 385",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000866538"
+    },
+    {
+     "address": "Westerstraat 391",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000866541"
+    },
+    {
+     "address": "Westerstraat 389",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000866540"
+    },
+    {
+     "address": "Westerstraat 393",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000866542"
+    },
+    {
+     "address": "Westerstraat 395",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000866543"
+    }
+   ],
+   "units": 12,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11998621629,
+     "lngLat": [
+      4.879736,
+      52.3776539
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-0578"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.6
+    },
+    {
+     "type": "node",
+     "id": 11998622427,
+     "lngLat": [
+      4.8794972,
+      52.3776193
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "30",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.6
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "street": "Karthuizersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169688",
+   "addresses": [
+    "Karthuizersstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010012027943"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169691",
+   "addresses": [
+    "Karthuizersstraat 9A",
+    "Karthuizersstraat 9B",
+    "Karthuizersstraat 9C",
+    "Karthuizersstraat 9D",
+    "Karthuizersstraat 9E",
+    "Karthuizersstraat 9F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000997001"
+    },
+    {
+     "address": "Karthuizersstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000997002"
+    },
+    {
+     "address": "Karthuizersstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000997003"
+    },
+    {
+     "address": "Karthuizersstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010000997004"
+    },
+    {
+     "address": "Karthuizersstraat 9E",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000997005"
+    },
+    {
+     "address": "Karthuizersstraat 9F",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000997006"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12058876984,
+     "lngLat": [
+      4.8824298,
+      52.3789908
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-3971"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.5
+    }
+   ]
+  }
+ ]
+}

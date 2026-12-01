@@ -1,0 +1,202 @@
+{
+ "street": "Tichelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173173",
+   "addresses": [
+    "Tichelstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012089888"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173274",
+   "addresses": [
+    "Tichelstraat 1A"
+   ],
+   "groundUnits": [],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173263",
+   "addresses": [
+    "Tichelstraat 3",
+    "Tichelstraat 3B",
+    "Tichelstraat 3C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000993696"
+    },
+    {
+     "address": "Tichelstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010001168317"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173264",
+   "addresses": [
+    "Tichelstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 5-H",
+     "use": "industriefunctie",
+     "areaM2": 119,
+     "bagId": "0363010000827467"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169481",
+   "addresses": [
+    "Tichelstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001015841"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173164",
+   "addresses": [
+    "Tichelstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001015842"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173163",
+   "addresses": [
+    "Tichelstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001015843"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173162",
+   "addresses": [
+    "Tichelstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001015848"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173161",
+   "addresses": [
+    "Tichelstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001015850"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173167",
+   "addresses": [
+    "Tichelstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001015851"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173166",
+   "addresses": [
+    "Tichelstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 21-H",
+     "use": "industriefunctie",
+     "areaM2": 37,
+     "bagId": "0363010000827484"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173165",
+   "addresses": [
+    "Tichelstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000827487"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

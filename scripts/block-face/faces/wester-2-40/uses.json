@@ -1,0 +1,535 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172121",
+   "addresses": [
+    "Westerstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 40-H",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000866105"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720883968,
+     "lngLat": [
+      4.8850906,
+      52.3788579
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "40-H",
+      "addr:postcode": "1015MK",
+      "addr:street": "Westerstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-14",
+      "cuisine": "ramen",
+      "description": "Ramen",
+      "indoor_seating": "yes",
+      "name": "Hinata",
+      "opening_hours": "Mo-Sa 12:00-22:00; Su off",
+      "opening_hours:signed": "no",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 215 9392",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.hinataamsterdam.nl",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172122",
+   "addresses": [
+    "Westerstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 38-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000866090"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11727058225,
+     "lngLat": [
+      4.8851959,
+      52.3788127
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010814"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172737",
+   "addresses": [
+    "Westerstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000866083"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11727058225,
+     "lngLat": [
+      4.8851959,
+      52.3788127
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "TotalEnergies",
+      "operator:wikidata": "Q154037",
+      "ref": "TNLP010814"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172736",
+   "addresses": [
+    "Westerstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000866079"
+    },
+    {
+     "address": "Westerstraat 34-O",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010012072203"
+    },
+    {
+     "address": "Westerstraat 34",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012116203"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720882880,
+     "lngLat": [
+      4.8852585,
+      52.3788945
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "34",
+      "addr:postcode": "1015MK",
+      "addr:street": "Westerstraat",
+      "amenity": "cafe",
+      "check_date": "2026-05-30",
+      "check_date:diet:gluten_free": "2025-06-05",
+      "diet:gluten_free": "yes",
+      "diet:vegan": "yes",
+      "diet:vegetarian": "yes",
+      "indoor_seating": "yes",
+      "name": "SLA",
+      "opening_hours": "Mo-Su 11:30-21:00",
+      "outdoor_seating": "yes",
+      "panoramax": "4517fcba-4f12-4440-8620-643cb4cf1280",
+      "payment:cash": "no",
+      "phone": "+31 20 370 2733",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "toilets": "yes",
+      "toilets:disposal": "flush",
+      "toilets:handwashing": "yes",
+      "toilets:menstrual_products": "yes",
+      "toilets:number": "1",
+      "toilets:unisex": "yes",
+      "website": "https://ilovesla.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172120",
+   "addresses": [
+    "Westerstraat 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 30-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 116,
+     "bagId": "0363010001025880"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720882408,
+     "lngLat": [
+      4.8853349,
+      52.3789055
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "30-H",
+      "addr:postcode": "1015MK",
+      "addr:street": "Westerstraat",
+      "amenity": "restaurant",
+      "branch": "Jordaan",
+      "delivery": "no",
+      "name": "Omelegg",
+      "opening_hours": "Mo-Fr 07:00-16:00; Sa-Su 08:00-16:00",
+      "opening_hours:kitchen": "Mo-Fr 07:00-15:30; Sa-Su 08:00-15:30",
+      "outdoor_seating": "yes",
+      "panoramax": "59b1f69b-de21-4356-a8ef-447703f17de2",
+      "phone": "+31 20 782 0007",
+      "reservation": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://omelegg.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172118",
+   "addresses": [
+    "Westerstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 28-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000866060"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720881874,
+     "lngLat": [
+      4.8854055,
+      52.3789229
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "28-H",
+      "addr:postcode": "1015MK",
+      "addr:street": "Westerstraat",
+      "name": "Marion Bloem",
+      "panoramax": "3eebfb67-7093-4edb-875c-368538bd5d20",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172119",
+   "addresses": [
+    "Westerstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 26-H",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012582809"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10991194987,
+     "lngLat": [
+      4.8854783,
+      52.378942
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "26",
+      "addr:postcode": "1015MK",
+      "addr:street": "Westerstraat",
+      "check_date": "2025-03-14",
+      "internet_access": "yes",
+      "laundry_service": "yes",
+      "name": "The Clean Brothers Wasserette",
+      "name:en": "The Clean Brothers Laundry",
+      "opening_hours": "08:00-21:00",
+      "operator": "Adriana",
+      "panoramax": "55a872e1-541a-40b7-a275-b336583b2238",
+      "payment:cards": "no",
+      "payment:cash": "yes",
+      "payment:credit_cards": "no",
+      "payment:debit_cards": "no",
+      "phone": "+31 20 627 9888",
+      "self_service": "yes",
+      "shop": "laundry",
+      "start_date": "1987",
+      "website": "http://thecleanbrothers.weebly.com/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169191",
+   "addresses": [
+    "Westerstraat 18",
+    "Westerstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 24-H",
+     "use": "winkelfunctie",
+     "areaM2": 212,
+     "bagId": "0363010001008684"
+    },
+    {
+     "address": "Westerstraat 18-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000866052"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720880653,
+     "lngLat": [
+      4.8855528,
+      52.3789548
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24-H",
+      "addr:postcode": "1015MJ",
+      "addr:street": "Westerstraat",
+      "contact:facebook": "https://www.facebook.com/people/Delicious-Food/100054429641940/",
+      "name": "Delicious Food",
+      "opening_hours": "Mo-Fr 09:00-18:30; Sa 08:00-18:00",
+      "organic": "only",
+      "phone": "+31 20 320 3070",
+      "shop": "health_food",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://deliciousfood.nl",
+      "wheelchair": "limited",
+      "zero_waste": "only"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169373",
+   "addresses": [
+    "Westerstraat 10",
+    "Westerstraat 14",
+    "Westerstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 11-H",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000591229"
+    },
+    {
+     "address": "Boomstraat 11-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001963705"
+    },
+    {
+     "address": "Boomstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 155,
+     "bagId": "0363010012061903"
+    },
+    {
+     "address": "Boomstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012061911"
+    },
+    {
+     "address": "Boomstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010012061913"
+    },
+    {
+     "address": "Westerstraat 16-H",
+     "use": "woonfunctie",
+     "areaM2": 320,
+     "bagId": "0363010012112024"
+    },
+    {
+     "address": "Westerstraat 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 126,
+     "bagId": "0363010012112025"
+    },
+    {
+     "address": "Westerstraat 14-H",
+     "use": "winkelfunctie",
+     "areaM2": 158,
+     "bagId": "0363010012112026"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11219716270,
+     "lngLat": [
+      4.8859018,
+      52.379016
+     ],
+     "tags": {
+      "check_date": "2025-03-14",
+      "name": "Raïnaraï",
+      "opening_hours": "Mo 08:00-21:00; Tu-Fr 11:30-21:00; Sa 08:00-21:00; Su 11:30-21:00",
+      "shop": "convenience",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11219716671,
+     "lngLat": [
+      4.8858263,
+      52.3790132
+     ],
+     "tags": {
+      "check_date": "2025-03-14",
+      "name": "Lavendula",
+      "opening_hours": "Mo-Fr 10:00-18:00; Sa 09:30-17:30",
+      "shop": "chemist",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176676",
+   "addresses": [
+    "Westerstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 6-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000967869"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176677",
+   "addresses": [
+    "Westerstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000866036"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176678",
+   "addresses": [
+    "Westerstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 2-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000866034"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

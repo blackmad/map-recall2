@@ -1,0 +1,105 @@
+{
+ "street": "Tuinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173394",
+   "addresses": [
+    "Tuinstraat 6C",
+    "Tuinstraat 6A",
+    "Tuinstraat 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000672964"
+    },
+    {
+     "address": "Tuinstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000672940"
+    },
+    {
+     "address": "Tuinstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000672941"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173395",
+   "addresses": [
+    "Tuinstraat 4B",
+    "Tuinstraat 4A",
+    "Tuinstraat 4D",
+    "Tuinstraat 4C",
+    "Tuinstraat 4E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000831926"
+    },
+    {
+     "address": "Tuinstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000942113"
+    },
+    {
+     "address": "Tuinstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001014219"
+    },
+    {
+     "address": "Tuinstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010001014220"
+    },
+    {
+     "address": "Tuinstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000942114"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2186328560,
+     "lngLat": [
+      4.8855554,
+      52.377793
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64",
+      "addr:postcode": "1015DX",
+      "addr:street": "Prinsengracht",
+      "name": "Entrepôt Holland",
+      "phone": "+31 6 25054878",
+      "shop": "interior_decoration",
+      "website": "https://www.entrepotholland.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.6
+    }
+   ]
+  }
+ ]
+}

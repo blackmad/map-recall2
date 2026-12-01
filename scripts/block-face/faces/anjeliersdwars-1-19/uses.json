@@ -1,0 +1,211 @@
+{
+ "street": "Tweede Anjeliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173144",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000951166"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173145",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 5",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000549585"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173146",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 7",
+    "Tweede Anjeliersdwarsstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000807469"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000807470"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173151",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000549598"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173152",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000784484"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173153",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 15-H",
+     "use": "winkelfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000549611"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10866005302,
+     "lngLat": [
+      4.8816827,
+      52.3775625
+     ],
+     "tags": {
+      "name": "Benelux Wine Co",
+      "opening_hours": "Th-Sa 12:00-18:00",
+      "shop": "wine",
+      "website": "https://beneluxwine.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173149",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 17-H",
+     "use": "winkelfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000549614"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10866005301,
+     "lngLat": [
+      4.8817064,
+      52.3775259
+     ],
+     "tags": {
+      "amenity": "ice_cream",
+      "check_date": "2023-06-11",
+      "email": "jordaan@montepelmo.nl",
+      "name": "Monte Pelmo Cons. IJS fabriek",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "outdoor_seating": "no",
+      "payment:cash": "yes",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 623 0959",
+      "source": "survey;local knowledge",
+      "website": "https://www.montepelmo.nl",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173234",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 19",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000549619"
+    },
+    {
+     "address": "Anjeliersstraat 290",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000569960"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11237920884,
+     "lngLat": [
+      4.8817371,
+      52.3774776
+     ],
+     "tags": {
+      "name": "kleine kanjer",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

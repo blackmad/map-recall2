@@ -1,0 +1,455 @@
+{
+ "street": "Tweede Anjeliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168854",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 300",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000569962"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11782493112,
+     "lngLat": [
+      4.8815896,
+      52.3774366
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Donna Sofia"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173136",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 22A",
+    "Tweede Anjeliersdwarsstraat 22B",
+    "Tweede Anjeliersdwarsstraat 22C",
+    "Tweede Anjeliersdwarsstraat 22D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001173335"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010001173336"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001173337"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 22D",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010001173338"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12208844602,
+     "lngLat": [
+      4.8815763,
+      52.3774971
+     ],
+     "tags": {
+      "addr:housenumber": "22D",
+      "addr:postcode": "1015",
+      "addr:street": "Tweede Anjeliersdwarsstraat",
+      "name": "Glitch",
+      "shop": "bakery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173137",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000784425"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10866005302,
+     "lngLat": [
+      4.8816827,
+      52.3775625
+     ],
+     "tags": {
+      "name": "Benelux Wine Co",
+      "opening_hours": "Th-Sa 12:00-18:00",
+      "shop": "wine",
+      "website": "https://beneluxwine.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173154",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 18-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000549617"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4338156127,
+     "lngLat": [
+      4.8815186,
+      52.3775757
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "chinese",
+      "name": "Kam Wah",
+      "opening_hours": "We-Mo 16:00-21:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173139",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000549613"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173138",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 14A",
+    "Tweede Anjeliersdwarsstraat 14B",
+    "Tweede Anjeliersdwarsstraat 14C",
+    "Tweede Anjeliersdwarsstraat 14D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000549603"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000549604"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000549605"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000549606"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173147",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 12A",
+    "Tweede Anjeliersdwarsstraat 12B",
+    "Tweede Anjeliersdwarsstraat 12C",
+    "Tweede Anjeliersdwarsstraat 12D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000549599"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000549600"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000549601"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000549602"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168882",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 10A",
+    "Tweede Anjeliersdwarsstraat 10B",
+    "Tweede Anjeliersdwarsstraat 10C",
+    "Tweede Anjeliersdwarsstraat 10D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000549594"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000549595"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000549596"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000549597"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168858",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 8A",
+    "Tweede Anjeliersdwarsstraat 8B",
+    "Tweede Anjeliersdwarsstraat 8C",
+    "Tweede Anjeliersdwarsstraat 8D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000549590"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000549591"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000549592"
+    },
+    {
+     "address": "Tweede Anjeliersdwarsstraat 8D",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000549593"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10866005300,
+     "lngLat": [
+      4.8814139,
+      52.377773
+     ],
+     "tags": {
+      "phone": "+31 20 421 2696",
+      "shop": "tailor"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168857",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 6-H",
+     "use": "bijeenkomstfunctie,woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000995697"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720887376,
+     "lngLat": [
+      4.881397,
+      52.3778106
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6-H",
+      "addr:postcode": "1015NT",
+      "addr:street": "Tweede Anjeliersdwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "La Maschera",
+      "opening_hours": "Tu-Su 17:00-22:30+; Mo off",
+      "phone": "+31 20 786 4652",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://lamaschera.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169400",
+   "addresses": [
+    "Tweede Anjeliersdwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Anjeliersdwarsstraat 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000549583"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10866005299,
+     "lngLat": [
+      4.8813426,
+      52.3778842
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "burger",
+      "diet:vegan": "only",
+      "diet:vegetarian": "only",
+      "name": "Green Farmer's",
+      "opening_hours": "Mo-Su 12:00-21:00",
+      "panoramax": "2bdb560f-4d66-4700-ba6f-9d0c2f47dfc8"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11237930424,
+     "lngLat": [
+      4.8813673,
+      52.377861
+     ],
+     "tags": {
+      "name": "J Well",
+      "opening_hours": "Mo-Fr 11:00-19:00; Sa 11:00-18:00; Su off",
+      "shop": "e-cigarette"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11998632488,
+     "lngLat": [
+      4.881305,
+      52.3779439
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.8
+    }
+   ]
+  }
+ ]
+}

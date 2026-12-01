@@ -1,0 +1,183 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174314",
+   "addresses": [
+    "Anjeliersstraat 60D",
+    "Anjeliersstraat 60A",
+    "Anjeliersstraat 60C",
+    "Anjeliersstraat 60B",
+    "Anjeliersstraat 62C",
+    "Anjeliersstraat 62A",
+    "Anjeliersstraat 62B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 62C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000569851"
+    },
+    {
+     "address": "Anjeliersstraat 60D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000569844"
+    },
+    {
+     "address": "Anjeliersstraat 60A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000569841"
+    },
+    {
+     "address": "Anjeliersstraat 60C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000569843"
+    },
+    {
+     "address": "Anjeliersstraat 62A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000569849"
+    },
+    {
+     "address": "Anjeliersstraat 60B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000569842"
+    },
+    {
+     "address": "Anjeliersstraat 62B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000569850"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174316",
+   "addresses": [
+    "Anjeliersstraat 56A",
+    "Anjeliersstraat 56B",
+    "Anjeliersstraat 56C",
+    "Anjeliersstraat 56D",
+    "Anjeliersstraat 58A",
+    "Anjeliersstraat 58B",
+    "Anjeliersstraat 58C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 58A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000569838"
+    },
+    {
+     "address": "Anjeliersstraat 56A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000569830"
+    },
+    {
+     "address": "Anjeliersstraat 58B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000569839"
+    },
+    {
+     "address": "Anjeliersstraat 56B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000569831"
+    },
+    {
+     "address": "Anjeliersstraat 56C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000569835"
+    },
+    {
+     "address": "Anjeliersstraat 56D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000569836"
+    },
+    {
+     "address": "Anjeliersstraat 58C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000569840"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169189",
+   "addresses": [
+    "Anjeliersstraat 52C",
+    "Anjeliersstraat 52B",
+    "Anjeliersstraat 52A",
+    "Anjeliersstraat 54B",
+    "Anjeliersstraat 54D",
+    "Anjeliersstraat 54A",
+    "Anjeliersstraat 54C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 54B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000569827"
+    },
+    {
+     "address": "Anjeliersstraat 54D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000569829"
+    },
+    {
+     "address": "Anjeliersstraat 54A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000569826"
+    },
+    {
+     "address": "Anjeliersstraat 52C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000569825"
+    },
+    {
+     "address": "Anjeliersstraat 54C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000569828"
+    },
+    {
+     "address": "Anjeliersstraat 52B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000569824"
+    },
+    {
+     "address": "Anjeliersstraat 52A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000569823"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

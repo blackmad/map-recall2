@@ -1,0 +1,207 @@
+{
+ "street": "Eerste Boomdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172735",
+   "addresses": [
+    "Eerste Boomdwarsstraat 48",
+    "Eerste Boomdwarsstraat 50",
+    "Eerste Boomdwarsstraat 54",
+    "Eerste Boomdwarsstraat 56",
+    "Eerste Boomdwarsstraat 58",
+    "Eerste Boomdwarsstraat 60",
+    "Eerste Boomdwarsstraat 62",
+    "Eerste Boomdwarsstraat 64",
+    "Eerste Boomdwarsstraat 66",
+    "Eerste Boomdwarsstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 48",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000544068"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000544082"
+    },
+    {
+     "address": "Westerstraat 50",
+     "use": "industriefunctie",
+     "areaM2": 1,
+     "bagId": "0363010000866118"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000544085"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000544070"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000544086"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000544084"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000544080"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000544074"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000544076"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000544078"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10992715730,
+     "lngLat": [
+      4.8846924,
+      52.3787906
+     ],
+     "tags": {
+      "check_date": "2025-03-14",
+      "name": "Petopia",
+      "opening_hours": "Mo-Fr 09:30-18:00; Sa 09:00-17:00; Su off",
+      "shop": "pet",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172734",
+   "addresses": [
+    "Eerste Boomdwarsstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000544065"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172733",
+   "addresses": [
+    "Eerste Boomdwarsstraat 40",
+    "Eerste Boomdwarsstraat 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000544060"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 42",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000544062"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226734123,
+     "lngLat": [
+      4.8848343,
+      52.3789873
+     ],
+     "tags": {
+      "amenity": "dentist",
+      "check_date": "2026-04-24",
+      "healthcare": "dentist",
+      "name": "De Hoektand"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172107",
+   "addresses": [
+    "Eerste Boomdwarsstraat 32",
+    "Eerste Boomdwarsstraat 34",
+    "Eerste Boomdwarsstraat 36",
+    "Eerste Boomdwarsstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000823274"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000823182"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000823243"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000823244"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

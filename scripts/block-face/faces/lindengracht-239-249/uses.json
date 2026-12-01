@@ -1,0 +1,186 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173262",
+   "addresses": [
+    "Lindengracht 239"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 239-H",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000725026"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173272",
+   "addresses": [
+    "Lindengracht 241"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 241",
+     "use": "woonfunctie",
+     "areaM2": 208,
+     "bagId": "0363010000725028"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173171",
+   "addresses": [
+    "Lindengracht 243"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 243-H",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000725029"
+    },
+    {
+     "address": "Lindengracht 243-H",
+     "use": "woonfunctie",
+     "areaM2": 160,
+     "bagId": "0363010012061244"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11021763591,
+     "lngLat": [
+      4.8807863,
+      52.3795459
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-3690"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173172",
+   "addresses": [
+    "Lindengracht 245A",
+    "Lindengracht 245B",
+    "Lindengracht 245C",
+    "Lindengracht 245D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 245A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000725040"
+    },
+    {
+     "address": "Lindengracht 245B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000725041"
+    },
+    {
+     "address": "Lindengracht 245C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000725042"
+    },
+    {
+     "address": "Lindengracht 245D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000725043"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173273",
+   "addresses": [
+    "Lindengracht 249"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 249-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000725048"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 295378745,
+     "lngLat": [
+      4.8806371,
+      52.3794688
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "249",
+      "addr:postcode": "1015KH",
+      "addr:street": "Lindengracht",
+      "amenity": "cafe",
+      "check_date:opening_hours": "2025-12-22",
+      "email": "contact@themoods.eu",
+      "indoor_seating": "yes",
+      "name": "Moods coffee corner",
+      "opening_hours": "Mo-Fr 08:00-15:00; Sa 08:00-16:00; Su 09:00-15:00",
+      "outdoor_seating": "yes",
+      "toilets": "yes",
+      "toilets:access": "customers",
+      "toilets:wheelchair": "no",
+      "website": "https://themoods.eu/moods-coffee-corner/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13653348385,
+     "lngLat": [
+      4.8806373,
+      52.3794585
+     ],
+     "tags": {
+      "addr:housenumber": "249",
+      "addr:postcode": "1015KH",
+      "addr:street": "Lindengracht",
+      "amenity": "restaurant",
+      "name": "Moods Food Breakfast and Lunch",
+      "opening_hours": "Mo 08:00-15:00; Fr 08:00-16:00; Sa-Su 09:00-15:00",
+      "website": "https://themoods.eu/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,862 @@
+{
+ "street": "Valkenburgerstraat",
+ "seed": "0363100012170566",
+ "members": [
+  "0363100012241366",
+  "0363100012182651",
+  "0363100012170371",
+  "0363100012246221",
+  "0363100012165617",
+  "0363100012170566"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012241366 (face continues: 181886 170313 170315 170316 170318 170319)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012248781 30.9 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164946",
+   "reason": "frontage 80.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164947",
+   "reason": "frontage 85.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164954",
+   "reason": "frontage 159.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164955",
+   "reason": "frontage 95.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164957",
+   "reason": "frontage 110.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164958",
+   "reason": "frontage 116.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164961",
+   "reason": "frontage 32.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012164962",
+   "reason": "frontage 101.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170314",
+   "reason": "frontage 36.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170320",
+   "reason": "frontage 98.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170368",
+   "reason": "frontage 121.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170375",
+   "reason": "frontage 160.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170377",
+   "reason": "frontage 181.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170444",
+   "reason": "frontage 161.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170445",
+   "reason": "frontage 186.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170446",
+   "reason": "frontage 194.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170562",
+   "reason": "frontage 53.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170615",
+   "reason": "frontage 84.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170616",
+   "reason": "frontage 86.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170617",
+   "reason": "frontage 117.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170618",
+   "reason": "frontage 117.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170619",
+   "reason": "frontage 163.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170620",
+   "reason": "frontage 183.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170622",
+   "reason": "frontage 142.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170623",
+   "reason": "frontage 66.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170624",
+   "reason": "frontage 87.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170625",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170627",
+   "reason": "frontage 139.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170628",
+   "reason": "frontage 138.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170629",
+   "reason": "frontage 132.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170630",
+   "reason": "frontage 94.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170631",
+   "reason": "frontage 89.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170632",
+   "reason": "frontage 141.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170633",
+   "reason": "frontage 178.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170672",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170555",
+   "reason": "frontage 86.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170560",
+   "reason": "frontage 108.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170673",
+   "reason": "frontage 109.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170674",
+   "reason": "frontage 103.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170682",
+   "reason": "frontage 95.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170683",
+   "reason": "frontage 83.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170684",
+   "reason": "frontage 88.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170685",
+   "reason": "frontage 147.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170686",
+   "reason": "frontage 137.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170687",
+   "reason": "frontage 85.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170688",
+   "reason": "frontage 87.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170689",
+   "reason": "frontage 90.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170690",
+   "reason": "frontage 94.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170691",
+   "reason": "frontage 106.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181106",
+   "reason": "frontage 99.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181108",
+   "reason": "frontage 107.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181115",
+   "reason": "frontage 85.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181118",
+   "reason": "frontage 85.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181119",
+   "reason": "frontage 85.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181120",
+   "reason": "frontage 85.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181121",
+   "reason": "frontage 85.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181123",
+   "reason": "frontage 84.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181124",
+   "reason": "frontage 110.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181127",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181201",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181203",
+   "reason": "sightline to Valkenburgerstraat crosses 0363100012170564"
+  },
+  {
+   "pandId": "0363100012181204",
+   "reason": "sightline to Valkenburgerstraat crosses 0363100012170564"
+  },
+  {
+   "pandId": "0363100012181205",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181206",
+   "reason": "frontage 30.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181207",
+   "reason": "frontage 34.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181208",
+   "reason": "frontage 38.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181209",
+   "reason": "frontage 43.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181210",
+   "reason": "frontage 49.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181211",
+   "reason": "frontage 55.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181213",
+   "reason": "frontage 61.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181214",
+   "reason": "frontage 111.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181215",
+   "reason": "frontage 116.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181216",
+   "reason": "frontage 120.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181217",
+   "reason": "frontage 109.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181218",
+   "reason": "frontage 107.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181219",
+   "reason": "frontage 96.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181221",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181222",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181223",
+   "reason": "frontage 168.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181105",
+   "reason": "frontage 119.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181111",
+   "reason": "frontage 123.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181112",
+   "reason": "frontage 117.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181113",
+   "reason": "frontage 114.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181116",
+   "reason": "frontage 112.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181122",
+   "reason": "frontage 111.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181125",
+   "reason": "frontage 119.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181126",
+   "reason": "frontage 121.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181285",
+   "reason": "frontage 109.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181286",
+   "reason": "frontage 91.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181287",
+   "reason": "frontage 112.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181288",
+   "reason": "frontage 154.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181289",
+   "reason": "frontage 160.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181290",
+   "reason": "frontage 171.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181291",
+   "reason": "frontage 174.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181292",
+   "reason": "frontage 151.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181293",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181294",
+   "reason": "frontage 146.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181295",
+   "reason": "frontage 137.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181296",
+   "reason": "frontage 131.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181297",
+   "reason": "frontage 125.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181298",
+   "reason": "frontage 118.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181299",
+   "reason": "frontage 114.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181300",
+   "reason": "frontage 144.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181301",
+   "reason": "frontage 140.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181302",
+   "reason": "frontage 143.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181303",
+   "reason": "frontage 99.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181518",
+   "reason": "frontage 98.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181519",
+   "reason": "frontage 99.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181520",
+   "reason": "frontage 105.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181521",
+   "reason": "frontage 101.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181522",
+   "reason": "frontage 93.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181523",
+   "reason": "frontage 96.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181524",
+   "reason": "frontage 86.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181525",
+   "reason": "frontage 94.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181526",
+   "reason": "frontage 89.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181527",
+   "reason": "frontage 90.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181528",
+   "reason": "frontage 97.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181529",
+   "reason": "frontage 117.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181531",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181532",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181533",
+   "reason": "frontage 108.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181604",
+   "reason": "frontage 82.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181605",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181606",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181607",
+   "reason": "frontage 63.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181608",
+   "reason": "frontage 144.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181609",
+   "reason": "frontage 146.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181611",
+   "reason": "frontage 120.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181612",
+   "reason": "frontage 130.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181613",
+   "reason": "frontage 142.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181614",
+   "reason": "frontage 128.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181615",
+   "reason": "frontage 113.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181889",
+   "reason": "frontage 94.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181894",
+   "reason": "frontage 158.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181898",
+   "reason": "frontage 158.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181899",
+   "reason": "frontage 193.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181900",
+   "reason": "frontage 107.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181901",
+   "reason": "frontage 103.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181902",
+   "reason": "frontage 133.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181906",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181907",
+   "reason": "frontage 190.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181909",
+   "reason": "frontage 282.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181910",
+   "reason": "frontage 184.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181913",
+   "reason": "frontage 189.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182654",
+   "reason": "frontage 115.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182655",
+   "reason": "frontage 93.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182656",
+   "reason": "frontage 207.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182657",
+   "reason": "frontage 190.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182658",
+   "reason": "frontage 194.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182659",
+   "reason": "frontage 200.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182660",
+   "reason": "frontage 192.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182661",
+   "reason": "frontage 158.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182662",
+   "reason": "frontage 184.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182731",
+   "reason": "frontage 158.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182732",
+   "reason": "frontage 164.5 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182734",
+   "reason": "frontage 176.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182735",
+   "reason": "frontage 181.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182736",
+   "reason": "frontage 189.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182737",
+   "reason": "frontage 196.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182738",
+   "reason": "frontage 198.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182739",
+   "reason": "frontage 140.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182740",
+   "reason": "frontage 169.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182742",
+   "reason": "frontage 179.6 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182743",
+   "reason": "frontage 181.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012185926",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012186000",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012239849",
+   "reason": "frontage 182.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012244183",
+   "reason": "frontage 89.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246212",
+   "reason": "frontage 39.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246213",
+   "reason": "frontage 37.3 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246214",
+   "reason": "frontage 35.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246215",
+   "reason": "frontage 33.1 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246216",
+   "reason": "frontage 30.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012246217",
+   "reason": "sightline to Valkenburgerstraat crosses 0363100012170371"
+  },
+  {
+   "pandId": "0363100012249701",
+   "reason": "frontage 124.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012254389",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012254590",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182646",
+   "reason": "frontage 86.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182647",
+   "reason": "frontage 55.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012248811",
+   "reason": "frontage 87.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571640",
+   "reason": "frontage 141.9 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571641",
+   "reason": "frontage 151.8 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571676",
+   "reason": "frontage 115.4 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571677",
+   "reason": "frontage 115.0 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571678",
+   "reason": "no frontage on Valkenburgerstraat: No footprint edge faces Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571653",
+   "reason": "frontage 119.2 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571657",
+   "reason": "frontage 120.7 m from Valkenburgerstraat"
+  },
+  {
+   "pandId": "0363100012165618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170370",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170563",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165616",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182649",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185504",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012241366",
+   "alongM": -128.78,
+   "widthM": 32.74,
+   "eavesM": 19.81,
+   "roofMaxM": 25.31,
+   "storeys3dbag": 0,
+   "builtYear": 2015,
+   "uncertainty": [
+    "Other ground polygons were not joined; disconnected or separately surveyed frontage may remain.",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012182651",
+   "alongM": -108.86,
+   "widthM": 7.06,
+   "eavesM": 10.25,
+   "roofMaxM": 13.46,
+   "storeys3dbag": 4,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170371",
+   "alongM": -96.45,
+   "widthM": 17.75,
+   "eavesM": 19.68,
+   "roofMaxM": 23.05,
+   "storeys3dbag": 0,
+   "builtYear": 2001,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012246221",
+   "alongM": -69.11,
+   "widthM": 36.92,
+   "eavesM": 22.99,
+   "roofMaxM": 25.63,
+   "storeys3dbag": 0,
+   "builtYear": 2017,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165617",
+   "alongM": -36.25,
+   "widthM": 28.8,
+   "eavesM": 19.7,
+   "roofMaxM": 25.05,
+   "storeys3dbag": 0,
+   "builtYear": 2000,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170566",
+   "alongM": 0,
+   "widthM": 43.71,
+   "eavesM": 19.48,
+   "roofMaxM": 26.43,
+   "storeys3dbag": 0,
+   "builtYear": 2000,
+   "uncertainty": []
+  }
+ ]
+}

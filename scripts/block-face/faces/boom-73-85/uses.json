@@ -1,0 +1,106 @@
+{
+ "street": "Boomstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174868",
+   "addresses": [
+    "Boomstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 73-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000591361"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173573",
+   "addresses": [
+    "Boomstraat 77A",
+    "Boomstraat 77B",
+    "Boomstraat 79A",
+    "Boomstraat 79B",
+    "Boomstraat 79C",
+    "Boomstraat 79D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 77A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000591369"
+    },
+    {
+     "address": "Boomstraat 77B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000591373"
+    },
+    {
+     "address": "Boomstraat 79A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000591378"
+    },
+    {
+     "address": "Boomstraat 79B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000591379"
+    },
+    {
+     "address": "Boomstraat 79C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000591380"
+    },
+    {
+     "address": "Boomstraat 79D",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000591381"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173579",
+   "addresses": [
+    "Boomstraat 81",
+    "Boomstraat 83",
+    "Boomstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000591387"
+    },
+    {
+     "address": "Boomstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000591383"
+    },
+    {
+     "address": "Boomstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000591382"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

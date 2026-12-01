@@ -1,0 +1,240 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173195",
+   "addresses": [
+    "Prinsengracht 88A",
+    "Prinsengracht 88B",
+    "Prinsengracht 88C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 88A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000783842"
+    },
+    {
+     "address": "Prinsengracht 88B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000783843"
+    },
+    {
+     "address": "Prinsengracht 88C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001018132"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11210877686,
+     "lngLat": [
+      4.8850962,
+      52.3772594
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11074",
+      "vending": "parking_tickets",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173185",
+   "addresses": [
+    "Prinsengracht 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 86",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010000783841"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173186",
+   "addresses": [
+    "Prinsengracht 84A",
+    "Prinsengracht 84B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 84A",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000783839"
+    },
+    {
+     "address": "Prinsengracht 84B",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000783840"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169445",
+   "addresses": [
+    "Prinsengracht 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 82-H",
+     "use": "kantoorfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000783831"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169453",
+   "addresses": [
+    "Prinsengracht 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 80-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000783826"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173303",
+   "addresses": [
+    "Prinsengracht 78A",
+    "Prinsengracht 78B",
+    "Prinsengracht 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 78A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001018293"
+    },
+    {
+     "address": "Prinsengracht 78B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001018294"
+    },
+    {
+     "address": "Prinsengracht 78",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012061204"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173304",
+   "addresses": [
+    "Prinsengracht 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 76-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 72,
+     "bagId": "0363010010914389"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11434584392,
+     "lngLat": [
+      4.8853142,
+      52.3775432
+     ],
+     "tags": {
+      "name": "Bridges",
+      "office": "estate_agent"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173305",
+   "addresses": [
+    "Prinsengracht 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 72-H",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000783809"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173204",
+   "addresses": [
+    "Prinsengracht 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 70-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000783801"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5768607256,
+     "lngLat": [
+      4.8854418,
+      52.3776711
+     ],
+     "tags": {
+      "artist_name": "The London Police",
+      "artwork_type": "mural",
+      "description": "Mural by the London Police on Prinsengracht 70",
+      "tourism": "artwork"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.3
+    }
+   ]
+  }
+ ]
+}

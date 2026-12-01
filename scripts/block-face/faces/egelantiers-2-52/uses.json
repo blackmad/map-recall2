@@ -1,0 +1,256 @@
+{
+ "street": "Egelantiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173701",
+   "addresses": [
+    "Egelantiersstraat 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 52",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000629441"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169307",
+   "addresses": [
+    "Egelantiersstraat 24",
+    "Egelantiersstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 24",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000629408"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "way",
+     "id": 266556487,
+     "lngLat": [
+      4.8842314,
+      52.3771294
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:street": "Egelantiersstraat",
+      "amenity": "restaurant",
+      "building": "yes",
+      "cuisine": "mexican",
+      "height": "10.4",
+      "name": "Mr Haz",
+      "opening_hours": "Tu-Th,Su 17:00-22:00+; Fr,Sa 17:00-22:30+; Mo off",
+      "ref:bag": "0363100012169307",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1972"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 266556487,
+     "lngLat": [
+      4.8842314,
+      52.3771294
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:street": "Egelantiersstraat",
+      "amenity": "restaurant",
+      "building": "yes",
+      "cuisine": "mexican",
+      "height": "10.4",
+      "name": "Mr Haz",
+      "opening_hours": "Tu-Th,Su 17:00-22:00+; Fr,Sa 17:00-22:30+; Mo off",
+      "ref:bag": "0363100012169307",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "source:height": "3DBAG",
+      "source:height:date": "2025-09-03",
+      "start_date": "1972"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172991",
+   "addresses": [
+    "Egelantiersstraat 18",
+    "Egelantiersstraat 20"
+   ],
+   "groundUnits": [],
+   "units": 10,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172994",
+   "addresses": [
+    "Egelantiersstraat 16A",
+    "Egelantiersstraat 16B",
+    "Egelantiersstraat 16C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 16A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001041847"
+    },
+    {
+     "address": "Egelantiersstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001041849"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172995",
+   "addresses": [
+    "Egelantiersstraat 14D",
+    "Egelantiersstraat 14A",
+    "Egelantiersstraat 14B",
+    "Egelantiersstraat 14C",
+    "Egelantiersstraat 14E"
+   ],
+   "groundUnits": [],
+   "units": 24,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12271174398,
+     "lngLat": [
+      4.8847709,
+      52.3771414
+     ],
+     "tags": {
+      "name": "Massage marin",
+      "shop": "massage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173001",
+   "addresses": [
+    "Egelantiersstraat 8",
+    "Egelantiersstraat 10C",
+    "Egelantiersstraat 10B",
+    "Egelantiersstraat 10A",
+    "Egelantiersstraat 12A",
+    "Egelantiersstraat 12B",
+    "Egelantiersstraat 12C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000651521"
+    },
+    {
+     "address": "Egelantiersstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000651522"
+    },
+    {
+     "address": "Egelantiersstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000651524"
+    },
+    {
+     "address": "Egelantiersstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000651525"
+    },
+    {
+     "address": "Egelantiersstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000651523"
+    },
+    {
+     "address": "Egelantiersstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000651520"
+    },
+    {
+     "address": "Egelantiersstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000651519"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173194",
+   "addresses": [
+    "Egelantiersstraat 2",
+    "Egelantiersstraat 4",
+    "Egelantiersstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 196,
+     "bagId": "0363010000629384"
+    }
+   ],
+   "units": 10,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11210877686,
+     "lngLat": [
+      4.8850962,
+      52.3772594
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11074",
+      "vending": "parking_tickets",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.6
+    }
+   ]
+  }
+ ]
+}

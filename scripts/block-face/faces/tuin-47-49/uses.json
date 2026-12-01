@@ -1,0 +1,41 @@
+{
+ "street": "Tuinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173631",
+   "addresses": [
+    "Tuinstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000831991"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173630",
+   "addresses": [
+    "Tuinstraat 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000831995"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "street": "Karthuizersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012249781",
+   "addresses": [
+    "Karthuizersdwarsstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersdwarsstraat 9",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000698944"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173430",
+   "addresses": [
+    "Karthuizersdwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersdwarsstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000954514"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173431",
+   "addresses": [
+    "Karthuizersdwarsstraat 13",
+    "Karthuizersdwarsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersdwarsstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000563515"
+    },
+    {
+     "address": "Karthuizersdwarsstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000563516"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

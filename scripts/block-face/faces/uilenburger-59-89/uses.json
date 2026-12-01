@@ -1,0 +1,41 @@
+{
+ "street": "Nieuwe Uilenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170320",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 59",
+     "use": "industriefunctie",
+     "areaM2": 1867,
+     "bagId": "0363010001994707"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170368",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 89"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 89",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 78,
+     "bagId": "0363010012575925"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

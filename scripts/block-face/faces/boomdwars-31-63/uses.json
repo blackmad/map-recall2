@@ -1,0 +1,198 @@
+{
+ "street": "Eerste Boomdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172742",
+   "addresses": [
+    "Eerste Boomdwarsstraat 31",
+    "Eerste Boomdwarsstraat 33",
+    "Eerste Boomdwarsstraat 35",
+    "Eerste Boomdwarsstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 31",
+     "use": "winkelfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000953179"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000953180"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000953181"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000953182"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172105",
+   "addresses": [
+    "Eerste Boomdwarsstraat 41",
+    "Eerste Boomdwarsstraat 43",
+    "Eerste Boomdwarsstraat 45",
+    "Eerste Boomdwarsstraat 47",
+    "Eerste Boomdwarsstraat 49",
+    "Eerste Boomdwarsstraat 51",
+    "Eerste Boomdwarsstraat 53",
+    "Eerste Boomdwarsstraat 55",
+    "Eerste Boomdwarsstraat 57",
+    "Eerste Boomdwarsstraat 59",
+    "Eerste Boomdwarsstraat 61",
+    "Eerste Boomdwarsstraat 63"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000544061"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000544063"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 45",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000544066"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000544067"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 49",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000544069"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000544071"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000544073"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000544075"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000544077"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 59",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000544079"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000544081"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 63",
+     "use": "winkelfunctie",
+     "areaM2": 94,
+     "bagId": "0363010000544083"
+    },
+    {
+     "address": "Westerstraat 48",
+     "use": "winkelfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000866113"
+    }
+   ],
+   "units": 13,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11010950012,
+     "lngLat": [
+      4.8849876,
+      52.378849
+     ],
+     "tags": {
+      "name": "De Gouden Schaar",
+      "opening_hours": "Mo-Fr 08:00-18:30; Sa 08:00-18:00; Su off",
+      "shop": "tailor",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11010950013,
+     "lngLat": [
+      4.88492,
+      52.3788432
+     ],
+     "tags": {
+      "name": "World of Nix",
+      "opening_hours": "Mo-We 11:00-18:00; Th 11:00-19:00; Fr 10:00-19:00; Sa 10:00-18:30; Su 12:00-17:00",
+      "panoramax": "54968d31-6a97-4fca-855d-d6f8a1b07d78",
+      "shop": "beverages",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11226734123,
+     "lngLat": [
+      4.8848343,
+      52.3789873
+     ],
+     "tags": {
+      "amenity": "dentist",
+      "check_date": "2026-04-24",
+      "healthcare": "dentist",
+      "name": "De Hoektand"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

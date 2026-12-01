@@ -1,0 +1,115 @@
+{
+ "street": "Nieuwe Uilenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012171998",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 112",
+    "Nieuwe Uilenburgerstraat 114",
+    "Nieuwe Uilenburgerstraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000758201"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 114",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 389,
+     "bagId": "0363010000758202"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 116",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 806,
+     "bagId": "0363010000758203"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6208482909,
+     "lngLat": [
+      4.9030343,
+      52.3698193
+     ],
+     "tags": {
+      "amenity": "theatre",
+      "check_date": "2026-01-27",
+      "name": "Splendor",
+      "theatre:genre": "chamber_music",
+      "website": "https://splendoramsterdam.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13495650904,
+     "lngLat": [
+      4.9034651,
+      52.3699181
+     ],
+     "tags": {
+      "amenity": "public_bookcase",
+      "books": "adults",
+      "capacity": "50",
+      "nobrand": "yes",
+      "noname": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182048",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 108",
+    "Nieuwe Uilenburgerstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 204,
+     "bagId": "0363010000954229"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 110",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000954230"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182044",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 106",
+     "use": "overige gebruiksfunctie,woonfunctie",
+     "areaM2": 411,
+     "bagId": "0363010000758200"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

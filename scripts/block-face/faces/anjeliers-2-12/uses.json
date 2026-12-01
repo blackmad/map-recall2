@@ -1,0 +1,172 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169228",
+   "addresses": [
+    "Anjeliersstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 12-1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000569785"
+    },
+    {
+     "address": "Anjeliersstraat 12-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 256,
+     "bagId": "0363010000947495"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11237060020,
+     "lngLat": [
+      4.8855976,
+      52.3783026
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10-14",
+      "addr:postcode": "1015NH",
+      "addr:street": "Anjeliersstraat",
+      "name": "De Anjelier",
+      "opening_hours": "Tu-Fr 09:00-18:00; Sa 09:30-17:00",
+      "phone": "+31 20 624 5412",
+      "shop": "appliance",
+      "website": "https://www.anjelieramsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253544",
+   "addresses": [
+    "Anjeliersstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000947496"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169423",
+   "addresses": [
+    "Anjeliersstraat 6C",
+    "Anjeliersstraat 6A",
+    "Anjeliersstraat 6D",
+    "Anjeliersstraat 6B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000634911"
+    },
+    {
+     "address": "Anjeliersstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000627566"
+    },
+    {
+     "address": "Anjeliersstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000634912"
+    },
+    {
+     "address": "Anjeliersstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000627567"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169374",
+   "addresses": [
+    "Anjeliersstraat 2A",
+    "Anjeliersstraat 2B",
+    "Anjeliersstraat 2C",
+    "Anjeliersstraat 2D",
+    "Anjeliersstraat 4A",
+    "Anjeliersstraat 4B",
+    "Anjeliersstraat 4C",
+    "Anjeliersstraat 4D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000569776"
+    },
+    {
+     "address": "Anjeliersstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000569777"
+    },
+    {
+     "address": "Anjeliersstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000569778"
+    },
+    {
+     "address": "Anjeliersstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000569779"
+    },
+    {
+     "address": "Anjeliersstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000569780"
+    },
+    {
+     "address": "Anjeliersstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000569781"
+    },
+    {
+     "address": "Anjeliersstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000569782"
+    },
+    {
+     "address": "Anjeliersstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000569783"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,253 @@
+{
+ "street": "Uilenburgerwerf",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165615",
+   "addresses": [
+    "Uilenburgerwerf 32",
+    "Uilenburgerwerf 34",
+    "Uilenburgerwerf 36",
+    "Uilenburgerwerf 38",
+    "Uilenburgerwerf 40",
+    "Uilenburgerwerf 42",
+    "Uilenburgerwerf 44",
+    "Uilenburgerwerf 46",
+    "Uilenburgerwerf 48",
+    "Uilenburgerwerf 50",
+    "Uilenburgerwerf 52",
+    "Uilenburgerwerf 54",
+    "Uilenburgerwerf 56",
+    "Uilenburgerwerf 58",
+    "Uilenburgerwerf 60",
+    "Uilenburgerwerf 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Uilenburgerwerf 42",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000984976"
+    },
+    {
+     "address": "Uilenburgerwerf 44",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000984977"
+    },
+    {
+     "address": "Uilenburgerwerf 46",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000984978"
+    },
+    {
+     "address": "Uilenburgerwerf 48",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000984979"
+    },
+    {
+     "address": "Uilenburgerwerf 50",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000984980"
+    },
+    {
+     "address": "Uilenburgerwerf 52",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000984981"
+    },
+    {
+     "address": "Uilenburgerwerf 54",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000984982"
+    },
+    {
+     "address": "Uilenburgerwerf 56",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000984983"
+    },
+    {
+     "address": "Uilenburgerwerf 58",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000984984"
+    },
+    {
+     "address": "Uilenburgerwerf 60",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000984985"
+    },
+    {
+     "address": "Uilenburgerwerf 62",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000984986"
+    },
+    {
+     "address": "Uilenburgerwerf 32",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000984970"
+    },
+    {
+     "address": "Uilenburgerwerf 34",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000984972"
+    },
+    {
+     "address": "Uilenburgerwerf 36",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000984973"
+    },
+    {
+     "address": "Uilenburgerwerf 38",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000984974"
+    },
+    {
+     "address": "Uilenburgerwerf 40",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000984975"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182046",
+   "addresses": [
+    "Uilenburgerwerf 16",
+    "Uilenburgerwerf 18",
+    "Uilenburgerwerf 20",
+    "Uilenburgerwerf 22",
+    "Uilenburgerwerf 24",
+    "Uilenburgerwerf 26",
+    "Uilenburgerwerf 28",
+    "Uilenburgerwerf 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Uilenburgerwerf 16",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000984962"
+    },
+    {
+     "address": "Uilenburgerwerf 18",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000984963"
+    },
+    {
+     "address": "Uilenburgerwerf 20",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000984964"
+    },
+    {
+     "address": "Uilenburgerwerf 22",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000984965"
+    },
+    {
+     "address": "Uilenburgerwerf 24",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000984966"
+    },
+    {
+     "address": "Uilenburgerwerf 26",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000984967"
+    },
+    {
+     "address": "Uilenburgerwerf 28",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000984968"
+    },
+    {
+     "address": "Uilenburgerwerf 30",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000984969"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182045",
+   "addresses": [
+    "Uilenburgerwerf 2",
+    "Uilenburgerwerf 4",
+    "Uilenburgerwerf 6",
+    "Uilenburgerwerf 8",
+    "Uilenburgerwerf 10",
+    "Uilenburgerwerf 12",
+    "Uilenburgerwerf 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Uilenburgerwerf 2",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000984955"
+    },
+    {
+     "address": "Uilenburgerwerf 4",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000984956"
+    },
+    {
+     "address": "Uilenburgerwerf 6",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000984957"
+    },
+    {
+     "address": "Uilenburgerwerf 10",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000984959"
+    },
+    {
+     "address": "Uilenburgerwerf 12",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000984960"
+    },
+    {
+     "address": "Uilenburgerwerf 14",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000984961"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000984971"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  }
+ ]
+}

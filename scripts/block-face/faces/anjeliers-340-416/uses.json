@@ -1,0 +1,310 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170174",
+   "addresses": [
+    "Anjeliersstraat 410",
+    "Anjeliersstraat 416"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 410",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001007803"
+    },
+    {
+     "address": "Anjeliersstraat 416",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001007805"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170175",
+   "addresses": [
+    "Anjeliersstraat 396",
+    "Anjeliersstraat 398",
+    "Anjeliersstraat 400",
+    "Anjeliersstraat 402"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 396",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000569989"
+    },
+    {
+     "address": "Anjeliersstraat 398",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000569990"
+    },
+    {
+     "address": "Anjeliersstraat 400",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000569991"
+    },
+    {
+     "address": "Anjeliersstraat 402",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000569992"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170176",
+   "addresses": [
+    "Anjeliersstraat 382",
+    "Anjeliersstraat 384",
+    "Anjeliersstraat 386",
+    "Anjeliersstraat 388",
+    "Anjeliersstraat 390",
+    "Anjeliersstraat 392",
+    "Anjeliersstraat 394"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 386",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000570071"
+    },
+    {
+     "address": "Anjeliersstraat 394",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000570075"
+    },
+    {
+     "address": "Anjeliersstraat 384",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000570070"
+    },
+    {
+     "address": "Anjeliersstraat 390",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000570073"
+    },
+    {
+     "address": "Anjeliersstraat 388",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000570072"
+    },
+    {
+     "address": "Anjeliersstraat 382",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000570069"
+    },
+    {
+     "address": "Anjeliersstraat 392",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000570074"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170177",
+   "addresses": [
+    "Anjeliersstraat 374",
+    "Anjeliersstraat 376",
+    "Anjeliersstraat 378",
+    "Anjeliersstraat 380"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 378",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000570067"
+    },
+    {
+     "address": "Anjeliersstraat 380",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000570068"
+    },
+    {
+     "address": "Anjeliersstraat 374",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000570065"
+    },
+    {
+     "address": "Anjeliersstraat 376",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000570066"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170178",
+   "addresses": [
+    "Anjeliersstraat 364",
+    "Anjeliersstraat 366",
+    "Anjeliersstraat 368",
+    "Anjeliersstraat 370",
+    "Anjeliersstraat 372"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 364",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000570060"
+    },
+    {
+     "address": "Anjeliersstraat 368",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000570062"
+    },
+    {
+     "address": "Anjeliersstraat 370",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000570063"
+    },
+    {
+     "address": "Anjeliersstraat 366",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000570061"
+    },
+    {
+     "address": "Anjeliersstraat 372",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000570064"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170179",
+   "addresses": [
+    "Anjeliersstraat 348",
+    "Anjeliersstraat 350",
+    "Anjeliersstraat 352",
+    "Anjeliersstraat 354",
+    "Anjeliersstraat 356",
+    "Anjeliersstraat 358",
+    "Anjeliersstraat 360",
+    "Anjeliersstraat 362"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 348",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000570052"
+    },
+    {
+     "address": "Anjeliersstraat 350",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000570053"
+    },
+    {
+     "address": "Anjeliersstraat 354",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000570055"
+    },
+    {
+     "address": "Anjeliersstraat 362",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000570059"
+    },
+    {
+     "address": "Anjeliersstraat 352",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000570054"
+    },
+    {
+     "address": "Anjeliersstraat 358",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000570057"
+    },
+    {
+     "address": "Anjeliersstraat 360",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000570058"
+    },
+    {
+     "address": "Anjeliersstraat 356",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000570056"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174051",
+   "addresses": [
+    "Anjeliersstraat 340",
+    "Anjeliersstraat 342",
+    "Anjeliersstraat 344",
+    "Anjeliersstraat 346"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 340",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000570048"
+    },
+    {
+     "address": "Anjeliersstraat 342",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000570049"
+    },
+    {
+     "address": "Anjeliersstraat 344",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000570050"
+    },
+    {
+     "address": "Anjeliersstraat 346",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000570051"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

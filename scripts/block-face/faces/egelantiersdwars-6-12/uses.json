@@ -1,0 +1,131 @@
+{
+ "street": "Tweede Egelantiersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172872",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 12-H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000550328"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747868629,
+     "lngLat": [
+      4.8820386,
+      52.3767173
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "asian",
+      "name": "Yan Yan"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172897",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000550327"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172591",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 8-H",
+     "use": "winkelfunctie",
+     "areaM2": 25,
+     "bagId": "0363010000550319"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747844740,
+     "lngLat": [
+      4.881999,
+      52.3767905
+     ],
+     "tags": {
+      "name": "piselli boutique",
+      "opening_hours": "Th-Sa 12:00-17:00",
+      "shop": "interior_decoration"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172590",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 6",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 157,
+     "bagId": "0363010000550317"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720887312,
+     "lngLat": [
+      4.8819791,
+      52.3768248
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1015SC",
+      "addr:street": "Tweede Egelantiersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2023-08-27",
+      "cuisine": "italian_pizza",
+      "name": "Assaggi",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

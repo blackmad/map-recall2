@@ -1,0 +1,105 @@
+{
+ "street": "Egelantiersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173184",
+   "addresses": [
+    "Egelantiersgracht 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 8-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000628919"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172993",
+   "addresses": [
+    "Egelantiersgracht 2",
+    "Egelantiersgracht 4A",
+    "Egelantiersgracht 4B",
+    "Egelantiersgracht 4C",
+    "Egelantiersgracht 4D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 2",
+     "use": "winkelfunctie",
+     "areaM2": 1062,
+     "bagId": "0363010000628910"
+    },
+    {
+     "address": "Egelantiersgracht 2",
+     "use": "winkelfunctie",
+     "areaM2": 538,
+     "bagId": "0363010012152053"
+    },
+    {
+     "address": "Egelantiersgracht 4A",
+     "use": "kantoorfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012152054"
+    },
+    {
+     "address": "Egelantiersgracht 4B",
+     "use": "kantoorfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012152055"
+    },
+    {
+     "address": "Egelantiersgracht 4C",
+     "use": "kantoorfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012152056"
+    },
+    {
+     "address": "Egelantiersgracht 4D",
+     "use": "kantoorfunctie",
+     "areaM2": 82,
+     "bagId": "0363010012152057"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6366091331,
+     "lngLat": [
+      4.8845326,
+      52.3768207
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "2-6",
+      "addr:postcode": "1015RL",
+      "addr:street": "Egelantiersgracht",
+      "check_date:opening_hours": "2025-03-20",
+      "contact:whatsapp": "+31 85 066 6888",
+      "email": "egelantiersgracht@isero.nl",
+      "name": "Gunters en Meuser",
+      "opening_hours": "Mo-Fr 07:00-17:00; Sa 09:00-16:00",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "phone": "+31 20 617 4315",
+      "shop": "doityourself",
+      "source": "survey",
+      "website": "https://www.isero.nl/nl-nl/vestiging-amsterdam-egelantiersgracht",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

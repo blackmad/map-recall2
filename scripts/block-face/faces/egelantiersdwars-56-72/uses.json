@@ -1,0 +1,170 @@
+{
+ "street": "Eerste Egelantiersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173636",
+   "addresses": [
+    "Eerste Egelantiersdwarsstraat 70",
+    "Eerste Egelantiersdwarsstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Egelantiersdwarsstraat 70",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000544443"
+    },
+    {
+     "address": "Eerste Egelantiersdwarsstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000544444"
+    },
+    {
+     "address": "Egelantiersgracht 12",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000628930"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1447362298,
+     "lngLat": [
+      4.8841388,
+      52.3767194
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "12",
+      "addr:street": "Egelantiersgracht",
+      "amenity": "bar",
+      "name": "'t Smalle",
+      "name:en": "Café ‘t Smalle",
+      "opening_hours": "Mo-Su 10:00-01:00",
+      "phone": "+31 20 623 9617",
+      "source": "bing",
+      "website": "https://t-smalle.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173625",
+   "addresses": [
+    "Eerste Egelantiersdwarsstraat 66",
+    "Eerste Egelantiersdwarsstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Egelantiersdwarsstraat 66",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000544441"
+    },
+    {
+     "address": "Eerste Egelantiersdwarsstraat 68",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000544442"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173624",
+   "addresses": [
+    "Eerste Egelantiersdwarsstraat 62",
+    "Eerste Egelantiersdwarsstraat 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Egelantiersdwarsstraat 62",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000544439"
+    },
+    {
+     "address": "Eerste Egelantiersdwarsstraat 64",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000544440"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173704",
+   "addresses": [
+    "Eerste Egelantiersdwarsstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Egelantiersdwarsstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000544438"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173705",
+   "addresses": [
+    "Eerste Egelantiersdwarsstraat 56",
+    "Eerste Egelantiersdwarsstraat 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Egelantiersdwarsstraat 56",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000544436"
+    },
+    {
+     "address": "Eerste Egelantiersdwarsstraat 58",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000544437"
+    },
+    {
+     "address": "Egelantiersstraat 19",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000629401"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5768607654,
+     "lngLat": [
+      4.8840192,
+      52.3769771
+     ],
+     "tags": {
+      "name": "Guy Olivier",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

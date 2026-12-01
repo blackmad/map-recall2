@@ -1,0 +1,632 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173586",
+   "addresses": [
+    "Westerstraat 118"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 118-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000866267"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720872783,
+     "lngLat": [
+      4.8832757,
+      52.3785514
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "118",
+      "addr:postcode": "1015MN",
+      "addr:street": "Westerstraat",
+      "amenity": "cafe",
+      "check_date": "2025-06-16",
+      "contact:facebook": "https://www.facebook.com/deblaffendevis",
+      "contact:instagram": "https://www.instagram.com/deblaffendevis/",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "name": "De Blaffende Vis",
+      "opening_hours": "Mo 09:00-01:00, Tu-Th 09:30-01:00, Fr 09:30-03:00, Sa 09:00-03:00, Su 10:00-00:00",
+      "opening_hours:signed": "no",
+      "phone": "+31 20 625 1721",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://blaffendevis.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173572",
+   "addresses": [
+    "Westerstraat 116"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 116-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000866260"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10989458686,
+     "lngLat": [
+      4.883364,
+      52.3785494
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "116-H",
+      "addr:postcode": "1015MN",
+      "addr:street": "Westerstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-06-16",
+      "cuisine": "argentinian;empanada",
+      "email": "empanadas@lareinita.nl",
+      "name": "La Reinita Empanadas",
+      "opening_hours": "Mo-Fr 10:00-20:00; Sa-Su 10:00-19:00",
+      "phone": "+31 20 334 8941",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://lareinita.nl/",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173587",
+   "addresses": [
+    "Westerstraat 114"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 114-H",
+     "use": "winkelfunctie",
+     "areaM2": 125,
+     "bagId": "0363010003713994"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10989458687,
+     "lngLat": [
+      4.8834503,
+      52.3785601
+     ],
+     "tags": {
+      "check_date": "2025-12-23",
+      "check_date:opening_hours": "2025-12-23",
+      "name": "Vivant de Jordaan",
+      "opening_hours": "Mo-Fr 08:00-17:30; Sa 08:00-15:00",
+      "shop": "kiosk"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173588",
+   "addresses": [
+    "Westerstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 106-H",
+     "use": "industriefunctie",
+     "areaM2": 196,
+     "bagId": "0363010000866234"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1982750021,
+     "lngLat": [
+      4.8836352,
+      52.378619
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "106",
+      "addr:postcode": "1015MN",
+      "addr:street": "Westerstraat",
+      "alt_name": "Pianolamuseum",
+      "check_date": "2023-06-19",
+      "name": "Pianola Museum",
+      "name:en": "Pianola Museum",
+      "name:es": "Museo de las Pianolas",
+      "name:nl": "Pianola Museum",
+      "opening_hours": "Fr,Sa 13:00-17:00; Su 13:00-16:00",
+      "tourism": "museum",
+      "website": "https://www.pianola.nl",
+      "wikidata": "Q15124806",
+      "wikimedia_commons": "Category:Pianola Museum"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 8643478376,
+     "lngLat": [
+      4.8836651,
+      52.3785788
+     ],
+     "tags": {
+      "amenity": "post_box",
+      "check_date:collection_times": "2025-03-14",
+      "collection_times": "Mo-Fr 17:00",
+      "operator": "PostNL",
+      "operator:wikidata": "Q5921598",
+      "operator:wikipedia": "nl:PostNL",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.2
+    },
+    {
+     "type": "node",
+     "id": 10861971932,
+     "lngLat": [
+      4.8836187,
+      52.3785596
+     ],
+     "tags": {
+      "amenity": "clock",
+      "barometer": "no",
+      "date": "no",
+      "display": "analog",
+      "hygrometer": "no",
+      "support": "pole",
+      "thermometer": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.1
+    },
+    {
+     "type": "node",
+     "id": 10997342321,
+     "lngLat": [
+      4.8835243,
+      52.3785367
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "capacity": "2",
+      "operator": "Equals",
+      "ref": "AMS-3970"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    },
+    {
+     "type": "node",
+     "id": 11998616642,
+     "lngLat": [
+      4.8836524,
+      52.3785772
+     ],
+     "tags": {
+      "amenity": "public_bookcase"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173580",
+   "addresses": [
+    "Westerstraat 98",
+    "Westerstraat 100A",
+    "Westerstraat 100B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000956734"
+    },
+    {
+     "address": "Boomstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000956736"
+    },
+    {
+     "address": "Boomstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 227,
+     "bagId": "0363010000956738"
+    },
+    {
+     "address": "Westerstraat 98-H",
+     "use": "winkelfunctie",
+     "areaM2": 760,
+     "bagId": "0363010002001915"
+    },
+    {
+     "address": "Westerstraat 100A",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 238,
+     "bagId": "0363010003720867"
+    },
+    {
+     "address": "Westerstraat 100B",
+     "use": "woonfunctie",
+     "areaM2": 176,
+     "bagId": "0363010003720868"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 473485017,
+     "lngLat": [
+      4.8838068,
+      52.3786438
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "98-102",
+      "addr:postcode": "1015MN",
+      "addr:street": "Westerstraat",
+      "branch": "Amsterdam Westerstraat",
+      "brand": "Jumbo",
+      "brand:website": "https://www.jumbo.com",
+      "brand:wikidata": "Q2262314",
+      "brand:wikipedia": "nl:Jumbo Supermarkten",
+      "check_date": "2025-03-14",
+      "name": "Jumbo",
+      "opening_hours": "Mo-Sa 07:30-22:00; Su 08:00-22:00",
+      "payment:cash:machine": "cashier",
+      "phone": "+31 20 6245947",
+      "shop": "supermarket",
+      "toilets:wheelchair": "no",
+      "website": "https://www.jumbo.com/winkel/amsterdam/jumbo-amsterdam-westerstraat",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173570",
+   "addresses": [
+    "Westerstraat 90",
+    "Westerstraat 92",
+    "Westerstraat 94"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 90",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000947184"
+    },
+    {
+     "address": "Westerstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000947185"
+    },
+    {
+     "address": "Westerstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000947186"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174864",
+   "addresses": [
+    "Westerstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 86-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000866197"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720890857,
+     "lngLat": [
+      4.8839936,
+      52.3786807
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "86-H",
+      "addr:postcode": "1015MN",
+      "addr:street": "Westerstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-03-14",
+      "name": "Sins of Sal",
+      "opening_hours": "Su-Th 18:00-24:00; Fr-Sa 18:00-02:00",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.sinsofsal.nl/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174865",
+   "addresses": [
+    "Westerstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 84-O",
+     "use": "winkelfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000866188"
+    },
+    {
+     "address": "Westerstraat 84-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000866187"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10870243366,
+     "lngLat": [
+      4.8840717,
+      52.3786822
+     ],
+     "tags": {
+      "check_date": "2025-03-14",
+      "name": "Jumbo",
+      "shop": "florist",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169465",
+   "addresses": [
+    "Westerstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 78-H",
+     "use": "winkelfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000995457"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9609724683,
+     "lngLat": [
+      4.8841791,
+      52.3786948
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Schout bij-nacht",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169235",
+   "addresses": [
+    "Westerstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 76-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 163,
+     "bagId": "0363010000866162"
+    },
+    {
+     "address": "Westerstraat 76-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 161,
+     "bagId": "0363010012143360"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172110",
+   "addresses": [
+    "Westerstraat 74A",
+    "Westerstraat 74B",
+    "Westerstraat 74C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 74A",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010001036299"
+    },
+    {
+     "address": "Westerstraat 74B",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010001036300"
+    },
+    {
+     "address": "Westerstraat 74C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001036301"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172111",
+   "addresses": [
+    "Westerstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 72-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000866150"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11191776261,
+     "lngLat": [
+      4.8843736,
+      52.3787305
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "72",
+      "addr:postcode": "1015ML",
+      "addr:street": "Westerstraat",
+      "check_date": "2025-06-27",
+      "name": "Kilo",
+      "opening_hours": "Mo-Tu,Th-Fr 11:00-18:00",
+      "panoramax": "d367e5af-fbae-4b5a-8b0b-d982fa324a07",
+      "phone": "+31 20 777 6735",
+      "shop": "furniture",
+      "website": "https://www.kilo.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172738",
+   "addresses": [
+    "Westerstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 70-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000866147"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1497842621,
+     "lngLat": [
+      4.8844264,
+      52.3787413
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "70-H",
+      "addr:postcode": "1015ML",
+      "addr:street": "Westerstraat",
+      "check_date": "2025-03-14",
+      "female:signed": "no",
+      "male:signed": "no",
+      "name": "The Browbarber",
+      "opening_hours": "Tu-Fr 10:00-18:00; Sa 10:00-17:00",
+      "phone": "+31 6 41270047",
+      "shop": "beauty",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.thebrowbarber.com",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172112",
+   "addresses": [
+    "Westerstraat 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000866125"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

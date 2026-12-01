@@ -1,0 +1,705 @@
+{
+ "street": "Tweede Anjeliersdwarsstraat",
+ "seed": "0363100012173144",
+ "members": [
+  "0363100012173144",
+  "0363100012173145",
+  "0363100012173146",
+  "0363100012173151",
+  "0363100012173152",
+  "0363100012173153",
+  "0363100012173149",
+  "0363100012173234"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012173144 (face continues: 172955)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169482",
+   "reason": "frontage 87.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169491",
+   "reason": "frontage 107.7 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169492",
+   "reason": "frontage 74.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169493",
+   "reason": "frontage 64.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169494",
+   "reason": "frontage 65.6 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169680",
+   "reason": "frontage 59.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169683",
+   "reason": "frontage 92.8 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169689",
+   "reason": "frontage 122.6 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169690",
+   "reason": "frontage 111.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168847",
+   "reason": "frontage 69.8 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168848",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012168849"
+  },
+  {
+   "pandId": "0363100012168849",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172866"
+  },
+  {
+   "pandId": "0363100012168851",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168856",
+   "reason": "frontage 38.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168883",
+   "reason": "frontage 37.0 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168884",
+   "reason": "frontage 49.7 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168885",
+   "reason": "frontage 62.4 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168892",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168898",
+   "reason": "frontage 67.6 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168812",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012169400"
+  },
+  {
+   "pandId": "0363100012168900",
+   "reason": "frontage 35.9 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168901",
+   "reason": "frontage 49.4 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168903",
+   "reason": "frontage 54.6 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169395",
+   "reason": "frontage 62.2 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169396",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169420",
+   "reason": "frontage 59.7 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169421",
+   "reason": "frontage 47.8 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169483",
+   "reason": "frontage 50.3 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169485",
+   "reason": "frontage 30.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169486",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169487",
+   "reason": "frontage 52.0 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169488",
+   "reason": "frontage 43.4 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169495",
+   "reason": "frontage 38.3 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169677",
+   "reason": "frontage 38.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169678",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169679",
+   "reason": "frontage 50.3 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168811",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172675"
+  },
+  {
+   "pandId": "0363100012168813",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012173138"
+  },
+  {
+   "pandId": "0363100012168850",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012168854"
+  },
+  {
+   "pandId": "0363100012168852",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168855",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012168854"
+  },
+  {
+   "pandId": "0363100012170167",
+   "reason": "frontage 50.8 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170168",
+   "reason": "frontage 89.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172057",
+   "reason": "frontage 104.7 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172956",
+   "reason": "frontage 66.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172585",
+   "reason": "frontage 44.8 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172594",
+   "reason": "frontage 60.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172595",
+   "reason": "frontage 67.2 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172596",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172666",
+   "reason": "frontage 65.4 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172667",
+   "reason": "frontage 32.7 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172668",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172670"
+  },
+  {
+   "pandId": "0363100012172669",
+   "reason": "frontage 30.3 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172670",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172671"
+  },
+  {
+   "pandId": "0363100012172671",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172865"
+  },
+  {
+   "pandId": "0363100012172866",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172894"
+  },
+  {
+   "pandId": "0363100012172873",
+   "reason": "frontage 37.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172879",
+   "reason": "frontage 39.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172980",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172981",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012168812"
+  },
+  {
+   "pandId": "0363100012172988",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172989",
+   "reason": "frontage 63.3 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173059",
+   "reason": "frontage 59.6 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173060",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173061",
+   "reason": "frontage 73.0 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170169",
+   "reason": "frontage 98.9 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170170",
+   "reason": "frontage 94.0 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170173",
+   "reason": "frontage 34.7 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170176",
+   "reason": "frontage 101.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170177",
+   "reason": "frontage 91.6 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170178",
+   "reason": "frontage 82.0 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170179",
+   "reason": "frontage 66.7 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170180",
+   "reason": "frontage 54.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172672",
+   "reason": "frontage 30.2 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172673",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172674"
+  },
+  {
+   "pandId": "0363100012172674",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172676"
+  },
+  {
+   "pandId": "0363100012172675",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172864"
+  },
+  {
+   "pandId": "0363100012172676",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172864",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172876"
+  },
+  {
+   "pandId": "0363100012172865",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172870",
+   "reason": "frontage 50.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172871",
+   "reason": "frontage 46.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172878",
+   "reason": "frontage 41.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172894",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172898",
+   "reason": "frontage 35.3 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172975",
+   "reason": "frontage 57.0 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172976",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012168812"
+  },
+  {
+   "pandId": "0363100012172983",
+   "reason": "frontage 79.6 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172984",
+   "reason": "frontage 51.2 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172985",
+   "reason": "frontage 31.4 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172986",
+   "reason": "frontage 46.2 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173140",
+   "reason": "frontage 77.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173141",
+   "reason": "frontage 82.3 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173142",
+   "reason": "frontage 71.8 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173143",
+   "reason": "frontage 71.8 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173236",
+   "reason": "frontage 86.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173432",
+   "reason": "frontage 88.6 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173433",
+   "reason": "frontage 95.2 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173434",
+   "reason": "frontage 99.9 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173435",
+   "reason": "frontage 94.6 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173441",
+   "reason": "frontage 79.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174509",
+   "reason": "frontage 93.7 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174511",
+   "reason": "frontage 87.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174512",
+   "reason": "frontage 92.9 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174513",
+   "reason": "frontage 92.8 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174593",
+   "reason": "frontage 99.7 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173148",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012173149"
+  },
+  {
+   "pandId": "0363100012173150",
+   "reason": "frontage 35.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173233",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012173148"
+  },
+  {
+   "pandId": "0363100012173616",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173617",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173626",
+   "reason": "frontage 79.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173627",
+   "reason": "frontage 85.4 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174238",
+   "reason": "frontage 79.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174508",
+   "reason": "frontage 88.6 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173062",
+   "reason": "frontage 68.2 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173065",
+   "reason": "frontage 77.4 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173070",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173075",
+   "reason": "frontage 73.2 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173076",
+   "reason": "frontage 70.1 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173077",
+   "reason": "frontage 64.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173078",
+   "reason": "frontage 71.2 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173081",
+   "reason": "frontage 70.9 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173082",
+   "reason": "frontage 53.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173083",
+   "reason": "frontage 59.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173084",
+   "reason": "no frontage on Tweede Anjeliersdwarsstraat: No footprint edge faces Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174051",
+   "reason": "frontage 60.4 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174594",
+   "reason": "frontage 105.7 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174791",
+   "reason": "frontage 114.9 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174793",
+   "reason": "frontage 118.5 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012241667",
+   "reason": "frontage 66.8 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253827",
+   "reason": "sightline to Tweede Anjeliersdwarsstraat crosses 0363100012172955"
+  },
+  {
+   "pandId": "0363100012252789",
+   "reason": "frontage 43.8 m from Tweede Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168899",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169400",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169484",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168854",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168857",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168858",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168882",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172876",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173136",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173137",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173138",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173139",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173147",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173154",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253904",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173144",
+   "alongM": 0,
+   "widthM": 8.03,
+   "eavesM": 6.68,
+   "roofMaxM": 10.39,
+   "storeys3dbag": 2,
+   "builtYear": 1774,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173145",
+   "alongM": 6.02,
+   "widthM": 3.98,
+   "eavesM": 8.77,
+   "roofMaxM": 10.77,
+   "storeys3dbag": 3,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173146",
+   "alongM": 12.26,
+   "widthM": 8.51,
+   "eavesM": 7.78,
+   "roofMaxM": 10.36,
+   "storeys3dbag": 3,
+   "builtYear": 1856,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173151",
+   "alongM": 18.45,
+   "widthM": 3.88,
+   "eavesM": 8.15,
+   "roofMaxM": 10.93,
+   "storeys3dbag": 3,
+   "builtYear": 1861,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173152",
+   "alongM": 22.46,
+   "widthM": 4.14,
+   "eavesM": 9.96,
+   "roofMaxM": 11.07,
+   "storeys3dbag": 3,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173153",
+   "alongM": 26.45,
+   "widthM": 3.84,
+   "eavesM": 9.61,
+   "roofMaxM": 12.34,
+   "storeys3dbag": 4,
+   "builtYear": 1939,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173149",
+   "alongM": 31.63,
+   "widthM": 6.52,
+   "eavesM": 8.36,
+   "roofMaxM": 12.16,
+   "storeys3dbag": 3,
+   "builtYear": 1939,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173234",
+   "alongM": 37.48,
+   "widthM": 5.18,
+   "eavesM": 9.92,
+   "roofMaxM": 13.46,
+   "storeys3dbag": 4,
+   "builtYear": 1939,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

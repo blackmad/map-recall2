@@ -1,0 +1,342 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168856",
+   "addresses": [
+    "Anjeliersstraat 92",
+    "Anjeliersstraat 94",
+    "Anjeliersstraat 96",
+    "Anjeliersstraat 98",
+    "Anjeliersstraat 100",
+    "Anjeliersstraat 102",
+    "Anjeliersstraat 104",
+    "Anjeliersstraat 106",
+    "Anjeliersstraat 108",
+    "Anjeliersstraat 110",
+    "Anjeliersstraat 112",
+    "Anjeliersstraat 114",
+    "Anjeliersstraat 116",
+    "Anjeliersstraat 118",
+    "Anjeliersstraat 120",
+    "Anjeliersstraat 122",
+    "Anjeliersstraat 124",
+    "Anjeliersstraat 126",
+    "Anjeliersstraat 128",
+    "Anjeliersstraat 130",
+    "Anjeliersstraat 132",
+    "Anjeliersstraat 134",
+    "Anjeliersstraat 136",
+    "Anjeliersstraat 138",
+    "Anjeliersstraat 140",
+    "Anjeliersstraat 142",
+    "Anjeliersstraat 144",
+    "Anjeliersstraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 94",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000569879"
+    },
+    {
+     "address": "Anjeliersstraat 96",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569880"
+    },
+    {
+     "address": "Anjeliersstraat 98",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569881"
+    },
+    {
+     "address": "Anjeliersstraat 100",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569882"
+    },
+    {
+     "address": "Anjeliersstraat 102",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569884"
+    },
+    {
+     "address": "Anjeliersstraat 104",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569885"
+    },
+    {
+     "address": "Anjeliersstraat 108",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569891"
+    },
+    {
+     "address": "Anjeliersstraat 110",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569895"
+    },
+    {
+     "address": "Anjeliersstraat 112",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569898"
+    },
+    {
+     "address": "Anjeliersstraat 114",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569902"
+    },
+    {
+     "address": "Anjeliersstraat 116",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569906"
+    },
+    {
+     "address": "Anjeliersstraat 118",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569907"
+    },
+    {
+     "address": "Anjeliersstraat 120",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569912"
+    },
+    {
+     "address": "Anjeliersstraat 122",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569913"
+    },
+    {
+     "address": "Anjeliersstraat 124",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569914"
+    },
+    {
+     "address": "Anjeliersstraat 128",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569923"
+    },
+    {
+     "address": "Anjeliersstraat 130",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569927"
+    },
+    {
+     "address": "Anjeliersstraat 132",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569932"
+    },
+    {
+     "address": "Anjeliersstraat 134",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000569937"
+    },
+    {
+     "address": "Anjeliersstraat 136",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000569941"
+    },
+    {
+     "address": "Anjeliersstraat 138",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000569942"
+    },
+    {
+     "address": "Anjeliersstraat 140",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000569943"
+    },
+    {
+     "address": "Anjeliersstraat 142",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000569944"
+    },
+    {
+     "address": "Anjeliersstraat 144",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000569949"
+    },
+    {
+     "address": "Anjeliersstraat 146",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000569953"
+    },
+    {
+     "address": "Anjeliersstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000569887"
+    },
+    {
+     "address": "Anjeliersstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000569878"
+    },
+    {
+     "address": "Anjeliersstraat 126",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000569918"
+    }
+   ],
+   "units": 28,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174508",
+   "addresses": [
+    "Anjeliersstraat 90A",
+    "Anjeliersstraat 90D",
+    "Anjeliersstraat 90B",
+    "Anjeliersstraat 90C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 90A",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000569873"
+    },
+    {
+     "address": "Anjeliersstraat 90D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000569876"
+    },
+    {
+     "address": "Anjeliersstraat 90B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000569874"
+    },
+    {
+     "address": "Anjeliersstraat 90C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000569875"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174509",
+   "addresses": [
+    "Anjeliersstraat 86",
+    "Anjeliersstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010001988044"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174510",
+   "addresses": [
+    "Anjeliersstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 84-H",
+     "use": "industriefunctie",
+     "areaM2": 70,
+     "bagId": "0363010000569859"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012240263",
+   "addresses": [
+    "Anjeliersstraat 82A",
+    "Anjeliersstraat 82B",
+    "Anjeliersstraat 82D",
+    "Anjeliersstraat 82E",
+    "Anjeliersstraat 82F",
+    "Anjeliersstraat 82G",
+    "Anjeliersstraat 82C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 82A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001173546"
+    },
+    {
+     "address": "Anjeliersstraat 82B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001173629"
+    },
+    {
+     "address": "Anjeliersstraat 82D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001173631"
+    },
+    {
+     "address": "Anjeliersstraat 82E",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010001173632"
+    },
+    {
+     "address": "Anjeliersstraat 82F",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001173633"
+    },
+    {
+     "address": "Anjeliersstraat 82G",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001173634"
+    },
+    {
+     "address": "Anjeliersstraat 82C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010001173630"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

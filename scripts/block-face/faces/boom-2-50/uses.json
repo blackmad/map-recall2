@@ -1,0 +1,379 @@
+{
+ "street": "Boomstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169371",
+   "addresses": [
+    "Boomstraat 48B",
+    "Boomstraat 48A",
+    "Boomstraat 50C",
+    "Boomstraat 50B",
+    "Boomstraat 50A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000823337"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 7",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000825475"
+    },
+    {
+     "address": "Boomstraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000825352"
+    },
+    {
+     "address": "Boomstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000823306"
+    },
+    {
+     "address": "Boomstraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000825321"
+    },
+    {
+     "address": "Boomstraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000824515"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172944",
+   "addresses": [
+    "Boomstraat 46"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 46-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000591293"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173029",
+   "addresses": [
+    "Boomstraat 42D",
+    "Boomstraat 42A",
+    "Boomstraat 42B",
+    "Boomstraat 42C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000591291"
+    },
+    {
+     "address": "Boomstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000591288"
+    },
+    {
+     "address": "Boomstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000591289"
+    },
+    {
+     "address": "Boomstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000591290"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172938",
+   "addresses": [
+    "Boomstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 40-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000591282"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172935",
+   "addresses": [
+    "Boomstraat 30A",
+    "Boomstraat 30B",
+    "Boomstraat 30C",
+    "Boomstraat 32D",
+    "Boomstraat 32A",
+    "Boomstraat 32C",
+    "Boomstraat 32B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 32D",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000591264"
+    },
+    {
+     "address": "Boomstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000591258"
+    },
+    {
+     "address": "Boomstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000591261"
+    },
+    {
+     "address": "Boomstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000591259"
+    },
+    {
+     "address": "Boomstraat 32C",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000591263"
+    },
+    {
+     "address": "Boomstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000591260"
+    },
+    {
+     "address": "Boomstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000591262"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172855",
+   "addresses": [
+    "Boomstraat 28A",
+    "Boomstraat 28B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000591257"
+    },
+    {
+     "address": "Boomstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000943105"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172856",
+   "addresses": [
+    "Boomstraat 26A",
+    "Boomstraat 26B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000943073"
+    },
+    {
+     "address": "Boomstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000943074"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172853",
+   "addresses": [
+    "Boomstraat 18",
+    "Boomstraat 20",
+    "Boomstraat 22",
+    "Boomstraat 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 18",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000591236"
+    },
+    {
+     "address": "Boomstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000591237"
+    },
+    {
+     "address": "Boomstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000591242"
+    },
+    {
+     "address": "Boomstraat 24",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000591249"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169367",
+   "addresses": [
+    "Boomstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 12-H",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000591232"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169427",
+   "addresses": [
+    "Boomstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 10-H",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000591225"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176940",
+   "addresses": [
+    "Boomstraat 8A",
+    "Boomstraat 8B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000591223"
+    },
+    {
+     "address": "Boomstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000591224"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176941",
+   "addresses": [
+    "Boomstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 144,
+     "bagId": "0363010000783494"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012249756",
+   "addresses": [
+    "Boomstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 2-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000959513"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176865",
+   "addresses": [
+    "Boomstraat 2A",
+    "Boomstraat 2B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001020080"
+    },
+    {
+     "address": "Boomstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010001020081"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

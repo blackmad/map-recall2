@@ -1,0 +1,868 @@
+{
+ "street": "Eerste Egelantiersdwarsstraat",
+ "seed": "0363100012174229",
+ "members": [
+  "0363100012173696",
+  "0363100012253935",
+  "0363100012174229"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012173696 (face continues: 174227 173700)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165031",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169188",
+   "reason": "frontage 109.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169189",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169482",
+   "reason": "frontage 103.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169683",
+   "reason": "frontage 100.6 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165030",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169255"
+  },
+  {
+   "pandId": "0363100012168840",
+   "reason": "frontage 109.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168842",
+   "reason": "frontage 105.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168844",
+   "reason": "frontage 118.6 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168847",
+   "reason": "frontage 77.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168851",
+   "reason": "frontage 82.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168856",
+   "reason": "frontage 101.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168884",
+   "reason": "frontage 88.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168885",
+   "reason": "frontage 82.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168886",
+   "reason": "frontage 83.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168887",
+   "reason": "frontage 94.6 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168888",
+   "reason": "frontage 88.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168889",
+   "reason": "frontage 100.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168890",
+   "reason": "frontage 56.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168891",
+   "reason": "frontage 35.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168892",
+   "reason": "frontage 76.9 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168893",
+   "reason": "frontage 72.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168894",
+   "reason": "frontage 66.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168895",
+   "reason": "frontage 60.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168896",
+   "reason": "frontage 89.6 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168897",
+   "reason": "frontage 80.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168898",
+   "reason": "frontage 73.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169254",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173567"
+  },
+  {
+   "pandId": "0363100012169255",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169256",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169255"
+  },
+  {
+   "pandId": "0363100012169257",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173685"
+  },
+  {
+   "pandId": "0363100012169258",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173707"
+  },
+  {
+   "pandId": "0363100012169261",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169263"
+  },
+  {
+   "pandId": "0363100012169262",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169261"
+  },
+  {
+   "pandId": "0363100012169263",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169264",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169255"
+  },
+  {
+   "pandId": "0363100012169269",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173638"
+  },
+  {
+   "pandId": "0363100012169307",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173701"
+  },
+  {
+   "pandId": "0363100012169446",
+   "reason": "frontage 32.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169447",
+   "reason": "frontage 36.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169448",
+   "reason": "frontage 40.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169449",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169254"
+  },
+  {
+   "pandId": "0363100012169451",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169260"
+  },
+  {
+   "pandId": "0363100012169453",
+   "reason": "frontage 82.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169454",
+   "reason": "frontage 49.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169455",
+   "reason": "frontage 33.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172104",
+   "reason": "frontage 79.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172956",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173140",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173141",
+   "reason": "frontage 104.6 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173142",
+   "reason": "frontage 112.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173143",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173196",
+   "reason": "frontage 100.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173198",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173199",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173200",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173201",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173203",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172595",
+   "reason": "frontage 97.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172596",
+   "reason": "frontage 87.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172666",
+   "reason": "frontage 82.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172877",
+   "reason": "frontage 101.2 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172900",
+   "reason": "frontage 109.9 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172903",
+   "reason": "frontage 103.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172954",
+   "reason": "frontage 108.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172974",
+   "reason": "frontage 99.6 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172991",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169307"
+  },
+  {
+   "pandId": "0363100012172992",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169260"
+  },
+  {
+   "pandId": "0363100012172993",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169452"
+  },
+  {
+   "pandId": "0363100012172994",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169307"
+  },
+  {
+   "pandId": "0363100012172995",
+   "reason": "frontage 32.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172996",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169452"
+  },
+  {
+   "pandId": "0363100012172997",
+   "reason": "frontage 34.2 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172998",
+   "reason": "frontage 34.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173000",
+   "reason": "frontage 34.2 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173001",
+   "reason": "frontage 50.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173110",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173183",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169260"
+  },
+  {
+   "pandId": "0363100012173184",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169452"
+  },
+  {
+   "pandId": "0363100012173185",
+   "reason": "frontage 78.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173186",
+   "reason": "frontage 76.6 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173187",
+   "reason": "frontage 40.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173188",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173189",
+   "reason": "frontage 40.2 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173190",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173191",
+   "reason": "frontage 45.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173192",
+   "reason": "frontage 51.2 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173193",
+   "reason": "frontage 55.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173194",
+   "reason": "frontage 62.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173195",
+   "reason": "frontage 72.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173205",
+   "reason": "frontage 91.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173383",
+   "reason": "frontage 71.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173384",
+   "reason": "frontage 82.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173385",
+   "reason": "frontage 43.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173386",
+   "reason": "frontage 51.2 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173387",
+   "reason": "frontage 58.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173401",
+   "reason": "frontage 95.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173404",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173485",
+   "reason": "frontage 109.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173488",
+   "reason": "frontage 61.2 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173388",
+   "reason": "frontage 65.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173391",
+   "reason": "frontage 38.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173397",
+   "reason": "frontage 93.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173398",
+   "reason": "frontage 94.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173399",
+   "reason": "frontage 94.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173400",
+   "reason": "frontage 95.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173615",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173705"
+  },
+  {
+   "pandId": "0363100012173616",
+   "reason": "frontage 70.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173617",
+   "reason": "frontage 50.9 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173618",
+   "reason": "frontage 56.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173619",
+   "reason": "frontage 51.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173620",
+   "reason": "frontage 47.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173621",
+   "reason": "frontage 42.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173622",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012174229"
+  },
+  {
+   "pandId": "0363100012173623",
+   "reason": "frontage 37.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173626",
+   "reason": "frontage 66.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173627",
+   "reason": "frontage 60.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173628",
+   "reason": "frontage 40.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173629",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012165030"
+  },
+  {
+   "pandId": "0363100012173630",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173567"
+  },
+  {
+   "pandId": "0363100012173631",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173567"
+  },
+  {
+   "pandId": "0363100012173632",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173633"
+  },
+  {
+   "pandId": "0363100012173633",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173634"
+  },
+  {
+   "pandId": "0363100012173634",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173635"
+  },
+  {
+   "pandId": "0363100012173635",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173636"
+  },
+  {
+   "pandId": "0363100012173686",
+   "reason": "frontage 51.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173687",
+   "reason": "frontage 46.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173688",
+   "reason": "frontage 31.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173689",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173690",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173567"
+  },
+  {
+   "pandId": "0363100012173691",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173638"
+  },
+  {
+   "pandId": "0363100012173692",
+   "reason": "frontage 84.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173693",
+   "reason": "frontage 74.9 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173694",
+   "reason": "frontage 45.9 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173695",
+   "reason": "frontage 41.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173697",
+   "reason": "frontage 65.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173698",
+   "reason": "frontage 79.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173699",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173700"
+  },
+  {
+   "pandId": "0363100012174231",
+   "reason": "frontage 57.2 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174314",
+   "reason": "frontage 59.2 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174316",
+   "reason": "frontage 65.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174317",
+   "reason": "frontage 72.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174319",
+   "reason": "frontage 76.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174320",
+   "reason": "frontage 72.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174504",
+   "reason": "frontage 64.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174505",
+   "reason": "frontage 92.2 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174506",
+   "reason": "frontage 87.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174507",
+   "reason": "frontage 80.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174509",
+   "reason": "frontage 68.9 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174510",
+   "reason": "frontage 65.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174511",
+   "reason": "frontage 92.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174512",
+   "reason": "frontage 97.4 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174513",
+   "reason": "frontage 89.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174517",
+   "reason": "frontage 80.6 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174518",
+   "reason": "frontage 85.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174593",
+   "reason": "frontage 93.0 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174594",
+   "reason": "frontage 99.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174597",
+   "reason": "frontage 77.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173701",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173707"
+  },
+  {
+   "pandId": "0363100012173702",
+   "reason": "frontage 56.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173703",
+   "reason": "frontage 41.6 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173706",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173705"
+  },
+  {
+   "pandId": "0363100012174228",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012173622"
+  },
+  {
+   "pandId": "0363100012174230",
+   "reason": "frontage 61.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174232",
+   "reason": "frontage 41.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174233",
+   "reason": "frontage 33.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174234",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169255"
+  },
+  {
+   "pandId": "0363100012174235",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169255"
+  },
+  {
+   "pandId": "0363100012174236",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169263"
+  },
+  {
+   "pandId": "0363100012174237",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169263"
+  },
+  {
+   "pandId": "0363100012174238",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174239",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174311",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169261"
+  },
+  {
+   "pandId": "0363100012174312",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169261"
+  },
+  {
+   "pandId": "0363100012174313",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169263"
+  },
+  {
+   "pandId": "0363100012174315",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174508",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174514",
+   "reason": "frontage 40.5 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174515",
+   "reason": "frontage 45.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174516",
+   "reason": "frontage 46.6 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174595",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169263"
+  },
+  {
+   "pandId": "0363100012174596",
+   "reason": "frontage 38.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174783",
+   "reason": "frontage 56.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174784",
+   "reason": "frontage 82.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012241667",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174598",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174599",
+   "reason": "no frontage on Eerste Egelantiersdwarsstraat: No footprint edge faces Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174601",
+   "reason": "frontage 44.3 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012239606",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169260"
+  },
+  {
+   "pandId": "0363100012240263",
+   "reason": "frontage 60.8 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253842",
+   "reason": "frontage 87.9 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012255142",
+   "reason": "sightline to Eerste Egelantiersdwarsstraat crosses 0363100012169255"
+  },
+  {
+   "pandId": "0363100012571518",
+   "reason": "frontage 42.1 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012571519",
+   "reason": "frontage 37.7 m from Eerste Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169259",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169260",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169450",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169452",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173567",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173637",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173638",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173685",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173707",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173696",
+   "alongM": -13.73,
+   "widthM": 4.54,
+   "eavesM": 6.44,
+   "roofMaxM": 6.49,
+   "storeys3dbag": 2,
+   "builtYear": 1899,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012253935",
+   "alongM": -6.9,
+   "widthM": 9.14,
+   "eavesM": 11.34,
+   "roofMaxM": 11.38,
+   "storeys3dbag": 4,
+   "builtYear": 1987,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174229",
+   "alongM": 0,
+   "widthM": 4.66,
+   "eavesM": 8.11,
+   "roofMaxM": 10.54,
+   "storeys3dbag": 0,
+   "builtYear": 1625,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  }
+ ]
+}

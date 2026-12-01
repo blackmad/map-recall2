@@ -1,0 +1,239 @@
+{
+ "street": "Oostersekade",
+ "seed": "0363100012182743",
+ "members": [
+  "0363100012182742",
+  "0363100012182743"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012182742 (face continues: 170444)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012182743 (face continues: 182657 182658 182659 182656)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012164955",
+   "reason": "frontage 87.6 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012164957",
+   "reason": "frontage 33.7 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012164958",
+   "reason": "no frontage on Oostersekade: No footprint edge faces Oostersekade"
+  },
+  {
+   "pandId": "0363100012170375",
+   "reason": "frontage 59.8 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170377",
+   "reason": "frontage 90.5 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170379",
+   "reason": "frontage 78.0 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170381",
+   "reason": "frontage 75.6 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170445",
+   "reason": "sightline to Oostersekade crosses 0363100012170446"
+  },
+  {
+   "pandId": "0363100012170446",
+   "reason": "sightline to Oostersekade crosses 0363100012182659"
+  },
+  {
+   "pandId": "0363100012170618",
+   "reason": "no frontage on Oostersekade: No footprint edge faces Oostersekade"
+  },
+  {
+   "pandId": "0363100012170619",
+   "reason": "frontage 62.8 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170620",
+   "reason": "frontage 83.2 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170622",
+   "reason": "frontage 47.6 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170626",
+   "reason": "frontage 88.9 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170628",
+   "reason": "frontage 50.4 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170629",
+   "reason": "frontage 52.2 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170633",
+   "reason": "frontage 96.0 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181216",
+   "reason": "no frontage on Oostersekade: No footprint edge faces Oostersekade"
+  },
+  {
+   "pandId": "0363100012181223",
+   "reason": "frontage 80.2 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181290",
+   "reason": "frontage 85.3 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181291",
+   "reason": "frontage 92.9 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181300",
+   "reason": "frontage 69.0 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181302",
+   "reason": "frontage 67.1 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181894",
+   "reason": "frontage 92.6 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181902",
+   "reason": "frontage 108.3 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181906",
+   "reason": "no frontage on Oostersekade: No footprint edge faces Oostersekade"
+  },
+  {
+   "pandId": "0363100012181907",
+   "reason": "frontage 54.2 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181909",
+   "reason": "frontage 80.5 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181910",
+   "reason": "frontage 45.5 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012181913",
+   "reason": "frontage 50.0 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182654",
+   "reason": "no frontage on Oostersekade: No footprint edge faces Oostersekade"
+  },
+  {
+   "pandId": "0363100012182660",
+   "reason": "frontage 39.6 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182661",
+   "reason": "frontage 38.3 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182662",
+   "reason": "frontage 38.0 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182731",
+   "reason": "frontage 45.6 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182732",
+   "reason": "frontage 45.9 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182733",
+   "reason": "frontage 72.8 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182734",
+   "reason": "frontage 60.6 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182735",
+   "reason": "frontage 59.9 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182736",
+   "reason": "frontage 60.0 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182737",
+   "reason": "frontage 60.4 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182738",
+   "reason": "frontage 68.0 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182739",
+   "reason": "frontage 42.2 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012182740",
+   "reason": "frontage 36.9 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012239849",
+   "reason": "sightline to Oostersekade crosses 0363100012170445"
+  },
+  {
+   "pandId": "0363100012248781",
+   "reason": "frontage 93.7 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012571676",
+   "reason": "sightline to Oostersekade crosses 0363100012164958"
+  },
+  {
+   "pandId": "0363100012571677",
+   "reason": "frontage 33.8 m from Oostersekade"
+  },
+  {
+   "pandId": "0363100012170617",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012182742",
+   "alongM": -5.7,
+   "widthM": 3.8,
+   "eavesM": 13.51,
+   "roofMaxM": 18.43,
+   "storeys3dbag": 0,
+   "builtYear": 1927,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182743",
+   "alongM": 0,
+   "widthM": 7.6,
+   "eavesM": 13.58,
+   "roofMaxM": 18.85,
+   "storeys3dbag": 0,
+   "builtYear": 1927,
+   "uncertainty": []
+  }
+ ]
+}

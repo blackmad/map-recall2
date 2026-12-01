@@ -1,0 +1,47 @@
+{
+ "street": "Brouwersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177427",
+   "addresses": [
+    "Brouwersgracht 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 103-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000596933"
+    },
+    {
+     "address": "Brouwersgracht 103-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000596934"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177426",
+   "addresses": [
+    "Brouwersgracht 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Brouwersgracht 105-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000596938"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

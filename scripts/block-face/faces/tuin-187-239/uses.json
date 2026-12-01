@@ -1,0 +1,309 @@
+{
+ "street": "Tuinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170110",
+   "addresses": [
+    "Tuinstraat 187"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 187",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001019755"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170109",
+   "addresses": [
+    "Tuinstraat 189"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 189",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000946324"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168291",
+   "addresses": [
+    "Tuinstraat 191"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 191-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000832209"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168221",
+   "addresses": [
+    "Tuinstraat 193"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 193-H",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000832212"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174439",
+   "addresses": [
+    "Tuinstraat 195"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 195-H",
+     "use": "woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010001018856"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174433",
+   "addresses": [
+    "Tuinstraat 199",
+    "Tuinstraat 201A",
+    "Tuinstraat 201C",
+    "Tuinstraat 201B",
+    "Tuinstraat 219",
+    "Tuinstraat 221",
+    "Tuinstraat 223",
+    "Tuinstraat 225"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 199",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000795857"
+    },
+    {
+     "address": "Tuinstraat 201A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000797845"
+    },
+    {
+     "address": "Tuinstraat 223",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000801177"
+    },
+    {
+     "address": "Tuinstraat 201C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000800659"
+    },
+    {
+     "address": "Tuinstraat 225",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000800691"
+    },
+    {
+     "address": "Tuinstraat 201B",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000799606"
+    },
+    {
+     "address": "Tuinstraat 221",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000800722"
+    },
+    {
+     "address": "Tuinstraat 219",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010000800660"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174441",
+   "addresses": [
+    "Tuinstraat 217"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 217",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000832235"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174440",
+   "addresses": [
+    "Tuinstraat 229A",
+    "Tuinstraat 229B",
+    "Tuinstraat 229C",
+    "Tuinstraat 231A",
+    "Tuinstraat 231C",
+    "Tuinstraat 231D",
+    "Tuinstraat 231B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 229A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000832248"
+    },
+    {
+     "address": "Tuinstraat 229B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000832249"
+    },
+    {
+     "address": "Tuinstraat 229C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000832250"
+    },
+    {
+     "address": "Tuinstraat 231A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000832255"
+    },
+    {
+     "address": "Tuinstraat 231C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000832263"
+    },
+    {
+     "address": "Tuinstraat 231D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000832264"
+    },
+    {
+     "address": "Tuinstraat 231B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000832262"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174617",
+   "addresses": [
+    "Tuinstraat 233B",
+    "Tuinstraat 233C",
+    "Tuinstraat 233D",
+    "Tuinstraat 233A",
+    "Tuinstraat 235B",
+    "Tuinstraat 235C",
+    "Tuinstraat 235A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 233B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000832267"
+    },
+    {
+     "address": "Tuinstraat 233C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000832268"
+    },
+    {
+     "address": "Tuinstraat 233D",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000832269"
+    },
+    {
+     "address": "Tuinstraat 235B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000832274"
+    },
+    {
+     "address": "Tuinstraat 235C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000832275"
+    },
+    {
+     "address": "Tuinstraat 233A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000832266"
+    },
+    {
+     "address": "Tuinstraat 235A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000832273"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174544",
+   "addresses": [
+    "Tuinstraat 237",
+    "Tuinstraat 239"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 237",
+     "use": "sportfunctie",
+     "areaM2": 456,
+     "bagId": "0363010000832279"
+    },
+    {
+     "address": "Tuinstraat 239",
+     "use": "industriefunctie",
+     "areaM2": 153,
+     "bagId": "0363010000832282"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

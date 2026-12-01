@@ -1,0 +1,779 @@
+{
+ "street": "Boomstraat",
+ "seed": "0363100012173583",
+ "members": [
+  "0363100012174787",
+  "0363100012173577",
+  "0363100012173574",
+  "0363100012173575",
+  "0363100012173583"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012174869 15.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165032",
+   "reason": "sightline to Boomstraat crosses 0363100012174869"
+  },
+  {
+   "pandId": "0363100012165033",
+   "reason": "sightline to Boomstraat crosses 0363100012165032"
+  },
+  {
+   "pandId": "0363100012165034",
+   "reason": "frontage 85.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012168660",
+   "reason": "frontage 92.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169180",
+   "reason": "sightline to Boomstraat crosses 0363100012173568"
+  },
+  {
+   "pandId": "0363100012169181",
+   "reason": "sightline to Boomstraat crosses 0363100012174869"
+  },
+  {
+   "pandId": "0363100012169182",
+   "reason": "sightline to Boomstraat crosses 0363100012173569"
+  },
+  {
+   "pandId": "0363100012169183",
+   "reason": "frontage 46.2 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169187",
+   "reason": "frontage 71.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169188",
+   "reason": "frontage 71.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169230",
+   "reason": "frontage 71.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169235",
+   "reason": "sightline to Boomstraat crosses 0363100012174796"
+  },
+  {
+   "pandId": "0363100012169370",
+   "reason": "sightline to Boomstraat crosses 0363100012169236"
+  },
+  {
+   "pandId": "0363100012169458",
+   "reason": "frontage 71.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169459",
+   "reason": "frontage 71.8 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169460",
+   "reason": "frontage 72.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169461",
+   "reason": "frontage 72.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169462",
+   "reason": "frontage 72.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169465",
+   "reason": "sightline to Boomstraat crosses 0363100012174796"
+  },
+  {
+   "pandId": "0363100012169491",
+   "reason": "frontage 41.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169492",
+   "reason": "frontage 60.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169493",
+   "reason": "frontage 71.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169494",
+   "reason": "frontage 78.8 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169517",
+   "reason": "sightline to Boomstraat crosses 0363100012174862"
+  },
+  {
+   "pandId": "0363100012169591",
+   "reason": "frontage 80.2 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169592",
+   "reason": "frontage 67.3 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169684",
+   "reason": "sightline to Boomstraat crosses 0363100012173583"
+  },
+  {
+   "pandId": "0363100012169685",
+   "reason": "sightline to Boomstraat crosses 0363100012173577"
+  },
+  {
+   "pandId": "0363100012169686",
+   "reason": "sightline to Boomstraat crosses 0363100012173575"
+  },
+  {
+   "pandId": "0363100012169687",
+   "reason": "frontage 30.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012169688",
+   "reason": "sightline to Boomstraat crosses 0363100012174785"
+  },
+  {
+   "pandId": "0363100012169689",
+   "reason": "sightline to Boomstraat crosses 0363100012174789"
+  },
+  {
+   "pandId": "0363100012169690",
+   "reason": "no frontage on Boomstraat: No footprint edge faces Boomstraat"
+  },
+  {
+   "pandId": "0363100012169691",
+   "reason": "sightline to Boomstraat crosses 0363100012253828"
+  },
+  {
+   "pandId": "0363100012172057",
+   "reason": "frontage 41.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172058",
+   "reason": "frontage 53.2 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172107",
+   "reason": "sightline to Boomstraat crosses 0363100012172106"
+  },
+  {
+   "pandId": "0363100012172108",
+   "reason": "frontage 71.3 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172109",
+   "reason": "frontage 71.2 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172110",
+   "reason": "sightline to Boomstraat crosses 0363100012169466"
+  },
+  {
+   "pandId": "0363100012172111",
+   "reason": "sightline to Boomstraat crosses 0363100012169466"
+  },
+  {
+   "pandId": "0363100012169487",
+   "reason": "frontage 55.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172112",
+   "reason": "frontage 31.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172665",
+   "reason": "frontage 30.2 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172698",
+   "reason": "frontage 93.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172701",
+   "reason": "frontage 99.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172702",
+   "reason": "frontage 97.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172710",
+   "reason": "frontage 72.3 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172733",
+   "reason": "sightline to Boomstraat crosses 0363100012172106"
+  },
+  {
+   "pandId": "0363100012172734",
+   "reason": "sightline to Boomstraat crosses 0363100012172107"
+  },
+  {
+   "pandId": "0363100012172735",
+   "reason": "frontage 30.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172738",
+   "reason": "frontage 32.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172746",
+   "reason": "frontage 74.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172747",
+   "reason": "frontage 46.2 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172750",
+   "reason": "frontage 46.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172751",
+   "reason": "frontage 46.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172852",
+   "reason": "frontage 57.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172936",
+   "reason": "sightline to Boomstraat crosses 0363100012169371"
+  },
+  {
+   "pandId": "0363100012172937",
+   "reason": "sightline to Boomstraat crosses 0363100012169371"
+  },
+  {
+   "pandId": "0363100012172940",
+   "reason": "frontage 30.3 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012172941",
+   "reason": "sightline to Boomstraat crosses 0363100012169369"
+  },
+  {
+   "pandId": "0363100012172942",
+   "reason": "sightline to Boomstraat crosses 0363100012169369"
+  },
+  {
+   "pandId": "0363100012172943",
+   "reason": "sightline to Boomstraat crosses 0363100012169371"
+  },
+  {
+   "pandId": "0363100012173030",
+   "reason": "sightline to Boomstraat crosses 0363100012169237"
+  },
+  {
+   "pandId": "0363100012173031",
+   "reason": "frontage 74.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173032",
+   "reason": "frontage 68.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173033",
+   "reason": "frontage 63.3 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173034",
+   "reason": "frontage 68.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173035",
+   "reason": "frontage 80.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173114",
+   "reason": "frontage 50.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173115",
+   "reason": "frontage 62.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173116",
+   "reason": "frontage 85.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173117",
+   "reason": "frontage 33.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173118",
+   "reason": "frontage 46.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173120",
+   "reason": "frontage 46.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173121",
+   "reason": "sightline to Boomstraat crosses 0363100012172936"
+  },
+  {
+   "pandId": "0363100012173236",
+   "reason": "frontage 53.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173432",
+   "reason": "no frontage on Boomstraat: No footprint edge faces Boomstraat"
+  },
+  {
+   "pandId": "0363100012173433",
+   "reason": "frontage 51.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173434",
+   "reason": "no frontage on Boomstraat: No footprint edge faces Boomstraat"
+  },
+  {
+   "pandId": "0363100012173435",
+   "reason": "frontage 49.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173436",
+   "reason": "frontage 42.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173437",
+   "reason": "frontage 39.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173438",
+   "reason": "frontage 35.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173439",
+   "reason": "frontage 50.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173440",
+   "reason": "frontage 47.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173441",
+   "reason": "frontage 66.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173569",
+   "reason": "sightline to Boomstraat crosses 0363100012174869"
+  },
+  {
+   "pandId": "0363100012173570",
+   "reason": "sightline to Boomstraat crosses 0363100012173580"
+  },
+  {
+   "pandId": "0363100012173572",
+   "reason": "frontage 33.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173576",
+   "reason": "sightline to Boomstraat crosses 0363100012173584"
+  },
+  {
+   "pandId": "0363100012173578",
+   "reason": "sightline to Boomstraat crosses 0363100012173579"
+  },
+  {
+   "pandId": "0363100012173581",
+   "reason": "sightline to Boomstraat crosses 0363100012169689"
+  },
+  {
+   "pandId": "0363100012173582",
+   "reason": "no frontage on Boomstraat: No footprint edge faces Boomstraat"
+  },
+  {
+   "pandId": "0363100012173585",
+   "reason": "frontage 36.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173586",
+   "reason": "frontage 32.3 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173587",
+   "reason": "sightline to Boomstraat crosses 0363100012173578"
+  },
+  {
+   "pandId": "0363100012173588",
+   "reason": "sightline to Boomstraat crosses 0363100012173573"
+  },
+  {
+   "pandId": "0363100012173589",
+   "reason": "frontage 82.8 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173590",
+   "reason": "frontage 89.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173639",
+   "reason": "sightline to Boomstraat crosses 0363100012169463"
+  },
+  {
+   "pandId": "0363100012173640",
+   "reason": "frontage 45.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173642",
+   "reason": "frontage 64.8 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173643",
+   "reason": "frontage 60.2 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173644",
+   "reason": "frontage 45.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173645",
+   "reason": "frontage 45.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173646",
+   "reason": "frontage 45.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173647",
+   "reason": "frontage 58.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173648",
+   "reason": "frontage 61.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173649",
+   "reason": "frontage 66.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173650",
+   "reason": "frontage 65.8 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173651",
+   "reason": "frontage 78.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173652",
+   "reason": "frontage 69.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173653",
+   "reason": "frontage 45.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173654",
+   "reason": "frontage 45.3 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173655",
+   "reason": "frontage 45.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173656",
+   "reason": "frontage 85.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173657",
+   "reason": "frontage 93.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173658",
+   "reason": "frontage 95.2 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173659",
+   "reason": "frontage 92.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173660",
+   "reason": "frontage 45.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173661",
+   "reason": "frontage 45.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173662",
+   "reason": "frontage 52.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173708",
+   "reason": "sightline to Boomstraat crosses 0363100012174866"
+  },
+  {
+   "pandId": "0363100012173709",
+   "reason": "sightline to Boomstraat crosses 0363100012169236"
+  },
+  {
+   "pandId": "0363100012173710",
+   "reason": "frontage 45.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173711",
+   "reason": "frontage 45.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173712",
+   "reason": "frontage 45.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173713",
+   "reason": "frontage 45.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173714",
+   "reason": "frontage 74.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173715",
+   "reason": "frontage 84.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173716",
+   "reason": "frontage 65.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173717",
+   "reason": "frontage 83.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173718",
+   "reason": "frontage 92.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173719",
+   "reason": "frontage 87.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173720",
+   "reason": "frontage 76.4 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173721",
+   "reason": "frontage 73.8 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173722",
+   "reason": "frontage 71.2 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173723",
+   "reason": "frontage 77.5 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173724",
+   "reason": "frontage 68.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173725",
+   "reason": "frontage 91.3 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173726",
+   "reason": "frontage 73.6 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173727",
+   "reason": "frontage 69.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173728",
+   "reason": "frontage 83.9 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173729",
+   "reason": "frontage 85.1 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012173730",
+   "reason": "frontage 45.0 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012174318",
+   "reason": "frontage 72.2 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012174600",
+   "reason": "frontage 72.3 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012174785",
+   "reason": "no frontage on Boomstraat: No footprint edge faces Boomstraat"
+  },
+  {
+   "pandId": "0363100012174786",
+   "reason": "sightline to Boomstraat crosses 0363100012174787"
+  },
+  {
+   "pandId": "0363100012174788",
+   "reason": "frontage 30.7 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012174790",
+   "reason": "sightline to Boomstraat crosses 0363100012174789"
+  },
+  {
+   "pandId": "0363100012174791",
+   "reason": "no frontage on Boomstraat: No footprint edge faces Boomstraat"
+  },
+  {
+   "pandId": "0363100012174792",
+   "reason": "sightline to Boomstraat crosses 0363100012174789"
+  },
+  {
+   "pandId": "0363100012174793",
+   "reason": "frontage 31.8 m from Boomstraat"
+  },
+  {
+   "pandId": "0363100012174794",
+   "reason": "sightline to Boomstraat crosses 0363100012169689"
+  },
+  {
+   "pandId": "0363100012174864",
+   "reason": "sightline to Boomstraat crosses 0363100012174863"
+  },
+  {
+   "pandId": "0363100012174865",
+   "reason": "sightline to Boomstraat crosses 0363100012174795"
+  },
+  {
+   "pandId": "0363100012169466",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172106",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172113",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172114",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172740",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172742",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173573",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173579",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173580",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173584",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174789",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174795",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174796",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174863",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174868",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253828",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012174787",
+   "alongM": -26.95,
+   "widthM": 8.73,
+   "eavesM": 11.26,
+   "roofMaxM": 11.27,
+   "storeys3dbag": 4,
+   "builtYear": 1989,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173577",
+   "alongM": -17.5,
+   "widthM": 10.17,
+   "eavesM": 9.74,
+   "roofMaxM": 14.52,
+   "storeys3dbag": 4,
+   "builtYear": 1935,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173574",
+   "alongM": -10.51,
+   "widthM": 3.81,
+   "eavesM": 7.42,
+   "roofMaxM": 9.89,
+   "storeys3dbag": 3,
+   "builtYear": 1858,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173575",
+   "alongM": -6.45,
+   "widthM": 4.32,
+   "eavesM": 6.26,
+   "roofMaxM": 8.77,
+   "storeys3dbag": 3,
+   "builtYear": 1885,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173583",
+   "alongM": 0,
+   "widthM": 8.58,
+   "eavesM": 9.31,
+   "roofMaxM": 15.09,
+   "storeys3dbag": 4,
+   "builtYear": 1800,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176680",
+   "addresses": [
+    "Prinsengracht 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 18",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000954945"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176693",
+   "addresses": [
+    "Prinsengracht 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 16",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000783701"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5396153123,
+     "lngLat": [
+      4.8865337,
+      52.3788425
+     ],
+     "tags": {
+      "check_date": "2025-09-26",
+      "indoor_seating": "no",
+      "name": "Bunbun",
+      "outdoor_seating": "no",
+      "panoramax": "d0d7e784-3edf-42a9-a740-3735accfdcfb",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "shop": "bakery",
+      "takeaway": "only"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

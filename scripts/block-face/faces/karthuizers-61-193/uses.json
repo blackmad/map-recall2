@@ -1,0 +1,483 @@
+{
+ "street": "Karthuizersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169487",
+   "addresses": [
+    "Karthuizersstraat 61",
+    "Karthuizersstraat 63",
+    "Karthuizersstraat 65",
+    "Karthuizersstraat 67",
+    "Karthuizersstraat 69",
+    "Karthuizersstraat 71",
+    "Karthuizersstraat 73",
+    "Karthuizersstraat 75",
+    "Karthuizersstraat 77",
+    "Karthuizersstraat 79",
+    "Karthuizersstraat 81",
+    "Karthuizersstraat 83",
+    "Karthuizersstraat 85",
+    "Karthuizersstraat 87",
+    "Karthuizersstraat 89",
+    "Karthuizersstraat 91",
+    "Karthuizersstraat 93",
+    "Karthuizersstraat 95",
+    "Karthuizersstraat 97",
+    "Karthuizersstraat 99",
+    "Karthuizersstraat 101",
+    "Karthuizersstraat 103",
+    "Karthuizersstraat 105",
+    "Karthuizersstraat 107",
+    "Karthuizersstraat 109",
+    "Karthuizersstraat 111",
+    "Karthuizersstraat 113",
+    "Karthuizersstraat 115",
+    "Karthuizersstraat 117",
+    "Karthuizersstraat 121",
+    "Karthuizersstraat 123",
+    "Karthuizersstraat 125",
+    "Karthuizersstraat 127",
+    "Karthuizersstraat 129",
+    "Karthuizersstraat 131",
+    "Karthuizersstraat 133",
+    "Karthuizersstraat 135",
+    "Karthuizersstraat 137",
+    "Karthuizersstraat 139",
+    "Karthuizersstraat 141",
+    "Karthuizersstraat 143",
+    "Karthuizersstraat 145",
+    "Karthuizersstraat 147",
+    "Karthuizersstraat 149",
+    "Karthuizersstraat 151",
+    "Karthuizersstraat 153",
+    "Karthuizersstraat 155",
+    "Karthuizersstraat 157",
+    "Karthuizersstraat 159",
+    "Karthuizersstraat 161",
+    "Karthuizersstraat 163",
+    "Karthuizersstraat 165",
+    "Karthuizersstraat 167",
+    "Karthuizersstraat 169",
+    "Karthuizersstraat 171",
+    "Karthuizersstraat 173",
+    "Karthuizersstraat 175",
+    "Karthuizersstraat 177",
+    "Karthuizersstraat 179",
+    "Karthuizersstraat 181",
+    "Karthuizersstraat 183",
+    "Karthuizersstraat 185",
+    "Karthuizersstraat 187",
+    "Karthuizersstraat 189",
+    "Karthuizersstraat 191"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 61",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000699029"
+    },
+    {
+     "address": "Karthuizersstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000699030"
+    },
+    {
+     "address": "Karthuizersstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000699031"
+    },
+    {
+     "address": "Karthuizersstraat 77",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000699032"
+    },
+    {
+     "address": "Karthuizersstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000699033"
+    },
+    {
+     "address": "Karthuizersstraat 81",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000699034"
+    },
+    {
+     "address": "Karthuizersstraat 83",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000699035"
+    },
+    {
+     "address": "Karthuizersstraat 85",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000699036"
+    },
+    {
+     "address": "Karthuizersstraat 87",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000699037"
+    },
+    {
+     "address": "Karthuizersstraat 89",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000699038"
+    },
+    {
+     "address": "Karthuizersstraat 91",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000699039"
+    },
+    {
+     "address": "Karthuizersstraat 93",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000699040"
+    },
+    {
+     "address": "Karthuizersstraat 95",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000699041"
+    },
+    {
+     "address": "Karthuizersstraat 97",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000699042"
+    },
+    {
+     "address": "Karthuizersstraat 99",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000699043"
+    },
+    {
+     "address": "Karthuizersstraat 101",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000699044"
+    },
+    {
+     "address": "Karthuizersstraat 103",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000699045"
+    },
+    {
+     "address": "Karthuizersstraat 105",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000699046"
+    },
+    {
+     "address": "Karthuizersstraat 107",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000699047"
+    },
+    {
+     "address": "Karthuizersstraat 109",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000699048"
+    },
+    {
+     "address": "Karthuizersstraat 111",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000699049"
+    },
+    {
+     "address": "Karthuizersstraat 113",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000699050"
+    },
+    {
+     "address": "Karthuizersstraat 115",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000699051"
+    },
+    {
+     "address": "Karthuizersstraat 117",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000699052"
+    },
+    {
+     "address": "Karthuizersstraat 121",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000699053"
+    },
+    {
+     "address": "Karthuizersstraat 123",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000699054"
+    },
+    {
+     "address": "Karthuizersstraat 125",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000699055"
+    },
+    {
+     "address": "Karthuizersstraat 127",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000699056"
+    },
+    {
+     "address": "Karthuizersstraat 129",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000699057"
+    },
+    {
+     "address": "Karthuizersstraat 131",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000699058"
+    },
+    {
+     "address": "Karthuizersstraat 133",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000699059"
+    },
+    {
+     "address": "Karthuizersstraat 135",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000699060"
+    },
+    {
+     "address": "Karthuizersstraat 137",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000699061"
+    },
+    {
+     "address": "Karthuizersstraat 139",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000699062"
+    },
+    {
+     "address": "Karthuizersstraat 145",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000699065"
+    },
+    {
+     "address": "Karthuizersstraat 147",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000699066"
+    },
+    {
+     "address": "Karthuizersstraat 149",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000699067"
+    },
+    {
+     "address": "Karthuizersstraat 151",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000699068"
+    },
+    {
+     "address": "Karthuizersstraat 153",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000699069"
+    },
+    {
+     "address": "Karthuizersstraat 155",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000699070"
+    },
+    {
+     "address": "Karthuizersstraat 157",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000699071"
+    },
+    {
+     "address": "Karthuizersstraat 159",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000699072"
+    },
+    {
+     "address": "Karthuizersstraat 161",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000699073"
+    },
+    {
+     "address": "Karthuizersstraat 163",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000699074"
+    },
+    {
+     "address": "Karthuizersstraat 165",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000699075"
+    },
+    {
+     "address": "Karthuizersstraat 167",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000699076"
+    },
+    {
+     "address": "Karthuizersstraat 169",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000699077"
+    },
+    {
+     "address": "Karthuizersstraat 171",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000699078"
+    },
+    {
+     "address": "Karthuizersstraat 173",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000699079"
+    },
+    {
+     "address": "Karthuizersstraat 175",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000699080"
+    },
+    {
+     "address": "Karthuizersstraat 177",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000699081"
+    },
+    {
+     "address": "Karthuizersstraat 179",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000699082"
+    },
+    {
+     "address": "Karthuizersstraat 181",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000699083"
+    },
+    {
+     "address": "Karthuizersstraat 183",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000699084"
+    },
+    {
+     "address": "Karthuizersstraat 185",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000699085"
+    },
+    {
+     "address": "Karthuizersstraat 187",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000699086"
+    },
+    {
+     "address": "Karthuizersstraat 189",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000699087"
+    },
+    {
+     "address": "Karthuizersstraat 191",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000699088"
+    },
+    {
+     "address": "Karthuizersstraat 63",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000990217"
+    },
+    {
+     "address": "Karthuizersstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000990218"
+    },
+    {
+     "address": "Karthuizersstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000990219"
+    },
+    {
+     "address": "Karthuizersstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000990220"
+    },
+    {
+     "address": "Karthuizersstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000990221"
+    },
+    {
+     "address": "Karthuizersstraat 143",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010012078615"
+    }
+   ],
+   "units": 66,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173067",
+   "addresses": [
+    "Karthuizersstraat 193"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 193",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012145606"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

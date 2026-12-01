@@ -1,0 +1,622 @@
+{
+ "street": "Noordermarkt",
+ "seed": "0363100012177304",
+ "members": [
+  "0363100012176956",
+  "0363100012177304"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165057",
+   "reason": "sightline to Noordermarkt crosses 0363100012176960"
+  },
+  {
+   "pandId": "0363100012167730",
+   "reason": "frontage 91.9 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012167731",
+   "reason": "frontage 91.9 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012167738",
+   "reason": "frontage 84.9 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012167752",
+   "reason": "frontage 35.4 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012167769",
+   "reason": "frontage 38.8 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169124",
+   "reason": "frontage 38.3 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169125",
+   "reason": "frontage 31.1 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169126",
+   "reason": "sightline to Noordermarkt crosses 0363100012176953"
+  },
+  {
+   "pandId": "0363100012169130",
+   "reason": "frontage 42.7 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169131",
+   "reason": "frontage 41.7 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169132",
+   "reason": "frontage 34.1 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169191",
+   "reason": "frontage 48.6 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169233",
+   "reason": "frontage 65.5 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169234",
+   "reason": "frontage 59.8 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169367",
+   "reason": "frontage 36.5 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169373",
+   "reason": "sightline to Noordermarkt crosses 0363100012176679"
+  },
+  {
+   "pandId": "0363100012169426",
+   "reason": "frontage 32.4 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169427",
+   "reason": "frontage 31.6 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169428",
+   "reason": "sightline to Noordermarkt crosses 0363100012169429"
+  },
+  {
+   "pandId": "0363100012169589",
+   "reason": "frontage 52.2 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169590",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169657",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169658",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012169659",
+   "reason": "sightline to Noordermarkt crosses 0363100012176955"
+  },
+  {
+   "pandId": "0363100012169667",
+   "reason": "frontage 41.5 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172118",
+   "reason": "frontage 65.6 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172119",
+   "reason": "frontage 60.2 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172120",
+   "reason": "frontage 71.0 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172121",
+   "reason": "frontage 88.3 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172122",
+   "reason": "frontage 84.5 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172664",
+   "reason": "frontage 71.2 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172736",
+   "reason": "frontage 76.6 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172737",
+   "reason": "frontage 81.0 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172748",
+   "reason": "frontage 38.1 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172749",
+   "reason": "frontage 32.1 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172853",
+   "reason": "frontage 41.9 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172854",
+   "reason": "frontage 51.5 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172855",
+   "reason": "frontage 55.5 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172856",
+   "reason": "frontage 51.7 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172929",
+   "reason": "frontage 40.9 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172930",
+   "reason": "frontage 37.5 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172931",
+   "reason": "frontage 48.4 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172932",
+   "reason": "frontage 57.4 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172933",
+   "reason": "frontage 52.1 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172934",
+   "reason": "frontage 46.7 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172935",
+   "reason": "frontage 59.1 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172938",
+   "reason": "frontage 75.4 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012172939",
+   "reason": "frontage 62.0 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012173463",
+   "reason": "frontage 92.2 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012176366",
+   "reason": "frontage 37.8 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012176369",
+   "reason": "frontage 39.6 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012176370",
+   "reason": "frontage 39.4 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012176372",
+   "reason": "frontage 32.0 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012176373",
+   "reason": "frontage 32.6 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012176377",
+   "reason": "frontage 39.8 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012176676",
+   "reason": "sightline to Noordermarkt crosses 0363100012176675"
+  },
+  {
+   "pandId": "0363100012176677",
+   "reason": "sightline to Noordermarkt crosses 0363100012176675"
+  },
+  {
+   "pandId": "0363100012176678",
+   "reason": "sightline to Noordermarkt crosses 0363100012176675"
+  },
+  {
+   "pandId": "0363100012176682",
+   "reason": "sightline to Noordermarkt crosses 0363100012176680"
+  },
+  {
+   "pandId": "0363100012176940",
+   "reason": "sightline to Noordermarkt crosses 0363100012176695"
+  },
+  {
+   "pandId": "0363100012176941",
+   "reason": "sightline to Noordermarkt crosses 0363100012176865"
+  },
+  {
+   "pandId": "0363100012176942",
+   "reason": "sightline to Noordermarkt crosses 0363100012177304"
+  },
+  {
+   "pandId": "0363100012176944",
+   "reason": "sightline to Noordermarkt crosses 0363100012176952"
+  },
+  {
+   "pandId": "0363100012176947",
+   "reason": "sightline to Noordermarkt crosses 0363100012176952"
+  },
+  {
+   "pandId": "0363100012176953",
+   "reason": "sightline to Noordermarkt crosses 0363100012176958"
+  },
+  {
+   "pandId": "0363100012176954",
+   "reason": "sightline to Noordermarkt crosses 0363100012176953"
+  },
+  {
+   "pandId": "0363100012176955",
+   "reason": "sightline to Noordermarkt crosses 0363100012176958"
+  },
+  {
+   "pandId": "0363100012176958",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012176959",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012176960",
+   "reason": "sightline to Noordermarkt crosses 0363100012176961"
+  },
+  {
+   "pandId": "0363100012176961",
+   "reason": "sightline to Noordermarkt crosses 0363100012176962"
+  },
+  {
+   "pandId": "0363100012177235",
+   "reason": "sightline to Noordermarkt crosses 0363100012176957"
+  },
+  {
+   "pandId": "0363100012177255",
+   "reason": "frontage 57.1 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177300",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177301",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177302",
+   "reason": "sightline to Noordermarkt crosses 0363100012176944"
+  },
+  {
+   "pandId": "0363100012177303",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177320",
+   "reason": "frontage 59.2 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177321",
+   "reason": "frontage 61.2 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177329",
+   "reason": "frontage 63.3 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177330",
+   "reason": "frontage 65.9 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177331",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177332",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177336",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177414",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177423",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177425",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177427",
+   "reason": "frontage 38.3 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177485",
+   "reason": "frontage 32.8 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177486",
+   "reason": "frontage 32.2 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177487",
+   "reason": "sightline to Noordermarkt crosses 0363100012167763"
+  },
+  {
+   "pandId": "0363100012177488",
+   "reason": "frontage 33.0 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177491",
+   "reason": "sightline to Noordermarkt crosses 0363100012167765"
+  },
+  {
+   "pandId": "0363100012177492",
+   "reason": "frontage 31.7 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177493",
+   "reason": "sightline to Noordermarkt crosses 0363100012167764"
+  },
+  {
+   "pandId": "0363100012177566",
+   "reason": "frontage 40.4 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177567",
+   "reason": "frontage 43.1 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177630",
+   "reason": "frontage 43.0 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177631",
+   "reason": "frontage 41.0 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177632",
+   "reason": "frontage 37.7 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177633",
+   "reason": "frontage 34.3 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177634",
+   "reason": "frontage 41.2 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012177635",
+   "reason": "frontage 45.3 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012239569",
+   "reason": "frontage 48.8 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012239570",
+   "reason": "frontage 43.4 m from Noordermarkt"
+  },
+  {
+   "pandId": "0363100012246198",
+   "reason": "no frontage on Noordermarkt: No footprint edge faces Noordermarkt"
+  },
+  {
+   "pandId": "0363100012249756",
+   "reason": "sightline to Noordermarkt crosses 0363100012176865"
+  },
+  {
+   "pandId": "0363100012571058",
+   "reason": "sightline to Noordermarkt crosses 0363100012177299"
+  },
+  {
+   "pandId": "0363100012167746",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167747",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167748",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167749",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167750",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167754",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167756",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167760",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167761",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167762",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167763",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167764",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012167765",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169424",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169429",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176675",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176679",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176680",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176692",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176693",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176695",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176865",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176943",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176945",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176946",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176948",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176949",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176950",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176951",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176952",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176957",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176962",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177236",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177297",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177299",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176956",
+   "alongM": -10.51,
+   "widthM": 5.53,
+   "eavesM": 8.5,
+   "roofMaxM": 15.68,
+   "storeys3dbag": 4,
+   "builtYear": 1623,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177304",
+   "alongM": 0,
+   "widthM": 15.5,
+   "eavesM": 16.68,
+   "roofMaxM": 38.77,
+   "storeys3dbag": 0,
+   "builtYear": 1622,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

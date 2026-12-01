@@ -1,0 +1,101 @@
+{
+ "street": "Eerste Egelantiersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173696",
+   "addresses": [
+    "Eerste Egelantiersdwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Egelantiersdwarsstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000544425"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012253935",
+   "addresses": [
+    "Eerste Egelantiersdwarsstraat 4A",
+    "Eerste Egelantiersdwarsstraat 4B",
+    "Eerste Egelantiersdwarsstraat 4D",
+    "Eerste Egelantiersdwarsstraat 4E",
+    "Eerste Egelantiersdwarsstraat 4C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Egelantiersdwarsstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000544416"
+    },
+    {
+     "address": "Eerste Egelantiersdwarsstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000544417"
+    },
+    {
+     "address": "Eerste Egelantiersdwarsstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000544419"
+    },
+    {
+     "address": "Eerste Egelantiersdwarsstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000544420"
+    },
+    {
+     "address": "Eerste Egelantiersdwarsstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000544418"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174229",
+   "addresses": [
+    "Eerste Egelantiersdwarsstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Egelantiersdwarsstraat 2",
+     "use": "winkelfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000544414"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12620473250,
+     "lngLat": [
+      4.8838067,
+      52.3773141
+     ],
+     "tags": {
+      "name": "Biutiful",
+      "shop": "jewelry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

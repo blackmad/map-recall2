@@ -1,0 +1,116 @@
+{
+ "street": "Schippersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012181945",
+   "addresses": [
+    "Schippersstraat 3",
+    "Schippersstraat 5",
+    "Schippersstraat 7",
+    "Schippersstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schippersstraat 3-H",
+     "use": "sportfunctie",
+     "areaM2": 277,
+     "bagId": "0363010000807242"
+    },
+    {
+     "address": "Schippersstraat 7-H",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001994719"
+    },
+    {
+     "address": "Schippersstraat 3-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012085835"
+    },
+    {
+     "address": "Schippersstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012085836"
+    },
+    {
+     "address": "Schippersstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010012085837"
+    },
+    {
+     "address": "Schippersstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012085838"
+    }
+   ],
+   "units": 16,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181944",
+   "addresses": [
+    "Schippersstraat 11",
+    "Schippersstraat 13",
+    "Schippersstraat 15",
+    "Schippersstraat 17",
+    "Schippersstraat 19",
+    "Schippersstraat 21",
+    "Schippersstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schippersstraat 15-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000807264"
+    },
+    {
+     "address": "Schippersstraat 11-H",
+     "use": "industriefunctie",
+     "areaM2": 114,
+     "bagId": "0363010000970498"
+    },
+    {
+     "address": "Schippersstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012075149"
+    },
+    {
+     "address": "Schippersstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010012075150"
+    },
+    {
+     "address": "Schippersstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010012075152"
+    },
+    {
+     "address": "Schippersstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012075153"
+    },
+    {
+     "address": "Schippersstraat 13",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000807261"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,386 @@
+{
+ "street": "Nieuwe Uilenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182073",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 88"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Batavierstraat 15",
+     "use": "winkelfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000755415"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182070",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 86"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 86-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000758190"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182067",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 84"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 84-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000758186"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170312",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 82"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 82-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000758179"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7594700010,
+     "lngLat": [
+      4.9049096,
+      52.3704869
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam, stadsdeel Centrum",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170311",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 80"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 80-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000758175"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7594700010,
+     "lngLat": [
+      4.9049096,
+      52.3704869
+     ],
+     "tags": {
+      "amenity": "recycling",
+      "location": "underground",
+      "operator": "Gemeente Amsterdam, stadsdeel Centrum",
+      "recycling:glass_bottles": "yes",
+      "recycling:paper": "yes",
+      "recycling_type": "container"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170369",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 78-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000758171"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181905",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 76-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000758167"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181904",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 74"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 74-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000758163"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181903",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 72"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000758159"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181898",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000758155"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181894",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 46",
+    "Nieuwe Uilenburgerstraat 48A",
+    "Nieuwe Uilenburgerstraat 48B",
+    "Nieuwe Uilenburgerstraat 48C",
+    "Nieuwe Uilenburgerstraat 50A",
+    "Nieuwe Uilenburgerstraat 50B",
+    "Nieuwe Uilenburgerstraat 50C",
+    "Nieuwe Uilenburgerstraat 52",
+    "Nieuwe Uilenburgerstraat 54",
+    "Nieuwe Uilenburgerstraat 56A",
+    "Nieuwe Uilenburgerstraat 56B",
+    "Nieuwe Uilenburgerstraat 56C",
+    "Nieuwe Uilenburgerstraat 58A",
+    "Nieuwe Uilenburgerstraat 58B",
+    "Nieuwe Uilenburgerstraat 58C",
+    "Nieuwe Uilenburgerstraat 60",
+    "Nieuwe Uilenburgerstraat 62",
+    "Nieuwe Uilenburgerstraat 64A",
+    "Nieuwe Uilenburgerstraat 64B",
+    "Nieuwe Uilenburgerstraat 64C",
+    "Nieuwe Uilenburgerstraat 66A",
+    "Nieuwe Uilenburgerstraat 66B",
+    "Nieuwe Uilenburgerstraat 66C",
+    "Nieuwe Uilenburgerstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 46",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000758124"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 52",
+     "use": "industriefunctie",
+     "areaM2": 110,
+     "bagId": "0363010000758125"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 54",
+     "use": "kantoorfunctie",
+     "areaM2": 130,
+     "bagId": "0363010000758126"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 60",
+     "use": "industriefunctie",
+     "areaM2": 353,
+     "bagId": "0363010000758128"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 48A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941348"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 50A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941349"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 56A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941350"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 58A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941351"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 64A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941352"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 66A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941353"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 48B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941365"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 50B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941366"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 56B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941367"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 58B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941368"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 64B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941370"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 66B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941371"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 48C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941384"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 50C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941385"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 56C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000941386"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 58C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941387"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 64C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941389"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 66C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000941390"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 68",
+     "use": "industriefunctie",
+     "areaM2": 84,
+     "bagId": "0363010000758154"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 62",
+     "use": "industriefunctie",
+     "areaM2": 40,
+     "bagId": "0363010000758129"
+    }
+   ],
+   "units": 24,
+   "osm": []
+  }
+ ]
+}

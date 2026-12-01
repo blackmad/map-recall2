@@ -1,0 +1,282 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169491",
+   "addresses": [
+    "Westerstraat 132"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 132-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 174,
+     "bagId": "0363010000866297"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720874235,
+     "lngLat": [
+      4.8826599,
+      52.3784324
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "136",
+      "addr:postcode": "1015MP",
+      "addr:street": "Westerstraat",
+      "amenity": "restaurant",
+      "cuisine": "lebanese;turkish",
+      "email": "info@dna-hummusbistro.com",
+      "internet_access": "wlan",
+      "name": "Hummus Bistro D&A",
+      "opening_hours": "We,Th,Su,Mo 12:00-21:00; Fr,Sa 12:00-22:00",
+      "phone": "+31 20 341 6487",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://dna-hummusbistro.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    },
+    {
+     "type": "node",
+     "id": 4524971718,
+     "lngLat": [
+      4.8826739,
+      52.3784279
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "136",
+      "addr:postcode": "1015MP",
+      "addr:street": "Westerstraat",
+      "amenity": "restaurant",
+      "email": "info@dna-hummusbistro.com",
+      "internet_access": "wlan",
+      "name": "Hummus Bistro D&A",
+      "opening_hours": "We,Th,Su,Mo 12:00-21:00; Fr,Sa 12:00-22:00",
+      "phone": "+31 20 341 6487",
+      "website": "https://dna-hummusbistro.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    },
+    {
+     "type": "node",
+     "id": 11903549993,
+     "lngLat": [
+      4.8827477,
+      52.3784468
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Roux",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169690",
+   "addresses": [
+    "Westerstraat 130"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 130-H",
+     "use": "winkelfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000866293"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226628116,
+     "lngLat": [
+      4.8828143,
+      52.3784554
+     ],
+     "tags": {
+      "name": "Cru",
+      "shop": "wine",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174791",
+   "addresses": [
+    "Westerstraat 128B",
+    "Westerstraat 128C",
+    "Westerstraat 128A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 128B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000866290"
+    },
+    {
+     "address": "Westerstraat 128C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000866291"
+    },
+    {
+     "address": "Westerstraat 128A",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000866287"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13014281315,
+     "lngLat": [
+      4.8828859,
+      52.3784691
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "email": "info@mooimate.com",
+      "indoor_seating": "yes",
+      "name": "Mooi Mate",
+      "opening_hours": "Mo-Sa 11:00-18:30; Su 12:00-18:00",
+      "operator": "La Reinata",
+      "phone": "+31 6 4571 6822",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174793",
+   "addresses": [
+    "Westerstraat 126"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 126-H",
+     "use": "winkelfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001013888"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10863657187,
+     "lngLat": [
+      4.8829548,
+      52.3784687
+     ],
+     "tags": {
+      "check_date": "2025-01-13",
+      "name": "Westerstraat massage",
+      "shop": "massage",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174794",
+   "addresses": [
+    "Westerstraat 122",
+    "Westerstraat 124",
+    "Westerstraat 124A",
+    "Westerstraat 124B",
+    "Westerstraat 124C",
+    "Westerstraat 124D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 122-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000866277"
+    },
+    {
+     "address": "Westerstraat 122-H",
+     "use": "winkelfunctie",
+     "areaM2": 33,
+     "bagId": "0363010012103780"
+    },
+    {
+     "address": "Westerstraat 124A",
+     "use": "woonfunctie",
+     "areaM2": 18,
+     "bagId": "0363010012124633"
+    },
+    {
+     "address": "Westerstraat 124B",
+     "use": "woonfunctie",
+     "areaM2": 16,
+     "bagId": "0363010012124634"
+    },
+    {
+     "address": "Westerstraat 124C",
+     "use": "woonfunctie",
+     "areaM2": 16,
+     "bagId": "0363010012124635"
+    },
+    {
+     "address": "Westerstraat 124D",
+     "use": "woonfunctie",
+     "areaM2": 19,
+     "bagId": "0363010012124636"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10863657188,
+     "lngLat": [
+      4.8830406,
+      52.3784859
+     ],
+     "tags": {
+      "check_date": "2023-06-19",
+      "name": "Westerstraat kapsalon",
+      "opening_hours": "Mo-Sa 11:00-19:00",
+      "shop": "hairdresser",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

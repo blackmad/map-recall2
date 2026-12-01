@@ -1,0 +1,758 @@
+{
+ "street": "Egelantiersstraat",
+ "seed": "0363100012170095",
+ "members": [
+  "0363100012170095",
+  "0363100012170053",
+  "0363100012169034"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012170116 18.9 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012169034 (face continues: 168154 174632 253953 174625)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168149",
+   "reason": "frontage 66.1 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168152",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012174625"
+  },
+  {
+   "pandId": "0363100012168160",
+   "reason": "frontage 65.8 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168163",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012169034"
+  },
+  {
+   "pandId": "0363100012168219",
+   "reason": "frontage 44.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168220",
+   "reason": "frontage 43.8 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168221",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168225"
+  },
+  {
+   "pandId": "0363100012168222",
+   "reason": "frontage 43.7 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168223",
+   "reason": "frontage 43.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168224",
+   "reason": "frontage 43.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168226",
+   "reason": "frontage 44.1 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168227",
+   "reason": "frontage 68.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168232",
+   "reason": "frontage 43.7 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168235",
+   "reason": "frontage 73.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168236",
+   "reason": "frontage 43.7 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168291",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168225"
+  },
+  {
+   "pandId": "0363100012168292",
+   "reason": "frontage 32.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168294",
+   "reason": "frontage 53.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168295",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170111"
+  },
+  {
+   "pandId": "0363100012168298",
+   "reason": "frontage 44.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168299",
+   "reason": "frontage 58.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168653",
+   "reason": "frontage 70.2 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168654",
+   "reason": "frontage 89.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168655",
+   "reason": "frontage 115.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168657",
+   "reason": "frontage 65.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168690",
+   "reason": "frontage 65.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168691",
+   "reason": "frontage 65.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168692",
+   "reason": "frontage 65.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168693",
+   "reason": "frontage 65.7 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168694",
+   "reason": "frontage 65.7 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168752",
+   "reason": "frontage 91.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168753",
+   "reason": "frontage 86.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168756",
+   "reason": "frontage 114.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168760",
+   "reason": "frontage 65.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168761",
+   "reason": "frontage 65.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168810",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168839"
+  },
+  {
+   "pandId": "0363100012168841",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168809"
+  },
+  {
+   "pandId": "0363100012168845",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168846"
+  },
+  {
+   "pandId": "0363100012168852",
+   "reason": "frontage 43.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169088",
+   "reason": "frontage 65.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169090",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170111"
+  },
+  {
+   "pandId": "0363100012169898",
+   "reason": "frontage 65.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169900",
+   "reason": "frontage 84.1 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169902",
+   "reason": "frontage 82.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169903",
+   "reason": "frontage 94.1 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169907",
+   "reason": "frontage 74.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169908",
+   "reason": "frontage 78.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169911",
+   "reason": "frontage 71.2 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169918",
+   "reason": "frontage 80.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169966",
+   "reason": "frontage 89.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169967",
+   "reason": "frontage 71.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169968",
+   "reason": "frontage 78.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169969",
+   "reason": "frontage 65.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169970",
+   "reason": "frontage 75.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169971",
+   "reason": "frontage 84.2 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169972",
+   "reason": "frontage 86.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169973",
+   "reason": "frontage 89.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169974",
+   "reason": "frontage 84.2 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169975",
+   "reason": "frontage 89.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169976",
+   "reason": "frontage 94.1 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169977",
+   "reason": "frontage 94.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169978",
+   "reason": "frontage 86.2 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169979",
+   "reason": "frontage 94.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169980",
+   "reason": "frontage 89.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012169982",
+   "reason": "frontage 115.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012170032",
+   "reason": "frontage 95.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012170033",
+   "reason": "frontage 89.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012170034",
+   "reason": "frontage 97.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012170035",
+   "reason": "frontage 97.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012170044",
+   "reason": "frontage 97.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012170047",
+   "reason": "frontage 65.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012170049",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170114"
+  },
+  {
+   "pandId": "0363100012170050",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170049"
+  },
+  {
+   "pandId": "0363100012170096",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170116"
+  },
+  {
+   "pandId": "0363100012170097",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170096"
+  },
+  {
+   "pandId": "0363100012170098",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170161"
+  },
+  {
+   "pandId": "0363100012170099",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170162"
+  },
+  {
+   "pandId": "0363100012170100",
+   "reason": "frontage 65.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012170101",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170096"
+  },
+  {
+   "pandId": "0363100012170102",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170096"
+  },
+  {
+   "pandId": "0363100012170103",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170053"
+  },
+  {
+   "pandId": "0363100012170104",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170095"
+  },
+  {
+   "pandId": "0363100012170105",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170095"
+  },
+  {
+   "pandId": "0363100012170106",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170095"
+  },
+  {
+   "pandId": "0363100012170107",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012169034"
+  },
+  {
+   "pandId": "0363100012170108",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170053"
+  },
+  {
+   "pandId": "0363100012170109",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170166"
+  },
+  {
+   "pandId": "0363100012170110",
+   "reason": "frontage 30.7 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012170114",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170166"
+  },
+  {
+   "pandId": "0363100012170115",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170114"
+  },
+  {
+   "pandId": "0363100012170117",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170116"
+  },
+  {
+   "pandId": "0363100012170163",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170164"
+  },
+  {
+   "pandId": "0363100012170167",
+   "reason": "frontage 60.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012170181",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170051"
+  },
+  {
+   "pandId": "0363100012172593",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168846"
+  },
+  {
+   "pandId": "0363100012172619",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012172694"
+  },
+  {
+   "pandId": "0363100012172861",
+   "reason": "frontage 114.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012172870",
+   "reason": "frontage 43.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012172886",
+   "reason": "frontage 65.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012172887",
+   "reason": "frontage 65.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012172888",
+   "reason": "frontage 65.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012173046",
+   "reason": "frontage 94.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012173047",
+   "reason": "frontage 92.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012173050",
+   "reason": "frontage 92.8 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012173052",
+   "reason": "frontage 94.9 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012173133",
+   "reason": "frontage 114.8 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012173134",
+   "reason": "frontage 115.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012173135",
+   "reason": "frontage 114.8 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174044",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170052"
+  },
+  {
+   "pandId": "0363100012174045",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170052"
+  },
+  {
+   "pandId": "0363100012174046",
+   "reason": "no frontage on Egelantiersstraat: No footprint edge faces Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174052",
+   "reason": "frontage 72.8 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174053",
+   "reason": "frontage 73.2 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174054",
+   "reason": "frontage 68.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174055",
+   "reason": "frontage 63.2 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174058",
+   "reason": "frontage 67.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174059",
+   "reason": "frontage 62.1 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174060",
+   "reason": "frontage 43.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174061",
+   "reason": "frontage 43.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174062",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168808"
+  },
+  {
+   "pandId": "0363100012174063",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170112"
+  },
+  {
+   "pandId": "0363100012174064",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012170051"
+  },
+  {
+   "pandId": "0363100012174065",
+   "reason": "frontage 78.0 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174143",
+   "reason": "frontage 43.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174144",
+   "reason": "frontage 43.8 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174243",
+   "reason": "frontage 66.2 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174247",
+   "reason": "frontage 66.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174248",
+   "reason": "frontage 66.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174249",
+   "reason": "frontage 66.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174250",
+   "reason": "frontage 66.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174251",
+   "reason": "frontage 66.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174252",
+   "reason": "frontage 66.2 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174253",
+   "reason": "frontage 66.2 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174255",
+   "reason": "frontage 66.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174433",
+   "reason": "frontage 31.7 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174439",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168225"
+  },
+  {
+   "pandId": "0363100012174440",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012174619"
+  },
+  {
+   "pandId": "0363100012174441",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012174619"
+  },
+  {
+   "pandId": "0363100012174542",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012174619"
+  },
+  {
+   "pandId": "0363100012174616",
+   "reason": "frontage 43.8 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174617",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012174618"
+  },
+  {
+   "pandId": "0363100012174629",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168225"
+  },
+  {
+   "pandId": "0363100012174630",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168225"
+  },
+  {
+   "pandId": "0363100012174631",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012168225"
+  },
+  {
+   "pandId": "0363100012174633",
+   "reason": "sightline to Egelantiersstraat crosses 0363100012174632"
+  },
+  {
+   "pandId": "0363100012174634",
+   "reason": "no frontage on Egelantiersstraat: No footprint edge faces Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174636",
+   "reason": "frontage 76.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174729",
+   "reason": "frontage 95.3 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174730",
+   "reason": "frontage 95.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174801",
+   "reason": "frontage 73.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174806",
+   "reason": "frontage 78.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174807",
+   "reason": "frontage 78.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174808",
+   "reason": "frontage 78.5 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174809",
+   "reason": "frontage 78.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174810",
+   "reason": "frontage 77.4 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012174811",
+   "reason": "frontage 58.6 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012572336",
+   "reason": "frontage 97.7 m from Egelantiersstraat"
+  },
+  {
+   "pandId": "0363100012168225",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168293",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168808",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168839",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168846",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170051",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170052",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170111",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170112",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170113",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170166",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172867",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174543",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174544",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174618",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174619",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174621",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174627",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174628",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170095",
+   "alongM": 0,
+   "widthM": 12.45,
+   "eavesM": 8.93,
+   "roofMaxM": 11.32,
+   "storeys3dbag": 4,
+   "builtYear": 1988,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170053",
+   "alongM": 13.1,
+   "widthM": 13.75,
+   "eavesM": 8.92,
+   "roofMaxM": 11.16,
+   "storeys3dbag": 4,
+   "builtYear": 1988,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169034",
+   "alongM": 26.85,
+   "widthM": 13.74,
+   "eavesM": 8.93,
+   "roofMaxM": 11.21,
+   "storeys3dbag": 4,
+   "builtYear": 1988,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172864",
+   "addresses": [
+    "Anjeliersstraat 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 147",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000569954"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172675",
+   "addresses": [
+    "Anjeliersstraat 149"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 149-H",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000569955"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168811",
+   "addresses": [
+    "Anjeliersstraat 155"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 155",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000569959"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 444339824,
+     "lngLat": [
+      4.8810171,
+      52.3770966
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "155",
+      "addr:postcode": "1015NG",
+      "addr:street": "Anjeliersstraat",
+      "amenity": "school",
+      "check_date": "2023-06-11",
+      "description": "hoofdlocatie",
+      "designation": "openbare basisschool",
+      "education": "school",
+      "isced:level": "0;1",
+      "landuse": "education",
+      "name": "Theo Thijssenschool",
+      "operator": "Openbaar Onderwijs aan de Amstel",
+      "operator:website": "https://www.ooada.nl",
+      "operator:wikidata": "Q138762720",
+      "phone": "+31 20 626 6674",
+      "religion": "no",
+      "school": "primary",
+      "source": "local knowledge",
+      "start_date": "2023-06-11",
+      "website": "https://www.theothijssenschoolamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 14.8
+    },
+    {
+     "type": "way",
+     "id": 444339824,
+     "lngLat": [
+      4.8810171,
+      52.3770966
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "155",
+      "addr:postcode": "1015NG",
+      "addr:street": "Anjeliersstraat",
+      "amenity": "school",
+      "check_date": "2023-06-11",
+      "description": "hoofdlocatie",
+      "designation": "openbare basisschool",
+      "education": "school",
+      "isced:level": "0;1",
+      "landuse": "education",
+      "name": "Theo Thijssenschool",
+      "operator": "Openbaar Onderwijs aan de Amstel",
+      "operator:website": "https://www.ooada.nl",
+      "operator:wikidata": "Q138762720",
+      "phone": "+31 20 626 6674",
+      "religion": "no",
+      "school": "primary",
+      "source": "local knowledge",
+      "start_date": "2023-06-11",
+      "website": "https://www.theothijssenschoolamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "address",
+     "distanceM": 14.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170167",
+   "addresses": [
+    "Anjeliersstraat 157"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 157",
+     "use": "onderwijsfunctie",
+     "areaM2": 2189,
+     "bagId": "0363010001021249"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

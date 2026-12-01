@@ -1,0 +1,165 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012169036",
+   "addresses": [
+    "Lijnbaansgracht 75A",
+    "Lijnbaansgracht 75B",
+    "Lijnbaansgracht 75C",
+    "Lijnbaansgracht 75D",
+    "Lijnbaansgracht 76A",
+    "Lijnbaansgracht 76B",
+    "Lijnbaansgracht 76C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 75A",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000723887"
+    },
+    {
+     "address": "Lijnbaansgracht 75B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000723888"
+    },
+    {
+     "address": "Lijnbaansgracht 75C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000723889"
+    },
+    {
+     "address": "Lijnbaansgracht 75D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000723890"
+    },
+    {
+     "address": "Lijnbaansgracht 76A",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000723891"
+    },
+    {
+     "address": "Lijnbaansgracht 76B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000723892"
+    },
+    {
+     "address": "Lijnbaansgracht 76C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000723893"
+    },
+    {
+     "address": "Tuinstraat 251",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000832287"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169035",
+   "addresses": [
+    "Lijnbaansgracht 77A",
+    "Lijnbaansgracht 77B",
+    "Lijnbaansgracht 77E",
+    "Lijnbaansgracht 77F",
+    "Lijnbaansgracht 77D",
+    "Lijnbaansgracht 77C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 77A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000719486"
+    },
+    {
+     "address": "Lijnbaansgracht 77B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000719487"
+    },
+    {
+     "address": "Lijnbaansgracht 77E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000948252"
+    },
+    {
+     "address": "Lijnbaansgracht 77F",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000988691"
+    },
+    {
+     "address": "Lijnbaansgracht 77D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000719550"
+    },
+    {
+     "address": "Lijnbaansgracht 77C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000719488"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11989979850,
+     "lngLat": [
+      4.8782376,
+      52.3760528
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "2",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168151",
+   "addresses": [
+    "Lijnbaansgracht 79",
+    "Lijnbaansgracht 79A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 79-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000723901"
+    },
+    {
+     "address": "Lijnbaansgracht 79A-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000965870"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

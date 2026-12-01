@@ -1,0 +1,158 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012253827",
+   "addresses": [
+    "Westerstraat 187"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 187",
+     "use": "bijeenkomstfunctie,kantoorfunctie",
+     "areaM2": 5994,
+     "bagId": "0363010000866358"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720875418,
+     "lngLat": [
+      4.8823954,
+      52.378082
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "155-H",
+      "addr:postcode": "1015MA",
+      "addr:street": "Westerstraat",
+      "healthcare": "alternative",
+      "healthcare:speciality": "traditional_chinese_medicine",
+      "name": "Chinese Medische Praktijk",
+      "opening_hours": "Mo-We 10:00-18:00; Th-Fr 10:00-21:00; Sa 10:00-18:00",
+      "phone": "+31 20 623 5659",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.chinesepraktijkwesterstraat.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    },
+    {
+     "type": "node",
+     "id": 11414493849,
+     "lngLat": [
+      4.8818647,
+      52.377969
+     ],
+     "tags": {
+      "name": "Polspotten",
+      "opening_hours": "Mo-Sa 10:00-18:00; Su 12:00-17:00",
+      "panoramax": "7c86ab75-3f12-4590-921c-71075811972b",
+      "shop": "interior_decoration"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11727012070,
+     "lngLat": [
+      4.8821747,
+      52.3780845
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "10",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    },
+    {
+     "type": "node",
+     "id": 11727012071,
+     "lngLat": [
+      4.8823627,
+      52.3781212
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11001",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172955",
+   "addresses": [
+    "Westerstraat 189"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 189-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000866359"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720878134,
+     "lngLat": [
+      4.8815061,
+      52.3779055
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "189-H",
+      "addr:postcode": "1015MA",
+      "addr:street": "Westerstraat",
+      "amenity": "fast_food",
+      "cuisine": "sandwich",
+      "name": "Comestibles Kinders",
+      "panoramax": "3be6cf72-4ff0-4fc4-beff-7fed9fd43f90",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11998601201,
+     "lngLat": [
+      4.8814926,
+      52.3779734
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "30",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  }
+ ]
+}

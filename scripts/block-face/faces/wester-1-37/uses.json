@@ -1,0 +1,444 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176682",
+   "addresses": [
+    "Westerstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 20",
+     "use": "kantoorfunctie",
+     "areaM2": 149,
+     "bagId": "0363010000783707"
+    },
+    {
+     "address": "Westerstraat 1-1",
+     "use": "kantoorfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000967865"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11726987859,
+     "lngLat": [
+      4.8863413,
+      52.3788028
+     ],
+     "tags": {
+      "check_date": "2025-03-14",
+      "name": "De La Haye",
+      "office": "estate_agent",
+      "opening_hours": "Mo-Fr 09:00-17:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012185773",
+   "addresses": [
+    "Westerstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 3",
+     "use": "winkelfunctie",
+     "areaM2": 20,
+     "bagId": "0363010001044273"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5588589721,
+     "lngLat": [
+      4.886208,
+      52.3787873
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "check_date": "2025-09-26",
+      "contact:instagram": "https://www.instagram.com/luuks.coffee/",
+      "cuisine": "coffee_shop",
+      "name": "Luuk's Coffee",
+      "opening_hours": "Mo-Fr 07:30-16:30; Sa 08:30-17:00; Su 09:00-17:00",
+      "website": "https://luukscoffee.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169425",
+   "addresses": [
+    "Westerstraat 7A",
+    "Westerstraat 7D",
+    "Westerstraat 7B",
+    "Westerstraat 7C",
+    "Westerstraat 9",
+    "Westerstraat 11A",
+    "Westerstraat 11B",
+    "Westerstraat 11C",
+    "Westerstraat 11D",
+    "Westerstraat 11E",
+    "Westerstraat 13D",
+    "Westerstraat 13A",
+    "Westerstraat 13B",
+    "Westerstraat 13C",
+    "Westerstraat 15",
+    "Westerstraat 17A",
+    "Westerstraat 17B",
+    "Westerstraat 17C",
+    "Westerstraat 17D",
+    "Westerstraat 17E",
+    "Westerstraat 19D",
+    "Westerstraat 19E",
+    "Westerstraat 19A",
+    "Westerstraat 19B",
+    "Westerstraat 19C",
+    "Westerstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000584955"
+    },
+    {
+     "address": "Westerstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000584956"
+    },
+    {
+     "address": "Westerstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000584979"
+    },
+    {
+     "address": "Westerstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000584980"
+    },
+    {
+     "address": "Westerstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000584981"
+    },
+    {
+     "address": "Westerstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000584982"
+    },
+    {
+     "address": "Westerstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000589821"
+    },
+    {
+     "address": "Westerstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000589822"
+    },
+    {
+     "address": "Westerstraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000589852"
+    },
+    {
+     "address": "Westerstraat 9",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000619945"
+    },
+    {
+     "address": "Westerstraat 15",
+     "use": "winkelfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000619975"
+    },
+    {
+     "address": "Westerstraat 21",
+     "use": "winkelfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000675114"
+    },
+    {
+     "address": "Westerstraat 11E",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000989572"
+    },
+    {
+     "address": "Westerstraat 17E",
+     "use": "woonfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000989574"
+    },
+    {
+     "address": "Westerstraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000989575"
+    },
+    {
+     "address": "Westerstraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001041191"
+    },
+    {
+     "address": "Westerstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000584984"
+    },
+    {
+     "address": "Westerstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000584983"
+    },
+    {
+     "address": "Westerstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000584986"
+    },
+    {
+     "address": "Westerstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000584952"
+    },
+    {
+     "address": "Westerstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000585018"
+    },
+    {
+     "address": "Westerstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000584985"
+    },
+    {
+     "address": "Westerstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000585020"
+    },
+    {
+     "address": "Westerstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000584987"
+    },
+    {
+     "address": "Westerstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000584953"
+    },
+    {
+     "address": "Westerstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000584954"
+    }
+   ],
+   "units": 26,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1590654742,
+     "lngLat": [
+      4.8858021,
+      52.3786866
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "15",
+      "addr:postcode": "1015LT",
+      "addr:street": "Westerstraat",
+      "brand:website": "https://libris.nl",
+      "check_date": "2025-03-14",
+      "name": "Island Bookstore",
+      "network": "Libris",
+      "opening_hours": "Mo-Sa 09:00-18:00; Su 11:00-17:00",
+      "panoramax": "4aaa7067-5699-4baa-b638-7aaea161c600",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "shop": "books",
+      "website": "https://libris.nl/boekholtboekhandels/island"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2321844591,
+     "lngLat": [
+      4.8861327,
+      52.3787708
+     ],
+     "tags": {
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Rabobank",
+      "cash_in": "no",
+      "check_date": "2025-03-14",
+      "covered": "no",
+      "currency:EUR": "yes",
+      "drive_through": "no",
+      "indoor": "no",
+      "lit": "no",
+      "name": "Geldmaat",
+      "name:nl": "Geldmaat",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230",
+      "operator:wikipedia": "nl:Rabobank",
+      "source": "survey",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11219665972,
+     "lngLat": [
+      4.8860974,
+      52.3787548
+     ],
+     "tags": {
+      "check_date": "2025-03-14",
+      "name": "Ralph Optiek",
+      "opening_hours": "Tu-Fr 09:00-18:00; Su,Mo off; Sa 09:00-17:00",
+      "shop": "optician"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11727010598,
+     "lngLat": [
+      4.8858758,
+      52.3787636
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "10",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169231",
+   "addresses": [
+    "Westerstraat 35",
+    "Westerstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 37-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000672973"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11191726237,
+     "lngLat": [
+      4.8856237,
+      52.3786737
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35",
+      "addr:postcode": "1015LT",
+      "addr:street": "Westerstraat",
+      "check_date": "2025-09-26",
+      "name": "Anno Design",
+      "opening_hours": "Mo-Sa 10:00-17:00",
+      "phone": "+31 20 421 2623",
+      "shop": "furniture",
+      "website": "https://www.annodesign.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11473282186,
+     "lngLat": [
+      4.8855634,
+      52.3787082
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11002",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.7
+    },
+    {
+     "type": "node",
+     "id": 11726997641,
+     "lngLat": [
+      4.885543,
+      52.3786967
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "10",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    }
+   ]
+  }
+ ]
+}

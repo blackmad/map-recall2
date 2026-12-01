@@ -1,0 +1,177 @@
+{
+ "street": "Tweede Egelantiersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172875",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 13-H",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010001021234"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 6700113385,
+     "lngLat": [
+      4.8822562,
+      52.3765805
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "13H",
+      "addr:postcode": "1015SB",
+      "addr:street": "Tweede Egelantiersdwarsstraat",
+      "amenity": "cafe",
+      "name": "NU koffie & delicatessen",
+      "opening_hours": "Mo-Fr 08:00-17:00; Sa, Su 09:00-17:00",
+      "website": "https://delicatessen.nu/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11536511023,
+     "lngLat": [
+      4.8821675,
+      52.3765356
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18A",
+      "addr:postcode": "1015SC",
+      "addr:street": "Tweede Egelantiersdwarsstraat",
+      "amenity": "cafe",
+      "cuisine": "dessert",
+      "internet_access": "no",
+      "name": "Cheesy Cakes",
+      "outdoor_seating": "yes",
+      "website": "https://www.cheesycakes.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168844",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010000954231"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11536511023,
+     "lngLat": [
+      4.8821675,
+      52.3765356
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18A",
+      "addr:postcode": "1015SC",
+      "addr:street": "Tweede Egelantiersdwarsstraat",
+      "amenity": "cafe",
+      "cuisine": "dessert",
+      "internet_access": "no",
+      "name": "Cheesy Cakes",
+      "outdoor_seating": "yes",
+      "website": "https://www.cheesycakes.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168843",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 65",
+    "Tweede Egelantiersdwarsstraat 67",
+    "Tweede Egelantiersdwarsstraat 69",
+    "Tweede Egelantiersdwarsstraat 71",
+    "Tweede Egelantiersdwarsstraat 73",
+    "Tweede Egelantiersdwarsstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 65",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000550349"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 67",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000550350"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000550355"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000550356"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000550357"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 75",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000550358"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11782494735,
+     "lngLat": [
+      4.882234,
+      52.376396
+     ],
+     "tags": {
+      "craft": "caterer",
+      "name": "Hind"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.9
+    }
+   ]
+  }
+ ]
+}

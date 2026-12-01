@@ -1,0 +1,426 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177635",
+   "addresses": [
+    "Lindengracht 65"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 65-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000724724"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 9966699085,
+     "lngLat": [
+      4.8857806,
+      52.3802468
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "65",
+      "addr:street": "Lindengracht",
+      "amenity": "pub",
+      "name": "De Linden"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169130",
+   "addresses": [
+    "Lindengracht 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 67-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000724727"
+    },
+    {
+     "address": "Lindengracht 67-O",
+     "use": "industriefunctie",
+     "areaM2": 93,
+     "bagId": "0363010000724728"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169667",
+   "addresses": [
+    "Lindengracht 69"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 69-H",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010000976546"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169657",
+   "addresses": [
+    "Lindengracht 71",
+    "Lindengracht 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 71-H",
+     "use": "woonfunctie",
+     "areaM2": 334,
+     "bagId": "0363010000724734"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169590",
+   "addresses": [
+    "Lindengracht 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 75-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 269,
+     "bagId": "0363010000745384"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169658",
+   "addresses": [
+    "Lindengracht 79",
+    "Lindengracht 79A",
+    "Lindengracht 79B",
+    "Lindengracht 79D",
+    "Lindengracht 79C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 79-H",
+     "use": "industriefunctie",
+     "areaM2": 49,
+     "bagId": "0363010000944008"
+    },
+    {
+     "address": "Lindengracht 79A",
+     "use": "winkelfunctie",
+     "areaM2": 110,
+     "bagId": "0363010012109268"
+    },
+    {
+     "address": "Lindengracht 79B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010012109269"
+    },
+    {
+     "address": "Lindengracht 79D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010012136636"
+    },
+    {
+     "address": "Lindengracht 79C",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010012109270"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1783971866,
+     "lngLat": [
+      4.8852817,
+      52.380166
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "75",
+      "addr:postcode": "1015KD",
+      "addr:street": "Lindengracht",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Toscanini Deli",
+      "opening_hours": "Mo-Th 18:00-23:00; Su off; Fr,Sa 12:00-14:30,18:00-24:00",
+      "toilets:wheelchair": "no",
+      "website": "https://restauranttoscanini.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012246198",
+   "addresses": [
+    "Lindengracht 83A",
+    "Lindengracht 83B",
+    "Lindengracht 83C",
+    "Lindengracht 83D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 83A",
+     "use": "woonfunctie",
+     "areaM2": 125,
+     "bagId": "0363010012098851"
+    },
+    {
+     "address": "Lindengracht 83B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012098852"
+    },
+    {
+     "address": "Lindengracht 83C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012098853"
+    },
+    {
+     "address": "Lindengracht 83D",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010012098854"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169589",
+   "addresses": [
+    "Lindengracht 83",
+    "Lindengracht 85",
+    "Lindengracht 85A",
+    "Lindengracht 85B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 83",
+     "use": "sportfunctie",
+     "areaM2": 707,
+     "bagId": "0363010000724757"
+    },
+    {
+     "address": "Lindengracht 85",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965905"
+    },
+    {
+     "address": "Lindengracht 83",
+     "use": "bijeenkomstfunctie,onderwijsfunctie",
+     "areaM2": 695,
+     "bagId": "0363010012083529"
+    },
+    {
+     "address": "Lindengracht 85A",
+     "use": "woonfunctie",
+     "areaM2": 405,
+     "bagId": "0363010012105716"
+    },
+    {
+     "address": "Lindengracht 85B",
+     "use": "woonfunctie",
+     "areaM2": 221,
+     "bagId": "0363010012105717"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763389384,
+     "lngLat": [
+      4.8849871,
+      52.3801648
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11013",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.6
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173113",
+   "addresses": [
+    "Lindengracht 93"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 93",
+     "use": "bijeenkomstfunctie,onderwijsfunctie",
+     "areaM2": 829,
+     "bagId": "0363010000724769"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7629499604,
+     "lngLat": [
+      4.8847404,
+      52.3800816
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "93",
+      "addr:postcode": "1015KD",
+      "addr:street": "Lindengracht",
+      "amenity": "school",
+      "name": "Theo Thijssen School",
+      "phone": "+31 20 626 6674",
+      "website": "https://theothijssenschoolamsterdam.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173112",
+   "addresses": [
+    "Lindengracht 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 95-H",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000724775"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11366031430,
+     "lngLat": [
+      4.8845848,
+      52.3800627
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "95",
+      "addr:postcode": "1015KD",
+      "addr:street": "Lindengracht",
+      "amenity": "restaurant",
+      "check_date": "2026-07-17",
+      "cuisine": "italian",
+      "name": "Fiaschetteria \"Pistoia\"",
+      "opening_hours": "Mo-Su 17:00-22:00",
+      "phone": "+31 20 622 2716",
+      "website": "https://www.fiaschetteriapistoia.com/#amsterdam-jordaan"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173111",
+   "addresses": [
+    "Lindengracht 97"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 97-H",
+     "use": "winkelfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000724784"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172744",
+   "addresses": [
+    "Lindengracht 99"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 99-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000724789"
+    },
+    {
+     "address": "Lindengracht 99-H",
+     "use": "winkelfunctie",
+     "areaM2": 90,
+     "bagId": "0363010012150588"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11366032800,
+     "lngLat": [
+      4.8844339,
+      52.3800424
+     ],
+     "tags": {
+      "addr:housenumber": "99-H",
+      "addr:street": "Lindengracht",
+      "check_date": "2026-05-16",
+      "diet:vegan": "only",
+      "internet_access": "no",
+      "level": "0",
+      "name": "Saint-Jean",
+      "opening_hours": "08:00-17:00",
+      "payment:cash": "yes",
+      "payment:credit_cards": "yes",
+      "payment:debit_cards": "yes",
+      "shop": "deli",
+      "website": "https://www.saintjean.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

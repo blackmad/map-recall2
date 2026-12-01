@@ -1,0 +1,319 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173729",
+   "addresses": [
+    "Lindengracht 107",
+    "Lindengracht 109A",
+    "Lindengracht 109B",
+    "Lindengracht 111",
+    "Lindengracht 113",
+    "Lindengracht 115A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 107",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000724803"
+    },
+    {
+     "address": "Lindengracht 113",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000724812"
+    },
+    {
+     "address": "Lindengracht 115A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000724813"
+    },
+    {
+     "address": "Lindengracht 111",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000724808"
+    },
+    {
+     "address": "Lindengracht 109A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000724805"
+    },
+    {
+     "address": "Lindengracht 109B",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000724806"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173728",
+   "addresses": [
+    "Lindengracht 115B",
+    "Lindengracht 117",
+    "Lindengracht 119B",
+    "Lindengracht 119C",
+    "Lindengracht 119A",
+    "Lindengracht 121",
+    "Lindengracht 123",
+    "Lindengracht 125A",
+    "Lindengracht 125B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 119B",
+     "use": "woonfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000724817"
+    },
+    {
+     "address": "Lindengracht 119C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000724818"
+    },
+    {
+     "address": "Lindengracht 119A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000724816"
+    },
+    {
+     "address": "Lindengracht 125A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000724821"
+    },
+    {
+     "address": "Lindengracht 115B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010000724814"
+    },
+    {
+     "address": "Lindengracht 123",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000724820"
+    },
+    {
+     "address": "Lindengracht 121",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000724819"
+    },
+    {
+     "address": "Lindengracht 125B",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000724822"
+    },
+    {
+     "address": "Lindengracht 117",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000724815"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173590",
+   "addresses": [
+    "Lindengracht 127A",
+    "Lindengracht 127D",
+    "Lindengracht 127B",
+    "Lindengracht 127C",
+    "Lindengracht 129A",
+    "Lindengracht 129B",
+    "Lindengracht 129C",
+    "Lindengracht 139A",
+    "Lindengracht 139B",
+    "Lindengracht 139C",
+    "Lindengracht 141A",
+    "Lindengracht 141B",
+    "Lindengracht 141C",
+    "Lindengracht 141D",
+    "Lindengracht 143C",
+    "Lindengracht 143B",
+    "Lindengracht 143A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 127A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000724831"
+    },
+    {
+     "address": "Lindengracht 129A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724842"
+    },
+    {
+     "address": "Lindengracht 129B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724843"
+    },
+    {
+     "address": "Lindengracht 129C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724844"
+    },
+    {
+     "address": "Lindengracht 139A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724851"
+    },
+    {
+     "address": "Lindengracht 139B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724852"
+    },
+    {
+     "address": "Lindengracht 139C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724853"
+    },
+    {
+     "address": "Lindengracht 141A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000724854"
+    },
+    {
+     "address": "Lindengracht 141B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000724855"
+    },
+    {
+     "address": "Lindengracht 141C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000724856"
+    },
+    {
+     "address": "Lindengracht 143C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000724860"
+    },
+    {
+     "address": "Lindengracht 143B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000724859"
+    },
+    {
+     "address": "Lindengracht 127D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000724834"
+    },
+    {
+     "address": "Lindengracht 127B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000724832"
+    },
+    {
+     "address": "Lindengracht 143A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000724858"
+    },
+    {
+     "address": "Lindengracht 141D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000724857"
+    },
+    {
+     "address": "Lindengracht 127C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000724833"
+    }
+   ],
+   "units": 17,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763341863,
+     "lngLat": [
+      4.8834056,
+      52.379933
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-2362"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173719",
+   "addresses": [
+    "Lindengracht 147"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 147-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000939790"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173589",
+   "addresses": [
+    "Lindengracht 149",
+    "Lindengracht 163"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 149-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000724864"
+    },
+    {
+     "address": "Lindengracht 163-H",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000724896"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

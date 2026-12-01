@@ -1,0 +1,153 @@
+{
+ "street": "Egelantiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168225",
+   "addresses": [
+    "Egelantiersstraat 218C",
+    "Egelantiersstraat 218D",
+    "Egelantiersstraat 218B",
+    "Egelantiersstraat 218A",
+    "Egelantiersstraat 220B",
+    "Egelantiersstraat 220C",
+    "Egelantiersstraat 220A",
+    "Egelantiersstraat 222C",
+    "Egelantiersstraat 222D",
+    "Egelantiersstraat 222B",
+    "Egelantiersstraat 222A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 218C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000629677"
+    },
+    {
+     "address": "Egelantiersstraat 218D",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000629678"
+    },
+    {
+     "address": "Egelantiersstraat 220B",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000629680"
+    },
+    {
+     "address": "Egelantiersstraat 220C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000629681"
+    },
+    {
+     "address": "Egelantiersstraat 222C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000629684"
+    },
+    {
+     "address": "Egelantiersstraat 222D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000629685"
+    },
+    {
+     "address": "Egelantiersstraat 222B",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000629683"
+    },
+    {
+     "address": "Egelantiersstraat 220A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000629679"
+    },
+    {
+     "address": "Egelantiersstraat 222A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000629682"
+    },
+    {
+     "address": "Egelantiersstraat 218B",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000629676"
+    },
+    {
+     "address": "Egelantiersstraat 218A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000629675"
+    }
+   ],
+   "units": 11,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170166",
+   "addresses": [
+    "Egelantiersstraat 204",
+    "Egelantiersstraat 206",
+    "Egelantiersstraat 208",
+    "Egelantiersstraat 210",
+    "Egelantiersstraat 212",
+    "Egelantiersstraat 214",
+    "Egelantiersstraat 216"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 206",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000629669"
+    },
+    {
+     "address": "Egelantiersstraat 208",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000629670"
+    },
+    {
+     "address": "Egelantiersstraat 210",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000629671"
+    },
+    {
+     "address": "Egelantiersstraat 212",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000629672"
+    },
+    {
+     "address": "Egelantiersstraat 216",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000629674"
+    },
+    {
+     "address": "Egelantiersstraat 214",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000629673"
+    },
+    {
+     "address": "Egelantiersstraat 204",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000629668"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

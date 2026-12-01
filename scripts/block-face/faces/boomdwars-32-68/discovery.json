@@ -1,0 +1,859 @@
+{
+ "street": "Eerste Boomdwarsstraat",
+ "seed": "0363100012172107",
+ "members": [
+  "0363100012172735",
+  "0363100012172734",
+  "0363100012172733",
+  "0363100012172107"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012172107 (face continues: 172740)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165032",
+   "reason": "frontage 72.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165033",
+   "reason": "frontage 78.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165057",
+   "reason": "frontage 69.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169180",
+   "reason": "frontage 59.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169181",
+   "reason": "frontage 68.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169182",
+   "reason": "frontage 64.1 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169183",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012173118"
+  },
+  {
+   "pandId": "0363100012169186",
+   "reason": "frontage 76.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169187",
+   "reason": "frontage 49.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169188",
+   "reason": "frontage 50.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169191",
+   "reason": "frontage 47.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169228",
+   "reason": "frontage 58.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169229",
+   "reason": "frontage 39.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169230",
+   "reason": "frontage 43.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169231",
+   "reason": "frontage 47.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169233",
+   "reason": "frontage 35.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169234",
+   "reason": "frontage 41.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169235",
+   "reason": "frontage 41.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169236",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012169237"
+  },
+  {
+   "pandId": "0363100012169237",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012169369"
+  },
+  {
+   "pandId": "0363100012169367",
+   "reason": "frontage 64.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169370",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172940"
+  },
+  {
+   "pandId": "0363100012169373",
+   "reason": "frontage 52.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169374",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169423",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169424",
+   "reason": "frontage 77.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169425",
+   "reason": "frontage 55.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169426",
+   "reason": "frontage 69.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169427",
+   "reason": "frontage 70.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169428",
+   "reason": "frontage 74.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169429",
+   "reason": "frontage 79.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169458",
+   "reason": "frontage 68.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169459",
+   "reason": "frontage 66.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169460",
+   "reason": "frontage 82.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169461",
+   "reason": "frontage 74.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169462",
+   "reason": "frontage 91.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169463",
+   "reason": "frontage 42.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169464",
+   "reason": "frontage 33.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169465",
+   "reason": "frontage 45.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169466",
+   "reason": "frontage 33.0 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169517",
+   "reason": "frontage 55.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169592",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012173114"
+  },
+  {
+   "pandId": "0363100012169659",
+   "reason": "frontage 77.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169684",
+   "reason": "frontage 83.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169686",
+   "reason": "frontage 89.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172106",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172740"
+  },
+  {
+   "pandId": "0363100012172108",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172110",
+   "reason": "frontage 36.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172111",
+   "reason": "frontage 32.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172112",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172665"
+  },
+  {
+   "pandId": "0363100012172113",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172106"
+  },
+  {
+   "pandId": "0363100012172114",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172106"
+  },
+  {
+   "pandId": "0363100012172115",
+   "reason": "frontage 35.0 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172116",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012169237"
+  },
+  {
+   "pandId": "0363100012172117",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172118",
+   "reason": "frontage 36.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172119",
+   "reason": "frontage 42.0 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172120",
+   "reason": "frontage 31.0 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172121",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172105"
+  },
+  {
+   "pandId": "0363100012172122",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172105"
+  },
+  {
+   "pandId": "0363100012172661",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172742"
+  },
+  {
+   "pandId": "0363100012172662",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172661"
+  },
+  {
+   "pandId": "0363100012172663",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172661"
+  },
+  {
+   "pandId": "0363100012172664",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172661"
+  },
+  {
+   "pandId": "0363100012172665",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172735"
+  },
+  {
+   "pandId": "0363100012172736",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172105"
+  },
+  {
+   "pandId": "0363100012172737",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172105"
+  },
+  {
+   "pandId": "0363100012172738",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172112"
+  },
+  {
+   "pandId": "0363100012172741",
+   "reason": "frontage 42.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172743",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172746",
+   "reason": "frontage 35.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172747",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172748",
+   "reason": "frontage 61.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172749",
+   "reason": "frontage 71.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172750",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172751",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172747"
+  },
+  {
+   "pandId": "0363100012172850",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172747"
+  },
+  {
+   "pandId": "0363100012172851",
+   "reason": "frontage 36.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172852",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012173120"
+  },
+  {
+   "pandId": "0363100012172853",
+   "reason": "frontage 55.1 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172854",
+   "reason": "frontage 49.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172855",
+   "reason": "frontage 47.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172856",
+   "reason": "frontage 51.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172929",
+   "reason": "frontage 60.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172930",
+   "reason": "frontage 66.0 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172931",
+   "reason": "frontage 41.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172932",
+   "reason": "frontage 44.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172933",
+   "reason": "frontage 49.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172934",
+   "reason": "frontage 54.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172935",
+   "reason": "frontage 31.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172938",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012169371"
+  },
+  {
+   "pandId": "0363100012172939",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012173121"
+  },
+  {
+   "pandId": "0363100012172940",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012173117"
+  },
+  {
+   "pandId": "0363100012172944",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012169371"
+  },
+  {
+   "pandId": "0363100012173029",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012169371"
+  },
+  {
+   "pandId": "0363100012173032",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172852"
+  },
+  {
+   "pandId": "0363100012173033",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012172852"
+  },
+  {
+   "pandId": "0363100012173114",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173115",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012173114"
+  },
+  {
+   "pandId": "0363100012173118",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173200",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173201",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173402",
+   "reason": "frontage 51.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173403",
+   "reason": "frontage 46.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173485",
+   "reason": "frontage 58.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173486",
+   "reason": "frontage 54.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173568",
+   "reason": "frontage 57.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173569",
+   "reason": "frontage 63.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173570",
+   "reason": "frontage 63.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173572",
+   "reason": "frontage 103.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173573",
+   "reason": "frontage 84.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173574",
+   "reason": "frontage 93.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173575",
+   "reason": "frontage 89.0 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173577",
+   "reason": "frontage 97.0 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173578",
+   "reason": "frontage 96.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173579",
+   "reason": "frontage 97.1 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173580",
+   "reason": "frontage 64.1 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173582",
+   "reason": "frontage 76.1 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173583",
+   "reason": "frontage 80.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173586",
+   "reason": "frontage 108.0 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173587",
+   "reason": "frontage 96.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173588",
+   "reason": "frontage 82.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173589",
+   "reason": "frontage 77.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173590",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173639",
+   "reason": "frontage 42.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173640",
+   "reason": "frontage 71.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173644",
+   "reason": "frontage 67.0 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173645",
+   "reason": "frontage 63.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173646",
+   "reason": "frontage 58.1 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173647",
+   "reason": "frontage 80.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173648",
+   "reason": "frontage 81.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173649",
+   "reason": "frontage 87.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173650",
+   "reason": "frontage 82.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173653",
+   "reason": "frontage 84.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173654",
+   "reason": "frontage 80.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173655",
+   "reason": "frontage 75.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173708",
+   "reason": "frontage 35.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173709",
+   "reason": "sightline to Eerste Boomdwarsstraat crosses 0363100012169370"
+  },
+  {
+   "pandId": "0363100012173710",
+   "reason": "frontage 53.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173711",
+   "reason": "frontage 48.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173712",
+   "reason": "frontage 44.1 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173713",
+   "reason": "frontage 31.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173714",
+   "reason": "frontage 64.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173715",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173716",
+   "reason": "frontage 60.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173717",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173718",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173719",
+   "reason": "frontage 86.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173723",
+   "reason": "frontage 86.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173726",
+   "reason": "frontage 85.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173727",
+   "reason": "frontage 83.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174318",
+   "reason": "frontage 100.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174600",
+   "reason": "frontage 104.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174782",
+   "reason": "frontage 121.4 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174784",
+   "reason": "frontage 107.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174795",
+   "reason": "frontage 53.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174796",
+   "reason": "frontage 43.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174862",
+   "reason": "frontage 47.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174863",
+   "reason": "frontage 58.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174864",
+   "reason": "frontage 57.6 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174865",
+   "reason": "frontage 51.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174866",
+   "reason": "frontage 37.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174868",
+   "reason": "frontage 79.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174869",
+   "reason": "frontage 61.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176624",
+   "reason": "frontage 83.1 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176625",
+   "reason": "frontage 86.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176627",
+   "reason": "frontage 80.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176679",
+   "reason": "frontage 77.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176686",
+   "reason": "frontage 83.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176692",
+   "reason": "frontage 77.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176695",
+   "reason": "frontage 84.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176940",
+   "reason": "frontage 75.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176941",
+   "reason": "frontage 80.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176955",
+   "reason": "frontage 87.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176957",
+   "reason": "frontage 92.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176960",
+   "reason": "frontage 78.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176961",
+   "reason": "frontage 83.3 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012176962",
+   "reason": "frontage 90.8 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177235",
+   "reason": "frontage 87.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177297",
+   "reason": "frontage 91.5 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012177299",
+   "reason": "frontage 92.0 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012238992",
+   "reason": "frontage 32.7 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012239569",
+   "reason": "frontage 47.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012239570",
+   "reason": "frontage 58.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012249756",
+   "reason": "frontage 84.9 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253544",
+   "reason": "no frontage on Eerste Boomdwarsstraat: No footprint edge faces Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012571058",
+   "reason": "frontage 79.2 m from Eerste Boomdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169190",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169371",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172105",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172109",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172739",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172742",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172936",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172937",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172943",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173120",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173121",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012172735",
+   "alongM": -18.2,
+   "widthM": 13.09,
+   "eavesM": 11.15,
+   "roofMaxM": 15.76,
+   "storeys3dbag": 5,
+   "builtYear": 1989,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172734",
+   "alongM": -9.69,
+   "widthM": 3.94,
+   "eavesM": 8.44,
+   "roofMaxM": 10.85,
+   "storeys3dbag": 3,
+   "builtYear": 1990,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172733",
+   "alongM": -5.22,
+   "widthM": 4.99,
+   "eavesM": 8.4,
+   "roofMaxM": 11.22,
+   "storeys3dbag": 4,
+   "builtYear": 1989,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172107",
+   "alongM": 0,
+   "widthM": 5.46,
+   "eavesM": 12.51,
+   "roofMaxM": 15.14,
+   "storeys3dbag": 5,
+   "builtYear": 1994,
+   "uncertainty": []
+  }
+ ]
+}

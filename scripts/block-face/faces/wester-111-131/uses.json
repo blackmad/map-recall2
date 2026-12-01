@@ -1,0 +1,260 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174782",
+   "addresses": [
+    "Westerstraat 111",
+    "Westerstraat 111A",
+    "Westerstraat 113"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 111",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000866245"
+    },
+    {
+     "address": "Westerstraat 113-H",
+     "use": "winkelfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000967878"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 7917988685,
+     "lngLat": [
+      4.8831955,
+      52.3782214
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Sital Sranang"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 10861044411,
+     "lngLat": [
+      4.883275,
+      52.3782382
+     ],
+     "tags": {
+      "name": "Tabak & Gemak De Wester",
+      "shop": "tobacco"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11726987884,
+     "lngLat": [
+      4.8832357,
+      52.3782744
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "12",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.9
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174505",
+   "addresses": [
+    "Westerstraat 115",
+    "Westerstraat 117"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 115-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000866255"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5182090852,
+     "lngLat": [
+      4.8831367,
+      52.3782331
+     ],
+     "tags": {
+      "amenity": "bench",
+      "backrest": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.7
+    },
+    {
+     "type": "node",
+     "id": 10989458685,
+     "lngLat": [
+      4.8831152,
+      52.3782082
+     ],
+     "tags": {
+      "amenity": "bicycle_rental",
+      "bicycle_rental": "shop",
+      "check_date": "2023-06-19",
+      "name": "Rental Bike Amsterdam",
+      "shop": "rental"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174597",
+   "addresses": [
+    "Westerstraat 119"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 119-H",
+     "use": "industriefunctie",
+     "areaM2": 323,
+     "bagId": "0363010000866271"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 14102715826,
+     "lngLat": [
+      4.8830348,
+      52.3781965
+     ],
+     "tags": {
+      "name": "G.Perlee Draaiorgels",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174594",
+   "addresses": [
+    "Westerstraat 121",
+    "Westerstraat 121A",
+    "Westerstraat 121B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 121-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 189,
+     "bagId": "0363010001172317"
+    },
+    {
+     "address": "Westerstraat 121A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 138,
+     "bagId": "0363010012086177"
+    },
+    {
+     "address": "Westerstraat 121B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010012086178"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4438891989,
+     "lngLat": [
+      4.8829411,
+      52.3781714
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "121",
+      "addr:street": "Westerstraat",
+      "name": "Spirit",
+      "shop": "cannabis"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174593",
+   "addresses": [
+    "Westerstraat 123"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 123-H",
+     "use": "winkelfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000866281"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11006113017,
+     "lngLat": [
+      4.8828607,
+      52.3781627
+     ],
+     "tags": {
+      "name": "Day&Night Hairdressers",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11006113022,
+     "lngLat": [
+      4.882762,
+      52.378146
+     ],
+     "tags": {
+      "name": "Tableware Amsterdam",
+      "shop": "houseware"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.4
+    }
+   ]
+  }
+ ]
+}

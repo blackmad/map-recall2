@@ -1,0 +1,108 @@
+{
+ "face": "anjeliers-302-338",
+ "image": "staging/block-face/anjeliers-302-338/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1438,
+ "height": 669,
+ "groundNAP": 0.606,
+ "heightM": 16.72,
+ "frame": {
+  "midRD": [
+   120550.43768749999,
+   487840.26125
+  ],
+  "uRD": [
+   0.9473604627731348,
+   0.3201689453620883
+  ],
+  "nRD": [
+   0.3201689453620883,
+   -0.9473604627731348
+  ]
+ },
+ "x0M": -21.61,
+ "x1M": 14.35,
+ "date": "2024-12-16",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012170173",
+   "x0M": -21.61,
+   "x1M": -5.9,
+   "px": [
+    0,
+    628
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012168850",
+   "x0M": -5.9,
+   "x1M": 9.53,
+   "px": [
+    628,
+    1245
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012168855",
+   "x0M": 9.53,
+   "x1M": 14.35,
+   "px": [
+    1245,
+    1438
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2018-05-02": 0,
+  "2024-12-16": 0,
+  "2019-01-15": 0,
+  "2025-07-03": 0,
+  "2020-01-08": 0,
+  "2016-08-17": 0,
+  "2019-05-13": 0,
+  "2022-04-29": 0,
+  "2021-03-17": 0,
+  "2020-04-24": 0,
+  "2022-06-22": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {
+   "0363100012168855": [
+    "TMX7316010203-002043_pano_0000_003346 2021-03-17 0/5",
+    "TMX7316010203-002619_pano_0034_000000 2022-06-22 0/5",
+    "b_20241216_0911_Track33_Sphere_00022 2024-12-16 0/5",
+    "TMX7316010203-001674_pano_0000_000911 2020-04-24 0/5",
+    "recording_2025-07-03_07-31-54_01165 2025-07-03 0/5",
+    "TMX7316010203-001179_pano_0000_002807 2019-05-13 0/5",
+    "TMX7316010203-000703_pano_0000_006339 2018-05-02 0/5",
+    "TMX7316010203-002043_pano_0000_003347 2021-03-17 0/5",
+    "TMX7316010203-001541_pano_0002_000115 2020-01-08 0/5",
+    "TMX7316010203-002043_pano_0000_002321 2021-03-17 0/5",
+    "b_20241216_0911_Track33_Sphere_00023 2024-12-16 0/5"
+   ]
+  },
+  "unseen": [
+   "0363100012170173",
+   "0363100012168850",
+   "0363100012168855"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "3 plot(s) have no panorama with a clear sight line: 170173, 168850, 168855"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

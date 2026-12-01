@@ -1,0 +1,108 @@
+{
+ "street": "Egelantiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173699",
+   "addresses": [
+    "Egelantiersstraat 72",
+    "Egelantiersstraat 74",
+    "Egelantiersstraat 76",
+    "Egelantiersstraat 78"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 72",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000629467"
+    },
+    {
+     "address": "Egelantiersstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000629469"
+    },
+    {
+     "address": "Egelantiersstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000629471"
+    },
+    {
+     "address": "Egelantiersstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000629475"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173700",
+   "addresses": [
+    "Egelantiersstraat 58",
+    "Egelantiersstraat 60"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Egelantiersdwarsstraat 10-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000544426"
+    },
+    {
+     "address": "Egelantiersstraat 58-H",
+     "use": "industriefunctie",
+     "areaM2": 138,
+     "bagId": "0363010000965022"
+    },
+    {
+     "address": "Egelantiersstraat 60-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000965023"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12271181434,
+     "lngLat": [
+      4.883819,
+      52.3770308
+     ],
+     "tags": {
+      "name": "Baboon",
+      "opening_hours": "Mo-Fr 10:00-17:00",
+      "shop": "kitchen"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 13305096568,
+     "lngLat": [
+      4.8838797,
+      52.3769684
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6
+    }
+   ]
+  }
+ ]
+}

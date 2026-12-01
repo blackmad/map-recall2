@@ -1,0 +1,177 @@
+{
+ "street": "Eerste Lindendwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172745",
+   "addresses": [
+    "Eerste Lindendwarsstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Lindendwarsstraat 1-H",
+     "use": "kantoorfunctie",
+     "areaM2": 23,
+     "bagId": "0363010000547422"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226753252,
+     "lngLat": [
+      4.8844358,
+      52.3799489
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2024-05-20",
+      "cuisine": "vietnamese",
+      "name": "bonjour càphê",
+      "opening_hours": "Th-Sa 12:00-23:00; Su 10:00-14:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173035",
+   "addresses": [
+    "Eerste Lindendwarsstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Lindendwarsstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000949678"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173031",
+   "addresses": [
+    "Eerste Lindendwarsstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Lindendwarsstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010000992404"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173032",
+   "addresses": [
+    "Eerste Lindendwarsstraat 7A",
+    "Eerste Lindendwarsstraat 7B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Lindendwarsstraat 7A",
+     "use": "industriefunctie",
+     "areaM2": 67,
+     "bagId": "0363010000547443"
+    },
+    {
+     "address": "Eerste Lindendwarsstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000547444"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226733414,
+     "lngLat": [
+      4.8845011,
+      52.3798224
+     ],
+     "tags": {
+      "name": "Roquebrun",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173033",
+   "addresses": [
+    "Eerste Lindendwarsstraat 9A",
+    "Eerste Lindendwarsstraat 9B",
+    "Eerste Lindendwarsstraat 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Lindendwarsstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000703201"
+    },
+    {
+     "address": "Eerste Lindendwarsstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000703202"
+    },
+    {
+     "address": "Eerste Lindendwarsstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000703203"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172852",
+   "addresses": [
+    "Eerste Lindendwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Lindendwarsstraat 11-H",
+     "use": "winkelfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000547445"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226730226,
+     "lngLat": [
+      4.8845512,
+      52.3797315
+     ],
+     "tags": {
+      "name": "Les petits canelés",
+      "shop": "pastry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

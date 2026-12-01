@@ -1,0 +1,57 @@
+{
+ "street": "Noordermarkt",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167749",
+   "addresses": [
+    "Noordermarkt 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 18-H",
+     "use": "woonfunctie",
+     "areaM2": 178,
+     "bagId": "0363010003684938"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176943",
+   "addresses": [
+    "Noordermarkt 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 17-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000753788"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167750",
+   "addresses": [
+    "Noordermarkt 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 16-H",
+     "use": "winkelfunctie",
+     "areaM2": 305,
+     "bagId": "0363010000753786"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  }
+ ]
+}

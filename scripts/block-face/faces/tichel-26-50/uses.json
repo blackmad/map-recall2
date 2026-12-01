@@ -1,0 +1,273 @@
+{
+ "street": "Tichelstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168899",
+   "addresses": [
+    "Tichelstraat 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 50",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 216,
+     "bagId": "0363010000993814"
+    },
+    {
+     "address": "Westerstraat 202",
+     "use": "onderwijsfunctie",
+     "areaM2": 415,
+     "bagId": "0363010000993815"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11726998651,
+     "lngLat": [
+      4.8812156,
+      52.3780911
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "12",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.4
+    },
+    {
+     "type": "node",
+     "id": 11955777736,
+     "lngLat": [
+      4.8811034,
+      52.3782516
+     ],
+     "tags": {
+      "amenity": "community_centre",
+      "name": "SOOJ"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169421",
+   "addresses": [
+    "Tichelstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 44-H",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000827526"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173082",
+   "addresses": [
+    "Tichelstraat 42",
+    "Tichelstraat 42A",
+    "Tichelstraat 42B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 42-H",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000827516"
+    },
+    {
+     "address": "Tichelstraat 42A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000827525"
+    },
+    {
+     "address": "Tichelstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010012599564"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173083",
+   "addresses": [
+    "Tichelstraat 40A",
+    "Tichelstraat 40B",
+    "Tichelstraat 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001006431"
+    },
+    {
+     "address": "Tichelstraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001006432"
+    },
+    {
+     "address": "Tichelstraat 40",
+     "use": "woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010012062244"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173077",
+   "addresses": [
+    "Tichelstraat 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 38",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001172156"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173076",
+   "addresses": [
+    "Tichelstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 36-H",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000827507"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173075",
+   "addresses": [
+    "Tichelstraat 34A",
+    "Tichelstraat 34B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000827503"
+    },
+    {
+     "address": "Tichelstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000827504"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173065",
+   "addresses": [
+    "Tichelstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 32-H",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000942018"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173066",
+   "addresses": [
+    "Tichelstraat 30A",
+    "Tichelstraat 30B",
+    "Tichelstraat 30C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000991828"
+    },
+    {
+     "address": "Tichelstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000991829"
+    },
+    {
+     "address": "Tichelstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000991830"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173068",
+   "addresses": [
+    "Tichelstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010011909605"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173168",
+   "addresses": [
+    "Tichelstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tichelstraat 26-H",
+     "use": "woonfunctie",
+     "areaM2": 101,
+     "bagId": "0363010000948773"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

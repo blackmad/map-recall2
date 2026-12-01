@@ -1,0 +1,304 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173061",
+   "addresses": [
+    "Westerstraat 248",
+    "Westerstraat 250"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 248-H",
+     "use": "winkelfunctie",
+     "areaM2": 150,
+     "bagId": "0363010000866451"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226668392,
+     "lngLat": [
+      4.8802789,
+      52.378
+     ],
+     "tags": {
+      "name": "De Oude Kruik",
+      "opening_hours": "Tu-Fr 10:00-18:00; Sa 10:00-17:00",
+      "shop": "alcohol"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173062",
+   "addresses": [
+    "Westerstraat 246"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 246-H",
+     "use": "winkelfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000991293"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226694258,
+     "lngLat": [
+      4.8803595,
+      52.3779983
+     ],
+     "tags": {
+      "female": "yes",
+      "male": "yes",
+      "name": "Dynamic Looks",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172989",
+   "addresses": [
+    "Westerstraat 244"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 244-H",
+     "use": "kantoorfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000991292"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720880759,
+     "lngLat": [
+      4.8804469,
+      52.3780185
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "244-H",
+      "addr:postcode": "1015MT",
+      "addr:street": "Westerstraat",
+      "check_date": "2023-09-02",
+      "name": "Distortion records",
+      "name:nl": "Distortion records",
+      "opening_hours": "Tu,We,Fr 11:00-18:00; Th 11:00-21:00; Sa 10:00-18:00; Su,Mo off",
+      "shop": "music",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173059",
+   "addresses": [
+    "Westerstraat 242"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 242-H",
+     "use": "winkelfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000991287"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226698639,
+     "lngLat": [
+      4.8805146,
+      52.3780269
+     ],
+     "tags": {
+      "female:signed": "no",
+      "male:signed": "no",
+      "name": "l'atelier Debby D.",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172988",
+   "addresses": [
+    "Westerstraat 226",
+    "Westerstraat 228A",
+    "Westerstraat 228B",
+    "Westerstraat 228C",
+    "Westerstraat 228D",
+    "Westerstraat 230"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 226",
+     "use": "woonfunctie",
+     "areaM2": 474,
+     "bagId": "0363010001018477"
+    },
+    {
+     "address": "Westerstraat 228A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001018478"
+    },
+    {
+     "address": "Westerstraat 228B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001018479"
+    },
+    {
+     "address": "Westerstraat 228C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001018480"
+    },
+    {
+     "address": "Westerstraat 228D",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001018481"
+    },
+    {
+     "address": "Westerstraat 230",
+     "use": "winkelfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001018482"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168900",
+   "addresses": [
+    "Westerstraat 216"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 216-H",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010000866385"
+    },
+    {
+     "address": "Westerstraat 216-O",
+     "use": "winkelfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000866386"
+    },
+    {
+     "address": "Westerstraat 216-H",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012605131"
+    },
+    {
+     "address": "Westerstraat 216-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010012082799"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 913920168,
+     "lngLat": [
+      4.8808457,
+      52.3780792
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "216",
+      "addr:postcode": "1016MS",
+      "addr:street": "Westerstraat",
+      "email": "eric@vakantiefietser.nl",
+      "name": "De Vakantiefietser",
+      "opening_hours": "Tu-Sa 10:00-18:00",
+      "panoramax": "1875dc5e-6864-4812-aada-b90966650e37",
+      "phone": "+31 20 616 4091",
+      "shop": "bicycle",
+      "url": "http://www.vakantiefietser.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173060",
+   "addresses": [
+    "Westerstraat 214"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 214-H",
+     "use": "winkelfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000866379"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1444316492,
+     "lngLat": [
+      4.8809301,
+      52.3780972
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "214",
+      "addr:postcode": "1015MS",
+      "addr:street": "Westerstraat",
+      "name": "De Fietsenveiling De Fouw",
+      "note": "Sells new & used bicycles and does repairs",
+      "opening_hours": "Mo-Fr 08:00-19:00; Sa 10:00-18:00",
+      "panoramax": "042db8d9-ad3c-42a1-ad7c-f7f7ba440821",
+      "phone": "+31 20 638 6294",
+      "service:bicycle:pump": "yes",
+      "shop": "bicycle",
+      "url": "http://www.defietsenveiling.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

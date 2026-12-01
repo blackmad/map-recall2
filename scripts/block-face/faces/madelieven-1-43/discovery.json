@@ -1,0 +1,660 @@
+{
+ "street": "Madelievenstraat",
+ "seed": "0363100012174065",
+ "members": [
+  "0363100012174065",
+  "0363100012174053",
+  "0363100012174054",
+  "0363100012174055",
+  "0363100012174144"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168812",
+   "reason": "frontage 129.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168219",
+   "reason": "frontage 51.1 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168220",
+   "reason": "frontage 35.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168221",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168291"
+  },
+  {
+   "pandId": "0363100012168222",
+   "reason": "frontage 55.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168223",
+   "reason": "frontage 45.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168224",
+   "reason": "frontage 40.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168225",
+   "reason": "frontage 44.2 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168226",
+   "reason": "frontage 84.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168231",
+   "reason": "frontage 85.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168232",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168236"
+  },
+  {
+   "pandId": "0363100012168233",
+   "reason": "frontage 53.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168234",
+   "reason": "frontage 32.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168236",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168298"
+  },
+  {
+   "pandId": "0363100012168237",
+   "reason": "frontage 56.3 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168290",
+   "reason": "frontage 54.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168291",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168292"
+  },
+  {
+   "pandId": "0363100012168292",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168293",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168295",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168293"
+  },
+  {
+   "pandId": "0363100012168297",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168298",
+   "reason": "sightline to Madelievenstraat crosses 0363100012174143"
+  },
+  {
+   "pandId": "0363100012168808",
+   "reason": "frontage 65.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168809",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168810",
+   "reason": "frontage 76.2 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168811",
+   "reason": "frontage 85.2 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168813",
+   "reason": "frontage 107.6 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168839",
+   "reason": "frontage 79.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168841",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168845",
+   "reason": "frontage 83.2 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168846",
+   "reason": "frontage 90.9 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168850",
+   "reason": "frontage 100.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168852",
+   "reason": "frontage 87.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168855",
+   "reason": "frontage 116.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168857",
+   "reason": "frontage 126.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168858",
+   "reason": "frontage 125.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168882",
+   "reason": "frontage 124.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012169089",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012169090",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168293"
+  },
+  {
+   "pandId": "0363100012170048",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170049",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168292"
+  },
+  {
+   "pandId": "0363100012170050",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168292"
+  },
+  {
+   "pandId": "0363100012170051",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170052",
+   "reason": "frontage 53.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170095",
+   "reason": "frontage 45.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170109",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168292"
+  },
+  {
+   "pandId": "0363100012172981",
+   "reason": "frontage 123.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170110",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168292"
+  },
+  {
+   "pandId": "0363100012170111",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170112",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170113",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170114",
+   "reason": "sightline to Madelievenstraat crosses 0363100012170049"
+  },
+  {
+   "pandId": "0363100012170115",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168292"
+  },
+  {
+   "pandId": "0363100012170116",
+   "reason": "frontage 45.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170117",
+   "reason": "frontage 50.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170160",
+   "reason": "frontage 47.1 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170161",
+   "reason": "frontage 49.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170162",
+   "reason": "frontage 52.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170163",
+   "reason": "frontage 72.8 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170164",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170165",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170166",
+   "reason": "sightline to Madelievenstraat crosses 0363100012170049"
+  },
+  {
+   "pandId": "0363100012170167",
+   "reason": "frontage 50.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170168",
+   "reason": "frontage 41.1 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170169",
+   "reason": "sightline to Madelievenstraat crosses 0363100012174052"
+  },
+  {
+   "pandId": "0363100012170170",
+   "reason": "frontage 36.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170171",
+   "reason": "sightline to Madelievenstraat crosses 0363100012170172"
+  },
+  {
+   "pandId": "0363100012170172",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170173",
+   "reason": "frontage 84.8 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170174",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170175",
+   "reason": "sightline to Madelievenstraat crosses 0363100012170174"
+  },
+  {
+   "pandId": "0363100012170176",
+   "reason": "sightline to Madelievenstraat crosses 0363100012170174"
+  },
+  {
+   "pandId": "0363100012170177",
+   "reason": "frontage 35.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170178",
+   "reason": "frontage 44.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170179",
+   "reason": "frontage 53.8 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170180",
+   "reason": "frontage 81.2 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012170181",
+   "reason": "frontage 40.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172675",
+   "reason": "frontage 110.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172694",
+   "reason": "frontage 87.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172870",
+   "reason": "frontage 99.1 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172975",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172976",
+   "reason": "frontage 100.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172982",
+   "reason": "no frontage on Madelievenstraat: No footprint edge faces Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172983",
+   "reason": "frontage 74.9 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172984",
+   "reason": "frontage 95.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172985",
+   "reason": "frontage 93.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172986",
+   "reason": "frontage 83.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012172987",
+   "reason": "frontage 60.1 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012173138",
+   "reason": "frontage 124.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012173139",
+   "reason": "frontage 121.6 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012173147",
+   "reason": "frontage 125.9 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174044",
+   "reason": "frontage 44.8 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174045",
+   "reason": "frontage 53.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174046",
+   "reason": "frontage 31.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174050",
+   "reason": "frontage 35.9 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174051",
+   "reason": "frontage 68.9 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174052",
+   "reason": "sightline to Madelievenstraat crosses 0363100012174065"
+  },
+  {
+   "pandId": "0363100012174058",
+   "reason": "sightline to Madelievenstraat crosses 0363100012174055"
+  },
+  {
+   "pandId": "0363100012174059",
+   "reason": "sightline to Madelievenstraat crosses 0363100012174144"
+  },
+  {
+   "pandId": "0363100012174060",
+   "reason": "sightline to Madelievenstraat crosses 0363100012174144"
+  },
+  {
+   "pandId": "0363100012174061",
+   "reason": "frontage 36.3 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174062",
+   "reason": "frontage 57.3 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174063",
+   "reason": "frontage 31.9 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174064",
+   "reason": "frontage 36.1 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174142",
+   "reason": "sightline to Madelievenstraat crosses 0363100012174052"
+  },
+  {
+   "pandId": "0363100012174433",
+   "reason": "frontage 31.6 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174439",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168221"
+  },
+  {
+   "pandId": "0363100012174440",
+   "reason": "frontage 62.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174441",
+   "reason": "frontage 59.1 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174542",
+   "reason": "frontage 56.9 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174543",
+   "reason": "frontage 53.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174544",
+   "reason": "frontage 89.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174616",
+   "reason": "frontage 69.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174617",
+   "reason": "frontage 76.1 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174619",
+   "reason": "frontage 60.8 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174627",
+   "reason": "frontage 49.6 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174628",
+   "reason": "frontage 46.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174629",
+   "reason": "frontage 42.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174630",
+   "reason": "frontage 39.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174631",
+   "reason": "frontage 35.3 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174634",
+   "reason": "frontage 49.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174635",
+   "reason": "frontage 46.6 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174636",
+   "reason": "frontage 62.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174729",
+   "reason": "frontage 49.3 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174730",
+   "reason": "frontage 40.3 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174731",
+   "reason": "frontage 30.9 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174797",
+   "reason": "frontage 39.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174798",
+   "reason": "frontage 49.4 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174799",
+   "reason": "frontage 31.2 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174806",
+   "reason": "frontage 35.8 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174807",
+   "reason": "frontage 30.5 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174808",
+   "reason": "sightline to Madelievenstraat crosses 0363100012174801"
+  },
+  {
+   "pandId": "0363100012174809",
+   "reason": "frontage 57.0 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174810",
+   "reason": "frontage 46.7 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174811",
+   "reason": "sightline to Madelievenstraat crosses 0363100012168299"
+  },
+  {
+   "pandId": "0363100012174814",
+   "reason": "frontage 88.9 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174815",
+   "reason": "frontage 83.8 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012174816",
+   "reason": "frontage 55.2 m from Madelievenstraat"
+  },
+  {
+   "pandId": "0363100012168227",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168235",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168294",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168299",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174143",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174800",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174801",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012174065",
+   "alongM": 0,
+   "widthM": 10.32,
+   "eavesM": 11.42,
+   "roofMaxM": 12.52,
+   "storeys3dbag": 4,
+   "builtYear": 2003,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174053",
+   "alongM": 7.48,
+   "widthM": 4.65,
+   "eavesM": 8.86,
+   "roofMaxM": 12.38,
+   "storeys3dbag": 3,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174054",
+   "alongM": 12.23,
+   "widthM": 4.85,
+   "eavesM": 11.16,
+   "roofMaxM": 11.22,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012174055",
+   "alongM": 17.25,
+   "widthM": 5.2,
+   "eavesM": 11.31,
+   "roofMaxM": 15.75,
+   "storeys3dbag": 4,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174144",
+   "alongM": 29.57,
+   "widthM": 19.45,
+   "eavesM": 8.65,
+   "roofMaxM": 12.93,
+   "storeys3dbag": 4,
+   "builtYear": 1981,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

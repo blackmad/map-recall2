@@ -1,0 +1,174 @@
+{
+ "face": "uilenburger-106-116",
+ "image": "staging/block-face/uilenburger-106-116/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 3267,
+ "height": 762,
+ "groundNAP": 1.63,
+ "heightM": 19.05,
+ "frame": {
+  "midRD": [
+   122069.02262499998,
+   487015.57474999997
+  ],
+  "uRD": [
+   0.827261609648249,
+   0.5618169000681523
+  ],
+  "nRD": [
+   0.5618169000681523,
+   -0.827261609648249
+  ]
+ },
+ "x0M": -52.68,
+ "x1M": 29,
+ "date": "2025-01-08",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012171998",
+   "x0M": -52.68,
+   "x1M": -1.26,
+   "px": [
+    0,
+    2057
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00132",
+     "timestamp": "2025-01-08T10:47:42Z",
+     "distanceM": 12.3,
+     "obliquityDeg": 9.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00133",
+     "timestamp": "2025-01-08T10:47:43Z",
+     "distanceM": 12.3,
+     "obliquityDeg": 13.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00131",
+     "timestamp": "2025-01-08T10:47:41Z",
+     "distanceM": 14,
+     "obliquityDeg": 29.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182048",
+   "x0M": -1.26,
+   "x1M": 13.09,
+   "px": [
+    2057,
+    2631
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00139",
+     "timestamp": "2025-01-08T10:47:48Z",
+     "distanceM": 10.4,
+     "obliquityDeg": 1.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00138",
+     "timestamp": "2025-01-08T10:47:47Z",
+     "distanceM": 11.6,
+     "obliquityDeg": 25,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00140",
+     "timestamp": "2025-01-08T10:47:49Z",
+     "distanceM": 11.6,
+     "obliquityDeg": 27.9,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012182044",
+   "x0M": 13.09,
+   "x1M": 29,
+   "px": [
+    2631,
+    3267
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00142",
+     "timestamp": "2025-01-08T10:47:51Z",
+     "distanceM": 10.3,
+     "obliquityDeg": 3.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00141",
+     "timestamp": "2025-01-08T10:47:50Z",
+     "distanceM": 11.1,
+     "obliquityDeg": 23.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00143",
+     "timestamp": "2025-01-08T10:47:52Z",
+     "distanceM": 11.5,
+     "obliquityDeg": 27.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2021-03-08": 3,
+  "2022-04-25": 3,
+  "2018-05-07": 3,
+  "2016-11-24": 3,
+  "2025-06-19": 3,
+  "2025-01-08": 3,
+  "2020-01-10": 3,
+  "2019-05-13": 3,
+  "2020-04-21": 3,
+  "2020-04-22": 3,
+  "2017-03-23": 3,
+  "2023-02-06": 0,
+  "2023-02-13": 0,
+  "2023-02-27": 0,
+  "2023-02-20": 0,
+  "2023-01-11": 0,
+  "2019-05-14": 0,
+  "2017-03-27": 0,
+  "2023-03-27": 0,
+  "2023-03-06": 0,
+  "2018-05-08": 0,
+  "2023-01-13": 0,
+  "2021-01-25": 0,
+  "2017-07-06": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

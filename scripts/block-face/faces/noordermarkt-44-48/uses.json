@@ -1,0 +1,108 @@
+{
+ "street": "Noordermarkt",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176956",
+   "addresses": [
+    "Noordermarkt 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 48",
+     "use": "woonfunctie",
+     "areaM2": 156,
+     "bagId": "0363010000753853"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177304",
+   "addresses": [
+    "Noordermarkt 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 44",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000753849"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "way",
+     "id": 220961710,
+     "lngLat": [
+      4.8864279,
+      52.3796376
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "church",
+      "check_date": "2025-06-11",
+      "denomination": "protestant",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "name": "Noorderkerk",
+      "name:uk": "Нордеркерк",
+      "phone": "+31 20 626 6436",
+      "ref:bag": "0363100012177304",
+      "ref:rce": "3923",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1622",
+      "website": "https://www.noorderkerk.org/diensten/algemene-informatie-over-de-diensten",
+      "wheelchair": "yes",
+      "wikidata": "Q613854",
+      "wikimedia_commons": "Category:Noorderkerk (Amsterdam)",
+      "wikipedia": "nl:Noorderkerk (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "way",
+     "id": 220961710,
+     "lngLat": [
+      4.8864279,
+      52.3796376
+     ],
+     "tags": {
+      "amenity": "place_of_worship",
+      "building": "church",
+      "check_date": "2025-06-11",
+      "denomination": "protestant",
+      "heritage": "2",
+      "heritage:operator": "rce",
+      "name": "Noorderkerk",
+      "name:uk": "Нордеркерк",
+      "phone": "+31 20 626 6436",
+      "ref:bag": "0363100012177304",
+      "ref:rce": "3923",
+      "religion": "christian",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "start_date": "1622",
+      "website": "https://www.noorderkerk.org/diensten/algemene-informatie-over-de-diensten",
+      "wheelchair": "yes",
+      "wikidata": "Q613854",
+      "wikimedia_commons": "Category:Noorderkerk (Amsterdam)",
+      "wikipedia": "nl:Noorderkerk (Amsterdam)"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "street": "Nieuwe Uilenburgerstraat",
+ "seed": "0363100012182044",
+ "members": [
+  "0363100012171998",
+  "0363100012182048",
+  "0363100012182044"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012170901 11.4 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165615",
+   "reason": "frontage 34.6 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170310",
+   "reason": "frontage 31.3 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170314",
+   "reason": "frontage 90.3 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170367",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012170309"
+  },
+  {
+   "pandId": "0363100012170376",
+   "reason": "frontage 43.4 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181889",
+   "reason": "frontage 31.5 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181893",
+   "reason": "frontage 42.8 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181895",
+   "reason": "frontage 31.3 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181896",
+   "reason": "frontage 31.3 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012181897",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012181898"
+  },
+  {
+   "pandId": "0363100012181899",
+   "reason": "frontage 44.1 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182046",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012182045"
+  },
+  {
+   "pandId": "0363100012182050",
+   "reason": "frontage 46.5 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182051",
+   "reason": "frontage 46.9 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182052",
+   "reason": "frontage 37.7 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182053",
+   "reason": "frontage 40.3 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182054",
+   "reason": "frontage 37.9 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182055",
+   "reason": "frontage 35.5 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182056",
+   "reason": "frontage 49.7 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182057",
+   "reason": "frontage 33.1 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182058",
+   "reason": "frontage 30.7 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182059",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012182067"
+  },
+  {
+   "pandId": "0363100012182060",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012182067"
+  },
+  {
+   "pandId": "0363100012182061",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012170312"
+  },
+  {
+   "pandId": "0363100012182062",
+   "reason": "frontage 31.4 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182063",
+   "reason": "frontage 31.4 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182064",
+   "reason": "frontage 31.3 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182065",
+   "reason": "frontage 47.0 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170897",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012171998"
+  },
+  {
+   "pandId": "0363100012170900",
+   "reason": "frontage 34.9 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170911",
+   "reason": "frontage 35.0 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012171317",
+   "reason": "frontage 125.5 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182066",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012182072"
+  },
+  {
+   "pandId": "0363100012182068",
+   "reason": "frontage 36.1 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182069",
+   "reason": "frontage 30.0 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182071",
+   "reason": "frontage 42.1 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182072",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012182070"
+  },
+  {
+   "pandId": "0363100012253888",
+   "reason": "frontage 42.4 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182523",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012171998"
+  },
+  {
+   "pandId": "0363100012182524",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012171998"
+  },
+  {
+   "pandId": "0363100012182526",
+   "reason": "frontage 41.4 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182527",
+   "reason": "frontage 41.6 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182528",
+   "reason": "frontage 41.1 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182529",
+   "reason": "frontage 41.3 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182603",
+   "reason": "sightline to Nieuwe Uilenburgerstraat crosses 0363100012171998"
+  },
+  {
+   "pandId": "0363100012182604",
+   "reason": "frontage 125.9 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182605",
+   "reason": "frontage 125.8 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012182606",
+   "reason": "frontage 125.8 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012185844",
+   "reason": "no frontage on Nieuwe Uilenburgerstraat: No footprint edge faces Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571633",
+   "reason": "frontage 125.1 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571634",
+   "reason": "frontage 124.1 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571635",
+   "reason": "frontage 124.1 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012571642",
+   "reason": "frontage 35.0 m from Nieuwe Uilenburgerstraat"
+  },
+  {
+   "pandId": "0363100012170309",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170320",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170368",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182045",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170898",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182521",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012182525",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012185418",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012171998",
+   "alongM": -48.01,
+   "widthM": 51.42,
+   "eavesM": 4.28,
+   "roofMaxM": 17.05,
+   "storeys3dbag": 3,
+   "builtYear": 1937,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012182048",
+   "alongM": -15.13,
+   "widthM": 14.35,
+   "eavesM": 6.89,
+   "roofMaxM": 6.97,
+   "storeys3dbag": 3,
+   "builtYear": 1937,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012182044",
+   "alongM": 0,
+   "widthM": 15.91,
+   "eavesM": 3.35,
+   "roofMaxM": 11.4,
+   "storeys3dbag": 3,
+   "builtYear": 1694,
+   "uncertainty": []
+  }
+ ]
+}

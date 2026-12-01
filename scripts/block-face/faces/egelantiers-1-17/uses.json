@@ -1,0 +1,200 @@
+{
+ "street": "Egelantiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173191",
+   "addresses": [
+    "Egelantiersstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 1-H",
+     "use": "industriefunctie",
+     "areaM2": 20,
+     "bagId": "0363010000629371"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12271174398,
+     "lngLat": [
+      4.8847709,
+      52.3771414
+     ],
+     "tags": {
+      "name": "Massage marin",
+      "shop": "massage"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173187",
+   "addresses": [
+    "Egelantiersstraat 3A",
+    "Egelantiersstraat 3B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 3A",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 30,
+     "bagId": "0363010001172742"
+    },
+    {
+     "address": "Egelantiersstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010001172743"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173000",
+   "addresses": [
+    "Egelantiersstraat 5A",
+    "Egelantiersstraat 5B",
+    "Egelantiersstraat 5C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010001036513"
+    },
+    {
+     "address": "Egelantiersstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001036515"
+    },
+    {
+     "address": "Egelantiersstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001036516"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012239606",
+   "addresses": [
+    "Egelantiersstraat 7",
+    "Egelantiersstraat 7A",
+    "Egelantiersstraat 7B",
+    "Egelantiersstraat 7C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 7-H",
+     "use": "industriefunctie",
+     "areaM2": 44,
+     "bagId": "0363010000629385"
+    },
+    {
+     "address": "Egelantiersstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001975573"
+    },
+    {
+     "address": "Egelantiersstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001975574"
+    },
+    {
+     "address": "Egelantiersstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001975576"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172992",
+   "addresses": [
+    "Egelantiersstraat 9",
+    "Egelantiersstraat 9A",
+    "Egelantiersstraat 9B",
+    "Egelantiersstraat 9C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 9",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 387,
+     "bagId": "0363010001165919"
+    },
+    {
+     "address": "Egelantiersstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012152058"
+    },
+    {
+     "address": "Egelantiersstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010012152059"
+    },
+    {
+     "address": "Egelantiersstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010012152060"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173183",
+   "addresses": [
+    "Egelantiersstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 15",
+     "use": "woonfunctie",
+     "areaM2": 103,
+     "bagId": "0363010000629393"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169451",
+   "addresses": [
+    "Egelantiersstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 17",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010000945482"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

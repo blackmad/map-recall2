@@ -1,0 +1,89 @@
+{
+ "street": "Derde Egelantiersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170114",
+   "addresses": [
+    "Derde Egelantiersdwarsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Egelantiersdwarsstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000555018"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170115",
+   "addresses": [
+    "Derde Egelantiersdwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Egelantiersdwarsstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001002076"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170049",
+   "addresses": [
+    "Derde Egelantiersdwarsstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Egelantiersdwarsstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000993829"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170050",
+   "addresses": [
+    "Derde Egelantiersdwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Egelantiersdwarsstraat 4-H",
+     "use": "industriefunctie",
+     "areaM2": 26,
+     "bagId": "0363010000555009"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168292",
+   "addresses": [
+    "Derde Egelantiersdwarsstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Egelantiersdwarsstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001019756"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

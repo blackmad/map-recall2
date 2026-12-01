@@ -1,0 +1,116 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170168",
+   "addresses": [
+    "Anjeliersstraat 167"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 167-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000569966"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170170",
+   "addresses": [
+    "Anjeliersstraat 169"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 169-H",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000569969"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170169",
+   "addresses": [
+    "Anjeliersstraat 171A",
+    "Anjeliersstraat 171B",
+    "Anjeliersstraat 173A",
+    "Anjeliersstraat 173B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 173A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000546696"
+    },
+    {
+     "address": "Anjeliersstraat 171A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000608632"
+    },
+    {
+     "address": "Anjeliersstraat 171B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000609934"
+    },
+    {
+     "address": "Anjeliersstraat 173B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000620936"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174142",
+   "addresses": [
+    "Anjeliersstraat 175"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 175-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000569972"
+    },
+    {
+     "address": "Anjeliersstraat 175-O",
+     "use": "industriefunctie",
+     "areaM2": 45,
+     "bagId": "0363010000569973"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174052",
+   "addresses": [
+    "Anjeliersstraat 177"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 177-H",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000954232"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

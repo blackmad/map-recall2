@@ -1,0 +1,125 @@
+{
+ "street": "Lindenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173713",
+   "addresses": [
+    "Lindenstraat 58A",
+    "Lindenstraat 58C",
+    "Lindenstraat 58B",
+    "Lindenstraat 60",
+    "Lindenstraat 62C",
+    "Lindenstraat 62B",
+    "Lindenstraat 62A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 60",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000725214"
+    },
+    {
+     "address": "Lindenstraat 62C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000725220"
+    },
+    {
+     "address": "Lindenstraat 62B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000725216"
+    },
+    {
+     "address": "Lindenstraat 58A",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000725207"
+    },
+    {
+     "address": "Lindenstraat 58C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000725209"
+    },
+    {
+     "address": "Lindenstraat 58B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000725208"
+    },
+    {
+     "address": "Lindenstraat 62A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000725215"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169183",
+   "addresses": [
+    "Lindenstraat 52B",
+    "Lindenstraat 52C",
+    "Lindenstraat 52A",
+    "Lindenstraat 54",
+    "Lindenstraat 56A",
+    "Lindenstraat 56B",
+    "Lindenstraat 56C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 52B",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000725198"
+    },
+    {
+     "address": "Lindenstraat 52C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000725199"
+    },
+    {
+     "address": "Lindenstraat 56A",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000725203"
+    },
+    {
+     "address": "Lindenstraat 56B",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000725204"
+    },
+    {
+     "address": "Lindenstraat 52A",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000725197"
+    },
+    {
+     "address": "Lindenstraat 56C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000725205"
+    },
+    {
+     "address": "Lindenstraat 54",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000725201"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

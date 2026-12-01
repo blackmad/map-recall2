@@ -1,0 +1,174 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177631",
+   "addresses": [
+    "Lindengracht 49"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 49-H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000724690"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177630",
+   "addresses": [
+    "Lindengracht 51"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 51-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000724695"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177567",
+   "addresses": [
+    "Lindengracht 53"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 53-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000724698"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177566",
+   "addresses": [
+    "Lindengracht 55A",
+    "Lindengracht 55B",
+    "Lindengracht 55C",
+    "Lindengracht 55D",
+    "Lindengracht 57A",
+    "Lindengracht 57B",
+    "Lindengracht 57C",
+    "Lindengracht 57D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 55A",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000724700"
+    },
+    {
+     "address": "Lindengracht 55B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724701"
+    },
+    {
+     "address": "Lindengracht 55C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724702"
+    },
+    {
+     "address": "Lindengracht 55D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724703"
+    },
+    {
+     "address": "Lindengracht 57A",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724704"
+    },
+    {
+     "address": "Lindengracht 57B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724705"
+    },
+    {
+     "address": "Lindengracht 57C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724706"
+    },
+    {
+     "address": "Lindengracht 57D",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724707"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176370",
+   "addresses": [
+    "Lindengracht 59"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 59-H",
+     "use": "winkelfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000724708"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4485090096,
+     "lngLat": [
+      4.8861378,
+      52.3802674
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "59",
+      "addr:postcode": "1015KC",
+      "addr:street": "Lindengracht",
+      "amenity": "cafe",
+      "contact:facebook": "https://www.facebook.com/lunchcafepiqniq/",
+      "name": "Piqniq",
+      "name:nl": "Piqniq",
+      "note": "lunchcafe, not really fast.",
+      "opening_hours": "Th-Mo 09:00-17:00; Jul 30-31 off; Aug 01-18 off",
+      "phone": "+31 20 320 3669",
+      "website": "https://www.piqniq.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176369",
+   "addresses": [
+    "Lindengracht 61"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

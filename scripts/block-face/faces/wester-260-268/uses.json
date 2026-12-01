@@ -1,0 +1,184 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174908",
+   "addresses": [
+    "Westerstraat 268"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 268",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000866490"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11726976390,
+     "lngLat": [
+      4.8796654,
+      52.3778047
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 5.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174905",
+   "addresses": [
+    "Westerstraat 266"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 266-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000866485"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10994966398,
+     "lngLat": [
+      4.879719,
+      52.3778723
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "266",
+      "addr:postcode": "1015MT",
+      "addr:street": "Westerstraat",
+      "amenity": "restaurant",
+      "name": "Kamer",
+      "opening_hours": "Tu-Th 18:00-24:00, Fr,Sa 18:00-01:00; Su,Mo off"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169394",
+   "addresses": [
+    "Westerstraat 264"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 264-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000866481"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 4548134654,
+     "lngLat": [
+      4.8798127,
+      52.3778869
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "264",
+      "addr:postcode": "1015MT",
+      "addr:street": "Westerstraat",
+      "amenity": "restaurant",
+      "cuisine": "seafood",
+      "name": "The Good Companion",
+      "opening_hours": "We,Th 18:00-23:00; Mo,Tu off; Fr 17:00-23:00; Sa 13:00-23:00; Su 18:00-23:00",
+      "website": "https://ginamsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168308",
+   "addresses": [
+    "Westerstraat 262"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 262-H",
+     "use": "winkelfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000866476"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172977",
+   "addresses": [
+    "Westerstraat 260"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 260-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001172318"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226687755,
+     "lngLat": [
+      4.8799362,
+      52.3779271
+     ],
+     "tags": {
+      "healthcare": "alternative",
+      "healthcare:speciality": "osteopathy",
+      "name": "Osteopathie Amsterdam"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11727005219,
+     "lngLat": [
+      4.8799754,
+      52.3778684
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.5
+    }
+   ]
+  }
+ ]
+}

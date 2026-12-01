@@ -1,0 +1,221 @@
+{
+ "street": "Tweede Egelantiersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172622",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 26",
+    "Tweede Egelantiersdwarsstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000954572"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 28",
+     "use": "winkelfunctie",
+     "areaM2": 20,
+     "bagId": "0363010000954573"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11782494735,
+     "lngLat": [
+      4.882234,
+      52.376396
+     ],
+     "tags": {
+      "craft": "caterer",
+      "name": "Hind"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172621",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 24A",
+    "Tweede Egelantiersdwarsstraat 24C",
+    "Tweede Egelantiersdwarsstraat 24B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 24A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000994412"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000994417"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000994416"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720880868,
+     "lngLat": [
+      4.8821689,
+      52.3764435
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24A",
+      "addr:postcode": "1015SC",
+      "addr:street": "Tweede Egelantiersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2024-07-20",
+      "cuisine": "japanese",
+      "indoor_seating": "yes",
+      "name": "OSAKAsan",
+      "opening_hours": "We-Mo 12:00-22:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 320 4447",
+      "source": "BAG;local knowledge",
+      "source:date": "2014-02-11",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172609",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 22A",
+    "Tweede Egelantiersdwarsstraat 22B",
+    "Tweede Egelantiersdwarsstraat 22C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000992622"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000992623"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000992624"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11782483595,
+     "lngLat": [
+      4.8821844,
+      52.3764773
+     ],
+     "tags": {
+      "name": "de cirkel",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168838",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 18A",
+    "Tweede Egelantiersdwarsstraat 18B",
+    "Tweede Egelantiersdwarsstraat 18C",
+    "Tweede Egelantiersdwarsstraat 18D",
+    "Tweede Egelantiersdwarsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 18A",
+     "use": "winkelfunctie",
+     "areaM2": 21,
+     "bagId": "0363010000550339"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000550340"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000550341"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 20",
+     "use": "winkelfunctie",
+     "areaM2": 24,
+     "bagId": "0363010000550342"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000948249"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11536511023,
+     "lngLat": [
+      4.8821675,
+      52.3765356
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18A",
+      "addr:postcode": "1015SC",
+      "addr:street": "Tweede Egelantiersdwarsstraat",
+      "amenity": "cafe",
+      "cuisine": "dessert",
+      "internet_access": "no",
+      "name": "Cheesy Cakes",
+      "outdoor_seating": "yes",
+      "website": "https://www.cheesycakes.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

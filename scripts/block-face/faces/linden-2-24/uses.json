@@ -1,0 +1,334 @@
+{
+ "street": "Lindenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172931",
+   "addresses": [
+    "Lindenstraat 16B",
+    "Lindenstraat 16A",
+    "Lindenstraat 16C",
+    "Lindenstraat 18A",
+    "Lindenstraat 18B",
+    "Lindenstraat 18C",
+    "Lindenstraat 18D",
+    "Lindenstraat 18E",
+    "Lindenstraat 20A",
+    "Lindenstraat 20B",
+    "Lindenstraat 20C",
+    "Lindenstraat 20D",
+    "Lindenstraat 20E",
+    "Lindenstraat 22A",
+    "Lindenstraat 22B",
+    "Lindenstraat 22C",
+    "Lindenstraat 22D",
+    "Lindenstraat 22E",
+    "Lindenstraat 24A",
+    "Lindenstraat 24B",
+    "Lindenstraat 24C",
+    "Lindenstraat 24D",
+    "Lindenstraat 24E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000951323"
+    },
+    {
+     "address": "Lindenstraat 18A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000951324"
+    },
+    {
+     "address": "Lindenstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000951325"
+    },
+    {
+     "address": "Lindenstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000951326"
+    },
+    {
+     "address": "Lindenstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000951327"
+    },
+    {
+     "address": "Lindenstraat 16A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984494"
+    },
+    {
+     "address": "Lindenstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984495"
+    },
+    {
+     "address": "Lindenstraat 18B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984496"
+    },
+    {
+     "address": "Lindenstraat 18C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984497"
+    },
+    {
+     "address": "Lindenstraat 18D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984498"
+    },
+    {
+     "address": "Lindenstraat 18E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984499"
+    },
+    {
+     "address": "Lindenstraat 20B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984500"
+    },
+    {
+     "address": "Lindenstraat 20C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984501"
+    },
+    {
+     "address": "Lindenstraat 20D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984502"
+    },
+    {
+     "address": "Lindenstraat 20E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984503"
+    },
+    {
+     "address": "Lindenstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984504"
+    },
+    {
+     "address": "Lindenstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984505"
+    },
+    {
+     "address": "Lindenstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984506"
+    },
+    {
+     "address": "Lindenstraat 22E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984507"
+    },
+    {
+     "address": "Lindenstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984508"
+    },
+    {
+     "address": "Lindenstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984509"
+    },
+    {
+     "address": "Lindenstraat 24D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984510"
+    },
+    {
+     "address": "Lindenstraat 24E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000984511"
+    }
+   ],
+   "units": 23,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172748",
+   "addresses": [
+    "Lindenstraat 12D",
+    "Lindenstraat 12C",
+    "Lindenstraat 12E",
+    "Lindenstraat 12F",
+    "Lindenstraat 12G",
+    "Lindenstraat 12A",
+    "Lindenstraat 12B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 12D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000822437"
+    },
+    {
+     "address": "Lindenstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000988695"
+    },
+    {
+     "address": "Lindenstraat 12E",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000988696"
+    },
+    {
+     "address": "Lindenstraat 12F",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000988697"
+    },
+    {
+     "address": "Lindenstraat 12G",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000988698"
+    },
+    {
+     "address": "Lindenstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000822159"
+    },
+    {
+     "address": "Lindenstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000822436"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172749",
+   "addresses": [
+    "Lindenstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 200,
+     "bagId": "0363010000725132"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169659",
+   "addresses": [
+    "Lindenstraat 4A",
+    "Lindenstraat 4B",
+    "Lindenstraat 4C",
+    "Lindenstraat 4D",
+    "Lindenstraat 4E",
+    "Lindenstraat 4F",
+    "Lindenstraat 4G",
+    "Lindenstraat 4H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 128,
+     "bagId": "0363010001037614"
+    },
+    {
+     "address": "Lindenstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010001037615"
+    },
+    {
+     "address": "Lindenstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010001037616"
+    },
+    {
+     "address": "Lindenstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001037617"
+    },
+    {
+     "address": "Lindenstraat 4E",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010001037618"
+    },
+    {
+     "address": "Lindenstraat 4F",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001037619"
+    },
+    {
+     "address": "Lindenstraat 4G",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001037620"
+    },
+    {
+     "address": "Lindenstraat 4H",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010001037621"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176955",
+   "addresses": [
+    "Lindenstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 134,
+     "bagId": "0363010011291150"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

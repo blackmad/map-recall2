@@ -1,0 +1,57 @@
+{
+ "street": "Gietersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173080",
+   "addresses": [
+    "Gietersstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gietersstraat 8",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001013352"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173063",
+   "addresses": [
+    "Gietersstraat 6"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gietersstraat 6",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000646145"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173064",
+   "addresses": [
+    "Gietersstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Gietersstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010000646143"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

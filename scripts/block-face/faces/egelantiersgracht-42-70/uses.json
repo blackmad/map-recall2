@@ -1,0 +1,230 @@
+{
+ "street": "Egelantiersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172692",
+   "addresses": [
+    "Egelantiersgracht 66A",
+    "Egelantiersgracht 66B",
+    "Egelantiersgracht 66C",
+    "Egelantiersgracht 68",
+    "Egelantiersgracht 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 70",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000629060"
+    },
+    {
+     "address": "Egelantiersgracht 68",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000796482"
+    },
+    {
+     "address": "Egelantiersgracht 66A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010001164202"
+    },
+    {
+     "address": "Egelantiersgracht 66B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001164203"
+    },
+    {
+     "address": "Egelantiersgracht 66C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001164204"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172881",
+   "addresses": [
+    "Egelantiersgracht 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 64-H",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000629043"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168840",
+   "addresses": [
+    "Egelantiersgracht 62"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 62",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000629041"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168842",
+   "addresses": [
+    "Egelantiersgracht 56",
+    "Egelantiersgracht 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 56",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000629038"
+    },
+    {
+     "address": "Egelantiersgracht 58",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000629039"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168889",
+   "addresses": [
+    "Egelantiersgracht 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 54",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000629033"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168887",
+   "addresses": [
+    "Egelantiersgracht 50"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 50",
+     "use": "woonfunctie",
+     "areaM2": 151,
+     "bagId": "0363010000629023"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168888",
+   "addresses": [
+    "Egelantiersgracht 48B",
+    "Egelantiersgracht 48C",
+    "Egelantiersgracht 48A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 48B",
+     "use": "woonfunctie",
+     "areaM2": 105,
+     "bagId": "0363010000629020"
+    },
+    {
+     "address": "Egelantiersgracht 48C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000629021"
+    },
+    {
+     "address": "Egelantiersgracht 48A",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000629019"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168886",
+   "addresses": [
+    "Egelantiersgracht 46A",
+    "Egelantiersgracht 46B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 46A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000629016"
+    },
+    {
+     "address": "Egelantiersgracht 46B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000629017"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168893",
+   "addresses": [
+    "Egelantiersgracht 42A",
+    "Egelantiersgracht 42B",
+    "Egelantiersgracht 42C",
+    "Egelantiersgracht 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 42A",
+     "use": "woonfunctie",
+     "areaM2": 115,
+     "bagId": "0363010000629007"
+    },
+    {
+     "address": "Egelantiersgracht 42B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000629008"
+    },
+    {
+     "address": "Egelantiersgracht 42C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000629009"
+    },
+    {
+     "address": "Egelantiersgracht 44-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000629011"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

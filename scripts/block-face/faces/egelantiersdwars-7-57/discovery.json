@@ -1,0 +1,833 @@
+{
+ "street": "Derde Egelantiersdwarsstraat",
+ "seed": "0363100012170116",
+ "members": [
+  "0363100012170116",
+  "0363100012170117",
+  "0363100012170096",
+  "0363100012170101"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012168293 26.3 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168149",
+   "reason": "frontage 76.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168152",
+   "reason": "frontage 94.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168154",
+   "reason": "frontage 44.8 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168160",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168163",
+   "reason": "frontage 40.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168219",
+   "reason": "frontage 52.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168220",
+   "reason": "frontage 36.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168221",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168291"
+  },
+  {
+   "pandId": "0363100012168222",
+   "reason": "frontage 55.8 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168223",
+   "reason": "frontage 46.7 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168224",
+   "reason": "frontage 41.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168225",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170166"
+  },
+  {
+   "pandId": "0363100012168227",
+   "reason": "frontage 30.9 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168232",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168236"
+  },
+  {
+   "pandId": "0363100012168235",
+   "reason": "frontage 34.7 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168236",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168298"
+  },
+  {
+   "pandId": "0363100012168291",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168292"
+  },
+  {
+   "pandId": "0363100012168294",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012174143"
+  },
+  {
+   "pandId": "0363100012168295",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168293"
+  },
+  {
+   "pandId": "0363100012168298",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012174143"
+  },
+  {
+   "pandId": "0363100012168299",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168294"
+  },
+  {
+   "pandId": "0363100012168653",
+   "reason": "frontage 30.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168654",
+   "reason": "frontage 58.5 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168657",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168691",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168692",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168693",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168694",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168750",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168752",
+   "reason": "frontage 62.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168753",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168760",
+   "reason": "frontage 62.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168761",
+   "reason": "frontage 55.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168808",
+   "reason": "frontage 56.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168809",
+   "reason": "frontage 61.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168810",
+   "reason": "frontage 75.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168839",
+   "reason": "frontage 71.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168841",
+   "reason": "frontage 60.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168845",
+   "reason": "frontage 81.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168846",
+   "reason": "frontage 84.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168852",
+   "reason": "frontage 88.3 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169034",
+   "reason": "frontage 30.8 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169089",
+   "reason": "frontage 56.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169090",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168293"
+  },
+  {
+   "pandId": "0363100012169898",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169900",
+   "reason": "frontage 44.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169902",
+   "reason": "frontage 42.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169903",
+   "reason": "frontage 54.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169907",
+   "reason": "frontage 34.9 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169908",
+   "reason": "frontage 38.9 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169911",
+   "reason": "frontage 31.3 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169918",
+   "reason": "frontage 40.3 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169966",
+   "reason": "frontage 49.9 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169967",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169968",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169970",
+   "reason": "frontage 38.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169971",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169972",
+   "reason": "frontage 48.3 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169973",
+   "reason": "frontage 55.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169974",
+   "reason": "frontage 50.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169975",
+   "reason": "frontage 50.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169976",
+   "reason": "frontage 53.7 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169977",
+   "reason": "frontage 55.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169978",
+   "reason": "frontage 46.3 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169979",
+   "reason": "frontage 54.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169980",
+   "reason": "frontage 52.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170044",
+   "reason": "frontage 57.3 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170048",
+   "reason": "frontage 31.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170051",
+   "reason": "frontage 37.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170052",
+   "reason": "frontage 41.5 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170053",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170095"
+  },
+  {
+   "pandId": "0363100012170097",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170101"
+  },
+  {
+   "pandId": "0363100012170098",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170097"
+  },
+  {
+   "pandId": "0363100012170099",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170097"
+  },
+  {
+   "pandId": "0363100012170102",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170101"
+  },
+  {
+   "pandId": "0363100012170103",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170105"
+  },
+  {
+   "pandId": "0363100012170105",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170106"
+  },
+  {
+   "pandId": "0363100012170107",
+   "reason": "frontage 35.9 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170108",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170103"
+  },
+  {
+   "pandId": "0363100012170109",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170050"
+  },
+  {
+   "pandId": "0363100012170110",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168292"
+  },
+  {
+   "pandId": "0363100012170111",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168293"
+  },
+  {
+   "pandId": "0363100012170112",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168293"
+  },
+  {
+   "pandId": "0363100012170113",
+   "reason": "frontage 33.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170160",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170116"
+  },
+  {
+   "pandId": "0363100012170161",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170116"
+  },
+  {
+   "pandId": "0363100012170162",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170117"
+  },
+  {
+   "pandId": "0363100012170163",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012170097"
+  },
+  {
+   "pandId": "0363100012170164",
+   "reason": "frontage 36.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170165",
+   "reason": "frontage 51.8 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170167",
+   "reason": "frontage 59.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170169",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170170",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012170181",
+   "reason": "frontage 39.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172589",
+   "reason": "frontage 116.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172593",
+   "reason": "frontage 93.5 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172612",
+   "reason": "frontage 96.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172619",
+   "reason": "frontage 77.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172694",
+   "reason": "frontage 70.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172867",
+   "reason": "frontage 100.8 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172868",
+   "reason": "frontage 106.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172869",
+   "reason": "frontage 110.9 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172870",
+   "reason": "frontage 99.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172871",
+   "reason": "frontage 111.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172878",
+   "reason": "frontage 121.7 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172882",
+   "reason": "frontage 87.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172886",
+   "reason": "frontage 66.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172887",
+   "reason": "frontage 69.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172888",
+   "reason": "frontage 73.3 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172889",
+   "reason": "frontage 80.3 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172893",
+   "reason": "frontage 90.3 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172895",
+   "reason": "frontage 100.7 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172896",
+   "reason": "frontage 106.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172898",
+   "reason": "frontage 111.7 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172952",
+   "reason": "frontage 101.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173046",
+   "reason": "frontage 69.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173047",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173050",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173052",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173133",
+   "reason": "frontage 87.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173135",
+   "reason": "frontage 90.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173341",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173343",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173344",
+   "reason": "frontage 108.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173421",
+   "reason": "frontage 74.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173422",
+   "reason": "frontage 83.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174044",
+   "reason": "frontage 43.5 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174045",
+   "reason": "frontage 52.9 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174046",
+   "reason": "frontage 41.9 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174052",
+   "reason": "frontage 38.7 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174053",
+   "reason": "frontage 34.1 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174054",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012174055"
+  },
+  {
+   "pandId": "0363100012174055",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012174144"
+  },
+  {
+   "pandId": "0363100012174058",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174059",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174060",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012174144"
+  },
+  {
+   "pandId": "0363100012174061",
+   "reason": "frontage 37.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174062",
+   "reason": "frontage 56.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174063",
+   "reason": "frontage 30.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174064",
+   "reason": "frontage 34.9 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174065",
+   "reason": "frontage 40.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174142",
+   "reason": "frontage 42.5 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174143",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174144",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174243",
+   "reason": "frontage 88.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174250",
+   "reason": "frontage 99.8 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174251",
+   "reason": "frontage 95.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174252",
+   "reason": "frontage 93.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174433",
+   "reason": "frontage 31.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174439",
+   "reason": "sightline to Derde Egelantiersdwarsstraat crosses 0363100012168221"
+  },
+  {
+   "pandId": "0363100012174440",
+   "reason": "frontage 62.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174441",
+   "reason": "frontage 58.3 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174542",
+   "reason": "frontage 54.7 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174543",
+   "reason": "frontage 51.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174618",
+   "reason": "frontage 76.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174619",
+   "reason": "frontage 54.5 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174625",
+   "reason": "frontage 90.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174627",
+   "reason": "frontage 47.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174628",
+   "reason": "frontage 43.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174629",
+   "reason": "frontage 39.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174630",
+   "reason": "frontage 35.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174631",
+   "reason": "frontage 31.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174632",
+   "reason": "frontage 58.9 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174633",
+   "reason": "frontage 58.4 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174634",
+   "reason": "frontage 55.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174729",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174730",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174731",
+   "reason": "frontage 66.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174800",
+   "reason": "frontage 61.5 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174801",
+   "reason": "frontage 37.7 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174806",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174807",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174808",
+   "reason": "frontage 46.5 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174810",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174811",
+   "reason": "no frontage on Derde Egelantiersdwarsstraat: No footprint edge faces Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012252789",
+   "reason": "frontage 116.6 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253953",
+   "reason": "frontage 81.0 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012572336",
+   "reason": "frontage 57.2 m from Derde Egelantiersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168292",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168690",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169088",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169969",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170047",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170049",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170050",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170095",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170100",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170104",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170106",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170114",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170115",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170166",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170116",
+   "alongM": 0,
+   "widthM": 5.81,
+   "eavesM": 12.44,
+   "roofMaxM": 15.87,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170117",
+   "alongM": 7.47,
+   "widthM": 9.14,
+   "eavesM": 9.78,
+   "roofMaxM": 12.38,
+   "storeys3dbag": 4,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170096",
+   "alongM": 14.33,
+   "widthM": 4.58,
+   "eavesM": 8.61,
+   "roofMaxM": 14.37,
+   "storeys3dbag": 4,
+   "builtYear": 1831,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170101",
+   "alongM": 23.67,
+   "widthM": 14.11,
+   "eavesM": 10.22,
+   "roofMaxM": 15.26,
+   "storeys3dbag": 5,
+   "builtYear": 1988,
+   "uncertainty": []
+  }
+ ]
+}

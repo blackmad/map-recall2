@@ -1,0 +1,782 @@
+{
+ "street": "Eerste Anjeliersdwarsstraat",
+ "seed": "0363100012174784",
+ "members": [
+  "0363100012174784",
+  "0363100012174317",
+  "0363100012174783"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012174784 (face continues: 174600)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165031",
+   "reason": "frontage 38.3 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169187",
+   "reason": "frontage 57.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169188",
+   "reason": "frontage 84.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169189",
+   "reason": "frontage 41.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169229",
+   "reason": "frontage 98.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169230",
+   "reason": "frontage 79.1 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169235",
+   "reason": "frontage 73.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169458",
+   "reason": "frontage 46.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169459",
+   "reason": "frontage 51.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169460",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012169462"
+  },
+  {
+   "pandId": "0363100012169461",
+   "reason": "frontage 37.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169462",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174318"
+  },
+  {
+   "pandId": "0363100012169465",
+   "reason": "frontage 66.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169466",
+   "reason": "frontage 84.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169482",
+   "reason": "frontage 44.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169491",
+   "reason": "frontage 37.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169492",
+   "reason": "frontage 66.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169494",
+   "reason": "frontage 72.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169683",
+   "reason": "frontage 38.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169688",
+   "reason": "frontage 56.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169689",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012173581"
+  },
+  {
+   "pandId": "0363100012169690",
+   "reason": "frontage 30.4 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169691",
+   "reason": "frontage 62.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172057",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172058",
+   "reason": "frontage 69.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172104",
+   "reason": "frontage 68.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172105",
+   "reason": "frontage 120.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172107",
+   "reason": "frontage 106.1 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172108",
+   "reason": "frontage 90.4 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012165030",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168848",
+   "reason": "frontage 102.4 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168856",
+   "reason": "frontage 48.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168883",
+   "reason": "frontage 89.4 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168884",
+   "reason": "frontage 76.3 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168885",
+   "reason": "frontage 71.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168891",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012168898",
+   "reason": "frontage 59.4 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169254",
+   "reason": "frontage 59.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169255",
+   "reason": "frontage 42.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169256",
+   "reason": "frontage 40.9 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169261",
+   "reason": "frontage 39.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169262",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169263",
+   "reason": "frontage 43.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169264",
+   "reason": "frontage 37.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169446",
+   "reason": "frontage 66.9 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169447",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169448",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169449",
+   "reason": "frontage 63.3 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169454",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169455",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012169487",
+   "reason": "frontage 70.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172109",
+   "reason": "frontage 95.9 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172110",
+   "reason": "frontage 76.4 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172111",
+   "reason": "frontage 81.4 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172112",
+   "reason": "frontage 90.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172113",
+   "reason": "frontage 93.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172115",
+   "reason": "frontage 99.1 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172665",
+   "reason": "frontage 95.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172733",
+   "reason": "frontage 103.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172734",
+   "reason": "frontage 105.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172735",
+   "reason": "frontage 104.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172738",
+   "reason": "frontage 85.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172739",
+   "reason": "frontage 105.1 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172956",
+   "reason": "frontage 65.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173140",
+   "reason": "frontage 55.1 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173141",
+   "reason": "frontage 49.9 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173142",
+   "reason": "frontage 60.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173143",
+   "reason": "frontage 60.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173198",
+   "reason": "frontage 58.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173199",
+   "reason": "frontage 64.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173200",
+   "reason": "frontage 68.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173201",
+   "reason": "frontage 72.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173203",
+   "reason": "frontage 52.9 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173236",
+   "reason": "frontage 55.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173402",
+   "reason": "frontage 93.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173403",
+   "reason": "frontage 93.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173404",
+   "reason": "frontage 81.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173432",
+   "reason": "frontage 49.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173433",
+   "reason": "frontage 43.1 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173434",
+   "reason": "frontage 39.4 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173435",
+   "reason": "frontage 57.3 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173436",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173437",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173438",
+   "reason": "frontage 68.1 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173439",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173440",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173441",
+   "reason": "frontage 60.9 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173485",
+   "reason": "frontage 91.3 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173488",
+   "reason": "frontage 55.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173570",
+   "reason": "frontage 49.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173572",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172666",
+   "reason": "frontage 90.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012172995",
+   "reason": "frontage 89.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173001",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173194",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173383",
+   "reason": "frontage 84.3 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173385",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173386",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173387",
+   "reason": "frontage 71.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173388",
+   "reason": "frontage 79.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173391",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173567",
+   "reason": "frontage 55.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173573",
+   "reason": "frontage 41.3 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173576",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012173578"
+  },
+  {
+   "pandId": "0363100012173577",
+   "reason": "frontage 57.1 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173578",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012173572"
+  },
+  {
+   "pandId": "0363100012173579",
+   "reason": "frontage 38.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173580",
+   "reason": "frontage 39.1 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173581",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012173585"
+  },
+  {
+   "pandId": "0363100012173584",
+   "reason": "frontage 41.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173585",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173587",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012173586"
+  },
+  {
+   "pandId": "0363100012173588",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012173572"
+  },
+  {
+   "pandId": "0363100012174314",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174783"
+  },
+  {
+   "pandId": "0363100012174316",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174314"
+  },
+  {
+   "pandId": "0363100012174318",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174784"
+  },
+  {
+   "pandId": "0363100012174505",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174782"
+  },
+  {
+   "pandId": "0363100012174509",
+   "reason": "frontage 35.3 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174510",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174504"
+  },
+  {
+   "pandId": "0363100012174511",
+   "reason": "frontage 44.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174512",
+   "reason": "frontage 38.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174513",
+   "reason": "frontage 38.3 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173626",
+   "reason": "frontage 76.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173627",
+   "reason": "frontage 72.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173628",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173629",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173630",
+   "reason": "frontage 56.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173631",
+   "reason": "frontage 57.8 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174229",
+   "reason": "frontage 55.9 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174232",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174601"
+  },
+  {
+   "pandId": "0363100012174233",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174596"
+  },
+  {
+   "pandId": "0363100012174234",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174233"
+  },
+  {
+   "pandId": "0363100012174235",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174233"
+  },
+  {
+   "pandId": "0363100012174236",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174595"
+  },
+  {
+   "pandId": "0363100012174237",
+   "reason": "frontage 34.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174238",
+   "reason": "frontage 47.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174239",
+   "reason": "frontage 44.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174311",
+   "reason": "frontage 40.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174312",
+   "reason": "frontage 43.4 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174313",
+   "reason": "frontage 38.4 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174315",
+   "reason": "frontage 34.1 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174508",
+   "reason": "frontage 43.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174514",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174515"
+  },
+  {
+   "pandId": "0363100012174517",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174319"
+  },
+  {
+   "pandId": "0363100012174518",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174507"
+  },
+  {
+   "pandId": "0363100012174593",
+   "reason": "frontage 31.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174594",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174505"
+  },
+  {
+   "pandId": "0363100012174597",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174319"
+  },
+  {
+   "pandId": "0363100012174785",
+   "reason": "frontage 55.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174787",
+   "reason": "frontage 55.3 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174789",
+   "reason": "frontage 42.2 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174790",
+   "reason": "frontage 37.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174791",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012173585"
+  },
+  {
+   "pandId": "0363100012174792",
+   "reason": "frontage 32.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174793",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012173585"
+  },
+  {
+   "pandId": "0363100012174794",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012173581"
+  },
+  {
+   "pandId": "0363100012174795",
+   "reason": "frontage 71.9 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174796",
+   "reason": "frontage 75.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174863",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174864",
+   "reason": "frontage 55.6 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174865",
+   "reason": "frontage 62.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174868",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012241667",
+   "reason": "frontage 65.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253828",
+   "reason": "frontage 51.5 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174516",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174515"
+  },
+  {
+   "pandId": "0363100012174595",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174514"
+  },
+  {
+   "pandId": "0363100012174596",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174601"
+  },
+  {
+   "pandId": "0363100012174598",
+   "reason": "frontage 30.7 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012174599",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174232"
+  },
+  {
+   "pandId": "0363100012174601",
+   "reason": "no frontage on Eerste Anjeliersdwarsstraat: No footprint edge faces Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012240263",
+   "reason": "sightline to Eerste Anjeliersdwarsstraat crosses 0363100012174231"
+  },
+  {
+   "pandId": "0363100012255142",
+   "reason": "frontage 32.9 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012253827",
+   "reason": "frontage 71.0 m from Eerste Anjeliersdwarsstraat"
+  },
+  {
+   "pandId": "0363100012173586",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174231",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174319",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174320",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174504",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174506",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174507",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174515",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174782",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012174784",
+   "alongM": 0,
+   "widthM": 17.29,
+   "eavesM": 9.77,
+   "roofMaxM": 13.91,
+   "storeys3dbag": 4,
+   "builtYear": 1916,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174317",
+   "alongM": 13.86,
+   "widthM": 10.43,
+   "eavesM": 9.36,
+   "roofMaxM": 12.13,
+   "storeys3dbag": 4,
+   "builtYear": 1989,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174783",
+   "alongM": 26.46,
+   "widthM": 14.77,
+   "eavesM": 11.34,
+   "roofMaxM": 11.35,
+   "storeys3dbag": 4,
+   "builtYear": 1983,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,546 @@
+{
+ "street": "Tichelstraat",
+ "seed": "0363100012169420",
+ "members": [
+  "0363100012169420",
+  "0363100012168903",
+  "0363100012168901",
+  "0363100012169488",
+  "0363100012169495",
+  "0363100012169485"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012173081 9.4 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012169485 (face continues: 169484)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169492",
+   "reason": "frontage 67.6 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012169493",
+   "reason": "frontage 56.1 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012169494",
+   "reason": "frontage 61.8 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012169680",
+   "reason": "frontage 49.4 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012169691",
+   "reason": "frontage 104.8 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172058",
+   "reason": "frontage 84.0 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172956",
+   "reason": "frontage 72.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168856",
+   "reason": "frontage 86.6 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168301",
+   "reason": "no frontage on Tichelstraat: No footprint edge faces Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168308",
+   "reason": "frontage 95.2 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168309",
+   "reason": "frontage 77.5 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168310",
+   "reason": "frontage 60.6 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168311",
+   "reason": "no frontage on Tichelstraat: No footprint edge faces Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168312",
+   "reason": "no frontage on Tichelstraat: No footprint edge faces Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168313",
+   "reason": "no frontage on Tichelstraat: No footprint edge faces Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168314",
+   "reason": "frontage 64.2 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168354",
+   "reason": "no frontage on Tichelstraat: No footprint edge faces Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168900",
+   "reason": "sightline to Tichelstraat crosses 0363100012168899"
+  },
+  {
+   "pandId": "0363100012168902",
+   "reason": "sightline to Tichelstraat crosses 0363100012173164"
+  },
+  {
+   "pandId": "0363100012169395",
+   "reason": "frontage 31.3 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012169396",
+   "reason": "sightline to Tichelstraat crosses 0363100012173068"
+  },
+  {
+   "pandId": "0363100012169483",
+   "reason": "frontage 43.4 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012169486",
+   "reason": "sightline to Tichelstraat crosses 0363100012169484"
+  },
+  {
+   "pandId": "0363100012169487",
+   "reason": "sightline to Tichelstraat crosses 0363100012168903"
+  },
+  {
+   "pandId": "0363100012169489",
+   "reason": "frontage 42.8 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012169490",
+   "reason": "frontage 32.1 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012169677",
+   "reason": "sightline to Tichelstraat crosses 0363100012169485"
+  },
+  {
+   "pandId": "0363100012169678",
+   "reason": "frontage 32.4 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012169679",
+   "reason": "frontage 38.1 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012169681",
+   "reason": "frontage 43.6 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172977",
+   "reason": "frontage 90.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168857",
+   "reason": "frontage 30.6 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168858",
+   "reason": "frontage 34.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012168882",
+   "reason": "frontage 39.5 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172975",
+   "reason": "frontage 63.0 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172976",
+   "reason": "no frontage on Tichelstraat: No footprint edge faces Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173140",
+   "reason": "frontage 86.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173142",
+   "reason": "frontage 78.2 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172978",
+   "reason": "frontage 76.4 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172979",
+   "reason": "frontage 71.0 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172980",
+   "reason": "frontage 54.2 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172981",
+   "reason": "no frontage on Tichelstraat: No footprint edge faces Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172988",
+   "reason": "frontage 32.3 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012172989",
+   "reason": "frontage 55.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173059",
+   "reason": "frontage 52.1 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173060",
+   "reason": "sightline to Tichelstraat crosses 0363100012168899"
+  },
+  {
+   "pandId": "0363100012173061",
+   "reason": "frontage 65.9 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173062",
+   "reason": "frontage 61.1 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173063",
+   "reason": "sightline to Tichelstraat crosses 0363100012173064"
+  },
+  {
+   "pandId": "0363100012173064",
+   "reason": "sightline to Tichelstraat crosses 0363100012173169"
+  },
+  {
+   "pandId": "0363100012173067",
+   "reason": "sightline to Tichelstraat crosses 0363100012173072"
+  },
+  {
+   "pandId": "0363100012173070",
+   "reason": "frontage 46.1 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173073",
+   "reason": "frontage 35.6 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173074",
+   "reason": "frontage 36.4 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173078",
+   "reason": "sightline to Tichelstraat crosses 0363100012173081"
+  },
+  {
+   "pandId": "0363100012173079",
+   "reason": "sightline to Tichelstraat crosses 0363100012173069"
+  },
+  {
+   "pandId": "0363100012173080",
+   "reason": "sightline to Tichelstraat crosses 0363100012173063"
+  },
+  {
+   "pandId": "0363100012173084",
+   "reason": "frontage 44.3 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173144",
+   "reason": "frontage 34.2 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173155",
+   "reason": "sightline to Tichelstraat crosses 0363100012173168"
+  },
+  {
+   "pandId": "0363100012173156",
+   "reason": "frontage 41.3 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173157",
+   "reason": "sightline to Tichelstraat crosses 0363100012173063"
+  },
+  {
+   "pandId": "0363100012173158",
+   "reason": "sightline to Tichelstraat crosses 0363100012173170"
+  },
+  {
+   "pandId": "0363100012173159",
+   "reason": "sightline to Tichelstraat crosses 0363100012173161"
+  },
+  {
+   "pandId": "0363100012173160",
+   "reason": "sightline to Tichelstraat crosses 0363100012173163"
+  },
+  {
+   "pandId": "0363100012172984",
+   "reason": "frontage 56.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173145",
+   "reason": "frontage 41.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173236",
+   "reason": "frontage 80.5 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173432",
+   "reason": "frontage 86.1 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173433",
+   "reason": "frontage 91.8 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173435",
+   "reason": "frontage 86.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173436",
+   "reason": "frontage 93.5 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173437",
+   "reason": "frontage 97.1 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173438",
+   "reason": "frontage 101.1 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173439",
+   "reason": "frontage 85.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173440",
+   "reason": "frontage 89.5 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173441",
+   "reason": "frontage 75.2 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012241667",
+   "reason": "no frontage on Tichelstraat: No footprint edge faces Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173235",
+   "reason": "frontage 38.6 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173237",
+   "reason": "frontage 46.6 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173255",
+   "reason": "no frontage on Tichelstraat: No footprint edge faces Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173260",
+   "reason": "sightline to Tichelstraat crosses 0363100012173264"
+  },
+  {
+   "pandId": "0363100012173261",
+   "reason": "sightline to Tichelstraat crosses 0363100012169481"
+  },
+  {
+   "pandId": "0363100012173425",
+   "reason": "frontage 50.6 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173426",
+   "reason": "frontage 54.5 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173427",
+   "reason": "frontage 58.5 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173428",
+   "reason": "frontage 30.0 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173429",
+   "reason": "frontage 34.8 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173430",
+   "reason": "frontage 31.2 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173431",
+   "reason": "frontage 30.8 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012173443",
+   "reason": "frontage 70.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012239321",
+   "reason": "sightline to Tichelstraat crosses 0363100012173263"
+  },
+  {
+   "pandId": "0363100012249781",
+   "reason": "frontage 31.7 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012253827",
+   "reason": "frontage 44.1 m from Tichelstraat"
+  },
+  {
+   "pandId": "0363100012253904",
+   "reason": "sightline to Tichelstraat crosses 0363100012169484"
+  },
+  {
+   "pandId": "0363100012168812",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168899",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169397",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169400",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169421",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172955",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173065",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173066",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173068",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173075",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173076",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173077",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173082",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173083",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173168",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173169",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173180",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173181",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173182",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169420",
+   "alongM": 0,
+   "widthM": 8.08,
+   "eavesM": 3.47,
+   "roofMaxM": 8.1,
+   "storeys3dbag": 2,
+   "builtYear": 1650,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168903",
+   "alongM": 6.59,
+   "widthM": 5.11,
+   "eavesM": 10.9,
+   "roofMaxM": 14.83,
+   "storeys3dbag": 4,
+   "builtYear": 1911,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168901",
+   "alongM": 11.74,
+   "widthM": 5.18,
+   "eavesM": 6.6,
+   "roofMaxM": 9.02,
+   "storeys3dbag": 3,
+   "builtYear": 1980,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169488",
+   "alongM": 17.61,
+   "widthM": 6.57,
+   "eavesM": 9.45,
+   "roofMaxM": 13.29,
+   "storeys3dbag": 4,
+   "builtYear": 1935,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012169495",
+   "alongM": 23.27,
+   "widthM": 4.74,
+   "eavesM": 10.82,
+   "roofMaxM": 13.67,
+   "storeys3dbag": 4,
+   "builtYear": 1890,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169485",
+   "alongM": 29.68,
+   "widthM": 8.09,
+   "eavesM": 9.74,
+   "roofMaxM": 12.05,
+   "storeys3dbag": 3,
+   "builtYear": 1864,
+   "uncertainty": []
+  }
+ ]
+}

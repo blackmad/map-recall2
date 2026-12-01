@@ -1,0 +1,113 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173196",
+   "addresses": [
+    "Anjeliersstraat 29A",
+    "Anjeliersstraat 29C",
+    "Anjeliersstraat 29D",
+    "Anjeliersstraat 29B",
+    "Anjeliersstraat 31D",
+    "Anjeliersstraat 31C",
+    "Anjeliersstraat 31A",
+    "Anjeliersstraat 31B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 29A",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000943425"
+    },
+    {
+     "address": "Anjeliersstraat 29C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000943429"
+    },
+    {
+     "address": "Anjeliersstraat 29D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000943430"
+    },
+    {
+     "address": "Anjeliersstraat 31D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000943431"
+    },
+    {
+     "address": "Anjeliersstraat 31C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000943432"
+    },
+    {
+     "address": "Anjeliersstraat 31A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000943426"
+    },
+    {
+     "address": "Anjeliersstraat 31B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000943427"
+    },
+    {
+     "address": "Anjeliersstraat 29B",
+     "use": "woonfunctie",
+     "areaM2": 84,
+     "bagId": "0363010000943428"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172104",
+   "addresses": [
+    "Anjeliersstraat 35",
+    "Anjeliersstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 35",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 297,
+     "bagId": "0363010000569808"
+    },
+    {
+     "address": "Anjeliersstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 548,
+     "bagId": "0363010000755086"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1581224529,
+     "lngLat": [
+      4.8847876,
+      52.3779271
+     ],
+     "tags": {
+      "amenity": "kindergarten",
+      "name": "Kresj Lindengracht"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

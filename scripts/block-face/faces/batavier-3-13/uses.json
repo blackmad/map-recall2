@@ -1,0 +1,105 @@
+{
+ "street": "Nieuwe Batavierstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012182056",
+   "addresses": [
+    "Nieuwe Batavierstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Oudeschans 45",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000627475"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182071",
+   "addresses": [
+    "Nieuwe Batavierstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Batavierstraat 5-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000755393"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182068",
+   "addresses": [
+    "Nieuwe Batavierstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Batavierstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000755399"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182069",
+   "addresses": [
+    "Nieuwe Batavierstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Batavierstraat 9-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000755403"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182066",
+   "addresses": [
+    "Nieuwe Batavierstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Batavierstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000755407"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182072",
+   "addresses": [
+    "Nieuwe Batavierstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Batavierstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000755411"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

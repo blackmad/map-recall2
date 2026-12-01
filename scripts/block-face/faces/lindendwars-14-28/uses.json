@@ -1,0 +1,131 @@
+{
+ "street": "Eerste Lindendwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173118",
+   "addresses": [
+    "Eerste Lindendwarsstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Lindendwarsstraat 28",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000547459"
+    },
+    {
+     "address": "Lindenstraat 50",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000725195"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226735975,
+     "lngLat": [
+      4.8844284,
+      52.3795828
+     ],
+     "tags": {
+      "check_date": "2026-04-24",
+      "craft": "caterer",
+      "name": "Dol en de Lange"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173114",
+   "addresses": [
+    "Eerste Lindendwarsstraat 22",
+    "Eerste Lindendwarsstraat 24B",
+    "Eerste Lindendwarsstraat 24C",
+    "Eerste Lindendwarsstraat 24A",
+    "Eerste Lindendwarsstraat 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Lindendwarsstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000665042"
+    },
+    {
+     "address": "Eerste Lindendwarsstraat 24B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000665065"
+    },
+    {
+     "address": "Eerste Lindendwarsstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000665066"
+    },
+    {
+     "address": "Eerste Lindendwarsstraat 24C",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000665067"
+    },
+    {
+     "address": "Eerste Lindendwarsstraat 24A",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010000665043"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173115",
+   "addresses": [
+    "Eerste Lindendwarsstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Lindendwarsstraat 20",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010000547452"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169592",
+   "addresses": [
+    "Eerste Lindendwarsstraat 14",
+    "Eerste Lindendwarsstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Lindendwarsstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000547450"
+    },
+    {
+     "address": "Eerste Lindendwarsstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000547451"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

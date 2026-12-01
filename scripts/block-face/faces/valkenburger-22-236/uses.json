@@ -1,0 +1,1571 @@
+{
+ "street": "Valkenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012241366",
+   "addresses": [
+    "Valkenburgerstraat 130",
+    "Valkenburgerstraat 132A",
+    "Valkenburgerstraat 132D",
+    "Valkenburgerstraat 132E",
+    "Valkenburgerstraat 132V",
+    "Valkenburgerstraat 132W",
+    "Valkenburgerstraat 132B",
+    "Valkenburgerstraat 132C",
+    "Valkenburgerstraat 132F",
+    "Valkenburgerstraat 132G",
+    "Valkenburgerstraat 132M",
+    "Valkenburgerstraat 132N",
+    "Valkenburgerstraat 132S",
+    "Valkenburgerstraat 132T",
+    "Valkenburgerstraat 132K",
+    "Valkenburgerstraat 132L",
+    "Valkenburgerstraat 132P",
+    "Valkenburgerstraat 132R",
+    "Valkenburgerstraat 132X",
+    "Valkenburgerstraat 134R",
+    "Valkenburgerstraat 134S",
+    "Valkenburgerstraat 134A",
+    "Valkenburgerstraat 134B",
+    "Valkenburgerstraat 134C",
+    "Valkenburgerstraat 134D",
+    "Valkenburgerstraat 134E",
+    "Valkenburgerstraat 134F",
+    "Valkenburgerstraat 134G",
+    "Valkenburgerstraat 134K",
+    "Valkenburgerstraat 134L",
+    "Valkenburgerstraat 134M",
+    "Valkenburgerstraat 134N",
+    "Valkenburgerstraat 134P",
+    "Valkenburgerstraat 136A",
+    "Valkenburgerstraat 136C",
+    "Valkenburgerstraat 136D",
+    "Valkenburgerstraat 136G",
+    "Valkenburgerstraat 136L",
+    "Valkenburgerstraat 136M",
+    "Valkenburgerstraat 136B",
+    "Valkenburgerstraat 136E",
+    "Valkenburgerstraat 136F",
+    "Valkenburgerstraat 136K",
+    "Valkenburgerstraat 138C",
+    "Valkenburgerstraat 138D",
+    "Valkenburgerstraat 138G",
+    "Valkenburgerstraat 138A",
+    "Valkenburgerstraat 138B",
+    "Valkenburgerstraat 138E",
+    "Valkenburgerstraat 138F",
+    "Valkenburgerstraat 138K",
+    "Valkenburgerstraat 138L",
+    "Valkenburgerstraat 140A",
+    "Valkenburgerstraat 140B",
+    "Valkenburgerstraat 140C",
+    "Valkenburgerstraat 140D",
+    "Valkenburgerstraat 140E",
+    "Valkenburgerstraat 140F",
+    "Valkenburgerstraat 140G",
+    "Valkenburgerstraat 140K",
+    "Valkenburgerstraat 140L",
+    "Valkenburgerstraat 142A",
+    "Valkenburgerstraat 142B",
+    "Valkenburgerstraat 142C",
+    "Valkenburgerstraat 142D",
+    "Valkenburgerstraat 142E",
+    "Valkenburgerstraat 142F",
+    "Valkenburgerstraat 142G",
+    "Valkenburgerstraat 142K",
+    "Valkenburgerstraat 142L",
+    "Valkenburgerstraat 142M",
+    "Valkenburgerstraat 144P",
+    "Valkenburgerstraat 144R",
+    "Valkenburgerstraat 144A",
+    "Valkenburgerstraat 144B",
+    "Valkenburgerstraat 144C",
+    "Valkenburgerstraat 144D",
+    "Valkenburgerstraat 144E",
+    "Valkenburgerstraat 144F",
+    "Valkenburgerstraat 144G",
+    "Valkenburgerstraat 144K",
+    "Valkenburgerstraat 144L",
+    "Valkenburgerstraat 144M",
+    "Valkenburgerstraat 144N",
+    "Valkenburgerstraat 146"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valkenburgerstraat 130",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 2371,
+     "bagId": "0363010003763965"
+    },
+    {
+     "address": "Valkenburgerstraat 132V",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010003763969"
+    },
+    {
+     "address": "Valkenburgerstraat 132W",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010003763970"
+    },
+    {
+     "address": "Valkenburgerstraat 132G",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010003763974"
+    },
+    {
+     "address": "Valkenburgerstraat 132M",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010003763975"
+    },
+    {
+     "address": "Valkenburgerstraat 132N",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010003763976"
+    },
+    {
+     "address": "Valkenburgerstraat 132S",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010003763977"
+    },
+    {
+     "address": "Valkenburgerstraat 132T",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010003763978"
+    },
+    {
+     "address": "Valkenburgerstraat 132K",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010003763979"
+    },
+    {
+     "address": "Valkenburgerstraat 132L",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010003763980"
+    },
+    {
+     "address": "Valkenburgerstraat 132P",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010003763981"
+    },
+    {
+     "address": "Valkenburgerstraat 132R",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010003763982"
+    },
+    {
+     "address": "Valkenburgerstraat 132X",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010003763983"
+    },
+    {
+     "address": "Valkenburgerstraat 134R",
+     "use": "woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010003763984"
+    },
+    {
+     "address": "Valkenburgerstraat 134S",
+     "use": "woonfunctie",
+     "areaM2": 193,
+     "bagId": "0363010003763985"
+    },
+    {
+     "address": "Valkenburgerstraat 134L",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010003763994"
+    },
+    {
+     "address": "Valkenburgerstraat 134M",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010003763995"
+    },
+    {
+     "address": "Valkenburgerstraat 134N",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010003763996"
+    },
+    {
+     "address": "Valkenburgerstraat 134P",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010003763997"
+    },
+    {
+     "address": "Valkenburgerstraat 140L",
+     "use": "woonfunctie",
+     "areaM2": 179,
+     "bagId": "0363010003764024"
+    },
+    {
+     "address": "Valkenburgerstraat 142C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010003764027"
+    },
+    {
+     "address": "Valkenburgerstraat 142D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010003764028"
+    },
+    {
+     "address": "Valkenburgerstraat 142E",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010003764029"
+    },
+    {
+     "address": "Valkenburgerstraat 142F",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010003764030"
+    },
+    {
+     "address": "Valkenburgerstraat 142G",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010003764031"
+    },
+    {
+     "address": "Valkenburgerstraat 142K",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010003764032"
+    },
+    {
+     "address": "Valkenburgerstraat 142L",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010003764033"
+    },
+    {
+     "address": "Valkenburgerstraat 142M",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010003764034"
+    },
+    {
+     "address": "Valkenburgerstraat 144P",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010003764035"
+    },
+    {
+     "address": "Valkenburgerstraat 144R",
+     "use": "woonfunctie",
+     "areaM2": 179,
+     "bagId": "0363010003764036"
+    },
+    {
+     "address": "Valkenburgerstraat 144C",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010003764039"
+    },
+    {
+     "address": "Valkenburgerstraat 144D",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010003764040"
+    },
+    {
+     "address": "Valkenburgerstraat 144E",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010003764041"
+    },
+    {
+     "address": "Valkenburgerstraat 144F",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010003764042"
+    },
+    {
+     "address": "Valkenburgerstraat 144G",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010003764043"
+    },
+    {
+     "address": "Valkenburgerstraat 144K",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010003764044"
+    },
+    {
+     "address": "Valkenburgerstraat 144L",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010003764045"
+    },
+    {
+     "address": "Valkenburgerstraat 144M",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010003764046"
+    },
+    {
+     "address": "Valkenburgerstraat 144N",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010003764047"
+    },
+    {
+     "address": "Valkenburgerstraat 146",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 218,
+     "bagId": "0363010003764048"
+    },
+    {
+     "address": "Valkenburgerstraat 130",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1689,
+     "bagId": "0363010012074291"
+    },
+    {
+     "address": "Valkenburgerstraat 138L",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010012074296"
+    },
+    {
+     "address": "Valkenburgerstraat 146",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 204,
+     "bagId": "0363010012074304"
+    }
+   ],
+   "units": 131,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182651",
+   "addresses": [
+    "Valkenburgerstraat 128"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valkenburgerstraat 128-H",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000869941"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170371",
+   "addresses": [
+    "Valkenburgerstraat 110A",
+    "Valkenburgerstraat 110B",
+    "Valkenburgerstraat 110C",
+    "Valkenburgerstraat 110D",
+    "Valkenburgerstraat 110E",
+    "Valkenburgerstraat 110F",
+    "Valkenburgerstraat 110G",
+    "Valkenburgerstraat 110H",
+    "Valkenburgerstraat 112B",
+    "Valkenburgerstraat 112A",
+    "Valkenburgerstraat 114A",
+    "Valkenburgerstraat 114B",
+    "Valkenburgerstraat 116B",
+    "Valkenburgerstraat 116A",
+    "Valkenburgerstraat 118A",
+    "Valkenburgerstraat 118B",
+    "Valkenburgerstraat 120A",
+    "Valkenburgerstraat 120B",
+    "Valkenburgerstraat 122B",
+    "Valkenburgerstraat 122A",
+    "Valkenburgerstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valkenburgerstraat 110A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005176"
+    },
+    {
+     "address": "Valkenburgerstraat 110B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005177"
+    },
+    {
+     "address": "Valkenburgerstraat 110C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005178"
+    },
+    {
+     "address": "Valkenburgerstraat 110D",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005179"
+    },
+    {
+     "address": "Valkenburgerstraat 110E",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005180"
+    },
+    {
+     "address": "Valkenburgerstraat 110F",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005181"
+    },
+    {
+     "address": "Valkenburgerstraat 110G",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005182"
+    },
+    {
+     "address": "Valkenburgerstraat 110H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005183"
+    },
+    {
+     "address": "Valkenburgerstraat 112B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010001005185"
+    },
+    {
+     "address": "Valkenburgerstraat 114A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001005186"
+    },
+    {
+     "address": "Valkenburgerstraat 122B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001005195"
+    },
+    {
+     "address": "Valkenburgerstraat 124",
+     "use": "bijeenkomstfunctie,logiesfunctie",
+     "areaM2": 837,
+     "bagId": "0363010001005196"
+    },
+    {
+     "address": "Valkenburgerstraat 118A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001005190"
+    },
+    {
+     "address": "Valkenburgerstraat 112A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001005184"
+    },
+    {
+     "address": "Valkenburgerstraat 120A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001005192"
+    },
+    {
+     "address": "Valkenburgerstraat 118B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001005191"
+    },
+    {
+     "address": "Valkenburgerstraat 116B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001005189"
+    },
+    {
+     "address": "Valkenburgerstraat 116A",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001005188"
+    },
+    {
+     "address": "Valkenburgerstraat 122A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010001005194"
+    },
+    {
+     "address": "Valkenburgerstraat 114B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001005187"
+    },
+    {
+     "address": "Valkenburgerstraat 120B",
+     "use": "woonfunctie",
+     "areaM2": 79,
+     "bagId": "0363010001005193"
+    }
+   ],
+   "units": 21,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2741065140,
+     "lngLat": [
+      4.9067374,
+      52.3697241
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "124",
+      "addr:postcode": "1011NA",
+      "addr:street": "Valkenburgerstraat",
+      "check_date": "2025-02-16",
+      "level": "0",
+      "name": "Ecomama",
+      "phone": "+31 20 770 9529",
+      "source": "BAG",
+      "source:date": "2017-12-30",
+      "tourism": "hostel",
+      "website": "https://www.ecomamahotel.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012246221",
+   "addresses": [
+    "Valkenburgerstraat 72",
+    "Valkenburgerstraat 76",
+    "Valkenburgerstraat 78",
+    "Valkenburgerstraat 80",
+    "Valkenburgerstraat 82",
+    "Valkenburgerstraat 84",
+    "Valkenburgerstraat 86",
+    "Valkenburgerstraat 88",
+    "Valkenburgerstraat 90",
+    "Valkenburgerstraat 102",
+    "Valkenburgerstraat 102A",
+    "Valkenburgerstraat 104",
+    "Valkenburgerstraat 104N",
+    "Valkenburgerstraat 104P",
+    "Valkenburgerstraat 104L",
+    "Valkenburgerstraat 104M",
+    "Valkenburgerstraat 104T",
+    "Valkenburgerstraat 104U",
+    "Valkenburgerstraat 104R",
+    "Valkenburgerstraat 104S",
+    "Valkenburgerstraat 104K",
+    "Valkenburgerstraat 104C",
+    "Valkenburgerstraat 104D",
+    "Valkenburgerstraat 104A",
+    "Valkenburgerstraat 104B",
+    "Valkenburgerstraat 104G",
+    "Valkenburgerstraat 104H",
+    "Valkenburgerstraat 104E",
+    "Valkenburgerstraat 104F",
+    "Valkenburgerstraat 106",
+    "Valkenburgerstraat 106C",
+    "Valkenburgerstraat 106D",
+    "Valkenburgerstraat 106A",
+    "Valkenburgerstraat 106B",
+    "Valkenburgerstraat 106T",
+    "Valkenburgerstraat 106U",
+    "Valkenburgerstraat 106R",
+    "Valkenburgerstraat 106S",
+    "Valkenburgerstraat 106V",
+    "Valkenburgerstraat 106Y",
+    "Valkenburgerstraat 106Z",
+    "Valkenburgerstraat 106W",
+    "Valkenburgerstraat 106X",
+    "Valkenburgerstraat 106G",
+    "Valkenburgerstraat 106H",
+    "Valkenburgerstraat 106E",
+    "Valkenburgerstraat 106F",
+    "Valkenburgerstraat 106K",
+    "Valkenburgerstraat 106N",
+    "Valkenburgerstraat 106P",
+    "Valkenburgerstraat 106L",
+    "Valkenburgerstraat 106M",
+    "Valkenburgerstraat 108A",
+    "Valkenburgerstraat 108B",
+    "Valkenburgerstraat 110"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valkenburgerstraat 72",
+     "use": "logiesfunctie",
+     "areaM2": 1486,
+     "bagId": "0363010000850850"
+    },
+    {
+     "address": "Valkenburgerstraat 102-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000850851"
+    },
+    {
+     "address": "Valkenburgerstraat 106-H",
+     "use": "industriefunctie",
+     "areaM2": 414,
+     "bagId": "0363010000850861"
+    },
+    {
+     "address": "Valkenburgerstraat 102A-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000967678"
+    },
+    {
+     "address": "Valkenburgerstraat 104-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000967679"
+    },
+    {
+     "address": "Valkenburgerstraat 104N",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012068478"
+    },
+    {
+     "address": "Valkenburgerstraat 104P",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012068479"
+    },
+    {
+     "address": "Valkenburgerstraat 104L",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012068480"
+    },
+    {
+     "address": "Valkenburgerstraat 104M",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012068481"
+    },
+    {
+     "address": "Valkenburgerstraat 104T",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012068482"
+    },
+    {
+     "address": "Valkenburgerstraat 104U",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010012068483"
+    },
+    {
+     "address": "Valkenburgerstraat 104R",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012068484"
+    },
+    {
+     "address": "Valkenburgerstraat 104S",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012068485"
+    },
+    {
+     "address": "Valkenburgerstraat 104K",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012068486"
+    },
+    {
+     "address": "Valkenburgerstraat 104C",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012068487"
+    },
+    {
+     "address": "Valkenburgerstraat 104D",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012068488"
+    },
+    {
+     "address": "Valkenburgerstraat 104A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012068489"
+    },
+    {
+     "address": "Valkenburgerstraat 104B",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012068490"
+    },
+    {
+     "address": "Valkenburgerstraat 104G",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012068491"
+    },
+    {
+     "address": "Valkenburgerstraat 104H",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012068492"
+    },
+    {
+     "address": "Valkenburgerstraat 104E",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012068493"
+    },
+    {
+     "address": "Valkenburgerstraat 104F",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012068494"
+    },
+    {
+     "address": "Valkenburgerstraat 106C",
+     "use": "woonfunctie",
+     "areaM2": 132,
+     "bagId": "0363010012068514"
+    },
+    {
+     "address": "Valkenburgerstraat 106D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010012068515"
+    },
+    {
+     "address": "Valkenburgerstraat 106A",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010012068516"
+    },
+    {
+     "address": "Valkenburgerstraat 106B",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010012068517"
+    },
+    {
+     "address": "Valkenburgerstraat 106T",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012068524"
+    },
+    {
+     "address": "Valkenburgerstraat 106U",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012068525"
+    },
+    {
+     "address": "Valkenburgerstraat 106R",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012068526"
+    },
+    {
+     "address": "Valkenburgerstraat 106S",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012068527"
+    },
+    {
+     "address": "Valkenburgerstraat 106V",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012068528"
+    },
+    {
+     "address": "Valkenburgerstraat 106Y",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010012068529"
+    },
+    {
+     "address": "Valkenburgerstraat 106Z",
+     "use": "woonfunctie",
+     "areaM2": 150,
+     "bagId": "0363010012068530"
+    },
+    {
+     "address": "Valkenburgerstraat 106W",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010012068531"
+    },
+    {
+     "address": "Valkenburgerstraat 106X",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012068532"
+    },
+    {
+     "address": "Valkenburgerstraat 106G",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010012068533"
+    },
+    {
+     "address": "Valkenburgerstraat 106H",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012068534"
+    },
+    {
+     "address": "Valkenburgerstraat 106E",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010012068535"
+    },
+    {
+     "address": "Valkenburgerstraat 106F",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012068536"
+    },
+    {
+     "address": "Valkenburgerstraat 106K",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012068537"
+    },
+    {
+     "address": "Valkenburgerstraat 106N",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012068538"
+    },
+    {
+     "address": "Valkenburgerstraat 106P",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010012068539"
+    },
+    {
+     "address": "Valkenburgerstraat 106L",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012068541"
+    },
+    {
+     "address": "Valkenburgerstraat 106M",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012068543"
+    },
+    {
+     "address": "Valkenburgerstraat 108A",
+     "use": "woonfunctie",
+     "areaM2": 121,
+     "bagId": "0363010012069106"
+    },
+    {
+     "address": "Valkenburgerstraat 108B",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010012069107"
+    },
+    {
+     "address": "Valkenburgerstraat 110",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 646,
+     "bagId": "0363010012069108"
+    },
+    {
+     "address": "Valkenburgerstraat 102",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 290,
+     "bagId": "0363010012069109"
+    },
+    {
+     "address": "Valkenburgerstraat 88",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010012098877"
+    },
+    {
+     "address": "Valkenburgerstraat 86",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012098878"
+    },
+    {
+     "address": "Valkenburgerstraat 84",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012098879"
+    },
+    {
+     "address": "Valkenburgerstraat 82",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012098880"
+    },
+    {
+     "address": "Valkenburgerstraat 80",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012098881"
+    },
+    {
+     "address": "Valkenburgerstraat 78",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010012098882"
+    },
+    {
+     "address": "Valkenburgerstraat 90",
+     "use": "logiesfunctie",
+     "areaM2": 3464,
+     "bagId": "0363010012098884"
+    },
+    {
+     "address": "Valkenburgerstraat 76",
+     "use": "logiesfunctie",
+     "areaM2": 3793,
+     "bagId": "0363010012098885"
+    }
+   ],
+   "units": 68,
+   "osm": [
+    {
+     "type": "node",
+     "id": 5312471741,
+     "lngLat": [
+      4.9070255,
+      52.3698323
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "90",
+      "addr:postcode": "1011LZ",
+      "addr:street": "Valkenburgerstraat",
+      "branch": "Amsterdam Waterlooplein",
+      "brand": "Motel One",
+      "brand:website": "https://www.motel-one.com",
+      "brand:wikidata": "Q391080",
+      "check_date": "2026-03-06",
+      "internet_access": "wlan",
+      "internet_access:fee": "no",
+      "name": "Motel One",
+      "phone": "+31 20 820 7300",
+      "smoking": "outside",
+      "source": "BAG",
+      "source:date": "2017-12-30",
+      "stars": "4",
+      "tourism": "hotel",
+      "website": "https://www.motel-one.com/nl/hotels/amsterdam/hotel-amsterdam-waterlooplein/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 5312471833,
+     "lngLat": [
+      4.9072718,
+      52.3699235
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "76",
+      "addr:postcode": "1011LZ",
+      "addr:street": "Valkenburgerstraat",
+      "check_date": "2024-12-05",
+      "name": "Monet Garden Hotel",
+      "phone": "+31 20 2111418",
+      "source": "BAG",
+      "source:date": "2017-12-30",
+      "tourism": "hotel",
+      "website": "https://www.monetgardenhotelamsterdam.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165617",
+   "addresses": [
+    "Valkenburgerstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valkenburgerstraat 68",
+     "use": "logiesfunctie",
+     "areaM2": 4338,
+     "bagId": "0363010000996923"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170566",
+   "addresses": [
+    "Valkenburgerstraat 22A",
+    "Valkenburgerstraat 22B",
+    "Valkenburgerstraat 22C",
+    "Valkenburgerstraat 22D",
+    "Valkenburgerstraat 22E",
+    "Valkenburgerstraat 22F",
+    "Valkenburgerstraat 22G",
+    "Valkenburgerstraat 22H",
+    "Valkenburgerstraat 22K",
+    "Valkenburgerstraat 22L",
+    "Valkenburgerstraat 22M",
+    "Valkenburgerstraat 24",
+    "Valkenburgerstraat 26A",
+    "Valkenburgerstraat 26B",
+    "Valkenburgerstraat 26C",
+    "Valkenburgerstraat 26D",
+    "Valkenburgerstraat 26E",
+    "Valkenburgerstraat 26F",
+    "Valkenburgerstraat 26H",
+    "Valkenburgerstraat 26K",
+    "Valkenburgerstraat 26L",
+    "Valkenburgerstraat 26M",
+    "Valkenburgerstraat 26G",
+    "Valkenburgerstraat 28",
+    "Valkenburgerstraat 30A",
+    "Valkenburgerstraat 30B",
+    "Valkenburgerstraat 30C",
+    "Valkenburgerstraat 30D",
+    "Valkenburgerstraat 30E",
+    "Valkenburgerstraat 30F",
+    "Valkenburgerstraat 30G",
+    "Valkenburgerstraat 30H",
+    "Valkenburgerstraat 30K",
+    "Valkenburgerstraat 30L",
+    "Valkenburgerstraat 30M",
+    "Valkenburgerstraat 30N",
+    "Valkenburgerstraat 32A",
+    "Valkenburgerstraat 32B",
+    "Valkenburgerstraat 34B",
+    "Valkenburgerstraat 34C",
+    "Valkenburgerstraat 34D",
+    "Valkenburgerstraat 34E",
+    "Valkenburgerstraat 34A",
+    "Valkenburgerstraat 36A",
+    "Valkenburgerstraat 36B",
+    "Valkenburgerstraat 36C",
+    "Valkenburgerstraat 36D",
+    "Valkenburgerstraat 36E",
+    "Valkenburgerstraat 38A",
+    "Valkenburgerstraat 38B",
+    "Valkenburgerstraat 38D",
+    "Valkenburgerstraat 38C",
+    "Valkenburgerstraat 38E",
+    "Valkenburgerstraat 40A",
+    "Valkenburgerstraat 40B",
+    "Valkenburgerstraat 40C",
+    "Valkenburgerstraat 40D",
+    "Valkenburgerstraat 40E",
+    "Valkenburgerstraat 42A",
+    "Valkenburgerstraat 42B",
+    "Valkenburgerstraat 42C",
+    "Valkenburgerstraat 42D",
+    "Valkenburgerstraat 42E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Valkenburgerstraat 22A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004140"
+    },
+    {
+     "address": "Valkenburgerstraat 22B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004145"
+    },
+    {
+     "address": "Valkenburgerstraat 22C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004146"
+    },
+    {
+     "address": "Valkenburgerstraat 22D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004147"
+    },
+    {
+     "address": "Valkenburgerstraat 22E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004148"
+    },
+    {
+     "address": "Valkenburgerstraat 22F",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004149"
+    },
+    {
+     "address": "Valkenburgerstraat 22G",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004150"
+    },
+    {
+     "address": "Valkenburgerstraat 22H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004151"
+    },
+    {
+     "address": "Valkenburgerstraat 22K",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004153"
+    },
+    {
+     "address": "Valkenburgerstraat 22L",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004154"
+    },
+    {
+     "address": "Valkenburgerstraat 22M",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001004155"
+    },
+    {
+     "address": "Valkenburgerstraat 24",
+     "use": "kantoorfunctie",
+     "areaM2": 916,
+     "bagId": "0363010001004156"
+    },
+    {
+     "address": "Valkenburgerstraat 26A",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004157"
+    },
+    {
+     "address": "Valkenburgerstraat 26B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004158"
+    },
+    {
+     "address": "Valkenburgerstraat 26C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004159"
+    },
+    {
+     "address": "Valkenburgerstraat 26D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004160"
+    },
+    {
+     "address": "Valkenburgerstraat 26E",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004161"
+    },
+    {
+     "address": "Valkenburgerstraat 26F",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004162"
+    },
+    {
+     "address": "Valkenburgerstraat 26H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004164"
+    },
+    {
+     "address": "Valkenburgerstraat 26K",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010001004165"
+    },
+    {
+     "address": "Valkenburgerstraat 26L",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004166"
+    },
+    {
+     "address": "Valkenburgerstraat 26M",
+     "use": "woonfunctie",
+     "areaM2": 157,
+     "bagId": "0363010001004167"
+    },
+    {
+     "address": "Valkenburgerstraat 28",
+     "use": "industriefunctie",
+     "areaM2": 1285,
+     "bagId": "0363010001004168"
+    },
+    {
+     "address": "Valkenburgerstraat 30A",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010001004169"
+    },
+    {
+     "address": "Valkenburgerstraat 30B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004170"
+    },
+    {
+     "address": "Valkenburgerstraat 30C",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004171"
+    },
+    {
+     "address": "Valkenburgerstraat 30D",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004172"
+    },
+    {
+     "address": "Valkenburgerstraat 30E",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004173"
+    },
+    {
+     "address": "Valkenburgerstraat 30F",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004174"
+    },
+    {
+     "address": "Valkenburgerstraat 30G",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004175"
+    },
+    {
+     "address": "Valkenburgerstraat 30H",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004176"
+    },
+    {
+     "address": "Valkenburgerstraat 30K",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004177"
+    },
+    {
+     "address": "Valkenburgerstraat 30L",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001004178"
+    },
+    {
+     "address": "Valkenburgerstraat 30M",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001004179"
+    },
+    {
+     "address": "Valkenburgerstraat 30N",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001004180"
+    },
+    {
+     "address": "Valkenburgerstraat 32A",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001004227"
+    },
+    {
+     "address": "Valkenburgerstraat 32B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001004228"
+    },
+    {
+     "address": "Valkenburgerstraat 34B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001004230"
+    },
+    {
+     "address": "Valkenburgerstraat 34C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001004231"
+    },
+    {
+     "address": "Valkenburgerstraat 34D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001004232"
+    },
+    {
+     "address": "Valkenburgerstraat 34E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001004233"
+    },
+    {
+     "address": "Valkenburgerstraat 36A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001004234"
+    },
+    {
+     "address": "Valkenburgerstraat 36B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001004235"
+    },
+    {
+     "address": "Valkenburgerstraat 36C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001004236"
+    },
+    {
+     "address": "Valkenburgerstraat 36D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001004237"
+    },
+    {
+     "address": "Valkenburgerstraat 36E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001004238"
+    },
+    {
+     "address": "Valkenburgerstraat 38A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001004239"
+    },
+    {
+     "address": "Valkenburgerstraat 38B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001004240"
+    },
+    {
+     "address": "Valkenburgerstraat 38D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001004242"
+    },
+    {
+     "address": "Valkenburgerstraat 38C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001004244"
+    },
+    {
+     "address": "Valkenburgerstraat 38E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001004246"
+    },
+    {
+     "address": "Valkenburgerstraat 40A",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001004248"
+    },
+    {
+     "address": "Valkenburgerstraat 40B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001004250"
+    },
+    {
+     "address": "Valkenburgerstraat 40C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001004252"
+    },
+    {
+     "address": "Valkenburgerstraat 40D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001004253"
+    },
+    {
+     "address": "Valkenburgerstraat 40E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001004254"
+    },
+    {
+     "address": "Valkenburgerstraat 42A",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001004255"
+    },
+    {
+     "address": "Valkenburgerstraat 42B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001004259"
+    },
+    {
+     "address": "Valkenburgerstraat 42C",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010001004260"
+    },
+    {
+     "address": "Valkenburgerstraat 42D",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010001004261"
+    },
+    {
+     "address": "Valkenburgerstraat 42E",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010001004262"
+    },
+    {
+     "address": "Valkenburgerstraat 26G",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010001004163"
+    },
+    {
+     "address": "Valkenburgerstraat 34A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010001004229"
+    }
+   ],
+   "units": 63,
+   "osm": [
+    {
+     "type": "node",
+     "id": 441674929,
+     "lngLat": [
+      4.9075666,
+      52.3703348
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "68",
+      "addr:postcode": "1011LZ",
+      "addr:street": "Valkenburgerstraat",
+      "branch": "Amsterdam Centre Stopera",
+      "brand": "Ibis",
+      "brand:website": "https://www.ibis.com",
+      "brand:wikidata": "Q920166",
+      "check_date": "2026-03-06",
+      "internet_access": "wlan",
+      "name": "Ibis",
+      "phone": "+31 20 721 9173",
+      "stars": "3",
+      "toilets:wheelchair": "yes",
+      "tourism": "hotel",
+      "website": "https://www.ibis.com/nl/hotel-3044-ibis-amsterdam-centre-stopera/index.shtml#overview",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 2741065328,
+     "lngLat": [
+      4.9083779,
+      52.370341
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1011LZ",
+      "addr:street": "Valkenburgerstraat",
+      "branch": "Amsterdam - City Hall",
+      "brand": "Holiday Inn Express",
+      "brand:wikidata": "Q5880423",
+      "check_date": "2024-12-05",
+      "email": "Reservations.amsterdamch@hiex-hotels.nl",
+      "name": "Holiday Inn Express",
+      "phone": "+31 20 2156110",
+      "source": "BAG",
+      "source:date": "2014-03-24",
+      "stars": "2",
+      "tourism": "hotel",
+      "website": "https://www.ihg.com/holidayinnexpress/hotels/nl/nl/amsterdam/amsch/hoteldetail"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.9
+    },
+    {
+     "type": "node",
+     "id": 2741066386,
+     "lngLat": [
+      4.9082737,
+      52.3703022
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "24",
+      "addr:postcode": "1011LZ",
+      "addr:street": "Valkenburgerstraat",
+      "check_date": "2026-02-07",
+      "email": "receptieamsterdam@redcross.nl",
+      "name": "Rode Kruis Amsterdam Amstelland",
+      "office": "ngo",
+      "opening_hours": "Mo-Fr 09:00-17:00",
+      "phone": "+31 20 622 6211",
+      "smoking": "no",
+      "source": "BAG;local_knowledge",
+      "source:date": "2014-03-24",
+      "website": "https://www.rodekruis.nl/amsterdam-amstelland/",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

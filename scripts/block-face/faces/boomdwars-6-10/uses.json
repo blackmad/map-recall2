@@ -1,0 +1,112 @@
+{
+ "street": "Eerste Boomdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173030",
+   "addresses": [
+    "Eerste Boomdwarsstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 10-H",
+     "use": "winkelfunctie",
+     "areaM2": 72,
+     "bagId": "0363010001018098"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226750285,
+     "lngLat": [
+      4.8845465,
+      52.3793359
+     ],
+     "tags": {
+      "check_date": "2026-04-24",
+      "name": "OJAI",
+      "shop": "beauty"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172942",
+   "addresses": [
+    "Eerste Boomdwarsstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 8-H",
+     "use": "industriefunctie",
+     "areaM2": 41,
+     "bagId": "0363010000544041"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226730130,
+     "lngLat": [
+      4.8845112,
+      52.3793697
+     ],
+     "tags": {
+      "check_date": "2026-04-24",
+      "name": "Ditjes & Datjes",
+      "shop": "antiques"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172941",
+   "addresses": [
+    "Eerste Boomdwarsstraat 6A",
+    "Eerste Boomdwarsstraat 6B",
+    "Eerste Boomdwarsstraat 6C",
+    "Eerste Boomdwarsstraat 6D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Boomdwarsstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000544037"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000544038"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000544039"
+    },
+    {
+     "address": "Eerste Boomdwarsstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000544040"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

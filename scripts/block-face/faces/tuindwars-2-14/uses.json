@@ -1,0 +1,301 @@
+{
+ "street": "Tweede Tuindwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172878",
+   "addresses": [
+    "Tweede Tuindwarsstraat 14",
+    "Tweede Tuindwarsstraat 14A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 14-H",
+     "use": "winkelfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000977681"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 14A-H",
+     "use": "kantoorfunctie",
+     "areaM2": 1,
+     "bagId": "0363010001015032"
+    }
+   ],
+   "units": 8,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2631200752,
+     "lngLat": [
+      4.881768,
+      52.3770366
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "14",
+      "addr:postcode": "1015RZ",
+      "addr:street": "Tweede Tuindwarsstraat",
+      "amenity": "restaurant",
+      "cuisine": "pizza",
+      "diet:vegan": "no",
+      "diet:vegetarian": "yes",
+      "name": "La Perla",
+      "opening_hours": "Mo-Su 17:00-22:00",
+      "website": "https://pizzaperla.nl",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172898",
+   "addresses": [
+    "Tweede Tuindwarsstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 12-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 225,
+     "bagId": "0363010000553932"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747844804,
+     "lngLat": [
+      4.8818071,
+      52.3771027
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "La Fiorita"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172672",
+   "addresses": [
+    "Tweede Tuindwarsstraat 10A",
+    "Tweede Tuindwarsstraat 10B",
+    "Tweede Tuindwarsstraat 10C",
+    "Tweede Tuindwarsstraat 10D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 10A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 147,
+     "bagId": "0363010000949699"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000949701"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000949702"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 10D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000949703"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747853791,
+     "lngLat": [
+      4.8817797,
+      52.3771494
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "name": "Bar Pif"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172673",
+   "addresses": [
+    "Tweede Tuindwarsstraat 8C",
+    "Tweede Tuindwarsstraat 8B",
+    "Tweede Tuindwarsstraat 8A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 8C",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010001014259"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 94,
+     "bagId": "0363010001014258"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010001014257"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747843464,
+     "lngLat": [
+      4.8817458,
+      52.3772047
+     ],
+     "tags": {
+      "name": "Oogst",
+      "opening_hours": "Tu,Th-Sa 11:00-17:45",
+      "shop": "jewelry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172674",
+   "addresses": [
+    "Tweede Tuindwarsstraat 6A",
+    "Tweede Tuindwarsstraat 6B",
+    "Tweede Tuindwarsstraat 6C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000553921"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000553922"
+    },
+    {
+     "address": "Tweede Tuindwarsstraat 6C",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000553923"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747811654,
+     "lngLat": [
+      4.8817289,
+      52.3772494
+     ],
+     "tags": {
+      "name": "Kimzou",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172676",
+   "addresses": [
+    "Tweede Tuindwarsstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 4-H",
+     "use": "winkelfunctie",
+     "areaM2": 111,
+     "bagId": "0363010000553917"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747827418,
+     "lngLat": [
+      4.8816897,
+      52.3773021
+     ],
+     "tags": {
+      "name": "What Art Can Do",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172876",
+   "addresses": [
+    "Tweede Tuindwarsstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Tuindwarsstraat 2-H",
+     "use": "winkelfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000553911"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11237949683,
+     "lngLat": [
+      4.8816567,
+      52.3773506
+     ],
+     "tags": {
+      "name": "Second Hand by Sam Sam",
+      "second_hand": "only",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170171",
+   "addresses": [
+    "Anjeliersstraat 428",
+    "Anjeliersstraat 430",
+    "Anjeliersstraat 432",
+    "Anjeliersstraat 434"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 430",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000570007"
+    },
+    {
+     "address": "Anjeliersstraat 432",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000570008"
+    },
+    {
+     "address": "Anjeliersstraat 434",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000570009"
+    },
+    {
+     "address": "Anjeliersstraat 428",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000993700"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170172",
+   "addresses": [
+    "Anjeliersstraat 418",
+    "Anjeliersstraat 420",
+    "Anjeliersstraat 422",
+    "Anjeliersstraat 426"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 418",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000570000"
+    },
+    {
+     "address": "Anjeliersstraat 420",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000570001"
+    },
+    {
+     "address": "Anjeliersstraat 422",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000570002"
+    },
+    {
+     "address": "Anjeliersstraat 426",
+     "use": "woonfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000570004"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

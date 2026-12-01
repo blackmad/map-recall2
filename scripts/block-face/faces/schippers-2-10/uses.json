@@ -1,0 +1,126 @@
+{
+ "street": "Schippersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012239268",
+   "addresses": [
+    "Schippersstraat 10",
+    "Schippersstraat 10A",
+    "Schippersstraat 10B",
+    "Schippersstraat 10C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schippersstraat 10",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010000941199"
+    },
+    {
+     "address": "Schippersstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010011872050"
+    },
+    {
+     "address": "Schippersstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010011872051"
+    },
+    {
+     "address": "Schippersstraat 10C",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010011872052"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571682",
+   "addresses": [
+    "Schippersstraat 6C",
+    "Schippersstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schippersstraat 8-H",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000807256"
+    },
+    {
+     "address": "Schippersstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012062608"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012239608",
+   "addresses": [
+    "Schippersstraat 6",
+    "Schippersstraat 6B",
+    "Schippersstraat 6A",
+    "Schippersstraat 6C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schippersstraat 6",
+     "use": "industriefunctie",
+     "areaM2": 62,
+     "bagId": "0363010000807248"
+    },
+    {
+     "address": "Schippersstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010012065723"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181938",
+   "addresses": [
+    "Schippersstraat 4"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schippersstraat 4",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000637890"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012181937",
+   "addresses": [
+    "Schippersstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Schippersstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010001166079"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

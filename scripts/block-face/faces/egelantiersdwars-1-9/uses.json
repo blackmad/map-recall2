@@ -1,0 +1,222 @@
+{
+ "street": "Tweede Egelantiersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172588",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 1",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000550309"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1590664278,
+     "lngLat": [
+      4.8820991,
+      52.3769511
+     ],
+     "tags": {
+      "amenity": "cafe",
+      "name": "Tom's bread & more"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172587",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 3",
+     "use": "winkelfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000550311"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720887312,
+     "lngLat": [
+      4.8819791,
+      52.3768248
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1015SC",
+      "addr:street": "Tweede Egelantiersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2023-08-27",
+      "cuisine": "italian_pizza",
+      "name": "Assaggi",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    },
+    {
+     "type": "node",
+     "id": 11747855884,
+     "lngLat": [
+      4.8821022,
+      52.3768869
+     ],
+     "tags": {
+      "name": "Serekunda",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172592",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 5A",
+    "Tweede Egelantiersdwarsstraat 5B",
+    "Tweede Egelantiersdwarsstraat 5C",
+    "Tweede Egelantiersdwarsstraat 5D",
+    "Tweede Egelantiersdwarsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 5A",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000550313"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 5B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000550314"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 5C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000550315"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 5D",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000550316"
+    },
+    {
+     "address": "Tweede Egelantiersdwarsstraat 7",
+     "use": "winkelfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000550318"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720887312,
+     "lngLat": [
+      4.8819791,
+      52.3768248
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1015SC",
+      "addr:street": "Tweede Egelantiersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2023-08-27",
+      "cuisine": "italian_pizza",
+      "name": "Assaggi",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    },
+    {
+     "type": "node",
+     "id": 3555881382,
+     "lngLat": [
+      4.8821372,
+      52.3768464
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "7",
+      "addr:postcode": "1015SB",
+      "addr:street": "Tweede Egelantiersdwarsstraat",
+      "check_date": "2023-08-27",
+      "name": "Vindit Vintage",
+      "opening_hours": "Mo-Sa 10:30-18:30",
+      "operator": "Vindit",
+      "phone": "+31 6 38396106",
+      "shop": "clothes",
+      "website": "https://www.vindit.nl/",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172584",
+   "addresses": [
+    "Tweede Egelantiersdwarsstraat 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Egelantiersdwarsstraat 9-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000550322"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11747851605,
+     "lngLat": [
+      4.8821556,
+      52.3768053
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "mexican",
+      "name": "Rosario"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

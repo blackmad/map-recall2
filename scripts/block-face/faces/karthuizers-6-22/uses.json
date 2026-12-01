@@ -1,0 +1,213 @@
+{
+ "street": "Karthuizersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173428",
+   "addresses": [
+    "Karthuizersstraat 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 22",
+     "use": "woonfunctie",
+     "areaM2": 116,
+     "bagId": "0363010003684113"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173429",
+   "addresses": [
+    "Karthuizersstraat 20"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 20-H",
+     "use": "woonfunctie",
+     "areaM2": 27,
+     "bagId": "0363010000699013"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173235",
+   "addresses": [
+    "Karthuizersstraat 20A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 20A",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000699009"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169489",
+   "addresses": [
+    "Karthuizersstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 16",
+     "use": "woonfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000868020"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173237",
+   "addresses": [
+    "Karthuizersstraat 14A",
+    "Karthuizersstraat 14B",
+    "Karthuizersstraat 14C",
+    "Karthuizersstraat 14D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 14A",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000699001"
+    },
+    {
+     "address": "Karthuizersstraat 14B",
+     "use": "woonfunctie",
+     "areaM2": 29,
+     "bagId": "0363010000699002"
+    },
+    {
+     "address": "Karthuizersstraat 14C",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001025886"
+    },
+    {
+     "address": "Karthuizersstraat 14D",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010001025887"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173425",
+   "addresses": [
+    "Karthuizersstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010001019870"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173426",
+   "addresses": [
+    "Karthuizersstraat 10A",
+    "Karthuizersstraat 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 10A",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010011004852"
+    },
+    {
+     "address": "Karthuizersstraat 10B",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010011004853"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173427",
+   "addresses": [
+    "Karthuizersstraat 6A",
+    "Karthuizersstraat 6B",
+    "Karthuizersstraat 6C",
+    "Karthuizersstraat 6E",
+    "Karthuizersstraat 6F",
+    "Karthuizersstraat 6D",
+    "Karthuizersstraat 8"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersplantsoen 4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 51,
+     "bagId": "0363010001015753"
+    },
+    {
+     "address": "Karthuizersstraat 6A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001015790"
+    },
+    {
+     "address": "Karthuizersstraat 6B",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010001015791"
+    },
+    {
+     "address": "Karthuizersstraat 6C",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001015792"
+    },
+    {
+     "address": "Karthuizersstraat 6E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001015797"
+    },
+    {
+     "address": "Karthuizersstraat 6F",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010001015801"
+    },
+    {
+     "address": "Karthuizersstraat 8",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001015804"
+    },
+    {
+     "address": "Karthuizersstraat 6D",
+     "use": "woonfunctie",
+     "areaM2": 85,
+     "bagId": "0363010001015793"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

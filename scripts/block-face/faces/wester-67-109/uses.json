@@ -1,0 +1,574 @@
+{
+ "street": "Westerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172739",
+   "addresses": [
+    "Westerstraat 67"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 67-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000866138"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11219719180,
+     "lngLat": [
+      4.884874,
+      52.378533
+     ],
+     "tags": {
+      "check_date": "2026-04-24",
+      "name": "Mechanisch Speelgoed",
+      "opening_hours": "Mo-Sa 10:00-18:00; Su 12:00-17:00",
+      "shop": "toys"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11727009959,
+     "lngLat": [
+      4.8848387,
+      52.3785736
+     ],
+     "tags": {
+      "amenity": "waste_basket"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    },
+    {
+     "type": "node",
+     "id": 11727009960,
+     "lngLat": [
+      4.8848635,
+      52.3785779
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "12",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3.5
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172109",
+   "addresses": [
+    "Westerstraat 69A",
+    "Westerstraat 69B",
+    "Westerstraat 69C",
+    "Westerstraat 69D",
+    "Westerstraat 69E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 69A",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000866142"
+    },
+    {
+     "address": "Westerstraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000866143"
+    },
+    {
+     "address": "Westerstraat 69C",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000866144"
+    },
+    {
+     "address": "Westerstraat 69D",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000866145"
+    },
+    {
+     "address": "Westerstraat 69E",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000866146"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172108",
+   "addresses": [
+    "Westerstraat 73"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 73",
+     "use": "woonfunctie",
+     "areaM2": 143,
+     "bagId": "0363010000866153"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11727019378,
+     "lngLat": [
+      4.8846507,
+      52.3785315
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.7
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169188",
+   "addresses": [
+    "Westerstraat 75"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 36-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000569809"
+    },
+    {
+     "address": "Westerstraat 75-H",
+     "use": "industriefunctie",
+     "areaM2": 264,
+     "bagId": "0363010000866158"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169230",
+   "addresses": [
+    "Westerstraat 77"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 77-H",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001020156"
+    },
+    {
+     "address": "Westerstraat 77-O",
+     "use": "industriefunctie",
+     "areaM2": 106,
+     "bagId": "0363010001020157"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1588285553,
+     "lngLat": [
+      4.8845361,
+      52.3784914
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "75",
+      "addr:postcode": "1015LW",
+      "addr:street": "Westerstraat",
+      "amenity": "atm",
+      "brand": "Geldmaat",
+      "brand:wikidata": "Q74051230",
+      "brand:wikipedia": "nl:Geldmaat",
+      "cash_in": "yes",
+      "cash_in:notes": "yes",
+      "cash_out": "yes",
+      "cash_out:notes": "yes",
+      "check_date": "2026-04-24",
+      "covered": "no",
+      "description": "Geld opnemen en storten",
+      "indoor": "no",
+      "name": "Geldmaat",
+      "opening_hours": "Mo-Su 07:00-23:00",
+      "operator": "Geldmaat",
+      "operator:wikidata": "Q74051230",
+      "panoramax": "c2ebd6db-4e3d-4d84-9c6e-d2250696efc3",
+      "ref": "1015001",
+      "speech_output": "yes",
+      "website": "https://locatiewijzer.geldmaat.nl/nl/location/1015001",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 0.7
+    },
+    {
+     "type": "node",
+     "id": 11219720429,
+     "lngLat": [
+      4.8845034,
+      52.3784595
+     ],
+     "tags": {
+      "name": "La maison de sophie",
+      "opening_hours": "Mo 13:00-18:00; Tu-Fr 11:00-18:00; Sa 11:00-17:00; Su 12:00-17:00",
+      "panoramax": "fef2f118-ae3a-4f06-80a1-dea2a79a2b1a",
+      "shop": "clothes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169187",
+   "addresses": [
+    "Westerstraat 79",
+    "Westerstraat 81",
+    "Westerstraat 83",
+    "Westerstraat 85"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 79-H",
+     "use": "winkelfunctie",
+     "areaM2": 569,
+     "bagId": "0363010000866177"
+    },
+    {
+     "address": "Westerstraat 81-H",
+     "use": "winkelfunctie",
+     "areaM2": 1,
+     "bagId": "0363010011214886"
+    }
+   ],
+   "units": 14,
+   "osm": [
+    {
+     "type": "node",
+     "id": 34044751,
+     "lngLat": [
+      4.8844536,
+      52.3784456
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "79",
+      "addr:postcode": "1015LW",
+      "addr:street": "Westerstraat",
+      "brand": "Albert Heijn",
+      "brand:wikidata": "Q1653985",
+      "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+      "check_date": "2026-01-13",
+      "name": "Albert Heijn",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "panoramax": "44fa29e7-812d-446c-a133-2fae247dc80c",
+      "payment:mastercard": "yes",
+      "payment:visa": "yes",
+      "phone": "+31 20 623 6852",
+      "ref": "1482",
+      "shop": "supermarket",
+      "toilets:wheelchair": "no",
+      "website": "https://www.ah.nl/winkel/1482",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169459",
+   "addresses": [
+    "Westerstraat 87"
+   ],
+   "groundUnits": [],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169458",
+   "addresses": [
+    "Westerstraat 91"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 91-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000866204"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10994456804,
+     "lngLat": [
+      4.8840418,
+      52.3783707
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2026-04-24",
+      "cuisine": "thai",
+      "indoor_seating": "yes",
+      "name": "Ko Chang",
+      "opening_hours": "We-Mo 16:30-21:30",
+      "outdoor_seating": "yes",
+      "panoramax": "70716438-0181-405d-9b63-76665dcb53fa"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169461",
+   "addresses": [
+    "Westerstraat 93D",
+    "Westerstraat 93B",
+    "Westerstraat 93C",
+    "Westerstraat 93A",
+    "Westerstraat 95"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 95",
+     "use": "winkelfunctie",
+     "areaM2": 134,
+     "bagId": "0363010000866216"
+    },
+    {
+     "address": "Westerstraat 93D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000866215"
+    },
+    {
+     "address": "Westerstraat 93B",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000866213"
+    },
+    {
+     "address": "Westerstraat 93C",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000866214"
+    },
+    {
+     "address": "Westerstraat 93A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000866212"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1590664270,
+     "lngLat": [
+      4.8839042,
+      52.3783396
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "95-97",
+      "addr:postcode": "1015LX",
+      "addr:street": "Westerstraat",
+      "brand": "Etos",
+      "brand:website": "https://www.etos.nl/",
+      "brand:wikidata": "Q2609459",
+      "brand:wikipedia": "nl:Etos",
+      "check_date": "2025-06-16",
+      "name": "Etos",
+      "opening_hours": "Mo-Fr 09:00-20:00; Sa 09:00-18:00; Su 12:00-18:00",
+      "panoramax": "527e7f69-e051-48e8-a6c5-7d362b8fea54",
+      "payment:cash": "yes",
+      "phone": "+31 20 626 8666",
+      "shop": "chemist",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169460",
+   "addresses": [
+    "Westerstraat 97",
+    "Westerstraat 99B",
+    "Westerstraat 99C",
+    "Westerstraat 99A",
+    "Westerstraat 99D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 97",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000866217"
+    },
+    {
+     "address": "Westerstraat 99B",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000866222"
+    },
+    {
+     "address": "Westerstraat 99C",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000866223"
+    },
+    {
+     "address": "Westerstraat 99A",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000866221"
+    },
+    {
+     "address": "Westerstraat 99D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000866224"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11726987886,
+     "lngLat": [
+      4.8838206,
+      52.3783811
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "20",
+      "covered": "no",
+      "panoramax": "9cc2463c-6ef5-4982-8311-66a5e284620f"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169462",
+   "addresses": [
+    "Westerstraat 103",
+    "Westerstraat 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 103-H",
+     "use": "winkelfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000866226"
+    },
+    {
+     "address": "Westerstraat 105-H",
+     "use": "winkelfunctie",
+     "areaM2": 141,
+     "bagId": "0363010000967877"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174318",
+   "addresses": [
+    "Westerstraat 107"
+   ],
+   "groundUnits": [
+    {
+     "address": "Westerstraat 107-H",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000866237"
+    },
+    {
+     "address": "Westerstraat 107-O",
+     "use": "winkelfunctie",
+     "areaM2": 102,
+     "bagId": "0363010012122949"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11006113020,
+     "lngLat": [
+      4.8835834,
+      52.3782928
+     ],
+     "tags": {
+      "check_date": "2025-06-16",
+      "name": "G&W GezondheidsWinkel",
+      "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:00-17:00; Su off",
+      "shop": "chemist"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11727003271,
+     "lngLat": [
+      4.8835195,
+      52.3783232
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "wall_loops",
+      "capacity": "10",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.6
+    }
+   ]
+  }
+ ]
+}

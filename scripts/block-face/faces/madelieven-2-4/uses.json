@@ -1,0 +1,83 @@
+{
+ "street": "Madelievenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168235",
+   "addresses": [
+    "Madelievenstraat 4B",
+    "Madelievenstraat 4D",
+    "Madelievenstraat 4A",
+    "Madelievenstraat 4C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Madelievenstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000732412"
+    },
+    {
+     "address": "Madelievenstraat 4D",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000732414"
+    },
+    {
+     "address": "Madelievenstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 31,
+     "bagId": "0363010000732411"
+    },
+    {
+     "address": "Madelievenstraat 4C",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000732413"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174801",
+   "addresses": [
+    "Madelievenstraat 2A",
+    "Madelievenstraat 2C",
+    "Madelievenstraat 2B",
+    "Madelievenstraat 2D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Madelievenstraat 2A",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000732406"
+    },
+    {
+     "address": "Madelievenstraat 2C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010000732408"
+    },
+    {
+     "address": "Madelievenstraat 2B",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000732407"
+    },
+    {
+     "address": "Madelievenstraat 2D",
+     "use": "woonfunctie",
+     "areaM2": 90,
+     "bagId": "0363010000732409"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

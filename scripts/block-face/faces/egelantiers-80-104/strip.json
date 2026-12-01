@@ -1,0 +1,119 @@
+{
+ "face": "egelantiers-80-104",
+ "image": "staging/block-face/egelantiers-80-104/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 2270,
+ "height": 574,
+ "groundNAP": 0.475,
+ "heightM": 14.34,
+ "frame": {
+  "midRD": [
+   120674.2528125,
+   487784.815875
+  ],
+  "uRD": [
+   0.941779330878177,
+   0.3362316045981595
+  ],
+  "nRD": [
+   0.3362316045981595,
+   -0.941779330878177
+  ]
+ },
+ "x0M": -31.78,
+ "x1M": 24.97,
+ "date": "2024-12-16",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012168897",
+   "x0M": -31.78,
+   "x1M": -13.02,
+   "px": [
+    0,
+    750
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012174230",
+   "x0M": -13.02,
+   "x1M": 5.74,
+   "px": [
+    750,
+    1500
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012173702",
+   "x0M": 5.74,
+   "x1M": 10.69,
+   "px": [
+    1501,
+    1699
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012173703",
+   "x0M": 10.69,
+   "x1M": 24.97,
+   "px": [
+    1699,
+    2270
+   ],
+   "date": "2024-12-16",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2019-01-15": 0,
+  "2020-04-24": 0,
+  "2025-07-03": 0,
+  "2021-03-17": 0,
+  "2019-05-13": 0,
+  "2016-08-17": 0,
+  "2018-05-03": 0,
+  "2024-12-16": 0,
+  "2018-05-02": 0,
+  "2022-04-29": 0,
+  "2023-01-16": 0,
+  "2022-01-27": 0,
+  "2020-01-08": 0,
+  "2023-01-30": 0,
+  "2023-01-11": 0,
+  "2023-02-13": 0,
+  "2023-03-20": 0,
+  "2023-03-06": 0,
+  "2023-02-20": 0,
+  "2023-02-27": 0,
+  "2023-03-13": 0,
+  "2017-03-13": 0,
+  "2021-01-22": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012168897",
+   "0363100012174230",
+   "0363100012173702",
+   "0363100012173703"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "4 plot(s) have no panorama with a clear sight line: 168897, 174230, 173702, 173703"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

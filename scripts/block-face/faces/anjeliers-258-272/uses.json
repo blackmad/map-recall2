@@ -1,0 +1,83 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173148",
+   "addresses": [
+    "Anjeliersstraat 272"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 272",
+     "use": "industriefunctie",
+     "areaM2": 175,
+     "bagId": "0363010000570031"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173233",
+   "addresses": [
+    "Anjeliersstraat 258",
+    "Anjeliersstraat 260",
+    "Anjeliersstraat 262",
+    "Anjeliersstraat 264",
+    "Anjeliersstraat 266",
+    "Anjeliersstraat 268",
+    "Anjeliersstraat 270"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 258",
+     "use": "woonfunctie",
+     "areaM2": 97,
+     "bagId": "0363010001964202"
+    },
+    {
+     "address": "Anjeliersstraat 268",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000570029"
+    },
+    {
+     "address": "Anjeliersstraat 266",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000570028"
+    },
+    {
+     "address": "Anjeliersstraat 264",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000570027"
+    },
+    {
+     "address": "Anjeliersstraat 270",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000570030"
+    },
+    {
+     "address": "Anjeliersstraat 260",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000570025"
+    },
+    {
+     "address": "Anjeliersstraat 262",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000570026"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

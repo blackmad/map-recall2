@@ -1,0 +1,819 @@
+{
+ "street": "Nieuwe Uilenburgerstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170617",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 3A",
+    "Nieuwe Uilenburgerstraat 3B",
+    "Nieuwe Uilenburgerstraat 3C",
+    "Nieuwe Uilenburgerstraat 3D",
+    "Nieuwe Uilenburgerstraat 3E",
+    "Nieuwe Uilenburgerstraat 3F",
+    "Nieuwe Uilenburgerstraat 3K",
+    "Nieuwe Uilenburgerstraat 3L",
+    "Nieuwe Uilenburgerstraat 3M",
+    "Nieuwe Uilenburgerstraat 3N",
+    "Nieuwe Uilenburgerstraat 3P",
+    "Nieuwe Uilenburgerstraat 3R",
+    "Nieuwe Uilenburgerstraat 3S",
+    "Nieuwe Uilenburgerstraat 3T",
+    "Nieuwe Uilenburgerstraat 3U",
+    "Nieuwe Uilenburgerstraat 3V",
+    "Nieuwe Uilenburgerstraat 3W",
+    "Nieuwe Uilenburgerstraat 3X",
+    "Nieuwe Uilenburgerstraat 3H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 3A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000757989"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000757990"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3C",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000757991"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3D",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000757992"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3E",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000757993"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3F",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000757994"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3K",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000757999"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3L",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758000"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3M",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758001"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3N",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758002"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3P",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758003"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3R",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758004"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3S",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000758005"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3T",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000758006"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3U",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758007"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3V",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758008"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3W",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758009"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3X",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000758010"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 3H",
+     "use": "woonfunctie",
+     "areaM2": 123,
+     "bagId": "0363010001036339"
+    }
+   ],
+   "units": 19,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164958",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 5",
+     "use": "industriefunctie",
+     "areaM2": 650,
+     "bagId": "0363010000758011"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012182654",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 7A",
+    "Nieuwe Uilenburgerstraat 7B",
+    "Nieuwe Uilenburgerstraat 7C",
+    "Nieuwe Uilenburgerstraat 7D",
+    "Nieuwe Uilenburgerstraat 7E",
+    "Nieuwe Uilenburgerstraat 7F",
+    "Nieuwe Uilenburgerstraat 7G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000995898"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010000995899"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010000995900"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000995901"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000995903"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 7F",
+     "use": "woonfunctie",
+     "areaM2": 124,
+     "bagId": "0363010000995904"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 7G",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000995905"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571676",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 9A",
+    "Nieuwe Uilenburgerstraat 9B",
+    "Nieuwe Uilenburgerstraat 9C",
+    "Nieuwe Uilenburgerstraat 9D",
+    "Nieuwe Uilenburgerstraat 9E",
+    "Nieuwe Uilenburgerstraat 9F",
+    "Nieuwe Uilenburgerstraat 9G",
+    "Nieuwe Uilenburgerstraat 9H"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 9A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000995906"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000995907"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 9C",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000995908"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 9D",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000995909"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 9E",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000995910"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 9F",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000995912"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 9G",
+     "use": "woonfunctie",
+     "areaM2": 117,
+     "bagId": "0363010000995913"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 9H",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000995914"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012571677",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 11A",
+    "Nieuwe Uilenburgerstraat 11B",
+    "Nieuwe Uilenburgerstraat 11C",
+    "Nieuwe Uilenburgerstraat 11D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 11A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000995915"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 11B",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000995916"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 11C",
+     "use": "woonfunctie",
+     "areaM2": 126,
+     "bagId": "0363010000995917"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 11D",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000995918"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012164957",
+   "addresses": [
+    "Nieuwe Uilenburgerstraat 13A",
+    "Nieuwe Uilenburgerstraat 13B",
+    "Nieuwe Uilenburgerstraat 13C",
+    "Nieuwe Uilenburgerstraat 13D",
+    "Nieuwe Uilenburgerstraat 13E",
+    "Nieuwe Uilenburgerstraat 13G",
+    "Nieuwe Uilenburgerstraat 13H",
+    "Nieuwe Uilenburgerstraat 13K",
+    "Nieuwe Uilenburgerstraat 13L",
+    "Nieuwe Uilenburgerstraat 13M",
+    "Nieuwe Uilenburgerstraat 13N",
+    "Nieuwe Uilenburgerstraat 15A",
+    "Nieuwe Uilenburgerstraat 15B",
+    "Nieuwe Uilenburgerstraat 15C",
+    "Nieuwe Uilenburgerstraat 15D",
+    "Nieuwe Uilenburgerstraat 15E",
+    "Nieuwe Uilenburgerstraat 15F",
+    "Nieuwe Uilenburgerstraat 15G",
+    "Nieuwe Uilenburgerstraat 15H",
+    "Nieuwe Uilenburgerstraat 15K",
+    "Nieuwe Uilenburgerstraat 15L",
+    "Nieuwe Uilenburgerstraat 15M",
+    "Nieuwe Uilenburgerstraat 15N",
+    "Nieuwe Uilenburgerstraat 15P",
+    "Nieuwe Uilenburgerstraat 15R",
+    "Nieuwe Uilenburgerstraat 17A",
+    "Nieuwe Uilenburgerstraat 17B",
+    "Nieuwe Uilenburgerstraat 17C",
+    "Nieuwe Uilenburgerstraat 17D",
+    "Nieuwe Uilenburgerstraat 17E",
+    "Nieuwe Uilenburgerstraat 17F",
+    "Nieuwe Uilenburgerstraat 17G",
+    "Nieuwe Uilenburgerstraat 17H",
+    "Nieuwe Uilenburgerstraat 17K",
+    "Nieuwe Uilenburgerstraat 17L",
+    "Nieuwe Uilenburgerstraat 17M",
+    "Nieuwe Uilenburgerstraat 17N",
+    "Nieuwe Uilenburgerstraat 17P",
+    "Nieuwe Uilenburgerstraat 17R",
+    "Nieuwe Uilenburgerstraat 19A",
+    "Nieuwe Uilenburgerstraat 19B",
+    "Nieuwe Uilenburgerstraat 19C",
+    "Nieuwe Uilenburgerstraat 19D",
+    "Nieuwe Uilenburgerstraat 19E",
+    "Nieuwe Uilenburgerstraat 19F",
+    "Nieuwe Uilenburgerstraat 19G",
+    "Nieuwe Uilenburgerstraat 19H",
+    "Nieuwe Uilenburgerstraat 19K",
+    "Nieuwe Uilenburgerstraat 19L",
+    "Nieuwe Uilenburgerstraat 19M",
+    "Nieuwe Uilenburgerstraat 19N",
+    "Nieuwe Uilenburgerstraat 19P",
+    "Nieuwe Uilenburgerstraat 19R",
+    "Nieuwe Uilenburgerstraat 21A",
+    "Nieuwe Uilenburgerstraat 21B",
+    "Nieuwe Uilenburgerstraat 21C",
+    "Nieuwe Uilenburgerstraat 21D",
+    "Nieuwe Uilenburgerstraat 21E",
+    "Nieuwe Uilenburgerstraat 21F",
+    "Nieuwe Uilenburgerstraat 21G",
+    "Nieuwe Uilenburgerstraat 21H",
+    "Nieuwe Uilenburgerstraat 21K",
+    "Nieuwe Uilenburgerstraat 21L",
+    "Nieuwe Uilenburgerstraat 21M",
+    "Nieuwe Uilenburgerstraat 21N",
+    "Nieuwe Uilenburgerstraat 21P",
+    "Nieuwe Uilenburgerstraat 21R",
+    "Nieuwe Uilenburgerstraat 23A",
+    "Nieuwe Uilenburgerstraat 23B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Nieuwe Uilenburgerstraat 13A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000758015"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 13B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000758016"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 13C",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000758017"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 13D",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000758030"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 13E",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000758031"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 13G",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758033"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 13H",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758034"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 13K",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758035"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 13L",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758036"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 13M",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758037"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 13N",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758038"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000758040"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15B",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758041"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15C",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758042"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758043"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15E",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000758044"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15F",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758045"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15G",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758046"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15H",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000758047"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15K",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758048"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15L",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758049"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15M",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758050"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15N",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758051"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15P",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758052"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 15R",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000758053"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17A",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000758055"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758056"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758057"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17D",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758058"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17E",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758059"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17F",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758060"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17G",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000758061"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758062"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17K",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758063"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17L",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758064"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17M",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758065"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17N",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758066"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17P",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758067"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 17R",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758068"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000758069"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19B",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758070"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758071"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758072"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19E",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000758073"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19F",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000758074"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19G",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000758075"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19H",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000758076"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19K",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000758077"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19L",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758078"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19M",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000758079"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19N",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000758080"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19P",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000758081"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 19R",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000758082"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758083"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21B",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758084"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21C",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758085"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21D",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758092"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21E",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000758093"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21F",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000758094"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21G",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000758095"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21H",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758096"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21K",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758097"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21L",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758098"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21M",
+     "use": "woonfunctie",
+     "areaM2": 64,
+     "bagId": "0363010000758099"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21N",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000758100"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21P",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000758101"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 21R",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000758102"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 23A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758104"
+    },
+    {
+     "address": "Nieuwe Uilenburgerstraat 23B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000758105"
+    }
+   ],
+   "units": 69,
+   "osm": []
+  }
+ ]
+}

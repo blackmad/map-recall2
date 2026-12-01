@@ -1,0 +1,301 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174729",
+   "addresses": [
+    "Anjeliersstraat 504",
+    "Anjeliersstraat 506",
+    "Anjeliersstraat 508",
+    "Anjeliersstraat 510",
+    "Anjeliersstraat 512",
+    "Anjeliersstraat 514",
+    "Anjeliersstraat 516",
+    "Anjeliersstraat 518",
+    "Anjeliersstraat 520",
+    "Anjeliersstraat 522A",
+    "Anjeliersstraat 522B",
+    "Anjeliersstraat 524A",
+    "Anjeliersstraat 524B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 522A",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000949309"
+    },
+    {
+     "address": "Anjeliersstraat 524A",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000949310"
+    },
+    {
+     "address": "Anjeliersstraat 508",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000947021"
+    },
+    {
+     "address": "Anjeliersstraat 506",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000947022"
+    },
+    {
+     "address": "Anjeliersstraat 504",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000947023"
+    },
+    {
+     "address": "Anjeliersstraat 514",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000947026"
+    },
+    {
+     "address": "Anjeliersstraat 518",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000947030"
+    },
+    {
+     "address": "Anjeliersstraat 520",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000947031"
+    },
+    {
+     "address": "Lijnbaansgracht 70",
+     "use": "winkelfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000947032"
+    },
+    {
+     "address": "Lijnbaansgracht 71",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010000947033"
+    },
+    {
+     "address": "Anjeliersstraat 522B",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010000987134"
+    },
+    {
+     "address": "Anjeliersstraat 524B",
+     "use": "woonfunctie",
+     "areaM2": 33,
+     "bagId": "0363010000987135"
+    },
+    {
+     "address": "Anjeliersstraat 516",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000947029"
+    },
+    {
+     "address": "Anjeliersstraat 510",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000947028"
+    },
+    {
+     "address": "Anjeliersstraat 512",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000947027"
+    }
+   ],
+   "units": 15,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720889159,
+     "lngLat": [
+      4.8788892,
+      52.3768609
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "71",
+      "addr:postcode": "1015GX",
+      "addr:street": "Lijnbaansgracht",
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Salvatorica",
+      "opening_hours": "Mo off; Tu-Fr 17:30-22:00; Sa 12:00-22:00; Su 13:00-22:00",
+      "phone": "+31 20 758 0619",
+      "source": "BAG;survey;local knowledge",
+      "source:date": "2014-02-11",
+      "takeaway": "yes",
+      "website": "https://salvatorica.business.site"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174730",
+   "addresses": [
+    "Anjeliersstraat 488",
+    "Anjeliersstraat 490",
+    "Anjeliersstraat 492",
+    "Anjeliersstraat 494",
+    "Anjeliersstraat 496",
+    "Anjeliersstraat 498",
+    "Anjeliersstraat 500",
+    "Anjeliersstraat 502"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 498",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000947020"
+    },
+    {
+     "address": "Anjeliersstraat 500",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000947024"
+    },
+    {
+     "address": "Anjeliersstraat 494",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000570023"
+    },
+    {
+     "address": "Anjeliersstraat 488",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000570018"
+    },
+    {
+     "address": "Anjeliersstraat 492",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000570022"
+    },
+    {
+     "address": "Anjeliersstraat 490",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000570021"
+    },
+    {
+     "address": "Anjeliersstraat 502",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000947025"
+    },
+    {
+     "address": "Anjeliersstraat 496",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000947017"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174731",
+   "addresses": [
+    "Anjeliersstraat 478",
+    "Anjeliersstraat 480",
+    "Anjeliersstraat 482",
+    "Anjeliersstraat 486"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 480",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000570016"
+    },
+    {
+     "address": "Anjeliersstraat 482",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000570017"
+    },
+    {
+     "address": "Anjeliersstraat 486",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000570014"
+    },
+    {
+     "address": "Anjeliersstraat 478",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000570015"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174800",
+   "addresses": [
+    "Anjeliersstraat 470",
+    "Anjeliersstraat 470A",
+    "Anjeliersstraat 470D",
+    "Anjeliersstraat 470C",
+    "Anjeliersstraat 470B",
+    "Anjeliersstraat 476"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 470",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 416,
+     "bagId": "0363010000708778"
+    },
+    {
+     "address": "Anjeliersstraat 476",
+     "use": "industriefunctie",
+     "areaM2": 87,
+     "bagId": "0363010000713295"
+    },
+    {
+     "address": "Anjeliersstraat 470A",
+     "use": "woonfunctie",
+     "areaM2": 322,
+     "bagId": "0363010012137908"
+    },
+    {
+     "address": "Anjeliersstraat 470D",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010012137911"
+    },
+    {
+     "address": "Anjeliersstraat 470C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012137910"
+    },
+    {
+     "address": "Anjeliersstraat 470B",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010012137909"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

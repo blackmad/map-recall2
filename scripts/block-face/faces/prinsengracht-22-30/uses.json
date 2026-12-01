@@ -1,0 +1,122 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176690",
+   "addresses": [
+    "Prinsengracht 30C",
+    "Prinsengracht 30B",
+    "Prinsengracht 30A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 30C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000620069"
+    },
+    {
+     "address": "Prinsengracht 30B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000620068"
+    },
+    {
+     "address": "Prinsengracht 30A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000619976"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176691",
+   "addresses": [
+    "Prinsengracht 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 28-H",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000783725"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11434540509,
+     "lngLat": [
+      4.8863036,
+      52.3786341
+     ],
+     "tags": {
+      "brand": "Engel & Völkers",
+      "brand:wikidata": "Q1341765",
+      "name": "Engel & Völkers",
+      "office": "estate_agent",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176685",
+   "addresses": [
+    "Prinsengracht 26"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 26",
+     "use": "woonfunctie",
+     "areaM2": 172,
+     "bagId": "0363010003684115"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176681",
+   "addresses": [
+    "Prinsengracht 24"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 24",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000783717"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176683",
+   "addresses": [
+    "Prinsengracht 22"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 22",
+     "use": "woonfunctie",
+     "areaM2": 139,
+     "bagId": "0363010000946551"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

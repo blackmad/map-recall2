@@ -1,0 +1,121 @@
+{
+ "face": "uilenburgerwerf-1-69",
+ "image": "staging/block-face/uilenburgerwerf-1-69/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1977,
+ "height": 728,
+ "groundNAP": 1.36,
+ "heightM": 18.21,
+ "frame": {
+  "midRD": [
+   122150.74245833333,
+   487018.68841666676
+  ],
+  "uRD": [
+   0.5897025099048482,
+   -0.8076205481610297
+  ],
+  "nRD": [
+   -0.8076205481610297,
+   -0.5897025099048482
+  ]
+ },
+ "x0M": -25.36,
+ "x1M": 24.06,
+ "date": "2025-01-08",
+ "coverage": 0.33,
+ "spans": [
+  {
+   "pandId": "0363100012170309",
+   "x0M": -25.36,
+   "x1M": -18.79,
+   "px": [
+    0,
+    263
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00147",
+     "timestamp": "2025-01-08T10:47:56Z",
+     "distanceM": 26.1,
+     "obliquityDeg": 31.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20250108_1041_Track14_Sphere_00148",
+     "timestamp": "2025-01-08T10:47:57Z",
+     "distanceM": 21.5,
+     "obliquityDeg": 37.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170367",
+   "x0M": -6.38,
+   "x1M": 8.61,
+   "px": [
+    759,
+    1359
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012181893",
+   "x0M": 17.86,
+   "x1M": 24.06,
+   "px": [
+    1729,
+    1977
+   ],
+   "date": "2021-01-25",
+   "fallbackDate": true,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-001981_pano_0000_000594",
+     "timestamp": "2021-01-25T13:07:30.231660Z",
+     "distanceM": 29,
+     "obliquityDeg": 34.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2019-05-13": 1,
+  "2025-01-08": 1,
+  "2017-03-23": 1,
+  "2020-04-22": 1,
+  "2025-06-19": 1,
+  "2020-04-21": 1,
+  "2022-04-25": 1,
+  "2023-01-13": 0,
+  "2016-11-24": 1,
+  "2020-01-10": 1,
+  "2021-03-08": 1,
+  "2018-05-07": 1,
+  "2021-01-25": 1,
+  "2017-07-06": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012170367"
+  ],
+  "seen": 0.6666666666666666
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "1 plot(s) have no panorama with a clear sight line: 170367"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

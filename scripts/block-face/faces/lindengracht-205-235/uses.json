@@ -1,0 +1,302 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172702",
+   "addresses": [
+    "Lindengracht 205"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 205",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000953464"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172701",
+   "addresses": [
+    "Lindengracht 207"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 207-H",
+     "use": "winkelfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000724955"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172700",
+   "addresses": [
+    "Lindengracht 209"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 209-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000724975"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11200728364,
+     "lngLat": [
+      4.8820214,
+      52.3796874
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "209",
+      "addr:postcode": "1015KG",
+      "addr:street": "Lindengracht",
+      "contact:facebook": "https://www.facebook.com/Danielinternationalhairstylist/",
+      "contact:instagram": "https://www.instagram.com/danielinternationalhairstylist",
+      "female:signed": "no",
+      "male:signed": "no",
+      "name": "Daniel International Hairstylist",
+      "shop": "hairdresser",
+      "website": "https://danielhairstylist.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172699",
+   "addresses": [
+    "Lindengracht 211"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 211",
+     "use": "woonfunctie",
+     "areaM2": 188,
+     "bagId": "0363010000724983"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172707",
+   "addresses": [
+    "Lindengracht 213A",
+    "Lindengracht 213B",
+    "Lindengracht 215A",
+    "Lindengracht 215B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 213A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000724988"
+    },
+    {
+     "address": "Lindengracht 213B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000724989"
+    },
+    {
+     "address": "Lindengracht 215A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000724994"
+    },
+    {
+     "address": "Lindengracht 215B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000724995"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172706",
+   "addresses": [
+    "Lindengracht 217",
+    "Lindengracht 219"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 217",
+     "use": "woonfunctie",
+     "areaM2": 140,
+     "bagId": "0363010001015996"
+    },
+    {
+     "address": "Lindengracht 219",
+     "use": "woonfunctie",
+     "areaM2": 148,
+     "bagId": "0363010001015997"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172705",
+   "addresses": [
+    "Lindengracht 221A",
+    "Lindengracht 221B",
+    "Lindengracht 221C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 221A",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010001021561"
+    },
+    {
+     "address": "Lindengracht 221B",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010001021563"
+    },
+    {
+     "address": "Lindengracht 221C",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010001021564"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172704",
+   "addresses": [
+    "Lindengracht 227"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 227-H",
+     "use": "industriefunctie",
+     "areaM2": 65,
+     "bagId": "0363010000725012"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1591083927,
+     "lngLat": [
+      4.8815026,
+      52.379604
+     ],
+     "tags": {
+      "name": "De Linde",
+      "shop": "car_repair"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172709",
+   "addresses": [
+    "Lindengracht 229"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 229",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000952955"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172708",
+   "addresses": [
+    "Lindengracht 231"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 231",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000735059"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169682",
+   "addresses": [
+    "Lindengracht 233"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 233-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000725018"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169422",
+   "addresses": [
+    "Lindengracht 235"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 235-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000725021"
+    },
+    {
+     "address": "Karthuizersdwarsstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000970432"
+    },
+    {
+     "address": "Karthuizersdwarsstraat 3A",
+     "use": "industriefunctie",
+     "areaM2": 47,
+     "bagId": "0363010012105071"
+    },
+    {
+     "address": "Karthuizersdwarsstraat 3B",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010012105072"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  }
+ ]
+}

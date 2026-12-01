@@ -1,0 +1,243 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177488",
+   "addresses": [
+    "Lindengracht 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 17-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000724634"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167769",
+   "addresses": [
+    "Lindengracht 19",
+    "Lindengracht 25A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 25A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 179,
+     "bagId": "0363010000724637"
+    },
+    {
+     "address": "Lindengracht 19-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 140,
+     "bagId": "0363010012595048"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167752",
+   "addresses": [
+    "Lindengracht 25",
+    "Lindengracht 25B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 25B",
+     "use": "logiesfunctie",
+     "areaM2": 291,
+     "bagId": "0363010012087731"
+    },
+    {
+     "address": "Lindengracht 25",
+     "use": "logiesfunctie,bijeenkomstfunctie",
+     "areaM2": 431,
+     "bagId": "0363010012595047"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177633",
+   "addresses": [
+    "Lindengracht 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 27-H",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000724649"
+    },
+    {
+     "address": "Lindengracht 27-2",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000724651"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176373",
+   "addresses": [
+    "Lindengracht 29",
+    "Lindengracht 31"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 29-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 125,
+     "bagId": "0363010000724653"
+    },
+    {
+     "address": "Lindengracht 31-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000965904"
+    },
+    {
+     "address": "Lindengracht 29-4",
+     "use": "winkelfunctie",
+     "areaM2": 44,
+     "bagId": "0363010012070696"
+    }
+   ],
+   "units": 9,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11211112315,
+     "lngLat": [
+      4.8868625,
+      52.3804036
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "31",
+      "addr:postcode": "1015KB",
+      "addr:street": "Lindengracht",
+      "amenity": "restaurant",
+      "name": "Enté",
+      "opening_hours": "Mo-Sa 12:00-24:00, Su 12:00-22:00",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176372",
+   "addresses": [
+    "Lindengracht 33",
+    "Lindengracht 35",
+    "Lindengracht 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 35",
+     "use": "industriefunctie",
+     "areaM2": 178,
+     "bagId": "0363010000724668"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11211112314,
+     "lngLat": [
+      4.8867852,
+      52.3803999
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1015KB",
+      "addr:street": "Lindengracht",
+      "name": "Kahmann Gallery",
+      "tourism": "gallery",
+      "website": "https://www.kahmanngallery.com/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177634",
+   "addresses": [
+    "Lindengracht 39"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 39-H",
+     "use": "woonfunctie",
+     "areaM2": 114,
+     "bagId": "0363010000724673"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177632",
+   "addresses": [
+    "Lindengracht 45"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 45-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000724680"
+    },
+    {
+     "address": "Lindengracht 45-O",
+     "use": "industriefunctie",
+     "areaM2": 60,
+     "bagId": "0363010000724681"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176366",
+   "addresses": [
+    "Lindengracht 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 47-H",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000724685"
+    },
+    {
+     "address": "Lindengracht 47-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000961282"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

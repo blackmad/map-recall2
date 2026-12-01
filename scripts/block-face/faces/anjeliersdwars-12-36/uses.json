@@ -1,0 +1,294 @@
+{
+ "street": "Eerste Anjeliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174231",
+   "addresses": [
+    "Eerste Anjeliersdwarsstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Anjeliersdwarsstraat 36",
+     "use": "winkelfunctie",
+     "areaM2": 140,
+     "bagId": "0363010000543325"
+    },
+    {
+     "address": "Anjeliersstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 169,
+     "bagId": "0363010000569857"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720883245,
+     "lngLat": [
+      4.8834893,
+      52.3778512
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "36",
+      "addr:postcode": "1015NR",
+      "addr:street": "Eerste Anjeliersdwarsstraat",
+      "check_date": "2024-05-20",
+      "name": "KochxBos Gallery",
+      "opening_hours": "We-Sa 13:00-18:00",
+      "phone": "+31 20 681 4567",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "tourism": "gallery",
+      "website": "https://kochxbos.com"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174504",
+   "addresses": [
+    "Eerste Anjeliersdwarsstraat 26",
+    "Eerste Anjeliersdwarsstraat 28",
+    "Eerste Anjeliersdwarsstraat 30",
+    "Eerste Anjeliersdwarsstraat 32",
+    "Eerste Anjeliersdwarsstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Anjeliersdwarsstraat 26",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000543315"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 28",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000543317"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 30",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000543319"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000543321"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000543323"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12620463161,
+     "lngLat": [
+      4.8834709,
+      52.3779065
+     ],
+     "tags": {
+      "name": "Prins Projecten",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174320",
+   "addresses": [
+    "Eerste Anjeliersdwarsstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Anjeliersdwarsstraat 18-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000543309"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720877649,
+     "lngLat": [
+      4.8834292,
+      52.3779678
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "18-H",
+      "addr:postcode": "1015NR",
+      "addr:street": "Eerste Anjeliersdwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-11-14",
+      "cuisine": "indian",
+      "description": "Indias restaurant",
+      "name": "Shahjahan",
+      "opening_hours:signed": "no",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174319",
+   "addresses": [
+    "Eerste Anjeliersdwarsstraat 16A",
+    "Eerste Anjeliersdwarsstraat 16B",
+    "Eerste Anjeliersdwarsstraat 16C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Anjeliersdwarsstraat 16A",
+     "use": "winkelfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000991892"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 16B",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000991893"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 16C",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000991894"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10861044413,
+     "lngLat": [
+      4.8834115,
+      52.3780209
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "cuisine": "sandwich",
+      "name": "Monty's",
+      "opening_hours": "Th-Mo 10:00-16:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174507",
+   "addresses": [
+    "Eerste Anjeliersdwarsstraat 12A",
+    "Eerste Anjeliersdwarsstraat 12B",
+    "Eerste Anjeliersdwarsstraat 12C",
+    "Eerste Anjeliersdwarsstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Anjeliersdwarsstraat 14",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 100,
+     "bagId": "0363010001010862"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 12A",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001010863"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 12B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001010864"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 12C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010001010866"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720887281,
+     "lngLat": [
+      4.8833656,
+      52.3781002
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1015NR",
+      "addr:street": "Eerste Anjeliersdwarsstraat",
+      "amenity": "restaurant",
+      "contact:instagram": "amra.amsterdam",
+      "cuisine": "georgian",
+      "email": "info@amra.amsterdam",
+      "indoor_seating": "yes",
+      "name": "Amra",
+      "opening_hours": "Tu-We 18:00-00:00; Th-Sa 17:00-00:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 6 2844 8162",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://amra.amsterdam/",
+      "website:menu": "https://amra.amsterdam/wp-content/uploads/2026/04/Amra.pdf.pdf"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 2.6
+    },
+    {
+     "type": "node",
+     "id": 10861044412,
+     "lngLat": [
+      4.8833944,
+      52.3780432
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "thai",
+      "indoor_seating": "yes",
+      "name": "Kinnaree",
+      "opening_hours": "Mo-Su 17:30-22:00+",
+      "outdoor_seating": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

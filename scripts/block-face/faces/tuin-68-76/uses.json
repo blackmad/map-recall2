@@ -1,0 +1,126 @@
+{
+ "street": "Tuinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173628",
+   "addresses": [
+    "Tuinstraat 74",
+    "Tuinstraat 76"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 74",
+     "use": "woonfunctie",
+     "areaM2": 153,
+     "bagId": "0363010001007781"
+    },
+    {
+     "address": "Tuinstraat 76",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000941676"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168891",
+   "addresses": [
+    "Tuinstraat 72",
+    "Tuinstraat 72A",
+    "Tuinstraat 72B",
+    "Tuinstraat 72C",
+    "Tuinstraat 72D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 72-H",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000832035"
+    },
+    {
+     "address": "Tuinstraat 72A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010012157238"
+    },
+    {
+     "address": "Tuinstraat 72B",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010012157239"
+    },
+    {
+     "address": "Tuinstraat 72C",
+     "use": "woonfunctie",
+     "areaM2": 86,
+     "bagId": "0363010012157240"
+    },
+    {
+     "address": "Tuinstraat 72D",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012157241"
+    }
+   ],
+   "units": 7,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12271185833,
+     "lngLat": [
+      4.8833955,
+      52.377244
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "14",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173629",
+   "addresses": [
+    "Tuinstraat 70"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 70-H",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000832027"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012165030",
+   "addresses": [
+    "Tuinstraat 68"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 68-H",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000832019"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

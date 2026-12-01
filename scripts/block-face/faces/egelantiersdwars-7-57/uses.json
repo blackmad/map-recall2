@@ -1,0 +1,135 @@
+{
+ "street": "Derde Egelantiersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170116",
+   "addresses": [
+    "Derde Egelantiersdwarsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Egelantiersdwarsstraat 7-H",
+     "use": "industriefunctie",
+     "areaM2": 56,
+     "bagId": "0363010000555011"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11377576125,
+     "lngLat": [
+      4.8803923,
+      52.3762073
+     ],
+     "tags": {
+      "name": "Wilde Haren",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012170117",
+   "addresses": [
+    "Derde Egelantiersdwarsstraat 9",
+    "Derde Egelantiersdwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Egelantiersdwarsstraat 9-H",
+     "use": "industriefunctie",
+     "areaM2": 34,
+     "bagId": "0363010000555015"
+    },
+    {
+     "address": "Derde Egelantiersdwarsstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 41,
+     "bagId": "0363010000555021"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170096",
+   "addresses": [
+    "Derde Egelantiersdwarsstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Egelantiersdwarsstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010001018864"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170101",
+   "addresses": [
+    "Derde Egelantiersdwarsstraat 51",
+    "Derde Egelantiersdwarsstraat 53",
+    "Derde Egelantiersdwarsstraat 55",
+    "Derde Egelantiersdwarsstraat 57"
+   ],
+   "groundUnits": [
+    {
+     "address": "Derde Egelantiersdwarsstraat 51",
+     "use": "woonfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000555032"
+    },
+    {
+     "address": "Derde Egelantiersdwarsstraat 53",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000555033"
+    },
+    {
+     "address": "Derde Egelantiersdwarsstraat 57",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000555035"
+    },
+    {
+     "address": "Derde Egelantiersdwarsstraat 55",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000555034"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11782476971,
+     "lngLat": [
+      4.8806192,
+      52.3758861
+     ],
+     "tags": {
+      "amenity": "bicycle_parking",
+      "bicycle_parking": "stands",
+      "capacity": "6",
+      "covered": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 7.5
+    }
+   ]
+  }
+ ]
+}

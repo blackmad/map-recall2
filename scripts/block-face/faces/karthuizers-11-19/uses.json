@@ -1,0 +1,109 @@
+{
+ "street": "Karthuizersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173438",
+   "addresses": [
+    "Karthuizersstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 11-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000698972"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12058876984,
+     "lngLat": [
+      4.8824298,
+      52.3789908
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Equans",
+      "operator:wikidata": "Q118687687",
+      "ref": "AMS-3971"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.3
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173437",
+   "addresses": [
+    "Karthuizersstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 13-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000698997"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173436",
+   "addresses": [
+    "Karthuizersstraat 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 15-H",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000699003"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173440",
+   "addresses": [
+    "Karthuizersstraat 17"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 17-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000699006"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173439",
+   "addresses": [
+    "Karthuizersstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Karthuizersstraat 19-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000699010"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

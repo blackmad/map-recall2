@@ -1,0 +1,80 @@
+{
+ "street": "Egelantiersgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168895",
+   "addresses": [
+    "Egelantiersgracht 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 34-H",
+     "use": "industriefunctie",
+     "areaM2": 85,
+     "bagId": "0363010000628993"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168890",
+   "addresses": [
+    "Egelantiersgracht 32A",
+    "Egelantiersgracht 32B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 32A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000628988"
+    },
+    {
+     "address": "Egelantiersgracht 32B",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000628989"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173686",
+   "addresses": [
+    "Egelantiersgracht 30"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 30",
+     "use": "woonfunctie",
+     "areaM2": 133,
+     "bagId": "0363010000628983"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173687",
+   "addresses": [
+    "Egelantiersgracht 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersgracht 28-H",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000628975"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

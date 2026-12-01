@@ -1,0 +1,2642 @@
+{
+ "street": "Tuinstraat",
+ "seed": "0363100012173695",
+ "members": [
+  "0363100012173695",
+  "0363100012173694",
+  "0363100012173617",
+  "0363100012173616",
+  "0363100012168892",
+  "0363100012168851",
+  "0363100012172595",
+  "0363100012172594"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012174228 21.1 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012172594 (face continues: 172588)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165031",
+   "reason": "frontage 35.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012165056",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012164999",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012165000",
+   "reason": "frontage 106.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012165018",
+   "reason": "frontage 159.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012165024",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012165025",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168592",
+   "reason": "frontage 200.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168751",
+   "reason": "frontage 133.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168754",
+   "reason": "frontage 155.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168755",
+   "reason": "frontage 167.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168763",
+   "reason": "frontage 133.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168764",
+   "reason": "frontage 133.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168765",
+   "reason": "frontage 118.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168766",
+   "reason": "frontage 123.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168799",
+   "reason": "frontage 154.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168800",
+   "reason": "frontage 154.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168802",
+   "reason": "frontage 154.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168803",
+   "reason": "frontage 154.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168804",
+   "reason": "frontage 154.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168805",
+   "reason": "frontage 136.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168814",
+   "reason": "frontage 45.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168815",
+   "reason": "frontage 45.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168838",
+   "reason": "frontage 48.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168840",
+   "reason": "frontage 59.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168842",
+   "reason": "frontage 65.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168843",
+   "reason": "frontage 55.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168812",
+   "reason": "frontage 100.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168653",
+   "reason": "frontage 110.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168654",
+   "reason": "frontage 129.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168657",
+   "reason": "frontage 106.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168690",
+   "reason": "frontage 105.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168691",
+   "reason": "frontage 105.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168692",
+   "reason": "frontage 105.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168693",
+   "reason": "frontage 106.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168694",
+   "reason": "frontage 106.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168750",
+   "reason": "frontage 129.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168752",
+   "reason": "frontage 131.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168753",
+   "reason": "frontage 127.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168760",
+   "reason": "frontage 105.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168761",
+   "reason": "frontage 105.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168762",
+   "reason": "frontage 129.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168808",
+   "reason": "sightline to Tuinstraat crosses 0363100012174062"
+  },
+  {
+   "pandId": "0363100012168809",
+   "reason": "frontage 44.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168811",
+   "reason": "sightline to Tuinstraat crosses 0363100012168852"
+  },
+  {
+   "pandId": "0363100012168813",
+   "reason": "frontage 75.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168839",
+   "reason": "sightline to Tuinstraat crosses 0363100012168810"
+  },
+  {
+   "pandId": "0363100012168841",
+   "reason": "frontage 63.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169184",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169185",
+   "reason": "sightline to Tuinstraat crosses 0363100012169184"
+  },
+  {
+   "pandId": "0363100012169186",
+   "reason": "frontage 38.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168844",
+   "reason": "frontage 50.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168848",
+   "reason": "frontage 35.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168849",
+   "reason": "sightline to Tuinstraat crosses 0363100012172873"
+  },
+  {
+   "pandId": "0363100012168853",
+   "reason": "frontage 45.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168856",
+   "reason": "frontage 55.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168883",
+   "reason": "frontage 36.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168884",
+   "reason": "frontage 35.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168885",
+   "reason": "frontage 30.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168886",
+   "reason": "frontage 68.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168887",
+   "reason": "frontage 67.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168888",
+   "reason": "frontage 58.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168889",
+   "reason": "frontage 63.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168890",
+   "reason": "frontage 54.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168893",
+   "reason": "frontage 59.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168894",
+   "reason": "frontage 44.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168895",
+   "reason": "frontage 59.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168896",
+   "reason": "frontage 44.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168897",
+   "reason": "sightline to Tuinstraat crosses 0363100012168851"
+  },
+  {
+   "pandId": "0363100012168898",
+   "reason": "frontage 37.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169058",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169059",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169061",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169064",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169065",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169069",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169071",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169072",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169073",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169074",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168899",
+   "reason": "frontage 139.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168900",
+   "reason": "frontage 139.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168901",
+   "reason": "frontage 167.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168903",
+   "reason": "frontage 172.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168846",
+   "reason": "sightline to Tuinstraat crosses 0363100012172593"
+  },
+  {
+   "pandId": "0363100012168850",
+   "reason": "frontage 54.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168854",
+   "reason": "frontage 54.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168855",
+   "reason": "frontage 54.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168857",
+   "reason": "frontage 96.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168858",
+   "reason": "frontage 93.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012168882",
+   "reason": "frontage 88.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169089",
+   "reason": "frontage 44.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169187",
+   "reason": "frontage 76.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169188",
+   "reason": "frontage 56.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169189",
+   "reason": "frontage 56.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169190",
+   "reason": "frontage 56.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169228",
+   "reason": "frontage 59.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169229",
+   "reason": "frontage 77.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169230",
+   "reason": "frontage 80.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169231",
+   "reason": "frontage 92.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169235",
+   "reason": "frontage 130.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169372",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169374",
+   "reason": "frontage 68.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169423",
+   "reason": "frontage 63.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169425",
+   "reason": "frontage 97.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169251",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169252",
+   "reason": "frontage 103.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169253",
+   "reason": "frontage 108.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169257",
+   "reason": "sightline to Tuinstraat crosses 0363100012173630"
+  },
+  {
+   "pandId": "0363100012169258",
+   "reason": "sightline to Tuinstraat crosses 0363100012169257"
+  },
+  {
+   "pandId": "0363100012169259",
+   "reason": "frontage 53.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169260",
+   "reason": "frontage 43.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169264",
+   "reason": "sightline to Tuinstraat crosses 0363100012169255"
+  },
+  {
+   "pandId": "0363100012169265",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169266",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169267",
+   "reason": "frontage 103.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169268",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169269",
+   "reason": "sightline to Tuinstraat crosses 0363100012169254"
+  },
+  {
+   "pandId": "0363100012169307",
+   "reason": "frontage 30.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169445",
+   "reason": "sightline to Tuinstraat crosses 0363100012169454"
+  },
+  {
+   "pandId": "0363100012169450",
+   "reason": "frontage 57.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169451",
+   "reason": "frontage 43.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169452",
+   "reason": "frontage 60.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169453",
+   "reason": "sightline to Tuinstraat crosses 0363100012169454"
+  },
+  {
+   "pandId": "0363100012169456",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169395",
+   "reason": "frontage 166.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169396",
+   "reason": "frontage 174.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169400",
+   "reason": "frontage 101.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169420",
+   "reason": "frontage 177.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169421",
+   "reason": "frontage 164.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169458",
+   "reason": "frontage 89.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169459",
+   "reason": "frontage 80.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169460",
+   "reason": "frontage 89.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169461",
+   "reason": "frontage 88.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169462",
+   "reason": "frontage 84.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169465",
+   "reason": "frontage 131.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169482",
+   "reason": "frontage 91.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169491",
+   "reason": "frontage 134.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169492",
+   "reason": "frontage 136.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169493",
+   "reason": "frontage 136.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169494",
+   "reason": "frontage 136.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169680",
+   "reason": "frontage 137.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169683",
+   "reason": "frontage 90.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169689",
+   "reason": "frontage 151.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169690",
+   "reason": "frontage 134.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169691",
+   "reason": "frontage 169.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169457",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169483",
+   "reason": "frontage 137.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169484",
+   "reason": "frontage 138.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169485",
+   "reason": "frontage 147.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169486",
+   "reason": "frontage 137.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169487",
+   "reason": "frontage 165.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169488",
+   "reason": "frontage 160.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169495",
+   "reason": "frontage 155.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169677",
+   "reason": "frontage 137.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169678",
+   "reason": "frontage 137.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169679",
+   "reason": "frontage 137.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169918",
+   "reason": "frontage 120.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169972",
+   "reason": "frontage 126.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012169973",
+   "reason": "frontage 129.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170047",
+   "reason": "frontage 105.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170048",
+   "reason": "frontage 44.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170051",
+   "reason": "sightline to Tuinstraat crosses 0363100012170181"
+  },
+  {
+   "pandId": "0363100012170052",
+   "reason": "sightline to Tuinstraat crosses 0363100012174044"
+  },
+  {
+   "pandId": "0363100012170097",
+   "reason": "frontage 63.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170098",
+   "reason": "frontage 61.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170099",
+   "reason": "frontage 62.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170100",
+   "reason": "frontage 105.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170161",
+   "reason": "frontage 44.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170162",
+   "reason": "frontage 44.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170163",
+   "reason": "frontage 52.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170164",
+   "reason": "frontage 44.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170165",
+   "reason": "frontage 44.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170173",
+   "reason": "frontage 54.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012170179",
+   "reason": "frontage 56.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172057",
+   "reason": "frontage 149.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172058",
+   "reason": "frontage 168.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172104",
+   "reason": "frontage 33.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172108",
+   "reason": "frontage 92.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172109",
+   "reason": "frontage 92.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172110",
+   "reason": "frontage 130.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172111",
+   "reason": "frontage 130.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172112",
+   "reason": "frontage 130.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172115",
+   "reason": "frontage 84.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172117",
+   "reason": "frontage 86.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172361",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172366",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172367",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172419",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172430",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172431",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172432",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172434",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172435",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172436",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172584",
+   "reason": "sightline to Tuinstraat crosses 0363100012172587"
+  },
+  {
+   "pandId": "0363100012172587",
+   "reason": "sightline to Tuinstraat crosses 0363100012172588"
+  },
+  {
+   "pandId": "0363100012172592",
+   "reason": "sightline to Tuinstraat crosses 0363100012172587"
+  },
+  {
+   "pandId": "0363100012172602",
+   "reason": "frontage 129.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172603",
+   "reason": "frontage 133.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172604",
+   "reason": "frontage 126.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172605",
+   "reason": "frontage 124.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172606",
+   "reason": "frontage 129.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172607",
+   "reason": "frontage 123.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172609",
+   "reason": "frontage 55.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172610",
+   "reason": "frontage 106.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172611",
+   "reason": "frontage 119.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172613",
+   "reason": "frontage 115.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172615",
+   "reason": "frontage 110.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172616",
+   "reason": "frontage 114.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172617",
+   "reason": "frontage 68.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172618",
+   "reason": "frontage 106.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172590",
+   "reason": "sightline to Tuinstraat crosses 0363100012172586"
+  },
+  {
+   "pandId": "0363100012172591",
+   "reason": "sightline to Tuinstraat crosses 0363100012172586"
+  },
+  {
+   "pandId": "0363100012172608",
+   "reason": "frontage 44.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172612",
+   "reason": "frontage 44.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172614",
+   "reason": "frontage 63.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172665",
+   "reason": "frontage 129.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172735",
+   "reason": "frontage 129.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172738",
+   "reason": "frontage 130.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172739",
+   "reason": "frontage 88.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172741",
+   "reason": "frontage 90.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172743",
+   "reason": "frontage 85.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172620",
+   "reason": "frontage 106.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172621",
+   "reason": "frontage 59.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172622",
+   "reason": "frontage 65.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172667",
+   "reason": "sightline to Tuinstraat crosses 0363100012172879"
+  },
+  {
+   "pandId": "0363100012172668",
+   "reason": "sightline to Tuinstraat crosses 0363100012172667"
+  },
+  {
+   "pandId": "0363100012172669",
+   "reason": "sightline to Tuinstraat crosses 0363100012172585"
+  },
+  {
+   "pandId": "0363100012172670",
+   "reason": "sightline to Tuinstraat crosses 0363100012172667"
+  },
+  {
+   "pandId": "0363100012172671",
+   "reason": "frontage 33.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172692",
+   "reason": "frontage 70.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172693",
+   "reason": "frontage 106.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172777",
+   "reason": "frontage 155.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172778",
+   "reason": "frontage 155.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172866",
+   "reason": "frontage 34.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172872",
+   "reason": "sightline to Tuinstraat crosses 0363100012172586"
+  },
+  {
+   "pandId": "0363100012172874",
+   "reason": "frontage 33.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172875",
+   "reason": "frontage 45.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172877",
+   "reason": "frontage 44.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172881",
+   "reason": "frontage 66.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172885",
+   "reason": "frontage 106.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172619",
+   "reason": "frontage 65.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172672",
+   "reason": "sightline to Tuinstraat crosses 0363100012172878"
+  },
+  {
+   "pandId": "0363100012172673",
+   "reason": "sightline to Tuinstraat crosses 0363100012172672"
+  },
+  {
+   "pandId": "0363100012172674",
+   "reason": "frontage 30.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172675",
+   "reason": "frontage 34.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172676",
+   "reason": "frontage 36.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172694",
+   "reason": "frontage 44.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172864",
+   "reason": "frontage 41.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172865",
+   "reason": "frontage 38.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172876",
+   "reason": "frontage 42.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172882",
+   "reason": "frontage 106.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172883",
+   "reason": "frontage 106.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172884",
+   "reason": "frontage 106.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172886",
+   "reason": "frontage 105.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172887",
+   "reason": "frontage 105.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172888",
+   "reason": "frontage 105.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172956",
+   "reason": "frontage 88.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172890",
+   "reason": "frontage 133.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172891",
+   "reason": "frontage 106.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172892",
+   "reason": "frontage 106.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172897",
+   "reason": "sightline to Tuinstraat crosses 0363100012172586"
+  },
+  {
+   "pandId": "0363100012172900",
+   "reason": "frontage 44.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172902",
+   "reason": "frontage 45.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172903",
+   "reason": "sightline to Tuinstraat crosses 0363100012172595"
+  },
+  {
+   "pandId": "0363100012172917",
+   "reason": "frontage 163.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172918",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172919",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172921",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172922",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172923",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172924",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172925",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172926",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172927",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172928",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172953",
+   "reason": "sightline to Tuinstraat crosses 0363100012172584"
+  },
+  {
+   "pandId": "0363100012172954",
+   "reason": "sightline to Tuinstraat crosses 0363100012172584"
+  },
+  {
+   "pandId": "0363100012172974",
+   "reason": "frontage 30.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172990",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172991",
+   "reason": "sightline to Tuinstraat crosses 0363100012169254"
+  },
+  {
+   "pandId": "0363100012172992",
+   "reason": "frontage 43.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172993",
+   "reason": "frontage 58.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172994",
+   "reason": "sightline to Tuinstraat crosses 0363100012169449"
+  },
+  {
+   "pandId": "0363100012172995",
+   "reason": "sightline to Tuinstraat crosses 0363100012169447"
+  },
+  {
+   "pandId": "0363100012172996",
+   "reason": "frontage 58.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172997",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172998",
+   "reason": "frontage 58.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173000",
+   "reason": "frontage 43.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173001",
+   "reason": "sightline to Tuinstraat crosses 0363100012169454"
+  },
+  {
+   "pandId": "0363100012172955",
+   "reason": "frontage 98.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172981",
+   "reason": "frontage 96.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172988",
+   "reason": "frontage 140.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172889",
+   "reason": "frontage 106.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172893",
+   "reason": "frontage 65.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172894",
+   "reason": "frontage 43.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172895",
+   "reason": "sightline to Tuinstraat crosses 0363100012172867"
+  },
+  {
+   "pandId": "0363100012172896",
+   "reason": "sightline to Tuinstraat crosses 0363100012172868"
+  },
+  {
+   "pandId": "0363100012172898",
+   "reason": "sightline to Tuinstraat crosses 0363100012172871"
+  },
+  {
+   "pandId": "0363100012172901",
+   "reason": "sightline to Tuinstraat crosses 0363100012172589"
+  },
+  {
+   "pandId": "0363100012172952",
+   "reason": "sightline to Tuinstraat crosses 0363100012172867"
+  },
+  {
+   "pandId": "0363100012172975",
+   "reason": "frontage 92.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172976",
+   "reason": "frontage 101.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172984",
+   "reason": "frontage 98.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172985",
+   "reason": "frontage 75.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012172986",
+   "reason": "frontage 76.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173140",
+   "reason": "frontage 78.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173141",
+   "reason": "frontage 89.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173142",
+   "reason": "frontage 92.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173143",
+   "reason": "frontage 78.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173110",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173130",
+   "reason": "frontage 155.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173131",
+   "reason": "frontage 155.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173132",
+   "reason": "frontage 155.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173148",
+   "reason": "frontage 54.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173150",
+   "reason": "frontage 55.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173183",
+   "reason": "frontage 43.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173184",
+   "reason": "frontage 60.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173185",
+   "reason": "sightline to Tuinstraat crosses 0363100012169454"
+  },
+  {
+   "pandId": "0363100012173186",
+   "reason": "sightline to Tuinstraat crosses 0363100012169454"
+  },
+  {
+   "pandId": "0363100012173187",
+   "reason": "frontage 43.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173060",
+   "reason": "frontage 139.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173065",
+   "reason": "frontage 194.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173066",
+   "reason": "frontage 198.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173067",
+   "reason": "frontage 203.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173068",
+   "reason": "frontage 202.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173069",
+   "reason": "frontage 192.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173071",
+   "reason": "frontage 196.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173072",
+   "reason": "frontage 204.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173075",
+   "reason": "frontage 190.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173076",
+   "reason": "frontage 186.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173077",
+   "reason": "frontage 181.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173078",
+   "reason": "frontage 188.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173079",
+   "reason": "frontage 192.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173081",
+   "reason": "frontage 188.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173082",
+   "reason": "frontage 170.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173083",
+   "reason": "frontage 176.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173144",
+   "reason": "frontage 90.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173155",
+   "reason": "frontage 205.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173168",
+   "reason": "frontage 206.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173046",
+   "reason": "frontage 134.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173047",
+   "reason": "frontage 133.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173050",
+   "reason": "frontage 133.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173052",
+   "reason": "frontage 135.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173136",
+   "reason": "frontage 60.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173137",
+   "reason": "frontage 66.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173138",
+   "reason": "frontage 78.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173139",
+   "reason": "frontage 73.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173145",
+   "reason": "frontage 86.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173146",
+   "reason": "frontage 77.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173147",
+   "reason": "frontage 83.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173149",
+   "reason": "frontage 59.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173151",
+   "reason": "frontage 74.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173152",
+   "reason": "frontage 69.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173153",
+   "reason": "frontage 66.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173154",
+   "reason": "frontage 69.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173196",
+   "reason": "frontage 34.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173198",
+   "reason": "frontage 56.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173199",
+   "reason": "frontage 56.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173200",
+   "reason": "frontage 56.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173201",
+   "reason": "frontage 56.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173203",
+   "reason": "frontage 39.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173236",
+   "reason": "frontage 135.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173389",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173390",
+   "reason": "frontage 37.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173396",
+   "reason": "sightline to Tuinstraat crosses 0363100012173394"
+  },
+  {
+   "pandId": "0363100012173401",
+   "reason": "sightline to Tuinstraat crosses 0363100012173205"
+  },
+  {
+   "pandId": "0363100012173402",
+   "reason": "frontage 69.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173403",
+   "reason": "frontage 72.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173404",
+   "reason": "frontage 57.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173432",
+   "reason": "frontage 135.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173188",
+   "reason": "frontage 57.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173189",
+   "reason": "frontage 49.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173190",
+   "reason": "frontage 53.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173191",
+   "reason": "frontage 43.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173192",
+   "reason": "frontage 43.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173193",
+   "reason": "frontage 43.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173194",
+   "reason": "sightline to Tuinstraat crosses 0363100012169454"
+  },
+  {
+   "pandId": "0363100012173195",
+   "reason": "sightline to Tuinstraat crosses 0363100012169454"
+  },
+  {
+   "pandId": "0363100012173233",
+   "reason": "frontage 54.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173303",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173355",
+   "reason": "frontage 59.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173397",
+   "reason": "sightline to Tuinstraat crosses 0363100012173205"
+  },
+  {
+   "pandId": "0363100012173398",
+   "reason": "sightline to Tuinstraat crosses 0363100012173205"
+  },
+  {
+   "pandId": "0363100012173399",
+   "reason": "sightline to Tuinstraat crosses 0363100012173205"
+  },
+  {
+   "pandId": "0363100012173400",
+   "reason": "sightline to Tuinstraat crosses 0363100012173205"
+  },
+  {
+   "pandId": "0363100012173423",
+   "reason": "frontage 105.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173424",
+   "reason": "frontage 105.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173234",
+   "reason": "frontage 54.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173421",
+   "reason": "frontage 104.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173422",
+   "reason": "frontage 105.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173433",
+   "reason": "frontage 135.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173434",
+   "reason": "frontage 135.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173435",
+   "reason": "frontage 150.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173436",
+   "reason": "frontage 181.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173437",
+   "reason": "frontage 181.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173439",
+   "reason": "frontage 182.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173440",
+   "reason": "frontage 182.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173441",
+   "reason": "frontage 135.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173485",
+   "reason": "frontage 57.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173486",
+   "reason": "frontage 56.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173487",
+   "reason": "frontage 34.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173488",
+   "reason": "sightline to Tuinstraat crosses 0363100012173387"
+  },
+  {
+   "pandId": "0363100012173570",
+   "reason": "frontage 131.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173572",
+   "reason": "frontage 133.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173573",
+   "reason": "frontage 160.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173576",
+   "reason": "frontage 155.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173578",
+   "reason": "frontage 149.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173579",
+   "reason": "frontage 161.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173580",
+   "reason": "frontage 132.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173581",
+   "reason": "frontage 142.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173585",
+   "reason": "frontage 134.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173586",
+   "reason": "frontage 133.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173587",
+   "reason": "frontage 133.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173588",
+   "reason": "frontage 132.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173564",
+   "reason": "frontage 128.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173565",
+   "reason": "frontage 127.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173566",
+   "reason": "frontage 153.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173615",
+   "reason": "frontage 44.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173618",
+   "reason": "frontage 44.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173619",
+   "reason": "frontage 44.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173620",
+   "reason": "frontage 44.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173621",
+   "reason": "frontage 44.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173623",
+   "reason": "frontage 43.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173624",
+   "reason": "frontage 55.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173625",
+   "reason": "frontage 60.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173632",
+   "reason": "frontage 65.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173633",
+   "reason": "frontage 66.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173634",
+   "reason": "frontage 68.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173635",
+   "reason": "frontage 68.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173636",
+   "reason": "frontage 65.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174231",
+   "reason": "frontage 56.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174314",
+   "reason": "frontage 56.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174316",
+   "reason": "frontage 56.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173637",
+   "reason": "sightline to Tuinstraat crosses 0363100012173567"
+  },
+  {
+   "pandId": "0363100012173638",
+   "reason": "sightline to Tuinstraat crosses 0363100012173567"
+  },
+  {
+   "pandId": "0363100012173685",
+   "reason": "sightline to Tuinstraat crosses 0363100012173567"
+  },
+  {
+   "pandId": "0363100012173686",
+   "reason": "frontage 59.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173687",
+   "reason": "frontage 59.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173688",
+   "reason": "frontage 63.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173689",
+   "reason": "sightline to Tuinstraat crosses 0363100012173630"
+  },
+  {
+   "pandId": "0363100012173690",
+   "reason": "sightline to Tuinstraat crosses 0363100012173630"
+  },
+  {
+   "pandId": "0363100012173691",
+   "reason": "sightline to Tuinstraat crosses 0363100012173630"
+  },
+  {
+   "pandId": "0363100012173692",
+   "reason": "frontage 44.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173693",
+   "reason": "frontage 44.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173696",
+   "reason": "sightline to Tuinstraat crosses 0363100012174229"
+  },
+  {
+   "pandId": "0363100012173697",
+   "reason": "frontage 44.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173698",
+   "reason": "frontage 44.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173699",
+   "reason": "sightline to Tuinstraat crosses 0363100012174228"
+  },
+  {
+   "pandId": "0363100012173700",
+   "reason": "sightline to Tuinstraat crosses 0363100012173696"
+  },
+  {
+   "pandId": "0363100012173701",
+   "reason": "sightline to Tuinstraat crosses 0363100012173567"
+  },
+  {
+   "pandId": "0363100012173702",
+   "reason": "sightline to Tuinstraat crosses 0363100012173617"
+  },
+  {
+   "pandId": "0363100012173703",
+   "reason": "sightline to Tuinstraat crosses 0363100012173695"
+  },
+  {
+   "pandId": "0363100012173704",
+   "reason": "frontage 51.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173705",
+   "reason": "frontage 43.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173706",
+   "reason": "frontage 44.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012173707",
+   "reason": "sightline to Tuinstraat crosses 0363100012173567"
+  },
+  {
+   "pandId": "0363100012174227",
+   "reason": "sightline to Tuinstraat crosses 0363100012173696"
+  },
+  {
+   "pandId": "0363100012174230",
+   "reason": "sightline to Tuinstraat crosses 0363100012173616"
+  },
+  {
+   "pandId": "0363100012174232",
+   "reason": "frontage 35.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174233",
+   "reason": "frontage 32.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174234",
+   "reason": "sightline to Tuinstraat crosses 0363100012169255"
+  },
+  {
+   "pandId": "0363100012174235",
+   "reason": "sightline to Tuinstraat crosses 0363100012169255"
+  },
+  {
+   "pandId": "0363100012174236",
+   "reason": "sightline to Tuinstraat crosses 0363100012169263"
+  },
+  {
+   "pandId": "0363100012174237",
+   "reason": "sightline to Tuinstraat crosses 0363100012169263"
+  },
+  {
+   "pandId": "0363100012174238",
+   "reason": "frontage 37.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174239",
+   "reason": "frontage 31.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174313",
+   "reason": "sightline to Tuinstraat crosses 0363100012169263"
+  },
+  {
+   "pandId": "0363100012174051",
+   "reason": "frontage 56.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174317",
+   "reason": "frontage 71.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174318",
+   "reason": "frontage 84.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174319",
+   "reason": "frontage 75.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174320",
+   "reason": "frontage 71.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174504",
+   "reason": "frontage 63.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174505",
+   "reason": "frontage 90.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174506",
+   "reason": "frontage 86.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174507",
+   "reason": "frontage 79.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174509",
+   "reason": "frontage 55.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174510",
+   "reason": "frontage 55.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174511",
+   "reason": "frontage 78.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174512",
+   "reason": "frontage 87.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174513",
+   "reason": "frontage 78.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174517",
+   "reason": "frontage 72.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174518",
+   "reason": "frontage 79.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174593",
+   "reason": "frontage 85.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174594",
+   "reason": "frontage 94.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174597",
+   "reason": "frontage 72.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174600",
+   "reason": "frontage 99.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174412",
+   "reason": "frontage 163.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174415",
+   "reason": "frontage 171.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174416",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174417",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174497",
+   "reason": "frontage 166.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174498",
+   "reason": "frontage 172.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174499",
+   "reason": "frontage 171.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174502",
+   "reason": "frontage 153.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174503",
+   "reason": "frontage 154.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174508",
+   "reason": "frontage 55.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174514",
+   "reason": "frontage 39.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174515",
+   "reason": "frontage 44.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174516",
+   "reason": "frontage 37.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174595",
+   "reason": "sightline to Tuinstraat crosses 0363100012169263"
+  },
+  {
+   "pandId": "0363100012174596",
+   "reason": "frontage 37.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174598",
+   "reason": "frontage 36.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174599",
+   "reason": "sightline to Tuinstraat crosses 0363100012165030"
+  },
+  {
+   "pandId": "0363100012174601",
+   "reason": "frontage 43.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174690",
+   "reason": "frontage 136.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174691",
+   "reason": "frontage 120.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174692",
+   "reason": "frontage 131.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174693",
+   "reason": "frontage 131.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174694",
+   "reason": "frontage 132.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174695",
+   "reason": "frontage 134.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174696",
+   "reason": "frontage 132.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174698",
+   "reason": "frontage 153.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174699",
+   "reason": "frontage 110.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174700",
+   "reason": "frontage 127.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174701",
+   "reason": "frontage 131.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174702",
+   "reason": "frontage 127.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174703",
+   "reason": "frontage 104.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174782",
+   "reason": "frontage 94.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174783",
+   "reason": "frontage 56.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174784",
+   "reason": "frontage 81.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174789",
+   "reason": "frontage 167.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174790",
+   "reason": "frontage 162.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174791",
+   "reason": "frontage 134.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174792",
+   "reason": "frontage 157.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174793",
+   "reason": "frontage 134.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174794",
+   "reason": "frontage 134.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174864",
+   "reason": "frontage 131.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174865",
+   "reason": "frontage 131.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176624",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176625",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176626",
+   "reason": "frontage 31.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174704",
+   "reason": "frontage 105.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174775",
+   "reason": "frontage 104.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174776",
+   "reason": "frontage 116.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174777",
+   "reason": "frontage 110.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174778",
+   "reason": "frontage 103.6 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174779",
+   "reason": "frontage 104.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174780",
+   "reason": "frontage 104.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174781",
+   "reason": "frontage 105.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174965",
+   "reason": "frontage 105.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174966",
+   "reason": "frontage 125.3 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174967",
+   "reason": "frontage 105.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174968",
+   "reason": "frontage 105.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174969",
+   "reason": "frontage 121.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174970",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174971",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174972",
+   "reason": "frontage 105.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174974",
+   "reason": "frontage 105.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174975",
+   "reason": "frontage 105.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174976",
+   "reason": "frontage 105.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174977",
+   "reason": "frontage 105.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174978",
+   "reason": "frontage 106.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174979",
+   "reason": "frontage 106.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174981",
+   "reason": "frontage 132.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174982",
+   "reason": "frontage 127.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012174983",
+   "reason": "frontage 127.9 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176477",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176479",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176481",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176482",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176483",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176484",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176486",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176491",
+   "reason": "frontage 62.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176492",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176494",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176551",
+   "reason": "frontage 49.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176627",
+   "reason": "frontage 48.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176628",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176686",
+   "reason": "frontage 87.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012176687",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012241667",
+   "reason": "frontage 78.4 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012253544",
+   "reason": "frontage 61.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012253897",
+   "reason": "no frontage on Tuinstraat: No footprint edge faces Tuinstraat"
+  },
+  {
+   "pandId": "0363100012255083",
+   "reason": "frontage 85.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012239606",
+   "reason": "frontage 43.5 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012240263",
+   "reason": "frontage 56.0 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012243821",
+   "reason": "frontage 154.8 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012253935",
+   "reason": "sightline to Tuinstraat crosses 0363100012174229"
+  },
+  {
+   "pandId": "0363100012255142",
+   "reason": "sightline to Tuinstraat crosses 0363100012169255"
+  },
+  {
+   "pandId": "0363100012571518",
+   "reason": "frontage 65.7 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012571519",
+   "reason": "frontage 68.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012250763",
+   "reason": "frontage 200.2 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012253827",
+   "reason": "frontage 74.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012253904",
+   "reason": "frontage 138.1 m from Tuinstraat"
+  },
+  {
+   "pandId": "0363100012165030",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168847",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168891",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168852",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169255",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169256",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169261",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169262",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169263",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169455",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170167",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170180",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172585",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172596",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172666",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172873",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172879",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172870",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172871",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172878",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173394",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173395",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173205",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173383",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173384",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173385",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173386",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173387",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173388",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173391",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173392",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173393",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173626",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173627",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173628",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173629",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174311",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174312",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174315",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174061",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253842",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012252789",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012173695",
+   "alongM": 0,
+   "widthM": 5.06,
+   "eavesM": 11.55,
+   "roofMaxM": 14.11,
+   "storeys3dbag": 4,
+   "builtYear": 1873,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173694",
+   "alongM": 5,
+   "widthM": 4.95,
+   "eavesM": 11.78,
+   "roofMaxM": 13.93,
+   "storeys3dbag": 5,
+   "builtYear": 1878,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173617",
+   "alongM": 17.23,
+   "widthM": 19.5,
+   "eavesM": 8.76,
+   "roofMaxM": 11.55,
+   "storeys3dbag": 4,
+   "builtYear": 1987,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173616",
+   "alongM": 30.2,
+   "widthM": 6.45,
+   "eavesM": 13.76,
+   "roofMaxM": 17.35,
+   "storeys3dbag": 5,
+   "builtYear": 1988,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012168892",
+   "alongM": 35.99,
+   "widthM": 5.12,
+   "eavesM": 9.96,
+   "roofMaxM": 10.19,
+   "storeys3dbag": 3,
+   "builtYear": 1913,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012168851",
+   "alongM": 42.67,
+   "widthM": 8.24,
+   "eavesM": 8.68,
+   "roofMaxM": 11.59,
+   "storeys3dbag": 4,
+   "builtYear": 1987,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172595",
+   "alongM": 60.64,
+   "widthM": 13.52,
+   "eavesM": 12.87,
+   "roofMaxM": 14.71,
+   "storeys3dbag": 5,
+   "builtYear": 1902,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172594",
+   "alongM": 73.54,
+   "widthM": 12.31,
+   "eavesM": 8.45,
+   "roofMaxM": 11.17,
+   "storeys3dbag": 4,
+   "builtYear": 1987,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

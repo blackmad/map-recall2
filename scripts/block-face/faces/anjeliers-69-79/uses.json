@@ -1,0 +1,104 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165031",
+   "addresses": [
+    "Anjeliersstraat 69",
+    "Anjeliersstraat 69A",
+    "Anjeliersstraat 69B",
+    "Anjeliersstraat 71"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 69",
+     "use": "woonfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000555247"
+    },
+    {
+     "address": "Anjeliersstraat 71",
+     "use": "woonfunctie",
+     "areaM2": 152,
+     "bagId": "0363010000556731"
+    },
+    {
+     "address": "Anjeliersstraat 69A",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010012123823"
+    },
+    {
+     "address": "Anjeliersstraat 69B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010012123824"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174516",
+   "addresses": [
+    "Anjeliersstraat 75A",
+    "Anjeliersstraat 75B",
+    "Anjeliersstraat 75C",
+    "Anjeliersstraat 77A",
+    "Anjeliersstraat 77B",
+    "Anjeliersstraat 77C",
+    "Anjeliersstraat 79"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 75A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000642745"
+    },
+    {
+     "address": "Anjeliersstraat 75B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000642746"
+    },
+    {
+     "address": "Anjeliersstraat 75C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000642747"
+    },
+    {
+     "address": "Anjeliersstraat 77A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000642749"
+    },
+    {
+     "address": "Anjeliersstraat 77B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000642750"
+    },
+    {
+     "address": "Anjeliersstraat 77C",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000642751"
+    },
+    {
+     "address": "Anjeliersstraat 79",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000642748"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

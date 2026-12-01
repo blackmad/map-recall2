@@ -1,0 +1,83 @@
+{
+ "street": "Tuinstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174060",
+   "addresses": [
+    "Tuinstraat 212",
+    "Tuinstraat 214",
+    "Tuinstraat 216",
+    "Tuinstraat 218"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 212",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000867556"
+    },
+    {
+     "address": "Tuinstraat 214",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000867557"
+    },
+    {
+     "address": "Tuinstraat 216",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000936821"
+    },
+    {
+     "address": "Tuinstraat 218",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000943260"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174061",
+   "addresses": [
+    "Tuinstraat 204",
+    "Tuinstraat 206",
+    "Tuinstraat 208",
+    "Tuinstraat 210"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tuinstraat 204",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000784262"
+    },
+    {
+     "address": "Tuinstraat 206",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000806014"
+    },
+    {
+     "address": "Tuinstraat 208",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000867491"
+    },
+    {
+     "address": "Tuinstraat 210",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000903508"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

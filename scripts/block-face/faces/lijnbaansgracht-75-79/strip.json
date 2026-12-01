@@ -1,0 +1,173 @@
+{
+ "face": "lijnbaansgracht-75-79",
+ "image": "staging/block-face/lijnbaansgracht-75-79/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1081,
+ "height": 730,
+ "groundNAP": 0.363,
+ "heightM": 18.24,
+ "frame": {
+  "midRD": [
+   120348.66633333334,
+   487697.85858333326
+  ],
+  "uRD": [
+   -0.36779920513376596,
+   -0.9299052342593679
+  ],
+  "nRD": [
+   -0.9299052342593679,
+   0.36779920513376596
+  ]
+ },
+ "x0M": -14.45,
+ "x1M": 12.56,
+ "date": "2024-12-17",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012169036",
+   "x0M": -14.45,
+   "x1M": -3.59,
+   "px": [
+    0,
+    435
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241217_0841_Track14_Sphere_00036",
+     "timestamp": "2024-12-17T08:40:25Z",
+     "distanceM": 22.3,
+     "obliquityDeg": 1.2,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241217_0841_Track14_Sphere_00035",
+     "timestamp": "2024-12-17T08:40:24Z",
+     "distanceM": 22.8,
+     "obliquityDeg": 13.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241217_0841_Track14_Sphere_00037",
+     "timestamp": "2024-12-17T08:40:27Z",
+     "distanceM": 24.5,
+     "obliquityDeg": 13.5,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169035",
+   "x0M": -3.59,
+   "x1M": 4.53,
+   "px": [
+    435,
+    760
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241217_0841_Track14_Sphere_00034",
+     "timestamp": "2024-12-17T08:40:23Z",
+     "distanceM": 22.3,
+     "obliquityDeg": 2.4,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241217_0841_Track14_Sphere_00035",
+     "timestamp": "2024-12-17T08:40:24Z",
+     "distanceM": 22.6,
+     "obliquityDeg": 11.1,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241217_0841_Track14_Sphere_00033",
+     "timestamp": "2024-12-17T08:40:22Z",
+     "distanceM": 23.1,
+     "obliquityDeg": 15.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168151",
+   "x0M": 4.53,
+   "x1M": 12.56,
+   "px": [
+    759,
+    1080
+   ],
+   "date": "2024-12-17",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "b_20241217_0841_Track14_Sphere_00033",
+     "timestamp": "2024-12-17T08:40:22Z",
+     "distanceM": 22.3,
+     "obliquityDeg": 4.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241217_0841_Track14_Sphere_00032",
+     "timestamp": "2024-12-17T08:40:21Z",
+     "distanceM": 22.5,
+     "obliquityDeg": 8.6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "b_20241217_0841_Track14_Sphere_00034",
+     "timestamp": "2024-12-17T08:40:23Z",
+     "distanceM": 23.4,
+     "obliquityDeg": 17.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2018-05-02": 3,
+  "2025-07-03": 0,
+  "2022-04-29": 3,
+  "2023-02-27": 3,
+  "2023-03-20": 3,
+  "2019-05-13": 3,
+  "2023-03-06": 3,
+  "2024-12-16": 0,
+  "2023-03-27": 3,
+  "2023-02-20": 3,
+  "2016-08-17": 3,
+  "2023-01-11": 3,
+  "2023-03-13": 3,
+  "2019-01-15": 3,
+  "2023-02-13": 3,
+  "2021-03-17": 0,
+  "2020-04-24": 3,
+  "2023-01-30": 0,
+  "2023-02-06": 3,
+  "2021-01-22": 3,
+  "2017-03-13": 3,
+  "2024-12-17": 3,
+  "2021-03-19": 3
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

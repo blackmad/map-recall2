@@ -1,0 +1,383 @@
+{
+ "street": "Boomstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172740",
+   "addresses": [
+    "Boomstraat 41A",
+    "Boomstraat 41B",
+    "Boomstraat 41C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 41A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000591285"
+    },
+    {
+     "address": "Boomstraat 41B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591286"
+    },
+    {
+     "address": "Boomstraat 41C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000591287"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226737685,
+     "lngLat": [
+      4.8846331,
+      52.3791193
+     ],
+     "tags": {
+      "addr:housenumber": "41",
+      "addr:street": "Boomstraat",
+      "amenity": "bar",
+      "contact:instagram": "cafe.r.de.rosa",
+      "name": "Café R. de Rosa",
+      "opening_hours": "Su, We-Th 12:00-23:00; Fr 12:00-00:00; Sa 10:00-00:00",
+      "website": "https://rderosa.bar/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172106",
+   "addresses": [
+    "Boomstraat 43A",
+    "Boomstraat 43B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 43A",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000949369"
+    },
+    {
+     "address": "Boomstraat 43B",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000949370"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172114",
+   "addresses": [
+    "Boomstraat 47"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 47",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000591297"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172113",
+   "addresses": [
+    "Boomstraat 49A",
+    "Boomstraat 49B",
+    "Boomstraat 49C",
+    "Boomstraat 49D",
+    "Boomstraat 51A",
+    "Boomstraat 51B",
+    "Boomstraat 51C",
+    "Boomstraat 51D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 49A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000591300"
+    },
+    {
+     "address": "Boomstraat 49B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591301"
+    },
+    {
+     "address": "Boomstraat 49C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591302"
+    },
+    {
+     "address": "Boomstraat 49D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000591303"
+    },
+    {
+     "address": "Boomstraat 51A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000591305"
+    },
+    {
+     "address": "Boomstraat 51B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591306"
+    },
+    {
+     "address": "Boomstraat 51C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591307"
+    },
+    {
+     "address": "Boomstraat 51D",
+     "use": "woonfunctie",
+     "areaM2": 56,
+     "bagId": "0363010000591308"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169466",
+   "addresses": [
+    "Boomstraat 53A",
+    "Boomstraat 53B",
+    "Boomstraat 53C",
+    "Boomstraat 53D",
+    "Boomstraat 55A",
+    "Boomstraat 55B",
+    "Boomstraat 55C",
+    "Boomstraat 55D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 53A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000591312"
+    },
+    {
+     "address": "Boomstraat 53B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591313"
+    },
+    {
+     "address": "Boomstraat 53C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591314"
+    },
+    {
+     "address": "Boomstraat 53D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000591315"
+    },
+    {
+     "address": "Boomstraat 55A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000591319"
+    },
+    {
+     "address": "Boomstraat 55B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591320"
+    },
+    {
+     "address": "Boomstraat 55C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591321"
+    },
+    {
+     "address": "Boomstraat 55D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000591322"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174796",
+   "addresses": [
+    "Boomstraat 57A",
+    "Boomstraat 57B",
+    "Boomstraat 57C",
+    "Boomstraat 57D",
+    "Boomstraat 59A",
+    "Boomstraat 59B",
+    "Boomstraat 59C",
+    "Boomstraat 59D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 57A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000591326"
+    },
+    {
+     "address": "Boomstraat 57B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591327"
+    },
+    {
+     "address": "Boomstraat 57C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591328"
+    },
+    {
+     "address": "Boomstraat 57D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000591329"
+    },
+    {
+     "address": "Boomstraat 59A",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000591334"
+    },
+    {
+     "address": "Boomstraat 59B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591335"
+    },
+    {
+     "address": "Boomstraat 59C",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000591336"
+    },
+    {
+     "address": "Boomstraat 59D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000591337"
+    }
+   ],
+   "units": 8,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174795",
+   "addresses": [
+    "Boomstraat 61A",
+    "Boomstraat 61B",
+    "Boomstraat 61C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 61A",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000591338"
+    },
+    {
+     "address": "Boomstraat 61B",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010000591339"
+    },
+    {
+     "address": "Boomstraat 61C",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000591340"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174863",
+   "addresses": [
+    "Boomstraat 65E",
+    "Boomstraat 65A",
+    "Boomstraat 65B",
+    "Boomstraat 65C",
+    "Boomstraat 65D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Boomstraat 65E",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000591347"
+    },
+    {
+     "address": "Boomstraat 65A",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001016351"
+    },
+    {
+     "address": "Boomstraat 65B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001016352"
+    },
+    {
+     "address": "Boomstraat 65C",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001016355"
+    },
+    {
+     "address": "Boomstraat 65D",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010001016356"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10861044410,
+     "lngLat": [
+      4.8838064,
+      52.379
+     ],
+     "tags": {
+      "amenity": "public_bookcase"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 1.9
+    }
+   ]
+  }
+ ]
+}

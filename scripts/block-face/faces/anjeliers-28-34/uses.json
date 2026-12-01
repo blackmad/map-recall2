@@ -1,0 +1,68 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173485",
+   "addresses": [
+    "Anjeliersstraat 32",
+    "Anjeliersstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000569806"
+    },
+    {
+     "address": "Anjeliersstraat 34",
+     "use": "woonfunctie",
+     "areaM2": 93,
+     "bagId": "0363010000569807"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173486",
+   "addresses": [
+    "Anjeliersstraat 28A",
+    "Anjeliersstraat 28B",
+    "Anjeliersstraat 28C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Violettenstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000639253"
+    },
+    {
+     "address": "Anjeliersstraat 28A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000634913"
+    },
+    {
+     "address": "Anjeliersstraat 28B",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000638324"
+    },
+    {
+     "address": "Anjeliersstraat 28C",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000639252"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

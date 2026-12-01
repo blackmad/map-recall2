@@ -1,0 +1,712 @@
+{
+ "street": "Anjeliersstraat",
+ "seed": "0363100012170168",
+ "members": [
+  "0363100012170168",
+  "0363100012170170",
+  "0363100012170169",
+  "0363100012174142",
+  "0363100012174052"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012170167 27.0 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012174052 (face continues: 174065 174053)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168812",
+   "reason": "frontage 47.8 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012169394",
+   "reason": "frontage 71.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012169400",
+   "reason": "frontage 49.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168219",
+   "reason": "frontage 36.2 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168220",
+   "reason": "frontage 38.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168221",
+   "reason": "frontage 54.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168222",
+   "reason": "frontage 36.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168223",
+   "reason": "frontage 36.4 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168224",
+   "reason": "frontage 38.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168225",
+   "reason": "frontage 71.0 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168227",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012168235"
+  },
+  {
+   "pandId": "0363100012168232",
+   "reason": "frontage 38.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168233",
+   "reason": "frontage 31.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168234",
+   "reason": "no frontage on Anjeliersstraat: No footprint edge faces Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168236",
+   "reason": "frontage 38.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168237",
+   "reason": "frontage 32.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168290",
+   "reason": "frontage 30.4 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168291",
+   "reason": "frontage 54.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168292",
+   "reason": "frontage 54.4 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168293",
+   "reason": "frontage 55.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168294",
+   "reason": "frontage 33.2 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168295",
+   "reason": "frontage 55.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168297",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012174050"
+  },
+  {
+   "pandId": "0363100012168298",
+   "reason": "frontage 39.9 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168299",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012168227"
+  },
+  {
+   "pandId": "0363100012168808",
+   "reason": "frontage 78.0 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168809",
+   "reason": "frontage 96.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168810",
+   "reason": "frontage 55.8 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168813",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012168850"
+  },
+  {
+   "pandId": "0363100012168839",
+   "reason": "frontage 81.8 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168845",
+   "reason": "frontage 56.0 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168846",
+   "reason": "frontage 78.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168852",
+   "reason": "frontage 32.0 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168857",
+   "reason": "frontage 44.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168858",
+   "reason": "frontage 41.0 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168882",
+   "reason": "frontage 36.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012169089",
+   "reason": "frontage 96.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012169090",
+   "reason": "frontage 55.4 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170048",
+   "reason": "frontage 96.4 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170049",
+   "reason": "frontage 63.4 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170050",
+   "reason": "frontage 59.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170051",
+   "reason": "frontage 77.2 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170052",
+   "reason": "frontage 77.9 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170109",
+   "reason": "frontage 54.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170110",
+   "reason": "frontage 54.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170111",
+   "reason": "frontage 77.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170112",
+   "reason": "frontage 75.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170113",
+   "reason": "frontage 75.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170114",
+   "reason": "frontage 71.9 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170115",
+   "reason": "frontage 67.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170161",
+   "reason": "frontage 95.9 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170162",
+   "reason": "frontage 96.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170163",
+   "reason": "frontage 104.0 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170164",
+   "reason": "frontage 96.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170165",
+   "reason": "frontage 96.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170166",
+   "reason": "frontage 76.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170180",
+   "reason": "no frontage on Anjeliersstraat: No footprint edge faces Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012170181",
+   "reason": "frontage 55.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172589",
+   "reason": "frontage 56.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172593",
+   "reason": "frontage 56.2 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172608",
+   "reason": "frontage 97.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172612",
+   "reason": "frontage 97.0 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172619",
+   "reason": "frontage 117.8 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172672",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012172673"
+  },
+  {
+   "pandId": "0363100012172673",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012172674"
+  },
+  {
+   "pandId": "0363100012172674",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012172676"
+  },
+  {
+   "pandId": "0363100012172676",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012172876"
+  },
+  {
+   "pandId": "0363100012172694",
+   "reason": "frontage 96.9 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172865",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012172894"
+  },
+  {
+   "pandId": "0363100012172867",
+   "reason": "frontage 56.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172868",
+   "reason": "frontage 56.2 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172869",
+   "reason": "frontage 56.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172870",
+   "reason": "frontage 32.0 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172871",
+   "reason": "frontage 40.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172878",
+   "reason": "frontage 40.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172893",
+   "reason": "frontage 117.9 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172895",
+   "reason": "frontage 70.8 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172896",
+   "reason": "frontage 69.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172955",
+   "reason": "frontage 45.9 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172981",
+   "reason": "frontage 44.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012173144",
+   "reason": "frontage 37.8 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172898",
+   "reason": "frontage 32.4 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172901",
+   "reason": "frontage 82.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172952",
+   "reason": "frontage 78.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172975",
+   "reason": "frontage 40.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172976",
+   "reason": "frontage 49.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172982",
+   "reason": "no frontage on Anjeliersstraat: No footprint edge faces Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172983",
+   "reason": "frontage 50.9 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172984",
+   "reason": "frontage 46.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012172985",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012170173"
+  },
+  {
+   "pandId": "0363100012172987",
+   "reason": "frontage 39.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012173136",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012168854"
+  },
+  {
+   "pandId": "0363100012173137",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012168854"
+  },
+  {
+   "pandId": "0363100012173138",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012168854"
+  },
+  {
+   "pandId": "0363100012173139",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012168854"
+  },
+  {
+   "pandId": "0363100012173145",
+   "reason": "frontage 34.0 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012173146",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012173149"
+  },
+  {
+   "pandId": "0363100012173147",
+   "reason": "frontage 31.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012173149",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012173234"
+  },
+  {
+   "pandId": "0363100012173151",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012173149"
+  },
+  {
+   "pandId": "0363100012173152",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012173149"
+  },
+  {
+   "pandId": "0363100012173153",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012173149"
+  },
+  {
+   "pandId": "0363100012173154",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012168854"
+  },
+  {
+   "pandId": "0363100012174044",
+   "reason": "frontage 55.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174045",
+   "reason": "frontage 55.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174046",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012170169"
+  },
+  {
+   "pandId": "0363100012174050",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012168234"
+  },
+  {
+   "pandId": "0363100012174054",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012174053"
+  },
+  {
+   "pandId": "0363100012174055",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012174053"
+  },
+  {
+   "pandId": "0363100012174058",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012170169"
+  },
+  {
+   "pandId": "0363100012174059",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012170169"
+  },
+  {
+   "pandId": "0363100012174060",
+   "reason": "frontage 37.0 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174061",
+   "reason": "frontage 37.1 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174062",
+   "reason": "frontage 55.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174063",
+   "reason": "frontage 55.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174064",
+   "reason": "frontage 55.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174143",
+   "reason": "frontage 38.2 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174144",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012174053"
+  },
+  {
+   "pandId": "0363100012174433",
+   "reason": "frontage 54.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174439",
+   "reason": "frontage 54.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174440",
+   "reason": "frontage 54.6 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174812",
+   "reason": "frontage 69.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174905",
+   "reason": "frontage 71.9 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174908",
+   "reason": "frontage 70.2 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012253827",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012173152"
+  },
+  {
+   "pandId": "0363100012174441",
+   "reason": "frontage 54.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174542",
+   "reason": "frontage 65.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174543",
+   "reason": "frontage 65.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174627",
+   "reason": "frontage 65.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174628",
+   "reason": "frontage 65.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174629",
+   "reason": "frontage 65.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174630",
+   "reason": "frontage 65.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174631",
+   "reason": "frontage 65.7 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174634",
+   "reason": "no frontage on Anjeliersstraat: No footprint edge faces Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174797",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012174731"
+  },
+  {
+   "pandId": "0363100012174798",
+   "reason": "frontage 30.3 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012174811",
+   "reason": "sightline to Anjeliersstraat crosses 0363100012168227"
+  },
+  {
+   "pandId": "0363100012174816",
+   "reason": "frontage 30.8 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012252789",
+   "reason": "frontage 40.5 m from Anjeliersstraat"
+  },
+  {
+   "pandId": "0363100012168850",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168854",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168855",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170171",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170172",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170173",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170174",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170175",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170176",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170177",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170178",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012170179",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172986",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173234",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174051",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174635",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174730",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174731",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174799",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174800",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012170168",
+   "alongM": 0,
+   "widthM": 4.5,
+   "eavesM": 9.65,
+   "roofMaxM": 11.81,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170170",
+   "alongM": 4.6,
+   "widthM": 4.71,
+   "eavesM": 9.62,
+   "roofMaxM": 11.82,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012170169",
+   "alongM": 11.85,
+   "widthM": 9.77,
+   "eavesM": 8.6,
+   "roofMaxM": 11.14,
+   "storeys3dbag": 4,
+   "builtYear": 1995,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174142",
+   "alongM": 18.99,
+   "widthM": 4.51,
+   "eavesM": 10.21,
+   "roofMaxM": 13.86,
+   "storeys3dbag": 4,
+   "builtYear": 1680,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012174052",
+   "alongM": 23.67,
+   "widthM": 4.86,
+   "eavesM": 9.72,
+   "roofMaxM": 12.96,
+   "storeys3dbag": 4,
+   "builtYear": 1850,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "street": "Eerste Anjeliersdwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174784",
+   "addresses": [
+    "Eerste Anjeliersdwarsstraat 1",
+    "Eerste Anjeliersdwarsstraat 3",
+    "Eerste Anjeliersdwarsstraat 5",
+    "Eerste Anjeliersdwarsstraat 7"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Anjeliersdwarsstraat 1-H",
+     "use": "winkelfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000543292"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 5-H",
+     "use": "winkelfunctie",
+     "areaM2": 65,
+     "bagId": "0363010001976377"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 32,
+     "bagId": "0363010001976378"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720887281,
+     "lngLat": [
+      4.8833656,
+      52.3781002
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "6",
+      "addr:postcode": "1015NR",
+      "addr:street": "Eerste Anjeliersdwarsstraat",
+      "amenity": "restaurant",
+      "contact:instagram": "amra.amsterdam",
+      "cuisine": "georgian",
+      "email": "info@amra.amsterdam",
+      "indoor_seating": "yes",
+      "name": "Amra",
+      "opening_hours": "Tu-We 18:00-00:00; Th-Sa 17:00-00:00",
+      "outdoor_seating": "yes",
+      "phone": "+31 6 2844 8162",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://amra.amsterdam/",
+      "website:menu": "https://amra.amsterdam/wp-content/uploads/2026/04/Amra.pdf.pdf"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    },
+    {
+     "type": "node",
+     "id": 11989943415,
+     "lngLat": [
+      4.8834801,
+      52.3781508
+     ],
+     "tags": {
+      "name": "Frequency",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    },
+    {
+     "type": "node",
+     "id": 11989977317,
+     "lngLat": [
+      4.8834558,
+      52.378192
+     ],
+     "tags": {
+      "female": "yes",
+      "name": "betsy's",
+      "shop": "hairdresser"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174317",
+   "addresses": [
+    "Eerste Anjeliersdwarsstraat 17",
+    "Eerste Anjeliersdwarsstraat 19",
+    "Eerste Anjeliersdwarsstraat 21",
+    "Eerste Anjeliersdwarsstraat 23"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Anjeliersdwarsstraat 17",
+     "use": "winkelfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000543308"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000543313"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 19",
+     "use": "woonfunctie",
+     "areaM2": 88,
+     "bagId": "0363010000543311"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000543312"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10861044413,
+     "lngLat": [
+      4.8834115,
+      52.3780209
+     ],
+     "tags": {
+      "amenity": "fast_food",
+      "cuisine": "sandwich",
+      "name": "Monty's",
+      "opening_hours": "Th-Mo 10:00-16:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 8
+    },
+    {
+     "type": "node",
+     "id": 11010893175,
+     "lngLat": [
+      4.8835443,
+      52.3780549
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "check_date": "2026-04-24",
+      "name": "Jottum",
+      "opening_hours": "Tu-Th 17:30-01:00, Fr,Sa 17:30-02:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174783",
+   "addresses": [
+    "Eerste Anjeliersdwarsstraat 25",
+    "Eerste Anjeliersdwarsstraat 27",
+    "Eerste Anjeliersdwarsstraat 29",
+    "Eerste Anjeliersdwarsstraat 31",
+    "Eerste Anjeliersdwarsstraat 33",
+    "Eerste Anjeliersdwarsstraat 35",
+    "Eerste Anjeliersdwarsstraat 37"
+   ],
+   "groundUnits": [
+    {
+     "address": "Eerste Anjeliersdwarsstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 51,
+     "bagId": "0363010000543314"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000543316"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000543318"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000543320"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000543322"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000543324"
+    },
+    {
+     "address": "Eerste Anjeliersdwarsstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010000543326"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

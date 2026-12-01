@@ -1,0 +1,119 @@
+{
+ "street": "Noordermarkt",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012167760",
+   "addresses": [
+    "Noordermarkt 11C",
+    "Noordermarkt 11A",
+    "Noordermarkt 11B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 11C",
+     "use": "woonfunctie",
+     "areaM2": 65,
+     "bagId": "0363010000942725"
+    },
+    {
+     "address": "Noordermarkt 11A",
+     "use": "woonfunctie",
+     "areaM2": 98,
+     "bagId": "0363010000942723"
+    },
+    {
+     "address": "Noordermarkt 11B",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010000942724"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012167756",
+   "addresses": [
+    "Noordermarkt 10A",
+    "Noordermarkt 10B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 10A",
+     "use": "winkelfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000937379"
+    },
+    {
+     "address": "Noordermarkt 10B",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010000937380"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720871690,
+     "lngLat": [
+      4.8872677,
+      52.3800962
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "10A",
+      "addr:postcode": "1015MX",
+      "addr:street": "Noordermarkt",
+      "check_date": "2025-03-14",
+      "email": "info@mo-hair.nl",
+      "female": "yes",
+      "male": "yes",
+      "name": "Mohair",
+      "opening_hours": "Mo-Fr 08:00-17:00; Sa 08:00-16:00",
+      "phone": "+31 20 428 4939",
+      "shop": "hairdresser",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://mo-hair.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012167761",
+   "addresses": [
+    "Noordermarkt 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 9-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 191,
+     "bagId": "0363010000807390"
+    },
+    {
+     "address": "Noordermarkt 9-4",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000807392"
+    },
+    {
+     "address": "Noordermarkt 9-O",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000969689"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  }
+ ]
+}

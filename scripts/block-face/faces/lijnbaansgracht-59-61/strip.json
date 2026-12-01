@@ -1,0 +1,137 @@
+{
+ "face": "lijnbaansgracht-59-61",
+ "image": "staging/block-face/lijnbaansgracht-59-61/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 988,
+ "height": 815,
+ "groundNAP": 0.327,
+ "heightM": 20.37,
+ "frame": {
+  "midRD": [
+   120437.05159375,
+   487919.79275
+  ],
+  "uRD": [
+   -0.3838886326399381,
+   -0.9233794007502217
+  ],
+  "nRD": [
+   -0.9233794007502217,
+   0.3838886326399381
+  ]
+ },
+ "x0M": -11.89,
+ "x1M": 12.81,
+ "date": "2017-03-13",
+ "coverage": 1,
+ "spans": [
+  {
+   "pandId": "0363100012168309",
+   "x0M": -11.89,
+   "x1M": -0.46,
+   "px": [
+    0,
+    457
+   ],
+   "date": "2017-03-13",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000205_pano_0000_000711",
+     "timestamp": "2017-03-13T09:21:22.101880Z",
+     "distanceM": 15.8,
+     "obliquityDeg": 3.8,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-000205_pano_0000_000718",
+     "timestamp": "2017-03-13T09:22:45.616240Z",
+     "distanceM": 15.6,
+     "obliquityDeg": 6,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-000205_pano_0000_000717",
+     "timestamp": "2017-03-13T09:22:38.241270Z",
+     "distanceM": 16.8,
+     "obliquityDeg": 27.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012174904",
+   "x0M": -0.46,
+   "x1M": 12.81,
+   "px": [
+    457,
+    988
+   ],
+   "date": "2017-03-13",
+   "fallbackDate": false,
+   "panoramas": [
+    {
+     "panoId": "TMX7316010203-000205_pano_0000_000712",
+     "timestamp": "2017-03-13T09:21:28.361800Z",
+     "distanceM": 15.7,
+     "obliquityDeg": 5.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-000205_pano_0000_000717",
+     "timestamp": "2017-03-13T09:22:38.241270Z",
+     "distanceM": 15.5,
+     "obliquityDeg": 16.7,
+     "sightClear": 5,
+     "missingFraction": 0
+    },
+    {
+     "panoId": "TMX7316010203-000205_pano_0000_000716",
+     "timestamp": "2017-03-13T09:22:30.521330Z",
+     "distanceM": 15.3,
+     "obliquityDeg": 17.3,
+     "sightClear": 5,
+     "missingFraction": 0
+    }
+   ]
+  }
+ ],
+ "candidatesByDate": {
+  "2024-12-16": 0,
+  "2023-01-30": 0,
+  "2023-03-20": 0,
+  "2022-04-29": 0,
+  "2023-01-11": 0,
+  "2023-02-13": 0,
+  "2023-03-06": 0,
+  "2021-03-17": 0,
+  "2018-05-02": 0,
+  "2016-08-17": 0,
+  "2019-05-13": 0,
+  "2023-02-06": 0,
+  "2023-02-20": 0,
+  "2023-03-13": 0,
+  "2023-03-27": 0,
+  "2025-07-03": 0,
+  "2020-04-24": 0,
+  "2023-02-27": 0,
+  "2017-03-13": 2,
+  "2021-01-22": 1,
+  "2023-01-16": 0,
+  "2024-11-21": 0,
+  "2020-01-08": 0,
+  "2019-01-15": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [],
+  "seen": 1
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

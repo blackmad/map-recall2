@@ -1,0 +1,712 @@
+{
+ "street": "Karthuizersstraat",
+ "seed": "0363100012173427",
+ "members": [
+  "0363100012173428",
+  "0363100012173429",
+  "0363100012173235",
+  "0363100012169489",
+  "0363100012173237",
+  "0363100012173425",
+  "0363100012173426",
+  "0363100012173427"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012173158 14.0 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012173730 79.7 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165034",
+   "reason": "frontage 68.0 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012168660",
+   "reason": "frontage 75.4 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169491",
+   "reason": "frontage 36.2 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169492",
+   "reason": "frontage 38.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169493",
+   "reason": "frontage 39.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169494",
+   "reason": "frontage 54.3 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169680",
+   "reason": "frontage 40.5 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169687",
+   "reason": "no frontage on Karthuizersstraat: No footprint edge faces Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169689",
+   "reason": "frontage 40.3 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169690",
+   "reason": "frontage 45.7 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172057",
+   "reason": "frontage 36.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172058",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173439"
+  },
+  {
+   "pandId": "0363100012172698",
+   "reason": "frontage 73.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172699",
+   "reason": "frontage 73.4 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172700",
+   "reason": "frontage 73.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172701",
+   "reason": "frontage 72.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172702",
+   "reason": "frontage 72.7 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012168899",
+   "reason": "frontage 51.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012168900",
+   "reason": "frontage 51.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012168901",
+   "reason": "frontage 41.5 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012168902",
+   "reason": "frontage 42.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012168903",
+   "reason": "frontage 36.3 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169395",
+   "reason": "no frontage on Karthuizersstraat: No footprint edge faces Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169396",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173155"
+  },
+  {
+   "pandId": "0363100012169397",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173064"
+  },
+  {
+   "pandId": "0363100012169420",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173069"
+  },
+  {
+   "pandId": "0363100012169421",
+   "reason": "frontage 45.5 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169422",
+   "reason": "frontage 64.7 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169481",
+   "reason": "frontage 46.2 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169483",
+   "reason": "frontage 55.7 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169484",
+   "reason": "frontage 65.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169485",
+   "reason": "frontage 57.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169486",
+   "reason": "frontage 60.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169488",
+   "reason": "frontage 46.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169490",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173429"
+  },
+  {
+   "pandId": "0363100012169495",
+   "reason": "frontage 52.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169677",
+   "reason": "frontage 43.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169678",
+   "reason": "frontage 42.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169679",
+   "reason": "frontage 41.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169681",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173425"
+  },
+  {
+   "pandId": "0363100012169682",
+   "reason": "frontage 72.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172704",
+   "reason": "frontage 73.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172705",
+   "reason": "frontage 73.7 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172706",
+   "reason": "frontage 73.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172707",
+   "reason": "frontage 73.7 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172708",
+   "reason": "frontage 73.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172710",
+   "reason": "frontage 48.0 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173236",
+   "reason": "frontage 37.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172709",
+   "reason": "frontage 73.3 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012172988",
+   "reason": "frontage 70.4 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173060",
+   "reason": "frontage 66.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173063",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173064"
+  },
+  {
+   "pandId": "0363100012173064",
+   "reason": "no frontage on Karthuizersstraat: No footprint edge faces Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173065",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173066"
+  },
+  {
+   "pandId": "0363100012173066",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173068"
+  },
+  {
+   "pandId": "0363100012173068",
+   "reason": "no frontage on Karthuizersstraat: No footprint edge faces Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173069",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173071"
+  },
+  {
+   "pandId": "0363100012173071",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173072"
+  },
+  {
+   "pandId": "0363100012173075",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173065"
+  },
+  {
+   "pandId": "0363100012173076",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173065"
+  },
+  {
+   "pandId": "0363100012173077",
+   "reason": "frontage 30.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173078",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173067"
+  },
+  {
+   "pandId": "0363100012173079",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173067"
+  },
+  {
+   "pandId": "0363100012173080",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173063"
+  },
+  {
+   "pandId": "0363100012173081",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173069"
+  },
+  {
+   "pandId": "0363100012173082",
+   "reason": "frontage 41.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173083",
+   "reason": "frontage 34.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173155",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173168"
+  },
+  {
+   "pandId": "0363100012173159",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173158"
+  },
+  {
+   "pandId": "0363100012173160",
+   "reason": "frontage 38.5 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173161",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173165"
+  },
+  {
+   "pandId": "0363100012173162",
+   "reason": "frontage 32.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173163",
+   "reason": "frontage 37.3 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173164",
+   "reason": "frontage 41.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173165",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173170"
+  },
+  {
+   "pandId": "0363100012173166",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173165"
+  },
+  {
+   "pandId": "0363100012173167",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173165"
+  },
+  {
+   "pandId": "0363100012173168",
+   "reason": "no frontage on Karthuizersstraat: No footprint edge faces Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173169",
+   "reason": "no frontage on Karthuizersstraat: No footprint edge faces Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173171",
+   "reason": "frontage 66.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173172",
+   "reason": "frontage 64.5 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173173",
+   "reason": "frontage 64.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173180",
+   "reason": "frontage 56.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173181",
+   "reason": "frontage 62.0 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173182",
+   "reason": "frontage 67.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173259",
+   "reason": "frontage 72.4 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173260",
+   "reason": "frontage 51.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173261",
+   "reason": "frontage 47.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173262",
+   "reason": "frontage 72.7 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173263",
+   "reason": "frontage 55.2 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173432",
+   "reason": "frontage 51.4 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173433",
+   "reason": "frontage 46.2 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173434",
+   "reason": "frontage 50.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173435",
+   "reason": "frontage 37.3 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173441",
+   "reason": "frontage 48.4 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173576",
+   "reason": "frontage 30.8 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173581",
+   "reason": "frontage 45.7 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173584",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012174787"
+  },
+  {
+   "pandId": "0363100012173585",
+   "reason": "frontage 54.2 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173642",
+   "reason": "frontage 49.4 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173643",
+   "reason": "frontage 43.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173651",
+   "reason": "frontage 61.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173652",
+   "reason": "frontage 52.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173656",
+   "reason": "frontage 74.2 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173657",
+   "reason": "frontage 77.3 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173658",
+   "reason": "frontage 81.3 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173659",
+   "reason": "frontage 83.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173660",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012174786"
+  },
+  {
+   "pandId": "0363100012173661",
+   "reason": "no frontage on Karthuizersstraat: No footprint edge faces Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173662",
+   "reason": "frontage 35.5 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012174505",
+   "reason": "frontage 91.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012174597",
+   "reason": "frontage 92.0 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012174788",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012174786"
+  },
+  {
+   "pandId": "0363100012174789",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012174785"
+  },
+  {
+   "pandId": "0363100012173264",
+   "reason": "frontage 50.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173265",
+   "reason": "frontage 65.6 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173266",
+   "reason": "frontage 107.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173268",
+   "reason": "frontage 108.4 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173270",
+   "reason": "frontage 108.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173271",
+   "reason": "frontage 109.7 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173272",
+   "reason": "frontage 65.2 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173273",
+   "reason": "frontage 68.2 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173274",
+   "reason": "frontage 59.5 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012173430",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173429"
+  },
+  {
+   "pandId": "0363100012173431",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173429"
+  },
+  {
+   "pandId": "0363100012173443",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173427"
+  },
+  {
+   "pandId": "0363100012174790",
+   "reason": "frontage 30.3 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012174791",
+   "reason": "frontage 45.2 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012174792",
+   "reason": "frontage 34.9 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012174793",
+   "reason": "frontage 46.5 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012174794",
+   "reason": "frontage 46.1 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012253828",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012174785"
+  },
+  {
+   "pandId": "0363100012239321",
+   "reason": "frontage 56.2 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012249781",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173237"
+  },
+  {
+   "pandId": "0363100012250763",
+   "reason": "sightline to Karthuizersstraat crosses 0363100012173072"
+  },
+  {
+   "pandId": "0363100012253904",
+   "reason": "frontage 57.0 m from Karthuizersstraat"
+  },
+  {
+   "pandId": "0363100012169688",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169691",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169487",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173067",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173072",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173436",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173437",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173438",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173439",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173440",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174785",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174786",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174787",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173428",
+   "alongM": -33.85,
+   "widthM": 4.78,
+   "eavesM": 10.88,
+   "roofMaxM": 14.35,
+   "storeys3dbag": 4,
+   "builtYear": 1913,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173429",
+   "alongM": -29.49,
+   "widthM": 3.98,
+   "eavesM": 11.15,
+   "roofMaxM": 14.17,
+   "storeys3dbag": 4,
+   "builtYear": 1906,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173235",
+   "alongM": -25.52,
+   "widthM": 3.97,
+   "eavesM": 11.18,
+   "roofMaxM": 14.92,
+   "storeys3dbag": 4,
+   "builtYear": 1805,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169489",
+   "alongM": -22.12,
+   "widthM": 2.84,
+   "eavesM": 9.84,
+   "roofMaxM": 13.94,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173237",
+   "alongM": -17.65,
+   "widthM": 3.92,
+   "eavesM": 11.29,
+   "roofMaxM": 14.05,
+   "storeys3dbag": 5,
+   "builtYear": 1907,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173425",
+   "alongM": -13.71,
+   "widthM": 3.95,
+   "eavesM": 11.96,
+   "roofMaxM": 15.6,
+   "storeys3dbag": 4,
+   "builtYear": 1896,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173426",
+   "alongM": -9.76,
+   "widthM": 3.95,
+   "eavesM": 12.2,
+   "roofMaxM": 14.54,
+   "storeys3dbag": 4,
+   "builtYear": 1872,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173427",
+   "alongM": 0,
+   "widthM": 15.57,
+   "eavesM": 12.73,
+   "roofMaxM": 13.96,
+   "storeys3dbag": 4,
+   "builtYear": 2002,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

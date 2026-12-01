@@ -1,0 +1,169 @@
+{
+ "street": "Anjeliersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174808",
+   "addresses": [
+    "Anjeliersstraat 185"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 185-H",
+     "use": "woonfunctie",
+     "areaM2": 36,
+     "bagId": "0363010000569978"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174807",
+   "addresses": [
+    "Anjeliersstraat 187"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 187",
+     "use": "woonfunctie",
+     "areaM2": 146,
+     "bagId": "0363010001976428"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174806",
+   "addresses": [
+    "Anjeliersstraat 189",
+    "Anjeliersstraat 191"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 189",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000569983"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174810",
+   "addresses": [
+    "Anjeliersstraat 195B",
+    "Anjeliersstraat 195C",
+    "Anjeliersstraat 195D",
+    "Anjeliersstraat 195A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 195B",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000717518"
+    },
+    {
+     "address": "Anjeliersstraat 195C",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000717641"
+    },
+    {
+     "address": "Anjeliersstraat 195D",
+     "use": "woonfunctie",
+     "areaM2": 81,
+     "bagId": "0363010000717672"
+    },
+    {
+     "address": "Anjeliersstraat 195A",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010000716743"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174809",
+   "addresses": [
+    "Anjeliersstraat 197"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 197-H",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000569993"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174636",
+   "addresses": [
+    "Anjeliersstraat 201",
+    "Anjeliersstraat 203",
+    "Anjeliersstraat 205",
+    "Anjeliersstraat 207",
+    "Anjeliersstraat 209",
+    "Anjeliersstraat 211",
+    "Anjeliersstraat 213"
+   ],
+   "groundUnits": [
+    {
+     "address": "Anjeliersstraat 201",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000569999"
+    },
+    {
+     "address": "Anjeliersstraat 203",
+     "use": "woonfunctie",
+     "areaM2": 55,
+     "bagId": "0363010000570003"
+    },
+    {
+     "address": "Anjeliersstraat 207",
+     "use": "woonfunctie",
+     "areaM2": 69,
+     "bagId": "0363010000570010"
+    },
+    {
+     "address": "Anjeliersstraat 213",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010000570013"
+    },
+    {
+     "address": "Anjeliersstraat 211",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000570012"
+    },
+    {
+     "address": "Anjeliersstraat 205",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000570005"
+    },
+    {
+     "address": "Anjeliersstraat 209",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010000570011"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

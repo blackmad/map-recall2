@@ -1,0 +1,266 @@
+{
+ "street": "Tweede Lindendwarsstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012165034",
+   "addresses": [
+    "Tweede Lindendwarsstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Lindendwarsstraat 3-H",
+     "use": "winkelfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000552649"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11191690178,
+     "lngLat": [
+      4.8827411,
+      52.379673
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "3",
+      "addr:postcode": "1015LH",
+      "addr:street": "Tweede Lindendwarsstraat",
+      "amenity": "restaurant",
+      "check_date": "2025-12-22",
+      "check_date:opening_hours": "2025-12-22",
+      "cuisine": "indonesian",
+      "name": "Afhaalcentrum Terang Boelan",
+      "opening_hours": "Mo-Fr 14:30-20:00",
+      "phone": "+31 20 620 9974",
+      "website": "https://www.terangboelan.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173651",
+   "addresses": [
+    "Tweede Lindendwarsstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Lindendwarsstraat 5-H",
+     "use": "kantoorfunctie",
+     "areaM2": 106,
+     "bagId": "0363010000552653"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720885547,
+     "lngLat": [
+      4.882759,
+      52.3796121
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "5-H",
+      "addr:postcode": "1015LH",
+      "addr:street": "Tweede Lindendwarsstraat",
+      "amenity": "doctors",
+      "healthcare": "doctor",
+      "name": "Lindendokters",
+      "opening_hours": "Mo-Fr 08:30-16:30",
+      "phone": "+31 20 625 4294",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "website": "https://www.praktijklindendokters.nl/"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173652",
+   "addresses": [
+    "Tweede Lindendwarsstraat 7A",
+    "Tweede Lindendwarsstraat 7B",
+    "Tweede Lindendwarsstraat 7C",
+    "Tweede Lindendwarsstraat 7D",
+    "Tweede Lindendwarsstraat 7E",
+    "Tweede Lindendwarsstraat 7F",
+    "Tweede Lindendwarsstraat 7G"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Lindendwarsstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000944770"
+    },
+    {
+     "address": "Tweede Lindendwarsstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000944771"
+    },
+    {
+     "address": "Tweede Lindendwarsstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000944772"
+    },
+    {
+     "address": "Tweede Lindendwarsstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000944773"
+    },
+    {
+     "address": "Tweede Lindendwarsstraat 7E",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000944774"
+    },
+    {
+     "address": "Tweede Lindendwarsstraat 7F",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000944775"
+    },
+    {
+     "address": "Tweede Lindendwarsstraat 7G",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000944776"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173642",
+   "addresses": [
+    "Tweede Lindendwarsstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Lindendwarsstraat 11-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000552667"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012173643",
+   "addresses": [
+    "Tweede Lindendwarsstraat 13"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Lindendwarsstraat 13-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000552671"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11925139796,
+     "lngLat": [
+      4.882829,
+      52.3794379
+     ],
+     "tags": {
+      "check_date:opening_hours": "2025-12-22",
+      "fee": "no",
+      "name": "Salon Petit Bonheur",
+      "opening_hours": "Sa 11:00-17:00",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173662",
+   "addresses": [
+    "Tweede Lindendwarsstraat 19"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Lindendwarsstraat 19-H",
+     "use": "winkelfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000552677"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10870273114,
+     "lngLat": [
+      4.8828681,
+      52.3793749
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "19",
+      "addr:postcode": "1015LH",
+      "addr:street": "Tweede Lindendwarsstraat",
+      "check_date": "2025-12-22",
+      "check_date:opening_hours": "2025-12-22",
+      "laundry_service": "yes",
+      "name": "Wassalon 't ruime sop",
+      "opening_hours": "Mo-Fr 09:30-18:30; Sa 10:00-18:30",
+      "phone": "+31 20 625 2803",
+      "self_service": "yes",
+      "shop": "laundry"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012173730",
+   "addresses": [
+    "Tweede Lindendwarsstraat 21"
+   ],
+   "groundUnits": [
+    {
+     "address": "Tweede Lindendwarsstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010001027212"
+    },
+    {
+     "address": "Lindenstraat 92",
+     "use": "woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010001027213"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

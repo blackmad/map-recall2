@@ -1,0 +1,200 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012177425",
+   "addresses": [
+    "Lindengracht 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 1",
+     "use": "industriefunctie",
+     "areaM2": 33,
+     "bagId": "0363010000724605"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177424",
+   "addresses": [
+    "Lindengracht 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 3",
+     "use": "woonfunctie",
+     "areaM2": 118,
+     "bagId": "0363010000724608"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177423",
+   "addresses": [
+    "Lindengracht 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 5",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000724609"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12140767817,
+     "lngLat": [
+      4.8875819,
+      52.3805619
+     ],
+     "tags": {
+      "amenity": "vending_machine",
+      "ref": "11014",
+      "vending": "parking_tickets"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 4.1
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177486",
+   "addresses": [
+    "Lindengracht 7A",
+    "Lindengracht 7B",
+    "Lindengracht 7C",
+    "Lindengracht 7D",
+    "Lindengracht 9"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 7A",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000715062"
+    },
+    {
+     "address": "Lindengracht 7B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000715063"
+    },
+    {
+     "address": "Lindengracht 7C",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000715064"
+    },
+    {
+     "address": "Lindengracht 7D",
+     "use": "woonfunctie",
+     "areaM2": 192,
+     "bagId": "0363010000715065"
+    },
+    {
+     "address": "Lindengracht 9",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000715066"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720891186,
+     "lngLat": [
+      4.8874398,
+      52.3804833
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "9",
+      "addr:postcode": "1015KB",
+      "addr:street": "Lindengracht",
+      "name": "Human Content",
+      "office": "company",
+      "source": "BAG",
+      "source:date": "2014-02-11"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012177487",
+   "addresses": [
+    "Lindengracht 11A",
+    "Lindengracht 11B",
+    "Lindengracht 11C",
+    "Lindengracht 11D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 11A",
+     "use": "woonfunctie",
+     "areaM2": 75,
+     "bagId": "0363010001040698"
+    },
+    {
+     "address": "Lindengracht 11B",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001040699"
+    },
+    {
+     "address": "Lindengracht 11C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010001040700"
+    },
+    {
+     "address": "Lindengracht 11D",
+     "use": "woonfunctie",
+     "areaM2": 52,
+     "bagId": "0363010001040701"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177485",
+   "addresses": [
+    "Lindengracht 13",
+    "Lindengracht 15"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 15",
+     "use": "woonfunctie",
+     "areaM2": 91,
+     "bagId": "0363010000696486"
+    },
+    {
+     "address": "Lindengracht 13",
+     "use": "woonfunctie",
+     "areaM2": 129,
+     "bagId": "0363010000695711"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  }
+ ]
+}

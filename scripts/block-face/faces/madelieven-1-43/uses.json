@@ -1,0 +1,207 @@
+{
+ "street": "Madelievenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched n/a (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012174065",
+   "addresses": [
+    "Madelievenstraat 1",
+    "Madelievenstraat 3"
+   ],
+   "groundUnits": [
+    {
+     "address": "Madelievenstraat 1",
+     "use": "woonfunctie",
+     "areaM2": 253,
+     "bagId": "0363010001009430"
+    },
+    {
+     "address": "Madelievenstraat 3",
+     "use": "woonfunctie",
+     "areaM2": 147,
+     "bagId": "0363010001009432"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174053",
+   "addresses": [
+    "Madelievenstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Madelievenstraat 5-H",
+     "use": "industriefunctie",
+     "areaM2": 139,
+     "bagId": "0363010000996485"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174054",
+   "addresses": [
+    "Madelievenstraat 7A",
+    "Madelievenstraat 7B",
+    "Madelievenstraat 7C",
+    "Madelievenstraat 7D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Madelievenstraat 7A",
+     "use": "woonfunctie",
+     "areaM2": 30,
+     "bagId": "0363010000732418"
+    },
+    {
+     "address": "Madelievenstraat 7B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000732419"
+    },
+    {
+     "address": "Madelievenstraat 7C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000732420"
+    },
+    {
+     "address": "Madelievenstraat 7D",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000732421"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174055",
+   "addresses": [
+    "Madelievenstraat 9",
+    "Madelievenstraat 11"
+   ],
+   "groundUnits": [
+    {
+     "address": "Madelievenstraat 11",
+     "use": "woonfunctie",
+     "areaM2": 95,
+     "bagId": "0363010000752231"
+    },
+    {
+     "address": "Madelievenstraat 9",
+     "use": "woonfunctie",
+     "areaM2": 108,
+     "bagId": "0363010000752230"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012174144",
+   "addresses": [
+    "Madelievenstraat 21",
+    "Madelievenstraat 23",
+    "Madelievenstraat 25",
+    "Madelievenstraat 27",
+    "Madelievenstraat 29",
+    "Madelievenstraat 31",
+    "Madelievenstraat 33",
+    "Madelievenstraat 35",
+    "Madelievenstraat 37",
+    "Madelievenstraat 39",
+    "Madelievenstraat 41",
+    "Madelievenstraat 43"
+   ],
+   "groundUnits": [
+    {
+     "address": "Madelievenstraat 21",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000732432"
+    },
+    {
+     "address": "Madelievenstraat 23",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000732433"
+    },
+    {
+     "address": "Madelievenstraat 25",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000732434"
+    },
+    {
+     "address": "Madelievenstraat 29",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000732436"
+    },
+    {
+     "address": "Madelievenstraat 31",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000732437"
+    },
+    {
+     "address": "Madelievenstraat 33",
+     "use": "woonfunctie",
+     "areaM2": 107,
+     "bagId": "0363010000732438"
+    },
+    {
+     "address": "Madelievenstraat 35",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010000732439"
+    },
+    {
+     "address": "Madelievenstraat 37",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000732442"
+    },
+    {
+     "address": "Madelievenstraat 39",
+     "use": "woonfunctie",
+     "areaM2": 89,
+     "bagId": "0363010000732443"
+    },
+    {
+     "address": "Madelievenstraat 41",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000732444"
+    },
+    {
+     "address": "Madelievenstraat 43",
+     "use": "woonfunctie",
+     "areaM2": 110,
+     "bagId": "0363010000732445"
+    },
+    {
+     "address": "Tuinstraat 220",
+     "use": "woonfunctie",
+     "areaM2": 102,
+     "bagId": "0363010000832236"
+    },
+    {
+     "address": "Madelievenstraat 27",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010000732435"
+    }
+   ],
+   "units": 13,
+   "osm": []
+  }
+ ]
+}

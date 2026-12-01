@@ -1,0 +1,100 @@
+{
+ "street": "Binnenkant",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170452",
+   "addresses": [
+    "Binnenkant 26",
+    "Binnenkant 26A",
+    "Binnenkant 26B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnenkant 26-H",
+     "use": "woonfunctie",
+     "areaM2": 173,
+     "bagId": "0363010000586911"
+    },
+    {
+     "address": "Binnenkant 26A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 98,
+     "bagId": "0363010012612295"
+    },
+    {
+     "address": "Binnenkant 26B",
+     "use": "woonfunctie",
+     "areaM2": 310,
+     "bagId": "0363010012612296"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170511",
+   "addresses": [
+    "Binnenkant 27"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnenkant 27-H",
+     "use": "woonfunctie",
+     "areaM2": 127,
+     "bagId": "0363010000586914"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170518",
+   "addresses": [
+    "Binnenkant 28A",
+    "Binnenkant 28B",
+    "Binnenkant 28C",
+    "Binnenkant 28D",
+    "Binnenkant 28E",
+    "Binnenkant 28F"
+   ],
+   "groundUnits": [
+    {
+     "address": "Binnenkant 28A",
+     "use": "woonfunctie",
+     "areaM2": 136,
+     "bagId": "0363010001173370"
+    },
+    {
+     "address": "Binnenkant 28B",
+     "use": "woonfunctie",
+     "areaM2": 78,
+     "bagId": "0363010001173371"
+    },
+    {
+     "address": "Binnenkant 28D",
+     "use": "woonfunctie",
+     "areaM2": 168,
+     "bagId": "0363010001170138"
+    },
+    {
+     "address": "Binnenkant 28E",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010001170139"
+    },
+    {
+     "address": "Binnenkant 28F",
+     "use": "woonfunctie",
+     "areaM2": 77,
+     "bagId": "0363010012155493"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,907 @@
+{
+ "street": "Eerste Lindendwarsstraat",
+ "seed": "0363100012169592",
+ "members": [
+  "0363100012173118",
+  "0363100012173114",
+  "0363100012173115",
+  "0363100012169592"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012172746 7.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165032",
+   "reason": "frontage 73.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012165033",
+   "reason": "frontage 79.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012165057",
+   "reason": "frontage 69.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168663",
+   "reason": "frontage 88.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168664",
+   "reason": "frontage 71.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168665",
+   "reason": "frontage 65.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168666",
+   "reason": "frontage 82.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168667",
+   "reason": "frontage 77.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169180",
+   "reason": "frontage 60.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169181",
+   "reason": "frontage 69.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169182",
+   "reason": "frontage 64.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169183",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173114"
+  },
+  {
+   "pandId": "0363100012169191",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169233",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169234",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169236",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169237",
+   "reason": "frontage 31.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169367",
+   "reason": "frontage 69.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169369",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172941"
+  },
+  {
+   "pandId": "0363100012169370",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172940"
+  },
+  {
+   "pandId": "0363100012169371",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172936"
+  },
+  {
+   "pandId": "0363100012169373",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169430",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173119"
+  },
+  {
+   "pandId": "0363100012169463",
+   "reason": "frontage 51.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169464",
+   "reason": "frontage 44.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169466",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169517",
+   "reason": "frontage 56.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169589",
+   "reason": "frontage 42.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169590",
+   "reason": "frontage 62.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169657",
+   "reason": "frontage 73.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169658",
+   "reason": "frontage 62.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169659",
+   "reason": "frontage 76.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169662",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172089"
+  },
+  {
+   "pandId": "0363100012169663",
+   "reason": "frontage 33.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169666",
+   "reason": "frontage 94.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169667",
+   "reason": "frontage 85.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169684",
+   "reason": "frontage 84.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169685",
+   "reason": "frontage 96.0 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169686",
+   "reason": "frontage 90.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169687",
+   "reason": "frontage 100.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172085",
+   "reason": "frontage 50.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172086",
+   "reason": "frontage 56.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172089",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172105",
+   "reason": "frontage 61.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172106",
+   "reason": "frontage 47.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172107",
+   "reason": "frontage 57.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172113",
+   "reason": "frontage 53.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172114",
+   "reason": "frontage 49.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172116",
+   "reason": "frontage 34.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172118",
+   "reason": "frontage 74.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172119",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172120",
+   "reason": "frontage 74.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172121",
+   "reason": "frontage 69.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172122",
+   "reason": "frontage 71.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172462",
+   "reason": "frontage 46.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172463",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172464",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172465",
+   "reason": "frontage 60.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172466",
+   "reason": "frontage 91.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172467",
+   "reason": "frontage 84.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172468",
+   "reason": "frontage 81.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172469",
+   "reason": "frontage 74.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172489",
+   "reason": "frontage 39.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172490",
+   "reason": "frontage 37.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172491",
+   "reason": "frontage 42.0 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172492",
+   "reason": "frontage 40.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172493",
+   "reason": "frontage 33.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172494",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172502"
+  },
+  {
+   "pandId": "0363100012172495",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172494"
+  },
+  {
+   "pandId": "0363100012172501",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172503",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172515"
+  },
+  {
+   "pandId": "0363100012172504",
+   "reason": "frontage 33.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172507",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172510",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172501"
+  },
+  {
+   "pandId": "0363100012172511",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172501"
+  },
+  {
+   "pandId": "0363100012172512",
+   "reason": "frontage 45.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172514",
+   "reason": "frontage 72.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172515",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172661",
+   "reason": "frontage 44.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172662",
+   "reason": "frontage 46.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172663",
+   "reason": "frontage 48.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172664",
+   "reason": "frontage 52.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172733",
+   "reason": "frontage 62.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172736",
+   "reason": "frontage 67.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172737",
+   "reason": "frontage 70.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172740",
+   "reason": "frontage 45.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172742",
+   "reason": "frontage 44.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172747",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173120"
+  },
+  {
+   "pandId": "0363100012172748",
+   "reason": "frontage 59.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172749",
+   "reason": "frontage 70.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172750",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172747"
+  },
+  {
+   "pandId": "0363100012172751",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172747"
+  },
+  {
+   "pandId": "0363100012172850",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172747"
+  },
+  {
+   "pandId": "0363100012172851",
+   "reason": "frontage 34.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172853",
+   "reason": "frontage 62.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172854",
+   "reason": "frontage 52.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172855",
+   "reason": "frontage 54.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172856",
+   "reason": "frontage 58.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172929",
+   "reason": "frontage 60.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172930",
+   "reason": "frontage 66.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172931",
+   "reason": "frontage 39.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172932",
+   "reason": "frontage 45.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172933",
+   "reason": "frontage 49.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172934",
+   "reason": "frontage 55.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172935",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172936",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173121"
+  },
+  {
+   "pandId": "0363100012172937",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172936"
+  },
+  {
+   "pandId": "0363100012172938",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172939",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173121"
+  },
+  {
+   "pandId": "0363100012172940",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173117"
+  },
+  {
+   "pandId": "0363100012172941",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172942",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172941"
+  },
+  {
+   "pandId": "0363100012172943",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173121"
+  },
+  {
+   "pandId": "0363100012172944",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172936"
+  },
+  {
+   "pandId": "0363100012173029",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173030",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172941"
+  },
+  {
+   "pandId": "0363100012173034",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173032"
+  },
+  {
+   "pandId": "0363100012173111",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172744"
+  },
+  {
+   "pandId": "0363100012173112",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172745"
+  },
+  {
+   "pandId": "0363100012173113",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173035"
+  },
+  {
+   "pandId": "0363100012173117",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173121",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173122",
+   "reason": "frontage 69.0 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173226",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173311"
+  },
+  {
+   "pandId": "0363100012173308",
+   "reason": "frontage 30.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173309",
+   "reason": "frontage 34.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173310",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173311",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172089"
+  },
+  {
+   "pandId": "0363100012173312",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012173310"
+  },
+  {
+   "pandId": "0363100012173313",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172089"
+  },
+  {
+   "pandId": "0363100012173322",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173463",
+   "reason": "frontage 61.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173568",
+   "reason": "frontage 67.0 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173569",
+   "reason": "frontage 67.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173574",
+   "reason": "frontage 99.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173575",
+   "reason": "frontage 95.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173577",
+   "reason": "frontage 103.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173580",
+   "reason": "frontage 83.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173582",
+   "reason": "frontage 83.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173583",
+   "reason": "frontage 87.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173589",
+   "reason": "frontage 64.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173590",
+   "reason": "frontage 43.0 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173639",
+   "reason": "frontage 43.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173640",
+   "reason": "frontage 70.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173642",
+   "reason": "frontage 95.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173643",
+   "reason": "frontage 95.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173644",
+   "reason": "frontage 66.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173645",
+   "reason": "frontage 62.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173646",
+   "reason": "frontage 57.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173647",
+   "reason": "frontage 78.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173648",
+   "reason": "frontage 78.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173649",
+   "reason": "frontage 83.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173650",
+   "reason": "frontage 78.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173651",
+   "reason": "frontage 102.0 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173652",
+   "reason": "frontage 102.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173653",
+   "reason": "frontage 84.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173654",
+   "reason": "frontage 79.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173655",
+   "reason": "frontage 75.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173656",
+   "reason": "frontage 88.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173658",
+   "reason": "frontage 94.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173659",
+   "reason": "frontage 83.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173660",
+   "reason": "frontage 105.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173661",
+   "reason": "frontage 90.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173662",
+   "reason": "frontage 106.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173708",
+   "reason": "frontage 36.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173709",
+   "reason": "frontage 31.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173710",
+   "reason": "frontage 52.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173711",
+   "reason": "frontage 47.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173712",
+   "reason": "frontage 42.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173713",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012169183"
+  },
+  {
+   "pandId": "0363100012173714",
+   "reason": "frontage 53.6 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173715",
+   "reason": "frontage 54.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173716",
+   "reason": "frontage 53.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173717",
+   "reason": "frontage 48.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173718",
+   "reason": "frontage 74.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173719",
+   "reason": "frontage 68.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173720",
+   "reason": "frontage 83.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173721",
+   "reason": "frontage 83.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173722",
+   "reason": "frontage 83.8 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173723",
+   "reason": "frontage 78.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173724",
+   "reason": "frontage 83.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173725",
+   "reason": "frontage 78.9 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173726",
+   "reason": "frontage 78.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173727",
+   "reason": "frontage 78.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173728",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012169430"
+  },
+  {
+   "pandId": "0363100012173729",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012169430"
+  },
+  {
+   "pandId": "0363100012173731",
+   "reason": "frontage 37.3 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174786",
+   "reason": "frontage 106.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174787",
+   "reason": "frontage 112.4 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174788",
+   "reason": "frontage 109.2 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174795",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174796",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174862",
+   "reason": "frontage 58.1 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174863",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174866",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174869",
+   "reason": "frontage 70.0 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012238992",
+   "reason": "sightline to Eerste Lindendwarsstraat crosses 0363100012172747"
+  },
+  {
+   "pandId": "0363100012239569",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012239570",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012240310",
+   "reason": "no frontage on Eerste Lindendwarsstraat: No footprint edge faces Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012246198",
+   "reason": "frontage 56.7 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012246479",
+   "reason": "frontage 65.5 m from Eerste Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172744",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172745",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172852",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173031",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173032",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173033",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173035",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173120",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173118",
+   "alongM": -22.15,
+   "widthM": 4.25,
+   "eavesM": 8.68,
+   "roofMaxM": 11.8,
+   "storeys3dbag": 3,
+   "builtYear": 1902,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012173114",
+   "alongM": -13.85,
+   "widthM": 12.34,
+   "eavesM": 9.04,
+   "roofMaxM": 12.9,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173115",
+   "alongM": -5.29,
+   "widthM": 4.79,
+   "eavesM": 8.95,
+   "roofMaxM": 12.42,
+   "storeys3dbag": 3,
+   "builtYear": 1977,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169592",
+   "alongM": 0,
+   "widthM": 5.8,
+   "eavesM": 7.93,
+   "roofMaxM": 12.06,
+   "storeys3dbag": 3,
+   "builtYear": 1917,
+   "uncertainty": []
+  }
+ ]
+}

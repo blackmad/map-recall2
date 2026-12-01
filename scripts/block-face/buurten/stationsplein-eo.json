@@ -1,0 +1,783 @@
+{
+ "buurt": "Stationsplein e.o.",
+ "code": "AD01",
+ "identificatie": "03630980000040",
+ "slug": "stationsplein-eo",
+ "sources": {
+  "outline": "api.data.amsterdam.nl gebieden/buurten (CC0)",
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (CC0)",
+  "threeDBag": "3DBAG api.3dbag.nl (CC BY 4.0)"
+ },
+ "surveyedAt": "2026-12-01",
+ "outlineRD": [
+  [
+   122116.843,
+   487894.361
+  ],
+  [
+   122065.791,
+   487810.091
+  ],
+  [
+   122045.505,
+   487745.336
+  ],
+  [
+   122026.815,
+   487756.566
+  ],
+  [
+   121991.303,
+   487807.034
+  ],
+  [
+   121957.842,
+   487818.675
+  ],
+  [
+   121890.334,
+   487818.897
+  ],
+  [
+   121803.466,
+   487826.305
+  ],
+  [
+   121747.659,
+   487875.441
+  ],
+  [
+   121734.248,
+   487905.726
+  ],
+  [
+   121727.121,
+   487918.014
+  ],
+  [
+   121719.025,
+   487929.686
+  ],
+  [
+   121693.42,
+   487960.834
+  ],
+  [
+   121684.49,
+   487969.068
+  ],
+  [
+   121669.763,
+   487980.186
+  ],
+  [
+   121657.239,
+   487989.479
+  ],
+  [
+   121517.787,
+   488112.276
+  ],
+  [
+   121541.049,
+   488144.162
+  ],
+  [
+   121599.63,
+   488245.738
+  ],
+  [
+   121745.144,
+   488457.275
+  ],
+  [
+   121792.93,
+   488403.082
+  ],
+  [
+   121832.176,
+   488366.036
+  ],
+  [
+   121853.001,
+   488346.377
+  ],
+  [
+   121908.281,
+   488299.646
+  ],
+  [
+   121970.138,
+   488258.368
+  ],
+  [
+   121981.428,
+   488250.834
+  ],
+  [
+   122049.267,
+   488210.959
+  ],
+  [
+   122120.496,
+   488175.947
+  ],
+  [
+   122199.444,
+   488146.487
+  ],
+  [
+   122235.462,
+   488135.418
+  ],
+  [
+   122262.93,
+   488127.922
+  ],
+  [
+   122116.843,
+   487894.361
+  ]
+ ],
+ "facesRule": "blockFace/buurtFaces.ts proposeFaces: per street and side, pands with a frontage on their address street joined by shared BAG party walls (>= 1 m, front normals within 0.8 dot); faces already authored are kept, not proposed",
+ "faces": [
+  {
+   "id": "ruijterkade-20-20",
+   "street": "De Ruijterkade",
+   "side": "even",
+   "seed": "0363100012185599",
+   "members": [
+    "0363100012185599"
+   ],
+   "numbers": [
+    20,
+    20
+   ],
+   "lengthM": 32.7
+  },
+  {
+   "id": "ruijterkade-46-46",
+   "street": "De Ruijterkade",
+   "side": "even",
+   "seed": "0363100012245759",
+   "members": [
+    "0363100012245759"
+   ],
+   "numbers": [
+    46,
+    46
+   ],
+   "lengthM": 64.1
+  },
+  {
+   "id": "ruijterkade-46-46-246251",
+   "street": "De Ruijterkade",
+   "side": "even",
+   "seed": "0363100012246251",
+   "members": [
+    "0363100012246251"
+   ],
+   "numbers": [
+    46,
+    46
+   ],
+   "lengthM": 19.9
+  },
+  {
+   "id": "ruijterkade-80-80",
+   "street": "De Ruijterkade",
+   "side": "even",
+   "seed": "0363100012245758",
+   "members": [
+    "0363100012245758"
+   ],
+   "numbers": [
+    80,
+    80
+   ],
+   "lengthM": 138
+  },
+  {
+   "id": "ruijterkade-80-80-240304",
+   "street": "De Ruijterkade",
+   "side": "even",
+   "seed": "0363100012240304",
+   "members": [
+    "0363100012240304"
+   ],
+   "numbers": [
+    80,
+    80
+   ],
+   "lengthM": 14
+  },
+  {
+   "id": "ruijterkade-35-35",
+   "street": "De Ruijterkade",
+   "side": "odd",
+   "seed": "0363100012177894",
+   "members": [
+    "0363100012177894"
+   ],
+   "numbers": [
+    35,
+    35
+   ],
+   "lengthM": 4.5
+  },
+  {
+   "id": "stationsplein-4-16",
+   "street": "Stationsplein",
+   "side": "even",
+   "seed": "0363100012182895",
+   "members": [
+    "0363100012182895"
+   ],
+   "numbers": [
+    4,
+    16
+   ],
+   "lengthM": 9.4
+  },
+  {
+   "id": "stationsplein-12-35",
+   "street": "Stationsplein",
+   "side": "even",
+   "seed": "0363100012240311",
+   "members": [
+    "0363100012240311"
+   ],
+   "numbers": [
+    12,
+    35
+   ],
+   "lengthM": 8.6
+  },
+  {
+   "id": "stationsplein-1-1",
+   "street": "Stationsplein",
+   "side": "odd",
+   "seed": "0363100012249652",
+   "members": [
+    "0363100012249652"
+   ],
+   "numbers": [
+    1,
+    1
+   ],
+   "lengthM": 10.7
+  },
+  {
+   "id": "stationsplein-5-47",
+   "street": "Stationsplein",
+   "side": "odd",
+   "seed": "0363100012185598",
+   "members": [
+    "0363100012185598"
+   ],
+   "numbers": [
+    5,
+    47
+   ],
+   "lengthM": 20.5
+  },
+  {
+   "id": "stationsplein-47-47",
+   "street": "Stationsplein",
+   "side": "odd",
+   "seed": "0363100012170977",
+   "members": [
+    "0363100012170977"
+   ],
+   "numbers": [
+    47,
+    47
+   ],
+   "lengthM": 8.5
+  },
+  {
+   "id": "stationsplein-49-49",
+   "street": "Stationsplein",
+   "side": "odd",
+   "seed": "0363100012178504",
+   "members": [
+    "0363100012178504"
+   ],
+   "numbers": [
+    49,
+    49
+   ],
+   "lengthM": 41.6
+  },
+  {
+   "id": "stationsplein-51-71",
+   "street": "Stationsplein",
+   "side": "odd",
+   "seed": "0363100012178503",
+   "members": [
+    "0363100012178503"
+   ],
+   "numbers": [
+    51,
+    71
+   ],
+   "lengthM": 5.6
+  }
+ ],
+ "pands": [
+  {
+   "pandId": "0363100012185599",
+   "street": "De Ruijterkade",
+   "numbers": [
+    20
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1927,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 32.7,
+   "eavesM": 17.3,
+   "ridgeM": 28.3,
+   "roofMaxM": 28.3,
+   "normal": [
+    0.517,
+    0.856
+   ],
+   "frontMidRD": [
+    121738.1,
+    488141.78
+   ]
+  },
+  {
+   "pandId": "0363100012242112",
+   "street": "De Ruijterkade",
+   "numbers": [
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    66,
+    80
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": null,
+   "storeys3dbag": null,
+   "units": 33,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie",
+    "winkelfunctie"
+   ],
+   "factsError": "No footprint edge faces De Ruijterkade"
+  },
+  {
+   "pandId": "0363100012177894",
+   "street": "De Ruijterkade",
+   "numbers": [
+    35
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2008,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 4.5,
+   "eavesM": 3.1,
+   "ridgeM": 4.1,
+   "roofMaxM": 4,
+   "normal": [
+    -0.513,
+    -0.858
+   ],
+   "frontMidRD": [
+    121824.46,
+    488181.39
+   ]
+  },
+  {
+   "pandId": "0363100012245759",
+   "street": "De Ruijterkade",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {
+    "Michiel de Ruijtertunnel": [
+     5
+    ]
+   },
+   "side": "even",
+   "builtYear": 2015,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 64.1,
+   "eavesM": 21.6,
+   "ridgeM": 21.8,
+   "roofMaxM": 21.6,
+   "normal": [
+    0.517,
+    0.856
+   ],
+   "frontMidRD": [
+    121980.4,
+    488039.44
+   ]
+  },
+  {
+   "pandId": "0363100012246251",
+   "street": "De Ruijterkade",
+   "numbers": [
+    46
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2016,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 19.9,
+   "eavesM": 21.7,
+   "ridgeM": 21.7,
+   "roofMaxM": 21.7,
+   "normal": [
+    0.521,
+    0.853
+   ],
+   "frontMidRD": [
+    121983.18,
+    488033.4
+   ]
+  },
+  {
+   "pandId": "0363100012245758",
+   "street": "De Ruijterkade",
+   "numbers": [
+    80
+   ],
+   "otherStreets": {
+    "Michiel de Ruijtertunnel": [
+     3
+    ]
+   },
+   "side": "even",
+   "builtYear": 2015,
+   "storeys3dbag": 0,
+   "units": 2,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 138,
+   "eavesM": 21.2,
+   "ridgeM": 21.3,
+   "roofMaxM": 21.2,
+   "normal": [
+    0.517,
+    0.856
+   ],
+   "frontMidRD": [
+    121816.04,
+    488138.84
+   ]
+  },
+  {
+   "pandId": "0363100012240304",
+   "street": "De Ruijterkade",
+   "numbers": [
+    80
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 2011,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie"
+   ],
+   "frontWidthM": 14,
+   "eavesM": 21.6,
+   "ridgeM": 21.7,
+   "roofMaxM": 21.6,
+   "normal": [
+    0.517,
+    0.856
+   ],
+   "frontMidRD": [
+    121781.25,
+    488156.36
+   ]
+  },
+  {
+   "pandId": "0363100012249652",
+   "street": "Stationsplein",
+   "numbers": [
+    1
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 2018,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "overige gebruiksfunctie"
+   ],
+   "frontWidthM": 10.7,
+   "eavesM": 9.2,
+   "ridgeM": 10.1,
+   "roofMaxM": 10.1,
+   "normal": [
+    -0.785,
+    0.62
+   ],
+   "frontMidRD": [
+    122035.87,
+    487958.8
+   ]
+  },
+  {
+   "pandId": "0363100012182895",
+   "street": "Stationsplein",
+   "numbers": [
+    4,
+    6,
+    8,
+    10,
+    16
+   ],
+   "otherStreets": {},
+   "side": "even",
+   "builtYear": 1705,
+   "storeys3dbag": 0,
+   "units": 5,
+   "groundUses": [
+    "bijeenkomstfunctie",
+    "winkelfunctie"
+   ],
+   "frontWidthM": 9.4,
+   "eavesM": 4.7,
+   "ridgeM": 11.1,
+   "roofMaxM": 11,
+   "normal": [
+    -0.998,
+    0.062
+   ],
+   "frontMidRD": [
+    121825.54,
+    487859.8
+   ]
+  },
+  {
+   "pandId": "0363100012185598",
+   "street": "Stationsplein",
+   "numbers": [
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47
+   ],
+   "otherStreets": {
+    "De Ruijterkade": [
+     22,
+     52,
+     54
+    ]
+   },
+   "side": "odd",
+   "builtYear": 1889,
+   "storeys3dbag": 0,
+   "units": 117,
+   "groundUses": [
+    "kantoorfunctie",
+    "winkelfunctie",
+    "overige gebruiksfunctie",
+    "bijeenkomstfunctie,kantoorfunctie",
+    "bijeenkomstfunctie",
+    "bijeenkomstfunctie,winkelfunctie",
+    "bijeenkomstfunctie,overige gebruiksfunctie,winkelfunctie"
+   ],
+   "frontWidthM": 20.5,
+   "eavesM": 22.9,
+   "ridgeM": -2.5,
+   "roofMaxM": 22.9,
+   "normal": [
+    -0.867,
+    0.499
+   ],
+   "frontMidRD": [
+    121711.66,
+    488042.15
+   ]
+  },
+  {
+   "pandId": "0363100012240311",
+   "street": "Stationsplein",
+   "numbers": [
+    12,
+    15,
+    19,
+    35
+   ],
+   "otherStreets": {
+    "De Ruijterkade": [
+     24,
+     26,
+     36,
+     38,
+     66
+    ]
+   },
+   "side": "even",
+   "builtYear": 2018,
+   "storeys3dbag": 0,
+   "units": 23,
+   "groundUses": [
+    "overige gebruiksfunctie",
+    "winkelfunctie",
+    "bijeenkomstfunctie",
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 8.6,
+   "eavesM": 4.9,
+   "ridgeM": 32.9,
+   "roofMaxM": 33.4,
+   "normal": [
+    -0.482,
+    0.876
+   ],
+   "frontMidRD": [
+    121799.78,
+    487947.06
+   ]
+  },
+  {
+   "pandId": "0363100012170977",
+   "street": "Stationsplein",
+   "numbers": [
+    47
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1930,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "bijeenkomstfunctie,industriefunctie,overige gebruiksfunctie"
+   ],
+   "frontWidthM": 8.5,
+   "eavesM": 6.6,
+   "ridgeM": 7,
+   "roofMaxM": 6.7,
+   "normal": [
+    0.85,
+    -0.526
+   ],
+   "frontMidRD": [
+    121693.15,
+    488038
+   ]
+  },
+  {
+   "pandId": "0363100012178504",
+   "street": "Stationsplein",
+   "numbers": [
+    49
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1991,
+   "storeys3dbag": 0,
+   "units": 1,
+   "groundUses": [
+    "logiesfunctie"
+   ],
+   "frontWidthM": 41.6,
+   "eavesM": 24.2,
+   "ridgeM": 31.1,
+   "roofMaxM": 31.3,
+   "normal": [
+    -0.517,
+    -0.856
+   ],
+   "frontMidRD": [
+    121614.35,
+    488081.9
+   ]
+  },
+  {
+   "pandId": "0363100012178503",
+   "street": "Stationsplein",
+   "numbers": [
+    51,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71
+   ],
+   "otherStreets": {},
+   "side": "odd",
+   "builtYear": 1991,
+   "storeys3dbag": 0,
+   "units": 11,
+   "groundUses": [
+    "kantoorfunctie"
+   ],
+   "frontWidthM": 5.6,
+   "eavesM": 55.5,
+   "ridgeM": 55.6,
+   "roofMaxM": 56,
+   "normal": [
+    -0.575,
+    -0.818
+   ],
+   "frontMidRD": [
+    121588.17,
+    488097.63
+   ]
+  }
+ ]
+}

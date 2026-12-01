@@ -1,0 +1,796 @@
+{
+ "street": "Tweede Lindendwarsstraat",
+ "seed": "0363100012165034",
+ "members": [
+  "0363100012165034",
+  "0363100012173651",
+  "0363100012173652",
+  "0363100012173642",
+  "0363100012173643",
+  "0363100012173662",
+  "0363100012173730"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012165034 (face continues: 168660)"
+  },
+  {
+   "side": "right",
+   "reason": "no further pand fronts the street in the fetched area"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165032",
+   "reason": "frontage 44.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012165033",
+   "reason": "frontage 39.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168614",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168626",
+   "reason": "frontage 47.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168661",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168662",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168663",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168664",
+   "reason": "frontage 52.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168665",
+   "reason": "frontage 57.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168666",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168667",
+   "reason": "frontage 47.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168668",
+   "reason": "frontage 49.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169180",
+   "reason": "frontage 58.7 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169181",
+   "reason": "frontage 49.9 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169182",
+   "reason": "frontage 54.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169183",
+   "reason": "frontage 92.7 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169235",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169236",
+   "reason": "frontage 90.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169370",
+   "reason": "frontage 92.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169430",
+   "reason": "frontage 106.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169463",
+   "reason": "frontage 78.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169464",
+   "reason": "frontage 86.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169466",
+   "reason": "frontage 93.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169517",
+   "reason": "frontage 62.9 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169684",
+   "reason": "frontage 35.0 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169685",
+   "reason": "sightline to Tweede Lindendwarsstraat crosses 0363100012169687"
+  },
+  {
+   "pandId": "0363100012169686",
+   "reason": "sightline to Tweede Lindendwarsstraat crosses 0363100012169685"
+  },
+  {
+   "pandId": "0363100012169687",
+   "reason": "sightline to Tweede Lindendwarsstraat crosses 0363100012174788"
+  },
+  {
+   "pandId": "0363100012169688",
+   "reason": "frontage 30.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169691",
+   "reason": "frontage 35.9 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169698",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172462",
+   "reason": "frontage 87.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172463",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172464",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172465",
+   "reason": "frontage 62.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172466",
+   "reason": "frontage 62.9 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172467",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168617",
+   "reason": "frontage 70.7 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168619",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168623",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168632",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169487",
+   "reason": "frontage 62.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169489",
+   "reason": "frontage 93.7 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012169681",
+   "reason": "frontage 64.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172060",
+   "reason": "frontage 66.9 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172061",
+   "reason": "frontage 55.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172468",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172469",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172470",
+   "reason": "frontage 52.0 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172492",
+   "reason": "frontage 107.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172493",
+   "reason": "frontage 115.0 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172494",
+   "reason": "frontage 113.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172495",
+   "reason": "frontage 117.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172501",
+   "reason": "frontage 103.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172502",
+   "reason": "frontage 109.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172503",
+   "reason": "frontage 116.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172504",
+   "reason": "frontage 89.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172510",
+   "reason": "frontage 93.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172511",
+   "reason": "frontage 97.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172512",
+   "reason": "frontage 69.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172514",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172515",
+   "reason": "frontage 114.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172680",
+   "reason": "frontage 71.0 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172684",
+   "reason": "frontage 70.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172685",
+   "reason": "frontage 70.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172696",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172699",
+   "reason": "frontage 43.9 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172700",
+   "reason": "frontage 38.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172701",
+   "reason": "frontage 32.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172702",
+   "reason": "sightline to Tweede Lindendwarsstraat crosses 0363100012172698"
+  },
+  {
+   "pandId": "0363100012172782",
+   "reason": "frontage 72.7 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172784",
+   "reason": "frontage 58.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172785",
+   "reason": "frontage 57.0 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172962",
+   "reason": "frontage 50.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172963",
+   "reason": "frontage 70.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172969",
+   "reason": "frontage 42.0 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172970",
+   "reason": "frontage 46.3 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172971",
+   "reason": "frontage 37.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172972",
+   "reason": "frontage 50.7 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172677",
+   "reason": "frontage 84.7 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172678",
+   "reason": "frontage 80.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172679",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172695",
+   "reason": "frontage 61.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172703",
+   "reason": "frontage 50.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172704",
+   "reason": "frontage 72.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172705",
+   "reason": "frontage 65.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172706",
+   "reason": "frontage 57.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172707",
+   "reason": "frontage 49.7 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172783",
+   "reason": "frontage 64.0 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012172961",
+   "reason": "frontage 100.9 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173237",
+   "reason": "frontage 89.9 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173425",
+   "reason": "frontage 86.3 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173426",
+   "reason": "frontage 82.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173436",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173437",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173438",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173439",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173440",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173568",
+   "reason": "frontage 67.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173569",
+   "reason": "frontage 57.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173573",
+   "reason": "frontage 53.0 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173574",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173575",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173577",
+   "reason": "frontage 35.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173579",
+   "reason": "frontage 50.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173580",
+   "reason": "frontage 69.7 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173582",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173583",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173589",
+   "reason": "frontage 37.9 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173590",
+   "reason": "frontage 52.9 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173639",
+   "reason": "frontage 67.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173640",
+   "reason": "frontage 46.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173644",
+   "reason": "frontage 51.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173645",
+   "reason": "frontage 55.3 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173646",
+   "reason": "frontage 59.7 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173647",
+   "reason": "frontage 37.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173648",
+   "reason": "frontage 37.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173649",
+   "reason": "frontage 35.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173650",
+   "reason": "frontage 37.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173653",
+   "reason": "frontage 31.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173654",
+   "reason": "frontage 37.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173655",
+   "reason": "frontage 42.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173656",
+   "reason": "sightline to Tweede Lindendwarsstraat crosses 0363100012168660"
+  },
+  {
+   "pandId": "0363100012173657",
+   "reason": "sightline to Tweede Lindendwarsstraat crosses 0363100012168660"
+  },
+  {
+   "pandId": "0363100012173658",
+   "reason": "sightline to Tweede Lindendwarsstraat crosses 0363100012168660"
+  },
+  {
+   "pandId": "0363100012173659",
+   "reason": "frontage 32.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173660",
+   "reason": "sightline to Tweede Lindendwarsstraat crosses 0363100012173730"
+  },
+  {
+   "pandId": "0363100012173661",
+   "reason": "sightline to Tweede Lindendwarsstraat crosses 0363100012173660"
+  },
+  {
+   "pandId": "0363100012173708",
+   "reason": "frontage 80.3 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173709",
+   "reason": "frontage 86.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173710",
+   "reason": "frontage 64.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173711",
+   "reason": "frontage 69.3 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173712",
+   "reason": "frontage 74.1 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173713",
+   "reason": "frontage 78.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173714",
+   "reason": "frontage 60.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173715",
+   "reason": "frontage 62.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173427",
+   "reason": "frontage 66.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173443",
+   "reason": "frontage 65.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173716",
+   "reason": "frontage 60.0 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173717",
+   "reason": "frontage 68.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173718",
+   "reason": "frontage 42.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173719",
+   "reason": "frontage 48.3 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173720",
+   "reason": "frontage 35.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173721",
+   "reason": "frontage 35.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173722",
+   "reason": "frontage 35.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173723",
+   "reason": "frontage 37.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173724",
+   "reason": "frontage 35.4 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173725",
+   "reason": "frontage 38.0 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173726",
+   "reason": "frontage 37.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173727",
+   "reason": "frontage 37.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173728",
+   "reason": "frontage 78.3 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173729",
+   "reason": "frontage 91.8 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012173731",
+   "reason": "frontage 85.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174786",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174787",
+   "reason": "sightline to Tweede Lindendwarsstraat crosses 0363100012174786"
+  },
+  {
+   "pandId": "0363100012174795",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174796",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174862",
+   "reason": "frontage 71.3 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174863",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174866",
+   "reason": "frontage 85.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174868",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012174869",
+   "reason": "frontage 55.3 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012239611",
+   "reason": "frontage 51.5 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012246479",
+   "reason": "no frontage on Tweede Lindendwarsstraat: No footprint edge faces Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012253828",
+   "reason": "frontage 40.2 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012249781",
+   "reason": "frontage 84.6 m from Tweede Lindendwarsstraat"
+  },
+  {
+   "pandId": "0363100012168615",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168616",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168625",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172697",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172698",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172710",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174785",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174788",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012165034",
+   "alongM": 0,
+   "widthM": 7.42,
+   "eavesM": 12.95,
+   "roofMaxM": 17.38,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173651",
+   "alongM": 7.03,
+   "widthM": 6.64,
+   "eavesM": 12.93,
+   "roofMaxM": 17.31,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173652",
+   "alongM": 14.9,
+   "widthM": 9.1,
+   "eavesM": 11.6,
+   "roofMaxM": 11.61,
+   "storeys3dbag": 4,
+   "builtYear": 1993,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173642",
+   "alongM": 21.81,
+   "widthM": 4.73,
+   "eavesM": 13.33,
+   "roofMaxM": 17.91,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173643",
+   "alongM": 26.55,
+   "widthM": 4.73,
+   "eavesM": 13.21,
+   "roofMaxM": 17.69,
+   "storeys3dbag": 5,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173662",
+   "alongM": 32.98,
+   "widthM": 8.13,
+   "eavesM": 13.63,
+   "roofMaxM": 16.85,
+   "storeys3dbag": 5,
+   "builtYear": 1928,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173730",
+   "alongM": 40.65,
+   "widthM": 7.23,
+   "eavesM": 13.04,
+   "roofMaxM": 15.4,
+   "storeys3dbag": 5,
+   "builtYear": 1912,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  }
+ ]
+}

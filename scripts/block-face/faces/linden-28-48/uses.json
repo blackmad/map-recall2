@@ -1,0 +1,165 @@
+{
+ "street": "Lindenstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173120",
+   "addresses": [
+    "Lindenstraat 48"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 48",
+     "use": "winkelfunctie",
+     "areaM2": 35,
+     "bagId": "0363010000725193"
+    },
+    {
+     "address": "Eerste Lindendwarsstraat 13",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000969751"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11226750979,
+     "lngLat": [
+      4.8845831,
+      52.3796216
+     ],
+     "tags": {
+      "check_date": "2024-05-20",
+      "contact:instagram": "https://www.instagram.com/tiramisup.amsterdam",
+      "name": "Tiramisúp",
+      "shop": "deli"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172747",
+   "addresses": [
+    "Lindenstraat 46A",
+    "Lindenstraat 46B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 46A",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000725189"
+    },
+    {
+     "address": "Lindenstraat 46B",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000725191"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172750",
+   "addresses": [
+    "Lindenstraat 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 44",
+     "use": "woonfunctie",
+     "areaM2": 171,
+     "bagId": "0363010001007205"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172751",
+   "addresses": [
+    "Lindenstraat 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 36",
+     "use": "woonfunctie",
+     "areaM2": 92,
+     "bagId": "0363010001014225"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172850",
+   "addresses": [
+    "Lindenstraat 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 34-H",
+     "use": "woonfunctie",
+     "areaM2": 113,
+     "bagId": "0363010000725167"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012238992",
+   "addresses": [
+    "Lindenstraat 30",
+    "Lindenstraat 32"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 30",
+     "use": "kantoorfunctie",
+     "areaM2": 105,
+     "bagId": "0363010003691649"
+    },
+    {
+     "address": "Lindenstraat 32",
+     "use": "woonfunctie",
+     "areaM2": 142,
+     "bagId": "0363010003691650"
+    },
+    {
+     "address": "Lindenstraat 30",
+     "use": "kantoorfunctie,woonfunctie",
+     "areaM2": 207,
+     "bagId": "0363010012063312"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172851",
+   "addresses": [
+    "Lindenstraat 28"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindenstraat 28-H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000725160"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  }
+ ]
+}

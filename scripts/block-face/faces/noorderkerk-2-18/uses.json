@@ -1,0 +1,219 @@
+{
+ "street": "Noorderkerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176958",
+   "addresses": [
+    "Noorderkerkstraat 18"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderkerkstraat 18-H",
+     "use": "winkelfunctie,woonfunctie",
+     "areaM2": 42,
+     "bagId": "0363010000753730"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176959",
+   "addresses": [
+    "Noorderkerkstraat 16"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderkerkstraat 16-H",
+     "use": "industriefunctie,woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000753726"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2300280776,
+     "lngLat": [
+      4.8859341,
+      52.3799011
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "16",
+      "addr:postcode": "1015NB",
+      "addr:street": "Noorderkerkstraat",
+      "name": "Flesch Records",
+      "opening_hours": "Th,Fr 12:00-18:00; Sa 10:00-18:00",
+      "phone": "+31 20 622 8185",
+      "shop": "music",
+      "wheelchair": "no"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176953",
+   "addresses": [
+    "Noorderkerkstraat 14"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderkerkstraat 14",
+     "use": "woonfunctie",
+     "areaM2": 119,
+     "bagId": "0363010000714108"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176954",
+   "addresses": [
+    "Noorderkerkstraat 12"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderkerkstraat 12",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000946580"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169126",
+   "addresses": [
+    "Noorderkerkstraat 10"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderkerkstraat 10-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010011259447"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11366002842,
+     "lngLat": [
+      4.8858704,
+      52.3800144
+     ],
+     "tags": {
+      "amenity": "dentist",
+      "healthcare": "dentist",
+      "name": "JorDent"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169125",
+   "addresses": [
+    "Noorderkerkstraat 6",
+    "Noorderkerkstraat 8A",
+    "Noorderkerkstraat 8B",
+    "Noorderkerkstraat 8C",
+    "Noorderkerkstraat 8D",
+    "Noorderkerkstraat 8E"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderkerkstraat 6",
+     "use": "industriefunctie",
+     "areaM2": 46,
+     "bagId": "0363010001029794"
+    },
+    {
+     "address": "Noorderkerkstraat 8A",
+     "use": "woonfunctie",
+     "areaM2": 40,
+     "bagId": "0363010001029795"
+    },
+    {
+     "address": "Noorderkerkstraat 8B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010001029796"
+    },
+    {
+     "address": "Noorderkerkstraat 8C",
+     "use": "woonfunctie",
+     "areaM2": 34,
+     "bagId": "0363010001029797"
+    },
+    {
+     "address": "Noorderkerkstraat 8D",
+     "use": "woonfunctie",
+     "areaM2": 54,
+     "bagId": "0363010001029798"
+    },
+    {
+     "address": "Noorderkerkstraat 8E",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001029799"
+    }
+   ],
+   "units": 6,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169124",
+   "addresses": [
+    "Noorderkerkstraat 4A",
+    "Noorderkerkstraat 4B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderkerkstraat 4A",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010001164420"
+    },
+    {
+     "address": "Noorderkerkstraat 4B",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010001164421"
+    }
+   ],
+   "units": 2,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169131",
+   "addresses": [
+    "Noorderkerkstraat 2"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderkerkstraat 2",
+     "use": "woonfunctie",
+     "areaM2": 71,
+     "bagId": "0363010000753697"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

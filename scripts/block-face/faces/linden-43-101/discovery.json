@@ -1,0 +1,2831 @@
+{
+ "street": "Lindenstraat",
+ "seed": "0363100012173117",
+ "members": [
+  "0363100012173117",
+  "0363100012172940",
+  "0363100012169370",
+  "0363100012173709",
+  "0363100012173708",
+  "0363100012173639",
+  "0363100012169517",
+  "0363100012169180",
+  "0363100012169182",
+  "0363100012169181",
+  "0363100012165032",
+  "0363100012165033",
+  "0363100012169684",
+  "0363100012169686",
+  "0363100012169685",
+  "0363100012169687"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012173121 17.8 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012169687 (face continues: 174788)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165031",
+   "reason": "frontage 167.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012165034",
+   "reason": "frontage 43.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012165056",
+   "reason": "frontage 176.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012165071",
+   "reason": "frontage 140.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167719",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167720",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167721",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167722",
+   "reason": "frontage 149.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167723",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167728",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167733",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167746",
+   "reason": "frontage 68.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167747",
+   "reason": "frontage 73.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167748",
+   "reason": "frontage 64.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167749",
+   "reason": "frontage 50.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167750",
+   "reason": "frontage 59.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167751",
+   "reason": "frontage 137.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167752",
+   "reason": "frontage 91.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012167753",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168614",
+   "reason": "frontage 93.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168615",
+   "reason": "frontage 89.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168616",
+   "reason": "frontage 90.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168625",
+   "reason": "frontage 89.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168626",
+   "reason": "frontage 111.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168627",
+   "reason": "frontage 165.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168628",
+   "reason": "frontage 194.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168629",
+   "reason": "frontage 193.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168630",
+   "reason": "frontage 193.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168658",
+   "reason": "frontage 192.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168659",
+   "reason": "frontage 193.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168660",
+   "reason": "frontage 50.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168661",
+   "reason": "frontage 89.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168662",
+   "reason": "frontage 89.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168663",
+   "reason": "frontage 89.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168664",
+   "reason": "frontage 88.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168665",
+   "reason": "frontage 88.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168666",
+   "reason": "frontage 88.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168667",
+   "reason": "frontage 88.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168668",
+   "reason": "frontage 111.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168669",
+   "reason": "frontage 138.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012168670",
+   "reason": "frontage 192.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169075",
+   "reason": "frontage 153.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169120",
+   "reason": "frontage 139.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169121",
+   "reason": "frontage 131.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169124",
+   "reason": "frontage 37.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169125",
+   "reason": "sightline to Lindenstraat crosses 0363100012169126"
+  },
+  {
+   "pandId": "0363100012168856",
+   "reason": "frontage 155.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169126",
+   "reason": "sightline to Lindenstraat crosses 0363100012176953"
+  },
+  {
+   "pandId": "0363100012169127",
+   "reason": "frontage 131.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169128",
+   "reason": "frontage 130.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169129",
+   "reason": "frontage 130.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169130",
+   "reason": "frontage 41.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169131",
+   "reason": "frontage 41.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169132",
+   "reason": "frontage 36.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169133",
+   "reason": "frontage 129.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169134",
+   "reason": "frontage 133.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169135",
+   "reason": "frontage 136.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169136",
+   "reason": "frontage 138.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169137",
+   "reason": "frontage 135.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169139",
+   "reason": "frontage 140.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169184",
+   "reason": "frontage 184.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169185",
+   "reason": "frontage 174.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169186",
+   "reason": "frontage 161.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169187",
+   "reason": "frontage 112.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169188",
+   "reason": "frontage 112.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169189",
+   "reason": "frontage 148.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169190",
+   "reason": "frontage 111.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169191",
+   "reason": "frontage 64.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169228",
+   "reason": "frontage 134.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169229",
+   "reason": "frontage 129.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169230",
+   "reason": "frontage 112.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169231",
+   "reason": "frontage 111.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169233",
+   "reason": "frontage 44.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169234",
+   "reason": "frontage 44.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169235",
+   "reason": "frontage 62.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169236",
+   "reason": "sightline to Lindenstraat crosses 0363100012169370"
+  },
+  {
+   "pandId": "0363100012169237",
+   "reason": "sightline to Lindenstraat crosses 0363100012172941"
+  },
+  {
+   "pandId": "0363100012169367",
+   "reason": "sightline to Lindenstraat crosses 0363100012172930"
+  },
+  {
+   "pandId": "0363100012169369",
+   "reason": "sightline to Lindenstraat crosses 0363100012172941"
+  },
+  {
+   "pandId": "0363100012169371",
+   "reason": "sightline to Lindenstraat crosses 0363100012172936"
+  },
+  {
+   "pandId": "0363100012169372",
+   "reason": "frontage 170.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169373",
+   "reason": "frontage 44.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169374",
+   "reason": "frontage 141.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169423",
+   "reason": "frontage 140.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169424",
+   "reason": "frontage 60.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169425",
+   "reason": "frontage 111.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169426",
+   "reason": "frontage 44.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169427",
+   "reason": "sightline to Lindenstraat crosses 0363100012165057"
+  },
+  {
+   "pandId": "0363100012169428",
+   "reason": "frontage 44.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169429",
+   "reason": "frontage 44.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169430",
+   "reason": "frontage 49.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169431",
+   "reason": "frontage 170.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169432",
+   "reason": "frontage 172.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169433",
+   "reason": "frontage 168.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169434",
+   "reason": "frontage 120.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169435",
+   "reason": "frontage 166.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169458",
+   "reason": "frontage 113.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169459",
+   "reason": "frontage 113.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169460",
+   "reason": "frontage 113.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169461",
+   "reason": "frontage 113.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169462",
+   "reason": "frontage 113.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169463",
+   "reason": "sightline to Lindenstraat crosses 0363100012173639"
+  },
+  {
+   "pandId": "0363100012169464",
+   "reason": "sightline to Lindenstraat crosses 0363100012173708"
+  },
+  {
+   "pandId": "0363100012169465",
+   "reason": "frontage 67.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169466",
+   "reason": "frontage 45.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169482",
+   "reason": "frontage 122.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169491",
+   "reason": "frontage 65.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169492",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169493",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169494",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169589",
+   "reason": "sightline to Lindenstraat crosses 0363100012172931"
+  },
+  {
+   "pandId": "0363100012169590",
+   "reason": "sightline to Lindenstraat crosses 0363100012172748"
+  },
+  {
+   "pandId": "0363100012169591",
+   "reason": "frontage 39.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169592",
+   "reason": "sightline to Lindenstraat crosses 0363100012173114"
+  },
+  {
+   "pandId": "0363100012169657",
+   "reason": "sightline to Lindenstraat crosses 0363100012169659"
+  },
+  {
+   "pandId": "0363100012169658",
+   "reason": "frontage 40.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169660",
+   "reason": "frontage 129.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169661",
+   "reason": "frontage 143.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169662",
+   "reason": "frontage 106.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169663",
+   "reason": "frontage 111.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169664",
+   "reason": "frontage 93.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169665",
+   "reason": "frontage 147.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169666",
+   "reason": "frontage 81.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169667",
+   "reason": "frontage 38.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169668",
+   "reason": "frontage 134.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169669",
+   "reason": "frontage 144.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169670",
+   "reason": "frontage 152.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169671",
+   "reason": "frontage 144.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169672",
+   "reason": "frontage 153.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169680",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169683",
+   "reason": "frontage 120.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169483",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169487",
+   "reason": "frontage 62.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169678",
+   "reason": "frontage 122.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169679",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169681",
+   "reason": "frontage 70.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169688",
+   "reason": "frontage 30.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169689",
+   "reason": "frontage 64.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169690",
+   "reason": "frontage 72.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169691",
+   "reason": "frontage 35.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169698",
+   "reason": "frontage 91.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172057",
+   "reason": "frontage 68.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172058",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172081",
+   "reason": "frontage 108.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172082",
+   "reason": "frontage 111.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172083",
+   "reason": "frontage 131.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172084",
+   "reason": "frontage 130.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172085",
+   "reason": "frontage 82.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172086",
+   "reason": "frontage 83.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172087",
+   "reason": "frontage 113.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172088",
+   "reason": "frontage 107.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172089",
+   "reason": "frontage 86.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172093",
+   "reason": "frontage 148.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172104",
+   "reason": "frontage 166.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172105",
+   "reason": "frontage 61.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172106",
+   "reason": "frontage 44.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172107",
+   "reason": "frontage 56.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172108",
+   "reason": "frontage 112.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172109",
+   "reason": "frontage 111.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172110",
+   "reason": "frontage 70.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172111",
+   "reason": "frontage 67.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172112",
+   "reason": "frontage 72.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172113",
+   "reason": "frontage 45.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172114",
+   "reason": "frontage 44.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172115",
+   "reason": "frontage 124.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172116",
+   "reason": "sightline to Lindenstraat crosses 0363100012172940"
+  },
+  {
+   "pandId": "0363100012172117",
+   "reason": "frontage 111.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172118",
+   "reason": "frontage 66.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172119",
+   "reason": "frontage 60.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172120",
+   "reason": "frontage 67.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172121",
+   "reason": "frontage 67.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172122",
+   "reason": "frontage 69.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172462",
+   "reason": "frontage 107.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172463",
+   "reason": "frontage 117.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172464",
+   "reason": "frontage 116.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172465",
+   "reason": "frontage 88.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172466",
+   "reason": "frontage 110.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172467",
+   "reason": "frontage 110.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172468",
+   "reason": "frontage 110.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172469",
+   "reason": "frontage 110.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172470",
+   "reason": "frontage 110.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172471",
+   "reason": "frontage 149.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172472",
+   "reason": "frontage 144.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172473",
+   "reason": "frontage 163.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172474",
+   "reason": "frontage 158.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172061",
+   "reason": "frontage 103.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172475",
+   "reason": "frontage 150.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172476",
+   "reason": "frontage 155.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172477",
+   "reason": "frontage 154.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172478",
+   "reason": "frontage 160.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172479",
+   "reason": "frontage 136.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172480",
+   "reason": "frontage 136.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172481",
+   "reason": "frontage 136.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172482",
+   "reason": "frontage 136.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172483",
+   "reason": "frontage 164.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172484",
+   "reason": "frontage 164.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172485",
+   "reason": "frontage 164.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172486",
+   "reason": "frontage 166.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172487",
+   "reason": "frontage 137.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172488",
+   "reason": "frontage 137.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172489",
+   "reason": "frontage 117.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172490",
+   "reason": "frontage 117.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172491",
+   "reason": "frontage 121.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172492",
+   "reason": "frontage 114.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172493",
+   "reason": "frontage 112.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172494",
+   "reason": "frontage 101.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172495",
+   "reason": "frontage 106.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172497",
+   "reason": "frontage 164.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172498",
+   "reason": "frontage 168.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172499",
+   "reason": "frontage 159.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172500",
+   "reason": "frontage 164.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172501",
+   "reason": "frontage 87.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172502",
+   "reason": "frontage 87.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172503",
+   "reason": "frontage 97.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172504",
+   "reason": "frontage 87.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172506",
+   "reason": "frontage 137.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172507",
+   "reason": "frontage 137.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172509",
+   "reason": "frontage 137.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172510",
+   "reason": "frontage 87.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172511",
+   "reason": "frontage 87.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172512",
+   "reason": "frontage 88.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172513",
+   "reason": "frontage 165.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172514",
+   "reason": "frontage 109.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172515",
+   "reason": "frontage 86.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172516",
+   "reason": "frontage 136.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172537",
+   "reason": "frontage 192.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172545",
+   "reason": "frontage 191.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172661",
+   "reason": "frontage 44.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172662",
+   "reason": "frontage 44.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172663",
+   "reason": "frontage 44.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172664",
+   "reason": "frontage 44.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172665",
+   "reason": "frontage 70.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172680",
+   "reason": "frontage 138.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172681",
+   "reason": "frontage 138.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172678",
+   "reason": "frontage 144.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172679",
+   "reason": "frontage 128.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172682",
+   "reason": "frontage 153.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172683",
+   "reason": "frontage 154.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172684",
+   "reason": "frontage 138.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172685",
+   "reason": "frontage 138.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172686",
+   "reason": "frontage 170.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172687",
+   "reason": "frontage 175.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172688",
+   "reason": "frontage 169.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172689",
+   "reason": "frontage 164.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172690",
+   "reason": "frontage 159.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172696",
+   "reason": "frontage 96.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172697",
+   "reason": "frontage 91.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172698",
+   "reason": "frontage 51.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172699",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172700",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172701",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172702",
+   "reason": "frontage 58.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172710",
+   "reason": "frontage 34.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172712",
+   "reason": "frontage 169.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172713",
+   "reason": "frontage 176.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172733",
+   "reason": "frontage 61.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172734",
+   "reason": "frontage 66.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172735",
+   "reason": "frontage 70.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172736",
+   "reason": "frontage 62.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172737",
+   "reason": "frontage 66.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172738",
+   "reason": "frontage 73.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172739",
+   "reason": "frontage 111.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172740",
+   "reason": "frontage 44.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172741",
+   "reason": "frontage 111.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172742",
+   "reason": "frontage 44.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172743",
+   "reason": "frontage 111.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172744",
+   "reason": "frontage 49.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172745",
+   "reason": "frontage 44.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172746",
+   "reason": "frontage 34.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172761",
+   "reason": "frontage 194.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172762",
+   "reason": "frontage 176.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172782",
+   "reason": "frontage 140.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172691",
+   "reason": "frontage 163.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172703",
+   "reason": "frontage 101.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172706",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172707",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172758",
+   "reason": "frontage 178.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172759",
+   "reason": "frontage 196.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172760",
+   "reason": "frontage 195.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172765",
+   "reason": "frontage 173.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172766",
+   "reason": "frontage 168.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172784",
+   "reason": "frontage 122.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172785",
+   "reason": "frontage 123.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172852",
+   "reason": "sightline to Lindenstraat crosses 0363100012172747"
+  },
+  {
+   "pandId": "0363100012172853",
+   "reason": "sightline to Lindenstraat crosses 0363100012172934"
+  },
+  {
+   "pandId": "0363100012172854",
+   "reason": "sightline to Lindenstraat crosses 0363100012172933"
+  },
+  {
+   "pandId": "0363100012172855",
+   "reason": "sightline to Lindenstraat crosses 0363100012172932"
+  },
+  {
+   "pandId": "0363100012172856",
+   "reason": "sightline to Lindenstraat crosses 0363100012172854"
+  },
+  {
+   "pandId": "0363100012172935",
+   "reason": "sightline to Lindenstraat crosses 0363100012172939"
+  },
+  {
+   "pandId": "0363100012172936",
+   "reason": "sightline to Lindenstraat crosses 0363100012173121"
+  },
+  {
+   "pandId": "0363100012172937",
+   "reason": "sightline to Lindenstraat crosses 0363100012172936"
+  },
+  {
+   "pandId": "0363100012172938",
+   "reason": "sightline to Lindenstraat crosses 0363100012172939"
+  },
+  {
+   "pandId": "0363100012172941",
+   "reason": "sightline to Lindenstraat crosses 0363100012173117"
+  },
+  {
+   "pandId": "0363100012172942",
+   "reason": "sightline to Lindenstraat crosses 0363100012172941"
+  },
+  {
+   "pandId": "0363100012172943",
+   "reason": "sightline to Lindenstraat crosses 0363100012173121"
+  },
+  {
+   "pandId": "0363100012172944",
+   "reason": "sightline to Lindenstraat crosses 0363100012172936"
+  },
+  {
+   "pandId": "0363100012172956",
+   "reason": "frontage 131.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172962",
+   "reason": "frontage 117.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172963",
+   "reason": "frontage 139.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172965",
+   "reason": "frontage 156.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172966",
+   "reason": "frontage 155.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172967",
+   "reason": "frontage 154.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172968",
+   "reason": "frontage 154.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172969",
+   "reason": "frontage 110.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172970",
+   "reason": "frontage 114.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172971",
+   "reason": "frontage 106.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172972",
+   "reason": "frontage 119.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173029",
+   "reason": "sightline to Lindenstraat crosses 0363100012172939"
+  },
+  {
+   "pandId": "0363100012173030",
+   "reason": "sightline to Lindenstraat crosses 0363100012172941"
+  },
+  {
+   "pandId": "0363100012173031",
+   "reason": "frontage 34.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173032",
+   "reason": "sightline to Lindenstraat crosses 0363100012172747"
+  },
+  {
+   "pandId": "0363100012173033",
+   "reason": "sightline to Lindenstraat crosses 0363100012172852"
+  },
+  {
+   "pandId": "0363100012173034",
+   "reason": "sightline to Lindenstraat crosses 0363100012172750"
+  },
+  {
+   "pandId": "0363100012173035",
+   "reason": "frontage 40.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173111",
+   "reason": "frontage 44.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173112",
+   "reason": "frontage 40.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173113",
+   "reason": "frontage 38.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173114",
+   "reason": "sightline to Lindenstraat crosses 0363100012173118"
+  },
+  {
+   "pandId": "0363100012173115",
+   "reason": "sightline to Lindenstraat crosses 0363100012173114"
+  },
+  {
+   "pandId": "0363100012172783",
+   "reason": "frontage 125.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012172964",
+   "reason": "frontage 157.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173116",
+   "reason": "frontage 44.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173119",
+   "reason": "frontage 49.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173122",
+   "reason": "frontage 81.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173123",
+   "reason": "frontage 130.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173124",
+   "reason": "frontage 130.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173140",
+   "reason": "frontage 126.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173141",
+   "reason": "frontage 124.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173142",
+   "reason": "frontage 129.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173143",
+   "reason": "frontage 150.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173196",
+   "reason": "frontage 163.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173198",
+   "reason": "frontage 142.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173199",
+   "reason": "frontage 148.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173200",
+   "reason": "frontage 136.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173201",
+   "reason": "frontage 134.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173203",
+   "reason": "frontage 166.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173226",
+   "reason": "frontage 84.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173227",
+   "reason": "frontage 108.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173228",
+   "reason": "frontage 111.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173229",
+   "reason": "frontage 108.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173230",
+   "reason": "frontage 132.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173231",
+   "reason": "frontage 132.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173232",
+   "reason": "frontage 131.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173236",
+   "reason": "frontage 85.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173306",
+   "reason": "frontage 117.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173307",
+   "reason": "frontage 117.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173308",
+   "reason": "frontage 101.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173309",
+   "reason": "frontage 84.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173310",
+   "reason": "frontage 85.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173311",
+   "reason": "frontage 85.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173312",
+   "reason": "frontage 85.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173313",
+   "reason": "frontage 100.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173314",
+   "reason": "frontage 133.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173315",
+   "reason": "frontage 132.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173316",
+   "reason": "frontage 111.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173317",
+   "reason": "frontage 117.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173318",
+   "reason": "frontage 134.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173319",
+   "reason": "frontage 134.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173320",
+   "reason": "frontage 133.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173321",
+   "reason": "frontage 113.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173322",
+   "reason": "frontage 110.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173389",
+   "reason": "frontage 185.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173390",
+   "reason": "frontage 162.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173394",
+   "reason": "frontage 194.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173395",
+   "reason": "frontage 189.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173392",
+   "reason": "frontage 190.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173393",
+   "reason": "frontage 193.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173396",
+   "reason": "frontage 162.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173402",
+   "reason": "frontage 140.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173403",
+   "reason": "frontage 136.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173404",
+   "reason": "frontage 147.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173432",
+   "reason": "frontage 85.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173433",
+   "reason": "frontage 80.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173434",
+   "reason": "frontage 80.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173435",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173436",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173437",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173438",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173439",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173440",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173441",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173462",
+   "reason": "frontage 103.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173463",
+   "reason": "frontage 82.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173464",
+   "reason": "frontage 110.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173465",
+   "reason": "frontage 110.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173485",
+   "reason": "frontage 147.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173486",
+   "reason": "frontage 145.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173487",
+   "reason": "frontage 162.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173488",
+   "reason": "frontage 166.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173568",
+   "reason": "sightline to Lindenstraat crosses 0363100012169180"
+  },
+  {
+   "pandId": "0363100012173569",
+   "reason": "sightline to Lindenstraat crosses 0363100012169182"
+  },
+  {
+   "pandId": "0363100012173570",
+   "reason": "frontage 70.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173572",
+   "reason": "frontage 75.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173573",
+   "reason": "frontage 46.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173574",
+   "reason": "frontage 30.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173575",
+   "reason": "sightline to Lindenstraat crosses 0363100012169686"
+  },
+  {
+   "pandId": "0363100012173576",
+   "reason": "frontage 52.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173577",
+   "reason": "frontage 32.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173578",
+   "reason": "frontage 64.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173579",
+   "reason": "frontage 46.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173580",
+   "reason": "frontage 45.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173581",
+   "reason": "frontage 69.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173582",
+   "reason": "sightline to Lindenstraat crosses 0363100012165032"
+  },
+  {
+   "pandId": "0363100012173583",
+   "reason": "sightline to Lindenstraat crosses 0363100012169684"
+  },
+  {
+   "pandId": "0363100012173584",
+   "reason": "frontage 47.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173585",
+   "reason": "frontage 77.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173586",
+   "reason": "frontage 74.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173587",
+   "reason": "frontage 70.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173588",
+   "reason": "frontage 68.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173589",
+   "reason": "frontage 41.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173590",
+   "reason": "frontage 48.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173642",
+   "reason": "sightline to Lindenstraat crosses 0363100012173643"
+  },
+  {
+   "pandId": "0363100012173643",
+   "reason": "sightline to Lindenstraat crosses 0363100012173660"
+  },
+  {
+   "pandId": "0363100012173427",
+   "reason": "frontage 66.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173443",
+   "reason": "frontage 65.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173647",
+   "reason": "sightline to Lindenstraat crosses 0363100012173654"
+  },
+  {
+   "pandId": "0363100012173648",
+   "reason": "sightline to Lindenstraat crosses 0363100012173647"
+  },
+  {
+   "pandId": "0363100012173649",
+   "reason": "sightline to Lindenstraat crosses 0363100012173653"
+  },
+  {
+   "pandId": "0363100012173650",
+   "reason": "sightline to Lindenstraat crosses 0363100012173647"
+  },
+  {
+   "pandId": "0363100012173651",
+   "reason": "frontage 36.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173652",
+   "reason": "sightline to Lindenstraat crosses 0363100012173642"
+  },
+  {
+   "pandId": "0363100012173656",
+   "reason": "frontage 43.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173657",
+   "reason": "frontage 51.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173658",
+   "reason": "frontage 53.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173659",
+   "reason": "frontage 51.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173662",
+   "reason": "sightline to Lindenstraat crosses 0363100012173660"
+  },
+  {
+   "pandId": "0363100012173714",
+   "reason": "frontage 32.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173715",
+   "reason": "frontage 42.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173716",
+   "reason": "sightline to Lindenstraat crosses 0363100012173646"
+  },
+  {
+   "pandId": "0363100012173717",
+   "reason": "frontage 42.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173718",
+   "reason": "frontage 51.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173719",
+   "reason": "frontage 46.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173720",
+   "reason": "frontage 34.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173721",
+   "reason": "frontage 32.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173722",
+   "reason": "sightline to Lindenstraat crosses 0363100012173649"
+  },
+  {
+   "pandId": "0363100012173723",
+   "reason": "frontage 36.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173724",
+   "reason": "sightline to Lindenstraat crosses 0363100012173649"
+  },
+  {
+   "pandId": "0363100012173725",
+   "reason": "frontage 49.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173726",
+   "reason": "frontage 32.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173727",
+   "reason": "sightline to Lindenstraat crosses 0363100012173647"
+  },
+  {
+   "pandId": "0363100012173728",
+   "reason": "frontage 43.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173729",
+   "reason": "frontage 44.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012173731",
+   "reason": "frontage 87.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174231",
+   "reason": "frontage 157.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174314",
+   "reason": "frontage 151.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174316",
+   "reason": "frontage 150.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174317",
+   "reason": "frontage 137.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174318",
+   "reason": "frontage 113.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174319",
+   "reason": "frontage 141.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174320",
+   "reason": "frontage 145.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174504",
+   "reason": "frontage 149.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174505",
+   "reason": "frontage 115.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174506",
+   "reason": "frontage 125.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174507",
+   "reason": "frontage 135.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174509",
+   "reason": "frontage 153.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174510",
+   "reason": "frontage 153.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174511",
+   "reason": "frontage 145.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174512",
+   "reason": "frontage 136.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174513",
+   "reason": "frontage 141.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174517",
+   "reason": "frontage 139.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174518",
+   "reason": "frontage 133.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174593",
+   "reason": "frontage 118.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174594",
+   "reason": "frontage 117.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174597",
+   "reason": "frontage 116.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174600",
+   "reason": "frontage 114.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174782",
+   "reason": "frontage 114.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174783",
+   "reason": "frontage 147.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174784",
+   "reason": "frontage 120.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174786",
+   "reason": "sightline to Lindenstraat crosses 0363100012174788"
+  },
+  {
+   "pandId": "0363100012174787",
+   "reason": "sightline to Lindenstraat crosses 0363100012174786"
+  },
+  {
+   "pandId": "0363100012174789",
+   "reason": "frontage 44.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174790",
+   "reason": "frontage 54.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174791",
+   "reason": "frontage 70.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174792",
+   "reason": "frontage 59.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174793",
+   "reason": "frontage 71.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174794",
+   "reason": "frontage 70.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174795",
+   "reason": "frontage 45.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174796",
+   "reason": "frontage 45.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174862",
+   "reason": "sightline to Lindenstraat crosses 0363100012173639"
+  },
+  {
+   "pandId": "0363100012174863",
+   "reason": "frontage 45.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174864",
+   "reason": "frontage 67.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174865",
+   "reason": "frontage 61.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174866",
+   "reason": "sightline to Lindenstraat crosses 0363100012173708"
+  },
+  {
+   "pandId": "0363100012174868",
+   "reason": "frontage 46.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174869",
+   "reason": "sightline to Lindenstraat crosses 0363100012165032"
+  },
+  {
+   "pandId": "0363100012176366",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176367",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176368",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176369",
+   "reason": "frontage 41.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176370",
+   "reason": "frontage 43.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176371",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176372",
+   "reason": "frontage 71.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176373",
+   "reason": "frontage 77.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176374",
+   "reason": "frontage 124.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176375",
+   "reason": "frontage 80.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174508",
+   "reason": "frontage 156.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174515",
+   "reason": "frontage 169.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012174516",
+   "reason": "frontage 168.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176376",
+   "reason": "frontage 111.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176377",
+   "reason": "frontage 40.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176379",
+   "reason": "frontage 145.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176385",
+   "reason": "frontage 142.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176444",
+   "reason": "frontage 151.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176552",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176553",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176554",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176555",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176556",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176558",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176559",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176560",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176561",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176562",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176563",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176606",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176607",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176610",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176611",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176623",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176624",
+   "reason": "frontage 161.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176625",
+   "reason": "frontage 160.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176626",
+   "reason": "frontage 170.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176627",
+   "reason": "frontage 161.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176628",
+   "reason": "frontage 160.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176629",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176630",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176675",
+   "reason": "frontage 78.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176676",
+   "reason": "frontage 77.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176677",
+   "reason": "frontage 77.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176678",
+   "reason": "frontage 77.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176679",
+   "reason": "frontage 71.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176680",
+   "reason": "frontage 111.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176681",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176682",
+   "reason": "frontage 111.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176683",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176685",
+   "reason": "frontage 115.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176686",
+   "reason": "frontage 138.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176687",
+   "reason": "frontage 143.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176688",
+   "reason": "frontage 133.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176690",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176691",
+   "reason": "frontage 124.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176692",
+   "reason": "frontage 66.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176693",
+   "reason": "frontage 111.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176695",
+   "reason": "sightline to Lindenstraat crosses 0363100012176962"
+  },
+  {
+   "pandId": "0363100012176865",
+   "reason": "frontage 31.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176608",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176609",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176622",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176940",
+   "reason": "sightline to Lindenstraat crosses 0363100012165057"
+  },
+  {
+   "pandId": "0363100012176941",
+   "reason": "sightline to Lindenstraat crosses 0363100012176960"
+  },
+  {
+   "pandId": "0363100012176942",
+   "reason": "frontage 49.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176943",
+   "reason": "frontage 55.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176944",
+   "reason": "sightline to Lindenstraat crosses 0363100012176951"
+  },
+  {
+   "pandId": "0363100012176945",
+   "reason": "frontage 38.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176946",
+   "reason": "frontage 44.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176947",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176948",
+   "reason": "sightline to Lindenstraat crosses 0363100012176952"
+  },
+  {
+   "pandId": "0363100012176949",
+   "reason": "frontage 31.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176950",
+   "reason": "frontage 33.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176952",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012176953",
+   "reason": "sightline to Lindenstraat crosses 0363100012176958"
+  },
+  {
+   "pandId": "0363100012176954",
+   "reason": "sightline to Lindenstraat crosses 0363100012176953"
+  },
+  {
+   "pandId": "0363100012176959",
+   "reason": "sightline to Lindenstraat crosses 0363100012176958"
+  },
+  {
+   "pandId": "0363100012176962",
+   "reason": "sightline to Lindenstraat crosses 0363100012176957"
+  },
+  {
+   "pandId": "0363100012177236",
+   "reason": "frontage 44.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177297",
+   "reason": "sightline to Lindenstraat crosses 0363100012176957"
+  },
+  {
+   "pandId": "0363100012177299",
+   "reason": "sightline to Lindenstraat crosses 0363100012176957"
+  },
+  {
+   "pandId": "0363100012177300",
+   "reason": "frontage 50.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177301",
+   "reason": "frontage 51.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177302",
+   "reason": "sightline to Lindenstraat crosses 0363100012176944"
+  },
+  {
+   "pandId": "0363100012177303",
+   "reason": "sightline to Lindenstraat crosses 0363100012176956"
+  },
+  {
+   "pandId": "0363100012177304",
+   "reason": "sightline to Lindenstraat crosses 0363100012176956"
+  },
+  {
+   "pandId": "0363100012177305",
+   "reason": "frontage 129.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177306",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177307",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177308",
+   "reason": "frontage 125.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177309",
+   "reason": "frontage 126.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177310",
+   "reason": "frontage 82.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177311",
+   "reason": "frontage 87.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177312",
+   "reason": "frontage 99.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177313",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177314",
+   "reason": "frontage 115.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177315",
+   "reason": "frontage 117.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177316",
+   "reason": "frontage 116.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177552",
+   "reason": "frontage 120.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177553",
+   "reason": "frontage 121.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177555",
+   "reason": "frontage 91.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177556",
+   "reason": "frontage 106.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177557",
+   "reason": "frontage 102.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177558",
+   "reason": "frontage 98.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177559",
+   "reason": "frontage 92.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177560",
+   "reason": "frontage 81.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177561",
+   "reason": "frontage 90.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177562",
+   "reason": "frontage 112.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177563",
+   "reason": "frontage 110.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177564",
+   "reason": "frontage 108.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177565",
+   "reason": "frontage 111.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177566",
+   "reason": "frontage 47.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177567",
+   "reason": "frontage 54.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177630",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177631",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177632",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177633",
+   "reason": "frontage 86.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177634",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177635",
+   "reason": "frontage 45.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177636",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012177637",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012185773",
+   "reason": "frontage 111.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012239569",
+   "reason": "frontage 44.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012239570",
+   "reason": "frontage 44.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012239611",
+   "reason": "frontage 119.7 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012239867",
+   "reason": "frontage 193.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012240310",
+   "reason": "frontage 137.4 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012241667",
+   "reason": "frontage 148.6 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012246198",
+   "reason": "frontage 42.8 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012246479",
+   "reason": "frontage 110.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012247544",
+   "reason": "frontage 85.0 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012249756",
+   "reason": "frontage 30.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012253544",
+   "reason": "frontage 134.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012253828",
+   "reason": "frontage 40.2 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012253897",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012255060",
+   "reason": "frontage 146.3 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012255083",
+   "reason": "frontage 136.5 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012570738",
+   "reason": "frontage 167.1 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012571058",
+   "reason": "sightline to Lindenstraat crosses 0363100012176960"
+  },
+  {
+   "pandId": "0363100012240263",
+   "reason": "frontage 153.9 m from Lindenstraat"
+  },
+  {
+   "pandId": "0363100012253827",
+   "reason": "no frontage on Lindenstraat: No footprint edge faces Lindenstraat"
+  },
+  {
+   "pandId": "0363100012169183",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169659",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172747",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172748",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172749",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172750",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172751",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172850",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172851",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172931",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173118",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173120",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173640",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173644",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173645",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173646",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173653",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173654",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173655",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173660",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173661",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173710",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173711",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173712",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173713",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173730",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176951",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176955",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176956",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176958",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012238992",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012173117",
+   "alongM": 0,
+   "widthM": 10.75,
+   "eavesM": 9.68,
+   "roofMaxM": 12.29,
+   "storeys3dbag": 4,
+   "builtYear": 1750,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172940",
+   "alongM": 8.04,
+   "widthM": 5.33,
+   "eavesM": 10.48,
+   "roofMaxM": 12.84,
+   "storeys3dbag": 4,
+   "builtYear": 1983,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169370",
+   "alongM": 15.6,
+   "widthM": 9.79,
+   "eavesM": 11.78,
+   "roofMaxM": 11.8,
+   "storeys3dbag": 4,
+   "builtYear": 1983,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173709",
+   "alongM": 23.4,
+   "widthM": 5.81,
+   "eavesM": 12.43,
+   "roofMaxM": 12.54,
+   "storeys3dbag": 0,
+   "builtYear": 1005,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173708",
+   "alongM": 29.54,
+   "widthM": 6.46,
+   "eavesM": 12.87,
+   "roofMaxM": 14.74,
+   "storeys3dbag": 4,
+   "builtYear": 1889,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173639",
+   "alongM": 39.35,
+   "widthM": 13.15,
+   "eavesM": 8.56,
+   "roofMaxM": 11.24,
+   "storeys3dbag": 4,
+   "builtYear": 1989,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169517",
+   "alongM": 48.13,
+   "widthM": 4.42,
+   "eavesM": 9.14,
+   "roofMaxM": 12.48,
+   "storeys3dbag": 4,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169180",
+   "alongM": 52.53,
+   "widthM": 4.38,
+   "eavesM": 9.18,
+   "roofMaxM": 12.41,
+   "storeys3dbag": 3,
+   "builtYear": 1898,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169182",
+   "alongM": 56.78,
+   "widthM": 4.13,
+   "eavesM": 9.19,
+   "roofMaxM": 11.64,
+   "storeys3dbag": 4,
+   "builtYear": 1853,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169181",
+   "alongM": 60.96,
+   "widthM": 4.23,
+   "eavesM": 9.04,
+   "roofMaxM": 11.28,
+   "storeys3dbag": 4,
+   "builtYear": 1854,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165032",
+   "alongM": 66.09,
+   "widthM": 5.96,
+   "eavesM": 9.66,
+   "roofMaxM": 13.26,
+   "storeys3dbag": 4,
+   "builtYear": 1935,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012165033",
+   "alongM": 71.63,
+   "widthM": 5.12,
+   "eavesM": 10.07,
+   "roofMaxM": 14.21,
+   "storeys3dbag": 4,
+   "builtYear": 1934,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169684",
+   "alongM": 77.07,
+   "widthM": 5.76,
+   "eavesM": 15.1,
+   "roofMaxM": 15.98,
+   "storeys3dbag": 5,
+   "builtYear": 1878,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169686",
+   "alongM": 82.85,
+   "widthM": 5.8,
+   "eavesM": 14.96,
+   "roofMaxM": 15.88,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169685",
+   "alongM": 87.99,
+   "widthM": 4.49,
+   "eavesM": 11.26,
+   "roofMaxM": 11.29,
+   "storeys3dbag": 4,
+   "builtYear": 1989,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169687",
+   "alongM": 94.69,
+   "widthM": 8.91,
+   "eavesM": 12.84,
+   "roofMaxM": 16.18,
+   "storeys3dbag": 5,
+   "builtYear": 1933,
+   "uncertainty": []
+  }
+ ]
+}

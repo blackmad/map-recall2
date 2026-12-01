@@ -1,0 +1,41 @@
+{
+ "street": "Lindengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173119",
+   "addresses": [
+    "Lindengracht 103"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 103",
+     "use": "woonfunctie",
+     "areaM2": 145,
+     "bagId": "0363010001173892"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169430",
+   "addresses": [
+    "Lindengracht 105"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 105",
+     "use": "woonfunctie",
+     "areaM2": 80,
+     "bagId": "0363010000724800"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

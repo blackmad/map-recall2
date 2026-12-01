@@ -1,0 +1,578 @@
+{
+ "street": "Lijnbaansgracht",
+ "seed": "0363100012169036",
+ "members": [
+  "0363100012169036",
+  "0363100012169035",
+  "0363100012168151"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012168226 43.6 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012168151 (face continues: 168025 168071 168026)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012168073",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168086",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168087",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168088",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168089",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168149",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168150",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168152",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168153",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168154",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168160",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168163",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168164",
+   "reason": "frontage 31.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168166",
+   "reason": "frontage 31.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168216",
+   "reason": "frontage 31.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168219",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168220",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168221",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168222",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168223",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168224",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168225",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168227",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168232",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168235",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168236",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168291",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168294",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168298",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168299",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168511",
+   "reason": "frontage 65.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012169033",
+   "reason": "frontage 55.3 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012169034",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012170109",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012173514",
+   "reason": "frontage 55.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012173515",
+   "reason": "frontage 55.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012173516",
+   "reason": "frontage 31.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012173517",
+   "reason": "frontage 30.9 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012173526",
+   "reason": "frontage 31.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012173527",
+   "reason": "frontage 71.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012173528",
+   "reason": "frontage 71.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012173529",
+   "reason": "frontage 76.3 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012173530",
+   "reason": "frontage 55.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174101",
+   "reason": "frontage 71.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174102",
+   "reason": "frontage 71.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174103",
+   "reason": "frontage 71.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174104",
+   "reason": "frontage 54.9 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174105",
+   "reason": "frontage 55.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174106",
+   "reason": "frontage 65.4 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174107",
+   "reason": "frontage 55.2 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174109",
+   "reason": "frontage 31.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174110",
+   "reason": "frontage 71.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174111",
+   "reason": "frontage 71.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174112",
+   "reason": "frontage 55.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174113",
+   "reason": "frontage 71.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174114",
+   "reason": "frontage 31.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174115",
+   "reason": "frontage 71.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174116",
+   "reason": "frontage 55.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174117",
+   "reason": "frontage 71.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174118",
+   "reason": "frontage 71.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174143",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174189",
+   "reason": "frontage 71.1 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174243",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174247",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174248",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174249",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174250",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174251",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174252",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174255",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174433",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174434",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174435",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174436",
+   "reason": "sightline to Lijnbaansgracht crosses 0363100012168071"
+  },
+  {
+   "pandId": "0363100012174437",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174438",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174439",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174440",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174441",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174542",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174543",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174544",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174616",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174617",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174618",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174619",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174620",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174621",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174622",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174623",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174624",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174625",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174626",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174627",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174628",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174629",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174630",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174631",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174632",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174633",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174634",
+   "reason": "frontage 37.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174730",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174731",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174801",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174806",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174807",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174808",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174809",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174810",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174811",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012174935",
+   "reason": "frontage 55.0 m from Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012253953",
+   "reason": "no frontage on Lijnbaansgracht: No footprint edge faces Lijnbaansgracht"
+  },
+  {
+   "pandId": "0363100012168168",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168169",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168228",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168506",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169032",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173518",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173519",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173520",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173521",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173522",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173523",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173524",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173525",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174108",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174838",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174918",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174919",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174934",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174936",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012169036",
+   "alongM": 0,
+   "widthM": 10.87,
+   "eavesM": 11.57,
+   "roofMaxM": 12.34,
+   "storeys3dbag": 4,
+   "builtYear": 1984,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012169035",
+   "alongM": 9.49,
+   "widthM": 8.12,
+   "eavesM": 13.72,
+   "roofMaxM": 13.73,
+   "storeys3dbag": 4,
+   "builtYear": 1994,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168151",
+   "alongM": 17.57,
+   "widthM": 8.03,
+   "eavesM": 14.18,
+   "roofMaxM": 16.24,
+   "storeys3dbag": 5,
+   "builtYear": 1896,
+   "uncertainty": []
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "street": "Lijnbaansgracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012168312",
+   "addresses": [
+    "Lijnbaansgracht 58"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 58-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 132,
+     "bagId": "0363010001171820"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12011815309,
+     "lngLat": [
+      4.8797716,
+      52.3782733
+     ],
+     "tags": {
+      "name": "Standard Studio",
+      "office": "company"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012168311",
+   "addresses": [
+    "Lijnbaansgracht 58A"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 58A-H",
+     "use": "industriefunctie",
+     "areaM2": 64,
+     "bagId": "0363010001171822"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012168301",
+   "addresses": [
+    "Lijnbaansgracht 58B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lijnbaansgracht 58B-H",
+     "use": "industriefunctie",
+     "areaM2": 58,
+     "bagId": "0363010001171818"
+    }
+   ],
+   "units": 5,
+   "osm": [
+    {
+     "type": "node",
+     "id": 12011853865,
+     "lngLat": [
+      4.879705,
+      52.3781766
+     ],
+     "tags": {
+      "name": "Pamppy",
+      "shop": "pet_grooming"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

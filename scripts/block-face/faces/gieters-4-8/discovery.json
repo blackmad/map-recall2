@@ -1,0 +1,598 @@
+{
+ "street": "Gietersstraat",
+ "seed": "0363100012173064",
+ "members": [
+  "0363100012173080",
+  "0363100012173063",
+  "0363100012173064"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "trimmed at 0363100012173080 (face continues: 173157)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012173064 (face continues: 173169)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012169493",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169680",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172699",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172700",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168300",
+   "reason": "frontage 62.9 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168301",
+   "reason": "frontage 60.4 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168303",
+   "reason": "frontage 63.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168304",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168305",
+   "reason": "frontage 51.6 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168306",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168309",
+   "reason": "frontage 66.4 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168310",
+   "reason": "frontage 40.0 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168311",
+   "reason": "frontage 54.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168312",
+   "reason": "frontage 49.1 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168313",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168314",
+   "reason": "sightline to Gietersstraat crosses 0363100012173070"
+  },
+  {
+   "pandId": "0363100012168354",
+   "reason": "frontage 51.4 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168899",
+   "reason": "frontage 51.1 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168900",
+   "reason": "frontage 48.0 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168901",
+   "reason": "frontage 44.0 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168902",
+   "reason": "frontage 46.8 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012168903",
+   "reason": "frontage 39.1 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169395",
+   "reason": "frontage 49.6 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169397",
+   "reason": "sightline to Gietersstraat crosses 0363100012173064"
+  },
+  {
+   "pandId": "0363100012169420",
+   "reason": "frontage 30.5 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169421",
+   "reason": "frontage 45.5 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169422",
+   "reason": "frontage 73.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169481",
+   "reason": "frontage 46.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169483",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169484",
+   "reason": "frontage 68.2 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169485",
+   "reason": "frontage 60.1 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169486",
+   "reason": "frontage 67.8 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169487",
+   "reason": "sightline to Gietersstraat crosses 0363100012173072"
+  },
+  {
+   "pandId": "0363100012169488",
+   "reason": "frontage 49.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169489",
+   "reason": "frontage 43.0 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169490",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169495",
+   "reason": "frontage 56.1 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169677",
+   "reason": "frontage 56.6 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169678",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169679",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169681",
+   "reason": "frontage 54.6 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169682",
+   "reason": "frontage 83.9 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172704",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172705",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172706",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172707",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172708",
+   "reason": "frontage 89.0 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172709",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172978",
+   "reason": "frontage 52.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172979",
+   "reason": "frontage 56.4 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172980",
+   "reason": "frontage 54.8 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172988",
+   "reason": "frontage 64.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012172989",
+   "reason": "frontage 70.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173059",
+   "reason": "frontage 69.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173060",
+   "reason": "frontage 65.5 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173061",
+   "reason": "frontage 70.6 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173062",
+   "reason": "frontage 71.0 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173065",
+   "reason": "sightline to Gietersstraat crosses 0363100012173066"
+  },
+  {
+   "pandId": "0363100012173066",
+   "reason": "sightline to Gietersstraat crosses 0363100012173068"
+  },
+  {
+   "pandId": "0363100012173067",
+   "reason": "sightline to Gietersstraat crosses 0363100012173072"
+  },
+  {
+   "pandId": "0363100012173068",
+   "reason": "sightline to Gietersstraat crosses 0363100012173168"
+  },
+  {
+   "pandId": "0363100012173069",
+   "reason": "sightline to Gietersstraat crosses 0363100012173071"
+  },
+  {
+   "pandId": "0363100012173071",
+   "reason": "sightline to Gietersstraat crosses 0363100012173072"
+  },
+  {
+   "pandId": "0363100012173072",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173073",
+   "reason": "sightline to Gietersstraat crosses 0363100012173157"
+  },
+  {
+   "pandId": "0363100012173074",
+   "reason": "sightline to Gietersstraat crosses 0363100012173073"
+  },
+  {
+   "pandId": "0363100012173075",
+   "reason": "sightline to Gietersstraat crosses 0363100012173065"
+  },
+  {
+   "pandId": "0363100012173076",
+   "reason": "sightline to Gietersstraat crosses 0363100012173065"
+  },
+  {
+   "pandId": "0363100012173077",
+   "reason": "frontage 30.5 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173078",
+   "reason": "sightline to Gietersstraat crosses 0363100012173071"
+  },
+  {
+   "pandId": "0363100012173079",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173081",
+   "reason": "sightline to Gietersstraat crosses 0363100012173069"
+  },
+  {
+   "pandId": "0363100012173082",
+   "reason": "frontage 40.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173083",
+   "reason": "frontage 34.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173084",
+   "reason": "sightline to Gietersstraat crosses 0363100012173070"
+  },
+  {
+   "pandId": "0363100012173158",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173159",
+   "reason": "frontage 33.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173160",
+   "reason": "frontage 42.9 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173161",
+   "reason": "sightline to Gietersstraat crosses 0363100012173165"
+  },
+  {
+   "pandId": "0363100012173162",
+   "reason": "frontage 33.1 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173163",
+   "reason": "frontage 37.5 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173164",
+   "reason": "frontage 41.9 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173165",
+   "reason": "sightline to Gietersstraat crosses 0363100012173170"
+  },
+  {
+   "pandId": "0363100012173166",
+   "reason": "sightline to Gietersstraat crosses 0363100012173165"
+  },
+  {
+   "pandId": "0363100012173167",
+   "reason": "sightline to Gietersstraat crosses 0363100012173165"
+  },
+  {
+   "pandId": "0363100012173170",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173171",
+   "reason": "frontage 67.6 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173172",
+   "reason": "frontage 64.6 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173173",
+   "reason": "frontage 64.1 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173174",
+   "reason": "frontage 90.4 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173175",
+   "reason": "frontage 103.2 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173179",
+   "reason": "frontage 77.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173180",
+   "reason": "frontage 53.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173181",
+   "reason": "frontage 59.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173182",
+   "reason": "frontage 64.9 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173235",
+   "reason": "frontage 38.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173237",
+   "reason": "frontage 46.6 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173255",
+   "reason": "frontage 64.4 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173259",
+   "reason": "frontage 79.2 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173260",
+   "reason": "frontage 54.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173261",
+   "reason": "frontage 51.1 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173262",
+   "reason": "frontage 75.5 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173263",
+   "reason": "frontage 55.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173264",
+   "reason": "frontage 51.1 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173265",
+   "reason": "frontage 68.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173272",
+   "reason": "frontage 67.0 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173273",
+   "reason": "frontage 68.1 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173274",
+   "reason": "frontage 59.5 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173425",
+   "reason": "frontage 50.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173426",
+   "reason": "frontage 54.6 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173427",
+   "reason": "frontage 58.5 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173428",
+   "reason": "frontage 30.4 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173429",
+   "reason": "frontage 35.0 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173430",
+   "reason": "frontage 34.8 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173431",
+   "reason": "frontage 32.8 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173443",
+   "reason": "frontage 72.6 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173506",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173509",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012173512",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012174066",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012174170",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012174171",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012174172",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012174904",
+   "reason": "frontage 77.2 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012174988",
+   "reason": "frontage 60.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012239321",
+   "reason": "frontage 58.8 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012249781",
+   "reason": "frontage 45.7 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012250763",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012253904",
+   "reason": "frontage 61.3 m from Gietersstraat"
+  },
+  {
+   "pandId": "0363100012571346",
+   "reason": "no frontage on Gietersstraat: No footprint edge faces Gietersstraat"
+  },
+  {
+   "pandId": "0363100012169396",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173070",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173155",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173156",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173168",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173503",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012173080",
+   "alongM": -12.6,
+   "widthM": 10.92,
+   "eavesM": 4.51,
+   "roofMaxM": 10.68,
+   "storeys3dbag": 3,
+   "builtYear": 1881,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173063",
+   "alongM": -4.76,
+   "widthM": 4.76,
+   "eavesM": 6.8,
+   "roofMaxM": 9.73,
+   "storeys3dbag": 2,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012173064",
+   "alongM": 0,
+   "widthM": 4.77,
+   "eavesM": 5.88,
+   "roofMaxM": 9.05,
+   "storeys3dbag": 3,
+   "builtYear": 1905,
+   "uncertainty": []
+  }
+ ]
+}

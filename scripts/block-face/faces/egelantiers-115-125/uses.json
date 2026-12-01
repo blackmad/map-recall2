@@ -1,0 +1,183 @@
+{
+ "street": "Egelantiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012170095",
+   "addresses": [
+    "Egelantiersstraat 115A",
+    "Egelantiersstraat 115B",
+    "Egelantiersstraat 115C",
+    "Egelantiersstraat 115D",
+    "Egelantiersstraat 117A",
+    "Egelantiersstraat 117B",
+    "Egelantiersstraat 117C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 115A",
+     "use": "woonfunctie",
+     "areaM2": 70,
+     "bagId": "0363010000629556"
+    },
+    {
+     "address": "Egelantiersstraat 115B",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000629557"
+    },
+    {
+     "address": "Egelantiersstraat 115C",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000629558"
+    },
+    {
+     "address": "Egelantiersstraat 115D",
+     "use": "woonfunctie",
+     "areaM2": 72,
+     "bagId": "0363010000629559"
+    },
+    {
+     "address": "Egelantiersstraat 117A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000629560"
+    },
+    {
+     "address": "Egelantiersstraat 117B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000629561"
+    },
+    {
+     "address": "Egelantiersstraat 117C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000629562"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012170053",
+   "addresses": [
+    "Egelantiersstraat 119A",
+    "Egelantiersstraat 119C",
+    "Egelantiersstraat 119B",
+    "Egelantiersstraat 121A",
+    "Egelantiersstraat 121B",
+    "Egelantiersstraat 121C",
+    "Egelantiersstraat 121D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 119A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000629563"
+    },
+    {
+     "address": "Egelantiersstraat 119C",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000629565"
+    },
+    {
+     "address": "Egelantiersstraat 121A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000629566"
+    },
+    {
+     "address": "Egelantiersstraat 121B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000629567"
+    },
+    {
+     "address": "Egelantiersstraat 121C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000629568"
+    },
+    {
+     "address": "Egelantiersstraat 121D",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010000629569"
+    },
+    {
+     "address": "Egelantiersstraat 119B",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000629564"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169034",
+   "addresses": [
+    "Egelantiersstraat 123A",
+    "Egelantiersstraat 123B",
+    "Egelantiersstraat 123C",
+    "Egelantiersstraat 123D",
+    "Egelantiersstraat 125A",
+    "Egelantiersstraat 125B",
+    "Egelantiersstraat 125C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 123A",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000629571"
+    },
+    {
+     "address": "Egelantiersstraat 123B",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000629572"
+    },
+    {
+     "address": "Egelantiersstraat 123C",
+     "use": "woonfunctie",
+     "areaM2": 63,
+     "bagId": "0363010000629573"
+    },
+    {
+     "address": "Egelantiersstraat 123D",
+     "use": "woonfunctie",
+     "areaM2": 50,
+     "bagId": "0363010000629574"
+    },
+    {
+     "address": "Egelantiersstraat 125A",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000629576"
+    },
+    {
+     "address": "Egelantiersstraat 125B",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000629577"
+    },
+    {
+     "address": "Egelantiersstraat 125C",
+     "use": "woonfunctie",
+     "areaM2": 48,
+     "bagId": "0363010000629578"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  }
+ ]
+}

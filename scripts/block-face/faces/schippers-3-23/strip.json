@@ -1,0 +1,96 @@
+{
+ "face": "schippers-3-23",
+ "image": "staging/block-face/schippers-3-23/strip.jpg",
+ "pixelsPerMetre": 40,
+ "width": 1359,
+ "height": 824,
+ "groundNAP": 1.67,
+ "heightM": 20.59,
+ "frame": {
+  "midRD": [
+   122202.6474375,
+   487381.14574999997
+  ],
+  "uRD": [
+   -0.6669454051165342,
+   -0.7451065874047432
+  ],
+  "nRD": [
+   -0.7451065874047432,
+   0.6669454051165342
+  ]
+ },
+ "x0M": -17.88,
+ "x1M": 16.1,
+ "date": "2025-01-08",
+ "coverage": 0,
+ "spans": [
+  {
+   "pandId": "0363100012181945",
+   "x0M": -17.88,
+   "x1M": 0.89,
+   "px": [
+    0,
+    751
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": []
+  },
+  {
+   "pandId": "0363100012181944",
+   "x0M": 0.89,
+   "x1M": 16.1,
+   "px": [
+    751,
+    1359
+   ],
+   "date": "2025-01-08",
+   "fallbackDate": false,
+   "panoramas": []
+  }
+ ],
+ "candidatesByDate": {
+  "2018-05-14": 0,
+  "2016-08-17": 0,
+  "2018-05-07": 0,
+  "2022-04-26": 0,
+  "2020-01-10": 0,
+  "2025-01-08": 0,
+  "2023-02-06": 0,
+  "2023-02-13": 0,
+  "2023-01-30": 0,
+  "2021-12-27": 0,
+  "2023-02-20": 0,
+  "2025-06-17": 0,
+  "2023-02-27": 0,
+  "2022-12-15": 0,
+  "2021-03-08": 0,
+  "2023-03-27": 0,
+  "2020-04-22": 0,
+  "2019-05-13": 0,
+  "2023-03-06": 0,
+  "2023-03-13": 0,
+  "2023-03-20": 0,
+  "2023-01-11": 0,
+  "2017-03-27": 0,
+  "2019-01-14": 0,
+  "2019-05-14": 0,
+  "2019-01-15": 0
+ },
+ "sight": {
+  "minClearFraction": 0.8,
+  "blocked": {},
+  "unseen": [
+   "0363100012181945",
+   "0363100012181944"
+  ],
+  "seen": 0
+ },
+ "held": {
+  "status": "held:strip",
+  "why": "2 plot(s) have no panorama with a clear sight line: 181945, 181944"
+ },
+ "description": "Rectified orthographic elevation of the whole face on the frontage planes: x = chunk-frame metres along the face (left→right seen from the street) from x0M, y = metres above the shared ground (groundNAP) from the bottom; grey = no panorama data. Per-pand spans list the panoramas median-fused for that frontage.",
+ "attribution": "Gemeente Amsterdam, Panoramabeelden (CC BY 4.0; faces and number plates blurred by the publisher)"
+}

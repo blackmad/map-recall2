@@ -1,0 +1,84 @@
+{
+ "street": "Noordermarkt",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176692",
+   "addresses": [
+    "Noordermarkt 39",
+    "Noordermarkt 40"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 39",
+     "use": "woonfunctie",
+     "areaM2": 99,
+     "bagId": "0363010001172382"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169424",
+   "addresses": [
+    "Noordermarkt 37",
+    "Noordermarkt 38"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 37",
+     "use": "woonfunctie",
+     "areaM2": 104,
+     "bagId": "0363010000753836"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169429",
+   "addresses": [
+    "Noordermarkt 35",
+    "Noordermarkt 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noordermarkt 35-H",
+     "use": "winkelfunctie",
+     "areaM2": 226,
+     "bagId": "0363010000961503"
+    }
+   ],
+   "units": 11,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11211122272,
+     "lngLat": [
+      4.8861522,
+      52.3793137
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "35-36",
+      "addr:postcode": "1015NA",
+      "addr:street": "Noordermarkt",
+      "name": "De Weldaad",
+      "opening_hours": "Mo-Sa 10:00-18:00",
+      "phone": "+31 20 422 2747",
+      "shop": "interior_decoration",
+      "website": "https://www.weldaad.com",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

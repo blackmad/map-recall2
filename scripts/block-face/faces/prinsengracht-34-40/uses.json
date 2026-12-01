@@ -1,0 +1,105 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176687",
+   "addresses": [
+    "Prinsengracht 38A",
+    "Prinsengracht 38B",
+    "Prinsengracht 38C",
+    "Prinsengracht 38D",
+    "Prinsengracht 40A",
+    "Prinsengracht 40B",
+    "Prinsengracht 40C"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 38A",
+     "use": "woonfunctie",
+     "areaM2": 83,
+     "bagId": "0363010000783747"
+    },
+    {
+     "address": "Prinsengracht 38B",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000783748"
+    },
+    {
+     "address": "Prinsengracht 38C",
+     "use": "woonfunctie",
+     "areaM2": 37,
+     "bagId": "0363010000783749"
+    },
+    {
+     "address": "Prinsengracht 38D",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 1,
+     "bagId": "0363010000783750"
+    },
+    {
+     "address": "Prinsengracht 40A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783755"
+    },
+    {
+     "address": "Prinsengracht 40B",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783756"
+    },
+    {
+     "address": "Prinsengracht 40C",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783757"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176686",
+   "addresses": [
+    "Prinsengracht 36"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 36-H",
+     "use": "woonfunctie",
+     "areaM2": 82,
+     "bagId": "0363010000783734"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176688",
+   "addresses": [
+    "Prinsengracht 34"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 34-H",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000783731"
+    },
+    {
+     "address": "Prinsengracht 34-H",
+     "use": "woonfunctie",
+     "areaM2": 106,
+     "bagId": "0363010012164091"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  }
+ ]
+}

@@ -1,0 +1,384 @@
+{
+ "street": "Prinsengracht",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012173389",
+   "addresses": [
+    "Prinsengracht 64"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 64-H",
+     "use": "winkelfunctie",
+     "areaM2": 131,
+     "bagId": "0363010000783797"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2186328560,
+     "lngLat": [
+      4.8855554,
+      52.377793
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "64",
+      "addr:postcode": "1015DX",
+      "addr:street": "Prinsengracht",
+      "name": "Entrepôt Holland",
+      "phone": "+31 6 25054878",
+      "shop": "interior_decoration",
+      "website": "https://www.entrepotholland.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012253897",
+   "addresses": [
+    "Prinsengracht 62"
+   ],
+   "groundUnits": [],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 1020237619,
+     "lngLat": [
+      4.8855738,
+      52.3778982
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "62",
+      "addr:postcode": "1015DX",
+      "addr:street": "Prinsengracht",
+      "amenity": "restaurant",
+      "check_date:opening_hours": "2023-09-21",
+      "name": "New Dutch",
+      "opening_hours": "We-Mo 09:00-15:00",
+      "wheelchair": "limited"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012165056",
+   "addresses": [
+    "Prinsengracht 60A",
+    "Prinsengracht 60B",
+    "Prinsengracht 60C",
+    "Prinsengracht 60D"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 60A",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 43,
+     "bagId": "0363010000783791"
+    },
+    {
+     "address": "Prinsengracht 60B",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000783792"
+    },
+    {
+     "address": "Prinsengracht 60C",
+     "use": "woonfunctie",
+     "areaM2": 53,
+     "bagId": "0363010000783793"
+    },
+    {
+     "address": "Prinsengracht 60D",
+     "use": "woonfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000980954"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169184",
+   "addresses": [
+    "Prinsengracht 58A",
+    "Prinsengracht 58",
+    "Prinsengracht 58B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 58A",
+     "use": "industriefunctie",
+     "areaM2": 30,
+     "bagId": "0363010000783787"
+    },
+    {
+     "address": "Prinsengracht 58B",
+     "use": "woonfunctie",
+     "areaM2": 100,
+     "bagId": "0363010012063099"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169185",
+   "addresses": [
+    "Prinsengracht 56"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 56-H",
+     "use": "woonfunctie",
+     "areaM2": 76,
+     "bagId": "0363010000783784"
+    }
+   ],
+   "units": 4,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012169372",
+   "addresses": [
+    "Prinsengracht 54"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 54",
+     "use": "woonfunctie",
+     "areaM2": 183,
+     "bagId": "0363010000783783"
+    }
+   ],
+   "units": 1,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763346744,
+     "lngLat": [
+      4.8858589,
+      52.3779828
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Ecotap",
+      "operator:wikidata": "Q123249354",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176626",
+   "addresses": [
+    "Prinsengracht 52"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 52-H",
+     "use": "overige gebruiksfunctie",
+     "areaM2": 112,
+     "bagId": "0363010000783780"
+    }
+   ],
+   "units": 2,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11763346744,
+     "lngLat": [
+      4.8858589,
+      52.3779828
+     ],
+     "tags": {
+      "amenity": "charging_station",
+      "bicycle": "no",
+      "capacity": "2",
+      "operator": "Ecotap",
+      "operator:wikidata": "Q123249354",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "frontage",
+     "distanceM": 6.8
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176624",
+   "addresses": [
+    "Prinsengracht 48A",
+    "Prinsengracht 48B",
+    "Prinsengracht 48C",
+    "Prinsengracht 48D",
+    "Prinsengracht 48E",
+    "Prinsengracht 48F",
+    "Prinsengracht 48G",
+    "Prinsengracht 48H",
+    "Prinsengracht 48K"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 48A",
+     "use": "woonfunctie",
+     "areaM2": 49,
+     "bagId": "0363010000783765"
+    },
+    {
+     "address": "Prinsengracht 48B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000783766"
+    },
+    {
+     "address": "Prinsengracht 48C",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000783767"
+    },
+    {
+     "address": "Prinsengracht 48D",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000783768"
+    },
+    {
+     "address": "Prinsengracht 48E",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000783769"
+    },
+    {
+     "address": "Prinsengracht 48F",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000783770"
+    },
+    {
+     "address": "Prinsengracht 48G",
+     "use": "woonfunctie",
+     "areaM2": 45,
+     "bagId": "0363010000783776"
+    },
+    {
+     "address": "Prinsengracht 48H",
+     "use": "woonfunctie",
+     "areaM2": 38,
+     "bagId": "0363010000783777"
+    },
+    {
+     "address": "Prinsengracht 48K",
+     "use": "woonfunctie",
+     "areaM2": 44,
+     "bagId": "0363010000783778"
+    }
+   ],
+   "units": 9,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012176625",
+   "addresses": [
+    "Prinsengracht 44"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 44-H",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 66,
+     "bagId": "0363010000783764"
+    },
+    {
+     "address": "Prinsengracht 44-1",
+     "use": "kantoorfunctie",
+     "areaM2": 32,
+     "bagId": "0363010012112908"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 2720884494,
+     "lngLat": [
+      4.8859084,
+      52.378212
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:housenumber": "44-1",
+      "addr:postcode": "1015DW",
+      "addr:street": "Prinsengracht",
+      "amenity": "bar",
+      "check_date": "2025-03-14",
+      "indoor_seating": "yes",
+      "name": "Het Bruine Paard",
+      "outdoor_seating": "yes",
+      "source": "BAG",
+      "source:date": "2014-02-11",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012176628",
+   "addresses": [
+    "Prinsengracht 42"
+   ],
+   "groundUnits": [
+    {
+     "address": "Prinsengracht 42-H",
+     "use": "winkelfunctie",
+     "areaM2": 28,
+     "bagId": "0363010000783758"
+    }
+   ],
+   "units": 3,
+   "osm": [
+    {
+     "type": "node",
+     "id": 11434586301,
+     "lngLat": [
+      4.8859828,
+      52.3782512
+     ],
+     "tags": {
+      "addr:housenumber": "42-H",
+      "addr:street": "Prinsengracht",
+      "amenity": "cafe",
+      "check_date": "2026-02-12",
+      "name": "IN TEGENDEEL",
+      "opening_hours": "Tu-Fr 09:00-15:00; Sa 09:00-17:00; Su 10:00-15:00"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

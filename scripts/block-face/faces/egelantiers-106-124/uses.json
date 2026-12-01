@@ -1,0 +1,195 @@
+{
+ "street": "Egelantiersstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012172953",
+   "addresses": [
+    "Egelantiersstraat 122E",
+    "Egelantiersstraat 122A",
+    "Egelantiersstraat 122B",
+    "Egelantiersstraat 122C",
+    "Egelantiersstraat 122D",
+    "Egelantiersstraat 124"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 124",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 92,
+     "bagId": "0363010000629575"
+    },
+    {
+     "address": "Egelantiersstraat 122E",
+     "use": "woonfunctie",
+     "areaM2": 96,
+     "bagId": "0363010001024647"
+    },
+    {
+     "address": "Egelantiersstraat 122A",
+     "use": "woonfunctie",
+     "areaM2": 47,
+     "bagId": "0363010001024648"
+    },
+    {
+     "address": "Egelantiersstraat 122B",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010001024649"
+    },
+    {
+     "address": "Egelantiersstraat 122C",
+     "use": "woonfunctie",
+     "areaM2": 46,
+     "bagId": "0363010001024650"
+    },
+    {
+     "address": "Egelantiersstraat 122D",
+     "use": "woonfunctie",
+     "areaM2": 61,
+     "bagId": "0363010001024651"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 566346908,
+     "lngLat": [
+      4.8822395,
+      52.3766957
+     ],
+     "tags": {
+      "addr:city": "Amsterdam",
+      "addr:country": "NL",
+      "addr:housenumber": "122-124",
+      "addr:postcode": "1015PR",
+      "addr:street": "Egelantiersstraat",
+      "amenity": "restaurant",
+      "check_date:opening_hours": "2025-05-26",
+      "contact:facebook": "https://www.facebook.com/La-Oliva-Pintxos-y-Vinos-177988858934367/",
+      "contact:instagram": "https://www.instagram.com/laoliva_amsterdam/",
+      "cuisine": "spanish",
+      "indoor_seating": "yes",
+      "name": "La Oliva Pintxos y Vinos",
+      "opening_hours": "Mo-Su 12:00-22:00",
+      "operator": "spanish",
+      "outdoor_seating": "yes",
+      "phone": "+31 20 320 4316",
+      "website": "https://www.laoliva.nl"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012172954",
+   "addresses": [
+    "Egelantiersstraat 112A",
+    "Egelantiersstraat 112B",
+    "Egelantiersstraat 112C",
+    "Egelantiersstraat 112D",
+    "Egelantiersstraat 114A",
+    "Egelantiersstraat 114C",
+    "Egelantiersstraat 114B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 112A",
+     "use": "woonfunctie",
+     "areaM2": 57,
+     "bagId": "0363010000629549"
+    },
+    {
+     "address": "Egelantiersstraat 112B",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000629550"
+    },
+    {
+     "address": "Egelantiersstraat 112C",
+     "use": "woonfunctie",
+     "areaM2": 58,
+     "bagId": "0363010000629551"
+    },
+    {
+     "address": "Egelantiersstraat 114A",
+     "use": "woonfunctie",
+     "areaM2": 67,
+     "bagId": "0363010000629553"
+    },
+    {
+     "address": "Egelantiersstraat 114C",
+     "use": "woonfunctie",
+     "areaM2": 59,
+     "bagId": "0363010000629555"
+    },
+    {
+     "address": "Egelantiersstraat 114B",
+     "use": "woonfunctie",
+     "areaM2": 68,
+     "bagId": "0363010000629554"
+    },
+    {
+     "address": "Egelantiersstraat 112D",
+     "use": "woonfunctie",
+     "areaM2": 60,
+     "bagId": "0363010000629552"
+    }
+   ],
+   "units": 7,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172903",
+   "addresses": [
+    "Egelantiersstraat 110C",
+    "Egelantiersstraat 110A",
+    "Egelantiersstraat 110B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 110C",
+     "use": "woonfunctie",
+     "areaM2": 73,
+     "bagId": "0363010000629548"
+    },
+    {
+     "address": "Egelantiersstraat 110A",
+     "use": "woonfunctie",
+     "areaM2": 74,
+     "bagId": "0363010000629546"
+    },
+    {
+     "address": "Egelantiersstraat 110B",
+     "use": "woonfunctie",
+     "areaM2": 39,
+     "bagId": "0363010000629547"
+    }
+   ],
+   "units": 3,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012172974",
+   "addresses": [
+    "Egelantiersstraat 106"
+   ],
+   "groundUnits": [
+    {
+     "address": "Egelantiersstraat 106",
+     "use": "woonfunctie",
+     "areaM2": 62,
+     "bagId": "0363010000629539"
+    }
+   ],
+   "units": 1,
+   "osm": []
+  }
+ ]
+}

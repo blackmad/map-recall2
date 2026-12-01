@@ -1,0 +1,824 @@
+{
+ "street": "Noorderkerkstraat",
+ "seed": "0363100012176377",
+ "members": [
+  "0363100012176377",
+  "0363100012169132",
+  "0363100012177302"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "no further pand fronts the street in the fetched area"
+  },
+  {
+   "side": "right",
+   "reason": "next fronting pand 0363100012176944 9.2 m on shares no party wall (cross street or gap)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165057",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176957"
+  },
+  {
+   "pandId": "0363100012167746",
+   "reason": "frontage 67.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167747",
+   "reason": "frontage 72.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167748",
+   "reason": "frontage 63.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167749",
+   "reason": "frontage 47.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167750",
+   "reason": "frontage 51.7 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167751",
+   "reason": "frontage 101.7 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167752",
+   "reason": "frontage 79.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167753",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167754",
+   "reason": "frontage 77.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167756",
+   "reason": "frontage 86.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167760",
+   "reason": "frontage 82.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167761",
+   "reason": "frontage 90.0 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167767",
+   "reason": "frontage 100.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167768",
+   "reason": "frontage 98.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012167769",
+   "reason": "frontage 86.0 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169120",
+   "reason": "frontage 80.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169121",
+   "reason": "frontage 78.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169127",
+   "reason": "frontage 74.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169128",
+   "reason": "frontage 70.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169129",
+   "reason": "frontage 71.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169130",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012177635"
+  },
+  {
+   "pandId": "0363100012169133",
+   "reason": "frontage 70.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169134",
+   "reason": "frontage 77.7 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169135",
+   "reason": "frontage 83.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169136",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169137",
+   "reason": "frontage 80.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169367",
+   "reason": "frontage 47.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169427",
+   "reason": "frontage 43.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169589",
+   "reason": "frontage 45.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169590",
+   "reason": "frontage 33.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169657",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012169124"
+  },
+  {
+   "pandId": "0363100012169658",
+   "reason": "frontage 38.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169659",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176955"
+  },
+  {
+   "pandId": "0363100012169660",
+   "reason": "frontage 70.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169664",
+   "reason": "frontage 34.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169665",
+   "reason": "frontage 102.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169667",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012169130"
+  },
+  {
+   "pandId": "0363100012169670",
+   "reason": "frontage 102.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169671",
+   "reason": "frontage 86.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169672",
+   "reason": "frontage 110.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172081",
+   "reason": "frontage 50.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172082",
+   "reason": "frontage 52.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172083",
+   "reason": "frontage 75.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172084",
+   "reason": "frontage 73.6 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172085",
+   "reason": "frontage 58.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172086",
+   "reason": "frontage 52.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172087",
+   "reason": "frontage 71.7 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172088",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172747",
+   "reason": "frontage 94.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172748",
+   "reason": "frontage 36.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172749",
+   "reason": "frontage 30.7 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172750",
+   "reason": "frontage 87.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172751",
+   "reason": "frontage 83.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172850",
+   "reason": "frontage 77.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172851",
+   "reason": "frontage 68.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172852",
+   "reason": "frontage 94.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172853",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172854",
+   "reason": "frontage 55.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172855",
+   "reason": "frontage 64.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172856",
+   "reason": "frontage 61.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172929",
+   "reason": "frontage 43.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172930",
+   "reason": "frontage 38.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172931",
+   "reason": "frontage 47.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172932",
+   "reason": "frontage 58.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172933",
+   "reason": "frontage 53.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172934",
+   "reason": "frontage 47.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172935",
+   "reason": "frontage 67.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172936",
+   "reason": "frontage 90.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172938",
+   "reason": "frontage 82.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172939",
+   "reason": "frontage 63.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012172943",
+   "reason": "frontage 100.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173031",
+   "reason": "frontage 87.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173033",
+   "reason": "frontage 87.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173034",
+   "reason": "frontage 87.6 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173112",
+   "reason": "frontage 87.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173113",
+   "reason": "frontage 64.6 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173120",
+   "reason": "frontage 99.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173121",
+   "reason": "frontage 94.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173122",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173123",
+   "reason": "frontage 71.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173124",
+   "reason": "frontage 72.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173226",
+   "reason": "frontage 80.0 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173227",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173228",
+   "reason": "frontage 60.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173229",
+   "reason": "frontage 54.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173230",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173231",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173232",
+   "reason": "frontage 82.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173306",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173307",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173309",
+   "reason": "frontage 66.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173314",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173315",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173316",
+   "reason": "frontage 89.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173317",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173462",
+   "reason": "frontage 44.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173463",
+   "reason": "frontage 52.6 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173464",
+   "reason": "frontage 55.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012173465",
+   "reason": "frontage 53.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176366",
+   "reason": "frontage 41.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176367",
+   "reason": "frontage 83.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176368",
+   "reason": "frontage 98.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176369",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176377"
+  },
+  {
+   "pandId": "0363100012176370",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176369"
+  },
+  {
+   "pandId": "0363100012176371",
+   "reason": "frontage 76.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176372",
+   "reason": "frontage 57.0 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176373",
+   "reason": "frontage 65.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176374",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176376",
+   "reason": "frontage 52.0 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176695",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176962"
+  },
+  {
+   "pandId": "0363100012176865",
+   "reason": "frontage 32.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176940",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176941",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176942",
+   "reason": "frontage 49.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176943",
+   "reason": "frontage 53.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176945",
+   "reason": "frontage 36.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176946",
+   "reason": "frontage 42.0 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176947",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176944"
+  },
+  {
+   "pandId": "0363100012176948",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176951"
+  },
+  {
+   "pandId": "0363100012176949",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176944"
+  },
+  {
+   "pandId": "0363100012176950",
+   "reason": "frontage 31.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176952",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176951"
+  },
+  {
+   "pandId": "0363100012176955",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176959"
+  },
+  {
+   "pandId": "0363100012176957",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012176960",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176957"
+  },
+  {
+   "pandId": "0363100012176961",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176957"
+  },
+  {
+   "pandId": "0363100012176962",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177235",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176957"
+  },
+  {
+   "pandId": "0363100012177297",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176962"
+  },
+  {
+   "pandId": "0363100012177299",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176957"
+  },
+  {
+   "pandId": "0363100012177300",
+   "reason": "frontage 50.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177301",
+   "reason": "frontage 51.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177303",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176956"
+  },
+  {
+   "pandId": "0363100012177304",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176956"
+  },
+  {
+   "pandId": "0363100012177305",
+   "reason": "frontage 90.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177306",
+   "reason": "frontage 74.0 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177307",
+   "reason": "frontage 80.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177308",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177309",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177310",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177311",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177312",
+   "reason": "frontage 58.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177313",
+   "reason": "frontage 95.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177314",
+   "reason": "frontage 60.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177315",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177316",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177485",
+   "reason": "frontage 96.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177488",
+   "reason": "frontage 91.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177489",
+   "reason": "frontage 110.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177490",
+   "reason": "frontage 109.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177497",
+   "reason": "frontage 103.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177552",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177553",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177555",
+   "reason": "frontage 47.3 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177556",
+   "reason": "frontage 47.7 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177557",
+   "reason": "frontage 43.6 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177558",
+   "reason": "frontage 39.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177559",
+   "reason": "frontage 33.7 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177561",
+   "reason": "frontage 30.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177562",
+   "reason": "frontage 53.6 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177563",
+   "reason": "frontage 52.7 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177564",
+   "reason": "frontage 50.7 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177565",
+   "reason": "frontage 55.4 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177566",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176369"
+  },
+  {
+   "pandId": "0363100012177567",
+   "reason": "sightline to Noorderkerkstraat crosses 0363100012176369"
+  },
+  {
+   "pandId": "0363100012177630",
+   "reason": "frontage 33.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177631",
+   "reason": "frontage 37.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177632",
+   "reason": "frontage 46.5 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177633",
+   "reason": "frontage 74.1 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177634",
+   "reason": "frontage 51.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177636",
+   "reason": "frontage 87.9 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012177637",
+   "reason": "frontage 94.2 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012238992",
+   "reason": "frontage 72.6 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012246198",
+   "reason": "frontage 44.8 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012247544",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012249756",
+   "reason": "frontage 36.6 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012255060",
+   "reason": "frontage 92.6 m from Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012571058",
+   "reason": "no frontage on Noorderkerkstraat: No footprint edge faces Noorderkerkstraat"
+  },
+  {
+   "pandId": "0363100012169124",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169125",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169126",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169131",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169666",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176375",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176953",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176954",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176956",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176958",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012176959",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177560",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012177635",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 90,
+ "pands": [
+  {
+   "pandId": "0363100012176377",
+   "alongM": 0,
+   "widthM": 12.91,
+   "eavesM": 15.18,
+   "roofMaxM": 15.19,
+   "storeys3dbag": 5,
+   "builtYear": 1885,
+   "uncertainty": [
+    "Possible partial selected frontage: a near-parallel outward facade lies beyond a rejected native jog of at most 1m. Inspect sources and explicitly review a bounded jog-limit override."
+   ]
+  },
+  {
+   "pandId": "0363100012169132",
+   "alongM": 9.23,
+   "widthM": 5.56,
+   "eavesM": 10.99,
+   "roofMaxM": 15.28,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012177302",
+   "alongM": 17.77,
+   "widthM": 11.52,
+   "eavesM": 10.48,
+   "roofMaxM": 15.65,
+   "storeys3dbag": 4,
+   "builtYear": 1928,
+   "uncertainty": []
+  }
+ ]
+}

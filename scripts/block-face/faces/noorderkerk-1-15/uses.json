@@ -1,0 +1,106 @@
+{
+ "street": "Noorderkerkstraat",
+ "sources": {
+  "bag": "PDOK BAG OGC API v2 verblijfsobject (gebruiksdoel, address)",
+  "osm": "OpenStreetMap via local extract amsterdam-pois-20260828.json.gz, fetched 2026-08-28T23:00:00Z (ODbL)"
+ },
+ "pands": [
+  {
+   "pandId": "0363100012176377",
+   "addresses": [
+    "Noorderkerkstraat 1"
+   ],
+   "groundUnits": [
+    {
+     "address": "Lindengracht 63",
+     "use": "bijeenkomstfunctie",
+     "areaM2": 122,
+     "bagId": "0363010000724715"
+    }
+   ],
+   "units": 4,
+   "osm": [
+    {
+     "type": "node",
+     "id": 10870243367,
+     "lngLat": [
+      4.8859386,
+      52.3802649
+     ],
+     "tags": {
+      "amenity": "restaurant",
+      "cuisine": "italian",
+      "name": "Capri",
+      "wheelchair": "yes"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  },
+  {
+   "pandId": "0363100012169132",
+   "addresses": [
+    "Noorderkerkstraat 3",
+    "Noorderkerkstraat 5"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderkerkstraat 5",
+     "use": "industriefunctie",
+     "areaM2": 90,
+     "bagId": "0363010000753704"
+    }
+   ],
+   "units": 5,
+   "osm": []
+  },
+  {
+   "pandId": "0363100012177302",
+   "addresses": [
+    "Noorderkerkstraat 7",
+    "Noorderkerkstraat 9A",
+    "Noorderkerkstraat 9B"
+   ],
+   "groundUnits": [
+    {
+     "address": "Noorderkerkstraat 9A",
+     "use": "kantoorfunctie",
+     "areaM2": 161,
+     "bagId": "0363010001041625"
+    },
+    {
+     "address": "Noorderkerkstraat 9B",
+     "use": "woonfunctie",
+     "areaM2": 120,
+     "bagId": "0363010001041626"
+    },
+    {
+     "address": "Noorderkerkstraat 7-H",
+     "use": "woonfunctie",
+     "areaM2": 87,
+     "bagId": "0363010012158934"
+    }
+   ],
+   "units": 6,
+   "osm": [
+    {
+     "type": "node",
+     "id": 13394945621,
+     "lngLat": [
+      4.8860136,
+      52.38004
+     ],
+     "tags": {
+      "name": "boxxx",
+      "tourism": "gallery"
+     },
+     "fetchedAt": "2026-08-28T23:00:00Z",
+     "match": "inside",
+     "distanceM": 0
+    }
+   ]
+  }
+ ]
+}

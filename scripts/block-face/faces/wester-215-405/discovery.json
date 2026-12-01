@@ -1,0 +1,2440 @@
+{
+ "street": "Westerstraat",
+ "seed": "0363100012172981",
+ "members": [
+  "0363100012172981",
+  "0363100012172976",
+  "0363100012172984",
+  "0363100012172975",
+  "0363100012172983",
+  "0363100012172982",
+  "0363100012172987",
+  "0363100012168290"
+ ],
+ "ends": [
+  {
+   "side": "left",
+   "reason": "next fronting pand 0363100012168812 6.2 m on shares no party wall (cross street or gap)"
+  },
+  {
+   "side": "right",
+   "reason": "trimmed at 0363100012168290 (face continues: 174816)"
+  }
+ ],
+ "rejected": [
+  {
+   "pandId": "0363100012165032",
+   "reason": "frontage 70.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012165033",
+   "reason": "frontage 76.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012165030",
+   "reason": "frontage 95.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168300",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168301",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168302",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168303",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168304",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168305",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168306",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168307",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168310",
+   "reason": "frontage 39.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168311",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168312",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168313",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168314",
+   "reason": "frontage 54.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168354",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168219",
+   "reason": "frontage 124.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168220",
+   "reason": "frontage 120.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168221",
+   "reason": "frontage 131.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168222",
+   "reason": "frontage 128.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168223",
+   "reason": "frontage 122.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168224",
+   "reason": "frontage 122.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168225",
+   "reason": "frontage 151.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168226",
+   "reason": "frontage 115.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168227",
+   "reason": "frontage 93.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168230",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168231",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168232",
+   "reason": "frontage 117.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168233",
+   "reason": "sightline to Westerstraat crosses 0363100012168237"
+  },
+  {
+   "pandId": "0363100012168234",
+   "reason": "frontage 33.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168235",
+   "reason": "frontage 88.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168236",
+   "reason": "frontage 115.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168237",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012168291",
+   "reason": "frontage 130.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168292",
+   "reason": "frontage 128.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168293",
+   "reason": "frontage 127.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168294",
+   "reason": "frontage 108.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168295",
+   "reason": "frontage 127.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168297",
+   "reason": "frontage 32.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168298",
+   "reason": "frontage 115.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168299",
+   "reason": "frontage 102.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168808",
+   "reason": "frontage 147.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168809",
+   "reason": "frontage 166.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168810",
+   "reason": "frontage 124.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168811",
+   "reason": "frontage 72.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169180",
+   "reason": "frontage 73.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168814",
+   "reason": "frontage 163.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168815",
+   "reason": "frontage 163.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168838",
+   "reason": "frontage 166.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168840",
+   "reason": "frontage 176.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168842",
+   "reason": "frontage 181.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168843",
+   "reason": "frontage 172.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168844",
+   "reason": "frontage 167.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168847",
+   "reason": "frontage 94.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168848",
+   "reason": "frontage 68.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168849",
+   "reason": "frontage 69.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168851",
+   "reason": "frontage 119.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168853",
+   "reason": "frontage 163.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168856",
+   "reason": "frontage 41.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168883",
+   "reason": "frontage 68.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168884",
+   "reason": "frontage 67.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168885",
+   "reason": "frontage 66.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168886",
+   "reason": "frontage 184.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168887",
+   "reason": "frontage 184.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168888",
+   "reason": "frontage 175.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168889",
+   "reason": "frontage 180.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168890",
+   "reason": "frontage 170.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168891",
+   "reason": "frontage 93.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168892",
+   "reason": "frontage 119.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168893",
+   "reason": "frontage 175.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168894",
+   "reason": "frontage 160.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168895",
+   "reason": "frontage 174.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168896",
+   "reason": "frontage 161.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168897",
+   "reason": "frontage 144.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168898",
+   "reason": "frontage 66.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168901",
+   "reason": "frontage 35.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168902",
+   "reason": "frontage 124.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168903",
+   "reason": "frontage 41.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168813",
+   "reason": "frontage 33.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168839",
+   "reason": "frontage 150.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168841",
+   "reason": "frontage 184.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168845",
+   "reason": "frontage 124.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168846",
+   "reason": "frontage 146.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168850",
+   "reason": "frontage 54.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168852",
+   "reason": "frontage 100.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168854",
+   "reason": "frontage 58.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168855",
+   "reason": "frontage 49.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168857",
+   "reason": "sightline to Westerstraat crosses 0363100012169400"
+  },
+  {
+   "pandId": "0363100012168858",
+   "reason": "sightline to Westerstraat crosses 0363100012168857"
+  },
+  {
+   "pandId": "0363100012168882",
+   "reason": "sightline to Westerstraat crosses 0363100012168857"
+  },
+  {
+   "pandId": "0363100012169036",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012169089",
+   "reason": "frontage 166.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169090",
+   "reason": "frontage 126.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169181",
+   "reason": "frontage 76.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169182",
+   "reason": "frontage 76.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169517",
+   "reason": "frontage 74.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169684",
+   "reason": "frontage 71.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169685",
+   "reason": "frontage 75.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169686",
+   "reason": "frontage 72.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169687",
+   "reason": "frontage 82.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169688",
+   "reason": "frontage 54.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169689",
+   "reason": "sightline to Westerstraat crosses 0363100012174794"
+  },
+  {
+   "pandId": "0363100012169691",
+   "reason": "frontage 42.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169255",
+   "reason": "frontage 102.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169256",
+   "reason": "frontage 97.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169264",
+   "reason": "frontage 97.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169393",
+   "reason": "frontage 58.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169395",
+   "reason": "frontage 32.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169396",
+   "reason": "frontage 41.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169397",
+   "reason": "frontage 99.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169420",
+   "reason": "frontage 46.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169421",
+   "reason": "frontage 32.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169481",
+   "reason": "frontage 129.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169485",
+   "reason": "sightline to Westerstraat crosses 0363100012169484"
+  },
+  {
+   "pandId": "0363100012169487",
+   "reason": "frontage 36.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169488",
+   "reason": "sightline to Westerstraat crosses 0363100012169484"
+  },
+  {
+   "pandId": "0363100012169489",
+   "reason": "frontage 81.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169490",
+   "reason": "frontage 103.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012169495",
+   "reason": "sightline to Westerstraat crosses 0363100012169484"
+  },
+  {
+   "pandId": "0363100012169681",
+   "reason": "frontage 104.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170048",
+   "reason": "frontage 167.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170049",
+   "reason": "frontage 137.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170050",
+   "reason": "frontage 132.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170051",
+   "reason": "frontage 148.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170052",
+   "reason": "frontage 148.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172057",
+   "reason": "sightline to Westerstraat crosses 0363100012173434"
+  },
+  {
+   "pandId": "0363100012172058",
+   "reason": "frontage 39.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172584",
+   "reason": "frontage 138.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172585",
+   "reason": "frontage 106.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172586",
+   "reason": "frontage 122.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172587",
+   "reason": "frontage 127.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172588",
+   "reason": "frontage 121.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172592",
+   "reason": "frontage 133.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172594",
+   "reason": "frontage 121.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172595",
+   "reason": "frontage 122.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172596",
+   "reason": "frontage 103.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172609",
+   "reason": "frontage 174.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170095",
+   "reason": "frontage 169.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170109",
+   "reason": "frontage 130.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170110",
+   "reason": "frontage 129.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170111",
+   "reason": "frontage 148.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170112",
+   "reason": "frontage 146.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170113",
+   "reason": "frontage 146.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170114",
+   "reason": "frontage 145.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170115",
+   "reason": "frontage 141.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170116",
+   "reason": "frontage 167.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170117",
+   "reason": "frontage 173.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170160",
+   "reason": "frontage 167.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170161",
+   "reason": "frontage 167.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170162",
+   "reason": "frontage 167.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170163",
+   "reason": "frontage 174.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170164",
+   "reason": "frontage 167.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170165",
+   "reason": "frontage 166.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170166",
+   "reason": "frontage 149.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170167",
+   "reason": "frontage 73.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170168",
+   "reason": "frontage 74.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170169",
+   "reason": "frontage 74.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170170",
+   "reason": "frontage 74.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170171",
+   "reason": "frontage 44.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170172",
+   "reason": "frontage 49.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170173",
+   "reason": "frontage 54.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170174",
+   "reason": "frontage 58.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170175",
+   "reason": "frontage 54.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170176",
+   "reason": "frontage 51.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170177",
+   "reason": "frontage 54.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170178",
+   "reason": "frontage 54.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170179",
+   "reason": "frontage 54.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012170180",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012170181",
+   "reason": "frontage 126.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172589",
+   "reason": "frontage 122.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172590",
+   "reason": "frontage 132.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172591",
+   "reason": "frontage 136.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172593",
+   "reason": "frontage 124.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172608",
+   "reason": "frontage 164.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172612",
+   "reason": "frontage 164.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172710",
+   "reason": "frontage 119.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172617",
+   "reason": "frontage 187.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172621",
+   "reason": "frontage 178.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172622",
+   "reason": "frontage 183.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172666",
+   "reason": "frontage 97.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172667",
+   "reason": "frontage 96.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172668",
+   "reason": "frontage 91.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172669",
+   "reason": "frontage 91.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172670",
+   "reason": "frontage 83.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172671",
+   "reason": "frontage 79.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172692",
+   "reason": "frontage 187.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172866",
+   "reason": "frontage 69.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172872",
+   "reason": "frontage 145.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172873",
+   "reason": "frontage 95.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172874",
+   "reason": "frontage 151.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172875",
+   "reason": "frontage 162.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172877",
+   "reason": "frontage 161.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172879",
+   "reason": "frontage 103.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172881",
+   "reason": "frontage 183.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172897",
+   "reason": "frontage 141.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172900",
+   "reason": "frontage 162.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172902",
+   "reason": "frontage 162.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172903",
+   "reason": "frontage 142.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172953",
+   "reason": "frontage 143.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172954",
+   "reason": "frontage 143.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172614",
+   "reason": "frontage 182.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172619",
+   "reason": "frontage 186.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172672",
+   "reason": "frontage 93.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172673",
+   "reason": "frontage 87.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172674",
+   "reason": "frontage 82.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172675",
+   "reason": "frontage 71.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172676",
+   "reason": "frontage 76.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172694",
+   "reason": "frontage 165.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172864",
+   "reason": "frontage 71.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172865",
+   "reason": "frontage 74.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172867",
+   "reason": "frontage 123.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172868",
+   "reason": "frontage 123.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172869",
+   "reason": "frontage 123.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172870",
+   "reason": "frontage 99.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172871",
+   "reason": "frontage 107.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172876",
+   "reason": "frontage 70.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172878",
+   "reason": "frontage 106.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172893",
+   "reason": "frontage 185.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172894",
+   "reason": "frontage 69.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172895",
+   "reason": "frontage 138.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172896",
+   "reason": "frontage 136.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172898",
+   "reason": "frontage 98.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172901",
+   "reason": "frontage 148.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172952",
+   "reason": "frontage 145.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172974",
+   "reason": "frontage 147.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172978",
+   "reason": "sightline to Westerstraat crosses 0363100012168309"
+  },
+  {
+   "pandId": "0363100012172979",
+   "reason": "sightline to Westerstraat crosses 0363100012173061"
+  },
+  {
+   "pandId": "0363100012172980",
+   "reason": "sightline to Westerstraat crosses 0363100012173062"
+  },
+  {
+   "pandId": "0363100012173063",
+   "reason": "frontage 88.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173064",
+   "reason": "frontage 87.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173065",
+   "reason": "frontage 62.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173066",
+   "reason": "frontage 67.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173067",
+   "reason": "frontage 72.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173068",
+   "reason": "frontage 71.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173069",
+   "reason": "frontage 61.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173070",
+   "reason": "frontage 75.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173071",
+   "reason": "frontage 65.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173072",
+   "reason": "frontage 73.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173073",
+   "reason": "frontage 99.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173074",
+   "reason": "frontage 105.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173075",
+   "reason": "frontage 58.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173076",
+   "reason": "frontage 54.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173077",
+   "reason": "frontage 49.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173078",
+   "reason": "frontage 57.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173079",
+   "reason": "frontage 61.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173080",
+   "reason": "frontage 89.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173081",
+   "reason": "frontage 57.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173082",
+   "reason": "frontage 38.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173083",
+   "reason": "frontage 44.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173084",
+   "reason": "frontage 55.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172985",
+   "reason": "frontage 33.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012172986",
+   "reason": "frontage 33.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173136",
+   "reason": "frontage 52.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173137",
+   "reason": "frontage 48.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173138",
+   "reason": "frontage 34.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173139",
+   "reason": "frontage 40.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173143",
+   "reason": "frontage 32.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173148",
+   "reason": "frontage 50.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173150",
+   "reason": "frontage 56.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173233",
+   "reason": "frontage 49.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173355",
+   "reason": "frontage 178.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173144",
+   "reason": "sightline to Westerstraat crosses 0363100012172955"
+  },
+  {
+   "pandId": "0363100012173155",
+   "reason": "frontage 73.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173156",
+   "reason": "frontage 81.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173157",
+   "reason": "frontage 92.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173158",
+   "reason": "frontage 84.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173159",
+   "reason": "frontage 109.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173160",
+   "reason": "frontage 120.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173161",
+   "reason": "frontage 111.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173162",
+   "reason": "frontage 116.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173163",
+   "reason": "frontage 120.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173164",
+   "reason": "frontage 125.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173165",
+   "reason": "frontage 97.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173166",
+   "reason": "frontage 102.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173167",
+   "reason": "frontage 107.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173168",
+   "reason": "frontage 75.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173169",
+   "reason": "frontage 87.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173170",
+   "reason": "frontage 85.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173171",
+   "reason": "frontage 149.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173172",
+   "reason": "frontage 147.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173173",
+   "reason": "frontage 147.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173179",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173180",
+   "reason": "frontage 139.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173181",
+   "reason": "frontage 145.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173182",
+   "reason": "frontage 150.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173235",
+   "reason": "frontage 82.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173237",
+   "reason": "frontage 81.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173255",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173260",
+   "reason": "frontage 133.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173261",
+   "reason": "frontage 129.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173263",
+   "reason": "frontage 138.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173264",
+   "reason": "frontage 134.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173272",
+   "reason": "frontage 146.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173273",
+   "reason": "frontage 152.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173274",
+   "reason": "frontage 142.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173425",
+   "reason": "frontage 80.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173145",
+   "reason": "sightline to Westerstraat crosses 0363100012172955"
+  },
+  {
+   "pandId": "0363100012173146",
+   "reason": "frontage 31.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173147",
+   "reason": "sightline to Westerstraat crosses 0363100012168857"
+  },
+  {
+   "pandId": "0363100012173149",
+   "reason": "frontage 51.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173151",
+   "reason": "frontage 39.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173152",
+   "reason": "frontage 43.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173153",
+   "reason": "frontage 47.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173154",
+   "reason": "frontage 44.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173234",
+   "reason": "frontage 58.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173435",
+   "reason": "sightline to Westerstraat crosses 0363100012173432"
+  },
+  {
+   "pandId": "0363100012173436",
+   "reason": "frontage 53.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173437",
+   "reason": "frontage 53.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173438",
+   "reason": "frontage 56.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173439",
+   "reason": "frontage 54.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173440",
+   "reason": "frontage 53.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173568",
+   "reason": "frontage 55.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173569",
+   "reason": "frontage 70.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173573",
+   "reason": "frontage 34.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173574",
+   "reason": "frontage 54.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173575",
+   "reason": "frontage 54.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173576",
+   "reason": "sightline to Westerstraat crosses 0363100012173578"
+  },
+  {
+   "pandId": "0363100012173577",
+   "reason": "frontage 54.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173578",
+   "reason": "sightline to Westerstraat crosses 0363100012173572"
+  },
+  {
+   "pandId": "0363100012173579",
+   "reason": "frontage 35.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173581",
+   "reason": "sightline to Westerstraat crosses 0363100012173585"
+  },
+  {
+   "pandId": "0363100012173582",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173583",
+   "reason": "frontage 54.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173584",
+   "reason": "frontage 40.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173426",
+   "reason": "frontage 80.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173427",
+   "reason": "frontage 79.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173428",
+   "reason": "frontage 83.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173429",
+   "reason": "frontage 82.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173430",
+   "reason": "frontage 96.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173431",
+   "reason": "frontage 92.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173443",
+   "reason": "frontage 97.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173497",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173498",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173499",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173500",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173501",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173502",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173503",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173504",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173505",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173507",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173508",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173510",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173511",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173512",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012173639",
+   "reason": "frontage 75.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173640",
+   "reason": "frontage 96.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173644",
+   "reason": "frontage 96.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173645",
+   "reason": "frontage 96.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173653",
+   "reason": "frontage 97.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173654",
+   "reason": "frontage 96.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173655",
+   "reason": "frontage 96.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173660",
+   "reason": "frontage 96.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173661",
+   "reason": "frontage 96.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173662",
+   "reason": "frontage 103.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173730",
+   "reason": "frontage 96.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173615",
+   "reason": "frontage 158.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173616",
+   "reason": "frontage 119.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173617",
+   "reason": "frontage 118.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173618",
+   "reason": "frontage 159.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173619",
+   "reason": "frontage 159.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173620",
+   "reason": "frontage 159.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173621",
+   "reason": "frontage 159.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173622",
+   "reason": "frontage 116.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173623",
+   "reason": "frontage 158.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173626",
+   "reason": "frontage 96.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173627",
+   "reason": "frontage 97.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173628",
+   "reason": "frontage 99.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173629",
+   "reason": "frontage 95.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173632",
+   "reason": "frontage 179.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173686",
+   "reason": "frontage 174.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173687",
+   "reason": "frontage 174.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173688",
+   "reason": "frontage 177.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173692",
+   "reason": "frontage 160.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173693",
+   "reason": "frontage 160.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173694",
+   "reason": "frontage 117.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173695",
+   "reason": "frontage 117.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173696",
+   "reason": "frontage 129.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173697",
+   "reason": "frontage 159.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173698",
+   "reason": "frontage 160.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173699",
+   "reason": "frontage 128.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173700",
+   "reason": "frontage 134.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173702",
+   "reason": "frontage 140.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173703",
+   "reason": "frontage 134.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012173706",
+   "reason": "frontage 158.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174044",
+   "reason": "frontage 126.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174045",
+   "reason": "frontage 125.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174046",
+   "reason": "frontage 94.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174050",
+   "reason": "frontage 32.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174051",
+   "reason": "frontage 53.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174052",
+   "reason": "frontage 75.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174053",
+   "reason": "frontage 86.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174054",
+   "reason": "frontage 90.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174055",
+   "reason": "frontage 95.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174058",
+   "reason": "frontage 94.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174231",
+   "reason": "frontage 50.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174314",
+   "reason": "frontage 45.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174317",
+   "reason": "frontage 31.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174319",
+   "reason": "frontage 34.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174320",
+   "reason": "frontage 38.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174504",
+   "reason": "frontage 42.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174506",
+   "reason": "sightline to Westerstraat crosses 0363100012174782"
+  },
+  {
+   "pandId": "0363100012174507",
+   "reason": "sightline to Westerstraat crosses 0363100012174506"
+  },
+  {
+   "pandId": "0363100012174509",
+   "reason": "frontage 42.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174510",
+   "reason": "frontage 43.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174511",
+   "reason": "frontage 31.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174512",
+   "reason": "sightline to Westerstraat crosses 0363100012169683"
+  },
+  {
+   "pandId": "0363100012174513",
+   "reason": "sightline to Westerstraat crosses 0363100012169683"
+  },
+  {
+   "pandId": "0363100012174517",
+   "reason": "sightline to Westerstraat crosses 0363100012174593"
+  },
+  {
+   "pandId": "0363100012174518",
+   "reason": "sightline to Westerstraat crosses 0363100012174594"
+  },
+  {
+   "pandId": "0363100012174228",
+   "reason": "frontage 116.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174229",
+   "reason": "frontage 116.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174230",
+   "reason": "frontage 143.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174232",
+   "reason": "frontage 64.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174233",
+   "reason": "frontage 76.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174234",
+   "reason": "frontage 81.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174235",
+   "reason": "frontage 87.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174236",
+   "reason": "frontage 86.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174238",
+   "reason": "frontage 66.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174239",
+   "reason": "frontage 65.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174315",
+   "reason": "frontage 87.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174508",
+   "reason": "frontage 44.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174514",
+   "reason": "frontage 69.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174515",
+   "reason": "frontage 63.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174066",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174171",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174059",
+   "reason": "frontage 99.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174060",
+   "reason": "frontage 108.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174061",
+   "reason": "frontage 107.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174062",
+   "reason": "frontage 125.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174063",
+   "reason": "frontage 126.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174064",
+   "reason": "frontage 126.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174065",
+   "reason": "frontage 75.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174142",
+   "reason": "frontage 75.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174143",
+   "reason": "frontage 112.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174144",
+   "reason": "frontage 100.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174433",
+   "reason": "frontage 137.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174439",
+   "reason": "frontage 132.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174440",
+   "reason": "frontage 147.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174441",
+   "reason": "frontage 144.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174542",
+   "reason": "frontage 152.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174543",
+   "reason": "frontage 151.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174544",
+   "reason": "frontage 163.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174783",
+   "reason": "frontage 41.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174784",
+   "reason": "sightline to Westerstraat crosses 0363100012174600"
+  },
+  {
+   "pandId": "0363100012174785",
+   "reason": "frontage 54.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174786",
+   "reason": "frontage 68.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174787",
+   "reason": "frontage 54.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174788",
+   "reason": "frontage 82.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174789",
+   "reason": "frontage 40.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174790",
+   "reason": "frontage 35.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174792",
+   "reason": "frontage 30.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174595",
+   "reason": "frontage 73.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174596",
+   "reason": "frontage 70.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174598",
+   "reason": "frontage 65.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174599",
+   "reason": "frontage 64.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174601",
+   "reason": "frontage 64.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174691",
+   "reason": "frontage 235.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174703",
+   "reason": "frontage 219.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174704",
+   "reason": "frontage 220.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174775",
+   "reason": "frontage 219.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174778",
+   "reason": "frontage 218.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174781",
+   "reason": "frontage 221.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174616",
+   "reason": "frontage 135.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174617",
+   "reason": "frontage 154.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174619",
+   "reason": "frontage 157.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174627",
+   "reason": "frontage 149.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174628",
+   "reason": "frontage 148.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174629",
+   "reason": "frontage 147.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174630",
+   "reason": "frontage 145.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174631",
+   "reason": "frontage 144.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174634",
+   "reason": "frontage 113.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174635",
+   "reason": "frontage 46.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174636",
+   "reason": "frontage 104.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174727",
+   "reason": "frontage 85.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174729",
+   "reason": "frontage 76.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174730",
+   "reason": "frontage 74.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174731",
+   "reason": "frontage 68.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174797",
+   "reason": "frontage 64.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174798",
+   "reason": "frontage 33.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174799",
+   "reason": "frontage 35.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174800",
+   "reason": "frontage 46.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174801",
+   "reason": "frontage 81.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174802",
+   "reason": "frontage 63.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174803",
+   "reason": "frontage 75.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174868",
+   "reason": "frontage 37.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174869",
+   "reason": "frontage 55.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012241667",
+   "reason": "sightline to Westerstraat crosses 0363100012172956"
+  },
+  {
+   "pandId": "0363100012174965",
+   "reason": "frontage 220.8 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174967",
+   "reason": "frontage 220.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174968",
+   "reason": "frontage 221.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174969",
+   "reason": "frontage 236.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174971",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174972",
+   "reason": "frontage 222.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174974",
+   "reason": "frontage 222.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174975",
+   "reason": "frontage 222.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174976",
+   "reason": "frontage 221.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174977",
+   "reason": "frontage 221.4 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174979",
+   "reason": "frontage 222.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012240263",
+   "reason": "frontage 45.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174813",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174904",
+   "reason": "sightline to Westerstraat crosses 0363100012174905"
+  },
+  {
+   "pandId": "0363100012174906",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174907",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174909",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174910",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174984",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174985",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174986",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174987",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174988",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174989",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174990",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174991",
+   "reason": "frontage 105.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174992",
+   "reason": "frontage 94.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012185764",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012185765",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012185766",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012185767",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012239321",
+   "reason": "frontage 137.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012249781",
+   "reason": "frontage 93.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174804",
+   "reason": "frontage 73.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174805",
+   "reason": "frontage 60.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174806",
+   "reason": "frontage 89.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174807",
+   "reason": "frontage 86.1 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174808",
+   "reason": "frontage 84.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174809",
+   "reason": "frontage 99.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174810",
+   "reason": "frontage 94.6 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174811",
+   "reason": "frontage 104.3 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012174814",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012174815",
+   "reason": "no frontage on Westerstraat: No footprint edge faces Westerstraat"
+  },
+  {
+   "pandId": "0363100012253828",
+   "reason": "frontage 50.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012253935",
+   "reason": "frontage 120.7 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012255142",
+   "reason": "frontage 92.2 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012571518",
+   "reason": "frontage 180.5 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012571519",
+   "reason": "frontage 182.9 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012250763",
+   "reason": "frontage 69.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012252789",
+   "reason": "frontage 107.0 m from Westerstraat"
+  },
+  {
+   "pandId": "0363100012168308",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168309",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168899",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168900",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169491",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169492",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169493",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169494",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169680",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169690",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169394",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169483",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169484",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169486",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169677",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169678",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012169679",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172977",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172988",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012172989",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173059",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173060",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173061",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173062",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173236",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173432",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173433",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173434",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173441",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173572",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173580",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173585",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173586",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173587",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012173588",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174791",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174793",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174794",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174812",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174905",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012174908",
+   "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012253904",
+   "reason": "fronts the other side / another direction"
+  }
+ ],
+ "areaHalfSizeM": 180,
+ "pands": [
+  {
+   "pandId": "0363100012172981",
+   "alongM": 0,
+   "widthM": 5.75,
+   "eavesM": 10.94,
+   "roofMaxM": 14.33,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172976",
+   "alongM": 16.58,
+   "widthM": 27.4,
+   "eavesM": 10.54,
+   "roofMaxM": 14.45,
+   "storeys3dbag": 5,
+   "builtYear": 1905,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172984",
+   "alongM": 33.18,
+   "widthM": 5.81,
+   "eavesM": 10.98,
+   "roofMaxM": 14.43,
+   "storeys3dbag": 4,
+   "builtYear": 1905,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172975",
+   "alongM": 43.59,
+   "widthM": 15,
+   "eavesM": 7.28,
+   "roofMaxM": 11.9,
+   "storeys3dbag": 0,
+   "builtYear": 1988,
+   "uncertainty": [
+    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172983",
+   "alongM": 63.43,
+   "widthM": 9.75,
+   "eavesM": 11.13,
+   "roofMaxM": 11.15,
+   "storeys3dbag": 4,
+   "builtYear": 1994,
+   "uncertainty": [
+    "Short native jogs retained; the frontage is not a single planar facade."
+   ]
+  },
+  {
+   "pandId": "0363100012172982",
+   "alongM": 73.19,
+   "widthM": 9.77,
+   "eavesM": 11.12,
+   "roofMaxM": 11.13,
+   "storeys3dbag": 4,
+   "builtYear": 1995,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012172987",
+   "alongM": 85.2,
+   "widthM": 14.24,
+   "eavesM": 10.27,
+   "roofMaxM": 14.42,
+   "storeys3dbag": 4,
+   "builtYear": 1921,
+   "uncertainty": []
+  },
+  {
+   "pandId": "0363100012168290",
+   "alongM": 104.3,
+   "widthM": 23.96,
+   "eavesM": 10.2,
+   "roofMaxM": 14.37,
+   "storeys3dbag": 5,
+   "builtYear": 1928,
+   "uncertainty": []
+  }
+ ]
+}
