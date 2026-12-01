@@ -584,26 +584,38 @@ export function cityMeasuredGlassTint(hex: string): string {
   const raw = hexToRgb(hex).map(v => v / (GLASS_TINT_CELL_MEAN / 255)), over = Math.max(1, ...raw.map(v => v / 255));
   return rgbToHex(raw.map(v => Math.min(255, Math.round(v / over))) as RGB);
 }
+/** OKLab chroma of a hex colour. */
+function oklabChroma(hex: string): number {
+  const rgb = hexToRgb(hex), [, a, b] = oklabOf(rgb[0], rgb[1], rgb[2]);
+  return Math.hypot(a, b);
+}
 /**
  * Whether an authored (kit, unmeasured) glass colour reads as a pane: low OKLab chroma (<= GLASS_MAX_CHROMA) and no
- * lighter than STOCK_GLASS_L (HSL). A saturated warm colour on a glass slot (the brown, orange and red shop and door
- * colours of the PC Hooftstraat, Kinkerstraat, Schuytstraat and Van Baerlestraat faces) or a pale one (`#ece9e0`, a
- * shopfront white) is an authoring mismatch, not a reading of the pane, and keeps the stock pane.
+ * lighter than STOCK_GLASS_L (HSL). A pale low-chroma one (`#ece9e0`, a shopfront white) is not a pane.
  */
 export function isGlassColour(hex: string): boolean {
-  const rgb = hexToRgb(hex), [, a, b] = oklabOf(rgb[0], rgb[1], rgb[2]);
-  return Math.hypot(a, b) <= GLASS_MAX_CHROMA && rgbToHsl(rgb)[2] <= STOCK_GLASS_L;
+  return oklabChroma(hex) <= GLASS_MAX_CHROMA && rgbToHsl(hexToRgb(hex))[2] <= STOCK_GLASS_L;
+}
+/**
+ * Whether an authored glass-slot colour is a door leaf or joinery colour the kit put on the glass slot: OKLab chroma
+ * above GLASS_MAX_CHROMA (the orange and brown residential doors of the Van Baerlestraat faces, iittala #c05a28 and
+ * Pearle #7a5a38, solid wood in the panoramas). Integrator ruling 2026-12-01: these draw their own colour, unchanged,
+ * because the stock pane turned the photo's wooden doors blue-grey.
+ */
+export function isJoineryColour(hex: string): boolean {
+  return oklabChroma(hex) > GLASS_MAX_CHROMA;
 }
 /**
  * The tint source a glass slot is drawn with. Measured glass stays measured; an explicit glass slot with an authored
  * tint (a block face's or recipe's palette glass: `materialSlot: 'glass'`, `tint`, no `materialSlotSource: 'inferred'`)
- * that reads as glass (`isGlassColour`) is drawn as measured too, instead of the stock blue-grey pane that ignored its
- * colour. Any other authored colour, and glass found from a material name (inferred, and the landmark builders' tags,
- * which keep `materialSlotSource: 'inferred'`), keeps the stock pane: the floor for unmeasured glass. Off the glass slot
- * the source is unchanged.
+ * is drawn as measured, at its own colour, when it reads as glass (`isGlassColour`) or is a door/joinery colour
+ * (`isJoineryColour`). A pale low-chroma authored colour, and glass found from a material name (inferred, and the
+ * landmark builders' tags, which keep `materialSlotSource: 'inferred'`), keeps the stock pane: the floor for unmeasured
+ * glass. Off the glass slot the source is unchanged.
  */
 export function glassSlotTint(slot: string, tint: string, source: TintSource | undefined, inferred: boolean): { tint: string; source: TintSource | undefined } {
-  if (slot !== 'glass' || source === MEASURED_TINT_SOURCE || inferred || !isGlassColour(tint)) return { tint, source };
+  if (slot !== 'glass' || source === MEASURED_TINT_SOURCE || inferred) return { tint, source };
+  if (!isGlassColour(tint) && !isJoineryColour(tint)) return { tint, source };
   return { tint: rgbToHex(hexToRgb(tint)), source: MEASURED_TINT_SOURCE };
 }
 /** Mean of the stone cell (slotCells.ts `paintStoneCanvas`: 228 +- 8 noise) as a 0..1 multiplier. */
