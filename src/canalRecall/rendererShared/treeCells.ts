@@ -37,6 +37,39 @@ export const FRUSTUM_DROP_M = 64;
  */
 export const PLACE_TREES_PER_SYNC = 1500;
 
+/**
+ * Reach (lane tree-reach 2026-11-30; opt-in, `?treesReach=1`: default off, every tree to the horizon, as before). David's street pose (eye
+ * ~25 m up, pitch 75) sees to the horizon: ~4.5 k trees placed, most of them hundreds of metres out where a crown is a
+ * few pixels in the haze. A cell whose centre lies beyond a band's `fromM` of the eye (horizontal) keeps the trees
+ * whose stable rank is under the band's `keep`: the far ring is thinned, not cut, and a nearer band is a superset of a
+ * farther one (an approaching cell only gains trees, which fade in). The bands scale with the eye height over
+ * REACH_EYE_REF_M, so from the air (eye hundreds of metres up) nothing is thinned.
+ */
+export const REACH_BANDS: readonly { fromM: number; keep: number }[] = [{ fromM: 500, keep: 0.5 }, { fromM: 800, keep: 0.25 }, { fromM: 1200, keep: 0.125 }];
+/**
+ * A thinned cell's kept crowns are widened (x and y, not height) by 1 / sqrt(keep), so the canopy a far street or park
+ * shows covers about the same sky: the first cut (count only) read as gaps along the horizon tree line.
+ */
+export const crownWiden = (keep: number): number => (keep < 1 ? 1 / Math.sqrt(keep) : 1);
+const isCrown = (key: string): boolean => key !== 'wood' && !key.startsWith('rose-');
+export const REACH_EYE_REF_M = 30;
+/** A placed cell changes band only once it is this far past the band edge (no flicker on the edge). */
+export const REACH_HYST_M = 40;
+export type Reach = { ex: number; ey: number; ez: number; bands?: readonly { fromM: number; keep: number }[] };
+/** The keep fraction at horizontal distance `d` (metres) from an eye `ez` m up. */
+export function reachKeep(d: number, ez: number, bands: readonly { fromM: number; keep: number }[] = REACH_BANDS): number {
+  const k = Math.max(1, ez / REACH_EYE_REF_M);
+  let keep = 1;
+  for (const b of bands) if (d > b.fromM * k) keep = b.keep;
+  return keep;
+}
+/** A tree's stable rank in [0, 1) from its position (an integer hash; no strings). */
+export function treeRank(lng: number, lat: number): number {
+  let h = Math.imul(Math.round(lng * 1e6) | 0, 0x9e3779b1) ^ Math.imul(Math.round(lat * 1e6) | 0, 0x85ebca77);
+  h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; h = Math.imul(h, 0x297a2d39); h ^= h >>> 15;
+  return (h >>> 0) / 0x100000000;
+}
+
 const M_PER_DEG_LAT = 111_320;
 /** Metres per degree of longitude at one fixed latitude, so a cell never moves under the rider. */
 const M_PER_DEG_LNG = M_PER_DEG_LAT * Math.cos((52.37 * Math.PI) / 180);
@@ -70,6 +103,14 @@ export class CellSource {
   readonly cells = new Map<number, CellEntry>();
   /** Per group: each instance's bounding sphere with no ground lift (x, y, z, r). */
   readonly spheres!: Float32Array[];
+  private ranks: Float32Array | null = null;
+  /** Per tree: treeRank (computed on first use). */
+  rank(): Float32Array {
+    if (this.ranks) return this.ranks;
+    const r = new Float32Array(this.src.trees);
+    for (let t = 0; t < r.length; t++) r[t] = treeRank(this.src.lng[t], this.src.lat[t]);
+    return (this.ranks = r);
+  }
   constructor(readonly id: number, readonly src: TreeInstanceSource, sphereOf: (key: string) => BaseSphere, readonly liftOffset: number, cellM = TREE_CELL_M) {
     const it = this.bin(sphereOf, cellM, Infinity);
     while (!it.next().done) { /* whole */ }
@@ -146,8 +187,11 @@ export class GroupBatch {
   colours: Float32Array;
   spheres: Float32Array;
   fades: Float32Array | null;
-  /** Placement ids in order, with their instance counts. */
-  readonly segs: { owner: number; count: number }[] = [];
+  /**
+   * Placement ids in order, with their instance counts and a sphere round every instance sphere of the segment (r < 0:
+   * not bounded yet; BatchCull then tests each instance). Lane tree-reach: the cull tests a segment before its instances.
+   */
+  readonly segs: BatchSeg[] = [];
   /** Bumped on every change of the arrays (the cull re-chooses, the twin uploads). */
   version = 0;
   /** Bumped when the arrays were reallocated (the meshes are recreated). */
@@ -173,9 +217,27 @@ export class GroupBatch {
   reserve(owner: number, count: number): number {
     this.ensure(this.n + count);
     const at = this.n;
-    this.segs.push({ owner, count }); this.n += count;
+    this.segs.push({ owner, count, cx: 0, cy: 0, cz: 0, r: -1 }); this.n += count;
     this.touched(at);
     return at;
+  }
+  /** Bound `seg` (its instances start at `at`) by a sphere round its instance spheres, after they are written. */
+  bound(seg: BatchSeg, at: number): void {
+    const sp = this.spheres;
+    let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+    for (let i = at; i < at + seg.count; i++) {
+      const o = 4 * i, r = sp[o + 3];
+      x0 = Math.min(x0, sp[o] - r); x1 = Math.max(x1, sp[o] + r); y0 = Math.min(y0, sp[o + 1] - r); y1 = Math.max(y1, sp[o + 1] + r); z0 = Math.min(z0, sp[o + 2] - r); z1 = Math.max(z1, sp[o + 2] + r);
+    }
+    if (!(x0 <= x1)) { seg.r = -1; return; }
+    // The box's half diagonal holds every instance sphere; a millimetre of slack covers float rounding.
+    seg.cx = (x0 + x1) / 2; seg.cy = (y0 + y1) / 2; seg.cz = (z0 + z1) / 2; seg.r = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 + 1e-3;
+  }
+  /** `owner`'s segment and its first index, or null. */
+  segOf(owner: number): { seg: BatchSeg; at: number } | null {
+    let at = 0;
+    for (const s of this.segs) { if (s.owner === owner) return { seg: s, at }; at += s.count; }
+    return null;
   }
   /** The first index and count of `owner`'s instances, or null. */
   rangeOf(owner: number): { at: number; count: number } | null {
@@ -188,7 +250,7 @@ export class GroupBatch {
   /** Drop every segment whose owner is in `owners`, compacting the arrays in one pass. */
   removeMany(owners: ReadonlySet<number>): void {
     let src = 0, dst = 0, first = Infinity;
-    const keep: { owner: number; count: number }[] = [];
+    const keep: BatchSeg[] = [];
     for (const s of this.segs) {
       if (owners.has(s.owner)) { if (first === Infinity) first = dst; src += s.count; continue; }
       if (src !== dst) {
@@ -208,7 +270,13 @@ export class GroupBatch {
   takeDirty(): number { const d = this.dirtyFrom; this.dirtyFrom = Infinity; return d; }
 }
 
-type Placement = { id: number; source: CellSource; cell: number; trees: Uint32Array; z0: Float64Array; leavingUntil: number };
+/** A placement's run in a GroupBatch: its owner, instance count and bounding sphere (r < 0: unbounded). */
+export type BatchSeg = { owner: number; count: number; cx: number; cy: number; cz: number; r: number };
+
+/** A resident cell in the need box (the frame sync's list). */
+type Candidate = { s: CellSource; ck: number; cell: CellEntry };
+
+type Placement = { id: number; source: CellSource; cell: number; trees: Uint32Array; z0: Float64Array; leavingUntil: number; entry: CellEntry; band: number };
 
 /**
  * The placed cells of the resident sources, and each group's batch. Pure: the layer passes the ground, the fade clock
@@ -225,7 +293,7 @@ export class TreeCellSet {
   private nextLeaveAt = Infinity;
   private nextId = 1;
   /** Diagnostics. */
-  readonly stats = { placed: 0, evicted: 0, relifted: 0, resets: 0 };
+  readonly stats = { placed: 0, evicted: 0, relifted: 0, resets: 0, rebanded: 0 };
   constructor(readonly withFades: boolean) {}
 
   /** Placed trees (not leaving), and placed rose bushes, by source kind. */
@@ -235,6 +303,22 @@ export class TreeCellSet {
     return { trees, roses, cells };
   }
   get instances(): number { let n = 0; for (const b of this.batches.values()) n += b.n; return n; }
+  /**
+   * Diagnostics (lane tree-reach): placed cells, trees and instances by horizontal distance of the cell's sphere centre
+   * from (`ex`, `ey`) (the eye, in the batches' frame), in bands ending at each of `bandsM` (the last band is beyond the last).
+   */
+  reach(ex: number, ey: number, bandsM: readonly number[]): { cells: number[]; trees: number[]; instances: number[] } {
+    const n = bandsM.length + 1, cells = new Array(n).fill(0), trees = new Array(n).fill(0), instances = new Array(n).fill(0);
+    for (const p of this.all()) {
+      if (p.leavingUntil) continue;
+      const c = p.entry, d = Math.hypot(c.sphere[0] - ex, c.sphere[1] - ey);
+      let b = 0; while (b < bandsM.length && d > bandsM[b]) b++;
+      cells[b]++; trees[b] += p.trees.length;
+      let n = 0; for (const g of c.groups) n += g.k.length;
+      instances[b] += Math.round(n * p.trees.length / Math.max(1, c.trees.length));
+    }
+    return { cells, trees, instances };
+  }
 
   addSource(s: CellSource): void { this.sources.set(s.id, s); this.sourcesVersion++; }
   /** Drop a source and every cell of it (no fade: it is out of view, or the layer is resetting). */
@@ -259,29 +343,48 @@ export class TreeCellSet {
     /** False: place only (the eviction pass walks every placed cell; the layer runs it every few frames). */
     evict = true,
     /** Trees placed by this call at most (PLACE_TREES_PER_SYNC); candidates go nearest `need`'s centre first, so the cut leaves the edge for the next call. */
-    maxTrees = Infinity): { placed: number; evicted: number; more: boolean } {
+    maxTrees = Infinity,
+    /** The eye in the batches' frame: cells far from it are thinned (REACH_BANDS); null places every tree. */
+    reach: Reach | null = null): { placed: number; evicted: number; more: boolean } {
     let placed = 0, evicted = 0, trees = 0, more = false;
+    const bandAt = (c: CellEntry, slack: number) => (reach ? reachKeep(Math.hypot(c.sphere[0] - reach.ex, c.sphere[1] - reach.ey) + slack, reach.ez, reach.bands) : 1);
     const seen = (c: CellEntry, m: number) => !frustum || (c.sphere[3] >= 0 && meets(frustum.planes, c.sphere[0], c.sphere[1], c.sphere[2], c.sphere[3] + m));
-    for (const { s, ck, cell } of this.candidates(need)) {
-      const have = this.placed.get(s.id)?.get(ck);
+    const m0 = frustum ? frustum.margins[0] : 0;
+    for (const e of this.candidates(need)) {
+      const have = this.placed.get(e.s.id)?.get(e.ck);
       if (have && !have.leavingUntil) continue;
-      if (!seen(cell, frustum ? frustum.margins[0] : 0)) continue;
+      if (!seen(e.cell, m0)) continue;
       if (trees >= maxTrees) { more = true; break; }
       if (have) this.unplaceNow(new Set([have.id]), [have]);
-      this.place(s, ck, cell, z0, keep, fadeNow);
-      placed++; trees += cell.trees.length;
+      const band = bandAt(e.cell, 0);
+      this.place(e.s, e.ck, e.cell, z0, keep, fadeNow, band);
+      placed++; trees += band === 1 ? e.cell.trees.length : Math.ceil(e.cell.trees.length * band);
     }
     if (!evict) { this.stats.placed += placed; return { placed, evicted, more }; }
     const keepR = cellRange(keepBox);
-    let out: Set<number> | null = null, keys: Placement[] | null = null;
+    let out: Set<number> | null = null, keys: Placement[] | null = null, reband: Placement[] | null = null;
     for (const p of this.all()) {
       if (p.leavingUntil) continue;
       const i = Math.floor(p.cell / 2 ** 21) - HALF, j = (p.cell % 2 ** 21) - HALF;
-      if (i >= keepR.i0 && i <= keepR.i1 && j >= keepR.j0 && j <= keepR.j1 && seen(p.source.cells.get(p.cell)!, frustum ? frustum.margins[1] : 0)) continue;
+      if (i >= keepR.i0 && i <= keepR.i1 && j >= keepR.j0 && j <= keepR.j1 && seen(p.entry, frustum ? frustum.margins[1] : 0)) {
+        // Still wanted: re-placed denser once it is clearly in a nearer band (denser even REACH_HYST_M farther). A receding
+        // cell keeps its trees until it is evicted (no pop-out; on the ride 5 harness thinning receding cells too doubled
+        // the re-places for no fewer drawn trees: they are mostly behind the rider and leave the view soon).
+        if (reach ? bandAt(p.entry, REACH_HYST_M) > p.band : p.band !== 1) (reband ??= []).push(p);
+        continue;
+      }
       if (fadeNow != null) { this.fadeOut(p, fadeNow, nowMs + fadeMs); evicted++; continue; }
       (out ??= new Set()).add(p.id); (keys ??= []).push(p); evicted++;
     }
     if (out && keys) this.unplaceNow(out, keys);
+    // Re-banded cells, within the frame's tree budget: the trees both sets hold stay as drawn (no fade), the new ones fade in.
+    if (reband) for (const p of reband) {
+      if (trees >= maxTrees) { more = true; break; }
+      const band = bandAt(p.entry, 0), was = new Set(p.trees);
+      this.unplaceNow(new Set([p.id]), [p]);
+      this.place(p.source, p.cell, p.entry, z0, keep, fadeNow, band, was);
+      trees += p.entry.trees.length * band; this.stats.rebanded++;
+    }
     this.stats.placed += placed; this.stats.evicted += evicted;
     return { placed, evicted, more };
   }
@@ -324,12 +427,12 @@ export class TreeCellSet {
   }
 
   /** The resident cells in `need`'s cell range, cached until the range or the sources change (the frame sync's list). */
-  private cand: { sig: string; list: { s: CellSource; ck: number; cell: CellEntry }[] } | null = null;
+  private cand: { sig: string; list: Candidate[] } | null = null;
   private sourcesVersion = 0;
-  private candidates(need: Bounds): { s: CellSource; ck: number; cell: CellEntry }[] {
+  private candidates(need: Bounds): Candidate[] {
     const r = cellRange(need), sig = `${r.i0},${r.i1},${r.j0},${r.j1},${this.sourcesVersion}`;
     if (this.cand?.sig === sig) return this.cand.list;
-    const list: { s: CellSource; ck: number; cell: CellEntry }[] = [];
+    const list: Candidate[] = [];
     for (const s of this.sources.values()) {
       const bb = s.src.bbox;
       if (bb.east < need.west || bb.west > need.east || bb.north < need.south || bb.south > need.north) continue;
@@ -350,39 +453,44 @@ export class TreeCellSet {
     if (!b) this.batches.set(key, b = new GroupBatch(key, this.withFades));
     return b;
   }
-  private place(s: CellSource, ck: number, cell: CellEntry, z0: ((lng: number, lat: number) => number) | null, keep: ((lng: number, lat: number) => boolean) | null, fadeNow: number | null): void {
+  private place(s: CellSource, ck: number, cell: CellEntry, z0: ((lng: number, lat: number) => number) | null, keep: ((lng: number, lat: number) => boolean) | null, fadeNow: number | null, band = 1, present: ReadonlySet<number> | null = null): void {
     const src = s.src;
     let trees = cell.trees;
+    if (band < 1) { const rank = s.rank(); trees = trees.filter(t => rank[t] < band); }
     if (keep) trees = trees.filter(t => keep(src.lng[t], src.lat[t]));
-    const p: Placement = { id: this.nextId++, source: s, cell: ck, trees, z0: new Float64Array(trees.length), leavingUntil: 0 };
+    const p: Placement = { id: this.nextId++, source: s, cell: ck, trees, z0: new Float64Array(trees.length), leavingUntil: 0, entry: cell, band };
     for (let t = 0; t < trees.length; t++) { const tr = trees[t]; p.z0[t] = z0 ? z0(src.lng[tr], src.lat[tr]) + s.liftOffset : 0; src.z0[tr] = p.z0[t]; }
     let m = this.placed.get(s.id);
     if (!m) this.placed.set(s.id, m = new Map());
     m.set(ck, p);
-    this.write(p, fadeNow, false);
+    this.write(p, fadeNow, false, present);
   }
   /** Write `p`'s instances: appended (`inPlace` false, fading in from `fadeNow`) or over its own ranges (a re-lift). */
-  private write(p: Placement, fadeNow: number | null, inPlace: boolean): void {
-    const s = p.source, src = s.src, cell = s.cells.get(p.cell)!;
+  private write(p: Placement, fadeNow: number | null, inPlace: boolean, present: ReadonlySet<number> | null = null): void {
+    const s = p.source, src = s.src, cell = p.entry;
     const kept = p.trees.length === cell.trees.length ? null : new Set(p.trees);
+    const widen = crownWiden(p.band);
     for (const { g: gi, k: ks } of cell.groups) {
-      const g = src.groups[gi], sph = s.spheres[gi], b = this.batchOf(g.key);
+      const g = src.groups[gi], sph = s.spheres[gi], b = this.batchOf(g.key), wf = widen !== 1 && isCrown(g.key) ? widen : 1;
       let count = 0;
       for (let q = 0; q < ks.length; q++) if (!kept || kept.has(g.tree[ks[q]])) count++;
       if (!count) continue;
-      let at: number;
-      if (inPlace) { const r = b.rangeOf(p.id); if (!r) continue; at = r.at; b.changed(p.id); } else at = b.reserve(p.id, count);
+      let at: number, seg: BatchSeg;
+      if (inPlace) { const r = b.segOf(p.id); if (!r) continue; at = r.at; seg = r.seg; b.changed(p.id); } else { at = b.reserve(p.id, count); seg = b.segs[b.segs.length - 1]; }
+      const at0 = at;
       for (let q = 0; q < ks.length; q++) {
         const k = ks[q], tr = g.tree[k];
         if (kept && !kept.has(tr)) continue;
         const z = src.z0[tr];
         b.matrices.set(g.matrices.subarray(16 * k, 16 * k + 16), 16 * at);
         lift(b.matrices, 16 * at, g, k, z);
+        if (wf !== 1) { const o = 16 * at, mm = b.matrices; for (let c = 0; c < 2; c++) { mm[o + c] *= wf; mm[o + 4 + c] *= wf; mm[o + 8 + c] *= wf; } }
         b.colours[3 * at] = g.colours[3 * k]; b.colours[3 * at + 1] = g.colours[3 * k + 1]; b.colours[3 * at + 2] = g.colours[3 * k + 2];
-        b.spheres[4 * at] = sph[4 * k]; b.spheres[4 * at + 1] = sph[4 * k + 1]; b.spheres[4 * at + 2] = sph[4 * k + 2] + z; b.spheres[4 * at + 3] = sph[4 * k + 3];
-        if (b.fades && !inPlace) b.fades[at] = fadeNow ?? 0;
+        b.spheres[4 * at] = sph[4 * k]; b.spheres[4 * at + 1] = sph[4 * k + 1]; b.spheres[4 * at + 2] = sph[4 * k + 2] + z; b.spheres[4 * at + 3] = sph[4 * k + 3] * wf;
+        if (b.fades && !inPlace) b.fades[at] = present?.has(tr) ? 0 : fadeNow ?? 0;
         at++;
       }
+      b.bound(seg, at0);
     }
   }
   private fadeOut(p: Placement, fadeNow: number, until: number): void {
@@ -415,6 +523,12 @@ export class BatchCull {
   private shrinkAt = 0;
   private seenVersion = -1;
   private seenGeneration = -1;
+  /**
+   * Lane tree-reach (`?treesSegCull=0`: every instance tested, as before): each placement's segment is tested first; a
+   * segment wholly outside the view skips its instances, one wholly inside keeps them all (one block copy). The kept set
+   * is the per-instance test's, exactly: a segment's sphere holds each of its instance spheres.
+   */
+  bySegment = true;
   constructor(private readonly THREE: any, readonly batch: GroupBatch, private readonly make: (cap: number, fades: Float32Array | null) => any, private readonly castShadow: boolean, private shadowGeometry: any) {
     this.mesh = null;
     this.rebuildMeshes();
@@ -476,12 +590,24 @@ export class BatchCull {
       if (n > from) a.needsUpdate = true;
     } else if (changed) b.takeDirty();
     frustum.setFromProjectionMatrix(clipFromLocal);
-    const planes = frustum.planes;
+    const planes = frustum.planes, segs = this.bySegment ? b.segs : null, flags = this.keptFlags;
     let needed = 0, missing = false;
-    for (let i = 0; i < n; i++) {
+    if (segs) {
+      let at = 0;
+      for (const sg of segs) {
+        const end = at + sg.count, c = segSide(planes, sg, 0);
+        if (c > 0) { needed += sg.count; if (!missing) for (let i = at; i < end; i++) if (!flags[i]) { missing = true; break; } }
+        else if (c === 0) for (let i = at; i < end; i++) {
+          if (!meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3])) continue;
+          needed++;
+          if (!flags[i]) missing = true;
+        }
+        at = end;
+      }
+    } else for (let i = 0; i < n; i++) {
       if (!meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3])) continue;
       needed++;
-      if (!this.keptFlags[i]) missing = true;
+      if (!flags[i]) missing = true;
     }
     this.stats.needed = needed;
     const bloated = this.keptCount > CULL_SHRINK * Math.max(needed, 16) && now - this.shrinkAt > 1000;
@@ -491,21 +617,51 @@ export class BatchCull {
     const m = this.mesh.instanceMatrix.array as Float32Array, c = this.mesh.instanceColor.array as Float32Array;
     const fa = this.mesh.geometry.attributes.treeFade as any, f = fa ? (fa.array as Float32Array) : null;
     let k = 0;
-    for (let i = 0; i < n; i++) {
+    const one = (i: number) => {
       const keep = meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3] + CULL_MARGIN);
-      this.keptFlags[i] = keep ? 1 : 0;
-      if (!keep) continue;
+      flags[i] = keep ? 1 : 0;
+      if (!keep) return;
       m.set(b.matrices.subarray(16 * i, 16 * i + 16), 16 * k);
       c[3 * k] = b.colours[3 * i]; c[3 * k + 1] = b.colours[3 * i + 1]; c[3 * k + 2] = b.colours[3 * i + 2];
       if (f && b.fades) f[k] = b.fades[i];
       k++;
-    }
+    };
+    if (segs) {
+      let at = 0;
+      for (const sg of segs) {
+        const end = at + sg.count, side = segSide(planes, sg, CULL_MARGIN);
+        if (side < 0) flags.fill(0, at, end);
+        else if (side > 0) {
+          flags.fill(1, at, end);
+          m.set(b.matrices.subarray(16 * at, 16 * end), 16 * k);
+          c.set(b.colours.subarray(3 * at, 3 * end), 3 * k);
+          if (f && b.fades) f.set(b.fades.subarray(at, end), k);
+          k += sg.count;
+        } else for (let i = at; i < end; i++) one(i);
+        at = end;
+      }
+    } else for (let i = 0; i < n; i++) one(i);
     this.keptCount = k; this.mesh.count = k; this.stats.kept = k; this.stats.uploads++;
     upload(this.mesh.instanceMatrix, k * 16);
     upload(this.mesh.instanceColor, k * 3);
     if (fa) upload(fa, k);
     return true;
   }
+}
+
+/**
+ * Where segment `sg`'s sphere lies against the view grown by `margin`: -1 wholly outside (no instance sphere meets it),
+ * 1 wholly inside (every instance sphere does), 0 either or unbounded (test each instance). `meets` semantics.
+ */
+export function segSide(planes: any[], sg: BatchSeg, margin: number): -1 | 0 | 1 {
+  if (!(sg.r >= 0)) return 0;
+  let inside = true;
+  for (let p = 0; p < 6; p++) {
+    const pl = planes[p], nrm = pl.normal, d = nrm.x * sg.cx + nrm.y * sg.cy + nrm.z * sg.cz + pl.constant;
+    if (d < -(sg.r + margin)) return -1;
+    if (d < sg.r - margin) inside = false;
+  }
+  return inside ? 1 : 0;
 }
 
 function upload(attribute: any, count: number): void {

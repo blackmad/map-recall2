@@ -19,8 +19,56 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs/handoffs/faces-and-smoothness-brief-20261129.md`. Executor: the faces-and-smoothness Opus session (worktree `faces-smoothness-20261129-3f82af`, port 4471). Fable only at the plan's five checkpoints. No API-billed model calls (`claude -p` on the subscription, local ollama, Jev within its caps).
 
+- **2026-11-30 evening: the Fable planner is closed (David: "stop eating through my fable credits").** The executor reports to David directly. It no longer spawns Fable for plan checkpoints, decides the face-tier cell format and rankings itself, and asks David before adding a description schema, a renderer or a perf metric the plan does not name. It also checks main's CI after each push.
+- **Overnight queue, 2026-11-30 → 12-01 (David asleep: "use good judgement"; surveys, landmarks and systemic browsing are welcome):**
+  - **Running:**
+    - the ring buurt survey and intake (`lane/ring-survey-20261130`, nice 15, stops at 35 GB free);
+    - road pop-in;
+    - grey world;
+    - the pose ranking (needs load under 6).
+  - **After the ranking's ALLDONE:**
+    - Felix Meritis (approved);
+    - landmark lane(s) for unmodelled famous or ornate canal and ring houses. The catalogue lacks the Gouden Bocht's Herengracht 475/476, the Kleine Trippenhuis, De Gecroonde Raep and Herengracht 502; verify each and rank by ride;
+    - a systemic-issues browse lane (ride the game at David's pose and look for city-wide rendering or measurement faults);
+    - plan step 3 (the schuyt blind rubric, ruysch instancing);
+    - restage hals.
+  - **Not without David:** the first batch, or any new schema, renderer or metric.
+- **Ring coverage, ordered plan (2026-11-30):**
+  1. ~~Pilot bug lane~~ merged c5fe04d244 (see HISTORY). Koninginneweg's compile failure moved to step 2.
+  2. ~~Recalibrate~~ merged 84e48e7bee: 8 of 9 goods stage, each with a repair list. nassau-139 is held on one cornice drawn 1.3 m high (plot 5, 158752), a real defect. Hartplein, koninginneweg (kit gaps: no stepped party wall between houses of different height), leliedwars and the old ruysch r1 are held. Judge flips fell from 10/39 to 0/39 with two samples. The hals row line is now per house (`isLowerHouse`, 0.8 m), but hals's staged lean.json must be restaged from its reline round before publishing. Lane spend: 1.09 M tokens. Next for David: a look at the current renders of the 8 staged goods before the first batch. Original item: Recalibrate the checks against David's 12 marks. They must stage his nine goods, hold hartplein, and still fail the old ruysch-307-393-r1 render. The rules are in the shared note `recalibration-brief-inputs-20261130.md`.
+  3. Close the two remaining plan gates: the schuyt blind-rubric match, and ruysch's identical plots in one instancing group. *Executor: run beside 1–2; neither depends on them.*
+  4. David approves the first batch: one ride-ranked buurt at about 120k tokens a face. Then show him the first faces of each new kind and a sample of about 30.
+  5. Roll through the 937 faces that already have a strip record, ride-ranked. Measure the current path's capacity on the way; the plan estimates about 300 faces before the face tier is needed.
+  6. Build the face tier before that limit, to the plan's design constraints, proven on the smoothness harness at David's pose.
+  7. Survey and intake for the 150 never-surveyed ring buurten (30,006 of 38,025 pands still on dice). This is the long pole. *Executor: start it beside 2–3, not 5, since it is offline and nothing has started. Limit: disk is at 22 GB free and fetches stop under 15 GB, so pano fetches go through a sparse source-data worktree in bounded batches.*
+  8. Auto-placed audit: re-author the 54 partial chunks through their parent faces, and give one judge call each to the rest once the judge is calibrated.
+  9. A weekly kit lane from recorded gaps, starting with helmers ("I'd still like to get the arches and the brick detail").
+  - **Strip gaps to carry:** trees, cars and scaffolding in front of a house; cross-canal panoramas; no designs shared between faces yet.
+  - **Open questions for David** (asked one at a time, when each blocks):
+    - the first batch and its cost;
+    - shops on chunked faces (retail-conflict, 882 pands on 299 faces);
+    - the 2 km reach default and order;
+    - roads in the far ring from the air.
+  - **Answered:** #407 "measure & reweight". On 11-30 David added "way too grey" (Johannes Vermeerstraat 43, built 1912: warm orange-red brick with white bands, drawn as dark brown-grey under grey slate). Lane `lane/wall-colour-20261130` is diagnosing palette vs brick values vs roofs vs light, then reweighting the unmeasured palette per period and area from a panorama sample, and measuring walls on ride-ranked streets. It has an off switch, and the integrator recompiles. No LaunchAgent for the ride watcher ("Not yet"); fix Felix Meritis after the pose ranking ("Yes, after ranking"). The executor now owns that landmark fix and what follows it (bundle, far levels, covers, the card).
 - **Retired by this plan:** the design-units Ring route and its gate #399 (David will not be asked block by block); route A spec wiring, shader facades, the D1 describer, the design-units drawing path and belt-review field reads. Their data become seeds for the face pipeline. #402 can be closed unreviewed. `?designUnits=1` stays on main, default off, until the face pipeline replaces it. Perf end-game lanes 3–5 and further triangle or governor work are stopped until the recorder shows GPU-bound frames on a quiet machine.
 - **Smoothness P-A (recorder built 2026-11-29, push pending the gate):** Fable checkpoint 1 answer `docs/handoffs/fable-cp1-hitch-recorder-answer-20261129.md`. `engine/hitchRecorder.ts` + `hitchClassify.ts` (twelve classes, snapped holds, ms ranking), arrival marks at the install sites (step 0, measurement only, `?hitchRecorder=0`), hitch key `H` (files the last 10 s through `CanalFeedback.saveMany`; signed out it queues to ride end; on localhost also `POST /api/hitch-dump` → `artifacts/perf/hitch-dumps/`), `npm run perf:decode-hitch-dump`, the r25-f harness on the same classifier. Open: the analytics `perf` hitch fields are held (the analytics function rejects unknown fields and CI does not deploy functions; redeploy the function, then restore the `hitch` option in analytics/browser.ts); motion evenness/step error not computed yet; ground-slice timing approximate; GLTFLoader's internal parse not inside landmark-parse; no worker-message marks; a quiet-machine on/off overhead A/B (only the allocation test shows it is free so far; loaded runs were ±30 % noise). Then: the headed gate, and David's three-minute instrumented ride (P-B).
+- **David's seventh H ride (2026-11-30 20:13 local, a879e11f0f, deployed site, street level, 3 presses 5–115 s after load): "much smoother".** First ride with the hold set before it started. Lanes were paused and in-flight lane browser runs were killed; Spotlight (`mds`) and Plex still ran.
+  - **Presses 2–3 (quiet, steal p90 1.0–1.5 ms):** 24 and 36 frames ≥ 34 ms a minute, against 86 for ride 5's quietest stretch and 120 for ride 5 as a whole. The longest frames were a 100 ms GPU submit (84 ms of driver submit) and a 75 ms late start (idle 64 ms).
+  - **Press 1 (5–15 s after load):** 138 a minute, with pressure critical and steal p90 9.9 ms. This is first-load work: tiles-publish plus features-set at about 30 ms, ground-slice waydecks 13 ms, and a 22 MB chunk install.
+  - **Caveat:** this is 29 s of judged frames on the same build as ride 6. The gain is the quiet machine plus the fixes since 0fa834e462 (bases, trees); this ride cannot split the two.
+  - **Over all three presses:** tree-rebuild (1.3 s a minute) and landmark-add (1.2 s a minute) are still the largest repeat costs.
+  - **His note:** "these windowless cylinders look weird" (note 4b33e0e6, camera near x −3398, y −4677). This is Felix Meritis's oval concert hall, a bare 19 m brick `CylinderGeometry` in `scripts/landmarks/theater-builders.ts:24`, unchanged since 49e4ef44cb. It is not a regression. It belongs to the landmark owner, whose session ("Start from here") is archived. The item is parked in the planner's notes folder (`felix-meritis-cylinder-20261130.md`), with a sweep of the other round drums.
+  - **Ride hold is now automatic:** `scripts/ride-watch/ride-watch.sh start` (running as a nohup process, `RIDE_WATCH_LOCAL=0`; see HISTORY). It stops at reboot; restart it after one.
+- **David's sixth H ride (2026-11-30 20:04 local, a879e11f0f, street level, 4 presses 25–77 s after load): not rankable.**
+  - **The Mac was busy:** pressure critical 61 % of the time, main-thread steal p90 9–15 ms, and a load average of 24 over 15 minutes.
+  - **Cause:** the roads lane's timed screenshot runs were going during presses 1–3. The queue's timing lock keeps lanes apart from each other, not from David's browser.
+  - **Fix:** `/tmp/canal-pw.sh` now waits while `/tmp/canal-ride-hold` exists, and ignores a hold older than 45 minutes (`CANAL_PW_RIDE_HOLD_MAX`). It is installed and its tests pass. David starts a judged ride with `touch /tmp/canal-ride-hold`.
+  - **Seen anyway:**
+    - the unmarked game-frame step again (139 ms at 37.8 s);
+    - world sync 91 ms at 15 s;
+    - a 139 ms GPU submit;
+    - bases-baked at 868 calls a minute with a 90.7 ms maximum, in the first 75 s after load, when new cells really do arrive.
+  - **Next:** sub-marks inside the game frame, once the ranking lane reports.
 - **David's fifth H ride (2026-11-30 17:05 local, 0fa834e462, street level, presses 11–273 s after load):** ranking in `docs/handoffs/hitch-ranking-ride5-20261130.md`. This is the first dump with machine load.
   - **The Mac was not quiet for presses 1–8.** The bases lane's Playwright rides ran until 17:07, before the ride hold took effect. Main-thread steal p90 was 14 ms (max 60 ms) and pressure reached serious or critical 29 % of the time.
   - **Presses 9–12 were quieter** (steal p90 5.6 ms): 86 frames ≥34 ms a minute and 7.7 long-frame s a minute. That is the best street reading so far, though only 35 s. The whole ride came to 120 and 11.6, against ride 2's 122 and 8.7 and ride 4's 158 and 12.4.

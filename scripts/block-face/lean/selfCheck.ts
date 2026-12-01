@@ -13,15 +13,42 @@ import {houseIntents, type BlockFaceIntent} from '../../../src/canalRecall/block
 import {measureStripPalette} from '../../../src/canalRecall/blockFace/stripPalette.ts';
 import {drawnWallLuma} from '../../../src/canalRecall/look/drawnWall.ts';
 import {swatch} from '../../../src/canalRecall/buildingRecipe/intent.ts';
-import {colourCheck, eavesChecks, openingChecks, type CheckResult, type PlotReading} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
+import {colourCheck, dormersOnRoofCheck, eavesChecks, openingChecks, type CheckResult, type PlotReading} from '../../../src/canalRecall/blockFace/lean/selfCheck.ts';
 import type {FaceFacts} from '../../../src/canalRecall/blockFace/lean/facts.ts';
 import {LEAN_OUT} from './facts.ts';
 import {BUDGET_LADDER, nextRung, overBudget, plotsDrawnCheck, spanCover} from '../../../src/canalRecall/blockFace/lean/budget.ts';
+import {FACE_DEFECTS, isParapetFront, parapetRoofCheck, renderGapCheck, renderGaps, stripExposure, stripGapCheck, type Exposure} from '../../../src/canalRecall/blockFace/lean/faceDefects.ts';
+
+/**
+ * Recalibration (2026-11-30, faceDefects.ts): the named visible defects (strip gaps, undrawn stretches on the render,
+ * roof mass over a parapet front) and each plot's strip wall exposure, from the strip, the render and the compile report.
+ */
+export async function defectChecks(a: {plots: {pandId: string; px: [number, number]; eavesM: number}[]; pixelsPerMetre: number; stripImage: string; stripWidth: number; stripHeight: number;
+  modelOrtho: string; perPand: {pand: string; eavesM: number; roofMaxM: number}[]; intent: BlockFaceIntent}): Promise<{checks: CheckResult[]; exposure: (Exposure | null)[]}> {
+  const {data, info} = await sharp(a.stripImage).removeAlpha().raw().toBuffer({resolveWithObject: true});
+  const rgb = new Uint8Array(data.buffer, data.byteOffset, data.length), H = info.height, ppm = a.pixelsPerMetre;
+  // The wall: from 1 m over the ground to 0.5 m under the eaves (the cornice and the sky left out).
+  const exposure = a.plots.map(p => stripExposure({rgb, width: info.width, height: H, x0: p.px[0], x1: p.px[1], y0: H - (p.eavesM - 0.5) * ppm, y1: H - ppm}));
+  const checks: CheckResult[] = [stripGapCheck(a.plots, ppm)];
+  if (fs.existsSync(a.modelOrtho)) {
+    const o = await sharp(a.modelOrtho).removeAlpha().raw().toBuffer({resolveWithObject: true}), orgb = new Uint8Array(o.data.buffer, o.data.byteOffset, o.data.length);
+    const sx = o.info.width / a.stripWidth, sy = o.info.height / a.stripHeight, low = Math.min(...a.plots.map(p => p.eavesM));
+    const runs = renderGaps({rgb: orgb, width: o.info.width, channels: 3, x0: Math.round(a.plots[0].px[0] * sx), x1: Math.round(a.plots.at(-1)!.px[1] * sx) - 1,
+      y0: Math.round((a.stripHeight - 0.8 * low * ppm) * sy), y1: o.info.height - 1, background: [orgb[0], orgb[1], orgb[2]], minRunPx: Math.max(2, Math.round(FACE_DEFECTS.gapM * ppm * sx))});
+    checks.push(renderGapCheck(runs, ppm * sx, x => 1 + a.plots.findIndex(p => x / sx >= p.px[0] && x / sx < p.px[1])));
+  }
+  const houses = houseIntents(a.intent);
+  checks.push(parapetRoofCheck(a.plots.map((p, i) => {
+    const pp = a.perPand.find(x => x.pand === p.pandId || p.pandId.endsWith(x.pand)), f = (houses[i]?.fronts?.[0] ?? {}) as Record<string, unknown>;
+    return {n: i + 1, pand: p.pandId, parapet: isParapetFront(f), eavesM: pp?.eavesM ?? 0, roofMaxM: pp?.roofMaxM ?? 0};
+  })));
+  return {checks, exposure};
+}
 
 const lumaRgb = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 const luma = (h: string) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 
-export interface SelfCheckRun { /** Per plot, the wall as photographed and as rendered on the same pixels (facade-compare), when read. */ walls: ({photo: number[]; model: number[]; pass: boolean} | null)[]; dir: string; sheet: string; overlay: string; modelOrtho: string; checks: CheckResult[]; colour: ReturnType<typeof colourCheck>; passed: boolean; report: any; readings: PlotReading[]; instancing: any }
+export interface SelfCheckRun { /** Per plot strip wall exposure (faceDefects.stripExposure). */ exposure: (Exposure | null)[]; /** Per plot, the wall as photographed and as rendered on the same pixels (facade-compare), when read. */ walls: ({photo: number[]; model: number[]; pass: boolean} | null)[]; dir: string; sheet: string; overlay: string; modelOrtho: string; checks: CheckResult[]; colour: ReturnType<typeof colourCheck>; passed: boolean; report: any; readings: PlotReading[]; instancing: any }
 
 /** The upper-storey bays a resolved house intent draws (its first front; per-storey bays: the median above the ground). */
 const drawnBaysOf = (h: any): number | undefined => {
@@ -113,16 +140,19 @@ export async function selfCheck(ff: FaceFacts, intent: BlockFaceIntent, designOf
     return ff.plots.map(p => spanCover({rgb: orgb, width: o.info.width, channels: 3, x0: Math.round(p.px[0] * sx), x1: Math.round(p.px[1] * sx), y0: Math.round((ff.strip.height - p.eaves.useM * ff.pixelsPerMetre) * sy), y1: o.info.height, background: bg}));
   })();
   const gates = (report.gates ?? []).filter((g: any) => !g.pass), inter = (report.interference ?? []).filter((x: any) => !x.pass);
+  const defects = await defectChecks({plots: ff.plots.map(p => ({pandId: p.pandId, px: p.px, eavesM: p.eaves.useM})), pixelsPerMetre: ff.pixelsPerMetre, stripImage: ff.strip.image, stripWidth: ff.strip.width, stripHeight: ff.strip.height,
+    modelOrtho: path.join(dir, 'review', 'model-ortho.png'), perPand: report.perPand ?? [], intent});
   const checks: CheckResult[] = [
     {id: 'compile-gates', pass: !gates.length && !inter.length, detail: gates.length || inter.length ? `${gates.map((g: any) => `${g.pand}/${g.id}`).join(', ')}${inter.length ? ` | interference ${inter.map((x: any) => `${x.left.slice(-6)}|${x.right.slice(-6)}`).join(', ')}` : ''}` : 'all compile gates and interference pass'},
-    ...openingChecks(readings), colour, ...eavesChecks(readings),
+    ...openingChecks(readings), colour, ...eavesChecks(readings), dormersOnRoofCheck(report.perPand ?? []),
     plotsDrawnCheck(ff.plots.map((p, i) => ({n: i + 1, pand: p.pandId, triangles: report.perPand.find((x: any) => x.pand === p.pandId)?.triangles ?? null, cover: covers[i]}))),
+    ...defects.checks,
     ...(simplified.length ? [{id: 'budget-simplified', pass: true, detail: simplified.map(x => `${x.pand}: ${x.what}`).join('; ')}] : []),
     {id: 'wall-colour-photo', pass: true, detail: fc.map((f: any) => f.wallColour ? `${f.pand.slice(-6)} ${f.wallColour.pass ? 'ok' : f.wallColour.note}` : `${f.pand.slice(-6)} unread`).join('; ')},
   ];
   const walls = ff.plots.map((_, i) => { const w = fc[i]?.wallColour; return w?.photo && w?.model ? {photo: w.photo as number[], model: w.model as number[], pass: !!w.pass} : null; });
-  const run: SelfCheckRun = {walls, dir, sheet, overlay: path.join(dir, 'review', 'overlay.png'), modelOrtho: path.join(dir, 'review', 'model-ortho.png'), checks, colour, passed: checks.every(c => c.pass), report: {passed: report.passed, triangles: report.triangles, gates: gates.length}, readings, instancing: report.instancing};
-  fs.writeFileSync(path.join(dir, 'self-check.json'), JSON.stringify({checks, readings, instancing: report.instancing, ...(simplified.length ? {budgetSimplified: simplified} : {}), covers}, null, 1) + '\n');
+  const run: SelfCheckRun = {exposure: defects.exposure, walls, dir, sheet, overlay: path.join(dir, 'review', 'overlay.png'), modelOrtho: path.join(dir, 'review', 'model-ortho.png'), checks, colour, passed: checks.every(c => c.pass), report: {passed: report.passed, triangles: report.triangles, gates: gates.length}, readings, instancing: report.instancing};
+  fs.writeFileSync(path.join(dir, 'self-check.json'), JSON.stringify({checks, readings, exposure: defects.exposure, instancing: report.instancing, ...(simplified.length ? {budgetSimplified: simplified} : {}), covers}, null, 1) + '\n');
   return run;
 }
 

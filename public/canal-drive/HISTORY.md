@@ -1,5 +1,66 @@
 # Canal Recall — what is built
 
+## Roads first: a streets-only stand-in until a cell's full ground arrives (2026-12-01)
+
+- **David:** "I really want us to page in the road faster"; roads popped in late and he "saw water first".
+- **Measured:** a cell's own work is quick (about 0.7–0.8 s data-in, 0.35 s build, 1 ms install). Most of the 3–6 s wait is the cell queuing for a free ground worker. At cruise, roads were never late; after a jump or at start they were.
+- **What:** each wanted cell that isn't drawn yet gets a stand-in built from the far-ring code for that one cell.
+  - It keeps every street and cycle-path tier, draped on the relief, and draws no land, green or water, so the overview's water shows through.
+  - Bridges are left out, and there are no labels.
+  - It builds in about 5 ms, in its own worker loop beside the cell builds.
+  - The off switch is `?roadsFirst=0`.
+- **Result:** after a jump, roads appear at the rider in 0.17–0.21 s instead of 2.8–3.1 s. The cost is that full ground arrives 0.4–2 s later after a jump. Frame counts were neutral within noise.
+- **The first version drew a 50 m land grid over the Singelgracht.** It was caught in review and fixed by drawing streets only.
+
+## Lean face checks recalibrated to David's 12 marks (2026-11-30)
+
+- **Why:** the round-6 checks held 8 of the 9 faces he marked good. He holds a face for a defect he can see, not for a threshold.
+- **How a face is held now** (`src/canalRecall/blockFace/lean/stageVerdict.ts`, measurements in `faceDefects.ts`):
+  - Named visible defects hold: dormers over the roof, strip or render gaps, undrawn plots, and a roof mass over a parapet where the strip isn't clipped.
+  - The judge's per-plot structural misses hold only when more than half the plots miss. Verdicts at 40 %, 50 % and 60 % are identical.
+  - The judge runs twice, and a miss counts only if both samples name it.
+- **Demoted to warnings on the repair list:** strip-only row and column counts, footprint-vs-BAG (unless the judge sees the outline wrong twice), colour from clipped or crushed strips (exposure guard), and a raised parapet drawn flat (a kit gap he accepted on nassau-139).
+- **Fixes along the way:**
+  - The hals row line is now per house: a house that both the strip and 3DBAG put more than 0.8 m under the line keeps its own eaves.
+  - The koninginneweg corner fronts compile through `frontCurves`.
+- **Old behaviour:** `--verdict=legacy`.
+
+## Trees: a cheaper visibility cull; far thinning kept opt-in (2026-11-30)
+
+- **Measured on `--real`:** at David's pose about 4.4k trees are placed (27.5k instances), and two thirds of them are beyond 800 m. The trees layer's per-frame hook cost 3.4–3.8 s a minute: about 1.3 s on the cells sync and 2.0–2.5 s on the instance culls.
+- **Segment-first cull (on; `?treesSegCull=0` turns it off):** each placement run carries a bounding sphere. Runs wholly outside the view are skipped and runs wholly inside are kept with one block copy. The kept set is identical (unit-tested), and the cull falls by about half.
+- **Reach thinning (opt-in, `?treesReach=1`):** trees beyond 500/800/1,200 m keep 1/2, 1/4 or 1/8 of themselves, with crowns widened to compensate. It halves the hook again, but the far canopy reads visibly blobbier at Plantage Middenlaan, and frames of 34 ms or more were neutral within noise. So it ships off until a ride shows a felt gain.
+- **Not fixed:** the sync is still about 1 s a minute (every unplaced candidate is frustum-tested out to the horizon), as are rare 129–337 ms stalls inside the hook in both arms.
+
+## Pilot bugs: dormers sit on a roof, parapets stay flat, stepped fronts filled (2026-11-30)
+
+These are David's round-6 notes: "floating dormers" on hals, grey bars on hartplein, and "grey slabs on top" of nassau-139.
+
+- **Dormers:** the kit capped the attic at 3DBAG's maximum and the row's lowest top, about 0.2 m over the cornice, while the dormers reached 2.4 m higher.
+  - `RoofIntent.dormerFloor` raises the attic band to the highest drawn dormer plus 0.15 m. When it is absent, output is byte-identical.
+  - The `dormerRoofNeed` rule sets it for a design with dormers on a cornice or flat crown.
+  - A new `dormers-on-roof` self-check fails any pand whose dormer stands over its roof.
+- **Parapets:** a design whose every crown is a parapet, with no dormers and no stated roof, now draws flat (the `parapetFlat` rule). It was drawing the 3DBAG set-back storeys as 70° slate slabs.
+- **Stepped fronts:** `bayOutline.ts` `frontSteps` fills a recess of 1.8 m or less out to the front plane, so the strip stays contiguous. The kit still has one plane per front, so the recess is drawn flush (`schemaLimits` `front.step`).
+- **Verified:** rerun faces all pass the dormer check, nassau-139 has no slabs and hartplein has no bars. The holds are unchanged apart from judge flips on schuyt and lennepkade, which the recalibration lane takes on.
+- **Still drawn wrong:** the hals attic reads heavier than the photo (the 70° face), and the 77A/79 cornice is about 1 m high.
+
+## The Mac goes quiet by itself when David rides (2026-11-30)
+
+- **Why:** lanes spoiled rides 5 and 6. Their Playwright perf rides and screenshot runs shared the Mac with David's browser. The manual hold (`touch /tmp/canal-ride-hold`) came too late, or was forgotten.
+- **What:** `scripts/ride-watch/` is a local watcher, run as a plain nohup process (David: no LaunchAgent "not yet").
+  - Every 4 s it checks whether real Google Chrome is the front app (not automation Chrome) and whether there has been input in the last 10 minutes. Only then does it make one osascript call for the front window's active tab.
+  - The address is matched inside the AppleScript, which returns only a token. No URL or title reaches the process or any log.
+  - While `rideamsterdam.nl/ride` is that tab, it keeps `/tmp/canal-ride-hold` fresh. It releases the hold 60 s after he stops, and logs only start and end times to `/tmp/canal-ride-hold.log`.
+  - Started with `RIDE_WATCH_LOCAL=0`, because lane-driven Chrome windows sit on local ports.
+- **The queue now honours the hold:**
+  - It waits on a fresh hold and ignores one older than 45 minutes.
+  - A timed run in flight when the hold appears is killed and exits 75 (`DISTURBED`), so it is re-run, not averaged in.
+  - Shared jobs (gates, specs) are left alone.
+- **Other lanes:** `wait-for-ride.sh` lets non-queue work wait between steps.
+- **Dumps:** `decode-hitch-dump --ride-hold` says whether each dump's window was covered by a hold.
+- **Ride 7, the first ride with the lanes paused:** 24–36 frames ≥ 34 ms a minute on the quiet presses, against 86–158 before.
+
 ## Building bases stop re-lifting the whole city (2026-11-30)
 
 David's fourth ride ranked `bases-baked` as the largest steady arrival: about 19 calls a second at 2.2 ms each.

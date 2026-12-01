@@ -8,6 +8,9 @@ import { hexToOklab } from '../houseSpec/wallColour.ts';
 import { bayLookFor } from '../bayLook.ts';
 import { buurtProfileAt } from '../buurtProfiles/data.ts';
 import TABLE from './measured-wall-pool.json' with { type: 'json' };
+// These pin the measured pool's draws, the chain `?palette=v3` keeps (wall families v4 replace it by default: look/wallFamilies.ts).
+import { resetWallPaletteFlag } from './wallFamilies.ts';
+resetWallPaletteFlag(false);
 
 const withReal = <T>(v: string | undefined, f: () => T): T => {
   const g = globalThis as { __canalRecallRealLook?: string }, prev = g.__canalRecallRealLook;

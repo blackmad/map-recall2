@@ -65,7 +65,83 @@ tail -f /tmp/canal-pw.events.log                           # acquire / release /
   `read`, and the queue is a glob. `ps` runs only before an expiry and in `--status`.
 
 Environment (tests and overrides): `CANAL_PW_DIR` (`/tmp`), `CANAL_PW_SLOTS` (3), `CANAL_PW_POLL` (2), `CANAL_PW_GRACE`
-(30), `CANAL_PW_MAX_HOLD` (7200), `CANAL_PW_TIMING`. The hook and `house:frames` take `CANAL_PW` (the wrapper path).
+(30), `CANAL_PW_MAX_HOLD` (7200), `CANAL_PW_TIMING`, `CANAL_PW_RIDE_HOLD` (`/tmp/canal-ride-hold`),
+`CANAL_PW_RIDE_HOLD_MAX` (2700).
+
+## Ride hold: David riding pauses lane work (2026-11-30)
+
+David test-rides `https://rideamsterdam.nl/ride` in his own Google Chrome on this Mac, unannounced. Two of three recorded
+rides (hitch dumps) were spoiled by lane browser runs, gates and model calls. The ride hold, `/tmp/canal-ride-hold`,
+is how the machine knows he is riding: while it exists and was touched less than `CANAL_PW_RIDE_HOLD_MAX` (2700 s) ago,
+
+- **no queued job starts**: `/tmp/canal-pw.sh` waits before it takes a ticket (`RIDE-HOLD wait` in the events log);
+- **a running timing job is stopped**: a `CANAL_PW_TIMING=1` job runs in its own process group with a monitor beside
+  it. When a fresh hold appears the monitor logs `DISTURBED <gate> … cmd: …`, sends the group SIGTERM (SIGKILL after
+  10 s), and the wrapper **exits 75** (EX_TEMPFAIL). A harness or lane that sees 75 re-runs the measurement later; it
+  never averages the partial run in. A timing job whose hold arrived while it queued waits holding the gate.
+- **shared jobs already running finish** (gates, specs, frames): stopping them would only waste the work.
+
+An older hold is a forgotten hand-made one and is ignored. The game page is unchanged: nothing on the public page
+calls localhost and nothing leaves David's browser. The watcher detects him locally instead.
+
+### The watcher (`scripts/ride-watch/`)
+
+```sh
+scripts/ride-watch/ride-watch.sh start     # nohup, single instance (pid file /tmp/canal-ride-watch.pid); safe twice
+scripts/ride-watch/ride-watch.sh status    # pid, last poll (enum reason), hold, last hold-log lines
+scripts/ride-watch/ride-watch.sh stop      # SIGTERM: ends and removes a hold it set, logs watcher-stop
+scripts/ride-watch/ride-watch.sh probe     # one poll, printed; sets no hold
+```
+
+Start it from `~/Code/map-recall2` (a lane worktree may be pruned under it). Output: `/tmp/canal-ride-watch.log`.
+It is a plain nohup process; a reboot stops it (no LaunchAgent: David said "not yet", 2026-11-30).
+
+Every 4 s it asks `lsappinfo` for the frontmost app. Only when that is real Google Chrome (`com.google.Chrome`, and its
+command line has no `--headless`, `--enable-automation`, `--remote-debugging-*` or Playwright profile, so Playwright's
+`channel: 'chrome'` runs never count), and the keyboard/mouse were used in the last 600 s (`ioreg` HIDIdleTime), does it
+run one `osascript` that asks Chrome for the **active tab of the front window only**. The address is matched inside the
+AppleScript, which returns a token (`ride-deployed`, `ride-local`, `other`, `minimized`, `nowindow`, `notrunning`), so
+no URL, title or tab list ever reaches the watcher, a log or a file. It never brings Chrome forward, never launches it
+(no `tell` unless Chrome is already frontmost, and the script checks `is running` first), and never touches the page.
+
+- Riding: `https://[www.]rideamsterdam.nl/ride` (`/ride/`, `/ride.html`), and with `RIDE_WATCH_LOCAL=1` (default) a
+  loopback dev server's `/ride`, `/canal-drive/` or `/canal-drive/index.html`. Set `RIDE_WATCH_LOCAL=0` if lanes drive
+  his Chrome on local ports.
+- The hold starts on the first riding poll and is touched every poll. It ends after 60 s (`RIDE_WATCH_GRACE_S`) without
+  a riding poll (another app in front, another tab, idle, minimised). The watcher writes `ride-watch` into a hold it
+  creates and only ever removes that one; a hand-made `touch` hold (empty) is left for David to remove.
+- osascript denied (macOS Automation permission) or not answering in 10 s reads **unknown**, never riding; the log says
+  once what to allow: System Settings > Privacy & Security > Automation > (the app that started the watcher) >
+  Google Chrome.
+
+**Hold log** `/tmp/canal-ride-hold.log`, one JSON line per event, written only by `holdLogLine` (rideWatch.ts), which
+accepts the event, ISO UTC times and a fixed reason enum and throws on anything else:
+
+```
+{"event":"start","at":"2026-11-30T20:01:02.000Z","reason":"ride-deployed"}
+{"event":"end","at":"2026-11-30T20:31:00.000Z","start":"2026-11-30T20:01:02.000Z","reason":"chrome-not-front"}
+```
+
+A start left open by a killed watcher is closed by the next watcher at the hold file's last touch (`recovered`).
+
+**Was a dump clean?** `npx tsx scripts/perf/decode-hitch-dump.ts <notes or dumps> --ride-hold[=<log>]` prints, per dump
+(per window with `--union`), `covered`, `partly (x of y s)` or `not covered` for the dump's wall-clock window (placed by
+the header's `loadWall`, else the note's `createdAt`). `covered` means no queued lane job started in that window and any
+timing job was stopped; shared jobs that started before the hold may still have run (check `canal-pw.events.log`).
+
+### How lanes honour it
+
+- Browser runs: go through `/tmp/canal-pw.sh` as always. Timing harnesses treat **exit 75** as "disturbed, re-run later".
+- Everything else heavy (gates, `check:canal`, world/bundle builds, captures, `claude -p` loops, model batches): call
+  `scripts/ride-watch/wait-for-ride.sh` before each step. It returns at once when there is no fresh hold, else blocks
+  until the hold lifts (`--check` only tests: exit 1 when held; `RIDE_WAIT_MAX=<s>` gives up with 75).
+
+```sh
+for f in batch/*.json; do scripts/ride-watch/wait-for-ride.sh; claude -p "…" < "$f"; done
+```
+
+Tests: `node --import tsx --test scripts/ride-watch/rideWatch.test.ts` (riding decision, hold steps, log format, interval
+coverage, the AppleScript URL matcher on given URLs) and the queue's `ridewait ridestale ridekill rideshared` cases. The hook and `house:frames` take `CANAL_PW` (the wrapper path).
 
 ## Installing (the integrator)
 
@@ -75,7 +151,7 @@ alive. The installer writes each file beside its destination and `mv`s it over (
 keep the old inode), and keeps the previous file as `<dest>.bak-<yyyymmddHHMM>`.
 
 ```sh
-bash scripts/browser-queue/test.sh                 # all cases pass (temp dirs only)
+bash scripts/browser-queue/test.sh                 # all cases pass (temp dirs and a temp ride-hold path only)
 bash scripts/browser-queue/install.sh --check      # syntax check + diff, installs nothing
 bash scripts/browser-queue/install.sh              # installs both, prints --status
 ```

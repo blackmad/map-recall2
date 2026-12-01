@@ -42,6 +42,11 @@ export interface ModelCallRequest {
   timeoutMs?: number;
   /** Skip the cache read (the result is still written). */
   fresh?: boolean;
+  /**
+   * An independent sample of the same request (lean judge, rule 7): sample k > 1 has its own cache entry, so a rerun
+   * re-reads each sample instead of drawing a new one. Absent or 1 keeps the request's key as it always was.
+   */
+  sample?: number;
 }
 
 export interface Usage {
@@ -93,6 +98,7 @@ export function callKey(req: ModelCallRequest, readFile: (p: string) => Buffer =
   const h = createHash('sha256');
   h.update(JSON.stringify([req.backend, req.model, req.system, req.prompt, req.schema ?? null, req.effort ?? null]));
   for (const img of req.images ?? []) h.update(createHash('sha256').update(readFile(img)).digest('hex'));
+  if (req.sample && req.sample > 1) h.update(`sample:${req.sample}`);
   return h.digest('hex').slice(0, 32);
 }
 

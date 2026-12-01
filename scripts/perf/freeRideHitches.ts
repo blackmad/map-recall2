@@ -477,3 +477,84 @@ export function frameArrivals(hitches: readonly Hitch[], marks: readonly Mark[],
     return { atLoadS: r1(end / 1000), ms: r1(h.ms), cause: h.cause, idle: r1(Number(h.parts.idle ?? 0)), marks: inside, marksMs: r1(inside.reduce((a, m) => a + m.ms, 0)) };
   }).sort((a, b) => a.atLoadS - b.atLoadS);
 }
+
+/**
+ * Roads arrival (lane roads-first 2026-11-30, David: "I really want us to page in the road faster"; "roads take a while
+ * to pop in and I see water first"). The harness samples, every 100 ms from navigation (page clock), what the own
+ * ground draws: a point's level is 3 when its cell is installed and dissolved in (roads drawn as they will stay), 2 under
+ * a roads-first stand-in, 1 under a far block part (coarse streets), 0 under nothing but the flat overview.
+ * Row: [t, rider level, 3x3 cells wanted without full ground, 3x3 without roads (level < 2), metres ahead with full
+ * ground, metres ahead with roads (level >= 2), metres round the rider with full ground (min of 8 rays), view share
+ * full, view share with roads, view share far only, aerial 0/1, speed m/s, cells pending]; a row of 2 is "no ground".
+ */
+export type RoadsRow = readonly number[];
+export interface RoadsCapture {
+  rows: RoadsRow[]; reveal: number | null; teleports: number[]; rideAt: number | null;
+  startup?: Record<string, number | undefined>;
+  cells?: GroundCellInstall[];
+}
+export interface RoadsStart {
+  /** 'reveal' (the ride shown) or 'teleport'; `at` page ms. */
+  kind: string; at: number;
+  /** ms after `at` until: the rider's cell had roads (any level >= 2) / full ground; the wanted 3x3 the same; 90 % of the view. */
+  riderRoadsMs: number | null; riderFullMs: number | null; blockRoadsMs: number | null; blockFullMs: number | null; view90RoadsMs: number | null; view90FullMs: number | null;
+}
+export interface RoadsRide {
+  rows: number; aerialShare: number; speedP50: number;
+  /** Share of riding rows whose rider cell had no roads (< 2) / no full ground (< 3). */
+  riderNoRoads: number; riderNoFull: number;
+  /** Metres ahead along the motion with roads / full ground: p10, p50, and the share of rows under 100 / 200 m. */
+  aheadRoads: { p10: number; p50: number; under100: number; under200: number } | null;
+  aheadFull: { p10: number; p50: number; under100: number; under200: number } | null;
+  /** Mean shares of the view grid: full ground, roads (full or stand-in), far only. */
+  viewFull: number; viewRoads: number; viewFar: number;
+}
+export interface RoadsCellSplit { n: number; latencyMs: number | null; dispatchMs: number | null; waitMs: number | null; inputMs: number | null; buildMs: number | null; tileMs: number | null; queuedMs: number | null; installMs: number | null }
+export interface RoadsSummary { reveal: number | null; startup: Record<string, number | null>; starts: RoadsStart[]; ride: RoadsRide | null; cells: { start: RoadsCellSplit; ride: RoadsCellSplit } }
+
+const q = (s: readonly number[], p: number): number => s[Math.min(s.length - 1, Math.floor(p * s.length))];
+const r3 = (x: number): number => Math.round(x * 1000) / 1000;
+
+/** Medians of a set of installs' splits; `dispatchMs`: the latency not in the worker's or the main thread's split (waiting to be sent). */
+export function roadsCellSplit(cells: readonly GroundCellInstall[]): RoadsCellSplit {
+  const med = (v: (number | null | undefined)[]) => { const s = v.filter((x): x is number => typeof x === 'number').sort((a, b) => a - b); return s.length ? Math.round(q(s, 0.5)) : null; };
+  const rest = cells.map(c => c.latencyMs == null ? null : c.latencyMs - (c.waitMs ?? 0) - (c.inputMs ?? 0) - (c.buildMs ?? 0) - (c.tileMs ?? 0) - (c.queuedMs ?? 0) - (c.installMs ?? 0));
+  return { n: cells.length, latencyMs: med(cells.map(c => c.latencyMs)), dispatchMs: med(rest), waitMs: med(cells.map(c => c.waitMs)), inputMs: med(cells.map(c => c.inputMs)), buildMs: med(cells.map(c => c.buildMs)), tileMs: med(cells.map(c => c.tileMs)), queuedMs: med(cells.map(c => c.queuedMs)), installMs: med(cells.map(c => c.installMs)) };
+}
+
+export function roadsSummary(c: RoadsCapture, { windowMs = 30000 } = {}): RoadsSummary {
+  const rows = c.rows.filter(r => r.length > 2);
+  const starts = [...(c.reveal != null ? [{ kind: 'reveal', at: c.reveal }] : []), ...c.teleports.filter(t => c.reveal == null || t > c.reveal).map(at => ({ kind: 'teleport', at }))];
+  const out: RoadsStart[] = starts.map((s, i) => {
+    const end = Math.min(starts[i + 1]?.at ?? Infinity, s.at + windowMs, c.rideAt != null && c.rideAt > s.at ? c.rideAt : Infinity);
+    // From the first sample after the start: a teleport stamped just before its move reads the old place for a tick.
+    const w = rows.filter(r => r[0] > s.at + 150 && r[0] < end);
+    const first = (f: (r: RoadsRow) => boolean) => { const r = w.find(f); return r ? Math.round(r[0] - s.at) : null; };
+    return {
+      kind: s.kind, at: Math.round(s.at),
+      riderRoadsMs: first(r => r[1] >= 2), riderFullMs: first(r => r[1] >= 3), blockRoadsMs: first(r => r[1] >= 2 && r[3] === 0), blockFullMs: first(r => r[1] >= 3 && r[2] === 0),
+      view90RoadsMs: first(r => r[8] >= 0.9), view90FullMs: first(r => r[7] >= 0.9),
+    };
+  });
+  const rideRows = c.rideAt == null ? [] : rows.filter(r => r[0] >= c.rideAt!);
+  let ride: RoadsRide | null = null;
+  if (rideRows.length) {
+    const share = (f: (r: RoadsRow) => boolean) => r3(rideRows.filter(f).length / rideRows.length);
+    const ahead = (k: number) => {
+      const v = rideRows.map(r => r[k]).filter(x => x >= 0).sort((a, b) => a - b);
+      return v.length ? { p10: q(v, 0.1), p50: q(v, 0.5), under100: r3(v.filter(x => x < 100).length / v.length), under200: r3(v.filter(x => x < 200).length / v.length) } : null;
+    };
+    const mean = (k: number) => r3(rideRows.reduce((a, r) => a + r[k], 0) / rideRows.length);
+    const sp = rideRows.map(r => r[11]).sort((a, b) => a - b);
+    ride = { rows: rideRows.length, aerialShare: share(r => r[10] === 1), speedP50: q(sp, 0.5), riderNoRoads: share(r => r[1] < 2), riderNoFull: share(r => r[1] < 3), aheadRoads: ahead(5), aheadFull: ahead(4), viewFull: mean(7), viewRoads: mean(8), viewFar: mean(9) };
+  }
+  const cells = c.cells ?? [];
+  const rideAt = c.rideAt ?? Infinity;
+  const st = c.startup ?? {};
+  return {
+    reveal: c.reveal == null ? null : Math.round(c.reveal),
+    startup: Object.fromEntries(Object.entries(st).map(([k, v]) => [k, typeof v === 'number' ? Math.round(v) : null])),
+    starts: out, ride,
+    cells: { start: roadsCellSplit(cells.filter(x => x.installedAt < rideAt)), ride: roadsCellSplit(cells.filter(x => x.installedAt >= rideAt)) },
+  };
+}

@@ -6,7 +6,7 @@
 import type {BuildingFacts} from '../buildingRecipe/facts.ts';
 import type {CanalHouseIntent} from '../buildingRecipe/intent.ts';
 import type {CanalhousePoint} from '../canalhouseRecipes.ts';
-import {RAKE_CLEAR_M, saddleUnderProfile, type CrossGable, type FrontRoofSpec} from './recipeRoof.ts';
+import {DORMER_FLOOR_MARGIN_M, RAKE_CLEAR_M, saddleUnderProfile, type CrossGable, type FrontRoofSpec} from './recipeRoof.ts';
 import {ROW_COHERENCE} from './rowCoherence.ts';
 
 const cm = (v: number) => Math.round(v * 100) / 100;
@@ -33,7 +33,7 @@ export interface FrontRoofHint { topM?: number; pitchDeg?: number }
  * hide 1.5 m of roof). A row ridge caps every attic band. `roof.form` on the house forces one form for all its bands;
  * `flat` is the only way to a flat band.
  */
-export function frontRoofSpecs(intent: CanalHouseIntent, fit: {recipe: {elevations: {id: string; crown?: {value: {profile: CanalhousePoint[]}}}[]}; report: {fronts: {id: string; widthM: number; eavesM: number; storeyHeightsM?: number[]}[]}}, facts: BuildingFacts, opts: {hints?: Record<string, FrontRoofHint>; rowRidgeM?: number; crossGables?: Record<string, CrossGable[]>} = {}): Record<string, FrontRoofSpec> {
+export function frontRoofSpecs(intent: CanalHouseIntent, fit: {recipe: {elevations: {id: string; crown?: {value: {profile: CanalhousePoint[]}}; dormers?: {value: {bottomM: number; heightM: number; roofRiseM?: number}[]}}[]}; report: {fronts: {id: string; widthM: number; eavesM: number; storeyHeightsM?: number[]}[]}}, facts: BuildingFacts, opts: {hints?: Record<string, FrontRoofHint>; rowRidgeM?: number; crossGables?: Record<string, CrossGable[]>} = {}): Record<string, FrontRoofSpec> {
   const street = intent.fronts[0].street, forced = intent.roof.form, pitchOpt = intent.roof.pitchDeg, out: Record<string, FrontRoofSpec> = {};
   for (const fr of intent.fronts) {
     if (fr.street !== street) continue;
@@ -61,7 +61,9 @@ export function frontRoofSpecs(intent: CanalHouseIntent, fit: {recipe: {elevatio
     if (forced === 'flat') { out[fr.id] = {form: 'flat', lineM: rf.eavesM, ...(note ? {note} : {})}; continue; }
     const capM = Math.min(hint?.topM ?? Infinity, opts.rowRidgeM !== undefined ? opts.rowRidgeM + ROW_COHERENCE.ridgeCapAboveM : Infinity);
     const cross = opts.crossGables?.[fr.id];
-    out[fr.id] = {form: 'attic', ...(hint?.pitchDeg !== undefined ? {pitchDeg: hint.pitchDeg} : pitchOpt !== undefined ? {pitchDeg: pitchOpt} : {}), ...(Number.isFinite(capM) ? {capM: cm(capM)} : {}), surveyCap: !hint, ...(note ? {note} : {}),
+    // RoofIntent.dormerFloor: the band's top carries its highest drawn dormer (recipeRoof.ts `floorM`).
+    const dormerTop = intent.roof.dormerFloor ? Math.max(-Infinity, ...(el?.dormers?.value ?? []).map(d => d.bottomM + d.heightM + (d.roofRiseM ?? 0))) : -Infinity;
+    out[fr.id] = {form: 'attic', ...(Number.isFinite(dormerTop) ? {floorM: cm(dormerTop + DORMER_FLOOR_MARGIN_M)} : {}), ...(hint?.pitchDeg !== undefined ? {pitchDeg: hint.pitchDeg} : pitchOpt !== undefined ? {pitchDeg: pitchOpt} : {}), ...(Number.isFinite(capM) ? {capM: cm(capM)} : {}), surveyCap: !hint, ...(note ? {note} : {}),
       ...(intent.roof.rise !== undefined ? {riseM: cm(intent.roof.rise * (rf.storeyHeightsM?.at(-1) ?? 3))} : {}), ...(intent.roof.rearPitchDeg !== undefined ? {rearPitchDeg: intent.roof.rearPitchDeg} : {}), ...(cross?.length ? {crossGables: cross} : {})};
   }
   return out;

@@ -159,8 +159,20 @@ function polygon(m: MeshArrays, rings: readonly (readonly Vec2[])[], height: Hei
 }
 
 /** Build one far block (all four sub-cells), within FAR_BLOCK_BUDGET. */
-export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOURS): BuiltFar {
+/**
+ * Options for a far build used as a near stand-in (roadsFirst.ts, lane roads-first 2026-11-30). Absent: the far ring
+ * exactly as before. `budget`: triangles before street tiers are dropped (Infinity keeps every street); `skipBridges`:
+ * no bridge ways (a flat band at the relief would disagree with the deck the full cell draws: the stand-in leaves the
+ * gap); `drapeStreets`: street bands take a vertex every FAR_RAIL_STEP_M, never under the land mesh (as the rails),
+ * since a stand-in is seen from the saddle, not from 2 km; `streetsOnly`: no land grid, green or water (the 50 m land
+ * grid stands above a canal's water polygon where its banks are higher: a stand-in drew ~60 m of land over the
+ * Singelgracht; the overview layer under it already has the water).
+ */
+export interface FarBuildOptions { budget?: number; skipBridges?: boolean; drapeStreets?: boolean; streetsOnly?: boolean }
+
+export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOURS, options: FarBuildOptions = {}): BuiltFar {
   const t0 = Date.now();
+  const budget = options.budget ?? FAR_BLOCK_BUDGET;
   const height: HeightFn = input.ground ?? (() => 0);
   // Ways of the whole block once (a way lives in the cell of its midpoint), drawn by the sub-cell holding it.
   const seen = new Set<number>(), ways: LocalWay[] = [];
@@ -178,7 +190,7 @@ export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOUR
     const meshes = input.cells.map(() => emptyMesh(true));
     const byLayer: Record<string, number> = { land: 0, water: 0, green: 0, street: 0 };
     const count = (k: string, m: MeshArrays, before: number) => { byLayer[k] += (m.indices.length - before) / 3; };
-    input.cells.forEach((c, i) => {
+    if (!options.streetsOnly) input.cells.forEach((c, i) => {
       const m = meshes[i], [x0, y0, x1, y1] = c.rect;
       let n = m.indices.length;
       // Land: the relief grid over the sub-cell.
@@ -223,6 +235,7 @@ export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOUR
     for (const w of ways) {
       const hw = w.tags.highway ?? '';
       if (!wanted.has(hw) || w.tags.tunnel === 'yes' || w.tags.area === 'yes') continue;
+      if (options.skipBridges && w.tags.bridge && w.tags.bridge !== 'no') continue;
       const cycle = hw === 'cycleway', ext = roadExtent(w.section);
       const width = cycle ? Math.max(1.5, w.section.halfWidth * 2) : ext.left + ext.right;
       if (width <= 0) continue;
@@ -230,11 +243,14 @@ export function buildFarBlock(input: FarBlockInput, FAR: FarColours = FAR_COLOUR
       if (i < 0) continue;
       const m = meshes[i], n = m.indices.length;
       const own = w.section.bands[0]?.surface, colour = cycle || own === 'cycle' ? FAR.cycle : own === 'klinker' ? FAR.klinker : FAR.asphalt;
-      ribbon(m, simplify(w.points, FAR_SIMPLIFY_M), cycle ? 0 : (ext.left - ext.right) / 2, width, height, cycle ? FAR_LIFT.cycle : FAR_LIFT.street, { step: 1e9, colour });
+      if (options.drapeStreets) {
+        const landAt = (x: number, y: number) => { const c = input.cells.find(q => inRect(q.rect, x, y)) ?? input.cells[i]; return farLandAt(height, c.rect, x, y); };
+        ribbon(m, simplify(w.points, FAR_SIMPLIFY_M), cycle ? 0 : (ext.left - ext.right) / 2, width, (x, y) => Math.max(height(x, y), landAt(x, y)), cycle ? FAR_LIFT.cycle : FAR_LIFT.street, { step: FAR_RAIL_STEP_M, colour });
+      } else ribbon(m, simplify(w.points, FAR_SIMPLIFY_M), cycle ? 0 : (ext.left - ext.right) / 2, width, height, cycle ? FAR_LIFT.cycle : FAR_LIFT.street, { step: 1e9, colour });
       count('street', m, n);
     }
     const triangles = meshes.reduce((t, m) => t + m.indices.length / 3, 0);
-    if (triangles > FAR_BLOCK_BUDGET && tiers > 0) continue;
+    if (triangles > budget && tiers > 0) continue;
     const parts = input.cells.map((c, i) => ({ key: c.key, mesh: packMesh(meshes[i]) })).filter(p => p.mesh.indices.length);
     const bytes = parts.reduce((b, p) => b + p.mesh.positions.byteLength + p.mesh.normals.byteLength + p.mesh.uvs.byteLength + p.mesh.indices.byteLength + (p.mesh.colors?.byteLength ?? 0), 0);
     return { key: input.key, rect: input.rect, parts, stats: { triangles, bytes, buildMs: Date.now() - t0, tiers, byLayer } };

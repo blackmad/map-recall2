@@ -43,7 +43,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { poseIsReal, placeOfMark, reachSummary, aerialShare, aerialShareRows, crossings, durationStats, groundArrivalSummary, groundStartSummary, markStats, residentSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes } from './freeRideHitches.ts';
+import { poseIsReal, placeOfMark, reachSummary, aerialShare, aerialShareRows, crossings, durationStats, groundArrivalSummary, groundStartSummary, markStats, residentSummary, roadsSummary, summariseHitches, treeMarksByWindow, treeResident, treeVanishes } from './freeRideHitches.ts';
 import { classifyHitches } from '../../src/canalRecall/engine/hitchClassify.ts';
 
 const argv = process.argv.slice(2);
@@ -124,6 +124,8 @@ if (process.env.BUNDLES_DIR) await context.route(/\/canal-drive\/js\/([\w-]+\.bu
   const file = path.join(process.env.BUNDLES_DIR, /\/([\w-]+\.bundle\.js)/.exec(route.request().url())[1]);
   return fs.existsSync(file) ? route.fulfill({ body: fs.readFileSync(file), contentType: 'application/javascript' }) : route.continue();
 });
+// The roads sampler (roads-sampler.js, freeRideHitches.ts roadsSummary): page-clock rows from navigation.
+await context.addInitScript({ path: new URL('./roads-sampler.js', import.meta.url).pathname });
 await context.addInitScript(({ hz }) => {
   let s = 0x5eed1234; Math.random = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; };
   try { const k = 'canalRecall.preferences.v1', p = JSON.parse(localStorage.getItem(k) || '{}'); localStorage.setItem(k, JSON.stringify({ ...p, travelMode: 'car' })); } catch { /* storage off */ }
@@ -270,7 +272,7 @@ const place = () => page.evaluate(([a, b, aerial]) => {
   if (aerial != null) g.camera.zoom = aerial;
   return `${l._lastCenterLat},${l._lastCenterLng},${l._lastOffsetX},${l._lastOffsetY}`;
 }, [WAYPOINTS[0], WAYPOINTS[1], AERIAL]);
-const stampTeleport = () => page.evaluate(() => window.__groundStart?.teleports.push(performance.now() - window.__groundStart.t0));
+const stampTeleport = () => page.evaluate(() => { window.__groundStart?.teleports.push(performance.now() - window.__groundStart.t0); window.__roads?.teleports.push(performance.now()); });
 await stampTeleport();
 let at = await place();
 for (let r = 0; r < 5; r++) {
@@ -382,6 +384,7 @@ await page.evaluate(({ callsOn, tilts, tiltPeriodMs, treeProbe }) => {
   { const g = canalRecallGame.vectorMap._ownGround; R.lift0 = { lift: canalRecallGame.vectorMap._bakedCoarse?.liftStats?.() ?? null, revision: g?.surfaceRevision ?? null, memo: g?.baseMemoStats ? { ...g.baseMemoStats } : null, cuts: g?.store?.surface?.cutVersion ?? 0, field: g?.store?.field?.version ?? 0 }; }
   { const v = canalRecallGame.vectorMap; R.labels0 = JSON.parse(JSON.stringify({ occlusion: v.labelOcclusion?.stats ?? null, slicing: v.labelOcclusion?.slicing ?? null, layer: v._labels?.stats ?? null })); }
   console.timeStamp('hitch-sync'); R.sync = performance.now();
+  if (window.__roads) window.__roads.rideAt = R.sync;
   if (window.__canalPerf?.gl?.markWarm) window.__canalPerf.gl.markWarm();
   const vm = canalRecallGame.vectorMap, h = vm.host;
   const spr = h.setPixelRatio.bind(h);
@@ -444,6 +447,15 @@ log.loadAtRide = la();
 recorder.armed = true;
 log.machineAtRide = await machineLoad();
 await pollRecorder();
+// Placed trees by eye distance band (lane tree-reach): the median of the per-second samples while riding, per band.
+function treeReachSummary(samples) {
+  const rs = samples.map(x => x.reach).filter(Boolean);
+  if (!rs.length) return null;
+  const med = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  const n = rs[0].trees.length, out = { bands: rs[0].bands, eyeZ: med(rs.map(r => r.eyeZ)), cells: [], trees: [], instances: [] };
+  for (let b = 0; b < n; b++) for (const k of ['cells', 'trees', 'instances']) out[k].push(med(rs.map(r => r[k][b])));
+  return out;
+}
 const recorderTimer = setInterval(() => { void pollRecorder(); }, 15000);
 if (has('profile')) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 250 }); await cdp.send('Profiler.start'); }
 const tRide = Date.now();
@@ -467,7 +479,7 @@ for (;;) {
     } catch { ground = null; }
     // The trees layer each second (lane hitch-street-trees): resident tiles, placed trees and instances, the camera.
     let trees = null;
-    try { const t = v?.extras?.trees; if (t) { const cam = t.camera; trees = { tiles: t.tiles.size, pending: t.pending.size, queued: t.cellQueue.length + (t.cellJob ? 1 : 0), placed: t.debugTrees ?? 0, instances: t.cellSet?.instances ?? 0, zoom: +cam.zoom().toFixed(2), pitch: +cam.pitch().toFixed(1), cells: !!t.cellsActive, camZoom: +(window.canalRecallGame.camera.zoom ?? 0).toFixed(3) }; try { const c = v.cameraMap.camera, e = c.frame().eye; trees.eyeM = Math.round(Math.hypot(e[0], e[1])); trees.eyeH = Math.round(c.eye().altitudeM); } catch { /* no frame */ } } } catch { trees = null; }
+    try { const t = v?.extras?.trees; if (t) { const cam = t.camera; trees = { tiles: t.tiles.size, pending: t.pending.size, queued: t.cellQueue.length + (t.cellJob ? 1 : 0), placed: t.debugTrees ?? 0, instances: t.cellSet?.instances ?? 0, zoom: +cam.zoom().toFixed(2), pitch: +cam.pitch().toFixed(1), cells: !!t.cellsActive, camZoom: +(window.canalRecallGame.camera.zoom ?? 0).toFixed(3) }; try { const c = v.cameraMap.camera, e = c.frame().eye; trees.eyeM = Math.round(Math.hypot(e[0], e[1])); trees.eyeH = Math.round(c.eye().altitudeM); } catch { /* no frame */ } try { const r = t.debugReach?.(); if (r) trees.reach = r; } catch { /* no reach */ } } } catch { trees = null; }
     // Far reach (lane real-pose-ranking): the camera eye on the ground, the resident landmark/chunk models and the reach,
     // and with ?glCounters=1 the resident GPU MB and the cumulative triangles drawn (log.reachSamples).
     let reach = null;
@@ -506,7 +518,7 @@ const raw = await page.evaluate(() => {
     // The inventory trees at the end: rebuilds by reason (rebuildCoalescer.ts), trees and instances built, the street grid reach.
     trees: (() => { const t = canalRecallGame.vectorMap.extras?.trees; if (!t) return null; return { byReason: { ...(t.rebuilds?.byReason ?? {}) }, stats: { ...(t.rebuilds?.stats ?? {}) }, trees: t.debugTrees, tiles: t.debugTiles, instances: (t.meshes ?? []).reduce((n, m) => n + (m.userData?.leaving ? 0 : (t.culls?.find(c => c.mesh === m)?.stats?.instances ?? m.count)), 0), kept: (t.culls ?? []).reduce((n, c) => n + (c.stats?.kept ?? 0), 0), gridReachM: t.debugGridReach ?? null, grid: !!t.gridOn, liftSkips: t.debugLiftSkips ?? null, tileSkips: t.debugTileSkips ?? null, incremental: t.incremental,
       // The layer's per-frame beforeRender hook over the ride (rendererShared/treeHook.ts, lane hitch-street-trees).
-      hook: t.debugHook?.stats?.(R.t0, (performance.now() - R.t0) / 60000) ?? null, hookFromLoad: t.debugHook?.stats?.(0, performance.now() / 60000) ?? null, hookMarks: (t.debugHookMarks ?? []).slice(-200), cells: t.debugCells ? { ...t.debugCells } : null }; })() };
+      hook: t.debugHook?.stats?.(R.t0, (performance.now() - R.t0) / 60000) ?? null, hookSync: t.debugHookSync?.stats?.(R.t0, (performance.now() - R.t0) / 60000) ?? null, hookCull: t.debugHookCull?.stats?.(R.t0, (performance.now() - R.t0) / 60000) ?? null, hookFromLoad: t.debugHook?.stats?.(0, performance.now() / 60000) ?? null, hookMarks: (t.debugHookMarks ?? []).slice(-200), cells: t.debugCells ? { ...t.debugCells } : null, cullUploads: (t.culls ?? []).reduce((n, c) => n + (c.stats?.uploads ?? 0), 0) }; })() };
 });
 log.wallS = (Date.now() - tRide) / 1000;
 if (has('profile')) { const { profile } = await cdp.send('Profiler.stop'); fs.writeFileSync(out.replace(/\.json$/, '.cpuprofile'), JSON.stringify(profile)); }
@@ -566,6 +578,11 @@ log.groundStart = groundStartSummary(await page.evaluate(() => window.__groundSt
   const cells = await page.evaluate(() => window.canalRecallGame?.vectorMap?._ownGround?.startup?.cells ?? []).catch(() => []);
   log.groundArrival = groundArrivalSummary(groundSamples, cells, raw.t0);
   log.groundCells = cells.filter(c => c.installedAt >= raw.t0).slice(-80);
+}
+{
+  // Roads arrival (freeRideHitches.ts roadsSummary): page-clock rows from navigation, the ground's startup clock and every install's split.
+  const roads = await page.evaluate(() => { const og = window.canalRecallGame?.vectorMap?._ownGround, s = og?.startup ?? {}; return { ...(window.__roads ?? {}), startup: { loadAt: s.loadAt, storeReadyAt: s.storeReadyAt, workerPostedAt: s.workerPostedAt, workerReadyAt: s.workerReadyAt, prefetchAt: s.prefetchAt, firstInstallAt: s.firstInstallAt }, cells: s.cells ?? [], roadsFirst: og?.roadsFirstStats?.() ?? null }; }).catch(() => null);
+  if (roads?.rows) { log.roads = roadsSummary(roads); if (has('raw')) raw.roads = roads; }
 }
 if (recorder.rafs.length) log.aerialShare = aerialShareRows(recorder.rafs.filter(r => r.t >= raw.t0));
 // Far reach (lane real-pose-ranking 2026-11-30): arrival work and GLB bytes over the ride by distance from the eye at the
@@ -641,5 +658,5 @@ if (has('stale')) {
 }
 fs.writeFileSync(out, JSON.stringify(log, null, 1));
 if (has('raw')) fs.writeFileSync(out.replace(/\.json$/, '.raw.json'), JSON.stringify(raw));
-console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeHook: log.trees?.hook ?? null, treeHookFromLoad: log.trees?.hookFromLoad ? { ...log.trees.hookFromLoad, top: log.trees.hookFromLoad.top.slice(0, 6) } : null, treeVanishes: log.trees?.vanishCount ?? null, treeFromLoad: log.treeFromLoad ?? null, treeRide: log.treeRide ?? null, treeTop: log.treeTop?.slice(0, 6) ?? null, treeResident: log.treeResident, treeZoomCrossings: log.treeZoomCrossings, treeCells: log.trees?.cells ?? null, treeProbe: log.treeProbe ?? null, reach: log.reach ? { ...log.reach, glByOwner: undefined } : null, dumps: dumpN, spawn: log.spawn ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
+console.log(JSON.stringify({ route: routeName, origin, rails: log.rails, tier: log.tier, pr: log.pixelRatioEnd, notches: log.notches.length, ...log.summary, agreement: log.agreement ?? null, resident: log.resident, aerialShareRows: log.aerialShare ?? null, groundStart: log.groundStart, groundArrival: log.groundArrival, roads: log.roads ? { start: log.roads.starts, ride: log.roads.ride, cells: log.roads.cells } : null, publishLong: log.publishLong ?? null, treeLong: log.treeLong ?? null, treeLoaf: log.treeLoaf ?? null, treeRebuild: log.markStats?.['tree-rebuild'] ?? null, treeHook: log.trees?.hook ?? null, treeHookSync: log.trees?.hookSync ? { ...log.trees.hookSync, top: log.trees.hookSync.top.slice(0, 4) } : null, treeHookCull: log.trees?.hookCull ? { ...log.trees.hookCull, top: log.trees.hookCull.top.slice(0, 4) } : null, treeReach: treeReachSummary(log.treeSamples ?? []), treeHookFromLoad: log.trees?.hookFromLoad ? { ...log.trees.hookFromLoad, top: log.trees.hookFromLoad.top.slice(0, 6) } : null, treeVanishes: log.trees?.vanishCount ?? null, treeFromLoad: log.treeFromLoad ?? null, treeRide: log.treeRide ?? null, treeTop: log.treeTop?.slice(0, 6) ?? null, treeResident: log.treeResident, treeZoomCrossings: log.treeZoomCrossings, treeCells: log.trees?.cells ?? null, treeCullUploads: log.trees?.cullUploads ?? null, treeProbe: log.treeProbe ?? null, reach: log.reach ? { ...log.reach, glByOwner: undefined } : null, dumps: dumpN, spawn: log.spawn ?? null, aerialShare: log.trees?.aerialShare ?? null, longMsPerMin: log.recorder ? Math.round(log.recorder.longMs / Math.max(1e-9, log.recorder.minutes)) : null, load: [log.loadAtRide[0], log.loadAtEnd[0]], quiet: [log.machineAtRide?.quiet ?? null, log.machineAtEnd?.quiet ?? null] }, null, 1));
 await browser.close();

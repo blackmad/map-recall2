@@ -78,6 +78,12 @@ export interface FrontRoofSpec {
    * storey (`atticMinM..atticMaxM`) and the 3DBAG p95 cap; the 3DBAG max stays the bound. Absent = byte-identical.
    */
   riseM?: number;
+  /**
+   * Attic only (`RoofIntent.dormerFloor`): the lowest the band's top may stand (m above the pand ground): the highest drawn
+   * dormer top + `DORMER_FLOOR_MARGIN_M`. Wins over the 3DBAG max, the p95, `capM` and the cornice group's line (the
+   * dormers are the evidence of the roof); the two faces still never cross. Absent = byte-identical.
+   */
+  floorM?: number;
   /** Attic only (`RoofIntent.rearPitchDeg`): the rear face's own pitch (a long saddle's shallower back slope). */
   rearPitchDeg?: number;
   /**
@@ -94,6 +100,9 @@ export interface FrontRoofSpec {
    */
   hip?: 'front';
 }
+
+/** How far an attic band's top stands over the highest dormer top it carries (`FrontRoofSpec.floorM`). */
+export const DORMER_FLOOR_MARGIN_M = 0.15;
 
 /** One cross-roof gable (see `FrontRoofSpec.crossGables`): feet `leftRD`/`rightRD` and `apexRD` on the facade line. */
 export interface CrossGable { leftRD: number[]; apexRD: number[]; rightRD: number[]; leftM: number; apexM: number; rightM: number }
@@ -535,22 +544,25 @@ export function recipeRoofFacts(facts: BuildingFacts, input: RecipeRoofInput, op
       return {...b, form: 'saddle' as FrontRoofForm, ridge: ridgeS, pitch, tan: Math.tan(pitch * Math.PI / 180), spec, ...(top !== undefined ? {top} : {})};
     }
     // Attic: the recipe's steep face, capped by the hint's top (a photo row, a row ridge) and, unless the hint says otherwise, by the 3DBAG p95.
+    // `floorM` (RoofIntent.dormerFloor): the top lifted to carry the band's dormers, under the faces' meeting line only.
+    const floored = (rb: number, maxM: number) => spec.floorM === undefined || rb >= spec.floorM ? rb : r3(Math.max(rb, Math.min(spec.floorM, maxM)));
     const bandCapM = (b as {ownCapM?: number}).ownCapM ?? capM;
     const pitch = spec.pitchDeg ?? o.frontPitchDeg, tb = Math.tan(pitch * Math.PI / 180);
     if (spec.riseM !== undefined) {
       // A measured rise (RoofIntent.riseM): no attic-storey clamp and no p95 cap, the 3DBAG max and the group line still bound it;
       // the two faces may meet at a ridge (each at its own pitch) but never cross.
       const tr = Math.tan((spec.rearPitchDeg ?? pitch) * Math.PI / 180), meet = (mainDepth - setback) / (1 / tb + 1 / tr);
-      const rb = r3(Math.max(b.eaves, Math.min(b.eaves + spec.riseM, spec.capM ?? Infinity, surveyMaxM, input.ridgeCapM ?? Infinity, b.eaves + meet)));
+      const rb = floored(r3(Math.max(b.eaves, Math.min(b.eaves + spec.riseM, spec.capM ?? Infinity, surveyMaxM, input.ridgeCapM ?? Infinity, b.eaves + meet))), b.eaves + meet);
       return {...b, form: (rb - b.eaves < 0.05 ? 'flat' : 'attic') as FrontRoofForm, ridge: rb, pitch, tan: tb, spec};
     }
     const cap = Math.min(spec.capM ?? Infinity, spec.surveyCap === false ? surveyMaxM : bandCapM, input.ridgeCapM ?? Infinity);
     const flatB = spec.surveyCap !== false && bandCapM - b.eaves < o.flatRiseM;
-    const rb = r3(flatB ? b.eaves : Math.max(b.eaves, Math.min(b.eaves + attic, cap, b.eaves + tb * (mainDepth - setback) / 2)));
+    const rb = floored(r3(flatB ? b.eaves : Math.max(b.eaves, Math.min(b.eaves + attic, cap, b.eaves + tb * (mainDepth - setback) / 2))), b.eaves + tb * (mainDepth - setback) / 2);
     return {...b, form: (rb - b.eaves < 0.05 ? 'flat' : 'attic') as FrontRoofForm, ridge: rb, pitch, tan: tb, spec};
   });
   if (input.forms) for (let k = notes.length - 1; k >= 0; k--) if (/^(attic capped by 3DBAG|3DBAG main body flat|attic line of its cornice group)/.test(notes[k])) notes.splice(k, 1);
   for (const b of shaped) if (b.spec?.note) notes.push(`front ${b.id ?? ''}: ${b.spec.note}`);
+  for (const b of shaped) if (b.spec?.floorM !== undefined && Math.abs(b.ridge - b.spec.floorM) < 0.005) notes.push(`front ${b.id ?? ''}: top ${r3(b.ridge)} m carries its dormers (dormerFloor)`);
   for (const b of shaped) for (const g of b.form === 'attic' ? b.spec?.crossGables ?? [] : []) if (g.apexM - CROSS_GABLE_MARGIN_M > b.ridge + 1e-6) notes.push(`front ${b.id ?? ''}: cross gable apex ${r3(g.apexM)} m over the ridge ${r3(b.ridge)} m: no cross roof`);
   // Rear wings never rise over the lowest saddle eaves: a wing standing above a gable roof's sides would show beside the crown.
   const wingCapE = Math.min(E, ...shaped.filter(b => b.form === 'saddle').map(b => b.spec?.sideEavesM ?? (b.ridge - b.tan * Math.max(b.centre - (Number.isFinite(b.lo) ? b.lo : along(front.endpointsRD[0])), (Number.isFinite(b.hi) ? b.hi : along(front.endpointsRD[1])) - b.centre))));
